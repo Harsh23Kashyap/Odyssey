@@ -1,0 +1,103 @@
+{
+  "request": {
+    "endTime": 1793504900333,
+    "limit": 10000,
+    "logGroupName": "/aws/lambda/harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m1769",
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCqbjnqzuhy6UH3aKNfNPM3rHTkzAAU_ayjMkanVsad1gQZt_mt1lLNH877kw5Zj5Hv-MPKSOsHyPGn6kN6MHq5Wy3OZXLNvHf3Jm7tB3MXNC6xLRpKgi7SNwFf488kpxeH0jWskPjXSkcf2_gb0n0QFZNvFQeKtMXAIweWjU5CeypGawC5EhhXco-MmtqPMJF87ZXX3XXyeXnY7Rrl975HuABlngD836Cf9wnomSCncXyTCeZ-wfmOq87MoB8gK1zv7ZaHM38D3n5eso7YIHHqfsV4yWvxbJtDOcx6tRdHA3wm8e9oBGJoUpBZIA8mNJ20",
+    "startTime": 1793124863722
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-length": "5308",
+        "content-type": "application/x-amz-json-1.1",
+        "date": "Sun, 01 Nov 2026 03:48:27 GMT",
+        "x-amzn-requestid": "a9f8bd9e-fe6a-4806-b17c-b7fd7dcf9349"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "a9f8bd9e-fe6a-4806-b17c-b7fd7dcf9349",
+      "RetryAttempts": 0
+    },
+    "events": [
+      {
+        "eventId": "39990186569145311455900222386162007137297278324253655040",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v193\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:0357f9ae662308d906a4bb6d3b9036ad1c7c35a6d8a974c63ff67ed5b2f2b741\n",
+        "timestamp": 1793221984877
+      },
+      {
+        "eventId": "39990186569212213691495814255586614292115223408771596289",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793221984880
+      },
+      {
+        "eventId": "39990186569881236047451732949832685840294674253951008770",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793221984910
+      },
+      {
+        "eventId": "39990186569903536792650263572974221558567322615456989187",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793221984911
+      },
+      {
+        "eventId": "39990186570282649461025284166380328769202344761058656260",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793221984928
+      },
+      {
+        "eventId": "39990186577106677491775654847690258560632743381888663557",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1793221985234
+      },
+      {
+        "eventId": "39990186577173579727371246717114865715450688466406604806",
+        "ingestionTime": 1793221989404,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "START RequestId: 74a86138-6023-4bac-a819-3ed84de85ba4 Version: 1\n",
+        "timestamp": 1793221985237
+      },
+      {
+        "eventId": "39990188780710212794182119457577753519621774107694596096",
+        "ingestionTime": 1793222093065,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "END RequestId: 74a86138-6023-4bac-a819-3ed84de85ba4\n",
+        "timestamp": 1793222084047
+      },
+      {
+        "eventId": "39990188780710212794182119457577753519621774107694596097",
+        "ingestionTime": 1793222093065,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "REPORT RequestId: 74a86138-6023-4bac-a819-3ed84de85ba4\tDuration: 98808.41 ms\tBilled Duration: 99166 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\tInit Duration: 356.86 ms\t\n",
+        "timestamp": 1793222084047
+      },
+      {
+        "eventId": "39990197218509369091022814228130486536320268320996327424",
+        "ingestionTime": 1793222462428,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"0ce154f5-fb94-48b8-9a9f-87142c7c1a8e\",\"updated_unix_ms\":1793222462384,\"revision\":10,\"status_write_errors\":0,\"accepted_batches\":3,\"exported_batches\":3,\"remote_status_errors\":0,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":367,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/0ce154f5-fb94-48b8-9a9f-87142c7c1a8e/be21729a-c3ab-4516-93ee-acbee056be15.json\",\"sha256\":\"783472558c4a85cea99c48e49753fe7f4668c51177b975a74f49811f45f18182\",\"version_id\":null},\"runtime_done_archived_requests\":[\"74a86138-6023-4bac-a819-3ed84de85ba4\"],\"helper_capture_archived_requests\":[\"74a86138-6023-4bac-a819-3ed84de85ba4\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"74a86138-6023-4bac-a819-3ed84de85ba4\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1380,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":184945740,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793222462411
+      },
+      {
+        "eventId": "39990197218576271326618406097555093691138213405514268673",
+        "ingestionTime": 1793222462428,
+        "logStreamName": "2026/10/28/[1]4a6b7298b22946ba9f7b4bbcd05a3f36",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=407490 high_water_bytes=10559578 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793222462414
+      }
+    ],
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCoQpOqivAk5TaLKc5rWgLxA4Lzqv5hZiGma-05-z0mz_0TpgCZQUZ96j68ZWt87Ney5tm3Ro2p9TKWzVGzjdlkzkXN0sA_R-Yne7urYJKtaVNi-n4MoxyVAAoqugB8YgDchMxl3QWKcypFurLrZwHf46PElJbLEJCiHeYk4mkOT1pmdjD59lIiHXLJwFnvVn1PQ5QeOpZEC747d3Su_Ei_ssdNC-ntnIV6qKlgGb-PbTbHAGNbkRYq4hbPnm7njNcaxC3abJrpgGj00WlzcOvr1fl0a-ogZTMSbfeM3g_MEpAHpOmWnsySIP5WRfWetQfw",
+    "searchedLogStreams": []
+  }
+}

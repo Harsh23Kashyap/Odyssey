@@ -1,0 +1,22 @@
+{
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "ledger_binding": {
+    "block": "stress",
+    "deployment_cohort": {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+      "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+    },
+    "ledger_path": "evidence/raw/stress.jsonl",
+    "ledger_sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b",
+    "order_path": "evidence/orders/stress.json",
+    "order_sha256": "1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c",
+    "restart_review_sha256": null,
+    "terminal_full_block": true
+  },
+  "name": "platform-stress",
+  "receipt_path": "evidence/actions/1ae914962742444d8536c45d9eb294ed/terminal.json",
+  "receipt_sha256": "e15eeaf7e81bec6e7d45312347865ccf21b7a72138b09b6d26a66b12b53360bd"
+}

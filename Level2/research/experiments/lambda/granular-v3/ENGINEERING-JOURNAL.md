@@ -11,7 +11,7 @@
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform collection is running; operator mapping and remaining gates must still pass before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping is running; actual bounded-resume subject/admission checks still precede calibration. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126675,6 +126675,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 67f282a0a4554b2e8f79c33ff5b8039c | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/terminal.json) |
 | 735a6f9016fe44a39190c95622884e5d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/735a6f9016fe44a39190c95622884e5d/terminal.json) |
 | e6be378abf4343b8bee778364c1c42ca | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/e6be378abf4343b8bee778364c1c42ca/terminal.json) |
+| 56bc46d6c8724a1a9ec42ad23218aeee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56bc46d6c8724a1a9ec42ad23218aeee/terminal.json) |
+| 1ae914962742444d8536c45d9eb294ed | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ae914962742444d8536c45d9eb294ed/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230823,6 +230825,74 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/e6be378abf4343b8bee778364c1c42ca/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 56bc46d6c8724a1a9ec42ad23218aeee</summary>
+
+**Why:** Collect current stress AWS platform records through ordinary native request-id join after readiness platform renewal; existing records only and no Lambda invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py platform --block stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T03:46:38.607258+00:00 · **UTC completion:** 2026-11-01T04:05:03.985442+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/56bc46d6c8724a1a9ec42ad23218aeee/terminal.json)
+
+</details>
+
+<details><summary>platform · SUCCEEDED · 1ae914962742444d8536c45d9eb294ed</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpPob0tJ/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' platform --block stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T03:46:38.842558+00:00 · **UTC completion:** 2026-11-01T04:03:35.139045+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "all_recorded_platform_complete": true,
+  "all_recorded_runtime_done_complete": true,
+  "block": "stress",
+  "current_cohort_platform_complete": true,
+  "current_cohort_runtime_done_complete": true,
+  "joined": 18,
+  "joins": 18,
+  "missing": 0,
+  "platform_complete": true,
+  "platform_completeness_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS",
+  "platform_gate_eligible": true,
+  "qualification_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS"
+}
+```
+
+- [Artifact: evidence/platform/stress/da39d7db29e54b5d8c6869ab9539f2ec/index.json](capture-v10/evidence/platform/stress/da39d7db29e54b5d8c6869ab9539f2ec/index.json) · SHA-256 `339b5339aab9067645d16707b75879300ee7471d1eab9b3a919748379e18d7e5`
+
+[Machine receipt](capture-v10/evidence/actions/1ae914962742444d8536c45d9eb294ed/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235498,3 +235568,13 @@ Read-only admission review identified the preserved stop request with no resume 
 ### Bounded resume successor passed independent source review — 2026-11-01T03:59:06.713229+00:00
 
 Frozen V4 runner/builder passed independent source review (`calibration-bounded-batch-v4-source-independent-review-v1/review.json`, SHA `d8d4576dba407b493514f0d1a8f4826dd133b9f094d93b7fa35093ce9b64e091`) and 21 synthetic transaction/builder tests. In plain English, the last controller batch remains a failed batch, but its 17 charged attempts have a specific evidence-backed accounting chain: 16 eligible outcomes and one proven presend nonexecution resolution, plus the separately reconciled expired auditor session. The successor recognizes only that exact chain, without refunds, generic failure acceptance or blind retries. All normal native gates, source/runtime/cap checks and transactional stop/ACK handling remain. Source review is not an actual admission pass. No new subject, execution approval, ACK or invocation has been produced; actual preparation waits for current stress-platform and operator-mapping gates.
+
+
+### Actual current stress platform native result passed — 2026-11-01T04:04:07.966686+00:00
+
+Current native action `1ae914962742444d8536c45d9eb294ed` is SUCCEEDED, SHA-256 `e15eeaf7e81bec6e7d45312347865ccf21b7a72138b09b6d26a66b12b53360bd`. Its fresh stress capture `da39d7db29e54b5d8c6869ab9539f2ec` now has its own index. The actual result reports 18 joins, zero missing joins, platform_gate_eligible true and complete platform/runtime-done coverage for the current cohort. It is separate from the historical stress index previously excluded. The enclosing ordinary command remains live; full gate renewal is not yet claimed until it completes. No new Lambda invocation occurred.
+
+
+### Stress platform gate renewed; operator mapping started — 2026-11-01T04:05:33.434909+00:00
+
+Current outer stress platform action `56bc46d6c8724a1a9ec42ad23218aeee` completed SUCCEEDED. Root verified that the actual platform-stress gate points exactly to current native `1ae914962742444d8536c45d9eb294ed`, with eligible current-cohort platform/runtime evidence, 18 joins and zero missing joins. Historical saved indexes are not substituted for this proof. Ordinary operator-mapping validation has started using the current readiness cohort and pinned vendor metric sources. It invokes no Lambda and is not yet reported as passed. Bounded resume subject preparation still waits for that actual result.

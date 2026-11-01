@@ -1,0 +1,65 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "MaxKeys": 1000,
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/stress/Q18-sf1-m1769-n2/4bb404cc-ac9d-4de3-911b-ce79c2b5cefb/platform/"
+  },
+  "response": {
+    "Contents": [
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"345815aca5a12b689c12f7eed52d2d5a\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/stress/Q18-sf1-m1769-n2/4bb404cc-ac9d-4de3-911b-ce79c2b5cefb/platform/18099eb1-e419-466e-98c6-32ef002cd602-6f09cc21-6120-4290-81c2-087f8e9ecd16.json",
+        "LastModified": "2026-10-28T16:40:49+00:00",
+        "Size": 749,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"113fe7ccaed3c1e7a06c2677418b0871\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/stress/Q18-sf1-m1769-n2/4bb404cc-ac9d-4de3-911b-ce79c2b5cefb/platform/3da6147d-d76c-4507-bd1b-73e32aa484d1-6f09cc21-6120-4290-81c2-087f8e9ecd16.json",
+        "LastModified": "2026-10-28T16:35:04+00:00",
+        "Size": 846,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"3d0869131a2cf3769783a23616bb398b\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/stress/Q18-sf1-m1769-n2/4bb404cc-ac9d-4de3-911b-ce79c2b5cefb/platform/ee9900da-4849-4e1c-8fc8-7c20c84ae8bf-6f09cc21-6120-4290-81c2-087f8e9ecd16.json",
+        "LastModified": "2026-10-28T16:34:51+00:00",
+        "Size": 643,
+        "StorageClass": "STANDARD"
+      }
+    ],
+    "EncodingType": "url",
+    "IsTruncated": false,
+    "KeyCount": 3,
+    "MaxKeys": 1000,
+    "Name": "harsh-lambda-full-v1-356764711652",
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/stress/Q18-sf1-m1769-n2/4bb404cc-ac9d-4de3-911b-ce79c2b5cefb/platform/",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-type": "application/xml",
+        "date": "Sun, 01 Nov 2026 03:48:44 GMT",
+        "server": "AmazonS3",
+        "transfer-encoding": "chunked",
+        "x-amz-bucket-region": "us-west-1",
+        "x-amz-id-2": "/krIQ+7ZSo5+Q/sE4KqFjsv9uqh9vukpUHx7s36SrSER65ynIsiOSsNBr6O3qyoSarL4yVHHlk26rGvJ8/cgqsNHYy09Mtpr",
+        "x-amz-request-id": "Q565RZKJX702SXPW"
+      },
+      "HTTPStatusCode": 200,
+      "HostId": "/krIQ+7ZSo5+Q/sE4KqFjsv9uqh9vukpUHx7s36SrSER65ynIsiOSsNBr6O3qyoSarL4yVHHlk26rGvJ8/cgqsNHYy09Mtpr",
+      "RequestId": "Q565RZKJX702SXPW",
+      "RetryAttempts": 0
+    }
+  }
+}

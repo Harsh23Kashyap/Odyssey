@@ -1,0 +1,1391 @@
+{
+  "request": {
+    "endTime": 1793504900333,
+    "limit": 10000,
+    "logGroupName": "/aws/lambda/harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m1769",
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCoFRvtW6eZ44yiABkigjBSNhzMkNUZhTi1bUs13N6s82fQef9QR6QBBwkZ-5pOHbFNb0gro8-OC7ASD1KV7Sn-iLjmuT6aNlcSsM_RosxLvGjArEcKpg6zegeCB6AG40RGEGYVphJufCU2lbabZkEM4_jgPWCg-RHb6XZnAF18IFcMrkdMSBQgj490YocL7tGURNpN2llfUDgegFEB42xnnY81DnJyIKvIexUUW0kGiXiVj1nDCT1AnVdAyX7BHwOpR_-xMCT2hKux0gyPGGHAz2oPoM2D7ekVnpY90Y4zGtVvyL5RAvL5FuT0rreHIljE",
+    "startTime": 1793124863722
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-length": "73742",
+        "content-type": "application/x-amz-json-1.1",
+        "date": "Sun, 01 Nov 2026 03:48:28 GMT",
+        "x-amzn-requestid": "a3dfd70f-3e20-41e7-b2dc-61e56087f569"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "a3dfd70f-3e20-41e7-b2dc-61e56087f569",
+      "RetryAttempts": 0
+    },
+    "events": [
+      {
+        "eventId": "39993712704280541755498953061014900992279445681950883840",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793380102245
+      },
+      {
+        "eventId": "39993712704325143245896014307297972428824742404962844673",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793380102247
+      },
+      {
+        "eventId": "39993712705127970073043116740393258286640083419178139650",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793380102283
+      },
+      {
+        "eventId": "39993712705150270818241647363534794004912731780684120067",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793380102284
+      },
+      {
+        "eventId": "39993712705551684231815198580082436933820402287791767556",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793380102302
+      },
+      {
+        "eventId": "39993712713892162936065651635016795567790889491028443141",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1793380102676
+      },
+      {
+        "eventId": "39993712713981365916859774127582938440881482937052364806",
+        "ingestionTime": 1793380109612,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "START RequestId: 0154da5f-2660-4a24-8aee-da3060d58acb Version: 1\n",
+        "timestamp": 1793380102680
+      },
+      {
+        "eventId": "39993713295027282064575160114308203546369341025493450752",
+        "ingestionTime": 1793380137746,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "END RequestId: 0154da5f-2660-4a24-8aee-da3060d58acb\n",
+        "timestamp": 1793380128735
+      },
+      {
+        "eventId": "39993713295027282064575160114308203546369341025493450753",
+        "ingestionTime": 1793380137746,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "REPORT RequestId: 0154da5f-2660-4a24-8aee-da3060d58acb\tDuration: 26053.75 ms\tBilled Duration: 26486 ms\tMemory Size: 1769 MB\tMax Memory Used: 1297 MB\tInit Duration: 431.64 ms\t\n",
+        "timestamp": 1793380128735
+      },
+      {
+        "eventId": "39993713671218552818588241909270342107109078517827895296",
+        "ingestionTime": 1793380154617,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "START RequestId: ef851681-f9da-4b66-ba6c-af885b387c3b Version: 1\n",
+        "timestamp": 1793380145604
+      },
+      {
+        "eventId": "39993714262589713993223306408576094723823589220869799936",
+        "ingestionTime": 1793380181138,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "END RequestId: ef851681-f9da-4b66-ba6c-af885b387c3b\n",
+        "timestamp": 1793380172122
+      },
+      {
+        "eventId": "39993714262589713993223306408576094723823589220869799937",
+        "ingestionTime": 1793380181138,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "REPORT RequestId: ef851681-f9da-4b66-ba6c-af885b387c3b\tDuration: 26517.50 ms\tBilled Duration: 26518 ms\tMemory Size: 1769 MB\tMax Memory Used: 1297 MB\t\n",
+        "timestamp": 1793380172122
+      },
+      {
+        "eventId": "39993714698034064739732253893839528440469361932223381504",
+        "ingestionTime": 1793380200690,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "START RequestId: e017ef89-ed3b-4b08-bb29-605d9e84a9e6 Version: 1\n",
+        "timestamp": 1793380191648
+      },
+      {
+        "eventId": "39993715240611195419982314956781812003814448993667645440",
+        "ingestionTime": 1793380224991,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "END RequestId: e017ef89-ed3b-4b08-bb29-605d9e84a9e6\n",
+        "timestamp": 1793380215978
+      },
+      {
+        "eventId": "39993715240611195419982314956781812003814448993667645441",
+        "ingestionTime": 1793380224991,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "REPORT RequestId: e017ef89-ed3b-4b08-bb29-605d9e84a9e6\tDuration: 24329.61 ms\tBilled Duration: 24330 ms\tMemory Size: 1769 MB\tMax Memory Used: 1297 MB\t\n",
+        "timestamp": 1793380215978
+      },
+      {
+        "eventId": "39993715668272586092204074965195760684181293220072521728",
+        "ingestionTime": 1793380244168,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "START RequestId: a94df607-a88a-4b3a-81a9-ea8b80bc7f5b Version: 1\n",
+        "timestamp": 1793380235155
+      },
+      {
+        "eventId": "39993716246687014306492847418555051951608744301878837248",
+        "ingestionTime": 1793380270098,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "END RequestId: a94df607-a88a-4b3a-81a9-ea8b80bc7f5b\n",
+        "timestamp": 1793380261092
+      },
+      {
+        "eventId": "39993716246687014306492847418555051951608744301878837249",
+        "ingestionTime": 1793380270098,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "REPORT RequestId: a94df607-a88a-4b3a-81a9-ea8b80bc7f5b\tDuration: 25936.81 ms\tBilled Duration: 25937 ms\tMemory Size: 1769 MB\tMax Memory Used: 1297 MB\t\n",
+        "timestamp": 1793380261092
+      },
+      {
+        "eventId": "39993716687059829741877062618341075971193907852241731584",
+        "ingestionTime": 1793380289851,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "START RequestId: 710b252c-ea0c-4375-806b-dec3a629bf10 Version: 1\n",
+        "timestamp": 1793380280839
+      },
+      {
+        "eventId": "39993717233673395303061166470159532629024765611879694336",
+        "ingestionTime": 1793380314366,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "END RequestId: 710b252c-ea0c-4375-806b-dec3a629bf10\n",
+        "timestamp": 1793380305350
+      },
+      {
+        "eventId": "39993717233673395303061166470159532629024765611879694337",
+        "ingestionTime": 1793380314366,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "REPORT RequestId: 710b252c-ea0c-4375-806b-dec3a629bf10\tDuration: 24510.04 ms\tBilled Duration: 24511 ms\tMemory Size: 1769 MB\tMax Memory Used: 1297 MB\t\n",
+        "timestamp": 1793380305350
+      },
+      {
+        "eventId": "39993725564830388060528421372243325592338961999754625024",
+        "ingestionTime": 1793380679059,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "GRANULAR_TELEMETRY_STATUS_RETRY export interrupted for finite shutdown\n",
+        "timestamp": 1793380678932
+      },
+      {
+        "eventId": "39993725567194267051572667425246111729239688319388549121",
+        "ingestionTime": 1793380679059,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"8101899e-34d5-421c-960e-2e258a9bafec\",\"updated_unix_ms\":1793380679005,\"revision\":39,\"status_write_errors\":0,\"accepted_batches\":15,\"exported_batches\":15,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":341,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/8101899e-34d5-421c-960e-2e258a9bafec/7fa30879-b201-485b-a632-a648987bcb38.json\",\"sha256\":\"ced7277df7ba895c9ebe7676cfa3a17f10be2bf04e30352670542be715728808\",\"version_id\":null},\"runtime_done_archived_requests\":[\"0154da5f-2660-4a24-8aee-da3060d58acb\",\"ef851681-f9da-4b66-ba6c-af885b387c3b\",\"e017ef89-ed3b-4b08-bb29-605d9e84a9e6\",\"a94df607-a88a-4b3a-81a9-ea8b80bc7f5b\",\"710b252c-ea0c-4375-806b-dec3a629bf10\"],\"helper_capture_archived_requests\":[\"0154da5f-2660-4a24-8aee-da3060d58acb\",\"ef851681-f9da-4b66-ba6c-af885b387c3b\",\"e017ef89-ed3b-4b08-bb29-605d9e84a9e6\",\"a94df607-a88a-4b3a-81a9-ea8b80bc7f5b\",\"710b252c-ea0c-4375-806b-dec3a629bf10\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"0154da5f-2660-4a24-8aee-da3060d58acb\",\"ef851681-f9da-4b66-ba6c-af885b387c3b\",\"e017ef89-ed3b-4b08-bb29-605d9e84a9e6\",\"a94df607-a88a-4b3a-81a9-ea8b80bc7f5b\",\"710b252c-ea0c-4375-806b-dec3a629bf10\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1380,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":891882624,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793380679038
+      },
+      {
+        "eventId": "39993725567305770777565320540953790320602930126918451202",
+        "ingestionTime": 1793380679059,
+        "logStreamName": "2026/10/30/[1]55d2e06fb735416fa69887b3b7f844e6",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10100961 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793380679043
+      },
+      {
+        "eventId": "39993832294033735943833312110014374324253464392040644608",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793385464835
+      },
+      {
+        "eventId": "39993832294078337434230373356297445760798761115052605441",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793385464837
+      },
+      {
+        "eventId": "39993832294858863516178945166251195900341453767761920002",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793385464872
+      },
+      {
+        "eventId": "39993832294881164261377475789392731618614102129267900419",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793385464873
+      },
+      {
+        "eventId": "39993832295617088852928986353063410321611498058965254148",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793385464906
+      },
+      {
+        "eventId": "39993832302508019119274948903797947267859841764313202693",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [SHUTDOWN, INVOKE]\n",
+        "timestamp": 1793385465215
+      },
+      {
+        "eventId": "39993832302597222100069071396364090140950435210337124358",
+        "ingestionTime": 1793385470546,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 9dabf9c9-368e-4631-8978-e7edbc5bcb3d Version: 1\n",
+        "timestamp": 1793385465219
+      },
+      {
+        "eventId": "39993832495543269557756022831846514487580840288880164864",
+        "ingestionTime": 1793385482884,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 9dabf9c9-368e-4631-8978-e7edbc5bcb3d\n",
+        "timestamp": 1793385473871
+      },
+      {
+        "eventId": "39993832495543269557756022831846514487580840288880164865",
+        "ingestionTime": 1793385482884,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 9dabf9c9-368e-4631-8978-e7edbc5bcb3d\tDuration: 8651.63 ms\tBilled Duration: 9032 ms\tMemory Size: 1769 MB\tMax Memory Used: 423 MB\tInit Duration: 380.13 ms\t\n",
+        "timestamp": 1793385473871
+      },
+      {
+        "eventId": "39993833104688124655619993975912806607987198901707603968",
+        "ingestionTime": 1793385510196,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 44699c36-e937-4e01-8dc3-ca437d9b6719 Version: 1\n",
+        "timestamp": 1793385501186
+      },
+      {
+        "eventId": "39993833296140022185005393645996947978673382430549475329",
+        "ingestionTime": 1793385510196,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 44699c36-e937-4e01-8dc3-ca437d9b6719\n",
+        "timestamp": 1793385509771
+      },
+      {
+        "eventId": "39993833296140022185005393645996947978673382430549475330",
+        "ingestionTime": 1793385510196,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 44699c36-e937-4e01-8dc3-ca437d9b6719\tDuration: 8584.69 ms\tBilled Duration: 8585 ms\tMemory Size: 1769 MB\tMax Memory Used: 425 MB\t\n",
+        "timestamp": 1793385509771
+      },
+      {
+        "eventId": "39993833793312835641047106000728494909461667186649006080",
+        "ingestionTime": 1793385541078,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: ff948528-5f17-48bf-a2c3-6d20be2d981b Version: 1\n",
+        "timestamp": 1793385532065
+      },
+      {
+        "eventId": "39993833990406821705660753325621173003127886176503922689",
+        "ingestionTime": 1793385541078,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: ff948528-5f17-48bf-a2c3-6d20be2d981b\n",
+        "timestamp": 1793385540903
+      },
+      {
+        "eventId": "39993833990406821705660753325621173003127886176503922690",
+        "ingestionTime": 1793385541078,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: ff948528-5f17-48bf-a2c3-6d20be2d981b\tDuration: 8837.42 ms\tBilled Duration: 8838 ms\tMemory Size: 1769 MB\tMax Memory Used: 426 MB\t\n",
+        "timestamp": 1793385540903
+      },
+      {
+        "eventId": "39993834586394237136391656826157397871246220278310436864",
+        "ingestionTime": 1793385576642,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: d18be0f5-a57a-4c63-aa04-7428066f261a Version: 1\n",
+        "timestamp": 1793385567628
+      },
+      {
+        "eventId": "39993834770754497692644318337233180831230224848250535937",
+        "ingestionTime": 1793385576642,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: d18be0f5-a57a-4c63-aa04-7428066f261a\n",
+        "timestamp": 1793385575895
+      },
+      {
+        "eventId": "39993834770754497692644318337233180831230224848250535938",
+        "ingestionTime": 1793385576642,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: d18be0f5-a57a-4c63-aa04-7428066f261a\tDuration: 8266.13 ms\tBilled Duration: 8267 ms\tMemory Size: 1769 MB\tMax Memory Used: 426 MB\t\n",
+        "timestamp": 1793385575895
+      },
+      {
+        "eventId": "39993835382017923584368698689860586692643657707493326848",
+        "ingestionTime": 1793385612321,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 291a9d4e-014c-4a0e-bb2b-9af8dbcec69e Version: 1\n",
+        "timestamp": 1793385603305
+      },
+      {
+        "eventId": "39993835575499188926820385065824478426140842133379416065",
+        "ingestionTime": 1793385612321,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 291a9d4e-014c-4a0e-bb2b-9af8dbcec69e\n",
+        "timestamp": 1793385611981
+      },
+      {
+        "eventId": "39993835575499188926820385065824478426140842133379416066",
+        "ingestionTime": 1793385612321,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 291a9d4e-014c-4a0e-bb2b-9af8dbcec69e\tDuration: 8674.85 ms\tBilled Duration: 8675 ms\tMemory Size: 1769 MB\tMax Memory Used: 426 MB\t\n",
+        "timestamp": 1793385611981
+      },
+      {
+        "eventId": "39993836199317934365317506248310328579229418612225277952",
+        "ingestionTime": 1793385648971,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: c275ab9a-6976-477b-94e1-2fb35198b143 Version: 1\n",
+        "timestamp": 1793385639954
+      },
+      {
+        "eventId": "39993836926456032308607004440638499769500867816727248896",
+        "ingestionTime": 1793385681574,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: c275ab9a-6976-477b-94e1-2fb35198b143\n",
+        "timestamp": 1793385672560
+      },
+      {
+        "eventId": "39993836926478333053805535063780035487773516178233229313",
+        "ingestionTime": 1793385681574,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: c275ab9a-6976-477b-94e1-2fb35198b143\tDuration: 32605.78 ms\tBilled Duration: 32606 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793385672561
+      },
+      {
+        "eventId": "39993837793152193704301142260262586877638016066511306752",
+        "ingestionTime": 1793385720435,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 74930c5d-7dca-47a8-b537-bffeb58786a5 Version: 1\n",
+        "timestamp": 1793385711424
+      },
+      {
+        "eventId": "39993838522364260951053988404876760529863403423782404096",
+        "ingestionTime": 1793385753140,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 74930c5d-7dca-47a8-b537-bffeb58786a5\n",
+        "timestamp": 1793385744123
+      },
+      {
+        "eventId": "39993838522386561696252519028018296248136051785288384513",
+        "ingestionTime": 1793385753140,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 74930c5d-7dca-47a8-b537-bffeb58786a5\tDuration: 32698.64 ms\tBilled Duration: 32699 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793385744124
+      },
+      {
+        "eventId": "39993839029639311982030073032886125353669739749680152576",
+        "ingestionTime": 1793385775884,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 2ff7c62d-4269-47fe-ad07-046d0dc001e5 Version: 1\n",
+        "timestamp": 1793385766870
+      },
+      {
+        "eventId": "39993839756063786078966591284649642541118311394660122624",
+        "ingestionTime": 1793385808458,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 2ff7c62d-4269-47fe-ad07-046d0dc001e5\n",
+        "timestamp": 1793385799444
+      },
+      {
+        "eventId": "39993839756063786078966591284649642541118311394660122625",
+        "ingestionTime": 1793385808458,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 2ff7c62d-4269-47fe-ad07-046d0dc001e5\tDuration: 32573.41 ms\tBilled Duration: 32574 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793385799444
+      },
+      {
+        "eventId": "39993840407513154818443154530505027182744209061173985280",
+        "ingestionTime": 1793385837669,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 94ed0cbb-5ee0-4689-9d08-5d8ca739a029 Version: 1\n",
+        "timestamp": 1793385828656
+      },
+      {
+        "eventId": "39993841134628952016534122099694156122032510932904312832",
+        "ingestionTime": 1793385870274,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 94ed0cbb-5ee0-4689-9d08-5d8ca739a029\n",
+        "timestamp": 1793385861261
+      },
+      {
+        "eventId": "39993841134628952016534122099694156122032510932904312833",
+        "ingestionTime": 1793385870274,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 94ed0cbb-5ee0-4689-9d08-5d8ca739a029\tDuration: 32603.51 ms\tBilled Duration: 32604 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793385861261
+      },
+      {
+        "eventId": "39993842234546306698461516746260678380671272544516112384",
+        "ingestionTime": 1793385919691,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: e89163bd-fada-42bd-8b11-747b59e7f071 Version: 1\n",
+        "timestamp": 1793385910583
+      },
+      {
+        "eventId": "39993842964449697046368812208177727586631776377029132288",
+        "ingestionTime": 1793385952326,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: e89163bd-fada-42bd-8b11-747b59e7f071\n",
+        "timestamp": 1793385943313
+      },
+      {
+        "eventId": "39993842964449697046368812208177727586631776377029132289",
+        "ingestionTime": 1793385952326,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: e89163bd-fada-42bd-8b11-747b59e7f071\tDuration: 32729.08 ms\tBilled Duration: 32730 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793385943313
+      },
+      {
+        "eventId": "39993843814732509975944411394747903790929200430830583808",
+        "ingestionTime": 1793385990456,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 35c29f8f-e003-4c93-a9a1-647f65cec047 Version: 1\n",
+        "timestamp": 1793385981441
+      },
+      {
+        "eventId": "39993843991555118655093722283984613974758058811749302273",
+        "ingestionTime": 1793385990456,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 35c29f8f-e003-4c93-a9a1-647f65cec047\n",
+        "timestamp": 1793385989370
+      },
+      {
+        "eventId": "39993843991555118655093722283984613974758058811749302274",
+        "ingestionTime": 1793385990456,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 35c29f8f-e003-4c93-a9a1-647f65cec047\tDuration: 7927.72 ms\tBilled Duration: 7928 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793385989370
+      },
+      {
+        "eventId": "39993844473005906746171345322279857747963590118958956544",
+        "ingestionTime": 1793386019970,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: fa53063e-76c8-40ee-a9aa-bac0660c4e91 Version: 1\n",
+        "timestamp": 1793386010959
+      },
+      {
+        "eventId": "39993844655827415883725393836589676147134857744986406913",
+        "ingestionTime": 1793386019970,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: fa53063e-76c8-40ee-a9aa-bac0660c4e91\n",
+        "timestamp": 1793386019157
+      },
+      {
+        "eventId": "39993844655827415883725393836589676147134857744986406914",
+        "ingestionTime": 1793386019970,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: fa53063e-76c8-40ee-a9aa-bac0660c4e91\tDuration: 8197.50 ms\tBilled Duration: 8198 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793386019157
+      },
+      {
+        "eventId": "39993845424913215545450994170339671448087414514338037760",
+        "ingestionTime": 1793386062659,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 89d0d7cc-5a69-485c-a847-387b428813a8 Version: 1\n",
+        "timestamp": 1793386053644
+      },
+      {
+        "eventId": "39993845597476381891680956039543059441840435847614496769",
+        "ingestionTime": 1793386062659,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 89d0d7cc-5a69-485c-a847-387b428813a8\n",
+        "timestamp": 1793386061382
+      },
+      {
+        "eventId": "39993845597476381891680956039543059441840435847614496770",
+        "ingestionTime": 1793386062659,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 89d0d7cc-5a69-485c-a847-387b428813a8\tDuration: 7737.95 ms\tBilled Duration: 7738 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793386061382
+      },
+      {
+        "eventId": "39993846252226260920540051519876520514107892533287452672",
+        "ingestionTime": 1793386099754,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 8ac32dd9-bc2f-4e73-97f2-9a739d00b931 Version: 1\n",
+        "timestamp": 1793386090742
+      },
+      {
+        "eventId": "39993846424611021305181768403947622761679726974516068353",
+        "ingestionTime": 1793386099754,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 8ac32dd9-bc2f-4e73-97f2-9a739d00b931\n",
+        "timestamp": 1793386098472
+      },
+      {
+        "eventId": "39993846424611021305181768403947622761679726974516068354",
+        "ingestionTime": 1793386099754,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 8ac32dd9-bc2f-4e73-97f2-9a739d00b931\tDuration: 7729.11 ms\tBilled Duration: 7730 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793386098472
+      },
+      {
+        "eventId": "39993846922898872021150011914780424469780714656380616704",
+        "ingestionTime": 1793386129829,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "START RequestId: 4587bf83-6880-4e4e-96ab-7411a70987da Version: 1\n",
+        "timestamp": 1793386120816
+      },
+      {
+        "eventId": "39993847113815551665770676629467708601923337509078958081",
+        "ingestionTime": 1793386129829,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "END RequestId: 4587bf83-6880-4e4e-96ab-7411a70987da\n",
+        "timestamp": 1793386129377
+      },
+      {
+        "eventId": "39993847113815551665770676629467708601923337509078958082",
+        "ingestionTime": 1793386129829,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "REPORT RequestId: 4587bf83-6880-4e4e-96ab-7411a70987da\tDuration: 8560.13 ms\tBilled Duration: 8561 ms\tMemory Size: 1769 MB\tMax Memory Used: 1695 MB\t\n",
+        "timestamp": 1793386129377
+      },
+      {
+        "eventId": "39993855767329816267998089070259836360705112565353676800",
+        "ingestionTime": 1793386517526,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "GRANULAR_TELEMETRY_STATUS_RETRY export interrupted for finite shutdown\n",
+        "timestamp": 1793386517414
+      },
+      {
+        "eventId": "39993855769403785571461437022422658160061410185409855489",
+        "ingestionTime": 1793386517526,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"85ff7a1a-8a08-401b-88db-74837be4c15e\",\"updated_unix_ms\":1793386517479,\"revision\":109,\"status_write_errors\":0,\"accepted_batches\":45,\"exported_batches\":45,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":339,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/85ff7a1a-8a08-401b-88db-74837be4c15e/24837749-7f99-41a6-a73c-1f5500e664a8.json\",\"sha256\":\"d85db48fcf7a06d4857e376b25540a43b0a82f7c851bcc0d2a46c198bafed601\",\"version_id\":null},\"runtime_done_archived_requests\":[\"9dabf9c9-368e-4631-8978-e7edbc5bcb3d\",\"44699c36-e937-4e01-8dc3-ca437d9b6719\",\"ff948528-5f17-48bf-a2c3-6d20be2d981b\",\"d18be0f5-a57a-4c63-aa04-7428066f261a\",\"291a9d4e-014c-4a0e-bb2b-9af8dbcec69e\",\"c275ab9a-6976-477b-94e1-2fb35198b143\",\"74930c5d-7dca-47a8-b537-bffeb58786a5\",\"2ff7c62d-4269-47fe-ad07-046d0dc001e5\",\"94ed0cbb-5ee0-4689-9d08-5d8ca739a029\",\"e89163bd-fada-42bd-8b11-747b59e7f071\",\"35c29f8f-e003-4c93-a9a1-647f65cec047\",\"fa53063e-76c8-40ee-a9aa-bac0660c4e91\",\"89d0d7cc-5a69-485c-a847-387b428813a8\",\"8ac32dd9-bc2f-4e73-97f2-9a739d00b931\",\"4587bf83-6880-4e4e-96ab-7411a70987da\"],\"helper_capture_archived_requests\":[\"9dabf9c9-368e-4631-8978-e7edbc5bcb3d\",\"44699c36-e937-4e01-8dc3-ca437d9b6719\",\"ff948528-5f17-48bf-a2c3-6d20be2d981b\",\"d18be0f5-a57a-4c63-aa04-7428066f261a\",\"291a9d4e-014c-4a0e-bb2b-9af8dbcec69e\",\"c275ab9a-6976-477b-94e1-2fb35198b143\",\"74930c5d-7dca-47a8-b537-bffeb58786a5\",\"2ff7c62d-4269-47fe-ad07-046d0dc001e5\",\"94ed0cbb-5ee0-4689-9d08-5d8ca739a029\",\"e89163bd-fada-42bd-8b11-747b59e7f071\",\"35c29f8f-e003-4c93-a9a1-647f65cec047\",\"fa53063e-76c8-40ee-a9aa-bac0660c4e91\",\"89d0d7cc-5a69-485c-a847-387b428813a8\",\"8ac32dd9-bc2f-4e73-97f2-9a739d00b931\",\"4587bf83-6880-4e4e-96ab-7411a70987da\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"9dabf9c9-368e-4631-8978-e7edbc5bcb3d\",\"44699c36-e937-4e01-8dc3-ca437d9b6719\",\"ff948528-5f17-48bf-a2c3-6d20be2d981b\",\"d18be0f5-a57a-4c63-aa04-7428066f261a\",\"291a9d4e-014c-4a0e-bb2b-9af8dbcec69e\",\"c275ab9a-6976-477b-94e1-2fb35198b143\",\"74930c5d-7dca-47a8-b537-bffeb58786a5\",\"2ff7c62d-4269-47fe-ad07-046d0dc001e5\",\"94ed0cbb-5ee0-4689-9d08-5d8ca739a029\",\"e89163bd-fada-42bd-8b11-747b59e7f071\",\"35c29f8f-e003-4c93-a9a1-647f65cec047\",\"fa53063e-76c8-40ee-a9aa-bac0660c4e91\",\"89d0d7cc-5a69-485c-a847-387b428813a8\",\"8ac32dd9-bc2f-4e73-97f2-9a739d00b931\",\"4587bf83-6880-4e4e-96ab-7411a70987da\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":2532246866,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793386517507
+      },
+      {
+        "eventId": "39993855769448387061858498268705729596606706908421816322",
+        "ingestionTime": 1793386517526,
+        "logStreamName": "2026/10/30/[1]79cc34146b914fde98af846f744d8091",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10234883 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793386517509
+      },
+      {
+        "eventId": "39993906970286806998279437278096461054461271204286562304",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793388813434
+      },
+      {
+        "eventId": "39993906970353709233875029147521068209279216288804503553",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793388813437
+      },
+      {
+        "eventId": "39993906971156536061022131580616354067094557303019798530",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793388813473
+      },
+      {
+        "eventId": "39993906971201137551419192826899425503639854026031759363",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793388813475
+      },
+      {
+        "eventId": "39993906971736355436183927782296282742183414702175289348",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793388813499
+      },
+      {
+        "eventId": "39993906980299841592419687068645998558880385520471769093",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1793388813883
+      },
+      {
+        "eventId": "39993906980389044573213809561212141431970978966495690758",
+        "ingestionTime": 1793388816258,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "START RequestId: 029a5e45-190e-4dd0-b995-ee8b9a91f36f Version: 1\n",
+        "timestamp": 1793388813887
+      },
+      {
+        "eventId": "39993907749675550941726185501359606788279133661671784448",
+        "ingestionTime": 1793388857395,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "END RequestId: 029a5e45-190e-4dd0-b995-ee8b9a91f36f\n",
+        "timestamp": 1793388848383
+      },
+      {
+        "eventId": "39993907749675550941726185501359606788279133661671784449",
+        "ingestionTime": 1793388857395,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "REPORT RequestId: 029a5e45-190e-4dd0-b995-ee8b9a91f36f\tDuration: 34495.31 ms\tBilled Duration: 34945 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\tInit Duration: 448.71 ms\t\n",
+        "timestamp": 1793388848383
+      },
+      {
+        "eventId": "39993908334467992282794716173593615465855341775415148544",
+        "ingestionTime": 1793388883652,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "START RequestId: 1c92b758-a701-46e8-b0ce-1004c7366c7d Version: 1\n",
+        "timestamp": 1793388874606
+      },
+      {
+        "eventId": "39993909142200983373573886403764652104303565638162317312",
+        "ingestionTime": 1793388919839,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "END RequestId: 1c92b758-a701-46e8-b0ce-1004c7366c7d\n",
+        "timestamp": 1793388910826
+      },
+      {
+        "eventId": "39993909142200983373573886403764652104303565638162317313",
+        "ingestionTime": 1793388919839,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "REPORT RequestId: 1c92b758-a701-46e8-b0ce-1004c7366c7d\tDuration: 36219.00 ms\tBilled Duration: 36219 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793388910826
+      },
+      {
+        "eventId": "39993910096918186067868393767813262699555288416550060032",
+        "ingestionTime": 1793388962656,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "START RequestId: 63904dd8-7267-44bb-8b51-65c29d2b7415 Version: 1\n",
+        "timestamp": 1793388953637
+      },
+      {
+        "eventId": "39993910886119257898668616166392693813247005572842192896",
+        "ingestionTime": 1793388998036,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "END RequestId: 63904dd8-7267-44bb-8b51-65c29d2b7415\n",
+        "timestamp": 1793388989026
+      },
+      {
+        "eventId": "39993910886119257898668616166392693813247005572842192897",
+        "ingestionTime": 1793388998036,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "REPORT RequestId: 63904dd8-7267-44bb-8b51-65c29d2b7415\tDuration: 35387.36 ms\tBilled Duration: 35388 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793388989026
+      },
+      {
+        "eventId": "39993911872503518774876608393262477548074234790784794624",
+        "ingestionTime": 1793389042376,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "START RequestId: 67b10758-427e-4c7b-8003-9baaab7226d4 Version: 1\n",
+        "timestamp": 1793389033257
+      },
+      {
+        "eventId": "39993912665049702385456424263136047828973860368820600832",
+        "ingestionTime": 1793389077809,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "END RequestId: 67b10758-427e-4c7b-8003-9baaab7226d4\n",
+        "timestamp": 1793389068796
+      },
+      {
+        "eventId": "39993912665049702385456424263136047828973860368820600833",
+        "ingestionTime": 1793389077809,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "REPORT RequestId: 67b10758-427e-4c7b-8003-9baaab7226d4\tDuration: 35538.22 ms\tBilled Duration: 35539 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793389068796
+      },
+      {
+        "eventId": "39993913431481713368556880433099269904954873796543709184",
+        "ingestionTime": 1793389112272,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "START RequestId: f8b0ddd2-76be-44ef-932d-79df0e4ca8ab Version: 1\n",
+        "timestamp": 1793389103164
+      },
+      {
+        "eventId": "39993914223002062700004287638417311059796380000644825088",
+        "ingestionTime": 1793389147668,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "END RequestId: f8b0ddd2-76be-44ef-932d-79df0e4ca8ab\n",
+        "timestamp": 1793389138657
+      },
+      {
+        "eventId": "39993914223002062700004287638417311059796380000644825089",
+        "ingestionTime": 1793389147668,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "REPORT RequestId: f8b0ddd2-76be-44ef-932d-79df0e4ca8ab\tDuration: 35491.70 ms\tBilled Duration: 35492 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793389138657
+      },
+      {
+        "eventId": "39993921343540801610038134613473796717707300903354236928",
+        "ingestionTime": 1793389458082,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "GRANULAR_TELEMETRY_STATUS_RETRY export interrupted for finite shutdown\n",
+        "timestamp": 1793389457953
+      },
+      {
+        "eventId": "39993921345637071658700013188778154235336246884916396033",
+        "ingestionTime": 1793389458082,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"97ab24d5-a622-47a8-9765-c3568f0a7516\",\"updated_unix_ms\":1793389458016,\"revision\":39,\"status_write_errors\":0,\"accepted_batches\":15,\"exported_batches\":15,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":342,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/97ab24d5-a622-47a8-9765-c3568f0a7516/8cdd69bd-6364-4af2-be78-8073ceec179c.json\",\"sha256\":\"27bfc80427974d11015845acc6b6f8d019e42db1847e90df519140eaecde0d8e\",\"version_id\":null},\"runtime_done_archived_requests\":[\"029a5e45-190e-4dd0-b995-ee8b9a91f36f\",\"1c92b758-a701-46e8-b0ce-1004c7366c7d\",\"63904dd8-7267-44bb-8b51-65c29d2b7415\",\"67b10758-427e-4c7b-8003-9baaab7226d4\",\"f8b0ddd2-76be-44ef-932d-79df0e4ca8ab\"],\"helper_capture_archived_requests\":[\"029a5e45-190e-4dd0-b995-ee8b9a91f36f\",\"1c92b758-a701-46e8-b0ce-1004c7366c7d\",\"63904dd8-7267-44bb-8b51-65c29d2b7415\",\"67b10758-427e-4c7b-8003-9baaab7226d4\",\"f8b0ddd2-76be-44ef-932d-79df0e4ca8ab\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"029a5e45-190e-4dd0-b995-ee8b9a91f36f\",\"1c92b758-a701-46e8-b0ce-1004c7366c7d\",\"63904dd8-7267-44bb-8b51-65c29d2b7415\",\"67b10758-427e-4c7b-8003-9baaab7226d4\",\"f8b0ddd2-76be-44ef-932d-79df0e4ca8ab\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":1045640170,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793389458047
+      },
+      {
+        "eventId": "39993921346038485072273564405325797164243917392024043522",
+        "ingestionTime": 1793389458082,
+        "logStreamName": "2026/10/30/[1]5f611b0a100d4572b80981136f323717",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10223056 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793389458065
+      },
+      {
+        "eventId": "39993942132652287603461518261701798988271760709543919616",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793390390169
+      },
+      {
+        "eventId": "39993942132719189839057110131126406143089705794061860865",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793390390172
+      },
+      {
+        "eventId": "39993942133544317411402743187363227719177695169783136258",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793390390209
+      },
+      {
+        "eventId": "39993942133566618156601273810504763437450343531289116675",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793390390210
+      },
+      {
+        "eventId": "39993942133945730824976294403910870648085365676890783748",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793390390227
+      },
+      {
+        "eventId": "39993942142263908784028216835703693563783204518621478917",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1793390390600
+      },
+      {
+        "eventId": "39993942142330811019623808705128300718601149603139420166",
+        "ingestionTime": 1793390399717,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "START RequestId: 6531a830-7980-4000-8654-da6bb2e4f6f2 Version: 1\n",
+        "timestamp": 1793390390603
+      },
+      {
+        "eventId": "39993943753671155339453983884025058589084229809832460288",
+        "ingestionTime": 1793390471875,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "END RequestId: 6531a830-7980-4000-8654-da6bb2e4f6f2\n",
+        "timestamp": 1793390462858
+      },
+      {
+        "eventId": "39993943753671155339453983884025058589084229809832460289",
+        "ingestionTime": 1793390471875,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "REPORT RequestId: 6531a830-7980-4000-8654-da6bb2e4f6f2\tDuration: 72253.97 ms\tBilled Duration: 72685 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\tInit Duration: 430.58 ms\t\n",
+        "timestamp": 1793390462858
+      },
+      {
+        "eventId": "39993944833629343068696470817734302799352555758233124864",
+        "ingestionTime": 1793390520314,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "START RequestId: 941c1836-64ce-42b8-a321-06f3c8e81fcd Version: 1\n",
+        "timestamp": 1793390511285
+      },
+      {
+        "eventId": "39993946464861952105615961840062496215849415463695220736",
+        "ingestionTime": 1793390593449,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "END RequestId: 941c1836-64ce-42b8-a321-06f3c8e81fcd\n",
+        "timestamp": 1793390584432
+      },
+      {
+        "eventId": "39993946464884252850814492463204031934122063825201201153",
+        "ingestionTime": 1793390593449,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "REPORT RequestId: 941c1836-64ce-42b8-a321-06f3c8e81fcd\tDuration: 73146.63 ms\tBilled Duration: 73147 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793390584433
+      },
+      {
+        "eventId": "39993948021654673669840232811945305665190960806627573760",
+        "ingestionTime": 1793390663276,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "START RequestId: 5fc85a97-4991-4b74-977d-93ee72cbcc2b Version: 1\n",
+        "timestamp": 1793390654241
+      },
+      {
+        "eventId": "39993949786758656133539054560163466705130395299615211520",
+        "ingestionTime": 1793390742409,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "END RequestId: 5fc85a97-4991-4b74-977d-93ee72cbcc2b\n",
+        "timestamp": 1793390733391
+      },
+      {
+        "eventId": "39993949786758656133539054560163466705130395299615211521",
+        "ingestionTime": 1793390742409,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "REPORT RequestId: 5fc85a97-4991-4b74-977d-93ee72cbcc2b\tDuration: 79149.40 ms\tBilled Duration: 79150 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793390733391
+      },
+      {
+        "eventId": "39993951094875767988948346867334185143947685679006875648",
+        "ingestionTime": 1793390801113,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "START RequestId: 7758af31-03d1-4b3b-afba-e1065ccaad84 Version: 1\n",
+        "timestamp": 1793390792049
+      },
+      {
+        "eventId": "39993952762882305858244835452001890613546960635206631424",
+        "ingestionTime": 1793390875859,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "END RequestId: 7758af31-03d1-4b3b-afba-e1065ccaad84\n",
+        "timestamp": 1793390866845
+      },
+      {
+        "eventId": "39993952762882305858244835452001890613546960635206631425",
+        "ingestionTime": 1793390875859,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "REPORT RequestId: 7758af31-03d1-4b3b-afba-e1065ccaad84\tDuration: 74794.81 ms\tBilled Duration: 74795 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793390866845
+      },
+      {
+        "eventId": "39993953936503623421315939585347919443126189649419501568",
+        "ingestionTime": 1793390928588,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "START RequestId: 67c3cda7-794c-410c-bfa5-3b4f205d2093 Version: 1\n",
+        "timestamp": 1793390919472
+      },
+      {
+        "eventId": "39993955662737407003975885195660173881716632927417597952",
+        "ingestionTime": 1793391005894,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "END RequestId: 67c3cda7-794c-410c-bfa5-3b4f205d2093\n",
+        "timestamp": 1793390996879
+      },
+      {
+        "eventId": "39993955662759707749174415818801709599989281288923578369",
+        "ingestionTime": 1793391005894,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "REPORT RequestId: 67c3cda7-794c-410c-bfa5-3b4f205d2093\tDuration: 77406.99 ms\tBilled Duration: 77407 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793390996880
+      },
+      {
+        "eventId": "39993963330647936811943877209348590773350483677679190016",
+        "ingestionTime": 1793391340824,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "GRANULAR_TELEMETRY_STATUS_RETRY export interrupted for finite shutdown\n",
+        "timestamp": 1793391340720
+      },
+      {
+        "eventId": "39993963332655003879811633292086805417888836213217427457",
+        "ingestionTime": 1793391340824,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"f9361960-aa9a-42ff-b4c7-e300e8e802cc\",\"updated_unix_ms\":1793391340784,\"revision\":39,\"status_write_errors\":0,\"accepted_batches\":15,\"exported_batches\":15,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":342,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/f9361960-aa9a-42ff-b4c7-e300e8e802cc/c5c8e7b4-c7b9-4206-9eba-9e6a16764d00.json\",\"sha256\":\"4f8b4535ed363055a70f7e5f66925c7820b842fd3ba580f380265dd5dcbba0ab\",\"version_id\":null},\"runtime_done_archived_requests\":[\"6531a830-7980-4000-8654-da6bb2e4f6f2\",\"941c1836-64ce-42b8-a321-06f3c8e81fcd\",\"5fc85a97-4991-4b74-977d-93ee72cbcc2b\",\"7758af31-03d1-4b3b-afba-e1065ccaad84\",\"67c3cda7-794c-410c-bfa5-3b4f205d2093\"],\"helper_capture_archived_requests\":[\"6531a830-7980-4000-8654-da6bb2e4f6f2\",\"941c1836-64ce-42b8-a321-06f3c8e81fcd\",\"5fc85a97-4991-4b74-977d-93ee72cbcc2b\",\"7758af31-03d1-4b3b-afba-e1065ccaad84\",\"67c3cda7-794c-410c-bfa5-3b4f205d2093\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"6531a830-7980-4000-8654-da6bb2e4f6f2\",\"941c1836-64ce-42b8-a321-06f3c8e81fcd\",\"5fc85a97-4991-4b74-977d-93ee72cbcc2b\",\"7758af31-03d1-4b3b-afba-e1065ccaad84\",\"67c3cda7-794c-410c-bfa5-3b4f205d2093\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":961314115,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793391340810
+      },
+      {
+        "eventId": "39993963332677304625010163915228341136161484574723407874",
+        "ingestionTime": 1793391340824,
+        "logStreamName": "2026/10/30/[1]ec111c6a2d67479f9069267666e01d5e",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10294874 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793391340811
+      },
+      {
+        "eventId": "39994012875678326502664578494721572062296190087150501888",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793393562396
+      },
+      {
+        "eventId": "39994012875722927993061639741004643498841486810162462721",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793393562398
+      },
+      {
+        "eventId": "39994012876548055565407272797241465074929476185883738114",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793393562435
+      },
+      {
+        "eventId": "39994012876592657055804334043524536511474772908895698947",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793393562437
+      },
+      {
+        "eventId": "39994012877060972704973477129496786595200388500521287684",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793393562458
+      },
+      {
+        "eventId": "39994012885490654390018052676997288102261469149781884933",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [SHUTDOWN, INVOKE]\n",
+        "timestamp": 1793393562836
+      },
+      {
+        "eventId": "39994012885579857370812175169563430975352062595805806598",
+        "ingestionTime": 1793393566655,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "START RequestId: 16d26fe4-e65e-4060-9378-a836421903ec Version: 1\n",
+        "timestamp": 1793393562840
+      },
+      {
+        "eventId": "39994013062357864559564424828384266834223819762380767232",
+        "ingestionTime": 1793393579780,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "END RequestId: 16d26fe4-e65e-4060-9378-a836421903ec\n",
+        "timestamp": 1793393570767
+      },
+      {
+        "eventId": "39994013062357864559564424828384266834223819762380767233",
+        "ingestionTime": 1793393579780,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "REPORT RequestId: 16d26fe4-e65e-4060-9378-a836421903ec\tDuration: 7926.10 ms\tBilled Duration: 8367 ms\tMemory Size: 1769 MB\tMax Memory Used: 308 MB\tInit Duration: 439.97 ms\t\n",
+        "timestamp": 1793393570767
+      },
+      {
+        "eventId": "39994013428335394012650481223966624020860037432777244672",
+        "ingestionTime": 1793393596191,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "START RequestId: f7d026d1-2481-4a8d-b9fa-5be5ffc3c241 Version: 1\n",
+        "timestamp": 1793393587178
+      },
+      {
+        "eventId": "39994013594498246486902154251549260870362979013837324289",
+        "ingestionTime": 1793393596191,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "END RequestId: f7d026d1-2481-4a8d-b9fa-5be5ffc3c241\n",
+        "timestamp": 1793393594629
+      },
+      {
+        "eventId": "39994013594498246486902154251549260870362979013837324290",
+        "ingestionTime": 1793393596191,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "REPORT RequestId: f7d026d1-2481-4a8d-b9fa-5be5ffc3c241\tDuration: 7449.81 ms\tBilled Duration: 7450 ms\tMemory Size: 1769 MB\tMax Memory Used: 310 MB\t\n",
+        "timestamp": 1793393594629
+      },
+      {
+        "eventId": "39994014154893672580778183214588795838328596315502936064",
+        "ingestionTime": 1793393628772,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "START RequestId: f2a20939-38c7-409c-a35c-0d7a97427f9c Version: 1\n",
+        "timestamp": 1793393619758
+      },
+      {
+        "eventId": "39994014315436737265000139210504431683124150797055950849",
+        "ingestionTime": 1793393628772,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "END RequestId: f2a20939-38c7-409c-a35c-0d7a97427f9c\n",
+        "timestamp": 1793393626957
+      },
+      {
+        "eventId": "39994014315436737265000139210504431683124150797055950850",
+        "ingestionTime": 1793393628772,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "REPORT RequestId: f2a20939-38c7-409c-a35c-0d7a97427f9c\tDuration: 7197.52 ms\tBilled Duration: 7198 ms\tMemory Size: 1769 MB\tMax Memory Used: 310 MB\t\n",
+        "timestamp": 1793393626957
+      },
+      {
+        "eventId": "39994014712791415212418782376628960889428757435508916224",
+        "ingestionTime": 1793393653787,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "START RequestId: c831b074-5671-4024-ba73-8a78e1b39f52 Version: 1\n",
+        "timestamp": 1793393644775
+      },
+      {
+        "eventId": "39994014869275744270508164960785096008602310122973495297",
+        "ingestionTime": 1793393653787,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "END RequestId: c831b074-5671-4024-ba73-8a78e1b39f52\n",
+        "timestamp": 1793393651792
+      },
+      {
+        "eventId": "39994014869275744270508164960785096008602310122973495298",
+        "ingestionTime": 1793393653787,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "REPORT RequestId: c831b074-5671-4024-ba73-8a78e1b39f52\tDuration: 7015.85 ms\tBilled Duration: 7016 ms\tMemory Size: 1769 MB\tMax Memory Used: 310 MB\t\n",
+        "timestamp": 1793393651792
+      },
+      {
+        "eventId": "39994015266942632650706236850687790746165213435441774592",
+        "ingestionTime": 1793393678634,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "START RequestId: 2f7e3370-02f0-463f-94b5-af74a69b088e Version: 1\n",
+        "timestamp": 1793393669624
+      },
+      {
+        "eventId": "39994015430384794210737173855003069966405054912772243457",
+        "ingestionTime": 1793393678634,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "END RequestId: 2f7e3370-02f0-463f-94b5-af74a69b088e\n",
+        "timestamp": 1793393676953
+      },
+      {
+        "eventId": "39994015430384794210737173855003069966405054912772243458",
+        "ingestionTime": 1793393678634,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "REPORT RequestId: 2f7e3370-02f0-463f-94b5-af74a69b088e\tDuration: 7328.50 ms\tBilled Duration: 7329 ms\tMemory Size: 1769 MB\tMax Memory Used: 310 MB\t\n",
+        "timestamp": 1793393676953
+      },
+      {
+        "eventId": "39994023439073011397451618121735238890345745117818912768",
+        "ingestionTime": 1793394036093,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"b7bb60c1-365a-4849-9109-f08a8f778156\",\"updated_unix_ms\":1793394036049,\"revision\":36,\"status_write_errors\":0,\"accepted_batches\":14,\"exported_batches\":14,\"remote_status_errors\":0,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":461,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/b7bb60c1-365a-4849-9109-f08a8f778156/b26dd6f7-b01f-49e0-b66d-9a5366984deb.json\",\"sha256\":\"990d47a555ce3488a956768945a40c00738e67ebf33de5a03c76d5edd86d48a1\",\"version_id\":null},\"runtime_done_archived_requests\":[\"16d26fe4-e65e-4060-9378-a836421903ec\",\"f7d026d1-2481-4a8d-b9fa-5be5ffc3c241\",\"f2a20939-38c7-409c-a35c-0d7a97427f9c\",\"c831b074-5671-4024-ba73-8a78e1b39f52\",\"2f7e3370-02f0-463f-94b5-af74a69b088e\"],\"helper_capture_archived_requests\":[\"16d26fe4-e65e-4060-9378-a836421903ec\",\"f7d026d1-2481-4a8d-b9fa-5be5ffc3c241\",\"f2a20939-38c7-409c-a35c-0d7a97427f9c\",\"c831b074-5671-4024-ba73-8a78e1b39f52\",\"2f7e3370-02f0-463f-94b5-af74a69b088e\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"16d26fe4-e65e-4060-9378-a836421903ec\",\"f7d026d1-2481-4a8d-b9fa-5be5ffc3c241\",\"f2a20939-38c7-409c-a35c-0d7a97427f9c\",\"c831b074-5671-4024-ba73-8a78e1b39f52\",\"2f7e3370-02f0-463f-94b5-af74a69b088e\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":786593650,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793394036075
+      },
+      {
+        "eventId": "39994023439139913633047209991159846045163690202336854017",
+        "ingestionTime": 1793394036093,
+        "logStreamName": "2026/10/30/[1]95b9cf8366024975ace959ed6108d249",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10096179 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793394036078
+      },
+      {
+        "eventId": "39994028493113196485645271588787087912517249042394447872",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793394262706
+      },
+      {
+        "eventId": "39994028493157797976042332835070159349062545765406408705",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793394262708
+      },
+      {
+        "eventId": "39994028493960624803189435268165445206877886779621703682",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793394262744
+      },
+      {
+        "eventId": "39994028494005226293586496514448516643423183502633664515",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793394262746
+      },
+      {
+        "eventId": "39994028494562744923549762092986909600239392540283174916",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793394262771
+      },
+      {
+        "eventId": "39994028502702516921013439539647446769756044489966026757",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1793394263136
+      },
+      {
+        "eventId": "39994028502791719901807562032213589642846637935989948422",
+        "ingestionTime": 1793394265777,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "START RequestId: 2c47003d-74fc-4a1e-ae11-3a39ff76a23e Version: 1\n",
+        "timestamp": 1793394263140
+      },
+      {
+        "eventId": "39994029938803605470789978070680475197299294849960574976",
+        "ingestionTime": 1793394336548,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "END RequestId: 2c47003d-74fc-4a1e-ae11-3a39ff76a23e\n",
+        "timestamp": 1793394327533
+      },
+      {
+        "eventId": "39994029938803605470789978070680475197299294849960574977",
+        "ingestionTime": 1793394336548,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "REPORT RequestId: 2c47003d-74fc-4a1e-ae11-3a39ff76a23e\tDuration: 64391.79 ms\tBilled Duration: 64822 ms\tMemory Size: 1769 MB\tMax Memory Used: 1762 MB\tInit Duration: 429.81 ms\t\n",
+        "timestamp": 1793394327533
+      },
+      {
+        "eventId": "39994030953777421691514229166517341520437039046719307776",
+        "ingestionTime": 1793394382144,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "START RequestId: 50a50502-685f-4e4c-8195-1abb2f8b3d98 Version: 1\n",
+        "timestamp": 1793394373046
+      },
+      {
+        "eventId": "39994032432339129099293074153526372973438996201913647104",
+        "ingestionTime": 1793394448359,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "END RequestId: 50a50502-685f-4e4c-8195-1abb2f8b3d98\n",
+        "timestamp": 1793394439347
+      },
+      {
+        "eventId": "39994032432339129099293074153526372973438996201913647105",
+        "ingestionTime": 1793394448359,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "REPORT RequestId: 50a50502-685f-4e4c-8195-1abb2f8b3d98\tDuration: 66300.76 ms\tBilled Duration: 66301 ms\tMemory Size: 1769 MB\tMax Memory Used: 1762 MB\t\n",
+        "timestamp": 1793394439347
+      },
+      {
+        "eventId": "39994033375705252487535494337981444399037046868484816896",
+        "ingestionTime": 1793394490720,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "START RequestId: 77300940-579d-4743-b0ed-c5a484c9946b Version: 1\n",
+        "timestamp": 1793394481649
+      },
+      {
+        "eventId": "39994034901098524812228647924791640389548582559363235840",
+        "ingestionTime": 1793394559066,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "END RequestId: 77300940-579d-4743-b0ed-c5a484c9946b\n",
+        "timestamp": 1793394550050
+      },
+      {
+        "eventId": "39994034901098524812228647924791640389548582559363235841",
+        "ingestionTime": 1793394559066,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "REPORT RequestId: 77300940-579d-4743-b0ed-c5a484c9946b\tDuration: 68400.54 ms\tBilled Duration: 68401 ms\tMemory Size: 1769 MB\tMax Memory Used: 1762 MB\t\n",
+        "timestamp": 1793394550050
+      },
+      {
+        "eventId": "39994036087074455215285717279141195642286538933200617472",
+        "ingestionTime": 1793394612286,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "START RequestId: 3ff1f227-3920-4a62-a1e6-981a78a3070e Version: 1\n",
+        "timestamp": 1793394603231
+      },
+      {
+        "eventId": "39994037608676600856228664931698959808463686012364455936",
+        "ingestionTime": 1793394680474,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "END RequestId: 3ff1f227-3920-4a62-a1e6-981a78a3070e\n",
+        "timestamp": 1793394671462
+      },
+      {
+        "eventId": "39994037608676600856228664931698959808463686012364455937",
+        "ingestionTime": 1793394680474,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "REPORT RequestId: 3ff1f227-3920-4a62-a1e6-981a78a3070e\tDuration: 68230.12 ms\tBilled Duration: 68231 ms\tMemory Size: 1769 MB\tMax Memory Used: 1762 MB\t\n",
+        "timestamp": 1793394671462
+      },
+      {
+        "eventId": "39994038523988386784719561202585557525913984001723400192",
+        "ingestionTime": 1793394721580,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "START RequestId: 22e5f536-deba-458a-965f-5a41ecb5d94e Version: 1\n",
+        "timestamp": 1793394712506
+      },
+      {
+        "eventId": "39994040036781738072242912713739705192261932507811414016",
+        "ingestionTime": 1793394789357,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "END RequestId: 22e5f536-deba-458a-965f-5a41ecb5d94e\n",
+        "timestamp": 1793394780342
+      },
+      {
+        "eventId": "39994040036781738072242912713739705192261932507811414017",
+        "ingestionTime": 1793394789357,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "REPORT RequestId: 22e5f536-deba-458a-965f-5a41ecb5d94e\tDuration: 67835.07 ms\tBilled Duration: 67836 ms\tMemory Size: 1769 MB\tMax Memory Used: 1762 MB\t\n",
+        "timestamp": 1793394780342
+      },
+      {
+        "eventId": "39994047525327374248429102790227865120440452936989474816",
+        "ingestionTime": 1793395116157,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"a4396062-6920-42ef-9415-f1c8ec146969\",\"updated_unix_ms\":1793395116115,\"revision\":38,\"status_write_errors\":0,\"accepted_batches\":15,\"exported_batches\":15,\"remote_status_errors\":0,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":341,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/a4396062-6920-42ef-9415-f1c8ec146969/ee62f0e7-48aa-4a87-b8c3-c07a8cc32b8f.json\",\"sha256\":\"89f53fde4672854ba7ad2d8284ca2f6ee50f184c40a98551b79250817fc8b8f3\",\"version_id\":null},\"runtime_done_archived_requests\":[\"2c47003d-74fc-4a1e-ae11-3a39ff76a23e\",\"50a50502-685f-4e4c-8195-1abb2f8b3d98\",\"77300940-579d-4743-b0ed-c5a484c9946b\",\"3ff1f227-3920-4a62-a1e6-981a78a3070e\",\"22e5f536-deba-458a-965f-5a41ecb5d94e\"],\"helper_capture_archived_requests\":[\"2c47003d-74fc-4a1e-ae11-3a39ff76a23e\",\"50a50502-685f-4e4c-8195-1abb2f8b3d98\",\"77300940-579d-4743-b0ed-c5a484c9946b\",\"3ff1f227-3920-4a62-a1e6-981a78a3070e\",\"22e5f536-deba-458a-965f-5a41ecb5d94e\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"2c47003d-74fc-4a1e-ae11-3a39ff76a23e\",\"50a50502-685f-4e4c-8195-1abb2f8b3d98\",\"77300940-579d-4743-b0ed-c5a484c9946b\",\"3ff1f227-3920-4a62-a1e6-981a78a3070e\",\"22e5f536-deba-458a-965f-5a41ecb5d94e\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":917388887,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793395116140
+      },
+      {
+        "eventId": "39994047525394276484024694659652472275258398021507416065",
+        "ingestionTime": 1793395116157,
+        "logStreamName": "2026/10/30/[1]eb426168557a43afb01defc5ea438408",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10125245 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793395116143
+      },
+      {
+        "eventId": "39994099906477335307480332878050244391859041447688339456",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v225\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7\n",
+        "timestamp": 1793397464992
+      },
+      {
+        "eventId": "39994099906544237543075924747474851546676986532206280705",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793397464995
+      },
+      {
+        "eventId": "39994099907324763625024496557428601686219679184915595266",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793397465030
+      },
+      {
+        "eventId": "39994099907369365115421557803711673122764975907927556099",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793397465032
+      },
+      {
+        "eventId": "39994099907993785980980415251674673234399130030095007748",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793397465060
+      },
+      {
+        "eventId": "39994099916022054252451439582627531812552540172247957509",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1793397465420
+      },
+      {
+        "eventId": "39994099916111257233245562075193674685643133618271879174",
+        "ingestionTime": 1793397469790,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "START RequestId: 92f21cfc-4346-4304-84f5-3a84b9381979 Version: 1\n",
+        "timestamp": 1793397465424
+      },
+      {
+        "eventId": "39994100993148047341480537382805956744703266444346195968",
+        "ingestionTime": 1793397522732,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "END RequestId: 92f21cfc-4346-4304-84f5-3a84b9381979\n",
+        "timestamp": 1793397513720
+      },
+      {
+        "eventId": "39994100993148047341480537382805956744703266444346195969",
+        "ingestionTime": 1793397522732,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "REPORT RequestId: 92f21cfc-4346-4304-84f5-3a84b9381979\tDuration: 48295.06 ms\tBilled Duration: 48724 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\tInit Duration: 428.38 ms\t\n",
+        "timestamp": 1793397513720
+      },
+      {
+        "eventId": "39994101950630542440392842016547056100895824247761272832",
+        "ingestionTime": 1793397565667,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "START RequestId: 8579cf62-9662-48cb-b3e2-a4f507440692 Version: 1\n",
+        "timestamp": 1793397556655
+      },
+      {
+        "eventId": "39994103029964309304076471502242890034047211119346647040",
+        "ingestionTime": 1793397614064,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "END RequestId: 8579cf62-9662-48cb-b3e2-a4f507440692\n",
+        "timestamp": 1793397605054
+      },
+      {
+        "eventId": "39994103029964309304076471502242890034047211119346647041",
+        "ingestionTime": 1793397614064,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "REPORT RequestId: 8579cf62-9662-48cb-b3e2-a4f507440692\tDuration: 48398.61 ms\tBilled Duration: 48399 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793397605054
+      },
+      {
+        "eventId": "39994103954954618648729658217009020505668940155441446912",
+        "ingestionTime": 1793397655545,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "START RequestId: 0e2ea49c-1e1b-4941-8802-0098afba3c63 Version: 1\n",
+        "timestamp": 1793397646532
+      },
+      {
+        "eventId": "39994105036607663013060472509554519657101338738578554880",
+        "ingestionTime": 1793397704050,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "END RequestId: 0e2ea49c-1e1b-4941-8802-0098afba3c63\n",
+        "timestamp": 1793397695035
+      },
+      {
+        "eventId": "39994105036607663013060472509554519657101338738578554881",
+        "ingestionTime": 1793397704050,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "REPORT RequestId: 0e2ea49c-1e1b-4941-8802-0098afba3c63\tDuration: 48501.72 ms\tBilled Duration: 48502 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793397695035
+      },
+      {
+        "eventId": "39994106101445945497699196952472397198231686396436938752",
+        "ingestionTime": 1793397751802,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "START RequestId: 46483bab-906b-42f4-ad3b-9ab74b2b4123 Version: 1\n",
+        "timestamp": 1793397742784
+      },
+      {
+        "eventId": "39994107185039154694302175458426266619076362973898932224",
+        "ingestionTime": 1793397800385,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "END RequestId: 46483bab-906b-42f4-ad3b-9ab74b2b4123\n",
+        "timestamp": 1793397791374
+      },
+      {
+        "eventId": "39994107185039154694302175458426266619076362973898932225",
+        "ingestionTime": 1793397800385,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "REPORT RequestId: 46483bab-906b-42f4-ad3b-9ab74b2b4123\tDuration: 48588.91 ms\tBilled Duration: 48589 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793397791374
+      },
+      {
+        "eventId": "39994109045880236295292962358473432295066528416892321792",
+        "ingestionTime": 1793397883833,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "START RequestId: 51ffae41-3f82-45b5-a87e-13f4bcc559b1 Version: 1\n",
+        "timestamp": 1793397874817
+      },
+      {
+        "eventId": "39994110124032063663454468817601364110318181531321565184",
+        "ingestionTime": 1793397932175,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "END RequestId: 51ffae41-3f82-45b5-a87e-13f4bcc559b1\n",
+        "timestamp": 1793397923163
+      },
+      {
+        "eventId": "39994110124032063663454468817601364110318181531321565185",
+        "ingestionTime": 1793397932175,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "REPORT RequestId: 51ffae41-3f82-45b5-a87e-13f4bcc559b1\tDuration: 48345.23 ms\tBilled Duration: 48346 ms\tMemory Size: 1769 MB\tMax Memory Used: 1761 MB\t\n",
+        "timestamp": 1793397923163
+      },
+      {
+        "eventId": "39994116984388008342231535586119256395530001125190926336",
+        "ingestionTime": 1793398230809,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"2f7c5a56-8839-4fb9-9614-8ea0b35ad4e2\",\"updated_unix_ms\":1793398230757,\"revision\":38,\"status_write_errors\":0,\"accepted_batches\":15,\"exported_batches\":15,\"remote_status_errors\":0,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":342,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/2f7c5a56-8839-4fb9-9614-8ea0b35ad4e2/74cac068-f10c-48ba-89ed-ee13a55f685e.json\",\"sha256\":\"fcc37d2eeb51df3fff4cdfd942b254e4436a98158e9150421358611b7c212cc9\",\"version_id\":null},\"runtime_done_archived_requests\":[\"92f21cfc-4346-4304-84f5-3a84b9381979\",\"8579cf62-9662-48cb-b3e2-a4f507440692\",\"0e2ea49c-1e1b-4941-8802-0098afba3c63\",\"46483bab-906b-42f4-ad3b-9ab74b2b4123\",\"51ffae41-3f82-45b5-a87e-13f4bcc559b1\"],\"helper_capture_archived_requests\":[\"92f21cfc-4346-4304-84f5-3a84b9381979\",\"8579cf62-9662-48cb-b3e2-a4f507440692\",\"0e2ea49c-1e1b-4941-8802-0098afba3c63\",\"46483bab-906b-42f4-ad3b-9ab74b2b4123\",\"51ffae41-3f82-45b5-a87e-13f4bcc559b1\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"92f21cfc-4346-4304-84f5-3a84b9381979\",\"8579cf62-9662-48cb-b3e2-a4f507440692\",\"0e2ea49c-1e1b-4941-8802-0098afba3c63\",\"46483bab-906b-42f4-ad3b-9ab74b2b4123\",\"51ffae41-3f82-45b5-a87e-13f4bcc559b1\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":2468911249,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793398230792
+      },
+      {
+        "eventId": "39994116984477211323025658078685399268620594571214848001",
+        "ingestionTime": 1793398230809,
+        "logStreamName": "2026/10/30/[1]8643e402a130451fb55f3fc5f9e0ab82",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=412041 high_water_bytes=10122495 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793398230796
+      }
+    ],
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCq50rEkBLD23_8Aq-U3KTBtu_9XdhUhkmIE7EAZzeWFkMgmwQNSdkcWlSGRyL2wNI5URd1NI3biOVayG5XOPS4tpSWVCJLHukIrZ7EiCGf9a7-ZCZ0TtkKDkE9hAuF2-O4izRxvR6vowa8KvfBKpEDiwI_tYYkEjkyKT1WzpclUYw-UVFuYeC3E03UvO9y4Hc8WO1VnFKtf3gJkSIRmn9x_lvLLzzA9F2FtKSfB37KTlDqv9aS2wWIMWgfAocTGakZmxW2SjcIocMDC6RVwJgwGHBTf4QFx-_-BQy1s6AVqHno1wdejXkcrtpR3duSPmjE",
+    "searchedLogStreams": []
+  }
+}

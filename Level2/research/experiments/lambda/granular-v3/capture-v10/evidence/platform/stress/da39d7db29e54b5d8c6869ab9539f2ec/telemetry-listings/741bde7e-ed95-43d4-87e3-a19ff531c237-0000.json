@@ -1,0 +1,65 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "MaxKeys": 1000,
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/stress/Q9-sf1-m1769-n2/741bde7e-ed95-43d4-87e3-a19ff531c237/platform/"
+  },
+  "response": {
+    "Contents": [
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"b0f3fde570c3db30399cf8217f0e4f9a\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/stress/Q9-sf1-m1769-n2/741bde7e-ed95-43d4-87e3-a19ff531c237/platform/4485c029-111d-48f4-a4f0-24c37c91e879-2593b510-b9bd-44f4-b904-22068ae8903f.json",
+        "LastModified": "2026-10-28T18:32:36+00:00",
+        "Size": 746,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"d7cc0d11ba5c44cdb673659f35a66e36\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/stress/Q9-sf1-m1769-n2/741bde7e-ed95-43d4-87e3-a19ff531c237/platform/826cd0e5-7088-4485-abdb-cb5c393f75ad-2593b510-b9bd-44f4-b904-22068ae8903f.json",
+        "LastModified": "2026-10-28T18:27:01+00:00",
+        "Size": 846,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"530eef710758e18a675b3a5918869c42\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/stress/Q9-sf1-m1769-n2/741bde7e-ed95-43d4-87e3-a19ff531c237/platform/dab3bb51-d809-4c84-8af5-6b116305ab74-2593b510-b9bd-44f4-b904-22068ae8903f.json",
+        "LastModified": "2026-10-28T18:26:51+00:00",
+        "Size": 643,
+        "StorageClass": "STANDARD"
+      }
+    ],
+    "EncodingType": "url",
+    "IsTruncated": false,
+    "KeyCount": 3,
+    "MaxKeys": 1000,
+    "Name": "harsh-lambda-full-v1-356764711652",
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/stress/Q9-sf1-m1769-n2/741bde7e-ed95-43d4-87e3-a19ff531c237/platform/",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-type": "application/xml",
+        "date": "Sun, 01 Nov 2026 03:48:49 GMT",
+        "server": "AmazonS3",
+        "transfer-encoding": "chunked",
+        "x-amz-bucket-region": "us-west-1",
+        "x-amz-id-2": "Ol+oXI4e+4hkifBTPA3svY6z9pMGOwUdzScdym3b5d1Iaj/UVq/DB9SxToNmMeAZGDdyjDyAuYlXdVB1/ISgJmPZ6ERmKVTH",
+        "x-amz-request-id": "3WSG1AVPF7H69K5X"
+      },
+      "HTTPStatusCode": 200,
+      "HostId": "Ol+oXI4e+4hkifBTPA3svY6z9pMGOwUdzScdym3b5d1Iaj/UVq/DB9SxToNmMeAZGDdyjDyAuYlXdVB1/ISgJmPZ6ERmKVTH",
+      "RequestId": "3WSG1AVPF7H69K5X",
+      "RetryAttempts": 0
+    }
+  }
+}

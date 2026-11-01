@@ -1,0 +1,30 @@
+{
+  "action_id": "56bc46d6c8724a1a9ec42ad23218aeee",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "python/campaign.py",
+    "platform",
+    "--block",
+    "stress"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793504798607258000,
+  "status": "STARTED",
+  "why": "Collect current stress AWS platform records through ordinary native request-id join after readiness platform renewal; existing records only and no Lambda invocation"
+}
