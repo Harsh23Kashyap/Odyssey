@@ -4,13 +4,13 @@
 ## Current state
 
 - **Full goal remains incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve is unopened. There is no documented weighting for an overall completion percentage or a defensible whole-project ETA.
-- **Calibration continuation is active.** The prior V5 batch settled 16 attempts and paused for local storage. Its evidence remains unchanged. Storage recovery is now complete. A fresh 20-attempt subject passed native preparation and independent review; the same V5 runner is active in handle `85157`, process `3543`. Its locked preflight passed and transaction `35bc6551fc38495fbd20ec366ac01bd9` and exact resume ACK exist. No new dispatch has been observed at this checkpoint. The original STOP remains protected; ACK cleanup must be verified when the batch terminates.
+- **Calibration continuation is active.** The prior V5 batch settled 16 attempts and paused for local storage. Its evidence remains unchanged. Storage recovery is now complete. A fresh 20-attempt subject passed native preparation and independent review; the same V5 runner is active in handle `85157`, process `3543`. Its locked preflight passed and transaction `35bc6551fc38495fbd20ec366ac01bd9` and exact resume ACK exist. Two new calls, `c99c3059-b775-46e7-bfd9-19090dafa2a0` and `d81dcb18-ee23-4cf3-8bd5-5d53ebdd6dd3`, have settled with all eight qualification flags true. They are cold then warm conditioning in the same worker process; no new retained sample is claimed yet. The original STOP remains protected; ACK cleanup must be verified when the batch terminates.
 - **Last verified measurement coverage:** 44 of 48 transfer-calibration cells are at their retained target: 37 reviewed carryforwards and seven current-runtime completed cells. Three cells are incomplete and one is cap-exhausted. These are fetch-only measurements, separate from SQL/decode and model results.
-- **Last verified accounting:** the current calibration ledger has 248 dispatches, 246 outcomes and two resolutions, all settled before this batch. Shared calibration usage is 498 of 634 after including historical campaigns. Across the project, 1,034 query dispatches plus 81 analysis sessions consume 1,115 of the unchanged 15,584 global cap; 298 analysis jobs are charged. Counts are not completion percentages.
+- **Last verified accounting:** the last observed calibration ledger has 250 dispatches, 248 outcomes and two resolutions, all settled. Shared calibration usage is now 500 of 634 after including historical campaigns. The project has 1,036 query dispatches and 82 analysis-session dispatches (one session still active during the batch), totalling 1,118 of the unchanged 15,584 global cap. Earlier native preparation verified 298 analysis jobs; this panel does not guess the new job count. Counts are not completion percentages.
 - **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Scientific source is unchanged.** Minimal V6 source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`; build is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`; canonical manifest is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`. The calibration runtime has its separate admitted identity. Existing readiness, stress, platform joins and operator-mapping gates retain their recorded scope.
-- **Remaining gates:** calibration and its platform join, overhead/fault capture and full native capture qualification still precede the main campaign. The reviewed W/T loader repair is queued after measurement qualification and requires its own native proof, source freeze and affected gate renewal. It is not installed.
+- **Remaining gates:** calibration and its platform join, overhead/fault capture and full native capture qualification still precede the main campaign. The reviewed W/T loader repair and controller pre-cache timing correction are queued for the next qualified source window. Both require native proof, source freeze and affected gate renewal before main capture. Neither is installed.
 - **Model implementation versus results:** source audits cover the planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, frozen-model selection and once-only confirmation are still required. No new model accuracy is claimed.
 
 Updated from current evidence at 2026-11-01T09:46:12.537394+00:00. This panel summarizes receipts; it grants no new admission.
@@ -126731,6 +126731,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 2e65cc55630a41bc80e7078d5811c77d | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/started.json) |
 | 8e1a79a034084ac6b6b0e262ad5f9876 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/started.json) |
 | 03321deeb21a4c5d94059f810c398994 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03321deeb21a4c5d94059f810c398994/terminal.json) |
+| 422261f68b854581954cb140ef99cfde | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/422261f68b854581954cb140ef99cfde/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232632,6 +232633,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/03321deeb21a4c5d94059f810c398994/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 422261f68b854581954cb140ef99cfde</summary>
+
+**Why:** Read complete saved Snappy fixture trace with native chunk hash checks and preserve one page-level codec, setup, level and value timing example; no query or Lambda
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/parquet-existing-page-example-v1/analyze.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T10:00:58.772084+00:00 · **UTC completion:** 2026-11-01T10:00:58.861718+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/422261f68b854581954cb140ef99cfde/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237710,7 +237738,7 @@ We can answer one orchestration question directly from existing evidence without
 
 | Recorded interval | Integer nanoseconds | Approximate seconds |
 |---|---:|---:|
-| Entire controller operation | 282,689,170,500 | 282.689 |
+| Recorded controller scope | 282,689,170,500 | 282.689 |
 | Calibration epoch dispatch admission | 257,093,336,500 | 257.093 |
 | Invocation and payload drain | 10,765,843,125 | 10.766 |
 | SDK invoke, nested inside invocation/drain | 10,764,930,292 | 10.765 |
@@ -237719,3 +237747,48 @@ We can answer one orchestration question directly from existing evidence without
 This is direct monotonic controller timing, not process CPU time, worker handler time, SQL execution or Parquet decoding. The broad parent and individual steps are both saved. The SDK row is already included in the invocation/drain row. This one example supports the conclusion that calibration admission dominated that controller operation; it does not establish a general speedup or performance distribution.
 
 The root and settlement timing spans have status FAILED. The saved `controller-error.json` explains `LOCAL_ARCHIVE_CACHE_MAINTENANCE_HOLD; query remains settled; CacheHoldError`, with pending=false. Separately, the original independent episode assessment marks this fetch-only conditioning observation correct, trace/archive/platform complete and eligible. The controller hold therefore must not be converted into a failed query, an invented zero-time sample or a retry. This distinction remains in the derived example. An initial inline inspection command had a syntax typo and did not execute; it was corrected before the recorded reproducible analysis. No source/gate, ledger, current batch or measurement was changed.
+
+
+## Boundary clarification and queued controller timing correction — 2026-11-01T10:02:59.687794+00:00
+
+The saved `controller_operation_total` begins when `ControllerTimings.activate()` starts. It excludes the earlier batch/CLI preflight and the initial pre-dispatch cache enforcement and disk-floor guard. In current `execute_attempt`, `timed_call('remote_cache_predispatch', enforce_cache, ...)` runs before any timing context is active. The source therefore declares a timing call that emits no event at that point. The complete 100-event example contains no such boundary. Its missing duration is NOT_INSTRUMENTED in this historical controller scope, not zero and not recoverable by subtraction.
+
+The page above now says recorded controller scope rather than implying complete end-to-end CLI time. All raw values and the earlier derived output remain unchanged. This clarification does not invalidate the worker's separate measurements.
+
+A Luna agent is preparing a minimal SOURCE-ONLY correction outside installed source: establish the timing context before cache enforcement, include the existing disk guard, and give the expanded operation boundary an explicit new label. Failure must seal partial diagnostics without consuming a DISPATCH or calling AWS. It must preserve exact checks, SDK/dispatch ordering and caps. No performance cache, live patch, new invocation or current source/gate change is authorized by that candidate. Native/source qualification and affected gate renewal must precede any future installation, before the full capture.
+
+
+## First post-recovery call settled successfully — 2026-11-01T10:05:34.325222+00:00
+
+The running native batch dispatched and settled `c99c3059-b775-46e7-bfd9-19090dafa2a0`, Q3/SF1/10,240 MB/N1. Native qualification reports all eight flags true, with no qualification errors: correctness, trace, archive, collector S3 capture, platform join, identity, cleanup and benchmark eligibility. Lifecycle is cold and cohort is conditioning. It does not increase the retained warm population or the44target-complete cells. Mode is `fetch_only`, so no SQL/Parquet decode result is asserted.
+
+The observed ledger is249DISPATCH/247OUTCOME/2RESOLUTION, with no query pending at that checkpoint. The ordinary analysis ledger has82DISPATCH/81OUTCOME; the one active auditor session belongs to the ongoing batch, not a reason to invoke it again. All caps remain unchanged; current shared calibration charge499/634 includes250historical attempts. The first call consumes one of the authorized20new-attempt bound.
+
+Worker prefix stages are fetch3,044,721,585ns, input verification1,330,347,979ns, cleanup47,303,233ns and other sequential work32,442,957ns. They add exactly to the4,454,815,754ns compatibility prefix. The separately measured finalization suffix is1,294,535,322ns; the complete application-future interval is5,749,351,076ns. The SDK-through-payload-drain round trip is11,073,444,291ns, a different boundary. Direct completion is available and MEASURED; the prefix is not misreported as complete handler time. No new model accuracy or warm-success claim follows from this conditioning call.
+
+
+## A saved Parquet page has separate direct timing boundaries — 2026-11-01T10:08:08.627066+00:00
+
+Actual analysis action `422261f68b854581954cb140ef99cfde` succeeded without a query, Lambda call or installed-source change. The reproducible extractor and exact selected events are under `capture-v10/evidence/qualification/parquet-existing-page-example-v1/`. It exhausted the native reader over all16,510events of the saved Snappy qualification fixture, checking every chunk's SHA, length and record count and matching complete attempted/written totals. Saved shape metadata identifies SNAPPY; the original fixture has1,024rows and8row groups. This is a tiny local qualification example, not production performance or a Lambda measurement.
+
+For opaque page333 in row group0/partition0/node10, saved metadata reports31compressed bytes and29uncompressed bytes. The page is linked to dictionary page327. Definition-level counters report32levels,30present values and2nulls; encoded-value decoding requested and produced30values. All21page events, full identities, parent links, outcomes and optional thread CPU observations remain saved. Identifiers outside JavaScript's exact integer range are decimal strings in this derived example; original binary integers remain untouched.
+
+| Direct recorded span | Integer nanoseconds | Approximate microseconds |
+|---|---:|---:|
+| Codec decompression call | 625 | 0.625 |
+| Page decode/setup, containing codec work | 2,334 | 2.334 |
+| Definition-level decoding | 3,000 | 3.000 |
+| Encoded-value decoding | 7,209 | 7.209 |
+
+These are measured boundaries, not subtraction estimates. Codec time is already included in page setup, so the rows are not an additive wall-time decomposition. Native `duration_ns` is the recorded timer value; event-offset differences use different recorder checkpoints and must not replace it. A counter's placeholder duration0is not a zero-time sample. Very small fixture timings also do not imply nanosecond accuracy or a production throughput estimate. This is exactly why raw spans and broader parents are retained together.
+
+## Controller pre-cache timing candidate independently reviewed, not installed
+
+V1 is retained as an isolated seam prototype. V2 contains the actual modified `execute_attempt` function and the minimal applyable patch; installed `python/controller.py` remains9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15. The V2 patch SHA is a293e8c6d9b14b82b454497383bd933b2439eceeb1db177ceba9242f923916ca. It moves existing cache enforcement and the unchanged48GiBdisk guard inside the timing context, with explicit operation label `invoke_including_cache_predispatch_v1`.
+
+Independent source review `controller-precache-timing-independent-review-v2/review.json`, SHA2c60fe9d4569c1f8d744ac475cf7026dcf7f8698b23bd225733397f4afff8a7e, reconstructed the patch in memory against the exact original source and matched the candidate function AST; every other function/class AST stayed unchanged. Four tests passed with real temporary timing/action IO and explicit native/SDK/budget/settlement seams. Cache and low-space failures create no request/DISPATCH/SDK; successful ordering is preserved; SDK failure leaves the original durable pending dispatch and never retries. These tests do not establish production/native behavior. Full managed-source qualification and affected gate renewal are mandatory before future installation. The active batch and its frozen source remain unchanged.
+
+
+## Second conditioning success in the same environment — 2026-11-01T10:11:13.934557+00:00
+
+Native outcome d81dcb18-ee23-4cf3-8bd5-5d53ebdd6dd3 settled successfully for Q3/SF1/10,240MB/N1. All eight qualification flags are true and errors empty. It is warm conditioning and uses the same process4180cf1e-f47d-4ea6-a183-9bfe6c46813b as the preceding cold conditioning call. The application-future measurement is5,927,834,177ns. The observed ledger is250dispatches/248outcomes/2resolutions; this batch has used2ofits20maximum new attempts. These are conditioning successes, so the44target-complete cells and retained population have not increased. The next eligible warm repetitions will be evaluated by the unchanged native state machine, without assuming they already succeeded.

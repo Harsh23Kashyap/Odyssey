@@ -1,0 +1,20 @@
+{
+  "status": "READ_ONLY_CACHE_PREFIX_SOURCE_DIAGNOSIS_NOT_APPROVAL",
+  "source_refs": [
+    {
+      "path": "python/controller.py",
+      "bytes": 179855,
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "path": "python/remote_archive.py",
+      "bytes": 57700,
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    }
+  ],
+  "cache_traversals": 0,
+  "validators": 0,
+  "sdk_calls": 0,
+  "locks": 0,
+  "active_changes": false
+}

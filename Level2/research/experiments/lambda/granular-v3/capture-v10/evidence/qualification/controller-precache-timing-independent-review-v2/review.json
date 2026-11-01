@@ -1,0 +1,60 @@
+{
+  "candidate_ref": {
+    "bytes": 6305,
+    "path": "evidence/qualification/controller-precache-timing-candidate-v2/candidate.py",
+    "sha256": "8ba2f6a0c54cefd9523560b10ecaafdff05fac0df217a34dd7890d0494352159"
+  },
+  "checks": {
+    "all_other_function_class_ast_unchanged": true,
+    "exact_unified_patch_applied_in_memory_to_original9b75": true,
+    "reconstructed_execute_attempt_ast_exact_candidate_match": true,
+    "request_auditor_prediction_admission_budget_dispatch_sdk_settlement_order_preserved": true,
+    "same_cache_and_48gib_guard_before_request_dispatch_sdk": true,
+    "sdk_failure_still_one_call_durable_pending_no_retry": true,
+    "timer_scope_now_includes_cache_and_guard_with_versioned_operation_label": true
+  },
+  "cloud_admission": false,
+  "findings": [],
+  "install_authorized": false,
+  "inventory_ref": {
+    "bytes": 1155,
+    "path": "evidence/qualification/controller-precache-timing-candidate-v2/INVENTORY.md",
+    "sha256": "2c7664055c231f43ae5f725321586e4d569955f22924c784b518f72be7b721e2"
+  },
+  "limits": [
+    "No installed source, current frozen controller or live batch altered; controller remains9b75",
+    "No native validator/cache traversal/SDK/actual lock/body/protected-data read",
+    "Timer metadata now exists before cache/disk refusal; intended observable behavior, not an extra dispatch or green qualification",
+    "No performance/speed/native parity or complete production qualification claim; actual future source window requires finite managed hashes/contract/pins and normal source qualification/gate renewal",
+    "Tests use process-local shutil.disk_usage replacement; reviewer ran isolated subprocess, not production interpreter"
+  ],
+  "operations_ref": {
+    "bytes": 25103,
+    "path": "python/operations.py",
+    "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+  },
+  "original_controller_ref": {
+    "bytes": 179855,
+    "path": "python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  "patch_ref": {
+    "bytes": 1522,
+    "path": "evidence/qualification/controller-precache-timing-candidate-v2/EXACT-DIFF.patch",
+    "sha256": "a293e8c6d9b14b82b454497383bd933b2439eceeb1db177ceba9242f923916ca"
+  },
+  "schema_version": 1,
+  "status": "GO_SOURCE_ONLY_NOT_INSTALL_OR_PRODUCTION_PARITY",
+  "test_ref": {
+    "bytes": 7025,
+    "path": "evidence/qualification/controller-precache-timing-candidate-v2/test_candidate.py",
+    "sha256": "2d38ad249edf4d47a5c78c491887fa0a332dedc0c8635b951f74375101e79c93"
+  },
+  "tests": {
+    "passed": 4,
+    "scope": "actual full extracted candidate function plus real temporary ControllerTimings/action writes; explicit cache/disk/native-budget/SDK/settlement seams",
+    "seconds": 0.026,
+    "tool_chunk": "0b0a71",
+    "warnings_as_errors": true
+  }
+}

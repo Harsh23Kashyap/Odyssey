@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/parquet-existing-page-example-v1/analyze.py"
+  ],
+  "completed_utc_ns": 1793527258860805000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "cec344d85830f737929d48085dd620b6d0d35b1ecd8c84c139655f5b8c5e37b5"
+}
