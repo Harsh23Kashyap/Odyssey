@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "all_native_output_refs_fresh_checked": 5,
+    "current_readiness_ledger_hash_unchanged": true,
+    "native_result_preflight_before_after_bound_outputs": true,
+    "native_started_success_and_complete40_new0_closed": true,
+    "outer_started_command_exit_log_stdout_child_join": true,
+    "readiness_gate_exact_native_terminal_join": true,
+    "saved_ledger_before_after_identical": true
+  },
+  "findings": [],
+  "limits": [
+    "No validators/SDK/reservecontent/source/gate changes by reviewer.",
+    "Prior native-result-only review preserved separately; this new review upgrades only actual observed terminal and gate state.",
+    "Other6ledger equality from savednativebeforeafter snapshots; no broadledger/fullrawtrace re-audit.",
+    "Readiness completion does not assert allcampaignqualification/heldout/model/auxiliary gates."
+  ],
+  "observed_utc": "2026-11-01T23:58:25.358198+00:00",
+  "refs": [
+    {
+      "bytes": 5608,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/terminal.json",
+      "sha256": "dc92e8e6d0b6cfa3959ca32f8a8a5f548b60b930d89df93ff9a88c5dd5effd69"
+    },
+    {
+      "bytes": 4045,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/started.json",
+      "sha256": "8d363a6f5ef6a4fb80f48230ab342d179be671d0084018138efaffdefa5b663d"
+    },
+    {
+      "bytes": 286,
+      "path": "evidence/gates/readiness.json",
+      "sha256": "9e4bb9f9d8b9f2f49e5bad3cc7c14dbdadbc4b73de06c19e734c4dba48097e31"
+    },
+    {
+      "bytes": 1142,
+      "path": "evidence/actions/f7c86240d5434483a071a025f0738b30/terminal.json",
+      "sha256": "9b8e60d800b2bd3fff6bd03dcffdcebdd94853b2cb2050b029365ebb39b415be"
+    },
+    {
+      "bytes": 729,
+      "path": "evidence/actions/f7c86240d5434483a071a025f0738b30/command-exit.json",
+      "sha256": "134dc23b462ea894b259b6b7a59c558ac399386c4428ec5b1d31451c069803ac"
+    },
+    {
+      "bytes": 163,
+      "path": "evidence/actions/f7c86240d5434483a071a025f0738b30/command.stdout.log",
+      "sha256": "f7d7106fcdddcdb2f5664110dfe67aed2ec0840d99840b72127147c58fcf3046"
+    },
+    {
+      "bytes": 2466,
+      "path": "evidence/qualification/zero-readiness-native-result-independent-review-v1/review.json",
+      "sha256": "5b0a9ae6aaae67926d76a26e1ee981f1ab52885eac4776240c897e4614321a17"
+    }
+  ],
+  "schema": "BOUNDED_COMPLETED_ZERO_GATE_REVIEW_V1",
+  "status": "GO_ACTUAL_READINESS_ZERO_DISPATCH_GATE_RENEWED_NOT_NEW_QUERY_ADMISSION"
+}

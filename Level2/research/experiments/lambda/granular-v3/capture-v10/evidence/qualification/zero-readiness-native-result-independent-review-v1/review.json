@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "actual_result_complete40_zero_new_closed": true,
+    "actualpinsreview_deploybridge_currentcontroller_join": true,
+    "allnine_native_started_input_hashes_fresh_match": true,
+    "current_attempt_ids_count": 41,
+    "readiness_live_input_hash_matches_snapshot": true,
+    "readiness_total_dispatch": 50,
+    "readiness_total_outcome": 50,
+    "seven_before_after_snapshots_identical": true
+  },
+  "findings": [],
+  "identity_scope": {
+    "current_readiness_cohort_source": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "distinct_generic8e_and_calibration4e_not_relabelled": true,
+    "partial_archive_exception_ids": [
+      "5d194823-9474-4143-89a7-26ce06b2f57a"
+    ],
+    "preflight_calibration_runtime_source": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74"
+  },
+  "limits": [
+    "Native result only; no actionterminal success or renewedgate claim. Wrapper postpins/deploy validations still must complete.",
+    "Other six ledger equality attested by identical saved snapshots; not freshbodyrehashed here. No rawtrace/eligibility/nativevalidator recomputation.",
+    "No SDK/locks/reserve content/source changes by reviewer."
+  ],
+  "observed_utc": "2026-11-01T23:52:06.603152+00:00",
+  "refs": [
+    {
+      "bytes": 398,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/native-result.json",
+      "sha256": "507bba3a3f17ab7e783fbe24e69fad9b4f8841e98116fd900b5fb3905e0466e7"
+    },
+    {
+      "bytes": 4578,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/native-preflight.json",
+      "sha256": "9d9706cddd5b51c169668ab56fb13149027dd921632268af2b913cc429a5a29f"
+    },
+    {
+      "bytes": 1359,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/ledger-before.json",
+      "sha256": "d57d9e8725038ac4a2774e7962dee209779283154171179e88b377e1547ce927"
+    },
+    {
+      "bytes": 1359,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/ledger-after.json",
+      "sha256": "d57d9e8725038ac4a2774e7962dee209779283154171179e88b377e1547ce927"
+    },
+    {
+      "bytes": 4045,
+      "path": "evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/started.json",
+      "sha256": "8d363a6f5ef6a4fb80f48230ab342d179be671d0084018138efaffdefa5b663d"
+    }
+  ],
+  "schema": "BOUNDED_NATIVE_RESULT_ONLY_REVIEW_V1",
+  "status": "NATIVE_RESULT_BYTES_VERIFIED_OUTER_POSTVALIDATION_PENDING_NOT_GATE_RENEWAL",
+  "terminal_exists_at_review": false
+}

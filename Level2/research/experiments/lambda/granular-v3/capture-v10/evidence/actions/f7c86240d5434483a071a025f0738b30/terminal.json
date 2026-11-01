@@ -1,0 +1,29 @@
+{
+  "action_id": "f7c86240d5434483a071a025f0738b30",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+    "--block",
+    "readiness",
+    "--pins",
+    "evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/pins.json",
+    "--pins-sha",
+    "0c72ba7e2f2093a35f400061e13f49fa4d89137eff45dc7a72b5e7d50906dd38",
+    "--apply",
+    "--review",
+    "evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/root-review.json"
+  ],
+  "completed_utc_ns": 1793577466742453000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1408977192291,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793576057745660000,
+  "status": "SUCCEEDED",
+  "why": "Apply exact previously reviewed readiness zero-dispatch gate renewal after current successful inspection, verified archive recovery and actual disk floor; invocation remains forbidden"
+}
