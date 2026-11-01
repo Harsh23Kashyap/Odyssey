@@ -1,0 +1,52 @@
+[
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json",
+    "sha256": "8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/8c43b7d83cda5891ed5387c6fe7910db5daba4bb3d62780a4d1b198f7536a580",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/bind.py",
+    "sha256": "8c43b7d83cda5891ed5387c6fe7910db5daba4bb3d62780a4d1b198f7536a580"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/c696d43e4aec1f5406160bbc145e6a115c805680b7b5bb684a9790ae9ba77978",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/check_parser.py",
+    "sha256": "c696d43e4aec1f5406160bbc145e6a115c805680b7b5bb684a9790ae9ba77978"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/guard.py",
+    "sha256": "3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/15674b1d750497e0dcf5edb8312ffbf189a810c28af6001a6e095084080c930a",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/install_context.py",
+    "sha256": "15674b1d750497e0dcf5edb8312ffbf189a810c28af6001a6e095084080c930a"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/projection.py",
+    "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/f13843d8fd0a8ca6be2e778cdb038260645265ad20b8b42971aa2960b17905ff",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/review_subject.py",
+    "sha256": "f13843d8fd0a8ca6be2e778cdb038260645265ad20b8b42971aa2960b17905ff"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/45c14ec0378826728e47b07f731a3f99c5342b6d45e75ac3edeb75ded9b8e3e1",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py",
+    "sha256": "45c14ec0378826728e47b07f731a3f99c5342b6d45e75ac3edeb75ded9b8e3e1"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/82c360cda8e17269f9b87826c743c62fd3a50d36c23c61d22336feb887a1164f",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/subjects.py",
+    "sha256": "82c360cda8e17269f9b87826c743c62fd3a50d36c23c61d22336feb887a1164f"
+  },
+  {
+    "archived_path": "evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/input-snapshots/2ae922762073e497468becd3dfab656f139610eb2536cdcd84dae1b7e8a79236",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py",
+    "sha256": "2ae922762073e497468becd3dfab656f139610eb2536cdcd84dae1b7e8a79236"
+  }
+]

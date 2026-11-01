@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/bind.py",
+    "--root",
+    ".",
+    "--review-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/review.ref.json",
+    "--pointer-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/pointer.ref.json",
+    "--parser-ref",
+    "evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v1/review-ref.json",
+    "--output",
+    "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json"
+  ],
+  "completed_utc_ns": 1793534929882818000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "4c744fd08941f3e61bf157826f0464d4cc9603863acecb0f3be465e5c50ca679"
+}

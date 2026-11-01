@@ -126740,6 +126740,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 686ce92f4e2143e9854042ca4ec87c8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/686ce92f4e2143e9854042ca4ec87c8f/terminal.json) |
 | 14797bf8fd5b4682ab3b8e8ebdc0f99b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/14797bf8fd5b4682ab3b8e8ebdc0f99b/terminal.json) |
 | f51191bbde7c445697c0a4099e4dfbdd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f51191bbde7c445697c0a4099e4dfbdd/terminal.json) |
+| 08c6212f592c42bb9646d6c0177e4806 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08c6212f592c42bb9646d6c0177e4806/terminal.json) |
+| 0a8be2d922e64ea288fc25b93c0004b0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0a8be2d922e64ea288fc25b93c0004b0/terminal.json) |
+| fbf1f0dd1c08450d91f638956c6053eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fbf1f0dd1c08450d91f638956c6053eb/terminal.json) |
+| bceceb2ffea944afb176209652b92354 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bceceb2ffea944afb176209652b92354/terminal.json) |
+| 78c1671cd25d4878a6f3ebf3fd5ad66d | worker-role-projected-native-equality | FAILED | [receipt](capture-v10/evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232896,6 +232901,145 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-cano
 [Machine receipt](capture-v10/evidence/actions/f51191bbde7c445697c0a4099e4dfbdd/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 08c6212f592c42bb9646d6c0177e4806</summary>
+
+**Why:** Prepare actual finite64 seven-operation repair review subject from independently reviewed exact candidate bytes; no approval, proof, source installation or cloud admission
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/worker-role-timing-platform-composition-candidate-v2/review_subject.py --root . --inventory-sha256 4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/composition-review.ref.json --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/platform-review.ref.json --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/canonical-review.ref.json --output evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/subject.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:06:37.161235+00:00 · **UTC completion:** 2026-11-01T12:06:37.257320+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08c6212f592c42bb9646d6c0177e4806/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0a8be2d922e64ea288fc25b93c0004b0</summary>
+
+**Why:** Run actual candidate finite-source parser against the genuine64-file root compatibility review and staged pointer, including metadata tamper refusals; no proof, install or cloud admission
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v2/check_parser.py --root . --review-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/review.ref.json --pointer-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/pointer.ref.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:07:59.159153+00:00 · **UTC completion:** 2026-11-01T12:07:59.444225+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0a8be2d922e64ea288fc25b93c0004b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fbf1f0dd1c08450d91f638956c6053eb</summary>
+
+**Why:** Bind exact actual finite64 source review, staged pointer and independently verified parser to the seven-operation source proof plan; no native proof or install claimed
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v2/bind.py --root . --review-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/review.ref.json --pointer-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/pointer.ref.json --parser-ref evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v1/review-ref.json --output evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:08:49.608522+00:00 · **UTC completion:** 2026-11-01T12:08:49.883764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fbf1f0dd1c08450d91f638956c6053eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · bceceb2ffea944afb176209652b92354</summary>
+
+**Why:** Run genuine two-fresh-pass native24413 map and ZIP equality proof for the exact bound seven-operation repair, preserving source and all cloud/attempt budgets
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py --bound-plan evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json --bound-plan-sha256 8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:08:59.083274+00:00 · **UTC completion:** 2026-11-01T12:08:59.350700+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py', '--bound-plan', 'evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json', '--bound-plan-sha256', '8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bceceb2ffea944afb176209652b92354/terminal.json)
+
+</details>
+
+<details><summary>worker-role-projected-native-equality · FAILED · 78c1671cd25d4878a6f3ebf3fd5ad66d</summary>
+
+**Why:** Two fresh current/retained/projected native passes; no cloud or installed qualification
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpVuQaB7/bin/python -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py' --bound-plan evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json --bound-plan-sha256 8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:08:59.208152+00:00 · **UTC completion:** 2026-11-01T12:08:59.335897+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/Users/harshkashyap/.cache/uv/builds-v0/.tmpVuQaB7/bin/python', '-B', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py', '--bound-plan', 'evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json', '--bound-plan-sha256', '8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -238127,3 +238271,12 @@ Compatibility audit be977caa8fe0c12545b5199bb71f620853e3835fe5e0e130173ee9a82126
 ## Combined repair package metadata corrected before actual authority
 
 The first early7op source packet and canonicalV8 remained source-only. Independent review746e4f6eda7298fadfa46fa1dba925f6dbfc6e41865c3ab9289c99a660eda7d5 found inherited composition counters3/4despite6payloads/7operations. Strict operational vectors were already7, but the inconsistent metadata was correctly REVISE, not accepted. No actual subject, pointer, proof or install was produced. CorrectedV2 inventory4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a and canonicalV9inventory9053d259c9aa1385947b68766d7fa528b47272805625aff317da8deb85688ac7 preserve every64managed candidate byte and originalnativeproof/transaction/recovery bodies. Explicit6/7metadata and rehashed-stale-counter refusal tests were added. Author31+17tests passed; independent successor review remains pending. Exactsourcehashes are candidatebytes only, not future installedfreeze/build identities.
+
+
+## Actual finite64 review/parser bound; first proof orchestration refused
+
+Actual subjectproducer08c6212f592c42bb9646d6c0177e4806SUCCEEDED, producing13,292bytesSHAce613ce4fcfe4bf86302089a0fc7b778ccde8553035e9112b8a1646c78e0ddf9. Root freshly verified78before/candidate refs, all64priorreview beforeimage hashes andcandidatehashes,11historicaldeps,5changedmanagedsources/59byte-identical inherited sources, and all6payloadbeforeimages activeunchanged. Root read the exactchangedW/T/admission/controller/platform/adapter diffs. Genuinebounded reviewv7SHAb2dafc9cc62280195405869d286c2a4ccf3c7855eed266fe922d74b79342ccaf explicitlyinherits unchangedsemanticreview withfreshbytes, claims no line-by-line reread ofunchanged59, no nativeequality/install/cloudadmission. StagedpointerSHA33e53945762b8c750fad30d2a17d9e7515501da18d6eb2f3ba524f4fca3c6012was not installed.
+
+Actualparser action0a8be2d922e64ea288fc25b93c0004b0SUCCEEDED; independentactualparser review39d87c44c56d73f8d702c32321ff1b502f08c6f5c765428f4a795cc57a681ba8verified realreceipts/logs/metadata joins. Actualbinderfbf1f0dd1c08450d91f638956c6053ebSUCCEEDED, producing36,127byteboundplanSHA8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f. These are actualsource/parserfacts, not completednativeproof.
+
+Firstnativeproof outerbceceb2ffea944afb176209652b92354/native78c1671cd25d4878a6f3ebf3fd5ad66dFAILED atvalidate.py41beforethefullproof: inheritedguard required3changedrows instead of6 (EXACT_MINIMAL_COMPOSITION_REQUIRED). No successful map/result/proofdescriptor/install exists. Executable review1d87a6e4b9dad408798cba1ef62df5c4dcd1e7d05850d138b0a5f41ce781655d supersedes V2orchestrationreadiness; sourceonlytests hadnotexercisedactualmain. Separateaudit a57774f912f442e8a576c789c92ee5b822d387a8eff2911f6f3c6540e7ba7cca found a second deterministicambient-helper absence assertion after archive.verify_sources, which legitimately imports thathelper. SuccessorV3mustpositivelycheck activeorigin/sourcehash and scope candidate module selection/restoration, preservingfullnativevalidators/digestreaders. Actualmainpositive orchestrationcoverage requested. OldV2/review/parser/bound/failedactions remainimmutable; futuretoolidentity needs freshsubject/review/parser/bind, not changed oldapproval. All64candidate scientific/controllerbytes remain unchanged; no installedsource/SDK/querybudget changes.

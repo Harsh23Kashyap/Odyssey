@@ -1,0 +1,35 @@
+{
+  "additional_executable_audit": [
+    "validate.main body and __main__ output/guard/locked_entry route read; one stale3 arity identified",
+    "sharedresolver/bind exact78/six rows andsevenpointer operation vectors correct",
+    "derive compares exact full override vector and2fresh24413maps; no stalepayloadcount",
+    "descriptor len(command)==7 is correct command argv length, not source operationcount",
+    "install authority/context validation/actualapply andcanonical consume exact7rows andfull sharedresolver",
+    "all5 candidate imports resolve through boundlogicalrows, no missing physical commonfolder assumption",
+    "canonical retains6evidence additions independentof7install operations"
+  ],
+  "findings": [
+    {
+      "finding": "Actual proof main retains changed_source_rows length3 despite exact six-row bound source vector; refuses before native proof. Prior independent31test/source review did not exercise main orchestration and incorrectly gave executable readiness GO.",
+      "location": "validate.py:41",
+      "priority": "P1",
+      "remedy": "Preserve V2/failure; successor exact6 arity and meaningful actual validate.main orchestration positive test with explicit tiny native fixtures, two pass/result/map/postcheck verification."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 7291,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/inventory.json",
+    "sha256": "4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a"
+  },
+  "limits": [
+    "Read-only source audit; no actual heavy proof/SDK/operational lock/source changes.",
+    "Future V3 positive fixture must cover actual main orchestration; synthetic tests cannot substitute for later real native equality proof."
+  ],
+  "schema_version": 1,
+  "status": "REVISE_EXECUTABLE_MAIN_ARITY_PREVENTS_PROOF",
+  "supersedes_source_go_ref": {
+    "bytes": 2176,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-independent-review-v2/review.json",
+    "sha256": "6ecc134d7708900660b20ea7216fe344945a357067a22da01b8071bd2b7b23b0"
+  }
+}

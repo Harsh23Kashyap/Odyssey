@@ -1,0 +1,53 @@
+{
+  "actual_subject_producer_ref": {
+    "bytes": 1449,
+    "path": "evidence/actions/08c6212f592c42bb9646d6c0177e4806/terminal.json",
+    "sha256": "ef0f0ae7e2b0b1860c5db0ffe6eb00696492d71576e841a9b4950bcbd422faa6"
+  },
+  "actual_subject_ref": {
+    "bytes": 13292,
+    "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/subject.json",
+    "sha256": "ce613ce4fcfe4bf86302089a0fc7b778ccde8553035e9112b8a1646c78e0ddf9"
+  },
+  "candidate_inventory_ref": {
+    "bytes": 7291,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/inventory.json",
+    "sha256": "4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a"
+  },
+  "candidate_inventory_sha256": "4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a",
+  "cloud_admission": false,
+  "contract_sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c",
+  "findings": [],
+  "limits": [
+    "Independent actual parser/rootreview/subject join only, not new semantic review of59unchanged inherited modules",
+    "Genuine source review explicitly limits semantic inheritance; no new native equality proof, cloud admission, install or gate created",
+    "Actual parser stdout says checks passed not review; this separate artifact supplies independent finite-parser source review",
+    "No SDK,lock,cachetraversal,body/nativevalidator/reserve access or installedsource change"
+  ],
+  "native_equality_proven": false,
+  "operations_with_pointer": 7,
+  "pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/review-pointer.json",
+    "sha256": "33e53945762b8c750fad30d2a17d9e7515501da18d6eb2f3ba524f4fca3c6012"
+  },
+  "review_ref": {
+    "bytes": 15899,
+    "path": "evidence/qualification/granular-finite64-source-review-v7/source-compatibility-review.json",
+    "sha256": "b2dafc9cc62280195405869d286c2a4ccf3c7855eed266fe922d74b79342ccaf"
+  },
+  "schema": "FINITE_SOURCE_PARSER_REVIEW_V1",
+  "source_payload_operations": 6,
+  "status": "GO_SOURCE_ONLY",
+  "test_result": {
+    "actual_native_action_ref": {
+      "bytes": 1285,
+      "path": "evidence/actions/0a8be2d922e64ea288fc25b93c0004b0/terminal.json",
+      "sha256": "f96fea9d0f1c1a76dae27926646c149f7cadff9706cddc4e6088bdf1392d2d93"
+    },
+    "exit_code": 0,
+    "scope": "Actual recorded candidate parser+tamper/dependency checks; independent savedcontext/64hash/11dependency/source-review-pointer joins, no operational validator"
+  },
+  "verified_controller_only_dependency_refs": 11,
+  "verified_managed_subjects": 64
+}

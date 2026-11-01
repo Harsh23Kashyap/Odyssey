@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py", line 48, in <module>
+    else:need(a.write_descriptor is None,'SUCCESSFUL_TERMINAL_REQUIRED');result=execute(a.bound_plan,a.bound_plan_sha256)
+                                                                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py", line 31, in execute
+    return run_action(ROOT,'worker-role-projected-native-equality',command,callback,inputs=[ROOT/bound,*[ROOT/r['path']for r in plan['tool_refs'].values()]],why='Two fresh current/retained/projected native passes; no cloud or installed qualification')
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py", line 28, in callback
+    subprocess_checked(command,ROOT,directory,'native-proof')
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 259, in subprocess_checked
+    raise subprocess.CalledProcessError(completed.returncode, argv)
+subprocess.CalledProcessError: Command '['/Users/harshkashyap/.cache/uv/builds-v0/.tmpVuQaB7/bin/python', '-B', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py', '--bound-plan', 'evidence/qualification/worker-role-timing-platform-bound-contexts/actual-1/bound-plan.json', '--bound-plan-sha256', '8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f']' returned non-zero exit status 1.

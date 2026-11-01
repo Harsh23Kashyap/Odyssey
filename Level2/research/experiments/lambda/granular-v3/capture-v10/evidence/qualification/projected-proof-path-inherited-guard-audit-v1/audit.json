@@ -1,0 +1,60 @@
+{
+  "files_reviewed": [
+    {
+      "bytes": 10961,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py",
+      "sha256": "2ae922762073e497468becd3dfab656f139610eb2536cdcd84dae1b7e8a79236"
+    },
+    {
+      "bytes": 7094,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py",
+      "sha256": "45c14ec0378826728e47b07f731a3f99c5342b6d45e75ac3edeb75ded9b8e3e1"
+    },
+    {
+      "bytes": 1139,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/projection.py",
+      "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+    },
+    {
+      "bytes": 6831,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/subjects.py",
+      "sha256": "82c360cda8e17269f9b87826c743c62fd3a50d36c23c61d22336feb887a1164f"
+    },
+    {
+      "bytes": 7297,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/install_context.py",
+      "sha256": "15674b1d750497e0dcf5edb8312ffbf189a810c28af6001a6e095084080c930a"
+    }
+  ],
+  "findings": [
+    {
+      "actual_execution": false,
+      "causal_path": "Current python/archive.py verify_sources388 calls source_paths; source_paths350 unconditionally imports output_fixture_contract. Thus a clean actual proof child imports the module before the absence assertion.",
+      "priority": "P1",
+      "required_fix": "Retain positive exact native/candidate origin/source checks, accept or isolate the legitimately loaded exact active module through scoped alias/replacement/restoration; no broad module-trust or digest monkeypatch. Add minimal test for actual expected import shape before heavy proof.",
+      "source": "validate.py invokes archive.verify_sources before need(output_fixture_contract not in sys.modules)",
+      "title": "Ambient catalog module absence assertion contradicts genuine current source verification"
+    },
+    {
+      "priority": "P1",
+      "required_fix": "Exact six payloads/seven including pointer derived from frozen composition; no permissive generic count bypass.",
+      "source": "validate.py41 requires3 changed rows despite exact shared resolver6; root actual failedaction alreadyrecords this",
+      "title": "Known stale source-operation arity in main"
+    }
+  ],
+  "other_audit_results": [
+    "run_proof derive/descriptor has no stale3/4/6 source-operation count; exact_overrides derives changedtargets+pointer",
+    "descriptor len(command)==7 is exact argv grammar, NOT source-operation count; must remain7",
+    "Two passes,24413 native map cardinality, two artifact refs worker/layer and78candidate rows are intentional scientific/closure invariants, not source arity",
+    "Current/retained/projected fullfreshmaps, ZIPmembers/source/endguards remain necessary; do not patch counts by weakening these",
+    "Descriptor retains recorded interpreter argv chain and successful native child logs/all3outputs; no future success artifact exists from failed run"
+  ],
+  "root_failed_action_ref": {
+    "bytes": 1776,
+    "path": "evidence/actions/bceceb2ffea944afb176209652b92354/terminal.json",
+    "sha256": "07c460bbe01e25952ac99890c675f3033679779c43a2ecd5a439cfcdc1b506ec"
+  },
+  "schema_version": 1,
+  "scope": "Read-only source analysis; no SDK,validator,lock,body/protectedread or source mutation",
+  "status": "SOURCE_AUDIT_ADDITIONAL_DETERMINISTIC_BLOCKER_NOT_PROOF_EXECUTION"
+}

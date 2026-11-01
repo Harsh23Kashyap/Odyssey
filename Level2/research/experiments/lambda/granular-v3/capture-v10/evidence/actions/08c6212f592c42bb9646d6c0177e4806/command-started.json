@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/review_subject.py",
+    "--root",
+    ".",
+    "--inventory-sha256",
+    "4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/composition-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/platform-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/canonical-review.ref.json",
+    "--output",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/subject.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793534797162523000,
+  "status": "STARTED"
+}

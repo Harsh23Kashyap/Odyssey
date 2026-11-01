@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py", line 88, in <module>
+    sys.path.insert(0,str(ROOT/'python'));locked_entry(ROOT,main)
+                                          ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/guard.py", line 41, in locked_entry
+    try:return main()
+               ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py", line 41, in main
+    need(free()>=MIN,'APPROVED_FREE_SPACE_REQUIRED');plan=load_bound(ROOT);need(len(plan['candidate_source_rows'])==78 and len(plan['changed_source_rows'])==3,'EXACT_MINIMAL_COMPOSITION_REQUIRED');review_ref,pointer_ref=verify_review(plan);resolved=resolve_candidate_subject(ROOT,plan)
+                                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py", line 7, in need
+    if not ok:raise ValueError(code)
+              ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: EXACT_MINIMAL_COMPOSITION_REQUIRED

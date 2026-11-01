@@ -1,0 +1,27 @@
+{
+  "action_id": "08c6212f592c42bb9646d6c0177e4806",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/review_subject.py",
+    "--root",
+    ".",
+    "--inventory-sha256",
+    "4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/composition-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/platform-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/canonical-review.ref.json",
+    "--output",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/subject.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793534797161235000,
+  "status": "STARTED",
+  "why": "Prepare actual finite64 seven-operation repair review subject from independently reviewed exact candidate bytes; no approval, proof, source installation or cloud admission"
+}

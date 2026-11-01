@@ -1,0 +1,33 @@
+{
+  "action_id": "0a8be2d922e64ea288fc25b93c0004b0",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/check_parser.py",
+    "--root",
+    ".",
+    "--review-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/review.ref.json",
+    "--pointer-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-1/pointer.ref.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793534879159153000,
+  "status": "STARTED",
+  "why": "Run actual candidate finite-source parser against the genuine64-file root compatibility review and staged pointer, including metadata tamper refusals; no proof, install or cloud admission"
+}
