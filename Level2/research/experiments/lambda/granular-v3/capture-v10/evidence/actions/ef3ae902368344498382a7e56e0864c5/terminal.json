@@ -1,0 +1,107 @@
+{
+  "action_id": "ef3ae902368344498382a7e56e0864c5",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmplIYJDE/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+    "--block",
+    "readiness",
+    "--apply",
+    "--review",
+    "evidence/qualification/calibration-zero-actual-pins-independent-review-v6/review.json",
+    "--pins",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-renewal-subjects-v4/actual-minimal-v6-1/pins.json",
+    "--pins-sha",
+    "90cf8887ec31a66d7ca7386d671937e2fa4e0177b2277f67d498837be52d5716"
+  ],
+  "completed_utc_ns": 1793502125328806000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 887285559333,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+      "sha256": "8f6ad6d9117983bba752650074dff2dc24b603d031dac4851e239aa3327ea2b5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-renewal-subjects-v4/actual-minimal-v6-1/pins.json",
+      "sha256": "90cf8887ec31a66d7ca7386d671937e2fa4e0177b2277f67d498837be52d5716"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-actual-pins-independent-review-v6/review.json",
+      "sha256": "249ec72f4ca79f41efda6c3e8a5e7b152b9a5c44ad2c131de2bccb80aa4be897"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+      "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json",
+      "sha256": "92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366"
+    }
+  ],
+  "operation": "readiness",
+  "outputs": [
+    {
+      "bytes": 27262026,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+    },
+    {
+      "bytes": 1359,
+      "path": "evidence/actions/ef3ae902368344498382a7e56e0864c5/ledger-before.json",
+      "sha256": "175b5d5d827c30b59e685cc5fbd1d01f873e3f000e3d420b5033b4a9ecd2c894"
+    },
+    {
+      "bytes": 1359,
+      "path": "evidence/actions/ef3ae902368344498382a7e56e0864c5/ledger-after.json",
+      "sha256": "175b5d5d827c30b59e685cc5fbd1d01f873e3f000e3d420b5033b4a9ecd2c894"
+    },
+    {
+      "bytes": 4578,
+      "path": "evidence/actions/ef3ae902368344498382a7e56e0864c5/native-preflight.json",
+      "sha256": "bb9423035529df483fe00eb2f84ac43ac8ce396dd3829d4521ab9c40352ae401"
+    },
+    {
+      "bytes": 398,
+      "path": "evidence/actions/ef3ae902368344498382a7e56e0864c5/native-result.json",
+      "sha256": "507bba3a3f17ab7e783fbe24e69fad9b4f8841e98116fd900b5fb3905e0466e7"
+    }
+  ],
+  "result": {
+    "archive_audit_closure": {
+      "state": "CLOSED"
+    },
+    "block": "readiness",
+    "carried_complete_cells": 0,
+    "completed_cells": 40,
+    "exhausted_cells": 0,
+    "new_attempts": 0,
+    "state": "CAPTURE_COMPLETE",
+    "zero_dispatch_guard": {
+      "auditor_session_start_forbidden": true,
+      "execute_attempt_entry_forbidden": true,
+      "lambda_invoke_api_forbidden": true,
+      "query_and_auditor_ledgers_unchanged": true
+    }
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1793501237984237000,
+  "status": "SUCCEEDED",
+  "why": "Execute genuine native zero-work run_block with query/auditor dispatch entrypoints disabled and before/after ledger identities checked. No timing rows or attempts are added; live configuration/archive reads remain normal validation."
+}
