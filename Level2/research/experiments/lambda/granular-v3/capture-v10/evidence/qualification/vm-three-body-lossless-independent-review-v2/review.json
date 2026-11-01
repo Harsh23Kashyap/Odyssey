@@ -1,0 +1,58 @@
+{
+  "actual_prerequisites": [
+    "Actualsubject/fullVMbodyhash/stat/header/nativeinputscope/historical census only when current capture operation closes and native lock is available.",
+    "Separate genuine rootstage reviews; actual archive/fullstreamverify\u2192conditionalupload/fullGETdecode\u2192independentactualrestorationassessment before anyunlink.",
+    "Inspect actual stage source/action/ref/context consistency and currentbytes; source tests do not establish actual archive compression fits1GiB or actual historicalreference compatibility."
+  ],
+  "actual_stage_approved": false,
+  "blocking_source_findings": [],
+  "dispatch_admitted": false,
+  "finding_closed": [
+    "Exact fixed3 VM lexical matcher replaces target/debug-only matcher. Absolute/rootrelative/parentroot/metadata-relative/declaredcwd contexts tested; no stat/resolve of candidate VM paths for matching.",
+    "Hostile neighboring filenames/directories/URL/unscoped basename do not match. FullSHA matches retained. New path-only refs enter census; changed exactknown metadata refuses. No broad namespace exemption."
+  ],
+  "inventory_ref": {
+    "bytes": 1824,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/inventory.json",
+    "sha256": "d7988ee698e56408df2ad7bab87224911ba333b7f5f2b6d4b4c7f930d8be2f1b"
+  },
+  "limits": [
+    "Bounded JSON<=32MiB census remains qualification/source/build scoped, excludes protected phases; actions/text/extensionless/sibling histories not universally surveyed.",
+    "Remote proof is actual fullGET/decode at recorded moment; no perpetual object-retention/immutability guarantee inferred.",
+    "11tests do not exercise complete actualrootauthority stages or prove actual3bodylossless readiness.",
+    "No actualVM stat/open/hash/archive/SDK/rootlock/unlink/source/gate operations by reviewer."
+  ],
+  "operations_tool_ref": {
+    "bytes": 19878,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py",
+    "sha256": "8d5a2fad593d274ca358da0249dc4ceb0afe056f86da10f6335bf545bd594ba2"
+  },
+  "preserve_tool_ref": {
+    "bytes": 10153,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py",
+    "sha256": "3d27ebd8956c9fa471929dc012862fea0cec20a2cb7610d1a23651e6909a379d"
+  },
+  "preserved_scope": [
+    "preserve.py byte-identical V1; only existing operations.references changed, plus3newpurematcherhelpers. All prepare/archive/offload/reclaim bodies AST-identical V1.",
+    "Exact ordered two overlays+sharedbase, singlelink/fullstat/body/header/backing identities preserved; no rebasing/image conversion.",
+    "Streaming decoded full index/member/size/hash checks,1GiBcompressedcap/GETcap and160MiBmetadatareserve unchanged.",
+    "Conditional one-shot S3PUT withIfNoneMatch and SDK retries1; actualaccount/region/bucket check and fullGETlength/versionwhenpresent/SHA/decode required. No HEAD-only unlink.",
+    "Exact perstage rootreviews, nativecampaignlock/noACK/liveness/openhandles/currentprotected/source/gate/body checks and genuine offload action/stdout/provenance plus independentrestore assessment required.",
+    "Deletion remains fixed3 plus exact2verifiedderivedspools, perfile durableprogress/fsync; partialfailuremanualreview, no automaticresume; final48GiBfloor/no dispatch admission retained."
+  ],
+  "prior_revise_ref": {
+    "bytes": 3949,
+    "path": "evidence/qualification/vm-three-body-lossless-independent-review-v1/review.json",
+    "sha256": "6ec99ef36ffd27039e6386e37e6e82047851a12822e7f3fbec565991ef03d228"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FIXED_THREE_VM_LOSSLESS_SOURCE_ONLY_NOT_ACTUAL_STAGE_APPROVAL",
+  "tests": {
+    "additional_probe": "Original V1 path-only synthetic census reproduced using real inherited strings walker; V2 now returns exact historical metadata ref.",
+    "exit_code": 0,
+    "passed": 11,
+    "scope": "tiny synthetic original bodies/fakeS3/temp realrg; no actual VM file opens",
+    "seconds": 0.306
+  },
+  "unlink_approved": false
+}
