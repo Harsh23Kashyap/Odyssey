@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-11-01T20:51:11.625013+00:00",
+  "scope": "Host compiler cache only; no Lambda/query dispatch or local original deletion",
+  "source_review_sha256": "01ea86963f63605cbfbf82ce2e8d9e3f15ec1120d2662f7947b465883f98fc2b",
+  "actual_plan_review_sha256": "b4fae54d90d5dc499517922a2f5c9e2882b572ba6bd849b42669639577f76e65",
+  "native_tests": "1d1ddc02692b47cea429a79a1614ea52",
+  "preflight": "Must pass full original hash/stat/source/protected/quiet checks in actual execution before SDK",
+  "limits": {
+    "get_per_object": 3,
+    "put_per_object": 3,
+    "sdk_retries": 0,
+    "total_s3_object_operations": 3564
+  },
+  "reclaim_approved": false
+}

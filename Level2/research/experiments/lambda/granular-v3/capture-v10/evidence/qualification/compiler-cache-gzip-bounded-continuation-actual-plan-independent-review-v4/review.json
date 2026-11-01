@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "all1643_current_stat_identity_match": true,
+    "exact_frozen_outer_reconstruction": true,
+    "failed_actions_remain_failed_no_output_claim": true,
+    "fresh": 594,
+    "get_per_object": 3,
+    "global_object_operations_cap": 3564,
+    "mixed_historical_entries": 1049,
+    "original38ca": 928,
+    "original_ed318": 121,
+    "prepare_inputs_outputs_explicitly_empty": true,
+    "prepare_native_started_child_exit_log_stdout_joins": true,
+    "protected135_current_refs_pass": true,
+    "put_per_object": 3,
+    "retained_spool_sizes": [
+      443974,
+      12503174
+    ]
+  },
+  "findings": [],
+  "harness_note": "Initial exactargv assertion omitted actual explicit --root; corrected to actual recorded fullargv, no plan/action changes.",
+  "limits": [
+    "No selectedbodyhash/sourcefullkernel/SDK/lease/deletion performed.",
+    "Spool SHA refs remain pinned declared/audit binding with current sizes only; genuinepreserve hashes both beforeSDK.",
+    "Fullcurrent source/body/liveness remains genuine preserve prerequisite.",
+    "Historical proofs not freshavailability/queryadmission/floorrestoration."
+  ],
+  "refs": [
+    {
+      "bytes": 1759186,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/actual-outer-plan.json",
+      "sha256": "dc73cce8ed20152cbeb97eb59795e047228ef7c9a231b58a94410f5dce343d37"
+    },
+    {
+      "bytes": 23628,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/continue_cache.py",
+      "sha256": "cc736c847db24c2abec551d4beb84768587f182c0f22feaa289c40e36a3c9b80"
+    },
+    {
+      "bytes": 6915,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/operations.py",
+      "sha256": "563d32c60d73471e52caba53250252de9c836d87c13a0ee127b8968df520c099"
+    },
+    {
+      "bytes": 1011,
+      "path": "evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/terminal.json",
+      "sha256": "85f0cbfefc720be4f73532dbe3b04646e4f97e508daaefff4f1f175d204f2d82"
+    },
+    {
+      "bytes": 887,
+      "path": "evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/started.json",
+      "sha256": "973906cc1d9bf15dae3f7071ab5a8f6a5ce7605dec0e646dc156f1970aa63a46"
+    },
+    {
+      "bytes": 598,
+      "path": "evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/command-started.json",
+      "sha256": "4d7db36af75d76b7ef94d9d30a7e56cb0f6664754e78a32ccc3d5820c5944320"
+    },
+    {
+      "bytes": 636,
+      "path": "evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/command-exit.json",
+      "sha256": "736e4dd325612209bfd31a8250fe04f03543a68b4e6d1cdf3f7844fe401e2647"
+    },
+    {
+      "bytes": 200,
+      "path": "evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/command.stdout.log",
+      "sha256": "fac3c1f58ffaa2a8b43ae5dadd20b2ef6003d4f84eeb1c56aaef8efa25ff8321"
+    }
+  ],
+  "schema": "BOUNDED_ACTUAL_PLAN_REVIEW_V1",
+  "status": "GO_ACTUAL1049_HISTORY_594_FRESH_PLAN_NOT_EXECUTION_APPROVAL"
+}
