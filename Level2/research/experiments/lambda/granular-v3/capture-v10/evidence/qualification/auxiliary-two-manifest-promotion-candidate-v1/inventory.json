@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "bytes": 5661,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/RUNBOOK.md",
+      "sha256": "53c8eed86914849109f32a1c6f653ed81d97132dc331bbcb6eb791cac7b99465"
+    },
+    {
+      "bytes": 8090,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/promote.py",
+      "sha256": "bc30d10fcc3c60a0fcc7da8e6aeeaed301a012b63a929dbd0b2215d87f56ea7c"
+    },
+    {
+      "bytes": 1832,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/source-pins.json",
+      "sha256": "69b0bffc00300d52efbce0a1087d761b7d170551acc74220bd5ab92ac37a3458"
+    },
+    {
+      "bytes": 4177,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/test_promote.py",
+      "sha256": "73d74a5c9818e0947fe8942c28dbcb0b357485010a892727479fd66866d01612"
+    },
+    {
+      "bytes": 7898,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/test_transaction_recovery.py",
+      "sha256": "53bd2a3f74ef80e9ef990d422630d5fb94f94fdb1293e446df465d919b148472"
+    },
+    {
+      "bytes": 1439,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/transaction-core.diff",
+      "sha256": "490c0705193b197845d4cffffb5e133e742ae373d0a83d8ea729523051abcb31"
+    },
+    {
+      "bytes": 15125,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/transaction_core.py",
+      "sha256": "7e5a4ae4a8c0430305b85c7340a9f9ebbdb33b00fec93cadf3aeddb9c0fec438"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_ROLE_ADMISSION"
+}

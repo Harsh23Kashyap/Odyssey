@@ -1,0 +1,20 @@
+--- reviewed8fe-core
++++ role-core-namespace-only
+@@ -72,7 +72,7 @@
+ def transaction(root,rows,paths,authorization,apply_step=atomic_replace,resume=None):
+  """Called under the genuine campaign lock after exact external review."""
+  if resume:need(len(resume)==32 and all(c in '0123456789abcdef' for c in resume),'INSTALL_RESUME_ID')
+- base=safe(root,'evidence/qualification/calibration-source-installations');directory=safe(root,str((base/(resume or uuid.uuid4().hex)).relative_to(root)))
++ base=safe(root,'evidence/qualification/auxiliary-role-installations');directory=safe(root,str((base/(resume or uuid.uuid4().hex)).relative_to(root)))
+  if base.exists():
+   for old in base.iterdir():
+    need(old.is_dir() and not old.is_symlink(),'INSTALL_TRANSACTION_FORMAT')
+@@ -152,7 +152,7 @@
+  root=Path(root).resolve()
+  if resume:
+   need(len(resume)==32 and all(c in '0123456789abcdef' for c in resume),'INSTALL_RESUME_ID')
+-  need(not safe(root,'evidence/qualification/calibration-source-installations/'+resume+'/terminal.json').exists(),'INSTALL_TERMINAL_TRANSACTION_CANNOT_RESUME')
++  need(not safe(root,'evidence/qualification/auxiliary-role-installations/'+resume+'/terminal.json').exists(),'INSTALL_TERMINAL_TRANSACTION_CANNOT_RESUME')
+  plan=json.loads((HERE/'install-plan.json').read_bytes());rows=list(plan['operations'])
+  inventory=json.loads((HERE/'inventory.json').read_bytes())
+  for name,item in inventory['files'].items():

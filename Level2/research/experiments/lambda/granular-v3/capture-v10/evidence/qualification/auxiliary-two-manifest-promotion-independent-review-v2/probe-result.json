@@ -1,0 +1,37 @@
+{
+  "real_native_configuration_verifier": true,
+  "strict_root_loaders_called": false,
+  "SDK": "fake temporary fixture only",
+  "results": [
+    {
+      "attack": null,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "attack": "foreign_arn",
+      "accepted": false,
+      "error": "READBACK_EXACT_QUALIFIED_ARN"
+    },
+    {
+      "attack": "stale_request",
+      "accepted": false,
+      "error": "READBACK_NOT_AFTER_STRICT_QUALIFICATION"
+    },
+    {
+      "attack": "missing_started",
+      "accepted": false,
+      "error": "[Errno 2] No such file or directory: '/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/tmpg53nhrtt/evidence/actions/b12e0df8cce04382bd7a545cb45b2759/started.json'"
+    },
+    {
+      "attack": "changed_producer",
+      "accepted": false,
+      "error": "READBACK_PRODUCER_SOURCE_CHANGED"
+    },
+    {
+      "attack": "changed_context",
+      "accepted": false,
+      "error": "READBACK_CURRENT_CONTEXT_CHANGED"
+    }
+  ]
+}

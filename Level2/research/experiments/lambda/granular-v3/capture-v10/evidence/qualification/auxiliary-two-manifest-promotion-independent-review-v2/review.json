@@ -1,0 +1,56 @@
+{
+  "actual_promotion_approved": false,
+  "blocking_findings": [],
+  "cloud_admission": false,
+  "inventory_ref": {
+    "bytes": 2067,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/inventory.json",
+    "sha256": "aa7a7f0c096182e7e6de2e81926990404402e258a08b1fa2ee6cfe50049911cf"
+  },
+  "limitations": [
+    "Timestamp check is producer event ordering, not a universal wall-age guarantee. Current context and exact qualified configuration are rechecked; no claim that temporary fixtures prove actual root qualification.",
+    "Native action files are local evidence with hash/provenance joins, not cryptographic proof against an adversary able to rewrite all local evidence.",
+    "No actual SDK, promotion, source/gate/ACK/ledger changes, reserve inspection or full source preflight performed."
+  ],
+  "probe_ref": {
+    "bytes": 3421,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v2/probe.py",
+    "sha256": "1fcb87a48762c119a963a2988000ee1381366e30370d9b97d3e43c03ca577963"
+  },
+  "probe_result_ref": {
+    "bytes": 977,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v2/probe-result.json",
+    "sha256": "998a179e92939357a8853a8f985dab83c150cad7b927446dc98125b6b11542ec"
+  },
+  "readback_producer_ref": {
+    "bytes": 3548,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/readback.py",
+    "sha256": "97c5316443da979c7a6969288c9a2dcb3a0fa6884e6e0a021a42688ed0db76ff"
+  },
+  "remaining_actual_prerequisites": [
+    "Actual current strict load_pair qualification has NOT run in this review. Historical source/config/package/catalog/witness/qualification incompatibilities can still refuse before any readback; fresh readback is not asserted to be the only missing prerequisite.",
+    "Root must separately execute reviewed producer under current context, obtain two actual qualified GetConfig responses and native SUCCEEDED descriptor, then run actual prepare and inspect exact plan. No readback is fabricated by this review.",
+    "Actual root execution review binding exact plan/tool and fresh before-images is required for any two-manifest promotion. This artifact grants no permission and changes no canonical role manifest."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_SOURCE_ONLY_TWO_MANIFEST_PROMOTION_V2_NOT_ACTUAL_QUALIFICATION_OR_PROMOTION",
+  "tests": {
+    "command": "python3 -B -m unittest discover -s evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2 -p 'test_*.py'",
+    "elapsed_seconds": 0.39,
+    "exit_code": 0,
+    "kind": "direct local unittest, real native actions only in temporary roots; fake SDK and strict-loader seams",
+    "tests_passed": 13
+  },
+  "tool_ref": {
+    "bytes": 11136,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py",
+    "sha256": "bb601dd1ee9ec0b006c3e58eefdeedc6f26317b955da4d25530e304bfc9c1e0d"
+  },
+  "verified": [
+    "All nine inventoried members and ten current source/pair pins match exact bytes/SHA; transaction core byte-identical to V1.",
+    "Real native configuration verifier accepts the complete qualified configuration fixture through V2; rehashed foreign ARN, stale request, missing STARTED, changed producer and changed context refuse.",
+    "Producer holds genuine native campaign lock, runs strict load_pair before GetConfig, records request-start/raw response as native run_action outputs, checks context after calls, emits descriptor only after SUCCEEDED.",
+    "Consumer joins current producer/context to genuine native STARTED/terminal argv/input/output identities; requires qualification-before-request event ordering and exact qualified ARN/account/region/name/version plus actual configuration checker.",
+    "Strict W/T loaders, staged pair aliases, exact generic 8e/223b identities and two-target transaction/root-review constraints are preserved. Timeout preserves FAILED action with no descriptor; inherited rollback/SIGKILL cases pass."
+  ]
+}

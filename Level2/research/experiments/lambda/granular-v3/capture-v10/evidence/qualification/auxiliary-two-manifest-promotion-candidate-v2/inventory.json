@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 5017,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/RUNBOOK.md",
+      "sha256": "f07da8e907ab7bcc7f6c77c543e2ddaf41750c0f19b092944f51d378a06f54ab"
+    },
+    {
+      "bytes": 7358,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/from-v1.diff",
+      "sha256": "b096b671c0fa2b0063c2d1992b7b34828b1338d9c867a9ceaa0ad4d3d0228724"
+    },
+    {
+      "bytes": 11136,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py",
+      "sha256": "bb601dd1ee9ec0b006c3e58eefdeedc6f26317b955da4d25530e304bfc9c1e0d"
+    },
+    {
+      "bytes": 3548,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/readback.py",
+      "sha256": "97c5316443da979c7a6969288c9a2dcb3a0fa6884e6e0a021a42688ed0db76ff"
+    },
+    {
+      "bytes": 1832,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/source-pins.json",
+      "sha256": "69b0bffc00300d52efbce0a1087d761b7d170551acc74220bd5ab92ac37a3458"
+    },
+    {
+      "bytes": 2361,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/test_promote.py",
+      "sha256": "d0b3b39730c0d7d0507db15cbafbb7f89124d3555519b9794538f23f4d9ceb3d"
+    },
+    {
+      "bytes": 5664,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/test_readback_v2.py",
+      "sha256": "b09ccb347b9a021452b8cf0f1a0dd94e503dd49e67992977900017db753bea3d"
+    },
+    {
+      "bytes": 7898,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/test_transaction_recovery.py",
+      "sha256": "53bd2a3f74ef80e9ef990d422630d5fb94f94fdb1293e446df465d919b148472"
+    },
+    {
+      "bytes": 15125,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/transaction_core.py",
+      "sha256": "7e5a4ae4a8c0430305b85c7340a9f9ebbdb33b00fec93cadf3aeddb9c0fec438"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_ROLE_ADMISSION"
+}

@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 448,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v1/probe-result.json",
+      "sha256": "4ce95983e6c056f00544dbf7a0b6979662be5a438eba88255d8bd5b3f932b058"
+    },
+    {
+      "bytes": 2277,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v1/probe_readback.py",
+      "sha256": "269f084f6f81b96317279a4cdab29cb76072571ffaaa31a6a13021977d089178"
+    },
+    {
+      "bytes": 5395,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v1/review.json",
+      "sha256": "926158d85c4115f24010ef9e5695063fdb8ce9cd4bab4b89826671788ed7f17f"
+    }
+  ],
+  "status": "FROZEN_INDEPENDENT_REVISE_REVIEW_NOT_PROMOTION_AUTHORITY"
+}

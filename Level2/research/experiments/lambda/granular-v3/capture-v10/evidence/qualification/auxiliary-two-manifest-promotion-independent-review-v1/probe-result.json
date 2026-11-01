@@ -1,0 +1,10 @@
+{
+  "SDK_or_actual_role_loaders_called": false,
+  "accepted_by_V1_candidate": true,
+  "no_adjacent_native_STARTED_or_pinned_producer": true,
+  "real_native_configuration_verifier_used": true,
+  "scope": "SYNTHETIC_TEMP_INPUTS_ACTUAL_NATIVE_CONFIG_VALIDATOR_NO_STRICT_ROLE_QUALIFICATION",
+  "stale_timestamps_1_and_2_and_no_current_context_inputs": true,
+  "tool_chunk": "5894a9",
+  "wrong_FunctionArn_account_region_function_and_qualifier": true
+}

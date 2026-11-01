@@ -1,0 +1,73 @@
+{
+  "active_source_or_gates_modified": false,
+  "actual_SDK_or_root_campaign_lock_calls": false,
+  "actual_promotion_or_approval_created": false,
+  "actual_role_qualification_run": false,
+  "additional_runtime_prerequisites": [
+    "Actual strict current W/T loader qualification can fail for historical source/config/package/witness/qualification incompatibilities. Fresh readbacks are not assumed to be the only missing runtime prerequisite.",
+    "Full future genuine role readback proof, actual exact plan and root execution review, and unchanged current source/config/workload/candidate checks remain mandatory.",
+    "Promotion alone must not become auxiliary query/model admission or a whole-campaign gate."
+  ],
+  "findings": [
+    {
+      "evidence": "With the REAL installed worker_roles.verify_output_runtime_configuration, both memory rows are accepted when FunctionArn is deliberately arn:aws:lambda:eu-north-1:000000000000:function:FOREIGN:999. Other expected configuration fields and Version remain the selected W values. The native verifier checks code, memory, Version, environment and layers, but omits FunctionArn. The wrapper only checks declared request.account/region and never rejects the contradictory actual response ARN.",
+      "location": "promote.py:verify_readbacks",
+      "priority": "P1",
+      "required_fix": "Before native configuration validation, derive the exact qualified ARN from strict output manifest account/region plus selected function name/version and require the actual FunctionArn to match. Test wrong account, region, function name and ARN qualifier using the actual native verifier.",
+      "title": "Readback context is not joined to actual qualified FunctionArn"
+    },
+    {
+      "evidence": "The same probe accepts arbitrary terminal JSON files with SUCCEEDED/schema3/result.request/outputs, timestamps1/2, empty inputs and no native STARTED or reviewed producer. Current source/config/build/role identities and a qualification/readback event boundary are not joined. Existing archived configuration bytes can therefore satisfy the interface without a fresh actual API read. The runbook acknowledges no actual reviewed producer exists.",
+      "location": "promote.py:verify_readbacks and absent readback producer",
+      "priority": "P1",
+      "required_fix": "Provide a separately reviewed actual native read-only producer and bind its exact source, genuine native action identity/path/STARTED-terminal/input-output joins, current qualification/context refs, exact API request and raw response outputs. Establish readback after the genuine producing qualification context/event without inventing a generic wall-age threshold. Consumer must reject replay across source/context/role changes or missing producer provenance.",
+      "title": "Fresh genuine API execution provenance is a missing prerequisite and is not validated"
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 1637,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/inventory.json",
+    "sha256": "8ed225b8421ea3809fd116faf8541291a3cb3fe5fdbba106b1910f6b2554bd11"
+  },
+  "local_tests": {
+    "exit_code": 0,
+    "scope": "Author source/synthetic/temp/SIGKILL fixtures rerun; strict configuration callback is mocked in existing readback tests.",
+    "tests": 11,
+    "tool_chunk": "287765"
+  },
+  "preserved_positive_properties": [
+    "Wrapper calls actual installed strict W and T loaders; it does not rewrite status/false AWS flags or substitute calibration4e for required generic8e/223b. Actual success of these loaders has NOT been tested by reviewer.",
+    "Exactly two canonical targets and exact staged pair references are enforced; current beforeimages and separate rootreview/tool/planSHA remain required.",
+    "Core differs from prior reviewed transaction implementation only by auxiliary-role-installations namespace; backup/seal/fsync/progress/rollback/resume mechanics and liveACK refusal retained.",
+    "No SDK service exists in V1 wrapper; no actual role or source was promoted during review."
+  ],
+  "probe_ref": {
+    "bytes": 2277,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v1/probe_readback.py",
+    "sha256": "269f084f6f81b96317279a4cdab29cb76072571ffaaa31a6a13021977d089178"
+  },
+  "probe_result_ref": {
+    "bytes": 448,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v1/probe-result.json",
+    "sha256": "4ce95983e6c056f00544dbf7a0b6979662be5a438eba88255d8bd5b3f932b058"
+  },
+  "reserve_or_confirmation_files_accessed": false,
+  "schema_version": 1,
+  "source_only_review": true,
+  "source_pins_ref": {
+    "bytes": 1832,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/source-pins.json",
+    "sha256": "69b0bffc00300d52efbce0a1087d761b7d170551acc74220bd5ab92ac37a3458"
+  },
+  "status": "REVISE_BEFORE_ACTUAL_ROLE_READBACK_OR_PROMOTION",
+  "tool_ref": {
+    "bytes": 8090,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/promote.py",
+    "sha256": "bc30d10fcc3c60a0fcc7da8e6aeeaed301a012b63a929dbd0b2215d87f56ea7c"
+  },
+  "underlying_role_core_ref": {
+    "bytes": 15125,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v1/transaction_core.py",
+    "sha256": "7e5a4ae4a8c0430305b85c7340a9f9ebbdb33b00fec93cadf3aeddb9c0fec438"
+  }
+}
