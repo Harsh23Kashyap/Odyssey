@@ -1,0 +1,22 @@
+{
+  "action_id": "401e4f5929154f7a9f42fda6428befec",
+  "argv": [
+    "python3",
+    "-B",
+    "-Werror",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/confirmation-admission-issuer-candidate-v2",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793560165607007000,
+  "status": "STARTED",
+  "why": "Independent V2 confirmation admission CLI and typed-resolution tests on synthetic evidence only; no native publication."
+}

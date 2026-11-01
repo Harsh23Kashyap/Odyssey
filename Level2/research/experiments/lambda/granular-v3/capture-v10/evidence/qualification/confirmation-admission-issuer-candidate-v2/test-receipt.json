@@ -1,0 +1,10 @@
+{
+  "status": "SYNTHETIC_TESTS_NOT_NATIVE_ADMISSION",
+  "tests": 18,
+  "exit_code": 0,
+  "observed_seconds": 0.471,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-admission-issuer-candidate-v2 -p 'test_*.py'",
+  "native_integrated_execution_tested": false,
+  "actual_confirmation_or_reserve_reads": 0,
+  "sdk_calls": 0
+}

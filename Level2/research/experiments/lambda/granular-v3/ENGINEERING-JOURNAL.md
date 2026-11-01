@@ -126842,6 +126842,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 8c9cf15ccb024cc984ae08c177fd2227 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c9cf15ccb024cc984ae08c177fd2227/terminal.json) |
 | b8db3319ce8846fbb9a597e429144697 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b8db3319ce8846fbb9a597e429144697/terminal.json) |
 | 721b314785314e01a61a56a475107547 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/721b314785314e01a61a56a475107547/terminal.json) |
+| 401e4f5929154f7a9f42fda6428befec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/401e4f5929154f7a9f42fda6428befec/terminal.json) |
+| 133bb898931343e89efc4f6b72746418 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/133bb898931343e89efc4f6b72746418/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235969,6 +235971,60 @@ python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-p
 [Machine receipt](capture-v10/evidence/actions/721b314785314e01a61a56a475107547/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 401e4f5929154f7a9f42fda6428befec</summary>
+
+**Why:** Independent V2 confirmation admission CLI and typed-resolution tests on synthetic evidence only; no native publication.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-admission-issuer-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:09:25.607007+00:00 · **UTC completion:** 2026-11-01T19:09:26.187683+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/401e4f5929154f7a9f42fda6428befec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 133bb898931343e89efc4f6b72746418</summary>
+
+**Why:** Independent V3 confirmation closure synthetic checks before source review; native chain remains unrun.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-population-bridge-candidate-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:09:39.311973+00:00 · **UTC completion:** 2026-11-01T19:09:39.499915+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/133bb898931343e89efc4f6b72746418/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -241540,3 +241596,10 @@ Root examined full issuer/automatic code and corrected an initially suspected pa
 2026-11-01T19:06:56.035529+00:00: Independent review `capture-v10/evidence/qualification/confirmation-admission-bridge-independent-review-v1/review.json`, SHA-256 `706c986c15b23090034773267915a3d30d26e195aac6c6c91543a2afbf05cacb`, found three source-level blockers before operation. First, future ordinary campaign.main receipts explicitly include every top-level Python source (campaign.py line1282), including sealed_reserve.py: a declared logical source-input branch must verify the exact freeze path/hash rather than treating source code as protected measurement data. This is a deterministic future receipt issue; three inspected current gate headers did not contain that input, and archived freeze-object paths remain safe. Second, the candidate must retain exact validated PROVEN_NONEXECUTION_BEFORE_SEND resolutions, supported by installed excluded.py, without requiring a fabricated AWS error response or granting unknown-resolution exceptions. Third, in-memory context/resolver/spec arguments and API_PLACEHOLDER argv are insufficient production provenance: a real hash-bound replayable CLI and native action inputs/outputs are required, including the bridge.
 
 Root read the complete review and assigned a separate successor candidate, keeping all reviewed versions frozen. No installed-source promotion, actual confirmation publication, SDK call or heldout result inspection has occurred. Synthetic tests remain useful but do not overrule these findings.
+
+
+### Corrected confirmation producer: bounded source GO, native chain unrun
+
+2026-11-01T19:10:08.057296+00:00: Corrective issuer V2 inventory `18d0a1f444f273668908d42affe8eab370dec2bafbb923fb9f5592f41b7fbfc6` and bridge V3 inventory `722cff807ceb7571a572e88d2a2d1914d780ad5ab6a44347294477b3147477d0` address the three prior findings. The issuer permits only exact freeze-declared logical source refs (path/SHA/bytes/content-addressed archive), delegates typed pre-send nonexecution to the installed validator, and provides a real CLI with exact context/resolver/source inventory inputs and genuine action provenance across sequential nonnested lock segments. It automatically derives admission, exports native records, resolves all original attempt bindings and feeds the existing native closure verifier; missing original bodies yield recovery requirements instead of invented proofs.
+
+Root read the full corrective CLI, Reader/source allowlist and independent review. Independent review `confirmation-admission-bridge-independent-review-v2/review.json`, SHA-256 `0925804553aaa8962ca3200a4086a76acecc7d9edc9d090b6d309cdb329acf23`, reports GO_SOURCE_ONLY_NATIVE_CHAIN_UNRUN with no remaining concrete finding in its bounded pass. Root independently recorded 18 issuer/CLI tests passing in `401e4f5929154f7a9f42fda6428befec` and 11 bridge tests passing in `133bb898931343e89efc4f6b72746418`, both with -Werror. These synthetic checks do not prove the genuine future issuer→export→original proof→bridge chain. No actual confirmation/reserve data, SDK, model fitting, native publication or installed-source change occurred. Exact future model/gates/input documents must exist and be reviewed at execution time. This closes the identified source implementation gap provisionally, not the scientific campaign or native validation requirement.

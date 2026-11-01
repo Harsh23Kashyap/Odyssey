@@ -1,0 +1,55 @@
+{
+  "findings": [],
+  "inventories": [
+    {
+      "bytes": 1390,
+      "path": "evidence/qualification/confirmation-admission-issuer-candidate-v2/inventory.json",
+      "sha256": "18d0a1f444f273668908d42affe8eab370dec2bafbb923fb9f5592f41b7fbfc6"
+    },
+    {
+      "bytes": 656,
+      "path": "evidence/qualification/confirmation-population-bridge-candidate-v3/inventory.json",
+      "sha256": "722cff807ceb7571a572e88d2a2d1914d780ad5ab6a44347294477b3147477d0"
+    }
+  ],
+  "limits": [
+    "Not approval for actual confirmation access or execution.",
+    "Full real native issuer\u2192export\u2192fullGET binding\u2192bridge\u2192verify_authority chain remains unrun; tests use explicitly synthetic native seams.",
+    "Reader/native functions are trusted operational code, not a hostile Python sandbox. No SDK, actual heldout/reserve reads, locks, installed edits, builds or operational validators executed by reviewer.",
+    "Actual future context/gates/frozen predictions/original object inventory and root execution review must be genuinely supplied."
+  ],
+  "native_API_review": [
+    "Installed controller.export_block creates records/cells/provenance paths expected by CLI.",
+    "Installed pipeline validate_production/replay/verify_authority and native_issuer/excluded signatures match adapter usage.",
+    "CLI preparation lock exits before bridge.publish acquires native lock; no nested lock introduced.",
+    "Bridge creates closure/evaluation authority only; no report/evaluate_once/fit executed."
+  ],
+  "prior_review_sha256": "706c986c15b23090034773267915a3d30d26e195aac6c6c91543a2afbf05cacb",
+  "resolved_findings": [
+    {
+      "issue": "Logical sealed source input incompatibility",
+      "resolution": "register_sources accepts finite source-root logical rows only with exact content-addressed archived path/SHA/size; read requires exact registered ref. Raw/attempt reserve protections and symlink checks still independently apply. Registration follows genuine native verify_sources. No broad protected-data fallback."
+    },
+    {
+      "issue": "Typed local pre-send resolution",
+      "resolution": "Both native terminal and automatic binder invoke installed presend_resolution.validate for exact PROVEN_NONEXECUTION_BEFORE_SEND; AWS error response remains required only for remote definite rejection. Unknown types remain refused."
+    },
+    {
+      "issue": "In-memory API provenance",
+      "resolution": "Real cli.py records context/resolver/inventory/all source members as native action inputs, rechecks documents, binds producer refs in admission and invokes bridge under a second distinct lock after releasing first. Source inventories require every Python member and executing three source paths. No API_PUBLISH/API_PREPARE placeholder command remains."
+    }
+  ],
+  "schema": "BOUNDED_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY_NATIVE_CHAIN_UNRUN",
+  "tests": {
+    "bridge": {
+      "count": 11,
+      "exit_code": 0
+    },
+    "issuer": {
+      "count": 18,
+      "exit_code": 0
+    },
+    "mode": "Independent tiny fixture rerun Python3 -B -W error; no native actual chain"
+  }
+}

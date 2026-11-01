@@ -1,0 +1,50 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_NOT_APPROVAL",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6370,
+      "sha256": "22118c35841a0fec15b4b46c1b310808df4b4f22e4ba875e4202bb5b8ecc2881"
+    },
+    {
+      "path": "automatic.py",
+      "bytes": 5623,
+      "sha256": "e630de164b0f1be0708798452980ac97e956a6d9290781ad21901e2fc7c3b91e"
+    },
+    {
+      "path": "cli.py",
+      "bytes": 5877,
+      "sha256": "08b5a38d846cf2e18e8bea4d09fc0a0a908c33e55f758bd401419338782bd35d"
+    },
+    {
+      "path": "issuer.py",
+      "bytes": 14550,
+      "sha256": "4bfe41fcd12724fa9513be553b817be55dca7ff19646171962c528c8258e12d8"
+    },
+    {
+      "path": "test-receipt.json",
+      "bytes": 367,
+      "sha256": "a8aec359c9a1fdd7637314bd88ead9a1f5442fe3094a95c5e80fecf9865dec83"
+    },
+    {
+      "path": "test_automatic.py",
+      "bytes": 3906,
+      "sha256": "4e9058eec467cfee9e78347e3b027b99411d47bf0075cefb7c4f73e71ca0608a"
+    },
+    {
+      "path": "test_issuer.py",
+      "bytes": 7220,
+      "sha256": "db5774eaf05c98bde0f9d66e22c45b29c7874e5aee544fbb13552f815a7cc3cf"
+    },
+    {
+      "path": "test_v2.py",
+      "bytes": 5281,
+      "sha256": "48ca5e8ded77bbff893130cde67c0e559069dd3fe7141cd9365dfee51ac14929"
+    },
+    {
+      "path": "v1-to-v2.diff",
+      "bytes": 12642,
+      "sha256": "0d62a95ca636d1d2766c65d50721e313c89ebe9025dae8af38fcd08114242c72"
+    }
+  ]
+}
