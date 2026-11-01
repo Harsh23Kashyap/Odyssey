@@ -1,0 +1,23 @@
+--- v1/select_cache.py
++++ v2/select_cache.py
+@@ -38,7 +38,8 @@
+ 
+ def census(root,rows):
+  """All ordinary evidence text + actual source metadata; no target bookkeeping."""
+- bypath={x['path']:x for x in rows};bysha={x['sha256'] for x in rows};byn={Path(x['path']).name:x for x in rows};excluded={};scanned=[];total=0
++ bypath={x['path']:x for x in rows};bysha={x['sha256'] for x in rows};byn={}
++ for row in rows:byn.setdefault(Path(row['path']).name,[]).append(row);excluded={};scanned=[];total=0
+  scopes=('evidence','python','src','crates','tests','config','schemas','.cargo')
+  for scope in scopes:
+   for base,ds,fs in os.walk(root/scope,followlinks=False):
+@@ -62,8 +63,8 @@
+        for k,y in x.items():
+         if k in ('path','artifact_path','binary_path','executable_path')and isinstance(y,str):
+          for name in mentions:
+-          row=byn[name]
+-          if y.endswith(row['path'])or y==row['path']:excluded.setdefault(row['path'],[]).append(scanned[-1])
++          for row in byn[name]:
++           if y.endswith(row['path'])or y==row['path']:excluded.setdefault(row['path'],[]).append(scanned[-1])
+         visit(y)
+       elif isinstance(x,list):
+        for y in x:visit(y)

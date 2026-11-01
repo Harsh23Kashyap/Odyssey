@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 2831,
+      "path": "evidence/qualification/current-debug-cache-selection-v2/README.md",
+      "sha256": "9dc44b0b95a8b3baf6f44cbf9bba3d32085285bf954b5f303b4e626872326346"
+    },
+    {
+      "bytes": 1200,
+      "path": "evidence/qualification/current-debug-cache-selection-v2/from-v1.diff",
+      "sha256": "af1076557ea1e99a8ae2e40a6943f1f7dd4c724e47ffbb18ed9223ab0c0b5566"
+    },
+    {
+      "bytes": 7534,
+      "path": "evidence/qualification/current-debug-cache-selection-v2/select_cache.py",
+      "sha256": "373f3b5e28bcc76b0a9f429b4f69317067b1d6d61c3c292ab642906339ef7824"
+    },
+    {
+      "bytes": 2183,
+      "path": "evidence/qualification/current-debug-cache-selection-v2/test_select_cache.py",
+      "sha256": "e141a0ee1e614ef72b54ab2f5ca7ea5f031bcd46d105b098c5b554e3824473da"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_ACTUAL_SELECTION_OR_DELETE_APPROVAL",
+  "tests_passed": 3
+}

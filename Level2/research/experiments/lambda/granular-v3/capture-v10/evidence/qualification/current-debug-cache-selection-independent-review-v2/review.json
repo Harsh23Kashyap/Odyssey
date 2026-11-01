@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_READ_ONLY_NONEMPTY_CACHE_SELECTION_NOT_DELETION",
+  "inventory_ref": {
+    "path": "evidence/qualification/current-debug-cache-selection-v2/inventory.json",
+    "bytes": 951,
+    "sha256": "0045a864e2b66325e4d0dd32ec584b023768b222e7338cfac72f25beba7ff893"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/current-debug-cache-selection-v2/select_cache.py",
+    "bytes": 7534,
+    "sha256": "373f3b5e28bcc76b0a9f429b4f69317067b1d6d61c3c292ab642906339ef7824"
+  },
+  "test_result": {
+    "exit_code": 0,
+    "passed": 3,
+    "scope": "tinytemporaryfixturesonly"
+  },
+  "prior_collision_finding": "RESOLVED: basename->allrows andexactstructuredfullpath loop; bothrowordersregressionpasses",
+  "blocking_safety_findings": [],
+  "nonblocking_findings": [
+    {
+      "location": "select_cache.py census initialization line42",
+      "issue": "excluded/scanned/totalinitialization residesinsideforrow loop due semicolon placement. census(root,[]) raisesUnboundLocalError ratherthanemptyselection. This isfailclosed/nooutput/nodeletion, so not blockerfornonemptyread-onlyselection.",
+      "verified": "Ownemptytemporaryrootprobe reproducedUnboundLocalError. Futurecleanfix moveinitializationoutsideforloop+emptytest; preservefrozenV2."
+    }
+  ],
+  "bounded_scope": [
+    "Actualselectorallowedonlyaftergenuinebuildterminal/currentfreezecheck; noactualselectionproducedbyreviewer.",
+    "No unlink implementation; sourceGO isnotapprovalofanyactualselectedbodyordeleteexecutor.",
+    "Samefiniteprotectedoutput/source/census/liveness/regularnlink1/hash/statcontrols asV1; allcompilerbytesneednotbearchived.",
+    "Actualselectionrequiresexactindependentreviewandfreshprotected/livenesschecks; no universalreferencecoverageclaim."
+  ],
+  "actual_root_tree_scanned": false,
+  "sdk_calls": 0,
+  "locks": 0,
+  "actual_delete_approved": false
+}

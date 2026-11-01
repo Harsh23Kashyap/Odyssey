@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "REVISE_REFERENCE_CENSUS_BEFORE_OPERATIONAL_SELECTION",
+  "tool_ref": {
+    "path": "evidence/qualification/current-debug-cache-selection-v1/select_cache.py",
+    "bytes": 7490,
+    "sha256": "30f04d7e403421736efd65ce9990c2d3a62e742f01cbfb551b73da75e6b0e82b"
+  },
+  "inventory_ref": {
+    "path": "evidence/qualification/current-debug-cache-selection-v1/inventory.json",
+    "bytes": 748,
+    "sha256": "71885483b2b945746de1722df49db2a58c8fb1a0d303ee1a7961ac9ab7ed4b22"
+  },
+  "test_result": {
+    "exit_code": 0,
+    "passed": 2,
+    "scope": "tinytemporaryfixturesonly"
+  },
+  "findings": [
+    {
+      "severity": "medium",
+      "location": "select_cache.py census byn dictionary and structured path visitor",
+      "issue": "Basename-to-single-row map silently overwrites candidates with same basename in different target/debug directories. Structured exactartifact_path can then failtoexclude the referenced originalcandidate unless itsSHA alsoappears. This invalidates claimedconservativepathreferenceexclusion.",
+      "reproducer": "Two tiny files target/debug/deps/a.rlib and target/debug/incremental/a.rlib with differentbytes; rows sortedbyfullpath; evidence/proof.json contains only artifact_path target/debug/deps/a.rlib. census excludedmap didNOTcontain referenceddeps/a.rlib. Noactualcachetreewasread.",
+      "minimal_fix": "Use fullcandidatepath matching forstructuredpathfields or basename-to-allrows; regressioncovercollisionsandbothorders. Do not waive referencedbodyprotection."
+    }
+  ],
+  "scope_assessment": [
+    "Tool has no unlink implementation; exclusiveJSONproposalonly, so runningselectorcannotitselfdeletecompilerfiles. Actualrootselectionstillmustawaitbuildterminal andseparatereview.",
+    "Discover restricts exacttarget/debug, nonexec rlib/rmeta/o oractualCargoDarwinharnessfromverifylog, regularnlink1, bodySHA+fullstat before/after, rejectsdescendantsymlinks.",
+    "Protects originalfrozen source paths andactualverify/buildoutputpaths, conservativeSHAreferences inboundedordinarytextscopes; targetbookkeeping excludedintentionally. This is finitecoverage, not universalallrepos/allbinaryreferences proof.",
+    "Regenerablecompiler intermediates andknownhosttestharnesses neednotallbelosslesslyarchived as a scientificpreservationrequirement. Protectqualifiedworkerpackages/source/evidence and anyactuallyboundhostbody instead.",
+    "quiet usesglobalps nameheuristic and lsof+Dobservation; notatomiclivenessguarantee. Noactualdeleteapproved, freshfinalliveness/byte/statechecksrequiredbyfutureexecutor.",
+    "Noactualtargetdiscover/census/hash/SDK/rootlockperformed. No source/gatechanges."
+  ],
+  "actual_selector_run": false,
+  "actual_deletion_approved": false
+}

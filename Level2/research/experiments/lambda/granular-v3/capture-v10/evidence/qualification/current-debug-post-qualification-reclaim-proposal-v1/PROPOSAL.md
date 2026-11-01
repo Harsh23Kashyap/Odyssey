@@ -1,0 +1,23 @@
+# Current target/debug post-test intermediate reclaim: proposal only
+
+Read-only UTC 2026-11-01T12:47:51.187614+00:00. Current actual verify-local action9719bcb75a4943fcb2aca8b0a20ec4a4 has STARTED and no terminal. Outer1c5263ba4545478d9734e2bde1c49807 also live. Cargo40733 and multiple rustc active. NO cleanup, SHA pass or fixed selection can be admitted yet; files are still being created/changed.
+
+## Evidence of a meaningful narrow opportunity
+
+At first du, current target/debug5,164,244KiB: deps4,552,916, build114,736, incremental490,212KiB. Later metadata walk already grew:3,071 regular nonexecutable single-link .rlib/.rmeta/.o files total4,055,109,632allocated bytes, with2,150,805,504allocated bytes in otherfiles that MUST remain untouched under this narrow proposal. These two observations are not one atomic inventory or reclaim forecast. No object body read/hash. No directories selected. Current source freeze has0 target/debug artifact rows. archive.source_paths lines279–294 explicitly excludes target components from automatic source enumeration; managed source/native input source closure is source-based. That is necessary but insufficient to prove individual test/artifact refs absent.
+
+campaign.verify_local lines398–440 executes full Python/Rust suites and emits saved fixture evidence through CAPTURE_FIXTURE_EVIDENCE_DIR under its native action. Returned artifact_paths bind local-checks.json, verified-source-identity.json, auxiliary schema,20references and fixture scenario/marker/shape/metric/trace indexes. It does not list compiler .rlib/.rmeta/.o bodies as scientific output. Normal native build paths are release packagedworker/layer artifacts, not these debug intermediates. Saved actual terminal outputs are NOT yet available; do not substitute this source inference for their inspection. Retain every executable/testbinary/dylib and every fixture/evidence body, even if Cargo could rebuild it.
+
+## Smallest defensible future operation
+
+After actual verify-local successful terminal AND no cargo/rustc/linker/native test processes/openhandles:
+
+1. Reuse the existing reviewed finite compiler-intermediate selection/cleanup policy pattern (fixed rows, SHA/stat/no ancestorlinks/nlink1/nonexec/gituntracked/protectedstate/refcensus, durableintent/progress/manualpartialreconciliation). Do NOT apply old5379selection to new paths, inherit oldapproval, or usecargo clean/rm directories. New actual fixedselection/rootreview required.
+2. Restrict lexical scope to THIS capture-v10/target/debug only, regular nonexec .rlib/.rmeta/.o, nlink1; no release/cross/qualification/evidence/fixture directories. Exclude every executable mode file, .so/.dylib, buildscript/testbinary, JSON/log/lock, compressed/archive and allsource/config/nativepackagedbytes. Exclude all touched inodealias groups; no self-hardlink ctime waiver.
+3. Inspect actual9719 terminal/artifact_paths and every bound fixture/trace/native map/manifest dependency for exact selectedpaths. Fresh immutable current sourcefreeze/native source map/build/currentcanonical/ledger/STOP/ACK/state refs must be preserved acrossfutureoperation. Exclude any selectedfile explicitly hash-bound by actualorhistorical proof/action. A lack of directfreeze entry alone is not enough.
+4. Produce exact fresh closed selection with fullSHA+metadata before/afterhash; hashonce only after testsfinish, not while rustcactive. Revalidate complete relevant referencecensus; any unread/unclear binding remains an exclusion/blocker. No deletion authority in this proposal.
+5. Separately reviewed restoration-only lowheadroom mode can allow bounded metadata write below48GiB ONLY for cleanup, with fixed metareserve/rootreview and noquery. The unchanged dispatchfloor48GiB must be restored before admission. Finalactualfree is authoritative; logical objectbytes are notphysicalreclaimguarantee(APFSclones/hardlinks).
+
+## Bounds / no green claim
+
+Observed~4.06GB intermediates suggest a plausible floor restoration opportunity once closed, not a guaranteed5GBcushion and not a safe fixed selection today. Their classification as regenerablecompileroutputs relies on Cargo preservedsource/toolchain and complete test/source receipts; exactrefs must still exclude qualifiedbinary/fixture/evidence dependencies. Deleting them would require recompilation on futuretests, no scientific record should change. Existing fixture outputs and qualifiedexecutables remainlocal. Parent is sole cleanup executor after exact independent source/selectionreview. This proposal changes no source/gate/ledger/SDK settings and adds no optimization to the seven-operation repair.
