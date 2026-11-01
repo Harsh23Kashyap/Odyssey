@@ -1,0 +1,11 @@
+{
+  "status": "SYNTHETIC_TESTS_PASSED_NOT_ACTUAL_RECOVERY",
+  "tests": 12,
+  "exit_code": 0,
+  "observed_seconds": 0.425,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/compiler-cache-gzip-continuation-candidate-v2 -p 'test_*.py'",
+  "actual_sdk_calls": 0,
+  "actual_native_lease": false,
+  "full_native_final_consumer_tested": false,
+  "development_failure": "One syntax error while adding classifier; fixed before final pass."
+}

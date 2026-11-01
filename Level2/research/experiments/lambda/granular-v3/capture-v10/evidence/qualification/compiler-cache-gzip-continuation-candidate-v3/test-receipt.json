@@ -1,0 +1,9 @@
+{
+  "status": "SYNTHETIC_TESTS_PASSED_NOT_ACTUAL_RECOVERY",
+  "tests": 14,
+  "exit_code": 0,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/compiler-cache-gzip-continuation-candidate-v3 -p 'test_*.py'",
+  "actual_sdk_calls": 0,
+  "actual_native_execution_tested": false,
+  "observed_put_and_get_metadata_tests": true
+}

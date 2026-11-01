@@ -1,0 +1,30 @@
+{
+  "status": "SOURCE_AND_SAVED_METADATA_ONLY_NOT_EXECUTION",
+  "sources": [
+    {
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py",
+      "bytes": 19460,
+      "sha256": "c206647c5b8dad5f1a59ab34119523e535a668509d31f9bc73d05942875dade9"
+    },
+    {
+      "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/gzip_cache.py",
+      "bytes": 18980,
+      "sha256": "3457956a55993642e443ecf59bf96400d8c07d8cf9562baeeccec4fc599e6ede"
+    },
+    {
+      "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+      "bytes": 23294,
+      "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+    },
+    {
+      "path": "evidence/qualification/main-continuation-ed318-partial-independent-audit-v1/audit.json",
+      "bytes": 3160,
+      "sha256": "d789f87066ed70c912a40433fc1139370998d1205f77e8af66f751a786940743"
+    },
+    {
+      "path": "evidence/qualification/compiler-cache-bounded-s3-recovery-source-notes-v1/notes.json",
+      "bytes": 1791,
+      "sha256": "4ca1d6da61be9e32f51ae0b5ba0aeb3dbbe063132f517a6c641b7efbc37fcd26"
+    }
+  ]
+}

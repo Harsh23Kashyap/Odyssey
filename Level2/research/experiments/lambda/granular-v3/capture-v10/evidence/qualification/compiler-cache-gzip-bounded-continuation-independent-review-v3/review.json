@@ -1,0 +1,33 @@
+{
+  "findings": [
+    {
+      "file": "operations.py",
+      "finding": "GET observed metadata is not required before success. Pinned decoded_get defaults missing RetryAttempts to0; Observer honestly records None. transfer then writes SUCCEEDED and can permit preservation fullterminal although complete consumer refuses FINAL_GET_OBSERVATION.",
+      "function": "transfer.event successful GET branch",
+      "priority": "P2",
+      "reproduction": "Existing tiny Client subclass removes only GET ResponseMetadata.RetryAttempts. transfer returned CONDITIONAL_PUT_OR_EXISTING_OBJECT_FULL_GET_VERIFIED; GET OUTCOME.status SUCCEEDED; validate_operations raised ValueError FINAL_GET_OBSERVATION. No actual SDK or data.",
+      "required": "Before successful GET outcome require observed HTTP200/requestID/sdk_retry_attempts==0, symmetrical with PUT; missing fields retained None in FAILED receipt and classified fatal. Add positive metadata/negative missing and nonzero GET tests."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 1119,
+    "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v3/inventory.json",
+    "sha256": "66891264d072d4c8ff260094654342e827141babd7c60d011a1f94c4281e164a"
+  },
+  "limits": [
+    "Source-only; actualplan/SDK/lease/bodyhash/reclaim UNRUN.",
+    "No verdict on actual object availability or queryadmission."
+  ],
+  "positive_checks": [
+    "3PUT/3GET perobject and3564global counters remain finite; GET count not reset.",
+    "1049 mixed historical origins explicit and source/current fullbody guards retained.",
+    "PUT metadata actualobserver fix present; unknown PUT requestID None and completeGET reconciliation truthful.",
+    "Old spools remain hashbound and untouched; current all1643 complete proof required for separate reclaim."
+  ],
+  "status": "REVISE_SOURCE_ONLY",
+  "tests": {
+    "additional_negative_probe": "Concrete producer-success/consumer-refusal reproduced",
+    "existing": 14,
+    "exit_code": 0
+  }
+}

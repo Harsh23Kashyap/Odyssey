@@ -1,0 +1,35 @@
+{
+  "delta_review": [
+    "Only executable operations delta vsV3 is symmetric GET observed HTTP200/RetryAttempts0/requestID guard before success; main changes only exact operations SHA.",
+    "MissingGETretry remains None in durable FAILED outcome, fatal/no repeatedGET; nonzero retry aborts; closedbody state retained. Producer/completeconsumer now agree."
+  ],
+  "findings": [],
+  "full_chain_checks": [
+    "1049 finite historical proof origins split38ca928+ed318121; failed native outputs never claimed; old spools hashbound and never reused/unlinked.",
+    "594 freshobjects; PUT<=3 GET<=3 perobject, counters never reset, global<=3564. Explicit transport/429/5xx allowlist only; fatal403/decoder/integrity errors stop after receipts.",
+    "Everyattempt durable STARTED/OUTCOME with actual HTTP/requestID/retry metadata and elapsed ns; absent metadata None not fabricated. UnknownPUT may be reconciled by fresh complete encoded+decodedGET without inventedPUTrequestID.",
+    "GET partial body closes and freshGET restarts fromzero; definite404 allows new conditionalPUT;412 alone not success.",
+    "All1643 current original full SHA/stat/source/protected/liveness checks under native lock precede SDK. Source and protection checks retained aftercompletion.",
+    "Separate exactroot reclaim review/native successfulaction/full1643orderedorigins/operationrefs+globalvector required. No incompleteprefix reclaim or automaticresume."
+  ],
+  "inventory_ref": {
+    "bytes": 1119,
+    "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/inventory.json",
+    "sha256": "617a5b20335bcf60abf2c2dcc76d6b2f5a96a04476e0e6d45a1d2775550ecf3b"
+  },
+  "limits": [
+    "Actual newouter/preserve/nativeSDK/reclaim UNRUN; no current remote availability/admission inferred.",
+    "Synthetic tests cannot attest actual successful cloud preservation; root must review actual complete receipts before reclaim.",
+    "No selectedbodyhash/SDK/lease/query/unlink by reviewer."
+  ],
+  "resolved_prior_review_sha256": "382571ffc942b55800b3378d4fff0b28d499629edec2c1d61dedb768a1a55cc1",
+  "schema": "BOUNDED_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY_NOT_EXECUTION_OR_RECLAIM_APPROVAL",
+  "tests": {
+    "actual_SDK": "UNRUN",
+    "count": 16,
+    "exit_code": 0,
+    "independent": true,
+    "warnings": "error"
+  }
+}
