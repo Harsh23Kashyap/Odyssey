@@ -1,0 +1,91 @@
+{
+  "affected_global_environments": [
+    {
+      "current_attempt_ids": [],
+      "environment_id": "440e1fb8-788c-4f04-b339-dca4e3770187",
+      "historical_attempt_ids": [
+        "348e84ec-63e7-46cd-b4b0-039d7002a4a2",
+        "665a9664-cb31-4997-b01a-0362af4c1b9e",
+        "a3f048af-7bcb-4173-89d1-93a4e33fd323"
+      ],
+      "pending_bytes": 0,
+      "pending_files": 0,
+      "status_ref": {
+        "bytes": 1434,
+        "path": "evidence/platform/calibration/d932274943e349b78003ec257ab08b38/global-platform-objects/351e8d8daa4d660496bca45e21c55820862564014401f1d489e915aa6da1817b.json",
+        "sha256": "351e8d8daa4d660496bca45e21c55820862564014401f1d489e915aa6da1817b"
+      },
+      "violations": {
+        "invocation_drain_failures": 1
+      }
+    },
+    {
+      "current_attempt_ids": [],
+      "environment_id": "f3f37b85-e0dd-47f2-a7bf-ff825a2e2175",
+      "historical_attempt_ids": [],
+      "pending_bytes": 367,
+      "pending_files": 1,
+      "status_ref": {
+        "bytes": 1151,
+        "path": "evidence/platform/calibration/d932274943e349b78003ec257ab08b38/global-platform-objects/0aa917220a58f4e63de4fb197d2e13cf5b90aa71b1ec2ba208abe1b62214331e.json",
+        "sha256": "0aa917220a58f4e63de4fb197d2e13cf5b90aa71b1ec2ba208abe1b62214331e"
+      },
+      "violations": {}
+    },
+    {
+      "current_attempt_ids": [],
+      "environment_id": "bf5421f1-e984-447d-92f1-44ccf1b3b5bc",
+      "historical_attempt_ids": [],
+      "pending_bytes": 1384,
+      "pending_files": 1,
+      "status_ref": {
+        "bytes": 904,
+        "path": "evidence/platform/calibration/d932274943e349b78003ec257ab08b38/global-platform-objects/ec6fff065892c9878d46e9c258fa89554b1ee45939f61367b7abf93134443785.json",
+        "sha256": "ec6fff065892c9878d46e9c258fa89554b1ee45939f61367b7abf93134443785"
+      },
+      "violations": {}
+    },
+    {
+      "current_attempt_ids": [],
+      "environment_id": "56c63c63-c59d-4677-add0-d240fcefe947",
+      "historical_attempt_ids": [],
+      "pending_bytes": 1384,
+      "pending_files": 1,
+      "status_ref": {
+        "bytes": 982,
+        "path": "evidence/platform/calibration/d932274943e349b78003ec257ab08b38/global-platform-objects/da797dbc0a8547c4b525859f9f627bd8a52e33714e0252373e734170e11f972b.json",
+        "sha256": "da797dbc0a8547c4b525859f9f627bd8a52e33714e0252373e734170e11f972b"
+      },
+      "violations": {}
+    }
+  ],
+  "current_attempt_count": 60,
+  "current_coverage_counts": {
+    "NO_REQUEST_ID": 1,
+    "REPORT_AND_RUNTIME_DONE": 59
+  },
+  "current_environment_count": 13,
+  "current_environment_integrity_violations": [],
+  "current_environment_missing_status": [],
+  "historical_attempt_count": 205,
+  "limits": [
+    "Actual pure pinned derive_current_ids AST only, not native operational imports/admission/validator",
+    "Environment mapping derives exact request-correlated local telemetry wrappers including unjoined groups, not assumed from function memory alone",
+    "Global historical violations/pending snapshots preserved; no allglobalgreen or finalplatformgate claim",
+    "Pendingfiles fields retained separately from native integrityviolation predicate; they are not silently relabeled complete"
+  ],
+  "pinned_adapter_ref": {
+    "bytes": 15689,
+    "path": "evidence/qualification/calibration-epoch-controller-candidate-v4/epoch_candidate.py",
+    "sha256": "e60ea10eec2ae14857a672ef918b2d42b53de09c3efa6309315234d28e1960b1"
+  },
+  "runtime_index_ref": {
+    "bytes": 57003,
+    "path": "evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json",
+    "sha256": "92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366"
+  },
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "status": "PRELIMINARY_PURE_CURRENT_ID_ENVIRONMENT_APPLICABILITY_NOT_GATE",
+  "two_no_request_ids_not_reclassified": true
+}
