@@ -1,0 +1,20 @@
+{
+  "action_id": "9948b71d284844199c4cccbfdacdaad9",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-actual-plan-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793541429911166000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 230699708000,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793541199207929000,
+  "status": "SUCCEEDED",
+  "why": "Read-only finite transparent compression plan: exact reviewed V2 five scopes, full SHA/stat and lsof; no lock/compression/deletion or apply authority."
+}

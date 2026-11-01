@@ -1,0 +1,32 @@
+{
+  "action_id": "1bed37b47a7b430cab667c6ea8d3eb04",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/prepare.py"
+  ],
+  "completed_utc_ns": 1793541446910470000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 218454232667,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793541228452753000,
+  "status": "SUCCEEDED",
+  "why": "Prepare actual zero-dispatch readiness/stress pins from unchanged reviewed V4 tool; offline no query authorization"
+}

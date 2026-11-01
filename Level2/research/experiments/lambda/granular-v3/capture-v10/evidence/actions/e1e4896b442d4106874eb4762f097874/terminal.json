@@ -1,0 +1,26 @@
+{
+  "action_id": "e1e4896b442d4106874eb4762f097874",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/current-debug-cache-selection-v4/select_cache.py",
+    "--build-action",
+    "ddb78f2bfad84c6dbf4a2c985ac715d7",
+    "--output",
+    "evidence/qualification/current-debug-cache-selection-v4/actual-selection.json"
+  ],
+  "completed_utc_ns": 1793541148372587000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 2372536245792,
+  "error": {
+    "message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', 'evidence/qualification/current-debug-cache-selection-v4/select_cache.py', '--build-action', 'ddb78f2bfad84c6dbf4a2c985ac715d7', '--output', 'evidence/qualification/current-debug-cache-selection-v4/actual-selection.json']' died with <Signals.SIGTERM: 15>.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": -15,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793538775822124000,
+  "status": "FAILED",
+  "why": "Run independently reviewed V4 read-only cache proposal with exact historical alias provenance and bounded incremental-cache scope; no deletion or waiver of48GiBdispatchfloor"
+}

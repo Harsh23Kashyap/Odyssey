@@ -1,0 +1,1330 @@
+{
+  "ack_state": {
+    "exists": false,
+    "path": "evidence/control/stop-resumed.json"
+  },
+  "actual_compression_plan_ref": null,
+  "actual_selected_file_count": null,
+  "audit_ledger_count": 4,
+  "canonical_reviewed_plan_ref": {
+    "bytes": 33398,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/plan.reviewed.json",
+    "sha256": "5d9932d5392ac36a825730b887a1d7d17cb4892467fee7aa19fad469a183826b"
+  },
+  "canonical_subject_count": 68,
+  "canonical_subject_refs": [
+    {
+      "bytes": 7577,
+      "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+      "stat": {
+        "ctime_ns": 1793307234693390595,
+        "dev": 16777230,
+        "ino": 127708471,
+        "mode": 33188,
+        "mtime_ns": 1793199454102956199,
+        "nlink": 2
+      }
+    },
+    {
+      "bytes": 17402,
+      "path": "python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "stat": {
+        "ctime_ns": 1793484477884432702,
+        "dev": 16777230,
+        "ino": 130036462,
+        "mode": 33188,
+        "mtime_ns": 1793484477883925617,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 22679,
+      "path": "python/archive.py",
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1",
+      "stat": {
+        "ctime_ns": 1793484477885930957,
+        "dev": 16777230,
+        "ino": 130036463,
+        "mode": 33188,
+        "mtime_ns": 1793484477885682706,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 7298681,
+      "path": "python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+      "stat": {
+        "ctime_ns": 1793370960399239261,
+        "dev": 16777230,
+        "ino": 125942741,
+        "mode": 33188,
+        "mtime_ns": 1793120655193692674,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 93199,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "stat": {
+        "ctime_ns": 1793484477887707463,
+        "dev": 16777230,
+        "ino": 130036464,
+        "mode": 33188,
+        "mtime_ns": 1793484477887216711,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 11066,
+      "path": "python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+      "stat": {
+        "ctime_ns": 1793456003348704694,
+        "dev": 16777230,
+        "ino": 129426036,
+        "mode": 33188,
+        "mtime_ns": 1793456003348568364,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 24495,
+      "path": "python/calibration_epoch_admission.py",
+      "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528",
+      "stat": {
+        "ctime_ns": 1793536702083370134,
+        "dev": 16777230,
+        "ino": 130430420,
+        "mode": 33188,
+        "mtime_ns": 1793536702083116092,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9393,
+      "path": "python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c",
+      "stat": {
+        "ctime_ns": 1793536702085008595,
+        "dev": 16777230,
+        "ino": 130430421,
+        "mode": 33188,
+        "mtime_ns": 1793536702084796095,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 233,
+      "path": "python/calibration_epoch_auditor_review.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df",
+      "stat": {
+        "ctime_ns": 1793536702094021655,
+        "dev": 16777230,
+        "ino": 130430426,
+        "mode": 33188,
+        "mtime_ns": 1793536702093725696,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 4721448,
+      "path": "python/calibration_epoch_binding.json",
+      "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078",
+      "stat": {
+        "ctime_ns": 1793436567657977495,
+        "dev": 16777230,
+        "ino": 129148094,
+        "mode": 33188,
+        "mtime_ns": 1793436567653737346,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 7208,
+      "path": "python/calibration_epoch_platform.py",
+      "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd",
+      "stat": {
+        "ctime_ns": 1793436567644723295,
+        "dev": 16777230,
+        "ino": 129148089,
+        "mode": 33188,
+        "mtime_ns": 1793436567644323959,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 2993,
+      "path": "python/calibration_epoch_reference_map.py",
+      "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+      "stat": {
+        "ctime_ns": 1793456003353834716,
+        "dev": 16777230,
+        "ino": 129426039,
+        "mode": 33188,
+        "mtime_ns": 1793456003353713135,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9982,
+      "path": "python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+      "stat": {
+        "ctime_ns": 1793456003354444079,
+        "dev": 16777230,
+        "ino": 129426040,
+        "mode": 33188,
+        "mtime_ns": 1793456003354318373,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 7218,
+      "path": "python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e",
+      "stat": {
+        "ctime_ns": 1793456003355171815,
+        "dev": 16777230,
+        "ino": 129426041,
+        "mode": 33188,
+        "mtime_ns": 1793456003355054525,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+      "stat": {
+        "ctime_ns": 1793484477891753601,
+        "dev": 16777230,
+        "ino": 130036467,
+        "mode": 33188,
+        "mtime_ns": 1793484477891525933,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 179922,
+      "path": "python/controller.py",
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+      "stat": {
+        "ctime_ns": 1793536702087056391,
+        "dev": 16777230,
+        "ino": 130430422,
+        "mode": 33188,
+        "mtime_ns": 1793536702086485098,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 20914,
+      "path": "python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+      "stat": {
+        "ctime_ns": 1793370960397098219,
+        "dev": 16777230,
+        "ino": 123693535,
+        "mode": 33188,
+        "mtime_ns": 1793044507700487374,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 1267,
+      "path": "python/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+      "stat": {
+        "ctime_ns": 1793456003357617140,
+        "dev": 16777230,
+        "ino": 129426044,
+        "mode": 33188,
+        "mtime_ns": 1793456003357505643,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 64,
+      "path": "python/model_production_adapter/__init__.py",
+      "sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86",
+      "stat": {
+        "ctime_ns": 1793456003358191546,
+        "dev": 16777230,
+        "ino": 129426046,
+        "mode": 33188,
+        "mtime_ns": 1793456003358072298,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 5542,
+      "path": "python/model_production_adapter/analysis/model-protocol.json",
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486",
+      "stat": {
+        "ctime_ns": 1793456003359048653,
+        "dev": 16777230,
+        "ino": 129426048,
+        "mode": 33188,
+        "mtime_ns": 1793456003358919989,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9489,
+      "path": "python/model_production_adapter/auxiliary.py",
+      "sha256": "bf486898083bbe82eeb7547714ab7248b01bf81f99223c0a1b8bb10494955bce",
+      "stat": {
+        "ctime_ns": 1793484477895082653,
+        "dev": 16777230,
+        "ino": 130036469,
+        "mode": 33188,
+        "mtime_ns": 1793484477894800902,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 12216,
+      "path": "python/model_production_adapter/cli.py",
+      "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10",
+      "stat": {
+        "ctime_ns": 1793484477896533949,
+        "dev": 16777230,
+        "ino": 130036470,
+        "mode": 33188,
+        "mtime_ns": 1793484477896287949,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 597,
+      "path": "python/model_production_adapter/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867",
+      "stat": {
+        "ctime_ns": 1793456003360862450,
+        "dev": 16777230,
+        "ino": 129426051,
+        "mode": 33188,
+        "mtime_ns": 1793456003360744744,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 6873,
+      "path": "python/model_production_adapter/excluded.py",
+      "sha256": "e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713",
+      "stat": {
+        "ctime_ns": 1793484477898058288,
+        "dev": 16777230,
+        "ino": 130036471,
+        "mode": 33188,
+        "mtime_ns": 1793484477897803120,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 689,
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+      "stat": {
+        "ctime_ns": 1793484477899531334,
+        "dev": 16777230,
+        "ino": 130036472,
+        "mode": 33188,
+        "mtime_ns": 1793484477899289208,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 10944,
+      "path": "python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+      "stat": {
+        "ctime_ns": 1793456003362529292,
+        "dev": 16777230,
+        "ino": 129426054,
+        "mode": 33188,
+        "mtime_ns": 1793456003362414919,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 3616,
+      "path": "python/model_production_adapter/operations_hook.py",
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd",
+      "stat": {
+        "ctime_ns": 1793484477900697421,
+        "dev": 16777230,
+        "ino": 130036473,
+        "mode": 33188,
+        "mtime_ns": 1793484477900466920,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 26817,
+      "path": "python/model_production_adapter/pipeline.py",
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419",
+      "stat": {
+        "ctime_ns": 1793484477902362676,
+        "dev": 16777230,
+        "ino": 130036474,
+        "mode": 33188,
+        "mtime_ns": 1793484477902047008,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 4249,
+      "path": "python/model_production_adapter/population.py",
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+      "stat": {
+        "ctime_ns": 1793484477903512388,
+        "dev": 16777230,
+        "ino": 130036475,
+        "mode": 33188,
+        "mtime_ns": 1793484477903286846,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 6851,
+      "path": "python/model_production_adapter/population_assembler.py",
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+      "stat": {
+        "ctime_ns": 1793484477904550475,
+        "dev": 16777230,
+        "ino": 130036476,
+        "mode": 33188,
+        "mtime_ns": 1793484477904334808,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 2149,
+      "path": "python/model_production_adapter/promotion.py",
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+      "stat": {
+        "ctime_ns": 1793456003364226716,
+        "dev": 16777230,
+        "ino": 129426057,
+        "mode": 33188,
+        "mtime_ns": 1793456003364103760,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 2345,
+      "path": "python/model_production_adapter/refit.py",
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a",
+      "stat": {
+        "ctime_ns": 1793456003364738623,
+        "dev": 16777230,
+        "ino": 129426058,
+        "mode": 33188,
+        "mtime_ns": 1793456003364624250,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 4727,
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873",
+      "stat": {
+        "ctime_ns": 1793536702088813228,
+        "dev": 16777230,
+        "ino": 130430423,
+        "mode": 33188,
+        "mtime_ns": 1793536702088583061,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 22981,
+      "path": "python/model_production_adapter/runtime/core.py",
+      "sha256": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e",
+      "stat": {
+        "ctime_ns": 1793484477907275692,
+        "dev": 16777230,
+        "ino": 130036478,
+        "mode": 33188,
+        "mtime_ns": 1793484477906953358,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 14292,
+      "path": "python/model_production_adapter/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+      "stat": {
+        "ctime_ns": 1793456003366881996,
+        "dev": 16777230,
+        "ino": 129426062,
+        "mode": 33188,
+        "mtime_ns": 1793456003366744707,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9165,
+      "path": "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+      "stat": {
+        "ctime_ns": 1793456003367645023,
+        "dev": 16777230,
+        "ino": 129426064,
+        "mode": 33188,
+        "mtime_ns": 1793456003367519109,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 13514,
+      "path": "python/model_production_adapter/runtime/legacy/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+      "stat": {
+        "ctime_ns": 1793456003368349467,
+        "dev": 16777230,
+        "ino": 129426065,
+        "mode": 33188,
+        "mtime_ns": 1793456003368229594,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 17578,
+      "path": "python/model_production_adapter/runtime/legacy/application_timing.py",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "stat": {
+        "ctime_ns": 1793456003368949163,
+        "dev": 16777230,
+        "ino": 129426066,
+        "mode": 33188,
+        "mtime_ns": 1793456003368826915,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 3363,
+      "path": "python/model_production_adapter/runtime/legacy/closure.json",
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae",
+      "stat": {
+        "ctime_ns": 1793456003369581234,
+        "dev": 16777230,
+        "ino": 129426067,
+        "mode": 33188,
+        "mtime_ns": 1793456003369460569,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 11417,
+      "path": "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "stat": {
+        "ctime_ns": 1793456003370586964,
+        "dev": 16777230,
+        "ino": 129426069,
+        "mode": 33188,
+        "mtime_ns": 1793456003370435508,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 8098,
+      "path": "python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+      "stat": {
+        "ctime_ns": 1793456003371234409,
+        "dev": 16777230,
+        "ino": 129426070,
+        "mode": 33188,
+        "mtime_ns": 1793456003371104828,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9729,
+      "path": "python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "stat": {
+        "ctime_ns": 1793456003371939103,
+        "dev": 16777230,
+        "ino": 129426071,
+        "mode": 33188,
+        "mtime_ns": 1793456003371816564,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 76136,
+      "path": "python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+      "stat": {
+        "ctime_ns": 1793456003372593173,
+        "dev": 16777230,
+        "ino": 129426072,
+        "mode": 33188,
+        "mtime_ns": 1793456003372460134,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 10030,
+      "path": "python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "stat": {
+        "ctime_ns": 1793456003373269993,
+        "dev": 16777230,
+        "ino": 129426073,
+        "mode": 33188,
+        "mtime_ns": 1793456003373152620,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 21014,
+      "path": "python/model_production_adapter/runtime/legacy/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+      "stat": {
+        "ctime_ns": 1793456003374004103,
+        "dev": 16777230,
+        "ino": 129426074,
+        "mode": 33188,
+        "mtime_ns": 1793456003373892897,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9060,
+      "path": "python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "stat": {
+        "ctime_ns": 1793456003374677882,
+        "dev": 16777230,
+        "ino": 129426075,
+        "mode": 33188,
+        "mtime_ns": 1793456003374564092,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 11417,
+      "path": "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "stat": {
+        "ctime_ns": 1793456003375355618,
+        "dev": 16777230,
+        "ino": 129426076,
+        "mode": 33188,
+        "mtime_ns": 1793456003375241662,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 12128,
+      "path": "python/model_production_adapter/runtime/legacy/workloads.py",
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+      "stat": {
+        "ctime_ns": 1793456003376014521,
+        "dev": 16777230,
+        "ino": 129426077,
+        "mode": 33188,
+        "mtime_ns": 1793456003375905732,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 30840,
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "sha256": "fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb",
+      "stat": {
+        "ctime_ns": 1793484477908928072,
+        "dev": 16777230,
+        "ino": 130036479,
+        "mode": 33188,
+        "mtime_ns": 1793484477908669405,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 1774,
+      "path": "python/model_production_adapter/scientific_loader.py",
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735",
+      "stat": {
+        "ctime_ns": 1793456003377039959,
+        "dev": 16777230,
+        "ino": 129426079,
+        "mode": 33188,
+        "mtime_ns": 1793456003376927503,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 13258,
+      "path": "python/output_fixture_contract.py",
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d",
+      "stat": {
+        "ctime_ns": 1793484477910854953,
+        "dev": 16777230,
+        "ino": 130036480,
+        "mode": 33188,
+        "mtime_ns": 1793484477910597161,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 30925,
+      "path": "python/platform_logs.py",
+      "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d",
+      "stat": {
+        "ctime_ns": 1793536702090754523,
+        "dev": 16777230,
+        "ino": 130430424,
+        "mode": 33188,
+        "mtime_ns": 1793536702090554398,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 10405,
+      "path": "python/presend_resolution.py",
+      "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "stat": {
+        "ctime_ns": 1793484477913259461,
+        "dev": 16777230,
+        "ino": 130036482,
+        "mode": 33188,
+        "mtime_ns": 1793484477913053835,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 1020,
+      "path": "python/record_command.py",
+      "sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31",
+      "stat": {
+        "ctime_ns": 1793484477914317881,
+        "dev": 16777230,
+        "ino": 130036483,
+        "mode": 33188,
+        "mtime_ns": 1793484477914090589,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 57700,
+      "path": "python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "stat": {
+        "ctime_ns": 1793484477915980136,
+        "dev": 16777230,
+        "ino": 130036484,
+        "mode": 33188,
+        "mtime_ns": 1793484477915521510,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 3646,
+      "path": "python/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "stat": {
+        "ctime_ns": 1793456003378313225,
+        "dev": 16777230,
+        "ino": 129426081,
+        "mode": 33188,
+        "mtime_ns": 1793456003378181895,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 24037,
+      "path": "python/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5",
+      "stat": {
+        "ctime_ns": 1793536702092368860,
+        "dev": 16777230,
+        "ino": 130430425,
+        "mode": 33188,
+        "mtime_ns": 1793536702092135610,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 42673,
+      "path": "tests/test_archive_auditor_session.py",
+      "sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349",
+      "stat": {
+        "ctime_ns": 1793370960390409051,
+        "dev": 16777230,
+        "ino": 124615640,
+        "mode": 33188,
+        "mtime_ns": 1793120520146544504,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 4719,
+      "path": "tests/test_controller_auditor_dispatch_gate.py",
+      "sha256": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7",
+      "stat": {
+        "ctime_ns": 1793370960390511010,
+        "dev": 16777230,
+        "ino": 123693538,
+        "mode": 33188,
+        "mtime_ns": 1793044507701389801,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 28340,
+      "path": "tests/test_controller_auditor_generation_bridge.py",
+      "sha256": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28",
+      "stat": {
+        "ctime_ns": 1793370960391722802,
+        "dev": 16777230,
+        "ino": 124615641,
+        "mode": 33152,
+        "mtime_ns": 1793064153247516160,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 8405,
+      "path": "tests/test_controller_auditor_recovery.py",
+      "sha256": "abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7",
+      "stat": {
+        "ctime_ns": 1793370960391871343,
+        "dev": 16777230,
+        "ino": 123693540,
+        "mode": 33188,
+        "mtime_ns": 1793097834583430833,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 33493,
+      "path": "tests/test_controller_partial_audit.py",
+      "sha256": "fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7",
+      "stat": {
+        "ctime_ns": 1793370960392103802,
+        "dev": 16777230,
+        "ino": 124365531,
+        "mode": 33188,
+        "mtime_ns": 1793057420505096903,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 23700,
+      "path": "tests/test_operations.py",
+      "sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5",
+      "stat": {
+        "ctime_ns": 1793370960391019885,
+        "dev": 16777230,
+        "ino": 112943993,
+        "mode": 33188,
+        "mtime_ns": 1793120192667768471,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 17063,
+      "path": "tests/test_platform_logs.py",
+      "sha256": "4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81",
+      "stat": {
+        "ctime_ns": 1793370960392247052,
+        "dev": 16777230,
+        "ino": 112944034,
+        "mode": 33152,
+        "mtime_ns": 1793120520145892629,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 4537,
+      "path": "tests/test_platform_scope.py",
+      "sha256": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e",
+      "stat": {
+        "ctime_ns": 1793370960390709343,
+        "dev": 16777230,
+        "ino": 126464659,
+        "mode": 33188,
+        "mtime_ns": 1793118040598927142,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 18233,
+      "path": "tests/test_recorder_fail_stop.py",
+      "sha256": "026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08",
+      "stat": {
+        "ctime_ns": 1793456190053387867,
+        "dev": 16777230,
+        "ino": 129440220,
+        "mode": 33188,
+        "mtime_ns": 1793456190052842658,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9196,
+      "path": "tests/test_remote_archive_partial_not_run.py",
+      "sha256": "4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5",
+      "stat": {
+        "ctime_ns": 1793370960392175760,
+        "dev": 16777230,
+        "ino": 124365533,
+        "mode": 33188,
+        "mtime_ns": 1793056866480693537,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 26731,
+      "path": "tests/test_session_rotation.py",
+      "sha256": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5",
+      "stat": {
+        "ctime_ns": 1793370960391957593,
+        "dev": 16777230,
+        "ino": 124615642,
+        "mode": 33152,
+        "mtime_ns": 1793064153248059246,
+        "nlink": 1
+      }
+    }
+  ],
+  "compression_tool_ref": {
+    "bytes": 10456,
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v2/compress.py",
+    "sha256": "33e6ccdee337a51f70338abb14d15a56f4be161b8eb060895c6dd7a4e53c946a"
+  },
+  "current_build_artifact_refs": [
+    {
+      "build_hash_field": "package_sha256",
+      "bytes": 29785729,
+      "path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/worker.zip",
+      "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+      "stat": {
+        "ctime_ns": 1793537597520765008,
+        "dev": 16777230,
+        "ino": 130570073,
+        "mode": 33188,
+        "mtime_ns": 1793537597513386457,
+        "nlink": 1
+      }
+    },
+    {
+      "build_hash_field": "telemetry_layer_sha256",
+      "bytes": 5840594,
+      "path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/telemetry-layer.zip",
+      "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+      "stat": {
+        "ctime_ns": 1793537598064722085,
+        "dev": 16777230,
+        "ino": 130570076,
+        "mode": 33188,
+        "mtime_ns": 1793537598055217314,
+        "nlink": 1
+      }
+    },
+    {
+      "build_hash_field": "bootstrap_sha256",
+      "bytes": 86285416,
+      "path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/lambda/bootstrap/bootstrap",
+      "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+      "stat": {
+        "ctime_ns": 1793537571851860601,
+        "dev": 16777230,
+        "ino": 130570005,
+        "mode": 33188,
+        "mtime_ns": 1793537571851810058,
+        "nlink": 1
+      }
+    },
+    {
+      "build_hash_field": "extension_sha256",
+      "bytes": 14489640,
+      "path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/lambda/telemetry-extension/bootstrap",
+      "sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+      "stat": {
+        "ctime_ns": 1793537571894401208,
+        "dev": 16777230,
+        "ino": 130570007,
+        "mode": 33188,
+        "mtime_ns": 1793537571894372916,
+        "nlink": 1
+      }
+    },
+    {
+      "build_hash_field": "launcher_sha256",
+      "bytes": 23456,
+      "path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+      "stat": {
+        "ctime_ns": 1793537571895146519,
+        "dev": 16777230,
+        "ino": 130570008,
+        "mode": 33188,
+        "mtime_ns": 1793537571895133935,
+        "nlink": 1
+      }
+    }
+  ],
+  "excluded_mutable_authority": [
+    "evidence/gates/deploy.json",
+    "live_adoption_action_directories"
+  ],
+  "fixed_identity_refs": [
+    {
+      "bytes": 15135345,
+      "path": "evidence/source/freeze.json",
+      "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+      "stat": {
+        "ctime_ns": 1793537424646257579,
+        "dev": 16777230,
+        "ino": 130523454,
+        "mode": 33188,
+        "mtime_ns": 1793537424645017827,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/build/manifest.json",
+      "sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+      "stat": {
+        "ctime_ns": 1793537598238718148,
+        "dev": 16777230,
+        "ino": 130570083,
+        "mode": 33188,
+        "mtime_ns": 1793537598238440188,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 1046097,
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+      "stat": {
+        "ctime_ns": 1793538299366993302,
+        "dev": 16777230,
+        "ino": 130574015,
+        "mode": 33188,
+        "mtime_ns": 1793538299366680343,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "stat": {
+        "ctime_ns": 1793307234693686263,
+        "dev": 16777230,
+        "ino": 113530940,
+        "mode": 33188,
+        "mtime_ns": 1792525944979540104,
+        "nlink": 2
+      }
+    },
+    {
+      "bytes": 7218,
+      "path": "python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e",
+      "stat": {
+        "ctime_ns": 1793456003355171815,
+        "dev": 16777230,
+        "ino": 129426041,
+        "mode": 33188,
+        "mtime_ns": 1793456003355054525,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 4721448,
+      "path": "python/calibration_epoch_binding.json",
+      "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078",
+      "stat": {
+        "ctime_ns": 1793436567657977495,
+        "dev": 16777230,
+        "ino": 129148094,
+        "mode": 33188,
+        "mtime_ns": 1793436567653737346,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 7298681,
+      "path": "python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+      "stat": {
+        "ctime_ns": 1793370960399239261,
+        "dev": 16777230,
+        "ino": 125942741,
+        "mode": 33188,
+        "mtime_ns": 1793120655193692674,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 9393,
+      "path": "python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c",
+      "stat": {
+        "ctime_ns": 1793536702085008595,
+        "dev": 16777230,
+        "ino": 130430421,
+        "mode": 33188,
+        "mtime_ns": 1793536702084796095,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 233,
+      "path": "python/calibration_epoch_auditor_review.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df",
+      "stat": {
+        "ctime_ns": 1793536702094021655,
+        "dev": 16777230,
+        "ino": 130430426,
+        "mode": 33188,
+        "mtime_ns": 1793536702093725696,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 398,
+      "path": "evidence/control/stop-request.json",
+      "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+      "stat": {
+        "ctime_ns": 1792954454617622082,
+        "dev": 16777230,
+        "ino": 122487827,
+        "mode": 33188,
+        "mtime_ns": 1792954454617527998,
+        "nlink": 1
+      }
+    }
+  ],
+  "future_plan_checks_required": [
+    "Bindactualfinalselectorplananditsgenuineproducerterminalwhenpublished; metadata1892isnotfinalfullproofcount.",
+    "Recheckallprotectedrefs/noACKafteractualcompressionunderrealcontrols; ledgerchangesinvalidatecontextnotwaived.",
+    "EveryselectedrowmustbeinsideexactfiveSCOPES/outsideallprotectedpaths/releasenamespacesandhaveinode(dev,ino)differentfromprotectedregularartifacts; compareactualrowstatsbeforeanymutation.",
+    "Requireseparateindependentactualplanreviewandrootexactcontext/plan/toolreview; thisproposalhasNOapplyauthority."
+  ],
+  "limits": [
+    "This hashesall68currentcanonicalsubjects andexactqualifiedbuildartifactbodies; sourcefreezeentirepathclosurecheckedmetadataonly\u2014not45970bodyrevalidation.",
+    "No selectedcachebodyhash/census/compression/SDK/operational lock orreservedataread.",
+    "Actualbytesaving/floorrestorationnotpromised.",
+    "Runtimebindings/cal4e andgeneric8eindicesretainedseparately; noqueryadmission."
+  ],
+  "managed_subject_count": 64,
+  "ordinary_and_audit_stop_index_state": [
+    {
+      "bytes": 398,
+      "exists": true,
+      "path": "evidence/control/stop-request.json",
+      "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+      "stat": {
+        "ctime_ns": 1792954454617622082,
+        "dev": 16777230,
+        "ino": 122487827,
+        "mode": 33188,
+        "mtime_ns": 1792954454617527998,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 57003,
+      "exists": true,
+      "path": "evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json",
+      "sha256": "92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366",
+      "stat": {
+        "ctime_ns": 1793448079545656946,
+        "dev": 16777230,
+        "ino": 129378629,
+        "mode": 33188,
+        "mtime_ns": 1793448079544310308,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 17441,
+      "exists": true,
+      "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+      "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d",
+      "stat": {
+        "ctime_ns": 1793370960469232651,
+        "dev": 16777230,
+        "ino": 123454592,
+        "mode": 33188,
+        "mtime_ns": 1793033136568323462,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 126189,
+      "exists": true,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+      "sha256": "7316ac697a77b8cc740422e2f7914856819e75c3085f4a86717a699454e13866",
+      "stat": {
+        "ctime_ns": 1793532212974893713,
+        "dev": 16777230,
+        "ino": 123674307,
+        "mode": 33152,
+        "mtime_ns": 1793532212974893713,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 96301,
+      "exists": true,
+      "path": "evidence/qualification/in-region-archive-auditor/job-budget.jsonl",
+      "sha256": "eebd60475099e4e96c520762a05539332f2913002307f30a994155eb256d7610",
+      "stat": {
+        "ctime_ns": 1793532206969008244,
+        "dev": 16777230,
+        "ino": 123674308,
+        "mode": 33188,
+        "mtime_ns": 1793532206969008244,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 96301,
+      "exists": true,
+      "path": "evidence/qualification/in-region-archive-auditor/job-registry.jsonl",
+      "sha256": "eebd60475099e4e96c520762a05539332f2913002307f30a994155eb256d7610",
+      "stat": {
+        "ctime_ns": 1793532206969467075,
+        "dev": 16777230,
+        "ino": 123674309,
+        "mode": 33188,
+        "mtime_ns": 1793532206969467075,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 199403,
+      "exists": true,
+      "path": "evidence/qualification/in-region-archive-auditor/job-status.jsonl",
+      "sha256": "037c206b03f7a637e3a1edf011c60fe281ad1e2f50252fa4f405850d691f03f5",
+      "stat": {
+        "ctime_ns": 1793532210362796334,
+        "dev": 16777230,
+        "ino": 124149645,
+        "mode": 33188,
+        "mtime_ns": 1793532210362796334,
+        "nlink": 1
+      }
+    },
+    {
+      "exists": false,
+      "path": "evidence/raw/auxiliary.jsonl"
+    },
+    {
+      "bytes": 34558087,
+      "exists": true,
+      "path": "evidence/raw/calibration.jsonl",
+      "sha256": "414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a",
+      "stat": {
+        "ctime_ns": 1793532210403291076,
+        "dev": 16777230,
+        "ino": 127955428,
+        "mode": 33188,
+        "mtime_ns": 1793532210403291076,
+        "nlink": 1
+      }
+    },
+    {
+      "exists": false,
+      "path": "evidence/raw/discovery.jsonl"
+    },
+    {
+      "exists": false,
+      "path": "evidence/raw/faults.jsonl"
+    },
+    {
+      "exists": false,
+      "path": "evidence/raw/overhead.jsonl"
+    },
+    {
+      "bytes": 27262026,
+      "exists": true,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8",
+      "stat": {
+        "ctime_ns": 1793370960464050275,
+        "dev": 16777230,
+        "ino": 118243129,
+        "mode": 33188,
+        "mtime_ns": 1793113798128889413,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 11739882,
+      "exists": true,
+      "path": "evidence/raw/stress.jsonl",
+      "sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b",
+      "stat": {
+        "ctime_ns": 1793370960463995525,
+        "dev": 16777230,
+        "ino": 127073981,
+        "mode": 33188,
+        "mtime_ns": 1793222564363487272,
+        "nlink": 1
+      }
+    }
+  ],
+  "ordinary_ledger_count": 7,
+  "release_namespace_protection": [
+    {
+      "exists": true,
+      "path": "target/release",
+      "scope": "ENTIRE_RELEASE_NAMESPACE_EXCLUDED_NO_BODY_SCAN"
+    },
+    {
+      "exists": false,
+      "path": "target/x86_64-unknown-linux-musl/release",
+      "scope": "ENTIRE_RELEASE_NAMESPACE_EXCLUDED_NO_BODY_SCAN"
+    },
+    {
+      "exists": true,
+      "path": "target/x86_64-unknown-linux-gnu/release",
+      "scope": "ENTIRE_RELEASE_NAMESPACE_EXCLUDED_NO_BODY_SCAN"
+    }
+  ],
+  "schema_version": 1,
+  "scope_overlap_assertions_passed": true,
+  "seed_subject_ref": {
+    "bytes": 67215,
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.json",
+    "sha256": "d9e06d36019008a8812915c81752f6370e6d225198181ab52fb344f506cef617"
+  },
+  "selected_scope_policy": [
+    "target/debug",
+    "crates/telemetry-fixed-heap/target/debug",
+    "crates/telemetry-shared-ring/target/debug",
+    "crates/granular-trace/target/debug",
+    "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target"
+  ],
+  "source_freeze_path_closure": {
+    "all_paths_disjoint_from_five_compression_scopes": true,
+    "artifact_rows": 45971,
+    "freeze_ref": {
+      "bytes": 15135345,
+      "path": "evidence/source/freeze.json",
+      "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+    },
+    "live_and_archived_unique_paths_checked": 46031,
+    "source_body_closure_rehashed": false,
+    "source_objects_namespace_never_selected": true
+  },
+  "status": "PROPOSED_COMPLETE_PROTECTED_REFERENCE_CONTEXT_NOT_COMPRESSION_OR_APPLY_AUTHORITY"
+}

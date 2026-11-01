@@ -1,0 +1,28 @@
+{
+  "actual_inspection_terminal_ref": {
+    "bytes": 1145,
+    "path": "evidence/actions/391a583cf55e4a9fbd1f7215f6c96a65/terminal.json",
+    "sha256": "48e46c3854a2f4c20f2be4993ec50d3d3591007cdb84c15706962e16f9f82c97"
+  },
+  "fresh_get_or_head_claimed": false,
+  "independent_review_ref": {
+    "bytes": 3131,
+    "path": "evidence/qualification/calibration-seven-op-input-pins-independent-review-v1/review.json",
+    "sha256": "e4bf4b63e1141c1fa7413610fa08bb8f912b01a9c4c91cd654833027df0730b7"
+  },
+  "main_campaign_admission": false,
+  "pins_ref": {
+    "bytes": 33529,
+    "path": "evidence/qualification/calibration-input-contexts/actual-seven-op-1/pins.json",
+    "sha256": "7dcbdbccf16df1daf7ca092f2a0774f132f9524df5eab5f24fb3d80fec3ed3ef"
+  },
+  "reviewed_utc": "2026-11-01T13:12:10.712320+00:00",
+  "reviewer": "Root agent after full pinned-byte and original receipt inspection",
+  "scope": "Only native offline revalidation and actual input gate receipts; no new GET/HEAD, invocation, source change or main admission.",
+  "status": "BOUNDED_GO_FOR_CALIBRATION_EPOCH_INPUT_GATE_REBIND_NOT_CLOUD_ADMISSION",
+  "tool_ref": {
+    "bytes": 8804,
+    "path": "evidence/qualification/calibration-epoch-input-renewal-v5/renew.py",
+    "sha256": "4aed436756715282feb9b884a57d019cac716d2d6504025e9f42d42564926207"
+  }
+}

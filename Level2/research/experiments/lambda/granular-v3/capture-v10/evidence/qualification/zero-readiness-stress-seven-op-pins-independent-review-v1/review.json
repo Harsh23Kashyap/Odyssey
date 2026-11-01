@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_ZERO_READINESS_STRESS_PINS_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "pins_ref": {
+    "path": "evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/pins.json",
+    "bytes": 11990,
+    "sha256": "0c72ba7e2f2093a35f400061e13f49fa4d89137eff45dc7a72b5e7d50906dd38"
+  },
+  "tool_ref": {
+    "bytes": 15929,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+    "sha256": "8f6ad6d9117983bba752650074dff2dc24b603d031dac4851e239aa3327ea2b5"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/1bed37b47a7b430cab667c6ea8d3eb04/terminal.json",
+    "bytes": 949,
+    "sha256": "d2fdf2074564203eea5d966a2b865af31b0868d6080d5a9ad5ae5927c6e49b43"
+  },
+  "source_context_refs_checked": 72,
+  "all_direct_python_modules_covered": true,
+  "runtime_snapshot_map_and_review_refs_complete": true,
+  "current_identities": {
+    "evidence/source/freeze.json": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+    "evidence/build/manifest.json": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+    "evidence/qualification/telemetry-allocation-x86.json": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe"
+  },
+  "retained_calibration_runtime": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "native_equivalence_count": 24413,
+  "producer_argv_logsha_stdout_ref_joins": true,
+  "recommendation": "Root maycontinue actualofflineinspection then issue distinctexactpins/toolreview forreadinessandstresszero-dispatch only. Existinggenuinenativeactionsandfreshdeploymatchingcal4eindex/bridge remainrequired; thisrecommendationdoesnotclaimadoptionhascompleted.",
+  "limits": [
+    "Savedmetadata/fullreferencehashchecksonly, noheavyfullsource/nativevalidator rerun.",
+    "Pins alone areNOTnativegate orcloud/queryadmission. Actualdeployadoption stillrunningatrequesttime; zero fresh_deploy_required mustverifygenuinecompletedmatchingreceiptbeforeapply.",
+    "Renew_zeroV4 onlyreadiness/stress scope; no calibrationquery/newattempt permission. AllInvoke/workerexecute/auditorsessionstart denial, zeroledgerdelta/nativefatal/pending/budget/cap/reserveguards unchanged.",
+    "NoSDK/rootlock/ACK/gatewrites orreservedatareadbyreviewer."
+  ],
+  "root_approval": false,
+  "gates_written": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

@@ -1,0 +1,20 @@
+{
+  "action_id": "a3bb543b1c0f4dd7a1a17589f692504c",
+  "argv": [
+    "python3",
+    "-c",
+    "import os,signal,subprocess; p=56335; c=subprocess.check_output([\"ps\",\"-p\",str(p),\"-o\",\"command=\"],text=True); assert \"current-debug-cache-selection-v4/select_cache.py --build-action ddb78f2bfad84c6dbf4a2c985ac715d7\" in c; children=subprocess.run([\"pgrep\",\"-P\",str(p)],capture_output=True,text=True); assert children.returncode==1 and not children.stdout; os.kill(p,signal.SIGTERM); print(\"SIGTERM sent to verified read-only selector only; recorder parent retained\")"
+  ],
+  "completed_utc_ns": 1793541148371904000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 63776542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793541148306572000,
+  "status": "SUCCEEDED",
+  "why": "Intentionally stop the read-only reference-exclusion census after choosing independently reviewed byte-preserving compression instead of deletion; preserve actual failed terminal and all evidence"
+}

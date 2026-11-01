@@ -1,0 +1,558 @@
+{
+  "active_module_sha256": {
+    "archive": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1",
+    "archive_auditor_session": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+    "calibration_epoch_admission": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528",
+    "calibration_epoch_platform": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd",
+    "calibration_epoch_reference_map": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+    "calibration_epoch_runtime": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+    "campaign": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+    "controller": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+    "deployment_generation": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+    "platform_logs": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+  },
+  "actual_build_manifest_ref": {
+    "bytes": 7610,
+    "path": "evidence/build/manifest.json",
+    "sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5"
+  },
+  "actual_source_freeze_ref": {
+    "bytes": 15135345,
+    "path": "evidence/source/freeze.json",
+    "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+  },
+  "cloud_admission": false,
+  "exact_subject_paths": [
+    "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+    "python/actions.py",
+    "python/archive.py",
+    "python/archive_auditor_binding.json",
+    "python/archive_auditor_session.py",
+    "python/auxiliary_roles.py",
+    "python/calibration_epoch_admission.py",
+    "python/calibration_epoch_auditor_contract.json",
+    "python/calibration_epoch_auditor_review.json",
+    "python/calibration_epoch_binding.json",
+    "python/calibration_epoch_platform.py",
+    "python/calibration_epoch_reference_map.py",
+    "python/calibration_epoch_runtime.py",
+    "python/calibration_epoch_runtime_binding.json",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/helper_capture.py",
+    "python/layer_boundary.py",
+    "python/model_production_adapter/__init__.py",
+    "python/model_production_adapter/analysis/model-protocol.json",
+    "python/model_production_adapter/auxiliary.py",
+    "python/model_production_adapter/cli.py",
+    "python/model_production_adapter/controller_bridge.py",
+    "python/model_production_adapter/excluded.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/native_issuer.py",
+    "python/model_production_adapter/operations_hook.py",
+    "python/model_production_adapter/pipeline.py",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/model_production_adapter/promotion.py",
+    "python/model_production_adapter/refit.py",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/model_production_adapter/runtime/core.py",
+    "python/model_production_adapter/runtime/foundation.py",
+    "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+    "python/model_production_adapter/runtime/legacy/actions.py",
+    "python/model_production_adapter/runtime/legacy/application_timing.py",
+    "python/model_production_adapter/runtime/legacy/closure.json",
+    "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+    "python/model_production_adapter/runtime/legacy/historical_transfer.py",
+    "python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+    "python/model_production_adapter/runtime/legacy/legacy_science.py",
+    "python/model_production_adapter/runtime/legacy/plan_diff.py",
+    "python/model_production_adapter/runtime/legacy/reporting.py",
+    "python/model_production_adapter/runtime/legacy/rust_debug.py",
+    "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+    "python/model_production_adapter/runtime/legacy/workloads.py",
+    "python/model_production_adapter/runtime/schema4.py",
+    "python/model_production_adapter/scientific_loader.py",
+    "python/output_fixture_contract.py",
+    "python/platform_logs.py",
+    "python/presend_resolution.py",
+    "python/record_command.py",
+    "python/remote_archive.py",
+    "python/t_witness.py",
+    "python/worker_roles.py",
+    "tests/test_archive_auditor_session.py",
+    "tests/test_controller_auditor_dispatch_gate.py",
+    "tests/test_controller_auditor_generation_bridge.py",
+    "tests/test_controller_auditor_recovery.py",
+    "tests/test_controller_partial_audit.py",
+    "tests/test_operations.py",
+    "tests/test_platform_logs.py",
+    "tests/test_platform_scope.py",
+    "tests/test_recorder_fail_stop.py",
+    "tests/test_remote_archive_partial_not_run.py",
+    "tests/test_session_rotation.py"
+  ],
+  "expected_effective_delta_count": 21459,
+  "expected_effective_delta_sha256": "f1f5307cd161644b75502050f480ede8ef48c9e5d83223ae4fffffd294662323",
+  "future_source_freeze_or_build_hash_embedded": false,
+  "installation_actions": [
+    {
+      "bytes": 1336,
+      "path": "evidence/actions/a54c867f670a4620941579a7ba4c3c20/terminal.json",
+      "sha256": "fd799d47089f7c8e25d4cf7553e13cbfd2f16715eeaf68ffc6e9ec26e415dc38"
+    }
+  ],
+  "installation_chain_summary": "Actual successful exact seven-source projection installation actions; all current64 managed hashes checked against exact combined64 contract.",
+  "prior_canonical_ref": {
+    "bytes": 1002953,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "readiness_rerun": false,
+  "schema_version": 1,
+  "source_contract_references": {
+    "contract_ref": {
+      "bytes": 9393,
+      "path": "python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+    },
+    "review_pointer_ref": {
+      "bytes": 233,
+      "path": "python/calibration_epoch_auditor_review.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+    },
+    "review_ref": {
+      "bytes": 17381,
+      "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+      "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+    }
+  },
+  "source_files": [
+    {
+      "active_path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+      "candidate_bytes": 7577,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+      "candidate_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    {
+      "active_path": "python/actions.py",
+      "candidate_bytes": 17402,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "candidate_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "active_path": "python/archive.py",
+      "candidate_bytes": 22679,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1",
+      "candidate_sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "active_path": "python/archive_auditor_binding.json",
+      "candidate_bytes": 7298681,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+      "candidate_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "active_path": "python/archive_auditor_session.py",
+      "candidate_bytes": 93199,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "candidate_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "active_path": "python/auxiliary_roles.py",
+      "candidate_bytes": 11066,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+      "candidate_sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "active_path": "python/calibration_epoch_admission.py",
+      "candidate_bytes": 24495,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528",
+      "candidate_sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+    },
+    {
+      "active_path": "python/calibration_epoch_auditor_contract.json",
+      "candidate_bytes": 9393,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c",
+      "candidate_sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+    },
+    {
+      "active_path": "python/calibration_epoch_auditor_review.json",
+      "candidate_bytes": 233,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df",
+      "candidate_sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+    },
+    {
+      "active_path": "python/calibration_epoch_binding.json",
+      "candidate_bytes": 4721448,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078",
+      "candidate_sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+    },
+    {
+      "active_path": "python/calibration_epoch_platform.py",
+      "candidate_bytes": 7208,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd",
+      "candidate_sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+    },
+    {
+      "active_path": "python/calibration_epoch_reference_map.py",
+      "candidate_bytes": 2993,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+      "candidate_sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+    },
+    {
+      "active_path": "python/calibration_epoch_runtime.py",
+      "candidate_bytes": 9982,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+      "candidate_sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "active_path": "python/calibration_epoch_runtime_binding.json",
+      "candidate_bytes": 7218,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e",
+      "candidate_sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    },
+    {
+      "active_path": "python/campaign.py",
+      "candidate_bytes": 86417,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+      "candidate_sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "active_path": "python/controller.py",
+      "candidate_bytes": 179922,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+      "candidate_sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "active_path": "python/helper_capture.py",
+      "candidate_bytes": 20914,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+      "candidate_sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "active_path": "python/layer_boundary.py",
+      "candidate_bytes": 1267,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+      "candidate_sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+    },
+    {
+      "active_path": "python/model_production_adapter/__init__.py",
+      "candidate_bytes": 64,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86",
+      "candidate_sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86"
+    },
+    {
+      "active_path": "python/model_production_adapter/analysis/model-protocol.json",
+      "candidate_bytes": 5542,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486",
+      "candidate_sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "active_path": "python/model_production_adapter/auxiliary.py",
+      "candidate_bytes": 9489,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/bf486898083bbe82eeb7547714ab7248b01bf81f99223c0a1b8bb10494955bce",
+      "candidate_sha256": "bf486898083bbe82eeb7547714ab7248b01bf81f99223c0a1b8bb10494955bce"
+    },
+    {
+      "active_path": "python/model_production_adapter/cli.py",
+      "candidate_bytes": 12216,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10",
+      "candidate_sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10"
+    },
+    {
+      "active_path": "python/model_production_adapter/controller_bridge.py",
+      "candidate_bytes": 597,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867",
+      "candidate_sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    {
+      "active_path": "python/model_production_adapter/excluded.py",
+      "candidate_bytes": 6873,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713",
+      "candidate_sha256": "e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713"
+    },
+    {
+      "active_path": "python/model_production_adapter/issuer-pins.json",
+      "candidate_bytes": 689,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+      "candidate_sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+    },
+    {
+      "active_path": "python/model_production_adapter/native_issuer.py",
+      "candidate_bytes": 10944,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+      "candidate_sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    {
+      "active_path": "python/model_production_adapter/operations_hook.py",
+      "candidate_bytes": 3616,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd",
+      "candidate_sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd"
+    },
+    {
+      "active_path": "python/model_production_adapter/pipeline.py",
+      "candidate_bytes": 26817,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419",
+      "candidate_sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    {
+      "active_path": "python/model_production_adapter/population.py",
+      "candidate_bytes": 4249,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+      "candidate_sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+    },
+    {
+      "active_path": "python/model_production_adapter/population_assembler.py",
+      "candidate_bytes": 6851,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+      "candidate_sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+    },
+    {
+      "active_path": "python/model_production_adapter/promotion.py",
+      "candidate_bytes": 2149,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+      "candidate_sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc"
+    },
+    {
+      "active_path": "python/model_production_adapter/refit.py",
+      "candidate_bytes": 2345,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a",
+      "candidate_sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "candidate_bytes": 4727,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873",
+      "candidate_sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/core.py",
+      "candidate_bytes": 22981,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e",
+      "candidate_sha256": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/foundation.py",
+      "candidate_bytes": 14292,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+      "candidate_sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "candidate_bytes": 9165,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+      "candidate_sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/actions.py",
+      "candidate_bytes": 13514,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+      "candidate_sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/application_timing.py",
+      "candidate_bytes": 17578,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "candidate_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/closure.json",
+      "candidate_bytes": 3363,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae",
+      "candidate_sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "candidate_bytes": 11417,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "candidate_sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "candidate_bytes": 8098,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+      "candidate_sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "candidate_bytes": 9729,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "candidate_sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "candidate_bytes": 76136,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+      "candidate_sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "candidate_bytes": 10030,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "candidate_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/reporting.py",
+      "candidate_bytes": 21014,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+      "candidate_sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "candidate_bytes": 9060,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "candidate_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "candidate_bytes": 11417,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "candidate_sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/legacy/workloads.py",
+      "candidate_bytes": 12128,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+      "candidate_sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+    },
+    {
+      "active_path": "python/model_production_adapter/runtime/schema4.py",
+      "candidate_bytes": 30840,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb",
+      "candidate_sha256": "fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb"
+    },
+    {
+      "active_path": "python/model_production_adapter/scientific_loader.py",
+      "candidate_bytes": 1774,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735",
+      "candidate_sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735"
+    },
+    {
+      "active_path": "python/output_fixture_contract.py",
+      "candidate_bytes": 13258,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d",
+      "candidate_sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "active_path": "python/platform_logs.py",
+      "candidate_bytes": 30925,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d",
+      "candidate_sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+    },
+    {
+      "active_path": "python/presend_resolution.py",
+      "candidate_bytes": 10405,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "candidate_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+    },
+    {
+      "active_path": "python/record_command.py",
+      "candidate_bytes": 1020,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31",
+      "candidate_sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31"
+    },
+    {
+      "active_path": "python/remote_archive.py",
+      "candidate_bytes": 57700,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "candidate_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "active_path": "python/t_witness.py",
+      "candidate_bytes": 3646,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "candidate_sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+    },
+    {
+      "active_path": "python/worker_roles.py",
+      "candidate_bytes": 24037,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5",
+      "candidate_sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    },
+    {
+      "active_path": "tests/test_archive_auditor_session.py",
+      "candidate_bytes": 42673,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349",
+      "candidate_sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349"
+    },
+    {
+      "active_path": "tests/test_controller_auditor_dispatch_gate.py",
+      "candidate_bytes": 4719,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7",
+      "candidate_sha256": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7"
+    },
+    {
+      "active_path": "tests/test_controller_auditor_generation_bridge.py",
+      "candidate_bytes": 28340,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28",
+      "candidate_sha256": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28"
+    },
+    {
+      "active_path": "tests/test_controller_auditor_recovery.py",
+      "candidate_bytes": 8405,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7",
+      "candidate_sha256": "abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7"
+    },
+    {
+      "active_path": "tests/test_controller_partial_audit.py",
+      "candidate_bytes": 33493,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7",
+      "candidate_sha256": "fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7"
+    },
+    {
+      "active_path": "tests/test_operations.py",
+      "candidate_bytes": 23700,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5",
+      "candidate_sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5"
+    },
+    {
+      "active_path": "tests/test_platform_logs.py",
+      "candidate_bytes": 17063,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81",
+      "candidate_sha256": "4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81"
+    },
+    {
+      "active_path": "tests/test_platform_scope.py",
+      "candidate_bytes": 4537,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e",
+      "candidate_sha256": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e"
+    },
+    {
+      "active_path": "tests/test_recorder_fail_stop.py",
+      "candidate_bytes": 18233,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08",
+      "candidate_sha256": "026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08"
+    },
+    {
+      "active_path": "tests/test_remote_archive_partial_not_run.py",
+      "candidate_bytes": 9196,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5",
+      "candidate_sha256": "4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5"
+    },
+    {
+      "active_path": "tests/test_session_rotation.py",
+      "candidate_bytes": 26731,
+      "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/subjects/3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5",
+      "candidate_sha256": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5"
+    }
+  ],
+  "status": "PREPARED_EPOCH_CANONICAL_RENEWAL_PLAN_NOT_REVIEWED",
+  "tool_refs": {
+    "issue_epoch_qualification.py": {
+      "bytes": 20344,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v10/issue_epoch_qualification.py",
+      "sha256": "df506026eb8e75691ef3278554c41c668ef174637607e050638e8e3fd3029ef2"
+    },
+    "prepare_epoch_renewal.py": {
+      "bytes": 20685,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v10/prepare_epoch_renewal.py",
+      "sha256": "dd469c9ba7eb78b56e0c2100c6e43758a6195a5f938d484dd3063462aa9e331d"
+    },
+    "renewal_contract.py": {
+      "bytes": 15859,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v10/renewal_contract.py",
+      "sha256": "9f626b00d2ebc8de8fce29e554537b156533b34408c93e9504ceedbe7a9868a0"
+    }
+  }
+}

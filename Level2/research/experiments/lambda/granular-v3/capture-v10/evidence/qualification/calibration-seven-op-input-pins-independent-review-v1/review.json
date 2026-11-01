@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_RECOMMENDATION_FOR_ROOT_INPUT_GATE_REBIND_REVIEW_NOT_APPROVAL",
+  "findings": [],
+  "pins_ref": {
+    "path": "evidence/qualification/calibration-input-contexts/actual-seven-op-1/pins.json",
+    "bytes": 33529,
+    "sha256": "7dcbdbccf16df1daf7ca092f2a0774f132f9524df5eab5f24fb3d80fec3ed3ef"
+  },
+  "tool_ref": {
+    "bytes": 8804,
+    "path": "evidence/qualification/calibration-epoch-input-renewal-v5/renew.py",
+    "sha256": "4aed436756715282feb9b884a57d019cac716d2d6504025e9f42d42564926207"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/3dd0b12eb119493799549cf744898654/terminal.json",
+    "bytes": 1075,
+    "sha256": "67d95b9c2826562102d0b9570f1c46b93d19f96d50fedb933761120e6f3b296a"
+  },
+  "identity_refs_checked": 15,
+  "python_refs_checked": 53,
+  "original_full_get_receipts_checked": 32,
+  "original_full_get_object_bytes": 6932308562,
+  "prior_gate_provenance": {
+    "input-heads": {
+      "changed_inputs_unique_saved_snapshot_verified": 10,
+      "snapshot_records": 104,
+      "outputs_checked": 1
+    },
+    "inputs": {
+      "changed_inputs_unique_saved_snapshot_verified": 10,
+      "snapshot_records": 104,
+      "outputs_checked": 1
+    }
+  },
+  "current_source": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "current_build": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+  "current_canonical": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+  "retained_runtime": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "mapped_original_freeze": {
+    "bytes": 15030096,
+    "path": "evidence/source/objects/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74"
+  },
+  "original_manifest_binding": true,
+  "producer_argv_and_logsha_joined": true,
+  "fresh_remote_head_performed": false,
+  "fresh_remote_full_get_performed": false,
+  "recommendation": "Root may separatelyreviewexactpins/toolforofflineinputgateREBIND; source-onlyrecommendationnotactualapproval. Actualapplymustrevalidateallcontext/priorpointers/nativearchivedvalidatorsunderrealnativecontrols.",
+  "limits": [
+    "Allreadswere source/savedmetadataandoriginalsmallproofreceipts; nodatasetbodydownload/reverification, noheavyfullsource/nativevalidator rerun.",
+    "Successfulproducerperformedactualnativevalidators; reviewchecksreceiptsandarchivedidentityjoinswithoutrepeatingthem.",
+    "Historicalproofprovenance isnotnewremoteGET/HEAD orcloud/queryadmission.",
+    "Gatesunchangedbyreviewer; noSDK/lock/ACK/reserve access."
+  ],
+  "root_execution_approval": false,
+  "gates_written": false
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_RECOMMENDATION_FOR_SEPARATE_ROOT_CANONICAL_ISSUANCE_REVIEW_NOT_APPROVAL",
+  "findings": [],
+  "candidate_ref": {
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/qualification.candidate.json",
+    "bytes": 1046063,
+    "sha256": "50d20e5a0b3dade58c1835dc401642f55ef6b6821b4810d1b143e95cc2e4fd42"
+  },
+  "proof_ref": {
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof.json",
+    "bytes": 4360681,
+    "sha256": "5cd31d5934378949a9412a9635206ace628e23bc8c1c9f92ea00a44bc0d5b13a"
+  },
+  "reviewed_plan_ref": {
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/plan.reviewed.json",
+    "bytes": 33398,
+    "sha256": "5d9932d5392ac36a825730b887a1d7d17cb4892467fee7aa19fad469a183826b"
+  },
+  "pending_template_ref": {
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/issuance-review.pending.json",
+    "bytes": 1756,
+    "sha256": "9502e3c5c7be382ee502a74ab4df3b50f2544ee10a6982a779ae9cd67dc41ce7"
+  },
+  "prior_canonical_ref": {
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "bytes": 1002953,
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "action_terminal_refs": [
+    {
+      "path": "evidence/actions/7aa0b74a4b644c99b0fe16cd56a5a7d0/terminal.json",
+      "bytes": 1489,
+      "sha256": "117d82252d1f245509870ce614a3b821118551cd1ed11c739b504da096b4fc02"
+    },
+    {
+      "path": "evidence/actions/22ae8ab6738a4a098dd6323c7b25f024/terminal.json",
+      "bytes": 1428,
+      "sha256": "e6a0654d1946528248026e68a293e5798be7bcae4385f71acc312697bd8f4113"
+    },
+    {
+      "path": "evidence/actions/73e6ad1c46e34ec8b75c5c306a82ea67/terminal.json",
+      "bytes": 1272,
+      "sha256": "ac2375df3266def7fc180a1caa3f91181db61acbec5f318939c5138aa23848d5"
+    }
+  ],
+  "verified": {
+    "prior_rows_preserved_verbatim": 1613,
+    "added_evidence_rows": 6,
+    "added_six_actual_bytes_hashes_verified": true,
+    "total_rows": 1619,
+    "accepted_readiness_count": 40,
+    "accepted_readiness_ids_identical_to_prior": true,
+    "current_source": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+    "current_build": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+    "retained_generic_runtime": {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+      "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+    },
+    "worker_and_layer_identity_match_prior": true,
+    "main_campaign_admitted": false,
+    "fresh_runtime_qualification_claimed": false,
+    "disposable_validation": {
+      "aws_calls": 0,
+      "candidate_sha256": "50d20e5a0b3dade58c1835dc401642f55ef6b6821b4810d1b143e95cc2e4fd42",
+      "canonical_modified": false,
+      "reserve_access": false,
+      "scope": "DISPOSABLE_TEMP_ROOT_ONLY",
+      "status": "PASS",
+      "validators": [
+        "campaign.telemetry_resource_contract",
+        "campaign.require_telemetry_allocation_qualification"
+      ]
+    },
+    "three_native_action_argv_start_child_exit_logsha_joins": true,
+    "postfreeze_gate_and_terminal_hash_joins": true,
+    "pending_template_sha_matches_disposable_stdout": true
+  },
+  "recommendation": "Root may issue a DISTINCT exact issuance review after readingthisassessment and currentpreconditions; use unchangedactualissuer foratomiccanonicalwrite andproductionpostvalidators. Thisartifactisnotrootapproval.",
+  "limitations": [
+    "Metadata/snapshot/evidence joins only; no expensive nativevalidator/sourcebody map ortest rerun. Actualsourceproof anddisposableproductionvalidatorsare supportedbytheir genuineSUCCEEDEDreceipts, notrerunbyreviewer.",
+    "Nestedhistoricalpreparation/issuer fields remainancestry; actualnewtop-levelsource/build/epochplan/currentrebind refs andissuanceprecondition areseparatelybound. No oldnestedvalueisrelabelednewruntime.",
+    "Pendingtemplate remainsPENDING_ROOT_REVIEW withblankreviewer; permission-shapedfields donotapproveexecution.",
+    "Canonical notissuedbyreviewer; main/scientific/cloudadmission andremaining gates remainpending. Reserve notopened."
+  ],
+  "sdk_calls": 0,
+  "locks": 0,
+  "native_validator_reruns": 0,
+  "canonical_written": false,
+  "root_approval": false
+}

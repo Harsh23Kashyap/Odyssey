@@ -1,0 +1,6 @@
+{
+  "candidate_sha256": "50d20e5a0b3dade58c1835dc401642f55ef6b6821b4810d1b143e95cc2e4fd42",
+  "precondition_sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398",
+  "proposed_sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+  "status": "READY_TO_REPLACE_AFTER_REVIEW"
+}

@@ -1,0 +1,24 @@
+{
+  "canonical_issuance": false,
+  "checks": [
+    "All68snapshots exact current bytes and64managed plus4subjects",
+    "Actual freeze03ce/build e313 and seven-install authority checked",
+    "Whole finite21459delta identity derived and checked separately from7installation operations",
+    "Unchanged worker/layer native identities independently verified",
+    "Old canonical c806 with1613rows preserved; no fresh readiness or runtime qualification claimed"
+  ],
+  "cloud_admission": false,
+  "independent_review_ref": {
+    "bytes": 3361,
+    "path": "evidence/qualification/calibration-canonical-seven-op-plan-independent-review-v1/review.json",
+    "sha256": "2344b742b0d615748d149752dc51203eecc8d2d0129df9e9faea44001fde0c4c"
+  },
+  "proposed_plan_ref": {
+    "bytes": 33169,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/plan.proposed.json",
+    "sha256": "4133b88f59bc36ba17edb74c677499f990c41435b9019027ae98e11e191c184c"
+  },
+  "reserve_access": false,
+  "reviewed_utc": "2026-11-01T12:57:37.888923+00:00",
+  "status": "ROOT_AGENT_REVIEW_APPROVED_EXACT_CANONICAL_PLAN_NOT_ISSUANCE"
+}

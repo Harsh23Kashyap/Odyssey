@@ -1,0 +1,56 @@
+{
+  "cancelled_selector_terminal_ref": {
+    "bytes": 1316,
+    "path": "evidence/actions/e1e4896b442d4106874eb4762f097874/terminal.json",
+    "sha256": "e2689fa5048cbab7f9f8140e196630854a5923fa3f0656346d0f7618c0b77c08"
+  },
+  "checks": [
+    "Exact plan/context hashes and pinnedV2tool match",
+    "Genuine producerstart/commandexit/logSHA/stdoutplanref joins; read-onlyproducer uses pinnedplan fullhash/stat",
+    "Everyselectedrow freshmetadata/devinode/modeuidgidmtimectime/flags0/nlink1/sizebounds/fivescope/norelease/nosymlink matches",
+    "Selectedpath+inode disjointprotectedrefs; allselectedpaths disjointactualfreeze live+archivedclosure",
+    "97protectedentriescurrentbytesorabsence verified;ACKabsent",
+    "Actualselectorcancellation genuineFAILED/exit-15, not fabricatedCANCELLED orsuccess"
+  ],
+  "counts": {
+    "allocated_gross_bytes": 7431270400,
+    "existing_protected_bodies_fresh_sha_verified": 93,
+    "protected_absences_verified": 4,
+    "protected_context_entries": 97,
+    "selected": 1892,
+    "source_freeze_rows": 45971
+  },
+  "findings": [],
+  "limits": [
+    "No selectedbodyrehash/compression/discovery/SDK/operationalrootlock/sourcevalidator byreviewer. Protectedbodieshashedonly; sourceclosure paths examined, not rehash45971sourcebodies.",
+    "Recordedproducer did selectedfullSHA; reviewvalidatedmetadata/provenance not1892fullSHAagain."
+  ],
+  "plan_ref": {
+    "bytes": 655518,
+    "path": "evidence/qualification/transparent-host-compression-actual-plan-v1/plan.json",
+    "sha256": "825b62c47ba68d4bf4b07a044ab348a89b15a96182d5396e331ec251e2cb2068"
+  },
+  "producer_terminal_ref": {
+    "bytes": 743,
+    "path": "evidence/actions/9948b71d284844199c4cccbfdacdaad9/terminal.json",
+    "sha256": "d0dde9360c3c654bbed4d491c706f84b973d48923310c9a5d1883788606004ac"
+  },
+  "proposed_context_ref": {
+    "bytes": 40399,
+    "path": "evidence/qualification/transparent-host-compression-protected-context-v1/context.proposed.json",
+    "sha256": "4b8bd00d8df38cdd2ba55f4fcf3ec1562d9fe3c3e95fdeaa7bca1146628cfbad"
+  },
+  "remaining_root_requirements": [
+    "Proposedcontext planref/count null; actualrootreview mustbind exactplanref/count1892 while preservingproposedhistory.",
+    "Confirmoldselectorchildrenstopped andrepeatlsof/no_compiler/bytehash/stat/protectedchecks underactualcampaignlock.",
+    "Rootexplicitrestorativepolicy+completeprotectedrefs/tool/plan/censusargvreview required; noapplyapprovalhere.",
+    "7.43GBgrossallocationnotreclaimguarantee; finalactualfreebeforeANYdispatch, alloldstatbounddeleteproposalsstale."
+  ],
+  "schema_version": 1,
+  "source_review_ref": {
+    "bytes": 2994,
+    "path": "evidence/qualification/transparent-host-cache-compression-independent-review-v2/review.json",
+    "sha256": "f0338d2155e725029ba676580fc1e14da3b765da8872e3d4d9dc3711a13bd867"
+  },
+  "status": "INDEPENDENTLY_RECOMMENDED_EXACT_BYTE_PRESERVING_COMPRESSION_PLAN_NOT_ROOT_APPROVAL"
+}

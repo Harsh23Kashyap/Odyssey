@@ -1,0 +1,35 @@
+{
+  "accepted_readiness_count": 40,
+  "action": "ISSUE_CANONICAL_LOCAL_QUALIFICATION",
+  "added_evidence_rows": 6,
+  "allow_atomic_canonical_write": true,
+  "allow_rollback_on_validator_rejection": true,
+  "bridge_proof_sha256": "5cd31d5934378949a9412a9635206ace628e23bc8c1c9f92ea00a44bc0d5b13a",
+  "build_manifest_sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+  "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/qualification.candidate.json",
+  "candidate_sha256": "50d20e5a0b3dade58c1835dc401642f55ef6b6821b4810d1b143e95cc2e4fd42",
+  "canonical_precondition_sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398",
+  "compatibility_sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03",
+  "disposable_validation": {
+    "aws_calls": 0,
+    "candidate_sha256": "50d20e5a0b3dade58c1835dc401642f55ef6b6821b4810d1b143e95cc2e4fd42",
+    "canonical_modified": false,
+    "reserve_access": false,
+    "scope": "DISPOSABLE_TEMP_ROOT_ONLY",
+    "status": "PASS",
+    "validators": [
+      "campaign.telemetry_resource_contract",
+      "campaign.require_telemetry_allocation_qualification"
+    ]
+  },
+  "fresh_runtime_qualification_claimed": false,
+  "issuer_source_sha256": "df506026eb8e75691ef3278554c41c668ef174637607e050638e8e3fd3029ef2",
+  "main_campaign_admitted": false,
+  "normal_campaign_qualification_guard": "PASSED_IN_DISPOSABLE_VIEW",
+  "preserved_evidence_rows": 1613,
+  "reviewer": "Root agent, direct exact ancestry and six-body review after independent recommendation 7ee46ddca468aa41aa30830be94c08130a69baaf3d6934d11eed01654d8f4e30",
+  "sidecar_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+  "source_freeze_sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "status": "APPROVED",
+  "total_evidence_rows": 1619
+}

@@ -1,0 +1,101 @@
+{
+  "action_terminal_ref": {
+    "bytes": 1440,
+    "path": "evidence/actions/20666dddab134720bfb220f466fbf397/terminal.json",
+    "sha256": "467d764110f2ca4e67bb53906f3e464b50610a2d7d0a8ea5314ff0e1cbcb4eeb"
+  },
+  "actual_postfreeze_proof_ref": {
+    "bytes": 4360681,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof.json",
+    "sha256": "5cd31d5934378949a9412a9635206ace628e23bc8c1c9f92ea00a44bc0d5b13a"
+  },
+  "added_evidence_refs": [
+    {
+      "bytes": 8741,
+      "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof-immutable-inputs/compatibility-receipt.bin",
+      "sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03"
+    },
+    {
+      "bytes": 7298681,
+      "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof-immutable-inputs/current-sidecar.bin",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "bytes": 15135345,
+      "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof-immutable-inputs/current-source-freeze.bin",
+      "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof-immutable-inputs/current-build-manifest.bin",
+      "sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5"
+    },
+    {
+      "bytes": 17441,
+      "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof-immutable-inputs/previous-generation-index.bin",
+      "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d"
+    },
+    {
+      "bytes": 4360681,
+      "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/postfreeze-proof.json",
+      "sha256": "5cd31d5934378949a9412a9635206ace628e23bc8c1c9f92ea00a44bc0d5b13a"
+    }
+  ],
+  "candidate_ref": {
+    "bytes": 1046063,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/qualification.candidate.json",
+    "sha256": "50d20e5a0b3dade58c1835dc401642f55ef6b6821b4810d1b143e95cc2e4fd42"
+  },
+  "canonical_ref": {
+    "bytes": 1046097,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe"
+  },
+  "checks": {
+    "all_six_added_bodies_fresh_size_sha": true,
+    "canonical_candidate_delta_exact_issuer_annotations_only": true,
+    "main_admitted_false_fresh_runtime_false_no_aws": true,
+    "native_action_start_command_exit_log_stdout_completion_joins": true,
+    "old1613_evidence_exact_prefix_plus6_equals1619": true,
+    "rollback_receipt_absent": true,
+    "source_build_freeze_verify_success_receipts_bound": true
+  },
+  "command_exit_ref": {
+    "bytes": 1027,
+    "path": "evidence/actions/20666dddab134720bfb220f466fbf397/command-exit.json",
+    "sha256": "fad4138de81fa745f7a58f4f56ef2a4e368a28b6d3d9b3fbfcabda0798403c1a"
+  },
+  "findings": [],
+  "history_ref": {
+    "bytes": 1002953,
+    "path": "evidence/qualification/history/telemetry-allocation-x86.json.c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398.json",
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "issuance_complete_ref": {
+    "bytes": 511,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/issuance-action/issuance-complete.json",
+    "sha256": "f18c8eeb3d5ff41193ec937eeaf37321c297a062f5c60be5c8f60cb8bf8003a5"
+  },
+  "issuance_started_ref": {
+    "bytes": 320,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/issuance-action/issuance-started.json",
+    "sha256": "f1f23687ffd6b8d895fafcaad477c773f45ebd05b2148e78515cf0b04620c060"
+  },
+  "issuer_ref": {
+    "bytes": 20344,
+    "path": "evidence/qualification/calibration-epoch-canonical-renewal-v10/issue_epoch_qualification.py",
+    "sha256": "df506026eb8e75691ef3278554c41c668ef174637607e050638e8e3fd3029ef2"
+  },
+  "limits": [
+    "No whole validators or source/native scan rerun; existing genuine successful issuance records and exact local body hashes checked.",
+    "No SDK, operational lock, source/gate change, reserve read or admission granted."
+  ],
+  "observed_utc": "2026-11-01T13:06:27.991504+00:00",
+  "root_review_ref": {
+    "bytes": 1896,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/issuance-review.approved.json",
+    "sha256": "483136527cabec0d5d698726d3d5842ddfb94a00a70ab7c01d4d4da5fcdc523f"
+  },
+  "schema_version": 1,
+  "status": "INDEPENDENTLY_VERIFIED_ACTUAL_CANONICAL_LOCAL_ISSUANCE_NOT_FRESH_RUNTIME_OR_MAIN_ADMISSION"
+}

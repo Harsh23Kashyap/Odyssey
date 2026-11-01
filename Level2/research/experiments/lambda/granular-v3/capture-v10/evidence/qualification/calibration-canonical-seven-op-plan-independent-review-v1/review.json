@@ -1,0 +1,74 @@
+{
+  "accepted_readiness_ids": 40,
+  "actual_build_manifest_ref": {
+    "bytes": 7610,
+    "path": "evidence/build/manifest.json",
+    "sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5"
+  },
+  "actual_source_freeze_ref": {
+    "bytes": 15135345,
+    "path": "evidence/source/freeze.json",
+    "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+  },
+  "canonical_modified": false,
+  "cloud_admission": false,
+  "compatibility_ref": {
+    "bytes": 4181448,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/compatibility.actual.json",
+    "sha256": "7c3c251eb1f1028fb826760e8665b64591d189d5b11f35cc7e41d83c49ffecbe"
+  },
+  "effective_controller_delta_count": 21459,
+  "effective_controller_delta_sha256": "f1f5307cd161644b75502050f480ede8ef48c9e5d83223ae4fffffd294662323",
+  "findings": [],
+  "limits": [
+    "Effective21459delta is wholehistoricalfinite bridge, not7latestoperations",
+    "All68snapshot/currentbody hashes and boundedauthorityrefs verified; no native source-map/body validator rerun",
+    "Actualsuccessful producer attests strictcompatibility; savednative previous/current manifests independentlyjoined",
+    "Plan remains proposed/unreviewed; genuine rootplanreview/postfreezeproof/candidate/disposablevalidation/issuance required",
+    "Prior1613canonical unchanged; no canonicalstatusrewrite/newscientificdata fabricated"
+  ],
+  "managed_hashes_verified": 64,
+  "native_worker_layer_identity_equal": true,
+  "plan_ref": {
+    "bytes": 33169,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-seven-op-1/plan.proposed.json",
+    "sha256": "4133b88f59bc36ba17edb74c677499f990c41435b9019027ae98e11e191c184c"
+  },
+  "preserved_prior_evidence_rows": 1613,
+  "prior_canonical_ref": {
+    "bytes": 1002953,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "producer_action_terminal_ref": {
+    "bytes": 1157,
+    "path": "evidence/actions/c5fd54758b7941a2b726e0d4c9470762/terminal.json",
+    "sha256": "8cfb2d934b77305cbb05760f46735ee1b917a93fde225471b03d89b74439a74e"
+  },
+  "schema_version": 1,
+  "seven_operation_install_action_ref": {
+    "bytes": 1336,
+    "path": "evidence/actions/a54c867f670a4620941579a7ba4c3c20/terminal.json",
+    "sha256": "fd799d47089f7c8e25d4cf7553e13cbfd2f16715eeaf68ffc6e9ec26e415dc38"
+  },
+  "source_contract_references": {
+    "contract_ref": {
+      "bytes": 9393,
+      "path": "python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+    },
+    "review_pointer_ref": {
+      "bytes": 233,
+      "path": "python/calibration_epoch_auditor_review.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+    },
+    "review_ref": {
+      "bytes": 17381,
+      "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+      "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+    }
+  },
+  "source_subjects_verified": 68,
+  "status": "ACTUAL_PROPOSED_PLAN_EVIDENCE_GO_ROOT_REVIEW_REQUIRED_NOT_CANONICAL_ISSUANCE",
+  "worker_input_set_sha256_recorded": "ec6cd7a83f8f9650e6f8662c4c255b901522617be81ee19089a4cb71058331b3"
+}
