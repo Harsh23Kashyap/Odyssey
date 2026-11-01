@@ -1,0 +1,105 @@
+{
+  "checks": [
+    "Exact native320dSTARTED/success/argv/source+operations+actualplan+rootpreservereview+sourceplaninputs/all5219outputbyte refs joined by independently rerun frozenvalidator.",
+    "1049historical proofs retain exact failed38ca928+faileded318121 origins and historical timing labels, no oldactionoutputclaim.",
+    "594fresh original/encoded GET SHA/length/EOF/close/metadata proofs joined every peroperation receipt and conditionalPUT; sequence1192 global ids contiguous below3564.",
+    "TwounknownPUT attempts at1188/1231 followed by definitive404 GET and boundedsecondconditionalPUT+completeGET success; no unknownrequestID invented/no ambiguoussuccess claim.",
+    "Everycurrent original stat identity and135protectedrefs pass; bothold retained spool fullSHA bindings checked; no freshtxspools/FAILED.",
+    "Nativeproducer full source/originalbody pre/post guards attest checks; review intentionally does not repeat expensive source/body kernel."
+  ],
+  "failed_operation_records": [
+    {
+      "attempt": 1,
+      "error_type": "NoSuchKey",
+      "http_status": 404,
+      "index": 1188,
+      "operation": "GET",
+      "request_id": "XQ68WSHCBV3W40YH",
+      "sdk_retry_attempts": 0
+    },
+    {
+      "attempt": 1,
+      "error_type": "ConnectionClosedError",
+      "http_status": null,
+      "index": 1188,
+      "operation": "PUT",
+      "request_id": null,
+      "sdk_retry_attempts": null
+    },
+    {
+      "attempt": 1,
+      "error_type": "NoSuchKey",
+      "http_status": 404,
+      "index": 1231,
+      "operation": "GET",
+      "request_id": "2K6HWEG4E66G1A0J",
+      "sdk_retry_attempts": 0
+    },
+    {
+      "attempt": 1,
+      "error_type": "ConnectionClosedError",
+      "http_status": null,
+      "index": 1231,
+      "operation": "PUT",
+      "request_id": null,
+      "sdk_retry_attempts": null
+    }
+  ],
+  "findings": [],
+  "independent_readonly_validator": {
+    "elapsed_seconds_observed": 4.8901,
+    "exit_code": 0,
+    "fresh": 594,
+    "historical": 1049,
+    "old_spool_sha_checked": true,
+    "operations": 1192,
+    "protected_refs": 135,
+    "total": 1643,
+    "unknown_put_final_proofs": 0
+  },
+  "limits": [
+    "No duplicateGET/SDK/lease/currentselectedbodyhash/fullsourcekernel/unlink byreviewer.",
+    "Historical1049 recorded GET proofs not newly re-observed remoteavailability. Unversioned storage noObjectLock/permanence claim.",
+    "Actual distinctrootreclaimreview/nativecompleteconsumer/fullpreunlink guards still mandatory. No queryadmission or floorgain promise."
+  ],
+  "operation_counts": {
+    "GET:FAILED": 2,
+    "GET:SUCCEEDED": 594,
+    "PUT:FAILED": 2,
+    "PUT:SUCCEEDED": 594
+  },
+  "proof_summary": {
+    "all_originals_present": true,
+    "fresh_encoded_bytes": 937144147,
+    "total_original_bytes": 4839490950
+  },
+  "refs": [
+    {
+      "bytes": 1316752,
+      "path": "evidence/actions/320d64309df042f198873228762ec6a9/terminal.json",
+      "sha256": "0e516cce3121b48663011660d40e0a228d1484e62780cdd09cdc31bda019359f"
+    },
+    {
+      "bytes": 3074,
+      "path": "evidence/actions/320d64309df042f198873228762ec6a9/started.json",
+      "sha256": "2d1692157a859623978a603967c826ac9481ceaccaa52cf322077197a01a8ea7"
+    },
+    {
+      "bytes": 5687700,
+      "path": "evidence/qualification/compiler-cache-gzip-bounded-continuation-transactions/actual-preserve-v4-1/TERMINAL.json",
+      "sha256": "8c81a8f1a05e1d0ca66381a0ec3e4efd7bdf3bed7a51baa2844f7a05bce6ca0e"
+    },
+    {
+      "bytes": 1759611,
+      "path": "evidence/qualification/compiler-cache-gzip-bounded-continuation-transactions/actual-preserve-v4-1/INTENT.json",
+      "sha256": "7c17e5c020e54ae69a7d6368b62a997c69675eb352db3f5fee25dac26cdb5c6b"
+    },
+    {
+      "bytes": 5259,
+      "path": "evidence/qualification/main-bounded-preservation-review-tool-v1/review.py",
+      "sha256": "e2ea8d962a1d4d8ea880d8bd7e8aea0e27bd5dbc94ad376706875dc6358a6d4a"
+    }
+  ],
+  "schema": "BOUNDED_ACTUAL_PRESERVATION_REVIEW_V1",
+  "status": "GO_ALL1643_ORIGIN_BOUND_RESTORATION_PROOFS_NOT_RECLAIM_APPROVAL"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "CORRECTED_ROOT_CONTEXT_READ_ONLY",
+  "capture_date": "2026-11-02",
+  "canonical_root": "granular-v3 parent phase root",
+  "supersedes": "capture-v10/evidence/qualification/historical-normalization-current-audit-v1/AUDIT.md only as to claimed absent export path",
+  "verified": {
+    "source_bundle_files": 54,
+    "destination_bundle_files": 54,
+    "export_payload_files": 53,
+    "payload_bytes_declared": 1085982193,
+    "receipt_action_id": "27d85f3f15b848c1bd985867c9a34f9b",
+    "receipt_status": "SUCCEEDED",
+    "receipt_exit_code": 0,
+    "manifest_receipt_payload_path_size_sha_matches": 53,
+    "source_alias_inode_matches": 0,
+    "normalized_metric_rows": 1251536,
+    "dispatches": 4222,
+    "observations": 4222,
+    "successful_observations_scope": 3874,
+    "successful_nonempty_operator_metric_payloads": 3834
+  },
+  "six_extra_parent_bundle_paths": [
+    "build-preservation/bootstrap",
+    "build-preservation/build-manifest.json",
+    "build-preservation/build.log",
+    "build-preservation/package_worker.py",
+    "build-preservation/source-diffs/python__analyze.py.diff",
+    "build-preservation/worker.zip"
+  ],
+  "limits": [
+    "No large payload opened or freshly hashed",
+    "Source-only hardlink candidate removed; no actual aliases created",
+    "Historical action input snapshot exporter SHA differs from current exporter code SHA; execution provenance is snapshot"
+  ],
+  "references": {
+    "export_manifest": "evidence/historical-import/EXPORT-MANIFEST.json",
+    "export_index": "evidence/historical-import/v2/index.json",
+    "source_index": "evidence/historical/v2/index.json",
+    "action_terminal": "evidence/actions/27d85f3f15b848c1bd985867c9a34f9b/terminal.json",
+    "v4_audit": "capture-v10/evidence/historical-import/phase3-2-operator-audit-v4/audit.json"
+  }
+}

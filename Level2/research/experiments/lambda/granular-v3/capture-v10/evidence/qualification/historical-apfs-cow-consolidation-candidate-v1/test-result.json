@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 10,
+  "elapsed_seconds": 1.693,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/historical-apfs-cow-consolidation-candidate-v1 -p 'test_*.py'",
+  "scope": "Tiny real temporary macOS APFS fixtures only; no actual selected payload hashes/clones, SDK or operational lease.",
+  "development_failures_preserved_in_note": [
+    "Initial os.listxattr unavailable on this interpreter; replaced with exact bounded Darwin libc xattr ABI.",
+    "Initial generic index collector found seven of 42 entries; corrected explicit current_preserved_path/original_recovered schema and metadata-only 53/95 lineage checks passed."
+  ]
+}

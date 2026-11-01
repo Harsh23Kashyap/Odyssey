@@ -1,0 +1,13 @@
+{
+  "finding": {
+    "description": "roots(CAPTURE) calls safe(capture,'.'); Path('.').parts is empty and safe requires nonempty parts, so every real prepare/apply CLI invocation fails before native actions import/STARTED/payload hash. Tiny core APFS tests did not exercise roots/CLI.",
+    "file": "cow.py",
+    "function": "roots",
+    "origin": "Root actual CLI invocation",
+    "priority": "P2",
+    "required": "Canonicalroot+ancestor symlink check directly in roots, preserve strict safe references; add actual roots(CAPTURE) regression without payload operations."
+  },
+  "scope": "No actualpayload/SDK/lease/clone by reviewer; source-only failure not data mutation.",
+  "status": "REVISE_SUPERSEDES_V1_SOURCE_GO",
+  "supersedes_review_sha256": "99c3445969215fbc98376330874119b12b84f1a8386cc7812afaffb00fd8afab"
+}

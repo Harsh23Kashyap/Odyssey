@@ -1,0 +1,1 @@
+{"attempt":1,"elapsed_ns":132695708,"error_type":"ConnectionClosedError","global_operation":279,"http_status":null,"index":1188,"operation":"PUT","put_observation":{"http_status":null,"request_id":null,"request_id_available":false,"sdk_retry_attempts":null},"request_id":null,"request_id_available":false,"sdk_retry_attempts":null,"status":"FAILED"}

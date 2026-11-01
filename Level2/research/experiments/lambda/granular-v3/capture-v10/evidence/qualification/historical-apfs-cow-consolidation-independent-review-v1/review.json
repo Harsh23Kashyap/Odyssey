@@ -1,0 +1,44 @@
+{
+  "ABI_review": {
+    "clone_flags13": "CLONE_NOFOLLOW1|CLONE_ACL4|CLONE_NOFOLLOW_ANY8, no NOOWNERCOPY",
+    "headers": [
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/clonefile.h",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/xattr.h"
+    ],
+    "limits": "64KiBnames/16MiBvalue each; xattrVALUE SHA and fullACL lines compared; no fallback",
+    "prototypes": "clonefile char*,char*,uint32\u2192int; listxattr char*,void*,size_t,int\u2192ssize_t; getxattr char*,char*,void*,size_t,uint32,int\u2192ssize_t",
+    "xattr_flags65": "XATTR_NOFOLLOW1|XATTR_NOFOLLOW_ANY64"
+  },
+  "checks": [
+    "Exact53 source/export pair census+original successful export STARTED/terminal/payloadmanifest/index joins; optional42 exactcrosscapture census/index/existingexportSHA gives95destinations. Index/manifests excluded fromreplacement.",
+    "Source originalpath remains; sourcefullstat exceptreadatime checked, nlink10 fixture unchanged. PrivateCOW destination stage distinctinode/nlink1 with no hardlink/copy fallback.",
+    "EverypairbothoriginalSHA beforeprepare/apply; stage twicefullSHA plus modeuidgidflags/ACL/xattrVALUE guards; destinationatime/mtime restored afterlaststagehash. Inode/ctime/birth/allocation changes explicit.",
+    "Sameparent exclusiveclone stage and nofollowany; fsyncstage/parent then atomicdirfdreplace; postsource/dest metadata checked. Failure retains stage/progress/manualreconciliation, noblindresume or false rollback.",
+    "GenuinefutureplanAction argv/inputs/outputmembership/rootexactreview nootherwriters required; protectedsource/build/config/gates/STOP/noACK checked and destination-contextoverlap refuses.",
+    "Separate resource flock is not campaignlock; explicitoperator quiescence required, lsof/compilerchecks alone do not guaranteeabsenceofarbitrarywriters."
+  ],
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 868,
+    "path": "evidence/qualification/historical-apfs-cow-consolidation-candidate-v1/inventory.json",
+    "sha256": "7179c4ce1f234501028894ebc659e717857822029872825c210fa85d24d0a47b"
+  },
+  "limits": [
+    "No actual53/95payloadbodyread/hash/clone, SDK/operationallease/source/gate change by reviewer.",
+    "Nativeprepare/apply/full actualprotectedcontext integration UNRUN. SourceGO is not actualplan/rootapproval.",
+    "Readatime effect only on source is explicit; no absoluteatimepreservationclaim.",
+    "xattr enumeration does not request XATTR_SHOWCOMPRESSION; internalfilesystemcompression representation not asserted byteidentical, logicalbody andflags visiblemetadata are guarded.",
+    "Root must not omit required destination-overlapping authority merely to bypassprotecteddestinationrefusal.",
+    "Freeafter observed only, no guaranteednetgain/48GiB/queryadmission."
+  ],
+  "schema": "BOUNDED_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_AND_TINY_APFS_FIXTURES_ONLY_NOT_OPERATIONAL_APPROVAL",
+  "tests": {
+    "count": 10,
+    "exit_code": 0,
+    "independent": true,
+    "scope": "Actual tiny APFS clone/private writes/nlink10/xattr/ACL/errorfixtures; no selectedpayloads",
+    "warnings": "error"
+  },
+  "tool_sha256": "d4d5f14bff8766057e00d2c4bdb613206d3c88dd93c404f0c222a9dd9b9bbdb4"
+}

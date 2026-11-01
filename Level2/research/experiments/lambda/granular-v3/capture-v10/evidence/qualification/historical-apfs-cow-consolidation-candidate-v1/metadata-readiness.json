@@ -1,0 +1,18 @@
+{
+  "status": "CENSUS_MANIFEST_INDEX_RECEIPT_METADATA_JOINS_ONLY_NOT_PAYLOAD_VERIFICATION",
+  "results": [
+    {
+      "include_capture_duplicates": false,
+      "pairs": 53,
+      "declared_bytes": 1085982193
+    },
+    {
+      "include_capture_duplicates": true,
+      "pairs": 95,
+      "declared_bytes": 2072589812
+    }
+  ],
+  "actual_payloads_hashed": 0,
+  "actual_clones": 0,
+  "earlier_unfrozen_failure": "Initial index collector omitted explicit current/expected recovered source-object schema; corrected collector, no body/proof relaxation."
+}

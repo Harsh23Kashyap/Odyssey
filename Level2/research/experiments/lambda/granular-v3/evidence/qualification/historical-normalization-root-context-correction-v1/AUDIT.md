@@ -1,0 +1,21 @@
+# Historical normalization audit context correction
+
+Captured 2026-11-02. This corrects the root selection in `capture-v10/evidence/qualification/historical-normalization-current-audit-v1/AUDIT.md`; that initial audit remains untouched and is superseded only for its claim that the planned export path is absent. The canonical journal is at the parent granular-v3 phase root, and its unprefixed `evidence/...` paths resolve here, not inside `capture-v10`.
+
+## Correct root and export evidence
+
+At this canonical root, the source bundle `evidence/historical/v2/` contains 54 regular files and no symlinks; the planned alias bundle `evidence/historical-import/v2/` also contains 54 regular files. `evidence/historical-import/EXPORT-MANIFEST.json` and the journaled action terminal both exist.
+
+The original manifest declares 53 copied payloads totaling 1,085,982,193 bytes plus a rewritten index. All 53 declared payload paths currently exist and match the manifest's recorded sizes; the action receipt contains 55 outputs and all 53 payload output path/size/SHA records exactly agree with the manifest. This is a metadata/reference join to historical receipt evidence; no large payload body was read or freshly hashed. `lstat` showed all 53 source/alias pairs have different inodes and each destination has `nlink=1`, consistent with the journaled byte-verified copy, not hard-link aliases.
+
+Small-file SHA-256 checks: canonical source index `6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344`; exported index `6e5d90420d18fd37f8add3fe2f6455250078190d3b5698082acd42aeb7477336`; export manifest `07926f85c5196a78980d3c585f531388a2d3f0010ef57faa6a92c4d742dbe722`; action terminal `39d654ef692cf98715adaf8f3f6e2505a4ed528a446806221e2d7651164dc706`. The action is `27d85f3f15b848c1bd985867c9a34f9b`, operation `export-historical-import`, status `SUCCEEDED`, exit 0. Its input snapshot preserves the exact executed exporter source at SHA `675b195cc8ad7b62d3fee8c61bc196cc610a9bac27c054b7a83ab5701a0a8c49` (7,132 bytes). The current `python/export_historical_import.py` is 9,146 bytes with SHA `2835fdccce3bcf6d448384726e5b04d92f9f19b1254f315b20c99dae58e20cc0`, so the current source is not byte-identical to the executed version; the action snapshot, not current code, is execution provenance.
+
+The apparent 48-versus-54 discrepancy came from inspecting `capture-v10/evidence/historical/v2`, a narrower nested R10 bundle. Its path inventory differs from the parent bundle by these six files under `evidence/historical/v2/build-preservation/`: `bootstrap`, `build-manifest.json`, `build.log`, `package_worker.py`, `source-diffs/python__analyze.py.diff`, and `worker.zip`. Their combined logical size is 98,864,436 bytes. No content in these files was read or hashed. This is a phase-root difference, not evidence that the parent source bundle lost files.
+
+## Normalization and count interpretation
+
+The parent canonical source and exported indices both record 4,222 dispatches, 4,222 observations and 1,251,536 normalized operator metric rows. Their operator-metrics entry declares SHA `2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965`, also recorded by the v4 phase 3.2 audit in `capture-v10/evidence/historical-import/phase3-2-operator-audit-v4/audit.json` (SHA `be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7`). That audit's status is `AUDITED_WITH_SCOPE_GAP_RECORDED` and it reports exact raw-to-normalized conservation. This review did not read or hash the normalized JSONL body.
+
+The prior count clarification remains valid: 3,874 denotes successful discovery, confirmation and readiness observations; the v4 audit records 3,834 successful nonempty operator-metric payloads. Forty successful readiness observations and 240 calibration observations lack operator metrics. Direct historical Parquet decoding remains `NOT_INSTRUMENTED_IN_HISTORICAL_CAMPAIGN`; source reproducibility remains `PARTIAL`; operator timings remain overlapping observations rather than disjoint wall-time stages.
+
+No new aliases, copies, SDK calls, source edits, or action records were made. The source-only hard-link exporter candidate created during the mistaken-root investigation was removed before any actual-bundle hashing or linking; it must not be used.

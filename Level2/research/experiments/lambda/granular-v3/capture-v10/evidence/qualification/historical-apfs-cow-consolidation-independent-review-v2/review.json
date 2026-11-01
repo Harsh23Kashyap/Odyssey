@@ -1,0 +1,25 @@
+{
+  "delta": "Only executable change replaces invalid safe(dot) with direct existingdirectory/no symlinkancestor/canonicalroot validation; strict reference safe unchanged.",
+  "findings": [],
+  "inherited_scope": "Prior clone/xattr ABI, fixed53/95lineage, stage/body/metadata/atomic/error semantics reviewed under99c344 source review; CLI blocker superseded separately.",
+  "inventory_ref": {
+    "bytes": 868,
+    "path": "evidence/qualification/historical-apfs-cow-consolidation-candidate-v2/inventory.json",
+    "sha256": "d9aa203ef8df46e81a5399c771ab8d386ce647fc2fc8eb3ca49140fa3c93d18f"
+  },
+  "limitations": [
+    "No actualpayloadhash/clone/nativeprepare/apply/SDK/lease by reviewer.",
+    "Full nativeprepare/context/action/apply roundtrip remains UNRUN despite corrected roots and noargsCLI route.",
+    "Actualcontext139refs must be genuinely supplied/reviewed for V2 source; oldconstructor code pins not silently relabelled.",
+    "Separate exactrootapproval/nootherwriters/context/fullpairpreflight still required; no netfree/admission claim."
+  ],
+  "resolved_review_sha256": "ff58ac6076c327fd334da3267c3c5906e1362e30b2e36c7df227260566c5a03d",
+  "status": "GO_SOURCE_ONLY_ROOTS_CORRECTION_NOT_OPERATIONAL_APPROVAL",
+  "tests": {
+    "count": 13,
+    "exit_code": 0,
+    "includes": "actual roots(CAPTURE) metadata + wrong/symlinkaliases + noargs realCLI argument boundary + prior tiny APFS fixtures",
+    "independent": true,
+    "warnings": "error"
+  }
+}

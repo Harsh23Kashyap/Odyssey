@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "all1643_original_paths_absent": true,
+    "both_oldspool_sha_pass": true,
+    "current_source_freeze_fresh_native_verified": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+    "done": 1643,
+    "genuine_native_started_success_argv_inputs_outputs": true,
+    "genuine_root_review_and_complete_preservation_consumer_join": true,
+    "no_failed_marker": true,
+    "protected135_pass": true,
+    "started": 1643
+  },
+  "findings": [],
+  "free_gauge": {
+    "floor_bytes": 51539607552,
+    "floor_met_observation": false,
+    "free_bytes": 50156118016,
+    "observed_utc": "2026-11-01T23:09:07.807934+00:00",
+    "observed_utc_ns": 1793574547808437000
+  },
+  "harness_note": "Initial exactargv assertion omitted actual --preservation-ref ordering; corrected to actual fullrecorded argv. Also corrected stale predecessor terminal-label expectation to actual V4 label; no action/source changes.",
+  "limits": [
+    "No repeatGET/SDK/lease/selectedoriginalbodyhash/unlink byreviewer.",
+    "Freshsource_authority explicitly allowed by parent, no g.validate_source_plan/originalpresentkernel afterdeletion.",
+    "Gross recorded allocations not equated to observed netfree; floorobservation is not campaignadmission.",
+    "Historical proofs remain prior GET observations, not future storage permanence."
+  ],
+  "refs": [
+    {
+      "bytes": 811839,
+      "path": "evidence/actions/e82f52c3f0174fe49b368bcfd125a26a/terminal.json",
+      "sha256": "928b905490e239ba97f171cf169255c97eb575371dabafccfaec1107a3010c19"
+    },
+    {
+      "bytes": 3410,
+      "path": "evidence/actions/e82f52c3f0174fe49b368bcfd125a26a/started.json",
+      "sha256": "e8fc95a85f13bd32dd9a2e47a4688b552a8d6dbfa8b56ba8bafd3f727f587101"
+    },
+    {
+      "bytes": 57,
+      "path": "evidence/qualification/compiler-cache-gzip-bounded-continuation-transactions/actual-reclaim-v4-1/TERMINAL.json",
+      "sha256": "139d31876f9321d52bff41a05cf21afdc0576c106b31547edf54c0d49d3263b2"
+    },
+    {
+      "bytes": 2089,
+      "path": "evidence/qualification/compiler-cache-gzip-bounded-continuation-transactions/actual-reclaim-v4-1/INTENT.json",
+      "sha256": "2856787304517a631d8bfc85767581789e19984f1b29fe69934c5e4d45c4c645"
+    },
+    {
+      "bytes": 1782,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/root-reclaim-review-after-actual-preservation.json",
+      "sha256": "5832b2470e4670fa03e5965c7aa3a3f1673917d1e6d45982dfaadb546661f3e7"
+    },
+    {
+      "bytes": 5687700,
+      "path": "evidence/qualification/compiler-cache-gzip-bounded-continuation-transactions/actual-preserve-v4-1/TERMINAL.json",
+      "sha256": "8c81a8f1a05e1d0ca66381a0ec3e4efd7bdf3bed7a51baa2844f7a05bce6ca0e"
+    }
+  ],
+  "schema": "BOUNDED_ACTUAL_RECLAIM_REVIEW_V1",
+  "status": "GO_EXACT1643_RECLAIMED_REMOTE_PROOFS_RETAINED_NOT_QUERY_ADMISSION"
+}

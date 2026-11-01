@@ -1,0 +1,31 @@
+{
+  "schema": "SOURCE_ONLY_CANDIDATE_INVENTORY_V1",
+  "status": "FROZEN_SOURCE_ONLY_NOT_OPERATIONAL_APPROVAL",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5230,
+      "sha256": "806d2a38f22cdb2f4132165d8433d94b3c14705ae0d05d1abac030a7d74ed5fe"
+    },
+    {
+      "path": "cow.py",
+      "bytes": 23430,
+      "sha256": "d4d5f14bff8766057e00d2c4bdb613206d3c88dd93c404f0c222a9dd9b9bbdb4"
+    },
+    {
+      "path": "metadata-readiness.json",
+      "bytes": 554,
+      "sha256": "0c47bf767787a3985c3e7ab25917c852e720907dba260b1f1469d0b6e7272247"
+    },
+    {
+      "path": "test-result.json",
+      "bytes": 699,
+      "sha256": "0bfde08316d7b41c599b2b5e840319a0fdc8338345dcc4dae768407b8eabc306"
+    },
+    {
+      "path": "test_cow.py",
+      "bytes": 6161,
+      "sha256": "2954e8b5f15ea8907164433d141a282d75ac41a2435867ffc68456adeee28c42"
+    }
+  ]
+}

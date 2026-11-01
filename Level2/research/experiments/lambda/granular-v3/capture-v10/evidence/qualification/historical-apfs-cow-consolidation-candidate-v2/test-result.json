@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 13,
+  "elapsed_seconds": 1.887,
+  "scope": "Inherited ten tiny APFS fixtures plus actual fixed-root metadata/no-args CLI and temporary symlink ancestry tests; no payload or native preparation callback."
+}
