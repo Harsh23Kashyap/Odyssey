@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_NAMESPACE_ONLY_COMPILER_S3_SOURCE_NOT_ACTUAL_EXECUTION_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/inventory.json",
+    "bytes": 1713,
+    "sha256": "2fdde96533488176145895d1142a138eccb1ac3df4239631d99af77660a0d9f5"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "bytes": 23294,
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "prior_v2_source_review_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-independent-review-v2/review.json",
+    "bytes": 3415,
+    "sha256": "1be1f1b8b3a977331356248b58743c32915466d9bc2cf6e7b3a747b83c5fe4f7"
+  },
+  "config_ref": {
+    "path": "config/campaign.json",
+    "bytes": 11084,
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "test_result": {
+    "collected_cases_passed": 29,
+    "warnings_as_errors": true,
+    "scope": "tinyfakeS3/nativeactiontemporaryfixturesonly"
+  },
+  "verified_delta": "ExecutableV2source isbyte-identicalafterONLYexactPREFIXconstantreplacement. AllV2scope/provenance/fullGET-before-laterunlink/owner/checksum/lease/source/protected/liveness/partialrecoveryguards unchanged.",
+  "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10",
+  "s3_preservation_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/host-compiler-cache/sha256/",
+  "compatibility": "Newprefixisexactconfiguredaws.artifact_prefix plusqualification/host-compiler-cache/sha256/. Bucket/account/profile/region unchanged; notnewpermission/IAMproof.",
+  "limits": [
+    "Newactualplan/source/input/toolhashbindings/rootreviewrequired; oldV2prefixplanorproofcannotbereusedasnewV3namespaceauthority.",
+    "Existingoldprefixobjects/failedreceiptsnotrewritten; no actualremoteexistence/accessclaim.",
+    "NoSDK/actualpreservation/reclaim/lease/bodyplanhash orprotectedsource/reserve mutationbyreviewer."
+  ],
+  "actual_execution_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "python/controller.py",
+    "bytes": 179922,
+    "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+  },
+  {
+    "path": "python/campaign.py",
+    "bytes": 86417,
+    "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+  },
+  {
+    "path": "python/worker_roles.py",
+    "bytes": 24037,
+    "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+  },
+  {
+    "path": "python/auxiliary_roles.py",
+    "bytes": 11066,
+    "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+  },
+  {
+    "path": "python/model_production_adapter/controller_bridge.py",
+    "bytes": 597,
+    "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+  },
+  {
+    "path": "python/actions.py",
+    "bytes": 17402,
+    "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+  }
+]

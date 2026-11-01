@@ -11,7 +11,7 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Next dependencies:** retained-calibration deployment adoption passed. Offline readiness inspection passed40of40cells with zero work. Its guarded zero-dispatch gate renewal is running, alongside offline stress inspection. Their platform gates, operator mapping, zero-query calibration renewal and corrected platform-calibration collection follow. Overhead/fault capture and full qualification still precede auxiliary/main capture. Disk recovery must restore the unchanged dispatch floor before any benchmark invocation. The generic and calibration worker identities remain distinct.
+- **Next dependencies:** retained-calibration deployment adoption passed. Offline readiness inspection passed40of40cells with zero work. Its guarded zero-dispatch gate renewal returned PAUSED_LOCAL_ARCHIVE_CACHE with zero attempts and remains failed. Stress offline inspection also passed14completed plus2separately infeasible cells. The readiness-first queued recovery order was incorrect because the disk guard applies even to zero work; both dependent queues stopped before mutation. The approved restoration-only compression transaction is now running directly under the released native lock, before any renewal retry. Their platform gates, operator mapping, zero-query calibration renewal and corrected platform-calibration collection follow. Overhead/fault capture and full qualification still precede auxiliary/main capture. Disk recovery must restore the unchanged dispatch floor before any benchmark invocation. The generic and calibration worker identities remain distinct.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
 Updated from current evidence at 2026-11-01T13:51:36.711240+00:00. This panel summarizes checkpoints; it grants no new admission.
@@ -126803,11 +126803,23 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | baba324d4ad846ce90fd9ed6ac5a6e2a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/baba324d4ad846ce90fd9ed6ac5a6e2a/terminal.json) |
 | b1186a37735e4cf28f5f333889fc0a90 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b1186a37735e4cf28f5f333889fc0a90/terminal.json) |
 | f0b002d6bcf345468813ee60943146bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f0b002d6bcf345468813ee60943146bc/terminal.json) |
-| 507d1b7efdfe431ab6ddb8921a4d2d78 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/507d1b7efdfe431ab6ddb8921a4d2d78/started.json) |
+| 507d1b7efdfe431ab6ddb8921a4d2d78 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/507d1b7efdfe431ab6ddb8921a4d2d78/terminal.json) |
 | 23f061c8fcf849c1b21fe0efd9f7cbcf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/23f061c8fcf849c1b21fe0efd9f7cbcf/terminal.json) |
 | b141e889e11d401ab4bb03d9e69ea4af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/terminal.json) |
 | 788bd67df2e046eca624ab1397b851a6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/788bd67df2e046eca624ab1397b851a6/terminal.json) |
 | 48e06364c0a04b929b9c08bcad64ab52 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/48e06364c0a04b929b9c08bcad64ab52/terminal.json) |
+| 668fd50a630d4712ac558b41cbe5ce8b | readiness | FAILED | [receipt](capture-v10/evidence/actions/668fd50a630d4712ac558b41cbe5ce8b/terminal.json) |
+| 83b47d2e84df42c8b771480d4afa7d8a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/83b47d2e84df42c8b771480d4afa7d8a/terminal.json) |
+| d488e9669a41440697b42a94296d8e9c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d488e9669a41440697b42a94296d8e9c/terminal.json) |
+| 8caea99b028b4227a49c233fac5b1b62 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8caea99b028b4227a49c233fac5b1b62/terminal.json) |
+| 3ac9ffe59d9d4f62bdac57c42969ce75 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3ac9ffe59d9d4f62bdac57c42969ce75/terminal.json) |
+| aa3b4a3e4c414d91aee95cad6f0b21c3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/aa3b4a3e4c414d91aee95cad6f0b21c3/terminal.json) |
+| 4065b8f7a3b74c7bb973a7c432eda587 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4065b8f7a3b74c7bb973a7c432eda587/terminal.json) |
+| f777bb535f0042b69c0036b9415af12a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f777bb535f0042b69c0036b9415af12a/terminal.json) |
+| 321134f647194a0dbc4904b7d9c60ada | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/321134f647194a0dbc4904b7d9c60ada/terminal.json) |
+| 33f41058bfdb4a50aa75bf1d8f3cb251 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/33f41058bfdb4a50aa75bf1d8f3cb251/terminal.json) |
+| 456eba41abe440419aff4704821a71a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/456eba41abe440419aff4704821a71a1/terminal.json) |
+| 8a6c45ab1f1347539c1fd344c2f79000 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8a6c45ab1f1347539c1fd344c2f79000/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -234822,7 +234834,7 @@ python3 -B evidence/qualification/transparent-host-compression-actual-plan-v2/pr
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 507d1b7efdfe431ab6ddb8921a4d2d78</summary>
+<details><summary>engineering-command · FAILED · 507d1b7efdfe431ab6ddb8921a4d2d78</summary>
 
 **Why:** Renew readiness gate with genuine native zero-work run_block, successful offline cohort inspection, exact current calibration deployment and unchanged guarded ledgers
 
@@ -234834,9 +234846,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T14:03:28.573870+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T14:03:28.573870+00:00 · **UTC completion:** 2026-11-01T14:17:00.962677+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -234844,8 +234856,10 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py', '--block', 'readiness', '--pins', 'evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/pins.json', '--pins-sha', '0c72ba7e2f2093a35f400061e13f49fa4d89137eff45dc7a72b5e7d50906dd38', '--apply', '--review', 'evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/root-review.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/507d1b7efdfe431ab6ddb8921a4d2d78/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/507d1b7efdfe431ab6ddb8921a4d2d78/terminal.json)
 
 </details>
 
@@ -234954,6 +234968,342 @@ python3 -B evidence/qualification/transparent-host-compression-combined-plan-v1/
 
 
 [Machine receipt](capture-v10/evidence/actions/48e06364c0a04b929b9c08bcad64ab52/terminal.json)
+
+</details>
+
+<details><summary>readiness · FAILED · 668fd50a630d4712ac558b41cbe5ce8b</summary>
+
+**Why:** Execute genuine native zero-work run_block with query/auditor dispatch entrypoints disabled and before/after ledger identities checked. No timing rows or attempts are added; live configuration/archive reads remain normal validation.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpPEkhpe/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py' --block readiness --apply --review evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/root-review.json --pins '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/pins.json' --pins-sha 0c72ba7e2f2093a35f400061e13f49fa4d89137eff45dc7a72b5e7d50906dd38
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:14:08.615244+00:00 · **UTC completion:** 2026-11-01T14:17:00.897295+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "NATIVE_ZERO_WORK_RESULT_REQUIRED:state='PAUSED_LOCAL_ARCHIVE_CACHE';new_attempts=0", "type": "ValueError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/668fd50a630d4712ac558b41cbe5ce8b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 83b47d2e84df42c8b771480d4afa7d8a</summary>
+
+**Why:** Wait for exact readiness success then execute only reviewed combined cache compression under native lock, no query dispatch and no retry
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/transparent-host-compression-combined-plan-v1/after_readiness.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:14:17.029924+00:00 · **UTC completion:** 2026-11-01T14:17:01.859927+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/transparent-host-compression-combined-plan-v1/after_readiness.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/83b47d2e84df42c8b771480d4afa7d8a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d488e9669a41440697b42a94296d8e9c</summary>
+
+**Why:** After exact successful reviewed compression, run only serial zero-query stress renewal, readiness/stress platform reads and operator mapping; stop on first failure, protect all original ledgers/indices/control
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/transparent-host-compression-combined-plan-v1/after_compression_gates.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:16:07.467504+00:00 · **UTC completion:** 2026-11-01T14:17:03.841348+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/transparent-host-compression-combined-plan-v1/after_compression_gates.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d488e9669a41440697b42a94296d8e9c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8caea99b028b4227a49c233fac5b1b62</summary>
+
+**Why:** Restore disk first after readiness correctly paused at local-cache floor; execute existing exact approved combined compression in fresh namespace, zero query calls
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-host-cache-compression-candidate-v4/compress.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan evidence/qualification/transparent-host-compression-combined-plan-v1/plan.json --plan-sha256 87799b144986867fda43385b3a869a02a049900ded315322b9f3c52d00b75067 --execute-reviewed-compression --review evidence/qualification/transparent-host-compression-combined-plan-v1/root-review.json --review-sha256 3d4ca4cf56ff3c08915dfb2f889e90a51bc1883a7cb4fa3bd341b1a52acff3b7 --transaction-relative evidence/qualification/transparent-host-compression-transactions/combined-reviewed-v4-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:18:17.697349+00:00 · **UTC completion:** 2026-11-01T14:39:12.397518+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8caea99b028b4227a49c233fac5b1b62/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3ac9ffe59d9d4f62bdac57c42969ce75</summary>
+
+**Why:** Root-authorized read-only exact214closed-action-snapshot plus3historicaltext fallback plan through reviewedV5 typedguard/fullSHA/stat/lsof; noSDK/lock/compression/apply
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-closed-text-fallback-plan-v1.prepare.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:40:04.730751+00:00 · **UTC completion:** 2026-11-01T14:40:07.780917+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/transparent-closed-text-fallback-plan-v1.prepare.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3ac9ffe59d9d4f62bdac57c42969ce75/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · aa3b4a3e4c414d91aee95cad6f0b21c3</summary>
+
+**Why:** Full post-transaction reconciliation of2429current/sourcecachebodies, modes/timestamps and102protectedrefs; verify actualremainingdiskshortage without implyingqueryadmission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-host-compression-combined-reconciliation-v1/verify.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:43:34.980656+00:00 · **UTC completion:** 2026-11-01T14:43:35.076875+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/transparent-host-compression-combined-reconciliation-v1/verify.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/aa3b4a3e4c414d91aee95cad6f0b21c3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4065b8f7a3b74c7bb973a7c432eda587</summary>
+
+**Why:** Reconcile all2429payloads and preserved identity fields; retain actual transaction allocation observations and separately record changed allocation gauges, never backfill history
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-host-compression-combined-reconciliation-v2/verify.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:46:51.587297+00:00 · **UTC completion:** 2026-11-01T14:47:13.308741+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4065b8f7a3b74c7bb973a7c432eda587/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f777bb535f0042b69c0036b9415af12a</summary>
+
+**Why:** Root-authorized NEW V7 read-only exact214snapshot+3historical fallback plan after completedV4/fullpostreconciliation; full alias guard/SHA/stat/lsof, no apply SDK campaign lock or hidden retry
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-closed-text-fallback-plan-v7.prepare.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T14:49:11.829165+00:00 · **UTC completion:** 2026-11-01T14:50:14.751005+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f777bb535f0042b69c0036b9415af12a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 321134f647194a0dbc4904b7d9c60ada</summary>
+
+**Why:** Root fresh full217payload/nativealias/metadata/protected verification of reviewed fallback plan; no mutation or query admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-closed-text-fallback-plan-v7/root_verify.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:02:19.560457+00:00 · **UTC completion:** 2026-11-01T15:02:22.309658+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/321134f647194a0dbc4904b7d9c60ada/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 33f41058bfdb4a50aa75bf1d8f3cb251</summary>
+
+**Why:** Applyexactindependentlyreviewed217closedpublictextlosslesscompression, preserveallpayloads andpriorstatobservations; noqueryadmissionordelete
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/transparent-host-cache-compression-candidate-v7/compress.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan evidence/qualification/transparent-closed-text-fallback-plan-v7/plan.json --plan-sha256 18a29e48d1460bb1778b8f8b9bde72548ef4a75a93f1b83c463569d59e0a707e --execute-reviewed-compression --review evidence/qualification/transparent-closed-text-fallback-plan-v7/root-review.json --review-sha256 e4452cdf285f75a8f4b486ce3da5e3a4e6c1e5592e6375e656d82b12b90e9fd2 --transaction-relative evidence/qualification/transparent-host-compression-transactions/closed-text-reviewed-v7-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:04:08.317473+00:00 · **UTC completion:** 2026-11-01T15:06:06.119169+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/transparent-host-cache-compression-candidate-v7/compress.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10', '--plan', 'evidence/qualification/transparent-closed-text-fallback-plan-v7/plan.json', '--plan-sha256', '18a29e48d1460bb1778b8f8b9bde72548ef4a75a93f1b83c463569d59e0a707e', '--execute-reviewed-compression', '--review', 'evidence/qualification/transparent-closed-text-fallback-plan-v7/root-review.json', '--review-sha256', 'e4452cdf285f75a8f4b486ce3da5e3a4e6c1e5592e6375e656d82b12b90e9fd2', '--transaction-relative', 'evidence/qualification/transparent-host-compression-transactions/closed-text-reviewed-v7-1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/33f41058bfdb4a50aa75bf1d8f3cb251/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 456eba41abe440419aff4704821a71a1</summary>
+
+**Why:** Fully reconcile215completedpayloads and2untouchedhistoricaloriginals, provefailedstageexactduplicate beforeanytemporarycleanup; oldfailurepreserved
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/closed-text-v7-partial-reconciliation-v1/verify.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:18:31.767793+00:00 · **UTC completion:** 2026-11-01T15:18:34.700832+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/456eba41abe440419aff4704821a71a1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8a6c45ab1f1347539c1fd344c2f79000</summary>
+
+**Why:** Removeonlyownedfailed764MBtemporarycopy afterfullreconciliationprovesidenticalretainedoriginal; preserveexactmetadata/payloadalias/failure, nooriginalorquerydataremoved
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/closed-text-v7-redundant-stage-cleanup-v1/cleanup.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:20:19.782698+00:00 · **UTC completion:** 2026-11-01T15:20:21.544524+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8a6c45ab1f1347539c1fd344c2f79000/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -240314,3 +240664,55 @@ V3 compression source independent review SHA `e5e067ed16404a44dd735daf3e558c41cd
 ### 14:05 UTC status checkpoint
 
 The requested30-minute table reports overall completion and remaining percentage as Not yet verified, with Estimate pending qualification. No milestone-weighted denominator or defensible full-campaign cadence exists yet. Readiness gate renewal and stress offline inspection remain live. V4 typed-workspace compression source passed independent review SHA `d1cc9573016b0b37e8b3da2aa493eeab5ed0398e41d51cf656deb56417da338a`; it retains the operational capture root and restricts a separate locator to seven explicit project debug-cache subtrees. A new read-only extended-plan preparation is authorized, not actual compression. It does not expand the existing five-scope plan or change benchmark admission. Historical stat seals must be accounted for before any extended apply; content preservation alone does not preserve inode/ctime/flags.
+
+### Combined storage transaction proposal reviewed without relabeling history
+
+Stress offline inspection `23f061c8fcf849c1b21fe0efd9f7cbcf` succeeded:16 cells,14 completed, zero dispatch work; its two established infeasible cells remain separate outcomes. No failed or incomplete measurement became zero-time data.
+
+The remaining1813 plan and separate616 workspace plan remain immutable. Root created one new exact union to avoid two separate execution passes. Genuine producer `48e06364c0a04b929b9c08bcad64ab52` freshly checked all2,429 bodies and metadata plus94 protected references, with no duplicate physical paths/inodes or protected collisions. The combined plan SHA is `87799b144986867fda43385b3a869a02a049900ded315322b9f3c52d00b75067`. Independent combined-plan review SHA `ce710a1c68d84a78e83fb601d2f4933857365bd6fc4938b98ca7245878450f9f` passed; it distinguishes V2 and V4 planning sources from the proposed V4 executor. Distinct root review SHA `3d4ca4cf56ff3c08915dfb2f889e90a51bc1883a7cb4fa3bd341b1a52acff3b7` binds the exact union, executor and102 protected references. A new transaction is pending the live readiness action releasing the native lock; it is not an old-transaction resume.
+
+The extra workspace locators are limited to seven named debug-cache subtrees. Independent review verified no selected overlap with current03ce or retained4e/8e source-freeze live/archive paths and qualified build-artifact locators. Historical stat observations keep their original-time meaning; changed inode/ctime/flags/allocation will be recorded and future stat/deletion proposals must refresh. No historical receipt is rewritten. There is no promise that compression alone restores48GiB.
+
+### Exact dependency-following compression command started
+
+To avoid idle time between dependent local operations, engineering action `83b47d2e84df42c8b771480d4afa7d8a` is waiting on the exact current readiness outer action `507d1b7efdfe431ab6ddb8921a4d2d78`. The command is `capture-v10/evidence/qualification/transparent-host-compression-combined-plan-v1/after_readiness.py`. It waits at most one hour for that genuine terminal, requires SUCCESS and a current native readiness gate with40 completed cells, zero new attempts and all four zero-dispatch guards, then rechecks exact tool/plan/root-review hashes. Only then can it launch the fixed reviewed compression command under the native lock and a new `combined-reviewed-v4-1` transaction. Any dependency failure, changed input, existing transaction or preservation error refuses; there is no retry, query invocation or old-transaction resume. The action is currently waiting, not a compression-success claim. Root must not start stress gate apply concurrently with this queued lock owner.
+
+### Readiness cache-floor pause corrected the recovery order
+
+Readiness outer action `507d1b7efdfe431ab6ddb8921a4d2d78` and native action `668fd50a630d4712ac558b41cbe5ce8b` failed with the persisted native state `PAUSED_LOCAL_ARCHIVE_CACHE`, zero new attempts and reason `VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY`. Native output was saved before the eligibility check rejected it; no readiness gate was fabricated. The two dependency-following queues stopped on that genuine failure, before starting compression or downstream gates.
+
+The ordering mistake was requiring readiness success before storage recovery, although native readiness enforces the same storage floor even when its cohort has no remaining work. The original exact compression root review required only release of that action's native lock; it did not require a readiness gate for this restoration-only operation. With the lock released, root started the unchanged reviewed V4 command directly in the still-new `combined-reviewed-v4-1` namespace (handle10971). No source or gate was weakened. After actual storage recovery and a new recovery check, a new supervised zero-work renewal may be considered; the paused attempt remains failed and will not be relabeled.
+
+Static recurrence audit `native-map-classifier-recurrence-audit-v1` found that full native-map validation is per ordinary capture operation, rather than per ordinary query attempt. Calibration has separate per-dispatch checks, but its remaining zero-renewal makes no dispatches. Therefore the current gate latency should not be multiplied by every future benchmark query, and no speculative source-performance patch is being installed.
+
+### Bounded fallback design — preserve evidence bytes, reduce physical storage
+
+The user's standing instruction authorizes autonomous engineering and asks us to avoid questions for routine choices. The brainstorming skill was read to EOF; its clear-spec and just-build exceptions apply. No approval ceremony or memory update is introduced.
+
+Three storage approaches were considered. Dataset eviction is rejected:32manifestpaths share26physical inodes through564names, so deleting one alias reclaims no blocks and risks historical/offline consumers. Additional large debug and release-intermediate inventories offer zero and about24MB respectively, insufficient for a multi-gigabyte gap. The bounded fallback is transparent filesystem compression of closed JSON evidence copies, preserving every content byte and logical path. Metadata-only inventories identified214ordinary completed-action input snapshots (about1.72GBallocated) and three explicitly named historical JSONL files (about0.98GBallocated). Gross allocation is not promised savings.
+
+V5 will add separate typed locators for those two roles, preserving the existing ordinary evidence resolver and native campaign lock. Closed-action snapshots require a genuine unsealed terminal and matching pinned descriptor/terminal identities; full content hashes must match descriptor SHA filenames. Native descriptors omit a byte count, so lengths are fresh filesystem observations, never invented descriptor claims. Historical JSONL selection is limited to the three named closed files; only that role permits up to2GiB, with the same bounded staging-headroom guard. Ownership, single-link, no-symlink, exact scope, device, protected path/inode, lsof, full-byte/metadata and durable per-file outcome checks remain. No deletion, broad evidence-directory selector or automatic resume is added. Generated fixtures cover refusals and byte preservation.
+
+This is source preparation only. The active V4transaction is unchanged. Actual fallback application requires a demonstrated remaining free-space shortfall, a fresh complete file/protected-context plan, independent review and exact root review. Historical inode/ctime/flags/allocation changes must be recorded without rewriting original-time observations; future stat/deletion seals must refresh.
+
+### V4 storage transaction completed; actual capacity still insufficient
+
+Engineering action `8caea99b028b4227a49c233fac5b1b62` succeeded. Transaction `combined-reviewed-v4-1` completed all2,429 planned outcomes:2,426 same-byte replacements and three unchanged originals with retained no-benefit stages; zero failed files. The sum of per-file allocated-block reductions was9,067,642,880bytes, with6,381,568bytes of retained skipped staging. This is a gross per-file accounting value, not an assertion of equal net physical recovery. At14:40UTC actual available space was48,840,769,536bytes, below the unchanged51,539,607,552-byte dispatch floor by2,698,838,016bytes. No gate or benchmark invocation is admitted by this completion. Full post-transaction body/metadata/protected-reference reconciliation is running in handle65682.
+
+The V5 source passed independent review SHA `2f27c130aa97e961127d89ee922c19d5443cd9e0eba458b13a6e121eb569b981`, but its fresh read-only plan action `3ac9ffe59d9d4f62bdac57c42969ce75` failed before producing a plan. A genuine native descriptor contained two identical rows for one content-addressed snapshot; V5 assumed exactly one match. The failure and diagnosis are preserved under `transparent-closed-text-fallback-plan-failure-v1`. This is a metadata-shape mismatch, not evidence of corrupt snapshot content. No fallback compression or SDK call occurred.
+
+The native producer stores snapshots by SHA and appends a descriptor for each original input, so one blob can legitimately have repeated witnesses, including distinct public originals with identical bytes. A V6 source correction will validate every matching native input witness, require the same archived path and SHA for all, reject any conflicting or sensitive alias before snapshot access, and preserve the complete descriptor unchanged. It will not choose just the first safe row or invent a descriptor byte count. The fallback still requires source review, a fresh complete plan, the demonstrated shortfall and an exact root review before application.
+
+The14:40UTC requested table reports overall completion and remaining percentage as Not yet verified and ETA as Estimate pending qualification; no unsupported percentage is substituted for storage or test counts.
+
+Recorded 2026-11-01T15:28:24.304078+00:00
+
+### Storage recovery reconciliation and S3 compiler-cache preservation
+
+The combined V4 compression transaction is complete. Full reconciliation action `4065b8f7a3b74c7bb973a7c432eda587` succeeded, with result SHA `af26f5561de3e6dd675226701bf727e271cd0ccd2772fb3134761e3008575b5b`. All 2,429 payloads and required metadata were checked; 149 later allocation-gauge changes were recorded separately, without replacing historical observations. Independent actual review SHA `b0cfc90c3cfe031257b89cfe9ab99cef39f4112b8dc452c5c60e07f549ed904a` passed.
+
+Closed-text V7 action `33f41058bfdb4a50aa75bf1d8f3cb251` remains FAILED after 215 completed replacements. File index 215 failed with COPY_NOT_COMPRESSED before replacing its original; index 216 was unstarted. Full partial reconciliation `456eba41abe440419aff4704821a71a1` succeeded, result SHA `932545b33cf625972a24a096fa5595f439eab1319ed8002e633bc353ce126700`. Exact redundant staging cleanup `8a6c45ab1f1347539c1fd344c2f79000` removed only the verified duplicate temporary copy; the historical operator-metrics JSONL original remains intact. These are storage outcomes, not benchmark or qualification successes.
+
+The next recovery operation is S3 preservation of a finite set of unqualified compiler intermediates, followed by separately reviewed local cache reclamation. Source V2 passed independent review `1be1f1b8b3a977331356248b58743c32915466d9bc2cf6e7b3a747b83c5fe4f7`; V3 changes only the destination prefix to the actual campaign prefix. Root verified that executable diff directly. No SDK upload or cache deletion has yet occurred. Actual read-only plan preparation and independent prefix review are delegated in parallel. Every selected body must receive a complete S3 GET and SHA-256 verification before any separate reclaim authorization. Worker executables, source closures, qualified artifacts, datasets, raw measurements and reserve content are excluded.
+
+Readiness renewal remains failed with PAUSED_LOCAL_ARCHIVE_CACHE and zero new attempts. Its offline inspection and stress offline inspection passed, but those facts do not renew the native gates. The unchanged dispatch floor remains 51,539,607,552 bytes. A current df observation still falls below that floor. No benchmark query is authorized by this maintenance work.

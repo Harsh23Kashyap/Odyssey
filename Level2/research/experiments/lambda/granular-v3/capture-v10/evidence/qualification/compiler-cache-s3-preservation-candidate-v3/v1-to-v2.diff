@@ -1,0 +1,89 @@
+--- frozen-v1/cache_s3.py
++++ candidate-v2/cache_s3.py
+@@ -66,11 +66,28 @@
+  sys.path.insert(0,str(root/'python'))
+  from archive import verify_sources
+  return verify_sources(root)
++LAMBDA_DESTINATIONS={'extension_install_path':'/opt/extensions/granular-telemetry','extension_payload_install_path':'/opt/granular-telemetry/telemetry-extension'}
++def build_host_paths(root,document):
++ paths=[]
++ for key,value in document.items():
++  if key in LAMBDA_DESTINATIONS:
++   need(value==LAMBDA_DESTINATIONS[key],'LAMBDA_LOGICAL_DESTINATION_CHANGED');continue
++  if key.endswith('_path')and isinstance(value,str):
++   need(not Path(value).is_absolute(),'ABSOLUTE_BUILD_ARTIFACT_UNSUPPORTED');paths.append(safe(root,value))
++ return paths
++def public_gate_receipt(root,path):
++ need(not any(w in path.name.lower()for w in ('reserve','confirmation')),'PROTECTED_GATE_PRESENT_UNSUPPORTED_NO_READ')
++ gate=json.loads(safe(root,str(path.relative_to(root))).read_bytes());relative=Path(gate['receipt_path'])
++ need(not any(w in str(relative).lower()for w in ('sealed','reserve','confirmation','private')),'SEALED_GATE_RECEIPT_REFUSED_BEFORE_READ')
++ receipt_path=safe(root,str(relative));receipt=json.loads(checked(root,{'path':str(relative),'bytes':receipt_path.stat().st_size,'sha256':gate['receipt_sha256']}))
++ need(not receipt.get('sealed_receipt')and not receipt.get('sensitivity'),'SEALED_GATE_NOT_UNSEALED')
++ return gate,receipt
++
+ def authority_metadata_refs(root):
+  paths=[safe(root,n)for n in ('evidence/source/freeze.json','evidence/build/manifest.json','python/calibration_epoch_runtime_binding.json')]
+  for p in safe(root,'evidence/gates').glob('*.json'):
+   need(not any(w in p.name.lower()for w in ('reserve','confirmation')),'PROTECTED_GATE_PRESENT_UNSUPPORTED_NO_READ')
+-  paths.append(p);gate=json.loads(safe(root,str(p.relative_to(root))).read_bytes());paths.append(safe(root,gate['receipt_path']))
++  gate,_=public_gate_receipt(root,p);paths.append(p);paths.append(safe(root,gate['receipt_path']))
+  return [reference(root,p)for p in sorted(set(paths))]
+ 
+ def excluded_metadata(root,refs):
+@@ -82,14 +99,11 @@
+   for row in document['artifacts']:
+    for key in ('path','archived_path'):names.add(safe(root,row[key]))
+  builds=[safe(root,'evidence/build/manifest.json')]+[safe(root,r['snapshot']['path'])for r in binding['reference_map']if r['original']['path'].endswith('evidence/build/manifest.json')]
+- for path in builds:
+-  for key,value in json.loads(path.read_bytes()).items():
+-   if key.endswith('_path')and isinstance(value,str):
+-    p=Path(value);need(not p.is_absolute(),'ABSOLUTE_BUILD_ARTIFACT_UNSUPPORTED');names.add(safe(root,value))
++ for path in builds:names.update(build_host_paths(root,json.loads(path.read_bytes())))
+  gates=safe(root,'evidence/gates')
+  for path in gates.glob('*.json'):
+   need(not any(w in path.name.lower()for w in ('reserve','confirmation')),'PROTECTED_GATE_PRESENT_UNSUPPORTED_NO_READ')
+-  gate=json.loads(safe(root,str(path.relative_to(root))).read_bytes());receipt=json.loads(checked(root,{'path':gate['receipt_path'],'bytes':safe(root,gate['receipt_path']).stat().st_size,'sha256':gate['receipt_sha256']}))
++  gate,receipt=public_gate_receipt(root,path)
+   for row in receipt.get('inputs',[])+receipt.get('outputs',[]):
+    p=Path(row['path']);p=p if p.is_absolute()else root/p;need(p.is_relative_to(root),'EXTERNAL_GATE_INPUT_UNSUPPORTED');names.add(safe(root,str(p.relative_to(root))))
+  for p in names:
+@@ -189,13 +203,27 @@
+   except BaseException as e:
+    create(tx/'FAILED.json',{'status':'PRESERVATION_FAILED_NO_RECLAIM_NO_RETRY','error_type':type(e).__name__,'message':str(e)[:1024]});raise
+ 
++def preservation_argv(root,plan_ref,tx_relative,python_executable):
++ return [python_executable,str(Path(__file__).resolve()),'--root',str(root),'--plan-ref',encode(plan_ref).decode().strip(),'--execute-preserve','--transaction-relative',tx_relative]
++def validate_preservation_action(root,document,preservation_ref,review):
++ pref=review.get('plan_ref');need(isinstance(pref,dict),'EXACT_PLAN_REF_REQUIRED');need(json.loads(checked(root,pref))==document,'PRESERVATION_PLAN_BODY')
++ action_ref=review.get('preservation_action_terminal_ref');need(isinstance(action_ref,dict),'PRESERVATION_ACTION_REQUIRED');action=json.loads(checked(root,action_ref));argv=action.get('argv',[])
++ need(action.get('schema_version')==3 and action.get('status')=='SUCCEEDED'and action.get('exit_code')==0 and action.get('operation')=='engineering-command'and preservation_ref in action.get('outputs',[]),'PRESERVATION_NATIVE_OUTPUT_REQUIRED')
++ aid=action.get('action_id','');need(re.fullmatch('[0-9a-f]{32}',aid)is not None and action_ref['path']=='evidence/actions/'+aid+'/terminal.json','NATIVE_ACTION_PATH')
++ started=json.loads(safe(root,'evidence/actions/'+aid+'/started.json').read_bytes())
++ need(started.get('status')=='STARTED'and all(started.get(k)==action.get(k)for k in ('schema_version','action_id','operation','argv','cwd','started_utc_ns','inputs'))and action.get('cwd')==str(root)and type(action.get('completed_utc_ns'))is int and action['completed_utc_ns']>=action['started_utc_ns'],'PRESERVATION_STARTED_TERMINAL_JOIN')
++ tool=Path(__file__).resolve();expected=[{'path':str(tool),'sha256':digest(tool)},{'path':str(safe(root,pref['path'])),'sha256':pref['sha256']}]
++ need(action.get('inputs')==expected,'PRESERVATION_TOOL_AND_EXACT_PLAN_INPUTS')
++ tx_relative=str(Path(preservation_ref['path']).parent);need(str(Path(tx_relative).parent)==TX,'PRESERVATION_TX_SCOPE')
++ need(isinstance(argv,list)and argv and argv==preservation_argv(root,pref,tx_relative,argv[0]),'PRESERVATION_EXACT_NATIVE_ARGV')
++ # SDK callback executes in-process: native STARTED/terminal/inputs/outputs,
++ # not fabricated child-process logs or a requirement for a surviving interpreter.
++ return action
++
+ def reclaim(root,document,preservation_ref,review,tx_relative):
+  root=rootpath(root)
+  need(review.get('status')=='ROOT_APPROVED_EXACT_PRESERVED_COMPILER_CACHE_RECLAIM'and review.get('plan_sha256')==sha(encode(document))and review.get('preservation_terminal_ref')==preservation_ref and review.get('tool_sha256')==digest(Path(__file__)),'EXACT_ROOT_REVIEW_REQUIRED')
+- action_ref=review.get('preservation_action_terminal_ref');need(isinstance(action_ref,dict),'PRESERVATION_ACTION_REQUIRED')
+- action=json.loads(checked(root,action_ref));argv=action.get('argv',[])
+- need(action.get('schema_version')==3 and action.get('status')=='SUCCEEDED'and action.get('exit_code')==0 and action.get('operation')=='engineering-command'and preservation_ref in action.get('outputs',[]),'PRESERVATION_NATIVE_OUTPUT_REQUIRED')
+- need(str(Path(__file__).resolve())in argv and '--execute-preserve'in argv and '--execute-reclaim'not in argv and '--root'in argv and argv[argv.index('--root')+1]==str(root),'PRESERVATION_ACTION_SCOPE')
++ validate_preservation_action(root,document,preservation_ref,review)
+  proof=json.loads(checked(root,preservation_ref));need(proof.get('status')=='ALL_SELECTED_ORIGINAL_BODIES_PUT_OR_EXISTING_AND_FULL_GET_VERIFIED_NO_RECLAIM'and proof.get('plan_sha256')==sha(encode(document))and proof.get('files')==len(document['rows']),'ALL_REMOTE_PROOFS_REQUIRED')
+  need(proof.get('aws_identity',{}).get('account')==ACCOUNT,'PRESERVATION_OWNER');need(len(proof.get('proofs',[]))==len(document['rows']),'PROOF_COUNT')
+  for r,p in zip(document['rows'],proof['proofs']):need(p.get('status')=='FULL_GET_SHA256_VERIFIED'and p.get('path')==r['path']and p.get('remote')==r['remote']and p.get('verified_bytes')==r['bytes']and p.get('verified_sha256')==r['sha256'],'REMOTE_PROOF_MISMATCH')
+@@ -226,5 +254,6 @@
+   need(args.preservation_ref and args.review_ref,'RECLAIM_PROVENANCE_ARGUMENTS');pref=json.loads(args.preservation_ref);rref=json.loads(args.review_ref);review=json.loads(checked(root,rref));inputs.extend([safe(root,pref['path']),safe(root,rref['path'])])
+   def callback(directory):
+    reclaim(root,document,pref,review,args.transaction_relative);return {'status':'EXACT_RECLAIM_COMPLETE_S3_ORIGINALS_RETAINED','artifact_paths':list(safe(root,args.transaction_relative).glob('*.json'))}
+- result=run_action(root,'engineering-command',[sys.executable,str(Path(__file__).resolve()),*sys.argv[1:]],callback,inputs=inputs,why='Exact compiler-cache S3 preservation or separately root-reviewed reclaim; no scientific query/raw/source changes.')
++ recorded_argv=preservation_argv(root,json.loads(args.plan_ref),args.transaction_relative,sys.executable)if args.execute_preserve else [sys.executable,str(Path(__file__).resolve()),*sys.argv[1:]]
++ result=run_action(root,'engineering-command',recorded_argv,callback,inputs=inputs,why='Exact compiler-cache S3 preservation or separately root-reviewed reclaim; no scientific query/raw/source changes.')
+  print(json.dumps({'action_id':result['action_id'],'status':result['status']}))

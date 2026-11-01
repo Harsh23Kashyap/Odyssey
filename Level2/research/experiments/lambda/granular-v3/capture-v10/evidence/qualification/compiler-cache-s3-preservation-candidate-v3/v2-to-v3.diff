@@ -1,0 +1,11 @@
+--- frozen-v2/cache_s3.py
++++ candidate-v3/cache_s3.py
+@@ -3,7 +3,7 @@
+ import base64,hashlib,json,os,re,stat,subprocess,uuid
+ ACCOUNT='356764711652';REGION='us-west-1';PROFILE='edinburgh-shyam'
+ BUCKET='harsh-lambda-full-v1-356764711652'
+-PREFIX='qualification/host-cache/lambda-granular-v3-r10/sha256/'
++PREFIX='campaigns/lambda-granular-v3-capture-r10/qualification/host-compiler-cache/sha256/'
+ SCOPES=('target/debug','crates/telemetry-fixed-heap/target/debug','crates/telemetry-shared-ring/target/debug','crates/granular-trace/target/debug')
+ MAX_OBJECT=256*1024**2;MAX_FILES=10000;MAX_TOTAL=16*1024**3;BUFFER=1024**2
+ TX='evidence/qualification/compiler-cache-s3-transactions'

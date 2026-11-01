@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "NAMESPACE_ONLY_SOURCE_SUCCESSOR_NO_ACTUAL_PLAN_OR_SDK",
+  "predecessor_inventory_sha256": "9075dddbd039b31543063ce747cd80a3159451e13ebe4572b5087d5123f5a3fd",
+  "test_result": {
+    "collected": 29,
+    "unique": 19,
+    "exit_code": 0,
+    "warnings_as_errors": true
+  },
+  "exact_executable_delta": "PREFIX constant only",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 12195,
+      "sha256": "46a6d4e26aad29f856f2be67acec5cb1d03ba536f3318481dbebfbdffe224392"
+    },
+    {
+      "path": "SOURCE-AUDIT.md",
+      "bytes": 1148,
+      "sha256": "3267d31a425fdd5b8df4686ef5b67341fd74a7c05504f67edbd24ed7e451cb17"
+    },
+    {
+      "path": "cache_s3.py",
+      "bytes": 23294,
+      "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+    },
+    {
+      "path": "source-refs.json",
+      "bytes": 912,
+      "sha256": "1aa7c7e9d539602fb923dd337834ff690fd90c0008549963402c43a49833aa1f"
+    },
+    {
+      "path": "test_cache_s3.py",
+      "bytes": 7446,
+      "sha256": "a606e9ef2ad19f6436cb11a77cfe9ef45147b62fcf0e077bd83f07855fc9f223"
+    },
+    {
+      "path": "test_namespace.py",
+      "bytes": 694,
+      "sha256": "8f190a2a00327c76c92f424f776af1641a685901832c0511bfaa1900ebab383e"
+    },
+    {
+      "path": "test_v2.py",
+      "bytes": 3769,
+      "sha256": "d4b769d4faffb86cf652a41ba154f6b50dcf054f0d30f6d35e8c92491cbc000f"
+    },
+    {
+      "path": "v1-to-v2.diff",
+      "bytes": 8871,
+      "sha256": "addd4c5495498174274f3b055e87f83b83bca4e6470f95ce14c40cf61048697a"
+    },
+    {
+      "path": "v2-to-v3.diff",
+      "bytes": 683,
+      "sha256": "6a6958483cd55e3772192e4c03523e2889f8f921c81a332b72163217a413d11c"
+    }
+  ]
+}

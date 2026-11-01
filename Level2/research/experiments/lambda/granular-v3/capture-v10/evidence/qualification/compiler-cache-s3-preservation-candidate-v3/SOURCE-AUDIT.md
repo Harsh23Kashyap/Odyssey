@@ -1,0 +1,5 @@
+# No implicit per-query Cargo regrowth
+
+Read-only installed-source inspection: campaign.dispatch1075–1084 launches run_block after normalgates; controller.run_block2435+ loads retainedqualifieddeployment/index, precomputesroles/guards and executesexecute_attempt. controller.execute_attempt2253+ preparesrequest/cache/budget/optionalprediction thenclient.invoke2309, notacompiler. worker_roles.py andauxiliary_roles.py containnosubprocess/cargo invocation. model_production_adapter/controller_bridge.py preparesprediction fromfrozen scientific/model/cataloginputs; noCargo. Models/sourceclosure checks canrereadmetadata butnotrebuildtheseintermediates. Fullnativecurrent/reusedsource/gate footprints muststillbedisjoint inactualfutureplan.
+
+Cargo invocations are explicitcampaign.verify_local402–412/workspace+isolatedtests andcampaign.build471–498/nativequalifiedbuild, notqueryloop. Localfunctionalfixture/toolingor explicitrequalificationcanregrowcachelater; nopromiseofpermanentheadroom. All executables/dylibs/releasebinaries areexcludedregardlessrole. This isstaticcallpath evidence, notactualcaptureexecution/performancequalification.
