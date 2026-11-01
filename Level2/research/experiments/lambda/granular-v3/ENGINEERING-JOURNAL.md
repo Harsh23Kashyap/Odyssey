@@ -10,11 +10,11 @@
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk:** the earlier exact eight-executable lossless reclaim, partial 486-file compiler cleanup and independently reconciled fresh 350-file cleanup remain preserved in the chronological entries. Current free space is 51,625,082,880 bytes at this check; it is not a reservation. The approved dispatch floor remains 51,539,607,552 bytes. The fresh 2 GiB host archive completed: 1,481,913,275 compressed bytes, independently full-decoded to 2,799,504,384 original bytes. Conditional S3 upload/full-GET verification is now running; remote proof and original-image removal are not yet established. The first 1 GiB archive cap failure and exact generated-temporary-spool cleanup are preserved separately.
+- **Disk:** the earlier exact eight-executable lossless reclaim, partial 486-file compiler cleanup and independently reconciled fresh 350-file cleanup remain preserved in the chronological entries. Current free space is 49,942,220,800 bytes at this check during temporary archive/download spooling; it is not a reservation. The approved dispatch floor remains 51,539,607,552 bytes. The fresh 2 GiB host archive completed: 1,481,913,275 compressed bytes, independently full-decoded to 2,799,504,384 original bytes. The conditional S3 upload returned; the full verification download is now running. Remote full-hash/decode proof and original-image removal are not yet established. The first 1 GiB archive cap failure and exact generated-temporary-spool cleanup are preserved separately.
 - **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
-Updated from current local evidence at 2026-11-01T06:03:59.530318+00:00. This panel is a guide to the raw receipts, not a scientific admission or completion claim.
+Updated from current local evidence at 2026-11-01T07:15:09.541558+00:00. This panel is a guide to the raw receipts, not a scientific admission or completion claim.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126707,6 +126707,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9fe47ffa41d7418f8ddb70a2980b155d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fe47ffa41d7418f8ddb70a2980b155d/terminal.json) |
 | 6183f0f31c544eb8baa8528178825fc4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/started.json) |
 | 4cfe3002cbcc48ff985eb2b79977beff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json) |
+| 45b3a07e2028439182569217520ed5f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45b3a07e2028439182569217520ed5f1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231735,6 +231736,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 45b3a07e2028439182569217520ed5f1</summary>
+
+**Why:** Verify that every byte of the removed failed generated archive remains recoverable as an exact prefix of the complete verified archive; read-only archive check, no query or SDK
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/vm-failed-spool-cleanup-v1/prove_prefix.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T07:05:19.372265+00:00 · **UTC completion:** 2026-11-01T07:05:20.056253+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/45b3a07e2028439182569217520ed5f1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -236601,3 +236629,12 @@ Read-only named-profile STS action 9fe47ffa41d7418f8ddb70a2980b155d succeeded fo
 Actual snapshot action 4cfe3002cbcc48ff985eb2b79977beff succeeded. `capture-v10/evidence/qualification/calibration-v5-settled-prefix-v1/calibration-prefix.jsonl.gz` is 5,607,070 bytes, SHA-256 5561ca62e9757a87913c2a3eb11799bbd445af1d201f7ebebf65376b045f742a. Decompression was byte-compared with the unchanged 33,093,685-byte raw ledger prefix e4b5691cf1c81552149d01bd76b5b6e0a665cd7b25e1cef2be6c495bf39d0aab; all 248 dispatches, 246 outcomes and two resolutions are retained. A secret-pattern scan of that raw prefix found no matches before branch backup. This is an additional backup, not a substitute for final S3 archive closure or next-batch admission.
 
 The Git checkpoint includes completed source reviews, successful/failed preparation and archive receipts, temporary cleanup, the settled V5 transaction and the raw-prefix snapshot. It excludes the large archive body and the still-running offload action/output. S3 remains the approved primary raw archive; remote VM preservation has not yet been claimed successful.
+
+
+### Failed generated bytes remain recoverable; remote verification download running — 2026-11-01T07:15:09.547435+00:00
+
+Actual prefix verification action 45b3a07e2028439182569217520ed5f1 succeeded. The first 1,073,546,935 bytes of the completed archive have SHA-256 7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a, exactly matching the removed failed temporary spool. Therefore its generated bytes can be recovered as a byte range of the complete archive without recompressing or storing a duplicate gigabyte. The proof is `capture-v10/evidence/qualification/vm-failed-spool-cleanup-v1/prefix-proof.json`. This is a local byte-range fact; remote preservation still depends on the separate full-object verification.
+
+Live read-only nettop samples for offload process 77634 showed increasing sent-byte counters; `capture-v10/evidence/qualification/vm-offload-network-observation-v1/observation.json` preserves the exact command and two samples. Network counters include protocol traffic and are not exact payload progress, worker timings or S3 checksum proof. The conditional upload subsequently returned and the verification GET began writing `remote-fullget.tar.gz`. Its expected length remains 1,481,913,275 bytes. The operation is still live in session 11200; no new PUT was attempted and no original was removed. Full hash/decode, independent assessment and exact reclaim review remain mandatory before local removal.
+
+Completed local archive evidence, reviews, raw-prefix backup and prior failures were pushed at 7c8be1535. The large archive body and still-running offload output were excluded from that Git checkpoint. Calibration remains operationally paused; the later main blocks have not started. Storage recovery and fresh admission checks remain prerequisites.

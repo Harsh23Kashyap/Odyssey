@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/vm-failed-spool-cleanup-v1/prove_prefix.py"
+  ],
+  "completed_utc_ns": 1793516720055214000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "fb49bfce86f80158a030e32e6351afdb806bb65892604546e8907dd1bf443327"
+}

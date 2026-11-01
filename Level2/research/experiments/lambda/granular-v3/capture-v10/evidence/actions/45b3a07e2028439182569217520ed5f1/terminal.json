@@ -1,0 +1,20 @@
+{
+  "action_id": "45b3a07e2028439182569217520ed5f1",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/vm-failed-spool-cleanup-v1/prove_prefix.py"
+  ],
+  "completed_utc_ns": 1793516720056253000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 682531750,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793516719372265000,
+  "status": "SUCCEEDED",
+  "why": "Verify that every byte of the removed failed generated archive remains recoverable as an exact prefix of the complete verified archive; read-only archive check, no query or SDK"
+}

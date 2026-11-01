@@ -1,0 +1,13 @@
+{
+  "complete_archive_ref": {
+    "bytes": 1481913275,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive.tar.gz",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+  },
+  "offset": 0,
+  "prefix_bytes": 1073546935,
+  "prefix_sha256": "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a",
+  "query_dispatch_authorized": false,
+  "scope": "Local byte-range verification; remote preservation requires the separate full-GET proof.",
+  "status": "REMOVED_GENERATED_PARTIAL_RECOVERABLE_AS_EXACT_COMPLETE_ARCHIVE_PREFIX"
+}

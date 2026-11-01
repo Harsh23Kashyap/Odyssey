@@ -1,0 +1,31 @@
+{
+  "status": "READ_ONLY_LIVE_NETWORK_ACTIVITY_NOT_REMOTE_OBJECT_PROOF",
+  "recorded_at": "2026-11-01T07:06:24.376117+00:00",
+  "pid": 77634,
+  "command": [
+    "nettop",
+    "-n",
+    "-P",
+    "-x",
+    "-L",
+    "2",
+    "-s",
+    "1",
+    "-J",
+    "bytes_in,bytes_out",
+    "-p",
+    "77634"
+  ],
+  "source_tool_chunk": "7ac472",
+  "samples": [
+    {
+      "bytes_in": 6052,
+      "bytes_out": 1074363251
+    },
+    {
+      "bytes_in": 6052,
+      "bytes_out": 1075823891
+    }
+  ],
+  "interpretation": "Process counters advanced between samples. Counts include protocol traffic and are not exact archive payload progress, worker timings, full S3 acceptance or checksum proof."
+}
