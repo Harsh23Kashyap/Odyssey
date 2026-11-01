@@ -11,7 +11,7 @@
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; actual bounded-resume subject preparation is running and independent review still precedes calibration. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; exact bounded-resume subject preparation and independent review passed. Root reviewed the exact subject and actual continuation action `848503b0b434489bb2baf11b2bda7d8f` is running through execution-time native checks; no completion is claimed. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126679,6 +126679,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1ae914962742444d8536c45d9eb294ed | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ae914962742444d8536c45d9eb294ed/terminal.json) |
 | a274504a20ac43fa947830e37ef30b6c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a274504a20ac43fa947830e37ef30b6c/terminal.json) |
 | 3c7048c6ce89487abafe14be840e6fc2 | operator-mapping | SUCCEEDED | [receipt](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/terminal.json) |
+| d6d0769c11aa4aeba96a4af5634d69be | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d6d0769c11aa4aeba96a4af5634d69be/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230954,6 +230955,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · d6d0769c11aa4aeba96a4af5634d69be</summary>
+
+**Why:** Prepare exact bounded calibration subject through independently reviewed V4 builder after all current gate renewals; max50 is ceiling only, existing cell/shared/global caps unchanged, no ACK or invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-subject-builder-v4/prepare_subject.py --root . --max-new-attempts 50 --first-call-assessment evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json --previous-assessment evidence/qualification/calibration-expired-session-failure-independent-assessment-v1/assessment.json --previous-independent evidence/qualification/credential-presend-resolution-actual-independent-assessment-v1/assessment.json --output evidence/qualification/calibration-bounded-batch-subjects-v4/minimal-v6-batch-1.json --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:09:14.065002+00:00 · **UTC completion:** 2026-11-01T04:15:24.735506+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d6d0769c11aa4aeba96a4af5634d69be/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235651,3 +235679,10 @@ Ordinary outer action `a274504a20ac43fa947830e37ef30b6c` and native `3c7048c6ce8
 While calibration subject preparation action `d6d0769c11aa4aeba96a4af5634d69be` remained live, the existing overhead/fault resume tool received a finite source-only V3 successor. Its packet inventory is `ded64893d8ab9e4f630f9e55c24cc5c40136dfedfde977a11864d7fe3ba1919a`; independent review `overhead-fault-bounded-resume-independent-review-v3/review.json` SHA `21ff74d7340786558446423389cb3ffca454447942ff6603b50115e6dccc2104` found no blocking source issue and independently passed 16 tests. It preserves the genuine 15 gate prerequisites, including calibration and platform-calibration; pins the installed controller while retaining the distinct generic runtime; and retains exact budgets, stop/ACK transaction cleanup and crash refusal. This is source readiness, not an executed preflight or admission.
 
 A separate read-only audit confirmed the auxiliary capture loaders and role-routing implementation already exist. Canonical output role W still has pending qualification and canonical auxiliary role T is absent. The existing staged W/T pair needs actual strict validation, current deployment configuration evidence, and an exact durable promotion; existing report/staging scripts do not establish promotion. Prequalification flags remain false until their corresponding actual evidence exists. The compact follow-on checklist (`post-calibration-continuation-checklist-minimal-v6/checklist.json`, SHA `32dd549ad234724539a4bf57f8fbd3fdbc128532bf9348239b5097845916342e`) and mechanism audit (`auxiliary-existing-mechanism-audit-minimal-v6/audit.json`, SHA `3dfa8d6ffb334633b1a968ba2cdf23388233028b444004468e97279c95eb0346`) document concrete next work without changing active gates, runtime source, or reserve access.
+
+
+### Exact calibration continuation started — 2026-11-01T04:17:50.140195+00:00
+
+Subject preparation `d6d0769c11aa4aeba96a4af5634d69be` completed SUCCEEDED, exit 0 with empty stderr and no cloud call or ACK. Its exact 21,208-byte subject SHA is `ada79e488963c4e6e55ee05c6edd2f5dc20a5c12cd7943a21d17147e74f1c437`. Independent actual-subject review `calibration-v4-minimal-v6-batch1-actual-subject-independent-review-v1/review.json`, SHA `c07cd21816906993d182e691079e82fe65750680031fb8b4d9b96de09b34fef8`, checked all 70 context references, 13 current gates, settled checkpoint and exact recovery chain without rerunning or substituting the execution-time native checks. Root read that review and issued the exact subject-bound execution review under existing user authority. Actual outer command action `848503b0b434489bb2baf11b2bda7d8f` has started; its outcome is pending. Maximum 50 is a ceiling, not a target or cap expansion. Q6/SF1/3072/N1 remains at its exhausted 8-attempt cap with 2/3 retained outcomes; six other cells remain eligible. Budget at preparation was 1,092 charged global dispatches (including auditor sessions), 482/634 shared calibration, with no refunds.
+
+Checkpoint note: `git diff --check` reported one inherited trailing space in the frozen overhead/fault V3 synthetic transaction test. It is a formatting warning, not a failed runtime test; the reviewed packet bytes were preserved rather than silently changing its inventory after review.

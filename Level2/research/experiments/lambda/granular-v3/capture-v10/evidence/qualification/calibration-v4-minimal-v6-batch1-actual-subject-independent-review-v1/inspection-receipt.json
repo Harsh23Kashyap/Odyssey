@@ -1,0 +1,9 @@
+{
+  "actual_root_lock_or_network": false,
+  "actual_subject_approval_or_ACK_created": false,
+  "exit_code": 0,
+  "full_native_preflight_rerun": false,
+  "inspection_script_sha256": "599d305c6104e667f1d3a109f842ac4335aa001f0fa2b6394dc2bdb7e1e9031e",
+  "kind": "INDEPENDENT_ACTUAL_SUBJECT_INSPECTION_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "successful_tool_chunk": "5088aa"
+}

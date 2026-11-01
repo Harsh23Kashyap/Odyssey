@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 372,
+      "path": "evidence/qualification/calibration-v4-minimal-v6-batch1-actual-subject-independent-review-v1/inspection-receipt.json",
+      "sha256": "23f15cd9882c2c7003b96a6cc62e7c645b857999a6cbc8f8f487b191044f3768"
+    },
+    {
+      "bytes": 23019,
+      "path": "evidence/qualification/calibration-v4-minimal-v6-batch1-actual-subject-independent-review-v1/native-state.observed.json",
+      "sha256": "3165e9bf15445f09098b41c0a9e197c142eae3bc46050f9de5e9f59c4b3fe1d7"
+    },
+    {
+      "bytes": 13820,
+      "path": "evidence/qualification/calibration-v4-minimal-v6-batch1-actual-subject-independent-review-v1/review.json",
+      "sha256": "c07cd21816906993d182e691079e82fe65750680031fb8b4d9b96de09b34fef8"
+    }
+  ],
+  "status": "FROZEN_ACTUAL_SUBJECT_RECOMMENDATION_NOT_EXECUTION_APPROVAL"
+}
