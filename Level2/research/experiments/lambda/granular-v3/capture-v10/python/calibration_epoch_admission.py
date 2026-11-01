@@ -304,6 +304,7 @@ def prior_contract_dependency_paths(root):
     root=Path(root).resolve()
     if str(root) in _PRIOR_CONTRACT_PATH_CACHE:return _PRIOR_CONTRACT_PATH_CACHE[str(root)]
     refs=[{'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-contract.json', 'bytes': 3322, 'sha256': '5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5'}, {'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-review.json', 'bytes': 2631, 'sha256': '45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab'}, {'bytes': 2458, 'path': 'evidence/qualification/calibration-epoch-controller-review-v1/review-recorder-fixture-contract-v1.json', 'sha256': '4431098f4f2c8c645fd28ee32184000d2961b1d64960b1f65a41c47c007806a2'}]
+    refs.append({'bytes': 14014, 'path': 'evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json', 'sha256': '2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f'})
     for ref in refs:read(root,ref)
     result=frozenset(ref['path'] for ref in refs)
     _PRIOR_CONTRACT_PATH_CACHE[str(root)]=result

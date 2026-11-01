@@ -172,7 +172,9 @@ def load_output_role(root, config, manifest_path, *, main_identity):
         raise ValueError("OUTPUT_ROLE_FIXTURE_SOURCE_MANIFEST_STATUS")
     data_sha = _sha(_file(root, "config/dataset-manifest.json", "DATA_MANIFEST"))
     workload_sha = _sha(_file(root, "config/workloads.json", "WORKLOADS"))
-    if (fixture_data.get("source_pins") != fixture_manifest.get("source_pins")
+    if (set(fixture_data.get("source_pins", {})) != {"dataset_manifest_sha256", "workload_catalog_sha256"}
+            or fixture_data["source_pins"].get("dataset_manifest_sha256") != fixture_manifest.get("source_pins", {}).get("dataset_manifest_sha256")
+            or fixture_data["source_pins"].get("workload_catalog_sha256") != fixture_manifest.get("source_pins", {}).get("workload_catalog_sha256")
             or fixture_data["source_pins"].get("dataset_manifest_sha256") != data_sha
             or fixture_data["source_pins"].get("workload_catalog_sha256") != workload_sha):
         raise ValueError("OUTPUT_ROLE_FIXTURE_SOURCE_PINS_MISMATCH")
