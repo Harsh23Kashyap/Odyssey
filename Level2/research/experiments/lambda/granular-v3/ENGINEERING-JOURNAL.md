@@ -10,11 +10,11 @@
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk:** the earlier exact eight-executable lossless reclaim, partial 486-file compiler cleanup and independently reconciled fresh 350-file cleanup remain preserved in the chronological entries. Current free space is 49,942,220,800 bytes at this check during temporary archive/download spooling; it is not a reservation. The approved dispatch floor remains 51,539,607,552 bytes. The fresh 2 GiB host archive completed: 1,481,913,275 compressed bytes, independently full-decoded to 2,799,504,384 original bytes. The conditional S3 upload returned; the full verification download is now running. Remote full-hash/decode proof and original-image removal are not yet established. The first 1 GiB archive cap failure and exact generated-temporary-spool cleanup are preserved separately.
+- **Disk and archive recovery:** free space is 48,635,457,536 bytes at this check, below the unchanged 51,539,607,552-byte dispatch floor. The complete local archive is 1,481,913,275 bytes and has independent local full-decode proof. Offload action `6183f0f31c544eb8baa8528178825fc4` FAILED: its GET stream broke after 1,311,878,320 bytes, 170,034,955 short. No original image or archive was removed. Read-only STS/HEAD action `4849ab91312d4a409075ad098f91683b` confirms the exact object exists, but HEAD is not full-body proof. Local prefix action `a2aaa4e456db430698112fa06bd60530` verifies the retained failed prefix matches the complete archive. A separately reviewed fresh conditional-range retrieval is being prepared; no rePUT, recovery GET, reclaim or new query has started. Earlier archive-cap failure and temporary cleanup remain retained.
 - **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
-Updated from current local evidence at 2026-11-01T07:15:09.541558+00:00. This panel is a guide to the raw receipts, not a scientific admission or completion claim.
+Updated from current local evidence at 2026-11-01T08:39:03.975704+00:00. This panel is a guide to the raw receipts, not a scientific admission or completion claim.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126705,11 +126705,14 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 121c88ab877546c89fe2de8b93f03afd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/121c88ab877546c89fe2de8b93f03afd/terminal.json) |
 | 9fee207026984cbfbe6f7df52ccf9ef0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/terminal.json) |
 | 9fe47ffa41d7418f8ddb70a2980b155d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fe47ffa41d7418f8ddb70a2980b155d/terminal.json) |
-| 6183f0f31c544eb8baa8528178825fc4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/started.json) |
+| 6183f0f31c544eb8baa8528178825fc4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/terminal.json) |
 | 4cfe3002cbcc48ff985eb2b79977beff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json) |
 | 45b3a07e2028439182569217520ed5f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45b3a07e2028439182569217520ed5f1/terminal.json) |
 | 4ee413ef942e4a6e89c53dd6187f3965 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965/terminal.json) |
 | 6e131c0f60cb42aab17d69d64fef88b0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6e131c0f60cb42aab17d69d64fef88b0/terminal.json) |
+| 4849ab91312d4a409075ad098f91683b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4849ab91312d4a409075ad098f91683b/terminal.json) |
+| caad4899971c47ee9237347f5dac59fd | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/caad4899971c47ee9237347f5dac59fd/terminal.json) |
+| a2aaa4e456db430698112fa06bd60530 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a2aaa4e456db430698112fa06bd60530/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231685,7 +231688,7 @@ aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-c
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 6183f0f31c544eb8baa8528178825fc4</summary>
+<details><summary>engineering-command · FAILED · 6183f0f31c544eb8baa8528178825fc4</summary>
 
 **Why:** Conditionally preserve exact independently verified VM archive on authorized S3 and perform full GET/hash/decode; original images remain intact and no query or unlink is authorized
 
@@ -231697,9 +231700,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T06:54:48.444185+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T06:54:48.444185+00:00 · **UTC completion:** 2026-11-01T08:35:57.127563+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -231707,8 +231710,10 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py', 'offload', '--plan', 'evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json', '--plan-sha256', '92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59', '--review', 'evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/offload-root-review.json', '--archive-receipt-ref', 'evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/archive-receipt-ref.json', '--output', 'evidence/qualification/vm-three-body-preservation/after-v5-offload-1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/terminal.json)
 
 </details>
 
@@ -231864,6 +231869,136 @@ print(json.dumps({"status":"EXISTING_32_SERIALIZED_FOOTERS_HASH_VERIFIED","scope
 
 
 [Machine receipt](capture-v10/evidence/actions/6e131c0f60cb42aab17d69d64fef88b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4849ab91312d4a409075ad098f91683b</summary>
+
+**Why:** Reconcile exact failed offload object with read-only STS and checksum-enabled HEAD; no rePUT, GET, deletion or admission
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -c 'from pathlib import Path
+import json,sys
+sys.path.insert(0,"python")
+from actions import campaign_lock
+import boto3
+from botocore.config import Config
+root=Path.cwd()
+intent=json.loads(Path("evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json").read_bytes())
+config=Config(retries={"total_max_attempts":1},connect_timeout=5,read_timeout=20)
+with campaign_lock(root):
+ session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+ ident=session.client("sts",config=config).get_caller_identity()
+ assert ident["Account"]=="356764711652"
+ response=session.client("s3",config=config).head_object(Bucket=intent["bucket"],Key=intent["key"],ChecksumMode="ENABLED")
+ print(json.dumps({"status":"READ_ONLY_HEAD_RECONCILIATION_NOT_FULL_BODY_PROOF","account":ident["Account"],"bucket":intent["bucket"],"key":intent["key"],"head":response},default=str,sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:37:05.915894+00:00 · **UTC completion:** 2026-11-01T08:37:08.963439+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4849ab91312d4a409075ad098f91683b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · caad4899971c47ee9237347f5dac59fd</summary>
+
+**Why:** Preserve exact failed GET prefix identity and verify it matches retained archive prefix before separately reviewed read recovery; no SDK or unlink
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -c 'from pathlib import Path
+import hashlib,json
+base=Path("evidence/qualification/vm-three-body-preservation")
+partial=base/"after-v5-offload-1/remote-fullget.tar.gz"
+archive=base/"after-v5-archive-2/archive.tar.gz"
+state=partial.stat(); n=state.st_size
+assert n==1311878320 and not partial.is_symlink() and not archive.is_symlink()
+a=hashlib.sha256();b=hashlib.sha256();left=n
+with partial.open("rb") as f,archive.open("rb") as g:
+ while left:
+  x=f.read(min(1024**2,left));y=g.read(len(x));assert x and len(x)==len(y)
+  a.update(x);b.update(y);left-=len(x)
+ assert f.read(1)==b""
+assert partial.stat()==state and a.hexdigest()==b.hexdigest()
+print(json.dumps({"status":"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARCHIVE_PREFIX","partial_ref":{"path":str(partial),"bytes":n,"sha256":a.hexdigest()},"archive_prefix_bytes":n,"archive_prefix_sha256":b.hexdigest(),"remote_complete":False,"unlink_authorized":False,"scope":"local prefix comparison only; failed GET remains failed"},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:38:18.300377+00:00 · **UTC completion:** 2026-11-01T08:38:20.123482+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', '-c', 'from pathlib import Path\\nimport hashlib,json\\nbase=Path(\"evidence/qualification/vm-three-body-preservation\")\\npartial=base/\"after-v5-offload-1/remote-fullget.tar.gz\"\\narchive=base/\"after-v5-archive-2/archive.tar.gz\"\\nstate=partial.stat(); n=state.st_size\\nassert n==1311878320 and not partial.is_symlink() and not archive.is_symlink()\\na=hashlib.sha256();b=hashlib.sha256();left=n\\nwith partial.open(\"rb\") as f,archive.open(\"rb\") as g:\\n while left:\\n  x=f.read(min(1024**2,left));y=g.read(len(x));assert x and len(x)==len(y)\\n  a.update(x);b.update(y);left-=len(x)\\n assert f.read(1)==b\"\"\\nassert partial.stat()==state and a.hexdigest()==b.hexdigest()\\nprint(json.dumps({\"status\":\"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARCHIVE_PREFIX\",\"partial_ref\":{\"path\":str(partial),\"bytes\":n,\"sha256\":a.hexdigest()},\"archive_prefix_bytes\":n,\"archive_prefix_sha256\":b.hexdigest(),\"remote_complete\":False,\"unlink_authorized\":False,\"scope\":\"local prefix comparison only; failed GET remains failed\"},sort_keys=True))\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/caad4899971c47ee9237347f5dac59fd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a2aaa4e456db430698112fa06bd60530</summary>
+
+**Why:** Correct prefix-check stat guard to exclude read-updated access time; compare retained failed GET prefix SHA with archived prefix, no SDK or unlink
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -c 'from pathlib import Path
+import hashlib,json
+base=Path("evidence/qualification/vm-three-body-preservation")
+partial=base/"after-v5-offload-1/remote-fullget.tar.gz"
+archive=base/"after-v5-archive-2/archive.tar.gz"
+state=partial.stat(); n=state.st_size
+assert n==1311878320 and not partial.is_symlink() and not archive.is_symlink()
+a=hashlib.sha256();b=hashlib.sha256();left=n
+with partial.open("rb") as f,archive.open("rb") as g:
+ while left:
+  x=f.read(min(1024**2,left));y=g.read(len(x));assert x and len(x)==len(y)
+  a.update(x);b.update(y);left-=len(x)
+ assert f.read(1)==b""
+after=partial.stat()
+assert (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)==(state.st_dev,state.st_ino,state.st_size,state.st_mtime_ns,state.st_ctime_ns)
+assert a.hexdigest()==b.hexdigest(), (a.hexdigest(),b.hexdigest())
+print(json.dumps({"status":"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARCHIVE_PREFIX","partial_ref":{"path":str(partial),"bytes":n,"sha256":a.hexdigest()},"archive_prefix_bytes":n,"archive_prefix_sha256":b.hexdigest(),"remote_complete":False,"unlink_authorized":False,"scope":"local prefix comparison only; failed GET remains failed"},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:38:32.394784+00:00 · **UTC completion:** 2026-11-01T08:38:33.963272+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a2aaa4e456db430698112fa06bd60530/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -236808,3 +236943,14 @@ Updated the existing HTML study guide with a collapsible explanation of the reco
 ## Actual retained-footer byte verification — 2026-11-01T08:14:09.743885+00:00
 
 Recorded action 6e131c0f60cb42aab17d69d64fef88b0 SUCCEEDED. It read all 32 saved serialized footer files (2,583,464 bytes total), verified their full SHA-256 and length against each original metadata record, catalog entry and genuine producer terminal output, and joined each metadata input identity to the current 32-input manifest. No original input body, new query, SDK call, footer decode or remote-closure audit ran. This establishes the local retained bytes for future offline metadata inspection; modern index availability is still not decoded or inferred. Exact command, per-footer results and stdout hash are retained under capture-v10/evidence/actions/6e131c0f60cb42aab17d69d64fef88b0.
+
+
+## Failed verification stream and read-only reconciliation — 2026-11-01T08:39:03.975704+00:00
+
+Actual offload action 6183f0f31c544eb8baa8528178825fc4 ended FAILED/exit 1. The conditional PUT returned before the GET, but its response was not persisted as a successful remote receipt. The GET ended with botocore ResponseStreamingError/IncompleteRead: 1,311,878,320 received of 1,481,913,275 expected. The original three images, complete local archive and failed partial download remain present. The old operation will not be rerun or relabeled successful.
+
+Recorded read-only action 4849ab91312d4a409075ad098f91683b checked AWS account 356764711652 and the exact object. HEAD returned length 1,481,913,275, ETag 8199ce0d9588786e84e4c8537bd42f0c, FULL_OBJECT CRC32 and the expected SHA metadata, without VersionId. These fields establish existence and a conditional-read identity, not whole-body SHA/decode proof.
+
+Local prefix action a2aaa4e456db430698112fa06bd60530 succeeded: the entire retained failed prefix matches the same-length prefix of the complete verified local archive, SHA-256 c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976. The earlier prefix-check action caad4899971c47ee9237347f5dac59fd failed because its whole stat_result equality included access time changed by its own read. The corrected check compares stable device/inode/size/mtime/ctime. Both records remain retained; this local check does not certify the remote body.
+
+Recovery design: use one new exclusive file, fetch every byte fresh through bounded conditional ranges, preserve failed evidence, require complete coverage/exact response identities, whole-object SHA and full archive/index decoding, then all original source/protected-state checks. No prefix reuse as remote proof, upload retry, original unlink or scientific admission. Source and independent review are pending before any recovery SDK operation. AWS documents Range and If-Match semantics at https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html (checked this turn). The worker, budgets, source freeze and reserve remain unchanged.

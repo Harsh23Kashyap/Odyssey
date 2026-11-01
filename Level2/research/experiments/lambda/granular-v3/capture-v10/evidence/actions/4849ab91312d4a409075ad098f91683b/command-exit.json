@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,sys\nsys.path.insert(0,\"python\")\nfrom actions import campaign_lock\nimport boto3\nfrom botocore.config import Config\nroot=Path.cwd()\nintent=json.loads(Path(\"evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json\").read_bytes())\nconfig=Config(retries={\"total_max_attempts\":1},connect_timeout=5,read_timeout=20)\nwith campaign_lock(root):\n session=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\")\n ident=session.client(\"sts\",config=config).get_caller_identity()\n assert ident[\"Account\"]==\"356764711652\"\n response=session.client(\"s3\",config=config).head_object(Bucket=intent[\"bucket\"],Key=intent[\"key\"],ChecksumMode=\"ENABLED\")\n print(json.dumps({\"status\":\"READ_ONLY_HEAD_RECONCILIATION_NOT_FULL_BODY_PROOF\",\"account\":ident[\"Account\"],\"bucket\":intent[\"bucket\"],\"key\":intent[\"key\"],\"head\":response},default=str,sort_keys=True))\n"
+  ],
+  "completed_utc_ns": 1793522228962403000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "abb4a7596444faa7b147bfa636f5dfab7b323ab745bf96b0fd9a19a7d646c576"
+}

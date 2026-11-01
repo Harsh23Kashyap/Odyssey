@@ -1,0 +1,23 @@
+{
+  "action_id": "caad4899971c47ee9237347f5dac59fd",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\nbase=Path(\"evidence/qualification/vm-three-body-preservation\")\npartial=base/\"after-v5-offload-1/remote-fullget.tar.gz\"\narchive=base/\"after-v5-archive-2/archive.tar.gz\"\nstate=partial.stat(); n=state.st_size\nassert n==1311878320 and not partial.is_symlink() and not archive.is_symlink()\na=hashlib.sha256();b=hashlib.sha256();left=n\nwith partial.open(\"rb\") as f,archive.open(\"rb\") as g:\n while left:\n  x=f.read(min(1024**2,left));y=g.read(len(x));assert x and len(x)==len(y)\n  a.update(x);b.update(y);left-=len(x)\n assert f.read(1)==b\"\"\nassert partial.stat()==state and a.hexdigest()==b.hexdigest()\nprint(json.dumps({\"status\":\"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARCHIVE_PREFIX\",\"partial_ref\":{\"path\":str(partial),\"bytes\":n,\"sha256\":a.hexdigest()},\"archive_prefix_bytes\":n,\"archive_prefix_sha256\":b.hexdigest(),\"remote_complete\":False,\"unlink_authorized\":False,\"scope\":\"local prefix comparison only; failed GET remains failed\"},sort_keys=True))\n"
+  ],
+  "completed_utc_ns": 1793522300123482000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1821718208,
+  "error": {
+    "message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', '-c', 'from pathlib import Path\\nimport hashlib,json\\nbase=Path(\"evidence/qualification/vm-three-body-preservation\")\\npartial=base/\"after-v5-offload-1/remote-fullget.tar.gz\"\\narchive=base/\"after-v5-archive-2/archive.tar.gz\"\\nstate=partial.stat(); n=state.st_size\\nassert n==1311878320 and not partial.is_symlink() and not archive.is_symlink()\\na=hashlib.sha256();b=hashlib.sha256();left=n\\nwith partial.open(\"rb\") as f,archive.open(\"rb\") as g:\\n while left:\\n  x=f.read(min(1024**2,left));y=g.read(len(x));assert x and len(x)==len(y)\\n  a.update(x);b.update(y);left-=len(x)\\n assert f.read(1)==b\"\"\\nassert partial.stat()==state and a.hexdigest()==b.hexdigest()\\nprint(json.dumps({\"status\":\"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARCHIVE_PREFIX\",\"partial_ref\":{\"path\":str(partial),\"bytes\":n,\"sha256\":a.hexdigest()},\"archive_prefix_bytes\":n,\"archive_prefix_sha256\":b.hexdigest(),\"remote_complete\":False,\"unlink_authorized\":False,\"scope\":\"local prefix comparison only; failed GET remains failed\"},sort_keys=True))\\n']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793522298300377000,
+  "status": "FAILED",
+  "why": "Preserve exact failed GET prefix identity and verify it matches retained archive prefix before separately reviewed read recovery; no SDK or unlink"
+}

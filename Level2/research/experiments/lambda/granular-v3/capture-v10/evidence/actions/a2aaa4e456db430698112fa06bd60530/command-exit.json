@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\nbase=Path(\"evidence/qualification/vm-three-body-preservation\")\npartial=base/\"after-v5-offload-1/remote-fullget.tar.gz\"\narchive=base/\"after-v5-archive-2/archive.tar.gz\"\nstate=partial.stat(); n=state.st_size\nassert n==1311878320 and not partial.is_symlink() and not archive.is_symlink()\na=hashlib.sha256();b=hashlib.sha256();left=n\nwith partial.open(\"rb\") as f,archive.open(\"rb\") as g:\n while left:\n  x=f.read(min(1024**2,left));y=g.read(len(x));assert x and len(x)==len(y)\n  a.update(x);b.update(y);left-=len(x)\n assert f.read(1)==b\"\"\nafter=partial.stat()\nassert (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)==(state.st_dev,state.st_ino,state.st_size,state.st_mtime_ns,state.st_ctime_ns)\nassert a.hexdigest()==b.hexdigest(), (a.hexdigest(),b.hexdigest())\nprint(json.dumps({\"status\":\"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARCHIVE_PREFIX\",\"partial_ref\":{\"path\":str(partial),\"bytes\":n,\"sha256\":a.hexdigest()},\"archive_prefix_bytes\":n,\"archive_prefix_sha256\":b.hexdigest(),\"remote_complete\":False,\"unlink_authorized\":False,\"scope\":\"local prefix comparison only; failed GET remains failed\"},sort_keys=True))\n"
+  ],
+  "completed_utc_ns": 1793522313961906000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d76abc3e1bfc0a50c6d6578dcc0e4e65d9209a9d32e6d50072c3b27c41c82d0e"
+}

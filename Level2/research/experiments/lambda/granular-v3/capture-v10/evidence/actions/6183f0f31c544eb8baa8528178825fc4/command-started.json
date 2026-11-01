@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+    "offload",
+    "--plan",
+    "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+    "--plan-sha256",
+    "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59",
+    "--review",
+    "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/offload-root-review.json",
+    "--archive-receipt-ref",
+    "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/archive-receipt-ref.json",
+    "--output",
+    "evidence/qualification/vm-three-body-preservation/after-v5-offload-1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793516088446096000,
+  "status": "STARTED"
+}

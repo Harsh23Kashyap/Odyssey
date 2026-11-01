@@ -1,0 +1,47 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 929, in _error_catcher
+    yield
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 1067, in _raw_read
+    raise IncompleteRead(self._fp_bytes_read, self.length_remaining)
+urllib3.exceptions.IncompleteRead: IncompleteRead(1311878320 bytes read, 170034955 more expected)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/response.py", line 98, in read
+    chunk = self._raw_stream.read(amt)
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 1134, in read
+    data = self._raw_read(amt)
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 1045, in _raw_read
+    with self._error_catcher():
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 949, in _error_catcher
+    raise ProtocolError(arg, e) from e
+urllib3.exceptions.ProtocolError: ('Connection broken: IncompleteRead(1311878320 bytes read, 170034955 more expected)', IncompleteRead(1311878320 bytes read, 170034955 more expected))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py", line 154, in <module>
+    elif v.stage=='offload':need(v.output and v.archive_receipt_ref,'OFFLOAD_REFS_REQUIRED');result=offload(v.plan,v.plan_sha256,v.review,v.archive_receipt_ref,v.output)
+                                                                                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py", line 113, in offload
+    cfg=json.loads((ROOT/'config/campaign.json').read_bytes());need(cfg['aws']['account']=='356764711652'and cfg['aws']['region']=='us-west-1'and cfg['aws']['bucket']==p.BUCKET,'AWS_SCOPE_CHANGED');session=boto3.Session(profile_name=cfg['aws']['profile'],region_name='us-west-1');identity=session.client('sts',config=Config(retries={'total_max_attempts':1})).get_caller_identity();need(identity['Account']=='356764711652','WRONG_ACCOUNT');client=session.client('s3',config=Config(retries={'total_max_attempts':1}));return p.offload(ROOT,plan,receipt,out,client,lambda:shutil.disk_usage(ROOT).free,inspect=lambda root,value:inspect_offload(value,known,out,receipt,plan_ref,review_ref),authorization={'plan_ref':plan_ref,'root_review_ref':review_ref,'operations_tool_ref':p.ref(ROOT,Path(__file__).resolve()),'preserve_tool_ref':p.ref(ROOT,HERE/'preserve.py')})
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py", line 94, in offload
+    downloaded=out/'remote-fullget.tar.gz';proof=get_verified(s3,BUCKET,key,put.get('VersionId'),downloaded,archive_receipt['archive_ref'],free);proof['local_spool_ref']=ref(root,downloaded);old_verifier(root)(downloaded,idx);assert_sources(root,plan);protect(root,plan);need(inspect(root,plan)==before,'OFFLOAD_CONTEXT_CHANGED');receipt={'status':'REMOTE_FULL_GET_AND_DECODE_RESTORE_PROOF_ORIGINALS_PRESERVED','authorization':authorization,'archive_receipt':archive_receipt,'upload_intent_ref':ref(root,out/'upload-intent.json'),'remote_full_get':proof,'decoded_exact_index':idx,'decoded_full_body_bytes':sum(r['bytes']for r in idx['rows']),'restoration_semantics':'Full decoded original path/mode/byte identities verified by inherited streaming verifier; no image headers rebased or altered; no destructive filesystem restore.','put_response':{k:put.get(k)for k in ('VersionId','ETag','ChecksumSHA256')},'put_request_id':put.get('ResponseMetadata',{}).get('RequestId'),'originals_preserved':True,'dispatch_admitted':False};publish(out/'remote-receipt.json',receipt);return receipt
+                                                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py", line 84, in get_verified
+    for chunk in iter(lambda:body.read(1024**2),b''):
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py", line 84, in <lambda>
+    for chunk in iter(lambda:body.read(1024**2),b''):
+                             ~~~~~~~~~^^^^^^^^^
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/httpchecksum.py", line 293, in read
+    chunk = super().read(amt=amt)
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/response.py", line 103, in read
+    raise ResponseStreamingError(error=e)
+botocore.exceptions.ResponseStreamingError: An error occurred while reading from response stream: ('Connection broken: IncompleteRead(1311878320 bytes read, 170034955 more expected)', IncompleteRead(1311878320 bytes read, 170034955 more expected))
