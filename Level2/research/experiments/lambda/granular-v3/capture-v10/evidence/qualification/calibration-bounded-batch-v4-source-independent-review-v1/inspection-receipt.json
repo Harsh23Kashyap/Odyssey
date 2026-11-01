@@ -1,0 +1,32 @@
+{
+  "actual_native_preflight": false,
+  "actual_subject_or_approval_created": false,
+  "builder_argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/calibration-bounded-batch-subject-builder-v4",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "kind": "SOURCE_REVIEW_AND_SYNTHETIC_TESTS_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "runner_argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/calibration-bounded-batch-resume-v4",
+    "-p",
+    "test_*.py"
+  ],
+  "total_tests": 21
+}

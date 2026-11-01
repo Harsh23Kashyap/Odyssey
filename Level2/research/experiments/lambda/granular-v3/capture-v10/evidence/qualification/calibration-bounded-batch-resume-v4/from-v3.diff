@@ -1,0 +1,99 @@
+--- v3/resume_batch.py
++++ v4/resume_batch.py
+@@ -2,8 +2,8 @@
+ import argparse,contextlib,hashlib,importlib.util,json,os,sys,time
+ from pathlib import Path
+ from unittest.mock import patch
+-CONDITIONS='evidence/qualification/calibration-bounded-batch-resume-v3/conditions.json'
+-CONDITIONS_SHA='d2a0f4815dd894c4f026a00055aec5ed48dc43699e1ab176b3434226c0e645cc'
++CONDITIONS='evidence/qualification/calibration-bounded-batch-resume-v4/conditions.json'
++CONDITIONS_SHA='1b6c3a052d0d209bc92d9ca7435d89a4fe383d69397b1ece2bb9d3638fe97e41'
+ GUARD='evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py'
+ GUARD_SHA='fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24'
+ REVIEW_STATUS='ROOT_APPROVED_EXACT_BOUNDED_CALIBRATION_CLI_BATCH'
+@@ -45,7 +45,7 @@
+ def require_clean(root):
+  ack=root/'evidence/control/stop-resumed.json'
+  need(not ack.exists() and not ack.is_symlink(),'ONE_CALL_LEFTOVER_ACK_REQUIRES_RECOVERY')
+- for name in ('calibration-one-call','calibration-bounded-batch','calibration-bounded-batch-v2','calibration-bounded-batch-v3'):
++ for name in ('calibration-one-call','calibration-bounded-batch','calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4'):
+   folder=root/'evidence/control'/name
+   if folder.exists():
+    need(not folder.is_symlink(),'ONE_CALL_TRANSACTION_SYMLINK')
+@@ -59,7 +59,7 @@
+  with lock(root):
+   require_clean(root);validate()
+   stop=root/'evidence/control/stop-request.json';stop_raw=checked(root,subject['stop_request_ref'])
+-  before,ids=snapshot(root);directory=root/'evidence/control/calibration-bounded-batch-v3'/run_id
++  before,ids=snapshot(root);directory=root/'evidence/control/calibration-bounded-batch-v4'/run_id
+   need(not directory.exists(),'ONE_CALL_INTENT_ALREADY_EXISTS')
+   intent={'status':'STARTED','started_utc_ns':time.time_ns(),'subject_sha256':digest(encoded(subject)),'subject':subject,'actual_review':approval,'before_ledger_sha256':digest(before),'before_dispatches':ids}
+   create(directory/'intent.json',encoded(intent))
+@@ -122,6 +122,10 @@
+  return assessment
+ 
+ def check_previous_batch(root,subject):
++ conditions=json.loads(checked(root,{'path':CONDITIONS,'bytes':contained(root,CONDITIONS).stat().st_size,'sha256':CONDITIONS_SHA}))
++ recovery=conditions.get('recovered_predecessor',{})
++ if subject['previous_batch_assessment_ref']==recovery.get('failure_assessment_ref'):
++  return check_recovered_predecessor(root,subject,recovery)
+  assessment=json.loads(checked(root,subject['previous_batch_assessment_ref']));independent=json.loads(checked(root,subject['previous_batch_independent_ref']));need(str(independent.get('status','')).startswith('INDEPENDENTLY_VERIFIED_BOUNDED_BATCH_'),'SUBSTANTIVE_PREVIOUS_BATCH_ASSESSMENT_REQUIRED')
+  conditions=json.loads(checked(root,{'path':CONDITIONS,'bytes':contained(root,CONDITIONS).stat().st_size,'sha256':CONDITIONS_SHA}))
+  for key in ('batch4_assessment_ref','batch4_independent_ref'):checked(root,conditions[key])
+@@ -136,7 +140,7 @@
+  for outcome in outcomes:
+   qualification=outcome.get('qualification',{});need(qualification.get('benchmark_eligible')is True and qualification.get('qualification_errors')==[] and qualification.get('query_correct')is True,'PREVIOUS_OUTCOME_REQUIRES_NATIVE_REVIEW')
+  terminals=[]
+- for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3'):
++ for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4'):
+   folder=root/'evidence/control'/name
+   if folder.exists():
+    for directory in folder.iterdir():
+@@ -262,5 +266,46 @@
+   value=Path(value);value=value if value.is_absolute() else root/value
+   need(value.is_relative_to(root),'BATCH_INPUT_OUTSIDE_ROOT');relative=value.relative_to(root)
+   need(relative.is_relative_to(prefix),'BATCH_INPUT_NAMESPACE');return contained(root,str(relative))
+- subject=json.loads(input_path(args.subject,'evidence/qualification/calibration-bounded-batch-subjects-v2').read_bytes());review=json.loads(input_path(args.review,'evidence/qualification').read_bytes());print(json.dumps(execute(root,subject,review),sort_keys=True))
++ subject=json.loads(input_path(args.subject,'evidence/qualification/calibration-bounded-batch-subjects-v4').read_bytes());review=json.loads(input_path(args.review,'evidence/qualification').read_bytes());print(json.dumps(execute(root,subject,review),sort_keys=True))
++
++
++def validate_recovered_records(rows,terminal,resolution_terminal,auditor_row,attempt):
++    need(terminal.get('status')=='FAILED' and terminal.get('ack_removed')is True and terminal.get('stop_request_unchanged')is True,'RECOVERED_PREDECESSOR_NOT_EXACT_CLOSED_FAILURE')
++    ids=terminal['new_attempt_ids'];need(len(ids)==17 and len(set(ids))==17 and ids[-1]==attempt,'RECOVERED_EXACT_SEVENTEEN_CHARGES')
++    for aid in ids:
++        dispatch=[x for x in rows if x.get('record_type')=='DISPATCH' and x.get('attempt_id')==aid]
++        settled=[x for x in rows if x.get('record_type')in ('OUTCOME','RESOLUTION') and x.get('attempt_id')==aid]
++        need(len(dispatch)==len(settled)==1,'RECOVERED_MISSING_DUPLICATE_OR_PENDING')
++        row=settled[0]
++        if aid==attempt:
++            need(row.get('record_type')=='RESOLUTION' and row.get('outcome')=='PROVEN_NONEXECUTION_BEFORE_SEND' and row.get('attempt_cap_refunded')is False and digest((json.dumps(row,sort_keys=True,separators=(',',':'))+'\n').encode())==resolution_terminal.get('resolution_sha256'),'RECOVERED_TYPED_RESOLUTION_CHANGED')
++            need(not any(key in row for key in ('observation','duration_ms','application_duration_ms')),'RECOVERED_NO_FAKE_TIMINGS')
++        else:
++            q=row.get('qualification',{});need(row.get('record_type')=='OUTCOME' and q.get('benchmark_eligible')is True and q.get('query_correct')is True and q.get('qualification_errors')==[],'RECOVERED_OTHER_ATTEMPT_NOT_ELIGIBLE')
++    need(auditor_row.get('record_type')=='OUTCOME' and auditor_row.get('session_id')=='ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d' and auditor_row.get('terminal_status')=='PARTIAL','RECOVERED_AUDITOR_NOT_SETTLED')
++    return ids
++
++def check_recovered_predecessor(root,subject,recovery):
++    need(subject['previous_batch_independent_ref']==recovery['resolution_assessment_ref'],'RECOVERED_EXACT_INDEPENDENT_ASSESSMENT_REQUIRED')
++    docs={k:json.loads(checked(root,v)) for k,v in recovery.items() if k.endswith('_ref') and k!='auditor_row_ref'}
++    for name in ('failure_assessment_ref','resolution_assessment_ref','auditor_assessment_ref'):need(docs[name].get('next_query_or_batch_authorized',False)is False,'RECOVERY_NOT_NEW_APPROVAL')
++    need(docs['resolution_terminal_ref'].get('status')=='EXACT_LOCAL_PRESEND_RESOLUTION_APPENDED_NO_REFUND','RECOVERED_RESOLUTION_TERMINAL')
++    need(docs['resolution_assessment_ref'].get('status')=='ACTUAL_EXACT_PRESEND_RESOLUTION_AND_FROZEN_V5_CONSUMER_VALIDATED','RECOVERED_RESOLUTION_ASSESSMENT')
++    auditor=docs['auditor_assessment_ref'];need(auditor.get('status')=='INDEPENDENTLY_VERIFIED_ACTUAL_FF8_ORIGINAL_SESSION_PARTIAL_NOT_CAMPAIGN_ADMISSION' and auditor.get('refunds_or_caps_changed')is False,'RECOVERED_AUDITOR_ASSESSMENT')
++    terminal=docs['failed_terminal_ref'];raw,ids=snapshot(root);checkpoint=recovery['settled_query_checkpoint']
++    need(len(raw)==checkpoint['bytes'] and digest(raw)==checkpoint['sha256'],'RECOVERED_QUERY_CHECKPOINT_CHANGED')
++    need(digest(raw[:31338422])==terminal['after_ledger_sha256'],'RECOVERED_ORIGINAL_FAILED_PREFIX_CHANGED')
++    rows=[json.loads(x)for x in raw.splitlines()];auditor_raw=checked(root,recovery['auditor_row_ref']);auditor_row=json.loads(auditor_raw)
++    validate_recovered_records(rows,terminal,docs['resolution_terminal_ref'],auditor_row,recovery['attempt_id'])
++    analysis=auditor['analysis_ledger'];analysis_raw=contained(root,analysis['path']).read_bytes()
++    need(len(analysis_raw)>=analysis['after_prefix_bytes'] and digest(analysis_raw[:analysis['after_prefix_bytes']])==analysis['after_prefix_sha256'] and analysis_raw[analysis['before_prefix_bytes']:analysis['after_prefix_bytes']]==auditor_raw,'RECOVERED_AUDITOR_LEDGER_PREFIX_CHANGED')
++    allterminals=[]
++    for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4'):
++      folder=root/'evidence/control'/name
++      if folder.exists():
++       for directory in folder.iterdir():
++        value=json.loads(contained(root,str((directory/'terminal.json').relative_to(root))).read_bytes());allterminals.append((value['completed_utc_ns'],str((directory/'terminal.json').relative_to(root))))
++    need(allterminals and max(allterminals)[1]==recovery['failed_terminal_ref']['path'],'RECOVERED_PREDECESSOR_NOT_LATEST')
++    return docs['failure_assessment_ref'],docs['resolution_assessment_ref']
++
+ if __name__=='__main__':main()

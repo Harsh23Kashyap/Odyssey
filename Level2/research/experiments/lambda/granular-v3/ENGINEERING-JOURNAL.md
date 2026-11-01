@@ -235483,3 +235483,18 @@ Current native action `e6be378abf4343b8bee778364c1c42ca` is now SUCCEEDED, SHA-2
 ### Actual readiness platform gate renewed; stress collection started — 2026-11-01T03:46:44.163217+00:00
 
 Outer action `735a6f9016fe44a39190c95622884e5d` completed SUCCEEDED. Root verified that the actual platform-readiness gate now points exactly to current native `e6be378abf4343b8bee778364c1c42ca`, whose eligible result covers current-cohort platform and runtime-done evidence, 50 joins and zero missing joins. The historical9aa receipt is not used as proof of this renewal. Ordinary stress platform collection has started as a separate current action. No Lambda invocation occurred. Remaining operator mapping and admission checks are still required before resuming calibration.
+
+
+### Current stress platform action identified — 2026-11-01T03:49:24.757076+00:00
+
+Current stress platform outer action is `56bc46d6c8724a1a9ec42ad23218aeee`; native action is `1ae914962742444d8536c45d9eb294ed`, still live without a terminal. The latest pre-existing stress index at capture `91df6331528d4b36b70df3c47a0d2777` was explicitly checked against the new action start timestamp and predates it. It is historical evidence only and is not used to claim current renewal. The existing current process is preserved; its own fresh capture/result and successful terminal remain required.
+
+
+### Remaining calibration resume compatibility found during parallel review — 2026-11-01T03:55:23.670501+00:00
+
+Read-only admission review identified the preserved stop request with no resume ACK. The existing V3 resume runner is stale for the installed controller and latest reconciled failed predecessor; its subject namespace also differs from its documented builder output. It will not be run unchanged and no ACK is being copied or created manually. A separate source-only V4 successor is being prepared, restricted to the exact current controller and evidence-backed predecessor recovery while preserving source/gate/runtime/budget checks, durable intent before ACK, genuine locking, exact ACK archive/unlink/fsync, unchanged stop bytes, ledger-prefix checks and batch dispatch limits. Actual subject generation, review and execution remain deferred until stress-platform and operator-mapping gates pass. Native cache enforcement remains responsible for the unchanged 48 GiB floor; no unrelated files are eligible for deletion.
+
+
+### Bounded resume successor passed independent source review — 2026-11-01T03:59:06.713229+00:00
+
+Frozen V4 runner/builder passed independent source review (`calibration-bounded-batch-v4-source-independent-review-v1/review.json`, SHA `d8d4576dba407b493514f0d1a8f4826dd133b9f094d93b7fa35093ce9b64e091`) and 21 synthetic transaction/builder tests. In plain English, the last controller batch remains a failed batch, but its 17 charged attempts have a specific evidence-backed accounting chain: 16 eligible outcomes and one proven presend nonexecution resolution, plus the separately reconciled expired auditor session. The successor recognizes only that exact chain, without refunds, generic failure acceptance or blind retries. All normal native gates, source/runtime/cap checks and transactional stop/ACK handling remain. Source review is not an actual admission pass. No new subject, execution approval, ACK or invocation has been produced; actual preparation waits for current stress-platform and operator-mapping gates.

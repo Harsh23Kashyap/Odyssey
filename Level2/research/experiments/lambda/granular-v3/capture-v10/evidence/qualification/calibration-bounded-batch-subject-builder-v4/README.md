@@ -1,0 +1,3 @@
+# V4 bounded subject builder
+
+Companion only for exact calibration-bounded-batch-resume-v4 runnerSHA; namespace calibration-bounded-batch-subjects-v4. Read companion runner README for exact recovered predecessor chain,21tests and unresolved actualpreflight/rootreview requirements. This builder preserves all13nativegates, full currentcontroller/historicalruntime split and locked normalpreflight; only runner/hash/namespace and finite recovered-reference closure change. No actual subject or approval included. Source-only tests7PASSb8a60c .132s. Existing strict output lexical/resolved/symlink containment retained.

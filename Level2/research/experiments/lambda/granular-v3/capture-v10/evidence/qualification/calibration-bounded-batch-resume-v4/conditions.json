@@ -1,0 +1,85 @@
+{
+  "batch4_assessment_ref": {
+    "bytes": 3257,
+    "path": "evidence/qualification/calibration-bounded-batch4-completed-assessment-v1/assessment.json",
+    "sha256": "ba276cfb623b90cf50d208c6c1670c4be34258c74add45cb340a2869d1a7eec4"
+  },
+  "batch4_independent_ref": {
+    "bytes": 11968,
+    "path": "evidence/qualification/calibration-bounded-batch4-independent-assessment-v1/assessment.json",
+    "sha256": "72a9291937778ab5aee84bbcefbaf7f6cde3da10ed04349e2289e6ad778c5734"
+  },
+  "cloud_admission": false,
+  "controller_ref": {
+    "bytes": 179855,
+    "path": "python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  "first_call_assessment_ref": {
+    "bytes": 12926,
+    "path": "evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json",
+    "sha256": "06266f3503962c6b5cfdd4f49a22177bc3ba0b1a8d24ea014cd2c36ad7e16fd7"
+  },
+  "maximum_new_attempts": 50,
+  "minimum_new_attempts": 1,
+  "prerequisites": [
+    "Actual first original one-call transaction and independent assessment permit bounded continuation",
+    "Actual full source/native epoch/gates/budgets/current fatal/pending checks pass",
+    "Separate root review binds actual subject, exactcommand, limit and assessment",
+    "Latest closed actual batch and substantive independent outcome assessment are exact subject references; current five-attempt batch must finish and be assessed before use"
+  ],
+  "recovered_predecessor": {
+    "attempt_id": "3af82a01-85e5-4f77-bb33-972a9ce63214",
+    "auditor_assessment_ref": {
+      "bytes": 5802,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/assessment.json",
+      "sha256": "bb86831d1b519773c9772d1b1eed033e7cad39ec79602549497650e9ebc8413b"
+    },
+    "auditor_row_ref": {
+      "bytes": 769,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/appended-original-session-terminal.jsonl",
+      "sha256": "a042cebff50cd2f7ef5a69d37b4ee367d92b69c28c258a6c1beca2e65db3b69e"
+    },
+    "failed_terminal_ref": {
+      "bytes": 1238,
+      "path": "evidence/control/calibration-bounded-batch-v3/5974f206a16b4560abc7b991954b16a4/terminal.json",
+      "sha256": "2a833913ade88568ac0535ab79872dc7ea2387333490fa55422615366e0ec2c5"
+    },
+    "failure_assessment_ref": {
+      "bytes": 7287,
+      "path": "evidence/qualification/calibration-expired-session-failure-independent-assessment-v1/assessment.json",
+      "sha256": "93d46b34db68bc1ad092b68ba6c5d2c343d6754412ef08e4e5acf3338af4aab8"
+    },
+    "resolution_assessment_ref": {
+      "bytes": 3734,
+      "path": "evidence/qualification/credential-presend-resolution-actual-independent-assessment-v1/assessment.json",
+      "sha256": "323cf26136696176e78aaf3bc2e8f3ca7807e970ba6cec3a4c5d8fbbc250ec42"
+    },
+    "resolution_terminal_ref": {
+      "bytes": 369,
+      "path": "evidence/qualification/credential-presend-recovery-actual-v2/terminal.json",
+      "sha256": "aef9172e9f8a6db061ba4dea3c7fecfb94527f7391b84a6bf2c8cdce2e7a6a3f"
+    },
+    "settled_query_checkpoint": {
+      "bytes": 31372133,
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+    }
+  },
+  "resume_authorized": false,
+  "schema_version": 1,
+  "semantics": [
+    "One ordinary campaign.main calibration invocation, limit1..50",
+    "Unchanged cell/shared/global/auditor caps and all native stopping/fatal rules",
+    "No actual subject, acknowledgement or approval is included",
+    "Original stop unchanged; ACK archived/removed in finally; SIGKILL leftover fails closed",
+    "Controller source/build identity is distinct from the pinned historical runtime identity",
+    "Original firstcall assessment/transaction is historical evidence only; its old native preflight is never rerun",
+    "Only actual native RuntimeContext mapping selects oldruntime snapshots; no fallback to current freeze/build epoch directory"
+  ],
+  "status": "CONDITIONAL_CONTROLLER_RUNTIME_BOUND_BOUNDED_BATCH_NOT_EXECUTION_APPROVAL",
+  "stop_request_ref": {
+    "bytes": 398,
+    "path": "evidence/control/stop-request.json",
+    "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+  }
+}

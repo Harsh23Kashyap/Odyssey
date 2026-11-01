@@ -1,0 +1,41 @@
+--- v3/prepare_subject.py
++++ v4/prepare_subject.py
+@@ -1,8 +1,8 @@
+ """Prepare a proposal from actual admitted evidence; never approve or resume it."""
+ import argparse,ast,copy,hashlib,importlib.util,json,sys,uuid
+ from pathlib import Path
+-RUNNER='evidence/qualification/calibration-bounded-batch-resume-v3/resume_batch.py'
+-RUNNER_SHA='cbc0967fd1c1c05d7c8bb49262997c36ba369cf68a507a938360f813d48ea78f'
++RUNNER='evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py'
++RUNNER_SHA='6c5901173e955a0f1af9e9493085f635498c98ea66c70710bcea3e6fb1f73cca'
+ GATES=('verify-local','freeze-source','build','forecast','inputs','input-heads','references','deploy','readiness','stress','platform-readiness','platform-stress','operator-mapping')
+ 
+ def need(ok,code):
+@@ -93,7 +93,8 @@
+  subject={'schema_version':1,'run_id':run_id,'max_new_attempts':max_new_attempts,'first_call_assessment_ref':assessment_ref,'previous_batch_assessment_ref':previous_assessment_ref,'previous_batch_independent_ref':previous_independent_ref,'runner_ref':reference(root,RUNNER),'conditions_ref':conditions_ref,'stop_request_ref':reference(root,'evidence/control/stop-request.json'),**metadata,'command':['calibration','--root',str(root),'--limit',str(max_new_attempts)],'context_refs':refs,'native_state_sha256':None}
+  runner.reviewed_limit(subject);runner.check_first_assessment(root,subject);runner.check_previous_batch(root,subject)
+  assessment=verify_independent_assessment(root,runner,assessment_ref)
+- extra=[previous_assessment_ref,previous_independent_ref,assessment_ref,assessment['independent_review_ref'],assessment['first_call_terminal_ref'],assessment['first_call_intent_ref'],*assessment['outcome_evidence_refs']]
++ recovery_refs=[v for k,v in conditions.get('recovered_predecessor',{}).items() if k.endswith('_ref')]
++ extra=recovery_refs+[previous_assessment_ref,previous_independent_ref,assessment_ref,assessment['independent_review_ref'],assessment['first_call_terminal_ref'],assessment['first_call_intent_ref'],*assessment['outcome_evidence_refs']]
+  by_path={r['path']:r for r in subject['context_refs']}
+  for ref in extra:
+   runner.checked(root,ref)
+@@ -116,14 +117,14 @@
+  target=raw if raw.is_absolute() else root/raw
+  need(target.is_relative_to(root),'SUBJECT_OUTPUT_OUTSIDE_ROOT')
+  relative=target.relative_to(root)
+- need(relative.is_relative_to('evidence/qualification/calibration-bounded-batch-subjects-v3'),'SUBJECT_OUTPUT_SCOPE')
+- need(relative!=Path('evidence/qualification/calibration-bounded-batch-subjects-v3'),'SUBJECT_OUTPUT_FILE_REQUIRED')
++ need(relative.is_relative_to('evidence/qualification/calibration-bounded-batch-subjects-v4'),'SUBJECT_OUTPUT_SCOPE')
++ need(relative!=Path('evidence/qualification/calibration-bounded-batch-subjects-v4'),'SUBJECT_OUTPUT_FILE_REQUIRED')
+  current=root
+  for part in relative.parts:
+   current/=part;need(not current.is_symlink(),'SUBJECT_OUTPUT_SYMLINK')
+  resolved=target.resolve(strict=False)
+  need(resolved.is_relative_to(root),'SUBJECT_OUTPUT_RESOLVED_OUTSIDE_ROOT')
+- need(resolved.is_relative_to(root/'evidence/qualification/calibration-bounded-batch-subjects-v3'),'SUBJECT_OUTPUT_RESOLVED_SCOPE')
++ need(resolved.is_relative_to(root/'evidence/qualification/calibration-bounded-batch-subjects-v4'),'SUBJECT_OUTPUT_RESOLVED_SCOPE')
+  return resolved
+ 
+ def prepare(root,max_new_attempts,assessment,previous_assessment,previous_independent,output=None,write=False,run_id=None):

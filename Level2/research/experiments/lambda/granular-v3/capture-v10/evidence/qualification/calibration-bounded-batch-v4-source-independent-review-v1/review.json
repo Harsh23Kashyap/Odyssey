@@ -1,0 +1,146 @@
+{
+  "blocking_findings": [],
+  "builder_inventory_ref": {
+    "bytes": 1178,
+    "path": "evidence/qualification/calibration-bounded-batch-subject-builder-v4/inventory.json",
+    "sha256": "8fd6fb0b20ea65be06e5f8365b99cfdf6a3c384d7ff529950e2bf3b18074a230"
+  },
+  "builder_ref": {
+    "bytes": 12081,
+    "path": "evidence/qualification/calibration-bounded-batch-subject-builder-v4/prepare_subject.py",
+    "sha256": "8ab1799ddbcaf89b0b00399942db16be953f0393f5a2d31a38c12981a83bb75e"
+  },
+  "conditions_ref": {
+    "bytes": 4239,
+    "path": "evidence/qualification/calibration-bounded-batch-resume-v4/conditions.json",
+    "sha256": "1b6c3a052d0d209bc92d9ca7435d89a4fe383d69397b1ece2bb9d3638fe97e41"
+  },
+  "current_controller_ref": {
+    "bytes": 179855,
+    "path": "python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  "inspection_scope": {
+    "active_source_changed": false,
+    "actual_root_lock_or_SDK_calls": false,
+    "ledgers_or_gates_changed": false,
+    "reserve_or_confirmation_data_or_metadata_accessed": false,
+    "source_candidate_modified": false
+  },
+  "limitations": [
+    "The independently reviewed recovery metadata identities are frozen, but runtime code must still verify their exact actual ledger/checkpoint/latest-transaction joins. This source review did not run that preflight.",
+    "21 passing tests exercise source/synthetic recovery and transaction behavior, not actual current gate qualification, cloud permissions, full Telemetry/runtimeDone coverage or actual batch capture.",
+    "The source permits only exact recovered5974 predecessor as an exception to normal successfully completed previous-batch requirements. It does not generally accept failed batches.",
+    "No claim that identical reused worker binaries fix prior warm allocation failures. Native stopping and attempt charges remain authoritative."
+  ],
+  "local_tests": {
+    "builder_exit_code": 0,
+    "builder_tests": 7,
+    "runner_exit_code": 0,
+    "runner_tests": 14,
+    "scope": "Synthetic/source fixtures; no actual subject or native admission produced",
+    "tool_chunks": [
+      "9bb0a8",
+      "556586",
+      "a5a245"
+    ]
+  },
+  "nonblocking_document_errata": [
+    "One conditions prerequisites sentence retains the earlier five-attempt-batch wording. The executable recovered_predecessor pins exact5974/17charged chain and is the reviewed scope."
+  ],
+  "recovery_evidence_refs": {
+    "auditor_assessment_ref": {
+      "bytes": 5802,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/assessment.json",
+      "sha256": "bb86831d1b519773c9772d1b1eed033e7cad39ec79602549497650e9ebc8413b"
+    },
+    "auditor_row_ref": {
+      "bytes": 769,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/appended-original-session-terminal.jsonl",
+      "sha256": "a042cebff50cd2f7ef5a69d37b4ee367d92b69c28c258a6c1beca2e65db3b69e"
+    },
+    "failed_terminal_ref": {
+      "bytes": 1238,
+      "path": "evidence/control/calibration-bounded-batch-v3/5974f206a16b4560abc7b991954b16a4/terminal.json",
+      "sha256": "2a833913ade88568ac0535ab79872dc7ea2387333490fa55422615366e0ec2c5"
+    },
+    "failure_assessment_ref": {
+      "bytes": 7287,
+      "path": "evidence/qualification/calibration-expired-session-failure-independent-assessment-v1/assessment.json",
+      "sha256": "93d46b34db68bc1ad092b68ba6c5d2c343d6754412ef08e4e5acf3338af4aab8"
+    },
+    "resolution_assessment_ref": {
+      "bytes": 3734,
+      "path": "evidence/qualification/credential-presend-resolution-actual-independent-assessment-v1/assessment.json",
+      "sha256": "323cf26136696176e78aaf3bc2e8f3ca7807e970ba6cec3a4c5d8fbbc250ec42"
+    },
+    "resolution_terminal_ref": {
+      "bytes": 369,
+      "path": "evidence/qualification/credential-presend-recovery-actual-v2/terminal.json",
+      "sha256": "aef9172e9f8a6db061ba4dea3c7fecfb94527f7391b84a6bf2c8cdce2e7a6a3f"
+    }
+  },
+  "reviewed_source_scope": {
+    "attempt_cap_refunded": false,
+    "auditor_terminal": "OUTCOME/PARTIAL",
+    "conditional_max_new_attempts": "Strict integer1..50; does not expand native per-cell/shared/global/auditor caps",
+    "eligible_original_outcomes": 16,
+    "exact_typed_nonexecution_attempt": "3af82a01-85e5-4f77-bb33-972a9ce63214",
+    "failed_predecessor": "5974f206a16b4560abc7b991954b16a4",
+    "new_charged_ids_in_failed_predecessor": 17,
+    "new_cli_invocations_per_execution": 1,
+    "original_auditor_session": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d",
+    "original_failed_prefix_bytes": 31338422,
+    "resolution_kind": "PROVEN_NONEXECUTION_BEFORE_SEND",
+    "settled_query_checkpoint": {
+      "bytes": 31372133,
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+    },
+    "subject_output_namespace": "evidence/qualification/calibration-bounded-batch-subjects-v4",
+    "transaction_namespace": "evidence/control/calibration-bounded-batch-v4"
+  },
+  "runner_inventory_ref": {
+    "bytes": 1755,
+    "path": "evidence/qualification/calibration-bounded-batch-resume-v4/inventory.json",
+    "sha256": "627cf712de4a08b033d82f82ebde253c079141e48f1e781353df30b693b3ce53"
+  },
+  "runner_ref": {
+    "bytes": 26480,
+    "path": "evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py",
+    "sha256": "6c5901173e955a0f1af9e9493085f635498c98ea66c70710bcea3e6fb1f73cca"
+  },
+  "runtime_eligibility": {
+    "ACK_created": false,
+    "actual_checkpoint_ledger_reread_by_reviewer": false,
+    "actual_preflight_executed_by_reviewer": false,
+    "actual_subject_prepared_by_reviewer": false,
+    "cell_cap_change_authorized": false,
+    "future_operator_mapping_or_platform_gates_asserted_passed": false,
+    "future_root_execution_review_included": false,
+    "new_query_or_batch_authorized": false,
+    "source_suitable_for_future_subject_preparation_when_all_real_native_checks_pass": true
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXACT_RECOVERED_PREDECESSOR_BATCH_SOURCE_NOT_EXECUTION_APPROVAL",
+  "verified": {
+    "active_controller_matches_9b75_condition": true,
+    "all13_native_gates_including_operator_mapping_retained": true,
+    "all_exact_recovery_metadata_refs_size_SHA_match": true,
+    "all_frozen_packet_members_size_SHA_match": true,
+    "auditor_exact_appended_row_and_analysis_prefix_hash_checked_by_runtime_branch": true,
+    "builder_capture_preflight_AST_identical_v3": true,
+    "current_controller_build_distinct_from_mapped_old_runtime": true,
+    "exact_recovered_branch_requires_pinned_failed_and_resolution_assessments": true,
+    "generic_other_failed_pending_fatal_mismatch_not_waived": true,
+    "latest_transaction_requirement_includes_v4": true,
+    "native_pending_fatal_budget_epoch_source_checks_retained": true,
+    "native_preflight_AST_identical_v3_and_prior_v2": true,
+    "ordinary_native_campaign_lock_borrowed_exactly_once": true,
+    "original_stop_bound_and_ACK_finally_archive_remove_fsync_retained": true,
+    "recovered_checkpoint_and_failed_prefix_hash_both_checked": true,
+    "reserve_absence_and_content_guard_unchanged_fe7": true,
+    "reviewed_first_call_and_generic_previous_batch_requirements_preserved": true,
+    "root_review_must_bind_newsubject_exactcommand_limit_and_assessments": true,
+    "unfinished_intent_in_V1_through_V4_failclosed": true
+  }
+}
