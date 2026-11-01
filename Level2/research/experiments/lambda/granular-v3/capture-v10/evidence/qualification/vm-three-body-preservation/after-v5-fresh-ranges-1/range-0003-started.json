@@ -1,0 +1,10 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "ExpectedBucketOwner": "356764711652",
+    "IfMatch": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+    "Key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/archive.tar.gz",
+    "Range": "bytes=100663296-134217727"
+  },
+  "started_utc_ns": 1793522767791824000
+}

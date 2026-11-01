@@ -1,0 +1,46 @@
+{
+  "actual_unlink_authorized": false,
+  "files": [
+    {
+      "bytes": 5794,
+      "path": "evidence/qualification/vm-three-body-ranged-reclaim-bridge-candidate-v1/README.md",
+      "sha256": "3fc943d566a259e8e81ff63bf8b43ade7adc8adcf58ad26cdb7961ce4ad7aca5"
+    },
+    {
+      "bytes": 14357,
+      "path": "evidence/qualification/vm-three-body-ranged-reclaim-bridge-candidate-v1/reclaim.py",
+      "sha256": "2266f122fc8f890313a26b595f74dde46d2b3d232a185c8e1dacc4c0f020cee2"
+    },
+    {
+      "bytes": 9191,
+      "path": "evidence/qualification/vm-three-body-ranged-reclaim-bridge-candidate-v1/test_bridge.py",
+      "sha256": "fe0046b2d6797d2827e5cbf0def57bf74d1502ab26006221e4cb877f46fbeec1"
+    }
+  ],
+  "future_actual_success_and_independent_assessment_required": true,
+  "schema_version": 1,
+  "source_dependencies": [
+    {
+      "bytes": 1482,
+      "path": "evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/inventory.json",
+      "sha256": "c4091c5f01e9766309cef6ec6e48070650fba8267cdea9f3e7b61c1c23a03404"
+    },
+    {
+      "bytes": 11244,
+      "path": "evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/recover.py",
+      "sha256": "d12b1e7b29fa0437c59518c2d60194fbfd68427392928a2a27998957a850572f"
+    },
+    {
+      "bytes": 7553,
+      "path": "evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/ranges.py",
+      "sha256": "6c133ed1595cf724159ce8cfba4b6134659fd3925e9af00c09476b2e868a2114"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "passed": 7,
+    "scope": "tiny synthetic metadata/range proofs and temporary transaction; native guards/lock/lsof explicit fixtures; no actual originalbodyhash/SDK/operational lock/unlink",
+    "seconds": 0.225,
+    "tool_chunk": "723b65"
+  }
+}

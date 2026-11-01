@@ -1,0 +1,7 @@
+{
+  "completed_prefix_bytes": 1048576,
+  "index": 4,
+  "message": "PEER_RANGE_FAILED",
+  "status": "FAILED_RANGE_NOT_RETRIED",
+  "type": "ValueError"
+}

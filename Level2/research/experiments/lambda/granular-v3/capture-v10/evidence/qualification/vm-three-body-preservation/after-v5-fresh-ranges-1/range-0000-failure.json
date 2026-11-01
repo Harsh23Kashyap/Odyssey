@@ -1,0 +1,7 @@
+{
+  "completed_prefix_bytes": 14741771,
+  "index": 0,
+  "message": "An error occurred while reading from response stream: ('Connection broken: IncompleteRead(14741771 bytes read, 18812661 more expected)', IncompleteRead(14741771 bytes read, 18812661 more expected))",
+  "status": "FAILED_RANGE_NOT_RETRIED",
+  "type": "ResponseStreamingError"
+}

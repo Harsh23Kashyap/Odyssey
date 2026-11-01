@@ -1,0 +1,35 @@
+{
+  "action_id": "c176fc7bac8342038d2cd542b6559ffb",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,sys\nsys.path.insert(0,\"python\")\nfrom actions import campaign_lock\nimport boto3\nfrom botocore.config import Config\nwith campaign_lock(Path.cwd()):\n session=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\")\n cfg=Config(retries={\"total_max_attempts\":1},connect_timeout=5,read_timeout=20)\n ident=session.client(\"sts\",config=cfg).get_caller_identity();assert ident[\"Account\"]==\"356764711652\"\n data=session.client(\"ec2\",config=cfg).describe_instances(Filters=[{\"Name\":\"tag:Name\",\"Values\":[\"harsh-*\"]}])\n rows=[]\n for reservation in data[\"Reservations\"]:\n  for i in reservation[\"Instances\"]:\n   rows.append({\"instance_id\":i[\"InstanceId\"],\"state\":i[\"State\"][\"Name\"],\"type\":i[\"InstanceType\"],\"ami\":i[\"ImageId\"],\"public_ip\":i.get(\"PublicIpAddress\"),\"key_name\":i.get(\"KeyName\"),\"profile_arn\":i.get(\"IamInstanceProfile\",{}).get(\"Arn\"),\"name\":next((t[\"Value\"] for t in i.get(\"Tags\",[]) if t[\"Key\"]==\"Name\"),None),\"launch_time\":str(i.get(\"LaunchTime\"))})\n print(json.dumps({\"account\":ident[\"Account\"],\"region\":\"us-west-1\",\"scope\":\"read-only named qualification-resource discovery; no start or launch\",\"instances\":rows,\"next_token_present\":bool(data.get(\"NextToken\"))},sort_keys=True))\n"
+  ],
+  "completed_utc_ns": 1793523087137038000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 2010969042,
+  "error": {
+    "message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', '-c', 'from pathlib import Path\\nimport json,sys\\nsys.path.insert(0,\"python\")\\nfrom actions import campaign_lock\\nimport boto3\\nfrom botocore.config import Config\\nwith campaign_lock(Path.cwd()):\\n session=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\")\\n cfg=Config(retries={\"total_max_attempts\":1},connect_timeout=5,read_timeout=20)\\n ident=session.client(\"sts\",config=cfg).get_caller_identity();assert ident[\"Account\"]==\"356764711652\"\\n data=session.client(\"ec2\",config=cfg).describe_instances(Filters=[{\"Name\":\"tag:Name\",\"Values\":[\"harsh-*\"]}])\\n rows=[]\\n for reservation in data[\"Reservations\"]:\\n  for i in reservation[\"Instances\"]:\\n   rows.append({\"instance_id\":i[\"InstanceId\"],\"state\":i[\"State\"][\"Name\"],\"type\":i[\"InstanceType\"],\"ami\":i[\"ImageId\"],\"public_ip\":i.get(\"PublicIpAddress\"),\"key_name\":i.get(\"KeyName\"),\"profile_arn\":i.get(\"IamInstanceProfile\",{}).get(\"Arn\"),\"name\":next((t[\"Value\"] for t in i.get(\"Tags\",[]) if t[\"Key\"]==\"Name\"),None),\"launch_time\":str(i.get(\"LaunchTime\"))})\\n print(json.dumps({\"account\":ident[\"Account\"],\"region\":\"us-west-1\",\"scope\":\"read-only named qualification-resource discovery; no start or launch\",\"instances\":rows,\"next_token_present\":bool(data.get(\"NextToken\"))},sort_keys=True))\\n']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793523085124665000,
+  "status": "FAILED",
+  "why": "Read-only discovery of previously approved named qualification hosts after two terminal local verification-stream failures; no deployment or dispatch"
+}

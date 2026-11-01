@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 929, in _error_catcher
+    yield
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 1067, in _raw_read
+    raise IncompleteRead(self._fp_bytes_read, self.length_remaining)
+urllib3.exceptions.IncompleteRead: IncompleteRead(14741771 bytes read, 18812661 more expected)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/response.py", line 98, in read
+    chunk = self._raw_stream.read(amt)
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 1134, in read
+    data = self._raw_read(amt)
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 1045, in _raw_read
+    with self._error_catcher():
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/urllib3/response.py", line 949, in _error_catcher
+    raise ProtocolError(arg, e) from e
+urllib3.exceptions.ProtocolError: ('Connection broken: IncompleteRead(14741771 bytes read, 18812661 more expected)', IncompleteRead(14741771 bytes read, 18812661 more expected))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/recover.py", line 57, in <module>
+    else:need(v.subject and v.subject_sha256 and v.review,'SUBJECT_REVIEW_REQUIRED');answer=recover(v.subject,v.subject_sha256,v.review,v.output)
+                                                                                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/recover.py", line 48, in recover
+    proof=z.verify(client,c['request'],c['archive_ref'],out,lambda:__import__('shutil').disk_usage(root).free,[c['archive_ref']['bytes'],c['failed_partial_ref']['bytes']],c['expected_head']);fresh=out/'fresh-object.tar.gz';p.old_verifier(root)(fresh,p.index(c['plan']));p.assert_sources(root,c['plan']);need(p.identity(p.safe(root,c['failed_partial_ref']['path']))==c['failed_partial_stat']and p.digest(p.safe(root,c['failed_partial_ref']['path']))==c['failed_partial_ref']['sha256'],'OLD_PARTIAL_CHANGED');need(o.validate_plan(c['plan'],c['known']+[p.ref(root,sp),p.ref(root,rp)])==c['inspection'],'FINAL_PROTECTED_SOURCE_CHANGED');need(p.checked(root,c['archive_ref']).stat().st_size+c['failed_partial_ref']['bytes']+fresh.stat().st_size==TOTAL_SPOOLS,'FINAL_THREE_SPOOL_BYTES');need(sum(p.safe(root,x).stat().st_blocks*512 for x in (c['archive_ref']['path'],c['failed_partial_ref']['path'],str(fresh.relative_to(root))))<=z.TOTAL_CAP,'FINAL_ALLOCATED_SPOOL_CAP')
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/ranges.py", line 65, in verify
+    if errors:raise errors[0]
+              ^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/ranges.py", line 62, in verify
+    row=future.result()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/ranges.py", line 48, in fetch
+    need(not stop.is_set(),'PEER_RANGE_FAILED');buf=body.read(min(READ,end-start+1-count));need(isinstance(buf,bytes)and buf,'RANGE_TRUNCATED');need(len(buf)<=min(READ,end-start+1-count),'RANGE_OVERFLOW')
+                                                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/response.py", line 103, in read
+    raise ResponseStreamingError(error=e)
+botocore.exceptions.ResponseStreamingError: An error occurred while reading from response stream: ('Connection broken: IncompleteRead(14741771 bytes read, 18812661 more expected)', IncompleteRead(14741771 bytes read, 18812661 more expected))

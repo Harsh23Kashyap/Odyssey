@@ -1,0 +1,13 @@
+{
+  "bytes": 33554432,
+  "completed_utc_ns": 1793522975627230000,
+  "content_range": "bytes 33554432-67108863/1481913275",
+  "end": 67108863,
+  "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+  "http_status": 206,
+  "index": 1,
+  "request_id": "9TKJ1MKDZ6ZF2CPD",
+  "sha256": "3add71aec331eebd3b6fbe3dccf5457aca718c64b3722be76b3cf8debe7eac83",
+  "start": 33554432,
+  "version_id": null
+}

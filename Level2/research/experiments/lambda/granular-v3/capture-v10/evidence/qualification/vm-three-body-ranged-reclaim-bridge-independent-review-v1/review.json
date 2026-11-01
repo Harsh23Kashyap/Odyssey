@@ -1,0 +1,44 @@
+{
+  "actual_independent_restore_assessment_issued": false,
+  "actual_recovery_complete_claimed": false,
+  "actual_unlink_approved": false,
+  "blocking_source_findings": [],
+  "dispatch_admitted": false,
+  "inventory_ref": {
+    "bytes": 1810,
+    "path": "evidence/qualification/vm-three-body-ranged-reclaim-bridge-candidate-v1/inventory.json",
+    "sha256": "c6f4270b423442e743b541edbdfa8ff019cbc21a762271221fc548675ca0f877"
+  },
+  "limits": [
+    "Full validate() nativecontext/realaction/source/census/independentassessment/rootreview graph not executed in tests; explicit tinyfixtures exercise components and transactionalorder.",
+    "Recordedremoteproof is preservationevidence atthatmoment, not permanentretention/immutability promise.",
+    "Bounded historicalcensus coverage and trustedlocalproceduralauthority assumptions inherited unchanged.",
+    "No actualSDK/nativevalidator/rootlock/realbodyhash/unlink/source/gate/ACK operation performed by reviewer; thisartifact avoids payloadnames/bodyhashcopies."
+  ],
+  "required_actual_prerequisites": [
+    "Actual recovery action must SUCCEED and emit exactnewrangedreceipt. Source review does not assert currentrunningaction completion or remoteproof.",
+    "Independently assess actual45range/wholeprefix/decode/original/source results and issue separate exactrootreview onlyafter reading actualartifacts.",
+    "Root must run all actualnativevalidators/bodyhash/liveness/openhandle/context/lock checks; source unitfixtures do not establish actualeligibility. Preserve priorfailures/spools until thoseconditions pass."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_RANGED_RECLAIM_BRIDGE_SOURCE_NOT_ACTUAL_RECLAIM_APPROVAL",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 7,
+    "scope": "tiny45range metadata/body fixtures; actual6file temptransaction with nativecontext/lock/lsof explicitseams; no realpreservation payloads",
+    "seconds": 0.231
+  },
+  "tool_ref": {
+    "bytes": 14357,
+    "path": "evidence/qualification/vm-three-body-ranged-reclaim-bridge-candidate-v1/reclaim.py",
+    "sha256": "2266f122fc8f890313a26b595f74dde46d2b3d232a185c8e1dacc4c0f020cee2"
+  },
+  "verified": [
+    "Exact pinned recovery/rangecore/V3source chain reused. Future genuine successful recovery action must match fixedactionID, exactnormalUVcommand/subject/review/output, nativeSTARTED/child/terminal argv/actionID/status/cwd/logSHA andstdout receipt. No running/failed action accepted.",
+    "Distinct ranged recovery receipt required; oldsingleGETproof cannot substitute. Each45range orderedidentity/coverage/IfMatch/start/end/response/status/ETag/version/requestID/retry/time/finishedreceipt checked against actualfreshbytes, plus wholeSHA and oldpartialprefixSHA; before/afterHEAD exactidentity checked.",
+    "Freshfulltar/index streamdecode andoriginal/protected/source/context validation rerun before firstunlink. Separate genuine RANGEDindependentassessment binds receipt/action/plan/fresharchive/rangeproof and preservation/prefixchecks; exactrootreview binds source/spools/policy/counts.",
+    "Exactfixed3 originals and3derivedspools only. Original loop repeats liveness/untracked/noACK/protectedcensus/body/stat, durableSTARTED/DONE/fsync. Originalpostsourcecheck occurs before anyspoolremoval.",
+    "Spools freshlyfullhash/stat/singlelink/openhandle checked, confined preservationnamespace; durableexactperfileprogress. Finalprotectedstate/free48GiBfloor/no dispatchadmission retained. Partialfailure manualreview/noautomaticresume.",
+    "No SDK/PUT/GET/invoke path in reclaimer; it consumes actualpreviousreadproof. Finite hashbound knownmetadata census exceptions, no wildcardnamespace exemption."
+  ]
+}

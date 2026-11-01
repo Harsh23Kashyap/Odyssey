@@ -1,0 +1,26 @@
+{
+  "ContentLength": 33554432,
+  "ContentRange": "bytes 33554432-67108863/1481913275",
+  "ETag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "accept-ranges": "bytes",
+      "content-length": "33554432",
+      "content-range": "bytes 33554432-67108863/1481913275",
+      "content-type": "binary/octet-stream",
+      "date": "Sun, 01 Nov 2026 08:46:09 GMT",
+      "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+      "last-modified": "Sun, 01 Nov 2026 06:55:48 GMT",
+      "server": "AmazonS3",
+      "x-amz-id-2": "XiK8rcE/6hcizthz11X8VUVQyMzj490PEUulwuTBcO4gZrWr8DL4/mIzlr1ZwRg5pQwcz8lCsb7L1ivj/SGKJXlfM93uLDqQ",
+      "x-amz-meta-sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+      "x-amz-request-id": "9TKJ1MKDZ6ZF2CPD",
+      "x-amz-server-side-encryption": "AES256"
+    },
+    "HTTPStatusCode": 206,
+    "HostId": "XiK8rcE/6hcizthz11X8VUVQyMzj490PEUulwuTBcO4gZrWr8DL4/mIzlr1ZwRg5pQwcz8lCsb7L1ivj/SGKJXlfM93uLDqQ",
+    "RequestId": "9TKJ1MKDZ6ZF2CPD",
+    "RetryAttempts": 0
+  },
+  "VersionId": null
+}
