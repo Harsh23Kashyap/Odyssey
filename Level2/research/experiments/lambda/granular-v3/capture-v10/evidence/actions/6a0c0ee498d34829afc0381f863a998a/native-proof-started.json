@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpGZO9ls/bin/python",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v3/validate.py",
+    "--bound-plan",
+    "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json",
+    "--bound-plan-sha256",
+    "b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793535256333641000,
+  "status": "STARTED"
+}

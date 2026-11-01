@@ -1,0 +1,74 @@
+{
+  "actual_child_recorded_interpreter": "/Users/harshkashyap/.cache/uv/builds-v0/.tmpGZO9ls/bin/python",
+  "bound_plan_ref": {
+    "bytes": 36127,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json",
+    "sha256": "b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34"
+  },
+  "canonical_native_map_sha256": "b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256",
+  "checks": [
+    "Exact successful native ActionReceipt STARTED/child/exit/argv/logs/inputs+all3outputrefs",
+    "Fullsavedmap bytes/hash/canonicalhash/cardinality and2passidentity equality",
+    "Bound78candidatevector/exact6changedbefore-after/fulltools/review-pointer-parser/11dependency joins",
+    "Raw/derived/consumerdescriptor exact independent reconstruction and actualdescriptor actionstdout join",
+    "Source/build/runtime/ZIPendguard success evidence bound by exact reviewed actual child source and terminal"
+  ],
+  "current_runtime_projected_source_counts": [
+    45969,
+    45656,
+    45970
+  ],
+  "derived_ref": {
+    "bytes": 1494,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/derived-equality.json",
+    "sha256": "0b459cf8c9dbf12addad122ed19e64378a2a6eddc4896bb63b9303f092494f04"
+  },
+  "exact_source_replacements_plus_pointer": 7,
+  "findings": [],
+  "install_authorized": false,
+  "installer_descriptor_ref": {
+    "bytes": 948,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/installer-descriptor.json",
+    "sha256": "e73761685b7204bf02585f19da38164ace7aaedb56c3bf6986faa9c5eb5d6beb"
+  },
+  "limits": [
+    "Independent review hashes fullsavedmap and metadata, not rerun fresh24413sourcebody/ZIPmember validator; real child performed those verified reviewed checks",
+    "PROJECTED_NOT_INSTALLED_POSTFREEZE only; no sourceinstall, postinstallqualification, gate or cloud admission",
+    "Canonical current/retained/projected source-map hashes differ intentionally; extractednative map equality is the proven relation",
+    "Recorded interpreter path accepted from matching actual action/child chain; current verifier interpreter need not match or oldpath still exist",
+    "Old failedV2proof remainsfailed; no result relabeling"
+  ],
+  "native_action_terminal_ref": {
+    "bytes": 5131,
+    "path": "evidence/actions/6a0c0ee498d34829afc0381f863a998a/terminal.json",
+    "sha256": "bbeef49009831c31477b1742fe64e1ab1b91283aeb5fcbbe51d3ad20e378011e"
+  },
+  "native_input_count": 24413,
+  "native_map_ref": {
+    "bytes": 3548459,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/native-input-map.json",
+    "sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08"
+  },
+  "operational_locks": 0,
+  "outer_and_descriptor_action_refs": [
+    {
+      "bytes": 1242,
+      "path": "evidence/actions/e1fceeec894d4d709f1fdf6530152eb9/terminal.json",
+      "sha256": "41df311f69bde7508c424fdd99a4672ad2002cdd205cca43b98c6178f501d417"
+    },
+    {
+      "bytes": 1517,
+      "path": "evidence/actions/0422883fdae847ddbebc0144585956cd/terminal.json",
+      "sha256": "a319d459ac7d46d909f5e89fe5804092f8295d5daf49c49b4521c5ca414644fb"
+    }
+  ],
+  "raw_result_ref": {
+    "bytes": 7241,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/result.json",
+    "sha256": "54b485f83a5df11296326519992f4ee1a9350e97f581f8a58b4ba7df146784a1"
+  },
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "status": "ACTUAL_PROJECTED_NATIVE_EQUALITY_AND_DESCRIPTOR_VERIFIED_NOT_INSTALLED_QUALIFICATION",
+  "two_fresh_passes_recorded": true
+}

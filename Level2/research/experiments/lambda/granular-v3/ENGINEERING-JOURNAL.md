@@ -10,7 +10,7 @@
 - **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Scientific source is unchanged.** Minimal V6 source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`; build is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`; canonical manifest is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`. Calibration runtime has its separate admitted identity. Existing readiness, stress, platform and operator-mapping gates retain their recorded scope.
-- **Current local work:** actual V3 native proof is running in handle27279/PID35053, native action6a0c0ee498d34829afc0381f863a998a and outere1fceeec894d4d709f1fdf6530152eb9. Fresh subject, root finite64 review, actual parser, independent parser review and binding passed. No native-equality success, source installation, platform gate or cloud admission is claimed.
+- **Current local work:** the actual V3 projected-native proof passed both fresh 24,413-input passes, ZIP checks and source-stability checks. Native action `6a0c0ee498d34829afc0381f863a998a`, outer `e1fceeec894d4d709f1fdf6530152eb9` and descriptor action `0422883fdae847ddbebc0144585956cd` succeeded; independent actual-proof review passed. The install-context capture is now running in handle `58281`, PID `36346`. Installation, installed qualification and the platform gate remain pending.
 - **Next dependencies:** platform collection terminated FAILED (outerfa8d215e96104266b2b813ec140db4ea/native3f6a854d39ca46228e858c978a87ab74), with EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING and no index/gate. Its one current missing environment is positively proven pre-send nonexecution3af82…, not an unexplained Lambda execution. A minimal source-only correction passed independent tests and actual saved-proof witness. Prepare one early combined seven-operation source window for this fix plus the queued W/T and timing repairs, under the existing13prior-gate prequalification protocol; then genuine proof/install/freeze/build and affected gate renewal. Calibration/platform and overhead/fault/full qualification must pass after repair before main capture. No false gate or environment will be created. Existing six-op/V7 packets remain historical and cannot authorize the new composition.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
@@ -126751,6 +126751,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 637e8a25789646d288d70d8372cb137f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/637e8a25789646d288d70d8372cb137f/terminal.json) |
 | 1fa9c2dc0d354cee87c8054a4b20a608 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1fa9c2dc0d354cee87c8054a4b20a608/terminal.json) |
 | 9c8c9d26190140849b870ba478f913e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c8c9d26190140849b870ba478f913e0/terminal.json) |
+| e1fceeec894d4d709f1fdf6530152eb9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e1fceeec894d4d709f1fdf6530152eb9/terminal.json) |
+| 6a0c0ee498d34829afc0381f863a998a | worker-role-projected-native-equality | SUCCEEDED | [receipt](capture-v10/evidence/actions/6a0c0ee498d34829afc0381f863a998a/terminal.json) |
+| 0422883fdae847ddbebc0144585956cd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0422883fdae847ddbebc0144585956cd/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -233181,6 +233184,92 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/9c8c9d26190140849b870ba478f913e0/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · e1fceeec894d4d709f1fdf6530152eb9</summary>
+
+**Why:** Execute genuine V3 two-fresh-pass native24413 map and ZIP equality proof after actual orchestration corrections and fresh independently reviewed context; no installed-source or cloud changes
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/run_proof.py --bound-plan evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json --bound-plan-sha256 b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:14:16.201581+00:00 · **UTC completion:** 2026-11-01T12:19:00.200895+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e1fceeec894d4d709f1fdf6530152eb9/terminal.json)
+
+</details>
+
+<details><summary>worker-role-projected-native-equality · SUCCEEDED · 6a0c0ee498d34829afc0381f863a998a</summary>
+
+**Why:** Two fresh current/retained/projected native passes; no cloud or installed qualification
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpGZO9ls/bin/python -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/worker-role-timing-platform-composition-candidate-v3/validate.py' --bound-plan evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json --bound-plan-sha256 b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:14:16.324687+00:00 · **UTC completion:** 2026-11-01T12:19:00.179865+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "proof_status": "DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION"
+}
+```
+
+- [Artifact: evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/result.json](capture-v10/evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/result.json) · SHA-256 `54b485f83a5df11296326519992f4ee1a9350e97f581f8a58b4ba7df146784a1`
+- [Artifact: evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/native-input-map.json](capture-v10/evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/native-input-map.json) · SHA-256 `e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08`
+- [Artifact: evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/derived-equality.json](capture-v10/evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/derived-equality.json) · SHA-256 `0b459cf8c9dbf12addad122ed19e64378a2a6eddc4896bb63b9303f092494f04`
+
+[Machine receipt](capture-v10/evidence/actions/6a0c0ee498d34829afc0381f863a998a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0422883fdae847ddbebc0144585956cd</summary>
+
+**Why:** Derive genuine seven-operation installation proof descriptor from successful V3 two-pass native equality ActionReceipt and exact child logs/results; no installation or admission
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/run_proof.py --bound-plan evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json --bound-plan-sha256 b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34 --describe-terminal-ref evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/native-action-terminal.ref.json --write-descriptor evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/installer-descriptor.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:19:59.385098+00:00 · **UTC completion:** 2026-11-01T12:19:59.783123+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0422883fdae847ddbebc0144585956cd/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -238430,3 +238519,16 @@ CorrectedV3inventoryf65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939
 Freshsubjectproducer637e8a25789646d288d70d8372cb137fSUCCEEDED:13,532bytesSHA060a3fdbe8fec40e174e5eb4d3eb5d5512391536f21093e40741377e0a6ba7a2. Rootreviewv8SHA4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7 freshlyjoins all78before/candidate refs,64managedhashes and11deps, with priorreviewsemanticinheritance clearlyscoped. Actualparser1fa9c2dc0d354cee87c8054a4b20a608SUCCEEDED; independentactualparserreview20a07e4684a26228d2c81994b7af4ba13a2a4d7662ad085d0f00091fc8cb2aafverifiedreceipt/log/context. Actualbinder9c8c9d26190140849b870ba478f913e0SUCCEEDED:36,127byteboundplanSHAb9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34.
 
 Rootstarted the genuine V3nativeproof via pinneduv+record_command, handle27279/native6a0c0ee498d34829afc0381f863a998a/outere1fceeec894d4d709f1fdf6530152eb9. ChildPID35053was freshlyobserved live/CPUactive, no terminalyet. It must finish two fresh current/retained/projected24413maps, actualZIPmember checks andfinalbody/source-stability checks before anydescriptor/installcontext. V2failedproof andalloldcontexts remainimmutable. Currentinstalled68bf/628/9b75source, allquerybudgets, STOP and noACK remainunchanged. NoSDK/deployment/query started bythisproof.
+
+
+## Actual projected-native equality passed; install-context capture started — 2026-11-01T12:24:30.802241+00:00
+
+The genuine V3 proof succeeded in native action `6a0c0ee498d34829afc0381f863a998a` and outer action `e1fceeec894d4d709f1fdf6530152eb9`. Both fresh passes matched all 24,413 native inputs across current, retained-runtime and projected sources. Canonical native-map SHA-256 is `b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256` in both passes. The current/retained/projected source inventories contain 45,969/45,656/45,970 entries; those are source inventory counts, not timing-event counts.
+
+The serialized native map is 3,548,459 bytes, SHA-256 `e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08`. Its canonical logical hash and its formatted-file hash have different purposes. Raw proof result SHA-256 is `54b485f83a5df11296326519992f4ee1a9350e97f581f8a58b4ba7df146784a1`; derived equality SHA-256 is `0b459cf8c9dbf12addad122ed19e64378a2a6eddc4896bb63b9303f092494f04`. The actual checks included full ZIP member bytes and fresh source/artifact stability checks. No installed source or native build was changed, and the proof made no cloud call.
+
+Actual descriptor action `0422883fdae847ddbebc0144585956cd` succeeded. Its 948-byte installer descriptor has SHA-256 `e73761685b7204bf02585f19da38164ace7aaedb56c3bf6986faa9c5eb5d6beb`. Independent review `worker-role-timing-platform-actual-native-proof-independent-review-v1/review.json`, SHA-256 `acd2df1c290b6a1e7e5ff4e8ffdf675bcb6190416f4715a2466d7555333b25ed`, joined actual interpreter, child command, logs, inputs, all proof outputs, full saved map and descriptor. It did not rerun the heavy validator; the successful reviewed child records that work. The proof scope remains PROJECTED_NOT_INSTALLED_POSTFREEZE.
+
+Why this matters: the consumer repairs should preserve the already qualified native worker binaries. The projection has now verified that expectation, while a real post-install freeze/build and its checks remain necessary. Root started the separate protected installation-context capture through the pinned interpreter and engineering recorder, handle `58281`/PID `36346`. It rechecks the 13 prerequisite gates, all settled ledgers, actual budgets, original STOP/no ACK, full source before-images and exact seven operations. No installation approval or completed context is claimed until that action succeeds.
+
+The source-only [post-install runbook](capture-v10/evidence/qualification/post-seven-op-renewal-runbook-audit-v1/RUNBOOK.md), SHA-256 `046d791ad240ac8b694fe3396f17dab46fd22834d88028b5f53fc8c1f12c81e5`, was read in full. It derives the normal prepare/reference/verification/freeze/binary-reuse path, canonical V10 and subsequent gate dependencies from current code. Existing workload/order/input bytes must stay identical; a mismatch stops the transition. No runbook command is being represented as already executed.

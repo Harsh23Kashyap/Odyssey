@@ -1,0 +1,22 @@
+{
+  "action_terminal_ref": {
+    "bytes": 5131,
+    "path": "evidence/actions/6a0c0ee498d34829afc0381f863a998a/terminal.json",
+    "sha256": "bbeef49009831c31477b1742fe64e1ab1b91283aeb5fcbbe51d3ad20e378011e"
+  },
+  "composition_inventory_ref": {
+    "bytes": 6826,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+    "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+  },
+  "proof_artifact_ref": {
+    "bytes": 1494,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/derived-equality.json",
+    "sha256": "0b459cf8c9dbf12addad122ed19e64378a2a6eddc4896bb63b9303f092494f04"
+  },
+  "staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+    "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+  }
+}

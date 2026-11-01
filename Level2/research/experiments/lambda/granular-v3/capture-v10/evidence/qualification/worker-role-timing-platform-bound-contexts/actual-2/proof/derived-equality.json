@@ -1,0 +1,33 @@
+{
+  "bound_plan_sha256": "b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34",
+  "cloud_admission": false,
+  "composition_inventory_ref": {
+    "bytes": 6826,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+    "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+  },
+  "native_input_count": 24413,
+  "native_inputs_equal": true,
+  "native_map_ref": {
+    "bytes": 3548459,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/native-input-map.json",
+    "sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08"
+  },
+  "raw_result_ref": {
+    "bytes": 7241,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/result.json",
+    "sha256": "54b485f83a5df11296326519992f4ee1a9350e97f581f8a58b4ba7df146784a1"
+  },
+  "source_review_ref": {
+    "bytes": 17381,
+    "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+    "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+  },
+  "staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+    "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+  },
+  "status": "DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION",
+  "two_fresh_passes": true
+}
