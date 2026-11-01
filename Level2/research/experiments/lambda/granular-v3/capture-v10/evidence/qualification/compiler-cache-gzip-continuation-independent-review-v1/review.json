@@ -1,0 +1,36 @@
+{
+  "checked": [
+    "Exact failed38ca STARTED/terminal/inputs/argv pinned; failure remains FAILED with no old outputs membership claim.",
+    "Exact928 old STARTED/DONE/removed triplets and unresolved928STARTED retained; oldspool SHA checked at check boundary, no reuse/unlink.",
+    "Preserve full1643 current body/stat/original DONE/protected/source/liveness check under native lock before clients.",
+    "928 new CARRY files preserve old proof fields and explicit historical transfer/timing attribution;715 new deterministic gzip conditional PUT/fullGET bodies.",
+    "response=None non412 preserves original exception type; failure receipt sanitized class only.412 demands pinned codec full encoded+decoded GET SHA/length/EOF/no trailing.",
+    "Fresh source/protected and old prefix/spool rechecks before full terminal. Originalselected files never unlinked by preserve.",
+    "Complete validator requires new successful native action exact STARTED/argv/tool/plan/review/source/failedterminal input/output joins and all1643 ordered origins/perfile records.",
+    "Reclaim separate exact root review, full current original SHA/stat/source/protected/liveness before any unlink, durable perfile records and no auto-resume.",
+    "Existing single-object and source scope restrictions, <=257MiB spool/1MiB buffers/160MiB free reserve reused; no parallel uploader or automatic retries."
+  ],
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 823,
+    "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/inventory.json",
+    "sha256": "e3c5154e1c9993f8e8d575790ffb6581e0858095ba8217026be78b75d1dd875f"
+  },
+  "limits": [
+    "Actual outer preparation, preserve, SDK, native lease and reclaim remain UNRUN by reviewer.",
+    "Historical928 proofs are previous fullGET records, not fresh remote-availability observations; no versioning/ObjectLock permanence inferred.",
+    "Tests full1643 action fixture explicitly seams source/body checks; no genuine production action proof inferred.",
+    "Actual preserve/root reviews and independent successful full-proof assessment still required before any reclaim; no floor-restoration/net-free promise.",
+    "No selected original body reads, heldout/reserve data, SDK, lease, deletion or installed modifications during review."
+  ],
+  "schema": "BOUNDED_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY_NOT_PRESERVE_OR_RECLAIM_APPROVAL",
+  "tests": {
+    "count": 10,
+    "exit_code": 0,
+    "independent": true,
+    "scope": "Tiny fixtures / synthetic full1643 metadata consumer, not actual transfer or lease",
+    "warnings": "error"
+  },
+  "tool_sha256": "c206647c5b8dad5f1a59ab34119523e535a668509d31f9bc73d05942875dade9"
+}

@@ -11,10 +11,10 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Next dependencies:** AWS access is verified and the goal is ACTIVE. The exact eight historical cache bodies have been preserved on S3, independently reviewed and reclaimed under a separate root review. Main gzip preservation action38ca657f7112491593afa7d4948e2d67 is running for1,643 compiler intermediates; its originals remain intact. A separate147-file eligibility/outer package is reviewed for additional headroom, with no SDK execution yet. Actual measured free space remains below the unchanged48GiB dispatch floor. Complete and independently review preservation before any further exact cache reclaim, check actual headroom, then renew zero-dispatch readiness/stress, platform and operator/calibration gates. Full overhead/fault qualification still precedes auxiliary/discovery/model/confirmation/reserve work. No query admission follows from host-cache progress.
+- **Next dependencies:** AWS access is freshly verified and the goal is ACTIVE. The eight historical cache bodies were preserved, reviewed and reclaimed. Main gzip action `38ca657f7112491593afa7d4948e2d67` is FAILED, with 928 contiguous saved restore-proof pairs and an unresolved upload at index928. All1,643 original paths are still present. Its failed action has no successful output list, and no main reclaim is authorized. A separate147-file preserve is running as native action `41a4b7aabc7743c880c967c97376ce7e` / session18609 after exact fresh context/quietness checks and zero path overlap. Original files remain pinned. The main continuation is being prepared with explicit historical proof origins, new conditional upload/full GET for unverified rows and separate final review. The48GiB dispatch floor stays unchanged. After complete independently reviewed preservation/reclaim, measure actual free space, renew zero-dispatch readiness/stress/platform/operator/calibration gates, and complete overhead/fault qualification before auxiliary/discovery/model/confirmation/reserve. Host-cache progress grants no query admission.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
-Updated from current evidence at 2026-11-01T18:38:18.105655+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from current evidence at 2026-11-01T19:25:28.727210+00:00. This panel summarizes checkpoints; it grants no new admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126835,7 +126835,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9e3e65fae08b44e88742b0b94f4007ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e3e65fae08b44e88742b0b94f4007ff/terminal.json) |
 | 00c2fb08f76544b2941395cec664503f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00c2fb08f76544b2941395cec664503f/terminal.json) |
 | 44eef29ec0734915950722f776feb7f5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/44eef29ec0734915950722f776feb7f5/terminal.json) |
-| 38ca657f7112491593afa7d4948e2d67 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/started.json) |
+| 38ca657f7112491593afa7d4948e2d67 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/terminal.json) |
 | 4f9391be8b194bcfbf6069952c398929 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4f9391be8b194bcfbf6069952c398929/terminal.json) |
 | aab347938b934c599445115efa3f0868 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aab347938b934c599445115efa3f0868/terminal.json) |
 | 05cb86a44aeb4c4bae8cb5dc2c279f9f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05cb86a44aeb4c4bae8cb5dc2c279f9f/terminal.json) |
@@ -126844,6 +126844,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 721b314785314e01a61a56a475107547 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/721b314785314e01a61a56a475107547/terminal.json) |
 | 401e4f5929154f7a9f42fda6428befec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/401e4f5929154f7a9f42fda6428befec/terminal.json) |
 | 133bb898931343e89efc4f6b72746418 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/133bb898931343e89efc4f6b72746418/terminal.json) |
+| fb0bc094543d4f88897b4f096c8775cb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb0bc094543d4f88897b4f096c8775cb/terminal.json) |
+| 41a4b7aabc7743c880c967c97376ce7e | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/41a4b7aabc7743c880c967c97376ce7e/started.json) |
+| fa17079daacf411194df43e40994b676 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa17079daacf411194df43e40994b676/terminal.json) |
+| 3218dc855ecb4056a5f159457e9812b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3218dc855ecb4056a5f159457e9812b5/terminal.json) |
+| 66891c151a3d47f6bc8042477486c439 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/66891c151a3d47f6bc8042477486c439/terminal.json) |
+| 23c993c3e4b143fbac15c9a89803061f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/23c993c3e4b143fbac15c9a89803061f/terminal.json) |
+| 7aba19ff25434659abb04d446031f10f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7aba19ff25434659abb04d446031f10f/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235781,7 +235788,7 @@ python3 -B evidence/qualification/historical-additional-intermediate-eligibility
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 38ca657f7112491593afa7d4948e2d67</summary>
+<details><summary>engineering-command · FAILED · 38ca657f7112491593afa7d4948e2d67</summary>
 
 **Why:** Finite lossless gzip compiler-cache backup or separately root-reviewed reclaim; host maintenance only.
 
@@ -235793,9 +235800,9 @@ python3 -B evidence/qualification/historical-additional-intermediate-eligibility
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T18:28:29.425804+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T18:28:29.425804+00:00 · **UTC completion:** 2026-11-01T19:16:04.951986+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -235803,8 +235810,10 @@ python3 -B evidence/qualification/historical-additional-intermediate-eligibility
 {}
 ```
 
+**Recorded failure:** {"message": "'NoneType' object has no attribute 'get'", "type": "AttributeError"}
 
-[Machine receipt](capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/terminal.json)
 
 </details>
 
@@ -236023,6 +236032,195 @@ python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-p
 
 
 [Machine receipt](capture-v10/evidence/actions/133bb898931343e89efc4f6b72746418/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb0bc094543d4f88897b4f096c8775cb</summary>
+
+**Why:** Independent original-proof recovery synthetic tests; no actual AWS client, recovery or heldout data.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/model-original-proof-recovery-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:15:06.499924+00:00 · **UTC completion:** 2026-11-01T19:15:06.780492+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb0bc094543d4f88897b4f096c8775cb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 41a4b7aabc7743c880c967c97376ce7e</summary>
+
+**Why:** Exact additional147 historical compiler gzip preservation or separately root-reviewed reclaim; host maintenance only.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpUwGfKN/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan-ref '{"bytes":1246,"path":"evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json","sha256":"e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6"}' --execute-preserve --transaction-relative evidence/qualification/additional-147-gzip-s3-transactions/actual-preserve-v2-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:19:31.350812+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41a4b7aabc7743c880c967c97376ce7e/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa17079daacf411194df43e40994b676</summary>
+
+**Why:** Synthetic original-proof recovery V2 integration: complete inventory update feeds the unchanged confirmation resolver; no SDK or actual recovery.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/model-original-proof-recovery-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:22:43.386175+00:00 · **UTC completion:** 2026-11-01T19:22:43.754974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa17079daacf411194df43e40994b676/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3218dc855ecb4056a5f159457e9812b5</summary>
+
+**Why:** Independent isolated offline-acceptance V2 synthetic CLI/action tests; scientific adapters are fixtures, no actual heldout data.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/analysis-offline-acceptance-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:24:28.210409+00:00 · **UTC completion:** 2026-11-01T19:24:28.620320+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3218dc855ecb4056a5f159457e9812b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 66891c151a3d47f6bc8042477486c439</summary>
+
+**Why:** Prepare exact MAIN continuation outer plan from failed38ca and immutable928 proof prefix; no SDK, lease or original deletion.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py --prepare-plan evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:26:42.038166+00:00 · **UTC completion:** 2026-11-01T19:26:43.094724+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/66891c151a3d47f6bc8042477486c439/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 23c993c3e4b143fbac15c9a89803061f</summary>
+
+**Why:** Independent finite MAIN continuation origin/proof/transport/reclaim-consumer synthetic checks; no SDK, lease or actual reclaim.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/compiler-cache-gzip-continuation-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:28:10.175716+00:00 · **UTC completion:** 2026-11-01T19:28:10.965402+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/23c993c3e4b143fbac15c9a89803061f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7aba19ff25434659abb04d446031f10f</summary>
+
+**Why:** Independent offline-acceptance V3 canonical-root and isolated child CLI/action fixtures; no actual science or heldout inputs.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/analysis-offline-acceptance-candidate-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:28:36.504789+00:00 · **UTC completion:** 2026-11-01T19:28:36.905705+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7aba19ff25434659abb04d446031f10f/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -241603,3 +241801,23 @@ Root read the complete review and assigned a separate successor candidate, keepi
 2026-11-01T19:10:08.057296+00:00: Corrective issuer V2 inventory `18d0a1f444f273668908d42affe8eab370dec2bafbb923fb9f5592f41b7fbfc6` and bridge V3 inventory `722cff807ceb7571a572e88d2a2d1914d780ad5ab6a44347294477b3147477d0` address the three prior findings. The issuer permits only exact freeze-declared logical source refs (path/SHA/bytes/content-addressed archive), delegates typed pre-send nonexecution to the installed validator, and provides a real CLI with exact context/resolver/source inventory inputs and genuine action provenance across sequential nonnested lock segments. It automatically derives admission, exports native records, resolves all original attempt bindings and feeds the existing native closure verifier; missing original bodies yield recovery requirements instead of invented proofs.
 
 Root read the full corrective CLI, Reader/source allowlist and independent review. Independent review `confirmation-admission-bridge-independent-review-v2/review.json`, SHA-256 `0925804553aaa8962ca3200a4086a76acecc7d9edc9d090b6d309cdb329acf23`, reports GO_SOURCE_ONLY_NATIVE_CHAIN_UNRUN with no remaining concrete finding in its bounded pass. Root independently recorded 18 issuer/CLI tests passing in `401e4f5929154f7a9f42fda6428befec` and 11 bridge tests passing in `133bb898931343e89efc4f6b72746418`, both with -Werror. These synthetic checks do not prove the genuine future issuer→export→original proof→bridge chain. No actual confirmation/reserve data, SDK, model fitting, native publication or installed-source change occurred. Exact future model/gates/input documents must exist and be reviewed at execution time. This closes the identified source implementation gap provisionally, not the scientific campaign or native validation requirement.
+
+
+### Main backup failed after 928 durable proofs; separate147 preservation started
+
+2026-11-01T19:19:45.988302+00:00: MAIN native action `38ca657f7112491593afa7d4948e2d67` is terminal FAILED with native exit_code null; the separately observed tool session91604 exited1. Exactly 928 DONE records were present; index928 has STARTED and a retained443974-byte gzip spool, but no DONE or complete TERMINAL. All originals remain pinned. The returned traceback shows failure awaiting an SDK PUT response followed by an error-handler AttributeError (`getattr(error, response, default)` returned None, then .get was called). The native terminal records AttributeError; the original transport subtype was not separately durably recorded, so it is not promoted into a precise root-cause fact. Failed action SHA-256 `71bef4614bf0a172148dd8aba20b258a9ff2658bc4535102488a53350ed1a6e4`; transaction failure SHA-256 `123c8ff09ee0c05068b34fa00d2028760de4a47de1aa6b1890d434c595d0d74f`. No restart or reclaim of this cohort occurred. Independent partial-prefix reconciliation is underway; its stored timings must keep their original provenance.
+
+A fresh STS check succeeded for the approved account356764711652/userharsh. Root read the entire separately frozen additional147 helper and independently checked all147 metadata/context identities, protected111 references and compiler/file quietness in3.874s (selected full body hashing is performed again by the frozen execute path before SDK). Exact main/additional path sets have zero overlap, no ordinary gate was renewed, and main failure is terminal. Root preservation-only review `additional-147-gzip-s3-preservation-candidate-v2/root-preservation-review-after-main-failure.json`, SHA-256 `ef3bf3ac7e945ed1d84105cb99b63a3b9c6dd4d92e094e9b6a3817052abbf56a`, authorizes only this separate S3 maintenance cohort.
+
+Started frozen additional147 preserve with the exact e3f8 outer-plan JSON ref, new transaction `additional-147-gzip-s3-transactions/actual-preserve-v2-1`, native action `41a4b7aabc7743c880c967c97376ce7e`, tool session18609. It repeats full source/body/context checks and retains originals until all147 restore proofs and a separate reclaim review exist. This is not a query invocation, readiness retry or campaign admission. The original main failure and uncertain PUT remain visible.
+
+
+### Main continuation plan and final-analysis tools prepared
+
+2026-11-01T19:30:53.082367+00:00: Main continuation source inventory `e3c5154e1c9993f8e8d575790ffb6581e0858095ba8217026be78b75d1dd875f` passed independent source review `c52248759debc3046424509f1075f1823cb1f913e282ac07260f1f63382bd7a8`. Root read the full helper. It binds exact failed38ca provenance, all928 historical proof triplets and retained old spool; it carries old timers only under explicit original timing origins and never claims failed-action output membership. It requires fresh conditional PUT plus full encoded/decoded GET for715 unverified rows, full1643 current source/body/protected/liveness validation before SDK, and separate complete-origin validation/root approval before reclaim. Source failure handling preserves the original exception class safely when SDK response is None. Root synthetic action `23c993c3e4b143fbac15c9a89803061f` passed10 tests; no actual continuation SDK or deletion has occurred.
+
+Read-only actual-plan producer `66891c151a3d47f6bc8042477486c439` succeeded. The actual outer plan is606229 bytes, SHA-256 `ba02bc2c6bbec849219b543aa46e141bf7bbff23d86273e191cdd6dd211601b6`. Independent actual-plan review `a52b2ab4858812e9deaa891d3ad8681cbb95d1aae06afe9f6a4e2b523047ea30` verified reconstruction and producer STARTED/command/exit/log/stdout joins. The producer has empty native inputs/outputs, so no output-membership or source-snapshot claim is made. The old spool SHA is pinned from the read-only partial audit; genuine preservation rehashes it. Execute only after the live additional147 action settles and a distinct root review is recorded.
+
+Original model-proof recovery V1 passed9 synthetic tests in native action `fb0bc094543d4f88897b4f096c8775cb`; root review found the recovered-path inventory bridge missing. Separate V2 inventory `d052475d2d8f203088443a46ee24ef2920f2f75e62e63f984a66a5750c04a691` adds a complete updated inventory with only selected local_ref fields changed, exact original identity/role/attempt checks and verified promoted bodies. Action `fa17079daacf411194df43e40994b676` passed11 tests, including the unchanged resolver roundtrip and preservation of unselected rows. Independent bounded source review `121d0fab304c3faf1951bb6c1ba7bb2033b8bf32ef27b0ecc003aaae831a4241` passed; no actual SDK recovery or native qualification occurred.
+
+The final offline-analysis acceptance candidate composes existing native export, discovery refit and frozen prediction/report replay. Review corrected local-analysis versus full remote archive scope, exact archived bootstrap source and canonical isolation of the operational-root family. V2 root action `3218dc855ecb4056a5f159457e9812b5` passed7 synthetic tests; independent review requested a root-isolation correction. V3 inventory `74f9bbe120abd65d4489d537f720083bc3c86eb612abad12c479be6ef88a3592` passed8 tests in root action `7aba19ff25434659abb04d446031f10f` and bounded source review `74a32eb2614db26c2b0e91e41594898b3f4e7d24c608a8f8481ac3d135e7931a`. Its real child CLI/action fixture uses synthetic scientific adapters. The full native scientific reproduction remains UNRUN. Remote raw completeness requires its separate full-read audit; offline local analysis never opens the reserve or claims a complete offline raw archive. The root guard is research-checkout-specific, and network/process denial is Python-level rather than OS isolation. No installed or frozen capture source was changed by these external tools.

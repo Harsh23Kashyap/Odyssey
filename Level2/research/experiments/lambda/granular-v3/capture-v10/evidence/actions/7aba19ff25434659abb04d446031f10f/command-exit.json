@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-Werror",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/analysis-offline-acceptance-candidate-v3",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793561316904624000,
+  "exit_code": 0,
+  "stderr_sha256": "4b229884ac228d8b79df4f7e82ffd08ed024506435e1d324986254aeab8f565f",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 2374,
+      "path": "README.md",
+      "sha256": "bd535054e81e739a950c0734e0cc8a1bc40b8ac35d937be26fbb03d2ab335ecd"
+    },
+    {
+      "bytes": 13126,
+      "path": "recover.py",
+      "sha256": "699b1a9d8e0e7e7bf244522dae0a32f4b61758d9d00bdeb12e6ab21c5327e90c"
+    },
+    {
+      "bytes": 491,
+      "path": "test-source-dependencies.json",
+      "sha256": "9fc08f984b9fdf078d6575290d0076c7e68e84f3413f704c487df727cc6276a9"
+    },
+    {
+      "bytes": 7890,
+      "path": "test_recover.py",
+      "sha256": "4d040431092fb55709dcde25ac3a5f72aa580fba5ab719cc96424f4987b4367e"
+    }
+  ],
+  "schema": "FROZEN_SOURCE_CANDIDATE_V1"
+}

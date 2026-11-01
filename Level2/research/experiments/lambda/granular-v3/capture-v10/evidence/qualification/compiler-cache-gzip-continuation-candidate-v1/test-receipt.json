@@ -1,0 +1,10 @@
+{
+  "status": "SYNTHETIC_TESTS_PASSED_NOT_ACTUAL_CONTINUATION",
+  "tests": 10,
+  "exit_code": 0,
+  "observed_seconds": 0.641,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/compiler-cache-gzip-continuation-candidate-v1 -p 'test_*.py'",
+  "actual_sdk_calls": 0,
+  "actual_original_body_reads": 0,
+  "actual_native_continuation_tested": false
+}

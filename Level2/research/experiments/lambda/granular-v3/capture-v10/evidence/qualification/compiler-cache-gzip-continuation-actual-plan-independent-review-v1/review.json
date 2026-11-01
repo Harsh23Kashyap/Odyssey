@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "audit_sha256": "1f341ade5cda3f828f2e9be201b480d9e8ee9ac7fe2c919f9c8514ae2a4055e7",
+    "failed38ca_pinned_and_remains_failed": true,
+    "fresh_rows": 715,
+    "frozen_outer_reconstruction_equal": true,
+    "genuine_started_command_exit_log_stdout_ref_join": true,
+    "historical_refs": 2784,
+    "historical_triplets": 928,
+    "old_outputs_membership_claimed": false,
+    "old_spool_bytes_stat_checked": 443974,
+    "old_spool_declared_sha256": "795232a014004646f41009a0a678371b7c364b080bfbb8aeb52069d90fbe905f",
+    "producer_empty_inputs_outputs_explicit": true,
+    "producer_input_output_membership_claimed": false,
+    "source_plan_sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281",
+    "total_rows": 1643
+  },
+  "findings": [],
+  "limits": [
+    "outer/deps reconstruction reads JSON source/proof metadata only; no current1643 original body hash, SDK, lease or deletion.",
+    "Old443974B spool full SHA is the immutable declared/audit binding; current size checked by outer, not freshly body hashed by this review. Actual preserve check hashes spool before SDK.",
+    "Current full1643 original SHA/stat/source/protected/liveness is deferred to genuine preserve under native lock, not inferred from plan preparation.",
+    "Historical928 GET proofs are old recorded verification, not fresh remote availability.",
+    "Root owns sequencing after separate147 operation settles and must issue genuine distinct preserve review. No query admission or headroom restoration claim."
+  ],
+  "refs": [
+    {
+      "bytes": 606229,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json",
+      "sha256": "ba02bc2c6bbec849219b543aa46e141bf7bbff23d86273e191cdd6dd211601b6"
+    },
+    {
+      "bytes": 19460,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py",
+      "sha256": "c206647c5b8dad5f1a59ab34119523e535a668509d31f9bc73d05942875dade9"
+    },
+    {
+      "bytes": 846,
+      "path": "evidence/actions/66891c151a3d47f6bc8042477486c439/terminal.json",
+      "sha256": "aea39aa4347e6f6786ec0377e9059e7f79285fe227cb41f8fa26fe743869be6c"
+    },
+    {
+      "bytes": 722,
+      "path": "evidence/actions/66891c151a3d47f6bc8042477486c439/started.json",
+      "sha256": "a7abb1df76a6520b2eb43c33de1fc31a66e38025070d9bea7c049b8f4a8e1417"
+    },
+    {
+      "bytes": 456,
+      "path": "evidence/actions/66891c151a3d47f6bc8042477486c439/command-started.json",
+      "sha256": "f42ee06cccdb22acc32761043c26b11ed98f50f4ada4f6a91abb0ceb981ea502"
+    },
+    {
+      "bytes": 494,
+      "path": "evidence/actions/66891c151a3d47f6bc8042477486c439/command-exit.json",
+      "sha256": "43b66a242e15df3fe68b0e8f5b0ac62b05adc1b7d14087a0d0007e595a708ba6"
+    },
+    {
+      "bytes": 199,
+      "path": "evidence/actions/66891c151a3d47f6bc8042477486c439/command.stdout.log",
+      "sha256": "804a2cdd3ff7c554291cce9ea9fff36ac8b3332ff078847b597e17223dfb641d"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/66891c151a3d47f6bc8042477486c439/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": "BOUNDED_ACTUAL_PLAN_REVIEW_V1",
+  "status": "GO_EXACT_ACTUAL_PLAN_NOT_EXECUTION_OR_RECLAIM_APPROVAL"
+}

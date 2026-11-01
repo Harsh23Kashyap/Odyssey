@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py",
+    "--prepare-plan",
+    "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json"
+  ],
+  "completed_utc_ns": 1793561203093647000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "804a2cdd3ff7c554291cce9ea9fff36ac8b3332ff078847b597e17223dfb641d"
+}

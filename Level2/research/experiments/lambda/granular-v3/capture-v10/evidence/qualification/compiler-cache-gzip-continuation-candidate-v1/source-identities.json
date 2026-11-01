@@ -1,0 +1,20 @@
+{
+  "status": "PINNED_SOURCE_METADATA_NOT_OPERATIONAL_PROOF",
+  "sources": [
+    {
+      "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/gzip_cache.py",
+      "bytes": 18980,
+      "sha256": "3457956a55993642e443ecf59bf96400d8c07d8cf9562baeeccec4fc599e6ede"
+    },
+    {
+      "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+      "bytes": 23294,
+      "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+    },
+    {
+      "path": "evidence/qualification/host-backup-partial-audit-v1/AUDIT.md",
+      "bytes": 3120,
+      "sha256": "1f341ade5cda3f828f2e9be201b480d9e8ee9ac7fe2c919f9c8514ae2a4055e7"
+    }
+  ]
+}

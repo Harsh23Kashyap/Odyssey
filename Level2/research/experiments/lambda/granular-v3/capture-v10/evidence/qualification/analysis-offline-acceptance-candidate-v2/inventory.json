@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 6104,
+      "path": "README.md",
+      "sha256": "a113cc87d9cc502acb93b4de18104795212dc73ace43f9a4e1d71715f493df4c"
+    },
+    {
+      "bytes": 10301,
+      "path": "accept.py",
+      "sha256": "d901b3d27bca1fcd53e99967ea66f00a0db183a90c5ab66a73ce6ad8a6aba6c0"
+    },
+    {
+      "bytes": 283,
+      "path": "test-receipt.json",
+      "sha256": "ca937898645ad93331c0dc1e3f64cda28f26d74219260b8dfb866825b8441357"
+    },
+    {
+      "bytes": 3535,
+      "path": "test_accept.py",
+      "sha256": "eeda3688f1c289ab5898541bfc8be31937fc6e83f785180639ca26fefa6d99d1"
+    },
+    {
+      "bytes": 3390,
+      "path": "test_bootstrap.py",
+      "sha256": "48b43d1ea76f638ea4da79bb5c087e217ae3c87cbabd68da8e78fc863746472e"
+    }
+  ],
+  "status": "SOURCE_ONLY_ACTUAL_UNRUN"
+}

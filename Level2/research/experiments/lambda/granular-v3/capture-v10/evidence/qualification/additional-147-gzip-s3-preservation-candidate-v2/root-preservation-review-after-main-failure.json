@@ -1,0 +1,52 @@
+{
+  "actual_outer_review_ref": {
+    "bytes": 2774,
+    "path": "evidence/qualification/additional-147-gzip-v2-actual-outer-plan-independent-review-v1/review.json",
+    "sha256": "125f53dafcb59257c68d6eae2b85bb42ee3748eb377a5a2757e9e1e8d468682d"
+  },
+  "checks": {
+    "aws_identity_fresh_STS_account": "356764711652",
+    "fresh_exact147_metadata_context_and_quiet_pass": true,
+    "main_additional_path_overlap": false,
+    "ordinary_gate_renewals_not_performed": true,
+    "prior_main_originals_remain_pinned": true,
+    "protected_refs": 111,
+    "root_read_complete_helper": true,
+    "selected_body_hashes_deferred_to_frozen_helper_before_SDK": true
+  },
+  "limits": [
+    "Main action remains FAILED; no partial success relabeling.",
+    "This separate exact147 cohort may run after the main process is terminal; no main ambiguous PUT is blindly retried.",
+    "All147 originals remain until complete remote proofs and a separate reclaim review.",
+    "No Lambda dispatch, query admission, attempt refund or remote deletion."
+  ],
+  "main_failed_action_ref": {
+    "bytes": 2107,
+    "path": "evidence/actions/38ca657f7112491593afa7d4948e2d67/terminal.json",
+    "sha256": "71bef4614bf0a172148dd8aba20b258a9ff2658bc4535102488a53350ed1a6e4"
+  },
+  "main_failure_record_ref": {
+    "bytes": 105,
+    "path": "evidence/qualification/compiler-cache-gzip-s3-transactions/actual-preserve-v3-1/FAILED.json",
+    "sha256": "123c8ff09ee0c05068b34fa00d2028760de4a47de1aa6b1890d434c595d0d74f"
+  },
+  "new_transaction": "evidence/qualification/additional-147-gzip-s3-transactions/actual-preserve-v2-1",
+  "plan_ref": {
+    "bytes": 1246,
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json",
+    "sha256": "e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6"
+  },
+  "reviewed_utc_ns": 1793560766190035000,
+  "schema": "ROOT_HOST_MAINTENANCE_REVIEW_V1",
+  "source_review_ref": {
+    "bytes": 2573,
+    "path": "evidence/qualification/additional-147-gzip-s3-source-independent-review-v2/review.json",
+    "sha256": "cf236b98ca16dd05b79892d4e6e306ec559389437eda05bf1ecc03e0e954e42e"
+  },
+  "status": "ROOT_APPROVED_ADDITIONAL147_PRESERVATION_ONLY_NO_RECLAIM",
+  "tool_ref": {
+    "bytes": 19160,
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py",
+    "sha256": "de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02"
+  }
+}

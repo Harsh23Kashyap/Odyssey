@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-Werror",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793561290964332000,
+  "exit_code": 0,
+  "stderr_sha256": "89434f3ad638922bd476e34f4cfeb1f8e0b176c6ac5321e1a6dfc00effec6e58",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

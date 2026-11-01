@@ -1,0 +1,1 @@
+{"status": "PASS", "tests": 7, "scope": "Synthetic adapters plus real child CLI and installed actions.py in temporary isolated root", "prior_child_failure": "READ_NOT_ARCHIVED_CLOSURE absent actions.pyc; normal missing-bytecode source fallback corrected", "actual_science": "UNRUN"}

@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 4409,
+      "path": "README.md",
+      "sha256": "4592008e7136f4f1a1bb373570602a924416b0e6f5816302137a1852f5f78c2b"
+    },
+    {
+      "bytes": 9296,
+      "path": "accept.py",
+      "sha256": "f94c13e4c46499ceb7eb2f836a1505a4241ed29371715bc9d41bd4c81b4e69c1"
+    },
+    {
+      "bytes": 3451,
+      "path": "test_accept.py",
+      "sha256": "d1784d6667cb950a28cc7d32f910060a223bcd329071b135e3a1c009098b0d04"
+    }
+  ],
+  "status": "SOURCE_ONLY_ACTUAL_UNRUN"
+}

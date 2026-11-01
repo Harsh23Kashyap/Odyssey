@@ -1,0 +1,15 @@
+{
+  "refs": [
+    {
+      "bytes": 14550,
+      "path": "evidence/qualification/confirmation-admission-issuer-candidate-v2/issuer.py",
+      "sha256": "4bfe41fcd12724fa9513be553b817be55dca7ff19646171962c528c8258e12d8"
+    },
+    {
+      "bytes": 5623,
+      "path": "evidence/qualification/confirmation-admission-issuer-candidate-v2/automatic.py",
+      "sha256": "e630de164b0f1be0708798452980ac97e956a6d9290781ad21901e2fc7c3b91e"
+    }
+  ],
+  "scope": "SYNTHETIC_RESOLVER_ROUNDTRIP_ONLY"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "READ_ONLY_PATTERN_REFERENCES_NOT_EXECUTION_PROOF",
+  "sources": [
+    {
+      "path": "evidence/qualification/readiness-native-proof-rehydration-v1/rehydrate.py",
+      "bytes": 2939,
+      "sha256": "66592bc3feada4a10f402fc27a3c66aafe92b87737013b3922a4237907e6ba90"
+    },
+    {
+      "path": "evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py",
+      "bytes": 17257,
+      "sha256": "49833fc421d24d432edb333dd441af08e14132ee4168ce50149d1a6a0ccfa135"
+    },
+    {
+      "path": "python/actions.py",
+      "bytes": 17402,
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    }
+  ]
+}

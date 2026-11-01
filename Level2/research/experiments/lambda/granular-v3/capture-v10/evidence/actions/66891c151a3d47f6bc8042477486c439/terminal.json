@@ -1,0 +1,22 @@
+{
+  "action_id": "66891c151a3d47f6bc8042477486c439",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py",
+    "--prepare-plan",
+    "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json"
+  ],
+  "completed_utc_ns": 1793561203094724000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1053929417,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793561202038166000,
+  "status": "SUCCEEDED",
+  "why": "Prepare exact MAIN continuation outer plan from failed38ca and immutable928 proof prefix; no SDK, lease or original deletion."
+}
