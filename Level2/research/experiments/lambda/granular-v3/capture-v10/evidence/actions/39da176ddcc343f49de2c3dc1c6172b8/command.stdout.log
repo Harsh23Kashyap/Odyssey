@@ -1,0 +1,16 @@
+{
+  "architecture": "x86_64",
+  "ephemeral_storage_mb": 3072,
+  "handler": "handler.lambda_handler",
+  "member": "handler.py",
+  "memory_mb": 1024,
+  "reproducibility": "two independently assembled byte streams identical",
+  "runtime": "python3.13",
+  "sdk": "AWS runtime-provided boto3/botocore; versions captured in actual proof, not inferred from local import",
+  "source_sha256": "17b084259f0667e8fc477cd0822d18619fa04ec7a5e3a337fda44b8331186e0f",
+  "status": "SOURCE_ONLY_DETERMINISTIC_PACKAGE_NOT_DEPLOYMENT",
+  "timeout_seconds": 900,
+  "zip_bytes": 5703,
+  "zip_path": "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip",
+  "zip_sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+}

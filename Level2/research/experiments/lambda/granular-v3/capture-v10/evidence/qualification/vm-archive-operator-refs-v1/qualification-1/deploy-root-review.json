@@ -1,0 +1,50 @@
+{
+  "actual_prepare_action_terminal_ref": {
+    "bytes": 1282,
+    "path": "evidence/actions/edfdbe2b60144022ab089f18b85c98b4/terminal.json",
+    "sha256": "36291ff2ccc9e41d9412ac7315af29916e287b7e64e374aa6f682ad4256374cb"
+  },
+  "build_action_ref": {
+    "bytes": 827,
+    "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/terminal.json",
+    "sha256": "89ed3b01bedeb38c5d2767b8cc8e3e7a8abef7cfb07f7f1dd55707d165cccccd"
+  },
+  "expected_function_name": "harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb",
+  "expected_resources": {
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 3072
+    },
+    "Handler": "handler.lambda_handler",
+    "MemorySize": 1024,
+    "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "Runtime": "python3.13",
+    "Timeout": 900
+  },
+  "handler_source_review_ref": {
+    "bytes": 2482,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-independent-review-v2/review.json",
+    "sha256": "8d845ac557e98a48d2a822fde9cb8f54f260d9e8cba2d3923f2c5213b52996d3"
+  },
+  "invoke_authorized": false,
+  "issued_utc": "2026-11-01T09:13:10.018131+00:00",
+  "operator_ref": {
+    "bytes": 38794,
+    "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py",
+    "sha256": "86379446555486ec989eac12fb5ce8e4baf5be45d1d49384bbae79d88eba847b"
+  },
+  "operator_source_review_ref": {
+    "bytes": 3486,
+    "path": "evidence/qualification/vm-archive-in-region-operator-independent-review-v1/review.json",
+    "sha256": "1aa155910a270abe524e29d18353a66d3121165bc62c70c94e11f6754a1408f3"
+  },
+  "output_directory": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-deploy",
+  "purpose": "STANDALONE_ARCHIVE_RESTORE_QUALIFICATION_NOT_QUERY_OR_MODEL",
+  "schema_version": 1,
+  "scope": "One new published preservation-only function; no IAM/current auditor modification, invocation, unlink or query admission. Source/build/local context gates passed; actual qualified readback still required.",
+  "status": "ROOT_APPROVED_EXACT_DEPLOY_ARCHIVE_QUALIFICATION",
+  "subject_sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e",
+  "unlink_authorized": false
+}

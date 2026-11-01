@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,sys\nsys.path.insert(0,\"python\")\nfrom actions import campaign_lock\nimport boto3\nfrom botocore.config import Config\nfrom botocore.exceptions import ClientError\nroot=Path.cwd()\nbody=Path(\"evidence/qualification/vm-failed-range-restoration-maps/actual-1/remote-restoration-manifest.json\").read_bytes()\nref={\"path\":\"evidence/qualification/vm-failed-range-restoration-maps/actual-1/remote-restoration-manifest.json\",\"bytes\":2707,\"sha256\":\"f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf\"}\nassert len(body)==ref[\"bytes\"] and hashlib.sha256(body).hexdigest()==ref[\"sha256\"]\nintent=json.loads(Path(\"evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json\").read_bytes())\nkey=intent[\"key\"].rsplit(\"/\",1)[0]+\"/failed-artifact-restoration.json\"\nwith campaign_lock(root):\n cfg=Config(retries={\"total_max_attempts\":1},connect_timeout=5,read_timeout=30)\n session=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\")\n identity=session.client(\"sts\",config=cfg).get_caller_identity();assert identity[\"Account\"]==\"356764711652\"\n s3=session.client(\"s3\",config=cfg);put=None;state=\"CREATED_ONCE\"\n try:put=s3.put_object(Bucket=intent[\"bucket\"],Key=key,Body=body,ContentLength=len(body),ContentType=\"application/json\",IfNoneMatch=\"*\",Metadata={\"sha256\":ref[\"sha256\"]},ExpectedBucketOwner=identity[\"Account\"])\n except ClientError as e:\n  if e.response.get(\"Error\",{}).get(\"Code\") not in (\"PreconditionFailed\",\"412\"):raise\n  state=\"EXISTING_CONDITIONAL_REFUSAL_RECONCILED_NO_REPUT\"\n args={\"Bucket\":intent[\"bucket\"],\"Key\":key,\"ExpectedBucketOwner\":identity[\"Account\"]}\n if put and put.get(\"VersionId\") is not None:args[\"VersionId\"]=put[\"VersionId\"]\n response=s3.get_object(**args);stream=response[\"Body\"]\n try:downloaded=stream.read(65537);assert stream.read(1)==b\"\"\n finally:stream.close()\n assert response[\"ContentLength\"]==len(body) and downloaded==body\n print(json.dumps({\"status\":\"FAILED_ARTIFACT_RESTORE_MANIFEST_REMOTE_FULL_GET_SHA_VERIFIED\",\"write_state\":state,\"local_manifest_ref\":ref,\"remote_manifest\":{\"bucket\":intent[\"bucket\"],\"key\":key,\"bytes\":len(body),\"sha256\":hashlib.sha256(downloaded).hexdigest(),\"etag\":response.get(\"ETag\"),\"version_id\":response.get(\"VersionId\"),\"request_id\":response[\"ResponseMetadata\"][\"RequestId\"],\"verification\":\"DOWNLOADED_FULL_OBJECT_SHA256\"},\"put_request_id\":put.get(\"ResponseMetadata\",{}).get(\"RequestId\") if put else None,\"archive_body_verified\":False,\"unlink_authorized\":False},sort_keys=True))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793523752899327000,
+  "status": "STARTED"
+}

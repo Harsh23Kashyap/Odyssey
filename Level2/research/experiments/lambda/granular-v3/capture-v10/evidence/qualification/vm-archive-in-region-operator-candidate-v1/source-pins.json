@@ -1,0 +1,211 @@
+{
+  "admission_ref": {
+    "bytes": 25851,
+    "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py",
+    "sha256": "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f"
+  },
+  "no_source_install": true,
+  "references": [
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 29695,
+      "path": "config/workloads.json",
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    {
+      "bytes": 1662,
+      "path": "evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/command-exit.json",
+      "sha256": "1a2a569d4efce362ea71a3a790381ec2f1d3221c8dade76f0798217ec6b549a8"
+    },
+    {
+      "bytes": 1624,
+      "path": "evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/command-started.json",
+      "sha256": "a5a65e77415c547166c8e94e15c9693fe7af2304a2b2151c97e1d6aa7e4ae9dc"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 923,
+      "path": "evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/command.stdout.log",
+      "sha256": "382cf32eacaa7ff9af78ff4a7564fd8b91d8e8be12a9607a7bc68d68f70e029f"
+    },
+    {
+      "bytes": 2063,
+      "path": "evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/terminal.json",
+      "sha256": "dc7d22f846a48c3b40aec6d5a230810f52d608d4148f4a745ea6e48850eb261c"
+    },
+    {
+      "bytes": 496,
+      "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/command-exit.json",
+      "sha256": "39ef60b36683e86605a61d7c660d34c139ed8edad5c4bef263de0fa1491d6247"
+    },
+    {
+      "bytes": 458,
+      "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/command-started.json",
+      "sha256": "41e50f507bf2a799846ed8a29cc2e147a37a801b45ed9579d3db14f03afed061"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 738,
+      "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/command.stdout.log",
+      "sha256": "ad5dd4394f509625c47643950d68c81eb809406e7211f0b8a70d8086e21f0653"
+    },
+    {
+      "bytes": 827,
+      "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/terminal.json",
+      "sha256": "89ed3b01bedeb38c5d2767b8cc8e3e7a8abef7cfb07f7f1dd55707d165cccccd"
+    },
+    {
+      "bytes": 3029,
+      "path": "evidence/actions/5e87f9e08fc744c8937425fd9c637a63/command-exit.json",
+      "sha256": "4c2851bcb73f6243562ccbb9c17d6ac53eb6578755f518a6c92ad3a0aa46b99e"
+    },
+    {
+      "bytes": 2991,
+      "path": "evidence/actions/5e87f9e08fc744c8937425fd9c637a63/command-started.json",
+      "sha256": "55fc6a246ef8ef2aca8afcbea81594bc3694739a4f1e3960e9de7213c77f3c24"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/5e87f9e08fc744c8937425fd9c637a63/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 959,
+      "path": "evidence/actions/5e87f9e08fc744c8937425fd9c637a63/command.stdout.log",
+      "sha256": "a2286011e00a54e6212feb2c03ef819842a32ed60a654d9a2fea16f8f5ea0e5c"
+    },
+    {
+      "bytes": 3397,
+      "path": "evidence/actions/5e87f9e08fc744c8937425fd9c637a63/terminal.json",
+      "sha256": "2e323de53016373b4c1690cd4ed4f5ddd1007eb082fa76ac0adb6e40af97dbf6"
+    },
+    {
+      "bytes": 3217,
+      "path": "evidence/actions/8d2f33c0584448939459d56bdd28aef1/command-exit.json",
+      "sha256": "0d1e1265db998fd122ebeded4ede39392b3e4785981e2a079b685bc05756a97d"
+    },
+    {
+      "bytes": 3179,
+      "path": "evidence/actions/8d2f33c0584448939459d56bdd28aef1/command-started.json",
+      "sha256": "1dc3b76e3b76045d0a6f8ea8d349cd3fdd8b1d788a97e14390657c7a1bff9aed"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/8d2f33c0584448939459d56bdd28aef1/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1024,
+      "path": "evidence/actions/8d2f33c0584448939459d56bdd28aef1/command.stdout.log",
+      "sha256": "0335eac9f1dd1c32cde683c56c480a26cf6731f7337e40295edb3301ed37e241"
+    },
+    {
+      "bytes": 3586,
+      "path": "evidence/actions/8d2f33c0584448939459d56bdd28aef1/terminal.json",
+      "sha256": "c30fb0312f7ebdf8d2123900871af2b40dab801479d2098f53b4d2c66e36b652"
+    },
+    {
+      "bytes": 12534,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py",
+      "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+    },
+    {
+      "bytes": 25851,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py",
+      "sha256": "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f"
+    },
+    {
+      "bytes": 5703,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip",
+      "sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+    },
+    {
+      "bytes": 8230,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/README.md",
+      "sha256": "7e6c8aaa2989451876f50804c6fb36883a9600c249935500865314fde1ea5c51"
+    },
+    {
+      "bytes": 2360,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/builder.py",
+      "sha256": "6868b21d817fa0abc5a9755d5c1e086b6e381e1a8786cf4a42e064bd56ebf23f"
+    },
+    {
+      "bytes": 5384,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/from-v1.diff",
+      "sha256": "77b05089ace2b5b280a98878ed96a3ab8c0f07f48f6a9b73a078d921da936b0b"
+    },
+    {
+      "bytes": 1881,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/inventory.json",
+      "sha256": "f0ba2f8a24136e3c5b8f925fc856ca3b37d199117c9e47b2ebe9f3f6cbb77d69"
+    },
+    {
+      "bytes": 9191,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/test_verifier.py",
+      "sha256": "6003f0e8ace956e2ae0f63d392a9c5e4ec7e31bed1e93801c0c0bb2a222911e9"
+    },
+    {
+      "bytes": 15495,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/verifier.py",
+      "sha256": "17b084259f0667e8fc477cd0822d18619fa04ec7a5e3a337fda44b8331186e0f"
+    },
+    {
+      "bytes": 20071,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+      "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+    },
+    {
+      "bytes": 10155,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+      "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+    },
+    {
+      "bytes": 17402,
+      "path": "python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 22679,
+      "path": "python/archive.py",
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "bytes": 7298681,
+      "path": "python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "bytes": 93199,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    }
+  ],
+  "reserve_guard_ref": {
+    "bytes": 12534,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py",
+    "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+  },
+  "schema_version": 1
+}

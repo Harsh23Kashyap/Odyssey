@@ -1,0 +1,52 @@
+{
+  "actual_job_config_or_approval_created": false,
+  "actual_unlink_authorized": false,
+  "files": [
+    {
+      "bytes": 8230,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/README.md",
+      "sha256": "7e6c8aaa2989451876f50804c6fb36883a9600c249935500865314fde1ea5c51"
+    },
+    {
+      "bytes": 2360,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/builder.py",
+      "sha256": "6868b21d817fa0abc5a9755d5c1e086b6e381e1a8786cf4a42e064bd56ebf23f"
+    },
+    {
+      "bytes": 5384,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/from-v1.diff",
+      "sha256": "77b05089ace2b5b280a98878ed96a3ab8c0f07f48f6a9b73a078d921da936b0b"
+    },
+    {
+      "bytes": 9191,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/test_verifier.py",
+      "sha256": "6003f0e8ace956e2ae0f63d392a9c5e4ec7e31bed1e93801c0c0bb2a222911e9"
+    },
+    {
+      "bytes": 15495,
+      "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/verifier.py",
+      "sha256": "17b084259f0667e8fc477cd0822d18619fa04ec7a5e3a337fda44b8331186e0f"
+    }
+  ],
+  "final_function_namespace": "harsh-lambda-granular-v3-r10-preserve-<ZIPsha12>",
+  "prior_inventory_ref": {
+    "bytes": 1640,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v1/inventory.json",
+    "sha256": "e01fdcae593b9bea45500af2073a84fc1a3e424985673379477d92af0128c47c"
+  },
+  "schema_version": 1,
+  "status": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "python3.13.14": {
+      "passed": 9,
+      "seconds": 0.039
+    },
+    "python3.14": {
+      "passed": 9,
+      "seconds": 0.042
+    },
+    "scope": "tiny fakeS3/archive/restoration/ZIPimport only; no realbody/SDK/deployment/invoke",
+    "tool_chunk": "8eb508",
+    "warnings_as_errors": true
+  }
+}

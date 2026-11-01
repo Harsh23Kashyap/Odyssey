@@ -1,0 +1,17 @@
+{
+  "create_response_ref": {
+    "bytes": 3631,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-deploy/create-response.bin",
+    "sha256": "06f43369436e7b95f401c9322fa754061607a86ef2f83d90f7694670dd9a9a50"
+  },
+  "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb:1",
+  "function_name": "harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb",
+  "package_sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd",
+  "status": "CREATED_ONCE_REQUIRES_FRESH_QUALIFIED_READBACK",
+  "subject_ref": {
+    "bytes": 21657,
+    "path": "evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json",
+    "sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e"
+  },
+  "version": "1"
+}

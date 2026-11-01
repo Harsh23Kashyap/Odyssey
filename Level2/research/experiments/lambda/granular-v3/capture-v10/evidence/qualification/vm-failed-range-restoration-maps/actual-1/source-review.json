@@ -1,0 +1,20 @@
+{
+  "inventory_ref": {
+    "bytes": 664,
+    "path": "evidence/qualification/vm-failed-range-restoration-map-candidate-v2/inventory.json",
+    "sha256": "6dbfd13a3c9f3d79a9cd3a32fbc911d52b9c06c9bb67e9083fe863b525d4c2ea"
+  },
+  "mapper_ref": {
+    "bytes": 8904,
+    "path": "evidence/qualification/vm-failed-range-restoration-map-candidate-v2/mapper.py",
+    "sha256": "02437a854747e37323af5cb24a7f28f0b292f114261bdb53c789bd700179147a"
+  },
+  "scope": "Read-only exact failed-file reconstruction; no GET success, SDK, unlink or query admission. Root reviewed all source/tests independently of author.",
+  "status": "ROOT_INDEPENDENT_SOURCE_REVIEW_GO_FOR_FAILED_SPARSE_MAPPING_NOT_UNLINK",
+  "test_action_terminal_ref": {
+    "bytes": 853,
+    "path": "evidence/actions/702703970ef2488db79224eee82738cc/terminal.json",
+    "sha256": "392d58e1047f19afbd72e795f09d7659af01277604c5e29dc8db1da32cafd20c"
+  },
+  "tests_passed": 12
+}

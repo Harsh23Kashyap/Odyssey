@@ -1,0 +1,20 @@
+{
+  "create_once": true,
+  "function_name": "harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb",
+  "package_ref": {
+    "bytes": 5703,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip",
+    "sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+  },
+  "retry_allowed": false,
+  "review_ref": {
+    "bytes": 2223,
+    "path": "evidence/qualification/vm-archive-operator-refs-v1/qualification-1/deploy-root-review.json",
+    "sha256": "a2f8428286d745660b9ac336917a97aae643f31b4be26a06f33801a291ee6dc8"
+  },
+  "subject_ref": {
+    "bytes": 21657,
+    "path": "evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json",
+    "sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e"
+  }
+}

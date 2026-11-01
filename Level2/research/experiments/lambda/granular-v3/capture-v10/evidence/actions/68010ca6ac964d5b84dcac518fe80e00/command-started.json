@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,subprocess,sys\nsys.path.insert(0,\"python\")\nfrom actions import campaign_lock\nroot=Path.cwd();area=Path(\"evidence/qualification/vm-failed-range-restoration-maps/actual-1\");refs=json.loads((area/\"cli-refs.json\").read_bytes())\nwith campaign_lock(root):\n subprocess.run([sys.executable,\"-B\",\"evidence/qualification/vm-failed-range-restoration-map-candidate-v2/mapper.py\",\"--root\",str(root),\"--subject-ref\",json.dumps(refs[\"subject_ref\"]),\"--review-ref\",json.dumps(refs[\"review_ref\"]),\"--output\",str(area/\"map.json\")],check=True)\n v=json.loads((area/\"map.json\").read_bytes())\n print(json.dumps({\"status\":v[\"status\"],\"logical_bytes\":v[\"logical_bytes\"],\"sha256\":v[\"sha256\"],\"written_range_count\":len(v[\"ranges\"]),\"written_bytes\":sum(x[\"bytes\"] for x in v[\"ranges\"]),\"zero_gap_count\":len(v[\"zero_gaps\"]),\"zero_bytes\":sum(x[\"bytes\"] for x in v[\"zero_gaps\"]),\"unlink_authorized\":False,\"remote_proof\":False},sort_keys=True))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793523660861444000,
+  "status": "STARTED"
+}

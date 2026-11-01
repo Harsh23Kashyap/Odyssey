@@ -1,0 +1,21 @@
+{
+  "independent_source_review_ref": {
+    "bytes": 927,
+    "path": "evidence/qualification/vm-failed-range-restoration-maps/actual-1/source-review.json",
+    "sha256": "a567d32968a1af378832a4635426527e41519be1380b81931efc483732226a58"
+  },
+  "issued_utc": "2026-11-01T09:00:51.141797+00:00",
+  "mapper_ref": {
+    "bytes": 8904,
+    "path": "evidence/qualification/vm-failed-range-restoration-map-candidate-v2/mapper.py",
+    "sha256": "02437a854747e37323af5cb24a7f28f0b292f114261bdb53c789bd700179147a"
+  },
+  "query_admission": false,
+  "status": "ROOT_APPROVED_EXACT_FAILED_SPARSE_BYTE_MAPPING_NOT_UNLINK",
+  "subject_ref": {
+    "bytes": 8318,
+    "path": "evidence/qualification/vm-failed-range-restoration-maps/actual-1/subject.json",
+    "sha256": "a2a4ab3e854ef92a38f2ec0b2568f4c0d7fd4d0025c53d027a06b0c652cf91a0"
+  },
+  "unlink_authorized": false
+}

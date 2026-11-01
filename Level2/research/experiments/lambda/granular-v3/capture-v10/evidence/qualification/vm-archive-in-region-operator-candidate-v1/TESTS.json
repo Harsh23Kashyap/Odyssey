@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "command": "python3 -B -m unittest discover -s evidence/qualification/vm-archive-in-region-operator-candidate-v1 -p 'test_*.py'",
+  "passed": 10,
+  "exit_code": 0,
+  "seconds": 0.19,
+  "help_exit_code": 0,
+  "scope": "Tiny temp/fakeSDK and source-only tests. Actual native session/job counters and admission API compiled/read from pinned source; real temp shared flock and native _record_terminal used. Fullsource/original guards, reserveguard and SDK/proof are explicit fixture seams in invoke route. No root budget/source validator/campaignlock/VMbody/SDK invoked.",
+  "preserved_initial_test_failures": [
+    "Integration fixture lacked read_records/ledger_path; test seam completed.",
+    "Integration fake Invoke result lacked proof_ref; fake result corrected. No operational rule relaxed."
+  ],
+  "no_actual_deployment": true
+}

@@ -1,0 +1,15 @@
+{
+  "exact_metadata_partition": true,
+  "manifest_ref": {
+    "bytes": 2707,
+    "path": "evidence/qualification/vm-failed-range-restoration-maps/actual-1/remote-restoration-manifest.json",
+    "sha256": "f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf"
+  },
+  "parent_source_review_sha256": "8d845ac557e98a48d2a822fde9cb8f54f260d9e8cba2d3923f2c5213b52996d3",
+  "plans": 3,
+  "range_and_full_hashes_not_recomputed": true,
+  "sdk_or_large_body_read": false,
+  "source_handler_schema_match": true,
+  "status": "ACTUAL_SMALL_MANIFEST_SCHEMA_JOIN_PASS_NOT_BODY_PROOF",
+  "total_logical_bytes": 3867338530
+}

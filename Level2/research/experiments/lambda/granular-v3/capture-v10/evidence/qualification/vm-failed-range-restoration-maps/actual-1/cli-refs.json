@@ -1,0 +1,12 @@
+{
+  "review_ref": {
+    "bytes": 859,
+    "path": "evidence/qualification/vm-failed-range-restoration-maps/actual-1/root-map-review.json",
+    "sha256": "e3fadf2e99f007fdb01b2a43bdb8651f395e84abfdc1d65ab5a38b069a61b9b3"
+  },
+  "subject_ref": {
+    "bytes": 8318,
+    "path": "evidence/qualification/vm-failed-range-restoration-maps/actual-1/subject.json",
+    "sha256": "a2a4ab3e854ef92a38f2ec0b2568f4c0d7fd4d0025c53d027a06b0c652cf91a0"
+  }
+}

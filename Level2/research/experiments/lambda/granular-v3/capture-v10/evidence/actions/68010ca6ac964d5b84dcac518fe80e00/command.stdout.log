@@ -1,0 +1,1 @@
+{"logical_bytes": 1481913275, "remote_proof": false, "sha256": "8a11745aff1139bf7436d1952d0a20620f4997a5541da576e3527f6c9cf4bdf1", "status": "FAILED_SPARSE_RECONSTRUCTIBLE_NOT_GET_SUCCESS", "unlink_authorized": false, "written_bytes": 70316299, "written_range_count": 5, "zero_bytes": 1411596976, "zero_gap_count": 4}

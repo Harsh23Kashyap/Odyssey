@@ -1,0 +1,22 @@
+{
+  "action_id": "39da176ddcc343f49de2c3dc1c6172b8",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/builder.py",
+    "--output",
+    "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip"
+  ],
+  "completed_utc_ns": 1793523927768940000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 65170833,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793523927702186000,
+  "status": "SUCCEEDED",
+  "why": "Build deterministic independently source-reviewed preservation Lambda ZIP; no AWS deployment or invocation"
+}

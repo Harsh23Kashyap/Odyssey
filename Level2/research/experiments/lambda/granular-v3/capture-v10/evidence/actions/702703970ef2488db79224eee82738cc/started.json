@@ -1,0 +1,22 @@
+{
+  "action_id": "702703970ef2488db79224eee82738cc",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/vm-failed-range-restoration-map-candidate-v2",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793523629534809000,
+  "status": "STARTED",
+  "why": "Independent root source review validation of frozen failed-sparse mapper:12 tiny synthetic real-file/provenance tests, no actual archive/SDK/unlink"
+}

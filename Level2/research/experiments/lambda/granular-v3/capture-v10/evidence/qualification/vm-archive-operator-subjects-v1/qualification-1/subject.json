@@ -1,0 +1,528 @@
+{
+  "accounting_before": {
+    "job_ledger_path": {
+      "bytes": 90793,
+      "exists": true,
+      "sha256": "65eb117512e7e5a694665b7e2f764b985ead6dd876660458d6050c3bdac1adc5"
+    },
+    "job_registry_path": {
+      "bytes": 90793,
+      "exists": true,
+      "sha256": "65eb117512e7e5a694665b7e2f764b985ead6dd876660458d6050c3bdac1adc5"
+    },
+    "job_status_path": {
+      "bytes": 187933,
+      "exists": true,
+      "sha256": "f631cd7ec0ca7ae13d9de88609450879cb598ea3e1555dbc51957f5ae7c2412c"
+    },
+    "session_ledger_path": {
+      "bytes": 116141,
+      "exists": true,
+      "sha256": "33ded2a747f50b9489eb1f28fc785644dec93724cce107763edaa4ad5265ab94"
+    }
+  },
+  "accounting_tool_ref": {
+    "bytes": 5012,
+    "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/accounting.py",
+    "sha256": "800364be6bf0dbf89ff0f6dd6afc82af60664fdb7b81def2ea6f513cc9200d64"
+  },
+  "attempt_id": "aea944f0-4bdb-4879-8a1d-613fefd1c81e",
+  "build_action_ref": {
+    "bytes": 827,
+    "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/terminal.json",
+    "sha256": "89ed3b01bedeb38c5d2767b8cc8e3e7a8abef7cfb07f7f1dd55707d165cccccd"
+  },
+  "config": {
+    "archive": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 1481913275,
+      "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/archive.tar.gz",
+      "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+      "version_id": null
+    },
+    "index": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 2171,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/index.json",
+      "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+    },
+    "proof_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/jobs/232efc34-d59d-4a2b-a56d-575d7aeb6534",
+    "restore_manifest_ref": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 2707,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/failed-artifact-restoration.json",
+      "sha256": "f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf"
+    },
+    "schema_version": 1
+  },
+  "config_sha256": "2fc8c6a9c0fb731eddf905e788be88f92ee732b62ed4ab6da3cdbdaba6dafa2e",
+  "function_config": {
+    "Architectures": [
+      "x86_64"
+    ],
+    "Environment": {
+      "Variables": {
+        "VM_ARCHIVE_VERIFIER_CONFIG": "{\n  \"archive\": {\n    \"bucket\": \"harsh-lambda-full-v1-356764711652\",\n    \"bytes\": 1481913275,\n    \"etag\": \"\\\"8199ce0d9588786e84e4c8537bd42f0c\\\"\",\n    \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/archive.tar.gz\",\n    \"sha256\": \"89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db\",\n    \"version_id\": null\n  },\n  \"index\": {\n    \"bucket\": \"harsh-lambda-full-v1-356764711652\",\n    \"bytes\": 2171,\n    \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/index.json\",\n    \"sha256\": \"215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472\"\n  },\n  \"proof_prefix\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/jobs/232efc34-d59d-4a2b-a56d-575d7aeb6534\",\n  \"restore_manifest_ref\": {\n    \"bucket\": \"harsh-lambda-full-v1-356764711652\",\n    \"bytes\": 2707,\n    \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/failed-artifact-restoration.json\",\n    \"sha256\": \"f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf\"\n  },\n  \"schema_version\": 1\n}\n",
+        "VM_ARCHIVE_VERIFIER_CONFIG_SHA256": "2fc8c6a9c0fb731eddf905e788be88f92ee732b62ed4ab6da3cdbdaba6dafa2e",
+        "VM_VERIFIER_PACKAGE_SHA256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+      }
+    },
+    "EphemeralStorage": {
+      "Size": 3072
+    },
+    "Handler": "handler.lambda_handler",
+    "MemorySize": 1024,
+    "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "Runtime": "python3.13",
+    "Timeout": 900
+  },
+  "function_name": "harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb",
+  "handler_inventory_ref": {
+    "bytes": 1881,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/inventory.json",
+    "sha256": "f0ba2f8a24136e3c5b8f925fc856ca3b37d199117c9e47b2ebe9f3f6cbb77d69"
+  },
+  "index_locator": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 2171,
+    "etag": "\"219be95ce105d445120a8e93a975f111\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/index.json",
+    "request_id": "0DXGW2TQ21C4QRJY",
+    "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "index_upload_action_ref": {
+    "bytes": 3397,
+    "path": "evidence/actions/5e87f9e08fc744c8937425fd9c637a63/terminal.json",
+    "sha256": "2e323de53016373b4c1690cd4ed4f5ddd1007eb082fa76ac0adb6e40af97dbf6"
+  },
+  "job_id": "232efc34-d59d-4a2b-a56d-575d7aeb6534",
+  "operator_ref": {
+    "bytes": 38794,
+    "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py",
+    "sha256": "86379446555486ec989eac12fb5ce8e4baf5be45d1d49384bbae79d88eba847b"
+  },
+  "original_plan_ref": {
+    "bytes": 50496,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+    "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+  },
+  "package_bytes": 5703,
+  "package_ref": {
+    "bytes": 5703,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip",
+    "sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+  },
+  "package_sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd",
+  "preparation_budget": {
+    "allocation_policy": {
+      "allocation_sum": 15685,
+      "approval": {
+        "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+        "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+      },
+      "approval_semantics": "Procedurally recorded direct owner consent; not cryptographic author authentication.",
+      "derivation": {
+        "path": "evidence/receipts/approvals/phase-continuation-r9/derivation.json",
+        "sha256": "ed78af084cf8dbe711ed6a4f83ec4f7c29ecb2715ab51fc5675d68c87d42f935"
+      },
+      "dispatch_refunds": false,
+      "engineering_decision": {
+        "allocation_sum_after": 15685,
+        "allocation_sum_before": 15685,
+        "current_campaign_dispatches_at_adoption": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "current_campaign_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 248,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "global_attempt_ceiling": 15584,
+        "historical_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 101,
+          "reserve": 0,
+          "stress": 19
+        },
+        "new_allocations": {
+          "auxiliary": 992,
+          "calibration": 634,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2291,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 51
+        },
+        "old_allocations": {
+          "auxiliary": 992,
+          "calibration": 384,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2560,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 32
+        },
+        "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+        "record_type": "ENGINEERING_DECISION_WITHIN_GLOBAL_ALLOCATION_REALLOCATION",
+        "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41",
+        "transfers": {
+          "calibration": 250,
+          "overhead": -269,
+          "stress": 19
+        }
+      },
+      "engineering_decision_authority": "Delegated routine discretion from direct user instruction; no explicit numeric owner approval is asserted.",
+      "global_ceiling_dominates": true,
+      "historical_readiness_dispatches": 101,
+      "local_cell_caps_unchanged": true,
+      "maximum_new_campaign_readiness_dispatches": 80,
+      "new_owner_consent": true,
+      "new_shared_readiness_ceiling": 181,
+      "old_shared_readiness_ceiling": 121,
+      "reallocation_explicit_numeric_owner_consent": false,
+      "semantics": "Per-block ceilings are subordinate to the unchanged global ceiling; their aggregate is not an independent spending authorization.",
+      "status": "ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION"
+    },
+    "attempt_ceiling": 15584,
+    "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "auditor_job_assignments": 297,
+    "auditor_session_dispatches": 80,
+    "blocks": {
+      "auxiliary": {
+        "allocation": 992,
+        "dispatches": 0,
+        "remaining": 992
+      },
+      "calibration": {
+        "allocation": 634,
+        "dispatches": 498,
+        "remaining": 136
+      },
+      "confirmation": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "discovery": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "faults": {
+        "allocation": 16,
+        "dispatches": 0,
+        "remaining": 16
+      },
+      "overhead": {
+        "allocation": 2291,
+        "dispatches": 348,
+        "remaining": 1943
+      },
+      "readiness": {
+        "allocation": 181,
+        "dispatches": 151,
+        "remaining": 30
+      },
+      "reserve": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "stress": {
+        "allocation": 51,
+        "dispatches": 37,
+        "remaining": 14
+      }
+    },
+    "campaigns": [
+      {
+        "campaign_id": "lambda-granular-v3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 248,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r4",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r5",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 6,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v5"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r6",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 10,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v6"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r7",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 4,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v7"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r8",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 19,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v8"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r9",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 41,
+          "reserve": 0,
+          "stress": 19
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v9"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v1",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 5,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v2",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 16,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
+      }
+    ],
+    "query_dispatches": 1034,
+    "remaining_global": 14470,
+    "schema_version": 4,
+    "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
+    "total_dispatches": 1114
+  },
+  "purpose": "STANDALONE_ARCHIVE_RESTORE_QUALIFICATION_NOT_QUERY_OR_MODEL",
+  "query_admission": false,
+  "reference_snapshot": [
+    {
+      "bytes": 7517,
+      "path": "evidence/qualification/disk-headroom-recovery-v1/e3097a7a348c0714c5df09d422417e297b61dc7a37fc60a723891794fe36c119-e65c81b3bd6e43e6.json",
+      "sha256": "fd85836a746d40ee1f22ac79ce2c6e6c31ec8e9c8fc1d7f4f91106f874564cda"
+    },
+    {
+      "bytes": 35387,
+      "path": "evidence/qualification/local-cache-pruning-v2/pruning-manifest.json",
+      "sha256": "557a53a5bb51266ed3edaeb89cac6f4de013af73f77429aa755f233e1fe9fe43"
+    },
+    {
+      "bytes": 12090,
+      "path": "evidence/qualification/local-cache-pruning-v3/archive-overlay-packet-v1/overlay-chain-manifest.json",
+      "sha256": "f1b1315d9387d66735e084508f9af4d9d154b50abbf6e541d149a7b07a59b5ff"
+    },
+    {
+      "bytes": 7073,
+      "path": "evidence/qualification/local-cache-pruning-v3/archive-overlay-packet-v2/overlay-chain-manifest.json",
+      "sha256": "cde1d7c42d638ab2421602f001adc48ee259d7873e2aec096cd089108add9288"
+    },
+    {
+      "bytes": 17561,
+      "path": "evidence/qualification/local-cache-pruning-v3/archive-overlay-packet-v3/overlay-chain-manifest.json",
+      "sha256": "d8ac625014ca198b98bef1ea82f1f02d900d9049736df3799f2ca754f17f086b"
+    },
+    {
+      "bytes": 831,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/download-receipt.json",
+      "sha256": "e344eaf688ea02bab09107be203663f77fd823333f272a2c3a2b04daff5c45e9"
+    },
+    {
+      "bytes": 344,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/provisioned-parent-seal.json",
+      "sha256": "538d7097dc95f36c74a490a679d1e35dabae2a498316ffadafec636ac7a0f24f"
+    },
+    {
+      "bytes": 344,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/provisioned-parent-seal.json",
+      "sha256": "cb0d984793ef07e46b2947b5faf4c10d5f24f489e58cab1cca86be6126a93096"
+    },
+    {
+      "bytes": 1026,
+      "path": "evidence/qualification/vm-overlay-headroom-readonly-observations-v1/note.json",
+      "sha256": "862b97cc5b74ec6737335c1aa3a490bbafe72695ac62e6562c7991dceb612469"
+    },
+    {
+      "bytes": 267,
+      "path": "evidence/qualification/vm-three-body-lossless-independent-review-v1/probe-result.json",
+      "sha256": "6c1388f3ebd9795e95e239e52a6b8b48313ccbe554fb97d018e66f339a07e38d"
+    },
+    {
+      "bytes": 80612,
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-1/pack-intent.json",
+      "sha256": "b9823c43b7a5b38aee8509409bf64cfb3a6b04dba30a8d97e4e9130462da6467"
+    },
+    {
+      "bytes": 2051,
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive-receipt.json",
+      "sha256": "7e0e246e5428d0a7631e27b096a5ceefe452687814adc81c86697fd6d94d0003"
+    },
+    {
+      "bytes": 2171,
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json",
+      "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+    },
+    {
+      "bytes": 81514,
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/pack-intent.json",
+      "sha256": "d9220515133ae145aaff6bbab30153020d23ffbe3fe400534dfa518ad775ce49"
+    },
+    {
+      "bytes": 50058,
+      "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json",
+      "sha256": "bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578"
+    },
+    {
+      "bytes": 50496,
+      "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+      "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+    }
+  ],
+  "schema_version": 1,
+  "session_id": "3e991c36-d1c5-4c70-bbb6-3b1fc7243f81",
+  "source_review_ref": {
+    "bytes": 3486,
+    "path": "evidence/qualification/vm-archive-in-region-operator-independent-review-v1/review.json",
+    "sha256": "1aa155910a270abe524e29d18353a66d3121165bc62c70c94e11f6754a1408f3"
+  },
+  "status": "UNAPPROVED_STANDALONE_ARCHIVE_QUALIFICATION"
+}

@@ -1,0 +1,53 @@
+{
+  "actual_execution_approved": false,
+  "actual_manifest_schema_join_ref": {
+    "bytes": 620,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-independent-review-v2/actual-manifest-schema-join.json",
+    "sha256": "5534681477020c6e294c4de3395e327052ab728fbd95903221b17516b314e71b"
+  },
+  "checks": [
+    "Each external deploy/readback/invoke/reconciliation stage requires exact stage root review binding subject hash/operator/purpose/output",
+    "Single deterministic existing ZIP compared against exact handler; function configuration and qualified CodeSha256/ARN/version/resources/environment/attachments freshly checked before invoke",
+    "Durable unique global Create intent before one Create; no update or IAM mutation; ambiguous Create cannot automatically repeat",
+    "Durable invocation intent then genuine native shared global/session admission and one job assignment to both budget+registry before the only Invoke; no refund",
+    "Four expected accounting append transitions explicitly modeled; all other protected identities unchanged; original112-unchanged claim explicitly false",
+    "Native reserve count-only guard wraps genuine budget admission; no pending ordinary/query/analysis session allowed before Invoke",
+    "Transport/crash failure retains charges/pending and refuses another Invoke through prefix/pending checks; explicit read-only small-proof path and reviewed PARTIAL reconciliation without fabricating observed response",
+    "Bound fixed remote proof identity, qualified package/config/job, archive fullSHA/decode and all3 virtual-restoration manifest bindings before native terminal settlement"
+  ],
+  "findings": [],
+  "handler_inventory_ref": {
+    "bytes": 1881,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/inventory.json",
+    "sha256": "f0ba2f8a24136e3c5b8f925fc856ca3b37d199117c9e47b2ebe9f3f6cbb77d69"
+  },
+  "handler_source_review_ref": {
+    "bytes": 2482,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-independent-review-v2/review.json",
+    "sha256": "8d845ac557e98a48d2a822fde9cb8f54f260d9e8cba2d3923f2c5213b52996d3"
+  },
+  "limits": [
+    "No actual subject/preparation/source-body validation, lock, deployment, readback, SDK, Invoke or reconciliation executed by reviewer",
+    "Source-only GO is not per-stage root approval or campaign/query/model/unlink admission",
+    "Full operational context uses original preservation live/source/reference checks and may safely refuse unforeseen metadata drift",
+    "Partial accounting interruptions intentionally require manual evidence reconciliation; no automatic repair or retry authority",
+    "Runtime-managed SDK versions remain actual deployment evidence, not local source qualification"
+  ],
+  "operator_inventory_ref": {
+    "bytes": 1387,
+    "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/inventory.json",
+    "sha256": "ede0ea8ecaf55980137096f21cc51eabebbc045beeb9a18a92755eefc1dd83c7"
+  },
+  "schema_version": 1,
+  "status": "GO_SOURCE_ONLY",
+  "tests": {
+    "cli_help_pass": true,
+    "passed": 10,
+    "scope": "tiny explicit source/SDK/context/budget-summary seams; actual native accounting functions compiled from source and actual native terminal producer against temp files; no root context validators or SDK",
+    "seconds": 0.188,
+    "tool_chunk": "7a705f",
+    "warnings_as_errors": true
+  },
+  "unlink_authorized": false,
+  "verified_operator_inventory_files": 6
+}

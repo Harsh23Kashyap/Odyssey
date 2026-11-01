@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py",
+    "deploy",
+    "--subject-ref",
+    "evidence/qualification/vm-archive-operator-refs-v1/qualification-1/subject-ref.json",
+    "--package-ref",
+    "evidence/qualification/vm-archive-operator-refs-v1/qualification-1/package-ref.json",
+    "--review-ref",
+    "evidence/qualification/vm-archive-operator-refs-v1/qualification-1/deploy-review-ref.json",
+    "--output",
+    "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-deploy"
+  ],
+  "completed_utc_ns": 1793524452996299000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "3f99bdb74c39b6e951058093d6b3badb8acfc0b260e8190216b1545b35c80384"
+}

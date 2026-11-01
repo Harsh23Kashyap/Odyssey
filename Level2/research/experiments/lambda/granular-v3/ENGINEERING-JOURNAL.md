@@ -126716,6 +126716,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5c0c5bf8d0a247b28169f2406dbdf7f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5c0c5bf8d0a247b28169f2406dbdf7f1/terminal.json) |
 | d6627a337b5442a2b85000de3fac7eb4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d6627a337b5442a2b85000de3fac7eb4/terminal.json) |
 | c176fc7bac8342038d2cd542b6559ffb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c176fc7bac8342038d2cd542b6559ffb/terminal.json) |
+| 22ae01dfa8e6403cb24ba3e7aae29d3d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/terminal.json) |
+| 5e87f9e08fc744c8937425fd9c637a63 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e87f9e08fc744c8937425fd9c637a63/terminal.json) |
+| 702703970ef2488db79224eee82738cc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/702703970ef2488db79224eee82738cc/terminal.json) |
+| 68010ca6ac964d5b84dcac518fe80e00 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68010ca6ac964d5b84dcac518fe80e00/terminal.json) |
+| 8d2f33c0584448939459d56bdd28aef1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d2f33c0584448939459d56bdd28aef1/terminal.json) |
+| 39da176ddcc343f49de2c3dc1c6172b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/terminal.json) |
+| edfdbe2b60144022ab089f18b85c98b4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/edfdbe2b60144022ab089f18b85c98b4/terminal.json) |
+| 82aa8ca12cd9403bad27ca102a89e19f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/82aa8ca12cd9403bad27ca102a89e19f/terminal.json) |
+| d93d3f635846466f9925f71c8fa72661 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d93d3f635846466f9925f71c8fa72661/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232105,6 +232114,329 @@ with campaign_lock(Path.cwd()):
 [Machine receipt](capture-v10/evidence/actions/c176fc7bac8342038d2cd542b6559ffb/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 22ae01dfa8e6403cb24ba3e7aae29d3d</summary>
+
+**Why:** Read back existing qualified archive verifier role/configuration without changing or invoking it; establish live deployment input for separately qualified preservation helper
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -c 'from pathlib import Path
+import json,sys
+sys.path.insert(0,"python")
+from actions import campaign_lock
+import boto3
+from botocore.config import Config
+with campaign_lock(Path.cwd()):
+ s=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+ cfg=Config(retries={"total_max_attempts":1},connect_timeout=5,read_timeout=20)
+ ident=s.client("sts",config=cfg).get_caller_identity();assert ident["Account"]=="356764711652"
+ arn="arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1"
+ v=s.client("lambda",config=cfg).get_function_configuration(FunctionName=arn)
+ keys=("FunctionName","FunctionArn","Version","CodeSha256","Role","Runtime","Handler","Architectures","MemorySize","Timeout","EphemeralStorage","State","LastUpdateStatus","RuntimeVersionConfig","RevisionId")
+ print(json.dumps({"status":"READ_ONLY_EXISTING_VERIFIER_CONFIGURATION","account":ident["Account"],"configuration":{k:v.get(k) for k in keys},"request_id":v.get("ResponseMetadata",{}).get("RequestId")},default=str,sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:57:44.038998+00:00 · **UTC completion:** 2026-11-01T08:57:46.209104+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/22ae01dfa8e6403cb24ba3e7aae29d3d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e87f9e08fc744c8937425fd9c637a63</summary>
+
+**Why:** Archive exact restoration index once under immutable object prefix and verify full tiny GET/SHA; no Lambda dispatch, large download or unlink
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -c 'from pathlib import Path
+import json,hashlib,sys
+sys.path.insert(0,"python")
+from actions import campaign_lock
+import boto3
+from botocore.config import Config
+from botocore.exceptions import ClientError
+root=Path.cwd()
+receipt=json.loads(Path("evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive-receipt.json").read_bytes())
+ref=receipt["index_ref"];body=Path(ref["path"]).read_bytes();assert len(body)==ref["bytes"] and hashlib.sha256(body).hexdigest()==ref["sha256"]
+intent=json.loads(Path("evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json").read_bytes())
+key=intent["key"].rsplit("/",1)[0]+"/index.json"
+with campaign_lock(root):
+ cfg=Config(retries={"total_max_attempts":1},connect_timeout=5,read_timeout=30)
+ session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+ identity=session.client("sts",config=cfg).get_caller_identity();assert identity["Account"]=="356764711652"
+ s3=session.client("s3",config=cfg);put=None;state="CREATED_ONCE"
+ try:put=s3.put_object(Bucket=intent["bucket"],Key=key,Body=body,ContentLength=len(body),ContentType="application/json",IfNoneMatch="*",Metadata={"sha256":ref["sha256"]},ExpectedBucketOwner=identity["Account"])
+ except ClientError as e:
+  if e.response.get("Error",{}).get("Code") not in ("PreconditionFailed","412"):raise
+  state="EXISTING_CONDITIONAL_REFUSAL_RECONCILED_NO_REPUT"
+ args={"Bucket":intent["bucket"],"Key":key,"ExpectedBucketOwner":identity["Account"]}
+ if put and put.get("VersionId") is not None:args["VersionId"]=put["VersionId"]
+ response=s3.get_object(**args);stream=response["Body"]
+ try:downloaded=stream.read(65537);assert stream.read(1)==b""
+ finally:stream.close()
+ assert response["ContentLength"]==len(body) and downloaded==body
+ print(json.dumps({"status":"RESTORE_INDEX_REMOTE_FULL_GET_SHA_VERIFIED","write_state":state,"local_index_ref":ref,"remote_index":{"bucket":intent["bucket"],"key":key,"bytes":len(body),"sha256":hashlib.sha256(downloaded).hexdigest(),"etag":response.get("ETag"),"version_id":response.get("VersionId"),"request_id":response["ResponseMetadata"]["RequestId"],"verification":"DOWNLOADED_FULL_OBJECT_SHA256"},"put_request_id":put.get("ResponseMetadata",{}).get("RequestId") if put else None,"archive_body_verified":False,"unlink_authorized":False},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:59:15.897461+00:00 · **UTC completion:** 2026-11-01T08:59:18.299066+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e87f9e08fc744c8937425fd9c637a63/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 702703970ef2488db79224eee82738cc</summary>
+
+**Why:** Independent root source review validation of frozen failed-sparse mapper:12 tiny synthetic real-file/provenance tests, no actual archive/SDK/unlink
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -m unittest discover -s evidence/qualification/vm-failed-range-restoration-map-candidate-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:00:29.534809+00:00 · **UTC completion:** 2026-11-01T09:00:29.693296+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/702703970ef2488db79224eee82738cc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 68010ca6ac964d5b84dcac518fe80e00</summary>
+
+**Why:** Execute reviewed exact failed-sparse byte reconstruction under native lock, hash original/sparse bytes and compare recorded slices/zero gaps; no SDK, retry or unlink
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -c 'from pathlib import Path
+import json,subprocess,sys
+sys.path.insert(0,"python")
+from actions import campaign_lock
+root=Path.cwd();area=Path("evidence/qualification/vm-failed-range-restoration-maps/actual-1");refs=json.loads((area/"cli-refs.json").read_bytes())
+with campaign_lock(root):
+ subprocess.run([sys.executable,"-B","evidence/qualification/vm-failed-range-restoration-map-candidate-v2/mapper.py","--root",str(root),"--subject-ref",json.dumps(refs["subject_ref"]),"--review-ref",json.dumps(refs["review_ref"]),"--output",str(area/"map.json")],check=True)
+ v=json.loads((area/"map.json").read_bytes())
+ print(json.dumps({"status":v["status"],"logical_bytes":v["logical_bytes"],"sha256":v["sha256"],"written_range_count":len(v["ranges"]),"written_bytes":sum(x["bytes"] for x in v["ranges"]),"zero_gap_count":len(v["zero_gaps"]),"zero_bytes":sum(x["bytes"] for x in v["zero_gaps"]),"unlink_authorized":False,"remote_proof":False},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:01:00.859715+00:00 · **UTC completion:** 2026-11-01T09:01:08.707974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/68010ca6ac964d5b84dcac518fe80e00/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d2f33c0584448939459d56bdd28aef1</summary>
+
+**Why:** Archive exact three failed-artifact reconstruction plans with one conditional metadata PUT and full tiny GET/SHA; no Lambda invoke or deletion
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -c 'from pathlib import Path
+import json,hashlib,sys
+sys.path.insert(0,"python")
+from actions import campaign_lock
+import boto3
+from botocore.config import Config
+from botocore.exceptions import ClientError
+root=Path.cwd()
+body=Path("evidence/qualification/vm-failed-range-restoration-maps/actual-1/remote-restoration-manifest.json").read_bytes()
+ref={"path":"evidence/qualification/vm-failed-range-restoration-maps/actual-1/remote-restoration-manifest.json","bytes":2707,"sha256":"f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf"}
+assert len(body)==ref["bytes"] and hashlib.sha256(body).hexdigest()==ref["sha256"]
+intent=json.loads(Path("evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json").read_bytes())
+key=intent["key"].rsplit("/",1)[0]+"/failed-artifact-restoration.json"
+with campaign_lock(root):
+ cfg=Config(retries={"total_max_attempts":1},connect_timeout=5,read_timeout=30)
+ session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+ identity=session.client("sts",config=cfg).get_caller_identity();assert identity["Account"]=="356764711652"
+ s3=session.client("s3",config=cfg);put=None;state="CREATED_ONCE"
+ try:put=s3.put_object(Bucket=intent["bucket"],Key=key,Body=body,ContentLength=len(body),ContentType="application/json",IfNoneMatch="*",Metadata={"sha256":ref["sha256"]},ExpectedBucketOwner=identity["Account"])
+ except ClientError as e:
+  if e.response.get("Error",{}).get("Code") not in ("PreconditionFailed","412"):raise
+  state="EXISTING_CONDITIONAL_REFUSAL_RECONCILED_NO_REPUT"
+ args={"Bucket":intent["bucket"],"Key":key,"ExpectedBucketOwner":identity["Account"]}
+ if put and put.get("VersionId") is not None:args["VersionId"]=put["VersionId"]
+ response=s3.get_object(**args);stream=response["Body"]
+ try:downloaded=stream.read(65537);assert stream.read(1)==b""
+ finally:stream.close()
+ assert response["ContentLength"]==len(body) and downloaded==body
+ print(json.dumps({"status":"FAILED_ARTIFACT_RESTORE_MANIFEST_REMOTE_FULL_GET_SHA_VERIFIED","write_state":state,"local_manifest_ref":ref,"remote_manifest":{"bucket":intent["bucket"],"key":key,"bytes":len(body),"sha256":hashlib.sha256(downloaded).hexdigest(),"etag":response.get("ETag"),"version_id":response.get("VersionId"),"request_id":response["ResponseMetadata"]["RequestId"],"verification":"DOWNLOADED_FULL_OBJECT_SHA256"},"put_request_id":put.get("ResponseMetadata",{}).get("RequestId") if put else None,"archive_body_verified":False,"unlink_authorized":False},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:02:32.897860+00:00 · **UTC completion:** 2026-11-01T09:02:36.367162+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d2f33c0584448939459d56bdd28aef1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 39da176ddcc343f49de2c3dc1c6172b8</summary>
+
+**Why:** Build deterministic independently source-reviewed preservation Lambda ZIP; no AWS deployment or invocation
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/vm-archive-in-region-verifier-candidate-v2/builder.py --output evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:05:27.702186+00:00 · **UTC completion:** 2026-11-01T09:05:27.768940+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · edfdbe2b60144022ab089f18b85c98b4</summary>
+
+**Why:** Prepare exact independently reviewed in-region archive qualification subject, real native preservation/budget checks only; no cloud deployment/invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py prepare --job-id 232efc34-d59d-4a2b-a56d-575d7aeb6534 --source-review-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/source-review-ref.json --output evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:10:58.246327+00:00 · **UTC completion:** 2026-11-01T09:11:49.659802+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/edfdbe2b60144022ab089f18b85c98b4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 82aa8ca12cd9403bad27ca102a89e19f</summary>
+
+**Why:** Create one separately reviewed preservation-only qualified Lambda from exact deterministic package after real preparation; no invocation or current worker/auditor mutation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py deploy --subject-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/subject-ref.json --package-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/package-ref.json --review-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/deploy-review-ref.json --output evidence/qualification/vm-archive-operator-executions-v1/qualification-1-deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:13:16.537568+00:00 · **UTC completion:** 2026-11-01T09:14:12.997355+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/82aa8ca12cd9403bad27ca102a89e19f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d93d3f635846466f9925f71c8fa72661</summary>
+
+**Why:** Verify newly created preservation helper qualified code configuration and tiny index before any invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py readback --subject-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/subject-ref.json --deployment-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/deployment-ref.json --review-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/readback-review-ref.json --output evidence/qualification/vm-archive-operator-executions-v1/qualification-1-readback
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:15:33.349383+00:00 · **UTC completion:** 2026-11-01T09:16:32.194839+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d93d3f635846466f9925f71c8fa72661/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237076,3 +237408,23 @@ Actual action d6627a337b5442a2b85000de3fac7eb4 FAILED. Range1 completed32MiB wit
 Read-only AWS host discovery c176fc7bac8342038d2cd542b6559ffb failed with UnauthorizedOperation for ec2:DescribeInstances, after successful identity checking. This is IAM permission denial, not an expired-login diagnosis. Existing local host receipts show an earlier denied RunInstances dry run, not a created host. No EC2 instance was provisioned or accessed.
 
 Next investigation: use the authorized Lambda/S3 qualification route to verify the archive within the AWS region, avoiding this Mac connection for large bodies. The existing trace auditor has a strict trace format and8MiB object bound; it must not be fed a disguised1.48GB archive or have its limits silently bypassed. A separate minimal archive verifier would need its own frozen source/tests/build/deployment identity and exact bounded read authorization before dispatch. No such helper has yet been deployed or invoked. Original48GiB query floor, all attempt caps, current worker/gates and unopened reserve remain unchanged.
+
+
+## In-region verifier inputs and failed-file preservation evidence — 2026-11-01T09:03:44.456067+00:00
+
+Read-only live configuration action22ae01dfa8e6403cb24ba3e7aae29d3d SUCCEEDED. The existing qualified trace-auditor version1 remains Active/Successful with its original code, role LambdaBasicExecutionRole-harsh, Python3.13/x86,3072MB/900s/10240MB temporary storage. This establishes a current role/configuration input only; it does not prove new IAMPassRole or S3 permissions and did not invoke/change the function. A separately qualified preservation helper is being implemented, using a new harsh-lambda-granular-v3-r10-preserve- namespace. Existing trace-auditor restrictions stay intact.
+
+Actual metadata archival5e87f9e08fc744c8937425fd9c637a63 SUCCEEDED: original2171-byte restoration index SHA215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472 was conditionally created beside archive.tar.gz in S3, then fully downloaded and byte/SHA checked. This is small-index proof, not archive-body proof.
+
+Root independently read mapperV2 source/tests and ran12 tiny tests under recorded702703970ef2488db79224eee82738cc. Actual reviewed mapping68010ca6ac964d5b84dcac518fe80e00 then SUCCEEDED under the native lock. The failed sparse file has logical1,481,913,275 bytes/fullSHA8a11745aff1139bf7436d1952d0a20620f4997a5541da576e3527f6c9cf4bdf1: five exact archived-byte slices total70,316,299 bytes, and four checked zero gaps total1,411,596,976 bytes. The entire file was streamed; unknown nonzero bytes would have refused. This establishes local reconstruction, not a successful GET or permission to unlink.
+
+A small remote projection combines three distinct failed-artifact restoration plans: the former cap-failed compressed prefix, first failed GET prefix, and sparse failed-range image. No failure is relabeled successful. Action8d2f33c0584448939459d56bdd28aef1 conditionally archived its2707-byte manifest SHA f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf and verified a full tiny GET. The source archive still needs actual in-region full-byte SHA and tar/index validation; those future checks must independently confirm these reconstruction plans before cleanup. No new Lambda helper has yet been deployed or invoked.
+
+The proposed helper must charge before invocation under the existing15,584 global/1,536 analysis limits and separately bound its job. Any append to the four protected analysis ledgers must be recorded as an explicit prefix-preserving accounting transition, never falsely described as unchanged original112-file protected state. The ordinary query ledgers, current benchmark runtime/source/gates and unopened reserve stay untouched.
+
+
+## Preservation helper creation and pending qualified readback — 2026-11-01T09:15:52.147027+00:00
+
+Actual deployment action82aa8ca12cd9403bad27ca102a89e19f SUCCEEDED. It created the separately reviewed preservation-only function harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb, published version1, from the deterministic5703-byte package SHA f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd. Existing benchmark worker, trace auditor and IAM policies were not edited. This is creation evidence, not invocation or successful archive-body verification.
+
+The exact read-only review and deployment reference are saved under capture-v10/evidence/qualification/vm-archive-operator-refs-v1/qualification-1/. Qualified readback is running under the native action recorder, checking code/configuration/environment and the small index before any separately admitted invocation. Originals and failed retrieval artifacts remain retained. No new query, cleanup, model fitting or reserve access occurred.

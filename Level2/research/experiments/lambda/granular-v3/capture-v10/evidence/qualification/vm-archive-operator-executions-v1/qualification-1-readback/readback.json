@@ -1,0 +1,26 @@
+{
+  "deployment_ref": {
+    "bytes": 836,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-deploy/deployment.json",
+    "sha256": "bcade18e740614c436312e1a2cfd46d0a4a83b4a3e4e1fc61452eb1a86459de7"
+  },
+  "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb:1",
+  "index_local_ref": {
+    "bytes": 2171,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-readback/index-full-get.bin",
+    "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+  },
+  "package_sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd",
+  "qualified_config_ref": {
+    "bytes": 3584,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-readback/qualified-config.bin",
+    "sha256": "10779a8bddf8543afefd4f6cfa13f52cf2688811bb407f20051ddcdf177fb6a7"
+  },
+  "status": "ACTUAL_QUALIFIED_CONFIG_AND_INDEX_GET_VERIFIED_NOT_INVOKED",
+  "subject_ref": {
+    "bytes": 21657,
+    "path": "evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json",
+    "sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e"
+  },
+  "version": "1"
+}

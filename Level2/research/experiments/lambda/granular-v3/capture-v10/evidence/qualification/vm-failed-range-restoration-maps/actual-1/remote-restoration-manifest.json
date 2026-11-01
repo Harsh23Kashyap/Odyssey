@@ -1,0 +1,93 @@
+{
+  "archive_bytes": 1481913275,
+  "archive_sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+  "plans": [
+    {
+      "logical_bytes": 1073546935,
+      "plan_id": "cap-failed-prefix",
+      "ranges": [
+        {
+          "bytes": 1073546935,
+          "destination_offset": 0,
+          "sha256": "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a",
+          "source_offset": 0
+        }
+      ],
+      "schema_version": 1,
+      "sha256": "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a",
+      "zero_gaps": []
+    },
+    {
+      "logical_bytes": 1311878320,
+      "plan_id": "get-failed-prefix",
+      "ranges": [
+        {
+          "bytes": 1311878320,
+          "destination_offset": 0,
+          "sha256": "c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976",
+          "source_offset": 0
+        }
+      ],
+      "schema_version": 1,
+      "sha256": "c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976",
+      "zero_gaps": []
+    },
+    {
+      "logical_bytes": 1481913275,
+      "plan_id": "failed-range-sparse-image",
+      "ranges": [
+        {
+          "bytes": 14741771,
+          "destination_offset": 0,
+          "sha256": "51a026aee793f7d6da70cb0eea77b125845452aaa539ed8c3991a0b9e6501456",
+          "source_offset": 0
+        },
+        {
+          "bytes": 33554432,
+          "destination_offset": 33554432,
+          "sha256": "3add71aec331eebd3b6fbe3dccf5457aca718c64b3722be76b3cf8debe7eac83",
+          "source_offset": 33554432
+        },
+        {
+          "bytes": 5242880,
+          "destination_offset": 67108864,
+          "sha256": "bb6efa93f54713fffdb58658c1b9e25f5a47e48a6f3152c7f71b9ee4f6e2ba0e",
+          "source_offset": 67108864
+        },
+        {
+          "bytes": 15728640,
+          "destination_offset": 100663296,
+          "sha256": "4755ca25f08bdd566a7937eda5efe6673a43b9d3eeb50446bbb0adec156f5c08",
+          "source_offset": 100663296
+        },
+        {
+          "bytes": 1048576,
+          "destination_offset": 134217728,
+          "sha256": "78222244f13a790dcb0f15f102e0c1d6fad3540e2cc953084b656d7548c5f440",
+          "source_offset": 134217728
+        }
+      ],
+      "schema_version": 1,
+      "sha256": "8a11745aff1139bf7436d1952d0a20620f4997a5541da576e3527f6c9cf4bdf1",
+      "zero_gaps": [
+        {
+          "bytes": 18812661,
+          "offset": 14741771
+        },
+        {
+          "bytes": 28311552,
+          "offset": 72351744
+        },
+        {
+          "bytes": 17825792,
+          "offset": 116391936
+        },
+        {
+          "bytes": 1346646971,
+          "offset": 135266304
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}

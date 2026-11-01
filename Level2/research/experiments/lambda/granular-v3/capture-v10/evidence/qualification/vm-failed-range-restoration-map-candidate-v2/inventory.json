@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3187,
+      "sha256": "8a7086ddc0edf8c77220c524ce08bdeb6902248963f801059c602de562d02d9e"
+    },
+    {
+      "path": "mapper.py",
+      "bytes": 8904,
+      "sha256": "02437a854747e37323af5cb24a7f28f0b292f114261bdb53c789bd700179147a"
+    },
+    {
+      "path": "test_mapper.py",
+      "bytes": 1603,
+      "sha256": "ff719ae2ba8c96bc08e4946f08ecf6518b655da8605a5479bb17da3dd2e54aaa"
+    },
+    {
+      "path": "test_provenance.py",
+      "bytes": 4351,
+      "sha256": "d33081e2c5ba6b7ce7d1597ef1ec0ee9919ac5857fd642226ad778bd021bb529"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,subprocess,sys\nsys.path.insert(0,\"python\")\nfrom actions import campaign_lock\nroot=Path.cwd();area=Path(\"evidence/qualification/vm-failed-range-restoration-maps/actual-1\");refs=json.loads((area/\"cli-refs.json\").read_bytes())\nwith campaign_lock(root):\n subprocess.run([sys.executable,\"-B\",\"evidence/qualification/vm-failed-range-restoration-map-candidate-v2/mapper.py\",\"--root\",str(root),\"--subject-ref\",json.dumps(refs[\"subject_ref\"]),\"--review-ref\",json.dumps(refs[\"review_ref\"]),\"--output\",str(area/\"map.json\")],check=True)\n v=json.loads((area/\"map.json\").read_bytes())\n print(json.dumps({\"status\":v[\"status\"],\"logical_bytes\":v[\"logical_bytes\"],\"sha256\":v[\"sha256\"],\"written_range_count\":len(v[\"ranges\"]),\"written_bytes\":sum(x[\"bytes\"] for x in v[\"ranges\"]),\"zero_gap_count\":len(v[\"zero_gaps\"]),\"zero_bytes\":sum(x[\"bytes\"] for x in v[\"zero_gaps\"]),\"unlink_authorized\":False,\"remote_proof\":False},sort_keys=True))\n"
+  ],
+  "completed_utc_ns": 1793523668706960000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b247a4e5a46ab4416898bba96086f45664f54c56ddd5c849bf49564b548cd06c"
+}

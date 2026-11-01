@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 6359,
+      "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/RUNBOOK.md",
+      "sha256": "e6ce78790671cb93aa136361df32559a504a44bc8276abcfca6ec42e34aa0aa2"
+    },
+    {
+      "bytes": 861,
+      "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/TESTS.json",
+      "sha256": "806429a37f0ed7076669952ba2e29eac9db38f838e71bc688ecbe4127e0c7ec6"
+    },
+    {
+      "bytes": 5012,
+      "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/accounting.py",
+      "sha256": "800364be6bf0dbf89ff0f6dd6afc82af60664fdb7b81def2ea6f513cc9200d64"
+    },
+    {
+      "bytes": 38794,
+      "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py",
+      "sha256": "86379446555486ec989eac12fb5ce8e4baf5be45d1d49384bbae79d88eba847b"
+    },
+    {
+      "bytes": 8155,
+      "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/source-pins.json",
+      "sha256": "203b34fb4dc3c27c2cb5c035fb97997a79112a45150f1b763a24cc8d1c22cb1f"
+    },
+    {
+      "bytes": 13713,
+      "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/test_operator.py",
+      "sha256": "5aaf38bf13808e9cfaede72b236bfc88768dc692b58f22e9a85a61e3f1a62d64"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_DEPLOYMENT_OR_INVOKE_APPROVAL"
+}

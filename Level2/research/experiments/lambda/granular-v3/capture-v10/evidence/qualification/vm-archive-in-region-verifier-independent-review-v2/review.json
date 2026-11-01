@@ -1,0 +1,36 @@
+{
+  "actual_execution_approved": false,
+  "all_inventory_subjects_verified": 5,
+  "candidate_inventory_ref": {
+    "bytes": 1881,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-candidate-v2/inventory.json",
+    "sha256": "f0ba2f8a24136e3c5b8f925fc856ca3b37d199117c9e47b2ebe9f3f6cbb77d69"
+  },
+  "checks": [
+    "Fixed account/region/bucket/archive/index identities and bounded qualification-prefix config; strict canonical UUID/job output namespace",
+    "Numeric qualified function ARN exact final preserve namespace, request/config/package identity retained",
+    "Fresh HEAD, conditional full GET, observed version pin, exact HTTP/requestID/retry/length/ETag/EOF/compressed SHA; after HEAD equality",
+    "Exact canonical index, three regular unique object members, mode/size/body SHA, embedded index equality, strict padding/endmarkers and gzip EOF/CRC; no extraction",
+    "Virtual same-compressed-object ranges/zero gaps exact full partition with individual and whole SHA; <=3 plans/256 segments/4.5GB work; no output copies",
+    "Conditional proof publication before success; bounded sanitized failure, ambiguous publication refuses success; only private temporary directory cleanup",
+    "Deterministic single-member ZIP has exact handler source and actual ZIP import tested; no added SDK dependencies"
+  ],
+  "findings": [],
+  "limits": [
+    "Source-only GO; no actual SDK, archive stream, deployment, invocation, local mapping, unlink or campaign admission reviewed/executed",
+    "Actual package CodeSha256/qualified configuration/role/environment readback and genuine charged operation admission are external operator responsibilities; environment packageSHA is not self-attestation",
+    "AWS-managed SDK versions captured at runtime, not pinned by source-only local tests",
+    "Hard timeout/process kill may prevent failure receipt; actual reconciliation remains necessary",
+    "Actual uploaded restoration manifest2707/f112 shape join pending exact local locator; source schema matches coordinated mapper projection interface, not claimed actual proof"
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_SOURCE_GO_NOT_EXECUTION_OR_UNLINK_APPROVAL",
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -W error -m unittest -q test_verifier",
+    "passed": 9,
+    "scope": "tiny synthetic archives/fakeS3/actual ZIP import; no real archive or SDK",
+    "seconds": 0.042,
+    "tool_chunk": "7d84b2"
+  },
+  "unlink_authorized": false
+}

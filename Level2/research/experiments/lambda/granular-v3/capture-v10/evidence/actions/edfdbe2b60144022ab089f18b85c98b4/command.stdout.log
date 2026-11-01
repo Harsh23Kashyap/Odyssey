@@ -1,0 +1,14 @@
+{
+  "cloud_calls": 0,
+  "package_ref": {
+    "bytes": 5703,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip",
+    "sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+  },
+  "status": "UNAPPROVED_STANDALONE_ARCHIVE_QUALIFICATION",
+  "subject_ref": {
+    "bytes": 21657,
+    "path": "evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json",
+    "sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e"
+  }
+}
