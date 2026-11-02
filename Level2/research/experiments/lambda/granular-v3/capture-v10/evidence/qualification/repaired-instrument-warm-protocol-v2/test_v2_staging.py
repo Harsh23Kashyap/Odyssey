@@ -11,6 +11,7 @@ prep=load(HERE/"prepare_vm_sources_v2.py","prep_v2_under_test")
 member_verifier=load(HERE/"source/verify_python_overlay_members.py","overlay_members_under_test")
 copy_inputs=load(HERE/"source/copy_guest_inputs.py","copy_guest_inputs_under_test")
 fixture=v1/"source/pressure_fixture.py"
+fixture_v2=load(HERE/"pressure_fixture_v2.py","pressure_fixture_v2_under_test")
 class V2StagingTests(__import__("unittest").TestCase):
  def test_actual_fixture_source_paths_are_present_in_frozen_closure(self):
   tree=ast.parse(fixture.read_text());paths=None
@@ -160,13 +161,75 @@ class V2StagingTests(__import__("unittest").TestCase):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td)/"input-manifest.json";got=stage.write_manifest(p,{"status":"INPUT_BUNDLE_STAGED_NOT_RUN","files":[]})
    self.assertTrue(p.read_bytes().endswith(b"\n"));self.assertEqual(json.loads(p.read_text()),got)
+ def test_v2_stager_binds_corrected_pressure_fixture_and_pinned_launcher(self):
+  result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
+  binary=ROOT/result["path"]
+  paths,expected,_=stage.collect_paths(binary,result["sha256"])
+  candidate=HERE/"pressure_fixture_v2.py"
+  sha=hashlib.sha256(candidate.read_bytes()).hexdigest()
+  self.assertEqual(paths["pressure_fixture.py"],candidate)
+  self.assertEqual(expected["pressure_fixture.py"],sha)
+  self.assertEqual(sha,stage.EXPECTED_PRESSURE_FIXTURE_SHA256)
+  self.assertNotEqual(paths["pressure_fixture.py"],fixture)
+  source=candidate.read_text()
+  self.assertIn("subprocess.Popen(helper_launch_command(launcher)",source)
+  self.assertIn('"extension_command": helper_launch_command(launcher)',source)
+  self.assertIn("EXPECTED_CONTAINER_IMAGE = \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\"",source)
+  self.assertIn("require_pressure_overlap(samples, extension_process.pid, response_hold_ns, result)",source)
+  self.assertIn("pressure_overlap_diagnostics",source)
+  self.assertIn('int(fields["pressure_bytes"]) != 10 * 1024 * 1024',source)
+  self.assertIn("live > 16 * 1024 * 1024",source)
+  self.assertIn("40 * 1024 * 1024",source)
+ def test_canonical_helper_hash_mismatch_and_symlink_are_rejected(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);helper=root/"helper";helper.write_bytes(b"approved helper")
+   sha=hashlib.sha256(helper.read_bytes()).hexdigest()
+   verified=fixture_v2.verify_canonical_helper(helper,sha)
+   self.assertEqual(verified["verification"],"CANONICAL_HELPER_BYTES_MATCH_PINNED_BINARY")
+   with self.assertRaisesRegex(ValueError,"differ from pinned"):
+    fixture_v2.verify_canonical_helper(helper,"0"*64)
+   link=root/"helper-link";link.symlink_to(helper)
+   with self.assertRaisesRegex(ValueError,"regular non-symlink"):
+    fixture_v2.verify_canonical_helper(link,sha)
+ def test_failed_probe_cleanup_terminates_without_runtime_done_write(self):
+  class FakeProcess:
+   def __init__(self): self.stdin=SimpleNamespace(write=lambda *_: (_ for _ in ()).throw(AssertionError("must not write stdin")));self.returncode=None;self.terminated=False
+   def poll(self): return self.returncode
+   def terminate(self): self.terminated=True;self.returncode=-15
+   def wait(self,timeout): self.wait_timeout=timeout;return self.returncode
+   def kill(self): raise AssertionError("kill not expected")
+  proc=FakeProcess();result=fixture_v2.stop_probe_after_fixture_error(proc,timeout_seconds=3)
+  self.assertTrue(proc.terminated);self.assertEqual(proc.wait_timeout,3)
+  self.assertEqual(result,{"status":"TERMINATED","returncode":-15,"killed_after_timeout":False})
+  self.assertNotIn("RUNTIME_DONE",repr(result))
+ def test_pressure_fixture_v2_launch_and_failed_overlap_diagnostics(self):
+  launcher=Path("/candidate/telemetry-limit-launcher")
+  self.assertEqual(fixture_v2.helper_launch_command(launcher),[str(launcher)])
+  self.assertEqual(fixture_v2.CONTAINER_IMAGE,fixture_v2.EXPECTED_CONTAINER_IMAGE)
+  samples=[{"pid":123,"start_ticks":900,"nspid_hierarchy":[123],"exe":"/candidate/telemetry-extension/bootstrap",
+            "within_40_mib_vmsize":True} for _ in range(5)]
+  receipt={}
+  try:
+   fixture_v2.require_pressure_overlap(samples,123,523_054_000,receipt)
+  except RuntimeError as exc:
+   self.assertEqual(str(exc),"simultaneous pressure overlap evidence incomplete")
+  else:
+   self.fail("wrong helper executable must fail overlap validation")
+  diagnostics=receipt["pressure_overlap_diagnostics"]
+  self.assertFalse(diagnostics["verified"])
+  self.assertTrue(diagnostics["checks"]["at_least_three_samples"])
+  self.assertTrue(diagnostics["checks"]["gated_response_at_least_400ms"])
+  self.assertFalse(diagnostics["checks"]["canonical_helper_executable"])
+  self.assertEqual(diagnostics["samples"],samples)
+  self.assertEqual(diagnostics["response_hold_ns"],523_054_000)
+  self.assertIn("live > 16 * 1024 * 1024",Path(fixture_v2.__file__).read_text())
  def test_v2_stager_binds_proc_aware_v2_coordinator(self):
   result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
   binary=ROOT/result["path"]
   paths,expected,_=stage.collect_paths(binary,result["sha256"])
   coordinator=HERE/"run_matrix.py"
   self.assertEqual(paths["run_matrix.py"],coordinator)
-  self.assertEqual(expected["run_matrix.py"],"141439428068980718e500431c294222131d99788301d135ab26fb313d09a764")
+  self.assertEqual(expected["run_matrix.py"],"79047ba901246ccb93dfb572626c8c90b001907aa4467622b71d6b193b0094d9")
   self.assertNotEqual(paths["run_matrix.py"],v1/"run_matrix.py")
   self.assertIn("/proc",paths["run_matrix.py"].read_text())
   self.assertNotIn("/bin/ps",paths["run_matrix.py"].read_text())
