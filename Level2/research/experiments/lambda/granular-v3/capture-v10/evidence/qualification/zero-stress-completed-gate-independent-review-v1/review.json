@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "all7savedbeforeafter_equal": true,
+    "complete14_exhausted2_new0_closed": true,
+    "gate_exact_native_receipt_join": true,
+    "live_stress_hash_unchanged": true,
+    "native_started_success_alloutputs": 5,
+    "outer_started_command_exit_log_child_action_join": true
+  },
+  "findings": [],
+  "limits": [
+    "Prior native-onlyreview remainsimmutable; thisreview adds observed successful terminal/gate authority only.",
+    "Two exhausted confirmedinfeasiblecells remaincharged/unsuccessful, not16successes.",
+    "No validators/SDK/reservecontent/source/gatechanges; no broaderqualification/queryadmission claim."
+  ],
+  "observed_utc": "2026-11-02T00:46:23.425628+00:00",
+  "refs": [
+    {
+      "bytes": 5593,
+      "path": "evidence/actions/7ded2d0c754a45208602183442375093/terminal.json",
+      "sha256": "18d8f0950680692081cea7e86f7fc1ead0db730d04be161b58f0d7b8bdb47451"
+    },
+    {
+      "bytes": 4036,
+      "path": "evidence/actions/7ded2d0c754a45208602183442375093/started.json",
+      "sha256": "cb0605e29c001ac8d9d61852884a15319e63baba983eab62bf965db19810757e"
+    },
+    {
+      "bytes": 283,
+      "path": "evidence/gates/stress.json",
+      "sha256": "4a730046c73f99c14456ab8bcc9bd561cf6db03e02eb8d0f5ebc8125590b237a"
+    },
+    {
+      "bytes": 1117,
+      "path": "evidence/actions/d32cb227b89440ce9b25cd84f005a10f/terminal.json",
+      "sha256": "2ab008bad2c76f06cd729165c948b49d4aea23ead9cf17dc590880a9c5c392e4"
+    },
+    {
+      "bytes": 726,
+      "path": "evidence/actions/d32cb227b89440ce9b25cd84f005a10f/command-exit.json",
+      "sha256": "1720f7730d0be0c77555471f4bcd49b49a31adb91c75e7f27331c5c52704db96"
+    },
+    {
+      "bytes": 160,
+      "path": "evidence/actions/d32cb227b89440ce9b25cd84f005a10f/command.stdout.log",
+      "sha256": "b6466612e0a63b5fadf1c4d03ef96a955f8ed87d0842facc335345ff08936228"
+    },
+    {
+      "bytes": 2966,
+      "path": "evidence/qualification/zero-stress-native-result-independent-review-v1/review.json",
+      "sha256": "dc0d3ce3cfbb3dc7e9ea56d7fdc78f9ef1b3f7e6a80b923dd98c01398ea8fdfb"
+    }
+  ],
+  "schema": "BOUNDED_COMPLETED_ZERO_GATE_REVIEW_V1",
+  "status": "GO_ACTUAL_ZERO_DISPATCH_STRESS_GATE_RENEWED_14COMPLETE_2INFEASIBLE"
+}
