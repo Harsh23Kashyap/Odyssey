@@ -1,0 +1,13 @@
+{
+  "approved_next_step": "Stage immutable private diagnostic VM inputs for separate review",
+  "binary_bytes": 822424,
+  "binary_sha256": "ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07",
+  "build_action": "c1473d5082174820b95fe06b171f2ca0",
+  "cloud_dispatch_authorized": false,
+  "interpretation": "Matching bounded allocator failure is an observed diagnostic even if partial; incomplete remains incomplete; healthy full sequence is non-reproduction, not proof of fix.",
+  "inventory_sha256": "288672d5a158d12182d82d947cd098683fa3c252bcb3f577a901b25e57b2244b",
+  "static_action": "843ca29aa0704c0f80f35cbdf73c13e3",
+  "status": "ROOT_REVIEWED_DIAGNOSTIC_SOURCE_AND_PROBE_BUILD",
+  "tests_action": "4a1fb66918a744988e32a006932d433d",
+  "vm_launch_authorized": false
+}

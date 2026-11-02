@@ -1,0 +1,39 @@
+{
+  "cloud_dispatch_authorized": false,
+  "files": [
+    {
+      "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/src/main.rs",
+      "sha256": "9e7a5239ddb00cd716d869505acf9637a5eed15182d523fd2a1cf979ac151a04"
+    },
+    {
+      "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/Cargo.toml",
+      "sha256": "dadc9af2939ce843c0e32a166a9f6206e14a723174a879ada556381db20f5be5"
+    },
+    {
+      "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/tools/compare_reports.py",
+      "sha256": "191f67bfcf35ba9487c1ee2494fd352fac42021160daee6c51eb91d38a4303a0"
+    },
+    {
+      "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/tools/guest_al2023_warmoff_diagnostic_v1.sh",
+      "sha256": "9caea36f3247714d1b941f558b9630a6dfac1522dd0999fc6c9d02207ceb0f41"
+    },
+    {
+      "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/tools/run_al2023_no_nic.sh",
+      "sha256": "f8119987b5ae5f02da76de7e3c0d2932abf518956073d3fe7281cc8684090655"
+    },
+    {
+      "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/fixture/warm_off_protocol_fixture.py",
+      "sha256": "2c4e1ead34dcbc2379810b902f34a34415ed0966e2e52ff58326eeb284980af0"
+    }
+  ],
+  "findings": [
+    "Probe imports corrected to canonical archived source; verify final hashes before build.",
+    "Comparator currently tests fixture_complete although fixture publishes complete; correct before execution.",
+    "Comparator must distinguish incomplete observations and unrelated Begin failures from reproduction of the recorded underlying 8MiB allocation failure.",
+    "Future VM uses unique private child of run003 disk, unique cloud-init ID/output/QMP and 1800-second vm_guard; never overwrite canonical run011.",
+    "Cargo Lambda output includes bin-name directory; guest must use probe/build-lambda/warm-off-session-probe/bootstrap."
+  ],
+  "offline_metadata_action": "984ba1bf6423414290b03f0160e03a91",
+  "scope": "Source review, no build or VM execution",
+  "status": "REVISE_BEFORE_BUILD_AND_VM"
+}

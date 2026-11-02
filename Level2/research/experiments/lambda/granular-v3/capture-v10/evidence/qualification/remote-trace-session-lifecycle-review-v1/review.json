@@ -1,0 +1,88 @@
+{
+  "build_or_tests_run": false,
+  "cause_assessment": "Source and log support a tight helper address-space budget with an underlying allocator failure. They do not prove a leaked Arc or isolate the specific 8 MiB allocation callsite. Detached per-session threads and allocator/native mapping retention remain bounded hypotheses requiring time-series thread/maps/VmSize evidence; no fix is asserted.",
+  "evidence_hashes": {
+    "attempt_artifact_index": "80a1aa8f33d0bb07cfadab746b7c4f8526dc7c31e99adb1e043ab615fd6e108f",
+    "attempt_platform_tail": "27d9e542e73de8808e3ebae06215ec46ca4bea2c7f0dc21b87ac4c7b19de9952"
+  },
+  "failure_evidence": {
+    "allocator_report": {
+      "denied_allocations": 1,
+      "kind": "UNDERLYING_SYSTEM_FAILURE",
+      "requested_bytes": 8388608,
+      "rust_cap_bytes": 32505856,
+      "rust_high_water_bytes": 9985629,
+      "rust_live_bytes": 975657,
+      "vm_size_available": true,
+      "vm_size_bytes": 38199296
+    },
+    "artifact_index_status": "WORKER_DID_NOT_RETURN_ARCHIVE_RECEIPT",
+    "artifact_index_trace_complete": false,
+    "attempt": "evidence/attempts/overhead/Q3-sf2-m1769-n1-off/156c33c9-6cdc-438a-a7c1-d9a319b12ae5",
+    "platform_tail": "platform-tail.log",
+    "platform_tail_sha256": "27d9e542e73de8808e3ebae06215ec46ca4bea2c7f0dc21b87ac4c7b19de9952",
+    "tail_also_reports": "invocation drain incomplete; runtimeDone/archive/status did not complete within deadline or 10-second post-worker grace"
+  },
+  "findings": [
+    "The recorded failure is not the Rust requested-byte cap: the allocator reports UNDERLYING_SYSTEM_FAILURE after an 8 MiB System allocation request, with Rust current live 975657 bytes and high-water 9985629 below the 32505856-byte cap.",
+    "The 40 MiB RLIMIT_AS leaves 3743744 bytes (3.57 MiB, or 3.74 decimal MB) between reported VmSize 38199296 and the ceiling; an 8 MiB allocation cannot fit within that remaining virtual-address budget. This makes address-space pressure a direct plausible cause, while the log does not identify the caller or rule out allocator fragmentation/system constraints.",
+    "The TargetSampler thread is explicitly stopped and joined. The ring is Arc-backed; Mapping Drop calls munmap when the last Ring clone goes away. A distinct Begin after receipt_done sets active=None, dropping the prior Session and its Ring ownership.",
+    "receipt_done is set on receipt-channel result consumption, not by a Session destructor. Writer, trace-archive, sampler-upload and receipt worker JoinHandles are discarded; channel results can be received just before those closures return. Their eventual thread exit should release thread-owned Rust values, but this source does not synchronously join them or prove when native pthread-stack mappings/glibc pages are returned.",
+    "MALLOC_ARENA_MAX=1 constrains glibc arena count but does not establish that freed allocator pages or native mappings are returned between warm invocations. Rust live/high-water counters do not measure native malloc/mmap, stack mappings, or VmSize retained by the process."
+  ],
+  "production_edits": false,
+  "schema_version": 1,
+  "scope": "read-only source audit of current remote_trace_session lifecycle and captured warm-attempt allocator failure",
+  "source_refs": [
+    {
+      "path": "src/bin/remote_trace_session.rs",
+      "ranges": [
+        "68-100 Session owns Ring, optional TargetSampler, channels, status flags and shared Arc; no Session Drop implementation",
+        "571-580 distinct Begin is rejected until receipt_done, then active=None drops old Session before creating the next one",
+        "619 sampler construction; 626-637 writer thread is spawned and sends result, but JoinHandle is discarded",
+        "388-439 writer result is consumed and sampler is moved to upload when runtime and terminal are done",
+        "915-958 sampler-upload thread is spawned with discarded JoinHandle; it calls sampler.finish",
+        "961-1036 receipt thread is spawned with discarded JoinHandle; it sends ReceiptOutcome; receipt_done is set when the receiver consumes that result"
+      ],
+      "sha256": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b"
+    },
+    {
+      "path": "src/resources.rs",
+      "ranges": [
+        "581-728 TargetSampler owns a JoinHandle; finish and Drop signal stop and join the sampling thread",
+        "595-698 sampler thread uses a 2 MiB configured stack and a 64 KiB BufWriter"
+      ],
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "ranges": [
+        "62-81 Mapping is Arc-shared and munmap occurs in Mapping Drop",
+        "96-100 Ring clones share one process-local mapping"
+      ],
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "ranges": [
+        "275-329 cap reservation/deallocation wraps System.alloc; system null releases accounting and emits UNDERLYING_SYSTEM_FAILURE; requested-byte accounting explicitly only covers Rust GlobalAlloc"
+      ],
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "ranges": [
+        "18-19, 71-76 helper address-space limit is 40 MiB and selected limit is bounded by inherited rlimit"
+      ],
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+    },
+    {
+      "path": "crates/granular-trace/src/lib.rs",
+      "ranges": [
+        "3800-3832 local Recorder finish/Drop joins its writer; this local recorder lifecycle is separate from remote helper session"
+      ],
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+    }
+  ],
+  "status": "SCOPED_SOURCE_REVIEW"
+}

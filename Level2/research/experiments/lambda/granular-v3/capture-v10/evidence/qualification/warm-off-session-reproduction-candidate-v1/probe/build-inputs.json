@@ -1,0 +1,9 @@
+{
+  "classification": "DIAGNOSTIC_PROBE_ONLY_NOT_PRODUCTION_HELPER",
+  "inputs": {
+    ".cargo/config.toml": "7a9f4342fe6d76cb2ecb8050ac5beb6ade9e14fa34ec3eab1fa21b2fb6991f4c",
+    "evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/Cargo.lock": "b1ff7fe8e2e6b50bf75e78c208e23d924d9bcd0f90bae8446aab820e1b550ec3",
+    "evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/Cargo.toml": "dadc9af2939ce843c0e32a166a9f6206e14a723174a879ada556381db20f5be5",
+    "evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/src/main.rs": "9e7a5239ddb00cd716d869505acf9637a5eed15182d523fd2a1cf979ac151a04"
+  }
+}

@@ -1,0 +1,10 @@
+#cloud-config
+runcmd:
+  - [ bash, -ec, "systemctl disable --now edinburgh-x86-qualification.service || true" ]
+  - [ bash, -ec, "test -e /var/lib/edinburgh-x86-qualification/test-done" ]
+  - [ bash, -ec, "mkdir -p /mnt/qual-images /mnt/qual-overlay /mnt/qual-candidate /mnt/qual-tools /mnt/qual-output /mnt/qual-diagnostic && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-images /mnt/qual-images && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-overlay /mnt/qual-overlay && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-candidate /mnt/qual-candidate && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-tools /mnt/qual-tools && mount -t 9p -o trans=virtio,version=9p2000.L qual-output /mnt/qual-output && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-diagnostic /mnt/qual-diagnostic && exec bash /mnt/qual-tools/launch_pressure.sh" ]
+power_state:
+  mode: poweroff
+  message: AL2023 warm-off-session diagnostic finished
+  timeout: 30
+  condition: true
