@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "ROOT_APPROVED_EXACT_VM_LEAF_GZIP_ARCHIVE",
+  "source_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run002-work/fresh-overlay.qcow2",
+  "source_bytes": 950272000,
+  "source_sha256": "ce8c8fb7d9505d4e832560e42e1156e5531afcf61555ef27f9ee91ef9ef93d6e",
+  "parent_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "workflow_sha256": "c0082937a0f7302773567355ec9a3f63f1575165e62840dc820b28f992a6ae74",
+  "execute_authorized": true,
+  "test_action": "26792c91ac164670ae4ae40097580ac7",
+  "scope": "S3 preservation only; source and parents retained; no Lambda dispatch or deletion",
+  "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html"
+  ]
+}
