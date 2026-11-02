@@ -15,8 +15,9 @@
 - **Lifecycle candidate native tests passed:** corrected helper-only harness revision 3 compiled the actual helper, S3 module and versioned lifecycle substitutions. Action 989675fffaf242b5a349c57137714ecd passed 24 selected lifecycle tests with zero failures/ignored and 53 unrelated tests filtered out. The guard did not trigger; its sampled minimum was 52,311,130,112 bytes. This is native diagnostic evidence, not a canonical release build or Linux memory qualification.
 - **Reviewed repair integrated into working source:** action eadd1ff3a70f4ef0a1e6c57f87d5aa7c copied the hash-verified lifecycle v2 helper/IPC and fixed-stack allocator launcher candidates into canonical src, retaining original bytes under capture-v10/evidence/qualification/allocator-lifecycle-integration-v1. No deployment or renewed admission occurred. Post-integration action 7a82d2159f6249ca95e5cf2633708c11 passed all 593 Python tests in 12.401 seconds. Full Rust workspace verification, release build and affected Linux qualification remain pending.
 - **Complete repaired-source local gate passed:** action 0bae2434f593412eb0c8f083a42fe3b0 passed 593 Python tests, 374 Rust workspace test executions, 10 fixed-heap, 19 shared-ring and 84 recorder test executions, plus the schema and all 20 independent-reference checks. The qualified storage guard exited 0 without cancellation. This remains local qualification; the new x86 release build and Linux memory checks are separate.
+- **New x86 release build passed, not deployed:** source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build action 615b68e061474870a51d9a9b32656431 are successful. Worker/helper ELF files are x86-64 Linux; the memory-limit launcher is static x86-64. Independent audit recomputed artifact hashes and confirmed no reuse, unchanged release profiles and the 40 MiB helper/31 MiB Rust/16 MiB worker/100 ms limits. Linux runtime memory qualification and deployment remain pending.
 - **Model implementation is separate from model results.** Source reviews cover the intended candidates, feature boundaries and grouped nested cross-fitting. No new fitted coefficients, discovery-selected model or confirmation accuracy is claimed. The real page, join and end-to-end examples in this journal are preliminary readiness evidence.
-- **Next dependencies:** finish the explicit repaired-source freeze and canonical x86 release build; run affected Linux memory verification; repeat affected qualification; finish overhead/fault and auxiliary work; collect discovery, fit/freeze, evaluate confirmation, capture the unopened reserve, finish archive/offline replay/report checks and scoped cleanup.
+- **Next dependencies:** restore the required Linux qualification host inputs or use a currently authorized temporary x86 host; run affected Linux memory verification; repeat affected qualification; finish overhead/fault and auxiliary work; collect discovery, fit/freeze, evaluate confirmation, capture the unopened reserve, finish archive/offline replay/report checks and scoped cleanup.
 
 Updated from observed evidence at 2026-11-02T20:37:55.218161+00:00. This panel grants no campaign admission.
 
@@ -57,6 +58,22 @@ After the gate passed, action df570d049258429392eb830b3cfa7f4d removed only 1,32
 The first build frontdoor selected the previous frozen build and performed no new compilation. It is classified as NO_NEW_RELEASE_BUILD_EXISTING_FROZEN_GATE_SELECTED under capture-v10/evidence/qualification/integrated-repair-release-build-v1/classification.json. The corrected workflow explicitly runs freeze-source before build and requires a different source identity and a non-reused build manifest. This freeze/build workflow is active under capture-v10/evidence/qualification/integrated-repair-release-build-v2; no new Linux binary or campaign admission is claimed until it actually succeeds.
 
 A background app-owned Git add was briefly paused reversibly while investigating repeated disk-space decreases. Space continued decreasing while it was stopped, so causation was not established and the exact process was resumed under action 59dd575d71c44ae78f0389eec1fc9d91. No Git index/object reset or deletion was performed. The disk floor remains unchanged.
+
+### Repaired x86 release artifacts completed
+
+Actual build action 615b68e061474870a51d9a9b32656431 completed the pinned offline worker, helper and static-launcher commands. The source-freeze SHA is 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039, distinct from the historical 03ce4d2a source closure. The worker package SHA is 20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c; helper ELF SHA 8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9; static launcher SHA 171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b. The canonical manifest is capture-v10/evidence/build/manifest.json and source/binary artifacts are under its content-addressed directory.
+
+Independent read-only audit by bounded_build_route recomputed all worker/helper/launcher/layer hashes, confirmed the x86 Linux/static ELF headers and ZIP layout, matched five integrated source files to the verified identity, checked release opt-level 3 for the worker and opt-level z/thin LTO/codegen-units 1 for the helper, and confirmed no worker reuse. The guarded freeze/build workflow completed in 497.68 seconds with exit 0 and no storage cancellation. This is BUILT_NOT_DEPLOYED, not cloud measurement or Linux memory admission.
+
+The two VM ancestor bodies remain temporarily offloaded, so the old Linux VM must not be launched until their exact bytes are restored. A bounded read-only check of the current temporary-host route is being performed in parallel; any denied permission will remain a typed result, not be bypassed. The main benchmark, discovery, confirmation and reserve have not started.
+
+### Linux-host restoration is active
+
+The bounded current EC2 route check confirmed the expected AWS identity but DescribeInstances was denied; the own-policy listing timed out and was stopped. No host was created, no permission was changed, and no matching host is assumed to exist. The evidence-backed fallback is the local x86 Linux VM.
+
+Action 77485ba50a9846a2ab4626c287536105 reclaimed only 1,424 non-executable host/x86 compiler intermediates after the actual release build, while rechecking that final package, source-freeze and manifest hashes stayed unchanged. The final Linux worker/helper/launcher packages remain retained.
+
+The first two restoration source candidates were not executed against the real archive. Review corrected three material issues before transfer: different HEAD request IDs must not be treated as a changed object, the tar index read must be bounded to its exact declared size/type, and the per-write free-space reservation must include the full remaining selected byte count before writing. Tiny fake end-to-end archive and partial-write checks passed. The exact reviewed v3 rehydration is now active under capture-v10/evidence/qualification/repaired-instrument-vm-restore-v3/actual-run-v1. It uses 16 bounded conditional range workers with at most three explicitly recorded transport attempts per read-only range, validates the complete archive and all three original members, writes only the two required missing ancestors, and publishes neither until both staging files and the complete archive pass SHA checks. The derived offline image remains protected. This is host preparation, not a Lambda query or a Linux memory qualification result.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Recorder investigation: offline Linux result, 2 November
@@ -127511,11 +127528,26 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e4242d614ddf4ed69132ca7cec46a192 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e4242d614ddf4ed69132ca7cec46a192/terminal.json) |
 | 57830456245f4d3986ac4a512ccc9d31 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57830456245f4d3986ac4a512ccc9d31/terminal.json) |
 | 4741f48928384805bb81466a4198b0b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4741f48928384805bb81466a4198b0b7/terminal.json) |
-| 8c2c23d910d746568ac47fd531634337 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8c2c23d910d746568ac47fd531634337/started.json) |
+| 8c2c23d910d746568ac47fd531634337 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c2c23d910d746568ac47fd531634337/terminal.json) |
 | 82e76e9b5c6e4aa794a91f8f3f836f06 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/82e76e9b5c6e4aa794a91f8f3f836f06/terminal.json) |
-| 615b68e061474870a51d9a9b32656431 | build | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/615b68e061474870a51d9a9b32656431/started.json) |
+| 615b68e061474870a51d9a9b32656431 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/615b68e061474870a51d9a9b32656431/terminal.json) |
 | 8c4204f7634e471faddd94164d862f78 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c4204f7634e471faddd94164d862f78/terminal.json) |
 | 19ac8a1750f24681a5c34fdcfb6b1a42 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19ac8a1750f24681a5c34fdcfb6b1a42/terminal.json) |
+| db54802b9adf42c3859126d473a2136c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/db54802b9adf42c3859126d473a2136c/terminal.json) |
+| b35474f2fda544388e01f7b258b53adb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b35474f2fda544388e01f7b258b53adb/terminal.json) |
+| 462ac92a89414d6a8256b62f8e8af1b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/462ac92a89414d6a8256b62f8e8af1b7/terminal.json) |
+| e4b8edf4baf14b08ac119115b8420b23 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e4b8edf4baf14b08ac119115b8420b23/terminal.json) |
+| 6e18520ddf7a4504b32dfbed08a2c129 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6e18520ddf7a4504b32dfbed08a2c129/terminal.json) |
+| 77c12a8ae7364957b09a344862272e14 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/77c12a8ae7364957b09a344862272e14/terminal.json) |
+| d035f24c2c494f83afaa764228477654 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d035f24c2c494f83afaa764228477654/terminal.json) |
+| 77485ba50a9846a2ab4626c287536105 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/77485ba50a9846a2ab4626c287536105/terminal.json) |
+| a6cae9211b6743e9b61591f869c688bf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a6cae9211b6743e9b61591f869c688bf/terminal.json) |
+| f2d39c280dd04049a9d6f4eda143230e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f2d39c280dd04049a9d6f4eda143230e/terminal.json) |
+| 127bbd5f12f544c89dd1784e60e6249f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/127bbd5f12f544c89dd1784e60e6249f/terminal.json) |
+| 7558e4fdf71a4f2cbeeb3d42fe7e0435 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7558e4fdf71a4f2cbeeb3d42fe7e0435/terminal.json) |
+| 08506ef5164a457791fb033bb6e01369 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08506ef5164a457791fb033bb6e01369/terminal.json) |
+| df09270f01444108955cf4a2a50158d7 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/df09270f01444108955cf4a2a50158d7/started.json) |
+| edfdc3e6e2644490b55b4445d3dd6c08 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/edfdc3e6e2644490b55b4445d3dd6c08/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -265500,7 +265532,7 @@ print('"'"'Prepared explicit freeze-then-build workflow and mandatory new-source
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 8c2c23d910d746568ac47fd531634337</summary>
+<details><summary>engineering-command · SUCCEEDED · 8c2c23d910d746568ac47fd531634337</summary>
 
 **Why:** Freeze newly verified repaired source then execute canonical pinned x86 release build under qualified disk guard; require new non-reused source/build manifest; no Lambda
 
@@ -265512,9 +265544,9 @@ python -B evidence/qualification/integrated-repair-release-build-v2/run.py
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-02T20:34:49.316708+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-02T20:34:49.316708+00:00 · **UTC completion:** 2026-11-02T20:43:15.927728+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -265523,7 +265555,7 @@ python -B evidence/qualification/integrated-repair-release-build-v2/run.py
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/8c2c23d910d746568ac47fd531634337/started.json)
+[Machine receipt](capture-v10/evidence/actions/8c2c23d910d746568ac47fd531634337/terminal.json)
 
 </details>
 
@@ -265557,7 +265589,7 @@ python -B evidence/qualification/integrated-repair-release-build-v2/run.py
 
 </details>
 
-<details><summary>build · STARTED / NO TERMINAL RECEIPT · 615b68e061474870a51d9a9b32656431</summary>
+<details><summary>build · SUCCEEDED · 615b68e061474870a51d9a9b32656431</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -265569,18 +265601,24 @@ python -B evidence/qualification/integrated-repair-release-build-v2/run.py
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-02T20:36:03.219668+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-02T20:36:03.219668+00:00 · **UTC completion:** 2026-11-02T20:43:15.832040+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
 ```
 
+- [Artifact: evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/worker.zip](capture-v10/evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/worker.zip) · SHA-256 `20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039`
+- [Artifact: evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-layer.zip](capture-v10/evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-layer.zip) · SHA-256 `f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8`
 
-[Machine receipt](capture-v10/evidence/actions/615b68e061474870a51d9a9b32656431/started.json)
+[Machine receipt](capture-v10/evidence/actions/615b68e061474870a51d9a9b32656431/terminal.json)
 
 </details>
 
@@ -265655,6 +265693,567 @@ print('"'"'Updated study sheet with actual full local gate and source-freeze suc
 
 
 [Machine receipt](capture-v10/evidence/actions/19ac8a1750f24681a5c34fdcfb6b1a42/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · db54802b9adf42c3859126d473a2136c</summary>
+
+**Why:** Push only reviewed qualification utilities, exact preservation metadata, strengthened test, completed local-gate evidence and canonical documentation; exclude archive/binary data and unrelated changes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import subprocess,json
+root=Path.cwd()
+dirs=[
+'"'"'canonical-debug-cache-preservation-v1'"'"','"'"'canonical-debug-cache-preservation-v2'"'"','"'"'canonical-debug-cache-preservation-v3'"'"',
+'"'"'canonical-debug-cache-range-proof-v1'"'"','"'"'canonical-debug-cache-range-reclaim-v1'"'"','"'"'canonical-debug-cache-native-reclaim-v1'"'"',
+'"'"'cache-archive-native-checksum-v1'"'"','"'"'cache-archive-local-regeneration-v1'"'"','"'"'cache-archive-local-regeneration-v2'"'"',
+'"'"'ranged-archive-readback-v1'"'"','"'"'ranged-archive-readback-v2'"'"',
+'"'"'canonical-fixture-cache-preservation-v1'"'"','"'"'canonical-fixture-native-checksum-v1'"'"','"'"'canonical-fixture-cache-offload-v1'"'"',
+'"'"'vm-ancestor-stable-object-offload-v1'"'"','"'"'build-scratch-vm-ancestor-offload-v1'"'"','"'"'build-scratch-vm-ancestor-offload-v2'"'"',
+'"'"'integrated-repair-full-verification-v1'"'"','"'"'integrated-repair-full-verification-v2'"'"','"'"'integrated-repair-release-build-v1'"'"','"'"'integrated-repair-release-build-v2'"'"',
+'"'"'post-local-gate-intermediate-reclaim-v1'"'"','"'"'app-git-snapshot-disk-investigation-v1'"'"']
+paths=['"'"'tests/test_campaign.py'"'"','"'"'../ENGINEERING-JOURNAL.md'"'"','"'"'../../../../../reports/study-guide/edinburgh-study-guide.html'"'"','"'"'evidence/gates/verify-local.json'"'"','"'"'evidence/gates/freeze-source.json'"'"']
+for name in dirs:
+ base=Path('"'"'evidence/qualification'"'"')/name
+ for p in base.rglob('"'"'*'"'"'):
+  if p.is_file() and not p.is_symlink() and '"'"'__pycache__'"'"' not in p.parts and p.suffix in ('"'"'.py'"'"','"'"'.json'"'"','"'"'.jsonl'"'"','"'"'.md'"'"','"'"'.log'"'"') and p.stat().st_size<=8*1024**2:
+   paths.append(str(p))
+a=Path('"'"'evidence/actions/0bae2434f593412eb0c8f083a42fe3b0'"'"')
+for name in ('"'"'terminal.json'"'"','"'"'started.json'"'"','"'"'local-checks.json'"'"','"'"'verified-source-identity.json'"'"','"'"'auxiliary-schema-compatibility.json'"'"','"'"'python-tests.stderr.log'"'"','"'"'rust-tests.stdout.log'"'"','"'"'rust-tests.stderr.log'"'"','"'"'telemetry-fixed-heap-tests.stdout.log'"'"','"'"'telemetry-shared-ring-tests.stdout.log'"'"','"'"'recorder-tests.stdout.log'"'"'):
+ p=a/name
+ if p.is_file():paths.append(str(p))
+paths=sorted(set(paths))
+assert not subprocess.check_output(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).strip(),'"'"'Pre-existing staged work'"'"'
+subprocess.run(['"'"'git'"'"','"'"'diff'"'"','"'"'--check'"'"','"'"'--'"'"','"'"'tests/test_campaign.py'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*paths],check=True)
+staged=subprocess.check_output(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).splitlines()
+gitroot=Path(subprocess.check_output(['"'"'git'"'"','"'"'rev-parse'"'"','"'"'--show-toplevel'"'"'],text=True).strip())
+expected={str((root/p).resolve().relative_to(gitroot)) for p in paths}
+assert set(staged).issubset(expected) and staged,staged
+subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'commit'"'"','"'"'-m'"'"','"'"'test: qualify repaired source and preserve exact build evidence'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'HEAD'"'"'],check=True)
+print('"'"'Pushed'"'"',len(staged),'"'"'scoped source/document/metadata files; no binary/archive data added.'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T20:43:11.567040+00:00 · **UTC completion:** 2026-11-02T20:43:21.262400+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/db54802b9adf42c3859126d473a2136c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b35474f2fda544388e01f7b258b53adb</summary>
+
+**Why:** Bounded read-only metadata inspection for existing temporary x86 qualification host and own IAM EC2 attachment names; no resource writes or policy document output
+
+**Command:**
+
+~~~sh
+python3 -c 'import boto3,json; from botocore.config import Config; from botocore.exceptions import ClientError; c=Config(connect_timeout=8,read_timeout=15,retries={"total_max_attempts":1},max_pool_connections=2); s=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1"); sts=s.client("sts",config=c).get_caller_identity(); print("identity",json.dumps({"account":sts["Account"],"user":sts["Arn"].split(":user/")[-1] if ":user/" in sts["Arn"] else "non-user-principal"})); assert sts["Account"]=="356764711652" and sts["Arn"].endswith(":user/harsh"); ec2=s.client("ec2",config=c); r=ec2.describe_instances(Filters=[{"Name":"tag:Name","Values":["harsh-granular-r10-qualification-only","harsh-*granular*qual*"]},{"Name":"instance-state-name","Values":["pending","running","stopped"]}],MaxResults=100); rows=[]
+for res in r.get("Reservations",[]):
+ for i in res.get("Instances",[]): rows.append({"instance_id":i.get("InstanceId"),"name":next((t["Value"] for t in i.get("Tags",[]) if t.get("Key")=="Name"),None),"state":i.get("State",{}).get("Name"),"image_id":i.get("ImageId"),"instance_type":i.get("InstanceType"),"launch_time":str(i.get("LaunchTime"))})
+print("instances",json.dumps(rows)); iam=s.client("iam",config=c)
+try:
+ a=iam.list_attached_user_policies(UserName="harsh",MaxItems=100); print("attached",json.dumps([{"name":p["PolicyName"],"arn":p["PolicyArn"]} for p in a.get("AttachedPolicies",[])])); q=iam.list_user_policies(UserName="harsh",MaxItems=100); print("inline",json.dumps(q.get("PolicyNames",[])))
+except ClientError as e:
+ print("iam_metadata_denied",e.response.get("Error",{}).get("Code","Unknown")); raise SystemExit(0)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T20:53:13.283094+00:00 · **UTC completion:** 2026-11-02T20:53:13.412170+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import boto3,json; from botocore.config import Config; from botocore.exceptions import ClientError; c=Config(connect_timeout=8,read_timeout=15,retries={\"total_max_attempts\":1},max_pool_connections=2); s=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\"); sts=s.client(\"sts\",config=c).get_caller_identity(); print(\"identity\",json.dumps({\"account\":sts[\"Account\"],\"user\":sts[\"Arn\"].split(\":user/\")[-1] if \":user/\" in sts[\"Arn\"] else \"non-user-principal\"})); assert sts[\"Account\"]==\"356764711652\" and sts[\"Arn\"].endswith(\":user/harsh\"); ec2=s.client(\"ec2\",config=c); r=ec2.describe_instances(Filters=[{\"Name\":\"tag:Name\",\"Values\":[\"harsh-granular-r10-qualification-only\",\"harsh-*granular*qual*\"]},{\"Name\":\"instance-state-name\",\"Values\":[\"pending\",\"running\",\"stopped\"]}],MaxResults=100); rows=[]\\nfor res in r.get(\"Reservations\",[]):\\n for i in res.get(\"Instances\",[]): rows.append({\"instance_id\":i.get(\"InstanceId\"),\"name\":next((t[\"Value\"] for t in i.get(\"Tags\",[]) if t.get(\"Key\")==\"Name\"),None),\"state\":i.get(\"State\",{}).get(\"Name\"),\"image_id\":i.get(\"ImageId\"),\"instance_type\":i.get(\"InstanceType\"),\"launch_time\":str(i.get(\"LaunchTime\"))})\\nprint(\"instances\",json.dumps(rows)); iam=s.client(\"iam\",config=c)\\ntry:\\n a=iam.list_attached_user_policies(UserName=\"harsh\",MaxItems=100); print(\"attached\",json.dumps([{\"name\":p[\"PolicyName\"],\"arn\":p[\"PolicyArn\"]} for p in a.get(\"AttachedPolicies\",[])])); q=iam.list_user_policies(UserName=\"harsh\",MaxItems=100); print(\"inline\",json.dumps(q.get(\"PolicyNames\",[])))\\nexcept ClientError as e:\\n print(\"iam_metadata_denied\",e.response.get(\"Error\",{}).get(\"Code\",\"Unknown\")); raise SystemExit(0)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b35474f2fda544388e01f7b258b53adb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 462ac92a89414d6a8256b62f8e8af1b7</summary>
+
+**Why:** Update canonical engineering journal and study sheet with actual repaired x86 build, independent hash/profile audit and required next Linux qualification
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,datetime
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=p.read_text()
+needle='"'"'- **Model implementation is separate from model results.**'"'"'
+at=s.index(needle)
+line='"'"'- **New x86 release build passed, not deployed:** source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build action 615b68e061474870a51d9a9b32656431 are successful. Worker/helper ELF files are x86-64 Linux; the memory-limit launcher is static x86-64. Independent audit recomputed artifact hashes and confirmed no reuse, unchanged release profiles and the 40 MiB helper/31 MiB Rust/16 MiB worker/100 ms limits. Linux runtime memory qualification and deployment remain pending.\n'"'"'
+s=s[:at]+line+s[at:]
+s=s.replace('"'"'- **Next dependencies:** finish the explicit repaired-source freeze and canonical x86 release build; run affected Linux memory verification;'"'"', '"'"'- **Next dependencies:** restore the required Linux qualification host inputs or use a currently authorized temporary x86 host; run affected Linux memory verification;'"'"')
+at=s.index('"'"'<!-- CURRENT ENGINEERING STATE END -->'"'"')
+entry='"'"'\n### Repaired x86 release artifacts completed\n\nActual build action 615b68e061474870a51d9a9b32656431 completed the pinned offline worker, helper and static-launcher commands. The source-freeze SHA is 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039, distinct from the historical 03ce4d2a source closure. The worker package SHA is 20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c; helper ELF SHA 8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9; static launcher SHA 171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b. The canonical manifest is capture-v10/evidence/build/manifest.json and source/binary artifacts are under its content-addressed directory.\n\nIndependent read-only audit by bounded_build_route recomputed all worker/helper/launcher/layer hashes, confirmed the x86 Linux/static ELF headers and ZIP layout, matched five integrated source files to the verified identity, checked release opt-level 3 for the worker and opt-level z/thin LTO/codegen-units 1 for the helper, and confirmed no worker reuse. The guarded freeze/build workflow completed in 497.68 seconds with exit 0 and no storage cancellation. This is BUILT_NOT_DEPLOYED, not cloud measurement or Linux memory admission.\n\nThe two VM ancestor bodies remain temporarily offloaded, so the old Linux VM must not be launched until their exact bytes are restored. A bounded read-only check of the current temporary-host route is being performed in parallel; any denied permission will remain a typed result, not be bypassed. The main benchmark, discovery, confirmation and reserve have not started.\n'"'"'
+s=s[:at]+entry+s[at:];p.write_text(s)
+p=Path('"'"'../../../../../reports/study-guide/edinburgh-study-guide.html'"'"');s=p.read_text()
+old='"'"'The repaired-source freeze also passed, and the canonical x86 Linux release build is running.'"'"'
+new='"'"'The repaired-source freeze and canonical x86 Linux release build both passed. Independent audit confirmed the new source identity (0f600b9c…), new worker/helper/launcher hashes, x86 Linux architecture, static launcher, unchanged caps and no old-worker reuse. The build is not deployed; the next requirement is Linux runtime memory qualification.'"'"'
+assert s.count(old)==1;p.write_text(s.replace(old,new))
+print('"'"'Recorded actual canonical release build and independent audit; full-phase and Linux/deployment limitations remain explicit.'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T20:53:22.004284+00:00 · **UTC completion:** 2026-11-02T20:53:22.076396+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/462ac92a89414d6a8256b62f8e8af1b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e4b8edf4baf14b08ac119115b8420b23</summary>
+
+**Why:** Bounded read-only EC2 inventory and own IAM policy-name metadata check via pinned boto3/botocore CRT; no resource writes or policy document output
+
+**Command:**
+
+~~~sh
+uv run --offline --no-project --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' python -c 'exec("import boto3,json\\nfrom botocore.config import Config\\nfrom botocore.exceptions import ClientError\\nc=Config(connect_timeout=8,read_timeout=15,retries={\\\"total_max_attempts\\\":1},max_pool_connections=2)\\ns=boto3.Session(profile_name=\\\"edinburgh-shyam\\\",region_name=\\\"us-west-1\\")\\nsts=s.client(\\\"sts\\\",config=c).get_caller_identity()\\nprint(\\\"identity\\\",sts[\\\"Account\\\"],sts[\\\"Arn\\\"].split(\\\":user/\\\")[-1] if \\\":user/\\\" in sts[\\\"Arn\\\"] else \\\"non-user\\\")\\nassert sts[\\\"Account\\\"]==\\\"356764711652\\\" and sts[\\\"Arn\\\"].endswith(\\\":user/harsh\\\")\\nr=s.client(\\\"ec2\\\",config=c).describe_instances(Filters=[{\\\"Name\\\":\\\"tag:Name\\\",\\\"Values\\\":[\\\"harsh-granular-r10-qualification-only\\\",\\\"harsh-*granular*qual*\\\"]},{\\\"Name\\\":\\\"instance-state-name\\\",\\\"Values\\\":[\\\"pending\\\",\\\"running\\\",\\\"stopped\\\"]}],MaxResults=100)\\nrows=[]\\nfor res in r.get(\\\"Reservations\\\",[]):\\n for i in res.get(\\\"Instances\\\",[]): rows.append({\\\"instance_id\\\":i.get(\\\"InstanceId\\\"),\\\"name\\\":next((t[\\\"Value\\\"] for t in i.get(\\\"Tags\\\",[]) if t.get(\\\"Key\\\")==\\\"Name\\\"),None),\\\"state\\\":i.get(\\\"State\\\",{}).get(\\\"Name\\\"),\\\"image_id\\\":i.get(\\\"ImageId\\\"),\\\"instance_type\\\":i.get(\\\"InstanceType\\\"),\\\"launch_time\\\":str(i.get(\\\"LaunchTime\\\"))})\\nprint(\\\"instances\\\",json.dumps(rows))\\niam=s.client(\\\"iam\\\",config=c)\\ntry:\\n a=iam.list_attached_user_policies(UserName=\\\"harsh\\\",MaxItems=100)\\n print(\\\"attached\\\",json.dumps([{\\\"name\\\":p[\\\"PolicyName\\\"],\\\"arn\\\":p[\\\"PolicyArn\\\"]} for p in a.get(\\\"AttachedPolicies\\",[])]))\\n q=iam.list_user_policies(UserName=\\\"harsh\\\",MaxItems=100)\\n print(\\\"inline\\\",json.dumps(q.get(\\\"PolicyNames\\\",[])))\\nexcept ClientError as e:\\n print(\\\"iam_metadata_denied\\\",e.response.get(\\\"Error\\\",{}).get(\\\"Code\\\",\\\"Unknown\\\"))\\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T20:53:49.280570+00:00 · **UTC completion:** 2026-11-02T20:53:49.326239+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--no-project', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', 'python', '-c', 'exec(\"import boto3,json\\\\\\\\nfrom botocore.config import Config\\\\\\\\nfrom botocore.exceptions import ClientError\\\\\\\\nc=Config(connect_timeout=8,read_timeout=15,retries={\\\\\\\\\\\\\"total_max_attempts\\\\\\\\\\\\\":1},max_pool_connections=2)\\\\\\\\ns=boto3.Session(profile_name=\\\\\\\\\\\\\"edinburgh-shyam\\\\\\\\\\\\\",region_name=\\\\\\\\\\\\\"us-west-1\\\\\\\\\")\\\\\\\\nsts=s.client(\\\\\\\\\\\\\"sts\\\\\\\\\\\\\",config=c).get_caller_identity()\\\\\\\\nprint(\\\\\\\\\\\\\"identity\\\\\\\\\\\\\",sts[\\\\\\\\\\\\\"Account\\\\\\\\\\\\\"],sts[\\\\\\\\\\\\\"Arn\\\\\\\\\\\\\"].split(\\\\\\\\\\\\\":user/\\\\\\\\\\\\\")[-1] if \\\\\\\\\\\\\":user/\\\\\\\\\\\\\" in sts[\\\\\\\\\\\\\"Arn\\\\\\\\\\\\\"] else \\\\\\\\\\\\\"non-user\\\\\\\\\\\\\")\\\\\\\\nassert sts[\\\\\\\\\\\\\"Account\\\\\\\\\\\\\"]==\\\\\\\\\\\\\"356764711652\\\\\\\\\\\\\" and sts[\\\\\\\\\\\\\"Arn\\\\\\\\\\\\\"].endswith(\\\\\\\\\\\\\":user/harsh\\\\\\\\\\\\\")\\\\\\\\nr=s.client(\\\\\\\\\\\\\"ec2\\\\\\\\\\\\\",config=c).describe_instances(Filters=[{\\\\\\\\\\\\\"Name\\\\\\\\\\\\\":\\\\\\\\\\\\\"tag:Name\\\\\\\\\\\\\",\\\\\\\\\\\\\"Values\\\\\\\\\\\\\":[\\\\\\\\\\\\\"harsh-granular-r10-qualification-only\\\\\\\\\\\\\",\\\\\\\\\\\\\"harsh-*granular*qual*\\\\\\\\\\\\\"]},{\\\\\\\\\\\\\"Name\\\\\\\\\\\\\":\\\\\\\\\\\\\"instance-state-name\\\\\\\\\\\\\",\\\\\\\\\\\\\"Values\\\\\\\\\\\\\":[\\\\\\\\\\\\\"pending\\\\\\\\\\\\\",\\\\\\\\\\\\\"running\\\\\\\\\\\\\",\\\\\\\\\\\\\"stopped\\\\\\\\\\\\\"]}],MaxResults=100)\\\\\\\\nrows=[]\\\\\\\\nfor res in r.get(\\\\\\\\\\\\\"Reservations\\\\\\\\\\\\\",[]):\\\\\\\\n for i in res.get(\\\\\\\\\\\\\"Instances\\\\\\\\\\\\\",[]): rows.append({\\\\\\\\\\\\\"instance_id\\\\\\\\\\\\\":i.get(\\\\\\\\\\\\\"InstanceId\\\\\\\\\\\\\"),\\\\\\\\\\\\\"name\\\\\\\\\\\\\":next((t[\\\\\\\\\\\\\"Value\\\\\\\\\\\\\"] for t in i.get(\\\\\\\\\\\\\"Tags\\\\\\\\\\\\\",[]) if t.get(\\\\\\\\\\\\\"Key\\\\\\\\\\\\\")==\\\\\\\\\\\\\"Name\\\\\\\\\\\\\"),None),\\\\\\\\\\\\\"state\\\\\\\\\\\\\":i.get(\\\\\\\\\\\\\"State\\\\\\\\\\\\\",{}).get(\\\\\\\\\\\\\"Name\\\\\\\\\\\\\"),\\\\\\\\\\\\\"image_id\\\\\\\\\\\\\":i.get(\\\\\\\\\\\\\"ImageId\\\\\\\\\\\\\"),\\\\\\\\\\\\\"instance_type\\\\\\\\\\\\\":i.get(\\\\\\\\\\\\\"InstanceType\\\\\\\\\\\\\"),\\\\\\\\\\\\\"launch_time\\\\\\\\\\\\\":str(i.get(\\\\\\\\\\\\\"LaunchTime\\\\\\\\\\\\\"))})\\\\\\\\nprint(\\\\\\\\\\\\\"instances\\\\\\\\\\\\\",json.dumps(rows))\\\\\\\\niam=s.client(\\\\\\\\\\\\\"iam\\\\\\\\\\\\\",config=c)\\\\\\\\ntry:\\\\\\\\n a=iam.list_attached_user_policies(UserName=\\\\\\\\\\\\\"harsh\\\\\\\\\\\\\",MaxItems=100)\\\\\\\\n print(\\\\\\\\\\\\\"attached\\\\\\\\\\\\\",json.dumps([{\\\\\\\\\\\\\"name\\\\\\\\\\\\\":p[\\\\\\\\\\\\\"PolicyName\\\\\\\\\\\\\"],\\\\\\\\\\\\\"arn\\\\\\\\\\\\\":p[\\\\\\\\\\\\\"PolicyArn\\\\\\\\\\\\\"]} for p in a.get(\\\\\\\\\\\\\"AttachedPolicies\\\\\\\\\",[])]))\\\\\\\\n q=iam.list_user_policies(UserName=\\\\\\\\\\\\\"harsh\\\\\\\\\\\\\",MaxItems=100)\\\\\\\\n print(\\\\\\\\\\\\\"inline\\\\\\\\\\\\\",json.dumps(q.get(\\\\\\\\\\\\\"PolicyNames\\\\\\\\\\\\\",[])))\\\\\\\\nexcept ClientError as e:\\\\\\\\n print(\\\\\\\\\\\\\"iam_metadata_denied\\\\\\\\\\\\\",e.response.get(\\\\\\\\\\\\\"Error\\\\\\\\\\\\\",{}).get(\\\\\\\\\\\\\"Code\\\\\\\\\\\\\",\\\\\\\\\\\\\"Unknown\\\\\\\\\\\\\"))\\\\\\\\n\")']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e4b8edf4baf14b08ac119115b8420b23/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6e18520ddf7a4504b32dfbed08a2c129</summary>
+
+**Why:** Bounded read-only EC2 inventory and own IAM policy-name metadata check via pinned boto3/botocore CRT; no resource writes or policy document output
+
+**Command:**
+
+~~~sh
+uv run --offline --no-project --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' python -c 'import boto3,json; from botocore.config import Config; c=Config(connect_timeout=8,read_timeout=15,retries={"total_max_attempts":1},max_pool_connections=2); s=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1"); sts=s.client("sts",config=c).get_caller_identity(); print("identity",sts["Account"],sts["Arn"].split(":user/")[-1] if ":user/" in sts["Arn"] else "non-user"); assert sts["Account"]=="356764711652" and sts["Arn"].endswith(":user/harsh"); r=s.client("ec2",config=c).describe_instances(Filters=[{"Name":"tag:Name","Values":["harsh-granular-r10-qualification-only","harsh-*granular*qual*"]},{"Name":"instance-state-name","Values":["pending","running","stopped"]}],MaxResults=100); rows=[{"instance_id":i.get("InstanceId"),"name":next((t["Value"] for t in i.get("Tags",[]) if t.get("Key")=="Name"),None),"state":i.get("State",{}).get("Name"),"image_id":i.get("ImageId"),"instance_type":i.get("InstanceType"),"launch_time":str(i.get("LaunchTime"))} for res in r.get("Reservations",[]) for i in res.get("Instances",[])]; print("instances",json.dumps(rows)); iam=s.client("iam",config=c); a=iam.list_attached_user_policies(UserName="harsh",MaxItems=100); print("attached",json.dumps([{"name":p["PolicyName"],"arn":p["PolicyArn"]} for p in a.get("AttachedPolicies",[])])); q=iam.list_user_policies(UserName="harsh",MaxItems=100); print("inline",json.dumps(q.get("PolicyNames",[])))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T20:53:59.887932+00:00 · **UTC completion:** 2026-11-02T20:54:03.903418+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--no-project', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', 'python', '-c', 'import boto3,json; from botocore.config import Config; c=Config(connect_timeout=8,read_timeout=15,retries={\"total_max_attempts\":1},max_pool_connections=2); s=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\"); sts=s.client(\"sts\",config=c).get_caller_identity(); print(\"identity\",sts[\"Account\"],sts[\"Arn\"].split(\":user/\")[-1] if \":user/\" in sts[\"Arn\"] else \"non-user\"); assert sts[\"Account\"]==\"356764711652\" and sts[\"Arn\"].endswith(\":user/harsh\"); r=s.client(\"ec2\",config=c).describe_instances(Filters=[{\"Name\":\"tag:Name\",\"Values\":[\"harsh-granular-r10-qualification-only\",\"harsh-*granular*qual*\"]},{\"Name\":\"instance-state-name\",\"Values\":[\"pending\",\"running\",\"stopped\"]}],MaxResults=100); rows=[{\"instance_id\":i.get(\"InstanceId\"),\"name\":next((t[\"Value\"] for t in i.get(\"Tags\",[]) if t.get(\"Key\")==\"Name\"),None),\"state\":i.get(\"State\",{}).get(\"Name\"),\"image_id\":i.get(\"ImageId\"),\"instance_type\":i.get(\"InstanceType\"),\"launch_time\":str(i.get(\"LaunchTime\"))} for res in r.get(\"Reservations\",[]) for i in res.get(\"Instances\",[])]; print(\"instances\",json.dumps(rows)); iam=s.client(\"iam\",config=c); a=iam.list_attached_user_policies(UserName=\"harsh\",MaxItems=100); print(\"attached\",json.dumps([{\"name\":p[\"PolicyName\"],\"arn\":p[\"PolicyArn\"]} for p in a.get(\"AttachedPolicies\",[])])); q=iam.list_user_policies(UserName=\"harsh\",MaxItems=100); print(\"inline\",json.dumps(q.get(\"PolicyNames\",[])))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6e18520ddf7a4504b32dfbed08a2c129/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 77c12a8ae7364957b09a344862272e14</summary>
+
+**Why:** Read only list of this users attached managed and inline IAM policies for EC2 launch conditions; no policy documents or writes
+
+**Command:**
+
+~~~sh
+uv run --offline --no-project --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' python -c 'import boto3,json; from botocore.config import Config; c=Config(connect_timeout=8,read_timeout=15,retries={"total_max_attempts":1},max_pool_connections=2); s=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1"); iam=s.client("iam",config=c); a=iam.list_attached_user_policies(UserName="harsh",MaxItems=100); print("attached",json.dumps([{"name":p["PolicyName"],"arn":p["PolicyArn"]} for p in a.get("AttachedPolicies",[])])); q=iam.list_user_policies(UserName="harsh",MaxItems=100); print("inline",json.dumps(q.get("PolicyNames",[])))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T20:54:11.747358+00:00 · **UTC completion:** 2026-11-02T20:54:19.986850+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--no-project', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', 'python', '-c', 'import boto3,json; from botocore.config import Config; c=Config(connect_timeout=8,read_timeout=15,retries={\"total_max_attempts\":1},max_pool_connections=2); s=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\"); iam=s.client(\"iam\",config=c); a=iam.list_attached_user_policies(UserName=\"harsh\",MaxItems=100); print(\"attached\",json.dumps([{\"name\":p[\"PolicyName\"],\"arn\":p[\"PolicyArn\"]} for p in a.get(\"AttachedPolicies\",[])])); q=iam.list_user_policies(UserName=\"harsh\",MaxItems=100); print(\"inline\",json.dumps(q.get(\"PolicyNames\",[])))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/77c12a8ae7364957b09a344862272e14/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d035f24c2c494f83afaa764228477654</summary>
+
+**Why:** Test tiny VM ancestor restore guards and durable ledger primitives only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/repaired-instrument-vm-restore-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:00:39.026440+00:00 · **UTC completion:** 2026-11-02T21:00:39.092748+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d035f24c2c494f83afaa764228477654/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 77485ba50a9846a2ab4626c287536105</summary>
+
+**Why:** Make Linux-host restore room by reclaiming only non-executable host/x86 release compiler intermediates after successful new build; hash-inventory selected files and preserve all final packages, binaries, source and evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import sys,subprocess,hashlib,json,stat,os,shutil
+ROOT=Path.cwd().resolve();sys.path.insert(0,str(ROOT/'"'"'python'"'"'));from actions import campaign_lock
+OUT=ROOT/'"'"'evidence/qualification/post-release-intermediate-reclaim-v1'"'"';OUT.mkdir(exist_ok=False)
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('"'"'rb'"'"') as f:
+  for b in iter(lambda:f.read(1048576),b'"'"''"'"'):h.update(b)
+ return h.hexdigest()
+def write(name,x):
+ with (OUT/name).open('"'"'x'"'"') as f:json.dump(x,f,indent=2);f.write('"'"'\n'"'"');f.flush();os.fsync(f.fileno())
+ d=os.open(OUT,os.O_RDONLY)
+ try:os.fsync(d)
+ finally:os.close(d)
+with campaign_lock(ROOT):
+ gate=json.loads((ROOT/'"'"'evidence/gates/build.json'"'"').read_text());receipt=json.loads((ROOT/gate['"'"'receipt_path'"'"']).read_text());assert receipt['"'"'status'"'"']=='"'"'SUCCEEDED'"'"' and receipt['"'"'result'"'"']['"'"'status'"'"']=='"'"'BUILT_NOT_DEPLOYED'"'"'
+ assert Path(gate['"'"'receipt_path'"'"']).parts[-2]=='"'"'615b68e061474870a51d9a9b32656431'"'"'
+ manifest_path=ROOT/'"'"'evidence/build/manifest.json'"'"';m=json.loads(manifest_path.read_text())
+ assert m['"'"'source_freeze_sha256'"'"']=='"'"'0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039'"'"'
+ important=[manifest_path,ROOT/'"'"'evidence/source/freeze.json'"'"',ROOT/m['"'"'worker_package_path'"'"'],ROOT/m['"'"'telemetry_layer_path'"'"']]
+ baseline={str(p):sha(p) for p in important}
+ protected={str((ROOT/r['"'"'path'"'"']).resolve()) for r in receipt.get('"'"'outputs'"'"',[])}
+ names={Path(s.strip()).name for s in subprocess.check_output(['"'"'ps'"'"','"'"'-axo'"'"','"'"'comm='"'"'],text=True).splitlines()}
+ assert not names.intersection({'"'"'cargo'"'"','"'"'rustc'"'"','"'"'cargo-lambda'"'"','"'"'zig'"'"'})
+ rows=[]
+ for rel in ('"'"'target/x86_64-unknown-linux-gnu/release/deps'"'"','"'"'target/release/deps'"'"'):
+  directory=ROOT/rel;assert directory.is_dir() and not directory.is_symlink()
+  check=subprocess.run(['"'"'/usr/sbin/lsof'"'"','"'"'-t'"'"','"'"'+D'"'"',str(directory)],capture_output=True,text=True);assert check.returncode==1 and not check.stdout.strip()
+  for p in sorted(directory.iterdir()):
+   if p.suffix not in ('"'"'.rlib'"'"','"'"'.rmeta'"'"','"'"'.d'"'"'):continue
+   st=p.stat();assert not p.is_symlink() and stat.S_ISREG(st.st_mode) and not(st.st_mode&0o111) and str(p.resolve()) not in protected
+   rows.append(dict(path=str(p.relative_to(ROOT)),bytes=st.st_size,sha256=sha(p),dev=st.st_dev,inode=st.st_ino))
+ assert 0<len(rows)<3000
+ write('"'"'inventory.json'"'"',dict(status='"'"'DISPOSABLE_HOST_AND_X86_COMPILER_INTERMEDIATES_ONLY'"'"',files=rows,logical_bytes=sum(r['"'"'bytes'"'"'] for r in rows),protected_final_artifacts=baseline,scope='"'"'Only non-executable rlib/rmeta/d outputs; preserve every final/test executable, package, dynamic/static runtime library, source, dependency source, gate and log.'"'"'))
+ write('"'"'started.json'"'"',dict(status='"'"'STARTED'"'"',files=len(rows),free_before=shutil.disk_usage(ROOT).free))
+ for r in rows:
+  p=ROOT/r['"'"'path'"'"'];st=p.stat();assert (st.st_dev,st.st_ino,st.st_size)==(r['"'"'dev'"'"'],r['"'"'inode'"'"'],r['"'"'bytes'"'"']) and sha(p)==r['"'"'sha256'"'"'];p.unlink()
+ assert all(sha(Path(p))==h for p,h in baseline.items())
+ write('"'"'done.json'"'"',dict(status='"'"'POST_RELEASE_COMPILER_INTERMEDIATES_RECLAIMED'"'"',files=len(rows),logical_bytes=sum(r['"'"'bytes'"'"'] for r in rows),free_after=shutil.disk_usage(ROOT).free,final_artifact_hashes_unchanged=True,build_gate_retained=True))
+ print('"'"'POST_RELEASE_COMPILER_INTERMEDIATES_RECLAIMED'"'"',len(rows),shutil.disk_usage(ROOT).free)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:00:43.794135+00:00 · **UTC completion:** 2026-11-02T21:00:46.260164+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/77485ba50a9846a2ab4626c287536105/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a6cae9211b6743e9b61591f869c688bf</summary>
+
+**Why:** Run tiny end-to-end fake archive restoration tests only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/repaired-instrument-vm-restore-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:02:58.814677+00:00 · **UTC completion:** 2026-11-02T21:02:58.907515+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/repaired-instrument-vm-restore-v2', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a6cae9211b6743e9b61591f869c688bf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f2d39c280dd04049a9d6f4eda143230e</summary>
+
+**Why:** Run tiny end-to-end fake archive restoration tests only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/repaired-instrument-vm-restore-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:03:08.638080+00:00 · **UTC completion:** 2026-11-02T21:03:08.715654+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/repaired-instrument-vm-restore-v2', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f2d39c280dd04049a9d6f4eda143230e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 127bbd5f12f544c89dd1784e60e6249f</summary>
+
+**Why:** Run tiny end-to-end fake archive restoration tests only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/repaired-instrument-vm-restore-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:03:14.265681+00:00 · **UTC completion:** 2026-11-02T21:03:14.349533+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/127bbd5f12f544c89dd1784e60e6249f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7558e4fdf71a4f2cbeeb3d42fe7e0435</summary>
+
+**Why:** Correct reviewed VM-restore reserve arithmetic: require full remaining selected bytes plus floor and reserve before writing, preserving prior source versions
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+old=Path('"'"'evidence/qualification/repaired-instrument-vm-restore-v2'"'"')
+out=Path('"'"'evidence/qualification/repaired-instrument-vm-restore-v3'"'"');out.mkdir(exist_ok=False)
+s=(old/'"'"'restore.py'"'"').read_text().replace("HERE=Q/'"'"'repaired-instrument-vm-restore-v2'"'"'","HERE=Q/'"'"'repaired-instrument-vm-restore-v3'"'"'")
+needle='"'"'FLOOR+(remaining-len(b))+WRITE_RESERVE'"'"'
+assert s.count(needle)==1;s=s.replace(needle,'"'"'FLOOR+remaining+WRITE_RESERVE'"'"')
+compile(s,str(out/'"'"'restore.py'"'"'),'"'"'exec'"'"');(out/'"'"'restore.py'"'"').write_text(s)
+(out/'"'"'test_restore.py'"'"').write_bytes((old/'"'"'test_restore.py'"'"').read_bytes())
+(out/'"'"'README.md'"'"').write_text((old/'"'"'README.md'"'"').read_text()+'"'"'\nV3 keeps the full remaining selected-byte reservation before each write, so free space and remaining bytes decrease together while the 512 MiB reserve remains intact. V2 is preserved.\n'"'"')
+print('"'"'Created v3 correcting exact pre-write remaining-byte reserve; prior versions preserved.'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:09:00.529792+00:00 · **UTC completion:** 2026-11-02T21:09:00.555656+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7558e4fdf71a4f2cbeeb3d42fe7e0435/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08506ef5164a457791fb033bb6e01369</summary>
+
+**Why:** Validate corrected restore v3 using tiny fake end-to-end archive, distinct HEAD IDs, bounded index and partial-write fixtures only; no network or real VM data
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/repaired-instrument-vm-restore-v3 -p test_restore.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:09:06.679553+00:00 · **UTC completion:** 2026-11-02T21:09:06.755518+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08506ef5164a457791fb033bb6e01369/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · df09270f01444108955cf4a2a50158d7</summary>
+
+**Why:** Restore exactly two archived x86 qualification VM ancestors using reviewed bounded conditional ranges with explicit read-only recovery, full archive/member/readback SHA and strict disk reserves; no Lambda or benchmark query
+
+**Command:**
+
+~~~sh
+python -B -c 'from pathlib import Path
+import sys,json,hashlib,os
+import boto3
+from botocore.config import Config
+ROOT=Path.cwd().resolve();module=ROOT/'"'"'evidence/qualification/repaired-instrument-vm-restore-v3'"'"';sys.path.insert(0,str(module))
+import restore
+OUT=module/'"'"'actual-run-v1'"'"';OUT.mkdir(exist_ok=False)
+manifest=json.loads((ROOT/'"'"'evidence/build/manifest.json'"'"').read_bytes())
+assert manifest['"'"'source_freeze_sha256'"'"']=='"'"'0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039'"'"'
+expected={}
+for p in (module/'"'"'restore.py'"'"',ROOT/'"'"'evidence/qualification/ranged-archive-readback-v2/reader.py'"'"',restore.INDEX,restore.PRESERVED):
+ expected[str(p.relative_to(ROOT))]=hashlib.sha256(p.read_bytes()).hexdigest()
+for rel in restore.SELECTED:
+ cursor=ROOT
+ for part in Path(rel).parts:
+  cursor=cursor/part
+  assert not cursor.is_symlink()
+intent=dict(status='"'"'STARTED_EXACT_VM_REHYDRATION'"'"',source_hashes=expected,selected=list(restore.SELECTED),workers=16,range_bytes=1048576,sdk_attempts=1,explicit_transport_attempts_per_range=3,no_compressed_spool=True,query_invocations=0,linux_qualification_claimed=False,source_freeze_sha256=manifest['"'"'source_freeze_sha256'"'"'])
+with (OUT/'"'"'execution-intent.json'"'"').open('"'"'x'"'"') as f:json.dump(intent,f,indent=2);f.write('"'"'\n'"'"');f.flush();os.fsync(f.fileno())
+s=boto3.Session(profile_name='"'"'edinburgh-shyam'"'"',region_name='"'"'us-west-1'"'"')
+cfg=Config(connect_timeout=10,read_timeout=30,retries={'"'"'total_max_attempts'"'"':1},max_pool_connections=16)
+who=s.client('"'"'sts'"'"',config=cfg).get_caller_identity()
+assert who['"'"'Account'"'"']=='"'"'356764711652'"'"' and who['"'"'Arn'"'"'].endswith('"'"':user/harsh'"'"')
+result=restore.restore(root=ROOT,s3=s.client('"'"'s3'"'"',config=cfg),output_dir=OUT)
+assert result['"'"'status'"'"']=='"'"'TWO_VM_ANCESTORS_RESTORED_AND_VERIFIED'"'"'
+assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in expected.items())
+print(result['"'"'status'"'"'],len(result['"'"'files'"'"']),result['"'"'range_proof'"'"']['"'"'completed_bytes'"'"'])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:10:49.237240+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/df09270f01444108955cf4a2a50158d7/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · edfdc3e6e2644490b55b4445d3dd6c08</summary>
+
+**Why:** Persist independent actual release-build audit and engineering-journal account of corrected active VM restoration and exact host-route evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,datetime
+out=Path('"'"'evidence/qualification/integrated-repair-build-actual-audit-v1'"'"');out.mkdir(exist_ok=False)
+m=json.loads(Path('"'"'evidence/build/manifest.json'"'"').read_text())
+refs=['"'"'evidence/build/manifest.json'"'"','"'"'evidence/source/freeze.json'"'"','"'"'evidence/gates/verify-local.json'"'"','"'"'evidence/gates/freeze-source.json'"'"','"'"'evidence/gates/build.json'"'"','"'"'evidence/actions/615b68e061474870a51d9a9b32656431/terminal.json'"'"','"'"'evidence/actions/0bae2434f593412eb0c8f083a42fe3b0/terminal.json'"'"']
+r=dict(status='"'"'GO_BUILT_NOT_DEPLOYED'"'"',independent_reviewer='"'"'/root/bounded_build_route'"'"',recorded_by='"'"'/root'"'"',recorded_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='"'"'Independent read-only current source/ELF/ZIP/hash/profile and actual successful action audit; no binary execution, AWS or Linux memory admission.'"'"',source_freeze_sha256=m['"'"'source_freeze_sha256'"'"'],artifact_hashes={k:m[k] for k in ('"'"'bootstrap_sha256'"'"','"'"'extension_sha256'"'"','"'"'launcher_sha256'"'"','"'"'package_sha256'"'"','"'"'telemetry_layer_sha256'"'"','"'"'launcher_source_sha256'"'"')},memory_identity=m['"'"'remote_trace_memory_identity'"'"'],profiles=dict(worker=m['"'"'bootstrap_build_profile'"'"'],helper=m['"'"'extension_build_profile'"'"']),reuse_identical_worker_requested=m['"'"'reuse_identical_worker_requested'"'"'],evidence_hashes={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in refs},remaining=['"'"'Restore exact VM ancestors before local Linux host use'"'"','"'"'Run affected Linux memory qualification'"'"','"'"'Renew affected deployed readiness/trace/overhead gates before campaign'"'"','"'"'No discovery/confirmation/reserve results yet'"'"'])
+(out/'"'"'review.json'"'"').write_text(json.dumps(r,indent=2)+'"'"'\n'"'"')
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=p.read_text();at=s.index('"'"'<!-- CURRENT ENGINEERING STATE END -->'"'"')
+entry='"'"'\n### Linux-host restoration is active\n\nThe bounded current EC2 route check confirmed the expected AWS identity but DescribeInstances was denied; the own-policy listing timed out and was stopped. No host was created, no permission was changed, and no matching host is assumed to exist. The evidence-backed fallback is the local x86 Linux VM.\n\nAction 77485ba50a9846a2ab4626c287536105 reclaimed only 1,424 non-executable host/x86 compiler intermediates after the actual release build, while rechecking that final package, source-freeze and manifest hashes stayed unchanged. The final Linux worker/helper/launcher packages remain retained.\n\nThe first two restoration source candidates were not executed against the real archive. Review corrected three material issues before transfer: different HEAD request IDs must not be treated as a changed object, the tar index read must be bounded to its exact declared size/type, and the per-write free-space reservation must include the full remaining selected byte count before writing. Tiny fake end-to-end archive and partial-write checks passed. The exact reviewed v3 rehydration is now active under capture-v10/evidence/qualification/repaired-instrument-vm-restore-v3/actual-run-v1. It uses 16 bounded conditional range workers with at most three explicitly recorded transport attempts per read-only range, validates the complete archive and all three original members, writes only the two required missing ancestors, and publishes neither until both staging files and the complete archive pass SHA checks. The derived offline image remains protected. This is host preparation, not a Lambda query or a Linux memory qualification result.\n'"'"'
+s=s[:at]+entry+s[at:];p.write_text(s)
+print('"'"'Recorded independent actual build audit and current bounded Linux host restoration, with source-review corrections and no new admission claim.'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T21:14:21.529908+00:00 · **UTC completion:** 2026-11-02T21:14:21.586526+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/edfdc3e6e2644490b55b4445d3dd6c08/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

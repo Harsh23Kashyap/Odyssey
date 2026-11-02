@@ -1,0 +1,8 @@
+{
+  "status": "POST_RELEASE_COMPILER_INTERMEDIATES_RECLAIMED",
+  "files": 1424,
+  "logical_bytes": 1549947542,
+  "free_after": 54422568960,
+  "final_artifact_hashes_unchanged": true,
+  "build_gate_retained": true
+}

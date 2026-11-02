@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "cargo",
+    "lambda",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--x86-64",
+    "--features",
+    "lambda",
+    "--bin",
+    "bootstrap",
+    "--lambda-dir",
+    "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda",
+    "--output-format",
+    "binary",
+    "-j",
+    "4"
+  ],
+  "completed_utc_ns": 1793652145453804000,
+  "exit_code": 0,
+  "stderr_sha256": "ff211aea6e2cb3712f56a39df3b39a65725ed2e5c4ac6b84b8fe7452b91e7976",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

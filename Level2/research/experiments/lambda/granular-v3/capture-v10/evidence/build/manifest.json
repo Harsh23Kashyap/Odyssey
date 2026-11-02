@@ -7,8 +7,7 @@
     "package": "edinburgh-granular-v3",
     "profile": "release"
   },
-  "bootstrap_sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
-  "build_mode": "REUSED_IDENTICAL_FROZEN_WORKER_BINARIES",
+  "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
   "build_toolchain": {
     "build_note": "Tool archive and wheel are preserved; extracted tool hashes must match this manifest before use. Exploratory build is not a source-freeze or deployment gate.",
     "cargo_lambda_expected_release_sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
@@ -103,7 +102,7 @@
     "--bin",
     "bootstrap",
     "--lambda-dir",
-    "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/lambda",
+    "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda",
     "--output-format",
     "binary",
     "-j",
@@ -129,7 +128,7 @@
     "--bin",
     "telemetry-extension",
     "--lambda-dir",
-    "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/lambda",
+    "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda",
     "--output-format",
     "binary",
     "-j",
@@ -141,8 +140,8 @@
   "extension_install_path": "/opt/extensions/granular-telemetry",
   "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
   "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
-  "extension_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
-  "lambda_dir": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/lambda",
+  "extension_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+  "lambda_dir": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda",
   "launcher_command": [
     "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang/zig",
     "cc",
@@ -154,16 +153,15 @@
     "-Wl,--build-id=none",
     "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/telemetry_limit_launcher.c",
     "-o",
-    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/telemetry-limit-launcher"
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-limit-launcher"
   ],
   "launcher_license_sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
   "launcher_rlimit_as_bytes": 41943040,
-  "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
-  "launcher_source_sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
-  "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "launcher_source_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3",
+  "package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
   "pending_approval_references": [],
   "platform_capture_mode": "telemetry_api",
-  "previous_build_manifest_sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a",
   "profile_environment_policy": {
     "policy": "CARGO_PROFILE_* and rustflags overrides are removed before pinned release builds",
     "removed_ambient_override_names": []
@@ -179,13 +177,12 @@
     "worker_fixed_heap_bytes": 16777216,
     "worker_producer_arena_bytes": 4194304
   },
-  "reuse_check": "All src/, crates/, Cargo manifests and locked dependency inputs matched the previously frozen source closure; controller Python changes are represented in the new source identity.",
-  "reuse_identical_worker_requested": true,
-  "reuse_reason": "EXPLICIT_IDENTICAL_WORKER_OPT_IN",
+  "reuse_identical_worker_requested": false,
+  "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
-  "telemetry_layer_path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/telemetry-layer.zip",
-  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
-  "verified_source_identity_sha256": "d20cba32d40424b4ce51504d9c50019986cb063c98fbe5077ce886de3a918f8c",
-  "worker_package_path": "evidence/build/artifacts/03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25/worker.zip"
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "telemetry_layer_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-layer.zip",
+  "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+  "verified_source_identity_sha256": "e035d833b57bee1e271cca32be0dd96bd637a044d95f78049d9b000ce07665fa",
+  "worker_package_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/worker.zip"
 }

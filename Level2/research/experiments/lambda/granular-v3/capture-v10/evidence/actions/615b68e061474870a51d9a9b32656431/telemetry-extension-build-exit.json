@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "lambda",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--x86-64",
+    "--features",
+    "lambda",
+    "--bin",
+    "telemetry-extension",
+    "--lambda-dir",
+    "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda",
+    "--output-format",
+    "binary",
+    "-j",
+    "4",
+    "--config",
+    "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+  ],
+  "completed_utc_ns": 1793652179407054000,
+  "exit_code": 0,
+  "stderr_sha256": "24436431aeebaaf094d5ccca9f2203fa98fa5ce5f7e86389b516c063ddd9b646",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

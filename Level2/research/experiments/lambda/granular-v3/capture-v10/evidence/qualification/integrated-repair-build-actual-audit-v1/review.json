@@ -1,0 +1,59 @@
+{
+  "status": "GO_BUILT_NOT_DEPLOYED",
+  "independent_reviewer": "/root/bounded_build_route",
+  "recorded_by": "/root",
+  "recorded_utc": "2026-11-02T21:14:21.552317+00:00",
+  "scope": "Independent read-only current source/ELF/ZIP/hash/profile and actual successful action audit; no binary execution, AWS or Linux memory admission.",
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "artifact_hashes": {
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "extension_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "launcher_source_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+  },
+  "memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "profiles": {
+    "worker": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "helper": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    }
+  },
+  "reuse_identical_worker_requested": false,
+  "evidence_hashes": {
+    "evidence/build/manifest.json": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "evidence/source/freeze.json": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "evidence/gates/verify-local.json": "bf0615c079784921de408fb8a2b4363984b277a01cc6c1feb3e72025c2626e50",
+    "evidence/gates/freeze-source.json": "7a7150de4eed7c8f61f6a4ac67557fd7c30560a79e2beefb280ffe2ca66f95bb",
+    "evidence/gates/build.json": "59d0167011ef937f58e48f6094d43e588ff246086719ae2b113bfa9df67ac01d",
+    "evidence/actions/615b68e061474870a51d9a9b32656431/terminal.json": "f7fe569c0dd31814bbb15f458b49b5712c8d443ce51d984e68635e82e473e377",
+    "evidence/actions/0bae2434f593412eb0c8f083a42fe3b0/terminal.json": "36c552d492ed819a31dfac204db23a3dd148e46e53aba0aeea87c08d7c7e14a7"
+  },
+  "remaining": [
+    "Restore exact VM ancestors before local Linux host use",
+    "Run affected Linux memory qualification",
+    "Renew affected deployed readiness/trace/overhead gates before campaign",
+    "No discovery/confirmation/reserve results yet"
+  ]
+}

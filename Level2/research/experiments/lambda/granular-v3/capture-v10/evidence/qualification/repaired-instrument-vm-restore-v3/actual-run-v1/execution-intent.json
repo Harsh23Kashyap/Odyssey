@@ -1,0 +1,21 @@
+{
+  "status": "STARTED_EXACT_VM_REHYDRATION",
+  "source_hashes": {
+    "evidence/qualification/repaired-instrument-vm-restore-v3/restore.py": "c497bd5c1ee05995445721aab5f0dcf1eab5fdbd5b9d717602237c494c50c2fb",
+    "evidence/qualification/ranged-archive-readback-v2/reader.py": "a981fd3d68ebb77651e666e97ac57f60920020ebef2d05e8246905ede1d9d9e8",
+    "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472",
+    "evidence/qualification/vm-ancestor-stable-object-offload-v1/reclaim-done.json": "aed9d2322bf3092260a19512ea237380488a1c4818de0cda0728d0889f371250"
+  },
+  "selected": [
+    "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+    "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img"
+  ],
+  "workers": 16,
+  "range_bytes": 1048576,
+  "sdk_attempts": 1,
+  "explicit_transport_attempts_per_range": 3,
+  "no_compressed_spool": true,
+  "query_invocations": 0,
+  "linux_qualification_claimed": false,
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+}
