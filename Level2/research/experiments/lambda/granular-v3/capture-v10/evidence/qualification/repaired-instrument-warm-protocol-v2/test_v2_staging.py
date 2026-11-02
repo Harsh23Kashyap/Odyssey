@@ -9,6 +9,7 @@ def load(path,name):
 stage=load(HERE/"stage_input_bundle_v2.py","stage_v2_under_test")
 prep=load(HERE/"prepare_vm_sources_v2.py","prep_v2_under_test")
 member_verifier=load(HERE/"source/verify_python_overlay_members.py","overlay_members_under_test")
+copy_inputs=load(HERE/"source/copy_guest_inputs.py","copy_guest_inputs_under_test")
 fixture=v1/"source/pressure_fixture.py"
 class V2StagingTests(__import__("unittest").TestCase):
  def test_actual_fixture_source_paths_are_present_in_frozen_closure(self):
@@ -37,7 +38,7 @@ class V2StagingTests(__import__("unittest").TestCase):
     member_verifier.verify(overlay,output/"rejected.json",hashlib.sha256(raw).hexdigest())
  def test_v11_guest_verifies_overlay_with_system_python_before_docker_and_runtime_smoke(self):
   guest=prep.render_guest_run();seed=prep.render_seed("on-warm20")
-  outer=guest.index('"$SYSTEM_PYTHON" "$TOOLS/verify_python_overlay_members.py"')
+  outer=guest.index('"$SYSTEM_PYTHON" "$TOOLS_SOURCE/verify_python_overlay_members.py"')
   docker=guest.index("docker load --input")
   workload=guest.index('"$python" /qualification/run_matrix.py')
   runtime=guest.index('"$python" /tools/verify_python_overlay.py')
@@ -52,13 +53,76 @@ class V2StagingTests(__import__("unittest").TestCase):
   self.assertEqual(files["verify_python_overlay.py"]["sha256"],"9a8510e6a4139f54d70a56ee167a1bc72c1fcaa07fb4044bab2d6b753bda94d6")
   self.assertEqual(files["verify_python_overlay_members.py"]["sha256"],hashlib.sha256((HERE/"source/verify_python_overlay_members.py").read_bytes()).hexdigest())
   self.assertEqual(files["verify_python_overlay_members.py"]["derived_from_sha256"],files["verify_python_overlay.py"]["sha256"])
+ def test_private_copy_helper_verifies_bytes_and_normalizes_uid_access_modes(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);source=root/"source";inputs=source/"input";tools=source/"tools";overlay=source/"overlay"
+   inputs.mkdir(parents=True,mode=0o700);tools.mkdir(mode=0o700);overlay.mkdir(mode=0o700)
+   def write(rel,data,mode=0o600):
+    p=inputs/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);p.chmod(mode);return p
+   exe=write("probe/bootstrap",b"probe executable")
+   ordinary=write("source/driver.py",b"fixture readable")
+   helper=write("candidate/telemetry-extension/bootstrap",b"helper executable")
+   lock=write("candidate/telemetry-limit-launcher",b"launcher executable")
+   rows=[{"path":str(p.relative_to(inputs)),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in (exe,ordinary,helper,lock)]
+   (inputs/"input-manifest.json").write_text(json.dumps({"status":"INPUT_BUNDLE_STAGED_NOT_RUN","files":rows}))
+   original=ROOT/"evidence/qualification/main-fetch-warm-fixture-v2/guest-run-r2/tools/verify_python_overlay.py"
+   (tools/"verifiers").mkdir()
+   (tools/"verifiers/verify_python_overlay.py").write_bytes(original.read_bytes())
+   (tools/"verifiers/verify_python_overlay_members.py").write_bytes((HERE/"source/verify_python_overlay_members.py").read_bytes())
+   (tools/"copy_guest_inputs.py").write_bytes((HERE/"source/copy_guest_inputs.py").read_bytes())
+   tool_rows=[]
+   for name,role in (("verify_python_overlay.py","runtime"),("verify_python_overlay_members.py","member")):
+    data=(tools/"verifiers"/name).read_bytes();tool_rows.append({"path":name,"sha256":hashlib.sha256(data).hexdigest(),"role":role})
+   (tools/"verifiers/tools-manifest.json").write_text(json.dumps({"status":"OVERLAY_VERIFIERS_PINNED","files":tool_rows}))
+   overlay_file=overlay/"bin"/"python3.12";overlay_file.parent.mkdir()
+   overlay_file.write_bytes(b"overlay interpreter");overlay_file.chmod(0o755)
+   overlay_manifest={"entries":[{"type":"directory","path":"bin","mode":"0o755","bytes":0,"sha256":None},{"type":"file","path":"bin/python3.12","mode":"0o755","bytes":overlay_file.stat().st_size,"sha256":hashlib.sha256(overlay_file.read_bytes()).hexdigest()}]}
+   (overlay/"overlay-files.sha256.json").write_text(json.dumps(overlay_manifest))
+   state=root/"private-state";state.mkdir(mode=0o700);results=state/"results";results.mkdir(mode=0o700)
+   tls=state/"tls";tls.mkdir(mode=0o700)
+   for name,data in (("server-key.pem",b"private"),("server-cert.pem",b"certificate"),("openssl-setup.json",b"{}")):(tls/name).write_bytes(data)
+   with patch.object(copy_inputs.os,"chown",lambda *_args,**_kwargs:None):
+    receipt=copy_inputs.copy_and_normalize(inputs,tools/"verifiers",overlay,state,results,tls)
+   copied=state/"qualification"
+   self.assertEqual(copy_inputs.verify_file_manifest(copied,"input-manifest.json")["files"],4)
+   self.assertEqual(copy_inputs.verify_tools(state/"tools")["files"],2)
+   self.assertEqual((state/"python-overlay"/"overlay-files.sha256.json").read_bytes(),(overlay/"overlay-files.sha256.json").read_bytes())
+   self.assertEqual(receipt["status"],"PRIVATE_GUEST_COPIES_VERIFIED_AND_NORMALIZED")
+   self.assertEqual(inputs.stat().st_mode & 0o777,0o700)  # source remains private and untouched
+   self.assertEqual(copied.stat().st_mode & 0o777,0o755)
+   self.assertEqual((copied/"probe/bootstrap").stat().st_mode & 0o777,0o755)
+   self.assertEqual((copied/"source/driver.py").stat().st_mode & 0o777,0o644)
+   self.assertEqual((state/"tools").stat().st_mode & 0o777,0o755)
+   self.assertEqual((state/"python-overlay").stat().st_mode & 0o777,0o755)
+   self.assertEqual((state/"python-overlay/bin/python3.12").stat().st_mode & 0o777,0o755)
+   self.assertEqual(tls.stat().st_mode & 0o777,0o755)
+   self.assertEqual((tls/"server-key.pem").stat().st_mode & 0o777,0o600)
+   self.assertEqual((tls/"server-cert.pem").stat().st_mode & 0o777,0o644)
+   self.assertEqual((tls/"openssl-setup.json").stat().st_mode & 0o777,0o644)
+   checked=member_verifier.verify(state/"python-overlay",results/"overlay-check.json",hashlib.sha256((state/"python-overlay/overlay-files.sha256.json").read_bytes()).hexdigest())
+   self.assertEqual(checked["status"],"OVERLAY_MEMBERS_VERIFIED")
+ def test_v12_guest_uses_verified_local_copies_uid_65534_and_failure_receipts(self):
+  guest=prep.render_guest_run()
+  self.assertIn("--user 65534:65534",guest)
+  self.assertIn('"$COPY_HELPER" --input-source "$INPUT_SOURCE"',guest)
+  self.assertIn('--state "$STATE" --results "$RESULTS" --tls "$TLS_WORK" --uid 65534 --gid 65534',guest)
+  self.assertIn('src=$OVERLAY_LOCAL,dst=/var/lang,readonly',guest)
+  self.assertIn('src=$INPUT_LOCAL,dst=/qualification,readonly',guest)
+  self.assertIn('src=$TOOLS_LOCAL,dst=/tools,readonly',guest)
+  self.assertIn('src=$RESULTS,dst=/output',guest)
+  self.assertIn('> "$RESULTS/container.stdout.log" 2> "$RESULTS/container.stderr.log"',guest)
+  self.assertIn('guest-exit-receipt.json',guest)
+  self.assertIn('"status":"GUEST_RUN_SUCCEEDED"',guest)
+  self.assertIn('cp -R "$RESULTS/." "$RESULTS_SHARE/"',guest)
+  self.assertLess(guest.index('verify_python_overlay_members.py" --root "$OVERLAY_SOURCE"'),guest.index('COPY_HELPER" --input-source'))
+  self.assertLess(guest.index('COPY_HELPER" --input-source'),guest.index('docker run'))
  def test_guest_sets_python_runtime_and_extension_mount(self):
   guest=prep.render_guest_run()
   self.assertIn("--env PYTHONHOME=/var/lang",guest);self.assertIn("--env LD_LIBRARY_PATH=/var/lang/lib",guest)
-  self.assertIn("src=$CANDIDATE/telemetry-extension/bootstrap,dst=/opt/granular-telemetry/telemetry-extension,readonly",guest)
+  self.assertIn("src=$CANDIDATE_LOCAL/telemetry-extension/bootstrap,dst=/opt/granular-telemetry/telemetry-extension,readonly",guest)
   self.assertIn("/qualification/source-root/python",guest)
- def test_generated_v11_shell_templates_are_syntax_valid_and_executable(self):
-  root=HERE/"vm-source-templates-v11"
+ def test_generated_v12_shell_templates_are_syntax_valid_and_executable(self):
+  root=HERE/"vm-source-templates-v14"
   for name in ("guest-run.sh","launch-host.sh","make-seed-iso.sh","run_al2023_no_nic.sh"):
    path=root/name
    self.assertTrue(path.is_file())
@@ -69,9 +133,10 @@ class V2StagingTests(__import__("unittest").TestCase):
   plan=json.loads((root/"host-launch-plan.json").read_text())
   self.assertEqual(plan["status"],"SCRIPTS_GENERATED_NOT_STAGED_NOT_LAUNCHED")
   self.assertEqual(plan["vm_guard_seconds"],1800)
-  tools=root/"tools";tools_manifest=json.loads((tools/"tools-manifest.json").read_text())
+  tools=root/"tools";tools_manifest=json.loads((tools/"verifiers/tools-manifest.json").read_text())
   for row in tools_manifest["files"]:
-   self.assertEqual(hashlib.sha256((tools/row["path"]).read_bytes()).hexdigest(),row["sha256"])
+   self.assertEqual(hashlib.sha256((tools/"verifiers"/row["path"]).read_bytes()).hexdigest(),row["sha256"])
+  self.assertEqual(tools_manifest["copy_guest_inputs_sha256"],hashlib.sha256((tools/"copy_guest_inputs.py").read_bytes()).hexdigest())
  def test_tls_receipt_contract_executes_and_never_archives_private_key(self):
   guest=prep.render_guest_run();src=guest.split("<<'PYTLS'\n",1)[1].split("\nPYTLS",1)[0]
   with tempfile.TemporaryDirectory() as td:
@@ -83,10 +148,28 @@ class V2StagingTests(__import__("unittest").TestCase):
    self.assertEqual(receipt["public_certificate_sha256"],hashlib.sha256(b"test cert").hexdigest())
    self.assertEqual(receipt["test_private_key_sha256"],hashlib.sha256(b"secret key").hexdigest())
    self.assertIs(receipt["private_key_archived"],False)
+ def test_generated_python_heredocs_compile_and_json_receipts_parse(self):
+  guest=prep.render_guest_run()
+  for marker in ("PYRECEIPT","PYCOPY","PYTLS","PYCOMMAND"):
+   src=guest.split("<<'"+marker+"'\n",1)[1].split("\n"+marker,1)[0]
+   compile(src,marker,"exec")
+  root=HERE/"vm-source-templates-v14"
+  self.assertEqual(json.loads((root/"host-launch-plan.json").read_text())["scenario_id"],"on-warm20")
+  self.assertEqual(json.loads((root/"tools/verifiers/tools-manifest.json").read_text())["copy_guest_inputs_sha256"],prep.EXPECTED_COPY_GUEST_INPUTS_SHA256)
  def test_manifest_writer_emits_parseable_newline_terminated_json(self):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td)/"input-manifest.json";got=stage.write_manifest(p,{"status":"INPUT_BUNDLE_STAGED_NOT_RUN","files":[]})
    self.assertTrue(p.read_bytes().endswith(b"\n"));self.assertEqual(json.loads(p.read_text()),got)
+ def test_v2_stager_binds_proc_aware_v2_coordinator(self):
+  result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
+  binary=ROOT/result["path"]
+  paths,expected,_=stage.collect_paths(binary,result["sha256"])
+  coordinator=HERE/"run_matrix.py"
+  self.assertEqual(paths["run_matrix.py"],coordinator)
+  self.assertEqual(expected["run_matrix.py"],"141439428068980718e500431c294222131d99788301d135ab26fb313d09a764")
+  self.assertNotEqual(paths["run_matrix.py"],v1/"run_matrix.py")
+  self.assertIn("/proc",paths["run_matrix.py"].read_text())
+  self.assertNotIn("/bin/ps",paths["run_matrix.py"].read_text())
  def test_actual_and_prepared_build_receipts_bind_binary_source_and_cargo_inputs(self):
   result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
   binary=ROOT/result["path"]

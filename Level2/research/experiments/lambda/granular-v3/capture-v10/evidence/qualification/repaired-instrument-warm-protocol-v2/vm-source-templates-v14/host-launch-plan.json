@@ -1,0 +1,36 @@
+{
+  "disk_preflight_floor_plus_bytes": 3221225472,
+  "image_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "network": "none",
+  "outer_guard_floor_bytes": 51539607552,
+  "outer_guard_start_headroom_bytes": 1073741824,
+  "outer_guard_stop_headroom_bytes": 536870912,
+  "overlay_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+  "overlay_verifiers": {
+    "copy_guest_inputs_sha256": "881071a7ad45d778b4fed8b25f057b13ddd4429ead84fdb4b858241bb002e0f0",
+    "files": [
+      {
+        "path": "verify_python_overlay.py",
+        "role": "verified-overlay-runtime-and-module-smoke",
+        "sha256": "9a8510e6a4139f54d70a56ee167a1bc72c1fcaa07fb4044bab2d6b753bda94d6",
+        "source_path": "evidence/qualification/main-fetch-warm-fixture-v2/guest-run-r2/tools/verify_python_overlay.py"
+      },
+      {
+        "derived_from_sha256": "9a8510e6a4139f54d70a56ee167a1bc72c1fcaa07fb4044bab2d6b753bda94d6",
+        "path": "verify_python_overlay_members.py",
+        "role": "trusted-outer-system-python-member-verification",
+        "sha256": "6bdd3cdbfac0f30cd3c87a8ddd44a404d2d44521fae9ce1bc54551e336ed286c",
+        "source_path": "evidence/qualification/repaired-instrument-warm-protocol-v2/source/verify_python_overlay_members.py"
+      }
+    ],
+    "overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+    "status": "OVERLAY_VERIFIERS_PINNED"
+  },
+  "runtime_image": "pinned AL2023 image plus pinned Python 3.12 overlay",
+  "scenario_id": "on-warm20",
+  "scenario_jobs": [
+    "on-warm20"
+  ],
+  "status": "SCRIPTS_GENERATED_NOT_STAGED_NOT_LAUNCHED",
+  "vm_guard_seconds": 1800
+}
