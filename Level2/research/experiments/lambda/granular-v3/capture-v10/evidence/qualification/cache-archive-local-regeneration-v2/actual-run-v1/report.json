@@ -1,0 +1,9 @@
+{
+  "status": "LOCAL_REGENERATION_MATCHED_PINNED_COMPRESSED_ARCHIVE",
+  "bytes": 751229078,
+  "sha256": "665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e",
+  "files": 15426,
+  "queue_bytes_max": 8388608,
+  "header_mtime": 1793647388,
+  "spooled_archive": false
+}

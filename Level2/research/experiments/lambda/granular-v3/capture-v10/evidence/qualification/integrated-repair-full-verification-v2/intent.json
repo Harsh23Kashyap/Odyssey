@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmp5GqdnL/bin/python",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/warm-off-vm-preparer-v6/storage_guard.py",
+    "--work",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "--root",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "--floor-bytes",
+    "51539607552",
+    "--start-headroom-bytes",
+    "1073741824",
+    "--stop-headroom-bytes",
+    "536870912",
+    "--poll-ms",
+    "100",
+    "--receipt",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/integrated-repair-full-verification-v2/storage-guard.json",
+    "--cancel-receipt",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/integrated-repair-full-verification-v2/storage-cancel.json",
+    "--stdout",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/integrated-repair-full-verification-v2/verify.stdout.log",
+    "--stderr",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/integrated-repair-full-verification-v2/verify.stderr.log",
+    "--",
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmp5GqdnL/bin/python",
+    "-B",
+    "python/campaign.py",
+    "verify-local"
+  ],
+  "test_environment": {
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "scope": "Every canonical verify-local check retained; test-only symbols/incremental caches disabled. Release profile and worker workload unchanged.",
+  "free_before": 56362364928,
+  "guard_sha256": "333eef96e27a6ae910985cc45731e3034f8b765d47a0516081b337d433a55f32"
+}

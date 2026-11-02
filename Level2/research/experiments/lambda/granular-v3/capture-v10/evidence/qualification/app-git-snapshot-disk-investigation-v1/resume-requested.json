@@ -1,0 +1,6 @@
+{
+  "status": "RESUME_REQUESTED",
+  "pid": 88308,
+  "reason": "Disk continued decreasing while this exact Git add was stopped; it is not established as the cause. End the diagnostic pause without altering Git files/index.",
+  "free_bytes": 51150012416
+}

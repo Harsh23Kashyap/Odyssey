@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "free_after": 56379494400,
+  "scope": "Full verify-local gate; release build and Linux runtime qualification remain separate."
+}

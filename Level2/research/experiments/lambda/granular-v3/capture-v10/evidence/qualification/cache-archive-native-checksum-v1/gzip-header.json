@@ -1,0 +1,13 @@
+{
+  "status": "FIRST_32_BYTES_OF_NATIVE_CHECKSUMMED_OBJECT",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/native-sha256-v1/665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e/44abca05-4ea0-41d6-a626-54b7da1668bc/debug-cache.tar.gz",
+  "etag": "\"c24e9c4ccc3f9fd49cc02fe73192b10e\"",
+  "version_id": null,
+  "bytes": 32,
+  "base64": "H4sICBzj6GoC/wDsvW1z20a2LTzn6/0RT6X0WWR698s=",
+  "sha256": "1d5eca230982582fcb215cf910354371e30ea4d57c8fb8d54dc66455b96aef0c",
+  "gzip_mtime": 1793647388,
+  "request_id": "7SC7SDDR7WHCGRXR",
+  "full_archive_proof": false
+}

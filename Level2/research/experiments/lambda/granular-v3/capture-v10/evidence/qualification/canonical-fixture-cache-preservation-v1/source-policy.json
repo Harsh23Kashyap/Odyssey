@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scope": "SF1 canonical lineitem input only; range-complete remote proof and separate qualification fixture copy inventory",
+  "dataset_manifest_path": "config/dataset-manifest.json",
+  "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "table": "lineitem",
+  "scale_factor": 1,
+  "expected_bytes": 231669547,
+  "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+  "expected_source_local_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+  "expected_bucket": "harsh-lambda-full-v1-356764711652",
+  "expected_key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+  "expected_version_id": null,
+  "expected_version_state": "UNVERSIONED",
+  "range_reader_path": "evidence/qualification/ranged-archive-readback-v1/reader.py",
+  "range_reader_sha256": "70d4513086dea5e0a0969d32042629821189ff86fd603b8f5ac45c7766d9f647",
+  "workers": 8,
+  "range_bytes": 1048576,
+  "max_object_bytes": 4294967296,
+  "local_copy_scope": [
+    "evidence/qualification/memory-probe",
+    "evidence/qualification/platform-group-allocation-v1"
+  ],
+  "max_local_copies": 12,
+  "deletion_authorized": false,
+  "status": "PREPARED_NOT_EXECUTED"
+}

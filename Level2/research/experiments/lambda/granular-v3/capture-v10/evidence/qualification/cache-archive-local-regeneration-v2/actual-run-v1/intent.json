@@ -1,0 +1,10 @@
+{
+  "status": "STARTED_LOCAL_NO_SPOOL_REGENERATION",
+  "module_sha256": "37a9fb91a5de865e8ed70604a2f0775c47f58af22965066fa06d5acdaf722d77",
+  "native_proof_sha256": "8d26ce00a2af4650423a7d5403e54d3d07890ae9b47b54648e64d67eb2f2a7aa",
+  "gzip_header_sha256": "dfdf415962167675e623fa7d0192e19931fb566bac14694f9aa7e335cbf3a38d",
+  "expected_bytes": 751229078,
+  "expected_sha256": "665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e",
+  "aws_calls": false,
+  "spooled_archive": false
+}

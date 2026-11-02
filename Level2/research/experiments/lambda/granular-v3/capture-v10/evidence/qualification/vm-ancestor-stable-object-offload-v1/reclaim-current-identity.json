@@ -1,0 +1,39 @@
+{
+  "status": "STABLE_REMOTE_OBJECT_BOUND_TO_PRIOR_FULL_PROOF",
+  "head": {
+    "ResponseMetadata": {
+      "RequestId": "SH8TMEDT8Y5N2HCN",
+      "HostId": "GN67CPhheG8WxRhOj2c5jX8x1P6j9B1ELOsViSPCJMz+T5u10kQka6qnn6hh/X8TkMV6NVeXcsbFq2n60eB8/mS6tDRsLMXr",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amz-id-2": "GN67CPhheG8WxRhOj2c5jX8x1P6j9B1ELOsViSPCJMz+T5u10kQka6qnn6hh/X8TkMV6NVeXcsbFq2n60eB8/mS6tDRsLMXr",
+        "x-amz-request-id": "SH8TMEDT8Y5N2HCN",
+        "server": "AmazonS3",
+        "date": "Mon, 02 Nov 2026 19:47:39 GMT",
+        "last-modified": "Sun, 01 Nov 2026 06:55:48 GMT",
+        "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+        "x-amz-checksum-crc32": "BMePnw==",
+        "x-amz-checksum-type": "FULL_OBJECT",
+        "x-amz-server-side-encryption": "AES256",
+        "x-amz-meta-sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+        "accept-ranges": "bytes",
+        "content-length": "1481913275",
+        "content-type": "binary/octet-stream"
+      },
+      "RetryAttempts": 0
+    },
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-01 06:55:48+00:00",
+    "ContentLength": 1481913275,
+    "ChecksumCRC32": "BMePnw==",
+    "ChecksumType": "FULL_OBJECT",
+    "ETag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+    "ContentType": "binary/octet-stream",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {
+      "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+    }
+  },
+  "prior_full_proof_sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b",
+  "fresh_full_get": false
+}

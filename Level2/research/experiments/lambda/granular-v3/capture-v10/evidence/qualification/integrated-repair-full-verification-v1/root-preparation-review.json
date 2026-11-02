@@ -1,0 +1,22 @@
+{
+  "status": "REVIEWED_PREPARATION_NOT_EXECUTION_OR_ADMISSION",
+  "independent_reviewer": "/root/bounded_build_route",
+  "reviewed_utc": "2026-11-02T19:34:36.232604+00:00",
+  "rows": [
+    {
+      "path": "evidence/qualification/canonical-debug-cache-preservation-v3/reclaim_v3.py",
+      "sha256": "9a0e9db2269fd5ce85cf7c077d5db654ee099625e62a3c0e7c0a629558accadf",
+      "review": "Exact debug-cache reclaim; full stream completion/proof SHA/length bound, fresh full GET, canonical campaign lock, dev/inode/source/process/open-file checks; parent directory fsync added. Source review only; actual deletion pending."
+    },
+    {
+      "path": "evidence/qualification/build-scratch-vm-ancestor-offload-v2/offload.py",
+      "sha256": "633a6f2742fc4ffe2018adc7f418ef128795d5b1d45dd3f160bcc3635184f88c",
+      "review": "Corrected archive reader reviewed against actual historical builder: pinned index.json then exact objects/SHA members. Exactly two ancestor files; full fresh remote archive/member validation required; restore before VM reuse."
+    },
+    {
+      "path": "evidence/qualification/integrated-repair-full-verification-v1/run_v2.py",
+      "sha256": "ef66705cd009a7cc7490822b96f8c1fc9b7af3c22616b802dfdfe15903c88b4f",
+      "review": "Complete verify-local retained. Exact qualified guard 1 GiB launch/512 MiB cancellation and separate stronger 3 GiB initial preflight. Test-only debug symbols and incremental outputs disabled; no test skips, optimization or release profile change."
+    }
+  ]
+}

@@ -1,0 +1,1477 @@
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.4
+   Compiling bytes v1.12.1
+   Compiling memchr v2.8.3
+   Compiling autocfg v1.5.1
+   Compiling libm v0.2.16
+   Compiling num-traits v0.2.19
+   Compiling syn v2.0.119
+   Compiling syn v3.0.5
+   Compiling itoa v1.0.18
+   Compiling version_check v0.9.5
+   Compiling pin-project-lite v0.2.17
+   Compiling jobserver v0.1.35
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.12
+   Compiling once_cell v1.21.4
+   Compiling cc v1.4.5
+   Compiling zeroize v1.9.0
+   Compiling core-foundation-sys v0.8.7
+   Compiling smallvec v1.16.1
+   Compiling futures-core v0.3.34
+   Compiling log v0.4.34
+   Compiling zerocopy v0.8.57
+   Compiling zerocopy-derive v0.8.57
+   Compiling tokio-macros v2.7.2
+   Compiling parking_lot_core v0.9.12
+   Compiling errno v0.3.14
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling signal-hook-registry v1.4.8
+   Compiling num-integer v0.1.47
+   Compiling mio v1.2.3
+   Compiling socket2 v0.6.5
+   Compiling futures-sink v0.3.34
+   Compiling ryu v1.0.23
+   Compiling typenum v1.20.1
+   Compiling num-complex v0.4.6
+   Compiling parking_lot v0.12.5
+   Compiling ahash v0.8.12
+   Compiling tokio v1.53.1
+   Compiling pkg-config v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-channel v0.3.34
+   Compiling iana-time-zone v0.1.65
+   Compiling futures-macro v0.3.34
+   Compiling http v1.5.0
+   Compiling futures-task v0.3.34
+   Compiling siphasher v1.0.3
+   Compiling futures-io v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling phf_shared v0.12.1
+   Compiling tracing-core v0.1.36
+   Compiling chrono-tz v0.10.4
+   Compiling equivalent v1.0.2
+   Compiling allocator-api2 v0.2.21
+   Compiling subtle v2.6.1
+   Compiling half v2.7.1
+   Compiling phf v0.12.1
+   Compiling tracing-attributes v0.1.31
+   Compiling zmij v1.0.23
+   Compiling tracing v0.1.44
+   Compiling either v1.18.0
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling base64 v0.22.1
+   Compiling hashbrown v0.16.1
+   Compiling const-oid v0.9.6
+   Compiling serde v1.0.229
+   Compiling rustversion v1.0.23
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling serde_derive v1.0.229
+   Compiling getrandom v0.2.17
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling aho-corasick v1.1.5
+   Compiling getrandom v0.3.4
+   Compiling lexical-util v1.0.7
+   Compiling serde_json v1.0.151
+   Compiling indexmap v2.14.2
+   Compiling synstructure v0.13.2
+   Compiling percent-encoding v2.3.2
+   Compiling heck v0.5.0
+   Compiling untrusted v0.9.0
+   Compiling zerofrom-derive v0.1.7
+   Compiling lexical-parse-integer v1.0.6
+   Compiling lexical-write-integer v1.0.6
+   Compiling zerofrom v0.1.8
+   Compiling lexical-write-float v1.0.6
+   Compiling lexical-parse-float v1.0.6
+   Compiling yoke-derive v0.8.2
+   Compiling strum_macros v0.26.4
+   Compiling num-bigint v0.4.8
+   Compiling ring v0.17.14
+   Compiling unicode-width v0.2.2
+   Compiling strum v0.26.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling bitflags v2.13.2
+   Compiling lexical-core v1.0.6
+   Compiling atoi v2.0.0
+   Compiling crc32fast v1.5.2
+   Compiling yoke v0.8.3
+   Compiling comfy-table v7.1.2
+   Compiling num-rational v0.4.2
+   Compiling flatbuffers v25.12.19
+   Compiling num-iter v0.1.46
+   Compiling zerovec-derive v0.11.6
+   Compiling num v0.4.3
+   Compiling zerovec v0.11.8
+   Compiling chrono v0.4.45
+   Compiling displaydoc v0.2.7
+   Compiling arrow-buffer v56.2.1
+   Compiling arrow-schema v56.2.1
+   Compiling tokio-util v0.7.19
+   Compiling cpufeatures v0.2.17
+   Compiling csv-core v0.1.13
+   Compiling arrow-data v56.2.1
+   Compiling simdutf8 v0.1.5
+   Compiling tinystr v0.8.4
+   Compiling sha2 v0.10.9
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling icu_locale_core v2.3.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_normalizer_data v2.3.0
+   Compiling paste v1.0.15
+   Compiling utf8_iter v1.0.4
+   Compiling icu_properties_data v2.3.0
+   Compiling icu_collections v2.3.0
+   Compiling arrow-array v56.2.1
+   Compiling icu_provider v2.3.1
+   Compiling zstd-sys v2.1.0+zstd.1.5.7
+   Compiling sqlparser_derive v0.3.0
+   Compiling regex-syntax v0.8.11
+   Compiling object v0.39.1
+   Compiling arrow-select v56.2.1
+   Compiling regex-automata v0.4.18
+   Compiling itertools v0.14.0
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling zstd-safe v7.3.0
+   Compiling ar_archive_writer v0.5.3
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling psm v0.1.32
+   Compiling futures-executor v0.3.34
+   Compiling fnv v1.0.7
+   Compiling futures v0.3.34
+   Compiling url v2.5.8
+   Compiling arrow-cast v56.2.1
+   Compiling stacker v0.1.25
+   Compiling async-trait v0.1.92
+   Compiling telemetry-fixed-heap v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap)
+   Compiling alloc-no-stdlib v2.0.4
+   Compiling adler2 v2.0.1
+   Compiling simd-adler32 v0.3.10
+   Compiling thiserror v2.0.20
+   Compiling twox-hash v2.1.4
+   Compiling lz4_flex v0.11.6
+   Compiling miniz_oxide v0.9.1
+   Compiling alloc-stdlib v0.2.4
+   Compiling zstd v0.13.3
+   Compiling regex v1.13.1
+   Compiling thiserror-impl v2.0.20
+   Compiling telemetry-shared-ring v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-shared-ring)
+   Compiling same-file v1.0.6
+   Compiling snap v1.1.2
+   Compiling zlib-rs v0.6.7
+   Compiling walkdir v2.5.0
+   Compiling granular-trace v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace)
+warning: method `append` is never used
+   --> crates/granular-trace/src/lib.rs:298:8
+    |
+269 | impl Event {
+    | ---------- method in this implementation
+...
+298 |     fn append(self, out: &mut [u8], offset: &mut usize) {
+    |        ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `contains_key` is never used
+   --> crates/granular-trace/src/lib.rs:462:8
+    |
+386 | impl ArenaMetadataRegistry {
+    | -------------------------- method in this implementation
+...
+462 |     fn contains_key(&self, key: &MetadataKey) -> bool {
+    |        ^^^^^^^^^^^^
+
+warning: method `append` is never used
+   --> crates/granular-trace/src/lib.rs:872:8
+    |
+831 | impl TraceChunkBuffer {
+    | --------------------- method in this implementation
+...
+872 |     fn append(&mut self, event: Event) -> io::Result<()> {
+    |        ^^^^^^
+
+warning: variant `Abandoned` is never constructed
+   --> crates/granular-trace/src/lib.rs:920:5
+    |
+915 | enum WriterPoll {
+    |      ---------- variant in this enum
+...
+920 |     Abandoned,
+    |     ^^^^^^^^^
+
+warning: method `control_storage_bytes` is never used
+    --> crates/granular-trace/src/lib.rs:1735:8
+     |
+1689 | impl MetadataKey {
+     | ---------------- method in this implementation
+...
+1735 |     fn control_storage_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling arrow-ipc v56.2.1
+   Compiling brotli-decompressor v5.0.3
+warning: `granular-trace` (lib) generated 5 warnings
+   Compiling csv v1.4.0
+   Compiling recursive-proc-macro-impl v0.1.1
+   Compiling ordered-float v2.10.1
+   Compiling integer-encoding v3.0.4
+   Compiling humantime v2.4.0
+   Compiling byteorder v1.5.0
+   Compiling object_store v0.12.5
+   Compiling thrift v0.17.0
+   Compiling flate2 v1.1.10
+   Compiling arrow-csv v56.2.1
+   Compiling recursive v0.1.1
+   Compiling brotli v8.0.4
+   Compiling arrow-string v56.2.1
+   Compiling arrow-json v56.2.1
+   Compiling arrow-ord v56.2.1
+   Compiling arrow-row v56.2.1
+   Compiling arrow-arith v56.2.1
+   Compiling hashbrown v0.14.5
+   Compiling seq-macro v0.3.6
+   Compiling arrow v56.2.1
+   Compiling parquet v56.2.1 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/parquet-56.2.1)
+   Compiling sqlparser v0.58.0
+   Compiling http-body v1.1.0
+warning: unused import: `CacheOptions`
+  --> vendor/parquet-56.2.1/src/arrow/array_reader/mod.rs:51:39
+   |
+51 | pub use builder::{ArrayReaderBuilder, CacheOptions, CacheOptionsBuilder};
+   |                                       ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling http v0.2.12
+   Compiling fastrand v2.5.0
+   Compiling datafusion-common v50.3.0
+   Compiling datafusion-expr-common v50.3.0
+   Compiling datafusion-physical-expr-common v50.3.0
+   Compiling datafusion-doc v50.3.0
+   Compiling http-body v0.4.6
+warning: `parquet` (lib) generated 1 warning (run `cargo fix --lib -p parquet` to apply 1 suggestion)
+   Compiling http-body-util v0.1.5
+   Compiling datafusion-functions-aggregate-common v50.3.0
+   Compiling datafusion-functions-window-common v50.3.0
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.0
+   Compiling deranged v0.5.8
+   Compiling outref v0.5.2
+   Compiling num-conv v0.2.2
+   Compiling vsimd v0.8.0
+   Compiling getrandom v0.4.3
+   Compiling base64-simd v0.8.0
+   Compiling time v0.3.55
+   Compiling datafusion-expr v50.3.0
+   Compiling bytes-utils v0.1.4
+   Compiling pin-utils v0.1.0
+   Compiling hex v0.4.3
+   Compiling aws-smithy-types v1.6.3
+   Compiling crossbeam-utils v0.8.23
+   Compiling foldhash v0.1.5
+   Compiling rustix v1.1.4
+   Compiling hashbrown v0.15.5
+   Compiling uuid v1.26.1
+   Compiling rand_core v0.9.5
+   Compiling aws-smithy-async v1.3.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling aws-smithy-runtime-api-macros v1.1.0
+   Compiling fixedbitset v0.5.7
+   Compiling httparse v1.10.1
+   Compiling petgraph v0.8.3
+   Compiling aws-smithy-runtime-api v1.16.0
+   Compiling rand_chacha v0.9.0
+   Compiling cmake v0.1.58
+   Compiling fs_extra v1.3.0
+   Compiling dunce v1.0.5
+   Compiling aws-lc-sys v0.45.0
+   Compiling dashmap v6.2.1
+   Compiling tempfile v3.27.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/tempfile-3.27.0)
+   Compiling rand v0.9.5
+   Compiling datafusion-physical-expr v50.3.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-expr-50.3.0)
+warning: unnecessary parentheses around type
+   --> vendor/datafusion-physical-expr-50.3.0/src/expressions/binary.rs:163:17
+    |
+163 | ) -> Result<Arc<(dyn Array + 'static)>, ArrowError> {
+    |                 ^                   ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+163 - ) -> Result<Arc<(dyn Array + 'static)>, ArrowError> {
+163 + ) -> Result<Arc<dyn Array + 'static>, ArrowError> {
+    |
+
+   Compiling datafusion-execution v50.3.0
+   Compiling try-lock v0.2.5
+   Compiling base64ct v1.8.3
+   Compiling pem-rfc7468 v0.7.0
+   Compiling want v0.3.1
+   Compiling rand_core v0.6.4
+   Compiling hybrid-array v0.4.15
+   Compiling blake3 v1.8.7
+   Compiling aws-lc-rs v1.18.1
+   Compiling tower-service v0.3.3
+warning: `datafusion-physical-expr` (lib) generated 1 warning (run `cargo fix --lib -p datafusion-physical-expr` to apply 1 suggestion)
+   Compiling der v0.7.10
+   Compiling bzip2-sys v0.1.13+1.0.8
+   Compiling lzma-sys v0.1.20
+   Compiling bigdecimal v0.4.10
+   Compiling atomic-waker v1.1.2
+   Compiling constant_time_eq v0.4.2
+   Compiling arrayvec v0.7.8
+   Compiling cmov v0.5.4
+   Compiling ctutils v0.4.2
+   Compiling datafusion-macros v50.3.0
+   Compiling h2 v0.4.19
+   Compiling spki v0.7.3
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling blake2 v0.10.6
+   Compiling md-5 v0.10.6
+   Compiling rustls-pki-types v1.15.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling const-oid v0.10.2
+   Compiling datafusion-functions v50.3.0
+   Compiling digest v0.11.3
+   Compiling hyper v1.11.1
+   Compiling pkcs8 v0.10.2
+   Compiling ff v0.13.1
+   Compiling datafusion-common-runtime v50.3.0
+   Compiling base16ct v0.2.0
+   Compiling rustls v0.23.44
+   Compiling rustls v0.21.12
+   Compiling ipnet v2.12.2
+   Compiling hyper-util v0.1.20
+   Compiling sec1 v0.7.3
+   Compiling datafusion-physical-plan v50.3.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-plan-50.3.0)
+   Compiling group v0.13.0
+   Compiling datafusion-sql v50.3.0
+   Compiling bzip2 v0.5.2
+   Compiling crypto-bigint v0.5.5
+   Compiling aws-smithy-schema v0.2.0
+   Compiling xz2 v0.1.7
+   Compiling rustls-webpki v0.101.7
+   Compiling sct v0.7.1
+   Compiling core-foundation v0.10.1
+   Compiling security-framework-sys v2.17.0
+   Compiling sync_wrapper v1.0.2
+   Compiling libbz2-rs-sys v0.2.5
+   Compiling tower-layer v0.3.3
+   Compiling tower v0.5.3
+   Compiling bzip2 v0.6.1
+   Compiling security-framework v3.7.0
+   Compiling async-compression v0.4.19
+   Compiling elliptic-curve v0.13.8
+   Compiling datafusion-session v50.3.0
+   Compiling datafusion-physical-expr-adapter v50.3.0
+   Compiling aws-smithy-eventstream v0.61.2
+   Compiling h2 v0.3.27
+   Compiling hmac v0.12.1
+   Compiling cpufeatures v0.3.1
+   Compiling socket2 v0.5.10
+   Compiling glob v0.3.4
+   Compiling httpdate v1.0.3
+   Compiling datafusion-datasource v50.3.0
+   Compiling rfc6979 v0.4.0
+   Compiling aws-smithy-http v0.64.0
+   Compiling tokio-rustls v0.24.1
+   Compiling rustls-native-certs v0.8.4
+   Compiling signature v2.2.0
+   Compiling ecdsa v0.16.9
+   Compiling sha2 v0.11.0
+   Compiling primeorder v0.13.6
+   Compiling hyper v0.14.32
+   Compiling aws-credential-types v1.3.0
+   Compiling aws-types v1.6.0
+   Compiling p256 v0.13.2
+   Compiling hmac v0.13.0
+   Compiling aws-smithy-observability v0.3.0
+   Compiling aws-sigv4 v1.5.1
+   Compiling datafusion-catalog v50.3.0
+   Compiling aws-smithy-json v0.63.0
+   Compiling hyper-rustls v0.24.2
+   Compiling arc-swap v1.9.2
+   Compiling regex-lite v0.1.9
+   Compiling xmlparser v0.13.6
+   Compiling aws-smithy-xml v0.62.0
+   Compiling utf8parse v0.2.2
+   Compiling lazy_static v1.5.0
+   Compiling sharded-slab v0.1.7
+   Compiling anstyle-parse v1.0.0
+   Compiling datafusion-pruning v50.3.0
+   Compiling datafusion-functions-aggregate v50.3.0
+   Compiling matchers v0.2.0
+   Compiling tracing-serde v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling colorchoice v1.0.5
+   Compiling anstyle-query v1.1.5
+   Compiling spin v0.10.1
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling urlencoding v2.1.3
+   Compiling anstyle v1.0.14
+   Compiling anstream v1.0.0
+   Compiling aws-smithy-query v0.62.0
+   Compiling crc-fast v1.10.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling datafusion-physical-optimizer v50.3.0
+   Compiling sha1 v0.11.0
+   Compiling md-5 v0.11.0
+   Compiling pin-project-internal v1.1.13
+   Compiling async-stream-impl v0.3.6
+   Compiling anyhow v1.0.104
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.0
+   Compiling clap_builder v4.6.6
+   Compiling async-stream v0.3.6
+   Compiling pin-project v1.1.13
+   Compiling aws-smithy-checksums v0.65.0
+   Compiling lambda_runtime_api_client v0.12.4
+   Compiling datafusion-functions-nested v50.3.0
+   Compiling datafusion-functions-window v50.3.0
+   Compiling datafusion-optimizer v50.3.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-optimizer-50.3.0)
+   Compiling ureq-proto v0.5.3
+   Compiling datafusion-functions-table v50.3.0
+   Compiling datafusion-datasource-parquet v50.3.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0)
+warning: use of deprecated method `parquet::file::metadata::ParquetMetaDataReader::with_page_indexes`: Use `with_page_index_policy` instead
+   --> vendor/datafusion-datasource-parquet-50.3.0/src/metadata.rs:151:29
+    |
+151 |             reader = reader.with_page_indexes(true);
+    |                             ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+   Compiling datafusion-datasource-csv v50.3.0
+warning: use of deprecated method `parquet::file::metadata::ParquetMetaDataReader::with_page_indexes`: Use `with_page_index_policy` instead
+   --> vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs:675:57
+    |
+675 |             ParquetMetaDataReader::new_with_metadata(m).with_page_indexes(true);
+    |                                                         ^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `file_decryption_properties`
+   --> vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs:162:17
+    |
+162 |             let file_decryption_properties = encryption_context
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_file_decryption_properties`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `file_decryption_properties` is never read
+   --> vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs:101:9
+    |
+ 60 | pub(super) struct ParquetOpener {
+    |                   ------------- field in this struct
+...
+101 |     pub file_decryption_properties: Option<Arc<FileDecryptionProperties>>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling datafusion-catalog-listing v50.3.0
+   Compiling datafusion-datasource-json v50.3.0
+   Compiling sha1 v0.10.7
+   Compiling http-serde v2.1.1
+   Compiling clap_derive v4.6.4
+   Compiling lru v0.18.4
+   Compiling serde_path_to_error v0.1.20
+   Compiling tokio-stream v0.1.19
+   Compiling utf-8 v0.7.6
+   Compiling ureq v3.1.4
+   Compiling clap v4.6.6
+warning: `datafusion-datasource-parquet` (lib) generated 4 warnings (run `cargo fix --lib -p datafusion-datasource-parquet` to apply 1 suggestion)
+   Compiling lambda_runtime v0.14.4 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/lambda_runtime-0.14.4)
+   Compiling datafusion v50.3.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-50.3.0)
+   Compiling rustls-webpki v0.103.15
+   Compiling tokio-rustls v0.26.5
+   Compiling hyper-rustls v0.27.9
+   Compiling aws-smithy-http-client v1.4.0
+   Compiling aws-smithy-runtime v1.14.0
+   Compiling aws-runtime v1.9.2
+   Compiling aws-sdk-sso v1.109.0
+   Compiling aws-sdk-ssooidc v1.111.0
+   Compiling aws-sdk-sts v1.114.0
+   Compiling aws-sdk-s3 v1.146.1
+   Compiling aws-config v1.12.0
+   Compiling edinburgh-granular-v3 v0.3.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10)
+warning: unused import: `bail`
+ --> src/input_verification.rs:3:14
+  |
+3 | use anyhow::{bail, Context, Result};
+  |              ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `AsRawFd`
+ --> src/resources.rs:8:10
+  |
+8 |     fd::{AsRawFd, FromRawFd},
+  |          ^^^^^^^
+
+warning: unused import: `Context`
+ --> src/input_verification.rs:3:20
+  |
+3 | use anyhow::{bail, Context, Result};
+  |                    ^^^^^^^
+
+warning: struct `ParsedStat` is never constructed
+  --> src/resources/target_process.rs:16:8
+   |
+16 | struct ParsedStat {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `sample_at_with_units` is never used
+   --> src/resources/target_process.rs:184:4
+    |
+184 | fn sample_at_with_units(
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `finish_sample` is never used
+   --> src/resources/target_process.rs:222:4
+    |
+222 | fn finish_sample(
+    |    ^^^^^^^^^^^^^
+
+warning: function `read_optional` is never used
+   --> src/resources/target_process.rs:369:4
+    |
+369 | fn read_optional(path: &Path) -> (Option<ProcText>, bool) {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `FdCount` is never constructed
+   --> src/resources/target_process.rs:376:8
+    |
+376 | struct FdCount {
+    |        ^^^^^^^
+
+warning: function `count_target_fds` is never used
+   --> src/resources/target_process.rs:381:4
+    |
+381 | fn count_target_fds(path: &Path) -> (FdCount, &'static str) {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `count_target_fds_capped` is never used
+   --> src/resources/target_process.rs:385:4
+    |
+385 | fn count_target_fds_capped(path: &Path, cap: usize) -> (FdCount, &'static str) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `read_stat` is never used
+   --> src/resources/target_process.rs:436:4
+    |
+436 | fn read_stat(proc_root: &Path, pid: u32) -> io::Result<ParsedStat> {
+    |    ^^^^^^^^^
+
+warning: function `text_bytes` is never used
+   --> src/resources/target_process.rs:453:4
+    |
+453 | fn text_bytes(text: &ProcText) -> &[u8] {
+    |    ^^^^^^^^^^
+
+warning: function `parse_proc_stat` is never used
+   --> src/resources/target_process.rs:461:4
+    |
+461 | fn parse_proc_stat(bytes: &[u8]) -> io::Result<ParsedStat> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `required_stat_field` is never used
+   --> src/resources/target_process.rs:522:4
+    |
+522 | fn required_stat_field(value: Option<&[u8]>) -> io::Result<&[u8]> {
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `invalid_stat` is never used
+   --> src/resources/target_process.rs:526:4
+    |
+526 | fn invalid_stat(message: &'static str) -> io::Error {
+    |    ^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (lib) generated 15 warnings (run `cargo fix --lib -p edinburgh-granular-v3` to apply 2 suggestions)
+warning: unused import: `AsRawFd`
+ --> src/bin/../resources.rs:8:10
+  |
+8 |     fd::{AsRawFd, FromRawFd},
+  |          ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `discover_target_identity` and `write_target_process_snapshot`
+  --> src/bin/../resources.rs:21:26
+   |
+21 | pub use target_process::{discover_target_identity, write_target_process_snapshot, TargetIdentity};
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `elapsed` is never used
+ --> src/bin/workspace_sampler_probe.rs:4:4
+  |
+4 | fn elapsed(start: std::time::Instant) -> u64 {
+  |    ^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `PROC_TEXT_CAP` is never used
+  --> src/bin/../resources.rs:18:7
+   |
+18 | const PROC_TEXT_CAP: usize = 16 * 1024;
+   |       ^^^^^^^^^^^^^
+
+warning: struct `ProcText` is never constructed
+  --> src/bin/../resources.rs:27:8
+   |
+27 | struct ProcText {
+   |        ^^^^^^^^
+
+warning: function `read_text_capped` is never used
+  --> src/bin/../resources.rs:71:4
+   |
+71 | fn read_text_capped(path: &Path, cap: usize) -> std::io::Result<Option<ProcText>> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: struct `Usage` is never constructed
+   --> src/bin/../resources.rs:101:8
+    |
+101 | struct Usage {
+    |        ^^^^^
+
+warning: struct `CgroupValues` is never constructed
+   --> src/bin/../resources.rs:112:8
+    |
+112 | struct CgroupValues {
+    |        ^^^^^^^^^^^^
+
+warning: struct `Cgroup` is never constructed
+   --> src/bin/../resources.rs:123:8
+    |
+123 | struct Cgroup {
+    |        ^^^^^^
+
+warning: struct `ProcessSnapshot` is never constructed
+   --> src/bin/../resources.rs:128:8
+    |
+128 | struct ProcessSnapshot {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `process_snapshot` is never used
+   --> src/bin/../resources.rs:138:4
+    |
+138 | fn process_snapshot() -> ProcessSnapshot {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `snapshot` is never used
+   --> src/bin/../resources.rs:185:8
+    |
+185 | pub fn snapshot() -> Value {
+    |        ^^^^^^^^
+
+warning: function `boundary` is never used
+   --> src/bin/../resources.rs:190:8
+    |
+190 | pub fn boundary(name: &str) {
+    |        ^^^^^^^^
+
+warning: struct `SampleRecord` is never constructed
+   --> src/bin/../resources.rs:557:8
+    |
+557 | struct SampleRecord<'a> {
+    |        ^^^^^^^^^^^^
+
+warning: struct `TargetSampleRecord` is never constructed
+   --> src/bin/../resources.rs:567:8
+    |
+567 | struct TargetSampleRecord<'a> {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `TargetSampler` is never constructed
+   --> src/bin/../resources.rs:581:12
+    |
+581 | pub struct TargetSampler {
+    |            ^^^^^^^^^^^^^
+
+warning: associated items `start_for_target`, `finish`, and `stop_now` are never used
+   --> src/bin/../resources.rs:587:12
+    |
+586 | impl TargetSampler {
+    | ------------------ associated items in this implementation
+587 |     pub fn start_for_target(path: PathBuf, identity: TargetIdentity) -> std::io::Result<Self> {
+    |            ^^^^^^^^^^^^^^^^
+...
+705 |     pub fn finish(mut self) -> std::io::Result<Value> {
+    |            ^^^^^^
+...
+714 |     fn stop_now(&self) {
+    |        ^^^^^^^^
+
+warning: function `free_bytes` is never used
+   --> src/bin/../resources.rs:730:8
+    |
+730 | pub fn free_bytes(path: &Path) -> std::io::Result<u64> {
+    |        ^^^^^^^^^^
+
+warning: struct `Sampler` is never constructed
+   --> src/bin/../resources.rs:740:12
+    |
+740 | pub struct Sampler {
+    |            ^^^^^^^
+
+warning: associated items `start`, `start_with_pool`, `start_inner`, `finish`, and `stop_now` are never used
+   --> src/bin/../resources.rs:745:12
+    |
+744 | impl Sampler {
+    | ------------ associated items in this implementation
+745 |     pub fn start(path: PathBuf) -> std::io::Result<Self> {
+    |            ^^^^^
+...
+748 |     pub fn start_with_pool(path: PathBuf, pool: Arc<TelemetryMemoryPool>) -> std::io::Result<Self> {
+    |            ^^^^^^^^^^^^^^^
+...
+752 |     fn start_inner(path: PathBuf, lease: Option<PoolLease>) -> std::io::Result<Self> {
+    |        ^^^^^^^^^^^
+...
+816 |     pub fn finish(mut self) -> std::io::Result<Value> {
+    |            ^^^^^^
+...
+824 |     fn stop_now(&self) {
+    |        ^^^^^^^^
+
+warning: constant `TARGET_FD_CAP` is never used
+ --> src/bin/../resources/target_process.rs:7:7
+  |
+7 | const TARGET_FD_CAP: usize = 4096;
+  |       ^^^^^^^^^^^^^
+
+warning: struct `TargetIdentity` is never constructed
+  --> src/bin/../resources/target_process.rs:10:12
+   |
+10 | pub struct TargetIdentity {
+   |            ^^^^^^^^^^^^^^
+
+warning: struct `ParsedStat` is never constructed
+  --> src/bin/../resources/target_process.rs:16:8
+   |
+16 | struct ParsedStat {
+   |        ^^^^^^^^^^
+
+warning: struct `TargetCpu` is never constructed
+  --> src/bin/../resources/target_process.rs:26:8
+   |
+26 | struct TargetCpu {
+   |        ^^^^^^^^^
+
+warning: struct `TargetMemory` is never constructed
+  --> src/bin/../resources/target_process.rs:34:8
+   |
+34 | struct TargetMemory {
+   |        ^^^^^^^^^^^^
+
+warning: struct `TargetProcessRecord` is never constructed
+  --> src/bin/../resources/target_process.rs:42:19
+   |
+42 | pub(super) struct TargetProcessRecord {
+   |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `terminal_unavailable` is never used
+  --> src/bin/../resources/target_process.rs:68:19
+   |
+67 | impl TargetProcessRecord {
+   | ------------------------ method in this implementation
+68 |     pub(super) fn terminal_unavailable(&self) -> bool {
+   |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: associated functions `invalid`, `invalid_with_reads`, and `unsupported` are never used
+   --> src/bin/../resources/target_process.rs:74:8
+    |
+ 73 | impl TargetProcessRecord {
+    | ------------------------ associated functions in this implementation
+ 74 |     fn invalid(identity: TargetIdentity, reason: &'static str) -> Self {
+    |        ^^^^^^^
+...
+ 81 |     fn invalid_with_reads(
+    |        ^^^^^^^^^^^^^^^^^^
+...
+118 |     fn unsupported(identity: TargetIdentity) -> Self {
+    |        ^^^^^^^^^^^
+
+warning: function `discover_target_identity` is never used
+   --> src/bin/../resources/target_process.rs:127:8
+    |
+127 | pub fn discover_target_identity(pid: u32) -> io::Result<TargetIdentity> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `write_target_process_snapshot` is never used
+   --> src/bin/../resources/target_process.rs:155:8
+    |
+155 | pub fn write_target_process_snapshot(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `snapshot_for_target` is never used
+   --> src/bin/../resources/target_process.rs:163:15
+    |
+163 | pub(super) fn snapshot_for_target(identity: TargetIdentity) -> TargetProcessRecord {
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `sample_at_with_units` is never used
+   --> src/bin/../resources/target_process.rs:184:4
+    |
+184 | fn sample_at_with_units(
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `finish_sample` is never used
+   --> src/bin/../resources/target_process.rs:222:4
+    |
+222 | fn finish_sample(
+    |    ^^^^^^^^^^^^^
+
+warning: function `read_optional` is never used
+   --> src/bin/../resources/target_process.rs:369:4
+    |
+369 | fn read_optional(path: &Path) -> (Option<ProcText>, bool) {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `FdCount` is never constructed
+   --> src/bin/../resources/target_process.rs:376:8
+    |
+376 | struct FdCount {
+    |        ^^^^^^^
+
+warning: function `count_target_fds` is never used
+   --> src/bin/../resources/target_process.rs:381:4
+    |
+381 | fn count_target_fds(path: &Path) -> (FdCount, &'static str) {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `count_target_fds_capped` is never used
+   --> src/bin/../resources/target_process.rs:385:4
+    |
+385 | fn count_target_fds_capped(path: &Path, cap: usize) -> (FdCount, &'static str) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `read_stat` is never used
+   --> src/bin/../resources/target_process.rs:436:4
+    |
+436 | fn read_stat(proc_root: &Path, pid: u32) -> io::Result<ParsedStat> {
+    |    ^^^^^^^^^
+
+warning: function `text_bytes` is never used
+   --> src/bin/../resources/target_process.rs:453:4
+    |
+453 | fn text_bytes(text: &ProcText) -> &[u8] {
+    |    ^^^^^^^^^^
+
+warning: function `parse_proc_stat` is never used
+   --> src/bin/../resources/target_process.rs:461:4
+    |
+461 | fn parse_proc_stat(bytes: &[u8]) -> io::Result<ParsedStat> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `required_stat_field` is never used
+   --> src/bin/../resources/target_process.rs:522:4
+    |
+522 | fn required_stat_field(value: Option<&[u8]>) -> io::Result<&[u8]> {
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `invalid_stat` is never used
+   --> src/bin/../resources/target_process.rs:526:4
+    |
+526 | fn invalid_stat(message: &'static str) -> io::Error {
+    |    ^^^^^^^^^^^^
+
+warning: function `clock_ticks_per_second` is never used
+   --> src/bin/../resources/target_process.rs:530:4
+    |
+530 | fn clock_ticks_per_second() -> Option<u64> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `page_size_bytes` is never used
+   --> src/bin/../resources/target_process.rs:542:4
+    |
+542 | fn page_size_bytes() -> Option<u64> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "workspace-sampler-probe") generated 44 warnings (run `cargo fix --bin "workspace-sampler-probe" -p edinburgh-granular-v3` to apply 2 suggestions)
+warning: function `snapshot` is never used
+   --> src/bin/../resources.rs:185:8
+    |
+185 | pub fn snapshot() -> Value {
+    |        ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `write_workspace_snapshot` is never used
+   --> src/bin/../resources.rs:232:8
+    |
+232 | pub fn write_workspace_snapshot(root: &Path, output: impl Write) -> serde_json::Result<()> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "target-process-probe") generated 19 warnings (17 duplicates)
+warning: variable does not need to be mutable
+   --> src/bin/worker_remote_trace.rs:881:9
+    |
+881 |     let mut file = OpenOptions::new()
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `WorkerChunkUpload` is never constructed
+  --> src/bin/../worker_chunk_ipc.rs:34:12
+   |
+34 | pub struct WorkerChunkUpload {
+   |            ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `WorkerArtifactUpload` is never constructed
+  --> src/bin/../worker_chunk_ipc.rs:45:12
+   |
+45 | pub struct WorkerArtifactUpload {
+   |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `WorkerUploadRequest` is never used
+  --> src/bin/../worker_chunk_ipc.rs:55:10
+   |
+55 | pub enum WorkerUploadRequest {
+   |          ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ExtensionUploadCommand` is never constructed
+   --> src/bin/../worker_chunk_ipc.rs:189:12
+    |
+189 | pub struct ExtensionUploadCommand {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TraceControlCommand` is never constructed
+   --> src/bin/../worker_chunk_ipc.rs:194:12
+    |
+194 | pub struct TraceControlCommand {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: function `write_frame` is never used
+   --> src/bin/../worker_chunk_ipc.rs:228:4
+    |
+228 | fn write_frame(stream: &mut UnixStream, bytes: &[u8]) -> io::Result<()> {
+    |    ^^^^^^^^^^^
+
+warning: function `read_frame` is never used
+   --> src/bin/../worker_chunk_ipc.rs:239:4
+    |
+239 | fn read_frame(stream: &mut UnixStream) -> io::Result<Vec<u8>> {
+    |    ^^^^^^^^^^
+
+warning: function `read_frame_until_stopped` is never used
+   --> src/bin/../worker_chunk_ipc.rs:299:4
+    |
+299 | fn read_frame_until_stopped(stream: &mut UnixStream, stop: &AtomicBool) -> io::Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `upload` is never used
+   --> src/bin/../worker_chunk_ipc.rs:336:8
+    |
+336 | pub fn upload(request: &WorkerChunkUpload) -> io::Result<String> {
+    |        ^^^^^^
+
+warning: function `upload_artifact` is never used
+   --> src/bin/../worker_chunk_ipc.rs:340:8
+    |
+340 | pub fn upload_artifact(request: &WorkerArtifactUpload) -> io::Result<String> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `upload_request` is never used
+   --> src/bin/../worker_chunk_ipc.rs:344:4
+    |
+344 | fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
+    |    ^^^^^^^^^^^^^^
+
+warning: struct `WorkerChunkServer` is never constructed
+   --> src/bin/../worker_chunk_ipc.rs:585:12
+    |
+585 | pub struct WorkerChunkServer {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: associated items `start`, `start_with_trace_control`, `start_inner`, and `shutdown` are never used
+   --> src/bin/../worker_chunk_ipc.rs:591:12
+    |
+590 | impl WorkerChunkServer {
+    | ---------------------- associated items in this implementation
+591 |     pub fn start(
+    |            ^^^^^
+...
+599 |     pub fn start_with_trace_control(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+608 |     fn start_inner(
+    |        ^^^^^^^^^^^
+...
+768 |     pub fn shutdown(mut self) -> io::Result<()> {
+    |            ^^^^^^^^
+
+warning: function `validate_metadata` is never used
+   --> src/bin/../worker_chunk_ipc.rs:788:8
+    |
+788 | pub fn validate_metadata(request: &WorkerChunkUpload, campaign: &str) -> io::Result<()> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: function `validate_artifact_metadata` is never used
+   --> src/bin/../worker_chunk_ipc.rs:829:8
+    |
+829 | pub fn validate_artifact_metadata(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `ARTIFACT_CAP` is never used
+   --> src/bin/../worker_chunk_ipc.rs:873:11
+    |
+873 | pub const ARTIFACT_CAP: u64 = 64 * 1024 * 1024;
+    |           ^^^^^^^^^^^^
+
+warning: function `validate_key` is never used
+   --> src/bin/../worker_chunk_ipc.rs:875:4
+    |
+875 | fn validate_key(key: &str, campaign: &str) -> io::Result<()> {
+    |    ^^^^^^^^^^^^
+
+warning: function `validate_request` is never used
+   --> src/bin/../worker_chunk_ipc.rs:891:8
+    |
+891 | pub fn validate_request(request: &WorkerUploadRequest, campaign: &str) -> io::Result<()> {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `send_upload_until_available` is never used
+   --> src/bin/../worker_chunk_ipc.rs:898:4
+    |
+898 | fn send_upload_until_available(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `wait_for_reply` is never used
+   --> src/bin/../worker_chunk_ipc.rs:932:4
+    |
+932 | fn wait_for_reply<T>(
+    |    ^^^^^^^^^^^^^^
+
+warning: multiple fields are never read
+  --> src/bin/worker_remote_trace.rs:46:9
+   |
+44 | pub struct RemoteTraceResult {
+   |            ----------------- fields in this struct
+45 |     pub index: Value,
+46 |     pub helper_manifest: Value,
+   |         ^^^^^^^^^^^^^^^
+47 |     pub artifact_refs: Value,
+   |         ^^^^^^^^^^^^^
+48 |     pub collector_s3_status: Value,
+   |         ^^^^^^^^^^^^^^^^^^^
+49 |     pub upload_status: Value,
+   |         ^^^^^^^^^^^^^
+50 |     pub trace_complete: bool,
+   |         ^^^^^^^^^^^^^^
+51 |     pub complete: bool,
+52 |     pub archive_complete: bool,
+   |         ^^^^^^^^^^^^^^^^
+53 |     pub status: String,
+54 |     pub durable_chunks: Option<u32>,
+   |         ^^^^^^^^^^^^^^
+55 |     pub durable_bytes: Option<u64>,
+   |         ^^^^^^^^^^^^^
+56 |     pub failure: Option<String>,
+57 |     pub seal_ns: u64,
+   |         ^^^^^^^
+
+warning: value assigned to `complete` is never read
+    --> src/bin/remote_trace_session.rs:1471:13
+     |
+1471 |             complete = false;
+     |             ^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `start_internal` is never used
+    --> src/bin/telemetry_extension.rs:1526:8
+     |
+1526 | pub fn start_internal(pool: Arc<TelemetryMemoryPool>) -> Result<thread::JoinHandle<Result<()>>> {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `complete` is never used
+   --> src/bin/../collector_s3.rs:200:8
+    |
+107 | impl Capture {
+    | ------------ method in this implementation
+...
+200 |     fn complete(&self) -> bool {
+    |        ^^^^^^^^
+
+warning: function `trace_control` is never used
+   --> src/bin/../worker_chunk_ipc.rs:383:8
+    |
+383 | pub fn trace_control(request: &TraceControlRequest) -> io::Result<TraceControlReply> {
+    |        ^^^^^^^^^^^^^
+
+warning: function `trace_control_with_timeout` is never used
+   --> src/bin/../worker_chunk_ipc.rs:389:8
+    |
+389 | pub fn trace_control_with_timeout(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `campaign_from_key` is never used
+   --> src/bin/../worker_chunk_ipc.rs:500:4
+    |
+500 | fn campaign_from_key(key: &str) -> io::Result<&str> {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: associated function `start` is never used
+   --> src/bin/../worker_chunk_ipc.rs:591:12
+    |
+590 | impl WorkerChunkServer {
+    | ---------------------- associated function in this implementation
+591 |     pub fn start(
+    |            ^^^^^
+
+warning: function `parse_vm_size` is never used
+   --> src/bin/telemetry_extension_allocator.rs:209:4
+    |
+209 | fn parse_vm_size(status: &[u8]) -> Option<usize> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `trim_ascii` is never used
+   --> src/bin/telemetry_extension_allocator.rs:234:4
+    |
+234 | fn trim_ascii(mut value: &[u8]) -> &[u8] {
+    |    ^^^^^^^^^^
+
+warning: function `parse_vm_size_kib` is never used
+ --> src/bin/telemetry_process_limit.rs:4:4
+  |
+4 | fn parse_vm_size_kib(status: &[u8]) -> Result<u64, String> {
+  |    ^^^^^^^^^^^^^^^^^
+
+warning: function `select_limit` is never used
+  --> src/bin/telemetry_process_limit.rs:24:4
+   |
+24 | fn select_limit(requested: u64, inherited: libc::rlimit) -> Result<libc::rlimit, String> {
+   |    ^^^^^^^^^^^^
+
+warning: function `set_limit` is never used
+   --> src/bin/telemetry_process_limit.rs:129:8
+    |
+129 | pub fn set_limit(_: u64, _: &str) -> Result<(), String> {
+    |        ^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "remote-query-probe") generated 22 warnings (run `cargo fix --bin "remote-query-probe" -p edinburgh-granular-v3` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> src/bin/bootstrap.rs:403:9
+    |
+403 |     let mut file = std::fs::OpenOptions::new()
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `sampler_start_ns`
+   --> src/bin/bootstrap.rs:762:13
+    |
+762 |         let sampler_start_ns = 0;
+    |             ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_sampler_start_ns`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `edinburgh-granular-v3` (lib test) generated 3 warnings (3 duplicates)
+warning: `edinburgh-granular-v3` (bin "telemetry-extension") generated 16 warnings (4 duplicates)
+warning: unused variable: `frozen`
+    --> src/bin/bootstrap.rs:1160:26
+     |
+1160 |                     let (frozen,destination,identity)=edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+     |                          ^^^^^^ help: if this is intentional, prefix it with an underscore: `_frozen`
+
+warning: field `telemetry_pool` is never read
+   --> src/bin/bootstrap.rs:429:5
+    |
+423 | struct Worker {
+    |        ------ field in this struct
+...
+429 |     telemetry_pool: Arc<TelemetryMemoryPool>,
+    |     ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `deadline` is never read
+   --> src/bin/../worker_chunk_ipc.rs:198:9
+    |
+194 | pub struct TraceControlCommand {
+    |            ------------------- field in this struct
+...
+198 |     pub deadline: std::time::Instant,
+    |         ^^^^^^^^
+
+warning: field `complete` is never read
+  --> src/bin/worker_remote_trace.rs:51:9
+   |
+44 | pub struct RemoteTraceResult {
+   |            ----------------- field in this struct
+...
+51 |     pub complete: bool,
+   |         ^^^^^^^^
+
+warning: associated function `begin` is never used
+   --> src/bin/worker_remote_trace.rs:111:12
+    |
+110 | impl RemoteTrace {
+    | ---------------- associated function in this implementation
+111 |     pub fn begin(
+    |            ^^^^^
+
+warning: function `run_standalone` is never used
+    --> src/bin/telemetry_extension.rs:1555:8
+     |
+1555 | pub fn run_standalone(
+     |        ^^^^^^^^^^^^^^
+
+warning: function `configure_rust_allocator_cap` is never used
+    --> src/bin/telemetry_extension.rs:1565:4
+     |
+1565 | fn configure_rust_allocator_cap(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `report_rust_allocator` is never used
+    --> src/bin/telemetry_extension.rs:1583:4
+     |
+1583 | fn report_rust_allocator(
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `CAP_ENV` is never used
+  --> src/bin/telemetry_extension_allocator.rs:13:11
+   |
+13 | pub const CAP_ENV: &str = "GRANULAR_TELEMETRY_RUST_ALLOC_CAP_BYTES";
+   |           ^^^^^^^
+
+warning: method `write_report` is never used
+  --> src/bin/telemetry_extension_allocator.rs:57:12
+   |
+22 | impl CappedSystemAllocator {
+   | -------------------------- method in this implementation
+...
+57 |     pub fn write_report(&self, boundary: &str) {
+   |            ^^^^^^^^^^^^
+
+warning: fields `artifact_refs`, `collector_s3_status`, `trace_complete`, `durable_chunks`, `durable_bytes`, and `seal_ns` are never read
+  --> src/bin/worker_remote_trace.rs:47:9
+   |
+44 | pub struct RemoteTraceResult {
+   |            ----------------- fields in this struct
+...
+47 |     pub artifact_refs: Value,
+   |         ^^^^^^^^^^^^^
+48 |     pub collector_s3_status: Value,
+   |         ^^^^^^^^^^^^^^^^^^^
+49 |     pub upload_status: Value,
+50 |     pub trace_complete: bool,
+   |         ^^^^^^^^^^^^^^
+...
+54 |     pub durable_chunks: Option<u32>,
+   |         ^^^^^^^^^^^^^^
+55 |     pub durable_bytes: Option<u64>,
+   |         ^^^^^^^^^^^^^
+56 |     pub failure: Option<String>,
+57 |     pub seal_ns: u64,
+   |         ^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "remote-trace-probe") generated 23 warnings (22 duplicates)
+warning: function `upload_journal_status` is never used
+   --> src/bin/bootstrap.rs:257:4
+    |
+257 | fn upload_journal_status(archived: bool, observed_upload_records: Option<usize>) -> &'static str {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `telemetry_pool` is never read
+   --> src/bin/bootstrap.rs:429:5
+    |
+423 | struct Worker {
+    |        ------ field in this struct
+...
+429 |     telemetry_pool: Arc<TelemetryMemoryPool>,
+    |     ^^^^^^^^^^^^^^
+
+warning: constant `DEFAULT_CAP_BYTES` is never used
+  --> src/bin/telemetry_extension_allocator.rs:11:11
+   |
+11 | pub const DEFAULT_CAP_BYTES: usize = 31 * 1024 * 1024;
+   |           ^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_CAP_BYTES` is never used
+  --> src/bin/telemetry_extension_allocator.rs:12:7
+   |
+12 | const MAX_CAP_BYTES: usize = DEFAULT_CAP_BYTES;
+   |       ^^^^^^^^^^^^^
+
+warning: struct `CappedSystemAllocator` is never constructed
+  --> src/bin/telemetry_extension_allocator.rs:15:12
+   |
+15 | pub struct CappedSystemAllocator {
+   |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/bin/telemetry_extension_allocator.rs:23:18
+    |
+ 22 | impl CappedSystemAllocator {
+    | -------------------------- associated items in this implementation
+ 23 |     pub const fn new(limit: usize) -> Self {
+    |                  ^^^
+...
+ 35 |     pub fn set_limit_before_threads(&self, limit: usize) -> Result<(), &'static str> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 46 |     pub fn snapshot(&self) -> AllocatorSnapshot {
+    |            ^^^^^^^^
+...
+ 57 |     pub fn write_report(&self, boundary: &str) {
+    |            ^^^^^^^^^^^^
+...
+ 86 |     fn reserve(&self, amount: usize) -> bool {
+    |        ^^^^^^^
+...
+113 |     fn release(&self, amount: usize) {
+    |        ^^^^^^^
+...
+123 |     fn write_failure_report(&self, kind: AllocationFailureKind, requested_bytes: usize) {
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `format_failure_report` is never used
+   --> src/bin/telemetry_extension_allocator.rs:140:4
+    |
+140 | fn format_failure_report(
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `AllocationFailureKind` is never used
+   --> src/bin/telemetry_extension_allocator.rs:174:6
+    |
+174 | enum AllocationFailureKind {
+    |      ^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `as_bytes` is never used
+   --> src/bin/telemetry_extension_allocator.rs:180:8
+    |
+179 | impl AllocationFailureKind {
+    | -------------------------- method in this implementation
+180 |     fn as_bytes(self) -> &'static [u8] {
+    |        ^^^^^^^^
+
+warning: function `current_vm_size` is never used
+   --> src/bin/telemetry_extension_allocator.rs:205:4
+    |
+205 | fn current_vm_size() -> (bool, usize) {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `append` is never used
+   --> src/bin/telemetry_extension_allocator.rs:244:4
+    |
+244 | fn append(buffer: &mut [u8], length: &mut usize, bytes: &[u8]) {
+    |    ^^^^^^
+
+warning: function `append_number` is never used
+   --> src/bin/telemetry_extension_allocator.rs:250:4
+    |
+250 | fn append_number(buffer: &mut [u8], length: &mut usize, mut value: usize) {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `AllocatorSnapshot` is never constructed
+   --> src/bin/telemetry_extension_allocator.rs:268:12
+    |
+268 | pub struct AllocatorSnapshot {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: associated function `start_with_pool` is never used
+   --> src/bin/../resources.rs:748:12
+    |
+744 | impl Sampler {
+    | ------------ associated function in this implementation
+...
+748 |     pub fn start_with_pool(path: PathBuf, pool: Arc<TelemetryMemoryPool>) -> std::io::Result<Self> {
+    |            ^^^^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "target-process-probe" test) generated 5 warnings (4 duplicates)
+warning: `edinburgh-granular-v3` (bin "bootstrap" test) generated 14 warnings (2 duplicates) (run `cargo fix --bin "bootstrap" -p edinburgh-granular-v3 --tests` to apply 3 suggestions)
+warning: constant `CAP_ENV` is never used
+  --> src/bin/telemetry_extension_allocator.rs:13:11
+   |
+13 | pub const CAP_ENV: &str = "GRANULAR_TELEMETRY_RUST_ALLOC_CAP_BYTES";
+   |           ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `initialize` is never used
+   --> src/bin/telemetry_process_limit.rs:124:8
+    |
+124 | pub fn initialize() -> Result<(), String> {
+    |        ^^^^^^^^^^
+
+warning: field `deadline` is never read
+   --> src/bin/../worker_chunk_ipc.rs:198:9
+    |
+194 | pub struct TraceControlCommand {
+    |            ------------------- field in this struct
+...
+198 |     pub deadline: std::time::Instant,
+    |         ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `edinburgh-granular-v3` (bin "telemetry-memory-probe" test) generated 2 warnings
+warning: constant `MAX_CAP_BYTES` is never used
+  --> src/bin/telemetry_extension_allocator.rs:12:7
+   |
+12 | const MAX_CAP_BYTES: usize = DEFAULT_CAP_BYTES;
+   |       ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `set_limit_before_threads` is never used
+  --> src/bin/telemetry_extension_allocator.rs:35:12
+   |
+22 | impl CappedSystemAllocator {
+   | -------------------------- method in this implementation
+...
+35 |     pub fn set_limit_before_threads(&self, limit: usize) -> Result<(), &'static str> {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "remote-query-probe" test) generated 3 warnings (2 duplicates)
+warning: `edinburgh-granular-v3` (bin "telemetry-memory-probe") generated 8 warnings (6 duplicates)
+warning: `edinburgh-granular-v3` (bin "workspace-sampler-probe" test) generated 7 warnings (7 duplicates)
+warning: `edinburgh-granular-v3` (bin "remote-trace-probe" test) generated 4 warnings (4 duplicates)
+warning: `edinburgh-granular-v3` (bin "bootstrap") generated 42 warnings (29 duplicates)
+warning: `edinburgh-granular-v3` (bin "telemetry-extension" test) generated 3 warnings (3 duplicates)
+    Finished `test` profile [unoptimized] target(s) in 1m 46s
+     Running unittests src/lib.rs (target/debug/deps/edinburgh_granular_v3-39e8f4d78e7c6bda)
+     Running unittests src/bin/bootstrap.rs (target/debug/deps/bootstrap-beb4f53d94da68d5)
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=9 cap_bytes=32 live_bytes=24 high_water_bytes=24 denied_allocations=1 vm_size_available=0 vm_size_bytes=0
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=16 cap_bytes=32 live_bytes=24 high_water_bytes=24 denied_allocations=2 vm_size_available=0 vm_size_bytes=0
+     Running unittests src/bin/local_run.rs (target/debug/deps/local_run-976bac8ee65e44ed)
+     Running unittests src/bin/remote_query_probe.rs (target/debug/deps/remote_query_probe-94890cb9dc3a8215)
+     Running unittests src/bin/remote_trace_probe.rs (target/debug/deps/remote_trace_probe-4e2e6325fbb14a9e)
+     Running unittests src/bin/runtime_response_probe.rs (target/debug/deps/runtime_response_probe-09be36bc492d80fc)
+     Running unittests src/bin/target_process_probe.rs (target/debug/deps/target_process_probe-ac70c14634cd9ec7)
+     Running unittests src/bin/telemetry_extension_main.rs (target/debug/deps/telemetry_extension-f2d791a07e8ce930)
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=9 cap_bytes=32 live_bytes=24 high_water_bytes=24 denied_allocations=1 vm_size_available=0 vm_size_bytes=0
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=16 cap_bytes=32 live_bytes=24 high_water_bytes=24 denied_allocations=2 vm_size_available=0 vm_size_bytes=0
+     Running unittests src/bin/telemetry_memory_probe.rs (target/debug/deps/telemetry_memory_probe-ed60d2dd1da039c7)
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=9 cap_bytes=32 live_bytes=24 high_water_bytes=24 denied_allocations=1 vm_size_available=0 vm_size_bytes=0
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=16 cap_bytes=32 live_bytes=24 high_water_bytes=24 denied_allocations=2 vm_size_available=0 vm_size_bytes=0
+     Running unittests src/bin/workspace_sampler_probe.rs (target/debug/deps/workspace_sampler_probe-78bae768c4ff0bf7)
+     Running tests/execute_result_allocator_ownership.rs (target/debug/deps/execute_result_allocator_ownership-cfa378e4fd27035b)
+     Running tests/rust_instrumentation_fixture.rs (target/debug/deps/rust_instrumentation_fixture-0d638f9085826084)
+   Doc-tests edinburgh_granular_v3

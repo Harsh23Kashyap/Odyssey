@@ -1,0 +1,27 @@
+{
+  "status": "GO_EXACT_DEBUG_CACHE_RECLAIM",
+  "scope": "target/debug only; all originals remotely preserved with fresh S3-native FULL_OBJECT SHA and byte-identical every-member replay; no single-full-GET or build admission claim",
+  "independent_source_reviewer": "/root/bounded_build_route",
+  "review_revision": "Exact destination/source copy-intent binding added after review; all required evidence hashes explicitly included below.",
+  "reclaimer_sha256": "6b45fe1724fbda6f8f1dea53bb803779124be1c23e6d68399b3ba76b2a9df714",
+  "verification_terminal": "evidence/actions/f2283a8bae6b47fa8296403e4ec72ee9/terminal.json",
+  "native_copy_terminal": "evidence/actions/4c1686668a064183aa079ec34824a59b/terminal.json",
+  "evidence_hashes": {
+    "evidence/actions/f2283a8bae6b47fa8296403e4ec72ee9/terminal.json": "2106e1575df47463e01d03e3748b42f1e8a51c56eed710d218b4daf549b1c5fa",
+    "evidence/actions/4c1686668a064183aa079ec34824a59b/terminal.json": "1134875523844f158447828246804b3f30a10fbf57093be59062399c7a42983a",
+    "evidence/qualification/canonical-debug-cache-preservation-v3/intent.json": "80dee2d390ff3175d73dabd6322847ca83ed9c7c50e6275c38be0c883f9e81dc",
+    "evidence/qualification/canonical-debug-cache-preservation-v3/complete-intent.json": "b03f328031f6a4899ae05a9635a32172c018f4a6f3221029c85a821d8fc0f704",
+    "evidence/qualification/canonical-debug-cache-preservation-v3/complete-result.json": "93ba79eba5d33295419aa529b2e42e1df894c4c1931f7518e0692bd15c3fc786",
+    "evidence/qualification/canonical-debug-cache-preservation-v3/stream.py": "b352cff562684efa7299d38606a6f261c7986c7fffd41a6a4662d2bd8d8393dd",
+    "evidence/qualification/cache-archive-native-checksum-v1/copy-intent.json": "565fd75a4db84b03c62f83b1f57a78418d1c30aeb5cfab2419426b2eccb46ffe",
+    "evidence/qualification/cache-archive-native-checksum-v1/copy-response.json": "75479173776a7ef7744381f858a1a65f3535735cd8366b38d7e72de43d6b7f28",
+    "evidence/qualification/cache-archive-native-checksum-v1/native-full-sha-proof.json": "8d26ce00a2af4650423a7d5403e54d3d07890ae9b47b54648e64d67eb2f2a7aa",
+    "evidence/qualification/cache-archive-native-checksum-v1/gzip-header.json": "dfdf415962167675e623fa7d0192e19931fb566bac14694f9aa7e335cbf3a38d",
+    "evidence/qualification/cache-archive-local-regeneration-v2/regenerate.py": "37a9fb91a5de865e8ed70604a2f0775c47f58af22965066fa06d5acdaf722d77",
+    "evidence/qualification/cache-archive-local-regeneration-v2/test_regenerate.py": "577527c64fa6368959f93d1a68bd9ed80f9ada8aa792b8e41ea25b781d7bfeb4",
+    "evidence/qualification/cache-archive-local-regeneration-v2/actual-run-v1/intent.json": "e804f6c80e43bb585610c417d7e5e9d760552f74d5eb8f408a6b745e2098b424",
+    "evidence/qualification/cache-archive-local-regeneration-v2/actual-run-v1/header-input.json": "d88ccd096641b0dc43d938ae90afb1ce27d9c00bd1f903770b4dca6ca32e305a",
+    "evidence/qualification/cache-archive-local-regeneration-v2/actual-run-v1/report.json": "714651060ab849faf8bbf05dcbaa64c684d4d38db72c848ac48e7e3f5be76de2",
+    "evidence/qualification/cache-archive-local-regeneration-v2/actual-run-v1/combined-proof.json": "1bb9ee55056b518a47da086e8a78f131bfa3fbf75dd5f1714893d40b30bb8263"
+  }
+}

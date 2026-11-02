@@ -1,0 +1,16 @@
+{
+  "status": "STARTED_ONE_CONDITIONAL_COPY",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "source_key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/v3/fdfb583a-0e0b-4c67-871c-146c398b6e76/debug-cache.tar.gz",
+  "source_etag": "\"c681983cb839da4cf9c06c3810a34028-90\"",
+  "source_version_id": null,
+  "destination_key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/native-sha256-v1/665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e/44abca05-4ea0-41d6-a626-54b7da1668bc/debug-cache.tar.gz",
+  "expected_bytes": 751229078,
+  "expected_sha256": "665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e",
+  "checksum_algorithm": "SHA256",
+  "if_none_match": "*",
+  "source_if_match": "\"c681983cb839da4cf9c06c3810a34028-90\"",
+  "retry_allowed": false,
+  "documentation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html#copy-object-checksums",
+  "local_deletion": false
+}

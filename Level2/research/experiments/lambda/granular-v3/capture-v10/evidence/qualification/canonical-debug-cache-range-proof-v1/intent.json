@@ -1,0 +1,22 @@
+{
+  "status": "STARTED_RANGE_COMPLETE_ARCHIVE_VERIFICATION",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/v3/fdfb583a-0e0b-4c67-871c-146c398b6e76/debug-cache.tar.gz",
+  "expected_bytes": 751229078,
+  "expected_sha256": "665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e",
+  "head_before": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/v3/fdfb583a-0e0b-4c67-871c-146c398b6e76/debug-cache.tar.gz",
+    "expected_bucket_owner": "356764711652",
+    "bytes": 751229078,
+    "etag": "\"c681983cb839da4cf9c06c3810a34028-90\"",
+    "version_id": null,
+    "request_id": "BPP2R6NVGMFV37VW",
+    "retry_attempts": 0
+  },
+  "workers": 8,
+  "range_bytes": 1048576,
+  "reader_sha256": "70d4513086dea5e0a0969d32042629821189ff86fd603b8f5ac45c7766d9f647",
+  "single_full_get": false,
+  "local_source_retained": true
+}

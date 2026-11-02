@@ -462,7 +462,8 @@ class CampaignTests(unittest.TestCase):
                 if any(Path(arg).name == 'telemetry_limit_launcher.c' for arg in argv):
                     Path(argv[-1]).write_bytes(launcher_header)
             with patch.dict('os.environ', {'RUSTFLAGS':'-C opt-level=0', 'CARGO_PROFILE_RELEASE_OPT_LEVEL':'0',
-                                           'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS':'-C opt-level=0'}):
+                                           'CARGO_PROFILE_DEV_DEBUG':'0', 'CARGO_PROFILE_TEST_DEBUG':'0',
+                                           'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS':'-C opt-level=0'}, clear=True):
                 with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.source_identity', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.freeze_sources', return_value=freeze), patch('campaign.subprocess_checked', side_effect=fake_command):
                     build(root, root / 'action')
             manifest=json.loads((root/'evidence/build/manifest.json').read_text())
@@ -482,7 +483,8 @@ class CampaignTests(unittest.TestCase):
             self.assertEqual(manifest['bootstrap_build_profile'], {'package':'edinburgh-granular-v3','profile':'release','opt_level':3,'lto':'thin','codegen_units':1})
             self.assertEqual(manifest['extension_profile_override'], manifest['extension_command'][-1])
             self.assertEqual(manifest['profile_environment_policy']['removed_ambient_override_names'], [
-                'CARGO_PROFILE_RELEASE_OPT_LEVEL','CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS','RUSTFLAGS'])
+                'CARGO_PROFILE_DEV_DEBUG','CARGO_PROFILE_RELEASE_OPT_LEVEL','CARGO_PROFILE_TEST_DEBUG',
+                'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS','RUSTFLAGS'])
             cargo_calls=[argv for argv,_ in calls if 'telemetry-extension' in argv or 'bootstrap' in argv]
             self.assertEqual(len(cargo_calls),2)
             self.assertNotIn('--config', next(argv for argv in cargo_calls if 'bootstrap' in argv))
@@ -490,6 +492,8 @@ class CampaignTests(unittest.TestCase):
             for _, command_env in calls:
                 self.assertNotIn('RUSTFLAGS', command_env)
                 self.assertNotIn('CARGO_PROFILE_RELEASE_OPT_LEVEL', command_env)
+                self.assertNotIn('CARGO_PROFILE_DEV_DEBUG', command_env)
+                self.assertNotIn('CARGO_PROFILE_TEST_DEBUG', command_env)
                 self.assertNotIn('CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS', command_env)
             self.assertEqual(manifest['launcher_rlimit_as_bytes'],40*1024**2)
             self.assertEqual(manifest['remote_trace_memory_identity'],{

@@ -1,0 +1,29 @@
+{
+  "cancel_reason": null,
+  "child_pid": 4166,
+  "child_process_group": 4166,
+  "command_argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpXrYQjQ/bin/python",
+    "-B",
+    "evidence/qualification/integrated-repair-release-build-v2/freeze_then_build.py"
+  ],
+  "duration_monotonic_ns": null,
+  "ended_utc": null,
+  "floor_bytes": 51539607552,
+  "last_free_bytes": 54835642368,
+  "poll_ms": 100,
+  "prelaunch_free_bytes": 54835642368,
+  "process_exit_code": null,
+  "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "schema_version": 1,
+  "scope": "outer disk guard; only child process group is terminated",
+  "start_free_bytes": 54835646464,
+  "start_headroom_bytes": 1073741824,
+  "started_utc": "2026-11-02T20:34:58.223Z",
+  "status": "RUNNING",
+  "stop_headroom_bytes": 536870912,
+  "stop_threshold_bytes": 52076478464,
+  "storage_cancelled": false,
+  "termination_signal": null,
+  "work": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "NO_NEW_RELEASE_BUILD_EXISTING_FROZEN_GATE_SELECTED",
+  "controller_stdout": "ALREADY_COMPLETED_AND_VERIFIED",
+  "old_source_freeze": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "new_worker_build_claimed": false,
+  "followup": "Explicit freeze-source then build with new-manifest postcondition"
+}

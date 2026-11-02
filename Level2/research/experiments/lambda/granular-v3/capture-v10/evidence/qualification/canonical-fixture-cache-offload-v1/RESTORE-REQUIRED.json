@@ -1,0 +1,222 @@
+{
+  "status": "EXACT_DUPLICATE_FIXTURE_CACHE_RESTORATION_INDEX",
+  "files": [
+    {
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1792538042505403709,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 116223540,
+        "mode": 420,
+        "mtime_ns": 1792538042505366167,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1792523410295804528,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 115577792,
+        "mode": 420,
+        "mtime_ns": 1792523410295759028,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1792948226844264717,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 122370024,
+        "mode": 420,
+        "mtime_ns": 1792948226844221383,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/fixture/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026071643442097,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322352,
+        "mode": 420,
+        "mtime_ns": 1792948228351778112,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/fixture/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026072027406915,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322353,
+        "mode": 420,
+        "mtime_ns": 1792957368325490612,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/fixture/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026072417508959,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322354,
+        "mode": 420,
+        "mtime_ns": 1792957369935366730,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026072813724355,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322355,
+        "mode": 420,
+        "mtime_ns": 1792934063786148183,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/input/lineitem.parquet",
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026073257353809,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322357,
+        "mode": 420,
+        "mtime_ns": 1792934068639968006,
+        "nlink": 1,
+        "uid": 501
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+        "etag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+        "version_id": null,
+        "bytes": 231669547,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "checksum_type": "FULL_OBJECT"
+      },
+      "canonical_source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "restore_before_fixture_reuse": true
+    }
+  ],
+  "requires_hash_verified_restore_before_any_old_fixture_reuse": true
+}

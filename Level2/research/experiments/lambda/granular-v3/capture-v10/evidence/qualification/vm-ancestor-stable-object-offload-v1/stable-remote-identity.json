@@ -1,0 +1,52 @@
+{
+  "status": "FRESH_S3_IDENTITY_MATCHES_PRIOR_COMPLETE_ARCHIVE_PROOF",
+  "prior_full_proof_path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/remote-proof.bin",
+  "prior_full_proof_sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b",
+  "checked_fields": [
+    "ContentLength",
+    "ETag",
+    "VersionId",
+    "Metadata",
+    "ChecksumCRC32",
+    "ChecksumType",
+    "LastModified"
+  ],
+  "head": {
+    "ResponseMetadata": {
+      "RequestId": "18MPEDH3QN84AR9B",
+      "HostId": "ExLwcpkk2pmmWQxO7itNXnOpEJKAyWecEucTSxGrF9XFgWg35zvtAnb0ZK8fv8cKCKB3fIXZmev/Vlwz7km+FNqAtTqDaBGP",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amz-id-2": "ExLwcpkk2pmmWQxO7itNXnOpEJKAyWecEucTSxGrF9XFgWg35zvtAnb0ZK8fv8cKCKB3fIXZmev/Vlwz7km+FNqAtTqDaBGP",
+        "x-amz-request-id": "18MPEDH3QN84AR9B",
+        "server": "AmazonS3",
+        "date": "Mon, 02 Nov 2026 19:44:45 GMT",
+        "last-modified": "Sun, 01 Nov 2026 06:55:48 GMT",
+        "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+        "x-amz-checksum-crc32": "BMePnw==",
+        "x-amz-checksum-type": "FULL_OBJECT",
+        "x-amz-server-side-encryption": "AES256",
+        "x-amz-meta-sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+        "accept-ranges": "bytes",
+        "content-length": "1481913275",
+        "content-type": "binary/octet-stream"
+      },
+      "RetryAttempts": 0
+    },
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-01 06:55:48+00:00",
+    "ContentLength": 1481913275,
+    "ChecksumCRC32": "BMePnw==",
+    "ChecksumType": "FULL_OBJECT",
+    "ETag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+    "ContentType": "binary/octet-stream",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {
+      "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+    }
+  },
+  "checked_utc": "2026-11-02T19:44:44.951133+00:00",
+  "fresh_full_get": false,
+  "local_files_deleted": false,
+  "free_bytes": 51020902400
+}

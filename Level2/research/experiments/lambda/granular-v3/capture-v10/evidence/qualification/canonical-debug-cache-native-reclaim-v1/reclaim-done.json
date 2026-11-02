@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_ARCHIVED_DEBUG_CACHE_RECLAIMED",
+  "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target/debug",
+  "free_after": 56396328960,
+  "protected_sources_unchanged": true,
+  "single_full_get": false,
+  "archive_proof": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/cache-archive-local-regeneration-v2/actual-run-v1/combined-proof.json",
+  "build_admission": false
+}

@@ -1,0 +1,15 @@
+{
+  "status": "REVIEWED_TEMPORARY_CACHE_IDENTITY_PROTOCOL",
+  "basis": "Owner-approved S3-primary bounded local cache; genuine prior complete SHA/member proof plus fresh provider identity and current local full SHA. No archive write or benchmark invocation.",
+  "prior_full_proof_sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b",
+  "prior_index_sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472",
+  "fresh_full_get": false,
+  "scope": [
+    "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+    "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img"
+  ],
+  "residual_scope": "Normal trusted S3/account storage identity; unversioned object, no claim of Object Lock or protection against malicious provider/account rewrite.",
+  "reason": "Restore observed disk floor while retaining exact original content in the already fully verified content-addressed S3 archive. Slow redundant full re-read was explicitly interrupted; not converted to a success.",
+  "restore_required_before_vm_use": true,
+  "limits_unchanged": true
+}

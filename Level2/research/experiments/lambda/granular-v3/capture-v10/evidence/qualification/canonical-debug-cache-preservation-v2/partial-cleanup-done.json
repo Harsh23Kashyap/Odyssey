@@ -1,0 +1,8 @@
+{
+  "status": "ARCHIVE_CAP_REACHED",
+  "bytes": 536862720,
+  "sha256": "8d31e2f4cd86351eeb8dd0364a32c6387bf76a934fe9d2fd8aa0fe69a015dc04",
+  "originals_retained": true,
+  "recovery": "Remove incomplete regenerable derivative only; switch to bounded-memory streaming multipart preservation",
+  "free_after": 52381499392
+}

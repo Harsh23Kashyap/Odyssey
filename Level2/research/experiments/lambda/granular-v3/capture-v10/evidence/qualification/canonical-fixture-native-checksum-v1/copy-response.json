@@ -1,0 +1,24 @@
+{
+  "ResponseMetadata": {
+    "RequestId": "M2RZKYQS9YGG6Q37",
+    "HostId": "QfCI+hO/JAODVFLjiGsHV7CtkOe4ZCJbMIdgzelfDbBY7oS5Cj4bqSwfKFbCXT5/n6nrHD1OlT0aOXGaeo6mrCp/X08UjA4a",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amz-id-2": "QfCI+hO/JAODVFLjiGsHV7CtkOe4ZCJbMIdgzelfDbBY7oS5Cj4bqSwfKFbCXT5/n6nrHD1OlT0aOXGaeo6mrCp/X08UjA4a",
+      "x-amz-request-id": "M2RZKYQS9YGG6Q37",
+      "server": "AmazonS3",
+      "date": "Mon, 02 Nov 2026 20:09:31 GMT",
+      "x-amz-server-side-encryption": "AES256",
+      "content-length": "341",
+      "content-type": "application/xml"
+    },
+    "RetryAttempts": 0
+  },
+  "ServerSideEncryption": "AES256",
+  "CopyObjectResult": {
+    "ETag": "\"e905930bf4eb69bafa2c36ece0e9a58b\"",
+    "LastModified": "2026-11-02 20:09:31+00:00",
+    "ChecksumType": "FULL_OBJECT",
+    "ChecksumSHA256": "+xdFarix2hwsZWP3K3JT+smqml3iJr15tBosX+eCwVE="
+  }
+}

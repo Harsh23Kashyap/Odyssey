@@ -1,0 +1,18 @@
+{
+  "status": "S3_NATIVE_COPY_FULL_OBJECT_SHA256_VERIFIED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/native-sha256-v1/665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e/44abca05-4ea0-41d6-a626-54b7da1668bc/debug-cache.tar.gz",
+  "bytes": 751229078,
+  "sha256": "665b6e556cb91c964302326d2e5f0881fea706a9071f2693f681b20fcac6203e",
+  "etag": "\"c24e9c4ccc3f9fd49cc02fe73192b10e\"",
+  "version_id": null,
+  "copy_request_id": "RF4BNMBJATH44MJT",
+  "head_request_id": "YXJS51935NCSRQ5A",
+  "checksum_type": "FULL_OBJECT",
+  "checksum_sha256_base64": "ZltuVWy5HJZDAjJtLl8Igf6nBqkHHyaT9oGyD8rGID4=",
+  "service_computed": true,
+  "user_metadata_digest": false,
+  "single_full_get": false,
+  "original_source_untouched": true,
+  "local_originals_retained": true
+}

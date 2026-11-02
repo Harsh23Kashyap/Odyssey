@@ -1,0 +1,10 @@
+{
+  "guard_sha256": "333eef96e27a6ae910985cc45731e3034f8b765d47a0516081b337d433a55f32",
+  "floor_bytes": 51539607552,
+  "initial_margin_bytes": 3221225472,
+  "guard_launch_margin_bytes": 1073741824,
+  "guard_stop_margin_bytes": 536870912,
+  "poll_ms": 100,
+  "all_pinned_build_commands_unchanged": true,
+  "worker_reuse": false
+}

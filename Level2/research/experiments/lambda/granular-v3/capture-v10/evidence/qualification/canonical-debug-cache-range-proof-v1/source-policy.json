@@ -1,0 +1,6 @@
+{
+  "reader_sha256": "70d4513086dea5e0a0969d32042629821189ff86fd603b8f5ac45c7766d9f647",
+  "workers": 8,
+  "range_bytes": 1048576,
+  "scope": "Byte-complete conditional range archive verification; not single full GET; no deletion"
+}

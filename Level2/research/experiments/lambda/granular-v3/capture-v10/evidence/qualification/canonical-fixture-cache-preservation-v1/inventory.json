@@ -1,0 +1,307 @@
+{
+  "allocated_bytes": 1853358080,
+  "count": 8,
+  "dataset_manifest_path": "config/dataset-manifest.json",
+  "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "deletion_authorized": false,
+  "files": [
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1792538042505403709,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 116223540,
+        "mode": 420,
+        "mtime_ns": 1792538042505366167,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "fixture-plan",
+        "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/fixture-plan.json",
+        "sha256": "51a5f63748f4fea54c41e5ba00af7041395081c9e5ddf0aed44953ff98cb3d53"
+      },
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/preparation-manifest.json",
+        "sha256": "214659bce36714c22e19dabdc39cb251fb32152f3c813457b50f485fe45ad09b"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1792523410295804528,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 115577792,
+        "mode": 420,
+        "mtime_ns": 1792523410295759028,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "fixture-plan",
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/fixture-plan.json",
+        "sha256": "5ae6bd30302d1f747827583d2ac37fb282beb155e961ce5be5f3f30c5a8621d9"
+      },
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/preparation-manifest.json",
+        "sha256": "9d6f9dce28a84c1697dff82c0688690362e5d4fcfedd5a3d9125de9ce2c97884"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1792948226844264717,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 122370024,
+        "mode": 420,
+        "mtime_ns": 1792948226844221383,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "identity-lock",
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/identity-lock.json",
+        "sha256": "807ae3f6d2a30341e8020b70b37bfbebe52561152e5145928145db91dcd512cd"
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/preparation-manifest.json",
+        "sha256": "363a5ab22750d368c2fbd35d8d53a4522e8ac66f63eb798f148d64ff71c19ce0"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026071643442097,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322352,
+        "mode": 420,
+        "mtime_ns": 1792948228351778112,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "identity-lock",
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/fixture/identity-lock.json",
+        "sha256": "b89a0b73d3d43d4c139101788184657c6854779831faac879b3de1fa795d531b"
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/fixture/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/fixture/preparation-manifest.json",
+        "sha256": "e38152f0d893a36f67114702b804a0ec7b3906b67dd609001ff0cc2d2eec2590"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026072027406915,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322353,
+        "mode": 420,
+        "mtime_ns": 1792957368325490612,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "identity-lock",
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/fixture/identity-lock.json",
+        "sha256": "aae055e27f310d61e99d8029329dbbcf4f9f12181903ffa9fe8e8b3ee9652255"
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/fixture/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/fixture/preparation-manifest.json",
+        "sha256": "72c38bfa8a95e2686c3d2014b92ab8ce0e91acecc5b57bb612dcc17fd853c64f"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026072417508959,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322354,
+        "mode": 420,
+        "mtime_ns": 1792957369935366730,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "identity-lock",
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/fixture/identity-lock.json",
+        "sha256": "3319a11caa58f92f3fe265f2baa7914cba9a371262c994443c8bec70e33adba3"
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/fixture/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/fixture/preparation-manifest.json",
+        "sha256": "eb1bd6d71f07f86ff32ad7504eb6fcc6ee199c46a34acb5003844f60cace55a1"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026072813724355,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322355,
+        "mode": 420,
+        "mtime_ns": 1792934063786148183,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "identity-lock",
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/identity-lock.json",
+        "sha256": "68b56819afa4e8651cc2ea8eab3b808f647fc1fe2b2890f8bed9ee798e198dfa"
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/preparation-manifest.json",
+        "sha256": "69cc6b7d6e95eafb4a5288fd72b12f94ffccfb0b90f5e369f1f79dd1dbe3254c"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    },
+    {
+      "bytes": 231669547,
+      "canonical_remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 231669547,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "restore_before_fixture_reuse": true,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "version_id": null
+      },
+      "current_local_sha256": null,
+      "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "metadata": {
+        "allocated_bytes": 231669760,
+        "ctime_ns": 1793026073257353809,
+        "dev": 16777231,
+        "gid": 20,
+        "inode": 123322357,
+        "mode": 420,
+        "mtime_ns": 1792934068639968006,
+        "nlink": 1,
+        "uid": 501
+      },
+      "origin_binding": {
+        "kind": "identity-lock",
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/identity-lock.json",
+        "sha256": "87935534df5f296cb93a3f041829853cd2aba9203ccfcb35d20f08ad1ef2dc56"
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/input/lineitem.parquet",
+      "source_manifest_member": {
+        "member_path": "input/lineitem.parquet",
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/preparation-manifest.json",
+        "sha256": "863a8b28c6a5f93e179cb8f4f1090a07ac3e102fb30faea6c98591686d8fac3a"
+      },
+      "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet"
+    }
+  ],
+  "local_hash_verification_required_before_review": true,
+  "logical_bytes": 1853356376,
+  "logical_capacity_shortfall_bytes": 294127272,
+  "remote_range_proof_required": "remote-proof.json",
+  "remote_range_proof_status_required": "FRESH_CANONICAL_INPUT_RANGE_SHA256_VERIFIED_NOT_SINGLE_FULL_GET",
+  "requested_build_room_bytes": 2147483648,
+  "restore_before_fixture_reuse": true,
+  "schema_version": 1,
+  "scope": "lineitem.parquet only under memory-probe and platform-group-allocation-v1",
+  "status": "FIXED_CANONICAL_FIXTURE_COPY_INVENTORY_HASH_PENDING"
+}

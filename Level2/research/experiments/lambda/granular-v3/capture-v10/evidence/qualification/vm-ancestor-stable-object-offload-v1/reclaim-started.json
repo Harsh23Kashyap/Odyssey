@@ -1,0 +1,34 @@
+{
+  "status": "STARTED",
+  "files": [
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "bytes": 1086193664,
+      "sha256": "db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb",
+      "dev": 16777231,
+      "inode": 130943709,
+      "mode": 384
+    },
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "bytes": 621284352,
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "dev": 16777231,
+      "inode": 130943717,
+      "mode": 420
+    }
+  ],
+  "archive": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1481913275,
+    "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/archive.tar.gz",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+    "version_id": null
+  },
+  "free_before": 50990915584,
+  "restore_order": [
+    "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+    "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2"
+  ]
+}

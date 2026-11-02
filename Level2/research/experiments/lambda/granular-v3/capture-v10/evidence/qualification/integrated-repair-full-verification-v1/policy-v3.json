@@ -1,0 +1,16 @@
+{
+  "guard_sha256": "333eef96e27a6ae910985cc45731e3034f8b765d47a0516081b337d433a55f32",
+  "floor_bytes": 51539607552,
+  "start_margin_bytes": 1073741824,
+  "stop_margin_bytes": 536870912,
+  "poll_ms": 100,
+  "all_canonical_checks_retained": true,
+  "test_debug_symbols": false,
+  "test_incremental": false,
+  "release_profile_unchanged": true,
+  "status": "PREPARED_NOT_EXECUTED",
+  "preflight_margin_bytes": 3221225472,
+  "guard_policy": "Unchanged qualified guard 1GiB start/512MiB cancellation; separate stricter 3GiB runner preflight",
+  "preservation_scope": "Cache native full-SHA/member-replay reclaim; VM stable-object offload with prior full proof; exact duplicate fixture inputs source retained.",
+  "runtime_workload_or_memory_caps_changed": false
+}

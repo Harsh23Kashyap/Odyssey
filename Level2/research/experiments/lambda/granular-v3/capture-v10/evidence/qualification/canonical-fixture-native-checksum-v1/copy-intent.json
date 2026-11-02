@@ -1,0 +1,13 @@
+{
+  "status": "STARTED_ONE_CONDITIONAL_COPY",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "source_key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+  "source_etag": "\"4f5e695852ce75e3f104686752261beb-28\"",
+  "destination_key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-fixture-cache/native-sha256-v1/fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151/8bb90fe7-d4f9-4230-9851-a9900cfbe2e5/lineitem.parquet",
+  "expected_bytes": 231669547,
+  "expected_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+  "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "retry_allowed": false,
+  "local_deletion": false,
+  "source_untouched": true
+}

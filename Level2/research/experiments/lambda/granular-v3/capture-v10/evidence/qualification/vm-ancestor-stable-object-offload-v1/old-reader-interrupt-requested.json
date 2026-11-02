@@ -1,0 +1,6 @@
+{
+  "status": "INTERRUPT_REQUESTED_FOR_OWNED_READ_ONLY_GET",
+  "pid": 84149,
+  "reason": "Slow full-object re-read; fresh server identity matches already verified historical complete archive. Prepare reviewed temporary cache recovery to restore floor, retaining original full proof and no fresh full-GET claim.",
+  "no_query_invocation": true
+}

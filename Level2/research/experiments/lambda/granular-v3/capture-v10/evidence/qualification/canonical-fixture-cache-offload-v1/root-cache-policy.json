@@ -1,0 +1,20 @@
+{
+  "status": "GO_EXACT_CURRENT_PHASE_DUPLICATE_INPUT_CACHE_OFFLOAD",
+  "scope": [
+    "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/lineitem.parquet",
+    "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/lineitem.parquet",
+    "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/lineitem.parquet",
+    "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/fixture/input/lineitem.parquet",
+    "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/fixture/input/lineitem.parquet",
+    "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/fixture/input/lineitem.parquet",
+    "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/input/lineitem.parquet",
+    "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/input/lineitem.parquet"
+  ],
+  "basis": "Owner-approved S3-primary bounded cache; all selected copies are current-phase fixture input duplicates of the untouched canonical input. Fresh S3-native FULL_OBJECT SHA equals frozen dataset SHA and current complete local hashes. Preserve every local path through explicit restore pointers; no source/config/manifest deletion.",
+  "native_proof_sha256": "b4410792e1a7f680690a0164e3bb9c1047b52963a2669dd7a2c72f8615485688",
+  "local_verification_sha256": "3b5a87a8edd73867e2d832f085f9b45950595da732f9ca740df75e356db314a4",
+  "inventory_sha256": "ccc984bfebac3b77987851d132e976f95d16c3ccfde14682581367c0ca64f204",
+  "single_full_get": false,
+  "local_original_dataset_untouched": true,
+  "limits_unchanged": true
+}

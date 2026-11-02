@@ -1,0 +1,8 @@
+{
+  "status": "INCOMPLETE_GENERATED_ARCHIVE_CAP_REACHED",
+  "bytes": 536862720,
+  "sha256": "bd8854093bbf4cda455513cb368e66975b6f57de9fe1d4054d3c12ee34a715ac",
+  "source_untouched": true,
+  "reason": "Remove only failed regenerable compressed derivative; original target files and full inventory remain",
+  "before_free_bytes": 51860254720
+}

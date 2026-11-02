@@ -1,0 +1,6 @@
+{
+  "status": "INTERRUPT_REQUESTED_FOR_READ_ONLY_POSTUPLOAD_VERIFY",
+  "pid": 82291,
+  "reason": "Replace slow single-connection re-read with independently reviewed full-byte conditional parallel-range verifier. Completed upload retained; all original compiler bytes retained; original verification will be recorded interrupted, not successful.",
+  "no_query_invocation": true
+}

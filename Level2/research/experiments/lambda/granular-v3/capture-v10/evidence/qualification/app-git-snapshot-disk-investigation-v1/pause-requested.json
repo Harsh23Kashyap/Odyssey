@@ -1,0 +1,15 @@
+{
+  "status": "REVERSIBLE_SIGSTOP_REQUESTED",
+  "pid": 88308,
+  "parent_pid": 1399,
+  "parent_kind": "Codex Service",
+  "operation": "git add",
+  "repository": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+  "reason": "Disk headroom repeatedly fell while no phase compiler/archive spool was active. Same-repository app-owned Git add has been CPU-active more than seven minutes; pause while diagnosing growth. No index/object changes, deletion, reset or service termination requested.",
+  "resume_command": [
+    "kill",
+    "-CONT",
+    "88308"
+  ],
+  "command_sha256": "86f5374f82786a19d76d850b25ae82cb8491a4b2014287b001f7479ed2d2d7d1"
+}
