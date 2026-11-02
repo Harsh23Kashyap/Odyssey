@@ -1,0 +1,31 @@
+{
+  "status": "SINGLE_LOCAL_CAPTURE_MEMORY_OBSERVATIONS_NOT_WARM_ADMISSION",
+  "worker_telemetry_heap": {
+    "allocatable_bytes": 16777160,
+    "capacity_bytes": 16777216,
+    "charged_live_bytes": 1757216,
+    "charged_peak_bytes": 5555952,
+    "denied_allocations": 0,
+    "fixed_metadata_bytes": 56,
+    "live_values_are_per_query": false,
+    "measurement_scope": "WORKER_PROCESS_LIFETIME_CUMULATIVE",
+    "peak_scope": "PROCESS_LIFETIME_NOT_QUERY",
+    "requested_live_bytes": 910622,
+    "requested_peak_bytes": 5402082,
+    "snapshot_boundary": "AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD"
+  },
+  "helper_allocator_and_limit_lines": [
+    "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512",
+    "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18178048",
+    "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only",
+    "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=84579 high_water_bytes=9589803 denied_allocations=0 coverage=rust_global_alloc_only"
+  ],
+  "trace_integrity": {
+    "complete": true,
+    "events": 178289,
+    "errors": [],
+    "unfinished_spans": 0
+  },
+  "warm_stability_proven": false,
+  "main_admission": false
+}

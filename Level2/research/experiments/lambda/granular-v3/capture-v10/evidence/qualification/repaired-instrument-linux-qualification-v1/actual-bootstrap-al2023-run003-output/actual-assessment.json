@@ -1,0 +1,16 @@
+{
+  "status": "LOCAL_AL2023_Q6_FUNCTIONAL_CAPTURE_VERIFIED_NOT_ADMISSION",
+  "archive_sha256": "014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795",
+  "archive_bytes": 3054440,
+  "guest_exit_code": 0,
+  "query_success": true,
+  "correctness_success": true,
+  "trace_complete": true,
+  "archive_complete": true,
+  "cleanup_success": true,
+  "platform_join_complete": false,
+  "benchmark_eligible": false,
+  "verified_mock_put_objects": 34,
+  "helper_status": "COMPLETE",
+  "main_campaign_admission": false
+}

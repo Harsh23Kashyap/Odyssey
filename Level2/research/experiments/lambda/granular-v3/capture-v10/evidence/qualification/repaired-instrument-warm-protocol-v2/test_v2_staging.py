@@ -1,4 +1,6 @@
 import ast,importlib.util,json,subprocess,sys,tempfile,hashlib
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 v1=ROOT/"evidence/qualification/repaired-instrument-warm-protocol-v1"
@@ -50,6 +52,76 @@ class V2StagingTests(__import__("unittest").TestCase):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td)/"input-manifest.json";got=stage.write_manifest(p,{"status":"INPUT_BUNDLE_STAGED_NOT_RUN","files":[]})
    self.assertTrue(p.read_bytes().endswith(b"\n"));self.assertEqual(json.loads(p.read_text()),got)
+ def test_actual_and_prepared_build_receipts_bind_binary_source_and_cargo_inputs(self):
+  result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
+  binary=ROOT/result["path"]
+  identity=stage.verify_probe_build_identity(binary,result["sha256"])
+  self.assertEqual(identity["probe_sha256"],"b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01")
+  self.assertEqual(identity["probe_source_v2_sha256"],"f9915cf63a6250342d02d94d35a2a1a8689b35c8dd565d6a44d0a2685983bad8")
+  self.assertEqual(identity["prepared_build_receipt_sha256"],hashlib.sha256((HERE/"build-input-v2/prepared-build.json").read_bytes()).hexdigest())
+ def test_receipt_source_or_prepared_cargo_tampering_is_rejected(self):
+  result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
+  binary=ROOT/result["path"]
+  with tempfile.TemporaryDirectory() as td:
+   td=Path(td);actual=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
+   actual["probe_source_v2_sha256"]="0"*64;bad_actual=td/"actual.json";bad_actual.write_text(json.dumps(actual))
+   with self.assertRaisesRegex(ValueError,"ACTUAL_V2_BUILD_RECEIPT_HASH"):
+    stage.verify_probe_build_identity(binary,result["sha256"],actual_path=bad_actual)
+   prepared=json.loads((HERE/"build-input-v2/prepared-build.json").read_text())
+   prepared["cargo_lock_sha256"]="0"*64;bad_prepared=td/"prepared.json";bad_prepared.write_text(json.dumps(prepared))
+   with self.assertRaisesRegex(ValueError,"PREPARED_V2_BUILD_RECEIPT_HASH"):
+    stage.verify_probe_build_identity(binary,result["sha256"],prepared_path=bad_prepared)
+ def test_v2_source_and_staged_cargo_identities_reject_tampering(self):
+  result=json.loads((HERE/"build-actual-v1/build-result.json").read_text());binary=ROOT/result["path"]
+  with tempfile.TemporaryDirectory() as td:
+   bad=Path(td)/"altered.rs";bad.write_bytes((HERE/"source/warm_protocol_probe.rs").read_bytes()+b"\n")
+   with patch.object(stage,"V2_SOURCE",bad):
+    with self.assertRaisesRegex(ValueError,"V2_PROBE_SOURCE_EXPECTED_HASH"):
+     stage.verify_probe_build_identity(binary,result["sha256"])
+   bad_manifest=Path(td)/"Cargo.toml";bad_manifest.write_bytes((HERE/"source/Cargo.toml").read_bytes()+b"\n")
+   with patch.object(stage,"V2_CARGO_TOML",bad_manifest):
+    with self.assertRaisesRegex(ValueError,"V2_SOURCE_CARGO_MANIFEST_MISMATCH"):
+     stage.verify_probe_build_identity(binary,result["sha256"])
+   bad_lock=Path(td)/"Cargo.lock";bad_lock.write_bytes((HERE/"source/Cargo.lock").read_bytes()+b"\n")
+   with patch.object(stage,"V2_CARGO_LOCK",bad_lock):
+    with self.assertRaisesRegex(ValueError,"V2_SOURCE_CARGO_LOCK_MISMATCH"):
+     stage.verify_probe_build_identity(binary,result["sha256"])
+ def test_aggregate_headroom_refuses_before_destination_mutation(self):
+  result=json.loads((HERE/"build-actual-v1/build-result.json").read_text())
+  binary=ROOT/result["path"]
+  paths,expected,_=stage.collect_paths(binary,result["sha256"])
+  self.assertEqual(set(paths),set(expected))
+  self.assertIn("pressure_fixture.py",expected);self.assertIn("run_matrix.py",expected)
+  payload=stage.required_stage_bytes(paths);below=stage.REQUIRED_FREE_BYTES+payload-1
+  with tempfile.TemporaryDirectory() as td:
+   destination=Path(td)/"must-not-be-created"
+   fake=SimpleNamespace(free=below,total=below,used=0)
+   with patch.object(stage.shutil,"disk_usage",return_value=fake):
+    with self.assertRaisesRegex(ValueError,"aggregate bundle"):
+     stage.stage(destination,binary,result["sha256"])
+   self.assertFalse(destination.exists())
+ def test_full_tiny_stage_copies_every_authorized_input_and_verifies_manifest(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);a=root/"probe";b=root/"fixture"
+   a.write_bytes(b"tiny executable");b.write_bytes(b"tiny fixture")
+   paths={"probe/bootstrap":a,"pressure_fixture.py":b}
+   expected={key:hashlib.sha256(value.read_bytes()).hexdigest() for key,value in paths.items()}
+   identity={"probe_sha256":expected["probe/bootstrap"],"probe_source_v2_sha256":"1"*64,
+    "prepared_build_receipt_sha256":"2"*64,"actual_build_receipt_sha256":"3"*64}
+   dest=root/"tiny-bundle"
+   fake=SimpleNamespace(free=stage.REQUIRED_FREE_BYTES+4*1024*1024,total=10**12,used=0)
+   with patch.object(stage,"collect_paths",return_value=(paths,expected,identity)),patch.object(stage.shutil,"disk_usage",return_value=fake):
+    manifest=stage.stage(dest,a,identity["probe_sha256"])
+   self.assertEqual(manifest["staged_payload_bytes"],len(b"tiny executable")+len(b"tiny fixture"))
+   self.assertEqual(hashlib.sha256((dest/"probe/bootstrap").read_bytes()).hexdigest(),expected["probe/bootstrap"])
+   self.assertTrue((dest/"probe/bootstrap").stat().st_mode & 0o111)
+   verifier=v1/"verify_input_bundle.py"
+   checked=subprocess.run([sys.executable,str(verifier),str(dest)],check=True,capture_output=True,text=True)
+   self.assertIn("INPUT_BUNDLE_VERIFIED",checked.stdout)
+ def test_exact_aggregate_headroom_threshold_is_accepted(self):
+  self.assertEqual(stage.require_aggregate_headroom(stage.REQUIRED_FREE_BYTES+17,17),stage.REQUIRED_FREE_BYTES+17)
+  with self.assertRaisesRegex(ValueError,"aggregate bundle"):
+   stage.require_aggregate_headroom(stage.REQUIRED_FREE_BYTES+16,17)
  def test_stager_requires_rebuilt_v2_binary_and_refuses_existing_destination(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);binary=root/"probe";binary.write_bytes(b"tiny")

@@ -1,0 +1,10 @@
+{
+  "status": "RESULT_ARCHIVE_S3_FULL_SHA_VERIFIED_LOCAL_RETAINED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/repaired-al2023-run003/014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795/a8d4da3fb55f458ab98450f34cb54fd2/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+  "bytes": 3054440,
+  "sha256": "014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795",
+  "etag": "\"1604529ea50f9c7d2f3bab283a2fa4e9\"",
+  "version_id": null,
+  "checksum_type": "FULL_OBJECT"
+}

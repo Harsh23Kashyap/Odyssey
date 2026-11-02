@@ -7,3 +7,5 @@ build_probe_v2.py prepares content-bound offline cargo-lambda build inputs only.
 prepare_vm_sources_v2.py generates no-NIC AL2023 scenario scripts with the pinned AL2023 image and Python overlay, bounded disk/VM guards, explicit /var/lang Python environment, /opt/granular-telemetry/telemetry-extension helper bind, container OS/glibc/ELF runtime capture, and TLS setup receipt. Generated scripts are preparation only.
 
 Tests parse the actual fixture's declared source paths against the frozen source bundle and execute the embedded TLS receipt code on tiny local files. No source bundle is staged by these tests.
+
+The v2 stager pins the prepared and actual build receipt digests, probe binary/source identities, generated Cargo inputs, frozen source/build manifests, and v2 source Cargo files. Before creating the destination it totals every staged file plus a 2 MiB manifest/filesystem margin and requires that payload above the fixed floor plus 3 GiB. It rechecks remaining payload headroom before each copy and reserves the manifest margin through the final manifest write.

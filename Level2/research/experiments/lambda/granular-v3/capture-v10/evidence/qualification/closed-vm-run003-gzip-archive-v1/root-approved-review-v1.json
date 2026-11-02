@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "ROOT_APPROVED_EXACT_RUN003_VM_LEAF_GZIP_ARCHIVE",
+  "scope": "S3 preservation only; original leaf retained; no Lambda dispatch",
+  "source_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-work/fresh-overlay.qcow2",
+  "source_bytes": 1270087680,
+  "source_sha256": "f1d126a3718aae65a34ed90f20ede68be0dcc38256980e94334dad6023266b98",
+  "parent_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "workflow_sha256": "bd7c198997cae8b0eb44c18404e6c73d6d2d88d389afdcd10e2d26e23b3b7cde",
+  "run_terminal_action_id": "7360b7e100ec4b31922620dbe04922c9",
+  "execute_authorized": true,
+  "source_reclaim_permitted": false,
+  "test_action": "06e1a785ee3e450c9b321a1253ada418"
+}
