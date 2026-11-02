@@ -1,0 +1,11 @@
+{
+  "status": "MISSING_PS_DEPENDENCY_IN_FIXTURE_COORDINATOR",
+  "image_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "inspection": "all pinned image manifest layer member names checked",
+  "bin_ps_present": false,
+  "usr_bin_ps_present": false,
+  "affected_component": "run_matrix.py process-group teardown audit",
+  "required_correction": "bounded Linux procfs process-group inspection",
+  "production_instrument_changed": false,
+  "main_admission": false
+}

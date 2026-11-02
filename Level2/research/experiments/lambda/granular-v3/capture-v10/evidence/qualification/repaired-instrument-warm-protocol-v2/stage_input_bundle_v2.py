@@ -14,9 +14,11 @@ ACTUAL_BUILD=HERE/"build-actual-v1/build-result.json"
 V2_SOURCE=HERE/"source/warm_protocol_probe.rs"
 V2_CARGO_TOML=HERE/"source/Cargo.toml"
 V2_CARGO_LOCK=HERE/"source/Cargo.lock"
+V2_RUN_MATRIX=HERE/"run_matrix.py"
 EXPECTED_SOURCE_CARGO_TOML="f849a6d6bf69da100e8118dec96c8730b2b41b4c5b4de70975372e6407ed80f1"
 EXPECTED_PROBE_BINARY_SHA256="b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01"
 EXPECTED_PROBE_SOURCE_SHA256="f9915cf63a6250342d02d94d35a2a1a8689b35c8dd565d6a44d0a2685983bad8"
+EXPECTED_RUN_MATRIX_SHA256="141439428068980718e500431c294222131d99788301d135ab26fb313d09a764"
 EXPECTED_PREPARED_RECEIPT_SHA256="dea3e004efecf7559919d140e76cb1633a9277f1ccbc7e45682c61339accf879"
 EXPECTED_ACTUAL_RECEIPT_SHA256="0f00b15efebbdbfca3affb25a04a90efd067cc6cbeb20e7fe923ef86632a3e31"
 EXPECTED_PREPARED_PROJECT_MANIFEST_SHA256="57ce952cb6e7ffc92a7f13328dafb5c117e3c8a96360aab889aee0f1f8eb6bf3"
@@ -112,11 +114,12 @@ def collect_paths(probe_binary,probe_sha256):
  paths={"probe/bootstrap":Path(probe_binary),
   "candidate/telemetry-extension/bootstrap":ROOT/plan["bindings"]["helper"]["path"],
   "candidate/telemetry-limit-launcher":ROOT/plan["bindings"]["launcher"]["path"],
-  "pressure_fixture.py":V1/"source/pressure_fixture.py","run_matrix.py":V1/"run_matrix.py",
+  "pressure_fixture.py":V1/"source/pressure_fixture.py","run_matrix.py":V2_RUN_MATRIX,
   "source/warm_protocol_probe.rs":V2_SOURCE,"Cargo.toml":V2_CARGO_TOML,"Cargo.lock":V2_CARGO_LOCK,
   "current-binding-plan-v6.json":V1/"current-binding-plan-v6.json",
   "verify_input_bundle.py":V1/"verify_input_bundle.py"}
  expected={"probe/bootstrap":probe_identity["probe_sha256"],
+  "run_matrix.py":EXPECTED_RUN_MATRIX_SHA256,
   "candidate/telemetry-extension/bootstrap":binding.EXPECTED["helper"],
   "candidate/telemetry-limit-launcher":binding.EXPECTED["launcher"],
   "source/warm_protocol_probe.rs":probe_identity["probe_source_v2_sha256"],
