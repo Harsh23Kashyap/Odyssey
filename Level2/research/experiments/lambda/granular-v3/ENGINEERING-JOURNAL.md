@@ -11,7 +11,7 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; readiness, stress, readiness-platform and operator-mapping renewals have passed; Stress-platform and calibration zero-dispatch renewals have also passed. Platform-calibration validation is running; full overhead/fault qualification remains pending.
-- **Current checkpoint and next dependencies:** Readiness, stress, platform-readiness, platform-stress, operator mapping and calibration renewals passed. Calibration native action `8b75c7ae0331485aa3d377e8ccc4dd15` completed with 47 complete cells, 37 carryforwards, one capped incomplete cell and zero new dispatches; independent review passed. Platform-calibration native action 5cae3fc4aa99409f95af0a1c4a99e7c9 and outer ee8248723d054a3da5b08ee0f24f8f3e succeeded. Its gate is issued and independent actual-result review passed (0f72a687853c14e663c4acf072bff471503635f1ff66736190efb99320d179f0). The first one-attempt overhead subject is being prepared through ordinary preflight, without dispatch. Main admission remains false.
+- **Current checkpoint and next dependencies:** Readiness, stress, platform-readiness, platform-stress, operator mapping and calibration renewals passed. Calibration native action `8b75c7ae0331485aa3d377e8ccc4dd15` completed with 47 complete cells, 37 carryforwards, one capped incomplete cell and zero new dispatches; independent review passed. Platform-calibration native action 5cae3fc4aa99409f95af0a1c4a99e7c9 and outer ee8248723d054a3da5b08ee0f24f8f3e succeeded. Its gate is issued and independent actual-result review passed (0f72a687853c14e663c4acf072bff471503635f1ff66736190efb99320d179f0). The fresh one-attempt overhead subject-2 passed preparation and independent review; its exact execution is now in native preflight (session89587). No overhead ledger was present at the latest check, so dispatch is not yet established. Main admission remains false.
 - **Current storage qualification:** V4 native action `a0d8f1f463684733b440b84a6af5b2d9` completed 32 selected private APFS destinations. Independent post-apply review verified all 66 output hashes, 32 STARTED/DONE pairs, all source/destination bytes and metadata, private destination inodes and absent staging paths. Source paths remain retained. Fresh free space at the review was 53,033,611,264 bytes, 1,494,003,712 bytes above the unchanged 51,539,607,552-byte dispatch floor. This is a point measurement with concurrent work, not an isolated net-gain claim or query admission. V3 remains rejected; V4 verifies the genuine 104 historical saved input bodies and explicitly preserves the 13 historical snapshot omissions. Earlier V2 recovery and its 13 destinations remain intact.
 - **Next scientific work:** Finish platform-calibration, reviewed overhead/fault capture and platform joins, then native qualification, auxiliary experiments, discovery, model fitting and freeze, confirmation, reserve capture without inspection, archive/replay/report completion and scoped cleanup. No overall percentage or finish date is presently supported by documented milestone weights and throughput.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
@@ -126940,13 +126940,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e2ed85f1cbbb4419aadf6113cce1a895 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2ed85f1cbbb4419aadf6113cce1a895/terminal.json) |
 | 69b79adddd4843ebb978b629007efa32 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/69b79adddd4843ebb978b629007efa32/terminal.json) |
 | 20b0d3e9bfc842139e90fd724c796055 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/20b0d3e9bfc842139e90fd724c796055/terminal.json) |
-| 10f1bd51952f4627897dcdf659162417 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/10f1bd51952f4627897dcdf659162417/started.json) |
+| 10f1bd51952f4627897dcdf659162417 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/10f1bd51952f4627897dcdf659162417/terminal.json) |
 | 0e2d2b2d9c74407da2cdd4987d31f4ac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0e2d2b2d9c74407da2cdd4987d31f4ac/terminal.json) |
 | bf133e02a97e4d1c9478ce581db4f53f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bf133e02a97e4d1c9478ce581db4f53f/terminal.json) |
 | 8e7d8bd9e13e4100bb5dfe03883feb44 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8e7d8bd9e13e4100bb5dfe03883feb44/terminal.json) |
 | a75b7b7550864fbfa409987221d6da17 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a75b7b7550864fbfa409987221d6da17/terminal.json) |
 | 63e2f9e916aa45ca8a357db859c7fb67 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63e2f9e916aa45ca8a357db859c7fb67/terminal.json) |
 | 81f75532b7f4429bb8648cb36182d38c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/81f75532b7f4429bb8648cb36182d38c/terminal.json) |
+| 0857fa9f0cf34c8fb3f676b8596039b9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0857fa9f0cf34c8fb3f676b8596039b9/terminal.json) |
+| b2097d92e1ac44b1bc7ebc65ec08b347 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b2097d92e1ac44b1bc7ebc65ec08b347/terminal.json) |
+| e230c70a9e8149ce9b30e36774a5a8e8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e230c70a9e8149ce9b30e36774a5a8e8/terminal.json) |
+| 9a6788fe3ef14a9bbbf8ab0d25035afd | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd/started.json) |
+| 1afbda45c75c4580a7d465d6bab657c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1afbda45c75c4580a7d465d6bab657c7/terminal.json) |
+| 3f3f4e7817e44f06bd8e5a27a46b82cd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3f3f4e7817e44f06bd8e5a27a46b82cd/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -249107,7 +249113,7 @@ print(v['"'"'status'"'"'])
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 10f1bd51952f4627897dcdf659162417</summary>
+<details><summary>engineering-command · SUCCEEDED · 10f1bd51952f4627897dcdf659162417</summary>
 
 **Why:** Fresh one-attempt overhead subject preparation after exact interrupted prepare assessment; preserve original incomplete receipt and all budgets; no dispatch
 
@@ -249119,9 +249125,9 @@ python -B evidence/qualification/overhead-fault-bounded-resume-candidate-v5/runn
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-02T13:13:53.148973+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-02T13:13:53.148973+00:00 · **UTC completion:** 2026-11-02T13:25:52.528854+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -249130,7 +249136,7 @@ python -B evidence/qualification/overhead-fault-bounded-resume-candidate-v5/runn
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/10f1bd51952f4627897dcdf659162417/started.json)
+[Machine receipt](capture-v10/evidence/actions/10f1bd51952f4627897dcdf659162417/terminal.json)
 
 </details>
 
@@ -249312,6 +249318,216 @@ env AWS_MAX_ATTEMPTS=1 aws sts get-caller-identity --profile edinburgh-shyam --r
 
 
 [Machine receipt](capture-v10/evidence/actions/81f75532b7f4429bb8648cb36182d38c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0857fa9f0cf34c8fb3f676b8596039b9</summary>
+
+**Why:** Checkpoint and push journal and study-guide actual platform completion and interrupted-prepare reconciliation only; no source or unrelated changes
+
+**Command:**
+
+~~~sh
+python3 -c 'import subprocess,re
+from pathlib import Path
+root=Path.cwd().parents[5]
+def run(a):return subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"',*a],cwd=root,check=True,text=True,capture_output=True).stdout
+assert run(['"'"'branch'"'"','"'"'--show-current'"'"']).strip()=='"'"'codex/lambda-granular-v3-r10'"'"'
+assert not run(['"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"']).strip()
+fs=['"'"'Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md'"'"','"'"'Level2/reports/study-guide/edinburgh-study-guide.html'"'"']
+d=run(['"'"'diff'"'"','"'"'--'"'"',*fs]);assert not re.search(r'"'"'AKIA[A-Z0-9]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|sk-[A-Za-z0-9]{30,}'"'"',d)
+run(['"'"'diff'"'"','"'"'--check'"'"','"'"'--'"'"',*fs]);run(['"'"'add'"'"','"'"'--'"'"',*fs])
+print(run(['"'"'commit'"'"','"'"'-m'"'"','"'"'docs: record scoped platform completion and preparation recovery'"'"']))
+print(run(['"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"']))
+print(run(['"'"'rev-parse'"'"','"'"'HEAD'"'"']))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:19:40.283490+00:00 · **UTC completion:** 2026-11-02T13:19:45.182138+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0857fa9f0cf34c8fb3f676b8596039b9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b2097d92e1ac44b1bc7ebc65ec08b347</summary>
+
+**Why:** Recover exact existing readiness chunks23/24 using independently reviewed V2 bounded native-authentication scope and full object identity checks; preserve V1 failure, no query
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-two-chunk-recovery-candidate-v2/recover.py --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-two-chunk-recovery-candidate-v2/actual-1' --review evidence/qualification/readiness-two-chunk-recovery-candidate-v2/root-read-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:26:31.432580+00:00 · **UTC completion:** 2026-11-02T13:26:44.799351+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b2097d92e1ac44b1bc7ebc65ec08b347/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e230c70a9e8149ce9b30e36774a5a8e8</summary>
+
+**Why:** Decode two full-GET hash-verified original readiness chunks with pinned EOF-validating reader and bounded page selector; no new query or SDK
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/readiness-page-codec-offline-candidate-v1/decode.py --directory '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-two-chunk-recovery-candidate-v2/actual-1' --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-two-chunk-recovery-candidate-v2/actual-1/page-codec-example.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:27:03.200733+00:00 · **UTC completion:** 2026-11-02T13:27:03.333786+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e230c70a9e8149ce9b30e36774a5a8e8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 9a6788fe3ef14a9bbbf8ab0d25035afd</summary>
+
+**Why:** Root approve exact independently reviewed first overhead subject and execute bounded limit1 via unchanged native preflight and transactional runner; preserve all caps and evidence
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+import json,hashlib,subprocess,sys
+root=Path.cwd();d=Path('"'"'evidence/qualification/overhead-fault-bounded-resume-candidate-v5'"'"');sp=d/'"'"'actual-first-overhead-subject-2.json'"'"';raw=sp.read_bytes();s=json.loads(raw)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+assert sha(raw)=='"'"'79c428e3e94e41026c14410035d518f36e310bd4c2bbe3eb93192549c481723c'"'"'
+enc=lambda v:(json.dumps(v,sort_keys=True,indent=2)+'"'"'\n'"'"').encode()
+assert sha(enc(s['"'"'state'"'"']))==s['"'"'state_sha256'"'"']=='"'"'a05ce67094968f70ba0d10554ce9f0748ce9ca364cb5a2d7041b0cea3aedbdfd'"'"'
+ir=Path('"'"'evidence/qualification/overhead-fault-subject-2-independent-review-v1/review.json'"'"');assert sha(ir.read_bytes())=='"'"'1f1545c93e4c3ea73c7b1da710fff6c9bc117e8a630e96c94269d6dbdc999ec6'"'"'
+for r in s['"'"'state'"'"']['"'"'context_refs'"'"']:
+ b=(root/r['"'"'path'"'"']).read_bytes();assert len(b)==r['"'"'bytes'"'"']and sha(b)==r['"'"'sha256'"'"'],r['"'"'path'"'"']
+assert s['"'"'block'"'"']=='"'"'overhead'"'"'and type(s['"'"'max_new_attempts'"'"'])is int and s['"'"'max_new_attempts'"'"']==1
+assert not(root/'"'"'evidence/control/stop-resumed.json'"'"').exists()
+rv={'"'"'status'"'"':'"'"'ROOT_APPROVED_EXACT_GENERIC_OVERHEAD_FAULT_BATCH'"'"','"'"'subject_sha256'"'"':sha(enc(s)),'"'"'command'"'"':s['"'"'command'"'"'],'"'"'block'"'"':'"'"'overhead'"'"','"'"'max_new_attempts'"'"':1,'"'"'independent_review_path'"'"':str(ir),'"'"'independent_review_sha256'"'"':sha(ir.read_bytes()),'"'"'scope'"'"':'"'"'One charged attempt maximum; fresh native execution preflight/resource/SDK checks retained; no main campaign admission or budget increase.'"'"'}
+rp=d/'"'"'actual-first-overhead-root-review-2.json'"'"'
+with rp.open('"'"'x'"'"')as f:json.dump(rv,f,sort_keys=True,indent=2);f.write('"'"'\n'"'"')
+subprocess.run([sys.executable,'"'"'-B'"'"',str(d/'"'"'runner.py'"'"'),'"'"'execute'"'"','"'"'--root'"'"',str(root),'"'"'--subject'"'"',str(sp.resolve()),'"'"'--review'"'"',str(rp.resolve())],check=True)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:28:55.786066+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1afbda45c75c4580a7d465d6bab657c7</summary>
+
+**Why:** Add independently replayed real Snappy page example and timing-boundary explanation to the single canonical engineering journal; no new query
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json,hashlib
+from datetime import datetime,timezone
+d=Path('"'"'evidence/qualification/readiness-two-chunk-recovery-candidate-v2'"'"');p=d/'"'"'actual-1/page-codec-example.json'"'"';b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='"'"'824087b0a112ba89eec091f31d400098f7ef04071adfeaee01324c879a0780f6'"'"'
+j=json.loads(b);assert j['"'"'native_end_duration_ns'"'"']==9173 and j['"'"'records_streamed_to_EOF'"'"']==34883
+r=d/'"'"'ACTUAL-PAGE-REVIEW.md'"'"';reviewhash=hashlib.sha256(r.read_bytes()).hexdigest()
+journal=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=journal.read_text()
+s=s.replace('"'"'The first one-attempt overhead subject is being prepared through ordinary preflight, without dispatch.'"'"','"'"'The fresh one-attempt overhead subject-2 passed preparation and independent review; its exact execution is now in native preflight (session89587). No overhead ledger was present at the latest check, so dispatch is not yet established.'"'"')
+s+='"'"'\n\n### '"'"'+datetime.now(timezone.utc).isoformat()+'"'"' — real Parquet page and codec example from saved readiness evidence\n\n**Scope:** preliminary instrumented readiness Q3/SF2/10,240MB/N1, attempt bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7. This is a partial original-trace selection, not a whole-trace audit, admission decision or fitted-model result. Recovery action b2097d92e1ac44b1bc7ebc65ec08b347 succeeded with zero query invocations. Decoder action e230c70a9e8149ce9b30e36774a5a8e8 succeeded. Full original chunks23/24 totaled6,139,424bytes; together with earlier chunk0 the bounded recovery totaled7,482,488bytes below8MiB. Independent replay consumed all34,883 selected records through EOF, verified chunk hashes/counts and matched all seven selected event objects.\n\nThe [decoded evidence](capture-v10/'"'"'+str(p)+'"'"') has SHA-256824087b0a112ba89eec091f31d400098f7ef04071adfeaee01324c879a0780f6. The [independent review](capture-v10/'"'"'+str(r)+'"'"') has SHA-256 '"'"'+reviewhash+'"'"'. Saved original metadata identifies lineitem.parquet, column l_orderkey, physical INT64 and SNAPPY. Native page type0 maps to DATA_PAGE in the pinned Parquet enum.\n\n| Recorded detail | Value | Meaning |\n|---|---:|---|\n| Row-group identifier | 91 | Actual traced row-group context. |\n| Page identifier | 114965 | Invocation-local page identity; reader ordinal5, reader114326. |\n| Header / payload byte offsets | 412,283,774 / 412,283,797 | Saved native page-location counters. |\n| Compressed page / codec input | 37,727 bytes | Actual input counter for this page. |\n| Uncompressed page / codec output | 37,721 bytes | Actual output counter for this page. |\n| Codec span identifier | 114967 | Begin/end share file, row group, column, page, thread and parent context. |\n| Recorded codec duration | 9,173 ns (9.173 microseconds) | Monotonic SpanGuard elapsed boundary around the direct decompressor call; not an OS CPU timer. |\n| Recorded same-thread CPU field | 8,157 ns | Separate native CPU-accounting field, retained separately from elapsed duration. |\n| Begin / end event offsets | 11,093,924,439 / 11,093,934,046 ns | Event-emission offsets on the worker trace clock. |\n| Difference of event offsets | 9,607 ns | Different instrumentation capture points; it does not replace the recorded9,173ns duration. |\n\nThe span guard captures elapsed duration on drop, while event emission captures an offset from the trace origin. Their boundaries differ. Nanosecond storage preserves the native integers and does not establish nanosecond accuracy. The page counters and codec span explain one operation; overlapping/nested work must not be added indiscriminately to handler wall time. This example required no query rerun. Future Arrow/value-decoding analysis must use its own saved spans rather than treating decompression as all decoding.\n'"'"'
+journal.write_text(s)
+print('"'"'review_sha256'"'"',reviewhash)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:31:37.164573+00:00 · **UTC completion:** 2026-11-02T13:31:37.240130+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1afbda45c75c4580a7d465d6bab657c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3f3f4e7817e44f06bd8e5a27a46b82cd</summary>
+
+**Why:** Save exact live overhead execution action/run/session checkpoint and truthful pre-dispatch artifact observations for safe continuation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json
+from datetime import datetime,timezone
+root=Path.cwd();a=root/'"'"'evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd'"'"';assert(a/'"'"'started.json'"'"').exists()and not(a/'"'"'terminal.json'"'"').exists()
+run='"'"'6126697c1dc94affb36088498134a5e1'"'"';tx=root/'"'"'evidence/control/overhead-fault-bounded-batch-v4'"'"'/run
+v={'"'"'observed_utc'"'"':datetime.now(timezone.utc).isoformat(),'"'"'status'"'"':'"'"'EXECUTION_WRAPPER_LIVE_NOT_TERMINAL'"'"','"'"'outer_action_id'"'"':a.name,'"'"'session_id'"'"':89587,'"'"'observed_runner_pid'"'"':8972,'"'"'run_id'"'"':run,'"'"'subject_path'"'"':'"'"'evidence/qualification/overhead-fault-bounded-resume-candidate-v5/actual-first-overhead-subject-2.json'"'"','"'"'max_new_attempts'"'"':1,'"'"'transaction_exists'"'"':tx.exists(),'"'"'overhead_ledger_exists'"'"':(root/'"'"'evidence/raw/overhead.jsonl'"'"').exists(),'"'"'recovery_rule'"'"':'"'"'Poll same handle/PID and native transaction; never infer stopped from missing observation alone. Do not retry if an intent or ambiguous dispatch is present.'"'"'}
+d=root/'"'"'evidence/qualification/first-overhead-live-execution-checkpoint-v1'"'"';d.mkdir();(d/'"'"'checkpoint.json'"'"').write_text(json.dumps(v,indent=2)+'"'"'\n'"'"')
+with(root.parent/'"'"'ENGINEERING-JOURNAL.md'"'"').open('"'"'a'"'"')as f:f.write('"'"'\n\n### '"'"'+v['"'"'observed_utc'"'"']+'"'"' — first bounded overhead execution live checkpoint\n\nPrepared subject-2 (SHA79c428e3e94e41026c14410035d518f36e310bd4c2bbe3eb93192549c481723c) and independent review1f1545c93e4c3ea73c7b1da710fff6c9bc117e8a630e96c94269d6dbdc999ec6 passed exact root review. Execution outer9a6788fe3ef14a9bbbf8ab0d25035afd, tool session89587 and runnerPID8972 are live. RunID6126697c1dc94affb36088498134a5e1 has limit1. At this observation transaction_exists='"'"'+str(v['"'"'transaction_exists'"'"'])+'"'"', overhead_ledger_exists='"'"'+str(v['"'"'overhead_ledger_exists'"'"'])+'"'"'. Native preflight remains active; this is not a successful query or completed overhead cell. On interruption reconcile the same action/transaction before any new execution.\n'"'"')
+print(v['"'"'status'"'"'])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:33:19.713023+00:00 · **UTC completion:** 2026-11-02T13:33:19.747541+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3f3f4e7817e44f06bd8e5a27a46b82cd/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -255164,3 +255380,30 @@ Original prepare-only action238fed287997451e9baebd4abced90d4 is retained incompl
 ### 2026-11-02T13:14:55.666289+00:00 — corrected bounded trace-read source reviewed
 
 V2 recovery tool77adf71f7149c50619667a2e62a2420c9e7699e4a11638e1104b4166dafaf345 and inventory34bc785e78bda222a822119ddc94862577ec718ee0951305df3771f7d90090bd passed independent source review444084044b87f2c860848d3667fba8fae54975a346207dd8c634f0c7518cb24a and nine fixtures. Root freshly verified all frozen packet members and issued exact2GET/1STS/up-to1native credential-refresh review. STS/S3 SDK attempts are1; the implicit authentication client HTTP retry bound is not proven and its metadata is saved only when exposed. Tokens/credential parameters/results are never retained. V1 failed-before-GET evidence remains unchanged. Actual V2 recovery waits for the active overhead preparation lock; no query is authorized by this read review.
+
+
+### 2026-11-02T13:31:37.218365+00:00 — real Parquet page and codec example from saved readiness evidence
+
+**Scope:** preliminary instrumented readiness Q3/SF2/10,240MB/N1, attempt bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7. This is a partial original-trace selection, not a whole-trace audit, admission decision or fitted-model result. Recovery action b2097d92e1ac44b1bc7ebc65ec08b347 succeeded with zero query invocations. Decoder action e230c70a9e8149ce9b30e36774a5a8e8 succeeded. Full original chunks23/24 totaled6,139,424bytes; together with earlier chunk0 the bounded recovery totaled7,482,488bytes below8MiB. Independent replay consumed all34,883 selected records through EOF, verified chunk hashes/counts and matched all seven selected event objects.
+
+The [decoded evidence](capture-v10/evidence/qualification/readiness-two-chunk-recovery-candidate-v2/actual-1/page-codec-example.json) has SHA-256824087b0a112ba89eec091f31d400098f7ef04071adfeaee01324c879a0780f6. The [independent review](capture-v10/evidence/qualification/readiness-two-chunk-recovery-candidate-v2/ACTUAL-PAGE-REVIEW.md) has SHA-256 8e66391b167cb6647d247b8b03b7c87c51ed89f8c29186bb8e46349af808097c. Saved original metadata identifies lineitem.parquet, column l_orderkey, physical INT64 and SNAPPY. Native page type0 maps to DATA_PAGE in the pinned Parquet enum.
+
+| Recorded detail | Value | Meaning |
+|---|---:|---|
+| Row-group identifier | 91 | Actual traced row-group context. |
+| Page identifier | 114965 | Invocation-local page identity; reader ordinal5, reader114326. |
+| Header / payload byte offsets | 412,283,774 / 412,283,797 | Saved native page-location counters. |
+| Compressed page / codec input | 37,727 bytes | Actual input counter for this page. |
+| Uncompressed page / codec output | 37,721 bytes | Actual output counter for this page. |
+| Codec span identifier | 114967 | Begin/end share file, row group, column, page, thread and parent context. |
+| Recorded codec duration | 9,173 ns (9.173 microseconds) | Monotonic SpanGuard elapsed boundary around the direct decompressor call; not an OS CPU timer. |
+| Recorded same-thread CPU field | 8,157 ns | Separate native CPU-accounting field, retained separately from elapsed duration. |
+| Begin / end event offsets | 11,093,924,439 / 11,093,934,046 ns | Event-emission offsets on the worker trace clock. |
+| Difference of event offsets | 9,607 ns | Different instrumentation capture points; it does not replace the recorded9,173ns duration. |
+
+The span guard captures elapsed duration on drop, while event emission captures an offset from the trace origin. Their boundaries differ. Nanosecond storage preserves the native integers and does not establish nanosecond accuracy. The page counters and codec span explain one operation; overlapping/nested work must not be added indiscriminately to handler wall time. This example required no query rerun. Future Arrow/value-decoding analysis must use its own saved spans rather than treating decompression as all decoding.
+
+
+### 2026-11-02T13:33:19.742349+00:00 — first bounded overhead execution live checkpoint
+
+Prepared subject-2 (SHA79c428e3e94e41026c14410035d518f36e310bd4c2bbe3eb93192549c481723c) and independent review1f1545c93e4c3ea73c7b1da710fff6c9bc117e8a630e96c94269d6dbdc999ec6 passed exact root review. Execution outer9a6788fe3ef14a9bbbf8ab0d25035afd, tool session89587 and runnerPID8972 are live. RunID6126697c1dc94affb36088498134a5e1 has limit1. At this observation transaction_exists=False, overhead_ledger_exists=False. Native preflight remains active; this is not a successful query or completed overhead cell. On interruption reconcile the same action/transaction before any new execution.
