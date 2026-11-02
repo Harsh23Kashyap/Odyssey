@@ -1,0 +1,32 @@
+{
+  "floor_bytes": 51539607552,
+  "free_before_bytes": 55249678336,
+  "lambda_invocation_authorized": false,
+  "legacy_deletion_authorized": false,
+  "prior_file_unchanged_required": true,
+  "scope": "Up to 3 explicitly recorded attempts for missing read ranges, reuse only finished prior ranges after rehash; SDK retries disabled, whole archive SHA and all decoded members mandatory",
+  "source_files": [
+    {
+      "path": "evidence/qualification/warm-off-ancestor-restore-v3/ranges.py",
+      "sha256": "2ced5a16c8efb6d0102edf9fee99e522f38bcc14cf596a6f47243692a3ce0f1d"
+    },
+    {
+      "path": "evidence/qualification/warm-off-ancestor-restore-v3/restore.py",
+      "sha256": "84b055a574f3b662b312e4592faec615126183511690f23ce5ccd483f6bf0eec"
+    },
+    {
+      "path": "evidence/qualification/warm-off-ancestor-restore-v3/test_ranges.py",
+      "sha256": "d7a8304c1ebfa0decbb9e3c7d26fe0df10ad01f732543c170ba6a7ca44fe70e8"
+    },
+    {
+      "path": "evidence/qualification/warm-off-ancestor-restore-v3/test_restore.py",
+      "sha256": "86c50e8ac1493a84a88e15f2a0296cc7504e268773c433967ead7ac19339dd62"
+    },
+    {
+      "path": "evidence/qualification/warm-off-ancestor-restore-v3/test_retry_reuse.py",
+      "sha256": "a9b5f5be3c262e1820db1dcfeece145d603d469ce3cc3016ca4dddd2c2cb897b"
+    }
+  ],
+  "status": "ROOT_REVIEWED_BOUNDED_ARTIFACT_READ_RECOVERY",
+  "tests_action": "915ac44f95664270960bc325a2de80c8"
+}

@@ -1,0 +1,31 @@
+{
+  "checked_utc": "2026-11-02T15:34:58.058918+00:00",
+  "next_dependency": "Observe unchanged-binary warm-session maps before choosing a narrowly controlled follow-up experiment",
+  "not_established": [
+    "A leaked Arc",
+    "The specific native allocator retention mechanism",
+    "Target glibc tunable support or defaults",
+    "Any validated fix"
+  ],
+  "production_environment_modified": false,
+  "questions_for_linux_diagnostic": [
+    "Do maps and VmSize grow or plateau between fully settled warm sessions?",
+    "Are extra retained ranges heap mappings, anonymous mappings potentially associated with stacks, ring mappings, or another source?",
+    "Does the recorded allocation failure recur with identical helper bytes and limits?"
+  ],
+  "sources": [
+    {
+      "finding": "GNU libc documents a configurable unused-thread-stack cache; this may retain mappings after a thread has finished.",
+      "url": "https://sourceware.org/glibc/manual/latest/html_node/POSIX-Thread-Tunables.html"
+    },
+    {
+      "finding": "GNU libc documents dynamic mmap/trim thresholds; arena-count limits alone do not ensure immediate release of all freed mappings.",
+      "url": "https://www.sourceware.org/glibc/manual/latest/html_node/Memory-Allocation-Tunables.html"
+    },
+    {
+      "finding": "Tunables vary by release/distribution and are not a stable ABI; exact target support must be observed.",
+      "url": "https://www.sourceware.org/glibc/manual/latest/html_node/Tunables.html"
+    }
+  ],
+  "status": "HYPOTHESES_ONLY_NO_RUNTIME_CHANGE"
+}

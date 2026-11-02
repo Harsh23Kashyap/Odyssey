@@ -1,0 +1,59 @@
+{
+  "classification": "BOUNDED_PARALLEL_RANGED_RESTORE_OF_TWO_ANCESTORS_ONLY",
+  "files": [
+    {
+      "bytes": 11341,
+      "path": "restore.py",
+      "sha256": "f423523eeeffe806a8c6467ce3e57e55aad08f030d12a575a5faf4021a5ec8bc"
+    },
+    {
+      "bytes": 7553,
+      "path": "ranges.py",
+      "sha256": "b5b9c854315ede45ad85058592969fc9b64bbe5637859d8d0ac6ec1c8c4af7e0"
+    },
+    {
+      "bytes": 3643,
+      "path": "test_restore.py",
+      "sha256": "86c50e8ac1493a84a88e15f2a0296cc7504e268773c433967ead7ac19339dd62"
+    },
+    {
+      "bytes": 4521,
+      "path": "test_ranges.py",
+      "sha256": "08fede183f1ee93d05fcdf10c9e812ffa535d48323717123040d4a0bd4868a08"
+    }
+  ],
+  "limits": {
+    "automatic_retries": 0,
+    "aws_calls": false,
+    "execution_performed": false,
+    "legacy_paths_deleted": [],
+    "query_invocations": 0,
+    "range_bytes": 33554432,
+    "read_buffer_bytes": 1048576,
+    "window_bytes": 268435456,
+    "workers": 8
+  },
+  "pinned_inputs": [
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json",
+      "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+    },
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json",
+      "sha256": "735321de8aa8b3e3d018ea23a936f5ef7a2d36b75e07b050db56ce1b4a451561"
+    },
+    {
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/remote-proof.bin",
+      "sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW_NOT_EXECUTED",
+  "tests": {
+    "action_ref": "evidence/actions/6d8ca176c35942139423d9ae5f9d2659/terminal.json",
+    "action_sha256": "f7e0bd5b3d9d3db4275f8012b9c25f77fea7f516d452a84ebe662778ecfc269f",
+    "aws_calls": 0,
+    "cases": 10,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Prepare one private offline Linux diagnostic. Never launch the VM."""
+import argparse, hashlib, json, os, shlex, shutil, subprocess, uuid
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3]
+Q=ROOT/'evidence/qualification'
+PACKET=Q/'warm-off-session-reproduction-candidate-v1'
+AN=Q/'platform-group-allocation-v1/al2023-analysis'
+CAN=AN/'warm20-run011-candidate'
+PARENT=Q/'memory-probe/full-system-x86-v1/run-003/offline-run.qcow2'
+GUARD=Q/'memory-probe/full-system-x86-v1/vm_guard.py'
+HERE=Path(__file__).resolve().parent
+WORK=HERE/'warm-off-run002-work'
+OUT=HERE/'warm-off-run002-output'
+DIAG=HERE/'warm-off-run002-diagnostic'
+FLOOR=51539607552
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
+def pin(p,d):
+ if p.is_symlink() or not p.is_file() or sha(p)!=d:raise ValueError('Pinned file differs: '+str(p))
+def copy(p,dst):
+ if p.is_symlink() or not p.is_file():raise ValueError('Not regular: '+str(p))
+ dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dst)
+ if sha(p)!=sha(dst):raise ValueError('Copy differs')
+ return dst
+def write(p,s):p.write_text(s);return p
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--inventory-sha256',required=True);ap.add_argument('--build-result-sha256',required=True);a=ap.parse_args()
+ if any(p.exists() or p.is_symlink() for p in (WORK,OUT,DIAG)):raise ValueError('Refusing existing run namespace')
+ pin(PARENT,'5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7')
+ pin(Q/'memory-probe/full-system-x86-v1/run-003/guest.qcow2','db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb')
+ pin(Q/'memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img','04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94')
+ chain=json.loads(subprocess.check_output(['/opt/homebrew/bin/qemu-img','info','-U','--backing-chain','--output=json',str(PARENT)]))
+ assert len(chain)==3 and all(r.get('format')=='qcow2' and not r.get('dirty-flag') for r in chain)
+ pin(Q/'memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json','1f76529994d8947ee269886c51c0345ba1fea486a948553b1550f31fed7e8021')
+ pin(GUARD,'f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7')
+ pin(CAN/'candidate-manifest.json','368b75dddac42bc6750299c096ad2226ba50359f16a94d2cb0ea41f34c5a3888')
+ pin(CAN/'binaries/telemetry-extension','197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219')
+ pin(CAN/'binaries/telemetry-limit-launcher','13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb')
+ image=AN/'preflight-run009-work/input-images'
+ overlay=AN/'images/python312-overlay-run001'
+ pin(image/'provided-al2023-linux-amd64-v1.tar','36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091')
+ pin(overlay/'overlay-files.sha256.json','44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04')
+ inv=PACKET/'source-inventory.json';br=PACKET/'probe/build-result.json'
+ pin(inv,a.inventory_sha256);pin(br,a.build_result_sha256)
+ I=json.loads(inv.read_text());B=json.loads(br.read_text())
+ assert B['status']=='BUILT_DIAGNOSTIC_ONLY_NOT_RUN' and B['input_hashes_unchanged'] is True
+ binary=ROOT/B['binary'];pin(binary,B['sha256'])
+ rows=I['packet_files'];assert len(rows)==14 and sum(r['bytes'] for r in rows)<5242880
+ for r in rows:
+  p=ROOT/r['path'];p.relative_to(PACKET);pin(p,r['sha256']);assert p.stat().st_size==r['bytes']
+ for name,digest in json.loads((PACKET/'probe/build-inputs.json').read_text())['inputs'].items():pin(ROOT/name,digest)
+ free=shutil.disk_usage(ROOT).free
+ if free<FLOOR:raise ValueError('Below unchanged 48 GiB floor')
+ WORK.mkdir(mode=0o700);OUT.mkdir(mode=0o755);OUT.chmod(0o777);DIAG.mkdir(mode=0o755)
+ for r in rows:copy(ROOT/r['path'],DIAG/(ROOT/r['path']).relative_to(PACKET))
+ copy(inv,DIAG/'source-inventory.json');copy(br,DIAG/'probe/build-result.json')
+ copy(binary,DIAG/'probe/build-lambda/warm-off-session-probe/bootstrap').chmod(0o755)
+ indexed=[{'path':str(p.relative_to(DIAG)),'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted(DIAG.rglob('*')) if p.is_file()]
+ manifest=write(DIAG/'vm-files.json',json.dumps(indexed,indent=2,sort_keys=True)+'\n')
+ tools=WORK/'tools';tools.mkdir()
+ guest=copy(DIAG/'tools/guest_al2023_warmoff_diagnostic_v1.sh',tools/'guest_al2023_warmoff_diagnostic_v1.sh')
+ # Verify every staged diagnostic byte inside Linux before opening the fixture.
+ verify="""python3 - /mnt/qual-diagnostic <<'VERIFY_DIAGNOSTIC'
+import hashlib,json,sys
+from pathlib import Path
+p=Path(sys.argv[1]);m=p/'vm-files.json'
+assert hashlib.sha256(m.read_bytes()).hexdigest()==MANIFEST_PIN
+rows=json.loads(m.read_text());expected={r['path'] for r in rows}|{'vm-files.json'}
+assert {str(f.relative_to(p)) for f in p.rglob('*') if f.is_file()}==expected
+assert not any(f.is_symlink() for f in p.rglob('*'))
+for r in rows:
+ f=p/r['path'];assert f.stat().st_size==r['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+VERIFY_DIAGNOSTIC
+"""
+ verify=verify.replace('MANIFEST_PIN',repr(sha(manifest)))
+ launch='#!/bin/bash\nset -Eeuo pipefail\n'+verify+(DIAG/'tools/launch_pressure.sh').read_text().replace('warm-off-run001','warm-off-run002').split('umask 077\n',1)[1]
+ write(tools/'launch_pressure.sh',launch).chmod(0o755)
+ copy(GUARD,tools/'vm_guard.py')
+ seed=WORK/'seed';seed.mkdir()
+ copy(DIAG/'tools/seed-user-data.yaml',seed/'user-data')
+ write(seed/'meta-data','instance-id: warm-off-run002-'+uuid.uuid4().hex+'\nlocal-hostname: warm-off-diagnostic\n')
+ iso=WORK/'seed.iso'
+ subprocess.run(['/usr/bin/hdiutil','makehybrid','-o',str(iso),'-iso','-joliet','-default-volume-name','CIDATA',str(seed)],check=True)
+ child=WORK/'private-child.qcow2'
+ subprocess.run(['/opt/homebrew/bin/qemu-img','create','-f','qcow2','-F','qcow2','-b',str(PARENT),str(child),'16G'],check=True)
+ qmp='/tmp/edinburgh-qual-warm-off-'+uuid.uuid4().hex+'.sock'
+ assert len(qmp.encode())<100
+ write(WORK/'qmp-path.txt',qmp+'\n')
+ argv=['bash',str(DIAG/'tools/run_al2023_no_nic.sh'),str(child),str(iso),str(image),str(overlay),str(CAN),str(DIAG),str(tools),str(OUT),qmp,str(WORK/'serial.log')]
+ wrapper=write(WORK/'run-vm.sh','#!/bin/bash\nset -Eeuo pipefail\nexport PATH=/opt/homebrew/bin:/usr/bin:/bin\nexec '+shlex.join(argv)+'\n');wrapper.chmod(0o700)
+ guardargv=['python3',str(tools/'vm_guard.py'),'--phase','warm-off-diagnostic','--work',str(WORK),'--max-seconds','1800','--qmp-path-file',str(WORK/'qmp-path.txt'),'--',str(wrapper)]
+ write(WORK/'launch-guard.sh','#!/bin/bash\nset -Eeuo pipefail\nexec '+shlex.join(guardargv)+'\n').chmod(0o700)
+ for p in [guest,tools/'launch_pressure.sh',wrapper,WORK/'launch-guard.sh']:subprocess.run(['bash','-n',str(p)],check=True)
+ assert sha(PARENT)=='5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7'
+ receipt={'status':'PREPARED_NOT_LAUNCHED','classification':'OFFLINE_DIAGNOSTIC_NOT_CAMPAIGN','inventory_sha256':a.inventory_sha256,'build_result_sha256':a.build_result_sha256,'binary_sha256':B['sha256'],'diagnostic_manifest_sha256':sha(manifest),'disk_free_before_bytes':free,'disk_free_after_bytes':shutil.disk_usage(ROOT).free,'parent_unchanged':True,'launch_argv':guardargv,'network':'none','guard_seconds':1800,'source_files':[{'path':str(p.relative_to(ROOT)),'sha256':sha(p)} for p in [guest,tools/'launch_pressure.sh',tools/'vm_guard.py',seed/'user-data',seed/'meta-data',wrapper,WORK/'launch-guard.sh',manifest,iso]],'limitation':'Linux x86 emulated guest with loopback mocks; no DataFusion workload, real AWS transfer, proof of fix, or full campaign qualification.'}
+ write(WORK/'preparation.json',json.dumps(receipt,indent=2,sort_keys=True)+'\n');print(WORK)
+if __name__=='__main__':main()

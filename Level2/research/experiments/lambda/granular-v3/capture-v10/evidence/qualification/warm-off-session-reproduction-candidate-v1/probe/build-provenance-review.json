@@ -1,0 +1,29 @@
+{
+  "binary": {
+    "bytes": 822424,
+    "path": "evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/build-lambda/warm-off-session-probe/bootstrap",
+    "sha256": "ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07",
+    "target": "x86_64-unknown-linux-gnu from --x86-64 cargo-lambda build; action verified ELF64 EM_X86_64"
+  },
+  "blocking_for_current_staged_binary": false,
+  "build_action_id": "c1473d5082174820b95fe06b171f2ca0",
+  "build_result_sha256": "5c6ae40edd51eee36566c28ae3656077867d04a306c208542c05aaee6b8f8cfe",
+  "captured_direct_input_hashes": [
+    "probe/src/main.rs 9e7a5239ddb00cd716d869505acf9637a5eed15182d523fd2a1cf979ac151a04",
+    "probe/Cargo.toml dadc9af2939ce843c0e32a166a9f6206e14a723174a879ada556381db20f5be5",
+    "probe/Cargo.lock b1ff7fe8e2e6b50bf75e78c208e23d924d9bcd0f90bae8446aab820e1b550ec3",
+    ".cargo/config.toml 7a9f4342fe6d76cb2ecb8050ac5beb6ade9e14fa34ec3eab1fa21b2fb6991f4c"
+  ],
+  "limitations": [
+    "This confirms the recorded probe ELF and four direct inputs, not independent reproducibility of the full dependency/toolchain closure.",
+    "No source/build artifact changed; no build, AWS request, VM, or reserve action performed."
+  ],
+  "missing_from_this_build_result": {
+    "local_and_vendor_sources": "build-input guard does not bind the canonical run011 candidate manifest or path dependency source closure, nor vendored registry file manifest. Reusable closure manifest warm20-diagnostic-build-001/source-closure-manifest.json SHA 8a0948cc11446c5d38ca9f89ecdda6995585b9bf44724c3c0a4b80e3f8a86e89 includes exact crate source bytes and the two worker module files; verify the relevant rows against candidate-manifest SHA 368b75dddac42bc6750299c096ad2226ba50359f16a94d2cb0ea41f34c5a3888 before/after any future reproduction. Reusable offline registry manifest dependencies/vendor-registry-files.json SHA d1fab69e26091b3143fd346bb4e1dffaa743e95fdcbe6daf452203d5e4ee3355 covers 21,742 files / 394,522,587 bytes; cite/pin it instead of rehashing vendor now.",
+    "minimal_future_capture": "Bind build-result to toolchain manifest and per-tool hashes/versions, target and host; bind candidate manifest plus exact compiled module and local crate source hashes; bind Cargo.lock/config and vendored registry file-manifest SHA; capture Cargo Lambda invocation/action receipt and resulting ELF metadata/hash. Existing warm20 receipts/manifests provide source values; no vendor rehash needed for this review.",
+    "toolchain": "actual cargo-lambda, Zig, Cargo/rustc versions and hashes are not attached; reusable exact identities in warm20-diagnostic-build-001/build-receipt.json with toolchain_manifest_sha256 f220ef2cc2482f98621dc9f1fe2987ffef5cd075a1b8340ea38db6e424d4f258: Cargo Lambda 1.9.2 SHA 2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56, Zig 0.14.1 SHA b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593, Cargo 1.96.0/rustc 1.96.0; host aarch64-apple-darwin."
+  },
+  "schema_version": 1,
+  "scope": "read-only audit of isolated probe build action c1473d5082174820b95fe06b171f2ca0 and reusable warm20 build evidence",
+  "status": "BUILD_ARTIFACT_IDENTIFIED_WITH_REPRODUCIBILITY_PROVENANCE_GAPS"
+}
