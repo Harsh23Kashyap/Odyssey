@@ -27,6 +27,19 @@ The actual no-network x86 Linux diagnostic ran as action 9e98b09a8f594f629dfec35
 
 The [real Lambda versus fixture comparison](capture-v10/evidence/qualification/overhead-failure-offline-diagnostic-comparison-v1/review.json) documents a material coverage gap: the real control sampled for about 13 seconds and retained 131 samples, while the mock round was shorter and had smaller artifacts. The next candidate will exercise these observed conditions. No production repair, campaign admission, new model result or reserve access follows from this diagnostic.
 
+## Recorder lifecycle race candidate, 2 November
+
+Independent source review found a concrete lifecycle weakness in the current helper: a finalization-upload error can set terminal_done before writer_rx has returned its outcome. After runtimeDone, a receipt may settle, while the next Begin checks receipt_done rather than proving that all prior native threads have exited. Receiving an mpsc result also does not itself join the sender thread.
+
+This is an implementation fact from source inspection, not proof that this path caused the observed Lambda allocation failure. The offline diagnostic has not reproduced that failure. A separately identified repair candidate is being prepared to retain thread handles, reap completed threads after their results, and prevent session replacement while previous owned threads remain. It must preserve bounded uploader waits, startup/error deadlines, all instrumentation, and the approved memory limits. The target sampler and nested drain worker already have explicit joining and must retain it.
+
+The evidence-matched fixture candidate is being prepared independently. Neither candidate is installed or admitted. Production cloud dispatch remains paused; the reserve remains unopened.
+
+## Durable diagnostic archive, 2 November
+The completed Linux diagnostic raw output is now preserved in the approved S3 evidence bucket. All 471 files (20,848,739 source bytes) are included in a 2,581,826-byte compressed archive. Conditional upload and a full remote GET verified SHA-256 0b109a2417c4bdf2946f95f55d6a97d0ffb05f3a3d1dc7fa9beb19f7d9703f5e. The exact bucket/key and source-file hash inventory are linked in [preservation receipts](capture-v10/evidence/qualification/warm-off-run002-preservation-v1/terminal.json). Local source bytes were rechecked and remain present. No Lambda query was invoked.
+
+The revised offline comparator also passed against the actual saved warm20 and fresh2 reports as action 3ff9372e743348a69ae1eb783705ecce. Its result is still nonreproduction; this corrects report handling, not the production recorder. A new paced fixture source is ready, and a fresh VM preparer is being reviewed.
+
 ## Read this first: the experiment in plain English
 
 We are trying to predict how long a SQL query will take on an AWS Lambda worker **before executing that query**. Shyam's requested setup puts Parquet data in S3, runs DataFusion on Lambda, keeps scale factors at or below 10, and changes Lambda memory as the resource control. This next phase adds detailed measurement so later model experiments can use saved evidence instead of repeatedly collecting the same workload.
@@ -127147,6 +127160,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 175a4c46d9724c0f80be5fd0caf5fc86 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/175a4c46d9724c0f80be5fd0caf5fc86/terminal.json) |
 | c76f2ccb09c5412d9c0c76c603400db7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c76f2ccb09c5412d9c0c76c603400db7/terminal.json) |
 | d3df38adc5eb4190bb096217344ce794 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3df38adc5eb4190bb096217344ce794/terminal.json) |
+| ac795987aa44406482168115a63e7ef0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac795987aa44406482168115a63e7ef0/terminal.json) |
+| 03c9ed82f8f746d78cfd9f9a2e961436 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03c9ed82f8f746d78cfd9f9a2e961436/terminal.json) |
+| 2620cd39d3a04ec2bb8d0426753536b1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2620cd39d3a04ec2bb8d0426753536b1/terminal.json) |
+| 7448b236db6c403b90df53dea7decf53 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7448b236db6c403b90df53dea7decf53/terminal.json) |
+| 17ae9f97d4a946828a64221433a9b9a2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/17ae9f97d4a946828a64221433a9b9a2/terminal.json) |
+| 4813645defe6432bbe49308fcbf76d26 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4813645defe6432bbe49308fcbf76d26/terminal.json) |
+| a12940c6cbaf4a9991b04996477a1003 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a12940c6cbaf4a9991b04996477a1003/terminal.json) |
+| d2bda4e5d3c84036ace9cbc7a8d48e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d2bda4e5d3c84036ace9cbc7a8d48e8c/terminal.json) |
+| 70e7e277cdc94e71bbc84b28f181f6e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/70e7e277cdc94e71bbc84b28f181f6e0/terminal.json) |
+| e2c7a59f2db5473db9f89b5ebc7a0285 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2c7a59f2db5473db9f89b5ebc7a0285/terminal.json) |
+| f2745e8b241c41c5825d0ea0e057b69d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f2745e8b241c41c5825d0ea0e057b69d/terminal.json) |
+| 3ff9372e743348a69ae1eb783705ecce | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3ff9372e743348a69ae1eb783705ecce/terminal.json) |
+| 4900fb1ddfe54946baac4b86368cd27d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4900fb1ddfe54946baac4b86368cd27d/terminal.json) |
+| f1b4a5ecb0024959883b7396884d6d91 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f1b4a5ecb0024959883b7396884d6d91/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -256127,6 +256154,645 @@ python3 -c 'from pathlib import Path; p=Path("../../../../../reports/study-guide
 
 
 [Machine receipt](capture-v10/evidence/actions/d3df38adc5eb4190bb096217344ce794/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac795987aa44406482168115a63e7ef0</summary>
+
+**Why:** Preserve reviewed offline diagnostic evidence and bounded cache recovery on the authorized branch
+
+**Command:**
+
+~~~sh
+python3 -c 'import subprocess,re,json
+from pathlib import Path
+root=Path.cwd()
+paths=[Path('"'"'../ENGINEERING-JOURNAL.md'"'"'),Path('"'"'../../../../../reports/study-guide/edinburgh-study-guide.html'"'"')]
+base=Path('"'"'evidence/qualification'"'"')
+for name in ['"'"'warm-off-offline-assessment-v1'"'"','"'"'warm-off-actual-linux-review-v1'"'"','"'"'overhead-failure-offline-diagnostic-comparison-v1'"'"','"'"'failed-read-cache-sparse-encoding-v1'"'"']:
+ for p in (base/name).glob('"'"'*'"'"'):
+  if p.is_file() and p.suffix in {'"'"'.py'"'"','"'"'.json'"'"'}: paths.append(p)
+for rel in ['"'"'failed-read-cache-sparse-encoding-v1/actual-1/packet.json'"'"','"'"'failed-read-cache-sparse-encoding-v1/actual-1/persisted.json'"'"','"'"'failed-read-cache-sparse-encoding-v1/actual-1/independent-review.json'"'"','"'"'failed-read-cache-sparse-encoding-v1/cache-eviction-1/terminal.json'"'"','"'"'warm-off-ancestor-restore-v4/actual-1/terminal.json'"'"','"'"'warm-off-vm-preparer-v3/actual-preparation-review.json'"'"']:
+ p=base/rel
+ if p.is_file(): paths.append(p)
+assert subprocess.check_output(['"'"'git'"'"','"'"'branch'"'"','"'"'--show-current'"'"'],text=True).strip()=='"'"'codex/lambda-granular-v3-r10'"'"'
+assert not subprocess.check_output(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).strip()
+pat=re.compile(r'"'"'(?:AKIA|ASIA)[A-Z0-9]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[0-9A-Za-z-]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'"'"')
+for p in paths:
+ assert p.stat().st_size<30000000,p
+ assert not pat.search(p.read_text()),str(p)
+ if p.suffix=='"'"'.json'"'"': json.loads(p.read_text())
+ if p.suffix=='"'"'.py'"'"': compile(p.read_text(),str(p),'"'"'exec'"'"')
+subprocess.run(['"'"'git'"'"','"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*[str(p) for p in paths]],check=True)
+print('"'"'SCOPED_FILES'"'"',len(paths))
+subprocess.run(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--stat'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'commit'"'"','"'"'-m'"'"','"'"'docs: record actual offline recorder diagnostic and archive recovery'"'"'],check=True)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:11:59.701506+00:00 · **UTC completion:** 2026-11-02T17:12:00.504228+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac795987aa44406482168115a63e7ef0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 03c9ed82f8f746d78cfd9f9a2e961436</summary>
+
+**Why:** Push scoped reviewed diagnostic and storage recovery checkpoint to the existing authorized branch
+
+**Command:**
+
+~~~sh
+git -c gc.auto=0 -c maintenance.auto=false push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:12:05.489645+00:00 · **UTC completion:** 2026-11-02T17:12:12.521813+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/03c9ed82f8f746d78cfd9f9a2e961436/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2620cd39d3a04ec2bb8d0426753536b1</summary>
+
+**Why:** Record source-only remote trace session thread and receipt lifecycle analysis
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/remote-trace-session-lifecycle-review-v1/review.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:13:53.577639+00:00 · **UTC completion:** 2026-11-02T17:13:53.617223+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2620cd39d3a04ec2bb8d0426753536b1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7448b236db6c403b90df53dea7decf53</summary>
+
+**Why:** Record concrete lifecycle race and isolated repair scope without claiming production causality or admission
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"'); s=p.read_text()
+marker='"'"'## Recorder lifecycle race candidate, 2 November\n'"'"'
+assert marker not in s
+entry="""## Recorder lifecycle race candidate, 2 November
+
+Independent source review found a concrete lifecycle weakness in the current helper: a finalization-upload error can set terminal_done before writer_rx has returned its outcome. After runtimeDone, a receipt may settle, while the next Begin checks receipt_done rather than proving that all prior native threads have exited. Receiving an mpsc result also does not itself join the sender thread.
+
+This is an implementation fact from source inspection, not proof that this path caused the observed Lambda allocation failure. The offline diagnostic has not reproduced that failure. A separately identified repair candidate is being prepared to retain thread handles, reap completed threads after their results, and prevent session replacement while previous owned threads remain. It must preserve bounded uploader waits, startup/error deadlines, all instrumentation, and the approved memory limits. The target sampler and nested drain worker already have explicit joining and must retain it.
+
+The evidence-matched fixture candidate is being prepared independently. Neither candidate is installed or admitted. Production cloud dispatch remains paused; the reserve remains unopened.
+
+"""
+at=s.index('"'"'## Read this first:'"'"')
+p.write_text(s[:at]+entry+s[at:])
+print('"'"'LIFECYCLE_FINDING_RECORDED_WITH_CAUSAL_LIMIT'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:14:40.980006+00:00 · **UTC completion:** 2026-11-02T17:14:41.055409+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7448b236db6c403b90df53dea7decf53/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 17ae9f97d4a946828a64221433a9b9a2</summary>
+
+**Why:** Create isolated offline observed-shape candidate sources and pure local tests; preserve original packet and do not prepare or launch a VM
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json, hashlib
+root=Path("evidence/qualification")
+src=root/"warm-off-session-reproduction-candidate-v1"
+dest=root/"warm-off-observed-shape-candidate-v1"
+assert not dest.exists()
+(dest/"fixture").mkdir(parents=True); (dest/"tests").mkdir(); (dest/"tools").mkdir()
+runner=(src/"fixture/warm_off_protocol_fixture.py").read_text()
+runner=runner.replace("import helper_capture\nimport re\n", "import helper_capture\nimport re\nfrom observed_artifact_shape import summarize_artifact_shape\n")
+runner=runner.replace('"'"'    parser.add_argument("--timeout-seconds", type=int, default=90)\n'"'"', '"'"'    parser.add_argument("--timeout-seconds", type=int, default=90)\n    parser.add_argument("--sampler-window-seconds", type=float, default=0.0,\n                        help="hold each successful Begin session open for a bounded local sampler window")\n'"'"')
+runner=runner.replace('"'"'    if not 1 <= args.rounds <= MAX_ROUNDS:\n'"'"', '"'"'    if not 0.0 <= args.sampler_window_seconds <= 13.5:\n        parser.error("sampler window must be 0..13.5 seconds")\n    if args.sampler_window_seconds and args.rounds < 2:\n        parser.error("sampler-window follow-up requires repeated warm rounds")\n    if not 1 <= args.rounds <= MAX_ROUNDS:\n'"'"')
+runner=runner.replace('"'"'              "requested_rounds": args.rounds,\n'"'"', '"'"'              "requested_rounds": args.rounds,\n              "requested_sampler_window_seconds": args.sampler_window_seconds,\n'"'"')
+runner=runner.replace('"'"'                deadline = time.monotonic() + args.timeout_seconds\n'"'"', '"'"'                deadline = time.monotonic() + args.timeout_seconds + args.sampler_window_seconds\n'"'"')
+runner=runner.replace('"'"'                checkpoints.append({"stage": "begin_ready", **proc_memory_sample(extension_process.pid)})\n                probe_process.stdin.write(f"SEAL {round_number}\\n")\n'"'"', '"'"'                checkpoints.append({"stage": "begin_ready", **proc_memory_sample(extension_process.pid)})\n                # Keep the real local sampler active for the requested observed window.\n                if args.sampler_window_seconds:\n                    time.sleep(args.sampler_window_seconds)\n                probe_process.stdin.write(f"SEAL {round_number}\\n")\n'"'"')
+runner=runner.replace('"'"'                receipt, verified_uploads, sample_count = validate_receipt(\n'"'"', '"'"'                receipt, verified_uploads, sample_count, sample_span_ns = validate_receipt(\n'"'"')
+runner=runner.replace('"'"'                clock_domain = (receipt.get("sampler_summary") or {}).get("clock_domain")\n'"'"', '"'"'                artifact_shape = summarize_artifact_shape(verified_uploads, sample_count, sample_span_ns)\n                if args.sampler_window_seconds and sample_span_ns < int((args.sampler_window_seconds - 1.0) * 1_000_000_000):\n                    raise RuntimeError("sampler capture span fell more than one second short of requested window")\n                clock_domain = (receipt.get("sampler_summary") or {}).get("clock_domain")\n'"'"')
+runner=runner.replace('"'"'                                "target_sample_count": sample_count,\n'"'"', '"'"'                                "target_sample_count": sample_count,\n                                "target_sample_span_ns": sample_span_ns,\n                                "observed_artifact_shape": artifact_shape,\n'"'"')
+runner=runner.replace('"'"'                           "limitation": "Trace-disabled zero-event warm-session reproduction only; not DataFusion workload/6 artifact-upload sizes, not qualification, not AWS Lambda evidence, not a combined 64 MiB proof, not an allocator-root-cause proof unless the underlying allocation diagnostics and maps support it.",\n'"'"', '"'"'                           "limitation": "Offline Linux trace-disabled zero-event lifecycle diagnostic with paced sampler windows and truthful artifact-size comparison; synthetic fixture still omits DataFusion query metadata. It is not qualification, AWS Lambda evidence, a combined 64 MiB proof, or allocator-root-cause proof.",\n'"'"')
+runner=runner.replace('"'"'    return receipt, actual_uploads, len(sample_lines)\n'"'"', '"'"'    offsets = [item.get("offset_ns") for item in sample_lines]\n    if any(type(value) is not int for value in offsets):\n        raise ValueError("target sampler offsets are missing or malformed")\n    return receipt, actual_uploads, len(sample_lines), max(offsets) - min(offsets)\n'"'"')
+assert "time.sleep(args.sampler_window_seconds)" in runner
+(dest/"fixture/warm_off_protocol_fixture.py").write_text(runner)
+shape='"'"''"'"''"'"'"""Honest comparison with the last successful AWS helper archive shape.
+
+This module reports byte/count deltas. It never pads, edits, uploads, or fabricates
+helper artifacts. Constants are archive metadata copied from the local review
+packet for e5b9d493; they are reference targets, not fixture output.
+"""
+OBSERVED = {
+    "finalization.json": 12256,
+    "trace-index.json": 17752,
+    "chunks.jsonl": 0,
+    "uploads.jsonl": 0,
+    "collector-s3.jsonl": 0,
+    "retained-chunks.jsonl": 0,
+    "helper-trace-artifacts.json": 4743,
+    "target-process.jsonl": 679486,
+}
+OBSERVED_SAMPLE_COUNT = 131
+OBSERVED_SAMPLE_SPAN_NS = 13_000_063_942
+
+def summarize_artifact_shape(verified_uploads, sample_count, sample_span_ns):
+    by_name = {key.rsplit("/trace/", 1)[-1]: value["bytes"]
+               for key, value in verified_uploads.items()
+               if "/trace/" in key}
+    expected_names = set(OBSERVED)
+    if set(by_name) != expected_names:
+        raise ValueError("helper archive artifact kind/count differs from eight-kind reference shape")
+    if type(sample_count) is not int or sample_count <= 0:
+        raise ValueError("sampler sample count is invalid")
+    if type(sample_span_ns) is not int or sample_span_ns < 0:
+        raise ValueError("sampler sample span is invalid")
+    return {
+        "reference_attempt_id": "e5b9d493-994b-4cee-9768-05be7c1de143",
+        "classification": "OFFLINE_OBSERVED_SHAPE_COMPARISON_ONLY",
+        "actual_upload_count": len(by_name),
+        "expected_upload_count": len(OBSERVED),
+        "artifact_bytes": {
+            name: {"observed_reference": OBSERVED[name], "offline_actual": by_name[name],
+                   "delta_bytes": by_name[name] - OBSERVED[name]}
+            for name in sorted(OBSERVED)
+        },
+        "sampler": {
+            "reference_samples": OBSERVED_SAMPLE_COUNT,
+            "offline_actual_samples": sample_count,
+            "reference_span_ns": OBSERVED_SAMPLE_SPAN_NS,
+            "offline_actual_span_ns": sample_span_ns,
+            "sample_count_is_timing_dependent": True,
+        },
+        "synthetic_bytes_created": False,
+        "cloud_dispatch": False,
+    }
+'"'"''"'"''"'"'
+(dest/"fixture/observed_artifact_shape.py").write_text(shape)
+cmp=(src/"tools/compare_reports.py").read_text()
+cmp=cmp.replace("CAP = 2 * 1024 * 1024","CAP = 32 * 1024 * 1024")
+cmp=cmp.replace('"'"'    raw = p.read_bytes()\n    if not 0 < len(raw) <= CAP:\n'"'"', '"'"'    with p.open("rb") as stream:\n        raw = stream.read(CAP + 1)\n    if not 0 < len(raw) <= CAP:\n'"'"')
+assert "stream.read(CAP + 1)" in cmp
+(dest/"tools/compare_reports.py").write_text(cmp)
+tests='"'"''"'"''"'"'"""Pure local checks for the separately named paced offline candidate."""
+from pathlib import Path
+import sys
+import unittest
+HERE=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(HERE/"fixture"))
+from observed_artifact_shape import OBSERVED, summarize_artifact_shape
+
+class CandidateTests(unittest.TestCase):
+    def uploads(self):
+        return {f"prefix/trace/{name}":{"bytes":size}
+                for name,size in OBSERVED.items()}
+
+    def test_reports_exact_artifact_kind_count_and_byte_deltas_without_padding(self):
+        got=self.uploads()
+        got["prefix/trace/finalization.json"]={"bytes":700}
+        out=summarize_artifact_shape(got,130,12_900_000_000)
+        self.assertEqual(out["actual_upload_count"],8)
+        self.assertEqual(out["artifact_bytes"]["finalization.json"]["delta_bytes"],700-12256)
+        self.assertFalse(out["synthetic_bytes_created"])
+        self.assertTrue(out["sampler"]["sample_count_is_timing_dependent"])
+
+    def test_missing_or_extra_artifact_kinds_fail_closed(self):
+        got=self.uploads(); got.pop("prefix/trace/uploads.jsonl")
+        with self.assertRaises(ValueError): summarize_artifact_shape(got,130,12_900_000_000)
+        got=self.uploads(); got["prefix/trace/unknown.bin"]={"bytes":1}
+        with self.assertRaises(ValueError): summarize_artifact_shape(got,130,12_900_000_000)
+
+    def test_bad_sampler_values_fail_closed(self):
+        with self.assertRaises(ValueError): summarize_artifact_shape(self.uploads(),0,5)
+        with self.assertRaises(ValueError): summarize_artifact_shape(self.uploads(),3,-1)
+
+    def test_candidate_paces_only_when_requested_and_keeps_zero_event_probe(self):
+        source=(HERE/"fixture/warm_off_protocol_fixture.py").read_text()
+        self.assertIn("--sampler-window-seconds",source)
+        self.assertIn("time.sleep(args.sampler_window_seconds)",source)
+        self.assertIn("timeout_seconds + args.sampler_window_seconds",source)
+        probe=Path("evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/src/main.rs").read_text()
+        self.assertIn("Trace disabled: intentionally emit no events and no metadata.",probe)
+        self.assertIn("const HEAP_CAP: usize = 16 * 1024 * 1024;",probe)
+
+    def test_report_reader_is_bounded_to_32_mib(self):
+        source=(HERE/"tools/compare_reports.py").read_text()
+        self.assertIn("CAP = 32 * 1024 * 1024",source)
+        self.assertIn("stream.read(CAP + 1)",source)
+        self.assertNotIn("CAP = 2 * 1024 * 1024",source)
+
+if __name__=="__main__": unittest.main()
+'"'"''"'"''"'"'
+(dest/"tests/test_candidate.py").write_text(tests)
+profile={
+ "candidate_id":"warm-off-observed-shape-followup-v1",
+ "status":"SOURCE_CANDIDATE_ONLY_NOT_PREPARED_NOT_RUN",
+ "classification":"BOUNDED_OFFLINE_TRACE_DISABLED_ZERO_EVENT_DIAGNOSTIC",
+ "rounds":{"warm":20,"fresh_control":2},
+ "sampler_window_seconds":{"warm_each_successful_round":13.0,"fresh_control":0.0,"sample_period_ms":100,"observed_sample_count_reference":131,"count_exactness":"timing-dependent; record actual, do not synthesize"},
+ "artifact_shape_reference":{
+  "total_uploaded_kinds":8,
+  "six_helper_trace_kinds":{"finalization.json":12256,"trace-index.json":17752,"chunks.jsonl":0,"uploads.jsonl":0,"collector-s3.jsonl":0,"retained-chunks.jsonl":0},
+  "helper-trace-artifacts.json":4743,"target-process.jsonl":679486,
+  "policy":"compare truthful offline actual byte sizes; no padding or fabricated rows"
+ },
+ "unchanged_limits":{"helper_rlimit_as_bytes":41943040,"helper_allocator_cap_bytes":32505856,"worker_heap_bytes":16777216,"telemetry_budget_bytes":8388608,"worker_events_per_round":0},
+ "report_input_cap_bytes":33554432,
+ "network":"loopback mocks only; no cloud dispatch",
+ "runtime_scope":"unchanged local fixture/helper lifecycle; source-only candidate; no VM preparation or launch"
+}
+(dest/"run-profile.json").write_text(json.dumps(profile,indent=2,sort_keys=True)+"\n")
+readme="""# Warm-off observed-shape follow-up candidate
+
+Status: source-only, not prepared, built, or run. This candidate reuses the existing diagnostic probe ELF without rebuilding it and retains the unchanged production helper and 40 MiB address-space limit, 31 MiB helper allocator cap, 16 MiB worker heap, 8 MiB telemetry budget, and zero-event policy.
+
+The warm runner adds a bounded 13-second hold after each successful Begin and before Seal, so the local helper sampler remains active for a window comparable to the observed 13.0-second AWS sample span. It uses the original 20 warm rounds and 2-round fresh-process control; only warm rounds are paced. Each successful round must retain the exact eight uploaded artifact kinds and reports actual artifact byte deltas against the last successful capture. Sample counts remain timing-dependent and are reported from actual records.
+
+The reference sizes are 12,256 B finalization, 17,752 B trace index, four zero-byte trace journals, 4,743 B helper-trace-artifacts manifest, and 679,486 B target-process JSONL with 131 samples across 13,000,063,942 ns. This candidate does not pad or synthesize helper artifacts or sampler rows. In particular, the offline fixture finalization/index metadata may remain smaller because it does not run the DataFusion query or its metadata-producing workload. Such differences are reported, not concealed.
+
+The report comparator reads at most 32 MiB per report to accommodate the previously observed bounded maps report; it uses a bounded read and rejects oversized input. This changes only offline report-reading capacity and leaves helper/process memory policy unchanged.
+
+No VM preparer or launch command is included. Root may adapt the existing guarded preparer after independent source review. The run002 raw evidence and all original candidates remain untouched.
+"""
+(dest/"README.md").write_text(readme)
+items=[]
+for p in sorted(dest.rglob("*")):
+ if p.is_file() and p.name!="source-inventory.json":
+  b=p.read_bytes();items.append({"path":str(p.relative_to(dest)),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+(dest/"source-inventory.json").write_text(json.dumps({"candidate_id":profile["candidate_id"],"status":profile["status"],"files":items},indent=2,sort_keys=True)+"\n")
+print(json.dumps({"created":str(dest),"files":len(items)+1,"runner_bytes":(dest/"fixture/warm_off_protocol_fixture.py").stat().st_size},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:15:02.782596+00:00 · **UTC completion:** 2026-11-02T17:15:02.823141+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/17ae9f97d4a946828a64221433a9b9a2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4813645defe6432bbe49308fcbf76d26</summary>
+
+**Why:** Run bounded pure-local tests for new offline candidate source and comparator; no helper, VM, or network execution
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/warm-off-observed-shape-candidate-v1/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:15:23.992816+00:00 · **UTC completion:** 2026-11-02T17:15:24.073435+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4813645defe6432bbe49308fcbf76d26/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a12940c6cbaf4a9991b04996477a1003</summary>
+
+**Why:** Prepare bounded exact raw Linux diagnostic preservation with conditional S3 write and full GET hash verification
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path('"'"'evidence/qualification/warm-off-run002-preservation-v1/archive.py'"'"');p.parent.mkdir(exist_ok=True);assert not p.exists();p.write_text("import hashlib,json,tarfile,base64,shutil\nfrom pathlib import Path\nimport boto3\nfrom botocore.config import Config\nROOT=Path.cwd()\nQ=ROOT/'"'"'evidence/qualification'"'"'\nOUT=Q/'"'"'warm-off-run002-preservation-v1'"'"'\nOUT.mkdir(mode=0o700,exist_ok=True)\nSOURCE=Q/'"'"'warm-off-vm-preparer-v3/warm-off-run002-output/warm-off-run002'"'"'\ndef sha(p):\n h=hashlib.sha256()\n with p.open('"'"'rb'"'"') as f:\n  for b in iter(lambda:f.read(1048576),b'"'"''"'"'):h.update(b)\n return h.hexdigest()\ndef write(name,d):\n p=OUT/name\n if p.exists():raise ValueError('"'"'Refuse existing receipt '"'"'+name)\n p.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\\n'"'"')\nassert SOURCE.is_dir()\nassert not any(p.is_symlink() for p in SOURCE.rglob('"'"'*'"'"'))\nfiles=sorted(p for p in SOURCE.rglob('"'"'*'"'"') if p.is_file())\nassert len(files)<1000\nassert sum(p.stat().st_size for p in files)<64*1024*1024\nassert not any('"'"'private-key'"'"' in p.name or p.suffix=='"'"'.key'"'"' for p in files)\nassert shutil.disk_usage(ROOT).free>51539607552+128*1024*1024\nrows=[{'"'"'path'"'"':str(p.relative_to(SOURCE)),'"'"'bytes'"'"':p.stat().st_size,'"'"'sha256'"'"':sha(p)} for p in files]\nwrite('"'"'intent.json'"'"',{'"'"'status'"'"':'"'"'STARTED'"'"','"'"'source'"'"':str(SOURCE.relative_to(ROOT)),'"'"'files'"'"':rows,'"'"'no_query_invocation'"'"':True})\narchive=OUT/'"'"'diagnostic.tar.gz'"'"'\nassert not archive.exists()\nwith tarfile.open(archive,'"'"'w:gz'"'"') as t:\n for p in files:t.add(p,arcname=str(p.relative_to(SOURCE)),recursive=False)\ndigest=sha(archive);size=archive.stat().st_size\nsession=boto3.Session(profile_name='"'"'edinburgh-shyam'"'"',region_name='"'"'us-west-1'"'"')\ncfg=Config(connect_timeout=10,read_timeout=45,retries={'"'"'total_max_attempts'"'"':1})\nsts=session.client('"'"'sts'"'"',config=cfg)\nidentity=sts.get_caller_identity()\nassert identity['"'"'Account'"'"']=='"'"'356764711652'"'"' and identity['"'"'Arn'"'"'].endswith('"'"':user/harsh'"'"')\ns3=session.client('"'"'s3'"'"',config=cfg)\nbucket='"'"'harsh-lambda-full-v1-356764711652'"'"'\nkey='"'"'campaigns/lambda-granular-v3-capture-r10/qualification-host/warm-off-diagnostic-run002/v1/'"'"'+digest+'"'"'/diagnostic.tar.gz'"'"'\nwrite('"'"'upload-intent.json'"'"',{'"'"'bucket'"'"':bucket,'"'"'key'"'"':key,'"'"'bytes'"'"':size,'"'"'sha256'"'"':digest,'"'"'account'"'"':identity['"'"'Account'"'"']})\nwith archive.open('"'"'rb'"'"') as f:\n response=s3.put_object(Bucket=bucket,Key=key,Body=f,ContentLength=size,IfNoneMatch='"'"'*'"'"',ExpectedBucketOwner='"'"'356764711652'"'"',ChecksumSHA256=base64.b64encode(bytes.fromhex(digest)).decode())\nwrite('"'"'put-result.json'"'"',{'"'"'etag'"'"':response.get('"'"'ETag'"'"'),'"'"'version_id'"'"':response.get('"'"'VersionId'"'"'),'"'"'request_id'"'"':response['"'"'ResponseMetadata'"'"'].get('"'"'RequestId'"'"')})\nobj=s3.get_object(Bucket=bucket,Key=key,ExpectedBucketOwner='"'"'356764711652'"'"',IfMatch=response['"'"'ETag'"'"'])\nh=hashlib.sha256();n=0\ntry:\n while True:\n  b=obj['"'"'Body'"'"'].read(1048576)\n  if not b:break\n  n+=len(b);assert n<=size;h.update(b)\nfinally:obj['"'"'Body'"'"'].close()\nassert n==size and h.hexdigest()==digest\nassert all(sha(SOURCE/r['"'"'path'"'"'])==r['"'"'sha256'"'"'] for r in rows)\nwrite('"'"'terminal.json'"'"',{'"'"'status'"'"':'"'"'FULL_REMOTE_GET_HASH_VERIFIED'"'"','"'"'bucket'"'"':bucket,'"'"'key'"'"':key,'"'"'bytes'"'"':size,'"'"'sha256'"'"':digest,'"'"'source_files'"'"':len(rows),'"'"'source_bytes'"'"':sum(r['"'"'bytes'"'"'] for r in rows),'"'"'local_source_unchanged'"'"':True,'"'"'local_source_evicted'"'"':False,'"'"'no_query_invocation'"'"':True})\nprint('"'"'FULL_REMOTE_GET_HASH_VERIFIED'"'"',len(rows),size,digest)\n");compile(p.read_text(),str(p),'"'"'exec'"'"');print('"'"'ARCHIVE_SOURCE_CREATED'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:15:49.255549+00:00 · **UTC completion:** 2026-11-02T17:15:49.291273+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a12940c6cbaf4a9991b04996477a1003/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d2bda4e5d3c84036ace9cbc7a8d48e8c</summary>
+
+**Why:** Finalize isolated source candidate inventory and invocation profile; remove generated bytecode caches; do not prepare or launch VM
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json,shutil
+p=Path("evidence/qualification/warm-off-observed-shape-candidate-v1")
+for c in p.rglob("__pycache__"):
+ shutil.rmtree(c)
+readme=p/"README.md"
+s=readme.read_text()
+s=s.replace("Sample counts remain timing-dependent and are reported from actual records.\n","Sample counts remain timing-dependent and are reported from actual records. On the first Begin failure, the runner stops the warm sequence and preserves that failed round; it does not continue to later Begin rounds.\n")
+readme.write_text(s)
+commands={
+ "classification":"OFFLINE_LOCAL_LOOPBACK_ONLY",
+ "warm_extra_argv":["--timeout-seconds","120","--rounds","20","--sampler-window-seconds","13"],
+ "fresh_control_extra_argv":["--timeout-seconds","120","--rounds","2"],
+ "reuses_existing_probe_elf":True,
+ "no_vm_preparer_or_launch_command":True
+}
+(p/"commands.json").write_text(json.dumps(commands,indent=2,sort_keys=True)+"\n")
+rows=[]
+for f in sorted(p.rglob("*")):
+ if f.is_file() and f.name!="source-inventory.json":
+  b=f.read_bytes();rows.append({"path":str(f.relative_to(p)),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+(p/"source-inventory.json").write_text(json.dumps({"candidate_id":"warm-off-observed-shape-followup-v1","status":"SOURCE_CANDIDATE_ONLY_NOT_PREPARED_NOT_RUN","files":rows},indent=2,sort_keys=True)+"\n")
+print(json.dumps({"inventory_rows":len(rows),"files":[r["path"] for r in rows]},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:15:53.284800+00:00 · **UTC completion:** 2026-11-02T17:15:53.333276+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d2bda4e5d3c84036ace9cbc7a8d48e8c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 70e7e277cdc94e71bbc84b28f181f6e0</summary>
+
+**Why:** Final bounded pure-local candidate tests after inventory update; no helper, VM, or network execution
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/warm-off-observed-shape-candidate-v1/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:15:58.670349+00:00 · **UTC completion:** 2026-11-02T17:15:58.734154+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/70e7e277cdc94e71bbc84b28f181f6e0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e2c7a59f2db5473db9f89b5ebc7a0285</summary>
+
+**Why:** Preserve completed offline Linux diagnostic raw bytes in approved S3 evidence prefix and verify full remote content
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/warm-off-run002-preservation-v1/archive.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:16:00.449883+00:00 · **UTC completion:** 2026-11-02T17:16:20.052980+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e2c7a59f2db5473db9f89b5ebc7a0285/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f2745e8b241c41c5825d0ea0e057b69d</summary>
+
+**Why:** Verify candidate source inventory hashes and parse all Python files without bytecode or VM activity
+
+**Command:**
+
+~~~sh
+python3 -c 'import ast,hashlib,json,subprocess,sys
+from pathlib import Path
+p=Path("evidence/qualification/warm-off-observed-shape-candidate-v1")
+inv=json.loads((p/"source-inventory.json").read_text()); expected={r["path"]:r for r in inv["files"]}
+seen={str(x.relative_to(p)) for x in p.rglob("*") if x.is_file() and x.name!="source-inventory.json"}
+assert seen==set(expected),(seen-set(expected),set(expected)-seen)
+for name,row in expected.items():
+ b=(p/name).read_bytes();assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"],name
+for f in list((p/"fixture").glob("*.py"))+list((p/"tests").glob("*.py"))+list((p/"tools").glob("*.py")):ast.parse(f.read_text(),filename=str(f))
+print(json.dumps({"inventory_status":"PASS","files_pinned":len(expected),"python_sources_parsed":5,"candidate_status":inv["status"]},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:16:03.173150+00:00 · **UTC completion:** 2026-11-02T17:16:03.231582+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f2745e8b241c41c5825d0ea0e057b69d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3ff9372e743348a69ae1eb783705ecce</summary>
+
+**Why:** Validate new bounded comparator against actual saved warm20 and fresh2 raw reports without rerunning or altering original results
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/warm-off-observed-shape-candidate-v1/tools/compare_reports.py evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-output/warm-off-run002/warm-off-session/evidence.json evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-output/warm-off-run002/fresh-process-control/evidence.json evidence/qualification/warm-off-offline-assessment-v1/comparison-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:17:08.946486+00:00 · **UTC completion:** 2026-11-02T17:17:09.006456+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3ff9372e743348a69ae1eb783705ecce/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4900fb1ddfe54946baac4b86368cd27d</summary>
+
+**Why:** Document actual S3 preservation proof and bounded comparator validation without advancing campaign admission
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=p.read_text();a='"'"'## Durable diagnostic archive, 2 November\n'"'"';assert a not in s
+d=json.loads(Path('"'"'evidence/qualification/warm-off-run002-preservation-v1/terminal.json'"'"').read_text());assert d['"'"'status'"'"']=='"'"'FULL_REMOTE_GET_HASH_VERIFIED'"'"'
+text=a+'"'"'The completed Linux diagnostic raw output is now preserved in the approved S3 evidence bucket. All 471 files (20,848,739 source bytes) are included in a 2,581,826-byte compressed archive. Conditional upload and a full remote GET verified SHA-256 '"'"'+d['"'"'sha256'"'"']+'"'"'. The exact bucket/key and source-file hash inventory are linked in [preservation receipts](capture-v10/evidence/qualification/warm-off-run002-preservation-v1/terminal.json). Local source bytes were rechecked and remain present. No Lambda query was invoked.\n\nThe revised offline comparator also passed against the actual saved warm20 and fresh2 reports as action 3ff9372e743348a69ae1eb783705ecce. Its result is still nonreproduction; this corrects report handling, not the production recorder. A new paced fixture source is ready, and a fresh VM preparer is being reviewed.\n\n'"'"'
+i=s.index('"'"'## Read this first:'"'"');p.write_text(s[:i]+text+s[i:]);print('"'"'DURABLE_ARCHIVE_AND_ACTUAL_COMPARATOR_RECORDED'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:17:36.585196+00:00 · **UTC completion:** 2026-11-02T17:17:36.663800+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4900fb1ddfe54946baac4b86368cd27d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f1b4a5ecb0024959883b7396884d6d91</summary>
+
+**Why:** Verify compressed diagnostic archive decodes every exact source file without extracting or mutating evidence
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,tarfile,hashlib
+from pathlib import Path
+p=Path('"'"'evidence/qualification/warm-off-run002-preservation-v1'"'"'); intent=json.loads((p/'"'"'intent.json'"'"').read_text());expected={x['"'"'path'"'"']:x for x in intent['"'"'files'"'"']};seen=set()
+with tarfile.open(p/'"'"'diagnostic.tar.gz'"'"','"'"'r:gz'"'"') as t:
+ for m in t:
+  assert m.isfile() and m.name in expected and m.name not in seen
+  r=expected[m.name];assert m.size==r['"'"'bytes'"'"']
+  h=hashlib.sha256();n=0
+  with t.extractfile(m) as f:
+   while True:
+    b=f.read(1048576)
+    if not b:break
+    n+=len(b);h.update(b)
+  assert n==r['"'"'bytes'"'"'] and h.hexdigest()==r['"'"'sha256'"'"']
+  seen.add(m.name)
+assert seen==set(expected)
+out=p/'"'"'local-decode-verification.json'"'"';assert not out.exists();out.write_text(json.dumps({'"'"'status'"'"':'"'"'ALL_MEMBERS_DECODED_HASH_VERIFIED'"'"','"'"'files'"'"':len(seen),'"'"'bytes'"'"':sum(r['"'"'bytes'"'"'] for r in expected.values()),'"'"'no_extraction_or_source_mutation'"'"':True},indent=2)+'"'"'\n'"'"')
+print('"'"'ALL_471_MEMBERS_DECODED_HASH_VERIFIED'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:17:54.020651+00:00 · **UTC completion:** 2026-11-02T17:17:54.112238+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f1b4a5ecb0024959883b7396884d6d91/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

@@ -1,0 +1,19 @@
+{
+  "classification": "OFFLINE_LOCAL_LOOPBACK_ONLY",
+  "fresh_control_extra_argv": [
+    "--timeout-seconds",
+    "120",
+    "--rounds",
+    "2"
+  ],
+  "no_vm_preparer_or_launch_command": true,
+  "reuses_existing_probe_elf": true,
+  "warm_extra_argv": [
+    "--timeout-seconds",
+    "120",
+    "--rounds",
+    "20",
+    "--sampler-window-seconds",
+    "13"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "candidate_id": "warm-off-observed-shape-followup-v1",
+  "files": [
+    {
+      "bytes": 1985,
+      "path": "README.md",
+      "sha256": "f5d654526e656bc0bb24d5f4dc123e6047471d5ee0ae74180c89ccd09445b5b8"
+    },
+    {
+      "bytes": 363,
+      "path": "commands.json",
+      "sha256": "81e9341197e5b49ca2b31ca38d008020f1d72b429132333fe593a102818c3070"
+    },
+    {
+      "bytes": 2159,
+      "path": "fixture/observed_artifact_shape.py",
+      "sha256": "38eccfc87eb9cdac043a9a6cc733e4104450367be800031238bef5e61c52fe5d"
+    },
+    {
+      "bytes": 79686,
+      "path": "fixture/warm_off_protocol_fixture.py",
+      "sha256": "f2b99d6bdf6478188bb12df307321ddd3e10ea3afd656a5c04596225381d198a"
+    },
+    {
+      "bytes": 1386,
+      "path": "run-profile.json",
+      "sha256": "bcf0e70a49cd177cd8be9ee101f6726680c9c4ae04cef2f3fe0ae73e832f0a71"
+    },
+    {
+      "bytes": 2556,
+      "path": "tests/test_candidate.py",
+      "sha256": "e52ee359d0ef050271547ccdb101b4d9934e19ad89a586c2eaef624e9dff551b"
+    },
+    {
+      "bytes": 3284,
+      "path": "tools/compare_reports.py",
+      "sha256": "e4de1cbfa74e185b6f9c7c433e07bae27fc501e3206e60149e826fb50b2dd1f0"
+    }
+  ],
+  "status": "SOURCE_CANDIDATE_ONLY_NOT_PREPARED_NOT_RUN"
+}
