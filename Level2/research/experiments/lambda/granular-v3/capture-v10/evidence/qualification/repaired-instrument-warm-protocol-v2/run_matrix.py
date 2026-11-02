@@ -20,7 +20,8 @@ def scenario_timeout(s):
  # Per-round allowance covers pressure hold, sampling, trace drain, plus startup/shutdown.
  return min(MAX_SCENARIO_SECONDS,180+13*s['rounds'])
 def command_for(base,s,out):
- cmd=list(base)+['--trace-mode',s['trace_mode'],'--rounds',str(s['rounds']),'--output',str(out)]
+ capture=Path(out)/'capture'
+ cmd=list(base)+['--trace-mode',s['trace_mode'],'--rounds',str(s['rounds']),'--output',str(capture)]
  if s.get('fresh_process'):cmd+=['--fresh-process']
  if s.get('fault_case'):cmd+=['--fault-case',s['fault_case']]
  return cmd
@@ -159,7 +160,11 @@ def execute(*,base_command,output_root,scenario_id,timeout=None,popen=subprocess
    except BaseException as exc:teardown={'group_stopped':False,'audit_error':f'{type(exc).__name__}:{exc}','remaining_live_group_members':['unknown']}
   for t in readers:t.join(timeout=KILL_GRACE)
   drains_done=all(not t.is_alive() for t in readers)
-  result_path=out/'result.json'
+  if drains_done:
+   for pipe in (proc.stdout,proc.stderr):
+    if pipe is not None:pipe.close()
+  capture=out/'capture'
+  result_path=capture/'result.json'
   try:parsed=_read_result(result_path)
   except BaseException as exc:parsed={'invalid_result':f'{type(exc).__name__}:{exc}'}
   identity=(isinstance(parsed,dict) and parsed.get('source_freeze_sha256')==EXPECTED_FREEZE
@@ -179,7 +184,7 @@ def execute(*,base_command,output_root,scenario_id,timeout=None,popen=subprocess
     and isinstance(parsed,dict) and parsed.get('complete') is True
     and parsed.get('trace_mode')==s['trace_mode'] and parsed.get('requested_rounds')==s['rounds']
     and parsed.get('fresh_process') is s['fresh_process'] and identity)
-  receipt={'scenario':s,'command':cmd,'timeout_seconds':budget,'exit_code':proc.returncode,'timed_out':timed_out,
+  receipt={'scenario':s,'command':cmd,'capture_path':str(capture),'timeout_seconds':budget,'exit_code':proc.returncode,'timed_out':timed_out,
    'teardown':teardown,'drains_done':drains_done,'stdout':streams.get('stdout'),'stderr':streams.get('stderr'),
    'result':parsed,'passed':passed,'elapsed_seconds':time.monotonic()-start}
   with (out/'runner-receipt.json').open('x') as f:json.dump(receipt,f,indent=2,sort_keys=True);f.write('\n');f.flush();os.fsync(f.fileno())

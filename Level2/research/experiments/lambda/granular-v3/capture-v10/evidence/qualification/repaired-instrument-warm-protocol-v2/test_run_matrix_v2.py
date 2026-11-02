@@ -1,8 +1,11 @@
 import errno
+import json
 import importlib.util
 import os
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
@@ -87,6 +90,40 @@ class ProcGroupTests(unittest.TestCase):
             (p/"stat").write_text("x"*(run_matrix.MAX_PROC_STAT_BYTES+1))
             with self.assertRaisesRegex(RuntimeError,"STAT_TOO_LARGE"):
                 run_matrix._live_group(100,root)
+
+    def test_execute_gives_fixture_empty_capture_dir_separate_from_coordinator_logs(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);dummy=root/"dummy_fixture.py";output=root/"scenario-output"
+            dummy.write_text("""import argparse,json,pathlib,sys
+p=argparse.ArgumentParser()
+p.add_argument('--trace-mode');p.add_argument('--rounds',type=int);p.add_argument('--output')
+p.add_argument('--fresh-process',action='store_true');p.add_argument('--fault-case')
+a=p.parse_args();out=pathlib.Path(a.output)
+if out.exists() and any(out.iterdir()):raise SystemExit('fixture output must begin empty')
+out.mkdir(parents=True,exist_ok=True)
+result={'complete':True,'trace_mode':a.trace_mode,'requested_rounds':a.rounds,
+'fresh_process':a.fresh_process,'source_freeze_sha256':"""+repr(run_matrix.EXPECTED_FREEZE)+""",
+'build_manifest_sha256':"""+repr(run_matrix.EXPECTED_BUILD)+""",
+'helper_sha256':"""+repr(run_matrix.EXPECTED_HELPER)+""",
+'launcher_sha256':"""+repr(run_matrix.EXPECTED_LAUNCHER)+"""}
+(out/'report.json').write_text(json.dumps(result)+chr(10))
+print('dummy stdout')
+print('dummy stderr',file=sys.stderr)
+""")
+            with patch.object(run_matrix,"_live_group",return_value=[]):
+                result=run_matrix.execute(base_command=[sys.executable,str(dummy)],
+                    output_root=output,scenario_id="on-warm20",timeout=5)
+            self.assertEqual(result["status"],"SCENARIO_COMPLETE")
+            receipt=json.loads((output/"on-warm20/runner-receipt.json").read_text())
+            capture=Path(receipt["capture_path"])
+            self.assertEqual(capture,output/"on-warm20/capture")
+            self.assertEqual(Path(receipt["command"][receipt["command"].index("--output")+1]),capture)
+            self.assertTrue((capture/"report.json").is_file())
+            self.assertTrue((output/"on-warm20/stdout.log").is_file())
+            self.assertTrue((output/"on-warm20/stderr.log").is_file())
+            self.assertEqual(receipt["result"]["trace_mode"],"on")
+            self.assertEqual(receipt["result"]["requested_rounds"],20)
+            self.assertTrue(receipt["passed"])
 
     def test_multi_character_state_is_rejected(self):
         raw=stat_line(101,"bad state").replace(" S "," ZZ ",1)
