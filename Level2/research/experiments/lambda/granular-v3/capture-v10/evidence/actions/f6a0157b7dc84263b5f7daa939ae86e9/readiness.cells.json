@@ -1,0 +1,730 @@
+{
+  "block": "readiness",
+  "cells": {
+    "Q1-sf1-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf1-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf1-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 1,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf10-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf10-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf10-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 10,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf2-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf2-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf2-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 2,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf5-m10240-n1": {
+      "attempts": 3,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "TELEMETRY_EXTENSION_FAILURE": 1,
+        "UNKNOWN": 2
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q1-sf5-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q1-sf5-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q1",
+        "scale_factor": 5,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf1-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf1-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf1-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 1,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf10-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf10-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf10-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 10,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf2-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf2-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf2-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 2,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf5-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q18-sf5-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q18-sf5-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q18",
+        "scale_factor": 5,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf1-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf1-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf1-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 1,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf10-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf10-m10240-n2": {
+      "attempts": 2,
+      "current_generation_attempts": 2,
+      "failure_counts": {
+        "UNKNOWN": 2
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf10-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 10,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf2-m10240-n1": {
+      "attempts": 5,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "OOM": 1,
+        "PLANNING_ERROR": 1,
+        "TELEMETRY_EXTENSION_FAILURE": 2,
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf2-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf2-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 2,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf5-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q3-sf5-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q3-sf5-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 5,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf1-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf1-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf1-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 1,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf10-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf10-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf10-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 10,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf2-m10240-n1": {
+      "attempts": 3,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 3
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf2-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf2-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 2,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf5-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf5-m10240-n2": {
+      "attempts": 2,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 2
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q6-sf5-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 5,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf1-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf1-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf1-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 1,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf10-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf10-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf10-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 10,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf2-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf2-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf2-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 2,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf5-m10240-n1": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf5-m10240-n2": {
+      "attempts": 1,
+      "current_generation_attempts": 1,
+      "failure_counts": {
+        "UNKNOWN": 1
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 1,
+      "spec": {
+        "cell_id": "Q9-sf5-m10240-n2",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 5,
+        "target_partitions": 2
+      },
+      "terminal_status": "COMPLETE"
+    }
+  },
+  "source_sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+}

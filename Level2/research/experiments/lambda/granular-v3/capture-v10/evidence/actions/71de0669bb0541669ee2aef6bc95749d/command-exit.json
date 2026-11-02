@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "python/campaign.py",
+    "operator-mapping",
+    "--root",
+    "."
+  ],
+  "completed_utc_ns": 1793578986093868000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "93b388efa1fd319092ad67778c800dadb7d56d71203e4d7658d54df2745455c8"
+}

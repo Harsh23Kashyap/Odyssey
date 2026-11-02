@@ -1,0 +1,153 @@
+{
+  "interpretation": "The name appears in supported rules from74positiveexamples AND unavailable set from5nodes whose selected Time/repartition_time is explicitly NOT_MEASURED, native_value0, value null. Other raw metric names fetch_time/send_time remain present. This is local per-node target availability under the pinned extraction contract, not absence of all rawmetrics/fulltrace and not a zero-duration target. Unknown/unmodeled work remains retained; no substitution or frozen mapping change.",
+  "limits": [
+    "No nativevalidator rerun/rawtrace parse/SDK/source/gate edit.",
+    "Only finite existing40mapping-input records inspected, not heldout or auxiliaryfuturecoverage."
+  ],
+  "mapping_sha256": "aaab43b6dfac41c819414a07b7f4acf3f873285ebd560c5309728aa1a89a4fc1",
+  "observation_summary": {
+    "RepartitionExec_nodes": 79,
+    "mapping_positive_examples": 74,
+    "selected_repartition_time_not_measured": 5
+  },
+  "operators_without_supported_metric": [
+    "RepartitionExec"
+  ],
+  "source_basis": [
+    "python/models.py native_operator_target requires selectedtimer MEASURED/non-null/strictpositive and completepartitions",
+    "validate_operator_mapping records unavailable node names in set while preserving successful examples"
+  ],
+  "status": "READ_ONLY_OBSERVED_EXTRACTION_AVAILABILITY_NOT_RAW_TRACE_ABSENCE",
+  "unmeasured_nodes": [
+    {
+      "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+      "cell_id": "Q9-sf10-m10240-n2",
+      "node_id": 28,
+      "other_metric_names": [
+        "fetch_time",
+        "repartition_time",
+        "send_time"
+      ],
+      "partition_count": 2,
+      "selected_metrics": [
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "repartition_time",
+          "native_name": "repartition_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        }
+      ]
+    },
+    {
+      "attempt_id": "d8a32e38-de7b-47b9-bc6a-7d41e410bd10",
+      "cell_id": "Q9-sf2-m10240-n2",
+      "node_id": 28,
+      "other_metric_names": [
+        "fetch_time",
+        "repartition_time",
+        "send_time"
+      ],
+      "partition_count": 2,
+      "selected_metrics": [
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "repartition_time",
+          "native_name": "repartition_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        }
+      ]
+    },
+    {
+      "attempt_id": "6c7e71b6-6fe9-4ebf-a17c-4e7da132aa05",
+      "cell_id": "Q9-sf1-m10240-n2",
+      "node_id": 28,
+      "other_metric_names": [
+        "fetch_time",
+        "repartition_time",
+        "send_time"
+      ],
+      "partition_count": 2,
+      "selected_metrics": [
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "repartition_time",
+          "native_name": "repartition_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        }
+      ]
+    },
+    {
+      "attempt_id": "6c7e71b6-6fe9-4ebf-a17c-4e7da132aa05",
+      "cell_id": "Q9-sf1-m10240-n2",
+      "node_id": 37,
+      "other_metric_names": [
+        "fetch_time",
+        "repartition_time",
+        "send_time"
+      ],
+      "partition_count": 2,
+      "selected_metrics": [
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "repartition_time",
+          "native_name": "repartition_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        }
+      ]
+    },
+    {
+      "attempt_id": "7c997cc5-b8cd-435a-9fda-ce308628b0cf",
+      "cell_id": "Q9-sf5-m10240-n2",
+      "node_id": 28,
+      "other_metric_names": [
+        "fetch_time",
+        "repartition_time",
+        "send_time"
+      ],
+      "partition_count": 2,
+      "selected_metrics": [
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "repartition_time",
+          "native_name": "repartition_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        }
+      ]
+    }
+  ]
+}

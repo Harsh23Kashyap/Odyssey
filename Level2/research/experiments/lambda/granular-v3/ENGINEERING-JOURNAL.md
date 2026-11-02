@@ -11,7 +11,7 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Current checkpoint and next dependencies:** Storage preservation and recovery are complete for the reviewed scope. Native preservation `320d64309df042f198873228762ec6a9` retained 1,049 historical restoration proofs and completed 594 fresh ones; its four extra bounded SDK operations remain recorded. Reclaim `e82f52c3f0174fe49b368bcfd125a26a` removed all 1,643 exact archived compiler-cache originals, retaining both old failed spools. Independent post-reclaim review passed. Native COW action `db00dfcad1564e418258ad71dbf0bf07` then consolidated 95 historical copy destinations while retaining both paths, private-write semantics and original content identities; no hard-link fallback was used. Post-review passed with 73 later atime-only advances explicitly qualified, not interpreted as byte changes. Fresh free space was 52,210,536,448 bytes at 2026-11-01T23:19:07.978266Z, above the unchanged 51,539,607,552-byte floor. This does not grant query admission. AWS STS confirmed the expected account/user, and the V4 readiness offline inspection succeeded; apply action `790587dfe8cc4992bc1ac164aa22b1bf` succeeded with zero new attempts. Readiness platform validation succeeded and read-only stress inspection passed. Operator-metric mapping is running; stress apply has not started. Next: successful readiness/stress renewal, platform and operator/calibration gates, overhead/fault qualification, auxiliary, discovery, modeling, confirmation and the unopened reserve. Standby S3 cache tools remain unused.
+- **Current checkpoint and next dependencies:** Storage preservation and recovery are complete for the reviewed scope. Native preservation `320d64309df042f198873228762ec6a9` retained 1,049 historical restoration proofs and completed 594 fresh ones; its four extra bounded SDK operations remain recorded. Reclaim `e82f52c3f0174fe49b368bcfd125a26a` removed all 1,643 exact archived compiler-cache originals, retaining both old failed spools. Independent post-reclaim review passed. Native COW action `db00dfcad1564e418258ad71dbf0bf07` then consolidated 95 historical copy destinations while retaining both paths, private-write semantics and original content identities; no hard-link fallback was used. Post-review passed with 73 later atime-only advances explicitly qualified, not interpreted as byte changes. Fresh free space was 52,210,536,448 bytes at 2026-11-01T23:19:07.978266Z, above the unchanged 51,539,607,552-byte floor. This does not grant query admission. AWS STS confirmed the expected account/user, and the V4 readiness offline inspection succeeded; apply action `790587dfe8cc4992bc1ac164aa22b1bf` succeeded with zero new attempts. Readiness platform validation succeeded and read-only stress inspection passed. Operator-metric mapping succeeded; the reviewed stress zero-dispatch apply is now running. Next: successful readiness/stress renewal, platform and operator/calibration gates, overhead/fault qualification, auxiliary, discovery, modeling, confirmation and the unopened reserve. Standby S3 cache tools remain unused.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
 Updated from current evidence at 2026-11-01T23:26:32.042933+00:00. This panel summarizes checkpoints; it grants no new admission.
@@ -126878,6 +126878,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9d8a822489494020b5457dc46d04e8e4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d8a822489494020b5457dc46d04e8e4/terminal.json) |
 | c42de73b23a0440d8149d3efb9aa53d6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c42de73b23a0440d8149d3efb9aa53d6/terminal.json) |
 | 1abe00b487d14c1da16c02054e92c1ac | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/1abe00b487d14c1da16c02054e92c1ac/terminal.json) |
+| 71de0669bb0541669ee2aef6bc95749d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/71de0669bb0541669ee2aef6bc95749d/terminal.json) |
+| f6a0157b7dc84263b5f7daa939ae86e9 | operator-mapping | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -246747,6 +246749,65 @@ python -B python/campaign.py platform --root . --block readiness
 [Machine receipt](capture-v10/evidence/actions/1abe00b487d14c1da16c02054e92c1ac/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 71de0669bb0541669ee2aef6bc95749d</summary>
+
+**Why:** Renew native operator metric mapping from the current completed readiness cohort and pinned metric definitions after readiness platform gate; no query dispatch
+
+**Command:**
+
+~~~sh
+python -B python/campaign.py operator-mapping --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:20:08.809776+00:00 · **UTC completion:** 2026-11-02T00:23:06.094968+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/71de0669bb0541669ee2aef6bc95749d/terminal.json)
+
+</details>
+
+<details><summary>operator-mapping · SUCCEEDED · f6a0157b7dc84263b5f7daa939ae86e9</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpM7lGyw/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' operator-mapping --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:20:09.001410+00:00 · **UTC completion:** 2026-11-02T00:23:06.043676+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/readiness.jsonl](capture-v10/evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/readiness.jsonl) · SHA-256 `8413db046295823e2bf04ce8825788044de7c9cb768c55df96871fff2257d835`
+- [Artifact: evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/readiness.cells.json](capture-v10/evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/readiness.cells.json) · SHA-256 `aa5b2f5e6d52b73f122e3cd820b4f959ab7a0b3a44a998cc50ff243d953917c5`
+- [Artifact: evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/readiness.provenance.json](capture-v10/evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/readiness.provenance.json) · SHA-256 `d6314261043badc3eed2730ac823a203853c680deb4ed05c521a55f93a66834d`
+- [Artifact: evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/operator-mapping-input.jsonl](capture-v10/evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/operator-mapping-input.jsonl) · SHA-256 `3d90a489dc2984301ac449c95126194bc17f8aa24c4f3a4c75d2424e4e9d7f89`
+- [Artifact: evidence/validation/operator-mapping.json](capture-v10/evidence/validation/operator-mapping.json) · SHA-256 `ca5c942df4c02b5490aac9c77d20309ed5b59f6b393b4bbea5ab4c1e25f3c158`
+
+[Machine receipt](capture-v10/evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -252468,3 +252529,15 @@ Observed at 2026-11-02T00:20:34.228381+00:00. Existing collector session 67078 e
 The collector preserved actual bytes under `capture-v10/evidence/platform/readiness/7fcb646007c44d4683f3f8ffb193cc79/`. The completed global listings reported 983 raw objects, 1,675 status objects, 100 unjoined objects, and zero orphan/error objects. These are listing counts, not scientific sample counts. During collection, bounded unauthenticated endpoint checks returned actual HTTP responses from logs.us-west-1.amazonaws.com and s3.us-west-1.amazonaws.com; no login was needed. No benchmark query was rerun.
 
 Next actual command started in the pinned environment under the action recorder: `python -B python/campaign.py operator-mapping --root .`, session 25612. It exports the completed readiness evidence and validates metric names/types/units against pinned native definitions. It is not yet claimed successful. Read-only stress inspection already passed; stress apply remains next after operator mapping and lock release.
+
+
+## Operator mapping renewed; reviewed stress apply started
+
+Observed at 2026-11-02T00:23:47.404424+00:00. Operator-mapping session 25612 exited zero. Outer action `71de0669bb0541669ee2aef6bc95749d` and native action `f6a0157b7dc84263b5f7daa939ae86e9` SUCCEEDED. The actual operator-mapping gate references the native terminal with SHA-256 `2629f7e5219b5821d72957402ec2b076d5b4fdffafe56cdd638e19df843cb852`. The output is [operator-mapping.json](capture-v10/evidence/validation/operator-mapping.json), SHA-256 `ca5c942df4c02b5490aac9c77d20309ed5b59f6b393b4bbea5ab4c1e25f3c158`. This validates the saved readiness mapping against pinned native source definitions; it is not a model fit or a wall-time decomposition from overlapping operator timers.
+
+The next actual command started under the same pinned environment and action recorder, session 89512: V4 `renew_zero.py --block stress --pins evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/pins.json --pins-sha 0c72ba7e2f2093a35f400061e13f49fa4d89137eff45dc7a72b5e7d50906dd38 --apply --review evidence/qualification/calibration-zero-renewal-subjects-v4/actual-seven-op-1/root-review.json`. The previously successful fresh stress inspection was recorded separately; unchanged pins bind source/runtime rather than the renewed gates. The apply itself repeats its required validations, forbids query/auditor dispatch, and must preserve before/after ledgers. Its result is not yet known. No attempt limit was increased or query dispatched.
+
+Independent platform-readiness review [review.json](capture-v10/evidence/qualification/platform-readiness-completed-independent-review-v1/review.json), SHA-256 `737631effb41fca8f48dc7e04a19022f76aea7ff304631fe41744c409d4d4b61`, checked all 2,921 indexed local files (3,322,084 bytes), gate/terminal provenance and current-cohort scope. Confirmed push `40ebaf316` preserves the current platform evidence and study-sheet checkpoint.
+
+
+Mapping availability limitation: the validated extraction output lists `RepartitionExec` under `operators_without_supported_metric`. Detailed bounded inspection found 79 observed repartition nodes: 74 supply positive mapping examples; five have the selected Time/repartition_time timer marked NOT_MEASURED, native zero and exported null. Other fetch_time/send_time metrics remain present. This is per-node extraction-target unavailability, not absence of the entire repartition family, full raw trace or all native metrics. Original metrics remain retained and the five nodes are not assigned zero-duration targets. Unknown-node retention is an explicit policy string in the mapping output, not a node count. Native elapsed work can overlap across partitions/operators and must not be added as wall time or relabeled OS CPU. See the [availability note](capture-v10/evidence/qualification/operator-mapping-native-repartition-availability-note-v1/note.json), SHA-256 `2cd821482689925d6a3ec4b018154e104162b53c332aa73a90b19f6bf2d27510`. The [independent completed-gate review](capture-v10/evidence/qualification/operator-mapping-completed-independent-review-v1/review.json), SHA-256 `8b4b0a7f27b1f02eca0a096aec748518b62aacc81a412431f9aea52ec9fd98ea`, verified native/outer provenance, all five output hashes, 40 filtered readiness records, pinned source definitions, build identity and gate linkage. This phase must report the per-node availability limitation alongside later operator-model results.

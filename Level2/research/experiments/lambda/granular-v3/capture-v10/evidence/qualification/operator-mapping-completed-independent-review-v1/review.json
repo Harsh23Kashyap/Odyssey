@@ -1,0 +1,83 @@
+{
+  "checks": {
+    "actualchild_validation_exit_log_mappingdigest_join": true,
+    "filtered_readiness_rows": 40,
+    "gate_exact_native_receipt": true,
+    "mapping_semantic_input_digest_match": true,
+    "native_started_success_all5outputs": true,
+    "native_worker_package_identity_join": true,
+    "outer_child_action_exit_log_join": true,
+    "two_native_metric_sources_fresh_SHA_and_frozenrow_join": true
+  },
+  "findings": [],
+  "limits": [
+    "No validatorrerun/SDK/reservecontent/source/gatechanges.",
+    "Native child recomputation attestedbyactualreceipt; reviewchecksoutput/input/source provenance not new metricextraction.",
+    "Supported and unavailable canboth listRepartitionExec acrossobservations; no universalsupport or zeros forunknownnodes claimed.",
+    "Elapsed native work overlaps acrosspartitions/operators, not disjoint walltime/CPU sum.",
+    "Gate does not imply laterauxiliary/model/fullcampaignqualification."
+  ],
+  "refs": [
+    {
+      "bytes": 16479,
+      "path": "evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/terminal.json",
+      "sha256": "2629f7e5219b5821d72957402ec2b076d5b4fdffafe56cdd638e19df843cb852"
+    },
+    {
+      "bytes": 15336,
+      "path": "evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/started.json",
+      "sha256": "a3285b40b20c50b1e4c6f67b7a1229454760da0d07555af66648403779889179"
+    },
+    {
+      "bytes": 135050,
+      "path": "evidence/validation/operator-mapping.json",
+      "sha256": "ca5c942df4c02b5490aac9c77d20309ed5b59f6b393b4bbea5ab4c1e25f3c158"
+    },
+    {
+      "bytes": 16174265,
+      "path": "evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/operator-mapping-input.jsonl",
+      "sha256": "3d90a489dc2984301ac449c95126194bc17f8aa24c4f3a4c75d2424e4e9d7f89"
+    },
+    {
+      "bytes": 1063,
+      "path": "evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/validate-native-mapping-exit.json",
+      "sha256": "aa1faa2a84f9bb3bfb655325a0874839363f57f3bebe3b1f661deaf53581613d"
+    },
+    {
+      "bytes": 128,
+      "path": "evidence/actions/f6a0157b7dc84263b5f7daa939ae86e9/validate-native-mapping.stdout.log",
+      "sha256": "d618bc377de743cec4d526fb986e20b81897447855f303a60b51b99365bf8579"
+    },
+    {
+      "bytes": 293,
+      "path": "evidence/gates/operator-mapping.json",
+      "sha256": "6d760343df95c1e9cd8ea674c54eecf4074d549d936747dda2d83256d04882ed"
+    },
+    {
+      "bytes": 739,
+      "path": "evidence/actions/71de0669bb0541669ee2aef6bc95749d/terminal.json",
+      "sha256": "cd5d79ad745ed819008cd6f990d65b455ada93fe82d0af75740e9530de3cc0e6"
+    },
+    {
+      "bytes": 351,
+      "path": "evidence/actions/71de0669bb0541669ee2aef6bc95749d/command-exit.json",
+      "sha256": "f28b92dacd6bfcf8cfe6be0b2e627e35dee8a567126e5c07a462d05ee985db75"
+    },
+    {
+      "bytes": 87,
+      "path": "evidence/actions/71de0669bb0541669ee2aef6bc95749d/command.stdout.log",
+      "sha256": "93b388efa1fd319092ad67778c800dadb7d56d71203e4d7658d54df2745455c8"
+    }
+  ],
+  "schema": "BOUNDED_OPERATOR_MAPPING_GATE_REVIEW_V1",
+  "scope": {
+    "native_examples": 741,
+    "operators_without_supported_metric": [
+      "RepartitionExec"
+    ],
+    "semantics": "native elapsed work summed across reported partitions; scopes differ by metric; overlap prevents summation as wall or CPU",
+    "supported_observed_operator_rules": 11,
+    "unknown_nodes_policy": "retained; not assigned zero; query wall regression learns unmodeled remainder"
+  },
+  "status": "GO_ACTUAL_NATIVE_OPERATOR_MAPPING_GATE_NOT_UNIVERSAL_METRIC_COVERAGE"
+}
