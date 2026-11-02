@@ -1,0 +1,15 @@
+{
+  "action_id": "c437ef9bbafb4b11843a48648384a11f",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvcHJlcGFyZV92bV9zb3VyY2VzX3YyLnB5JykKcz1wLnJlYWRfdGV4dCgpCmxpbmVzPXMuc3BsaXRsaW5lcygpCmZvciBpLGxpbmUgaW4gZW51bWVyYXRlKGxpbmVzKToKIGlmICJPVVRFUl9HVUVTVF9PUEVOU1NMX1RMU19BU1NFVFNfUkVBRFkiIGluIGxpbmU6CiAgbGluZXNbaV09bGluZS5yZXBsYWNlKCIrJ1xcXFxuJykiLCIrJ1xcXFxcXFxcbicpIikKIGlmICInbWV0YS1kYXRhJzoiIGluIGxpbmU6CiAgbGluZXNbaV09bGluZS5yZXBsYWNlKCIrJ1xcXFxcXFxcbmxvY2FsLWhvc3RuYW1lIiwiKydcXFxcbmxvY2FsLWhvc3RuYW1lIikKcC53cml0ZV90ZXh0KCJcbiIuam9pbihsaW5lcykrIlxuIikK'),'restore_escapes.py','exec'))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657420333429000,
+  "status": "STARTED",
+  "why": "Restore embedded TLS receipt escaping and seed metadata newlines"
+}

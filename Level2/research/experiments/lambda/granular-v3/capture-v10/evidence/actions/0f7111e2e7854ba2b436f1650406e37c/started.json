@@ -1,0 +1,18 @@
+{
+  "action_id": "0f7111e2e7854ba2b436f1650406e37c",
+  "argv": [
+    "python3",
+    "-m",
+    "py_compile",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/stage_input_bundle.py",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_guest.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656478232980000,
+  "status": "STARTED",
+  "why": "Compile source-only input staging utility and exercise tests"
+}

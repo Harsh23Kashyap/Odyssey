@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/native_copy.py\");s=p.read_text();s=s.replace(\"i=json.loads((O/\\\"upload-intent.json\\\").read_text()); old=json.loads((O/\\\"remote-proof.json\\\").read_text()); c=json.loads((O/\\\"complete-intent.json\\\").read_text())\\nassert old[\\\"status\\\"]==\\\"REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED\\\" and (old[\\\"bytes\\\"],old[\\\"sha256\\\"])==(c[\\\"bytes\\\"],c[\\\"sha256\\\"])\\nb=old[\\\"bucket\\\"]\", \"i=json.loads((O/\\\"upload-intent.json\\\").read_text()); old=json.loads((O/\\\"source-head.json\\\").read_text()); c=json.loads((O/\\\"complete-intent.json\\\").read_text())\\nassert old[\\\"status\\\"]==\\\"SOURCE_OBJECT_HEAD_CONFIRMED\\\" and (old[\\\"bytes\\\"],old[\\\"compressed_sha256\\\"])==(c[\\\"bytes\\\"],c[\\\"sha256\\\"])\\nb=old[\\\"bucket\\\"]\");s=s.replace(\"who[\\\"Account\\\"]==\\\"356764711652\\\"\", \"who[\\\"Account\\\"]==\\\"356764711652\\\" and who[\\\"Arn\\\"].endswith(\\\":user/harsh\\\")\");s=s.replace(\"r=s.client(\\\"s3\\\",config=cfg).copy_object\", \"headsrc=s.client(\\\"s3\\\",config=cfg).head_object(Bucket=b,Key=old[\\\"key\\\"],IfMatch=old[\\\"etag\\\"],ExpectedBucketOwner=\\\"356764711652\\\");assert headsrc[\\\"ContentLength\\\"]==c[\\\"bytes\\\"] and headsrc[\\\"ETag\\\"]==old[\\\"etag\\\"]\\nr=s.client(\\\"s3\\\",config=cfg).copy_object\");s=s.replace(\"CopySourceIfMatch=old[\\\"etag\\\"]\", \"CopySourceIfMatch=old[\\\"etag\\\"]\");s=s.replace(\"proof=dict(status=\", \"assert r[\\\"ResponseMetadata\\\"][\\\"HTTPStatusCode\\\"]==200 and r[\\\"ResponseMetadata\\\"].get(\\\"RetryAttempts\\\",0)==0\\nproof=dict(status=\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793654990506670000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

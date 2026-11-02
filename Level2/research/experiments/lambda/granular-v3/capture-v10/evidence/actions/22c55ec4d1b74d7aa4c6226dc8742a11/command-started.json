@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/replay.py\");p.write_text(\"\"\"import base64,hashlib,json,os\\nfrom pathlib import Path\\nimport boto3\\nfrom botocore.config import Config\\nfrom regenerate import regenerate_and_verify\\nR=Path.cwd().resolve();O=R/\\\"evidence/qualification/repaired-local-test-cache-preservation-v1\\\"; n=json.loads((O/\\\"native-proof.json\\\").read_text());c=json.loads((O/\\\"complete-intent.json\\\").read_text())\\nassert n[\\\"status\\\"]==\\\"S3_NATIVE_COPY_FULL_OBJECT_SHA256_VERIFIED\\\" and n[\\\"checksum_type\\\"]==\\\"FULL_OBJECT\\\" and n[\\\"service_computed\\\"] and (n[\\\"bytes\\\"],n[\\\"sha256\\\"])==(c[\\\"bytes\\\"],c[\\\"sha256\\\"])\\ns=boto3.Session(profile_name=\\\"edinburgh-shyam\\\",region_name=\\\"us-west-1\\\");cfg=Config(connect_timeout=10,read_timeout=30,retries={\\\"total_max_attempts\\\":1});o=s.client(\\\"s3\\\",config=cfg).get_object(Bucket=n[\\\"bucket\\\"],Key=n[\\\"key\\\"],Range=\\\"bytes=0-9\\\",IfMatch=n[\\\"etag\\\"],ExpectedBucketOwner=\\\"356764711652\\\");hdr=o[\\\"Body\\\"].read(10);o[\\\"Body\\\"].close();assert len(hdr)==10\\nhp=O/\\\"replay-header.json\\\"\\nwith hp.open(\\\"x\\\") as f:json.dump(dict(header_hex=hdr.hex(),sha256=hashlib.sha256(hdr).hexdigest()),f);f.write(\\\"\\\\n\\\")\\nr=regenerate_and_verify(root=R,intent_path=O/\\\"intent.json\\\",completion_path=O/\\\"complete-intent.json\\\",header_path=hp);assert (r[\\\"bytes\\\"],r[\\\"sha256\\\"])==(n[\\\"bytes\\\"],n[\\\"sha256\\\"])\\np=dict(status=\\\"NATIVE_S3_FULL_SHA_AND_LOCAL_IDENTICAL_ARCHIVE_MEMBERS_VERIFIED\\\",archive=n,local_replay=r,single_full_get=False,deleted=False)\\nwith (O/\\\"combined-proof.json\\\").open(\\\"x\\\") as f:json.dump(p,f,indent=2);f.write(\\\"\\\\n\\\")\\n\"\"\")"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793654931597206000,
+  "status": "STARTED"
+}

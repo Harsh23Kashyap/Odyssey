@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/prepare.py\")\ns=p.read_text()\nstart=s.index(\" # Add an owned bounded timeout and remove only this fresh unique container on expiry.\")\nend=s.index(\" # Fresh dirs only; original v6 files are never modified.\",start)\nnew=r''' # Add a bounded timeout and kill only this run's uniquely named container on expiry.\n guest=destinations[\"guest_second_run.sh\"].decode()\n old_start=\"set +e\\ndocker run --rm --pull=never --platform=linux/amd64 --network=none --read-only\"\n new_start=('CONTAINER_NAME=\"repaired-instrument-$(cat /proc/sys/kernel/random/uuid)\"\\n'\n            'command -v timeout >/dev/null\\nset +e\\n'\n            'timeout --signal=TERM --kill-after=15s 600s docker run --rm --name \"$CONTAINER_NAME\" '\n            '--pull=never --platform=linux/amd64 --network=none --read-only')\n if old_start not in guest: raise RuntimeError(\"GUEST_DOCKER_RUN_MARKER_MISSING\")\n guest=guest.replace(old_start,new_start,1)\n old_end='rc=$?\\nset -e\\nprintf \\\\'%s\\\\\\\\n\\\\' \"$rc\" > \"$RESULTS/container-exit-code.txt\"'\n new_end=('rc=$?\\ncleanup_rc=0\\n'\n          'if [ \"$rc\" -eq 124 ] || [ \"$rc\" -eq 137 ]; then\\n'\n          '  docker rm --force \"$CONTAINER_NAME\" > \"$RESULTS/container-timeout-cleanup.log\" 2>&1\\n'\n          '  cleanup_rc=$?\\n'\n          '  printf \\\\'timeout=true docker_rm_exit_code=%s\\\\\\\\n\\\\' \"$cleanup_rc\" > \"$RESULTS/container-timeout-cleanup.txt\"\\n'\n          'fi\\nset -e\\nprintf \\\\'%s\\\\\\\\n\\\\' \"$rc\" > \"$RESULTS/container-exit-code.txt\"')\n if old_end not in guest: raise RuntimeError(\"GUEST_DOCKER_EXIT_MARKER_MISSING\")\n guest=guest.replace(old_end,new_end,1)\n destinations[\"guest_second_run.sh\"]=guest.encode()\n'''\np.write_text(s[:start]+new+s[end:])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793654875929804000,
+  "status": "STARTED"
+}

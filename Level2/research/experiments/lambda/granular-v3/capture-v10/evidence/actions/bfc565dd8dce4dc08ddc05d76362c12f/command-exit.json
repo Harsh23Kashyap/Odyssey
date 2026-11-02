@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text();s=s.replace(\"from pathlib import Path\\nimport boto3\\nsys.path.insert(0,str(R/\\\"python\\\"))\", \"from pathlib import Path\\nR=Path.cwd().resolve()\\nimport boto3\\nsys.path.insert(0,str(R/\\\"python\\\"))\");s=s.replace(\"R=Path.cwd().resolve();O=R/\", \"O=R/\");line=\"for path,digest in a[\\\"protected_hashes\\\"].items(): assert sha(R/path)==digest\\n\";s=s.replace(line,\\\"\\\");needle=\" return h.hexdigest()\\ndef local():\";s=s.replace(needle,\" return h.hexdigest()\\nfor path,digest in a[\\\"protected_hashes\\\"].items(): assert sha(R/path)==digest\\ndef local():\");s=s.replace(\"f.write(\\\"\\\\\\\\n\\\")\\n shutil.rmtree\", \"f.write(\\\"\\\\\\\\n\\\");f.flush();os.fsync(f.fileno())\\n d=os.open(O,os.O_RDONLY);os.fsync(d);os.close(d)\\n shutil.rmtree\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655007296676000,
+  "exit_code": 1,
+  "stderr_sha256": "795ed04205c9401dcaa84efe7e80d11365e8207daec4b00c8fd96004ce38bbb6",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

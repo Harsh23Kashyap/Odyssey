@@ -1,0 +1,21 @@
+{
+  "action_id": "94851b57a4ac4c5a95cfddd392f3fe05",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/regenerate.py\");s=p.read_text();s=s.replace(\"source_meta=intent.get(\\x27source\\x27, intent); rows=source_meta.get(\\x27files\\x27, intent.get(\\x27files\\x27))\\n    target=Path(source_meta.get(\\x27path\\x27, source_meta.get(\\x27source\\x27, intent.get(\\x27source_path\\x27, \\x27\\x27))));\", \"raw_source=intent.get(\\x27source\\x27, intent)\\n    source_meta=raw_source if isinstance(raw_source, dict) else intent\\n    rows=source_meta.get(\\x27files\\x27, intent.get(\\x27files\\x27))\\n    source_path=source_meta.get(\\x27path\\x27, source_meta.get(\\x27source\\x27, raw_source if isinstance(raw_source, str) else intent.get(\\x27source_path\\x27, \\x27\\x27)))\\n    target=Path(source_path);\");s=s.replace(\"if p.stat().st_size != row[\\x27bytes\\x27] or h.hexdigest()!=row[\\x27sha256\\x27]: raise StreamFailure(\\x27source member changed: \\x27+row[\\x27path\\x27])\", \"ps=p.stat()\\n            if ps.st_size != row[\\x27bytes\\x27] or h.hexdigest()!=row[\\x27sha256\\x27]: raise StreamFailure(\\x27source member changed: \\x27+row[\\x27path\\x27])\\n            for key,actual in ((\\x27mode\\x27,ps.st_mode & 0o7777),(\\x27mtime_ns\\x27,ps.st_mtime_ns),(\\x27uid\\x27,ps.st_uid),(\\x27gid\\x27,ps.st_gid),(\\x27dev\\x27,ps.st_dev),(\\x27inode\\x27,ps.st_ino),(\\x27nlink\\x27,ps.st_nlink)):\\n                if key in row and row[key] != actual: raise StreamFailure(\\x27source metadata changed: \\x27+row[\\x27path\\x27]+\\x27:\\x27+key)\");s=s.replace(\"if member.linkname not in seen or seen[member.linkname]!=(row[\\x27bytes\\x27],row[\\x27sha256\\x27]): raise StreamFailure(\\x27hardlink target mismatch\\x27)\", \"if member.linkname not in seen or seen[member.linkname]!=(row[\\x27bytes\\x27],row[\\x27sha256\\x27]): raise StreamFailure(\\x27hardlink target mismatch\\x27)\\n                    if row.get(\\x27hardlink_to\\x27) not in (None,member.linkname): raise StreamFailure(\\x27hardlink topology differs from intent\\x27)\");s=s.replace(\"else:\\n                    if not member.isfile()\", \"else:\\n                    if row.get(\\x27hardlink_to\\x27) not in (None,member.name): raise StreamFailure(\\x27expected hardlink member\\x27)\\n                    if not member.isfile()\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655275396024000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23735666,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655275371375000,
+  "status": "SUCCEEDED",
+  "why": "Fix fresh intent string source schema and validate file metadata and hardlink topology during deterministic replay"
+}

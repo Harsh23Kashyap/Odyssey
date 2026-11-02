@@ -1,0 +1,13 @@
+{
+  "status": "CURRENT_ROUTE_UNUSED_DONOR_NATIVE_SHA_VERIFIED",
+  "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar",
+  "bytes": 531168256,
+  "sha256": "b44a0295aae451e156a579dfe2d695d8294baa0582df8ab81f124be965221b57",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/unused-python-donor-cache-v1/b44a0295aae451e156a579dfe2d695d8294baa0582df8ab81f124be965221b57/012d7d22c9a64842a432f36f4fcc58c2/python312-linux-amd64-v1.tar",
+  "etag": "\"e2227fdc5d8307e329e1d7d4ea1394d7\"",
+  "version_id": null,
+  "checksum_type": "FULL_OBJECT",
+  "copy_request_id": "Y7C8F8863P6EWST4",
+  "head_request_id": "HTVGX6XQETK6NR87"
+}

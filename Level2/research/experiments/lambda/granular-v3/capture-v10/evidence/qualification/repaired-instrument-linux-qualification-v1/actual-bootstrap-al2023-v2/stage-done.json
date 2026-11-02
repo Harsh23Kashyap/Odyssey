@@ -1,0 +1,7 @@
+{
+  "bundle_manifest_sha256": "043f9e0913ba06d6cfba829b6ba6c4ab8eba58a8ed9a4fb76a63745725800028",
+  "fixture_manifest_sha256": "0839bc27e40cd98e0a6522014d6548af7f5e27d0addb0f8c57e22b9206fb9295",
+  "free_after": 54844723200,
+  "main_admission": false,
+  "status": "STAGED_NOT_LAUNCHED"
+}

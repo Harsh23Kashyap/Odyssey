@@ -1,0 +1,21 @@
+{
+  "action_id": "6568fef8f24044c5af96d4edb73709bb",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\");s=p.read_text().replace(\"write(\\\"intent.json\\\",dict(source=intent,bucket=bucket,key=key,local_originals_retained=True,buffer_bytes=PART,max_compressed_bytes=MAX))\", \"write(\\\"upload-intent.json\\\",dict(source=intent,bucket=bucket,key=key,local_originals_retained=True,buffer_bytes=PART,max_compressed_bytes=MAX))\");s=s.replace(\"assert p.is_file() and p.stat().st_size==r[\\\"bytes\\\"] and sha(p)==r[\\\"sha256\\\"]\", \"st=p.stat();assert p.is_file() and st.st_size==r[\\\"bytes\\\"] and sha(p)==r[\\\"sha256\\\"]\\n  assert stat.S_IMODE(st.st_mode)==r[\\\"mode\\\"] and st.st_mtime_ns==r[\\\"mtime_ns\\\"] and (st.st_dev,st.st_ino,st.st_nlink)==(r[\\\"dev\\\"],r[\\\"inode\\\"],r[\\\"nlink\\\"])\");s=s.replace(\"import hashlib,json,os,shutil,tarfile,time,uuid,sys\", \"import hashlib,json,os,shutil,tarfile,time,uuid,sys,stat\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793654907890930000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23260250,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654907866517000,
+  "status": "SUCCEEDED",
+  "why": "Adapt upload script to consume new current manifest and preserve it; strengthen source identity checks"
+}

@@ -1,0 +1,20 @@
+{
+  "action_id": "1b8238f2e7b84b359b875df9a1fa9a87",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnY9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjInKQpmb3IgbmFtZSBpbiAoJ3Rlc3RfdjJfc3RhZ2luZy5weScsJ1JFQURNRS5tZCcpOgogcD12L25hbWU7cz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoJ3Y4JywndjknKTtwLndyaXRlX3RleHQocykK'),'change_template_ref.py','exec'))"
+  ],
+  "completed_utc_ns": 1793657398006523000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23607583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793657397982031000,
+  "status": "SUCCEEDED",
+  "why": "Point v2 docs and tests to corrected v9 templates"
+}

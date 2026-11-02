@@ -1,0 +1,22 @@
+{
+  "action_id": "83c4d82d864a4b58ac854d1de0b25188",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655540538131000,
+  "status": "STARTED",
+  "why": "Test current fixture/probe agreement, strict per-case audit, and build command preparation only"
+}

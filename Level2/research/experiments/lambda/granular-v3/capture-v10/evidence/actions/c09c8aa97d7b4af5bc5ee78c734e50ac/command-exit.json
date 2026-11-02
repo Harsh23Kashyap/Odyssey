@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ast\np=Path('evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/vm_prepare.py')\ns=p.read_text()\nneedle='    if shutil.disk_usage(parent.parent).free < 51539607552 + 3*1024**3:'\ninsert='''    def backing_device(path):\n        candidate=path\n        while not candidate.exists():\n            if candidate.parent==candidate:\n                raise ValueError(\"no existing backing directory\")\n            candidate=candidate.parent\n        return candidate.stat().st_dev\n    if any(backing_device(path)!=parent.stat().st_dev for path in (work,output)):\n        p.error(\"work and output must share the guarded parent backing filesystem\")\n'''\nassert needle in s;s=s.replace(needle,insert+needle,1);ast.parse(s);p.write_text(s);print('BACKING_DEVICE_GUARD_ADDED')\n"
+  ],
+  "completed_utc_ns": 1793655520187821000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "17d87d58b4cc579d6cfc79e22b699bbffdd0625f03943a3303b378d1b543e741"
+}

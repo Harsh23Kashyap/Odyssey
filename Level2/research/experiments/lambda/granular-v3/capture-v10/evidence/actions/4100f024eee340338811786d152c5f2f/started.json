@@ -1,0 +1,15 @@
+{
+  "action_id": "4100f024eee340338811786d152c5f2f",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py');s=p.read_text().replace('\\\\u0024','$');p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656556881067000,
+  "status": "STARTED",
+  "why": "Fix shell variable tokens in generated seed ISO script template"
+}

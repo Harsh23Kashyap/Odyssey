@@ -1,0 +1,18 @@
+{
+  "action_id": "71673d1f6e2e4130b6d11953da98f612",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py",
+    "--scenario-id",
+    "on-warm20",
+    "--out",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656532731833000,
+  "status": "STARTED",
+  "why": "Generate final current warm20 no-NIC per-scenario guest/host script bundle for review only"
+}

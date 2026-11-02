@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "cp",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/guest_second_run.sh",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/guest_second_run.sh"
+  ],
+  "completed_utc_ns": 1793656303761416000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

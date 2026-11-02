@@ -1,0 +1,22 @@
+{
+  "action_id": "11129815879240fb837b49c33fa9e48d",
+  "argv": [
+    "python3",
+    "-m",
+    "py_compile",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/build_probe_v2.py",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/test_probe_contract.py"
+  ],
+  "completed_utc_ns": 1793657193040918000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 36584166,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793657193003399000,
+  "status": "SUCCEEDED",
+  "why": "Compile isolated v2 probe build input preparer"
+}

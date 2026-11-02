@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib\nr=Path.cwd();p=r/'evidence/qualification/readiness-failure-9f80/image-recovery/verified-v1.json';obj=json.loads(p.read_text());a=obj['platform_manifest']['annotations']\nassert a['org.opencontainers.image.base.name']=='debian:bookworm-slim'\nv={'status':'OS_SCOPE_CORRECTION_BEFORE_EXECUTION','source_receipt':str(p.relative_to(r)),'source_receipt_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'image':obj['image_reference'],'base':a['org.opencontainers.image.base.name'],'version':a['org.opencontainers.image.version'],'actual_bootstrap_v1_scope':'Debian functional fixture only; not AL2023 memory qualification','glibc_exact_version':'NOT_CAPTURED_FOR_THIS_IMAGE','action':'Prepare separate pinned AL2023 adapter before runtime qualification','old_evidence_rewritten':False,'vm_started':False}\nout=r/'evidence/qualification/repaired-instrument-linux-admission-v1/os-scope-review.json'\nwith out.open('x') as f:json.dump(v,f,indent=2);f.write('\\n')\nprint(v['status'])\n"
+  ],
+  "completed_utc_ns": 1793656167183231000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "04fd44632d25cc8cc1e814c0c99b73ab6fcbb42b54b9a51b4b46a9b3d697dd35"
+}

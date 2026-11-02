@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\np=d/\"al2023_guest_runner.py\";s=p.read_text()\nneedle=' \"--memory=768m\",\"--memory-swap=768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\\n'\nif needle not in s:raise SystemExit(\"DOCKER_RESOURCE_MARKER_MISSING\")\ns=s.replace(needle,needle+' \"--add-host=sandbox.localdomain:127.0.0.1\",\\n',1)\np.write_text(s)\np=d/\"test_adapter_contract.py\";s=p.read_text()\nneedle=\"        self.assertIn('timeout=600',runner)\\n\"\nif needle not in s:raise SystemExit(\"TEST_ASSERTION_MARKER_MISSING\")\np.write_text(s.replace(needle,needle+\"        self.assertIn('--add-host=sandbox.localdomain:127.0.0.1',runner)\\n\"))\nPY"
+  ],
+  "completed_utc_ns": 1793656677266490000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

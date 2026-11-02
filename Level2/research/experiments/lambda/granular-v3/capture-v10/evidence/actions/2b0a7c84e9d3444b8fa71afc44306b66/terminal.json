@@ -1,0 +1,27 @@
+{
+  "action_id": "2b0a7c84e9d3444b8fa71afc44306b66",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793654695470039000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 202704000,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654695266431000,
+  "status": "SUCCEEDED",
+  "why": "Validate current-source warm20 pressure preparation bindings locally without build or VM"
+}

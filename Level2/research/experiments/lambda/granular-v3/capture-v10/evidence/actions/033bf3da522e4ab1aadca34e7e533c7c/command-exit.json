@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\np=d/\"al2023_guest_runner.py\";s=p.read_text()\ns=s.replace(''' listed={r[\"path\"] for r in rows}|{name}\n actual={x.relative_to(root).as_posix() for x in root.rglob(\"*\") if x.is_file() and not x.is_symlink()}\n if actual!=listed:raise ValueError(\"manifest file set mismatch: \"+name)\n return m\n''',''' listed={r[\"path\"] for r in rows}|{name}\n actual={x.relative_to(root).as_posix() for x in root.rglob(\"*\") if x.is_file() and not x.is_symlink()}\n allowed_extra={\"stage-done.json\"} if name==\"preparation-manifest.json\" else set()\n if actual-listed!=allowed_extra or listed-actual:raise ValueError(\"manifest file set mismatch: \"+name)\n return m\n''')\ns=s.replace(''' verify(INPUT,\"preparation-manifest.json\",FIXTURE_SHA)\n verify(BUNDLE_IN,\"selected-files.sha256.json\",BUNDLE_SHA)\n''',''' verify(INPUT,\"preparation-manifest.json\",FIXTURE_SHA)\n verify(BUNDLE_IN,\"selected-files.sha256.json\",BUNDLE_SHA)\n staged=json.loads((INPUT/\"stage-done.json\").read_text())\n if staged.get(\"status\")!=\"STAGED_NOT_LAUNCHED\" or staged.get(\"fixture_manifest_sha256\")!=FIXTURE_SHA or staged.get(\"bundle_manifest_sha256\")!=BUNDLE_SHA or staged.get(\"main_admission\") is not False:\n  raise SystemExit(\"stage completion receipt does not bind selected manifests\")\n''')\np.write_text(s)\nprint(\"stage completion receipt binding added\")\nPY"
+  ],
+  "completed_utc_ns": 1793656604722307000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d77df2df121eb83cc73c066a28cba0c844da64a3afd1e011d1a57581e362bdd7"
+}

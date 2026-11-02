@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/closed-compressed-cache-preservation-v1/offload.py",
+    "--execute-reviewed-exact-offload"
+  ],
+  "completed_utc_ns": 1793656615706968000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "03eacbc6d034c902d3a79f655433c71deb452cf133203e0a46265ae61c9d492d"
+}

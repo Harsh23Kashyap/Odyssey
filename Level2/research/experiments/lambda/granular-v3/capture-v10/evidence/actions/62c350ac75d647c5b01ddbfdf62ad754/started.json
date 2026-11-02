@@ -1,0 +1,15 @@
+{
+  "action_id": "62c350ac75d647c5b01ddbfdf62ad754",
+  "argv": [
+    "python3",
+    "-c",
+    "import json\nfrom pathlib import Path\nbase=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\")\np=base/\"full_bootstrap_fixture.py\"\ns=p.read_text()\nold='BOOTSTRAP_SHA256 = \"629b8f2bd9dbdffbae47bee7d91d530298476f8fec0c6c427a1c04ade22655af\"'\nnew='BOOTSTRAP_SHA256 = \"6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3\"'\nassert old in s\ns=s.replace(old,new)\nassert 'BOOTSTRAP_SHA256 = \"6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3\"' in s\nassert 'SOURCE_FREEZE_SHA256 = \"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\"' in s\nassert 'WORKER_ZIP_SHA256 = \"20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c\"' in s\nassert 'LAYER_ZIP_SHA256 = \"f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8\"' in s\nassert 'EXTENSION_SHA256 = \"8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9\"' in s\nassert 'LAUNCHER_SHA256 = \"171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b\"' in s\np.write_text(s)\ndef read_repair(name):\n p=base/name\n raw=p.read_text()\n if raw.endswith(\"\\\\n\"): raw=raw[:-2]\n return json.loads(raw)\nident=read_repair(\"source-identity.json\")\nident[\"copied_rebound_files\"][\"full_bootstrap_fixture.py\"]={\"bytes\":p.stat().st_size,\"sha256\":__import__(\"hashlib\").sha256(p.read_bytes()).hexdigest()}\nident[\"status\"]=\"SOURCE_TEMPLATES_BOUND_CURRENT_BUILD_PREPARATION_NOT_STAGED\"\n(base/\"source-identity.json\").write_text(json.dumps(ident,indent=2,sort_keys=True)+\"\\n\")\nsummary=read_repair(\"source-binding-summary.json\")\n(base/\"source-binding-summary.json\").write_text(json.dumps(summary,indent=2,sort_keys=True)+\"\\n\")\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655006130301000,
+  "status": "STARTED",
+  "why": "Correct current bootstrap source binding and repair JSON newline receipts in isolated qualification namespace"
+}

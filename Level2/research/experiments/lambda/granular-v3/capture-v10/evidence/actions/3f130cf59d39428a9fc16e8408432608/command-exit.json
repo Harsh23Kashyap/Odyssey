@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4/guest-run.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4/launch-host.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4/run_al2023_no_nic.sh"
+  ],
+  "completed_utc_ns": 1793656533509292000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,116 @@
+{
+  "execution_status": "NOT_RUN",
+  "files": [
+    {
+      "bytes": 2305,
+      "path": "README.md",
+      "sha256": "4ab32dd42629815a827eeb1399b33345418f0badc840287959664cb13de0ba7d"
+    },
+    {
+      "bytes": 10783,
+      "path": "al2023_guest_runner.py",
+      "sha256": "a87af8572222524ba7ff9039ef346865629895ba5d5510ef515172c074328e96"
+    },
+    {
+      "bytes": 3771,
+      "path": "al2023_target_preflight.py",
+      "sha256": "9aaa9d3a8c9d2aebb0354686ecf727a9af95891e1487907932fab90f499e635c"
+    },
+    {
+      "bytes": 22449,
+      "path": "fixture-plan.json",
+      "sha256": "6feee677e34c44d7a534a28923b192947cacbf3c326b52900fe070b5cdfd33b6"
+    },
+    {
+      "bytes": 43210,
+      "path": "full_bootstrap_container.py",
+      "sha256": "8a5afc23820ce2f604e10577558e2feefb0f28450f91351e19eeb82dc791beb5"
+    },
+    {
+      "bytes": 27905,
+      "path": "full_bootstrap_fixture.py",
+      "sha256": "1f6191087e83f62af6350bfae9282654a91419b458d945f7886d334f88ebcd8a"
+    },
+    {
+      "bytes": 996,
+      "path": "guest_second_run.sh",
+      "sha256": "92c2b9722983e10c9b422e4bd4465c116b7315a6194f49384caf4e39831e6442"
+    },
+    {
+      "bytes": 2153,
+      "path": "input/Q6-SF1.json",
+      "sha256": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173"
+    },
+    {
+      "bytes": 86305192,
+      "path": "input/bootstrap",
+      "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+    },
+    {
+      "bytes": 231669547,
+      "path": "input/lineitem.parquet",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"
+    },
+    {
+      "bytes": 6204,
+      "path": "input/musl-COPYRIGHT.txt",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "bytes": 14495640,
+      "path": "input/telemetry-extension",
+      "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+    },
+    {
+      "bytes": 23632,
+      "path": "input/telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    },
+    {
+      "bytes": 276,
+      "path": "input-copy-receipt.json",
+      "sha256": "a1688cf2e7e6f99451a6dc2c61a3045ab726eb91c4895e4d3e26fad30406a619"
+    },
+    {
+      "bytes": 4749,
+      "path": "prepare.py",
+      "sha256": "ea601af1c180c3e6f392839226eaeba473a095f7d996a7f1d909bacb013d8532"
+    },
+    {
+      "bytes": 604,
+      "path": "seed-user-data.yaml",
+      "sha256": "ccdf81f41d02a33d3846d4d01cad0a8a02c4cb594628422b364c6d4f0526758d"
+    },
+    {
+      "bytes": 984,
+      "path": "source-binding-summary.json",
+      "sha256": "c3e5929f078e4d478fe491e6421660ebe7466871e2587105ad29aa826f88c3c5"
+    },
+    {
+      "bytes": 2379,
+      "path": "source-identity.json",
+      "sha256": "38b9280c9df2e114d739f15c9bcea8e5a8cb29f5dc56088cf7373a5d4def8620"
+    },
+    {
+      "bytes": 101,
+      "path": "stage-started.json",
+      "sha256": "f7b5b545e3010c6e85e47b7cc178835ac68368a6499d9f9f49746ffd2c70f51a"
+    },
+    {
+      "bytes": 4918,
+      "path": "stage.py",
+      "sha256": "a6901d8adc7871d4f1aa10e12ef1855301ec869f1ce34644542226502d80e99f"
+    },
+    {
+      "bytes": 4308,
+      "path": "test_adapter_contract.py",
+      "sha256": "7a9d6e7d02521a97c6023439c654090facc44c2061abf30d098cdcaec853d299"
+    },
+    {
+      "bytes": 17439,
+      "path": "vm_prepare.py",
+      "sha256": "c35b10d0856e0b3f0344611659d6b269f7e26c92ea0e97976cfeb60a7b3e2fb9"
+    }
+  ],
+  "schema_version": 1
+}

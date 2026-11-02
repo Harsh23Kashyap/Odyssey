@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvcHJlcGFyZV92bV9zb3VyY2VzX3YyLnB5JykKcz1wLnJlYWRfdGV4dCgpCm9sZD0ic29ydF9rZXlzPVRydWUpKydcXFxcbicpIgpuZXc9InNvcnRfa2V5cz1UcnVlKSsnXFxuJykiCmFzc2VydCBvbGQgaW4gcyxyZXByKG9sZCkKcz1zLnJlcGxhY2Uob2xkLG5ldykKIyBtZXRhLWRhdGEgc291cmNlIHNob3VsZCBoYXZlIHBoeXNpY2FsIGxpbmUgZW5kaW5ncyBpbiBnZW5lcmF0ZWQgZmlsZQpzPXMucmVwbGFjZSgibG9jYWwtaG9zdG5hbWU6IGFsMjAyMy13YXJtLXByb3RvY29sXFxcXG4iLCJsb2NhbC1ob3N0bmFtZTogYWwyMDIzLXdhcm0tcHJvdG9jb2xcXG4iKQpwLndyaXRlX3RleHQocykK'),'fix_newline.py','exec'))"
+  ],
+  "completed_utc_ns": 1793657391408760000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

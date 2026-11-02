@@ -1,0 +1,18 @@
+{
+  "action_id": "384bb2edffee4ed6ad2eef73bb86fc32",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py",
+    "--scenario-id",
+    "on-warm20",
+    "--out",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v7"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656837050230000,
+  "status": "STARTED",
+  "why": "Generate final current-source AL2023 warm20 job templates after dependency and guard corrections"
+}

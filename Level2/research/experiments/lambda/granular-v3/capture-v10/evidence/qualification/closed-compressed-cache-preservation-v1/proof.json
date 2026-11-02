@@ -1,0 +1,43 @@
+{
+  "status": "TWO_EXACT_COMPRESSED_CACHE_BODIES_NATIVE_SHA_VERIFIED_NOT_EVICTED",
+  "files": [
+    {
+      "local_path": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/q3-localcapture-packet.tar.gz",
+      "bytes": 637058888,
+      "sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+      "dev": 16777231,
+      "inode": 116225696,
+      "mtime_ns": 1792538689514233777,
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/closed-compressed-cache-preservation-v1/e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b/9b30369f16e54d64931c971e49b71962/q3-localcapture-packet.tar.gz",
+      "etag": "\"64c017ef4f2a6e836c7079e05362c9c3\"",
+      "version_id": null,
+      "checksum_type": "FULL_OBJECT",
+      "copy_request_id": "T93S02A7R71KQ32P",
+      "head_request_id": "9T33E067XV2DC35Z",
+      "restoration": "Download this exact object to local_path and verify bytes/SHA before reuse",
+      "source_packet_scope_unchanged": true
+    },
+    {
+      "local_path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/current-protocol-pressure-archive-v1/prepared-local-v2/current-protocol-pressure-evidence.tar.gz",
+      "bytes": 265261012,
+      "sha256": "a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5",
+      "dev": 16777231,
+      "inode": 121302582,
+      "mtime_ns": 1792925071753871607,
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/closed-compressed-cache-preservation-v1/a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5/6d89ef3206224f35a2461f79f89fdf8c/current-protocol-pressure-evidence.tar.gz",
+      "etag": "\"117eaebec77e6d98ef038514fd1ca9f6\"",
+      "version_id": null,
+      "checksum_type": "FULL_OBJECT",
+      "copy_request_id": "Q7648F0F5XYA41SN",
+      "head_request_id": "CYHMD5BVV9NZC932",
+      "restoration": "Download this exact object to local_path and verify bytes/SHA before reuse",
+      "source_packet_scope_unchanged": true
+    }
+  ],
+  "total_bytes": 902319900,
+  "originals_retained": true,
+  "self_contained_research_closure_claimed": false,
+  "lambda_dispatch": false
+}

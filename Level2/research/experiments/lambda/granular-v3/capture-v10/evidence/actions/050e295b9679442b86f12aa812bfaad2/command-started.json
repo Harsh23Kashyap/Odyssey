@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\np=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/prepare.py\")\ns=p.read_text()\nneedle=''' if 'public.ecr.aws/lambda/provided@sha256:612c98f126c2a95e77a016d56fed50a83055e11d636132ee6ebdd461f01b9617' not in source:\n  raise RuntimeError(\"AL2023_IMAGE_REFERENCE_MISMATCH\")\n'''\nrepl=needle+''' if BUNDLE != Q/\"repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle\":\n  raise RuntimeError(\"AL2023_BUNDLE_NAMESPACE_MISMATCH\")\n'''\nif needle not in s:raise SystemExit(\"IMAGE_BINDING_MARKER_MISSING\")\np.write_text(s.replace(needle,repl))\np=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/test_adapter_contract.py\")\ns=p.read_text().replace('''        self.assertIn('public.ecr.aws/lambda/provided@sha256:612c98',text)\n''','''        self.assertIn('public.ecr.aws/lambda/provided@sha256:612c98',text)\n        prep=(ROOT/'prepare.py').read_text()\n        self.assertIn('actual-bootstrap-al2023-bundle',prep)\n''')\np.write_text(s)\nPY"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793656641099039000,
+  "status": "STARTED"
+}

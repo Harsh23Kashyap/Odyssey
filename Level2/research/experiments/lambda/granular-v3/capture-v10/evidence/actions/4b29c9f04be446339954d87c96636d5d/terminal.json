@@ -1,0 +1,27 @@
+{
+  "action_id": "4b29c9f04be446339954d87c96636d5d",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793655515188406000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 850399542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655514336765000,
+  "status": "SUCCEEDED",
+  "why": "Verify fixture/probe contract, strict matrix audit, and prepared probe build command without building"
+}

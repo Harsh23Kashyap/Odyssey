@@ -1,0 +1,21 @@
+{
+  "action_id": "9e0062fc3c104b8ebd6c8fe554d51b83",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/build_probe_v2.py",
+    "--output",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/build-input-v2"
+  ],
+  "completed_utc_ns": 1793657204950013000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 143179416,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793657204805476000,
+  "status": "SUCCEEDED",
+  "why": "Prepare isolated warm protocol probe v2 offline Cargo-Lambda command and exact input hashes; do not build"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,subprocess,os\nr=Path.cwd();proof=r/'evidence/qualification/repaired-instrument-vm-restore-v3/actual-run-v1/restore-done.json';v=json.loads(proof.read_text())\nif v['status']!='TWO_VM_ANCESTORS_RESTORED_AND_VERIFIED' or v['range_proof']['status']!='RANGE_GET_OBJECT_COMPLETE_NOT_SINGLE_FULL_GET' or not v['range_proof']['eof_observed']:raise RuntimeError('RESTORE_NOT_COMPLETE')\npaths={}\nfor row in v['files']:\n p=r/row['path'];h=hashlib.sha256()\n with p.open('rb') as f:\n  for b in iter(lambda:f.read(1048576),b''):h.update(b)\n if p.is_symlink() or p.stat().st_size!=row['bytes'] or h.hexdigest()!=row['sha256']:raise RuntimeError('RESTORED_FINAL_MISMATCH')\n paths[str(p.resolve())]=row['sha256']\nparent=r/'evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2'\nh=hashlib.sha256()\nwith parent.open('rb') as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nif h.hexdigest()!=v['offline_run_unchanged_sha256']:raise RuntimeError('PARENT_CHANGED')\nchain=json.loads(subprocess.check_output(['/opt/homebrew/bin/qemu-img','info','-U','--backing-chain','--output=json',str(parent)]))\nif len(chain)!=3 or any(x.get('format')!='qcow2' or x.get('dirty-flag') for x in chain):raise RuntimeError('BACKING_CHAIN_INVALID')\nnames={str(Path(x['filename']).resolve()) for x in chain}\nif names!=set(paths)|{str(parent.resolve())}:raise RuntimeError('BACKING_CHAIN_PATH_MISMATCH')\nout=r/'evidence/qualification/repaired-instrument-vm-restore-v3/actual-run-v1/root-chain-verification.json'\nwith out.open('x') as f:json.dump({'status':'RESTORED_FINAL_HASHES_AND_EXACT_THREE_IMAGE_CHAIN_VERIFIED','restore_proof_sha256':hashlib.sha256(proof.read_bytes()).hexdigest(),'chain':chain,'original_derived_parent_unchanged':True,'vm_started':False},f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\nprint('RESTORED_FINAL_HASHES_AND_EXACT_THREE_IMAGE_CHAIN_VERIFIED')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793656736493590000,
+  "status": "STARTED"
+}

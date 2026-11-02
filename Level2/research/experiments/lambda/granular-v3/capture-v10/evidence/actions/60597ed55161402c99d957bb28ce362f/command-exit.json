@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/repaired-local-test-cache-preservation-v1/native_copy.py",
+    "--execute-native-copy"
+  ],
+  "completed_utc_ns": 1793655807009017000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

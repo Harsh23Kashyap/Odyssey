@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/prepare.py\")\ns=p.read_text().replace('guest=destinations[\"guest_second_run.sh\"].decode()','guest=destinations[\"guest_second_run.sh\"] if isinstance(destinations[\"guest_second_run.sh\"],str) else destinations[\"guest_second_run.sh\"].decode()')\np.write_text(s)\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793654921159063000,
+  "status": "STARTED"
+}

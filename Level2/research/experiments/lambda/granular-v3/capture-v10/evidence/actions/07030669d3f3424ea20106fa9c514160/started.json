@@ -1,0 +1,16 @@
+{
+  "action_id": "07030669d3f3424ea20106fa9c514160",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,subprocess\nr=Path.cwd();q=r/'evidence/qualification';p=q/'repaired-instrument-warm-protocol-v1/build-input-current-v1/prepared-build.json';v=json.loads(p.read_text())\nassert v['status']=='PROBE_BUILD_INPUT_PREPARED_NOT_BUILT'\nfor row in v['prepared_inputs']:\n x=p.parent/row['path'];assert x.stat().st_size==row['bytes'] and hashlib.sha256(x.read_bytes()).hexdigest()==row['sha256']\nassert hashlib.sha256((r/'evidence/source/freeze.json').read_bytes()).hexdigest()==v['source_freeze_sha256']\nwork=q/'repaired-instrument-warm-protocol-v1/build-actual-v1';work.mkdir()\ncmd=[x if x!='Binary' else 'binary' for x in v['command']]\nintent={'status':'STARTED_SMALL_OFFLINE_PROTOCOL_PROBE_BUILD','command':cmd,'prepared_build_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'canonical_worker_changed':False,'lambda_dispatch':False}\nwith (work/'intent.json').open('x') as f:json.dump(intent,f,indent=2);f.write('\\n')\nguard=q/'warm-off-vm-preparer-v6/storage_guard.py'\nargv=['python3','-B',str(guard),'--work',str(work),'--root',str(r),'--floor-bytes','51539607552','--start-headroom-bytes',str(1024**3),'--stop-headroom-bytes',str(512*1024**2),'--poll-ms','100','--',*cmd]\nresult=subprocess.run(argv)\nif result.returncode:raise SystemExit(result.returncode)\nb=Path(v['output_binary']);raw=b.read_bytes()\nassert raw[:4]==b'\\x7fELF'\nwith (work/'build-result.json').open('x') as f:json.dump({'status':'CURRENT_PROTOCOL_PROBE_BUILT_NOT_EXECUTED','path':str(b.relative_to(r)),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'source_freeze_sha256':v['source_freeze_sha256'],'canonical_worker_changed':False},f,indent=2);f.write('\\n')\nprint('CURRENT_PROTOCOL_PROBE_BUILT_NOT_EXECUTED')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655891721451000,
+  "status": "STARTED",
+  "why": "Build isolated current-source protocol pressure probe offline under unchanged disk-floor guard; no canonical worker mutation or runtime execution"
+}

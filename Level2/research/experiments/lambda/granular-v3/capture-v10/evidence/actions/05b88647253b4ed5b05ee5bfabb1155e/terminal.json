@@ -1,0 +1,21 @@
+{
+  "action_id": "05b88647253b4ed5b05ee5bfabb1155e",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,os,datetime,subprocess\nfrom pathlib import Path\nroot=Path.cwd(); q=root/'evidence/qualification'; out=q/'repaired-instrument-progress-v1';out.mkdir(exist_ok=True)\nfiles=list((q/'memory-probe/full-system-x86-v1').rglob('*.restore-partial-12134'))\nvalue={'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'classification':'LIVE_RESTORE_PARTIAL_NOT_QUALIFIED','restore_session':65926,'partial_files':[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size} for p in files],'free_bytes':os.statvfs(root).f_bavail*os.statvfs(root).f_frsize,'git_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'full_phase_complete':False,'discovery_started':False,'reserve_inspected':False,'next_dependency':'Complete archive/member proof and restore, then fresh current-build Linux qualification'}\np=out/('snapshot-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.json');p.write_text(json.dumps(value,indent=2)+'\\n');print(p);print(value['partial_files'])\n"
+  ],
+  "completed_utc_ns": 1793654590256415000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 41707292,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654590213464000,
+  "status": "SUCCEEDED",
+  "why": "Preserve actual live restore progress and current build checkpoint without claiming Linux qualification or campaign admission"
+}

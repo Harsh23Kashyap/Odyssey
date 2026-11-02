@@ -1,0 +1,9 @@
+test_generated_shell_and_embedded_receipt_python_syntax (test_vm_sources.VmSourceTests.test_generated_shell_and_embedded_receipt_python_syntax) ... ok
+test_guest_contract_is_pinned_no_network_and_records_runtime (test_vm_sources.VmSourceTests.test_guest_contract_is_pinned_no_network_and_records_runtime) ... ok
+test_qemu_no_nic_and_limits_are_bounded (test_vm_sources.VmSourceTests.test_qemu_no_nic_and_limits_are_bounded) ... ok
+test_seed_is_one_known_scenario_and_mounts_readonly_inputs (test_vm_sources.VmSourceTests.test_seed_is_one_known_scenario_and_mounts_readonly_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.126s
+
+OK

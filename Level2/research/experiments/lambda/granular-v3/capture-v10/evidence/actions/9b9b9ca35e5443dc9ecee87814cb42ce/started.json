@@ -1,0 +1,16 @@
+{
+  "action_id": "9b9b9ca35e5443dc9ecee87814cb42ce",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text();s=s.replace(\"import boto3\\n\", \"import boto3\\nsys.path.insert(0,str(R/\\\"python\\\"))\\nfrom actions import campaign_lock\\nif not __debug__: raise SystemExit(\\\"optimized Python is forbidden for reclamation\\\")\\n\");s=s.replace(\"assert a[\\\"status\\\"]==\\\"GO_EXACT_DEBUG_CACHE_RECLAIM\\\" and a[\\\"combined_proof_sha256\\\"]==hashlib.sha256((O/\\\"combined-proof.json\\\").read_bytes()).hexdigest()\", \"assert a[\\\"status\\\"]==\\\"GO_EXACT_DEBUG_CACHE_RECLAIM\\\" and a[\\\"combined_proof_sha256\\\"]==hashlib.sha256((O/\\\"combined-proof.json\\\").read_bytes()).hexdigest() and a[\\\"source_freeze\\\"]==i[\\\"source_freeze\\\"] and a[\\\"reclaimer_sha256\\\"]==hashlib.sha256(Path(__file__).read_bytes()).hexdigest()\\nfor path,digest in a[\\\"protected_hashes\\\"].items(): assert sha(R/path)==digest\");start=s.index(\"assert shutil.disk_usage(R).free>=FLOOR;idle();local()\");end=s.index(\"with (O/\\\"reclaim-done.json\\\").open\",start);s=s[:start]+\"with campaign_lock(R):\\n\"+\"\\n\".join(\" \"+line for line in s[start:end].splitlines())+\"\\n\"+s[end:];s=s.replace(\"json.dump(dict(status=\\\"STARTED\\\",path=str(T),files=len(i[\\\"files\\\"]),source_bytes=i[\\\"source_bytes\\\"],free_before=shutil.disk_usage(R).free),f);f.write(\\\"\\\\\\\\n\\\")\", \"json.dump(dict(status=\\\"STARTED\\\",path=str(T),files=len(i[\\\"files\\\"]),source_bytes=i[\\\"source_bytes\\\"],free_before=shutil.disk_usage(R).free),f);f.write(\\\"\\\\\\\\n\\\");f.flush();os.fsync(f.fileno())\");p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655000238199000,
+  "status": "STARTED",
+  "why": "Pin independent authorization to proof, code, and source freeze; disable optimized assertions and enforce campaign lock for reclaim"
+}

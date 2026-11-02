@@ -1,0 +1,20 @@
+{
+  "action_id": "17641b36fbf441078ea6186279d3be1b",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvcHJlcGFyZV92bV9zb3VyY2VzX3YyLnB5JykKcz1wLnJlYWRfdGV4dCgpCmxpbmVzPXMuc3BsaXRsaW5lcygpCmZvciBpLGxpbmUgaW4gZW51bWVyYXRlKGxpbmVzKToKIGlmICJPVVRFUl9HVUVTVF9PUEVOU1NMX1RMU19BU1NFVFNfUkVBRFkiIGluIGxpbmU6IGxpbmVzW2ldPWxpbmUucmVwbGFjZShyIisnXFxuJykiLHIiKydcXFxcbicpIikKIGlmICInbWV0YS1kYXRhJzoiIGluIGxpbmU6IGxpbmVzW2ldPWxpbmUucmVwbGFjZShyIisnXFxcXG5sb2NhbC1ob3N0bmFtZSIsciIrJ1xcbmxvY2FsLWhvc3RuYW1lIikKcC53cml0ZV90ZXh0KCJcbiIuam9pbihsaW5lcykrIlxuIikK'),'restore_escapes.py','exec'))"
+  ],
+  "completed_utc_ns": 1793657435503022000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23744792,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793657435478429000,
+  "status": "SUCCEEDED",
+  "why": "Correct Python string escaping in v2 generated guest and seed files"
+}

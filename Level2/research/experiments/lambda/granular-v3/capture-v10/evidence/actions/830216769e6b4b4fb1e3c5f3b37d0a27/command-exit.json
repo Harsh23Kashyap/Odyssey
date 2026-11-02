@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/stage_input_bundle.py",
+    "--destination",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/input-bundle-actual-v1"
+  ],
+  "completed_utc_ns": 1793656923197791000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f6c659ed666999d7091d7c81c83f3ae55c37bfe0b162b45d58291016bc8db937"
+}

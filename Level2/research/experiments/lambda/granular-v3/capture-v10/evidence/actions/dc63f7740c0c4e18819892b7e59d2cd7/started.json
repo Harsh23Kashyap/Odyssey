@@ -1,0 +1,15 @@
+{
+  "action_id": "dc63f7740c0c4e18819892b7e59d2cd7",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v2/build_probe_v2.py');s=p.read_text().replace(\"f.write('\\\\\\\\n')\",\"f.write('\\\\n')\");p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657199984439000,
+  "status": "STARTED",
+  "why": "Fix prepared v2 receipt line termination to a JSON-valid newline"
+}

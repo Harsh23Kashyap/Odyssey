@@ -1,0 +1,15 @@
+{
+  "action_id": "b25e8e3d7e6f48e88ccbafd93bd99b97",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655106708824000,
+  "status": "STARTED",
+  "why": "Create immutable warm protocol scenario bindings and separate-job schedule"
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "ed987de89547426685a479ea2776bd52",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvcHJlcGFyZV92bV9zb3VyY2VzX3YyLnB5JykKYnM9Y2hyKDkyKTsgbGluZXM9cC5yZWFkX3RleHQoKS5zcGxpdGxpbmVzKCkKZm9yIGksbGluZSBpbiBlbnVtZXJhdGUobGluZXMpOgogaWYgJ09VVEVSX0dVRVNUX09QRU5TU0xfQVNTRVRTX1JFQURZJyBpbiBsaW5lIG9yICdPVVRFUl9HVUVTVF9PUEVOU1NMX1RMU19BU1NFVFNfUkVBRFknIGluIGxpbmU6CiAgbGluZXNbaV09bGluZS5yZXBsYWNlKCIrJyIrYnMrIm4nKSIsIisnIiticyticysibicpIikKIGlmICInbWV0YS1kYXRhJzoiIGluIGxpbmU6CiAgbGluZXNbaV09bGluZS5yZXBsYWNlKCIrJyIrYnMrYnMrIm5sb2NhbC1ob3N0bmFtZSIsIisnIiticysibmxvY2FsLWhvc3RuYW1lIikKcC53cml0ZV90ZXh0KCJcbiIuam9pbihsaW5lcykrIlxuIikK'),'escape_fix.py','exec'))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657445187979000,
+  "status": "STARTED",
+  "why": "Fix v2 generated TLS and metadata escape depth"
+}

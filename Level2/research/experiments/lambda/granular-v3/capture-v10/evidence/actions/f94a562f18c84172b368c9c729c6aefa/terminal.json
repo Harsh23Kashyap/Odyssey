@@ -1,0 +1,20 @@
+{
+  "action_id": "f94a562f18c84172b368c9c729c6aefa",
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\np=d/\"al2023_guest_runner.py\";s=p.read_text()\ns=s.replace(''' tls=WORK/\"scratch/full-bootstrap-fixture\";tls.mkdir(parents=True)\n (RESULTS/\"outer-openssl-version.txt\").write_text''',''' tls=WORK/\"scratch/full-bootstrap-fixture\";tls.mkdir(parents=True)\n os.chown(WORK/\"scratch\",65534,65534);os.chmod(WORK/\"scratch\",0o755)\n os.chown(tls,65534,65534);os.chmod(tls,0o755)\n (RESULTS/\"outer-openssl-version.txt\").write_text''')\ns=s.replace(''' os.chmod(tls,0o755);os.chmod(tls/\"key.pem\",0o600);os.chmod(tls/\"cert.pem\",0o644)\n''',''' os.chown(tls/\"key.pem\",65534,65534);os.chown(tls/\"cert.pem\",65534,65534)\n os.chmod(tls/\"key.pem\",0o600);os.chmod(tls/\"cert.pem\",0o644)\n''')\ns=s.replace(''' fixture_dir=WORK/\"fixture\"; output=WORK/\"output\";scratch=WORK/\"scratch\"\n output.mkdir();scratch.mkdir()\n''',''' fixture_dir=WORK/\"fixture\"; output=WORK/\"output\";scratch=WORK/\"scratch\"\n output.mkdir();scratch.mkdir()\n for path in (output,scratch):\n  os.chown(path,65534,65534);os.chmod(path,0o755)\n''')\np.write_text(s)\np=d/\"test_adapter_contract.py\";s=p.read_text()\ns=s.replace('''        self.assertIn('--add-host=sandbox.localdomain:127.0.0.1',runner)\n''','''        self.assertIn('--add-host=sandbox.localdomain:127.0.0.1',runner)\n        self.assertIn('os.chown(path,65534,65534)',runner)\n        self.assertIn('os.chown(tls/\"key.pem\",65534,65534)',runner)\n''')\np.write_text(s)\nPY"
+  ],
+  "completed_utc_ns": 1793656699046682000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 33774292,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656699012068000,
+  "status": "SUCCEEDED",
+  "why": "Ensure unprivileged AL2023 container can write scratch/output and read its test TLS pair"
+}

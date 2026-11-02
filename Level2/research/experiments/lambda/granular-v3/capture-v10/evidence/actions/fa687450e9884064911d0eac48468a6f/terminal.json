@@ -1,0 +1,26 @@
+{
+  "action_id": "fa687450e9884064911d0eac48468a6f",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_vm_sources.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793656440432391000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 184932083,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656440246437000,
+  "status": "SUCCEEDED",
+  "why": "Run warm protocol VM template source-contract and syntax tests"
+}

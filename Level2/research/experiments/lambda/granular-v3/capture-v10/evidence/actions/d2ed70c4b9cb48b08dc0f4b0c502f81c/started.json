@@ -1,0 +1,16 @@
+{
+  "action_id": "d2ed70c4b9cb48b08dc0f4b0c502f81c",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,datetime\nroot=Path.cwd();p=root/'evidence/qualification/repaired-instrument-warm-protocol-v1/run_matrix.py';out=root/'evidence/qualification/repaired-instrument-linux-admission-v1/matrix-preliminary-review.json'\nv={'status':'CHANGES_REQUIRED_NOT_EXECUTED','observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'reviewed_source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'findings':[{'id':'timeout','detail':'180 second limit cannot accommodate20paced13secondrounds plus startup/drain.'},{'id':'output_bound','detail':'communicate with PIPE retains unbounded stdout/stderr; require bounded durable drain.'},{'id':'descendants','detail':'leaderpoll/wait cannot establish ownedgroup termination; reuse reviewed group-aware guard.'},{'id':'failure_acceptance','detail':'Fault booleans alone do not prove exercised typed failure or currentbuild identities.'},{'id':'result_bound','detail':'Cap result JSON before reading.'}],'sent_to_implementer':True,'vm_started':False,'admission_granted':False}\nwith out.open('x') as f:json.dump(v,f,indent=2);f.write('\\n')\nprint(out)\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793654829358288000,
+  "status": "STARTED",
+  "why": "Preserve actionable preliminary review of new Linux scenario matrix before execution"
+}

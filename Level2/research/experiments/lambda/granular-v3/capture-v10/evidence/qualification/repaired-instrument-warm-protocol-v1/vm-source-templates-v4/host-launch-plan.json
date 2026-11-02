@@ -1,0 +1,16 @@
+{
+  "disk_preflight_floor_plus_bytes": 3221225472,
+  "image_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "network": "none",
+  "outer_guard_floor_bytes": 51539607552,
+  "outer_guard_start_headroom_bytes": 1073741824,
+  "outer_guard_stop_headroom_bytes": 536870912,
+  "overlay_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+  "runtime_image": "pinned AL2023 image plus pinned Python 3.12 overlay",
+  "scenario_id": "on-warm20",
+  "scenario_jobs": [
+    "on-warm20"
+  ],
+  "status": "SCRIPTS_GENERATED_NOT_STAGED_NOT_LAUNCHED",
+  "vm_guard_seconds": 1800
+}\n

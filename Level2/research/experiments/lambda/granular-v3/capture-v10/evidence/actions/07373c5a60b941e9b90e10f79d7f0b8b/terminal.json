@@ -1,0 +1,21 @@
+{
+  "action_id": "07373c5a60b941e9b90e10f79d7f0b8b",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json\nx=json.loads(Path('evidence/actions/8b8e2e23db984fab8963dae6357af84f/started.json').read_text())\ns=x['argv'][3]\ns=s.replace(\"if subprocess.check_output(['git','diff','--cached','--name-only'],text=True).strip():raise RuntimeError('UNEXPECTED_PREEXISTING_STAGED_FILES')\",\"prior_staged=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())\")\ns=s.replace(\"relative=[str(p.relative_to(repo)) for p in selected]\",\"relative=[str(p.relative_to(repo)) for p in selected]\\nif not prior_staged.issubset(set(relative)):raise RuntimeError('UNEXPECTED_PREEXISTING_STAGED_FILES')\")\ns=s.replace(\"['git','-c'\",\"['git','-C',str(repo),'-c'\").replace(\"'add','--',*relative\",\"'add','-f','--',*relative\")\nexec(compile(s,'<exact-force-allowlisted-checkpoint>','exec'))\n"
+  ],
+  "completed_utc_ns": 1793655692906225000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 4400917542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655688504422000,
+  "status": "SUCCEEDED",
+  "why": "Preserve ignored evidence source and receipts with force-add restricted to exact reviewed text-file allowlist; commit and push current preparation checkpoint"
+}

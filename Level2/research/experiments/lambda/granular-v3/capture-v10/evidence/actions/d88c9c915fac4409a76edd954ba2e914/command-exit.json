@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_vm_sources.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793656397560199000,
+  "exit_code": 0,
+  "stderr_sha256": "300ab662a315be033061b3d69731c16cab4d8027a4ff17505f9cf38c85cf7e1e",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

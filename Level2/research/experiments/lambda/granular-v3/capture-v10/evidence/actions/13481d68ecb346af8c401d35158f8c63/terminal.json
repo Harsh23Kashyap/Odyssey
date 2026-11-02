@@ -1,0 +1,21 @@
+{
+  "action_id": "13481d68ecb346af8c401d35158f8c63",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ast,json\nd=Path('evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap')\np=d/'full_bootstrap_fixture.py';s=p.read_text().replace('REPO_ROOT = FIXTURE_ROOT.parents[4]','REPO_ROOT = FIXTURE_ROOT.parents[3]');p.write_text(s)\nfor name in ('source-identity.json','source-binding-summary.json'):json.loads((d/name).read_text())\nfor p in d.glob('*.py'):ast.parse(p.read_text())\nprint('ROOT_PATH_AND_JSON_PARSE_CORRECTED')\n"
+  ],
+  "completed_utc_ns": 1793655213432924000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 36589583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655213395283000,
+  "status": "SUCCEEDED",
+  "why": "Correct directory-versus-file parent indexing in the fresh bootstrap fixture and verify generated JSON and Python parse"
+}

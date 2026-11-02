@@ -1,0 +1,20 @@
+{
+  "action_id": "031e58adf2e344a59567884916cac0e6",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjEvcHJlcGFyZV92bV9zb3VyY2VzLnB5JykKcz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoJ2ZyZWU9JChkZiAtUGsgIiRST09UIiB8IGF3aycsICd0ZXN0IC1kICIkV09SSyIgJiYgdGVzdCAtZCAiJElNQUdFIiAmJiB0ZXN0IC1kICIkT1ZFUkxBWSIgJiYgdGVzdCAtZCAiJENBTkRJREFURSIgJiYgdGVzdCAtZCAiJElOUFVUIiAmJiB0ZXN0IC1kICIkVE9PTFMiICYmIHRlc3QgLWQgIiRPVVRQVVQiXFxuZnJlZT0kKGRmIC1QayAiJFJPT1QiIHwgYXdrJykKcC53cml0ZV90ZXh0KHMpCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjEvc3RhZ2VfaW5wdXRfYnVuZGxlLnB5JykKcz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoIidjdXJyZW50LWJpbmRpbmctcGxhbi12Ni5qc29uJzpOb25lLCIsICInY3VycmVudC1iaW5kaW5nLXBsYW4tdjYuanNvbic6JzI3ZmU5YzY1ODQzODkzZTk0NTc2MmM2NWNlN2ViNDBjMWY5NTA5NTI1YzFkNGZiODcyYjBmMzc1MDdmYjBlMzInLCIpCnAud3JpdGVfdGV4dChzKQo='))"
+  ],
+  "completed_utc_ns": 1793656589636467000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 63513000,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656589571907000,
+  "status": "SUCCEEDED",
+  "why": "Fail closed on missing host launch paths and pin the current binding plan source bytes"
+}

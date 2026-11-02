@@ -1,0 +1,20 @@
+{
+  "action_id": "7d01fa7c962f40d1a02e30d34f1174b1",
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nidentity=json.loads((d/\"source-identity.json\").read_text())\nidentity[\"files\"]={p.name:{\"bytes\":p.stat().st_size,\"sha256\":sha(p)} for p in sorted(d.iterdir()) if p.is_file() and p.name not in (\"source-identity.json\",\"source-binding-summary.json\")}\nidentity[\"status\"]=\"AL2023_ADAPTER_SOURCE_BOUND_NOT_STAGED_NOT_EXECUTED\"\n(d/\"source-identity.json\").write_text(json.dumps(identity,indent=2,sort_keys=True)+\"\\n\")\nsummary=json.loads((d/\"source-binding-summary.json\").read_text())\nsummary[\"status\"]=\"AL2023_ADAPTER_SOURCE_ONLY_NOT_STAGED_NOT_EXECUTED\"\nsummary[\"source_identity_sha256\"]=sha(d/\"source-identity.json\")\n(d/\"source-binding-summary.json\").write_text(json.dumps(summary,indent=2,sort_keys=True)+\"\\n\")\nprint(\"source receipts refreshed\")\nPY"
+  ],
+  "completed_utc_ns": 1793656613079206000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 40260750,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656613037970000,
+  "status": "SUCCEEDED",
+  "why": "Refresh complete isolated AL2023 source bindings after adapter implementation"
+}

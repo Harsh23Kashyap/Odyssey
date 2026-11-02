@@ -1,0 +1,253 @@
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.189
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.5
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling digest v0.10.7
+   Compiling serde_derive v1.0.229
+   Compiling anyhow v1.0.104
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling itoa v1.0.18
+   Compiling sha2 v0.10.9
+   Compiling telemetry-fixed-heap v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap)
+   Compiling telemetry-shared-ring v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-shared-ring)
+   Compiling pin-project-lite v0.2.17
+   Compiling futures-core v0.3.34
+   Compiling granular-trace v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace)
+warning: method `append` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:298:8
+    |
+269 | impl Event {
+    | ---------- method in this implementation
+...
+298 |     fn append(self, out: &mut [u8], offset: &mut usize) {
+    |        ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `contains_key` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:462:8
+    |
+386 | impl ArenaMetadataRegistry {
+    | -------------------------- method in this implementation
+...
+462 |     fn contains_key(&self, key: &MetadataKey) -> bool {
+    |        ^^^^^^^^^^^^
+
+warning: method `append` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:872:8
+    |
+831 | impl TraceChunkBuffer {
+    | --------------------- method in this implementation
+...
+872 |     fn append(&mut self, event: Event) -> io::Result<()> {
+    |        ^^^^^^
+
+warning: variant `Abandoned` is never constructed
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:920:5
+    |
+915 | enum WriterPoll {
+    |      ---------- variant in this enum
+...
+920 |     Abandoned,
+    |     ^^^^^^^^^
+
+warning: method `control_storage_bytes` is never used
+    --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:1735:8
+     |
+1689 | impl MetadataKey {
+     | ---------------- method in this implementation
+...
+1735 |     fn control_storage_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: `granular-trace` (lib) generated 5 warnings
+   Compiling supplemental-current-warm-protocol-probe v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/build-input-current-v1/probe)
+warning: variable does not need to be mutable
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/worker_remote_trace.rs:881:9
+    |
+881 |     let mut file = OpenOptions::new()
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `WorkerChunkUpload` is never constructed
+  --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:34:12
+   |
+34 | pub struct WorkerChunkUpload {
+   |            ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `WorkerArtifactUpload` is never constructed
+  --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:45:12
+   |
+45 | pub struct WorkerArtifactUpload {
+   |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `WorkerUploadRequest` is never used
+  --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:55:10
+   |
+55 | pub enum WorkerUploadRequest {
+   |          ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ExtensionUploadCommand` is never constructed
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:189:12
+    |
+189 | pub struct ExtensionUploadCommand {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TraceControlCommand` is never constructed
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:194:12
+    |
+194 | pub struct TraceControlCommand {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: function `write_frame` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:228:4
+    |
+228 | fn write_frame(stream: &mut UnixStream, bytes: &[u8]) -> io::Result<()> {
+    |    ^^^^^^^^^^^
+
+warning: function `read_frame` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:239:4
+    |
+239 | fn read_frame(stream: &mut UnixStream) -> io::Result<Vec<u8>> {
+    |    ^^^^^^^^^^
+
+warning: function `read_frame_until_stopped` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:299:4
+    |
+299 | fn read_frame_until_stopped(stream: &mut UnixStream, stop: &AtomicBool) -> io::Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `upload` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:336:8
+    |
+336 | pub fn upload(request: &WorkerChunkUpload) -> io::Result<String> {
+    |        ^^^^^^
+
+warning: function `upload_artifact` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:340:8
+    |
+340 | pub fn upload_artifact(request: &WorkerArtifactUpload) -> io::Result<String> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `upload_request` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:344:4
+    |
+344 | fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
+    |    ^^^^^^^^^^^^^^
+
+warning: struct `WorkerChunkServer` is never constructed
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:585:12
+    |
+585 | pub struct WorkerChunkServer {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: associated items `start`, `start_with_trace_control`, `start_inner`, and `shutdown` are never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:591:12
+    |
+590 | impl WorkerChunkServer {
+    | ---------------------- associated items in this implementation
+591 |     pub fn start(
+    |            ^^^^^
+...
+599 |     pub fn start_with_trace_control(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+608 |     fn start_inner(
+    |        ^^^^^^^^^^^
+...
+768 |     pub fn shutdown(mut self) -> io::Result<()> {
+    |            ^^^^^^^^
+
+warning: function `validate_metadata` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:788:8
+    |
+788 | pub fn validate_metadata(request: &WorkerChunkUpload, campaign: &str) -> io::Result<()> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: function `validate_artifact_metadata` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:829:8
+    |
+829 | pub fn validate_artifact_metadata(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `ARTIFACT_CAP` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:873:11
+    |
+873 | pub const ARTIFACT_CAP: u64 = 64 * 1024 * 1024;
+    |           ^^^^^^^^^^^^
+
+warning: function `validate_key` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:875:4
+    |
+875 | fn validate_key(key: &str, campaign: &str) -> io::Result<()> {
+    |    ^^^^^^^^^^^^
+
+warning: function `validate_request` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:891:8
+    |
+891 | pub fn validate_request(request: &WorkerUploadRequest, campaign: &str) -> io::Result<()> {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `send_upload_until_available` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:898:4
+    |
+898 | fn send_upload_until_available(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `wait_for_reply` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs:932:4
+    |
+932 | fn wait_for_reply<T>(
+    |    ^^^^^^^^^^^^^^
+
+warning: multiple fields are never read
+  --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/worker_remote_trace.rs:46:9
+   |
+44 | pub struct RemoteTraceResult {
+   |            ----------------- fields in this struct
+45 |     pub index: Value,
+46 |     pub helper_manifest: Value,
+   |         ^^^^^^^^^^^^^^^
+47 |     pub artifact_refs: Value,
+   |         ^^^^^^^^^^^^^
+48 |     pub collector_s3_status: Value,
+   |         ^^^^^^^^^^^^^^^^^^^
+49 |     pub upload_status: Value,
+   |         ^^^^^^^^^^^^^
+...
+54 |     pub durable_chunks: Option<u32>,
+   |         ^^^^^^^^^^^^^^
+55 |     pub durable_bytes: Option<u64>,
+   |         ^^^^^^^^^^^^^
+56 |     pub failure: Option<String>,
+   |         ^^^^^^^
+57 |     pub seal_ns: u64,
+   |         ^^^^^^^
+
+warning: associated function `begin` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/worker_remote_trace.rs:111:12
+    |
+110 | impl RemoteTrace {
+    | ---------------- associated function in this implementation
+111 |     pub fn begin(
+    |            ^^^^^
+
+warning: `supplemental-current-warm-protocol-probe` (bin "supplemental-current-warm-protocol-probe") generated 23 warnings (run `cargo fix --bin "supplemental-current-warm-protocol-probe" -p supplemental-current-warm-protocol-probe` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 24.94s

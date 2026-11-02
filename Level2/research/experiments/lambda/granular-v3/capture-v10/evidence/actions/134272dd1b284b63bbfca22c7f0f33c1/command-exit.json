@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793654915086906000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "85adc6f43100100173bd870c046a63bea3bd2e2567685ce6c35e3f99911e2d9c"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "EXACT_CLOSED_ARCHIVE_S3_FULL_SHA_VERIFIED_LOCAL_RETAINED",
+  "source": "evidence/qualification/old-host-debug-preservation-actual-v1/archive.tar.gz",
+  "bytes": 312294868,
+  "sha256": "394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/old-host-archive-cache-s3-preservation-v1/394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90/305a84556fb6432daeb6aa56c3ea89d6/archive.tar.gz",
+  "etag": "\"97d18936ec7f2b90e24c88c0a00dd988\"",
+  "version_id": null,
+  "checksum_type": "FULL_OBJECT",
+  "head_request_id": "EA3ZHBVS172A203V",
+  "local_original_retained": true,
+  "scope": "Only whole compressed cache file; original packet meanings unchanged",
+  "lambda_dispatch": false
+}

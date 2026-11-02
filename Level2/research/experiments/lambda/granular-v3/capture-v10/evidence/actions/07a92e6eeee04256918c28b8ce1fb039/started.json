@@ -1,0 +1,18 @@
+{
+  "action_id": "07a92e6eeee04256918c28b8ce1fb039",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/prepare_vm_sources_v2.py",
+    "--out",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/vm-source-templates-v8",
+    "--scenario-id",
+    "on-warm20"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657345701353000,
+  "status": "STARTED",
+  "why": "Generate isolated v2 no-NIC guest preparation templates"
+}

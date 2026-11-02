@@ -1,0 +1,22 @@
+test_vm_sources (unittest.loader._FailedTest.test_vm_sources) ... ERROR
+
+======================================================================
+ERROR: test_vm_sources (unittest.loader._FailedTest.test_vm_sources)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_vm_sources
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/test_vm_sources.py", line 17
+    self.assertIn('private_key_archived\\':False',guest)
+                                                ^
+SyntaxError: unterminated string literal (detected at line 17)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

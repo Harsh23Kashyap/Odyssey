@@ -1,0 +1,15 @@
+{
+  "action_id": "5119a12982224e069d1ee2486376bc23",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjEvcHJlcGFyZV92bV9zb3VyY2VzLnB5JykKcz1wLnJlYWRfdGV4dCgpCnM9cy5yZXBsYWNlKCdweXRob249L3Zhci9sYW5nL2Jpbi9weXRob24zLjEyOyAiJHB5dGhvbiIgLWMnLCAncHl0aG9uPS92YXIvbGFuZy9iaW4vcHl0aG9uMy4xMjsgY2F0IC9ldGMvb3MtcmVsZWFzZSA+IC9vdXRwdXQvY29udGFpbmVyLW9zLXJlbGVhc2UudHh0OyAiJHB5dGhvbiIgLWMnKQpzPXMucmVwbGFjZSgndGVzdCAhIC1lICIkV09SSy9wcml2YXRlLWNoaWxkLnFjb3cyIlxucWVtdS1pbWcgY3JlYXRlJywgJ3Rlc3QgIiQoc2hhc3VtIC1hIDI1NiAiJFBBUkVOVCIgfCBhd2sgXCd7cHJpbnQgJDF9XCcpIiA9IDVhMGEwMzIxNzI2NDcyYjc2YjY0YjE2ZWMyMDgzOGNmNWQ3NDEwYTFmYmNmODYzZTg3MTliYmZiYjgzMWM1ZDdcbnRlc3QgISAtZSAiJFdPUksvcHJpdmF0ZS1jaGlsZC5xY293MiJcbnByaW50ZiBcJyVzXFxuXCcgIiRRTVAiID4gIiRXT1JLL3FtcC1wYXRoLnR4dCJcbnFlbXUtaW1nIGNyZWF0ZScpCnM9cy5yZXBsYWNlKCcgLS0gYmFzaCAiJFRPT0xTL3J1bl9hbDIwMjNfbm9fbmljLnNoIicsICcgLS0gYmFzaCAiJFRPT0xTL3J1bl9hbDIwMjNfbm9fbmljLnNoIicpCnM9cy5yZXBsYWNlKCciJE9VVFBVVCIgIiRRTVAiICIkU0VSSUFMIlxuIiIiJywnIiRPVVRQVVQiICIkUU1QIiAiJFNFUklBTCJcbnN0YXR1cz0kP1xudGVzdCAiJChzaGFzdW0gLWEgMjU2ICIkUEFSRU5UIiB8IGF3ayBcJ3twcmludCAkMX1cJykiID0gNWEwYTAzMjE3MjY0NzJiNzZiNjRiMTZlYzIwODM4Y2Y1ZDc0MTBhMWZiY2Y4NjNlODcxOWJiZmJiODMxYzVkN1xuZXhpdCAiJHN0YXR1cyJcbiIiIicpCnAud3JpdGVfdGV4dChzKQo='))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656360197742000,
+  "status": "STARTED",
+  "why": "Pin the qcow ancestor before and after and supply guarded QMP path to host launch wrapper"
+}

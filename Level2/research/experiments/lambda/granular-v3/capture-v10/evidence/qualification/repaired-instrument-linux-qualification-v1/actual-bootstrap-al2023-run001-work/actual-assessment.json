@@ -1,0 +1,14 @@
+{
+  "status": "FIXTURE_SETUP_FAILED_BEFORE_QUERY_NO_QUALIFICATION",
+  "launcher_action": "9880b8d1400a487e835d5708452b9795",
+  "launcher_exit_is_not_query_success": true,
+  "serial_sha256": "69c1cc89559dadb20fb64e0d214f4bb4cffee4b2bf4e58e9c781bd8a942f9c81",
+  "failure_boundary": "outer guest overlay Python certificate-pair validation subprocess",
+  "underlying_stderr": "NOT_RETAINED_BY_OLD_RUNNER",
+  "query_started": false,
+  "query_success": null,
+  "correctness_success": null,
+  "benchmark_eligible": false,
+  "main_campaign_still_paused": true,
+  "lambda_dispatch": false
+}

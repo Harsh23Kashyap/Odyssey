@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text();s=s.replace(\"free_before=shutil.disk_usage(R).free),f);f.write(\\\"\\\\\\\\n\\\")\\n shutil.rmtree\", \"free_before=shutil.disk_usage(R).free,protected_hashes=a[\\\"protected_hashes\\\"]),f);f.write(\\\"\\\\\\\\n\\\");f.flush();os.fsync(f.fileno())\\n d=os.open(O,os.O_RDONLY);os.fsync(d);os.close(d)\\n shutil.rmtree\");s=s.replace(\"f.write(\\\"\\\\\\\\n\\\")\\n\", \"f.write(\\\"\\\\\\\\n\\\");f.flush();os.fsync(f.fileno())\\n\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655021044725000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

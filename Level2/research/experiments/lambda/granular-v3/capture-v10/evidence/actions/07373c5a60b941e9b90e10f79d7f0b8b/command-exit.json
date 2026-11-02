@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json\nx=json.loads(Path('evidence/actions/8b8e2e23db984fab8963dae6357af84f/started.json').read_text())\ns=x['argv'][3]\ns=s.replace(\"if subprocess.check_output(['git','diff','--cached','--name-only'],text=True).strip():raise RuntimeError('UNEXPECTED_PREEXISTING_STAGED_FILES')\",\"prior_staged=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())\")\ns=s.replace(\"relative=[str(p.relative_to(repo)) for p in selected]\",\"relative=[str(p.relative_to(repo)) for p in selected]\\nif not prior_staged.issubset(set(relative)):raise RuntimeError('UNEXPECTED_PREEXISTING_STAGED_FILES')\")\ns=s.replace(\"['git','-c'\",\"['git','-C',str(repo),'-c'\").replace(\"'add','--',*relative\",\"'add','-f','--',*relative\")\nexec(compile(s,'<exact-force-allowlisted-checkpoint>','exec'))\n"
+  ],
+  "completed_utc_ns": 1793655692905448000,
+  "exit_code": 0,
+  "stderr_sha256": "108528eb8f521dded203c0b6ba2360bb38c496c129c133c8d833b93060278d9a",
+  "stdout_sha256": "6dd7c367e8f18c72f751149771ca59dd52aac71a9570e7e96e4bfb5dd706ad47"
+}

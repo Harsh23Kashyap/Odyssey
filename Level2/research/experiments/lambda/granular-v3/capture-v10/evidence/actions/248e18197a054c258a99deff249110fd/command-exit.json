@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "import importlib.util,json,pathlib,sys\nr=pathlib.Path.cwd();d=r/'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap'\nsys.path.insert(0,str(d))\nimport prepare,stage\nspec=importlib.util.spec_from_file_location('fresh_fixture',d/'full_bootstrap_fixture.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nassert m.REPO_ROOT==r and prepare.ROOT==r and stage.ROOT==r\nprepare.pinned_current()\nassert m.BOOTSTRAP_SHA256==prepare.BOOTSTRAP_SHA\nprint(json.dumps(m.self_test(),sort_keys=True))\ncfg,request=m.make_plan()\nassert request['spec']['query']=='Q6' and request['mode']=='capture_only'\nassert request['expected_identities']['build']==cfg['_build_sha256'] if '_build_sha256' in cfg else True\nprint('CURRENT_ROOT_BUILD_REQUEST_MOCK_ROUTES_VERIFIED')\n"
+  ],
+  "completed_utc_ns": 1793655228538725000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "201e26b02037a6152960f1b47993e4a25365abe2830d5477fea62eadf30dfdf7"
+}

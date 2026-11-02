@@ -1,0 +1,20 @@
+{
+  "action_id": "134272dd1b284b63bbfca22c7f0f33c1",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793654915087622000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 74046667,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654915012512000,
+  "status": "SUCCEEDED",
+  "why": "Bind the isolated warm protocol runner source to current frozen source and build artifacts"
+}

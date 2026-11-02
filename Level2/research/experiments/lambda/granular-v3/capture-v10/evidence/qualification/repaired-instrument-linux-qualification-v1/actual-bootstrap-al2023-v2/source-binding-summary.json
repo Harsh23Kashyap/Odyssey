@@ -1,0 +1,22 @@
+{
+  "limitations": [
+    "This adapter does not change the current Rust binaries or frozen source.",
+    "No worker/helper, Docker, QEMU, Lambda, or AWS execution has occurred from this namespace.",
+    "Prior preflight and warm20 runs used older binaries and are not current admission evidence."
+  ],
+  "purpose": "Run the current full-Q6 bootstrap local-mock fixture inside the pinned AL2023 Lambda provided image with the verified Python overlay.",
+  "requirements_pending": [
+    "AL2023 current worker/helper loader preflight",
+    "actual current full-Q6 bootstrap local-mock run",
+    "warm-on 20 sessions",
+    "warm-off 20 sessions",
+    "two fresh controls",
+    "whole 64 MiB memory scope",
+    "100 ms producer wait outcome",
+    "failure and teardown run",
+    "admission review"
+  ],
+  "schema_version": 1,
+  "source_identity_sha256": "38b9280c9df2e114d739f15c9bcea8e5a8cb29f5dc56088cf7373a5d4def8620",
+  "status": "AL2023_ADAPTER_SOURCE_ONLY_NOT_STAGED_NOT_EXECUTED"
+}

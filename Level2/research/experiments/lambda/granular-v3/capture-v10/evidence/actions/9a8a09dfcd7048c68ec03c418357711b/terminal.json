@@ -1,0 +1,20 @@
+{
+  "action_id": "9a8a09dfcd7048c68ec03c418357711b",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvdGVzdF92Ml9zdGFnaW5nLnB5JykKcz1wLnJlYWRfdGV4dCgpCm5lZWRsZT0nIGRlZiB0ZXN0X3Rsc19yZWNlaXB0X2NvbnRyYWN0X2V4ZWN1dGVzX2FuZF9uZXZlcl9hcmNoaXZlc19wcml2YXRlX2tleShzZWxmKTpcbicKaW5zZXJ0PScnJyBkZWYgdGVzdF9nZW5lcmF0ZWRfdjhfc2hlbGxfdGVtcGxhdGVzX2FyZV9zeW50YXhfdmFsaWRfYW5kX2V4ZWN1dGFibGUoc2VsZik6CiAgcm9vdD1IRVJFLyJ2bS1zb3VyY2UtdGVtcGxhdGVzLXY4IgogIGZvciBuYW1lIGluICgiZ3Vlc3QtcnVuLnNoIiwibGF1bmNoLWhvc3Quc2giLCJtYWtlLXNlZWQtaXNvLnNoIiwicnVuX2FsMjAyM19ub19uaWMuc2giKToKICAgcGF0aD1yb290L25hbWUKICAgc2VsZi5hc3NlcnRUcnVlKHBhdGguaXNfZmlsZSgpKQogICBzZWxmLmFzc2VydFRydWUocGF0aC5zdGF0KCkuc3RfbW9kZSAmIDBvMTExKQogICBzdWJwcm9jZXNzLnJ1bihbIi9iaW4vYmFzaCIsIi1uIixzdHIocGF0aCldLGNoZWNrPVRydWUpCiAgc2VlZD0ocm9vdC8ic2VlZC11c2VyLWRhdGEueWFtbCIpLnJlYWRfdGV4dCgpCiAgc2VsZi5hc3NlcnRJbigiU0NFTkFSSU9fSUQ9b24td2FybTIwIixzZWVkKQogIHBsYW49anNvbi5sb2Fkcygocm9vdC8iaG9zdC1sYXVuY2gtcGxhbi5qc29uIikucmVhZF90ZXh0KCkpCiAgc2VsZi5hc3NlcnRFcXVhbChwbGFuWyJzdGF0dXMiXSwiU0NSSVBUU19HRU5FUkFURURfTk9UX1NUQUdFRF9OT1RfTEFVTkNIRUQiKQogIHNlbGYuYXNzZXJ0RXF1YWwocGxhblsidm1fZ3VhcmRfc2Vjb25kcyJdLDE4MDApCicnJwpzPXMucmVwbGFjZShuZWVkbGUsaW5zZXJ0K25lZWRsZSkKcC53cml0ZV90ZXh0KHMpCg=='),'extend_test.py','exec'))"
+  ],
+  "completed_utc_ns": 1793657372908573000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 24227958,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793657372883526000,
+  "status": "SUCCEEDED",
+  "why": "Add generated template shell-syntax and mode test"
+}

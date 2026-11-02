@@ -1,0 +1,8 @@
+{
+  "status": "TWO_EXACT_COMPRESSED_CACHE_BODIES_OFFLOADED",
+  "bytes": 902319900,
+  "protected_identities_unchanged": true,
+  "raw_evidence_retained_in_S3": true,
+  "packet_scope_unchanged": true,
+  "lambda_dispatch": false
+}

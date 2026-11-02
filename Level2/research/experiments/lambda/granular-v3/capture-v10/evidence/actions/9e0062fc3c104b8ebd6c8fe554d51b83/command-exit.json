@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/build_probe_v2.py",
+    "--output",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/build-input-v2"
+  ],
+  "completed_utc_ns": 1793657204949259000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f16e74df45f285c6520c107d7069db5e60bb4f4c5cfc3fb333e96b812fe8d905"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,subprocess\nx=json.loads(Path('evidence/actions/8b8e2e23db984fab8963dae6357af84f/started.json').read_text())\nsource=x['argv'][3].replace(\"['git','-c'\",\"['git','-C',str(repo),'-c'\")\nexec(compile(source,'<reviewed-checkpoint-with-explicit-git-root>','exec'))\n"
+  ],
+  "completed_utc_ns": 1793655646011088000,
+  "exit_code": 1,
+  "stderr_sha256": "5b549a3ce563e78f2b557e2846cbb7a3b960d3e5ee1b2af30025d0717ae24086",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,19 @@
+[package]
+name = "supplemental-current-warm-protocol-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "supplemental-current-warm-protocol-probe"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+granular-trace = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace" }
+libc = "=0.2.189"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "0.10"
+telemetry-fixed-heap = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap" }
+telemetry-shared-ring = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-shared-ring" }

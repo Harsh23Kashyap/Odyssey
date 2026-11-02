@@ -1,0 +1,45 @@
+test_exhaustion_stdout_record_matches_fixture_predicate (test_probe_contract.ProbeV2ContractTests.test_exhaustion_stdout_record_matches_fixture_predicate) ... ok
+test_fail_closed_exhaustion_is_exact_reviewed_baseline (test_probe_contract.ProbeV2ContractTests.test_fail_closed_exhaustion_is_exact_reviewed_baseline) ... FAIL
+test_fixture_expected_worker_json_keys_are_emitted_by_probe (test_probe_contract.ProbeV2ContractTests.test_fixture_expected_worker_json_keys_are_emitted_by_probe) ... ERROR
+test_pressure_and_worker_sample_records_use_fixture_parsers (test_probe_contract.ProbeV2ContractTests.test_pressure_and_worker_sample_records_use_fixture_parsers) ... ok
+
+======================================================================
+ERROR: test_fixture_expected_worker_json_keys_are_emitted_by_probe (test_probe_contract.ProbeV2ContractTests.test_fixture_expected_worker_json_keys_are_emitted_by_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/test_probe_contract.py", line 27, in test_fixture_expected_worker_json_keys_are_emitted_by_probe
+    used=set(re.findall(r'worker\\.get\\("([a-z_]+)"',fixture))
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__init__.py", line 278, in findall
+    return _compile(pattern, flags).findall(string)
+           ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__init__.py", line 350, in _compile
+    p = _compiler.compile(pattern, flags)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_compiler.py", line 762, in compile
+    p = _parser.parse(p, flags)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_parser.py", line 973, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       not nested and not items))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_parser.py", line 858, in _parse
+    raise source.error("missing ), unterminated subpattern",
+                       source.tell() - start)
+re.PatternError: missing ), unterminated subpattern at position 14
+
+======================================================================
+FAIL: test_fail_closed_exhaustion_is_exact_reviewed_baseline (test_probe_contract.ProbeV2ContractTests.test_fail_closed_exhaustion_is_exact_reviewed_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/test_probe_contract.py", line 22, in test_fail_closed_exhaustion_is_exact_reviewed_baseline
+    self.assertEqual(function_body(current,'fn fail_closed_exhaustion()',''),function_body(baseline,'fn fail_closed_exhaustion()','fn round_identity('))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != 'fn fail_closed_exhaustion() -> Result<()>[903 chars])\n}'
+Diff is 972 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1, errors=1)

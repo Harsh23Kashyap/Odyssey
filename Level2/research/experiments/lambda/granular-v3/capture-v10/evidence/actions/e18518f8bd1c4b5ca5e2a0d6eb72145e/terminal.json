@@ -1,0 +1,22 @@
+{
+  "action_id": "e18518f8bd1c4b5ca5e2a0d6eb72145e",
+  "argv": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nD=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\npython3 -B \"$D/prepare.py\"\npython3 -B -m unittest discover -s \"$D\" -p \"test_*.py\" -v\npython3 -B - \"$D\" <<PY\nimport ast,sys\nfrom pathlib import Path\np=Path(sys.argv[1])\nfor x in p.glob(\"*.py\"): ast.parse(x.read_text())\nprint(\"AST_OK\",len(list(p.glob(\"*.py\"))))\nPY\nbash -n \"$D/guest_second_run.sh\"\necho STATIC_CHECKS_OK"
+  ],
+  "completed_utc_ns": 1793656616773045000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 69121708,
+  "error": {
+    "message": "Command '['bash', '-lc', 'set -euo pipefail\\nD=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\\npython3 -B \"$D/prepare.py\"\\npython3 -B -m unittest discover -s \"$D\" -p \"test_*.py\" -v\\npython3 -B - \"$D\" <<PY\\nimport ast,sys\\nfrom pathlib import Path\\np=Path(sys.argv[1])\\nfor x in p.glob(\"*.py\"): ast.parse(x.read_text())\\nprint(\"AST_OK\",len(list(p.glob(\"*.py\"))))\\nPY\\nbash -n \"$D/guest_second_run.sh\"\\necho STATIC_CHECKS_OK']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656616703041000,
+  "status": "FAILED",
+  "why": "Run source-only AL2023 adapter binding check, static syntax validation, and small source contract tests; do not stage or execute any VM"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "8dbfaa5310034058aaf057c891ef2403",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_vm_sources.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656276073374000,
+  "status": "STARTED",
+  "why": "Verify generated AL2023 no-NIC seed and guest launcher source contracts after path fixes"
+}

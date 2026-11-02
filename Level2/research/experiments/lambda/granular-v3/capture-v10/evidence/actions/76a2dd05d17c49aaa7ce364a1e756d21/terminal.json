@@ -1,0 +1,28 @@
+{
+  "action_id": "76a2dd05d17c49aaa7ce364a1e756d21",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_vm_sources.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793656795577055000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 242653917,
+  "error": {
+    "message": "Command '['python3', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/repaired-instrument-warm-protocol-v1', '-p', 'test_vm_sources.py', '-v']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656795333472000,
+  "status": "FAILED",
+  "why": "Run complete AL2023 guest staging, manifest, and launcher contract test set"
+}

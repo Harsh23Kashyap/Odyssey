@@ -1,0 +1,15 @@
+{
+  "action_id": "039fb6b660e34e90b8b966dfb39bb765",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvcHJlcGFyZV92bV9zb3VyY2VzX3YyLnB5JykKcz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoImltcG9ydCBzeXNcbnN5cy5wYXRoLmluc2VydCgwLHN0cihIRVJFLnBhcmVudC8ncmVwYWlyZWQtaW5zdHJ1bWVudC13YXJtLXByb3RvY29sLXYxJykpXG5pbXBvcnQgcHJlcGFyZV9ndWVzdCBhcyBiaW5kaW5nIiwiaW1wb3J0IHN5c1xuc3lzLnBhdGguaW5zZXJ0KDAsc3RyKFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQucGFyZW50LydyZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjEnKSlcbmltcG9ydCBwcmVwYXJlX2d1ZXN0IGFzIGJpbmRpbmciKQpwLndyaXRlX3RleHQocykK'),'fix_prep_v2.py','exec'))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657341487803000,
+  "status": "STARTED",
+  "why": "Fix isolated v2 preparer import path"
+}

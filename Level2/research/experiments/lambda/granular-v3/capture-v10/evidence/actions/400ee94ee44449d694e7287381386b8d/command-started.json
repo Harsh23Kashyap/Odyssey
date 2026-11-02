@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,subprocess\nr=Path.cwd();q=r/'evidence/qualification';p=q/'repaired-instrument-warm-protocol-v2/build-input-v2/prepared-build.json';v=json.loads(p.read_text())\nassert v['status']=='PROBE_V2_BUILD_INPUT_PREPARED_NOT_BUILT' and v['probe_source_v2_sha256']=='f9915cf63a6250342d02d94d35a2a1a8689b35c8dd565d6a44d0a2685983bad8'\nfor row in v['prepared_inputs']:\n x=p.parent/row['path'];assert x.stat().st_size==row['bytes'] and hashlib.sha256(x.read_bytes()).hexdigest()==row['sha256']\ncmd=[]\nfor arg in v['command']:\n if arg=='Binary':arg='binary'\n elif arg.startswith('CARGO_TARGET_DIR=evidence/'):arg='CARGO_TARGET_DIR='+str(r/arg.split('=',1)[1])\n elif arg.startswith('evidence/'):arg=str(r/arg)\n cmd.append(arg)\nwork=q/'repaired-instrument-warm-protocol-v2/build-actual-v1';work.mkdir()\nwith (work/'intent.json').open('x') as f:json.dump({'status':'STARTED_CORRECTED_ISOLATED_PROBE_BUILD','prepared_build_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'command':cmd,'canonical_worker_changed':False},f,indent=2);f.write('\\n')\nguard=q/'warm-off-vm-preparer-v6/storage_guard.py'\nresult=subprocess.run(['python3','-B',str(guard),'--work',str(work),'--root',str(r),'--floor-bytes','51539607552','--start-headroom-bytes',str(1024**3),'--stop-headroom-bytes',str(512*1024**2),'--poll-ms','100','--',*cmd])\nif result.returncode:raise SystemExit(result.returncode)\nbinary=r/v['output_binary'];raw=binary.read_bytes();assert raw[:4]==b'\\x7fELF'\nwith (work/'build-result.json').open('x') as f:json.dump({'status':'CURRENT_PROTOCOL_PROBE_V2_BUILT_NOT_EXECUTED','path':str(binary.relative_to(r)),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'probe_source_v2_sha256':v['probe_source_v2_sha256'],'source_freeze_sha256':v['source_freeze_sha256'],'canonical_worker_changed':False},f,indent=2);f.write('\\n')\nprint('CURRENT_PROTOCOL_PROBE_V2_BUILT_NOT_EXECUTED')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793657720755432000,
+  "status": "STARTED"
+}

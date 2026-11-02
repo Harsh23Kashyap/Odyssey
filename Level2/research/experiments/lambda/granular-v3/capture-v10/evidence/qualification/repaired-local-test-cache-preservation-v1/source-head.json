@@ -1,0 +1,14 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 562359851,
+  "compressed_sha256": "037177e6f97f403b9ce52123844e4fb708ae3ee56a6ba8f7131859698a90546a",
+  "deleted": false,
+  "etag": "\"63bf2e76aba7022148e191b746beeeda-68\"",
+  "files": 3194,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/canonical-debug-cache/repaired-local-test-cache-preservation-v1/ed0b8f9f-6c05-4ff9-aa7b-e3289182d6d0/debug-cache.tar.gz",
+  "local_originals_retained": true,
+  "request_id": "6TJ0BWK5ZB5BE7FQ",
+  "source_logical_bytes": 2003669325,
+  "status": "SOURCE_OBJECT_HEAD_CONFIRMED",
+  "version_id": null
+}

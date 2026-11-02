@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,sys\nfrom unittest.mock import patch\nr=pathlib.Path.cwd();d=r/'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap';sys.path.insert(0,str(d))\nimport stage\nbefore={p.relative_to(d).as_posix() for p in d.rglob('*')}\nwith patch.object(stage.shutil,'disk_usage',return_value=type('Usage',(),{'free':0})()):\n try:stage.stage()\n except RuntimeError as e:\n  assert str(e)=='STAGING_HEADROOM_INSUFFICIENT',str(e)\n else:raise AssertionError('stage bypassed disk floor')\nafter={p.relative_to(d).as_posix() for p in d.rglob('*')}\nassert before==after\nprint('LOW_HEADROOM_REFUSED_BEFORE_ANY_STAGE_WRITES')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793655278439036000,
+  "status": "STARTED"
+}

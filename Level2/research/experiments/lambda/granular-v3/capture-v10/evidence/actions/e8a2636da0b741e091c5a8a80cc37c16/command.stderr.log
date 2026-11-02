@@ -1,0 +1,4 @@
+  File "<string>", line 8
+    timeout_code='''        timeout_cleanup = {"required": False, "attempted": False}
+                            ^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax

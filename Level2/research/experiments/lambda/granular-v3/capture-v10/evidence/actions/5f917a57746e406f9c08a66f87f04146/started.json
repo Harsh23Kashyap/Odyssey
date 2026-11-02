@@ -1,0 +1,16 @@
+{
+  "action_id": "5f917a57746e406f9c08a66f87f04146",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text().replace(\"source_bytes=i[\\\"source_bytes\\\"],free_before=shutil.disk_usage(R).free),f);f.write(\\\"\\\\n\\\")\\n shutil.rmtree\", \"source_bytes=i[\\\"source_bytes\\\"],free_before=shutil.disk_usage(R).free,protected_hashes=a[\\\"protected_hashes\\\"]),f);f.write(\\\"\\\\n\\\");f.flush();os.fsync(f.fileno())\\n d=os.open(O,os.O_RDONLY);os.fsync(d);os.close(d)\\n shutil.rmtree\");p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655054387023000,
+  "status": "STARTED",
+  "why": "Ensure reclaim STARTED marker and namespace directory are fsynced before target deletion"
+}

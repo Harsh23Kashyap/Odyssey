@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,os,datetime,subprocess\nfrom pathlib import Path\nroot=Path.cwd(); q=root/'evidence/qualification'; out=q/'repaired-instrument-progress-v1';out.mkdir(exist_ok=True)\nfiles=list((q/'memory-probe/full-system-x86-v1').rglob('*.restore-partial-12134'))\nvalue={'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'classification':'LIVE_RESTORE_PARTIAL_NOT_QUALIFIED','restore_session':65926,'partial_files':[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size} for p in files],'free_bytes':os.statvfs(root).f_bavail*os.statvfs(root).f_frsize,'git_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'full_phase_complete':False,'discovery_started':False,'reserve_inspected':False,'next_dependency':'Complete archive/member proof and restore, then fresh current-build Linux qualification'}\np=out/('snapshot-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.json');p.write_text(json.dumps(value,indent=2)+'\\n');print(p);print(value['partial_files'])\n"
+  ],
+  "completed_utc_ns": 1793654590255720000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1869a360544e265379009e7f572d3e5897a3ff3c845816a90ffc4180fd8f0c84"
+}

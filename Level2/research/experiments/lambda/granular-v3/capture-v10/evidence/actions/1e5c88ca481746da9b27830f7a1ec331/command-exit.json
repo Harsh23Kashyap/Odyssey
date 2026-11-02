@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py",
+    "--execute-reclaim"
+  ],
+  "completed_utc_ns": 1793656568758359000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

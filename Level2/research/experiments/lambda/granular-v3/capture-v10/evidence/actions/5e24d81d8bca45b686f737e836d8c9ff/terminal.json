@@ -1,0 +1,20 @@
+{
+  "action_id": "5e24d81d8bca45b686f737e836d8c9ff",
+  "argv": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nsrc=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\ndst=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\ntest ! -e \"$dst\"\nmkdir -p \"$dst\"\nfor f in full_bootstrap_fixture.py full_bootstrap_container.py guest_second_run.sh prepare.py stage.py vm_prepare.py seed-user-data.yaml source-identity.json source-binding-summary.json; do cp -p \"$src/$f\" \"$dst/$f\"; done\n"
+  ],
+  "completed_utc_ns": 1793656163222574000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 30788750,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656163190586000,
+  "status": "SUCCEEDED",
+  "why": "Create isolated sibling AL2023 actual-bootstrap adapter from repaired v1 packet, preserving v1"
+}

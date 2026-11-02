@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ast,hashlib,json,subprocess\nr=Path.cwd();d=r/'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap'\nfor p in d.glob('*.py'):ast.parse(p.read_text())\nsubprocess.run(['bash','-n',str(d/'guest_second_run.sh')],check=True)\nguest=(d/'guest_second_run.sh').read_text();vm=(d/'vm_prepare.py').read_text();seed=(d/'seed-user-data.yaml').read_text()\nassert \"preparation-manifest.json',sys.argv[3]\" in guest and \"selected-files.sha256.json',sys.argv[4]\" in guest\nassert '__FIXTURE_SHA__ __BUNDLE_SHA__' in seed\nassert '--max-seconds 1800' in vm and '\"--floor-bytes\",\"51539607552\"' in vm and 'launch-storage-guard.sh' in vm\nfiles={}\nfor p in sorted(d.iterdir()):\n if p.is_file() and p.suffix in ('.py','.sh','.yaml'):files[p.name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\nout={'status':'ROOT_REPAIRED_SOURCE_AND_LOCAL_MOCK_CHECKS_ONLY_NOT_STAGED_OR_EXECUTED','files':files,'passing_actions':['248e18197a054c258a99deff249110fd','c43746d329804a8c9e9915dac1c747ff'],'runtime_qualification':False,'source_freeze':'0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039','remaining':['stage and verify exact manifests','independent VM launch review','current-binary Linux actual bootstrap execution','warm protocol build and matrix']}\np=d/'root-repair-verification.json'\nwith p.open('x') as f:json.dump(out,f,indent=2);f.write('\\n')\nprint(out['status'])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793655342754177000,
+  "status": "STARTED"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v2/build_probe_v2.py');s=p.read_text().replace(\"f.write('\\\\\\\\n')\",\"f.write('\\\\n')\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793657200007509000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

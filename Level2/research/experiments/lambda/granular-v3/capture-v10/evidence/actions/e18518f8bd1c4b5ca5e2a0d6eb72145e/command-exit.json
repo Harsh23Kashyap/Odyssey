@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nD=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\npython3 -B \"$D/prepare.py\"\npython3 -B -m unittest discover -s \"$D\" -p \"test_*.py\" -v\npython3 -B - \"$D\" <<PY\nimport ast,sys\nfrom pathlib import Path\np=Path(sys.argv[1])\nfor x in p.glob(\"*.py\"): ast.parse(x.read_text())\nprint(\"AST_OK\",len(list(p.glob(\"*.py\"))))\nPY\nbash -n \"$D/guest_second_run.sh\"\necho STATIC_CHECKS_OK"
+  ],
+  "completed_utc_ns": 1793656616772417000,
+  "exit_code": 1,
+  "stderr_sha256": "7e73ea5a84f1bb9b99e4f2c5568abebc89a4b7811a6bcdc9c3c8caf94f5b4a55",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

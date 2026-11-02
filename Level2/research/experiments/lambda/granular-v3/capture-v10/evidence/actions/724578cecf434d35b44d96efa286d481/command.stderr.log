@@ -1,0 +1,12 @@
+test_container_consumes_outer_test_tls_pair (test_adapter_contract.AdapterContract.test_container_consumes_outer_test_tls_pair) ... ok
+test_current_build_and_al2023_identity_are_pinned (test_adapter_contract.AdapterContract.test_current_build_and_al2023_identity_are_pinned) ... ok
+test_fixture_references_al2023_and_disables_old_direct_execute (test_adapter_contract.AdapterContract.test_fixture_references_al2023_and_disables_old_direct_execute) ... ok
+test_guest_loads_pins_and_runs_target_preflight_before_bootstrap (test_adapter_contract.AdapterContract.test_guest_loads_pins_and_runs_target_preflight_before_bootstrap) ... ok
+test_runtime_directory_setup_keeps_existing_tls_tree (test_adapter_contract.AdapterContract.test_runtime_directory_setup_keeps_existing_tls_tree) ... ok
+test_seed_passes_manifest_pins (test_adapter_contract.AdapterContract.test_seed_passes_manifest_pins) ... ok
+test_vm_preparer_mounts_image_overlay_and_guards_disk (test_adapter_contract.AdapterContract.test_vm_preparer_mounts_image_overlay_and_guards_disk) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK

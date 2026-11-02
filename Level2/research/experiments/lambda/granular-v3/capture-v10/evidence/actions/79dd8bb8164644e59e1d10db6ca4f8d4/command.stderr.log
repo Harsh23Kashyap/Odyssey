@@ -1,0 +1,4 @@
+  File "<stdin>", line 172
+    s=s.replace('python3 - "$FIXTURE" "$BUNDLE" <<\\'PY\\'','python3 - "$FIXTURE" "$BUNDLE" "$EXPECTED_FIXTURE_SHA" "$EXPECTED_BUNDLE_SHA" <<\\'PY\\'',1)
+                                                     ^
+SyntaxError: invalid syntax

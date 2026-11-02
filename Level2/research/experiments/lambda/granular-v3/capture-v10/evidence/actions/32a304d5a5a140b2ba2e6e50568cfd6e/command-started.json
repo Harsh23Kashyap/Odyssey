@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/README.md\");s=p.read_text().replace(\"Local fixture suite: 4/4 passed, including hardlink replay and source-change rejection.\", \"Local fixture suite: 5/5 passed, including the fresh source-string intent schema with pinned metadata and hardlink topology, historical nested-schema compatibility, and source-change rejection.\");s=s.replace(\"`replay.py --execute-replay` fetches only the gzip header range\", \"`replay.py --execute-replay` requires HTTP 206, exact bytes 0-9 Content-Range, matching ETag and version, then fetches only the gzip header range\");p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793655318962450000,
+  "status": "STARTED"
+}

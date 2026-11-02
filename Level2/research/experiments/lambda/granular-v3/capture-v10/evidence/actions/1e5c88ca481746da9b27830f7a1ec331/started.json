@@ -1,0 +1,16 @@
+{
+  "action_id": "1e5c88ca481746da9b27830f7a1ec331",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py",
+    "--execute-reclaim"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656564296199000,
+  "status": "STARTED",
+  "why": "Reclaim only exact archived current debug cache after native checksum and complete identical member replay, checking campaign lock, idle users and protected artifacts"
+}

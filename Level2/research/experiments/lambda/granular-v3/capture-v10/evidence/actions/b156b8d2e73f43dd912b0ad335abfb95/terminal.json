@@ -1,0 +1,27 @@
+{
+  "action_id": "b156b8d2e73f43dd912b0ad335abfb95",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793655103983623000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 669982584,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655103312778000,
+  "status": "SUCCEEDED",
+  "why": "Verify current-bound isolated warm protocol runner and failure teardown source locally; no build or VM"
+}

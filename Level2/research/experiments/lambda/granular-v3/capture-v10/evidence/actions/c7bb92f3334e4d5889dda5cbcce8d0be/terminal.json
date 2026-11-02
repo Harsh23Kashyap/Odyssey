@@ -1,0 +1,21 @@
+{
+  "action_id": "c7bb92f3334e4d5889dda5cbcce8d0be",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ast,shutil\nr=Path.cwd();d=r/'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap'\nseed=(r/'evidence/qualification/memory-probe/full-bootstrap-x86-v6/seed-user-data.yaml').read_text()\nseed=seed.replace('guest_second_run.sh\"','guest_second_run.sh __FIXTURE_SHA__ __BUNDLE_SHA__\"')\n(d/'seed-user-data.yaml').write_text(seed)\np=d/'guest_second_run.sh';s=p.read_text()\ns=s.replace('python3 - \"$FIXTURE\" \"$BUNDLE\" <<','python3 - \"$FIXTURE\" \"$BUNDLE\" \"$1\" \"$2\" <<')\ns=s.replace(\"fm=check(sys.argv[1],'preparation-manifest.json')\",\"fm=check(sys.argv[1],'preparation-manifest.json',sys.argv[3])\")\ns=s.replace(\"bm=check(sys.argv[2],'selected-files.sha256.json')\",\"bm=check(sys.argv[2],'selected-files.sha256.json',sys.argv[4])\")\np.write_text(s)\np=d/'vm_prepare.py';s=p.read_text().replace('import shutil\\n','import shutil\\nimport shlex\\n')\ns=s.replace('    work.parent.mkdir(parents=True, exist_ok=True)','    if shutil.disk_usage(parent.parent).free < 51539607552 + 3*1024**3:\\n        p.error(\"VM preparation requires unchanged floor plus 3 GiB headroom\")\\n    work.parent.mkdir(parents=True, exist_ok=True)')\ns=s.replace('(seed / \"user-data\").write_text(user_data)','user_data=user_data.replace(\"__FIXTURE_SHA__\",a.fixture_manifest_sha256).replace(\"__BUNDLE_SHA__\",a.bundle_manifest_sha256)\\n    (seed / \"user-data\").write_text(user_data)')\nmarker='    receipt = {\\n'\ninsert='''    storage_source=Path(__file__).resolve().parents[2]/\"warm-off-vm-preparer-v6/storage_guard.py\"\n    if not storage_source.is_file() or storage_source.is_symlink():\n        raise ValueError(\"reviewed storage guard missing\")\n    storage_guard=tools_dir/\"storage_guard.py\"\n    shutil.copyfile(storage_source,storage_guard)\n    storage_argv=[\"python3\",str(storage_guard),\"--work\",str(work),\"--root\",str(parent.parent),\n        \"--floor-bytes\",\"51539607552\",\"--start-headroom-bytes\",str(1024**3),\n        \"--stop-headroom-bytes\",str(512*1024**2),\"--poll-ms\",\"100\",\n        \"--receipt\",str(work/\"storage-guard-receipt.json\"),\n        \"--cancel-receipt\",str(work/\"storage-cancel-receipt.json\"),\n        \"--stdout\",str(work/\"storage-command.stdout.log\"),\"--stderr\",str(work/\"storage-command.stderr.log\"),\n        \"--\",\"bash\",str(host_launch)]\n    storage_launch=work/\"launch-storage-guard.sh\"\n    storage_launch.write_text(\"#!/bin/bash\\\\nset -Eeuo pipefail\\\\nexec \"+shlex.join(storage_argv)+\"\\\\n\")\n    storage_launch.chmod(0o700)\n'''\nassert marker in s;s=s.replace(marker,insert+marker,1)\ns=s.replace('\"qemu_started\": False, \"docker_started\": False,','\"storage_guard\": {\"path\":str(storage_guard), **identity(storage_guard)},\\n        \"storage_guarded_launch\": {\"path\":str(storage_launch), **identity(storage_launch)},\\n        \"qemu_started\": False, \"docker_started\": False,')\nast.parse(s);p.write_text(s)\nprint('SEED_MANIFEST_PINS_AND_OUTER_DISK_GUARD_WIRED')\n"
+  ],
+  "completed_utc_ns": 1793655326085445000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 28812250,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655326055664000,
+  "status": "SUCCEEDED",
+  "why": "Wire missing no-network VM seed, guest manifest SHA pins and reviewed outer storage guard without launching VM"
+}

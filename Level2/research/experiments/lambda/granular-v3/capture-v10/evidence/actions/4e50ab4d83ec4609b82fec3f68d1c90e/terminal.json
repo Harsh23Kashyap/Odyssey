@@ -1,0 +1,28 @@
+{
+  "action_id": "4e50ab4d83ec4609b82fec3f68d1c90e",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_vm_sources.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793656265369017000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 109957167,
+  "error": {
+    "message": "Command '['python3', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/repaired-instrument-warm-protocol-v1', '-p', 'test_vm_sources.py', '-v']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656265258053000,
+  "status": "FAILED",
+  "why": "Verify generated AL2023 no-NIC seed and guest launcher source contracts"
+}

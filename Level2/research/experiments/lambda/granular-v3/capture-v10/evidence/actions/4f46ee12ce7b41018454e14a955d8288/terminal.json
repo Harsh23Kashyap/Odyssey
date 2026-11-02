@@ -1,0 +1,20 @@
+{
+  "action_id": "4f46ee12ce7b41018454e14a955d8288",
+  "argv": [
+    "bash",
+    "-c",
+    "bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v5/guest-run.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v5/launch-host.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v5/run_al2023_no_nic.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v5/make-seed-iso.sh"
+  ],
+  "completed_utc_ns": 1793656561906157000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 12528875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656561892661000,
+  "status": "SUCCEEDED",
+  "why": "Shell-parse all generated VM launch and seed ISO scripts without executing"
+}

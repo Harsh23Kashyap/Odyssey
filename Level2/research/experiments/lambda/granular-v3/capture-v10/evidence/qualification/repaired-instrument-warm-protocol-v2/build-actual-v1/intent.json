@@ -1,0 +1,30 @@
+{
+  "status": "STARTED_CORRECTED_ISOLATED_PROBE_BUILD",
+  "prepared_build_sha256": "dea3e004efecf7559919d140e76cb1633a9277f1ccbc7e45682c61339accf879",
+  "command": [
+    "env",
+    "CARGO_BUILD_JOBS=1",
+    "CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/build-input-v2/target",
+    "PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2/cargo-lambda",
+    "lambda",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/build-input-v2/probe/Cargo.toml",
+    "--bin",
+    "supplemental-current-warm-protocol-probe",
+    "--x86-64",
+    "--output-format",
+    "binary",
+    "--lambda-dir",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/build-input-v2/lambda",
+    "--compiler",
+    "zig",
+    "--jobs",
+    "1"
+  ],
+  "canonical_worker_changed": false
+}

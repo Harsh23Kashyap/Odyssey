@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvdGVzdF9wcm9iZV9jb250cmFjdC5weScpCnM9cC5yZWFkX3RleHQoKQpzPXMucmVwbGFjZSgnZGVmIGZ1bmN0aW9uX2JvZHkoc291cmNlLHN0YXJ0X21hcmtlcixlbmRfbWFya2VyKTpcbiBzdGFydD1zb3VyY2UuaW5kZXgoc3RhcnRfbWFya2VyKTtlbmQ9c291cmNlLmluZGV4KGVuZF9tYXJrZXIsc3RhcnQpXG4gcmV0dXJuIHNvdXJjZVtzdGFydDplbmRdLnJzdHJpcCgpJywnZGVmIGZ1bmN0aW9uX2JvZHkoc291cmNlLHN0YXJ0X21hcmtlcixlbmRfbWFya2VyPU5vbmUpOlxuIHN0YXJ0PXNvdXJjZS5pbmRleChzdGFydF9tYXJrZXIpO2VuZD0oc291cmNlLmluZGV4KGVuZF9tYXJrZXIsc3RhcnQpIGlmIGVuZF9tYXJrZXIgZWxzZSBsZW4oc291cmNlKSlcbiByZXR1cm4gc291cmNlW3N0YXJ0OmVuZF0ucnN0cmlwKCknKQpzPXMucmVwbGFjZShyJ3dvcmtlclxcLmdldFxcKFwiKFthLXpfXSspXCInLHInd29ya2VyXC5nZXRcKFwiKFthLXpfXSspXCInKQpwLndyaXRlX3RleHQocykK'))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793657172889076000,
+  "status": "STARTED"
+}

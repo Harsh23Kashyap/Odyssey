@@ -1,0 +1,22 @@
+{
+  "action_id": "0c2e9f390a8547b997f45d13b8e2a6a0",
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\np=d/\"al2023_guest_runner.py\";s=p.read_text()\ns=s.replace(''' \"--memory\",\"768m\",\"--memory-swap\",\"768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\n''',''' \"--memory\",\"768m\",\"--memory-swap\",\"768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\n \"--add-host=sandbox.localdomain:127.0.0.1\",\n''')\nif '\"--add-host=sandbox.localdomain:127.0.0.1\"' not in s:raise SystemExit(\"ALIAS_INSERT_FAILED\")\np.write_text(s)\np=d/\"test_adapter_contract.py\";s=p.read_text().replace('''        self.assertIn('timeout=600',runner)\n''','''        self.assertIn('timeout=600',runner)\n        self.assertIn('--add-host=sandbox.localdomain:127.0.0.1',runner)\n''')\np.write_text(s)\nPY"
+  ],
+  "completed_utc_ns": 1793656670275700000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 33580833,
+  "error": {
+    "message": "Command '['bash', '-lc', 'python3 - <<\\'PY\\'\\nfrom pathlib import Path\\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\\np=d/\"al2023_guest_runner.py\";s=p.read_text()\\ns=s.replace(\\'\\'\\' \"--memory\",\"768m\",\"--memory-swap\",\"768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\\n\\'\\'\\',\\'\\'\\' \"--memory\",\"768m\",\"--memory-swap\",\"768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\\n \"--add-host=sandbox.localdomain:127.0.0.1\",\\n\\'\\'\\')\\nif \\'\"--add-host=sandbox.localdomain:127.0.0.1\"\\' not in s:raise SystemExit(\"ALIAS_INSERT_FAILED\")\\np.write_text(s)\\np=d/\"test_adapter_contract.py\";s=p.read_text().replace(\\'\\'\\'        self.assertIn(\\'timeout=600\\',runner)\\n\\'\\'\\',\\'\\'\\'        self.assertIn(\\'timeout=600\\',runner)\\n        self.assertIn(\\'--add-host=sandbox.localdomain:127.0.0.1\\',runner)\\n\\'\\'\\')\\np.write_text(s)\\nPY']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656670240970000,
+  "status": "FAILED",
+  "why": "Restore helper sandbox.localdomain alias in AL2023 offline container execution contract"
+}

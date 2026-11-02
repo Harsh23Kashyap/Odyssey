@@ -1,0 +1,20 @@
+{
+  "action_id": "426515c672054dc6a0826eebd8d961ba",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py');s=p.read_text().replace('mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-input /mnt/qual-input','mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-diagnostic /mnt/qual-input');p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793656575274798000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22025000,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656575251865000,
+  "status": "SUCCEEDED",
+  "why": "Align cloud-init input mount tag with v6 QEMU diagnostic virtfs tag"
+}

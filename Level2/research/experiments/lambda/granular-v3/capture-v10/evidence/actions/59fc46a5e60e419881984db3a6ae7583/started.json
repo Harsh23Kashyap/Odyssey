@@ -1,0 +1,15 @@
+{
+  "action_id": "59fc46a5e60e419881984db3a6ae7583",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjEvcHJlcGFyZV92bV9zb3VyY2VzLnB5JykKcz1wLnJlYWRfdGV4dCgpCmE9cy5pbmRleCgnZGVmIHJlbmRlcl9ob3N0X2xhdW5jaCgpOicpCmI9cy5pbmRleCgnZGVmIHJlbmRlcl9pc29fc2NyaXB0KCk6JykKcGFydD1zW2E6Yl0KcGFydD1wYXJ0LnJlcGxhY2UoJ3Rlc3QgLWQgIiRXT1JLIiAmJiB0ZXN0IC1kICIkSU1BR0UiICYmIHRlc3QgLWQgIiRPVkVSTEFZIiAmJiB0ZXN0IC1kICIkQ0FORElEQVRFIiAmJiB0ZXN0IC1kICIkSU5QVVQiICYmIHRlc3QgLWQgIiRUT09MUyIgJiYgdGVzdCAtZCAiJE9VVFBVVCJcXG5weXRob24zJywgJ3Rlc3QgLWQgIiRXT1JLIiAmJiB0ZXN0IC1kICIkSU1BR0UiICYmIHRlc3QgLWQgIiRPVkVSTEFZIiAmJiB0ZXN0IC1kICIkQ0FORElEQVRFIiAmJiB0ZXN0IC1kICIkSU5QVVQiICYmIHRlc3QgLWQgIiRUT09MUyIgJiYgdGVzdCAtZCAiJE9VVFBVVCJcbnB5dGhvbjMnKQpwYXJ0PXBhcnQucmVwbGFjZShyJ1xuJywgJ1xuJykKcGFydD1wYXJ0LnJlcGxhY2UocidwcmludGYgXHgyNyVzXG5ceDI3ICIkUU1QIicscidwcmludGYgXHgyNyVzXHgyNyAiJFFNUCInKQpzPXNbOmFdK3BhcnQrc1tiOl0Kcz1zLnJlcGxhY2Uocic7ICRweXRob24gXCIvcXVhbGlmaWNhdGlvbi92ZXJpZnlfaW5wdXRfYnVuZGxlLnB5IC9xdWFsaWZpY2F0aW9uOycscic7ICIkcHl0aG9uIiAvcXVhbGlmaWNhdGlvbi92ZXJpZnlfaW5wdXRfYnVuZGxlLnB5IC9xdWFsaWZpY2F0aW9uOycpCnAud3JpdGVfdGV4dChzKQo='))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656767989566000,
+  "status": "STARTED",
+  "why": "Repair generated shell heredoc line breaks, QMP file syntax, and verifier invocation quoting"
+}

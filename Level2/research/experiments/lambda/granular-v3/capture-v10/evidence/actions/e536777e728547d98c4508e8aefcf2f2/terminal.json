@@ -1,0 +1,20 @@
+{
+  "action_id": "e536777e728547d98c4508e8aefcf2f2",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v1/test_vm_sources.py');a=p.read_text().splitlines();i=next(i for i,x in enumerate(a) if 'manifest_path.read_bytes' in x);a[i]=\"   self.assertTrue(manifest_path.read_bytes().endswith(b'\\\\n'))\";p.write_text('\\n'.join(a)+'\\n')"
+  ],
+  "completed_utc_ns": 1793656828604256000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22298584,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656828580818000,
+  "status": "SUCCEEDED",
+  "why": "Assert actual terminal newline byte in generated input manifest round trip"
+}

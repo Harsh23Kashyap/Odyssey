@@ -1,0 +1,12 @@
+test_generated_shell_and_embedded_receipt_python_syntax (test_vm_sources.VmSourceTests.test_generated_shell_and_embedded_receipt_python_syntax) ... ok
+test_guest_contract_is_pinned_no_network_and_records_runtime (test_vm_sources.VmSourceTests.test_guest_contract_is_pinned_no_network_and_records_runtime) ... ok
+test_guest_input_verifier_round_trip_and_tamper_failure (test_vm_sources.VmSourceTests.test_guest_input_verifier_round_trip_and_tamper_failure) ... ok
+test_input_stager_manifest_is_valid_json_and_dependencies_are_present (test_vm_sources.VmSourceTests.test_input_stager_manifest_is_valid_json_and_dependencies_are_present) ... ok
+test_input_stager_refuses_existing_destination_before_copy (test_vm_sources.VmSourceTests.test_input_stager_refuses_existing_destination_before_copy) ... ok
+test_qemu_no_nic_and_limits_are_bounded (test_vm_sources.VmSourceTests.test_qemu_no_nic_and_limits_are_bounded) ... ok
+test_seed_is_one_known_scenario_and_mounts_readonly_inputs (test_vm_sources.VmSourceTests.test_seed_is_one_known_scenario_and_mounts_readonly_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.176s
+
+OK

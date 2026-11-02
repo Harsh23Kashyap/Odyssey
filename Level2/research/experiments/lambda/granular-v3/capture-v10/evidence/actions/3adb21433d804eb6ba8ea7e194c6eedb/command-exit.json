@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v1/test_vm_sources.py');s=p.read_text().replace(\"self.assertIn('qual-input',seed);self.assertIn('qual-images',seed)\",\"self.assertIn('qual-input',seed);self.assertIn('qual-images',seed);self.assertIn('ro qual-diagnostic /mnt/qual-input',seed)\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793656578095482000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

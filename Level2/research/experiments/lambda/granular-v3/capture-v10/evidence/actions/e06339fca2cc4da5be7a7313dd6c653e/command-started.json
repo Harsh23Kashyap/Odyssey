@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\"); s=p.read_text(); s=s.replace(\"import hashlib,json,os,shutil,tarfile,time,uuid\", \"import hashlib,json,os,shutil,tarfile,time,uuid,sys\\nif \\\"--execute-upload\\\" not in sys.argv:\\n print(\\\"PREPARED_ONLY: pass --execute-upload after independent review\\\")\\n raise SystemExit(2)\\nsys.argv.remove(\\\"--execute-upload\\\")\"); p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793654837001915000,
+  "status": "STARTED"
+}

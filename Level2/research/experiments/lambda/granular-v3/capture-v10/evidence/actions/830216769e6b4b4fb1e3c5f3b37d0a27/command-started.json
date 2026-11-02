@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/stage_input_bundle.py",
+    "--destination",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/input-bundle-actual-v1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793656922998613000,
+  "status": "STARTED"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nsrc=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\ndst=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\ntest ! -e \"$dst\"\nmkdir -p \"$dst\"\nfor f in full_bootstrap_fixture.py full_bootstrap_container.py guest_second_run.sh prepare.py stage.py vm_prepare.py seed-user-data.yaml source-identity.json source-binding-summary.json; do cp -p \"$src/$f\" \"$dst/$f\"; done\n"
+  ],
+  "completed_utc_ns": 1793656163221975000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

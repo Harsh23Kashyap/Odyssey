@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path; import json; d=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\"); p=d/\"full_bootstrap_fixture.py\"; s=p.read_text().replace(\"REPO_ROOT = FIXTURE_ROOT.parents[3]\", \"REPO_ROOT = FIXTURE_ROOT.parents[4]\").replace(\"BOOTSTRAP_SHA256 = \\\"629b8f2bd9dbdffbae47bee7d91d530298476f8fec0c6c427a1c04ade22655af\\\"\", \"BOOTSTRAP_SHA256 = \\\"6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3\\\"\"); p.write_text(s); [(lambda q: q.write_text(q.read_text().removesuffix(\"\\\\\\\\n\")+\"\\\\n\"))(d/n) for n in (\"source-identity.json\",\"source-binding-summary.json\")]; [json.loads((d/n).read_text()) for n in (\"source-identity.json\",\"source-binding-summary.json\")]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793655070590612000,
+  "status": "STARTED"
+}

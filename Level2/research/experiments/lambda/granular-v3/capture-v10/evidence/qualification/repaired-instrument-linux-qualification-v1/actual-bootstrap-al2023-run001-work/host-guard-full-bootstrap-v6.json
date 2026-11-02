@@ -1,0 +1,23 @@
+{
+  "command_argv": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work/run-fresh-no-nic.sh"
+  ],
+  "deadline_seconds": 1800,
+  "duration_monotonic_ns": 101975437125,
+  "ended_utc": "2026-11-02T22:14:43.647Z",
+  "host_pid": 30902,
+  "max_seconds": 1800,
+  "phase": "full-bootstrap-v6",
+  "process_exit_code": 0,
+  "process_reaped": true,
+  "qmp_path_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work/qmp-path.txt",
+  "qmp_responses": [],
+  "qmp_socket_path": "/tmp/edinburgh-qual-full-bootstrap-25565e45feaf434ea7d53d7ac0e0c123.sock",
+  "schema_version": 1,
+  "scope": "host QEMU wrapper lifecycle only; guest pass/fail is not inferred from this process status",
+  "started_utc": "2026-11-02T22:13:01.671Z",
+  "status": "PROCESS_EXITED",
+  "stderr_log": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work/host-guard-full-bootstrap-v6.stderr.log",
+  "stdout_log": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work/host-guard-full-bootstrap-v6.stdout.log",
+  "termination_actions": []
+}

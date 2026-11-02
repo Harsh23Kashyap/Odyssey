@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;p=Path('evidence/qualification/repaired-instrument-warm-protocol-v1/stage_input_bundle.py');s=p.read_text();s=s.replace(\" for row in freeze['artifacts']:\",\" python_files=set()\\n for row in freeze['artifacts']:\").replace(\"  if rel.startswith('python/') and rel.endswith('.py'):\",\"  if rel.startswith('python/') and rel.endswith('.py'):\\n   python_files.add(Path(rel).name)\").replace(\" fixture_pins=plan['fixture_sources']\",\" required_python={'exporter_memory_fixture.py','helper_capture.py','actions.py','telemetry_memory_fixture.py'}\\n if not required_python.issubset(python_files):raise ValueError('FROZEN_PYTHON_FIXTURE_CLOSURE_INCOMPLETE')\\n fixture_pins=plan['fixture_sources']\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793656802591371000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

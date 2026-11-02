@@ -1,0 +1,15 @@
+{
+  "status": "STARTED_EXACT_CLOSED_FAILED_VM_LEAF_UPLOAD",
+  "local_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work/fresh-overlay.qcow2",
+  "bytes": 947650560,
+  "sha256": "2cf0e4d4c7262d893a21ffbbc9b6291bd428e599bf499e99eac7acd103ed4a30",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/failed-al2023-run001-leaf-preservation-v1/2cf0e4d4c7262d893a21ffbbc9b6291bd428e599bf499e99eac7acd103ed4a30/c6d70701c8944b80a5f4d8456ed3b075/fresh-overlay.qcow2",
+  "dev": 16777231,
+  "inode": 131381560,
+  "mtime_ns": 1793657682492782504,
+  "parent_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "local_original_retained": true,
+  "retry_allowed": false,
+  "raw_results_scope": "early fixture setup failure; not Lambda or query outcome"
+}

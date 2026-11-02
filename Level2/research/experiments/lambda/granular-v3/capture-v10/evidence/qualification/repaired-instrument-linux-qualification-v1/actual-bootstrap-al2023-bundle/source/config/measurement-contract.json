@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "clocks": {
+    "worker": "monotonic invocation offsets",
+    "controller": "separate monotonic domain",
+    "aws": "original units retained"
+  },
+  "availability": [
+    "MEASURED",
+    "NOT_MEASURED",
+    "NOT_APPLICABLE",
+    "NOT_PRESENT_IN_PLAN",
+    "NOT_INSTRUMENTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "LOST_ON_TERMINATION",
+    "INVALID",
+    "NOT_REACHED",
+    "INCOMPLETE",
+    "OVERSIZE_UNAVAILABLE"
+  ],
+  "summable": "disjoint outer wall stages only",
+  "native_elapsed_compute": "elapsed wall time around computation, not OS CPU",
+  "full_trace": "every occurrence of all hooks in admitted frozen catalog; complete attempts require no loss",
+  "record_bytes": 176,
+  "integer_encoding": "binary unsigned64; JSON native large values decimal strings",
+  "admission_requirements": [
+    "direct_codec",
+    "predicate_decode",
+    "value_decode",
+    "arrow_construction",
+    "operator_partition",
+    "native_metrics",
+    "s3_body_and_attempts",
+    "platform_request_join",
+    "correctness_20",
+    "trace_integrity",
+    "on_off_overhead",
+    "source_closure"
+  ],
+  "admission_status": "NOT_ADMITTED",
+  "float_policy": {
+    "abs_tol": 1e-06,
+    "rel_tol": 1e-08,
+    "rule": "abs(actual-expected) <= abs_tol + rel_tol * abs(expected)"
+  },
+  "reserve_access": "normal model/export/report commands must refuse sealed-reserve",
+  "availability_meanings": {
+    "NOT_MEASURED": "An instrumented native metric exists but its pinned API reports no observation. Unset timestamps and native zero Time/ElapsedCompute normalize to null; native_value retains the original null or zero. Count zero remains measured.",
+    "NOT_REACHED": "Operation/checkpoint was not reached; associated value remains null.",
+    "INCOMPLETE": "Partial work retained, but complete result such as a final input checksum is unavailable.",
+    "OVERSIZE_UNAVAILABLE": "Bounded resource checkpoint representation exceeded its declared retained byte cap; raw payload is null."
+  },
+  "application_timing": {
+    "contract": "application-future-wall-v1",
+    "primary": "Direct outer awaited application wall; preserve stages_ns.handler_ns prefix as raw compatibility field.",
+    "finite_observer": "Completion publication and response/runtime transport are outside application; recorded separately.",
+    "direct_finalization": "Same saved prefix endpoint to outer completion; never operator sums or subtracted CPU work.",
+    "catalog": "config/worker-measurement-catalog.json"
+  }
+}

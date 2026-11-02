@@ -1,0 +1,10 @@
+{
+  "reference_identity": {
+    "bytes": 2153,
+    "sha256": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173"
+  },
+  "source_lineitem_identity": {
+    "bytes": 231669547,
+    "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"
+  }
+}

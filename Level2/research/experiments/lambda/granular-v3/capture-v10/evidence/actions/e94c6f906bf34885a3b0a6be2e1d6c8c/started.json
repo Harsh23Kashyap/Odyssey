@@ -1,0 +1,15 @@
+{
+  "action_id": "e94c6f906bf34885a3b0a6be2e1d6c8c",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/build_probe.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655520739035000,
+  "status": "STARTED",
+  "why": "Prepare isolated current warm protocol Cargo-Lambda build command without executing it"
+}

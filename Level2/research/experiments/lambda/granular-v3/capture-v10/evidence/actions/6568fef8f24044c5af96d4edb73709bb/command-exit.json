@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\");s=p.read_text().replace(\"write(\\\"intent.json\\\",dict(source=intent,bucket=bucket,key=key,local_originals_retained=True,buffer_bytes=PART,max_compressed_bytes=MAX))\", \"write(\\\"upload-intent.json\\\",dict(source=intent,bucket=bucket,key=key,local_originals_retained=True,buffer_bytes=PART,max_compressed_bytes=MAX))\");s=s.replace(\"assert p.is_file() and p.stat().st_size==r[\\\"bytes\\\"] and sha(p)==r[\\\"sha256\\\"]\", \"st=p.stat();assert p.is_file() and st.st_size==r[\\\"bytes\\\"] and sha(p)==r[\\\"sha256\\\"]\\n  assert stat.S_IMODE(st.st_mode)==r[\\\"mode\\\"] and st.st_mtime_ns==r[\\\"mtime_ns\\\"] and (st.st_dev,st.st_ino,st.st_nlink)==(r[\\\"dev\\\"],r[\\\"inode\\\"],r[\\\"nlink\\\"])\");s=s.replace(\"import hashlib,json,os,shutil,tarfile,time,uuid,sys\", \"import hashlib,json,os,shutil,tarfile,time,uuid,sys,stat\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793654907890212000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

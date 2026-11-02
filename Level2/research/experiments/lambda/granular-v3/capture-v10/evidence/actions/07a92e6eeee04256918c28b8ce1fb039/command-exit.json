@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/prepare_vm_sources_v2.py",
+    "--out",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/vm-source-templates-v8",
+    "--scenario-id",
+    "on-warm20"
+  ],
+  "completed_utc_ns": 1793657345871722000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6c2b53e18623ce2f6ee15f44fa2474d0ebad4829b39d17c5b711d9ef9cf65e86"
+}

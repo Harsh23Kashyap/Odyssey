@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport subprocess\nr=Path.cwd();project=r.parents[5]\n# Git derives the actual repository root; stage only explicitly enumerated qualification/document files.\nrepo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())\nbranch=subprocess.check_output(['git','branch','--show-current'],text=True).strip()\nif branch!='codex/lambda-granular-v3-r10':raise RuntimeError('WRONG_BRANCH')\nif subprocess.check_output(['git','diff','--cached','--name-only'],text=True).strip():raise RuntimeError('UNEXPECTED_PREEXISTING_STAGED_FILES')\nnames=['repaired-instrument-linux-qualification-v1','repaired-instrument-linux-admission-v1','repaired-instrument-warm-protocol-v1','repaired-local-test-cache-preservation-v1','repaired-instrument-progress-v1']\nselected=[r.parent/'ENGINEERING-JOURNAL.md']\nfor name in names:\n for p in sorted((r/'evidence/qualification'/name).rglob('*')):\n  if p.is_file() and not p.is_symlink() and (p.suffix in {'.py','.json','.md','.sh','.yaml','.rs','.toml','.jsonl'} or p.name=='Cargo.lock') and '__pycache__' not in p.parts:\n   selected.append(p)\nrelative=[str(p.relative_to(repo)) for p in selected]\nsubprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false','add','--',*relative],check=True)\nstaged=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())\nif not staged or not staged.issubset(set(relative)):raise RuntimeError('STAGED_ALLOWLIST_MISMATCH')\nsubprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false','commit','-m','test: prepare current-build Linux qualification and bounded cache preservation'],check=True)\nsubprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false','push','origin',branch],check=True)\nprint('PUSHED_REVIEWED_PREPARATION_CHECKPOINT',len(staged))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793655596336647000,
+  "status": "STARTED"
+}

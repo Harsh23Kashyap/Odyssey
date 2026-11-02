@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvdGVzdF92Ml9zdGFnaW5nLnB5JykKcz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoJ2FuZCAiLyIgaW4gbi52YWx1ZV07YnJlYWsnLCdhbmQgKCIvIiBpbiBuLnZhbHVlIG9yIG4udmFsdWUgaW4gKCJDYXJnby50b21sIiwiQ2FyZ28ubG9jayIpKV07YnJlYWsnKQpwLndyaXRlX3RleHQocykK'),'fix_test.py','exec'))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793657358982597000,
+  "status": "STARTED"
+}

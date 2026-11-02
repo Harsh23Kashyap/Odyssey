@@ -1,0 +1,16 @@
+{
+  "action_id": "6feb9d2b38e6461e97eab28597d3f23e",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib\nr=Path.cwd();d=r/'evidence/qualification/repaired-local-test-cache-preservation-v1'\nfiles={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file() and p.suffix=='.py'}\nv={'status':'GO_BOUNDED_CACHE_UPLOAD_ONLY','reviewed_scripts':files,'source_freeze':'0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039','source_inventory_sha256':hashlib.sha256((d/'intent.json').read_bytes()).hexdigest(),'scope':'S3-preserve exact local test cache with bounded8MiBparts and no diskarchive; originals retained','reclaim_authorized':False,'required_after_upload':['native FULL_OBJECTSHA copy','byte identical local allmember replay','independent exactreclaim authorization'],'lambda_dispatch':False}\nwith (d/'root-upload-review.json').open('x') as f:json.dump(v,f,indent=2);f.write('\\n')\nprint(v['status'])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655370912706000,
+  "status": "STARTED",
+  "why": "Record independent review admitting bounded S3-only preservation of exact current test cache; no reclaim or Lambda authorization"
+}

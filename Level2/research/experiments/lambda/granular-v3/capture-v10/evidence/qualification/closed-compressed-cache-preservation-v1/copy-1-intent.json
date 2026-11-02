@@ -1,0 +1,10 @@
+{
+  "local_path": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/q3-localcapture-packet.tar.gz",
+  "local_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+  "bytes": 637058888,
+  "source_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b/q3-localcapture-packet.tar.gz",
+  "source_etag": "\"64c017ef4f2a6e836c7079e05362c9c3\"",
+  "destination_key": "campaigns/lambda-granular-v3-capture-r10/qualification/closed-compressed-cache-preservation-v1/e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b/9b30369f16e54d64931c971e49b71962/q3-localcapture-packet.tar.gz",
+  "receipt_sha256": "23f85d44866cfc2fdc3ebab5d9d3074277e116a8ed1166d0703eb7bc9a302bf5",
+  "local_originals_retained": true
+}

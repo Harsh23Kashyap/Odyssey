@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\"); s=p.read_text(); s=s.replace(\"import hashlib,json,os,shutil,tarfile,time,uuid\", \"import hashlib,json,os,shutil,tarfile,time,uuid,sys\\nif \\\"--execute-upload\\\" not in sys.argv:\\n print(\\\"PREPARED_ONLY: pass --execute-upload after independent review\\\")\\n raise SystemExit(2)\\nsys.argv.remove(\\\"--execute-upload\\\")\"); p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793654837023441000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

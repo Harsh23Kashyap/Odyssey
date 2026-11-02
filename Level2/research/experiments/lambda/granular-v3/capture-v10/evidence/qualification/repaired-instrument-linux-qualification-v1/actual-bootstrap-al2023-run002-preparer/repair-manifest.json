@@ -1,0 +1,33 @@
+{
+  "status": "TLS_LAYER_CORRECTION_SOURCE_ONLY_NOT_PREPARED",
+  "original_fixture_inputs_reused_unchanged": true,
+  "original_fixture_root": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2",
+  "changes": [
+    "outer TLS pair validated with outer Python",
+    "AL2023 Python remains verified inside AL2023 preflight",
+    "failed subprocess stdout/stderr retained",
+    "bounded early-failure evidence exported"
+  ],
+  "files": {
+    "al2023_guest_runner.py": {
+      "bytes": 11691,
+      "sha256": "fca45e465e98caf7d06b82095eec4aa00a51e5643c3d4ccb6abf9ba187b05494"
+    },
+    "al2023_target_preflight.py": {
+      "bytes": 3771,
+      "sha256": "9aaa9d3a8c9d2aebb0354686ecf727a9af95891e1487907932fab90f499e635c"
+    },
+    "guest_second_run.sh": {
+      "bytes": 996,
+      "sha256": "92c2b9722983e10c9b422e4bd4465c116b7315a6194f49384caf4e39831e6442"
+    },
+    "seed-user-data.yaml": {
+      "bytes": 604,
+      "sha256": "ccdf81f41d02a33d3846d4d01cad0a8a02c4cb594628422b364c6d4f0526758d"
+    },
+    "vm_prepare.py": {
+      "bytes": 17439,
+      "sha256": "c35b10d0856e0b3f0344611659d6b269f7e26c92ea0e97976cfeb60a7b3e2fb9"
+    }
+  }
+}

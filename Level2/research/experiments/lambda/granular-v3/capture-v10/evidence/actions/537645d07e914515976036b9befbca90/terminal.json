@@ -1,0 +1,22 @@
+{
+  "action_id": "537645d07e914515976036b9befbca90",
+  "argv": [
+    "python3",
+    "-m",
+    "py_compile",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_guest.py"
+  ],
+  "completed_utc_ns": 1793656216307210000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 37210208,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656216269082000,
+  "status": "SUCCEEDED",
+  "why": "Compile source-only AL2023 VM script generator"
+}

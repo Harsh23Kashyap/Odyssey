@@ -1,0 +1,11 @@
+test_binds_current_freeze_manifest_binaries_and_probe_sources (test_prepare.BindingTests.test_binds_current_freeze_manifest_binaries_and_probe_sources) ... ok
+test_matrix_and_failures_are_explicit_separate_runs (test_prepare.BindingTests.test_matrix_and_failures_are_explicit_separate_runs) ... ok
+test_stale_build_binding_fails_closed (test_prepare.BindingTests.test_stale_build_binding_fails_closed) ... ok
+test_commands_cover_mode_and_distinct_fresh_process_controls (test_runner.RunnerTests.test_commands_cover_mode_and_distinct_fresh_process_controls) ... ok
+test_failure_case_requires_typed_trigger_and_teardown (test_runner.RunnerTests.test_failure_case_requires_typed_trigger_and_teardown) ... ok
+test_fake_end_to_end_matrix_keeps_trace_modes_distinct_and_bounded_logs (test_runner.RunnerTests.test_fake_end_to_end_matrix_keeps_trace_modes_distinct_and_bounded_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.117s
+
+OK

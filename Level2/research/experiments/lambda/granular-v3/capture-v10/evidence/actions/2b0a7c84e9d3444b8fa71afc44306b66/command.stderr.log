@@ -1,0 +1,8 @@
+test_binds_current_freeze_manifest_binaries_and_probe_sources (test_prepare.BindingTests.test_binds_current_freeze_manifest_binaries_and_probe_sources) ... ok
+test_matrix_and_failures_are_explicit_separate_runs (test_prepare.BindingTests.test_matrix_and_failures_are_explicit_separate_runs) ... ok
+test_stale_build_binding_fails_closed (test_prepare.BindingTests.test_stale_build_binding_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.104s
+
+OK

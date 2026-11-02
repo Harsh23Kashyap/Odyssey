@@ -1,0 +1,33 @@
+test_binds_current_freeze_manifest_binaries_and_probe_sources (test_prepare.BindingTests.test_binds_current_freeze_manifest_binaries_and_probe_sources) ... ERROR
+test_matrix_and_failures_are_explicit_separate_runs (test_prepare.BindingTests.test_matrix_and_failures_are_explicit_separate_runs) ... ERROR
+test_stale_build_binding_fails_closed (test_prepare.BindingTests.test_stale_build_binding_fails_closed) ... ok
+test_commands_cover_mode_and_distinct_fresh_process_controls (test_runner.RunnerTests.test_commands_cover_mode_and_distinct_fresh_process_controls) ... ok
+test_failure_case_requires_typed_trigger_and_teardown (test_runner.RunnerTests.test_failure_case_requires_typed_trigger_and_teardown) ... ok
+test_fake_end_to_end_matrix_keeps_trace_modes_distinct_and_bounded_logs (test_runner.RunnerTests.test_fake_end_to_end_matrix_keeps_trace_modes_distinct_and_bounded_logs) ... ok
+
+======================================================================
+ERROR: test_binds_current_freeze_manifest_binaries_and_probe_sources (test_prepare.BindingTests.test_binds_current_freeze_manifest_binaries_and_probe_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/test_prepare.py", line 7, in test_binds_current_freeze_manifest_binaries_and_probe_sources
+    plan=prepare.make_plan()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/prepare.py", line 48, in make_plan
+    if not all(checks.values()):raise ValueError('WARM20_FIXED_ENVELOPE_CHECK_FAILED:'+repr(checks))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: WARM20_FIXED_ENVELOPE_CHECK_FAILED:{'warm20_driver_max_rounds': True, 'worker_heap_16_mib': True, 'launcher_40_mib': False, 'ipc_chunk_cap_8_mib': True, 'fixture_100ms_sampling_interval': True, 'producer_wait_max_100ms': True, 'session_producer_wait_max_100ms': True}
+
+======================================================================
+ERROR: test_matrix_and_failures_are_explicit_separate_runs (test_prepare.BindingTests.test_matrix_and_failures_are_explicit_separate_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/test_prepare.py", line 15, in test_matrix_and_failures_are_explicit_separate_runs
+    plan=prepare.make_plan()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/prepare.py", line 48, in make_plan
+    if not all(checks.values()):raise ValueError('WARM20_FIXED_ENVELOPE_CHECK_FAILED:'+repr(checks))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: WARM20_FIXED_ENVELOPE_CHECK_FAILED:{'warm20_driver_max_rounds': True, 'worker_heap_16_mib': True, 'launcher_40_mib': False, 'ipc_chunk_cap_8_mib': True, 'fixture_100ms_sampling_interval': True, 'producer_wait_max_100ms': True, 'session_producer_wait_max_100ms': True}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.119s
+
+FAILED (errors=2)

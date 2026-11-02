@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/README.md\");s=p.read_text().replace(\"Local fixture suite: 4/4 passed, including hardlink replay and source-change rejection.\", \"Local fixture suite: 5/5 passed, including the fresh source-string intent schema with pinned metadata and hardlink topology, historical nested-schema compatibility, and source-change rejection.\");s=s.replace(\"`replay.py --execute-replay` fetches only the gzip header range\", \"`replay.py --execute-replay` requires HTTP 206, exact bytes 0-9 Content-Range, matching ETag and version, then fetches only the gzip header range\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655318985334000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

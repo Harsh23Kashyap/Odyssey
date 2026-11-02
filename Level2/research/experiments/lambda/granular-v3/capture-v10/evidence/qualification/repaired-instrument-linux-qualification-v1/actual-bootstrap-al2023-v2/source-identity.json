@@ -1,0 +1,40 @@
+{
+  "cloud_calls": false,
+  "container_image": {
+    "archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+    "expected_docker_image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+    "reference": "public.ecr.aws/lambda/provided@sha256:612c98f126c2a95e77a016d56fed50a83055e11d636132ee6ebdd461f01b9617"
+  },
+  "current_artifacts": {
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "helper_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+  },
+  "current_build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "current_source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "files": {
+    "README.md": "4ab32dd42629815a827eeb1399b33345418f0badc840287959664cb13de0ba7d",
+    "al2023_guest_runner.py": "a87af8572222524ba7ff9039ef346865629895ba5d5510ef515172c074328e96",
+    "al2023_target_preflight.py": "9aaa9d3a8c9d2aebb0354686ecf727a9af95891e1487907932fab90f499e635c",
+    "full_bootstrap_container.py": "8a5afc23820ce2f604e10577558e2feefb0f28450f91351e19eeb82dc791beb5",
+    "full_bootstrap_fixture.py": "1f6191087e83f62af6350bfae9282654a91419b458d945f7886d334f88ebcd8a",
+    "guest_second_run.sh": "92c2b9722983e10c9b422e4bd4465c116b7315a6194f49384caf4e39831e6442",
+    "prepare.py": "ea601af1c180c3e6f392839226eaeba473a095f7d996a7f1d909bacb013d8532",
+    "seed-user-data.yaml": "ccdf81f41d02a33d3846d4d01cad0a8a02c4cb594628422b364c6d4f0526758d",
+    "stage.py": "a6901d8adc7871d4f1aa10e12ef1855301ec869f1ce34644542226502d80e99f",
+    "test_adapter_contract.py": "7a9d6e7d02521a97c6023439c654090facc44c2061abf30d098cdcaec853d299",
+    "vm_prepare.py": "c35b10d0856e0b3f0344611659d6b269f7e26c92ea0e97976cfeb60a7b3e2fb9"
+  },
+  "policy": {
+    "helper_address_space_limit_bytes": 41943040,
+    "producer_wait_ms": 100,
+    "total_telemetry_budget_bytes": 67108864,
+    "worker_fixed_heap_bytes": 16777216
+  },
+  "python_overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+  "schema_version": 1,
+  "staged": false,
+  "status": "AL2023_ADAPTER_SOURCE_BOUND_NOT_STAGED_NOT_EXECUTED",
+  "v1_preserved": true,
+  "vm_started": false
+}

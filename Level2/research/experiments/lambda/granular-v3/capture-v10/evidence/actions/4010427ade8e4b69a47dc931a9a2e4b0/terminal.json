@@ -1,0 +1,20 @@
+{
+  "action_id": "4010427ade8e4b69a47dc931a9a2e4b0",
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nidentity=json.loads((d/\"source-identity.json\").read_text())\nidentity[\"files\"]={p.name:{\"bytes\":p.stat().st_size,\"sha256\":sha(p)} for p in sorted(d.iterdir()) if p.is_file() and p.name not in (\"source-identity.json\",\"source-binding-summary.json\")}\n(d/\"source-identity.json\").write_text(json.dumps(identity,indent=2,sort_keys=True)+\"\\n\")\nsummary=json.loads((d/\"source-binding-summary.json\").read_text())\nsummary[\"source_identity_sha256\"]=sha(d/\"source-identity.json\")\n(d/\"source-binding-summary.json\").write_text(json.dumps(summary,indent=2,sort_keys=True)+\"\\n\")\nPY"
+  ],
+  "completed_utc_ns": 1793656644972025000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 38523541,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656644932601000,
+  "status": "SUCCEEDED",
+  "why": "Refresh final AL2023 sibling file hashes in source identity receipts"
+}

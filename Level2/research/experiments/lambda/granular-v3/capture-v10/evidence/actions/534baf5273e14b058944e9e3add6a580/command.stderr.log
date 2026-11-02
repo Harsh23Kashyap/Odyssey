@@ -1,0 +1,11 @@
+test_container_consumes_outer_test_tls_pair (test_adapter_contract.AdapterContract) ... ok
+test_current_build_and_al2023_identity_are_pinned (test_adapter_contract.AdapterContract) ... ok
+test_fixture_references_al2023_and_disables_old_direct_execute (test_adapter_contract.AdapterContract) ... ok
+test_guest_loads_pins_and_runs_target_preflight_before_bootstrap (test_adapter_contract.AdapterContract) ... ok
+test_seed_passes_manifest_pins (test_adapter_contract.AdapterContract) ... ok
+test_vm_preparer_mounts_image_overlay_and_guards_disk (test_adapter_contract.AdapterContract) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

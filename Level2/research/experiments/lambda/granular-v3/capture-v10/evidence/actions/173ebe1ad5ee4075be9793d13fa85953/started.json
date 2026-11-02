@@ -1,0 +1,21 @@
+{
+  "action_id": "173ebe1ad5ee4075be9793d13fa85953",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657376069295000,
+  "status": "STARTED",
+  "why": "Run v2 closure and guest contract tests"
+}

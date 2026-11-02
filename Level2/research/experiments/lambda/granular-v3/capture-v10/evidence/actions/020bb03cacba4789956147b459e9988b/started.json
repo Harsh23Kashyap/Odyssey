@@ -1,0 +1,16 @@
+{
+  "action_id": "020bb03cacba4789956147b459e9988b",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\");s=p.read_text();a=s.index(\" # Read only after a possibly ambiguous completion\");b=s.index(\"except BaseException as e:\",a);new=\" head=s3.head_object(Bucket=bucket,Key=key,ChecksumMode=\\\"ENABLED\\\",ExpectedBucketOwner=\\\"356764711652\\\")\\n assert head[\\\"ContentLength\\\"]==sink.n and head.get(\\\"ETag\\\")\\n unchanged();headroom()\\n write(\\\"source-head.json\\\",dict(status=\\\"SOURCE_OBJECT_HEAD_CONFIRMED\\\",bucket=bucket,key=key,bytes=head[\\\"ContentLength\\\"],compressed_sha256=sink.h.hexdigest(),etag=head[\\\"ETag\\\"],version_id=head.get(\\\"VersionId\\\"),request_id=head[\\\"ResponseMetadata\\\"].get(\\\"RequestId\\\"),files=len(rows),source_logical_bytes=intent[\\\"source_bytes\\\"],local_originals_retained=True,deleted=False))\\n print(\\\"SOURCE_OBJECT_HEAD_CONFIRMED\\\",sink.n,sink.h.hexdigest())\\n\";p.write_text(s[:a]+new+s[b:])"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793654981227047000,
+  "status": "STARTED",
+  "why": "Remove full GET readback from multipart upload path"
+}

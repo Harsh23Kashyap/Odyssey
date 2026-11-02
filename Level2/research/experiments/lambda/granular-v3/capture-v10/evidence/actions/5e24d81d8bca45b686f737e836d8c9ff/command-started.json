@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nsrc=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\ndst=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\ntest ! -e \"$dst\"\nmkdir -p \"$dst\"\nfor f in full_bootstrap_fixture.py full_bootstrap_container.py guest_second_run.sh prepare.py stage.py vm_prepare.py seed-user-data.yaml source-identity.json source-binding-summary.json; do cp -p \"$src/$f\" \"$dst/$f\"; done\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793656163191851000,
+  "status": "STARTED"
+}

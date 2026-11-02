@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/prepare.py",
+    "--bind-only"
+  ],
+  "completed_utc_ns": 1793654923579098000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "88de5d721b3959709e72e8bec129e54486825219fbe1e24d48eb61d79ba69228"
+}

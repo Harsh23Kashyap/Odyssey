@@ -1,0 +1,21 @@
+{
+  "action_id": "217fad73b3614459827b85ca10debf2a",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ast\nd=Path('evidence/qualification/repaired-instrument-warm-protocol-v1')\np=d/'prepare_guest.py';s=p.read_text();s=s.replace(\"EXPECTED={'freeze':\",\"EXPECTED={'build':'0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715','freeze':\",1);ast.parse(s);p.write_text(s)\np=d/'stage_input_bundle.py';s=p.read_text().replace(\"fixture_pins=plan['fixture_sources']\",\"fixture_pins=json.loads(binding.PLAN.read_text())['fixture_sources']\")\ns=s.replace(\"   shutil.copyfile(source,target)\",\"   if shutil.disk_usage(ROOT).free < required+source.stat().st_size:raise ValueError('staging would consume reserved VM headroom')\\n   shutil.copyfile(source,target)\",1)\nast.parse(s);p.write_text(s);print('ACTUAL_STAGER_SCHEMA_AND_POSTCOPY_HEADROOM_FIXED')\n"
+  ],
+  "completed_utc_ns": 1793656921420593000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25944250,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656921393781000,
+  "status": "SUCCEEDED",
+  "why": "Fix actual protocol stager plan schema and missing build identity, and retain VM headroom on each bounded input copy before first staging"
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "c086d43942d044c8aac2a4283c10871c",
+  "argv": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nD=evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\npython3 -B \"$D/prepare.py\"\npython3 -B -m unittest discover -s \"$D\" -p \"test_*.py\" -v\npython3 -B - \"$D\" <<PY\nimport ast,sys\nfrom pathlib import Path\np=Path(sys.argv[1])\nfor x in p.glob(\"*.py\"): ast.parse(x.read_text())\nprint(\"AST_OK\",len(list(p.glob(\"*.py\"))))\nPY\nbash -n \"$D/guest_second_run.sh\"\necho STATIC_CHECKS_OK"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656648323997000,
+  "status": "STARTED",
+  "why": "Final local source-only AL2023 adapter binding test, six source contract tests, Python syntax and shell syntax; no staging, Docker, VM, or cloud"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-local-test-cache-preservation-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793654895696819000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1c0d7b05696d8a1274ad89144e5b312068ed74e41e93897db42c480636fdb293"
+}

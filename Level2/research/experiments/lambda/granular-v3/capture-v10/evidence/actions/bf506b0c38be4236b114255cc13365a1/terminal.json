@@ -1,0 +1,21 @@
+{
+  "action_id": "bf506b0c38be4236b114255cc13365a1",
+  "argv": [
+    "python3",
+    "-m",
+    "py_compile",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py"
+  ],
+  "completed_utc_ns": 1793656239413737000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 33751375,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656239379128000,
+  "status": "SUCCEEDED",
+  "why": "Compile per-scenario AL2023 launch source"
+}

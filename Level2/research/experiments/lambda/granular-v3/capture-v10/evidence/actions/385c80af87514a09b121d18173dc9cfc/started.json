@@ -1,0 +1,16 @@
+{
+  "action_id": "385c80af87514a09b121d18173dc9cfc",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/replay.py\");s=p.read_text();old=\"o=s.client(\\\"s3\\\",config=cfg).get_object(Bucket=n[\\\"bucket\\\"],Key=n[\\\"key\\\"],Range=\\\"bytes=0-9\\\",IfMatch=n[\\\"etag\\\"],ExpectedBucketOwner=\\\"356764711652\\\");hdr=o[\\\"Body\\\"].read(10);o[\\\"Body\\\"].close();assert len(hdr)==10\";new=\"args=dict(Bucket=n[\\\"bucket\\\"],Key=n[\\\"key\\\"],Range=\\\"bytes=0-9\\\",IfMatch=n[\\\"etag\\\"],ExpectedBucketOwner=\\\"356764711652\\\")\\nif n.get(\\\"version_id\\\") is not None: args[\\\"VersionId\\\"]=n[\\\"version_id\\\"]\\no=s.client(\\\"s3\\\",config=cfg).get_object(**args)\\nassert o[\\\"ResponseMetadata\\\"][\\\"HTTPStatusCode\\\"]==206 and o.get(\\\"ContentRange\\\")==f\\\"bytes 0-9/{n[\\x27bytes\\x27]}\\\" and o.get(\\\"ETag\\\")==n[\\\"etag\\\"] and o.get(\\\"VersionId\\\")==n.get(\\\"version_id\\\")\\nhdr=o[\\\"Body\\\"].read(11);o[\\\"Body\\\"].close();assert len(hdr)==10\";assert old in s;s=s.replace(old,new);p.write_text(s);p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text();s=s.replace(\"shutil.rmtree(T);assert not T.exists() and all(sha(x)==v for x,v in hashes.items())\", \"shutil.rmtree(T);assert not T.exists() and all(sha(x)==v for x,v in hashes.items()) and all(sha(R/path)==digest for path,digest in a[\\\"protected_hashes\\\"].items())\");s=s.replace(\"with (O/\\\"reclaim-done.json\\\").open(\\\"x\\\") as f:json.dump(dict(status=\\\"EXACT_DEBUG_CACHE_RECLAIMED\\\",free_after=shutil.disk_usage(R).free,protected_sources_unchanged=True,build_admission=False),f);f.write(\\\"\\\\n\\\")\", \"with (O/\\\"reclaim-done.json\\\").open(\\\"x\\\") as f:json.dump(dict(status=\\\"EXACT_DEBUG_CACHE_RECLAIMED\\\",free_after=shutil.disk_usage(R).free,protected_sources_unchanged=True,build_admission=False),f);f.write(\\\"\\\\n\\\");f.flush();os.fsync(f.fileno())\\nd=os.open(O,os.O_RDONLY);os.fsync(d);os.close(d)\");p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655299175774000,
+  "status": "STARTED",
+  "why": "Require exact S3 range response identity and recheck all authorization protected hashes after reclaim"
+}

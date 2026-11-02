@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,ast\nr=Path.cwd();d=r/'evidence/qualification/closed-compressed-cache-preservation-v1';p=d/'offload.py';s=p.read_text()\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\npins={str(x.relative_to(r)):sha(x) for x in [d/'proof.json',d/'copy-1-proof.json',d/'copy-2-proof.json',r/'evidence/actions/fac5ec236bb741da84d429b7247852a1/terminal.json']}\nmarker=' proof=OUT/\\'proof.json\\';data=json.loads(proof.read_text());rows=data[\\'files\\']'\ninsert=' PINNED_PROOFS='+repr(pins)+'\\n for rel,h in PINNED_PROOFS.items():\\n  if digest(ROOT/rel)!=h:raise RuntimeError(\"REVIEWED_COPY_PROOF_CHANGED\")\\n'\nassert marker in s;s=s.replace(marker,insert+marker,1)\nmarker=\" protected=[ROOT/'evidence/source/freeze.json'\"\nat=s.index(marker)\nvalidation=''' if len(rows)!=2 or len({x['local_path'] for x in rows})!=2:raise RuntimeError('EXACT_TWO_UNIQUE_ROWS_REQUIRED')\n singles=[json.loads((OUT/f'copy-{i}-proof.json').read_text()) for i in (1,2)]\n if rows!=singles:raise RuntimeError('AGGREGATE_PROOF_DOES_NOT_MATCH_INDIVIDUAL_COPY_PROOFS')\n terminal=json.loads((ROOT/'evidence/actions/fac5ec236bb741da84d429b7247852a1/terminal.json').read_text())\n if terminal['status']!='SUCCEEDED':raise RuntimeError('COPY_ACTION_NOT_SUCCESSFUL')\n for row in rows:\n  h,n=EXPECTED[row['local_path']]\n  if (row['sha256'],row['bytes'])!=(h,n) or row['bucket']!='harsh-lambda-full-v1-356764711652' or not row['key'].startswith('campaigns/lambda-granular-v3-capture-r10/qualification/closed-compressed-cache-preservation-v1/'+h+'/') or row['checksum_type']!='FULL_OBJECT' or row.get('source_packet_scope_unchanged') is not True:raise RuntimeError('FIXED_COPY_DESTINATION_SCOPE_MISMATCH')\n'''\ns=s[:at]+validation+s[at:]\nneedle=\"   if h['ContentLength']!=expected[1]\"\ns=s.replace(needle,\"   if h.get('ETag')!=row['etag'] or h.get('VersionId')!=row.get('version_id'):raise RuntimeError('REMOTE_VERSION_CHANGED')\\n\"+needle,1)\nast.parse(s);p.write_text(s);print('EXACT_ACTION_AND_COPY_PROOFS_PINNED')\n"
+  ],
+  "completed_utc_ns": 1793656545487580000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "bbe2c640d1ec61a15d4a86c57b833394ef94a367942947b98897de6819261ed6"
+}

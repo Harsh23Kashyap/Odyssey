@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib\nr=Path.cwd();d=r/'evidence/qualification/repaired-local-test-cache-preservation-v1'\nfiles={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file() and p.suffix=='.py'}\nv={'status':'GO_BOUNDED_CACHE_UPLOAD_ONLY','reviewed_scripts':files,'source_freeze':'0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039','source_inventory_sha256':hashlib.sha256((d/'intent.json').read_bytes()).hexdigest(),'scope':'S3-preserve exact local test cache with bounded8MiBparts and no diskarchive; originals retained','reclaim_authorized':False,'required_after_upload':['native FULL_OBJECTSHA copy','byte identical local allmember replay','independent exactreclaim authorization'],'lambda_dispatch':False}\nwith (d/'root-upload-review.json').open('x') as f:json.dump(v,f,indent=2);f.write('\\n')\nprint(v['status'])\n"
+  ],
+  "completed_utc_ns": 1793655370941218000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8aa4ab5a0a13ba427141fd268b5ed39425fc37905c9fca1265ad6574e746b43d"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "981212c04779458b82447be6dc25b0f2",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path('../ENGINEERING-JOURNAL.md'); s=p.read_text(); entry=\"\\n### Fresh Linux qualification preparation after the repaired release\\n\\nThe repaired release remains BUILT_NOT_DEPLOYED. The active VM restoration is rehydrating its original two ancestors through bounded conditional S3 ranges; neither partial file is treated as a complete source. The first ancestor has reached its full expected byte length, while the second is still being written. Final archive/member hashes, EOF accounting and backing-chain checks remain prerequisites to boot.\\n\\nThe fresh test packages are isolated under capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1 and repaired-instrument-warm-protocol-v1. Preparation exposed old-build references, malformed JSON newline suffixes, a namespace path error, missing seed wiring and absent host disk protection. The failed preparation actions remain recorded. Root repairs preserve prior bytes under actual-bootstrap-prior-v1 and root-repair-originals-v1. Actual local checks 248e18197a054c258a99deff249110fd and c43746d329804a8c9e9915dac1c747ff verified current-build Q6 request/mock routes and refusal to stage when disk headroom is insufficient. Action 40e7ce213ca64f76a11f20b788eb057c checked shell/source parsing, seed manifest pins and outer storage-guard wiring. These are preparation checks, not Linux execution evidence.\\n\\nThe protocol companion now separates eight jobs: tracing on/off with 20 paced warm sessions each, two separate fresh-process controls for each treatment, and two isolated failure cases. Its isolated probe still requires compilation against the current source closure and its actual outputs require independent review. The original helper failure is not erased or declared fixed.\\n\\nTo provide qualification headroom without discarding local test binaries, the exact current debug cache was inventoried: 3,194 files, 2,003,669,325 logical bytes, including metadata and hardlink relationships. Root review 6feb9d2b38e6461e97eab28597d3f23e admitted bounded S3 streaming upload only. That upload is live; originals remain local. Native FULL_OBJECT SHA and byte-identical local all-member replay must pass before a separate exact reclaim authorization. No local archive spool or Lambda dispatch was added. The 48 GiB floor and 16+40+8 MiB telemetry allocation remain unchanged.\\n\\n\"; marker='<!-- CURRENT ENGINEERING STATE END -->'; i=s.index(marker); p.write_text(s[:i]+entry+s[i:]); print('HUMAN_CURRENT_STATE_UPDATED')"
+  ],
+  "completed_utc_ns": 1793655451382464000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 57128042,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655451324285000,
+  "status": "SUCCEEDED",
+  "why": "Explain fresh Linux qualification repairs, actual local checks, live restoration and evidence-preserving cache upload in the canonical human engineering journal"
+}

@@ -1,0 +1,20 @@
+{
+  "action_id": "3f130cf59d39428a9fc16e8408432608",
+  "argv": [
+    "bash",
+    "-c",
+    "bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4/guest-run.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4/launch-host.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v4/run_al2023_no_nic.sh"
+  ],
+  "completed_utc_ns": 1793656533509968000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 10036959,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656533499079000,
+  "status": "SUCCEEDED",
+  "why": "Lint generated guest and guarded host launch shell without running either"
+}

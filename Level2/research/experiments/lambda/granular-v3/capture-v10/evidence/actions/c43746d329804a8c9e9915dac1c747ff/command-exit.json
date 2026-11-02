@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,sys\nfrom unittest.mock import patch\nr=pathlib.Path.cwd();d=r/'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap';sys.path.insert(0,str(d))\nimport stage\nbefore={p.relative_to(d).as_posix() for p in d.rglob('*')}\nwith patch.object(stage.shutil,'disk_usage',return_value=type('Usage',(),{'free':0})()):\n try:stage.stage()\n except RuntimeError as e:\n  assert str(e)=='STAGING_HEADROOM_INSUFFICIENT',str(e)\n else:raise AssertionError('stage bypassed disk floor')\nafter={p.relative_to(d).as_posix() for p in d.rglob('*')}\nassert before==after\nprint('LOW_HEADROOM_REFUSED_BEFORE_ANY_STAGE_WRITES')\n"
+  ],
+  "completed_utc_ns": 1793655278695021000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6947e69759b25fcc068393ed650b5845b4070a755cde7f1e7e8e1e452387f854"
+}

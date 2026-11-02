@@ -1,0 +1,21 @@
+{
+  "action_id": "32a304d5a5a140b2ba2e6e50568cfd6e",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/README.md\");s=p.read_text().replace(\"Local fixture suite: 4/4 passed, including hardlink replay and source-change rejection.\", \"Local fixture suite: 5/5 passed, including the fresh source-string intent schema with pinned metadata and hardlink topology, historical nested-schema compatibility, and source-change rejection.\");s=s.replace(\"`replay.py --execute-replay` fetches only the gzip header range\", \"`replay.py --execute-replay` requires HTTP 206, exact bytes 0-9 Content-Range, matching ETag and version, then fetches only the gzip header range\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655318986069000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23672750,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655318961567000,
+  "status": "SUCCEEDED",
+  "why": "Update preparation note to reflect five local tests and exact fresh-schema hardlink coverage"
+}

@@ -1,0 +1,85 @@
+{
+  "feature_mapping": {
+    "counts": "Recomputed from static preinvoke native names using pinned historical DataFusion type definitions; SortPreservingMerge excluded.",
+    "projected_column_fraction": "Same sum projected Parquet file columns / sum full Parquet file columns definition from pinned source; no realized row counts.",
+    "raw_metadata": [
+      "input_bytes",
+      "input_rows",
+      "object_count",
+      "memory_mb",
+      "target_partitions"
+    ],
+    "operator_counts_status": "IMPLEMENTED_ADAPTER_BUT_NOT_ADMITTED_UNTIL_HISTORICAL_SOURCE_EQUIVALENCE_VALIDATED",
+    "projected_column_fraction_status": "NOT_ADMITTED_UNRECOVERED_HISTORICAL_SOURCE"
+  },
+  "model_path": "config/historical-v2-frozen.json",
+  "schema_version": 1,
+  "sources": [
+    {
+      "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/python/inference_contract.py",
+      "path": "python/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/evidence/models/frozen.json",
+      "path": "config/historical-v2-frozen.json",
+      "sha256": "626311e4ebee4bb9b148470b50427457a70e6eba75dfde7459eec0b56b308c73"
+    },
+    {
+      "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/src/lib.rs",
+      "path": "evidence/historical/model-transfer-sources/lib.rs",
+      "sha256": "9eaad684052dcec180cad743c99212d2011ad1d9e2f3029cfdbe77b0c1a1c1c6"
+    },
+    {
+      "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/src/bin/bootstrap.rs",
+      "path": "evidence/historical/model-transfer-sources/bootstrap.rs",
+      "sha256": "91b20cb2f5fbbf31683c6b10e287fb4a418a3fe41693c9e29f9ec34394a89f04"
+    },
+    {
+      "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/tpch-benchmark/src/plan_walk.rs",
+      "path": "evidence/historical/model-transfer-sources/plan_walk.rs",
+      "sha256": "75f82b982ae3e274c7baf1a2a980be04216b7b827e0d7739c9ceb05bc7cdce51"
+    },
+    {
+      "path": "evidence/historical/model-transfer-sources/source-freeze-original.json",
+      "sha256": "233002e08a35e6a877c11ca1f38ac70e7515021b6195e626da47d4505c682ade",
+      "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/evidence/source-freeze.json"
+    }
+  ],
+  "target_mapping": {
+    "execution": {
+      "status": "ABSTAIN_UNRECOVERED_HISTORICAL_SOURCE",
+      "reason": "Original frozen src/lib.rs hash does not match preserved current bytes. Feature extraction/collect-boundary equivalence is unproven; no score or fabricated compatibility."
+    },
+    "fetch": {
+      "current_field": "fetch_ns",
+      "meaning": "S3 transfer makespan through completed local writes/close; includes instrumentation in new capture",
+      "status": "COMPATIBLE"
+    },
+    "handler": {
+      "reason": "Historical handler includes cleanup and response preparation; current legacy checkpoint occurs before cleanup. No equality claimed.",
+      "status": "ABSTAIN_BOUNDARY_MISMATCH"
+    },
+    "other_sequential_stages": {
+      "reason": "Residual depends on incompatible handler boundary.",
+      "status": "ABSTAIN_BOUNDARY_MISMATCH"
+    }
+  },
+  "source_reproducibility": {
+    "python/inference_contract.py": {
+      "expected_frozen_sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "preserved_sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "matches_original": true
+    },
+    "src/lib.rs": {
+      "expected_frozen_sha256": "9ac547913f262f515b5a82c3e293dbdd2d6f767c7f2969da4f4434782ffa9681",
+      "preserved_sha256": "9eaad684052dcec180cad743c99212d2011ad1d9e2f3029cfdbe77b0c1a1c1c6",
+      "matches_original": false
+    },
+    "src/bin/bootstrap.rs": {
+      "expected_frozen_sha256": "91b20cb2f5fbbf31683c6b10e287fb4a418a3fe41693c9e29f9ec34394a89f04",
+      "preserved_sha256": "91b20cb2f5fbbf31683c6b10e287fb4a418a3fe41693c9e29f9ec34394a89f04",
+      "matches_original": true
+    }
+  }
+}

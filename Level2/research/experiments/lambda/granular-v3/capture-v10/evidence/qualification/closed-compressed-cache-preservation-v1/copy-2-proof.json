@@ -1,0 +1,17 @@
+{
+  "local_path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/current-protocol-pressure-archive-v1/prepared-local-v2/current-protocol-pressure-evidence.tar.gz",
+  "bytes": 265261012,
+  "sha256": "a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5",
+  "dev": 16777231,
+  "inode": 121302582,
+  "mtime_ns": 1792925071753871607,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/closed-compressed-cache-preservation-v1/a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5/6d89ef3206224f35a2461f79f89fdf8c/current-protocol-pressure-evidence.tar.gz",
+  "etag": "\"117eaebec77e6d98ef038514fd1ca9f6\"",
+  "version_id": null,
+  "checksum_type": "FULL_OBJECT",
+  "copy_request_id": "Q7648F0F5XYA41SN",
+  "head_request_id": "CYHMD5BVV9NZC932",
+  "restoration": "Download this exact object to local_path and verify bytes/SHA before reuse",
+  "source_packet_scope_unchanged": true
+}

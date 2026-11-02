@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1",
+    "-p",
+    "test_prepare_guest.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793656072009975000,
+  "exit_code": 1,
+  "stderr_sha256": "84fe0effbf0f9249a413b68b718ec1880705587d8580cbddabccdb10a2dc80de",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

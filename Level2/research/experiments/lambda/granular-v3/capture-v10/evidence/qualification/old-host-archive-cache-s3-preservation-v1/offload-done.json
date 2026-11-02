@@ -1,0 +1,7 @@
+{
+  "status": "EXACT_CLOSED_ARCHIVE_CACHE_OFFLOADED",
+  "bytes": 312294868,
+  "protected_identities_unchanged": true,
+  "raw_archive_exact_bytes_retained_in_S3": true,
+  "lambda_dispatch": false
+}

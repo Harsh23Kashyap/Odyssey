@@ -1,0 +1,25 @@
+{
+  "action_id": "a568955ba37e45c9ad16312292900ffa",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/prepare_vm_sources_v2.py",
+    "--out",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2/vm-source-templates-v8",
+    "--scenario-id",
+    "on-warm20"
+  ],
+  "completed_utc_ns": 1793657325315257000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 36662375,
+  "error": {
+    "message": "Command '['python3', 'evidence/qualification/repaired-instrument-warm-protocol-v2/prepare_vm_sources_v2.py', '--out', 'evidence/qualification/repaired-instrument-warm-protocol-v2/vm-source-templates-v8', '--scenario-id', 'on-warm20']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657325277697000,
+  "status": "FAILED",
+  "why": "Generate isolated v2 no-NIC guest preparation templates"
+}

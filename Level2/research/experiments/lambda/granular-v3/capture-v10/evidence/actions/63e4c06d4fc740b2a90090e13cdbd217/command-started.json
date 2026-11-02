@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v7/guest-run.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v7/launch-host.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v7/run_al2023_no_nic.sh && bash -n evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v7/make-seed-iso.sh"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793656837828232000,
+  "status": "STARTED"
+}

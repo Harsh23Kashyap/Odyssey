@@ -1,0 +1,8 @@
+#cloud-config
+runcmd:
+  - [ bash, -ec, "mkdir -p /mnt/qual-images /mnt/qual-overlay /mnt/qual-candidate /mnt/qual-tools /mnt/qual-output /mnt/qual-input && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-images /mnt/qual-images && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-overlay /mnt/qual-overlay && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-candidate /mnt/qual-candidate && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-input /mnt/qual-input && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-tools /mnt/qual-tools && mount -t 9p -o trans=virtio,version=9p2000.L qual-output /mnt/qual-output && exec env SCENARIO_ID=on-warm20 bash /mnt/qual-tools/guest-run.sh"]
+power_state:
+  mode: poweroff
+  message: warm protocol scenario finished
+  timeout: 30
+  condition: true

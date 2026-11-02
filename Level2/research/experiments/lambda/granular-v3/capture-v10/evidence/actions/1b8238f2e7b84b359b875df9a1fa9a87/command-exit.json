@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnY9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjInKQpmb3IgbmFtZSBpbiAoJ3Rlc3RfdjJfc3RhZ2luZy5weScsJ1JFQURNRS5tZCcpOgogcD12L25hbWU7cz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoJ3Y4JywndjknKTtwLndyaXRlX3RleHQocykK'),'change_template_ref.py','exec'))"
+  ],
+  "completed_utc_ns": 1793657398005887000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

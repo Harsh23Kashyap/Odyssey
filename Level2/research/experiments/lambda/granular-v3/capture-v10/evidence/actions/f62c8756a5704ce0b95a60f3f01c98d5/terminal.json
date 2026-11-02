@@ -1,0 +1,21 @@
+{
+  "action_id": "f62c8756a5704ce0b95a60f3f01c98d5",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text();s=s.replace(\"from pathlib import Path\\nimport boto3\\nsys.path.insert(0,str(R/\\\"python\\\"))\", \"from pathlib import Path\\nR=Path.cwd().resolve()\\nimport boto3\\nsys.path.insert(0,str(R/\\\"python\\\"))\");s=s.replace(\"R=Path.cwd().resolve();O=R/\", \"O=R/\");s=s.replace(\"for path,digest in a[\\\"protected_hashes\\\"].items(): assert sha(R/path)==digest\\n\", \"\");s=s.replace(\" return h.hexdigest()\\ndef local():\", \" return h.hexdigest()\\nfor path,digest in a[\\\"protected_hashes\\\"].items(): assert sha(R/path)==digest\\ndef local():\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655011359628000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22157042,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655011336323000,
+  "status": "SUCCEEDED",
+  "why": "Fix reclaim guard initialization and authorization hash ordering"
+}

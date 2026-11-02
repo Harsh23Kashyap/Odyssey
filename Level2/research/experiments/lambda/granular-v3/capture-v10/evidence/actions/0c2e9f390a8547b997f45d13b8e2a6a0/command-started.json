@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\np=d/\"al2023_guest_runner.py\";s=p.read_text()\ns=s.replace(''' \"--memory\",\"768m\",\"--memory-swap\",\"768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\n''',''' \"--memory\",\"768m\",\"--memory-swap\",\"768m\",\"--cpus=2\",\"--pids-limit=96\",\"--cap-drop=ALL\",\"--security-opt=no-new-privileges\",\"--user\",\"65534:65534\",\n \"--add-host=sandbox.localdomain:127.0.0.1\",\n''')\nif '\"--add-host=sandbox.localdomain:127.0.0.1\"' not in s:raise SystemExit(\"ALIAS_INSERT_FAILED\")\np.write_text(s)\np=d/\"test_adapter_contract.py\";s=p.read_text().replace('''        self.assertIn('timeout=600',runner)\n''','''        self.assertIn('timeout=600',runner)\n        self.assertIn('--add-host=sandbox.localdomain:127.0.0.1',runner)\n''')\np.write_text(s)\nPY"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793656670242184000,
+  "status": "STARTED"
+}

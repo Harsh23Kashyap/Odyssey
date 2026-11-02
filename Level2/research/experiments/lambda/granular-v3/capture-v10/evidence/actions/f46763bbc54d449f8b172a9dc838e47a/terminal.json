@@ -1,0 +1,21 @@
+{
+  "action_id": "f46763bbc54d449f8b172a9dc838e47a",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/repaired-local-test-cache-preservation-v1/replay.py",
+    "--execute-replay"
+  ],
+  "completed_utc_ns": 1793655858561146000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 42484306375,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655816075732000,
+  "status": "SUCCEEDED",
+  "why": "Replay exact uploaded tar gzip stream locally with bounded queue, verify every current-test-cache member and compressed SHA against native S3 FULL_OBJECT proof"
+}

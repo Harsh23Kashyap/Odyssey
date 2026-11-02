@@ -1,0 +1,9 @@
+{
+  "status": "CURRENT_PROTOCOL_PROBE_V2_BUILT_NOT_EXECUTED",
+  "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/build-input-v2/lambda/supplemental-current-warm-protocol-probe/bootstrap",
+  "bytes": 891424,
+  "sha256": "b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01",
+  "probe_source_v2_sha256": "f9915cf63a6250342d02d94d35a2a1a8689b35c8dd565d6a44d0a2685983bad8",
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "canonical_worker_changed": false
+}

@@ -1,0 +1,16 @@
+{
+  "action_id": "00ecec84f2864aa4adeaa92545c819df",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,subprocess,hashlib\nr=Path.cwd();q=r/'evidence/qualification';fixture=q/'repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2';stage=json.loads((fixture/'stage-done.json').read_text())\nassert stage['status']=='STAGED_NOT_LAUNCHED'\nparent=q/'memory-probe/full-system-x86-v1/run-003/offline-run.qcow2'\nguard=q/'memory-probe/full-system-x86-v1/vm_guard.py'\nif hashlib.sha256(guard.read_bytes()).hexdigest()!='f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7':raise RuntimeError('QMP_GUARD_CHANGED')\ncmd=['python3','-B',str(fixture/'vm_prepare.py'),'--parent-disk',str(parent),\n '--parent-seal',str(q/'memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json'),\n '--parent-sha256','5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7',\n '--fixture-root',str(fixture),'--fixture-manifest-sha256',stage['fixture_manifest_sha256'],\n '--bundle-root',str(q/'repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle'),\n '--bundle-manifest-sha256',stage['bundle_manifest_sha256'],\n '--al2023-image-root',str(q/'platform-group-allocation-v1/al2023-analysis/preflight-run009-work/input-images'),\n '--python-overlay',str(q/'platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001'),\n '--overlay-manifest-sha256','44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04',\n '--host-guard',str(guard),'--work-dir',str(q/'repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work'),\n '--output-share',str(q/'repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-output')]\nsubprocess.run(cmd,check=True)\nprint('AL2023_Q6_VM_PREPARED_NOT_LAUNCHED')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657475205209000,
+  "status": "STARTED",
+  "why": "Prepare unique no-network AL2023 Q6 qualification VM overlay and pinned-manifest cloud-init seed under unchanged disk preflight; do not launch"
+}

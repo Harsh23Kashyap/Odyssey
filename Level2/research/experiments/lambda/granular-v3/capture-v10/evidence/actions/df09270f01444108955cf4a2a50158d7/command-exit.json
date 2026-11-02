@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport sys,json,hashlib,os\nimport boto3\nfrom botocore.config import Config\nROOT=Path.cwd().resolve();module=ROOT/'evidence/qualification/repaired-instrument-vm-restore-v3';sys.path.insert(0,str(module))\nimport restore\nOUT=module/'actual-run-v1';OUT.mkdir(exist_ok=False)\nmanifest=json.loads((ROOT/'evidence/build/manifest.json').read_bytes())\nassert manifest['source_freeze_sha256']=='0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039'\nexpected={}\nfor p in (module/'restore.py',ROOT/'evidence/qualification/ranged-archive-readback-v2/reader.py',restore.INDEX,restore.PRESERVED):\n expected[str(p.relative_to(ROOT))]=hashlib.sha256(p.read_bytes()).hexdigest()\nfor rel in restore.SELECTED:\n cursor=ROOT\n for part in Path(rel).parts:\n  cursor=cursor/part\n  assert not cursor.is_symlink()\nintent=dict(status='STARTED_EXACT_VM_REHYDRATION',source_hashes=expected,selected=list(restore.SELECTED),workers=16,range_bytes=1048576,sdk_attempts=1,explicit_transport_attempts_per_range=3,no_compressed_spool=True,query_invocations=0,linux_qualification_claimed=False,source_freeze_sha256=manifest['source_freeze_sha256'])\nwith (OUT/'execution-intent.json').open('x') as f:json.dump(intent,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\ns=boto3.Session(profile_name='edinburgh-shyam',region_name='us-west-1')\ncfg=Config(connect_timeout=10,read_timeout=30,retries={'total_max_attempts':1},max_pool_connections=16)\nwho=s.client('sts',config=cfg).get_caller_identity()\nassert who['Account']=='356764711652' and who['Arn'].endswith(':user/harsh')\nresult=restore.restore(root=ROOT,s3=s.client('s3',config=cfg),output_dir=OUT)\nassert result['status']=='TWO_VM_ANCESTORS_RESTORED_AND_VERIFIED'\nassert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in expected.items())\nprint(result['status'],len(result['files']),result['range_proof']['completed_bytes'])\n"
+  ],
+  "completed_utc_ns": 1793656546504882000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ac3c95e602d907a2eb984d940cdda034fbde7f20beaf2d7f730f651b1b678a48"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "GO_INDEPENDENTLY_REVIEWED_OFFLINE_AL2023_Q6_VM_ONLY",
+  "preparation_receipt_sha256": "c0d522eab66b5173b7a1e3e8c0318498daf776bd4edca80044711959094e842a",
+  "review_scope": "22fixture+117bundle member hashes, current binaries, seed pins, noNIC, 1800s VMguard,48GiB floor+1GiBstart+512MiBstop",
+  "qualification_claimed": false,
+  "lambda_dispatch": false
+}

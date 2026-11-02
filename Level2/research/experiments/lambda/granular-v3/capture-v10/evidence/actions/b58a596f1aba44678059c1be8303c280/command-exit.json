@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<PY\nfrom pathlib import Path\nimport json\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\")\np=d/\"full_bootstrap_fixture.py\"\ns=p.read_text().splitlines()\ns=[(\"BOOTSTRAP_SHA256 = \\\"6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3\\\"\" if x.startswith(\"BOOTSTRAP_SHA256 = \") else x) for x in s]\np.write_text(\"\\n\".join(s)+\"\\n\")\nfor n in (\"source-identity.json\",\"source-binding-summary.json\"):\n q=d/n\n raw=q.read_text()\n if raw.endswith(\"\\\\n\"): raw=raw[:-2]\n json.loads(raw)\n q.write_text(raw+\"\\n\")\nprint(\"fixed\")\nPY"
+  ],
+  "completed_utc_ns": 1793655086378003000,
+  "exit_code": 1,
+  "stderr_sha256": "10b74ab70e183c9642fd1c5f67a00e47e43973bd79eebce85a671f205fd26a09",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

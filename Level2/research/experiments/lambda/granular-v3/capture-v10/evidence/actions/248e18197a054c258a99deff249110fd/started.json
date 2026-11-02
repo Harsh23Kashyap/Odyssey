@@ -1,0 +1,16 @@
+{
+  "action_id": "248e18197a054c258a99deff249110fd",
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "import importlib.util,json,pathlib,sys\nr=pathlib.Path.cwd();d=r/'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap'\nsys.path.insert(0,str(d))\nimport prepare,stage\nspec=importlib.util.spec_from_file_location('fresh_fixture',d/'full_bootstrap_fixture.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nassert m.REPO_ROOT==r and prepare.ROOT==r and stage.ROOT==r\nprepare.pinned_current()\nassert m.BOOTSTRAP_SHA256==prepare.BOOTSTRAP_SHA\nprint(json.dumps(m.self_test(),sort_keys=True))\ncfg,request=m.make_plan()\nassert request['spec']['query']=='Q6' and request['mode']=='capture_only'\nassert request['expected_identities']['build']==cfg['_build_sha256'] if '_build_sha256' in cfg else True\nprint('CURRENT_ROOT_BUILD_REQUEST_MOCK_ROUTES_VERIFIED')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655227334002000,
+  "status": "STARTED",
+  "why": "Verify repaired bootstrap namespace roots, current build identities, real Q6 request construction and bounded mock HTTP routes without VM or cloud"
+}

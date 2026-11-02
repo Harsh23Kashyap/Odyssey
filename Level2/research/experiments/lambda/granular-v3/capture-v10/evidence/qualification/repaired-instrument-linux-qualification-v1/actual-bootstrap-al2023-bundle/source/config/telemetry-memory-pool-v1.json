@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "policy_id": "lambda-granular-v3-remote-helper-pool-v2",
+  "total_budget_bytes": 67108864,
+  "physical_rss_hard_cap": false,
+  "strict_64_mib_allocation_gate": "NOT_MET",
+  "gate_reason": "The configured caps are bounded architecture limits, but this is not yet a qualified aggregate telemetry allocation proof. Worker telemetry allocations outside audited scopes, runtime/native allocation paths, and physical RSS remain unqualified.",
+  "accounting_model": {
+    "worker_fixed_heap_bytes": 16777216,
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "helper_rust_cap_is_nested": true,
+    "producer_arena_bytes": 4194304,
+    "producer_arena_is_nested_in_worker_heap": true,
+    "shared_ring_mapping_bytes": 1052672,
+    "shared_ring_is_counted_once": true,
+    "shared_ring_is_inside_helper_rlimit_as": true,
+    "producer_wait_ms": 100,
+    "total_envelope_bytes": 58720256,
+    "unassigned_headroom_bytes": 8388608,
+    "explanation": "The 16 MiB worker fixed heap and 40 MiB helper address-space envelope sum to 56 MiB. The 4 MiB producer arena is inside the worker heap; the 31 MiB Rust allocator cap and 1,052,672-byte shared ring mapping are inside the helper 40 MiB limit. The remaining 8 MiB is reserved headroom, not an additional allocation class."
+  },
+  "enforcement_boundary": "Worker GlobalAlloc requests route to a fixed 16 MiB heap only within admitted telemetry allocation scopes; the helper launcher installs a 40 MiB Linux RLIMIT_AS before exec, with a nested 31 MiB Rust GlobalAlloc cap. Shared ring mapping is counted once and is included in helper address space. This is not a physical RSS cap.",
+  "producer_wait_ms": 100,
+  "full_trace_policy": "Unsampled; every declared hook attempts to emit. Queue or capacity exhaustion retains the durable prefix and marks trace incomplete.",
+  "classes": [
+    {
+      "id": "worker_fixed_heap",
+      "limit_bytes": 16777216,
+      "includes": [
+        "all worker telemetry GlobalAlloc allocations that occur within admitted telemetry scopes",
+        "remote producer arena allocation (nested 4 MiB capacity)"
+      ]
+    },
+    {
+      "id": "helper_rlimit_as",
+      "limit_bytes": 41943040,
+      "includes": [
+        "helper executable and runtime mappings",
+        "helper AWS SDK/TLS/native address-space mappings",
+        "shared ring mapping of exactly 1,052,672 bytes",
+        "nested Rust GlobalAlloc cap of 31 MiB"
+      ]
+    },
+    {
+      "id": "unassigned_headroom",
+      "limit_bytes": 8388608,
+      "allocatable": false,
+      "includes": [
+        "remaining margin in the 64 MiB accounting envelope; not an additional arena"
+      ]
+    }
+  ],
+  "nested_limits": {
+    "worker_producer_arena_bytes": 4194304,
+    "helper_rust_global_alloc_bytes": 32505856,
+    "shared_ring_mapping_bytes": 1052672,
+    "shared_ring_slots": 4096,
+    "shared_ring_record_bytes": 176,
+    "trace_protocol_version": 1
+  },
+  "unqualified_or_not_proven": [
+    "worker telemetry allocations that bypass admitted fixed-heap scopes",
+    "worker and helper process physical RSS attribution",
+    "helper native allocation paths, thread stacks, and allocator metadata under pinned x86 Lambda runtime load",
+    "complete worker runtime and telemetry-specific Tokio allocation ownership",
+    "combined saturation behavior under the pinned x86 Lambda runtime"
+  ],
+  "implementation_hooks": {
+    "worker_fixed_heap": "src/bin/bootstrap.rs initializes WORKER_TELEMETRY_HEAP_BYTES from src/telemetry_allocations.rs",
+    "worker_remote_producer": "src/bin/worker_remote_trace.rs creates a 4 MiB RemoteProducer against the shared ring",
+    "helper_process_limit": "src/bin/telemetry_limit_launcher.c and src/bin/telemetry_process_limit.rs enforce 40 MiB RLIMIT_AS",
+    "helper_rust_global_alloc": "src/bin/telemetry_extension_allocator.rs caps Rust GlobalAlloc requests at 31 MiB",
+    "shared_ring": "crates/telemetry-shared-ring/src/lib.rs validates and reports the page-rounded mapping size",
+    "qualification": "python/campaign.py:require_telemetry_allocation_qualification binds a future local pinned-x86 receipt to current build identities"
+  },
+  "qualification_stage_policy": {
+    "readiness_deployment_admission": "A passing local pinned-x86 protocol and memory qualification may admit deployment for readiness only; it must bind to the exact current build and contract.",
+    "main_campaign_admission": "Deployed readiness, stress, overhead, fault, and resource evidence remain required by existing campaign gates.",
+    "deployed_qualification_is_not_required_for_first_readiness": "true"
+  },
+  "qualification_receipt_binding": [
+    "contract_id",
+    "source_freeze_sha256",
+    "build_manifest_sha256",
+    "worker_package_sha256",
+    "telemetry_layer_sha256",
+    "architecture",
+    "trace_protocol_version",
+    "worker_fixed_heap_bytes",
+    "worker_producer_arena_bytes",
+    "helper_rlimit_as_bytes",
+    "helper_rust_global_alloc_cap_bytes",
+    "shared_ring_mapping_bytes",
+    "producer_wait_ms"
+  ],
+  "full_trace_exhaustion": "Trace producer and helper writer fail closed, preserve durable prefix and mark incompleteness; no sampling is applied."
+}

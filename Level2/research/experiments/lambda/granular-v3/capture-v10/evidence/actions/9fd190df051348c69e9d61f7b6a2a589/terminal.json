@@ -1,0 +1,20 @@
+{
+  "action_id": "9fd190df051348c69e9d61f7b6a2a589",
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjEvcHJlcGFyZV92bV9zb3VyY2VzLnB5JykKcz1wLnJlYWRfdGV4dCgpLnJlcGxhY2UoJyItLXNvdXJjZS1yb290IiwiL3F1YWxpZmljYXRpb24iJywnIi0tc291cmNlLXJvb3QiLCIvcXVhbGlmaWNhdGlvbi9zb3VyY2Utcm9vdCInKQpzPXMucmVwbGFjZSgnZG9ja2VyIGltYWdlIGluc3BlY3QgIiRJTUFHRV9JRCIgPiAvb3V0cHV0L2ltYWdlLWluc3BlY3QuanNvbjsgbGRkJywgJ2RvY2tlciBpbWFnZSBpbnNwZWN0ICIkSU1BR0VfSUQiID4gL291dHB1dC9pbWFnZS1pbnNwZWN0Lmpzb247IGxkZCcpCnM9cy5yZXBsYWNlKCdzdGF0dXM9JD9cbnRlc3QgIiQoc2hhc3VtIC1hIDI1NiAiJFBBUkVOVCIgfCBhd2sgXCd7cHJpbnQgJDF9XCcpIiA9IDVhMGEwMzIxNzI2NDcyYjc2YjY0YjE2ZWMyMDgzOGNmNWQ3NDEwYTFmYmNmODYzZTg3MTliYmZiYjgzMWM1ZDdcbmV4aXQgIiRzdGF0dXMiJywgJ3N0YXR1cz0kP1xuaWYgISBzaGFzdW0gLWEgMjU2ICIkUEFSRU5UIiB8IGF3ayBcJ3tleGl0ICEoJDE9PSI1YTBhMDMyMTcyNjQ3MmI3NmI2NGIxNmVjMjA4MzhjZjVkNzQxMGExZmJjZjg2M2U4NzE5YmJmYmI4MzFjNWQ3Iil9XCc7IHRoZW4gZXhpdCA5MTsgZmlcbmV4aXQgIiRzdGF0dXMiJykKcC53cml0ZV90ZXh0KHMpCg=='))"
+  ],
+  "completed_utc_ns": 1793656380885746000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23624166,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656380861114000,
+  "status": "SUCCEEDED",
+  "why": "Correct fixture source-root mount and fail closed if protected qcow parent changes"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "c082b5a6ed6244518df4ec09406eb615",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/reclaim.py\");s=p.read_text();s=s.replace(\"free_before=shutil.disk_usage(R).free),f);f.write(\\\"\\\\\\\\n\\\")\\n shutil.rmtree\", \"free_before=shutil.disk_usage(R).free,protected_hashes=a[\\\"protected_hashes\\\"]),f);f.write(\\\"\\\\\\\\n\\\");f.flush();os.fsync(f.fileno())\\n d=os.open(O,os.O_RDONLY);os.fsync(d);os.close(d)\\n shutil.rmtree\");s=s.replace(\"f.write(\\\"\\\\\\\\n\\\")\\n\", \"f.write(\\\"\\\\\\\\n\\\");f.flush();os.fsync(f.fileno())\\n\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655021045353000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21541583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655021022482000,
+  "status": "SUCCEEDED",
+  "why": "Durably record reclaim start before deletion and include reviewed protected hashes in reclaim receipt"
+}

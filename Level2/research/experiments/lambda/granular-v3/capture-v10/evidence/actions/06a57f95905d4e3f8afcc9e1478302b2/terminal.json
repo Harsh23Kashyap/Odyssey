@@ -1,0 +1,28 @@
+{
+  "action_id": "06a57f95905d4e3f8afcc9e1478302b2",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-warm-protocol-v2",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793657400195915000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 163959125,
+  "error": {
+    "message": "Command '['python3', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/repaired-instrument-warm-protocol-v2', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793657400031063000,
+  "status": "FAILED",
+  "why": "Run v2 closure and guest contract tests"
+}

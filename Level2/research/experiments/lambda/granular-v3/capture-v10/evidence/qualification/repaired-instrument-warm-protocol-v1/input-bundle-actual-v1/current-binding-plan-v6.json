@@ -1,0 +1,153 @@
+{
+  "build_manifest": {
+    "artifact_dir": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "path": "evidence/build/manifest.json",
+    "sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715"
+  },
+  "current_binaries": {
+    "helper": {
+      "bytes": 14495640,
+      "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/telemetry-extension/bootstrap",
+      "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+    },
+    "launcher": {
+      "bytes": 23632,
+      "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  },
+  "current_probe_sources": [
+    {
+      "bytes": 93513,
+      "freeze_object": "evidence/source/objects/400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49",
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49"
+    },
+    {
+      "bytes": 41773,
+      "freeze_object": "evidence/source/objects/e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 61388,
+      "freeze_object": "evidence/source/objects/41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697",
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    }
+  ],
+  "execution_matrix": [
+    {
+      "fresh_process_jobs": 2,
+      "trace_mode": "on",
+      "warm_rounds": 20
+    },
+    {
+      "fresh_process_jobs": 2,
+      "trace_mode": "off",
+      "warm_rounds": 20
+    }
+  ],
+  "fixed_envelope": {
+    "checks": {
+      "fixture_100ms_sampling_interval": true,
+      "ipc_chunk_cap_8_mib": true,
+      "launcher_40_mib": true,
+      "producer_wait_max_100ms": true,
+      "session_producer_wait_max_100ms": true,
+      "warm20_driver_max_rounds": true,
+      "worker_heap_16_mib": true
+    },
+    "fixture_sampling_interval_ms": 100,
+    "helper_address_space_bytes": 41943040,
+    "producer_wait_max_ms": 100,
+    "remaining_headroom_bytes": 8388608,
+    "session_producer_wait_max_ms": 100,
+    "total_budget_bytes": 67108864,
+    "worker_heap_bytes": 16777216,
+    "worker_ipc_chunk_cap_bytes": 8388608
+  },
+  "fixture_sources": {
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-durable-round-fixture-v5.py": "9b5b38310c7d21c71e3d11cb49871f4e673ab2aabbf840d4c449082ea4defc37",
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-exporter-fixture-v2.py": "0342ba8acbb07da935fbd2a934d3183a16de83672dfec5e0e7107c83f894059f",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/build_probe.py": "77a6851bebdfbbe08a901fd6db8573dee3f1fa8c7f8a6db2575d04e1a9a3f9c9",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/run_matrix.py": "873d4a17dcb60c8016a0eddafff2e14cae914a3d54763545daa5620a761fe75d",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/source/Cargo.lock": "67379cfc42627d6c293fd2158728085d110e5ca0cde96401d41eef03883a99ed",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/source/Cargo.toml": "f849a6d6bf69da100e8118dec96c8730b2b41b4c5b4de70975372e6407ed80f1",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/source/pressure_fixture.py": "1b97c82c22aeb42c108491cc61c083d6351807b51401204862b33ce1db7212e3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/source/warm_protocol_probe.rs": "e1e663abfeb87ad8d9ee73ba709a6d5dc673a3fd085794bad3423b5ede76dd1a"
+  },
+  "prior_warm20_driver": {
+    "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run011-candidate/supplemental/warm20-probe-source/src/main.rs",
+    "sha256": "20670537a677fea08a171c77ca2aab6dd4753df0f131dd11c5774ea6dc5b2d31",
+    "status": "SOURCE_FIXTURE_ONLY_REQUIRES_REBUILD_AGAINST_CURRENT_FREEZE"
+  },
+  "scenario_jobs": [
+    {
+      "max_runtime_seconds": 440,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "on-warm20"
+    },
+    {
+      "max_runtime_seconds": 193,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "on-fresh1"
+    },
+    {
+      "max_runtime_seconds": 193,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "on-fresh2"
+    },
+    {
+      "max_runtime_seconds": 440,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "off-warm20"
+    },
+    {
+      "max_runtime_seconds": 193,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "off-fresh1"
+    },
+    {
+      "max_runtime_seconds": 193,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "off-fresh2"
+    },
+    {
+      "max_runtime_seconds": 193,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "failure-trace_cap"
+    },
+    {
+      "max_runtime_seconds": 193,
+      "one_guarded_job_per_scenario": true,
+      "scenario_id": "failure-collector_sink_failure"
+    }
+  ],
+  "schema_version": 1,
+  "scope": {
+    "build": false,
+    "canonical_sources_modified": false,
+    "cloud": false,
+    "qualification_claimed": false,
+    "restore_touched": false,
+    "vm_boot": false
+  },
+  "separate_failure_teardown": [
+    {
+      "case": "trace_cap",
+      "expected_teardown": "bounded child/helper shutdown and preserved partial evidence",
+      "fresh_process": true
+    },
+    {
+      "case": "collector_sink_failure",
+      "expected_teardown": "bounded child/helper shutdown and preserved partial evidence",
+      "fresh_process": true
+    }
+  ],
+  "source_freeze": {
+    "path": "evidence/source/freeze.json",
+    "sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+  },
+  "status": "PREPARED_CURRENT_SOURCE_BINDING_ONLY_NOT_BUILT_NOT_LAUNCHED"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "575c7a0d20ed478fac17946565ebdc3a",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import ast,pathlib,sys,unittest;d=pathlib.Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1\");[ast.parse(p.read_text()) for p in d.glob(\"*.py\")];sys.path.insert(0,str(d));r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(d),pattern=\"test_*.py\"));raise SystemExit(not r.wasSuccessful())"
+  ],
+  "completed_utc_ns": 1793655310439080000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 394115542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793655310044130000,
+  "status": "SUCCEEDED",
+  "why": "Run local replay fixtures and parse scripts after schema/range/reclaim safety fixes"
+}

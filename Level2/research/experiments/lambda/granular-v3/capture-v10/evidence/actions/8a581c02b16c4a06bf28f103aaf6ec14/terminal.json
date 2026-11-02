@@ -1,0 +1,22 @@
+{
+  "action_id": "8a581c02b16c4a06bf28f103aaf6ec14",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/prepare.py",
+    "--bind-only"
+  ],
+  "completed_utc_ns": 1793654891282684000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 59441667,
+  "error": {
+    "message": "Command '['python3', 'evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/prepare.py', '--bind-only']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793654891221702000,
+  "status": "FAILED",
+  "why": "Bind small full-bootstrap fixture scripts to the current freeze and build without staging inputs/packages or running VM/Docker"
+}

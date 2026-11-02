@@ -1,0 +1,34 @@
+test_guest_contract_is_pinned_no_network_and_records_runtime (test_vm_sources.VmSourceTests.test_guest_contract_is_pinned_no_network_and_records_runtime) ... ok
+test_qemu_no_nic_and_limits_are_bounded (test_vm_sources.VmSourceTests.test_qemu_no_nic_and_limits_are_bounded) ... ERROR
+test_seed_is_one_known_scenario_and_mounts_readonly_inputs (test_vm_sources.VmSourceTests.test_seed_is_one_known_scenario_and_mounts_readonly_inputs) ... FAIL
+
+======================================================================
+ERROR: test_qemu_no_nic_and_limits_are_bounded (test_vm_sources.VmSourceTests.test_qemu_no_nic_and_limits_are_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/test_vm_sources.py", line 19, in test_qemu_no_nic_and_limits_are_bounded
+    run=m.render_run_vm()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py", line 39, in render_run_vm
+    def render_run_vm(): return (V6/'run_al2023_no_nic.sh').read_text()
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/qualification/warm-off-vm-preparer-v6/warm-off-run004-diagnostic/tools/run_al2023_no_nic.sh'
+
+======================================================================
+FAIL: test_seed_is_one_known_scenario_and_mounts_readonly_inputs (test_vm_sources.VmSourceTests.test_seed_is_one_known_scenario_and_mounts_readonly_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v1/test_vm_sources.py", line 8, in test_seed_is_one_known_scenario_and_mounts_readonly_inputs
+    self.assertIn('SCENARIO_ID=on-warm20',seed)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SCENARIO_ID=on-warm20' not found in '#cloud-config\nruncmd:\n  - [ bash, -ec, "mkdir -p /mnt/qual-images /mnt/qual-overlay /mnt/qual-candidate /mnt/qual-tools /mnt/qual-output /mnt/qual-input && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-images /mnt/qual-images && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-overlay /mnt/qual-overlay && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-candidate /mnt/qual-candidate && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-input /mnt/qual-input && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-tools /mnt/qual-tools && mount -t 9p -o trans=virtio,version=9p2000.L qual-output /mnt/qual-output && exec env SCENARIO_ID=$on-warm20 bash /mnt/qual-tools/guest-run.sh"]\npower_state:\n  mode: poweroff\n  message: warm protocol scenario finished\n  timeout: 30\n  condition: true\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.059s
+
+FAILED (failures=1, errors=1)

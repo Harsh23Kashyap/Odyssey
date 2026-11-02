@@ -1,0 +1,21 @@
+{
+  "action_id": "b00260698a9d4f0fa83ae61acc115729",
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,base64,uuid,os\nimport boto3\nfrom botocore.config import Config\nr=Path.cwd();src=r/'evidence/qualification/old-host-debug-preservation-actual-v1/archive.tar.gz';n=312294868;expected='394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90'\nh=hashlib.sha256()\nwith src.open('rb') as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nif src.is_symlink() or src.stat().st_size!=n or h.hexdigest()!=expected:raise RuntimeError('CLOSED_ARCHIVE_HASH_MISMATCH')\nout=r/'evidence/qualification/old-host-archive-cache-s3-preservation-v1';out.mkdir()\ndef emit(name,v):\n with (out/name).open('x') as f:json.dump(v,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\nbucket='harsh-lambda-full-v1-356764711652';key='campaigns/lambda-granular-v3-capture-r10/qualification/old-host-archive-cache-s3-preservation-v1/'+expected+'/'+uuid.uuid4().hex+'/archive.tar.gz'\nemit('intent.json',{'status':'STARTED_SINGLE_CONDITIONAL_UPLOAD_ORIGINAL_RETAINED','source':str(src.relative_to(r)),'bytes':n,'sha256':expected,'bucket':bucket,'key':key,'retry_allowed':False})\nsession=boto3.Session(profile_name='edinburgh-shyam',region_name='us-west-1');cfg=Config(connect_timeout=10,read_timeout=180,retries={'total_max_attempts':1})\nwho=session.client('sts',config=cfg).get_caller_identity()\nif who['Account']!='356764711652' or not who['Arn'].endswith(':user/harsh'):raise RuntimeError('AWS_IDENTITY_MISMATCH')\ns3=session.client('s3',config=cfg)\nwith src.open('rb') as f:\n resp=s3.put_object(Bucket=bucket,Key=key,Body=f,ContentLength=n,IfNoneMatch='*',ChecksumSHA256=base64.b64encode(bytes.fromhex(expected)).decode(),ExpectedBucketOwner='356764711652')\nemit('put-result.json',{'request_id':resp['ResponseMetadata']['RequestId'],'etag':resp['ETag'],'checksum_sha256':resp.get('ChecksumSHA256'),'version_id':resp.get('VersionId')})\nhead=s3.head_object(Bucket=bucket,Key=key,ChecksumMode='ENABLED',ExpectedBucketOwner='356764711652')\nif head['ContentLength']!=n or head.get('ChecksumType')!='FULL_OBJECT' or base64.b64decode(head['ChecksumSHA256'],validate=True).hex()!=expected:raise RuntimeError('SERVER_FULL_SHA_MISMATCH')\nemit('proof.json',{'status':'EXACT_CLOSED_ARCHIVE_S3_FULL_SHA_VERIFIED_LOCAL_RETAINED','source':str(src.relative_to(r)),'bytes':n,'sha256':expected,'bucket':bucket,'key':key,'etag':head['ETag'],'version_id':head.get('VersionId'),'checksum_type':'FULL_OBJECT','head_request_id':head['ResponseMetadata']['RequestId'],'local_original_retained':True,'scope':'Only whole compressed cache file; original packet meanings unchanged','lambda_dispatch':False})\nprint('EXACT_CLOSED_ARCHIVE_S3_FULL_SHA_VERIFIED_LOCAL_RETAINED')\n"
+  ],
+  "completed_utc_ns": 1793656833199045000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 152358162750,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656680838943000,
+  "status": "SUCCEEDED",
+  "why": "Preserve exact remaining closed old-host compressed archive as unique conditional S3 object with explicit server-verified whole SHA256; retain local original"
+}

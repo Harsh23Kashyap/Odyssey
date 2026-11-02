@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\");s=p.read_text().replace(\"(st.st_dev,st.st_ino,st.st_nlink)==(r[\\x27dev\\x27],r[\\x27inode\\x27],r[\\x27nlink\\x27])\", \"(st.st_dev,st.st_ino,st.st_nlink,st.st_uid,st.st_gid)==(r[\\x27dev\\x27],r[\\x27inode\\x27],r[\\x27nlink\\x27],r[\\x27uid\\x27],r[\\x27gid\\x27])\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793655307335883000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "e06339fca2cc4da5be7a7313dd6c653e",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\"); s=p.read_text(); s=s.replace(\"import hashlib,json,os,shutil,tarfile,time,uuid\", \"import hashlib,json,os,shutil,tarfile,time,uuid,sys\\nif \\\"--execute-upload\\\" not in sys.argv:\\n print(\\\"PREPARED_ONLY: pass --execute-upload after independent review\\\")\\n raise SystemExit(2)\\nsys.argv.remove(\\\"--execute-upload\\\")\"); p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793654837024145000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22301708,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654837000855000,
+  "status": "SUCCEEDED",
+  "why": "Require explicit execution flag on prepared streaming script to prevent accidental cloud upload during review"
+}

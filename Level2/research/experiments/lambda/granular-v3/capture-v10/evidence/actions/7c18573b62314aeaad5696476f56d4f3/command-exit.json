@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py",
+    "--scenario-id",
+    "on-warm20"
+  ],
+  "completed_utc_ns": 1793656284200986000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "4c7ceee7874e184beca195062e5db97249d9fcc729d82e1d6589b7f6df40f749"
+}

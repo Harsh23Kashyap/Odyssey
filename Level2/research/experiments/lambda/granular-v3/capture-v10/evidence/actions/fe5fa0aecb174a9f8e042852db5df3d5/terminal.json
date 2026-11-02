@@ -1,0 +1,20 @@
+{
+  "action_id": "fe5fa0aecb174a9f8e042852db5df3d5",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793654894216770000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 72562500,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654894143322000,
+  "status": "SUCCEEDED",
+  "why": "Refresh current warm protocol source binding plan after envelope audit"
+}

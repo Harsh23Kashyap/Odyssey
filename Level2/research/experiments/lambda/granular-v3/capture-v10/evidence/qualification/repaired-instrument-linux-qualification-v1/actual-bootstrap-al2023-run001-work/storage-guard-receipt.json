@@ -1,0 +1,28 @@
+{
+  "cancel_reason": null,
+  "child_pid": 30901,
+  "child_process_group": 30901,
+  "command_argv": [
+    "bash",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work/launch-through-guard.sh"
+  ],
+  "duration_monotonic_ns": 102064985542,
+  "ended_utc": "2026-11-02T22:14:43.693Z",
+  "floor_bytes": 51539607552,
+  "last_free_bytes": 53886496768,
+  "poll_ms": 100,
+  "prelaunch_free_bytes": 54841126912,
+  "process_exit_code": 0,
+  "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003",
+  "schema_version": 1,
+  "scope": "outer disk guard; only child process group is terminated",
+  "start_free_bytes": 54841135104,
+  "start_headroom_bytes": 1073741824,
+  "started_utc": "2026-11-02T22:13:01.627Z",
+  "status": "PROCESS_EXITED",
+  "stop_headroom_bytes": 536870912,
+  "stop_threshold_bytes": 52076478464,
+  "storage_cancelled": false,
+  "termination_signal": null,
+  "work": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run001-work"
+}

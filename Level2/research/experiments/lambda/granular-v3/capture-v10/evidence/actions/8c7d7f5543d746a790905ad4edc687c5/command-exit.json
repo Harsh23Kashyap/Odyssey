@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path; import json; d=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap\"); p=d/\"full_bootstrap_fixture.py\"; s=p.read_text().replace(\"REPO_ROOT = FIXTURE_ROOT.parents[3]\", \"REPO_ROOT = FIXTURE_ROOT.parents[4]\").replace(\"BOOTSTRAP_SHA256 = \\\"629b8f2bd9dbdffbae47bee7d91d530298476f8fec0c6c427a1c04ade22655af\\\"\", \"BOOTSTRAP_SHA256 = \\\"6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3\\\"\"); p.write_text(s); [(lambda q: q.write_text(q.read_text().removesuffix(\"\\\\\\\\n\")+\"\\\\n\"))(d/n) for n in (\"source-identity.json\",\"source-binding-summary.json\")]; [json.loads((d/n).read_text()) for n in (\"source-identity.json\",\"source-binding-summary.json\")]"
+  ],
+  "completed_utc_ns": 1793655070622600000,
+  "exit_code": 1,
+  "stderr_sha256": "0f63bb4992c3a2cbe4786a47a42e828144ed2c0a7843bc764bc0fe98da826e92",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

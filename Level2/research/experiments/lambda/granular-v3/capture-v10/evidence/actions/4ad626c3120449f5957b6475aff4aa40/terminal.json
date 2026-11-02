@@ -1,0 +1,23 @@
+{
+  "action_id": "4ad626c3120449f5957b6475aff4aa40",
+  "argv": [
+    "python3",
+    "-m",
+    "py_compile",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/stage_input_bundle.py",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/verify_input_bundle.py",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py"
+  ],
+  "completed_utc_ns": 1793656729128079000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 35325542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656729091818000,
+  "status": "SUCCEEDED",
+  "why": "Compile updated frozen dependency staging and guest verification tools"
+}

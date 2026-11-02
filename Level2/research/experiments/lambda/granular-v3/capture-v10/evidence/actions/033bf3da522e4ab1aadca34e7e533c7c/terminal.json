@@ -1,0 +1,20 @@
+{
+  "action_id": "033bf3da522e4ab1aadca34e7e533c7c",
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\np=d/\"al2023_guest_runner.py\";s=p.read_text()\ns=s.replace(''' listed={r[\"path\"] for r in rows}|{name}\n actual={x.relative_to(root).as_posix() for x in root.rglob(\"*\") if x.is_file() and not x.is_symlink()}\n if actual!=listed:raise ValueError(\"manifest file set mismatch: \"+name)\n return m\n''',''' listed={r[\"path\"] for r in rows}|{name}\n actual={x.relative_to(root).as_posix() for x in root.rglob(\"*\") if x.is_file() and not x.is_symlink()}\n allowed_extra={\"stage-done.json\"} if name==\"preparation-manifest.json\" else set()\n if actual-listed!=allowed_extra or listed-actual:raise ValueError(\"manifest file set mismatch: \"+name)\n return m\n''')\ns=s.replace(''' verify(INPUT,\"preparation-manifest.json\",FIXTURE_SHA)\n verify(BUNDLE_IN,\"selected-files.sha256.json\",BUNDLE_SHA)\n''',''' verify(INPUT,\"preparation-manifest.json\",FIXTURE_SHA)\n verify(BUNDLE_IN,\"selected-files.sha256.json\",BUNDLE_SHA)\n staged=json.loads((INPUT/\"stage-done.json\").read_text())\n if staged.get(\"status\")!=\"STAGED_NOT_LAUNCHED\" or staged.get(\"fixture_manifest_sha256\")!=FIXTURE_SHA or staged.get(\"bundle_manifest_sha256\")!=BUNDLE_SHA or staged.get(\"main_admission\") is not False:\n  raise SystemExit(\"stage completion receipt does not bind selected manifests\")\n''')\np.write_text(s)\nprint(\"stage completion receipt binding added\")\nPY"
+  ],
+  "completed_utc_ns": 1793656604722958000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 31919500,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656604689913000,
+  "status": "SUCCEEDED",
+  "why": "Bind the stage completion sidecar receipt in the AL2023 guest runner"
+}

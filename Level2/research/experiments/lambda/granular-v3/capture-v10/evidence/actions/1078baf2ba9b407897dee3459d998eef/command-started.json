@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/prepare.py",
+    "--stage"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793657419274443000,
+  "status": "STARTED"
+}

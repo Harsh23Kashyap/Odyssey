@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ast,json\nd=Path('evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap')\np=d/'full_bootstrap_fixture.py';s=p.read_text().replace('REPO_ROOT = FIXTURE_ROOT.parents[4]','REPO_ROOT = FIXTURE_ROOT.parents[3]');p.write_text(s)\nfor name in ('source-identity.json','source-binding-summary.json'):json.loads((d/name).read_text())\nfor p in d.glob('*.py'):ast.parse(p.read_text())\nprint('ROOT_PATH_AND_JSON_PARSE_CORRECTED')\n"
+  ],
+  "completed_utc_ns": 1793655213432256000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "0b34b883e5bd6f8c869db1d4a091f984a7edde0b898d5ef1e44a106105df48d9"
+}

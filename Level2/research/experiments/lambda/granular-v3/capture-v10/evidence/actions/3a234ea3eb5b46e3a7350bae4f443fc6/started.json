@@ -1,0 +1,16 @@
+{
+  "action_id": "3a234ea3eb5b46e3a7350bae4f443fc6",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py",
+    "--execute-upload"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655371643153000,
+  "status": "STARTED",
+  "why": "Upload reviewed exact current test-cache archive using bounded multipart streaming with originals retained and no local archive spool"
+}

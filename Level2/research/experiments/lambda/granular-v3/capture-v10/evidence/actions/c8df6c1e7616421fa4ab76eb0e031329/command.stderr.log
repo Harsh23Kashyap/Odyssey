@@ -1,0 +1,14 @@
+test_exhaustion_stdout_record_matches_fixture_predicate (test_probe_contract.ProbeV2ContractTests.test_exhaustion_stdout_record_matches_fixture_predicate) ... ok
+test_fail_closed_exhaustion_is_exact_reviewed_baseline (test_probe_contract.ProbeV2ContractTests.test_fail_closed_exhaustion_is_exact_reviewed_baseline) ... ok
+test_fixture_expected_worker_json_keys_are_emitted_by_probe (test_probe_contract.ProbeV2ContractTests.test_fixture_expected_worker_json_keys_are_emitted_by_probe) ... ok
+test_pressure_and_worker_sample_records_use_fixture_parsers (test_probe_contract.ProbeV2ContractTests.test_pressure_and_worker_sample_records_use_fixture_parsers) ... ok
+test_actual_fixture_source_paths_are_present_in_frozen_closure (test_v2_staging.V2StagingTests.test_actual_fixture_source_paths_are_present_in_frozen_closure) ... ok
+test_guest_sets_python_runtime_and_extension_mount (test_v2_staging.V2StagingTests.test_guest_sets_python_runtime_and_extension_mount) ... ok
+test_manifest_writer_emits_parseable_newline_terminated_json (test_v2_staging.V2StagingTests.test_manifest_writer_emits_parseable_newline_terminated_json) ... ok
+test_stager_requires_rebuilt_v2_binary_and_refuses_existing_destination (test_v2_staging.V2StagingTests.test_stager_requires_rebuilt_v2_binary_and_refuses_existing_destination) ... ok
+test_tls_receipt_contract_executes_and_never_archives_private_key (test_v2_staging.V2StagingTests.test_tls_receipt_contract_executes_and_never_archives_private_key) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.067s
+
+OK

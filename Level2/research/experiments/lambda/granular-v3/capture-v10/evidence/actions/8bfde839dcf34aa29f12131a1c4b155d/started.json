@@ -1,0 +1,15 @@
+{
+  "action_id": "8bfde839dcf34aa29f12131a1c4b155d",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap/prepare.py\")\ns=p.read_text().replace('guest=destinations[\"guest_second_run.sh\"].decode()','guest=destinations[\"guest_second_run.sh\"] if isinstance(destinations[\"guest_second_run.sh\"],str) else destinations[\"guest_second_run.sh\"].decode()')\np.write_text(s)\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793654921158185000,
+  "status": "STARTED",
+  "why": "Fix guest template text encoding in isolated preparer source"
+}

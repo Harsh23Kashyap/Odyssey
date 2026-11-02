@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import base64;exec(compile(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnZXZpZGVuY2UvcXVhbGlmaWNhdGlvbi9yZXBhaXJlZC1pbnN0cnVtZW50LXdhcm0tcHJvdG9jb2wtdjIvcHJlcGFyZV92bV9zb3VyY2VzX3YyLnB5JykKcz1wLnJlYWRfdGV4dCgpCmxpbmVzPXMuc3BsaXRsaW5lcygpCmZvciBpLGxpbmUgaW4gZW51bWVyYXRlKGxpbmVzKToKIGlmICJPVVRFUl9HVUVTVF9PUEVOU1NMX1RMU19BU1NFVFNfUkVBRFkiIGluIGxpbmU6IGxpbmVzW2ldPWxpbmUucmVwbGFjZShyIisnXFxuJykiLHIiKydcXFxcbicpIikKIGlmICInbWV0YS1kYXRhJzoiIGluIGxpbmU6IGxpbmVzW2ldPWxpbmUucmVwbGFjZShyIisnXFxcXG5sb2NhbC1ob3N0bmFtZSIsciIrJ1xcbmxvY2FsLWhvc3RuYW1lIikKcC53cml0ZV90ZXh0KCJcbiIuam9pbihsaW5lcykrIlxuIikK'),'restore_escapes.py','exec'))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793657435479337000,
+  "status": "STARTED"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "9d5c8218cae74c4e90040e73a301653a",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/native_copy.py\");s=p.read_text();s=s.replace(\"i=json.loads((O/\\\"upload-intent.json\\\").read_text()); old=json.loads((O/\\\"remote-proof.json\\\").read_text()); c=json.loads((O/\\\"complete-intent.json\\\").read_text())\\nassert old[\\\"status\\\"]==\\\"REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED\\\" and (old[\\\"bytes\\\"],old[\\\"sha256\\\"])==(c[\\\"bytes\\\"],c[\\\"sha256\\\"])\\nb=old[\\\"bucket\\\"]\", \"i=json.loads((O/\\\"upload-intent.json\\\").read_text()); old=json.loads((O/\\\"source-head.json\\\").read_text()); c=json.loads((O/\\\"complete-intent.json\\\").read_text())\\nassert old[\\\"status\\\"]==\\\"SOURCE_OBJECT_HEAD_CONFIRMED\\\" and (old[\\\"bytes\\\"],old[\\\"compressed_sha256\\\"])==(c[\\\"bytes\\\"],c[\\\"sha256\\\"])\\nb=old[\\\"bucket\\\"]\");s=s.replace(\"who[\\\"Account\\\"]==\\\"356764711652\\\"\", \"who[\\\"Account\\\"]==\\\"356764711652\\\" and who[\\\"Arn\\\"].endswith(\\\":user/harsh\\\")\");s=s.replace(\"r=s.client(\\\"s3\\\",config=cfg).copy_object\", \"headsrc=s.client(\\\"s3\\\",config=cfg).head_object(Bucket=b,Key=old[\\\"key\\\"],IfMatch=old[\\\"etag\\\"],ExpectedBucketOwner=\\\"356764711652\\\");assert headsrc[\\\"ContentLength\\\"]==c[\\\"bytes\\\"] and headsrc[\\\"ETag\\\"]==old[\\\"etag\\\"]\\nr=s.client(\\\"s3\\\",config=cfg).copy_object\");s=s.replace(\"CopySourceIfMatch=old[\\\"etag\\\"]\", \"CopySourceIfMatch=old[\\\"etag\\\"]\");s=s.replace(\"proof=dict(status=\", \"assert r[\\\"ResponseMetadata\\\"][\\\"HTTPStatusCode\\\"]==200 and r[\\\"ResponseMetadata\\\"].get(\\\"RetryAttempts\\\",0)==0\\nproof=dict(status=\");p.write_text(s)"
+  ],
+  "completed_utc_ns": 1793654990507268000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21822458,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654990484473000,
+  "status": "SUCCEEDED",
+  "why": "Adapt native checksum copy to source HEAD and completion proof with conditional source/destination guards"
+}

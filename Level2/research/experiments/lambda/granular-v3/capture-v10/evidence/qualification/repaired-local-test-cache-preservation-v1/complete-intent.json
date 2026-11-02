@@ -1,0 +1,278 @@
+{
+  "bytes": 562359851,
+  "parts": [
+    {
+      "ETag": "\"1a23d0b8e8210c1d8881ea9a2290cf57\"",
+      "PartNumber": 1
+    },
+    {
+      "ETag": "\"cb2ce30dd048de09f3d6db93d271cffc\"",
+      "PartNumber": 2
+    },
+    {
+      "ETag": "\"1ae822061b9b7091e0379b1657cee509\"",
+      "PartNumber": 3
+    },
+    {
+      "ETag": "\"cd3ddf90f92a642980b2c1d595474a14\"",
+      "PartNumber": 4
+    },
+    {
+      "ETag": "\"e6c7d816f0fba6c081c4dc464a0e568b\"",
+      "PartNumber": 5
+    },
+    {
+      "ETag": "\"1f0a5cbe71fe603fea49b08542d42f2d\"",
+      "PartNumber": 6
+    },
+    {
+      "ETag": "\"a8ad73b26d85c6c8fcb305c0b39027d3\"",
+      "PartNumber": 7
+    },
+    {
+      "ETag": "\"b89b58120440d6f9c1d4fbfda8139676\"",
+      "PartNumber": 8
+    },
+    {
+      "ETag": "\"298b16a7a8350a43f4915edb7dfb0c6a\"",
+      "PartNumber": 9
+    },
+    {
+      "ETag": "\"115f68a61d3360fc4341d1e1a4701404\"",
+      "PartNumber": 10
+    },
+    {
+      "ETag": "\"3e2393b807922ee960604fc474fa1d07\"",
+      "PartNumber": 11
+    },
+    {
+      "ETag": "\"ba7d5f9234d92540e930f4e482798e08\"",
+      "PartNumber": 12
+    },
+    {
+      "ETag": "\"de02d81819a2db3d53fb50ad0d04f85e\"",
+      "PartNumber": 13
+    },
+    {
+      "ETag": "\"1ac65c3caba6f6367c4efc1b0366658c\"",
+      "PartNumber": 14
+    },
+    {
+      "ETag": "\"9de4f4de903933a2c5cceb92442606a6\"",
+      "PartNumber": 15
+    },
+    {
+      "ETag": "\"a008055d1319eba5306c6b15144bffdf\"",
+      "PartNumber": 16
+    },
+    {
+      "ETag": "\"e6668b6f1db399a618ecb65cb16ea624\"",
+      "PartNumber": 17
+    },
+    {
+      "ETag": "\"204e6fb123a8dec43771c04428787cd7\"",
+      "PartNumber": 18
+    },
+    {
+      "ETag": "\"ffbe476ad013a960665cf0edece1a9d6\"",
+      "PartNumber": 19
+    },
+    {
+      "ETag": "\"9ce978e322f76fd87d6acaaf79c6ac76\"",
+      "PartNumber": 20
+    },
+    {
+      "ETag": "\"11ab0d9755986939f41c5a4db8806fef\"",
+      "PartNumber": 21
+    },
+    {
+      "ETag": "\"1a1065d2b4950a2b93baa2c3bbbabc3c\"",
+      "PartNumber": 22
+    },
+    {
+      "ETag": "\"c6290a94c708428000167b20d2f0e947\"",
+      "PartNumber": 23
+    },
+    {
+      "ETag": "\"0835e39be859583ff4303bd6336078b7\"",
+      "PartNumber": 24
+    },
+    {
+      "ETag": "\"e75e84cf2f157d5083541715d5e99f12\"",
+      "PartNumber": 25
+    },
+    {
+      "ETag": "\"285e630d6d11b6688cc0890d7eaab6c3\"",
+      "PartNumber": 26
+    },
+    {
+      "ETag": "\"d65a268b8f62c7f6df7c40771a368b60\"",
+      "PartNumber": 27
+    },
+    {
+      "ETag": "\"5959624bfe9b6ee634bde66a266ce2b5\"",
+      "PartNumber": 28
+    },
+    {
+      "ETag": "\"cc344630eeffa468f655927ed2e30bb7\"",
+      "PartNumber": 29
+    },
+    {
+      "ETag": "\"65d438d35799064392ab26e40a0e8dd6\"",
+      "PartNumber": 30
+    },
+    {
+      "ETag": "\"297aa3d1053e56336126123e65aeb62b\"",
+      "PartNumber": 31
+    },
+    {
+      "ETag": "\"2377d23b442f81badb4c76614d6e2c8b\"",
+      "PartNumber": 32
+    },
+    {
+      "ETag": "\"78e1e4ca88acbc00db55af6c812f199f\"",
+      "PartNumber": 33
+    },
+    {
+      "ETag": "\"ccd16fd9ba58b4db7887547021789169\"",
+      "PartNumber": 34
+    },
+    {
+      "ETag": "\"bb6bed36a812ec58cc9ae3d93f75fd40\"",
+      "PartNumber": 35
+    },
+    {
+      "ETag": "\"ff087baa536f0e8bcf8e3bdb4192ea23\"",
+      "PartNumber": 36
+    },
+    {
+      "ETag": "\"a12970cf33c3e5d0969af197ee256225\"",
+      "PartNumber": 37
+    },
+    {
+      "ETag": "\"9df7f9d34658a671772b4dcc2f02eedc\"",
+      "PartNumber": 38
+    },
+    {
+      "ETag": "\"79291572bc35c3271b2f00f97af23f7a\"",
+      "PartNumber": 39
+    },
+    {
+      "ETag": "\"df8dc02d988b385c26422146ed8b9acd\"",
+      "PartNumber": 40
+    },
+    {
+      "ETag": "\"e743037df6b3f7098b868c653a74234c\"",
+      "PartNumber": 41
+    },
+    {
+      "ETag": "\"3122fe0b5c13febc31bfe7daa8b0e560\"",
+      "PartNumber": 42
+    },
+    {
+      "ETag": "\"bd48b29d036af9cbd3b9ad22e257097f\"",
+      "PartNumber": 43
+    },
+    {
+      "ETag": "\"1710fd105698395d914ac991e5080877\"",
+      "PartNumber": 44
+    },
+    {
+      "ETag": "\"fd8538fb2a476c7d728cb5a215ff548f\"",
+      "PartNumber": 45
+    },
+    {
+      "ETag": "\"9558ee556b9c799d14bf4dc0f91ab608\"",
+      "PartNumber": 46
+    },
+    {
+      "ETag": "\"6c1223618c98018fbb7570ae626e8330\"",
+      "PartNumber": 47
+    },
+    {
+      "ETag": "\"b39eb020a392c547807800b028e68504\"",
+      "PartNumber": 48
+    },
+    {
+      "ETag": "\"6146632490a3fae8bb7b379d813046c1\"",
+      "PartNumber": 49
+    },
+    {
+      "ETag": "\"07e58dd7afce4bca69f93340b0df3cbf\"",
+      "PartNumber": 50
+    },
+    {
+      "ETag": "\"74aa4047d094490aea30cdd530e860d2\"",
+      "PartNumber": 51
+    },
+    {
+      "ETag": "\"8152ad927d34c350338d4242ece4578d\"",
+      "PartNumber": 52
+    },
+    {
+      "ETag": "\"9105319cf959ed02803829feb89dd7ce\"",
+      "PartNumber": 53
+    },
+    {
+      "ETag": "\"7989a24e0352813657835abf47067149\"",
+      "PartNumber": 54
+    },
+    {
+      "ETag": "\"bab7ea4f2a0bc560f122d06a1378a4d7\"",
+      "PartNumber": 55
+    },
+    {
+      "ETag": "\"3d6631d1f0ca39513e88629914fc7692\"",
+      "PartNumber": 56
+    },
+    {
+      "ETag": "\"0e3175eaa6eb1adf7a3b53629f704916\"",
+      "PartNumber": 57
+    },
+    {
+      "ETag": "\"6eee57fa5e21fc653a4c8fae463a262a\"",
+      "PartNumber": 58
+    },
+    {
+      "ETag": "\"da45c4fc4d33a609f89fab232e5da16b\"",
+      "PartNumber": 59
+    },
+    {
+      "ETag": "\"950e359c3a1e46f78a92a3ecf3951010\"",
+      "PartNumber": 60
+    },
+    {
+      "ETag": "\"c6316980da297f9ed102c0a783d25364\"",
+      "PartNumber": 61
+    },
+    {
+      "ETag": "\"42a1d3c30f05d3243c1a625d0c40059c\"",
+      "PartNumber": 62
+    },
+    {
+      "ETag": "\"0ee57f215a00ea82a7135e9a3d7d2620\"",
+      "PartNumber": 63
+    },
+    {
+      "ETag": "\"5023815426142eaffb818107ea6a0b6b\"",
+      "PartNumber": 64
+    },
+    {
+      "ETag": "\"a8a1515ee7542865cb64b64f42cad059\"",
+      "PartNumber": 65
+    },
+    {
+      "ETag": "\"ad3049b7272e0c042d27cc43efecf4e6\"",
+      "PartNumber": 66
+    },
+    {
+      "ETag": "\"aba61184a6e1b5242f7c83397e4ccadb\"",
+      "PartNumber": 67
+    },
+    {
+      "ETag": "\"25739e759a8a7261bef1ebd10710b128\"",
+      "PartNumber": 68
+    }
+  ],
+  "sha256": "037177e6f97f403b9ce52123844e4fb708ae3ee56a6ba8f7131859698a90546a"
+}

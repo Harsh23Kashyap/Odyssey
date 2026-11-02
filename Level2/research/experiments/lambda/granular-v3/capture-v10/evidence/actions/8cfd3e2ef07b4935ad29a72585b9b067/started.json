@@ -1,0 +1,15 @@
+{
+  "action_id": "8cfd3e2ef07b4935ad29a72585b9b067",
+  "argv": [
+    "bash",
+    "-lc",
+    "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nd=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2\")\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nx=json.loads((d/\"source-identity.json\").read_text())\nx[\"files\"]={p.name:{\"bytes\":p.stat().st_size,\"sha256\":sha(p)} for p in sorted(d.iterdir()) if p.is_file() and p.name not in (\"source-identity.json\",\"source-binding-summary.json\")}\n(d/\"source-identity.json\").write_text(json.dumps(x,indent=2,sort_keys=True)+\"\\n\")\ny=json.loads((d/\"source-binding-summary.json\").read_text());y[\"source_identity_sha256\"]=sha(d/\"source-identity.json\")\n(d/\"source-binding-summary.json\").write_text(json.dumps(y,indent=2,sort_keys=True)+\"\\n\")\nPY"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793656680659252000,
+  "status": "STARTED",
+  "why": "Refresh final adapter source hashes following local route correction"
+}

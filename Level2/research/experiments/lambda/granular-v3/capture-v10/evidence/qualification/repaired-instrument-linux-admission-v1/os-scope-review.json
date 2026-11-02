@@ -1,0 +1,13 @@
+{
+  "status": "OS_SCOPE_CORRECTION_BEFORE_EXECUTION",
+  "source_receipt": "evidence/qualification/readiness-failure-9f80/image-recovery/verified-v1.json",
+  "source_receipt_sha256": "591bda675fbda652ee02f6f82ed8d37446815cf60e8aa67f342eb1d9ce54ed72",
+  "image": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+  "base": "debian:bookworm-slim",
+  "version": "3.12.15-slim-bookworm",
+  "actual_bootstrap_v1_scope": "Debian functional fixture only; not AL2023 memory qualification",
+  "glibc_exact_version": "NOT_CAPTURED_FOR_THIS_IMAGE",
+  "action": "Prepare separate pinned AL2023 adapter before runtime qualification",
+  "old_evidence_rewritten": false,
+  "vm_started": false
+}

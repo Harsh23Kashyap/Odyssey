@@ -1,0 +1,23 @@
+{
+  "action_id": "a89fd9a2aff54e9ab359af068f8e61f1",
+  "argv": [
+    "python3",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/prepare_vm_sources.py",
+    "--scenario-id",
+    "on-warm20",
+    "--out",
+    "evidence/qualification/repaired-instrument-warm-protocol-v1/vm-source-templates-v3"
+  ],
+  "completed_utc_ns": 1793656443591093000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 155926792,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793656443433823000,
+  "status": "SUCCEEDED",
+  "why": "Generate final reviewable per-scenario AL2023 VM source templates without staging or launch"
+}

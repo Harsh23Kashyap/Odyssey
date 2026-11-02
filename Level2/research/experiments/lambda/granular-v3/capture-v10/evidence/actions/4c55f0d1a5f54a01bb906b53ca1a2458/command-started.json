@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;d=Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1\");p=d/\"stream.py\";s=p.read_text().replace(\"import hashlib,json,os,shutil,tarfile,time,uuid,sys,stat\", \"import hashlib,json,os,shutil,tarfile,time,uuid,sys,stat,subprocess\");s=s.replace(\"headroom();unchanged()\", \"headroom();unchanged()\\nps={Path(x.strip()).name for x in subprocess.check_output([\\\"ps\\\",\\\"-axo\\\",\\\"comm=\\\"],text=True).splitlines()};assert not ps & {\\\"cargo\\\",\\\"rustc\\\",\\\"cargo-lambda\\\",\\\"zig\\\"}\\nl=subprocess.run([\\\"/usr/sbin/lsof\\\",\\\"-t\\\",\\\"+D\\\",str(TARGET)],capture_output=True,text=True);assert l.returncode==1 and not l.stdout.strip()\");s=s.replace(\"(st.st_dev,st.st_ino,st.st_nlink)==(r[dev],r[inode],r[nlink])\", \"(st.st_dev,st.st_ino,st.st_nlink,st.st_uid,st.st_gid)==(r[dev],r[inode],r[nlink],r[uid],r[gid])\");p.write_text(s);p=d/\"reclaim.py\";s=p.read_text().replace(\"(st.st_dev,st.st_ino,st.st_nlink)==(r[\\\"dev\\\"],r[\\\"inode\\\"],r[\\\"nlink\\\"])\", \"(st.st_dev,st.st_ino,st.st_nlink,st.st_uid,st.st_gid)==(r[\\\"dev\\\"],r[\\\"inode\\\"],r[\\\"nlink\\\"],r[\\\"uid\\\"],r[\\\"gid\\\"])\");p.write_text(s);p=d/\"replay.py\";s=p.read_text().replace(\"R=Path.cwd().resolve();O=\", \"import sys\\nif \\\"--execute-replay\\\" not in sys.argv: raise SystemExit(\\\"PREPARED_ONLY; explicit review gate required\\\")\\nR=Path.cwd().resolve();O=\");p.write_text(s);p=d/\"README.md\";s=p.read_text().replace(\"and verifies every remote member plus full compressed SHA\", \"and records a source HEAD plus the locally generated compressed SHA without a full-object GET\").replace(\"`replay.py` fetches only\", \"`replay.py --execute-replay` fetches only\");p.write_text(s)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793655037353165000,
+  "status": "STARTED"
+}

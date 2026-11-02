@@ -1,0 +1,23 @@
+{
+  "action_id": "969b45a086d642feafeaa500b41165e4",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,subprocess\nx=json.loads(Path('evidence/actions/8b8e2e23db984fab8963dae6357af84f/started.json').read_text())\nsource=x['argv'][3].replace(\"['git','-c'\",\"['git','-C',str(repo),'-c'\")\nexec(compile(source,'<reviewed-checkpoint-with-explicit-git-root>','exec'))\n"
+  ],
+  "completed_utc_ns": 1793655646011769000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 345371958,
+  "error": {
+    "message": "Command '['python3', '-B', '-c', 'from pathlib import Path\\nimport json,subprocess\\nx=json.loads(Path(\\'evidence/actions/8b8e2e23db984fab8963dae6357af84f/started.json\\').read_text())\\nsource=x[\\'argv\\'][3].replace(\"[\\'git\\',\\'-c\\'\",\"[\\'git\\',\\'-C\\',str(repo),\\'-c\\'\")\\nexec(compile(source,\\'<reviewed-checkpoint-with-explicit-git-root>\\',\\'exec\\'))\\n']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793655645665514000,
+  "status": "FAILED",
+  "why": "Retry exact allowlisted checkpoint with explicit Git repository working directory after pre-staging pathspec failure; preserve failed action"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "986a0714c9624844a3fd9f08811e4f2a",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"evidence/qualification/canonical-debug-cache-preservation-v3/stream.py\").read_text(); p=p.replace(\"canonical-debug-cache-preservation-v3\", \"repaired-local-test-cache-preservation-v1\").replace(\"canonical-debug-cache-preservation-v2\", \"repaired-local-test-cache-preservation-v1\").replace(\"canonical-debug-cache/v3/\", \"canonical-debug-cache/repaired-local-test-cache-preservation-v1/\"); p=p.replace(\"MAX=4*1024**3\", \"MAX=4*1024**3\\nSOURCE_FREEZE=\\\"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\\\"\"); p=p.replace(\"intent=json.loads((ROOT/\\\"evidence/qualification/repaired-local-test-cache-preservation-v1/intent.json\\\").read_text())\", \"intent=json.loads((ROOT/\\\"evidence/qualification/repaired-local-test-cache-preservation-v1/intent.json\\\").read_text())\\nassert intent.get(\\\"source_freeze\\\")==SOURCE_FREEZE\"); Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/stream.py\").write_text(p); Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/regenerate.py\").write_text(Path(\"evidence/qualification/cache-archive-local-regeneration-v2/regenerate.py\").read_text()); Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/test_regenerate.py\").write_text(Path(\"evidence/qualification/cache-archive-local-regeneration-v2/test_regenerate.py\").read_text()); Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1/README.md\").write_text(\"Preparation only. stream.py is adapted to this namespace and remains unexecuted. It requires a separately reviewed fresh intent.json pinned to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039. Local replay uses bounded queue regeneration from cache-archive-local-regeneration-v2. Native S3 CopyObject must request ChecksumAlgorithm=SHA256 and be verified as ChecksumType=FULL_OBJECT before local replay can authorize any reclaim. Reclaim remains a separate, manually reviewed operation; this package does not run upload, copy, build, cloud access, restore, or deletion. Preserve target/release, source, logs, Cargo manifests, and campaign evidence. Disk free floor: 51539607552 bytes.\\n\")"
+  ],
+  "completed_utc_ns": 1793654819940131000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22135875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793654819916730000,
+  "status": "SUCCEEDED",
+  "why": "Prepare isolated fresh namespace and adapted streaming archive script; no archive or network action"
+}

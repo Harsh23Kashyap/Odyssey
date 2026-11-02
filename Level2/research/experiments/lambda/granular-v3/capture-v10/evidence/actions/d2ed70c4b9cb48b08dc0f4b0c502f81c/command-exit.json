@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,datetime\nroot=Path.cwd();p=root/'evidence/qualification/repaired-instrument-warm-protocol-v1/run_matrix.py';out=root/'evidence/qualification/repaired-instrument-linux-admission-v1/matrix-preliminary-review.json'\nv={'status':'CHANGES_REQUIRED_NOT_EXECUTED','observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'reviewed_source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'findings':[{'id':'timeout','detail':'180 second limit cannot accommodate20paced13secondrounds plus startup/drain.'},{'id':'output_bound','detail':'communicate with PIPE retains unbounded stdout/stderr; require bounded durable drain.'},{'id':'descendants','detail':'leaderpoll/wait cannot establish ownedgroup termination; reuse reviewed group-aware guard.'},{'id':'failure_acceptance','detail':'Fault booleans alone do not prove exercised typed failure or currentbuild identities.'},{'id':'result_bound','detail':'Cap result JSON before reading.'}],'sent_to_implementer':True,'vm_started':False,'admission_granted':False}\nwith out.open('x') as f:json.dump(v,f,indent=2);f.write('\\n')\nprint(out)\n"
+  ],
+  "completed_utc_ns": 1793654829384263000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9712535919afa08c1de005902adfb9e99f17764995691cd31005a19b8e915c78"
+}

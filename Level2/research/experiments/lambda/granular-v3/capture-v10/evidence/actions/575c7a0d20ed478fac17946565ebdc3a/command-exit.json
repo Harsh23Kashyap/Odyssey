@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import ast,pathlib,sys,unittest;d=pathlib.Path(\"evidence/qualification/repaired-local-test-cache-preservation-v1\");[ast.parse(p.read_text()) for p in d.glob(\"*.py\")];sys.path.insert(0,str(d));r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(d),pattern=\"test_*.py\"));raise SystemExit(not r.wasSuccessful())"
+  ],
+  "completed_utc_ns": 1793655310438419000,
+  "exit_code": 0,
+  "stderr_sha256": "4be709edde30b57e8638167472daf7d327ebf8949d935d26b99bcc66c54307e1",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
