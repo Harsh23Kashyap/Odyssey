@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "All frozen packetmember hashes freshly verified.",
+    "Genuine native calibration_epoch_view required;48states/37carried/47complete and exact Q6sf1m3072 cap8 dispatch8 retained2 exhaustion,265DISPATCH263OUTCOME2RESOLUTION. No all48successful claim.",
+    "Pending or available noncomplete work refuses; current outcome fatal/identity/correctness and exact partial-audit exception checks retained.",
+    "All7ordinaryqueryledgers plus4auditorledgers snapshot before/after; exactbyte equality required.",
+    "execute_attempt/SessionClient._start_session/dispatch append and all3LambdaInvoke APIs blocked around actual native run_block.",
+    "Result durably persisted before eligibility assertions; onlyCAPTURE_COMPLETE/new0/completed47/carried37/exhausted1/auditCLOSED can mark gate. Cachepause/failure rejects.",
+    "Actualsource/runtime/controllerbridge/currentdeployindex refs and13realgate receipts generated fresh; originalSTOP bound, ACKabsent;4e runtime distinctfromgeneric8e.",
+    "Genuine run_action success then mark_gate+require_gate; no synthetic gate or benchmark invocation."
+  ],
+  "findings": [],
+  "independent_tests": {
+    "command": "python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5 -p 'test_*.py'",
+    "elapsed_seconds": 0.185,
+    "exit_code": 0,
+    "passed": 21,
+    "receipt_kind": "direct local tool observation f0a5d4"
+  },
+  "inventory_ref": {
+    "bytes": 2269,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/inventory.json",
+    "sha256": "551323e069e4fc8e3b43366ab51aab417a4f44de49d8b5fd83708b6515111564"
+  },
+  "limits": [
+    "No actual pins, source proof, native preflight, SDK, cache traversal, operational campaign lock, subject, review or gate issuance performed.",
+    "Tests use explicit epoch/source/native/gate/SDK seams; no complete actual apply success fixture claimed.",
+    "Intended scope is calibration AFTER all13prerequisite gates renewed. prepare_pins requires readiness/stress/platformreadiness/platformstress current; this V5 is not a bootstrap replacement to renew stale readiness/stress gates from a newsource. Existing earlier renewal ordering remains necessary.",
+    "Remaining one cell capexhausted retained2 is explicit unresolved scientificcoverage, not success or capincrease.",
+    "Actual future root pins/toolreview and native zero-run results remain required; valid source logic grants no current cloud or query admission."
+  ],
+  "observed_utc": "2026-11-01T13:05:37.195545+00:00",
+  "schema_version": 1,
+  "status": "BOUNDED_GO_SOURCE_ONLY_FOR_ZERO_CALIBRATION_RENEWAL_NOT_QUERY_ADMISSION",
+  "tool_ref": {
+    "bytes": 18998,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/renew_zero.py",
+    "sha256": "2bfccfd7b8f0990c6b4cf5fe1a1d923b675ca980b31ac6f35b51c1384bf49a86"
+  }
+}

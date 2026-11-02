@@ -1,0 +1,40 @@
+{
+  "references": [
+    {
+      "bytes": 179922,
+      "path": "python/controller.py",
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 22679,
+      "path": "python/archive.py",
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "bytes": 93199,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "bytes": 57700,
+      "path": "python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "bytes": 9982,
+      "path": "python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "bytes": 24495,
+      "path": "python/calibration_epoch_admission.py",
+      "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+    }
+  ],
+  "status": "SOURCE_REVIEW_INPUTS_NOT_OPERATIONAL_PINS"
+}

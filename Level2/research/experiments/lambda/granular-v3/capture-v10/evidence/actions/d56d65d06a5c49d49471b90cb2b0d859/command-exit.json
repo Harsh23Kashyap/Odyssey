@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib\nfrom datetime import datetime,timezone\nroot=Path('.').resolve()\np=Path('evidence/qualification/calibration-epoch-zero-dispatch-independent-review-v5/review.json')\nr=json.loads(p.read_text())\nassert r['status']=='BOUNDED_GO_SOURCE_ONLY_FOR_ZERO_CALIBRATION_RENEWAL_NOT_QUERY_ADMISSION'\ndef verify(ref):\n p=root/ref['path'];assert p.is_file() and not p.is_symlink()\n raw=p.read_bytes();assert len(raw)==ref['bytes'] and hashlib.sha256(raw).hexdigest()==ref['sha256'],str(p)\n return raw\ninv=json.loads(verify(r['inventory_ref']))\nfor ref in inv['files']:verify(ref)\nverify(r['tool_ref'])\nprint(json.dumps({'source_packet_files_verified':len(inv['files']),'tool_sha256':r['tool_ref']['sha256'],'source_review_status':r['status'],'actual_pins_prepared':False,'sdk_calls':0}))\nj=root.parent/'ENGINEERING-JOURNAL.md';s=j.read_text()\ns+='\\n\\n## Calibration V5 source-review provenance checked before use\\n\\nObserved at '+datetime.now(timezone.utc).isoformat()+'. Root freshly verified the existing independent source review, its inventory hash and all ten packet-member byte lengths/SHA-256 values. Tool SHA-256 is 2bfccfd7b8f0990c6b4cf5fe1a1d923b675ca980b31ac6f35b51c1384bf49a86. Source review status is BOUNDED_GO_SOURCE_ONLY_FOR_ZERO_CALIBRATION_RENEWAL_NOT_QUERY_ADMISSION, with the earlier 21-test observation preserved rather than presented as a new run. Authoring source-before-pins metadata is not operational pins. Both the 238-line tool and its README were read to EOF during this continuation. This confirms the unchanged reviewed wrapper packet, not actual source/runtime/gate admission. No SDK, validator rerun, pin preparation or gate mutation occurred. Fresh operational pins and independent/root review remain required only after all 13 prerequisite gates, including platform-stress, are current.\\n'\nj.write_text(s)\n"
+  ],
+  "completed_utc_ns": 1793580600010791000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b7cdfd90d4c26dcb231d20fa1a438037bcf85be13e7eae2471b65df50f947af0"
+}

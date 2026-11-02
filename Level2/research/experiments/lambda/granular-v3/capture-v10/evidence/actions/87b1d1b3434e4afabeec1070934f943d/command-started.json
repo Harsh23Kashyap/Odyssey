@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "from pathlib import Path\np=Path('../ENGINEERING-JOURNAL.md');s=p.read_text()\nmarker='\\n## Calibration V5 source-review provenance checked before use\\n'\ni=s.rfind(marker);assert i>=0\nbefore=s[:i];tail=s[i:]\nold='Both the 238-line tool and its README were read to EOF during this continuation.'\nassert old in tail\ntail=tail.replace(old,'Both the tool and its README were read to EOF during this continuation.',1)\np.write_text(before+tail)\nprint('Removed an unverified line-count detail; source SHA and EOF reading statement retained')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793580639449996000,
+  "status": "STARTED"
+}

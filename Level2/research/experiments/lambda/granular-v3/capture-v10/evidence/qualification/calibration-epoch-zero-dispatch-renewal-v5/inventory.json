@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 3944,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/README.md",
+      "sha256": "b41ae8750b2d441a48ccfa88f22dfceca82e86b93f066b5dfb09db3762854686"
+    },
+    {
+      "bytes": 558,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/TESTS.json",
+      "sha256": "8b28dfdcbb90eadb5fbd624fea4896a9ffb80dd0a86849d42441ab4ef85a3d45"
+    },
+    {
+      "bytes": 18998,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/renew_zero.py",
+      "sha256": "2bfccfd7b8f0990c6b4cf5fe1a1d923b675ca980b31ac6f35b51c1384bf49a86"
+    },
+    {
+      "bytes": 10242,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/renew_zero.py.diff",
+      "sha256": "3bf8f4da9d5610785afc15e789f831f6b674037c069cd2178c7822159ea30941"
+    },
+    {
+      "bytes": 1218,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/source-before-pins.json",
+      "sha256": "ddc3d055f5ba1af8564527440d5e9e64af073d48d9b0d60c89bfa538f044f0a8"
+    },
+    {
+      "bytes": 3405,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/test_calibration.py",
+      "sha256": "e43e2890249fa0c70f67fa8bdb2589c3897ffe5289a8366db5dc45d591c44f00"
+    },
+    {
+      "bytes": 3517,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/test_reserve_guard.py",
+      "sha256": "71f14b8f0158da4619a094600777e98707b50e9cb612a98e9ef625887fd2aa7d"
+    },
+    {
+      "bytes": 2261,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/test_result_evidence.py",
+      "sha256": "4b4c09fb6ba4964e093af21db42bef0c126b68f0116a9be028affa18cbd5bf58"
+    },
+    {
+      "bytes": 5557,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/test_split.py",
+      "sha256": "f1ce398d40c2309d31665ec4aceb3229dcbc316f80a86db49bfa6abdf656f804"
+    },
+    {
+      "bytes": 3079,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/test_zero.py",
+      "sha256": "2b451e8badc4eab2a9e9ba1b8ee594c50ae212de49fc472a61d69650cf0f20bf"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW"
+}

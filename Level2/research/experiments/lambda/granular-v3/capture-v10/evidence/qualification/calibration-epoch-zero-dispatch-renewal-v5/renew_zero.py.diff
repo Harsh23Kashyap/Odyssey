@@ -1,0 +1,103 @@
+--- frozen-v4/renew_zero.py
++++ candidate-v5/renew_zero.py
+@@ -1,4 +1,4 @@
+-"""Zero-dispatch native readiness/stress renewal. Default inspection is offline."""
++"""Zero-dispatch native readiness/stress/calibration renewal. Default inspection is offline."""
+ import argparse,builtins,contextlib,hashlib,io,json,os,sys
+ from pathlib import Path
+ from unittest.mock import patch
+@@ -31,15 +31,16 @@
+  # Snapshot population excludes reserve. The separate guard checks absence metadata only.
+  policy=controller.load_archive_auditor_policy(ROOT);need(policy is not None,'AUDITOR_POLICY_REQUIRED')
+  root=controller.shared_governance_root(ROOT,cfg)
+- paths={block+'_queries':ROOT/'evidence/raw'/f'{block}.jsonl' for block in ('readiness','stress','calibration')}
++ paths={block+'_queries':ROOT/'evidence/raw'/f'{block}.jsonl' for block in ('readiness','stress','calibration','overhead','faults','auxiliary','discovery')}
+  paths.update({key:root/policy[key] for key in ('session_ledger_path','job_ledger_path','job_registry_path','job_status_path')})
+  return paths
+ 
+ def _inspect_native(block):
+- need(block in ('readiness','stress'),'BLOCK_SCOPE');need(PINS is not None and PINS_SHA is not None,'ACTUAL_PINS_REQUIRED');need(digest(PINS)==PINS_SHA,'PINS_CHANGED');pins=json.loads(PINS.read_bytes())
++ need(block in ('readiness','stress','calibration'),'BLOCK_SCOPE');need(PINS is not None and PINS_SHA is not None,'ACTUAL_PINS_REQUIRED');need(digest(PINS)==PINS_SHA,'PINS_CHANGED');pins=json.loads(PINS.read_bytes())
+  for r in pins['source_context_refs']:checked(r)
+  need(pins==prepare_pins(),'CURRENT_SPLIT_CONTEXT_CHANGED')
+  cfg=configuration(ROOT);order=json.loads((ROOT/'evidence/orders'/f'{block}.json').read_bytes());records=controller.read_records(ROOT/'evidence/raw'/f'{block}.jsonl')
++ if block=='calibration':return inspect_calibration(cfg,order,records)
+  cohort=controller.deployment_generation_cohort(ROOT,cfg,block,order,records,require_restart_review=True)
+  need(cohort is not None,'NATIVE_COHORT_REQUIRED');ids=cohort['current_attempt_ids'];states={c['cell_id']:controller.CellState(cfg['blocks'][block],[r for r in records if r['cell_id']==c['cell_id']],ids,cell_id=c['cell_id']) for c in order}
+  need(not any(s.pending or s.can_dispatch() for s in states.values()),'ZERO_WORK_PRECONDITION_FAILED')
+@@ -54,6 +55,27 @@
+  else:need(all(s.complete or terminal[cid]['feasibility_status']=='CONFIRMED_INFEASIBLE_IN_CAPTURE' for cid,s in states.items()),'STRESS_UNKNOWN_INFEASIBILITY')
+  return cfg,{'block':block,'status':'NATIVE_CURRENT_COHORT_ZERO_WORK_VALIDATED_OFFLINE','cells':len(states),'completed_cells':sum(s.complete for s in states.values()),'current_attempt_ids':sorted(ids),'native_deployment_identity':cohort['identity'],'restart_review_sha256':cohort['restart_review_sha256'],'exact_archive_only_exception_ids':exceptions,'would_dispatch':0,'invoke_allowed':False}
+ 
++def inspect_calibration(cfg,order,records):
++ epoch=controller.calibration_epoch_view(ROOT,cfg,'calibration',order,records)
++ need(epoch is not None,'ACTUAL_CALIBRATION_EPOCH_REQUIRED')
++ states=epoch.states
++ need(len(states)==48 and len(epoch.carried)==37,'EXACT_CALIBRATION_CELL_SCOPE')
++ need(not any(s.pending or (not epoch.complete(cid) and s.can_dispatch()) for cid,s in states.items()),'ZERO_CALIBRATION_WORK_PRECONDITION_FAILED')
++ completed=sum(epoch.complete(cid) for cid in states)
++ exhausted=[cid for cid,s in states.items()if not epoch.complete(cid) and len(s.dispatches)>=s.definition['cap']]
++ need(completed==47 and exhausted==['Q6-sf1-m3072-n1'],'EXACT_CALIBRATION_COMPLETION_REQUIRED')
++ need(states[exhausted[0]].definition['cap']==8 and len(states[exhausted[0]].dispatches)==8 and states[exhausted[0]].retained==2,'EXHAUSTED_CELL_CAP_OR_RETENTION_CHANGED')
++ counts={kind:sum(r['record_type']==kind for r in records)for kind in ('DISPATCH','OUTCOME','RESOLUTION')}
++ need(counts=={'DISPATCH':265,'OUTCOME':263,'RESOLUTION':2},'EXACT_CALIBRATION_LEDGER_COUNTS')
++ dispatch={r['attempt_id']:r for r in records if r['record_type']=='DISPATCH'}
++ for row in records:
++  if row['record_type']!='OUTCOME' or row['attempt_id']not in epoch.current_ids:continue
++  need(controller.unexpected_recorder_failure('calibration',row)is None,'NATIVE_RECORDER_FATAL')
++  bad=row.get('qualification',{}).get('qualification_errors')or(row.get('observation',{}).get('query_success')and row.get('qualification',{}).get('query_correct')is False)or controller.terminal_failure_requires_review(row.get('observation',{}))
++  if bad:need(controller.is_partial_audit_incomplete_outcome(ROOT,row,dispatch[row['attempt_id']]),'NATIVE_IDENTITY_OR_CORRECTNESS_FATAL')
++ return cfg,{'block':'calibration','status':'NATIVE_EPOCH_ZERO_WORK_VALIDATED_NOT_ADMISSION','cells':48,'completed_cells':47,'carried_complete_cells':37,'exhausted_cells':1,'exhausted_cell_id':exhausted[0],'current_attempt_ids':sorted(epoch.current_ids),'runtime_identity':epoch.runtime_identity,'ledger_counts':counts,'would_dispatch':0,'invoke_allowed':False}
++
++
+ def generation_identity(generation):
+  return {key:getattr(generation,key) for key in ('source_freeze_sha256','build_manifest_sha256','worker_package_sha256','telemetry_layer_sha256','function_prefix')}
+ 
+@@ -77,6 +99,10 @@
+   generation,bridge,refs=split_context(cfg)
+   refs.extend(ref(ROOT/name) for name in ('config/campaign.json','evidence/source/freeze.json','evidence/build/manifest.json','evidence/qualification/telemetry-allocation-x86.json'))
+   refs.extend(ref(path) for path in sorted((ROOT/'python').glob('*.py')))
++  ack=ROOT/'evidence/control/stop-resumed.json';need(not ack.exists()and not ack.is_symlink(),'ACK_PRESENT')
++  refs.extend(ref(ROOT/name)for name in ('evidence/control/stop-request.json','evidence/raw/calibration.jsonl','evidence/orders/calibration.json'))
++  for name in ('references','verify-local','freeze-source','build','inputs','input-heads','forecast','deploy','readiness','stress','platform-readiness','platform-stress','operator-mapping'):
++   gate=require_gate(ROOT,name);refs.extend((ref(ROOT/'evidence/gates'/f'{name}.json'),ref(ROOT/gate['receipt_path'])))
+   unique={r['path']:r for r in refs};need(all(unique[r['path']]==r for r in refs),'CONFLICTING_CONTEXT_REFS')
+   return {'schema_version':1,'status':'PREPARED_EXACT_SPLIT_CONTEXT_NOT_GATE_ADMISSION','tool_ref':ref(Path(__file__).resolve()),'runtime_identity':generation_identity(generation),'controller_bridge':bridge,'source_context_refs':[unique[k] for k in sorted(unique)]}
+ 
+@@ -113,8 +139,9 @@
+ def verified_result(block,result,before,after):
+  need(before==after,'QUERY_OR_AUDITOR_LEDGER_CHANGED')
+  need(result.get('state')=='CAPTURE_COMPLETE' and result.get('new_attempts')==0,'NATIVE_ZERO_WORK_RESULT_REQUIRED:state='+repr(result.get('state'))+';new_attempts='+repr(result.get('new_attempts')))
+- need(result.get('completed_cells')==(40 if block=='readiness' else 14),'NATIVE_COMPLETED_CELL_COUNT_CHANGED')
+- need(result.get('exhausted_cells')==(0 if block=='readiness' else 2),'NATIVE_EXHAUSTED_CELL_COUNT_CHANGED')
++ need(result.get('completed_cells')==({'readiness':40,'stress':14,'calibration':47}[block]),'NATIVE_COMPLETED_CELL_COUNT_CHANGED')
++ need(result.get('exhausted_cells')==({'readiness':0,'stress':2,'calibration':1}[block]),'NATIVE_EXHAUSTED_CELL_COUNT_CHANGED')
++ if block=='calibration':need(result.get('carried_complete_cells')==37 and result.get('archive_audit_closure',{}).get('state')=='CLOSED','CALIBRATION_CARRY_OR_AUDIT_CLOSURE_CHANGED')
+  return dict(result,zero_dispatch_guard={'query_and_auditor_ledgers_unchanged':True,'execute_attempt_entry_forbidden':True,'auditor_session_start_forbidden':True,'lambda_invoke_api_forbidden':True})
+ 
+ def persist_native_result(directory,block,result,before,after):
+@@ -128,7 +155,7 @@
+   cfg,preflight=inspect(block);rpath=contained(ROOT,review_path);review=json.loads(rpath.read_bytes())
+   need(review.get('status')=='BOUNDED_GO_FOR_NATIVE_ZERO_DISPATCH_GATE_RENEWAL_NOT_QUERY_ADMISSION' and review.get('pins_ref')==ref(PINS) and review.get('tool_ref')==ref(Path(__file__).resolve()),'ACTUAL_TOOL_REVIEW_REQUIRED')
+   launch_preconditions(ROOT);deployment=fresh_deploy_required(cfg)
+-  if block=='stress':require_gate(ROOT,'readiness')
++  if block in ('stress','calibration'):require_gate(ROOT,'readiness')
+   paths=protected_ledgers(cfg)
+   inputs=[Path(__file__).resolve(),PINS,rpath,ROOT/'config/campaign.json',ROOT/'evidence/source/freeze.json',ROOT/'evidence/build/manifest.json',ROOT/'evidence/qualification/telemetry-allocation-x86.json',ROOT/'evidence/raw'/f'{block}.jsonl',contained(ROOT,deployment['generation_index_ref']['path'])]
+   def callback(directory):
+@@ -212,13 +239,13 @@
+ 
+ def main():
+  global PINS,PINS_SHA
+- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--block',choices=('readiness','stress'));parser.add_argument('--apply',action='store_true');parser.add_argument('--review');parser.add_argument('--pins',type=Path);parser.add_argument('--pins-sha');parser.add_argument('--prepare-pins',action='store_true');args=parser.parse_args()
++ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--block',choices=('readiness','stress','calibration'));parser.add_argument('--apply',action='store_true');parser.add_argument('--review');parser.add_argument('--pins',type=Path);parser.add_argument('--pins-sha');parser.add_argument('--prepare-pins',action='store_true');args=parser.parse_args()
+  if args.prepare_pins:
+   need(not args.apply and not args.review and args.pins is None and args.pins_sha is None,'PREPARE_ONLY');result=prepare_pins()
+  else:
+   need(args.block is not None and args.pins is not None and isinstance(args.pins_sha,str) and len(args.pins_sha)==64,'EXACT_PINS_REQUIRED')
+   PINS=contained(ROOT,str(args.pins));PINS_SHA=args.pins_sha
+-  need(PINS.is_relative_to(ROOT/'evidence/qualification/calibration-zero-renewal-subjects-v4'),'PINS_NAMESPACE')
++  need(PINS.is_relative_to(ROOT/'evidence/qualification/calibration-zero-renewal-subjects-v5'),'PINS_NAMESPACE')
+   if args.apply:need(bool(args.review),'ROOT_REVIEW_REQUIRED');result=apply(args.block,args.review)
+   else:_,result=inspect(args.block)
+  print(json.dumps(result,sort_keys=True));return result

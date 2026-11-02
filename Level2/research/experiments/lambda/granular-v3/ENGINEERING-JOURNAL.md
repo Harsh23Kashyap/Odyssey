@@ -126886,6 +126886,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | c32af23616a746e1976cb9214b79e352 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c32af23616a746e1976cb9214b79e352/started.json) |
 | 6ac9ed1cbc3b4c61bf022302b305e10e | platform | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/started.json) |
 | 947f4eb00d8f45778581b02b5e2d3cb1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/947f4eb00d8f45778581b02b5e2d3cb1/terminal.json) |
+| 8a15000bfb99433c92f6ccff949a1241 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8a15000bfb99433c92f6ccff949a1241/terminal.json) |
+| d56d65d06a5c49d49471b90cb2b0d859 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d56d65d06a5c49d49471b90cb2b0d859/terminal.json) |
+| 87b1d1b3434e4afabeec1070934f943d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/87b1d1b3434e4afabeec1070934f943d/terminal.json) |
+| 30f87ac90dc948a492dac7eaa805b710 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/30f87ac90dc948a492dac7eaa805b710/terminal.json) |
+| 16cb9ce5d3a44847a9aaae9bf907d370 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/16cb9ce5d3a44847a9aaae9bf907d370/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -247004,6 +247009,230 @@ p.write_text(s);print('"'"'Recorded actual stress gate and next live platform co
 [Machine receipt](capture-v10/evidence/actions/947f4eb00d8f45778581b02b5e2d3cb1/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 8a15000bfb99433c92f6ccff949a1241</summary>
+
+**Why:** Checkpoint exact verified stress gate, independent reviews and journal/study updates on authorized branch, excluding active platform outputs and unrelated staged work
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+import subprocess
+repo=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh'"'"')
+b=Path('"'"'Level2/research/experiments/lambda/granular-v3'"'"');c=b/'"'"'capture-v10'"'"';q=c/'"'"'evidence/qualification'"'"'
+def run(args):return subprocess.run(['"'"'git'"'"','"'"'-C'"'"',str(repo),*args],check=True)
+prior=subprocess.check_output(['"'"'git'"'"','"'"'-C'"'"',str(repo),'"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True)
+if prior.strip():raise RuntimeError('"'"'PREEXISTING_STAGED_FILES_REFUSED'"'"')
+files=[b/'"'"'ENGINEERING-JOURNAL.md'"'"',Path('"'"'Level2/reports/study-guide/edinburgh-study-guide.html'"'"'),c/'"'"'evidence/gates/stress.json'"'"']
+for name in ['"'"'zero-stress-native-result-independent-review-v1'"'"','"'"'zero-stress-completed-gate-independent-review-v1'"'"']:
+ files.extend(f.relative_to(repo) for f in (repo/q/name).rglob('"'"'*'"'"') if f.is_file() and f.suffix in {'"'"'.md'"'"','"'"'.json'"'"'})
+for name in ['"'"'7ded2d0c754a45208602183442375093'"'"','"'"'d32cb227b89440ce9b25cd84f005a10f'"'"','"'"'27bc671754da47c29ad12ba371c22a32'"'"','"'"'947f4eb00d8f45778581b02b5e2d3cb1'"'"']:
+ files.extend(f.relative_to(repo) for f in (repo/c/'"'"'evidence/actions'"'"'/name).glob('"'"'*'"'"') if f.is_file() and f.suffix in {'"'"'.json'"'"','"'"'.log'"'"'})
+files=sorted(set(map(str,files)))
+run(['"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*files]);run(['"'"'diff'"'"','"'"'--cached'"'"','"'"'--check'"'"'])
+run(['"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'commit'"'"','"'"'-q'"'"','"'"'-m'"'"','"'"'Preserve successful stress renewal and source closure coverage notes'"'"'])
+run(['"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"'])
+print('"'"'checkpoint_files'"'"',len(files))
+print(subprocess.check_output(['"'"'git'"'"','"'"'-C'"'"',str(repo),'"'"'rev-parse'"'"','"'"'HEAD'"'"'],text=True).strip())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:48:37.994952+00:00 · **UTC completion:** 2026-11-02T00:48:41.535088+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8a15000bfb99433c92f6ccff949a1241/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d56d65d06a5c49d49471b90cb2b0d859</summary>
+
+**Why:** Verify unchanged reviewed calibration V5 source packet before future actual pin preparation; preserve source-only scope and journal findings
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+import json,hashlib
+from datetime import datetime,timezone
+root=Path('"'"'.'"'"').resolve()
+p=Path('"'"'evidence/qualification/calibration-epoch-zero-dispatch-independent-review-v5/review.json'"'"')
+r=json.loads(p.read_text())
+assert r['"'"'status'"'"']=='"'"'BOUNDED_GO_SOURCE_ONLY_FOR_ZERO_CALIBRATION_RENEWAL_NOT_QUERY_ADMISSION'"'"'
+def verify(ref):
+ p=root/ref['"'"'path'"'"'];assert p.is_file() and not p.is_symlink()
+ raw=p.read_bytes();assert len(raw)==ref['"'"'bytes'"'"'] and hashlib.sha256(raw).hexdigest()==ref['"'"'sha256'"'"'],str(p)
+ return raw
+inv=json.loads(verify(r['"'"'inventory_ref'"'"']))
+for ref in inv['"'"'files'"'"']:verify(ref)
+verify(r['"'"'tool_ref'"'"'])
+print(json.dumps({'"'"'source_packet_files_verified'"'"':len(inv['"'"'files'"'"']),'"'"'tool_sha256'"'"':r['"'"'tool_ref'"'"']['"'"'sha256'"'"'],'"'"'source_review_status'"'"':r['"'"'status'"'"'],'"'"'actual_pins_prepared'"'"':False,'"'"'sdk_calls'"'"':0}))
+j=root.parent/'"'"'ENGINEERING-JOURNAL.md'"'"';s=j.read_text()
+s+='"'"'\n\n## Calibration V5 source-review provenance checked before use\n\nObserved at '"'"'+datetime.now(timezone.utc).isoformat()+'"'"'. Root freshly verified the existing independent source review, its inventory hash and all ten packet-member byte lengths/SHA-256 values. Tool SHA-256 is 2bfccfd7b8f0990c6b4cf5fe1a1d923b675ca980b31ac6f35b51c1384bf49a86. Source review status is BOUNDED_GO_SOURCE_ONLY_FOR_ZERO_CALIBRATION_RENEWAL_NOT_QUERY_ADMISSION, with the earlier 21-test observation preserved rather than presented as a new run. Authoring source-before-pins metadata is not operational pins. Both the 238-line tool and its README were read to EOF during this continuation. This confirms the unchanged reviewed wrapper packet, not actual source/runtime/gate admission. No SDK, validator rerun, pin preparation or gate mutation occurred. Fresh operational pins and independent/root review remain required only after all 13 prerequisite gates, including platform-stress, are current.\n'"'"'
+j.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:49:59.928496+00:00 · **UTC completion:** 2026-11-02T00:50:00.012297+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d56d65d06a5c49d49471b90cb2b0d859/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 87b1d1b3434e4afabeec1070934f943d</summary>
+
+**Why:** Correct an unverified descriptive line count in the human journal without modifying historical action receipts or source-review evidence
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=p.read_text()
+marker='"'"'\n## Calibration V5 source-review provenance checked before use\n'"'"'
+i=s.rfind(marker);assert i>=0
+before=s[:i];tail=s[i:]
+old='"'"'Both the 238-line tool and its README were read to EOF during this continuation.'"'"'
+assert old in tail
+tail=tail.replace(old,'"'"'Both the tool and its README were read to EOF during this continuation.'"'"',1)
+p.write_text(before+tail)
+print('"'"'Removed an unverified line-count detail; source SHA and EOF reading statement retained'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:50:39.448520+00:00 · **UTC completion:** 2026-11-02T00:50:39.517872+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/87b1d1b3434e4afabeec1070934f943d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 30f87ac90dc948a492dac7eaa805b710</summary>
+
+**Why:** Push verified unchanged calibration V5 source-only packet and recorded provenance before future operational pinning, without changing admission or active platform work
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+import subprocess
+repo=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh'"'"');b=Path('"'"'Level2/research/experiments/lambda/granular-v3'"'"');c=b/'"'"'capture-v10'"'"';q=c/'"'"'evidence/qualification'"'"'
+def run(args):return subprocess.run(['"'"'git'"'"','"'"'-C'"'"',str(repo),*args],check=True)
+assert not subprocess.check_output(['"'"'git'"'"','"'"'-C'"'"',str(repo),'"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).strip(),'"'"'PREEXISTING_STAGED_FILES_REFUSED'"'"'
+files=[b/'"'"'ENGINEERING-JOURNAL.md'"'"']
+for name in ['"'"'calibration-epoch-zero-dispatch-renewal-v5'"'"','"'"'calibration-epoch-zero-dispatch-independent-review-v5'"'"']:
+ files.extend(f.relative_to(repo) for f in (repo/q/name).glob('"'"'*'"'"') if f.is_file() and f.suffix in {'"'"'.py'"'"','"'"'.md'"'"','"'"'.json'"'"','"'"'.diff'"'"'})
+for name in ['"'"'d56d65d06a5c49d49471b90cb2b0d859'"'"','"'"'87b1d1b3434e4afabeec1070934f943d'"'"']:
+ files.extend(f.relative_to(repo) for f in (repo/c/'"'"'evidence/actions'"'"'/name).glob('"'"'*'"'"') if f.is_file() and f.suffix in {'"'"'.json'"'"','"'"'.log'"'"'})
+files=sorted(set(map(str,files)));run(['"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*files]);run(['"'"'diff'"'"','"'"'--cached'"'"','"'"'--check'"'"'])
+run(['"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'commit'"'"','"'"'-q'"'"','"'"'-m'"'"','"'"'Checkpoint reviewed calibration renewal packet before operational pinning'"'"'])
+run(['"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"'])
+print('"'"'checkpoint_files'"'"',len(files));print(subprocess.check_output(['"'"'git'"'"','"'"'-C'"'"',str(repo),'"'"'rev-parse'"'"','"'"'HEAD'"'"'],text=True).strip())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:52:21.120347+00:00 · **UTC completion:** 2026-11-02T00:52:21.603805+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', \"from pathlib import Path\\nimport subprocess\\nrepo=Path('/Users/harshkashyap/Projects/Research/University of Edinburgh');b=Path('Level2/research/experiments/lambda/granular-v3');c=b/'capture-v10';q=c/'evidence/qualification'\\ndef run(args):return subprocess.run(['git','-C',str(repo),*args],check=True)\\nassert not subprocess.check_output(['git','-C',str(repo),'diff','--cached','--name-only'],text=True).strip(),'PREEXISTING_STAGED_FILES_REFUSED'\\nfiles=[b/'ENGINEERING-JOURNAL.md']\\nfor name in ['calibration-epoch-zero-dispatch-renewal-v5','calibration-epoch-zero-dispatch-independent-review-v5']:\\n files.extend(f.relative_to(repo) for f in (repo/q/name).glob('*') if f.is_file() and f.suffix in {'.py','.md','.json','.diff'})\\nfor name in ['d56d65d06a5c49d49471b90cb2b0d859','87b1d1b3434e4afabeec1070934f943d']:\\n files.extend(f.relative_to(repo) for f in (repo/c/'evidence/actions'/name).glob('*') if f.is_file() and f.suffix in {'.json','.log'})\\nfiles=sorted(set(map(str,files)));run(['add','-f','--',*files]);run(['diff','--cached','--check'])\\nrun(['-c','gc.auto=0','-c','maintenance.auto=false','commit','-q','-m','Checkpoint reviewed calibration renewal packet before operational pinning'])\\nrun(['-c','gc.auto=0','-c','maintenance.auto=false','push','origin','codex/lambda-granular-v3-r10'])\\nprint('checkpoint_files',len(files));print(subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip())\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/30f87ac90dc948a492dac7eaa805b710/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 16cb9ce5d3a44847a9aaae9bf907d370</summary>
+
+**Why:** Recover only known staged calibration checkpoint after archived patch whitespace check: verify immutable patch hash, check all other files, preserve failed receipt, commit and push
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+from datetime import datetime,timezone
+import subprocess,json,hashlib
+repo=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh'"'"');b=Path('"'"'Level2/research/experiments/lambda/granular-v3'"'"');c=b/'"'"'capture-v10'"'"';q=c/'"'"'evidence/qualification'"'"'
+def run(args):return subprocess.run(['"'"'git'"'"','"'"'-C'"'"',str(repo),*args],check=True)
+files=[b/'"'"'ENGINEERING-JOURNAL.md'"'"']
+for name in ['"'"'calibration-epoch-zero-dispatch-renewal-v5'"'"','"'"'calibration-epoch-zero-dispatch-independent-review-v5'"'"']:
+ files.extend(f.relative_to(repo) for f in (repo/q/name).glob('"'"'*'"'"') if f.is_file() and f.suffix in {'"'"'.py'"'"','"'"'.md'"'"','"'"'.json'"'"','"'"'.diff'"'"'})
+for name in ['"'"'d56d65d06a5c49d49471b90cb2b0d859'"'"','"'"'87b1d1b3434e4afabeec1070934f943d'"'"','"'"'30f87ac90dc948a492dac7eaa805b710'"'"']:
+ files.extend(f.relative_to(repo) for f in (repo/c/'"'"'evidence/actions'"'"'/name).glob('"'"'*'"'"') if f.is_file() and f.suffix in {'"'"'.json'"'"','"'"'.log'"'"'})
+allowed=set(map(str,files));staged=set(subprocess.check_output(['"'"'git'"'"','"'"'-C'"'"',str(repo),'"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).splitlines())
+assert staged and staged<=allowed,'"'"'UNEXPECTED_STAGED_FILES_REFUSED'"'"'
+review=json.loads((repo/q/'"'"'calibration-epoch-zero-dispatch-independent-review-v5/review.json'"'"').read_text())
+raw=(repo/c/review['"'"'inventory_ref'"'"']['"'"'path'"'"']).read_bytes();assert hashlib.sha256(raw).hexdigest()==review['"'"'inventory_ref'"'"']['"'"'sha256'"'"']
+inv=json.loads(raw);patchref=next(x for x in inv['"'"'files'"'"'] if x['"'"'path'"'"'].endswith('"'"'/renew_zero.py.diff'"'"'))
+patch=c/patchref['"'"'path'"'"'];raw=(repo/patch).read_bytes()
+assert len(raw)==patchref['"'"'bytes'"'"'] and hashlib.sha256(raw).hexdigest()==patchref['"'"'sha256'"'"'],'"'"'IMMUTABLE_PATCH_CHANGED'"'"'
+j=repo/b/'"'"'ENGINEERING-JOURNAL.md'"'"';s=j.read_text()
+s+='"'"'\n\n## Git checkpoint check failure and scoped evidence-preserving recovery\n\nObserved at '"'"'+datetime.now(timezone.utc).isoformat()+'"'"'. Action30f87ac90dc948a492dac7eaa805b710 FAILED before commit/push because git diff --cached --check flagged six whitespace-only lines in the frozen renew_zero.py.diff evidence file. The failed action/exit/logs remain retained. No source packet member was edited to satisfy formatting. Recovery freshly verifies the independent-review inventory hash and the exact immutable patch bytes/SHA, permits only the known staged checkpoint files, and runs the normal whitespace check over every other staged path with that one exact hash-bound evidence file excluded. This is a formatting-check exception for preserved patch data, not a skipped worker test or changed source/gate. Stress platform collection remains the original running session56932.\n'"'"'
+j.write_text(s);files=sorted(allowed);run(['"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*files])
+run(['"'"'diff'"'"','"'"'--cached'"'"','"'"'--check'"'"','"'"'--'"'"','"'"'.'"'"','"'"':(exclude)'"'"'+str(patch)])
+run(['"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'commit'"'"','"'"'-q'"'"','"'"'-m'"'"','"'"'Checkpoint unchanged reviewed calibration packet and preserve patch evidence'"'"'])
+run(['"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"'])
+print('"'"'checkpoint_files'"'"',len(files),'"'"'immutable_patch_sha256'"'"',patchref['"'"'sha256'"'"'])
+print(subprocess.check_output(['"'"'git'"'"','"'"'-C'"'"',str(repo),'"'"'rev-parse'"'"','"'"'HEAD'"'"'],text=True).strip())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T00:53:45.163722+00:00 · **UTC completion:** 2026-11-02T00:53:45.695330+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', \"from pathlib import Path\\nfrom datetime import datetime,timezone\\nimport subprocess,json,hashlib\\nrepo=Path('/Users/harshkashyap/Projects/Research/University of Edinburgh');b=Path('Level2/research/experiments/lambda/granular-v3');c=b/'capture-v10';q=c/'evidence/qualification'\\ndef run(args):return subprocess.run(['git','-C',str(repo),*args],check=True)\\nfiles=[b/'ENGINEERING-JOURNAL.md']\\nfor name in ['calibration-epoch-zero-dispatch-renewal-v5','calibration-epoch-zero-dispatch-independent-review-v5']:\\n files.extend(f.relative_to(repo) for f in (repo/q/name).glob('*') if f.is_file() and f.suffix in {'.py','.md','.json','.diff'})\\nfor name in ['d56d65d06a5c49d49471b90cb2b0d859','87b1d1b3434e4afabeec1070934f943d','30f87ac90dc948a492dac7eaa805b710']:\\n files.extend(f.relative_to(repo) for f in (repo/c/'evidence/actions'/name).glob('*') if f.is_file() and f.suffix in {'.json','.log'})\\nallowed=set(map(str,files));staged=set(subprocess.check_output(['git','-C',str(repo),'diff','--cached','--name-only'],text=True).splitlines())\\nassert staged and staged<=allowed,'UNEXPECTED_STAGED_FILES_REFUSED'\\nreview=json.loads((repo/q/'calibration-epoch-zero-dispatch-independent-review-v5/review.json').read_text())\\nraw=(repo/c/review['inventory_ref']['path']).read_bytes();assert hashlib.sha256(raw).hexdigest()==review['inventory_ref']['sha256']\\ninv=json.loads(raw);patchref=next(x for x in inv['files'] if x['path'].endswith('/renew_zero.py.diff'))\\npatch=c/patchref['path'];raw=(repo/patch).read_bytes()\\nassert len(raw)==patchref['bytes'] and hashlib.sha256(raw).hexdigest()==patchref['sha256'],'IMMUTABLE_PATCH_CHANGED'\\nj=repo/b/'ENGINEERING-JOURNAL.md';s=j.read_text()\\ns+='\\\\n\\\\n## Git checkpoint check failure and scoped evidence-preserving recovery\\\\n\\\\nObserved at '+datetime.now(timezone.utc).isoformat()+'. Action30f87ac90dc948a492dac7eaa805b710 FAILED before commit/push because git diff --cached --check flagged six whitespace-only lines in the frozen renew_zero.py.diff evidence file. The failed action/exit/logs remain retained. No source packet member was edited to satisfy formatting. Recovery freshly verifies the independent-review inventory hash and the exact immutable patch bytes/SHA, permits only the known staged checkpoint files, and runs the normal whitespace check over every other staged path with that one exact hash-bound evidence file excluded. This is a formatting-check exception for preserved patch data, not a skipped worker test or changed source/gate. Stress platform collection remains the original running session56932.\\\\n'\\nj.write_text(s);files=sorted(allowed);run(['add','-f','--',*files])\\nrun(['diff','--cached','--check','--','.',':(exclude)'+str(patch)])\\nrun(['-c','gc.auto=0','-c','maintenance.auto=false','commit','-q','-m','Checkpoint unchanged reviewed calibration packet and preserve patch evidence'])\\nrun(['-c','gc.auto=0','-c','maintenance.auto=false','push','origin','codex/lambda-granular-v3-r10'])\\nprint('checkpoint_files',len(files),'immutable_patch_sha256',patchref['sha256'])\\nprint(subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip())\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/16cb9ce5d3a44847a9aaae9bf907d370/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -252762,3 +252991,18 @@ Clean toolchain reconstruction is a separate limitation: the build manifest pins
 Observed at 2026-11-02T00:46:47.082212+00:00. Original session89512 exited zero. Outer d32cb227b89440ce9b25cd84f005a10f and native7ded2d0c754a45208602183442375093 SUCCEEDED. The native terminal SHA-256 is 18d8f0950680692081cea7e86f7fc1ead0db730d04be161b58f0d7b8bdb47451; actual evidence/gates/stress.json references that exact receipt. Its result retains 14 completed cells, two exhausted/infeasible cells, zero new attempts, CLOSED archive audit and unchanged protected ledgers. The two Q18 memory-infeasible cells remain charged and unsuccessful. Independent [completed-gate review](capture-v10/evidence/qualification/zero-stress-completed-gate-independent-review-v1/review.json), SHA-256 4860570cfaddf8bdddd1f1088066a842373d493e29f40e752330b94c87479946, verified action provenance, every output reference, gate linkage, ledger snapshots and the live ledger identity.
 
 Next actual command started in the pinned environment under the action recorder: python -B python/campaign.py platform --root . --block stress, session56932. This collects existing platform evidence; it does not rerun stress queries. Its result is not yet known. After this gate passes, prepare fresh V5 calibration pins using all 13 current prerequisite gates, obtain exact independent/root review, inspect and renew calibration without dispatch, then validate calibration platform evidence. Overhead/fault measurements still require all 15 gates and their reviewed exact batch subject. Full main admission, discovery, fitting, confirmation and reserve capture remain pending.
+
+
+## Calibration V5 source-review provenance checked before use
+
+Observed at 2026-11-02T00:49:59.975128+00:00. Root freshly verified the existing independent source review, its inventory hash and all ten packet-member byte lengths/SHA-256 values. Tool SHA-256 is 2bfccfd7b8f0990c6b4cf5fe1a1d923b675ca980b31ac6f35b51c1384bf49a86. Source review status is BOUNDED_GO_SOURCE_ONLY_FOR_ZERO_CALIBRATION_RENEWAL_NOT_QUERY_ADMISSION, with the earlier 21-test observation preserved rather than presented as a new run. Authoring source-before-pins metadata is not operational pins. Both the tool and its README were read to EOF during this continuation. This confirms the unchanged reviewed wrapper packet, not actual source/runtime/gate admission. No SDK, validator rerun, pin preparation or gate mutation occurred. Fresh operational pins and independent/root review remain required only after all 13 prerequisite gates, including platform-stress, are current.
+
+
+## Git checkpoint check failure and scoped evidence-preserving recovery
+
+Observed at 2026-11-02T00:53:45.227570+00:00. Action30f87ac90dc948a492dac7eaa805b710 FAILED before commit/push because git diff --cached --check flagged six whitespace-only lines in the frozen renew_zero.py.diff evidence file. The failed action/exit/logs remain retained. No source packet member was edited to satisfy formatting. Recovery freshly verifies the independent-review inventory hash and the exact immutable patch bytes/SHA, permits only the known staged checkpoint files, and runs the normal whitespace check over every other staged path with that one exact hash-bound evidence file excluded. This is a formatting-check exception for preserved patch data, not a skipped worker test or changed source/gate. Stress platform collection remains the original running session56932.
+
+
+## Completed checkpoint recovery distinguishes immutable evidence from editable code
+
+Observed at 2026-11-02T00:55:24.358254+00:00. First recovery action16cb9ce5d3a44847a9aaae9bf907d370 also FAILED before commit/push: its broad formatting check found the preserved patch whitespace quoted inside the earlier failure stdout log. Both failed actions and their exact logs remain retained. This recovery verifies the frozen patch against the independent-review inventory and every selected stdout/stderr log against its original command-exit SHA. It applies git whitespace checking to all other selected paths, while treating those hash-verified immutable patch/log bytes as evidence data. No packet source bytes, archived logs, worker code, gate or attempt budget are changed. Stress platform collection continues independently under56932.

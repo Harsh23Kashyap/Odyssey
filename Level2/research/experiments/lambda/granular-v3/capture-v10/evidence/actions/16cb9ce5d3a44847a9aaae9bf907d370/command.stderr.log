@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 21, in <module>
+    run(['diff','--cached','--check','--','.',':(exclude)'+str(patch)])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 5, in run
+    def run(args):return subprocess.run(['git','-C',str(repo),*args],check=True)
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/Users/harshkashyap/Projects/Research/University of Edinburgh', 'diff', '--cached', '--check', '--', '.', ':(exclude)Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v5/renew_zero.py.diff']' returned non-zero exit status 2.

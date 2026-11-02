@@ -1,0 +1,12 @@
+{
+  "status": "SYNTHETIC_SOURCE_TESTS_ONLY",
+  "passed": 21,
+  "seconds": 0.178,
+  "warnings_as_errors": true,
+  "tool_chunk": "a61e7c",
+  "scope": "16inherited zero/reserve/split/result fixtures plus5calibration tests; native epoch/source/budget/SDK boundaries explicitly seamed",
+  "initial_harness_failures": [
+    "Inherited split fixture lacked newly requiredSTOP/order/calibration/gate files; fixture augmented with synthetic files and explicit require_gate seam",
+    "New test source spacing syntax corrected beforefreeze; no productionchange"
+  ]
+}

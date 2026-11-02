@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+    files=sorted(set(map(str,files)));run(['add','-f','--',*files]);run(['diff','--cached','--check'])
+                                                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 4, in run
+    def run(args):return subprocess.run(['git','-C',str(repo),*args],check=True)
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/Users/harshkashyap/Projects/Research/University of Edinburgh', 'diff', '--cached', '--check']' returned non-zero exit status 2.

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "from pathlib import Path\np=Path('../ENGINEERING-JOURNAL.md');s=p.read_text()\nmarker='\\n## Calibration V5 source-review provenance checked before use\\n'\ni=s.rfind(marker);assert i>=0\nbefore=s[:i];tail=s[i:]\nold='Both the 238-line tool and its README were read to EOF during this continuation.'\nassert old in tail\ntail=tail.replace(old,'Both the tool and its README were read to EOF during this continuation.',1)\np.write_text(before+tail)\nprint('Removed an unverified line-count detail; source SHA and EOF reading statement retained')\n"
+  ],
+  "completed_utc_ns": 1793580639516850000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "96a87dfcc2237d646f2ba75a71e624738536ff7387c38adb9fcbd808cd67f69e"
+}

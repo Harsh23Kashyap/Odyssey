@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "from pathlib import Path\nimport subprocess\nrepo=Path('/Users/harshkashyap/Projects/Research/University of Edinburgh');b=Path('Level2/research/experiments/lambda/granular-v3');c=b/'capture-v10';q=c/'evidence/qualification'\ndef run(args):return subprocess.run(['git','-C',str(repo),*args],check=True)\nassert not subprocess.check_output(['git','-C',str(repo),'diff','--cached','--name-only'],text=True).strip(),'PREEXISTING_STAGED_FILES_REFUSED'\nfiles=[b/'ENGINEERING-JOURNAL.md']\nfor name in ['calibration-epoch-zero-dispatch-renewal-v5','calibration-epoch-zero-dispatch-independent-review-v5']:\n files.extend(f.relative_to(repo) for f in (repo/q/name).glob('*') if f.is_file() and f.suffix in {'.py','.md','.json','.diff'})\nfor name in ['d56d65d06a5c49d49471b90cb2b0d859','87b1d1b3434e4afabeec1070934f943d']:\n files.extend(f.relative_to(repo) for f in (repo/c/'evidence/actions'/name).glob('*') if f.is_file() and f.suffix in {'.json','.log'})\nfiles=sorted(set(map(str,files)));run(['add','-f','--',*files]);run(['diff','--cached','--check'])\nrun(['-c','gc.auto=0','-c','maintenance.auto=false','commit','-q','-m','Checkpoint reviewed calibration renewal packet before operational pinning'])\nrun(['-c','gc.auto=0','-c','maintenance.auto=false','push','origin','codex/lambda-granular-v3-r10'])\nprint('checkpoint_files',len(files));print(subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip())\n"
+  ],
+  "completed_utc_ns": 1793580741602730000,
+  "exit_code": 1,
+  "stderr_sha256": "11f2639931e6d9aa9eb999c68db0821f9c7afe7a0dd3611b5661201ad8997e22",
+  "stdout_sha256": "7b397eed843af5c5c1b394df8381e52eec4bc67b73da3ee87e0af2787fcad30f"
+}
