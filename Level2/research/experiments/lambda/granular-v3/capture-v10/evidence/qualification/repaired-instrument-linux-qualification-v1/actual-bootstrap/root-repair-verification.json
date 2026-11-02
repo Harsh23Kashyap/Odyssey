@@ -1,0 +1,45 @@
+{
+  "status": "ROOT_REPAIRED_SOURCE_AND_LOCAL_MOCK_CHECKS_ONLY_NOT_STAGED_OR_EXECUTED",
+  "files": {
+    "full_bootstrap_container.py": {
+      "bytes": 43371,
+      "sha256": "bef16ec05793abd508219803c52f580139c1e7cb4f0220d2f628d3352a25ddbd"
+    },
+    "full_bootstrap_fixture.py": {
+      "bytes": 27775,
+      "sha256": "6752631f1d823ecad989c96328682c3f48f4c52d5cf247b4b522a53e3f40b161"
+    },
+    "guest_second_run.sh": {
+      "bytes": 8231,
+      "sha256": "f02e723db7517af9f66bfedcf3260c75673bc4bc4fe4488d56e08e5e80e8b1e6"
+    },
+    "prepare.py": {
+      "bytes": 13583,
+      "sha256": "3a3602f26624efba162fab059a4f83766f91b9f0ac2071fa5196478416a7382f"
+    },
+    "seed-user-data.yaml": {
+      "bytes": 391,
+      "sha256": "ba59a286fa3973e360347ddb318ecbb76975fef87c93e9a71413f0e64b55a1dd"
+    },
+    "stage.py": {
+      "bytes": 4911,
+      "sha256": "14e9f5a396420b1b6631db13d759205d0c14c03dd1e99d0d867a57e4eb3a9daa"
+    },
+    "vm_prepare.py": {
+      "bytes": 14392,
+      "sha256": "f31d1e6baf51a18020babb0e5e3816735a0d739d9c2b5938a31bc45e7db5ec7f"
+    }
+  },
+  "passing_actions": [
+    "248e18197a054c258a99deff249110fd",
+    "c43746d329804a8c9e9915dac1c747ff"
+  ],
+  "runtime_qualification": false,
+  "source_freeze": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "remaining": [
+    "stage and verify exact manifests",
+    "independent VM launch review",
+    "current-binary Linux actual bootstrap execution",
+    "warm protocol build and matrix"
+  ]
+}

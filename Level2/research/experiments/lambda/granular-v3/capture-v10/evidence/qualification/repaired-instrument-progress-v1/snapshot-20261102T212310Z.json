@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-11-02T21:23:10.244300+00:00",
+  "classification": "LIVE_RESTORE_PARTIAL_NOT_QUALIFIED",
+  "restore_session": 65926,
+  "partial_files": [
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img.restore-partial-12134",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2.restore-partial-12134",
+      "bytes": 421527552
+    }
+  ],
+  "free_bytes": 53918982144,
+  "git_head": "c11e89d6c4957852e18c105f3d5fdef6db820e3f",
+  "full_phase_complete": false,
+  "discovery_started": false,
+  "reserve_inspected": false,
+  "next_dependency": "Complete archive/member proof and restore, then fresh current-build Linux qualification"
+}

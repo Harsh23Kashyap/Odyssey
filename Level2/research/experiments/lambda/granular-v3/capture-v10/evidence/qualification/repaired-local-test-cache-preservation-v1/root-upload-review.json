@@ -1,0 +1,22 @@
+{
+  "status": "GO_BOUNDED_CACHE_UPLOAD_ONLY",
+  "reviewed_scripts": {
+    "native_copy.py": "e3a4ef9216905036e5cc8a8a5d1ecd71b7cb66af7a11881f6523e89bc1884710",
+    "reclaim.py": "8bc1dc8cc32be71c133be1e2e4363eda366833fbe0b57a9c5f343073d83655f1",
+    "test_regenerate.py": "0c30775cd88b3f668a71cc0b1131ab83373bb9eab1423250358bc32b05916cfa",
+    "stream.py": "715bd27d6ea7f5411840fd8ffc5f3ff3f22e1fba77ba23b18148d14b2fd732ec",
+    "replay.py": "dab41f71a317e82f47af42fa385b5fd807ea7cb1159e0005e979aee370bf2b4a",
+    "regenerate.py": "0a2ab5711cc59c128ebaec2605b56aad05ceab444c014d4930f671a6f93ad339",
+    "prepare.py": "7dee27677a282a9ca5d0f5df6bae3162ddea5dd323e05c54499e9260a85af693"
+  },
+  "source_freeze": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "source_inventory_sha256": "bc36e12b175281c0df91464d968e67c7233fb44c5cb84f676b34b7e6e24351ef",
+  "scope": "S3-preserve exact local test cache with bounded8MiBparts and no diskarchive; originals retained",
+  "reclaim_authorized": false,
+  "required_after_upload": [
+    "native FULL_OBJECTSHA copy",
+    "byte identical local allmember replay",
+    "independent exactreclaim authorization"
+  ],
+  "lambda_dispatch": false
+}

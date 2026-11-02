@@ -1,0 +1,30 @@
+{
+  "status": "CHANGES_REQUIRED_NOT_EXECUTED",
+  "observed_utc": "2026-11-02T21:27:09.381320+00:00",
+  "reviewed_source_sha256": "efc1abad714e2887fbc8d1187ddaaec4177cf0fc601b47bba70901ba7d42e22e",
+  "findings": [
+    {
+      "id": "timeout",
+      "detail": "180 second limit cannot accommodate20paced13secondrounds plus startup/drain."
+    },
+    {
+      "id": "output_bound",
+      "detail": "communicate with PIPE retains unbounded stdout/stderr; require bounded durable drain."
+    },
+    {
+      "id": "descendants",
+      "detail": "leaderpoll/wait cannot establish ownedgroup termination; reuse reviewed group-aware guard."
+    },
+    {
+      "id": "failure_acceptance",
+      "detail": "Fault booleans alone do not prove exercised typed failure or currentbuild identities."
+    },
+    {
+      "id": "result_bound",
+      "detail": "Cap result JSON before reading."
+    }
+  ],
+  "sent_to_implementer": true,
+  "vm_started": false,
+  "admission_granted": false
+}

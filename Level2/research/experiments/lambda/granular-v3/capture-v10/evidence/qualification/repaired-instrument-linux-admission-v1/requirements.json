@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "REQUIREMENTS_PENDING_EXECUTION_NOT_ADMISSION",
+  "created_utc": "2026-11-02T21:24:07.670558+00:00",
+  "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "helper_rlimit_as_bytes": 41943040,
+  "telemetry_total_budget_bytes": 67108864,
+  "worker_telemetry_budget_bytes": 16777216,
+  "margin_bytes": 8388608,
+  "producer_wait_max_ms": 100,
+  "host_disk_floor_bytes": 51539607552,
+  "checks": [
+    {
+      "id": "actual_bootstrap_full_trace",
+      "requirement": "Run the canonical current x86 bootstrap with current helper/launcher, real DataFusion Q6 input, verify correctness and complete trace artifacts.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "warm_trace_on",
+      "requirement": "Current-source protocol pressure companion: 20 paced sessions in one helper process; actual session identities and complete traces, no denied allocations.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "warm_trace_off",
+      "requirement": "Explicit tracing-disabled comparator: 20 paced sessions in one helper process; zero detailed events and settled artifact receipts.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "fresh_controls",
+      "requirement": "Two fresh-process controls per declared treatment; record actual process identities.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "whole_memory_scope",
+      "requirement": "Enforce helper 40 MiB whole-process address-space cap including SDK/TLS/runtime; worker telemetry 16 MiB fixed heap plus separately justified 8 MiB margin. Report process scopes and evidence; never treat Docker 768 MiB as this proof.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "producer_wait",
+      "requirement": "Validate the frozen maximum 100 ms recorder producer wait and retain actual wait/capacity outcomes.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "failure_teardown",
+      "requirement": "Run a separate bounded sink/capacity failure, preserve partial artifacts and typed outcomes, prove no false complete receipt or unjoined replacement.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "archive_identity",
+      "requirement": "Hash bind source, binaries, fixture scripts, all outcomes, traces and VM environment; preserve failures.",
+      "state": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "cloud_admission",
+      "requirement": "Only after reviewed Linux qualification, evaluate the affected deployed readiness/overhead gates; this offline contract cannot authorize deployment or main dispatch.",
+      "state": "PENDING",
+      "evidence": []
+    }
+  ],
+  "main_dispatch_authorized": false,
+  "reserve_access_authorized": false
+}

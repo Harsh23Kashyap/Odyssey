@@ -1,0 +1,67 @@
+{
+  "admission_checklist_path": "evidence/qualification/repaired-instrument-linux-admission-v1/requirements.json",
+  "admission_checklist_sha256": "69bd32bc2e7894feda13943e687e514922f4ea439fbbf8d48c9512d19af31875",
+  "aws_called": false,
+  "copied_rebound_files": {
+    "full_bootstrap_container.py": {
+      "bytes": 43371,
+      "sha256": "bef16ec05793abd508219803c52f580139c1e7cb4f0220d2f628d3352a25ddbd"
+    },
+    "full_bootstrap_fixture.py": {
+      "bytes": 27761,
+      "sha256": "7c9655d9352ec3a5a947e88d708612860cb9d47d10d09db2e4955a525568a809"
+    },
+    "guest_second_run.sh": {
+      "bytes": 8155,
+      "sha256": "2528e1358a11129b932386f4e0b13f452ca1853ef413de8439730bcb7854ed65"
+    },
+    "vm_prepare.py": {
+      "bytes": 12906,
+      "sha256": "067333277f70e5e42944091382d043a1a22d081d2fe90065a928be3c898800d7"
+    }
+  },
+  "current_artifacts": {
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "helper_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "layer_zip_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "worker_zip_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+  },
+  "current_build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "current_source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "disk_policy": {
+    "floor_bytes": 51539607552,
+    "start_headroom_bytes": 1073741824,
+    "stop_headroom_bytes": 536870912
+  },
+  "docker_started": false,
+  "memory_policy": {
+    "helper_rlimit_as_bytes": 41943040,
+    "margin_bytes": 8388608,
+    "producer_wait_ms": 100,
+    "total_telemetry_budget_bytes": 67108864,
+    "worker_heap_bytes": 16777216
+  },
+  "schema_version": 1,
+  "staging_status": "NOT_MATERIALIZED_DISK_HEADROOM_REQUIRED",
+  "status": "SOURCE_TEMPLATES_BOUND_CURRENT_BUILD_PREPARATION_NOT_STAGED",
+  "template_sources": {
+    "full_bootstrap_container.py": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v6/full_bootstrap_container.py",
+      "sha256": "bef16ec05793abd508219803c52f580139c1e7cb4f0220d2f628d3352a25ddbd"
+    },
+    "full_bootstrap_fixture.py": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v6/full_bootstrap_fixture.py",
+      "sha256": "30c186d03abd08adba199d5f1d0aa0423722624aa1569f997b165199a34cc26c"
+    },
+    "guest_second_run.sh": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v6/guest_second_run.sh",
+      "sha256": "95b51ae0e9bcc896924b9b1922a8db126d390e7c9b7bca3cd01458d4cf74158e"
+    },
+    "prepare_second_boot.py": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v6/prepare_second_boot.py",
+      "sha256": "067333277f70e5e42944091382d043a1a22d081d2fe90065a928be3c898800d7"
+    }
+  },
+  "vm_started": false
+}\n\n

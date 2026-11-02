@@ -1,0 +1,24 @@
+{
+  "fixture_scope": "actual canonical bootstrap Q6 using current artifact identities with no-network local Runtime/Telemetry/S3 mocks",
+  "known_gaps": [
+    "No warm-trace-on/off 20-session matrix in this packet",
+    "No two-fresh-process controls in this packet",
+    "No separate bounded fault injection/teardown run",
+    "768 MiB Docker budget is not a combined 64 MiB proof",
+    "The 100 ms producer-wait outcome and 8 MiB margin require separate current-source evidence"
+  ],
+  "requirements_pending": [
+    "actual_bootstrap_full_trace",
+    "warm_trace_on",
+    "warm_trace_off",
+    "fresh_controls",
+    "whole_memory_scope",
+    "producer_wait",
+    "failure_teardown",
+    "archive_identity",
+    "cloud_admission"
+  ],
+  "schema_version": 1,
+  "status": "BINDINGS_READY_ADMISSION_PENDING",
+  "timeout_cleanup": "New runner attempts bounded docker rm --force on its unique container and preserves the run directory/logs; root review required before execution"
+}\n\n
