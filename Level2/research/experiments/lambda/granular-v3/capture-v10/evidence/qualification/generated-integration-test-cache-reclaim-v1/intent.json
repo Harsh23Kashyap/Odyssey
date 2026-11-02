@@ -1,0 +1,25 @@
+{
+  "status": "STARTED",
+  "scope": "Only two generated integration-test executables; no production worker/extension, source, input, result, log or trace deletion",
+  "files": [
+    {
+      "path": "target/debug/deps/rust_instrumentation_fixture-fe864aee77833394",
+      "bytes": 215435840,
+      "sha256": "dc2ddb4c4ece442096cdcef19b6b635a11305d1aabd4d4272d5e83c87b8c6c6d",
+      "inode": 130607908,
+      "test_source": "tests/rust_instrumentation_fixture.rs",
+      "test_source_sha256": "797b5986d29b1b2d58f56e2a198d9cecd5c0f05ca11842a0d6216feafe948a2c"
+    },
+    {
+      "path": "target/debug/deps/execute_result_allocator_ownership-1a9f3b4e18da4da4",
+      "bytes": 213640480,
+      "sha256": "dd4c952249669d65edd013d4d229a8fd75ba36d82468174f53153c7b6ef56c7d",
+      "inode": 130602955,
+      "test_source": "tests/execute_result_allocator_ownership.rs",
+      "test_source_sha256": "7c447b36f5c5f87b4a0552084084ecf50612b08ba1dccab63d91b56a7efd5137"
+    }
+  ],
+  "protected": {
+    "target/debug/telemetry-extension": "d8632ece7840082e0b2c79bc88c55e657d1a9842c059a496f66b39de954f15fb"
+  }
+}

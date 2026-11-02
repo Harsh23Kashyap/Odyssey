@@ -1,0 +1,91 @@
+{
+  "actual_s3_module": true,
+  "actual_s3_upload_path_helper": true,
+  "autobins": false,
+  "autolib": false,
+  "cached_completion_guard": {
+    "cold_build_start_margin_bytes": 1073741824,
+    "compiled": false,
+    "hard_floor_bytes": 51539607552,
+    "prior_v2_result_sha256": "fe082a6ac74aecdbc63a3d6903380cffcbe57165319118d52761360d50f151d8",
+    "reuse_scope": "verified compiled dependency cache only; no sources or test results reused",
+    "start_margin_bytes": 805306368,
+    "stop_margin_bytes": 536870912,
+    "target_cache_reference_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/remote-trace-session-lifecycle-candidate-v2/native-helper-test-harness-v3/source-history/v2-target-cache-reference.json",
+    "target_cache_reference_sha256": "df82061e1b8252d502da74796df7136027fdba0d08065ad284bf40ff9badff9e",
+    "target_index_sha256": "4fe660395bc1014729de264d0575db1b6c243972dac7a3e4d9a2a16ba5cc9ceb"
+  },
+  "candidate_source_hashes": {
+    "remote_trace_session.rs": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49",
+    "worker_chunk_ipc.rs": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+  },
+  "cargo_lock_sha256": "3284c18bebe799e2076370e3f0aa836bc5892eca5598c5642e0b6f67b628aab0",
+  "cargo_toml_sha256": "9889e6340900efb8a1f69386f9340d843b705ded5028febd4602818e36d47ff1",
+  "classification": "MINIMAL_HELPER_TEST_HARNESS_V3_SOURCE_AND_LOCK_ONLY_CACHED_COMPLETION_GUARD_NOT_COMPILED",
+  "compiled": false,
+  "config_files": {
+    "telemetry-allocation-contract-v2.json": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+    "telemetry-memory-pool-v1.json": "bb71f8c9a3c66ad68ee869759c439dea02d03bab7be4bb4f06cd811b3aa5a4ff"
+  },
+  "crate_sources": {
+    "granular-trace": {
+      "Cargo.lock": "0060004431b270f391b819a4cbf4cac754773b5f9bbe976b60f01c765508bc6a",
+      "Cargo.toml": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39",
+      "src/arena.rs": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+      "src/lib.rs": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd",
+      "src/memory_pool.rs": "348b04e448e39bc07af848f66cc44808a336a0f18cc4a999590814caf8d1e7a1",
+      "src/tests.rs": "41408c10af63a5a16b50bbc7ce40becd3cdf741ccea37f8ad1c80ac4a8caad2a",
+      "src/wire.rs": "f4f07ff11c86482cb351a81131ff15d2c2ca77bfd2460b47aac274012b4bbb68",
+      "tests/fixtures/q9-metadata-329.json": "0f136906adf5a3dae1a5c526dd825197a05b7e654aea055c7dda7bba27dca005"
+    },
+    "telemetry-fixed-heap": {
+      "Cargo.lock": "54a5d2c71e817b16e1e0a1a5d78b5f3dd65c3b5ca18ca77e0baafce3eb3772f6",
+      "Cargo.toml": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec",
+      "README.md": "171c889bae057895e91af8216a6b695d1197f5911acbce9cea35c7ccd6b4e93b",
+      "src/bin/heap_qualify.rs": "94fbc519d79845e00742bd79877ce683155e812bb79c96d2333b03c5b055afda",
+      "src/lib.rs": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    "telemetry-shared-ring": {
+      "Cargo.lock": "0d2d372f81d2517d1ebf15baac7b67b96439bfa39e2474026fbfc1cd3aed0c03",
+      "Cargo.toml": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43",
+      "README.md": "acd2f45c21a82da6edfc50c0fb0910bb4b896f3647eea63f64aa7118e52ff5df",
+      "src/bin/ring_qualify.rs": "09b2470f7f065ca6a1709b061137112cfd37e149c9ce987a6e919bcda536e68a",
+      "src/lib.rs": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    }
+  },
+  "disk_floor_bytes": 51539607552,
+  "harness": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/remote-trace-session-lifecycle-candidate-v2/native-helper-test-harness-v3",
+  "include_str_include_bytes_and_external_imports_scanned": true,
+  "original_lock_sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b",
+  "original_package_ids": 450,
+  "package_ids": 249,
+  "package_ids_subset_of_original_lock": true,
+  "revision": 3,
+  "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "root_helper_source_slice_sha256": "c7e232ee769ca47565c6be713cb422c8383247cf48ce95c10ff7cd55ea36fdd8",
+  "runner": {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/remote-trace-session-lifecycle-candidate-v2/run_helper_tests_v3_guarded.py",
+    "sha256": "57dac106e6197a5efa84801d014161001dd66ccb1881c57e60d099486b70453f"
+  },
+  "source_closure_scan_sha256": "dab52c9e4331f887eec5f8c3143f4ae0ae12065bbd16a441a57ac6ed8687cdaf",
+  "source_files": {
+    "src/bin/remote_trace_session.rs": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49",
+    "src/bin/telemetry_extension.rs": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e",
+    "src/bin/telemetry_extension_allocator.rs": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6",
+    "src/bin/telemetry_extension_main.rs": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+    "src/bin/telemetry_process_limit.rs": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+    "src/collector_s3.rs": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872",
+    "src/resources.rs": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+    "src/resources/target_process.rs": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54",
+    "src/s3.rs": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154",
+    "src/worker_chunk_ipc.rs": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+  },
+  "target_cache_reference": {
+    "description": "existing v2 compiler artifacts reused only as Cargo cache; not copied source",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/remote-trace-session-lifecycle-candidate-v2/native-helper-test-harness/target"
+  },
+  "test_profiles_debug0_nonincremental": true,
+  "ureq": "=3.1.4 default-features=false optional and activated by lambda feature",
+  "vendor_reference": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor",
+  "vendor_source_manifest_sha256": "db95fca02b22d87cf95db95d55df63baf22eda770f470aa329148678bf0dedbc"
+}

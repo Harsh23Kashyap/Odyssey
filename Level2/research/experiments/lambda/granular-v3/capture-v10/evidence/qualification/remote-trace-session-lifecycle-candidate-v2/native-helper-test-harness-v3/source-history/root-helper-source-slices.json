@@ -1,0 +1,25 @@
+{
+  "actual_s3_module": {
+    "path": "src/s3.rs",
+    "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+  },
+  "slices": {
+    "InputFile": {
+      "line_end": 371,
+      "line_start": 360,
+      "sha256": "d8158af49347125cb1d2d40bae1b310b9eca2ff4ed08e1eda33613052fc0137b"
+    },
+    "elapsed": {
+      "line_end": 295,
+      "line_start": 293,
+      "sha256": "9ff956befc8e26c2a52f8e3de5568d2208d1010ce3b8bff10885c0e349d1b127"
+    },
+    "traced_and_sha256": {
+      "line_end": 222,
+      "line_start": 213,
+      "sha256": "faddf33e9c853762f207c36aebe0317f8fc837a007ee16276ab20e1f7be4c3e9"
+    }
+  },
+  "source": "src/lib.rs",
+  "source_sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+}

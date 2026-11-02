@@ -1,0 +1,12 @@
+{
+  "status": "ROOT_CACHED_COMPLETION_REVIEW_PASSED",
+  "runner_sha256": "57dac106e6197a5efa84801d014161001dd66ccb1881c57e60d099486b70453f",
+  "harness_manifest_sha256": "06da4b78beebb1cfa0ed55b0f66736aef7278eadc88cf69f7d2f273e03744bc8",
+  "actual_s3_and_config_sources": true,
+  "locked_package_subset": true,
+  "free_before_bytes": 52374384640,
+  "hard_floor_bytes": 51539607552,
+  "cached_start_margin_bytes": 805306368,
+  "stop_margin_bytes": 536870912,
+  "scope": "Local candidate Rust tests only; no campaign admission or canonical release claim"
+}

@@ -1,0 +1,99 @@
+{
+  "actual_run": {
+    "action_exit_code": 0,
+    "action_id": "989675fffaf242b5a349c57137714ecd",
+    "action_terminal_status": "SUCCEEDED",
+    "cargo_log_path": "evidence/qualification/remote-trace-session-lifecycle-candidate-v2/helper-test-v3-cargo.log",
+    "cargo_log_sha256": "b28b776627cc95b1b770fd495699c3bb09dafb0c275c30b9e8f008b697559ca3",
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--features",
+      "lambda",
+      "--bin",
+      "telemetry-extension",
+      "remote_trace_session::tests::",
+      "--",
+      "--test-threads=1"
+    ],
+    "failed": 0,
+    "filtered_out": 53,
+    "guard_exit_code": 0,
+    "host_supervision_outcome": "CargoExited",
+    "ignored": 0,
+    "measured": 0,
+    "passed": 24,
+    "runner_result_path": "evidence/qualification/remote-trace-session-lifecycle-candidate-v2/helper-test-v3-result.json",
+    "runner_result_sha256": "28aff4cace77d7271a0070692a892ee37052ecd257e2e8a89f7718e563ea7e01",
+    "stopped_for_margin": false,
+    "test_count": 24,
+    "test_elapsed_seconds": 0.08,
+    "timed_out": false
+  },
+  "candidate": "remote-trace-session-lifecycle-candidate-v2",
+  "claim_scope": {
+    "not_established": [
+      "canonical release build or deployment qualification",
+      "AWS/Lambda execution or real SDK/S3 behavior",
+      "Linux x86 runtime memory qualification or physical RSS cap",
+      "full source tree/runtime integration beyond the minimal helper test harness",
+      "campaign or readiness gate eligibility"
+    ],
+    "valid": "24 local candidate Rust tests passed with exact reviewed source and manifest pins; disk supervision stayed above floor and did not time out."
+  },
+  "configured_memory_accounting": {
+    "allocation_gate": "NOT_MET",
+    "combined_envelope_bytes": 67108864,
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "physical_rss_hard_cap": false,
+    "qualification_note": "These are pinned configuration values. This host-native Rust unit test run did not exercise the pinned Linux x86 RLIMIT_AS/runtime memory qualification or prove the 64 MiB allocation gate.",
+    "shared_ring_mapping_bytes": 1052672,
+    "unassigned_headroom_bytes": 8388608,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "disk_guard": {
+    "floor_bytes": 51539607552,
+    "free_after_bytes": 52315934720,
+    "free_before_bytes": 52373377024,
+    "free_min_sampled_bytes": 52311130112,
+    "start_margin_bytes": 805306368,
+    "stop_margin_bytes": 536870912,
+    "supervision_deadline_seconds": 1800,
+    "threshold_stop_not_triggered": true
+  },
+  "documentation_note": "Candidate README still says the focused Rust tests have not been compiled or run; that sentence is stale after this actual run and should be reconciled before future status claims.",
+  "independent_source_and_cache_pins": {
+    "cache_reuse": "verified compiled dependency cache only; no candidate sources or test results reused",
+    "candidate_source_sha256": {
+      "remote_trace_session.rs": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49",
+      "worker_chunk_ipc.rs": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    "harness_all_manifest_sources_configs_and_crates_rehashed": true,
+    "harness_cargo_lock_sha256": "3284c18bebe799e2076370e3f0aa836bc5892eca5598c5642e0b6f67b628aab0",
+    "harness_cargo_toml_sha256": "9889e6340900efb8a1f69386f9340d843b705ded5028febd4602818e36d47ff1",
+    "harness_manifest_sha256": "06da4b78beebb1cfa0ed55b0f66736aef7278eadc88cf69f7d2f273e03744bc8",
+    "harness_source_hashes_match_candidate": true,
+    "package_id_set_subset_of_original_lock": true,
+    "package_ids": 249,
+    "prior_cache_reference_sha256": "df82061e1b8252d502da74796df7136027fdba0d08065ad284bf40ff9badff9e",
+    "prior_v2_result_sha256": "fe082a6ac74aecdbc63a3d6903380cffcbe57165319118d52761360d50f151d8",
+    "root_cached_review_path": "evidence/qualification/remote-trace-session-lifecycle-candidate-v2/root-cached-completion-review.json",
+    "root_cached_review_sha256": "2d5e43a61fa529ee313f53fb497343a55d84a766bbafd2b4445ffaa38e1fe93c",
+    "root_cached_review_status": "ROOT_CACHED_COMPLETION_REVIEW_PASSED",
+    "runner_sha256": "57dac106e6197a5efa84801d014161001dd66ccb1881c57e60d099486b70453f"
+  },
+  "schema_version": 1,
+  "shutdown_source_review": {
+    "begin_while_receipt_pending": "remains rejected as TRACE_SESSION_ALREADY_ACTIVE",
+    "bounded_stop_and_channel_disconnect_drain": true,
+    "deadline_source": "Shared::deadline_remaining; bounded to the existing deadline (up to 4 seconds in the reviewed harness source)",
+    "source_sha256": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49",
+    "test_coverage_limit": "The compiled 24 module-filtered Rust unit tests include predicate/thread-handle tests; they are not an end-to-end Lambda shutdown, SDK, or Linux runtime test.",
+    "unfinished_work_at_deadline": "marks session incomplete and emits TRACE_SESSION_SHUTDOWN_DEADLINE_UNJOINED_THREADS before exiting; does not claim all workers completed cleanup"
+  },
+  "status": "INDEPENDENT_ACTUAL_NATIVE_TEST_REVIEW_PASS_SCOPED"
+}

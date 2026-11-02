@@ -1,0 +1,237 @@
+{
+  "classification": "STATIC_SOURCE_CLOSURE_SCAN_NO_BUILD",
+  "external_imports": [
+    {
+      "crate_names": [],
+      "source": "crates/granular-trace/src/arena.rs"
+    },
+    {
+      "crate_names": [
+        "futures_core",
+        "libc",
+        "pin_project_lite",
+        "serde",
+        "serde_json",
+        "sha2",
+        "telemetry_fixed_heap",
+        "telemetry_shared_ring"
+      ],
+      "source": "crates/granular-trace/src/lib.rs"
+    },
+    {
+      "crate_names": [
+        "serde",
+        "serde_json"
+      ],
+      "source": "crates/granular-trace/src/memory_pool.rs"
+    },
+    {
+      "crate_names": [
+        "futures",
+        "serde",
+        "serde_json",
+        "telemetry_shared_ring",
+        "tokio"
+      ],
+      "source": "crates/granular-trace/src/tests.rs"
+    },
+    {
+      "crate_names": [],
+      "source": "crates/granular-trace/src/wire.rs"
+    },
+    {
+      "crate_names": [
+        "telemetry_fixed_heap"
+      ],
+      "source": "crates/telemetry-fixed-heap/src/bin/heap_qualify.rs"
+    },
+    {
+      "crate_names": [
+        "libc",
+        "telemetry_fixed_heap"
+      ],
+      "source": "crates/telemetry-fixed-heap/src/lib.rs"
+    },
+    {
+      "crate_names": [
+        "telemetry_shared_ring"
+      ],
+      "source": "crates/telemetry-shared-ring/src/bin/ring_qualify.rs"
+    },
+    {
+      "crate_names": [
+        "libc"
+      ],
+      "source": "crates/telemetry-shared-ring/src/lib.rs"
+    },
+    {
+      "crate_names": [
+        "anyhow",
+        "granular_trace",
+        "libc",
+        "serde",
+        "serde_json",
+        "sha2",
+        "telemetry_shared_ring"
+      ],
+      "source": "src/bin/remote_trace_session.rs"
+    },
+    {
+      "crate_names": [
+        "anyhow",
+        "aws_config",
+        "aws_sdk_s3",
+        "granular_trace",
+        "libc",
+        "serde",
+        "serde_json",
+        "sha2",
+        "tokio",
+        "ureq",
+        "uuid"
+      ],
+      "source": "src/bin/telemetry_extension.rs"
+    },
+    {
+      "crate_names": [
+        "libc",
+        "serde_json"
+      ],
+      "source": "src/bin/telemetry_extension_allocator.rs"
+    },
+    {
+      "crate_names": [],
+      "source": "src/bin/telemetry_extension_main.rs"
+    },
+    {
+      "crate_names": [
+        "libc"
+      ],
+      "source": "src/bin/telemetry_process_limit.rs"
+    },
+    {
+      "crate_names": [
+        "aws_sdk_s3",
+        "granular_trace",
+        "serde",
+        "serde_json",
+        "tokio",
+        "uuid"
+      ],
+      "source": "src/collector_s3.rs"
+    },
+    {
+      "crate_names": [
+        "granular_trace",
+        "serde",
+        "sha2"
+      ],
+      "source": "src/lib.rs"
+    },
+    {
+      "crate_names": [
+        "libc",
+        "serde",
+        "serde_json"
+      ],
+      "source": "src/resources/target_process.rs"
+    },
+    {
+      "crate_names": [
+        "granular_trace",
+        "libc",
+        "serde",
+        "serde_json",
+        "uuid"
+      ],
+      "source": "src/resources.rs"
+    },
+    {
+      "crate_names": [
+        "anyhow",
+        "aws_sdk_s3",
+        "base64",
+        "granular_trace",
+        "serde",
+        "serde_json",
+        "sha2",
+        "telemetry_fixed_heap",
+        "tokio",
+        "uuid"
+      ],
+      "source": "src/s3.rs"
+    },
+    {
+      "crate_names": [
+        "granular_trace",
+        "libc",
+        "serde",
+        "serde_json"
+      ],
+      "source": "src/worker_chunk_ipc.rs"
+    }
+  ],
+  "include_paths": [
+    {
+      "literal": "../../../config/telemetry-memory-pool-v1.json",
+      "resolved": "config/telemetry-memory-pool-v1.json",
+      "sha256": "bb71f8c9a3c66ad68ee869759c439dea02d03bab7be4bb4f06cd811b3aa5a4ff",
+      "source": "crates/granular-trace/src/memory_pool.rs"
+    },
+    {
+      "literal": "../tests/fixtures/q9-metadata-329.json",
+      "resolved": "crates/granular-trace/tests/fixtures/q9-metadata-329.json",
+      "sha256": "0f136906adf5a3dae1a5c526dd825197a05b7e654aea055c7dda7bba27dca005",
+      "source": "crates/granular-trace/src/tests.rs"
+    },
+    {
+      "literal": "../../config/telemetry-allocation-contract-v2.json",
+      "resolved": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+      "source": "src/bin/telemetry_extension_allocator.rs"
+    }
+  ],
+  "root_dependencies_checked": [
+    "anyhow",
+    "aws-config",
+    "aws-sdk-s3",
+    "base64",
+    "granular-trace",
+    "libc",
+    "serde",
+    "serde_json",
+    "sha2",
+    "telemetry-fixed-heap",
+    "telemetry-shared-ring",
+    "tokio",
+    "ureq",
+    "uuid"
+  ],
+  "root_helper_source": {
+    "path": "src/lib.rs",
+    "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+    "slices": {
+      "InputFile": {
+        "line_end": 371,
+        "line_start": 360,
+        "sha256": "d8158af49347125cb1d2d40bae1b310b9eca2ff4ed08e1eda33613052fc0137b"
+      },
+      "elapsed": {
+        "line_end": 295,
+        "line_start": 293,
+        "sha256": "9ff956befc8e26c2a52f8e3de5568d2208d1010ce3b8bff10885c0e349d1b127"
+      },
+      "traced_and_sha256": {
+        "line_end": 222,
+        "line_start": 213,
+        "sha256": "faddf33e9c853762f207c36aebe0317f8fc837a007ee16276ab20e1f7be4c3e9"
+      }
+    }
+  },
+  "rust_files_scanned": 20,
+  "subcrate_manifests_checked": [
+    "granular-trace",
+    "telemetry-fixed-heap",
+    "telemetry-shared-ring"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "candidate_id": "warm-off-vm-preparer-v5",
+  "files": [
+    {
+      "bytes": 1994,
+      "path": "README.md",
+      "sha256": "104a6a3448d49eed3f2a1cba1703db851c13db2d35bd9c96789ad6cd45f0fedc"
+    },
+    {
+      "bytes": 13286,
+      "path": "prepare.py",
+      "sha256": "13ad4a5a5622f89f20709861a2d368df3776001bd4593317a39033df2babd6df"
+    },
+    {
+      "bytes": 10635,
+      "path": "storage_guard.py",
+      "sha256": "7856eb98845682fb5d31a42b08f2c9099aafb6070fe2dabfe500731e89c513d9"
+    },
+    {
+      "bytes": 2659,
+      "path": "tests/test_v5_source.py",
+      "sha256": "eaf6358452b76bb7681ba78e7ca46deb91ba4a4b39873e0f7ea3042455906d63"
+    },
+    {
+      "bytes": 5284,
+      "path": "tests/test_storage_guard_processes.py",
+      "sha256": "1e3885484dc2ab9b369beab5ea7c35cfec458cab0c5f8cca98693ed4e425d1a9"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_PREPARED_NOT_LAUNCHED",
+  "test_action_id": "15b7b077166d401c94d4c76f66f81b98"
+}

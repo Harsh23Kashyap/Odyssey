@@ -1,0 +1,34 @@
+{
+  "base_candidate_id": "warm-off-vm-preparer-v5",
+  "base_source_inventory_sha256": "0e00c087fb642b553b5643de854b6d6f132883713c798fdd3b84adbe53adc912",
+  "candidate_id": "warm-off-vm-preparer-v6",
+  "files": [
+    {
+      "bytes": 2473,
+      "path": "README.md",
+      "sha256": "6a599ba9b686483cd651efe69e789cb6944ea3eb5747c0d247580dea5a77f4de"
+    },
+    {
+      "bytes": 13286,
+      "path": "prepare.py",
+      "sha256": "13ad4a5a5622f89f20709861a2d368df3776001bd4593317a39033df2babd6df"
+    },
+    {
+      "bytes": 11386,
+      "path": "storage_guard.py",
+      "sha256": "333eef96e27a6ae910985cc45731e3034f8b765d47a0516081b337d433a55f32"
+    },
+    {
+      "bytes": 3880,
+      "path": "tests/test_v6_source.py",
+      "sha256": "0827745e8e664818dfc0e8f46e3af334ad7ab1a0a2a004ec524c4953576b98f2"
+    },
+    {
+      "bytes": 8219,
+      "path": "tests/test_storage_guard_processes.py",
+      "sha256": "ae55826c6bfbff9c4c539e12b9cda4b742006e395dd1ade472f21f3cd838e45c"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_PREPARED_NOT_LAUNCHED",
+  "test_action_id": "5f975d8ef01d48db8eedd1b5293d7ef0"
+}
