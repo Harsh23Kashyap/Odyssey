@@ -1,0 +1,23 @@
+{
+  "status": "REVIEWED_LOCAL_TESTED_NOT_STAGED_OR_RUN",
+  "reviewed_utc": "2026-11-02T23:56:04.670709+00:00",
+  "test_action": "a57727cc17bc49eabcdaa3c87e6d20c6",
+  "tests": 10,
+  "independent_review": "Production v4/v6 helper source equality and real trace-index upload ordering checked; ON and trace_cap chunk gates unchanged; sink failure returns before worker chunk upload.",
+  "root_review": "Read full V2/V3 diff and actual loopback tests; required missing/empty evidence rejected; trace-off fault pair rejected.",
+  "files": [
+    {
+      "path": "pressure_fixture_v3.py",
+      "sha256": "63f67703c3ebb94bb89c77dfdfa6b75d65c16c4e3b9a7fe259256e70184b03e0"
+    },
+    {
+      "path": "stage_input_bundle_v3.py",
+      "sha256": "aa87b33a9af4bc46a5de68e26187b5624ccbbd56efab7a361726cc9a1b4e1700"
+    },
+    {
+      "path": "test_pressure_fixture_v3.py",
+      "sha256": "631f3fb3cf55b18a1ee10d4ecda52e58d5c03a027ee84ecf614ce6139b1816ca"
+    }
+  ],
+  "lambda_admission": false
+}
