@@ -1,0 +1,29 @@
+{
+  "all_logical_cache_bytes_remain_losslessly_reconstructible": true,
+  "all_raw_error_and_range_receipts_retained": true,
+  "approval_kind": "Engineering review under user-approved S3-primary archive and bounded local cache; not a new user or cloud campaign admission",
+  "hard_disk_floor_bytes": 51539607552,
+  "independent_review_sha256": "0ac51f86bc1130bae48d4a15da514e2d360c42440b5b4aa09198d24c4c6aa95b",
+  "lambda_invocations_authorized": false,
+  "packet_sha256": "f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5",
+  "reclaim_source_sha256": "229d8e64d29a65fd67ea55996dd425c3cc798406db3a7140e80c2e657b626905",
+  "status": "ROOT_APPROVED_EXACT_LOSSLESS_CACHE_EVICTION",
+  "target_refs": [
+    {
+      "bytes": 1481913275,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/warm-off-ancestor-restore-v2/actual-1/ranged/fresh-object.tar.gz",
+      "sha256": "5461662b4873a341a60225a1dfe76951d0dea919febd91a03f016797c9320e2e"
+    },
+    {
+      "bytes": 1481913275,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/warm-off-ancestor-restore-v3/actual-1/ranged/fresh-object.tar.gz",
+      "sha256": "ca4b2d23239e9b6a405d0868430e7cda18eea18d083c743b5112b40279bed9da"
+    },
+    {
+      "bytes": 1481913275,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/warm-off-ancestor-restore-v4/actual-1/ranged/fresh-object.tar.gz",
+      "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+    }
+  ],
+  "telemetry_limits_changed": false
+}

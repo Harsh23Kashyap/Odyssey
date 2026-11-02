@@ -1,0 +1,31 @@
+{
+  "archive_bytes": 1481913275,
+  "archive_sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+  "cache_archival_pending": true,
+  "decoded_original_bytes": 2799504384,
+  "decoded_original_count": 3,
+  "download_spool_reclaimed": false,
+  "explicit_read_attempt_cap": 3,
+  "legacy_paths_deleted": [],
+  "query_invocations": 0,
+  "range_bytes": 33554432,
+  "range_workers": 8,
+  "restored_files": [
+    {
+      "bytes": 1086193664,
+      "link_count": 1,
+      "mode": 384,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "sha256": "db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb"
+    },
+    {
+      "bytes": 621284352,
+      "link_count": 1,
+      "mode": 420,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94"
+    }
+  ],
+  "status": "RESTORED_TWO_ANCESTORS_VERIFIED_CANONICAL_CACHE_RETAINED",
+  "verified_prior_ranges_only": true
+}

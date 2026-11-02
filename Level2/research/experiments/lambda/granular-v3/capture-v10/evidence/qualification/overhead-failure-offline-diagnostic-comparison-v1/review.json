@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "scope": "read-only local evidence comparison; no AWS calls, S3 reads, SDK use, cache-body access, VM execution, or source changes",
+  "actual_last_success": {
+    "attempt_id": "e5b9d493-994b-4cee-9768-05be7c1de143",
+    "cell_id": "Q3-sf2-m1769-n1-off",
+    "artifact_index_sha256": "92510f5cd7865159903d213e4821c5834ef014dd96c52c1e465ef9745b821ae9",
+    "observation_sha256": "bc7b164003f408aa76b60da8b2283fee6d338e41b93b74137729a87b75432aae",
+    "application_timing_join_sha256": "eeacd986904026efb82e68bf777b02f721ee90c2ebd28cd1f3e4ff7fb9cefa14",
+    "helper_capture_join_sha256": "fcc017a20b2e7bed08d2a80f25dcd5e2d7317aec44f8f97e06bc20ab4881a103",
+    "application_handler_ns": 11807811063,
+    "application_prefix_ns": 10579586382,
+    "application_finalization_suffix_ns": 1228224681,
+    "helper_writer_elapsed_ns": 10577757582,
+    "helper_finalize_wait_ns": 825793047,
+    "trace_enabled": false,
+    "trace_attempted_events": 0,
+    "trace_written_events": 0,
+    "telemetry_arena_used_bytes": 8110184,
+    "telemetry_arena_capacity_bytes": 8388608,
+    "helper_resource_identity_sample_count": 131,
+    "target_process_artifact_bytes": 679486,
+    "target_process_sample_offset_span_ns": 13000063942,
+    "six_helper_trace_artifacts": {
+      "finalization.json": 12256,
+      "trace-index.json": 17752,
+      "chunks.jsonl": 0,
+      "uploads.jsonl": 0,
+      "collector-s3.jsonl": 0,
+      "retained-chunks.jsonl": 0
+    },
+    "other_acknowledged_uploads": [
+      {"kind": "observation.json", "bytes": 325642, "upload_ns": 78430289},
+      {"kind": "extension-artifact-acks.jsonl", "bytes": 6192, "upload_ns": 26975509},
+      {"kind": "pre-collection.json", "bytes": 49417, "upload_ns": 40472511}
+    ],
+    "helper_trace_artifacts_manifest_bytes": 4743
+  },
+  "actual_failure": {
+    "attempt_id": "156c33c9-6cdc-438a-a7c1-d9a319b12ae5",
+    "outcome": "RUNTIME_FAILURE_UNCLASSIFIED / PLATFORM_TERMINAL_NO_WORKER_RECORD",
+    "payload": "TRACE_WRITER_START_FAILED: remote helper arena allocation failed",
+    "requested_allocation_bytes": 8388608,
+    "allocator_cap_bytes": 32505856,
+    "allocator_live_bytes": 975657,
+    "allocator_high_water_bytes": 9985629,
+    "vm_size_bytes": 38199296,
+    "salvaged_completion_bytes": 6789,
+    "salvaged_platform_record_bytes": 841,
+    "helper_capture_completed": false
+  },
+  "offline_diagnostic": {
+    "path": "evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-output/warm-off-run002",
+    "warm_evidence_sha256": "9ca005a09776f53887e3e6d3b54995d6604c28f42d5e26a9c1914c7e563c307c",
+    "fresh_control_evidence_sha256": "e4c41f552a229358312bf07d6d3ef64ced1d1c14790b9fbd6445698dd95cfa39",
+    "warm_rounds": 20,
+    "warm_target_samples": 22,
+    "warm_target_process_bytes": 122842,
+    "warm_finalization_bytes": 697,
+    "warm_trace_index_bytes": 2076,
+    "warm_allocator_high_water_bytes": 9362134,
+    "warm_denied_allocations": 0,
+    "fresh_control_rounds": 2,
+    "fresh_control_target_samples": 25,
+    "fresh_control_target_process_bytes": 139804,
+    "fresh_control_allocator_high_water_bytes": 9351625,
+    "fresh_control_denied_allocations": 0,
+    "result": "20 warm and 2 fresh-control rounds completed; fault not reproduced"
+  },
+  "comparison": {
+    "finding": "The offline diagnostic reproduces the disabled-trace allocator configuration and repeated Begin lifecycle, but each saved diagnostic round has far less duration and artifact/sample volume than the successful AWS capture. It is not evidence that the AWS failure was reproduced or explained.",
+    "proposed_bounded_followup": "For a next offline-only diagnostic, retain a long-lived process and the existing 20 warm rounds, preserve the 100 ms sampler cadence, pace/hold the relevant helper lifecycle to the observed approximately 13 second window, and synthesize the observed six helper artifact kinds and 131-sample/~679 KB target-process record scale. Include one fresh control and record allocation-free failure telemetry. This is a proposed diagnostic parameter set, not an executed or approved run.",
+    "limitations": ["Offline Linux fixture, not AWS Lambda runtime evidence.", "Existing run used zero trace events and did not reproduce the system allocation failure.", "No causal attribution to AWS OOM, Rust heap cap, or a particular leak is established.", "Failed attempt has no complete helper capture; only salvaged completion and platform records are available."]
+  }
+}

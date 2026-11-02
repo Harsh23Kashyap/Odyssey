@@ -1,0 +1,39 @@
+{
+  "checked": {
+    "diagnostic_manifest_sha256": "0d8f4a3e99399973ffd34c136e8b401b5e61585a2fe03a0e883e7f28a7ed982e",
+    "diagnostic_snapshot_bytes_and_hashes_match": true,
+    "diagnostic_snapshot_rows": 17,
+    "preparation_source_file_hashes_match": true,
+    "preparation_source_files": 9,
+    "probe_binary_sha256": "ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07",
+    "probe_build_result_sha256": "5c6ae40edd51eee36566c28ae3656077867d04a306c208542c05aaee6b8f8cfe",
+    "source_inventory_sha256": "288672d5a158d12182d82d947cd098683fa3c252bcb3f577a901b25e57b2244b"
+  },
+  "decision": "Do not launch until the separately reviewed lossless cache-eviction proof frees adequate disk headroom.",
+  "disk_floor": {
+    "floor_bytes": 51539607552,
+    "free_after_bytes": 51643281408,
+    "free_before_bytes": 51646443520,
+    "margin_after_bytes": 103673856,
+    "margin_before_bytes": 106835968
+  },
+  "external_execution_performed": false,
+  "preparation_receipt": {
+    "path": "evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-work/preparation.json",
+    "recorded_status": "PREPARED_NOT_LAUNCHED",
+    "sha256": "761ba4a7b3367404a49312314030d17bed5be7c076bf607b64bfd49014a3aca4"
+  },
+  "runner_review": {
+    "fresh_private_child_overlay": true,
+    "host_guard_seconds": 1800,
+    "network": "none",
+    "qemu_nic": "none",
+    "qmp_pointer_under_work": true,
+    "qmp_socket_path_under_100_bytes": true,
+    "read_only_input_mounts": true,
+    "scope": "offline Linux x86 diagnostic only; no DataFusion campaign or fix qualification"
+  },
+  "schema_version": 1,
+  "status": "INDEPENDENT_READ_ONLY_PREPARATION_REVIEW_PASS_NOT_LAUNCH_APPROVAL",
+  "vm_launched": false
+}

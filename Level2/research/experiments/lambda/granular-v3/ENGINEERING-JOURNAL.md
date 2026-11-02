@@ -3,33 +3,29 @@
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 ## Current state
 
-- **Local recorder investigation update:** The isolated trace-disabled diagnostic probe built successfully with the pinned offline Cargo Lambda/Zig toolchain (action c1473d5082174820b95fe06b171f2ca0). Its x86-64 ELF is 822,424 bytes, SHA-256 ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07. Rust build-input hashes were unchanged. Source syntax/inventory checks passed in action 6d1e35c7d46d47568311a2b6f03c9e7c; diagnostic Python attribution checks are being strengthened before snapshotting the VM inputs. The production helper and launcher are unchanged. This probe has not run in Linux yet and supplies no new qualification or benchmark result.
+- **The full phase is incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve remains unopened. No documented overall milestone weighting or defensible end-to-end ETA is available.
+- **Cloud measurement is paused.** The overhead ledger settled 10 dispatches with 10 outcomes: nine native-qualified tracing-disabled controls and one excluded recorder-start failure. The failure was an 8 MiB underlying helper allocation failure, with 38,199,296 virtual bytes reported under the configured 40 MiB address-space limit. This supports investigating native address-space pressure; it does not prove a leaked allocation, Lambda OOM or a fix.
+- **No retry or admission is implied.** The native pause is PAUSED_RECORDER_FAILURE with retry_allowed=false. Earlier attempts remain charged; the original stop is preserved. Further campaign measurements require reviewed resolution and affected qualification.
+- **Offline Linux diagnostic completed:** the unchanged helper completed 20 warm tracing-disabled rounds and two fresh-control rounds without reproducing the allocation failure. Independent review verified all 469 artifact hashes, stable process identities, zero attempted/written trace events, settled receipts and zero denied helper allocations. Warm virtual size reached 35,132 KiB under the unchanged 40 MiB limit. This loopback fixture does not establish a production fix.
+- **Reporting failure retained:** the original guest exited 1 because its comparator rejected a valid 3,568,224-byte report against a 2 MiB input limit. Both raw suites completed. A separate bounded 32 MiB offline assessment verified the saved evidence; the original failure and bytes remain unchanged.
+- **Diagnostic coverage gap:** the real successful Lambda control had 131 sampler records spanning about 13 seconds and larger artifacts than this fixture. A separately identified follow-up candidate is being prepared to exercise those observed differences before selecting a repair.
+- **Completed calibration checkpoint:** native CAPTURE_COMPLETE and platform-calibration reconciliation passed. Forty-seven of 48 transfer-calibration cells reached their retained target. Q6/SF1/3,072 MB/N1 remains at two retained observations after its eight-attempt cap. It receives no fabricated third observation.
+- **Storage and limits:** both exact VM ancestors were restored and hash-verified. The canonical S3 archive plus a remotely read-back 50,135-byte lossless mask packet preserves both failed sparse download bodies. Three exact closed local cache bodies were then evicted after independent reconstruction review; their error/range receipts and restored VM inputs remain. The Mac floor stays 51,539,607,552 bytes. Telemetry remains 64 MiB total including SDK/TLS/runtime, with a 100 ms producer-wait maximum.
+- **Model implementation is separate from model results.** Source reviews cover the intended candidates, feature boundaries and grouped nested cross-fitting. No new fitted coefficients, discovery-selected model or confirmation accuracy is claimed. The real page, join and end-to-end examples in this journal are preliminary readiness evidence.
+- **Next dependencies:** review the evidence-matched offline follow-up; identify and validate a recorder repair; repeat affected qualification; finish overhead/fault and auxiliary work; collect discovery, fit/freeze, evaluate confirmation, capture the unopened reserve, finish archive/offline replay/report checks and scoped cleanup.
 
-- **Full goal remains incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve is unopened. Overall completion percentage has no documented milestone weighting. The earlier **4–7 day working range** is not a validated ETA. The managed-source correction passed local qualification, freeze and build; storage recovery has now passed its integrity reviews and measured space floor; native gate renewals are in progress. Refresh the finish estimate after storage recovery, gate renewal and measured overhead-run throughput. The latest runtime worksheet records7,996 further no-failure target invocations (including16 fault checks), partial timing support and remaining unknowns; it is not an overall ETA.
-- **Calibration capture reached native CAPTURE_COMPLETE.** Existing runner85157 exited0; outer action `2e65cc55630a41bc80e7078d5811c77d` and native action `8e1a79a034084ac6b6b0e262ad5f9876` succeeded. Transaction `35bc6551fc38495fbd20ec366ac01bd9` closed after17of20maximum new attempts, ACK removed and originalSTOPunchanged. SF5 reached3retained observations in7of8attempts after correct conditioning of a replacement process. Archive-audit closure isCLOSED. No limit was expanded.
-- **Last verified measurement coverage:** 47 of 48 transfer-calibration cells are at their retained target: 37 reviewed carryforwards and ten current-runtime completed cells. One separate SF1 cell is cap-exhausted. These are fetch-only measurements, separate from SQL/decode and model results. The actual terminal assessment is `capture-v10/evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/actual-1/episode-assessment.json`; independent actual-result review passed (c2de7ede1706627de5408af8d72d5582bd4207ba2f0e1ae339aba9300e2d2966).
-- **Last verified accounting:** the terminal calibration prefix has265dispatches,263outcomes and2resolutions, all settled. Shared calibration usage is515of634including250historical charges. All17new outcomes passed the eight saved native eligibility flags. Native archive-audit closure isCLOSED; this panel does not guess updated analysis job/session totals. Counts are not completion percentages.
-- **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
-- **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
-- **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
-- **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; readiness, stress, readiness-platform and operator-mapping renewals have passed; Stress-platform and calibration zero-dispatch renewals have also passed. Platform-calibration validation is running; full overhead/fault qualification remains pending.
-- **Current checkpoint and next dependencies:** The reviewed limit50 batch settled after9 new attempts and paused natively with PAUSED_RECORDER_FAILURE / retry_allowed=false. There are10 total overhead dispatches and10 outcomes:9 native-qualified outcomes and one excluded recorder-start failure. The failed helper requested8MiB while its allocation diagnostic reported underlying-system failure,975,657 tracked live Rust bytes and38,199,296 process virtual bytes under a configured40MiB address-space ceiling. This is consistent with virtual-address pressure, not proven Lambda OOM or a proven leak. All attempts remain charged, ACK is removed and STOP unchanged. No further campaign dispatch is authorized until reviewed repair/requalification or evidence-backed recovery. The overall goal remains active for local investigation and a separate unchanged-binary warm-off reproduction. Main discovery, fitting, confirmation and reserve are unstarted; reserve unopened.
-- **Current storage qualification:** V4 native action `a0d8f1f463684733b440b84a6af5b2d9` completed 32 selected private APFS destinations. Independent post-apply review verified all 66 output hashes, 32 STARTED/DONE pairs, all source/destination bytes and metadata, private destination inodes and absent staging paths. Source paths remain retained. Fresh free space at the review was 53,033,611,264 bytes, 1,494,003,712 bytes above the unchanged 51,539,607,552-byte dispatch floor. This is a point measurement with concurrent work, not an isolated net-gain claim or query admission. V3 remains rejected; V4 verifies the genuine 104 historical saved input bodies and explicitly preserves the 13 historical snapshot omissions. Earlier V2 recovery and its 13 destinations remain intact.
-- **Next scientific work:** Resolve and requalify the recorder-start failure before resuming reviewed overhead/fault capture and platform joins, then native qualification, auxiliary experiments, discovery, model fitting and freeze, confirmation, reserve capture without inspection, archive/replay/report completion and scoped cleanup. No overall percentage or finish date is presently supported by documented milestone weights and throughput.
-- **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
-
-Updated from current evidence at 2026-11-02T15:13:11.213343+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from observed evidence at 2026-11-02T17:11:07.419164+00:00. This panel grants no campaign admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
-## Recorder investigation: offline VM prerequisites, 2 November
+## Recorder investigation: offline Linux result, 2 November
 
-The isolated x86 probe has built successfully, but the first VM preparation stopped before launch. The saved run003 overlay was present and hash-correct; its backing chain still required the provisioned guest disk and Ubuntu base image that had been safely archived and removed during the earlier storage recovery. That earlier reclaim remains a valid historical action. The current diagnostic needs a bounded local copy of those two exact ancestors again.
+The first restore and preparation attempts failed visibly and remain in the action history. V3 recovery stopped at its physical metadata reserve. V4 completed the compressed archive hash check, decoded and verified all three original archive members, and restored only the two required ancestors with their original modes and private inodes. Action 4272bbd650e042168c3aa902949f23d9 is the successful restoration receipt.
 
-The required original files are 1,086,193,664 bytes and 621,284,352 bytes. Their existing lossless S3 archive is 1,481,913,275 compressed bytes. Restoration must verify the compressed archive and all three archived member hashes, then publish only the two required ancestors with their original modes and private inodes. This is cache hydration, not a new benchmark measurement or another query attempt.
+Failed sparse cache bodies were preserved through an exact alternate encoding: the unchanged canonical S3 archive supplies recorded byte ranges and the small mask packet records zero gaps and reconstruction identities. Independent review reconstructed both failed bodies and matched their full hashes. Conditional upload and full readback verified packet f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5. Only then did action 3973d51430f0473cacb3377e5f65b8a8 evict three exact closed cache bodies. This implements the approved S3-primary bounded-cache policy without discarding the error receipts or changing the disk floor.
 
-The first single-stream GET was deliberately cancelled after its connection proved slow. Its intent, response and cancellation receipt remain under warm-off-ancestor-restore-v1; no destination was promoted and no completed-archive claim was made. The replacement uses eight conditional 32 MiB range requests, 1 MiB read buffers, no automatic retries, exact response-range checks, a final complete-file SHA-256 and before/after object identity checks. It preserves the unchanged 48 GiB disk floor and reserves space for the compressed spool plus both restored files. Only its own verified compressed download may be reclaimed after the restored files pass their final checks.
+The actual no-network x86 Linux diagnostic ran as action 9e98b09a8f594f629dfec353d6b352d5. Its 20 warm and two control rounds completed with the unchanged production helper and memory limits. The independent review is [actual Linux review](capture-v10/evidence/qualification/warm-off-actual-linux-review-v1/review.json); the bounded derived assessment is [offline assessment](capture-v10/evidence/qualification/warm-off-offline-assessment-v1/assessment.json). Neither reproduced the failure. The original comparator's 2 MiB report cap caused the guest's final exit 1 and remains preserved as a reporting failure, separate from raw fixture completion.
 
-The replacement action e93536d0aa4d4081b9d6256aa824cbdc ended FAILED after range 11 lost its connection before response headers; the downloader stopped its peers and preserved four completed range proofs plus the sparse partial file. No ancestor file was promoted. The separately identified V3 recovery passed 15 local range/restore/retry checks and is running as action 21001d21ea654dac877d6f819faeba90, observed in session 83689. It reused four prior completed ranges only after rechecking their hashes, and permits at most three explicitly recorded transport attempts for each missing read range. Its first interrupted body read produced a retry receipt and a valid replacement response; the archive and restoration are not yet complete. SDK automatic retries remain disabled; every read attempt is recorded. This recovery does not repeat a Lambda invocation or treat incomplete bytes as verified. The first parallel preflight failed before SDK use because the pinned historical HEAD proof omitted an optional null checksum field; the comparison now normalizes that known absent optional field to null while preserving the pinned proof bytes and all required identity values. Ten local range/restore tests passed after the correction. No diagnostic VM or new cloud query result is claimed here.
+The [real Lambda versus fixture comparison](capture-v10/evidence/qualification/overhead-failure-offline-diagnostic-comparison-v1/review.json) documents a material coverage gap: the real control sampled for about 13 seconds and retained 131 samples, while the mock round was shorter and had smaller artifacts. The next candidate will exercise these observed conditions. No production repair, campaign admission, new model result or reserve access follows from this diagnostic.
 
 ## Read this first: the experiment in plain English
 
@@ -127080,10 +127076,77 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1331adde3f2c4f2096699c3336a8cf77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1331adde3f2c4f2096699c3336a8cf77/terminal.json) |
 | 915ac44f95664270960bc325a2de80c8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/915ac44f95664270960bc325a2de80c8/terminal.json) |
 | bb4b4fbbb9564528bef8e27a75554cdf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bb4b4fbbb9564528bef8e27a75554cdf/terminal.json) |
-| 21001d21ea654dac877d6f819faeba90 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/21001d21ea654dac877d6f819faeba90/started.json) |
+| 21001d21ea654dac877d6f819faeba90 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/21001d21ea654dac877d6f819faeba90/terminal.json) |
 | af564a791f374f81b94faacf216407d7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af564a791f374f81b94faacf216407d7/terminal.json) |
 | a35fcd2cd634420d94cca66a369d05b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a35fcd2cd634420d94cca66a369d05b3/terminal.json) |
 | ebf44e5428dd4655a8ff4c3733641e69 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ebf44e5428dd4655a8ff4c3733641e69/terminal.json) |
+| c740afd1df204cc18645fc630aabcb2b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c740afd1df204cc18645fc630aabcb2b/terminal.json) |
+| a9eeedd00ae64e4f9ee1e18ebce1937e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a9eeedd00ae64e4f9ee1e18ebce1937e/terminal.json) |
+| e9648c2fa14a4763ab79d27f9f31dfc9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e9648c2fa14a4763ab79d27f9f31dfc9/terminal.json) |
+| 3bb443d8624142729d55c3f2742f9d63 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3bb443d8624142729d55c3f2742f9d63/terminal.json) |
+| 83130ef8933444e283abab816cda214d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/83130ef8933444e283abab816cda214d/terminal.json) |
+| 09882e9a5d804388a95bcd1328548e56 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/09882e9a5d804388a95bcd1328548e56/terminal.json) |
+| 8f781da6f0424bc690f1fad026eec5df | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8f781da6f0424bc690f1fad026eec5df/terminal.json) |
+| 7c00db1d2c194e9cacd842427f58982f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7c00db1d2c194e9cacd842427f58982f/terminal.json) |
+| f1c329be8500452087f42070b683c39b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f1c329be8500452087f42070b683c39b/terminal.json) |
+| b0bdbb6043e74b6a8fbd59db4f9075d6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b0bdbb6043e74b6a8fbd59db4f9075d6/terminal.json) |
+| 8894ffd264704debbe5fdc2e03b4b37c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8894ffd264704debbe5fdc2e03b4b37c/terminal.json) |
+| 27960e86fa0c4301adb6d117e33c97e6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/27960e86fa0c4301adb6d117e33c97e6/terminal.json) |
+| cd53b3e826cd4b9db83a90463ce16071 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/cd53b3e826cd4b9db83a90463ce16071/terminal.json) |
+| d0a44f4f71e0434989dfd1cc531260c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d0a44f4f71e0434989dfd1cc531260c1/terminal.json) |
+| 41e8726abc4d4366947acb1ea16a3ed1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/41e8726abc4d4366947acb1ea16a3ed1/terminal.json) |
+| 81a55d8d9e024be68be2f2a27ce9c5d0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/81a55d8d9e024be68be2f2a27ce9c5d0/terminal.json) |
+| a56f0c72be104e6db8b34a40b1f98570 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a56f0c72be104e6db8b34a40b1f98570/terminal.json) |
+| 7e2e91472df749a18def6d7849a39e77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7e2e91472df749a18def6d7849a39e77/terminal.json) |
+| 5687a14b86f94de48e5260ef2021ef2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5687a14b86f94de48e5260ef2021ef2e/terminal.json) |
+| 4498656d0039473cbf1f92bd324175b9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4498656d0039473cbf1f92bd324175b9/terminal.json) |
+| eff1db8659f14586b47264c0b9a9a529 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eff1db8659f14586b47264c0b9a9a529/terminal.json) |
+| 8937cdae593d44999016a0d753bc00d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8937cdae593d44999016a0d753bc00d1/terminal.json) |
+| 3c6728bb43234da5a0074dd307627f9b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3c6728bb43234da5a0074dd307627f9b/terminal.json) |
+| 981b3c5d98134bce9f0fe114536cc301 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/981b3c5d98134bce9f0fe114536cc301/terminal.json) |
+| 0f3d8a0d6e494fc791142fc14c67c7bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f3d8a0d6e494fc791142fc14c67c7bc/terminal.json) |
+| cc6a487160bd43bd8032c6cf940f44b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc6a487160bd43bd8032c6cf940f44b2/terminal.json) |
+| 8d72a9a70ee74dd38ab70cf11b2af120 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d72a9a70ee74dd38ab70cf11b2af120/terminal.json) |
+| c633591bd1a044adac52378f20428e56 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c633591bd1a044adac52378f20428e56/terminal.json) |
+| 08dddbdcb8ca423b88a48b8cf9e30d0a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08dddbdcb8ca423b88a48b8cf9e30d0a/terminal.json) |
+| 239c5d267b2e4432ad3ce7909a74b3cf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/239c5d267b2e4432ad3ce7909a74b3cf/terminal.json) |
+| e0498c23bb5247ef8be4c35daa854dc3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0498c23bb5247ef8be4c35daa854dc3/terminal.json) |
+| 97be413a69e840e481ffd7cf5ac7843d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/97be413a69e840e481ffd7cf5ac7843d/terminal.json) |
+| a60e05dc432e487ab316f73a962e6b09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a60e05dc432e487ab316f73a962e6b09/terminal.json) |
+| 6151afdcd61240b5918c71c081759ffb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6151afdcd61240b5918c71c081759ffb/terminal.json) |
+| 7ef5bd022cef4fc7a03efdacd3ff9241 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7ef5bd022cef4fc7a03efdacd3ff9241/terminal.json) |
+| 4272bbd650e042168c3aa902949f23d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4272bbd650e042168c3aa902949f23d9/terminal.json) |
+| 57b951e3e53947cc85b120f7a693ae88 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57b951e3e53947cc85b120f7a693ae88/terminal.json) |
+| b537bf2507704607a070d5a9c89a6b48 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b537bf2507704607a070d5a9c89a6b48/terminal.json) |
+| 8593e906d2e845cdbe9bee277b386a40 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8593e906d2e845cdbe9bee277b386a40/terminal.json) |
+| 10f98fd397234c0aa2362c764d10c12a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/10f98fd397234c0aa2362c764d10c12a/terminal.json) |
+| 8d2042b07efd4f6da3409eb7ce7a6513 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d2042b07efd4f6da3409eb7ce7a6513/terminal.json) |
+| 63d5e83a147f466e9bb8efd8707defcb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63d5e83a147f466e9bb8efd8707defcb/terminal.json) |
+| 6a304b9b59044c91b01a32207634f603 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6a304b9b59044c91b01a32207634f603/terminal.json) |
+| 9d5ea19af8b94b38ac5b865e9909402f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9d5ea19af8b94b38ac5b865e9909402f/terminal.json) |
+| 473e6cd641a04ad4be65a92d9c3f444c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/473e6cd641a04ad4be65a92d9c3f444c/terminal.json) |
+| 2f53b32c458444a6aed6f08218469aa3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2f53b32c458444a6aed6f08218469aa3/terminal.json) |
+| f953547a366c4991b6fc0e5f05cd39e5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f953547a366c4991b6fc0e5f05cd39e5/terminal.json) |
+| 8e0a2fd7b6534783b8d08d5ae1d86642 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e0a2fd7b6534783b8d08d5ae1d86642/terminal.json) |
+| 39ae5e8b584f439a8390f5b52f47779d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/39ae5e8b584f439a8390f5b52f47779d/terminal.json) |
+| 7b55c1f3e2404909b18d0a2cfa92af09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7b55c1f3e2404909b18d0a2cfa92af09/terminal.json) |
+| 90d31e126ec34a1989ee7bd0ab1b018f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90d31e126ec34a1989ee7bd0ab1b018f/terminal.json) |
+| fb7b6f9951bd491abf47967173063a3b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb7b6f9951bd491abf47967173063a3b/terminal.json) |
+| 2a8625d95f584c6d87b5bb49492c5315 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2a8625d95f584c6d87b5bb49492c5315/terminal.json) |
+| 91bdc6c63d9245f18260e346f045ecfa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/91bdc6c63d9245f18260e346f045ecfa/terminal.json) |
+| 013289f2fdb74ccea03ab51d6de81bdd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/013289f2fdb74ccea03ab51d6de81bdd/terminal.json) |
+| 9f3760327f3847cd9c02d3bb03abb392 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9f3760327f3847cd9c02d3bb03abb392/terminal.json) |
+| adce311a3b4c4272ab20d7a88c4ac11d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/adce311a3b4c4272ab20d7a88c4ac11d/terminal.json) |
+| 3973d51430f0473cacb3377e5f65b8a8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3973d51430f0473cacb3377e5f65b8a8/terminal.json) |
+| d722b53a5ae34c2c932225ea2d075e19 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d722b53a5ae34c2c932225ea2d075e19/terminal.json) |
+| 9e98b09a8f594f629dfec353d6b352d5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e98b09a8f594f629dfec353d6b352d5/terminal.json) |
+| b3f110f1b44e4d57a8668f0372b8f7b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b3f110f1b44e4d57a8668f0372b8f7b7/terminal.json) |
+| c927d1a0acaa44149d5f137c22f0866f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c927d1a0acaa44149d5f137c22f0866f/terminal.json) |
+| 676e107e85114293b4eb42c9f72f8afb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/676e107e85114293b4eb42c9f72f8afb/terminal.json) |
+| 09fc56ef7dae4c64bd3dac858970a7bf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/09fc56ef7dae4c64bd3dac858970a7bf/terminal.json) |
+| 175a4c46d9724c0f80be5fd0caf5fc86 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/175a4c46d9724c0f80be5fd0caf5fc86/terminal.json) |
+| c76f2ccb09c5412d9c0c76c603400db7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c76f2ccb09c5412d9c0c76c603400db7/terminal.json) |
+| d3df38adc5eb4190bb096217344ce794 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3df38adc5eb4190bb096217344ce794/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -253407,7 +253470,7 @@ review={'"'"'status'"'"':'"'"'ROOT_REVIEWED_BOUNDED_ARTIFACT_READ_RECOVERY'"'"',
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 21001d21ea654dac877d6f819faeba90</summary>
+<details><summary>engineering-command · FAILED · 21001d21ea654dac877d6f819faeba90</summary>
 
 **Why:** Recover exact VM ancestor archive with bounded read retries and verified completed-range reuse; no Lambda calls or legacy cache deletion
 
@@ -253419,9 +253482,9 @@ python -B evidence/qualification/warm-off-ancestor-restore-v3/restore.py --execu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-02T15:43:29.200904+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-02T15:43:29.200904+00:00 · **UTC completion:** 2026-11-02T16:14:23.311900+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -253429,8 +253492,10 @@ python -B evidence/qualification/warm-off-ancestor-restore-v3/restore.py --execu
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['python', '-B', 'evidence/qualification/warm-off-ancestor-restore-v3/restore.py', '--execute']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/21001d21ea654dac877d6f819faeba90/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/21001d21ea654dac877d6f819faeba90/terminal.json)
 
 </details>
 
@@ -253533,6 +253598,2535 @@ print('"'"'Committed only source, small review receipts and canonical journal; r
 
 
 [Machine receipt](capture-v10/evidence/actions/ebf44e5428dd4655a8ff4c3733641e69/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c740afd1df204cc18645fc630aabcb2b</summary>
+
+**Why:** Commit reviewed recovery sources after source-only whitespace check; preserve literal historical command bytes in rendered journal
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import subprocess
+root=Path.cwd();groups=['"'"'warm-off-vm-preparer-v2'"'"','"'"'warm-off-vm-preparer-v3'"'"','"'"'warm-off-ancestor-restore-v1'"'"','"'"'warm-off-ancestor-restore-v2'"'"','"'"'warm-off-ancestor-restore-v3'"'"','"'"'warm-off-generated-target-cache-reclaim-v1'"'"','"'"'helper-native-memory-hypotheses-v1'"'"']
+paths=[str(p.relative_to(root)) for name in groups for p in (root/'"'"'evidence/qualification'"'"'/name).iterdir() if p.is_file() and p.suffix in {'"'"'.py'"'"','"'"'.json'"'"','"'"'.md'"'"'}]
+paths += ['"'"'evidence/qualification/warm-off-session-reproduction-candidate-v1/probe/build-provenance-review.json'"'"']
+subprocess.run(['"'"'git'"'"','"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*paths,'"'"'../ENGINEERING-JOURNAL.md'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--check'"'"','"'"'--'"'"',*paths],check=True)
+subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"','"'"'commit'"'"','"'"'--only'"'"',*paths,'"'"'../ENGINEERING-JOURNAL.md'"'"','"'"'-m'"'"','"'"'fix: preserve bounded archive recovery and diagnostic runbook'"'"'],check=True)
+print('"'"'Source whitespace checks passed; immutable command transcript whitespace preserved in journal'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T15:52:31.389501+00:00 · **UTC completion:** 2026-11-02T15:52:32.309913+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c740afd1df204cc18645fc630aabcb2b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a9eeedd00ae64e4f9ee1e18ebce1937e</summary>
+
+**Why:** Push reviewed diagnostic preparation, bounded read recovery and canonical engineering journal to authorized branch
+
+**Command:**
+
+~~~sh
+git -c gc.auto=0 -c maintenance.auto=false push origin HEAD:codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T15:53:33.408168+00:00 · **UTC completion:** 2026-11-02T15:53:36.855963+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a9eeedd00ae64e4f9ee1e18ebce1937e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e9648c2fa14a4763ab79d27f9f31dfc9</summary>
+
+**Why:** Keep Mac awake only while the verified archive-restore PID is running; assertion ends automatically with that process
+
+**Command:**
+
+~~~sh
+/usr/bin/caffeinate -i -w 36462
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T15:53:56.312973+00:00 · **UTC completion:** 2026-11-02T16:14:23.312070+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e9648c2fa14a4763ab79d27f9f31dfc9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3bb443d8624142729d55c3f2742f9d63</summary>
+
+**Why:** Refresh single engineering-journal current panel to verified campaign pause and active bounded restore, preserving prior panel history
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import datetime,json,hashlib
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=p.read_text();a=s.index('"'"'<!-- CURRENT ENGINEERING STATE BEGIN -->'"'"');b=s.index('"'"'<!-- CURRENT ENGINEERING STATE END -->'"'"',a)+len('"'"'<!-- CURRENT ENGINEERING STATE END -->'"'"')
+old=s[a:b];history=Path('"'"'evidence/qualification/current-panel-history-20261102-v1'"'"');history.mkdir(exist_ok=False)
+(history/'"'"'before.json'"'"').write_text(json.dumps({'"'"'journal_panel'"'"':old,'"'"'sha256'"'"':hashlib.sha256(old.encode()).hexdigest(),'"'"'reason'"'"':'"'"'Retain prior checkpoint text while replacing current panel with concise current evidence; all chronological journal entries remain'"'"'},indent=2,sort_keys=True)+'"'"'\n'"'"')
+panel="""<!-- CURRENT ENGINEERING STATE BEGIN -->
+## Current state
+
+- **The full phase is incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve remains unopened. No documented overall milestone weighting or defensible end-to-end ETA is available.
+- **Cloud measurement is paused.** The overhead ledger settled 10 dispatches with 10 outcomes: nine native-qualified tracing-disabled controls and one excluded recorder-start failure. The failure was an 8 MiB underlying helper allocation failure, with 38,199,296 virtual bytes reported under the configured 40 MiB address-space limit. This supports investigating native address-space pressure; it does not prove a leaked allocation, Lambda OOM or a fix.
+- **No retry or admission is implied.** The native pause is PAUSED_RECORDER_FAILURE with retry_allowed=false. Earlier attempts remain charged; the original stop is preserved. Further campaign measurements require reviewed resolution and affected qualification.
+- **Active local work:** the unchanged-helper warm-session diagnostic probe built successfully. Its x86-64 ELF is 822,424 bytes, SHA-256 ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07. The two required VM ancestor files are being restored from the existing preserved S3 archive. The initial stream was cancelled for low throughput; V2 ranged recovery failed on a connection close without promoting any file. V3 action 21001d21ea654dac877d6f819faeba90 is running with eight workers, verified prior-range reuse and at most three explicit transport attempts per missing range. Its terminal receipt determines restoration success.
+- **The diagnostic has not run in Linux yet.** V3 VM preparation checks the entire exact backing chain, stages pinned diagnostic bytes, uses a fresh no-NIC 2 GiB x86 guest and a 1,800-second host guard. This is an offline reproduction with loopback mocks, not a new DataFusion benchmark or proof of a repaired recorder.
+- **Completed calibration checkpoint:** native CAPTURE_COMPLETE and platform-calibration reconciliation passed. Forty-seven of 48 transfer-calibration cells reached their retained target. Q6/SF1/3,072 MB/N1 remains at two retained observations after its eight-attempt cap. It receives no fabricated third observation.
+- **Storage and limits:** S3 is the primary raw archive with a bounded local cache. Previous preservation/reclaim and private-copy reviews remain historical evidence. The Mac dispatch floor stays 51,539,607,552 bytes. The approved telemetry scope remains 64 MiB total, including SDK/TLS/runtime, with a 100 ms producer-wait maximum. Only newly generated compiler intermediates were removed during this recovery; the final probe ELF, sources, dependencies and failed-download receipts remain.
+- **Model implementation is separate from model results.** Source reviews cover the intended candidates, feature boundaries and grouped nested cross-fitting. No new fitted coefficients, discovery-selected model or confirmation accuracy is claimed. The real page, join and end-to-end examples in this journal are preliminary readiness evidence.
+- **Next dependencies:** verify restored ancestors; stage and run the unchanged-helper diagnostic; investigate its actual maps and failure records; repair if supported; repeat affected qualification; finish overhead/fault and auxiliary work; then collect discovery, fit/freeze, evaluate confirmation, capture the unopened reserve, complete archive/offline replay/report checks and scoped cleanup.
+
+Updated from observed evidence at TIMESTAMP. This panel grants no campaign admission.
+<!-- CURRENT ENGINEERING STATE END -->"""
+panel=panel.replace('"'"'TIMESTAMP'"'"',datetime.datetime.now(datetime.timezone.utc).isoformat());p.write_text(s[:a]+panel+s[b:]);print('"'"'Refreshed current panel; retained previous text and all chronological entries'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T15:55:42.132745+00:00 · **UTC completion:** 2026-11-02T15:55:42.207492+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3bb443d8624142729d55c3f2742f9d63/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 83130ef8933444e283abab816cda214d</summary>
+
+**Why:** Close source-version provenance for optional-HEAD correction and frozen V3 recovery without altering historical source-only inventory
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json
+q=Path('"'"'evidence/qualification'"'"');v2=q/'"'"'warm-off-ancestor-restore-v2'"'"';v3=q/'"'"'warm-off-ancestor-restore-v3'"'"'
+s=(v2/'"'"'restore.py'"'"').read_text()
+prior=s.replace("{k:remote['"'"'before_head_identity'"'"'].get(k) for k in EXPECTED_HEAD}!=EXPECTED_HEAD","remote['"'"'before_head_identity'"'"']!=EXPECTED_HEAD").replace("{k:remote['"'"'after_head_identity'"'"'].get(k) for k in EXPECTED_HEAD}!=EXPECTED_HEAD","remote['"'"'after_head_identity'"'"']!=EXPECTED_HEAD")
+assert hashlib.sha256(prior.encode()).hexdigest()=='"'"'f423523eeeffe806a8c6467ce3e57e55aad08f030d12a575a5faf4021a5ec8bc'"'"'
+history=v2/'"'"'source-history'"'"';history.mkdir(exist_ok=False)
+(history/'"'"'restore-before-head-normalization.py'"'"').write_text(prior)
+def inventory(folder,status):
+ return {'"'"'status'"'"':status,'"'"'files'"'"':[{'"'"'path'"'"':p.name,'"'"'bytes'"'"':p.stat().st_size,'"'"'sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(folder.glob('"'"'*.py'"'"'))]}
+updated=inventory(v2,'"'"'CURRENT_SOURCES_USED_BY_SETTLED_FAILED_V2_READ'"'"')
+updated['"'"'original_inventory_scope'"'"']='"'"'source-inventory.json retains the source-only snapshot before optional-null historical HEAD normalization'"'"'
+updated['"'"'original_restore_source_bytes'"'"']='"'"'source-history/restore-before-head-normalization.py'"'"'
+updated['"'"'correction_action'"'"']='"'"'3910adece3c0437197433c9d621dfd84'"'"'
+(v2/'"'"'current-source-inventory.json'"'"').write_text(json.dumps(updated,indent=2,sort_keys=True)+'"'"'\n'"'"')
+now=inventory(v3,'"'"'FROZEN_SOURCES_USED_BY_RUNNING_V3_READ'"'"')
+now.update({'"'"'execution_action'"'"':'"'"'21001d21ea654dac877d6f819faeba90'"'"','"'"'terminal_result_not_yet_claimed'"'"':True,'"'"'root_review_file'"'"':'"'"'root-review.json'"'"','"'"'tests_action'"'"':'"'"'915ac44f95664270960bc325a2de80c8'"'"'})
+assert not (v3/'"'"'source-inventory.json'"'"').exists()
+(v3/'"'"'source-inventory.json'"'"').write_text(json.dumps(now,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print('"'"'Preserved exact prior source bytes and version-scoped inventories without rewriting historical inventory'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T15:59:10.334207+00:00 · **UTC completion:** 2026-11-02T15:59:10.375355+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/83130ef8933444e283abab816cda214d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 09882e9a5d804388a95bcd1328548e56</summary>
+
+**Why:** Verify and preserve post-build toolchain, frozen local crate and vendored dependency identities for diagnostic reproduction without rebuilding or network access
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json,hashlib,subprocess
+root=Path.cwd();base=root/'"'"'evidence/qualification/platform-group-allocation-v1/al2023-analysis'"'"';packet=root/'"'"'evidence/qualification/warm-off-session-reproduction-candidate-v1'"'"'
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('"'"'rb'"'"') as f:
+  for b in iter(lambda:f.read(1048576),b'"'"''"'"'):h.update(b)
+ return h.hexdigest()
+old=json.loads((base/'"'"'warm20-diagnostic-build-001/build-receipt.json'"'"').read_text())
+tools=[]
+for row in old['"'"'tools'"'"']:
+ p=Path(row['"'"'path'"'"']);real=p.resolve(strict=True)
+ assert sha(real)==row['"'"'sha256'"'"']
+ argv=[str(p),'"'"'version'"'"'] if row['"'"'name'"'"']=='"'"'zig'"'"' else [str(p),'"'"'--version'"'"']
+ v=subprocess.check_output(argv,text=True).strip();assert v==row['"'"'version'"'"']
+ tools.append({'"'"'name'"'"':row['"'"'name'"'"'],'"'"'path'"'"':str(p),'"'"'resolved_path'"'"':str(real),'"'"'sha256'"'"':sha(real),'"'"'version'"'"':v,'"'"'scope'"'"':'"'"'post-build observation matching historical pinned tool identity'"'"'})
+actual=[]
+for name in ['"'"'cargo'"'"','"'"'rustc'"'"']:
+ p=Path(subprocess.check_output([str(Path.home()/'"'"'.cargo/bin/rustup'"'"'),'"'"'which'"'"',name],text=True).strip())
+ actual.append({'"'"'name'"'"':name,'"'"'path'"'"':str(p),'"'"'bytes'"'"':p.stat().st_size,'"'"'sha256'"'"':sha(p),'"'"'version'"'"':subprocess.check_output([str(p),'"'"'--version'"'"'],text=True).strip()})
+can=base/'"'"'warm20-run011-candidate'"'"';manifest=can/'"'"'candidate-manifest.json'"'"'
+assert sha(manifest)=='"'"'368b75dddac42bc6750299c096ad2226ba50359f16a94d2cb0ea41f34c5a3888'"'"'
+m=json.loads(manifest.read_text());selected=[]
+for r in m['"'"'files'"'"']:
+ rel=r['"'"'path'"'"']
+ if rel.startswith(('"'"'source/crates/granular-trace/'"'"','"'"'source/crates/telemetry-fixed-heap/'"'"','"'"'source/crates/telemetry-shared-ring/'"'"')) or rel in ['"'"'source/src/worker_chunk_ipc.rs'"'"','"'"'source/src/bin/worker_remote_trace.rs'"'"']:
+  p=can/rel;assert p.stat().st_size==r['"'"'bytes'"'"'] and sha(p)==r['"'"'sha256'"'"'];selected.append(r)
+assert selected
+vendor=base/'"'"'warm20-diagnostic-build-001/dependencies/vendor-registry-files.json'"'"'
+assert sha(vendor)=='"'"'d1fab69e26091b3143fd346bb4e1dffaa743e95fdcbe6daf452203d5e4ee3355'"'"'
+v=json.loads(vendor.read_text());n=0
+for r in v['"'"'files'"'"']:
+ p=root/r['"'"'path'"'"'];assert p.is_file() and not p.is_symlink() and p.stat().st_size==r['"'"'bytes'"'"'] and sha(p)==r['"'"'sha256'"'"'];n+=1
+out=packet/'"'"'probe/post-build-input-fingerprint.json'"'"';assert not out.exists()
+out.write_text(json.dumps({'"'"'status'"'"':'"'"'POST_BUILD_INPUT_IDENTITIES_VERIFIED'"'"','"'"'scope'"'"':'"'"'Current byte verification after the recorded build; not a claim that a new rebuild or before-build guard occurred'"'"','"'"'build_result_sha256'"'"':sha(packet/'"'"'probe/build-result.json'"'"'),'"'"'tools'"'"':tools,'"'"'actual_rustup_dispatched_binaries'"'"':actual,'"'"'canonical_candidate_manifest_sha256'"'"':sha(manifest),'"'"'path_dependency_files'"'"':selected,'"'"'vendored_registry_manifest'"'"':str(vendor.relative_to(root)),'"'"'vendored_registry_manifest_sha256'"'"':sha(vendor),'"'"'registry_files_verified'"'"':n,'"'"'registry_bytes_verified'"'"':sum(r['"'"'bytes'"'"'] for r in v['"'"'files'"'"']),'"'"'unresolved'"'"':'"'"'No independently repeated bit-for-bit rebuild is claimed; final archive closure remains a later phase gate'"'"'},indent=2,sort_keys=True)+'"'"'\n'"'"')
+print(out)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:03:58.116965+00:00 · **UTC completion:** 2026-11-02T16:03:58.214177+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', \"from pathlib import Path\\nimport json,hashlib,subprocess\\nroot=Path.cwd();base=root/'evidence/qualification/platform-group-allocation-v1/al2023-analysis';packet=root/'evidence/qualification/warm-off-session-reproduction-candidate-v1'\\ndef sha(p):\\n h=hashlib.sha256()\\n with p.open('rb') as f:\\n  for b in iter(lambda:f.read(1048576),b''):h.update(b)\\n return h.hexdigest()\\nold=json.loads((base/'warm20-diagnostic-build-001/build-receipt.json').read_text())\\ntools=[]\\nfor row in old['tools']:\\n p=Path(row['path']);real=p.resolve(strict=True)\\n assert sha(real)==row['sha256']\\n argv=[str(p),'version'] if row['name']=='zig' else [str(p),'--version']\\n v=subprocess.check_output(argv,text=True).strip();assert v==row['version']\\n tools.append({'name':row['name'],'path':str(p),'resolved_path':str(real),'sha256':sha(real),'version':v,'scope':'post-build observation matching historical pinned tool identity'})\\nactual=[]\\nfor name in ['cargo','rustc']:\\n p=Path(subprocess.check_output([str(Path.home()/'.cargo/bin/rustup'),'which',name],text=True).strip())\\n actual.append({'name':name,'path':str(p),'bytes':p.stat().st_size,'sha256':sha(p),'version':subprocess.check_output([str(p),'--version'],text=True).strip()})\\ncan=base/'warm20-run011-candidate';manifest=can/'candidate-manifest.json'\\nassert sha(manifest)=='368b75dddac42bc6750299c096ad2226ba50359f16a94d2cb0ea41f34c5a3888'\\nm=json.loads(manifest.read_text());selected=[]\\nfor r in m['files']:\\n rel=r['path']\\n if rel.startswith(('source/crates/granular-trace/','source/crates/telemetry-fixed-heap/','source/crates/telemetry-shared-ring/')) or rel in ['source/src/worker_chunk_ipc.rs','source/src/bin/worker_remote_trace.rs']:\\n  p=can/rel;assert p.stat().st_size==r['bytes'] and sha(p)==r['sha256'];selected.append(r)\\nassert selected\\nvendor=base/'warm20-diagnostic-build-001/dependencies/vendor-registry-files.json'\\nassert sha(vendor)=='d1fab69e26091b3143fd346bb4e1dffaa743e95fdcbe6daf452203d5e4ee3355'\\nv=json.loads(vendor.read_text());n=0\\nfor r in v['files']:\\n p=root/r['path'];assert p.is_file() and not p.is_symlink() and p.stat().st_size==r['bytes'] and sha(p)==r['sha256'];n+=1\\nout=packet/'probe/post-build-input-fingerprint.json';assert not out.exists()\\nout.write_text(json.dumps({'status':'POST_BUILD_INPUT_IDENTITIES_VERIFIED','scope':'Current byte verification after the recorded build; not a claim that a new rebuild or before-build guard occurred','build_result_sha256':sha(packet/'probe/build-result.json'),'tools':tools,'actual_rustup_dispatched_binaries':actual,'canonical_candidate_manifest_sha256':sha(manifest),'path_dependency_files':selected,'vendored_registry_manifest':str(vendor.relative_to(root)),'vendored_registry_manifest_sha256':sha(vendor),'registry_files_verified':n,'registry_bytes_verified':sum(r['bytes'] for r in v['files']),'unresolved':'No independently repeated bit-for-bit rebuild is claimed; final archive closure remains a later phase gate'},indent=2,sort_keys=True)+'\\\\n')\\nprint(out)\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/09882e9a5d804388a95bcd1328548e56/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8f781da6f0424bc690f1fad026eec5df</summary>
+
+**Why:** Preserve post-build fingerprint procedure and correct Cargo Lambda CLI version subcommand after read-only metadata failure
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json,ast
+a=Path('"'"'evidence/actions/09882e9a5d804388a95bcd1328548e56/command-started.json'"'"')
+source=json.loads(a.read_text())['"'"'argv'"'"'][-1]
+assert "POST_BUILD_INPUT_IDENTITIES_VERIFIED" in source
+source=source.replace("argv=[str(p),'"'"'version'"'"'] if row['"'"'name'"'"']=='"'"'zig'"'"' else [str(p),'"'"'--version'"'"']","argv=([str(p),'"'"'lambda'"'"','"'"'--version'"'"'] if row['"'"'name'"'"']=='"'"'cargo-lambda'"'"' else ([str(p),'"'"'version'"'"'] if row['"'"'name'"'"']=='"'"'zig'"'"' else [str(p),'"'"'--version'"'"']))")
+ast.parse(source)
+d=Path('"'"'evidence/qualification/diagnostic-postbuild-fingerprint-v1'"'"');d.mkdir(exist_ok=False)
+(d/'"'"'verify.py'"'"').write_text(source);print(d/'"'"'verify.py'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:04:28.064065+00:00 · **UTC completion:** 2026-11-02T16:04:28.101349+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8f781da6f0424bc690f1fad026eec5df/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7c00db1d2c194e9cacd842427f58982f</summary>
+
+**Why:** Verify post-build toolchain and all frozen local and vendored crate bytes; no rebuild or network access
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/diagnostic-postbuild-fingerprint-v1/verify.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:04:29.004928+00:00 · **UTC completion:** 2026-11-02T16:04:33.160593+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7c00db1d2c194e9cacd842427f58982f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f1c329be8500452087f42070b683c39b</summary>
+
+**Why:** Create isolated V4 ranged restore source and carry forward local mock tests
+
+**Command:**
+
+~~~sh
+bash -c 'mkdir -p evidence/qualification/warm-off-ancestor-restore-v4 && cp evidence/qualification/warm-off-ancestor-restore-v3/ranges.py evidence/qualification/warm-off-ancestor-restore-v4/ranges.py && cp evidence/qualification/warm-off-ancestor-restore-v3/test_ranges.py evidence/qualification/warm-off-ancestor-restore-v4/test_ranges.py && cp evidence/qualification/warm-off-ancestor-restore-v3/test_retry_reuse.py evidence/qualification/warm-off-ancestor-restore-v4/test_retry_reuse.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:20:31.677286+00:00 · **UTC completion:** 2026-11-02T16:20:31.695634+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f1c329be8500452087f42070b683c39b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b0bdbb6043e74b6a8fbd59db4f9075d6</summary>
+
+**Why:** Implement V4 clone-seeded recovery from receipt-verified prior ranges while leaving V2 and V3 artifacts untouched
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py"); s=p.read_text(); s=s.replace("import concurrent.futures,hashlib,json,os,threading,time", "import concurrent.futures,ctypes,hashlib,json,os,sys,threading,time")
+insert="""\ndef clonefile(source,destination,flags=0):\n if sys.platform!=\"darwin\":raise OSError(\"APFS_CLONEFILE_DARWIN_REQUIRED\")\n lib=ctypes.CDLL(\"/usr/lib/libSystem.B.dylib\",use_errno=True);fn=lib.clonefile;fn.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_int];fn.restype=ctypes.c_int\n rc=fn(os.fsencode(source),os.fsencode(destination),flags)\n if rc!=0:\n  err=ctypes.get_errno();raise OSError(err,os.strerror(err),str(destination))\n\ndef _read_receipt(path):\n st=path.lstat();need(st.st_size<=64*1024,\"PRIOR_RECEIPT_CAP\");raw=path.read_bytes();return raw,json.loads(raw)\n"""
+s=s.replace("def load_verified_prior(prior_dir,specs,expected,etag,version):",insert+"\ndef load_verified_prior(prior_dir,specs,expected,etag,version):")
+a=s.index("def load_verified_prior("); b=s.index("def verify(",a)
+new="""def load_verified_prior(prior_dir,specs,expected,etag,version):\n if prior_dir is None:return {},None\n root=Path(prior_dir);need(not root.is_symlink()and root.is_dir(),\"PRIOR_DIR_INVALID\")\n path=root/\"fresh-object.tar.gz\";need(not path.is_symlink()and path.is_file(),\"PRIOR_SPOOL_INVALID\")\n fd=os.open(path,os.O_RDONLY|getattr(os,\"O_NOFOLLOW\",0));st=os.fstat(fd);need(st.st_size==expected[\"bytes\"]and st.st_nlink==1 and st.st_uid==os.getuid()and(st.st_mode&0o777)==0o600,\"PRIOR_SPOOL_IDENTITY\")\n before=stable(st);rows={};receipt_hashes={};source_receipts={};intent=None\n try:\n  for i,start,end in specs:\n   finished=root/f\"range-{i:04d}-finished.json\";reused=root/f\"range-{i:04d}-reused.json\"\n   hf=not finished.is_symlink()and finished.is_file();hr=not reused.is_symlink()and reused.is_file()\n   need(not(hf and hr),\"PRIOR_DUPLICATE_RECEIPT\")\n   if not(hf or hr):continue\n   receipt=reused if hr else finished\n   try:\n    rb,r=_read_receipt(receipt)\n    valid=(r.get(\"index\")==i and r.get(\"start\")==start and r.get(\"end\")==end and r.get(\"bytes\")==end-start+1 and r.get(\"etag\")==etag and r.get(\"version_id\")==version and r.get(\"http_status\")==206 and r.get(\"content_range\")==f\"bytes {start}-{end}/{expected[bytes]}\"and isinstance(r.get(\"request_id\"),str)and bool(r[\"request_id\"]))\n    if not valid:continue\n    if hr:\n     if intent is None:\n      ir=root/\"intent.json\";need(not ir.is_symlink()and ir.is_file(),\"PRIOR_REUSED_INTENT_REQUIRED\");_,intent=_read_receipt(ir)\n     meta=intent.get(\"verified_prior\")or{};srcdir=Path(meta.get(\"path\",\"\"));receiptmap=meta.get(\"finished_receipt_sha256\")or{};source=srcdir/f\"range-{i:04d}-finished.json\"\n     need(not source.is_symlink()and source.is_file(),\"PRIOR_SOURCE_RECEIPT_MISSING\")\n     sraw,srow=_read_receipt(source);source_sha=hashlib.sha256(sraw).hexdigest()\n     pinned=receiptmap.get(str(i),receiptmap.get(i));need(source_sha==r.get(\"source_receipt_sha256\")==pinned,\"PRIOR_SOURCE_RECEIPT_SHA\")\n     source_valid=(srow.get(\"index\")==i and srow.get(\"start\")==start and srow.get(\"end\")==end and srow.get(\"bytes\")==end-start+1 and srow.get(\"etag\")==etag and srow.get(\"version_id\")==version and srow.get(\"http_status\")==206 and srow.get(\"content_range\")==r.get(\"content_range\")and srow.get(\"sha256\")==r.get(\"sha256\")and srow.get(\"request_id\")==r.get(\"request_id\"))\n     need(source_valid,\"PRIOR_SOURCE_RECEIPT_SHAPE\");source_receipts[i]={\"path\":str(source),\"sha256\":source_sha}\n    h=_range_hash(fd,start,end-start+1)\n    if h!=r.get(\"sha256\"):continue\n    rows[i]={**r,\"reused_prior\":True};receipt_hashes[i]=hashlib.sha256(rb).hexdigest()\n   except (OSError,ValueError,TypeError,json.JSONDecodeError):continue\n  need(stable(os.fstat(fd))==before and stable(path.lstat())==before,\"PRIOR_SPOOL_CHANGED\")\n finally:os.close(fd)\n return rows,{\"path\":str(path),\"identity\":{\"device\":st.st_dev,\"inode\":st.st_ino,\"size\":st.st_size,\"mode\":st.st_mode,\"nlink\":st.st_nlink,\"uid\":st.st_uid},\"receipt_sha256\":receipt_hashes,\"source_receipts\":source_receipts,\"reused_range_ids\":sorted(rows)}\n"""
+s=s[:a]+new+s[b:]
+s=s.replace("def verify(client,request,expected,out,free,prior_spools,expected_head,prior_dir=None):", "def verify(client,request,expected,out,free,prior_spools,expected_head,prior_dir=None,clone_fn=None):")
+s=s.replace(" need(free()>=META+RECEIPT_CAP+expected[bytes],FRESH_FULLFILE_PHYSICAL_RESERVE)\n","")
+s=s.replace("  reused,prior_meta=load_verified_prior(prior_dir,specs,expected,etag,version)\n", "  reused,prior_meta=load_verified_prior(prior_dir,specs,expected,etag,version)\n  missing_bytes=sum(end-start+1 for i,start,end in specs if i not in reused)\n  need(free()>=META+RECEIPT_CAP+missing_bytes,FRESH_MISSING_RANGES_PHYSICAL_RESERVE)\n")
+s=s.replace("prior_spool_bytes:prior_spools,verified_prior:prior_meta", "prior_spool_bytes:prior_spools,missing_range_bytes:missing_bytes,verified_prior:prior_meta")
+old="  path=out/fresh-object.tar.gz;fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.ftruncate(fd,expected[bytes]);file_identity=os.fstat(fd)\n  # Copy only receipt-bound ranges after a second byte-by-byte digest check; never alter prior spool.\n  if reused:\n   src=Path(prior_meta[path]);pfd=os.open(src,os.O_RDONLY|getattr(os,O_NOFOLLOW,0));pstate=os.fstat(pfd);prior_before=stable(pstate)\n   try:\n    for i in sorted(reused):\n     _,start,end=specs[i];count=0;h=hashlib.sha256()\n     while count<end-start+1:\n      b=os.pread(pfd,min(READ,end-start+1-count),start+count);need(b,PRIOR_RANGE_TRUNCATED);need(free()>=META+RECEIPT_CAP+len(b),PHYSICAL_METADATA_RESERVE)\n      h.update(b);n=os.pwrite(fd,b,start+count);need(n==len(b),SHORT_PRIOR_COPY);count+=len(b)\n     need(h.hexdigest()==reused[i][sha256],PRIOR_RANGE_CHANGED_DURING_COPY)\n     row={**reused[i],source_receipt_sha256:prior_meta[finished_receipt_sha256][i]};proofs[i]=row\n     emit(out/frange-{i:04d}-reused.json,row)\n    need(stable(os.fstat(pfd))==prior_before and stable(src.lstat())==prior_before,PRIOR_SPOOL_CHANGED_DURING_COPY)\n   finally:os.close(pfd)"
+new2="  path=out/fresh-object.tar.gz;src=Path(prior_meta[path]) if prior_meta else None\n  if src is not None:\n   (clone_fn or clonefile)(src,path,0)\n   os.chmod(path,0o600,follow_symlinks=False)\n   fd=os.open(path,os.O_RDWR|getattr(os,O_NOFOLLOW,0));file_identity=os.fstat(fd);srcst=src.lstat()\n   need(file_identity.st_size==expected[bytes]and file_identity.st_nlink==1 and file_identity.st_uid==os.getuid()and(file_identity.st_mode&0o777)==0o600 and (file_identity.st_dev,file_identity.st_ino)!=(srcst.st_dev,srcst.st_ino),CLONE_PRIVATE_FILE_IDENTITY)\n   need(digest(path)==digest(src)and stable(path.lstat())==stable(file_identity)and stable(src.lstat())==stable(srcst),CLONE_FULL_PARTIAL_SHA)\n   clone_sha=digest(path)\n  else:\n   need(free()>=META+RECEIPT_CAP+expected[bytes],FRESH_FULLFILE_PHYSICAL_RESERVE)\n   fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.ftruncate(fd,expected[bytes]);file_identity=os.fstat(fd);clone_sha=None\n  remaining_bytes=missing_bytes\n  # A verified APFS clone already contains each accepted range; rehash destination without breaking COW.\n  if reused:\n   pfd=os.open(src,os.O_RDONLY|getattr(os,O_NOFOLLOW,0));pstate=os.fstat(pfd);prior_before=stable(pstate)\n   try:\n    for i in sorted(reused):\n     _,start,end=specs[i];length=end-start+1\n     need(_range_hash(pfd,start,length)==reused[i][sha256],PRIOR_RANGE_CHANGED_DURING_CLONE)\n     need(_range_hash(fd,start,length)==reused[i][sha256],CLONE_VERIFIED_RANGE_MISMATCH)\n     row={**reused[i],source_receipt_sha256:prior_meta[receipt_sha256][i],destination_sha256:reused[i][sha256]};proofs[i]=row\n     emit(out/frange-{i:04d}-reused.json,row)\n    need(stable(os.fstat(pfd))==prior_before and stable(src.lstat())==prior_before,PRIOR_SPOOL_CHANGED_DURING_CLONE)\n   finally:os.close(pfd)"
+if old not in s: raise SystemExit("old setup block missing")
+s=s.replace(old,new2)
+s=s.replace("need(free()>=META+RECEIPT_CAP+len(b),PHYSICAL_METADATA_RESERVE)\n       n=os.pwrite(fd,b,start+count);need(n==len(b),SHORT_POSITIONAL_WRITE)", "need(free()>=META+RECEIPT_CAP+remaining_bytes,PHYSICAL_METADATA_RESERVE)\n       n=os.pwrite(fd,b,start+count);need(n==len(b),SHORT_POSITIONAL_WRITE);remaining_bytes-=n")
+s=s.replace("prior_spool_reused:bool(reused)","prior_spool_reused:bool(reused),clone_source_sha256:clone_sha,missing_range_bytes:missing_bytes")
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:21:15.707567+00:00 · **UTC completion:** 2026-11-02T16:21:15.740444+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', 'from pathlib import Path; p=Path(\"evidence/qualification/warm-off-ancestor-restore-v4/ranges.py\"); s=p.read_text(); s=s.replace(\"import concurrent.futures,hashlib,json,os,threading,time\", \"import concurrent.futures,ctypes,hashlib,json,os,sys,threading,time\")\\ninsert=\"\"\"\\\\ndef clonefile(source,destination,flags=0):\\\\n if sys.platform!=\\\\\"darwin\\\\\":raise OSError(\\\\\"APFS_CLONEFILE_DARWIN_REQUIRED\\\\\")\\\\n lib=ctypes.CDLL(\\\\\"/usr/lib/libSystem.B.dylib\\\\\",use_errno=True);fn=lib.clonefile;fn.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_int];fn.restype=ctypes.c_int\\\\n rc=fn(os.fsencode(source),os.fsencode(destination),flags)\\\\n if rc!=0:\\\\n  err=ctypes.get_errno();raise OSError(err,os.strerror(err),str(destination))\\\\n\\\\ndef _read_receipt(path):\\\\n st=path.lstat();need(st.st_size<=64*1024,\\\\\"PRIOR_RECEIPT_CAP\\\\\");raw=path.read_bytes();return raw,json.loads(raw)\\\\n\"\"\"\\ns=s.replace(\"def load_verified_prior(prior_dir,specs,expected,etag,version):\",insert+\"\\\\ndef load_verified_prior(prior_dir,specs,expected,etag,version):\")\\na=s.index(\"def load_verified_prior(\"); b=s.index(\"def verify(\",a)\\nnew=\"\"\"def load_verified_prior(prior_dir,specs,expected,etag,version):\\\\n if prior_dir is None:return {},None\\\\n root=Path(prior_dir);need(not root.is_symlink()and root.is_dir(),\\\\\"PRIOR_DIR_INVALID\\\\\")\\\\n path=root/\\\\\"fresh-object.tar.gz\\\\\";need(not path.is_symlink()and path.is_file(),\\\\\"PRIOR_SPOOL_INVALID\\\\\")\\\\n fd=os.open(path,os.O_RDONLY|getattr(os,\\\\\"O_NOFOLLOW\\\\\",0));st=os.fstat(fd);need(st.st_size==expected[\\\\\"bytes\\\\\"]and st.st_nlink==1 and st.st_uid==os.getuid()and(st.st_mode&0o777)==0o600,\\\\\"PRIOR_SPOOL_IDENTITY\\\\\")\\\\n before=stable(st);rows={};receipt_hashes={};source_receipts={};intent=None\\\\n try:\\\\n  for i,start,end in specs:\\\\n   finished=root/f\\\\\"range-{i:04d}-finished.json\\\\\";reused=root/f\\\\\"range-{i:04d}-reused.json\\\\\"\\\\n   hf=not finished.is_symlink()and finished.is_file();hr=not reused.is_symlink()and reused.is_file()\\\\n   need(not(hf and hr),\\\\\"PRIOR_DUPLICATE_RECEIPT\\\\\")\\\\n   if not(hf or hr):continue\\\\n   receipt=reused if hr else finished\\\\n   try:\\\\n    rb,r=_read_receipt(receipt)\\\\n    valid=(r.get(\\\\\"index\\\\\")==i and r.get(\\\\\"start\\\\\")==start and r.get(\\\\\"end\\\\\")==end and r.get(\\\\\"bytes\\\\\")==end-start+1 and r.get(\\\\\"etag\\\\\")==etag and r.get(\\\\\"version_id\\\\\")==version and r.get(\\\\\"http_status\\\\\")==206 and r.get(\\\\\"content_range\\\\\")==f\\\\\"bytes {start}-{end}/{expected[bytes]}\\\\\"and isinstance(r.get(\\\\\"request_id\\\\\"),str)and bool(r[\\\\\"request_id\\\\\"]))\\\\n    if not valid:continue\\\\n    if hr:\\\\n     if intent is None:\\\\n      ir=root/\\\\\"intent.json\\\\\";need(not ir.is_symlink()and ir.is_file(),\\\\\"PRIOR_REUSED_INTENT_REQUIRED\\\\\");_,intent=_read_receipt(ir)\\\\n     meta=intent.get(\\\\\"verified_prior\\\\\")or{};srcdir=Path(meta.get(\\\\\"path\\\\\",\\\\\"\\\\\"));receiptmap=meta.get(\\\\\"finished_receipt_sha256\\\\\")or{};source=srcdir/f\\\\\"range-{i:04d}-finished.json\\\\\"\\\\n     need(not source.is_symlink()and source.is_file(),\\\\\"PRIOR_SOURCE_RECEIPT_MISSING\\\\\")\\\\n     sraw,srow=_read_receipt(source);source_sha=hashlib.sha256(sraw).hexdigest()\\\\n     pinned=receiptmap.get(str(i),receiptmap.get(i));need(source_sha==r.get(\\\\\"source_receipt_sha256\\\\\")==pinned,\\\\\"PRIOR_SOURCE_RECEIPT_SHA\\\\\")\\\\n     source_valid=(srow.get(\\\\\"index\\\\\")==i and srow.get(\\\\\"start\\\\\")==start and srow.get(\\\\\"end\\\\\")==end and srow.get(\\\\\"bytes\\\\\")==end-start+1 and srow.get(\\\\\"etag\\\\\")==etag and srow.get(\\\\\"version_id\\\\\")==version and srow.get(\\\\\"http_status\\\\\")==206 and srow.get(\\\\\"content_range\\\\\")==r.get(\\\\\"content_range\\\\\")and srow.get(\\\\\"sha256\\\\\")==r.get(\\\\\"sha256\\\\\")and srow.get(\\\\\"request_id\\\\\")==r.get(\\\\\"request_id\\\\\"))\\\\n     need(source_valid,\\\\\"PRIOR_SOURCE_RECEIPT_SHAPE\\\\\");source_receipts[i]={\\\\\"path\\\\\":str(source),\\\\\"sha256\\\\\":source_sha}\\\\n    h=_range_hash(fd,start,end-start+1)\\\\n    if h!=r.get(\\\\\"sha256\\\\\"):continue\\\\n    rows[i]={**r,\\\\\"reused_prior\\\\\":True};receipt_hashes[i]=hashlib.sha256(rb).hexdigest()\\\\n   except (OSError,ValueError,TypeError,json.JSONDecodeError):continue\\\\n  need(stable(os.fstat(fd))==before and stable(path.lstat())==before,\\\\\"PRIOR_SPOOL_CHANGED\\\\\")\\\\n finally:os.close(fd)\\\\n return rows,{\\\\\"path\\\\\":str(path),\\\\\"identity\\\\\":{\\\\\"device\\\\\":st.st_dev,\\\\\"inode\\\\\":st.st_ino,\\\\\"size\\\\\":st.st_size,\\\\\"mode\\\\\":st.st_mode,\\\\\"nlink\\\\\":st.st_nlink,\\\\\"uid\\\\\":st.st_uid},\\\\\"receipt_sha256\\\\\":receipt_hashes,\\\\\"source_receipts\\\\\":source_receipts,\\\\\"reused_range_ids\\\\\":sorted(rows)}\\\\n\"\"\"\\ns=s[:a]+new+s[b:]\\ns=s.replace(\"def verify(client,request,expected,out,free,prior_spools,expected_head,prior_dir=None):\", \"def verify(client,request,expected,out,free,prior_spools,expected_head,prior_dir=None,clone_fn=None):\")\\ns=s.replace(\" need(free()>=META+RECEIPT_CAP+expected[bytes],FRESH_FULLFILE_PHYSICAL_RESERVE)\\\\n\",\"\")\\ns=s.replace(\"  reused,prior_meta=load_verified_prior(prior_dir,specs,expected,etag,version)\\\\n\", \"  reused,prior_meta=load_verified_prior(prior_dir,specs,expected,etag,version)\\\\n  missing_bytes=sum(end-start+1 for i,start,end in specs if i not in reused)\\\\n  need(free()>=META+RECEIPT_CAP+missing_bytes,FRESH_MISSING_RANGES_PHYSICAL_RESERVE)\\\\n\")\\ns=s.replace(\"prior_spool_bytes:prior_spools,verified_prior:prior_meta\", \"prior_spool_bytes:prior_spools,missing_range_bytes:missing_bytes,verified_prior:prior_meta\")\\nold=\"  path=out/fresh-object.tar.gz;fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.ftruncate(fd,expected[bytes]);file_identity=os.fstat(fd)\\\\n  # Copy only receipt-bound ranges after a second byte-by-byte digest check; never alter prior spool.\\\\n  if reused:\\\\n   src=Path(prior_meta[path]);pfd=os.open(src,os.O_RDONLY|getattr(os,O_NOFOLLOW,0));pstate=os.fstat(pfd);prior_before=stable(pstate)\\\\n   try:\\\\n    for i in sorted(reused):\\\\n     _,start,end=specs[i];count=0;h=hashlib.sha256()\\\\n     while count<end-start+1:\\\\n      b=os.pread(pfd,min(READ,end-start+1-count),start+count);need(b,PRIOR_RANGE_TRUNCATED);need(free()>=META+RECEIPT_CAP+len(b),PHYSICAL_METADATA_RESERVE)\\\\n      h.update(b);n=os.pwrite(fd,b,start+count);need(n==len(b),SHORT_PRIOR_COPY);count+=len(b)\\\\n     need(h.hexdigest()==reused[i][sha256],PRIOR_RANGE_CHANGED_DURING_COPY)\\\\n     row={**reused[i],source_receipt_sha256:prior_meta[finished_receipt_sha256][i]};proofs[i]=row\\\\n     emit(out/frange-{i:04d}-reused.json,row)\\\\n    need(stable(os.fstat(pfd))==prior_before and stable(src.lstat())==prior_before,PRIOR_SPOOL_CHANGED_DURING_COPY)\\\\n   finally:os.close(pfd)\"\\nnew2=\"  path=out/fresh-object.tar.gz;src=Path(prior_meta[path]) if prior_meta else None\\\\n  if src is not None:\\\\n   (clone_fn or clonefile)(src,path,0)\\\\n   os.chmod(path,0o600,follow_symlinks=False)\\\\n   fd=os.open(path,os.O_RDWR|getattr(os,O_NOFOLLOW,0));file_identity=os.fstat(fd);srcst=src.lstat()\\\\n   need(file_identity.st_size==expected[bytes]and file_identity.st_nlink==1 and file_identity.st_uid==os.getuid()and(file_identity.st_mode&0o777)==0o600 and (file_identity.st_dev,file_identity.st_ino)!=(srcst.st_dev,srcst.st_ino),CLONE_PRIVATE_FILE_IDENTITY)\\\\n   need(digest(path)==digest(src)and stable(path.lstat())==stable(file_identity)and stable(src.lstat())==stable(srcst),CLONE_FULL_PARTIAL_SHA)\\\\n   clone_sha=digest(path)\\\\n  else:\\\\n   need(free()>=META+RECEIPT_CAP+expected[bytes],FRESH_FULLFILE_PHYSICAL_RESERVE)\\\\n   fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.ftruncate(fd,expected[bytes]);file_identity=os.fstat(fd);clone_sha=None\\\\n  remaining_bytes=missing_bytes\\\\n  # A verified APFS clone already contains each accepted range; rehash destination without breaking COW.\\\\n  if reused:\\\\n   pfd=os.open(src,os.O_RDONLY|getattr(os,O_NOFOLLOW,0));pstate=os.fstat(pfd);prior_before=stable(pstate)\\\\n   try:\\\\n    for i in sorted(reused):\\\\n     _,start,end=specs[i];length=end-start+1\\\\n     need(_range_hash(pfd,start,length)==reused[i][sha256],PRIOR_RANGE_CHANGED_DURING_CLONE)\\\\n     need(_range_hash(fd,start,length)==reused[i][sha256],CLONE_VERIFIED_RANGE_MISMATCH)\\\\n     row={**reused[i],source_receipt_sha256:prior_meta[receipt_sha256][i],destination_sha256:reused[i][sha256]};proofs[i]=row\\\\n     emit(out/frange-{i:04d}-reused.json,row)\\\\n    need(stable(os.fstat(pfd))==prior_before and stable(src.lstat())==prior_before,PRIOR_SPOOL_CHANGED_DURING_CLONE)\\\\n   finally:os.close(pfd)\"\\nif old not in s: raise SystemExit(\"old setup block missing\")\\ns=s.replace(old,new2)\\ns=s.replace(\"need(free()>=META+RECEIPT_CAP+len(b),PHYSICAL_METADATA_RESERVE)\\\\n       n=os.pwrite(fd,b,start+count);need(n==len(b),SHORT_POSITIONAL_WRITE)\", \"need(free()>=META+RECEIPT_CAP+remaining_bytes,PHYSICAL_METADATA_RESERVE)\\\\n       n=os.pwrite(fd,b,start+count);need(n==len(b),SHORT_POSITIONAL_WRITE);remaining_bytes-=n\")\\ns=s.replace(\"prior_spool_reused:bool(reused)\",\"prior_spool_reused:bool(reused),clone_source_sha256:clone_sha,missing_range_bytes:missing_bytes\")\\np.write_text(s)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b0bdbb6043e74b6a8fbd59db4f9075d6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8894ffd264704debbe5fdc2e03b4b37c</summary>
+
+**Why:** Implement V4 clone-seeded recovery from receipt-verified prior ranges while leaving V2 and V3 artifacts untouched
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text()
+s=s.replace("import concurrent.futures,hashlib,json,os,threading,time","import concurrent.futures,ctypes,hashlib,json,os,sys,threading,time")
+s=s.replace("def load_verified_prior(prior_dir,specs,expected,etag,version):","""def clonefile(source,destination,flags=0):
+ if sys.platform!="darwin":raise OSError("APFS_CLONEFILE_DARWIN_REQUIRED")
+ lib=ctypes.CDLL("/usr/lib/libSystem.B.dylib",use_errno=True);fn=lib.clonefile;fn.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_int];fn.restype=ctypes.c_int
+ rc=fn(os.fsencode(source),os.fsencode(destination),flags)
+ if rc!=0:
+  err=ctypes.get_errno();raise OSError(err,os.strerror(err),str(destination))
+def _read_receipt(path):
+ st=path.lstat();need(st.st_size<=64*1024,"PRIOR_RECEIPT_CAP");raw=path.read_bytes();return raw,json.loads(raw)
+def load_verified_prior(prior_dir,specs,expected,etag,version):""")
+a=s.index("def load_verified_prior("); b=s.index("def verify(",a)
+new="""def load_verified_prior(prior_dir,specs,expected,etag,version):
+ if prior_dir is None:return {},None
+ root=Path(prior_dir);need(not root.is_symlink()and root.is_dir(),"PRIOR_DIR_INVALID")
+ path=root/"fresh-object.tar.gz";need(not path.is_symlink()and path.is_file(),"PRIOR_SPOOL_INVALID")
+ fd=os.open(path,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0));st=os.fstat(fd);need(st.st_size==expected["bytes"]and st.st_nlink==1 and st.st_uid==os.getuid()and(st.st_mode&0o777)==0o600,"PRIOR_SPOOL_IDENTITY")
+ before=stable(st);rows={};receipt_hashes={};source_receipts={};intent=None
+ try:
+  for i,start,end in specs:
+   finished=root/f"range-{i:04d}-finished.json";reused=root/f"range-{i:04d}-reused.json"
+   hf=not finished.is_symlink()and finished.is_file();hr=not reused.is_symlink()and reused.is_file()
+   need(not(hf and hr),"PRIOR_DUPLICATE_RECEIPT")
+   if not(hf or hr):continue
+   receipt=reused if hr else finished
+   try:
+    rb,r=_read_receipt(receipt)
+    valid=(r.get("index")==i and r.get("start")==start and r.get("end")==end and r.get("bytes")==end-start+1 and r.get("etag")==etag and r.get("version_id")==version and r.get("http_status")==206 and r.get("content_range")==f"bytes {start}-{end}/{expected['"'"'bytes'"'"']}"and isinstance(r.get("request_id"),str)and bool(r["request_id"]))
+    if not valid:continue
+    if hr:
+     if intent is None:
+      ir=root/"intent.json";need(not ir.is_symlink()and ir.is_file(),"PRIOR_REUSED_INTENT_REQUIRED");_,intent=_read_receipt(ir)
+     meta=intent.get("verified_prior")or{};srcdir=Path(meta.get("path",""));receiptmap=meta.get("finished_receipt_sha256")or{};source=srcdir/f"range-{i:04d}-finished.json"
+     need(not source.is_symlink()and source.is_file(),"PRIOR_SOURCE_RECEIPT_MISSING")
+     sraw,srow=_read_receipt(source);source_sha=hashlib.sha256(sraw).hexdigest();pinned=receiptmap.get(str(i),receiptmap.get(i))
+     need(source_sha==r.get("source_receipt_sha256")==pinned,"PRIOR_SOURCE_RECEIPT_SHA")
+     source_valid=(srow.get("index")==i and srow.get("start")==start and srow.get("end")==end and srow.get("bytes")==end-start+1 and srow.get("etag")==etag and srow.get("version_id")==version and srow.get("http_status")==206 and srow.get("content_range")==r.get("content_range")and srow.get("sha256")==r.get("sha256")and srow.get("request_id")==r.get("request_id"))
+     need(source_valid,"PRIOR_SOURCE_RECEIPT_SHAPE");source_receipts[i]={"path":str(source),"sha256":source_sha}
+    h=_range_hash(fd,start,end-start+1)
+    if h!=r.get("sha256"):continue
+    rows[i]={**r,"reused_prior":True};receipt_hashes[i]=hashlib.sha256(rb).hexdigest()
+   except (OSError,ValueError,TypeError,json.JSONDecodeError):continue
+  need(stable(os.fstat(fd))==before and stable(path.lstat())==before,"PRIOR_SPOOL_CHANGED")
+ finally:os.close(fd)
+ return rows,{"path":str(path),"identity":{"device":st.st_dev,"inode":st.st_ino,"size":st.st_size,"mode":st.st_mode,"nlink":st.st_nlink,"uid":st.st_uid},"receipt_sha256":receipt_hashes,"source_receipts":source_receipts,"reused_range_ids":sorted(rows)}
+"""
+s=s[:a]+new+s[b:]
+s=s.replace("def verify(client,request,expected,out,free,prior_spools,expected_head,prior_dir=None):","def verify(client,request,expected,out,free,prior_spools,expected_head,prior_dir=None,clone_fn=None):")
+s=s.replace(" need(free()>=META+RECEIPT_CAP+expected['"'"'bytes'"'"'],'"'"'FRESH_FULLFILE_PHYSICAL_RESERVE'"'"')\n","")
+s=s.replace("  reused,prior_meta=load_verified_prior(prior_dir,specs,expected,etag,version)\n","  reused,prior_meta=load_verified_prior(prior_dir,specs,expected,etag,version)\n  missing_bytes=sum(end-start+1 for i,start,end in specs if i not in reused)\n  need(free()>=META+RECEIPT_CAP+missing_bytes,'"'"'FRESH_MISSING_RANGES_PHYSICAL_RESERVE'"'"')\n")
+s=s.replace("'"'"'prior_spool_bytes'"'"':prior_spools,'"'"'verified_prior'"'"':prior_meta","'"'"'prior_spool_bytes'"'"':prior_spools,'"'"'missing_range_bytes'"'"':missing_bytes,'"'"'verified_prior'"'"':prior_meta")
+start=s.index("  path=out/'"'"'fresh-object.tar.gz'"'"';fd=os.open(")
+end=s.index("  def fetch(spec):",start)
+newblock="""  path=out/'"'"'fresh-object.tar.gz'"'"';src=Path(prior_meta['"'"'path'"'"']) if prior_meta else None
+  if src is not None:
+   (clone_fn or clonefile)(src,path,0)
+   os.chmod(path,0o600,follow_symlinks=False)
+   fd=os.open(path,os.O_RDWR|getattr(os,'"'"'O_NOFOLLOW'"'"',0));file_identity=os.fstat(fd);srcst=src.lstat()
+   need(file_identity.st_size==expected['"'"'bytes'"'"']and file_identity.st_nlink==1 and file_identity.st_uid==os.getuid()and(file_identity.st_mode&0o777)==0o600 and (file_identity.st_dev,file_identity.st_ino)!=(srcst.st_dev,srcst.st_ino),'"'"'CLONE_PRIVATE_FILE_IDENTITY'"'"')
+   need(digest(path)==digest(src)and stable(path.lstat())==stable(file_identity)and stable(src.lstat())==stable(srcst),'"'"'CLONE_FULL_PARTIAL_SHA'"'"')
+   clone_sha=digest(path)
+  else:
+   need(free()>=META+RECEIPT_CAP+expected['"'"'bytes'"'"'],'"'"'FRESH_FULLFILE_PHYSICAL_RESERVE'"'"')
+   fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.ftruncate(fd,expected['"'"'bytes'"'"']);file_identity=os.fstat(fd);clone_sha=None
+  remaining_bytes=missing_bytes
+  # A verified APFS clone already contains each accepted range; rehash destination without breaking COW.
+  if reused:
+   pfd=os.open(src,os.O_RDONLY|getattr(os,'"'"'O_NOFOLLOW'"'"',0));pstate=os.fstat(pfd);prior_before=stable(pstate)
+   try:
+    for i in sorted(reused):
+     _,start,end=specs[i];length=end-start+1
+     need(_range_hash(pfd,start,length)==reused[i]['"'"'sha256'"'"'],'"'"'PRIOR_RANGE_CHANGED_DURING_CLONE'"'"')
+     need(_range_hash(fd,start,length)==reused[i]['"'"'sha256'"'"'],'"'"'CLONE_VERIFIED_RANGE_MISMATCH'"'"')
+     row={**reused[i],'"'"'source_receipt_sha256'"'"':prior_meta['"'"'receipt_sha256'"'"'][i],'"'"'destination_sha256'"'"':reused[i]['"'"'sha256'"'"']};proofs[i]=row
+     emit(out/f'"'"'range-{i:04d}-reused.json'"'"',row)
+    need(stable(os.fstat(pfd))==prior_before and stable(src.lstat())==prior_before,'"'"'PRIOR_SPOOL_CHANGED_DURING_CLONE'"'"')
+   finally:os.close(pfd)
+"""
+s=s[:start]+newblock+s[end:]
+s=s.replace("need(free()>=META+RECEIPT_CAP+len(b),'"'"'PHYSICAL_METADATA_RESERVE'"'"')\n       n=os.pwrite(fd,b,start+count);need(n==len(b),'"'"'SHORT_POSITIONAL_WRITE'"'"')","need(free()>=META+RECEIPT_CAP+remaining_bytes,'"'"'PHYSICAL_METADATA_RESERVE'"'"')\n       n=os.pwrite(fd,b,start+count);need(n==len(b),'"'"'SHORT_POSITIONAL_WRITE'"'"');remaining_bytes-=n")
+s=s.replace("'"'"'prior_spool_reused'"'"':bool(reused)","'"'"'prior_spool_reused'"'"':bool(reused),'"'"'clone_source_sha256'"'"':clone_sha,'"'"'missing_range_bytes'"'"':missing_bytes")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:21:37.253083+00:00 · **UTC completion:** 2026-11-02T16:21:37.285286+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8894ffd264704debbe5fdc2e03b4b37c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 27960e86fa0c4301adb6d117e33c97e6</summary>
+
+**Why:** Add V4 clone-private, V3 reused-receipt provenance, duplicate-receipt, and native APFS COW tests
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text().replace("  def fetch(spec):\n   i,start,end=spec","  def fetch(spec):\n   nonlocal remaining_bytes\n   i,start,end=spec")
+p.write_text(s)
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_retry_reuse.py")
+s=p.read_text().replace("import hashlib, importlib.util, io, json, tempfile, threading, unittest","import hashlib, importlib.util, io, json, shutil, tempfile, threading, unittest, os, sys")
+s=s.replace("spec=importlib.util.spec_from_file_location(\"v3_ranges\"","spec=importlib.util.spec_from_file_location(\"v4_ranges\"")
+s=s.replace("proof=ranges.verify(client,{\"Bucket\":\"mock\",\"Key\":\"immutable\"},expected,root/\"new\",lambda:64*1024**3,[len(data) if prior else 0,0],head,prior_dir=prior)","proof=ranges.verify(client,{\"Bucket\":\"mock\",\"Key\":\"immutable\"},expected,root/\"new\",lambda:64*1024**3,[len(data) if prior else 0,0],head,prior_dir=prior,clone_fn=copy_clone)")
+s=s.replace("def setup(data,client,root,prior=None):","def copy_clone(source,destination,flags=0):\n    shutil.copyfile(source,destination)\n\ndef setup(data,client,root,prior=None):")
+s=s.replace("self.assertEqual(proof[\"verified_prior_ranges\"],[0]); self.assertEqual(len(c.calls),4)","self.assertEqual(proof[\"verified_prior_ranges\"],[0]); self.assertEqual(len(c.calls),4); self.assertNotEqual((root/\"new/fresh-object.tar.gz\").stat().st_ino,(prior/\"fresh-object.tar.gz\").stat().st_ino)")
+insert="""    def test_v3_reused_receipt_bound_to_source_path_and_hash(self):
+        data=b"0123456789abcdefghijklmnopqrstuvwxyz"
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); source=root/"v2"; source.mkdir(); (source/"fresh-object.tar.gz").write_bytes(data); (source/"fresh-object.tar.gz").chmod(0o600)
+            row={"index":0,"start":0,"end":7,"bytes":8,"sha256":hashlib.sha256(data[:8]).hexdigest(),"etag":"\\"fixed\\"","version_id":None,"http_status":206,"content_range":f"bytes 0-7/{len(data)}","request_id":"source-range"}
+            raw=json.dumps(row,sort_keys=True,indent=2).encode()+b"\\n"; (source/"range-0000-finished.json").write_bytes(raw); source_sha=hashlib.sha256(raw).hexdigest()
+            prior=root/"v3"; prior.mkdir(); (prior/"fresh-object.tar.gz").write_bytes(data); (prior/"fresh-object.tar.gz").chmod(0o600)
+            reused={**row,"source_receipt_sha256":source_sha}; (prior/"range-0000-reused.json").write_text(json.dumps(reused))
+            (prior/"intent.json").write_text(json.dumps({"verified_prior":{"path":str(source),"finished_receipt_sha256":{"0":source_sha}}}))
+            c=MockClient(data); proof=setup(data,c,root,prior)
+            self.assertEqual(proof["verified_prior_ranges"],[0]); self.assertEqual(len(c.calls),4)
+            self.assertEqual(json.loads((root/"new/range-0000-reused.json").read_text())["source_receipt_sha256"],source_sha)
+    def test_duplicate_finished_and_reused_receipts_rejected(self):
+        data=b"0123456789abcdefghijklmnopqrstuvwxyz"
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); prior,_=self.write_prior(root,data)
+            (prior/"range-0000-reused.json").write_text("{}")
+            c=MockClient(data)
+            with self.assertRaises(Exception): setup(data,c,root,prior)
+            self.assertEqual(c.calls,[])
+    def test_native_macos_clone_is_cow_isolated(self):
+        if sys.platform!="darwin": self.skipTest("native macOS clonefile only")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); source=root/"source"; destination=root/"clone"
+            data=(b"cow-isolation-"*300000)[:4*1024*1024]
+            source.write_bytes(data); source.chmod(0o600); ranges.clonefile(source,destination)
+            self.assertEqual(hashlib.sha256(source.read_bytes()).digest(),hashlib.sha256(destination.read_bytes()).digest())
+            self.assertNotEqual(source.stat().st_ino,destination.stat().st_ino)
+            with destination.open("r+b") as f: f.seek(0); f.write(b"changed")
+            self.assertEqual(source.read_bytes(),data)
+            self.assertEqual(destination.read_bytes()[:7],b"changed")
+"""
+s=s.replace("    def test_prior_spool_with_broad_mode_is_rejected(self):",insert+"\n    def test_prior_spool_with_broad_mode_is_rejected(self):")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:11.575362+00:00 · **UTC completion:** 2026-11-02T16:22:11.608018+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/27960e86fa0c4301adb6d117e33c97e6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · cd53b3e826cd4b9db83a90463ce16071</summary>
+
+**Why:** Run V4 local range, retry, receipt provenance, clone privacy, and native APFS isolation tests; no AWS
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:15.297849+00:00 · **UTC completion:** 2026-11-02T16:22:15.537019+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/warm-off-ancestor-restore-v4', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cd53b3e826cd4b9db83a90463ce16071/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d0a44f4f71e0434989dfd1cc531260c1</summary>
+
+**Why:** Update V4 tests for post-HEAD reserve failure and immediate prior-receipt provenance
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_ranges.py")
+s=p.read_text().replace("self.assertFalse((root/'"'"'new'"'"').exists())","self.assertFalse(c.calls)")
+p.write_text(s)
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_retry_reuse.py")
+s=p.read_text().replace('"'"'self.assertEqual(json.loads((root/"new/range-0000-reused.json").read_text())["source_receipt_sha256"],source_sha)'"'"','"'"'self.assertEqual(json.loads((root/"new/range-0000-reused.json").read_text())["source_receipt_sha256"],hashlib.sha256((prior/"range-0000-reused.json").read_bytes()).hexdigest())'"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:29.612995+00:00 · **UTC completion:** 2026-11-02T16:22:29.646731+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d0a44f4f71e0434989dfd1cc531260c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 41e8726abc4d4366947acb1ea16a3ed1</summary>
+
+**Why:** Run all V4 local mock range and native APFS clone tests; no AWS or recovery execution
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:33.994251+00:00 · **UTC completion:** 2026-11-02T16:22:34.201264+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/warm-off-ancestor-restore-v4', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/41e8726abc4d4366947acb1ea16a3ed1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 81a55d8d9e024be68be2f2a27ce9c5d0</summary>
+
+**Why:** Update V4 reserve test to assert no range GET artifacts after HEAD
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_ranges.py")
+s=p.read_text().replace("   self.assertFalse(c.calls)\n   c=Client(b'"'"'a'"'"')","   self.assertFalse(any((root/'"'"'new'"'"').glob('"'"'range-*-started.json'"'"')))\n   c=Client(b'"'"'a'"'"')",1)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:49.196375+00:00 · **UTC completion:** 2026-11-02T16:22:49.228912+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/81a55d8d9e024be68be2f2a27ce9c5d0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a56f0c72be104e6db8b34a40b1f98570</summary>
+
+**Why:** Run all V4 local mock range and native APFS clone tests; no AWS or recovery execution
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:51.777709+00:00 · **UTC completion:** 2026-11-02T16:22:51.982365+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/warm-off-ancestor-restore-v4', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a56f0c72be104e6db8b34a40b1f98570/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7e2e91472df749a18def6d7849a39e77</summary>
+
+**Why:** Isolate second V4 preflight assertion in unused test output path
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_ranges.py")
+s=p.read_text().replace("m.verify(c,{},expected,root/'"'"'new'"'"',lambda:10**12","m.verify(c,{},expected,root/'"'"'new2'"'"',lambda:10**12")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:22:57.922306+00:00 · **UTC completion:** 2026-11-02T16:22:57.955193+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7e2e91472df749a18def6d7849a39e77/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5687a14b86f94de48e5260ef2021ef2e</summary>
+
+**Why:** Run all V4 local mock range and native APFS clone tests; no AWS or recovery execution
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:23:00.943788+00:00 · **UTC completion:** 2026-11-02T16:23:01.148944+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5687a14b86f94de48e5260ef2021ef2e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4498656d0039473cbf1f92bd324175b9</summary>
+
+**Why:** Harden V4 receipt reads against oversized files/symlink races and bind clone to captured source identity
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text()
+old='"'"''"'"''"'"'def _read_receipt(path):
+ st=path.lstat();need(st.st_size<=64*1024,"PRIOR_RECEIPT_CAP");raw=path.read_bytes();return raw,json.loads(raw)'"'"''"'"''"'"'
+new='"'"''"'"''"'"'def _read_receipt(path):
+ fd=os.open(path,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0));st=os.fstat(fd)
+ try:
+  need(os.path.isfile(path)and st.st_size<=64*1024 and st.st_nlink==1,"PRIOR_RECEIPT_CAP")
+  chunks=[];total=0
+  while total<=64*1024:
+   b=os.read(fd,min(8192,64*1024+1-total))
+   if not b:break
+   chunks.append(b);total+=len(b)
+  need(total<=64*1024 and stable(os.fstat(fd))==stable(st),"PRIOR_RECEIPT_CHANGED")
+  raw=b"".join(chunks);return raw,json.loads(raw)
+ finally:os.close(fd)'"'"''"'"''"'"'
+if old not in s: raise SystemExit("receipt reader block missing")
+s=s.replace(old,new)
+s=s.replace('"'"''"'"''"'"'   hf=not finished.is_symlink()and finished.is_file();hr=not reused.is_symlink()and reused.is_file()'"'"''"'"''"'"','"'"''"'"''"'"'   need(not finished.is_symlink()and not reused.is_symlink(),"PRIOR_RECEIPT_SYMLINK")
+   hf=finished.is_file();hr=reused.is_file()'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'   file_identity=os.fstat(fd);srcst=src.lstat()
+   need(file_identity.st_size==expected['"'"'bytes'"'"']'"'"''"'"''"'"','"'"''"'"''"'"'   file_identity=os.fstat(fd);srcst=src.lstat();expected_src=prior_meta['"'"'identity'"'"']
+   need((srcst.st_dev,srcst.st_ino,srcst.st_size,srcst.st_mode,srcst.st_nlink,srcst.st_uid)==(expected_src['"'"'device'"'"'],expected_src['"'"'inode'"'"'],expected_src['"'"'size'"'"'],expected_src['"'"'mode'"'"'],expected_src['"'"'nlink'"'"'],expected_src['"'"'uid'"'"']),'"'"'CLONE_SOURCE_IDENTITY_CHANGED'"'"')
+   need(file_identity.st_size==expected['"'"'bytes'"'"']'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:23:22.140699+00:00 · **UTC completion:** 2026-11-02T16:23:22.173423+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4498656d0039473cbf1f92bd324175b9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eff1db8659f14586b47264c0b9a9a529</summary>
+
+**Why:** Use descriptor mode to require regular bounded receipt files
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text().replace("import concurrent.futures,ctypes,hashlib,json,os,sys,threading,time","import concurrent.futures,ctypes,hashlib,json,os,stat,sys,threading,time")
+s=s.replace("os.path.isfile(path)and st.st_size<=64*1024","stat.S_ISREG(st.st_mode)and st.st_size<=64*1024")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:23:28.947065+00:00 · **UTC completion:** 2026-11-02T16:23:28.979419+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eff1db8659f14586b47264c0b9a9a529/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8937cdae593d44999016a0d753bc00d1</summary>
+
+**Why:** Run all V4 local mock range, retry, provenance, bounded-clone, and native APFS COW tests; no AWS
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:23:33.347675+00:00 · **UTC completion:** 2026-11-02T16:23:33.561706+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8937cdae593d44999016a0d753bc00d1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3c6728bb43234da5a0074dd307627f9b</summary>
+
+**Why:** Allow V4 reuse receipts to remain verifiable through the next resume while retaining exact source receipt hashes
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text()
+old='"'"''"'"''"'"'     meta=intent.get("verified_prior")or{};srcdir=Path(meta.get("path",""));receiptmap=meta.get("finished_receipt_sha256")or{};source=srcdir/f"range-{i:04d}-finished.json"
+     need(not source.is_symlink()and source.is_file(),"PRIOR_SOURCE_RECEIPT_MISSING")
+     sraw,srow=_read_receipt(source);source_sha=hashlib.sha256(sraw).hexdigest();pinned=receiptmap.get(str(i),receiptmap.get(i))
+     need(source_sha==r.get("source_receipt_sha256")==pinned,"PRIOR_SOURCE_RECEIPT_SHA")'"'"''"'"''"'"'
+new='"'"''"'"''"'"'     meta=intent.get("verified_prior")or{};srcdir=Path(meta.get("path",""));receiptmap=meta.get("receipt_sha256")or meta.get("finished_receipt_sha256")or{}
+     sf=srcdir/f"range-{i:04d}-finished.json";sr=srcdir/f"range-{i:04d}-reused.json"
+     hsf=not sf.is_symlink()and sf.is_file();hsr=not sr.is_symlink()and sr.is_file();need(not(hsf and hsr),"PRIOR_SOURCE_DUPLICATE_RECEIPT")
+     source=sf if hsf else sr;need(source.is_file(),"PRIOR_SOURCE_RECEIPT_MISSING")
+     sraw,srow=_read_receipt(source);source_sha=hashlib.sha256(sraw).hexdigest();pinned=receiptmap.get(str(i),receiptmap.get(i))
+     need(source_sha==r.get("source_receipt_sha256")==pinned,"PRIOR_SOURCE_RECEIPT_SHA")'"'"''"'"''"'"'
+if old not in s: raise SystemExit("source receipt block missing")
+s=s.replace(old,new)
+s=s.replace('"'"''"'"''"'"'source_valid=(srow.get("index")==i and srow.get("start")==start'"'"''"'"''"'"','"'"''"'"''"'"'source_valid=(srow.get("index")==i and srow.get("start")==start'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:24:05.484475+00:00 · **UTC completion:** 2026-11-02T16:24:05.520593+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3c6728bb43234da5a0074dd307627f9b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 981b3c5d98134bce9f0fe114536cc301</summary>
+
+**Why:** Test chained V4 reused receipt provenance via its prior raw receipt SHA
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_retry_reuse.py")
+s=p.read_text()
+insert="""    def test_previous_v4_reused_receipt_chain_uses_intent_raw_receipt_sha(self):
+        data=b"0123456789abcdefghijklmnopqrstuvwxyz"
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); source=root/"v3"; source.mkdir(); (source/"fresh-object.tar.gz").write_bytes(data); (source/"fresh-object.tar.gz").chmod(0o600)
+            row={"index":0,"start":0,"end":7,"bytes":8,"sha256":hashlib.sha256(data[:8]).hexdigest(),"etag":"\\"fixed\\"","version_id":None,"http_status":206,"content_range":f"bytes 0-7/{len(data)}","request_id":"r0"}
+            src_raw=json.dumps({**row,"source_receipt_sha256":"a"*64},sort_keys=True).encode()+b"\\n"
+            (source/"range-0000-reused.json").write_bytes(src_raw); source_sha=hashlib.sha256(src_raw).hexdigest()
+            prior=root/"v4"; prior.mkdir(); (prior/"fresh-object.tar.gz").write_bytes(data); (prior/"fresh-object.tar.gz").chmod(0o600)
+            (prior/"range-0000-reused.json").write_text(json.dumps({**row,"source_receipt_sha256":source_sha}))
+            (prior/"intent.json").write_text(json.dumps({"verified_prior":{"path":str(source),"receipt_sha256":{"0":source_sha}}}))
+            c=MockClient(data); proof=setup(data,c,root,prior)
+            self.assertEqual(proof["verified_prior_ranges"],[0]); self.assertEqual(len(c.calls),4)
+"""
+s=s.replace("    def test_duplicate_finished_and_reused_receipts_rejected(self):",insert+"\n    def test_duplicate_finished_and_reused_receipts_rejected(self):")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:24:13.137558+00:00 · **UTC completion:** 2026-11-02T16:24:13.170779+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/981b3c5d98134bce9f0fe114536cc301/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0f3d8a0d6e494fc791142fc14c67c7bc</summary>
+
+**Why:** Run full V4 test suite including reused receipt chains and native macOS clone isolation; no AWS
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:24:16.631273+00:00 · **UTC completion:** 2026-11-02T16:24:16.858263+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0f3d8a0d6e494fc791142fc14c67c7bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cc6a487160bd43bd8032c6cf940f44b2</summary>
+
+**Why:** Fix V3 prior intent path interpretation and verify original spool identity before resolving reused receipt provenance
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text()
+old='"'"''"'"''"'"'     meta=intent.get("verified_prior")or{};srcdir=Path(meta.get("path",""));receiptmap=meta.get("receipt_sha256")or meta.get("finished_receipt_sha256")or{}
+     sf=srcdir/f"range-{i:04d}-finished.json";sr=srcdir/f"range-{i:04d}-reused.json"'"'"''"'"''"'"'
+new='"'"''"'"''"'"'     meta=intent.get("verified_prior")or{};source_path=Path(meta.get("path",""));receiptmap=meta.get("receipt_sha256")or meta.get("finished_receipt_sha256")or{}
+     if source_path.name=="fresh-object.tar.gz":
+      source_stat=source_path.lstat();source_identity=meta.get("identity")or{}
+      need(not source_path.is_symlink()and stat.S_ISREG(source_stat.st_mode)and (source_stat.st_dev,source_stat.st_ino,source_stat.st_size,source_stat.st_mode,source_stat.st_nlink)==(source_identity.get("device"),source_identity.get("inode"),source_identity.get("size"),source_identity.get("mode"),source_identity.get("nlink")),"PRIOR_SOURCE_SPOOL_IDENTITY")
+      srcdir=source_path.parent
+     else:srcdir=source_path
+     sf=srcdir/f"range-{i:04d}-finished.json";sr=srcdir/f"range-{i:04d}-reused.json"'"'"''"'"''"'"'
+if old not in s: raise SystemExit("source path block missing")
+s=s.replace(old,new)
+p.write_text(s)
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_retry_reuse.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'(prior/"intent.json").write_text(json.dumps({"verified_prior":{"path":str(source),"finished_receipt_sha256":{"0":source_sha}}}))'"'"''"'"''"'"','"'"''"'"''"'"'st=(source/"fresh-object.tar.gz").stat(); ident={"device":st.st_dev,"inode":st.st_ino,"size":st.st_size,"mode":st.st_mode,"nlink":st.st_nlink}
+            (prior/"intent.json").write_text(json.dumps({"verified_prior":{"path":str(source/"fresh-object.tar.gz"),"identity":ident,"finished_receipt_sha256":{"0":source_sha}}}))'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'(prior/"intent.json").write_text(json.dumps({"verified_prior":{"path":str(source),"receipt_sha256":{"0":source_sha}}}))'"'"''"'"''"'"','"'"''"'"''"'"'st=(source/"fresh-object.tar.gz").stat(); ident={"device":st.st_dev,"inode":st.st_ino,"size":st.st_size,"mode":st.st_mode,"nlink":st.st_nlink}
+            (prior/"intent.json").write_text(json.dumps({"verified_prior":{"path":str(source/"fresh-object.tar.gz"),"identity":ident,"receipt_sha256":{"0":source_sha}}}))'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:24:39.302322+00:00 · **UTC completion:** 2026-11-02T16:24:39.336161+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cc6a487160bd43bd8032c6cf940f44b2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d72a9a70ee74dd38ab70cf11b2af120</summary>
+
+**Why:** Run all V4 local tests against actual V3 spool-file intent path and V4 reused provenance path
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:24:42.863569+00:00 · **UTC completion:** 2026-11-02T16:24:43.088249+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d72a9a70ee74dd38ab70cf11b2af120/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c633591bd1a044adac52378f20428e56</summary>
+
+**Why:** Fix V4 retry allocation accounting to count unique per-range high-water bytes once
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/ranges.py")
+s=p.read_text()
+s=s.replace("  remaining_bytes=missing_bytes\n", "  remaining_bytes=missing_bytes;highwater={i:0 for i,_,_ in specs if i not in reused}\n")
+old='"'"''"'"''"'"'      with write_lock:
+       need(free()>=META+RECEIPT_CAP+remaining_bytes,'"'"'PHYSICAL_METADATA_RESERVE'"'"')
+       n=os.pwrite(fd,b,start+count);need(n==len(b),'"'"'SHORT_POSITIONAL_WRITE'"'"');remaining_bytes-=n'"'"''"'"''"'"'
+new='"'"''"'"''"'"'      with write_lock:
+       additional=max(0,count+len(b)-highwater[i])
+       need(additional<=remaining_bytes,'"'"'UNIQUE_ALLOCATION_ACCOUNTING'"'"')
+       need(free()>=META+RECEIPT_CAP+max(remaining_bytes,len(b)),'"'"'PHYSICAL_METADATA_RESERVE'"'"')
+       n=os.pwrite(fd,b,start+count);need(n==len(b),'"'"'SHORT_POSITIONAL_WRITE'"'"')
+       highwater[i]=max(highwater[i],count+n);remaining_bytes-=additional'"'"''"'"''"'"'
+if old not in s: raise SystemExit("write accounting block missing")
+s=s.replace(old,new)
+s=s.replace("  ordered=[proofs[i]for i,_,_ in specs]\n", "  need(remaining_bytes==0,'"'"'UNIQUE_MISSING_BYTES_REMAIN'"'"')\n  ordered=[proofs[i]for i,_,_ in specs]\n")
+s=s.replace("'"'"'missing_range_bytes'"'"':missing_bytes,'"'"'fresh_every_byte_bound_to_etag'"'"'","'"'"'missing_range_bytes'"'"':missing_bytes,'"'"'unique_missing_bytes_written'"'"':missing_bytes,'"'"'remaining_missing_bytes'"'"':remaining_bytes,'"'"'fresh_every_byte_bound_to_etag'"'"'")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:25:49.239003+00:00 · **UTC completion:** 2026-11-02T16:25:49.271677+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c633591bd1a044adac52378f20428e56/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08dddbdcb8ca423b88a48b8cf9e30d0a</summary>
+
+**Why:** Add V4 partial-body transport retry test proving repeated bytes count once toward allocation reserve
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-off-ancestor-restore-v4/test_retry_reuse.py")
+s=p.read_text()
+insert="""class PartialBody:
+    def __init__(self,data): self.data=data; self.offset=0; self.closed=False
+    def read(self,n):
+        if self.offset>=4: raise ConnectionClosedError(endpoint_url="https://mock.invalid")
+        count=min(n,4-self.offset); out=self.data[self.offset:self.offset+count]; self.offset+=len(out); return out
+    def close(self): self.closed=True
+
+class PartialThenClient(MockClient):
+    def get_object(self,**kw):
+        with self.lock:
+            self.calls.append(dict(kw)); n=sum(1 for c in self.calls if c["Range"]==kw["Range"])
+        start,end=map(int,kw["Range"][6:].split("-"))
+        body=PartialBody(self.data[start:end+1]) if start==0 and n==1 else io.BytesIO(self.data[start:end+1])
+        self.bodies.append(body)
+        return {"Body":body,"ContentLength":end-start+1,"ContentRange":f"bytes {start}-{end}/{len(self.data)}","ETag":"\\"fixed\\"","VersionId":None,"ResponseMetadata":{"HTTPStatusCode":206,"RequestId":f"range-{start}-{n}","RetryAttempts":0}}
+
+"""
+s=s.replace("def copy_clone(source,destination,flags=0):",insert+"def copy_clone(source,destination,flags=0):")
+test="""    def test_partial_body_retry_counts_unique_bytes_once(self):
+        data=b"abcdefgh"
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); c=PartialThenClient(data); proof=setup(data,c,root)
+            self.assertEqual((root/"new/fresh-object.tar.gz").read_bytes(),data)
+            first=json.loads((root/"new/range-0000-attempt-1-failure.json").read_text())
+            second=json.loads((root/"new/range-0000-attempt-2-done.json").read_text())
+            self.assertEqual(first["completed_prefix_bytes"],4); self.assertEqual(second["bytes"],8)
+            self.assertEqual(first["completed_prefix_bytes"]+second["bytes"],12)
+            self.assertEqual(proof["unique_missing_bytes_written"],8); self.assertEqual(proof["remaining_missing_bytes"],0)
+            self.assertTrue(c.bodies[0].closed)
+"""
+s=s.replace("    def test_three_transport_attempts_exhaust_without_proof(self):",test+"\n    def test_three_transport_attempts_exhaust_without_proof(self):")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:25:59.842034+00:00 · **UTC completion:** 2026-11-02T16:25:59.874361+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08dddbdcb8ca423b88a48b8cf9e30d0a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 239c5d267b2e4432ad3ce7909a74b3cf</summary>
+
+**Why:** Run full V4 suite including partial-body retry unique-byte accounting and native clone isolation; no AWS
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:26:02.632142+00:00 · **UTC completion:** 2026-11-02T16:26:02.859723+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/239c5d267b2e4432ad3ce7909a74b3cf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e0498c23bb5247ef8be4c35daa854dc3</summary>
+
+**Why:** Validate V4 parser against actual failed V3 receipts and rehash all 37 reusable ranges before any clone or network read
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import importlib.util,json,hashlib,shutil
+root=Path.cwd();p=root/'"'"'evidence/qualification/warm-off-ancestor-restore-v4/ranges.py'"'"'
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='"'"'eb415953c512a190a019a158875cc10e27e8022c9321c20fdb69c725f8aa4343'"'"'
+s=importlib.util.spec_from_file_location('"'"'v4_actual_prior'"'"',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+total=1481913275;specs=[(i,a,min(a+m.RANGE,total)-1) for i,a in enumerate(range(0,total,m.RANGE))]
+prior=root/'"'"'evidence/qualification/warm-off-ancestor-restore-v3/actual-1/ranged'"'"'
+rows,meta=m.load_verified_prior(prior,specs,{'"'"'bytes'"'"':total},'"'"'"8199ce0d9588786e84e4c8537bd42f0c"'"'"',None)
+missing=[s for s in specs if s[0] not in rows]
+assert len(rows)==37 and [x[0] for x in missing]==[32,37,39,40,41,42,43,44]
+n=sum(b-a+1 for _,a,b in missing);assert n==240399291
+free=shutil.disk_usage(root).free;required=51539607552+1707478016+n+m.META+m.RECEIPT_CAP
+out=root/'"'"'evidence/qualification/warm-off-ancestor-restore-v4/actual-prior-readonly.json'"'"'
+assert not out.exists();out.write_text(json.dumps({'"'"'status'"'"':'"'"'PRIOR_37_RANGES_REHASHED_READ_ONLY'"'"','"'"'helper_sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest(),'"'"'reused_ids'"'"':sorted(rows),'"'"'missing_specs'"'"':missing,'"'"'missing_bytes'"'"':n,'"'"'free_bytes'"'"':free,'"'"'required_bytes'"'"':required,'"'"'margin_bytes'"'"':free-required,'"'"'prior_meta'"'"':meta,'"'"'clone_or_sdk_called'"'"':False},indent=2,sort_keys=True)+'"'"'\n'"'"')
+assert free>=required
+print('"'"'37 verified; missing bytes'"'"',n,'"'"'free margin'"'"',free-required)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:26:25.357036+00:00 · **UTC completion:** 2026-11-02T16:26:26.261604+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e0498c23bb5247ef8be4c35daa854dc3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 97be413a69e840e481ffd7cf5ac7843d</summary>
+
+**Why:** Run synthetic-only sparse cache encoder tests; no actual archive/spool, AWS, SDK, VM, deletion, or restore action
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/failed-read-cache-sparse-encoding-v1/tests/test_encoding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:26:36.861380+00:00 · **UTC completion:** 2026-11-02T16:26:36.945598+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/97be413a69e840e481ffd7cf5ac7843d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a60e05dc432e487ab316f73a962e6b09</summary>
+
+**Why:** Bind V4 private-clone recovery with a 64 MiB local metadata workspace above unchanged 48 GiB floor; retain verified archive for lossless cache archival before eviction
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast,hashlib,shutil
+d=Path('"'"'evidence/qualification/warm-off-ancestor-restore-v4'"'"');p=d/'"'"'ranges.py'"'"';s=p.read_text()
+assert "META=160*1024**2" in s
+s=s.replace("META=160*1024**2","META=64*1024**2")
+p.write_text(s);helper=hashlib.sha256(p.read_bytes()).hexdigest()
+src=Path('"'"'evidence/qualification/warm-off-ancestor-restore-v3/restore.py'"'"').read_text()
+src=src.replace("HEADROOM=256*1024**2","HEADROOM=0  # Artifact cache only: hard 48 GiB floor plus 64 MiB metadata reserve and 4 MiB receipts.")
+src=src.replace("RANGE_SOURCE_SHA='"'"'2ced5a16c8efb6d0102edf9fee99e522f38bcc14cf596a6f47243692a3ce0f1d'"'"'","RANGE_SOURCE_SHA="+repr(helper))
+src=src.replace("if free<FLOOR+selected_bytes+archive_ref['"'"'bytes'"'"']+HEADROOM:","if free<FLOOR+selected_bytes+ranges.META+ranges.RECEIPT_CAP:")
+old="proof=ranges.verify(client,request,archive_ref,ranged,lambda:shutil.disk_usage(ROOT).free-FLOOR-selected_bytes-HEADROOM,[0,0],EXPECTED_HEAD,prior_dir=ROOT/'"'"'evidence/qualification/warm-off-ancestor-restore-v2/actual-1/ranged'"'"')"
+new="""prior_dirs=[ROOT/'"'"'evidence/qualification/warm-off-ancestor-restore-v2/actual-1/ranged'"'"',ROOT/'"'"'evidence/qualification/warm-off-ancestor-restore-v3/actual-1/ranged'"'"']
+ prior_allocated=[(p/'"'"'fresh-object.tar.gz'"'"').stat().st_blocks*512 for p in prior_dirs]
+ proof=ranges.verify(client,request,archive_ref,ranged,lambda:shutil.disk_usage(ROOT).free-FLOOR-selected_bytes,prior_allocated,EXPECTED_HEAD,prior_dir=prior_dirs[1])"""
+assert old in src;src=src.replace(old,new)
+src=src.replace("reclaim_download(ranged/'"'"'fresh-object.tar.gz'"'"',proof)","print('"'"'Canonical archive retained for separately reviewed lossless failed-cache encoding before cache eviction'"'"')")
+src=src.replace("'"'"'status'"'"':'"'"'RESTORED_TWO_ANCESTORS_AND_RECLAIMED_NEW_ARCHIVE_SPOOL'"'"','"'"'download_spool_reclaimed'"'"':True","'"'"'status'"'"':'"'"'RESTORED_TWO_ANCESTORS_VERIFIED_CANONICAL_CACHE_RETAINED'"'"','"'"'download_spool_reclaimed'"'"':False,'"'"'cache_archival_pending'"'"':True")
+assert not (d/'"'"'restore.py'"'"').exists();ast.parse(src);(d/'"'"'restore.py'"'"').write_text(src)
+shutil.copyfile('"'"'evidence/qualification/warm-off-ancestor-restore-v3/test_restore.py'"'"',d/'"'"'test_restore.py'"'"')
+print('"'"'Pinned V4 helper'"'"',helper,'"'"'; local disk metadata reserve64MiB + receipts4MiB; hard48GiB floor unchanged; verified full archive retained'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:28:08.987317+00:00 · **UTC completion:** 2026-11-02T16:28:09.032886+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a60e05dc432e487ab316f73a962e6b09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6151afdcd61240b5918c71c081759ffb</summary>
+
+**Why:** Verify V4 clone, retry, inherited receipt, decoder and floor checks with revised local metadata disk reserve
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/warm-off-ancestor-restore-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:28:10.045566+00:00 · **UTC completion:** 2026-11-02T16:28:10.474379+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6151afdcd61240b5918c71c081759ffb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7ef5bd022cef4fc7a03efdacd3ff9241</summary>
+
+**Why:** Pin final V4 sources and read-only actual 37-range COW budget above unchanged 48 GiB floor before execution
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import importlib.util,json,hashlib,shutil
+root=Path.cwd();d=root/'"'"'evidence/qualification/warm-off-ancestor-restore-v4'"'"'
+s=importlib.util.spec_from_file_location('"'"'v4_final_ranges'"'"',d/'"'"'ranges.py'"'"');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+total=1481913275;specs=[(i,a,min(a+m.RANGE,total)-1) for i,a in enumerate(range(0,total,m.RANGE))]
+rows,prior=m.load_verified_prior(root/'"'"'evidence/qualification/warm-off-ancestor-restore-v3/actual-1/ranged'"'"',specs,{'"'"'bytes'"'"':total},'"'"'"8199ce0d9588786e84e4c8537bd42f0c"'"'"',None)
+missing=sum(e-a+1 for i,a,e in specs if i not in rows)
+assert len(rows)==37 and missing==240399291
+required=51539607552+1707478016+missing+m.META+m.RECEIPT_CAP;free=shutil.disk_usage(root).free
+assert free>=required
+review={'"'"'status'"'"':'"'"'ROOT_REVIEWED_PRIVATE_COW_ARTIFACT_READ_RECOVERY'"'"','"'"'source_refs'"'"':[{'"'"'path'"'"':str(p.relative_to(root)),'"'"'bytes'"'"':p.stat().st_size,'"'"'sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(d.glob('"'"'*.py'"'"'))],'"'"'tests_action'"'"':'"'"'6151afdcd61240b5918c71c081759ffb'"'"','"'"'verified_prior_range_count'"'"':len(rows),'"'"'verified_prior_ids'"'"':sorted(rows),'"'"'missing_bytes'"'"':missing,'"'"'free_before_bytes'"'"':free,'"'"'required_bytes'"'"':required,'"'"'margin_bytes'"'"':free-required,'"'"'hard_mac_floor_bytes'"'"':51539607552,'"'"'local_artifact_metadata_disk_reserve_bytes'"'"':m.META,'"'"'local_receipt_cap_bytes'"'"':m.RECEIPT_CAP,'"'"'telemetry_memory_policy_changed'"'"':False,'"'"'old_cache_bytes_unchanged_required'"'"':True,'"'"'sdk_retries'"'"':0,'"'"'max_explicit_read_attempts'"'"':3,'"'"'lambda_invocations_authorized'"'"':False,'"'"'post_restore'"'"':'"'"'Retain canonical full archive until separately reviewed lossless failed-cache encoding and cache eviction'"'"'}
+(d/'"'"'root-review.json'"'"').write_text(json.dumps(review,indent=2,sort_keys=True)+'"'"'\n'"'"');print('"'"'Verified37ranges; COW missing budget'"'"',missing,'"'"'margin'"'"',free-required)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:29:27.132987+00:00 · **UTC completion:** 2026-11-02T16:29:27.963344+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7ef5bd022cef4fc7a03efdacd3ff9241/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4272bbd650e042168c3aa902949f23d9</summary>
+
+**Why:** Finish only eight missing artifact ranges in a private byte-verified APFS clone while preserving old failures, hard disk floor and all final archive checks
+
+**Command:**
+
+~~~sh
+/usr/bin/caffeinate -i python -B evidence/qualification/warm-off-ancestor-restore-v4/restore.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:30:04.848532+00:00 · **UTC completion:** 2026-11-02T16:42:15.527699+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4272bbd650e042168c3aa902949f23d9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57b951e3e53947cc85b120f7a693ae88</summary>
+
+**Why:** Check sparse-cache encoding parser against actual failed V2/V3 receipt shapes without reading incomplete canonical bytes or modifying files
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import importlib.util,json,hashlib
+root=Path.cwd();p=root/'"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/encoding.py'"'"';s=importlib.util.spec_from_file_location('"'"'sparse_actual_receipts'"'"',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+u=json.loads((root/'"'"'evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json'"'"').read_text())
+ref={'"'"'bucket'"'"':u['"'"'bucket'"'"'],'"'"'key'"'"':u['"'"'key'"'"'],'"'"'bytes'"'"':1481913275,'"'"'sha256'"'"':u['"'"'archive_ref'"'"']['"'"'sha256'"'"'],'"'"'etag'"'"':'"'"'"8199ce0d9588786e84e4c8537bd42f0c"'"'"','"'"'version_id'"'"':None}
+results=[]
+for v in ['"'"'v2'"'"','"'"'v3'"'"']:
+ d=root/f'"'"'evidence/qualification/warm-off-ancestor-restore-{v}/actual-1/ranged'"'"'
+ rows=m.collect(d,ref['"'"'bytes'"'"'],32*1024**2,ref)
+ results.append({'"'"'version'"'"':v,'"'"'receipt_range_count'"'"':len(rows),'"'"'max_prefix_bytes'"'"':sum(max(r['"'"'bytes'"'"'] for r in group) for group in rows.values())})
+out=p.parent/'"'"'actual-receipt-parse.json'"'"';assert not out.exists()
+out.write_text(json.dumps({'"'"'status'"'"':'"'"'ACTUAL_RECEIPT_PARSER_ONLY_NO_BYTE_RECONSTRUCTION_CLAIM'"'"','"'"'encoder_sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest(),'"'"'results'"'"':results,'"'"'files_modified_or_deleted'"'"':[]},indent=2,sort_keys=True)+'"'"'\n'"'"')
+print(results)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:32:01.676474+00:00 · **UTC completion:** 2026-11-02T16:32:01.734374+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57b951e3e53947cc85b120f7a693ae88/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b537bf2507704607a070d5a9c89a6b48</summary>
+
+**Why:** Create separate no-eviction preparation and conditional S3 persistence for exact reconstructible failed-cache byte representations
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast
+p=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py'"'"');assert not p.exists()
+s="#!/usr/bin/env python3\n\"\"\"Prepare and persist lossless failed-download cache representations. No eviction.\"\"\"\nimport argparse,base64,hashlib,importlib.util,json\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent\nV4=ROOT/'"'"'evidence/qualification/warm-off-ancestor-restore-v4/actual-1'"'"'\nCANON=V4/'"'"'ranged/fresh-object.tar.gz'"'"'\nENC=HERE/'"'"'encoding.py'"'"'\nEXPECTED_ENCODER='"'"'17dd14e3912c6a7ec09ead0a955238086f190c886a70bf4b6168c60a6bba11c7'"'"'\nOUT=HERE/'"'"'actual-1'"'"'\nACCOUNT='"'"'356764711652'"'"'\nARCHIVE_SHA='"'"'89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db'"'"'\ndef digest(p):\n h=hashlib.sha256()\n with Path(p).open('"'"'rb'"'"') as f:\n  for b in iter(lambda:f.read(1048576),b'"'"''"'"'):h.update(b)\n return h.hexdigest()\ndef raw(v):return (json.dumps(v,sort_keys=True,indent=2)+'"'"'\\n'"'"').encode()\ndef save(p,v):\n with p.open('"'"'xb'"'"') as f:f.write(raw(v));f.flush();__import__('"'"'os'"'"').fsync(f.fileno())\ndef prepare():\n if OUT.exists() or OUT.is_symlink():raise ValueError('"'"'new output required'"'"')\n assert digest(ENC)==EXPECTED_ENCODER\n terminal=json.loads((V4/'"'"'terminal.json'"'"').read_text())\n assert terminal['"'"'status'"'"']=='"'"'RESTORED_TWO_ANCESTORS_VERIFIED_CANONICAL_CACHE_RETAINED'"'"'\n assert terminal['"'"'archive_sha256'"'"']==ARCHIVE_SHA and terminal['"'"'decoded_original_count'"'"']==3 and terminal['"'"'query_invocations'"'"']==0\n proof=json.loads((V4/'"'"'ranged/range-proof.json'"'"').read_text())\n assert proof['"'"'sha256'"'"']==ARCHIVE_SHA and proof['"'"'bytes'"'"']==1481913275\n for r in terminal['"'"'restored_files'"'"']:\n  p=ROOT/r['"'"'path'"'"'];assert p.is_file() and not p.is_symlink() and p.stat().st_size==r['"'"'bytes'"'"'] and digest(p)==r['"'"'sha256'"'"']\n assert len(terminal['"'"'restored_files'"'"'])==2\n old=json.loads((ROOT/'"'"'evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json'"'"').read_text())\n ref={'"'"'bucket'"'"':old['"'"'bucket'"'"'],'"'"'key'"'"':old['"'"'key'"'"'],'"'"'bytes'"'"':1481913275,'"'"'sha256'"'"':ARCHIVE_SHA,'"'"'etag'"'"':'"'"'\"8199ce0d9588786e84e4c8537bd42f0c\"'"'"','"'"'version_id'"'"':None}\n spec=importlib.util.spec_from_file_location('"'"'exact_failed_cache_encoding'"'"',ENC);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\n manifests=[]\n for version in ['"'"'v2'"'"','"'"'v3'"'"']:\n  d=ROOT/f'"'"'evidence/qualification/warm-off-ancestor-restore-{version}/actual-1/ranged'"'"'\n  manifests.append(m.encode_failed_cache(CANON,d/'"'"'fresh-object.tar.gz'"'"',d,ref))\n packet={'"'"'schema_version'"'"':1,'"'"'classification'"'"':'"'"'LOSSLESS_REPRESENTATION_NOT_CACHE_EVICTION_AUTHORIZATION'"'"','"'"'encoding'"'"':'"'"'COPY_SAME_OFFSETS_AND_ZERO_GAPS'"'"','"'"'source_archive'"'"':ref,'"'"'manifests'"'"':manifests,'"'"'encoding_source_sha256'"'"':EXPECTED_ENCODER,'"'"'encoding_source_utf8'"'"':ENC.read_text(),'"'"'reconstruction_recipe'"'"':'"'"'Create a zero-filled file of target bytes; for each kept_spans interval copy source_archive bytes at identical offsets; verify complete target SHA-256; restore recorded mode and mtime. Never execute remote code.'"'"','"'"'restore_terminal_sha256'"'"':digest(V4/'"'"'terminal.json'"'"'),'"'"'range_proof_sha256'"'"':digest(V4/'"'"'ranged/range-proof.json'"'"')}\n payload=raw(packet);assert len(payload)<1048576\n OUT.mkdir(mode=0o700)\n with (OUT/'"'"'packet.json'"'"').open('"'"'xb'"'"') as f:f.write(payload)\n sha=hashlib.sha256(payload).hexdigest()\n key='"'"'campaigns/lambda-granular-v3-capture-r10/qualification-host/failed-read-cache-encodings/v1/'"'"'+sha+'"'"'/packet.json'"'"'\n save(OUT/'"'"'prepared.json'"'"',{'"'"'status'"'"':'"'"'TWO_FAILED_CACHE_ENCODINGS_LOCALLY_RECONSTRUCTED_AND_HASH_MATCHED'"'"','"'"'bytes'"'"':len(payload),'"'"'sha256'"'"':sha,'"'"'bucket'"'"':ref['"'"'bucket'"'"'],'"'"'key'"'"':key,'"'"'file_count'"'"':len(manifests),'"'"'cache_eviction_authorized'"'"':False})\n print('"'"'Prepared exact lossless encodings'"'"',sha)\ndef persist():\n import boto3\n from botocore.config import Config\n prep=json.loads((OUT/'"'"'prepared.json'"'"').read_text());payload=(OUT/'"'"'packet.json'"'"').read_bytes()\n assert hashlib.sha256(payload).hexdigest()==prep['"'"'sha256'"'"'] and len(payload)==prep['"'"'bytes'"'"']\n packet=json.loads(payload);ref=packet['"'"'source_archive'"'"']\n assert ref['"'"'sha256'"'"']==ARCHIVE_SHA and ref['"'"'bytes'"'"']==1481913275\n save(OUT/'"'"'persist-started.json'"'"',{'"'"'status'"'"':'"'"'STARTED'"'"','"'"'packet_sha256'"'"':prep['"'"'sha256'"'"'],'"'"'bucket'"'"':prep['"'"'bucket'"'"'],'"'"'key'"'"':prep['"'"'key'"'"'],'"'"'cache_eviction_authorized'"'"':False})\n session=boto3.Session(profile_name='"'"'edinburgh-shyam'"'"',region_name='"'"'us-west-1'"'"')\n config=Config(connect_timeout=10,read_timeout=60,retries={'"'"'total_max_attempts'"'"':1})\n identity=session.client('"'"'sts'"'"',config=config).get_caller_identity()\n assert identity['"'"'Account'"'"']==ACCOUNT and identity['"'"'Arn'"'"'].endswith('"'"':user/harsh'"'"')\n client=session.client('"'"'s3'"'"',config=config)\n head=client.head_object(Bucket=ref['"'"'bucket'"'"'],Key=ref['"'"'key'"'"'],IfMatch=ref['"'"'etag'"'"'],ExpectedBucketOwner=ACCOUNT)\n assert head['"'"'ContentLength'"'"']==ref['"'"'bytes'"'"'] and head['"'"'ETag'"'"']==ref['"'"'etag'"'"'] and head.get('"'"'VersionId'"'"')==ref['"'"'version_id'"'"'] and head.get('"'"'Metadata'"'"',{}).get('"'"'sha256'"'"')==ARCHIVE_SHA\n save(OUT/'"'"'source-head.json'"'"',{k:head.get(k) for k in ['"'"'ContentLength'"'"','"'"'ETag'"'"','"'"'VersionId'"'"','"'"'Metadata'"'"','"'"'ResponseMetadata'"'"']})\n put=None;error=None\n try:\n  put=client.put_object(Bucket=prep['"'"'bucket'"'"'],Key=prep['"'"'key'"'"'],Body=payload,IfNoneMatch='"'"'*'"'"',ExpectedBucketOwner=ACCOUNT,ContentType='"'"'application/json'"'"',Metadata={'"'"'sha256'"'"':prep['"'"'sha256'"'"']},ChecksumSHA256=base64.b64encode(bytes.fromhex(prep['"'"'sha256'"'"'])).decode())\n except Exception as exc:error={'"'"'type'"'"':type(exc).__name__,'"'"'message'"'"':str(exc)[:1024]}\n save(OUT/'"'"'put-result.json'"'"',{'"'"'response'"'"':put,'"'"'error'"'"':error})\n # This GET reconciles even an uncertain conditional PUT; it never retries a PUT.\n response=client.get_object(Bucket=prep['"'"'bucket'"'"'],Key=prep['"'"'key'"'"'],ExpectedBucketOwner=ACCOUNT)\n body=response['"'"'Body'"'"']\n try:data=body.read(1048577);assert body.read(1)==b'"'"''"'"'\n finally:body.close()\n assert response['"'"'ResponseMetadata'"'"']['"'"'HTTPStatusCode'"'"']==200 and response['"'"'ResponseMetadata'"'"'].get('"'"'RetryAttempts'"'"',0)==0\n assert len(data)==prep['"'"'bytes'"'"']==response['"'"'ContentLength'"'"'] and hashlib.sha256(data).hexdigest()==prep['"'"'sha256'"'"']\n with (OUT/'"'"'remote-packet-verified.json'"'"').open('"'"'xb'"'"') as f:f.write(data)\n save(OUT/'"'"'persisted.json'"'"',{'"'"'status'"'"':'"'"'EXACT_LOSSLESS_ENCODING_PACKET_FULL_GET_VERIFIED_ON_S3'"'"','"'"'bucket'"'"':prep['"'"'bucket'"'"'],'"'"'key'"'"':prep['"'"'key'"'"'],'"'"'bytes'"'"':len(data),'"'"'sha256'"'"':prep['"'"'sha256'"'"'],'"'"'version_id'"'"':response.get('"'"'VersionId'"'"'),'"'"'etag'"'"':response['"'"'ETag'"'"'],'"'"'request_id'"'"':response['"'"'ResponseMetadata'"'"']['"'"'RequestId'"'"'],'"'"'put_had_error'"'"':error is not None,'"'"'source_archive_head_matches'"'"':True,'"'"'cache_eviction_authorized'"'"':False})\n print('"'"'Encoding packet durably GET-verified; no cache removed'"'"')\nif __name__=='"'"'__main__'"'"':\n p=argparse.ArgumentParser();p.add_argument('"'"'stage'"'"',choices=['"'"'prepare'"'"','"'"'persist'"'"']);a=p.parse_args()\n (prepare if a.stage=='"'"'prepare'"'"' else persist)()\n"
+ast.parse(s);p.write_text(s);print(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:36:51.906273+00:00 · **UTC completion:** 2026-11-02T16:36:51.941914+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b537bf2507704607a070d5a9c89a6b48/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8593e906d2e845cdbe9bee277b386a40</summary>
+
+**Why:** Constrain lossless cache packet to pinned original archive locator and exact owned digest-addressed S3 key before persistence review
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast
+p=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py'"'"');s=p.read_text()
+old="old=json.loads((ROOT/'"'"'evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json'"'"').read_text())"
+new="intent_path=ROOT/'"'"'evidence/qualification/vm-three-body-preservation/after-v5-offload-1/upload-intent.json'"'"'\n assert digest(intent_path)=='"'"'735321de8aa8b3e3d018ea23a936f5ef7a2d36b75e07b050db56ce1b4a451561'"'"'\n old=json.loads(intent_path.read_text())"
+assert old in s;s=s.replace(old,new)
+needle="assert hashlib.sha256(payload).hexdigest()==prep['"'"'sha256'"'"'] and len(payload)==prep['"'"'bytes'"'"']"
+replace=needle+"\n assert prep['"'"'bucket'"'"']=='"'"'harsh-lambda-full-v1-356764711652'"'"'\n assert prep['"'"'key'"'"']=='"'"'campaigns/lambda-granular-v3-capture-r10/qualification-host/failed-read-cache-encodings/v1/'"'"'+prep['"'"'sha256'"'"']+'"'"'/packet.json'"'"'"
+assert needle in s;s=s.replace(needle,replace)
+ast.parse(s);p.write_text(s)
+print('"'"'Pinned original archive locator and owned unique-digest output namespace'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:37:57.677950+00:00 · **UTC completion:** 2026-11-02T16:37:57.712775+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8593e906d2e845cdbe9bee277b386a40/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 10f98fd397234c0aa2362c764d10c12a</summary>
+
+**Why:** Bind lossless cache preparation to exact three original archive members and two selected VM ancestor identities, not self-reported counts alone
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast
+p=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py'"'"');s=p.read_text()
+needle="assert terminal['"'"'archive_sha256'"'"']==ARCHIVE_SHA and terminal['"'"'decoded_original_count'"'"']==3 and terminal['"'"'query_invocations'"'"']==0"
+addition=needle+"""
+ index_path=ROOT/'"'"'evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json'"'"'
+ assert digest(index_path)=='"'"'215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472'"'"'
+ expected_rows=json.loads(index_path.read_text())['"'"'rows'"'"']
+ decoded=json.loads((V4/'"'"'decoded-proof.json'"'"').read_text())
+ key=lambda r:(r['"'"'path'"'"'],r['"'"'bytes'"'"'],r['"'"'sha256'"'"'])
+ assert decoded['"'"'compressed_sha256'"'"']==ARCHIVE_SHA and decoded['"'"'compressed_bytes'"'"']==1481913275 and decoded['"'"'gzip_eof'"'"'] is True
+ assert sorted(map(key,decoded['"'"'decoded'"'"']))==sorted(map(key,expected_rows))
+ selected={'"'"'db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb'"'"','"'"'04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94'"'"'}
+ assert sorted(map(key,terminal['"'"'restored_files'"'"']))==sorted(key(r) for r in expected_rows if r['"'"'sha256'"'"'] in selected)
+"""
+assert needle in s;s=s.replace(needle,addition)
+s=s.replace("'"'"'restore_terminal_sha256'"'"':digest(V4/'"'"'terminal.json'"'"')","'"'"'decoded_proof_sha256'"'"':digest(V4/'"'"'decoded-proof.json'"'"'),'"'"'original_index_sha256'"'"':digest(index_path),'"'"'restore_terminal_sha256'"'"':digest(V4/'"'"'terminal.json'"'"')")
+ast.parse(s);p.write_text(s);print('"'"'Require exact three decoded identities and two original VM ancestor identities from pinned index'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:40:31.184464+00:00 · **UTC completion:** 2026-11-02T16:40:31.221662+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/10f98fd397234c0aa2362c764d10c12a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d2042b07efd4f6da3409eb7ce7a6513</summary>
+
+**Why:** Run bounded synthetic tests for sparse cache encoder provenance checks
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/failed-read-cache-sparse-encoding-v1/tests/test_encoding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:42:24.689970+00:00 · **UTC completion:** 2026-11-02T16:42:24.785116+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d2042b07efd4f6da3409eb7ce7a6513/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63d5e83a147f466e9bb8efd8707defcb</summary>
+
+**Why:** Pin provenance-corrected lossless encoder before checking actual restored-cache bytes
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,ast
+d=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1'"'"')
+assert hashlib.sha256((d/'"'"'encoding.py'"'"').read_bytes()).hexdigest()=='"'"'0b4e7a092559385d8e5b20828985540c37ea10e09cd55d097f3247c31a2b8663'"'"'
+p=d/'"'"'archive.py'"'"';s=p.read_text();assert "EXPECTED_ENCODER='"'"'17dd14e3912c6a7ec09ead0a955238086f190c886a70bf4b6168c60a6bba11c7'"'"'" in s
+s=s.replace("EXPECTED_ENCODER='"'"'17dd14e3912c6a7ec09ead0a955238086f190c886a70bf4b6168c60a6bba11c7'"'"'","EXPECTED_ENCODER='"'"'0b4e7a092559385d8e5b20828985540c37ea10e09cd55d097f3247c31a2b8663'"'"'")
+ast.parse(s);p.write_text(s);print('"'"'Pinned reviewed provenance-checked encoder; no network or eviction'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:43:01.503669+00:00 · **UTC completion:** 2026-11-02T16:43:01.543038+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63d5e83a147f466e9bb8efd8707defcb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6a304b9b59044c91b01a32207634f603</summary>
+
+**Why:** Verify failed-cache sparse encoding and wrong-object/borrowed-receipt rejection without SDK or deletion
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/failed-read-cache-sparse-encoding-v1/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:43:02.702548+00:00 · **UTC completion:** 2026-11-02T16:43:02.799220+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6a304b9b59044c91b01a32207634f603/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9d5ea19af8b94b38ac5b865e9909402f</summary>
+
+**Why:** Prove lossless actual V2/V3 failed-cache byte reconstruction from the now verified full canonical archive; no S3 writes or deletion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py prepare
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:43:08.744792+00:00 · **UTC completion:** 2026-11-02T16:43:14.536318+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py', 'prepare']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9d5ea19af8b94b38ac5b865e9909402f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 473e6cd641a04ad4be65a92d9c3f444c</summary>
+
+**Why:** Stage reviewed fresh offline x86 diagnostic VM now that exact backing ancestors are restored; no VM launch or cloud dispatch
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/warm-off-vm-preparer-v3/prepare.py --inventory-sha256 288672d5a158d12182d82d947cd098683fa3c252bcb3f577a901b25e57b2244b --build-result-sha256 5c6ae40edd51eee36566c28ae3656077867d04a306c208542c05aaee6b8f8cfe
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:44:32.486983+00:00 · **UTC completion:** 2026-11-02T16:44:34.583271+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/473e6cd641a04ad4be65a92d9c3f444c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2f53b32c458444a6aed6f08218469aa3</summary>
+
+**Why:** Run sparse-cache encoder tests for actual V3 prior spool file provenance
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/failed-read-cache-sparse-encoding-v1/tests/test_encoding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:44:41.633855+00:00 · **UTC completion:** 2026-11-02T16:44:41.731939+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2f53b32c458444a6aed6f08218469aa3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f953547a366c4991b6fc0e5f05cd39e5</summary>
+
+**Why:** Pin encoder correction for actual V3 spool-file provenance shape before retrying read-only byte representation preparation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,ast
+d=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1'"'"')
+assert hashlib.sha256((d/'"'"'encoding.py'"'"').read_bytes()).hexdigest()=='"'"'bc7b18f63c7e129714b7991b006369720f010b771c51c157e47d523d001f8d7d'"'"'
+p=d/'"'"'archive.py'"'"';s=p.read_text();old="EXPECTED_ENCODER='"'"'0b4e7a092559385d8e5b20828985540c37ea10e09cd55d097f3247c31a2b8663'"'"'";assert old in s
+s=s.replace(old,"EXPECTED_ENCODER='"'"'bc7b18f63c7e129714b7991b006369720f010b771c51c157e47d523d001f8d7d'"'"'");ast.parse(s);p.write_text(s)
+print('"'"'Pinned actual-file provenance correction; previous failed prepare output remains absent'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:45:42.190260+00:00 · **UTC completion:** 2026-11-02T16:45:42.230387+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f953547a366c4991b6fc0e5f05cd39e5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e0a2fd7b6534783b8d08d5ae1d86642</summary>
+
+**Why:** Verify nine sparse representation cases including real-shape provenance and identity tamper rejection
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/failed-read-cache-sparse-encoding-v1/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:45:43.117356+00:00 · **UTC completion:** 2026-11-02T16:45:43.217470+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e0a2fd7b6534783b8d08d5ae1d86642/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 39ae5e8b584f439a8390f5b52f47779d</summary>
+
+**Why:** Prepare exact lossless encodings of the two actual failed caches after corrected spool-file lineage validation; no network or eviction
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py prepare
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:45:44.097394+00:00 · **UTC completion:** 2026-11-02T16:45:51.725586+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/39ae5e8b584f439a8390f5b52f47779d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7b55c1f3e2404909b18d0a2cfa92af09</summary>
+
+**Why:** Save independent read-only review of actual offline VM preparation receipt; do not launch VM
+
+**Command:**
+
+~~~sh
+python -c 'import json
+from pathlib import Path
+p=Path("evidence/qualification/warm-off-vm-preparer-v3/actual-preparation-review.json")
+row={
+ "schema_version":1,
+ "status":"INDEPENDENT_READ_ONLY_PREPARATION_REVIEW_PASS_NOT_LAUNCH_APPROVAL",
+ "preparation_receipt":{"path":"evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-work/preparation.json","sha256":"761ba4a7b3367404a49312314030d17bed5be7c076bf607b64bfd49014a3aca4","recorded_status":"PREPARED_NOT_LAUNCHED"},
+ "checked":{"preparation_source_files":9,"preparation_source_file_hashes_match":True,"diagnostic_snapshot_rows":17,"diagnostic_snapshot_bytes_and_hashes_match":True,"diagnostic_manifest_sha256":"0d8f4a3e99399973ffd34c136e8b401b5e61585a2fe03a0e883e7f28a7ed982e","probe_binary_sha256":"ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07","probe_build_result_sha256":"5c6ae40edd51eee36566c28ae3656077867d04a306c208542c05aaee6b8f8cfe","source_inventory_sha256":"288672d5a158d12182d82d947cd098683fa3c252bcb3f577a901b25e57b2244b"},
+ "runner_review":{"network":"none","qemu_nic":"none","fresh_private_child_overlay":True,"read_only_input_mounts":True,"qmp_socket_path_under_100_bytes":True,"qmp_pointer_under_work":True,"host_guard_seconds":1800,"scope":"offline Linux x86 diagnostic only; no DataFusion campaign or fix qualification"},
+ "disk_floor":{"floor_bytes":51539607552,"free_before_bytes":51646443520,"free_after_bytes":51643281408,"margin_before_bytes":106835968,"margin_after_bytes":103673856},
+ "decision":"Do not launch until the separately reviewed lossless cache-eviction proof frees adequate disk headroom.",
+ "external_execution_performed":False,
+ "vm_launched":False
+}
+with p.open("xb") as f:
+ f.write((json.dumps(row,indent=2,sort_keys=True)+"\n").encode())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:46:08.358485+00:00 · **UTC completion:** 2026-11-02T16:46:08.392293+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7b55c1f3e2404909b18d0a2cfa92af09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90d31e126ec34a1989ee7bd0ab1b018f</summary>
+
+**Why:** Conditionally preserve and full-GET verify the exact lossless failed-cache encoding packet on S3; no cache eviction or Lambda calls
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/failed-read-cache-sparse-encoding-v1/archive.py persist
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:46:24.781391+00:00 · **UTC completion:** 2026-11-02T16:46:30.328836+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90d31e126ec34a1989ee7bd0ab1b018f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb7b6f9951bd491abf47967173063a3b</summary>
+
+**Why:** Independently verify actual sparse encoding packet and reconstruct both failed caches from current canonical archive bytes; no SDK or deletion
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,json,os,stat
+from pathlib import Path
+R=Path.cwd(); Q=R/"evidence/qualification"; A=Q/"failed-read-cache-sparse-encoding-v1/actual-1"
+packet_raw=(A/"packet.json").read_bytes(); remote_raw=(A/"remote-packet-verified.json").read_bytes()
+packet=json.loads(packet_raw); prepared=json.loads((A/"prepared.json").read_text()); persisted=json.loads((A/"persisted.json").read_text()); head=json.loads((A/"source-head.json").read_text()); put=json.loads((A/"put-result.json").read_text())
+def sha_bytes(b): return hashlib.sha256(b).hexdigest()
+def sha_path(p):
+ h=hashlib.sha256()
+ with Path(p).open("rb") as f:
+  for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
+ return h.hexdigest()
+assert sha_bytes(packet_raw)=="f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5"
+assert remote_raw==packet_raw and sha_bytes(remote_raw)==prepared["sha256"]==persisted["sha256"]
+assert prepared["bytes"]==persisted["bytes"]==len(packet_raw)==50135
+assert prepared["bucket"]==persisted["bucket"]==packet["source_archive"]["bucket"]
+assert prepared["key"]==persisted["key"] and prepared["key"].endswith("/"+prepared["sha256"]+"/packet.json")
+assert prepared["cache_eviction_authorized"] is False and persisted["cache_eviction_authorized"] is False
+assert packet["classification"]=="LOSSLESS_REPRESENTATION_NOT_CACHE_EVICTION_AUTHORIZATION"
+assert packet["encoding"]=="COPY_SAME_OFFSETS_AND_ZERO_GAPS"
+assert packet["encoding_source_sha256"]==sha_bytes(packet["encoding_source_utf8"].encode())
+assert packet["source_archive"]["bytes"]==1481913275 and packet["source_archive"]["sha256"]=="89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+assert head["ContentLength"]==packet["source_archive"]["bytes"] and head["ETag"]==packet["source_archive"]["etag"] and head.get("VersionId")==packet["source_archive"]["version_id"] and head["Metadata"]["sha256"]==packet["source_archive"]["sha256"]
+assert head["ResponseMetadata"]["HTTPStatusCode"]==200 and head["ResponseMetadata"]["RetryAttempts"]==0
+assert persisted["source_archive_head_matches"] is True and persisted["status"]=="EXACT_LOSSLESS_ENCODING_PACKET_FULL_GET_VERIFIED_ON_S3"
+assert put["error"] is None and put["response"]["ResponseMetadata"]["HTTPStatusCode"]==200
+term=Q/"warm-off-ancestor-restore-v4/actual-1/terminal.json"; rp=Q/"warm-off-ancestor-restore-v4/actual-1/ranged/range-proof.json"
+assert sha_path(term)==packet["restore_terminal_sha256"] and sha_path(rp)==packet["range_proof_sha256"]
+term_obj=json.loads(term.read_text()); rp_obj=json.loads(rp.read_text())
+assert term_obj["status"]=="RESTORED_TWO_ANCESTORS_VERIFIED_CANONICAL_CACHE_RETAINED" and term_obj["archive_sha256"]==packet["source_archive"]["sha256"]
+assert rp_obj["sha256"]==packet["source_archive"]["sha256"] and rp_obj["bytes"]==packet["source_archive"]["bytes"]
+canonical=Path(packet["manifests"][0]["canonical_local_path"])
+assert all(Path(m["canonical_local_path"])==canonical for m in packet["manifests"])
+assert sha_path(canonical)==packet["source_archive"]["sha256"]
+manifest_results=[]
+for ver,m in zip(("v2","v3"),packet["manifests"]):
+ target=Path(m["failed_cache"]["path"]); st=target.lstat()
+ assert not target.is_symlink() and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and stat.S_IMODE(st.st_mode)==m["failed_cache"]["mode"]==0o600
+ assert st.st_size==m["failed_cache"]["bytes"]==packet["source_archive"]["bytes"]
+ assert (st.st_dev,st.st_ino,st.st_mtime_ns)==(m["failed_cache"]["device"],m["failed_cache"]["inode"],m["failed_cache"]["mtime_ns"])
+ current_sha=sha_path(target); assert current_sha==m["failed_cache"]["sha256"]
+ spans=m["kept_spans"]; gaps=m["zero_gaps"]; n=m["failed_cache"]["bytes"]
+ assert all(0<=x["start"]<x["end_exclusive"]<=n for x in spans)
+ assert spans==sorted(spans,key=lambda x:x["start"])
+ cursor=0; expected_gaps=[]
+ for x in spans:
+  assert x["start"]>=cursor
+  if x["start"]>cursor: expected_gaps.append({"start":cursor,"end_exclusive":x["start"],"bytes":x["start"]-cursor})
+  cursor=x["end_exclusive"]
+ if cursor<n: expected_gaps.append({"start":cursor,"end_exclusive":n,"bytes":n-cursor})
+ assert expected_gaps==gaps
+ cache_hash=hashlib.sha256(); pos=0; span_i=0
+ with canonical.open("rb") as src:
+  while pos<n:
+   block=src.read(min(1024*1024,n-pos)); assert block
+   buf=bytearray(len(block)); be=pos+len(block)
+   while span_i<len(spans) and spans[span_i]["end_exclusive"]<=pos: span_i+=1
+   j=span_i
+   while j<len(spans) and spans[j]["start"]<be:
+    lo=max(pos,spans[j]["start"]); hi=min(be,spans[j]["end_exclusive"])
+    if hi>lo: buf[lo-pos:hi-pos]=block[lo-pos:hi-pos]
+    if spans[j]["end_exclusive"]>be: break
+    j+=1
+   cache_hash.update(buf);pos=be
+ reconstructed=cache_hash.hexdigest()
+ assert reconstructed==m["reconstructed_sha256"]==m["failed_cache"]["sha256"]==current_sha
+ manifest_results.append({"version":ver,"current_cache_sha256":current_sha,"reconstructed_sha256":reconstructed,"logical_bytes":n,"allocated_bytes_current":st.st_blocks*512,"kept_span_count":len(spans),"zero_gap_count":len(gaps),"proof_rows":len(m["proof_rows"])})
+print(json.dumps({"status":"INDEPENDENT_PACKET_AND_CACHE_RECONSTRUCTION_PASS","packet_sha256":sha_bytes(packet_raw),"persisted_remote_bytes_equal_local":True,"source_archive_head_identity_matches":True,"canonical_sha256":sha_path(canonical),"manifests":manifest_results},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:48:29.170045+00:00 · **UTC completion:** 2026-11-02T16:48:34.684101+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb7b6f9951bd491abf47967173063a3b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2a8625d95f584c6d87b5bb49492c5315</summary>
+
+**Why:** Save independent review of persisted lossless sparse cache packet and independently reconstructed cache bytes; no SDK or eviction
+
+**Command:**
+
+~~~sh
+python -c 'import json
+from pathlib import Path
+p=Path("evidence/qualification/failed-read-cache-sparse-encoding-v1/actual-1/independent-review.json")
+review={
+ "schema_version":1,
+ "status":"INDEPENDENT_ACTUAL_PACKET_AND_CACHE_RECONSTRUCTION_PASS",
+ "classification":"READ_ONLY_REVIEW_NO_CACHE_EVICTION_AUTHORIZATION",
+ "packet":{"path":"evidence/qualification/failed-read-cache-sparse-encoding-v1/actual-1/packet.json","sha256":"f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5","remote_full_get_path":"evidence/qualification/failed-read-cache-sparse-encoding-v1/actual-1/remote-packet-verified.json","remote_full_get_byte_equal_local":True,"bytes":50135},
+ "source_receipts":{"prepared_sha256":"e998c07f7145d001d14c7ad71e1c24b3a54897f637268bb741111cba318b5de7","persisted_sha256":"b23181a8c7766875f267efd1b5856e25d1f65d9943c99c1dcc5c6e87f4ed309b","source_head_sha256":"bdc7b499a9e21fa9c961c7127d04a1e0289b04347940b9e79041f22177c19137","source_head_status":200,"source_head_retry_attempts":0,"source_head_matches_archive_length_etag_version_sha":True,"persisted_status":"EXACT_LOSSLESS_ENCODING_PACKET_FULL_GET_VERIFIED_ON_S3","persisted_packet_sha256":"f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5"},
+ "canonical_archive":{"bytes":1481913275,"sha256":"89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db","terminal_sha256":"955cfaa3ba4c7c89ea982beff583a5c25faa68a898aad3725d9a98e547456b4b","range_proof_sha256":"145f480ee3cb88c8899a517c026646c5076704aa5c518a49a9d499eb28e9b4ba"},
+ "independent_reconstruction":{"method":"stream canonical archive once; for each manifest hash a zero-filled target block with only its kept same-offset spans copied from canonical bytes; compare against manifest reconstructed SHA and current cache full-file SHA","encoder_helper_executed":False,"canonical_sha256_verified":"89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db","results":[
+  {"version":"v2","path":"evidence/qualification/warm-off-ancestor-restore-v2/actual-1/ranged/fresh-object.tar.gz","logical_bytes":1481913275,"allocated_bytes":266338304,"mode_octal":"0600","link_count":1,"kept_span_count":7,"zero_gap_count":7,"proof_rows":11,"current_cache_sha256":"5461662b4873a341a60225a1dfe76951d0dea919febd91a03f016797c9320e2e","independent_reconstructed_sha256":"5461662b4873a341a60225a1dfe76951d0dea919febd91a03f016797c9320e2e","matches":True},
+  {"version":"v3","path":"evidence/qualification/warm-off-ancestor-restore-v3/actual-1/ranged/fresh-object.tar.gz","logical_bytes":1481913275,"allocated_bytes":1357135872,"mode_octal":"0600","link_count":1,"kept_span_count":8,"zero_gap_count":8,"proof_rows":46,"current_cache_sha256":"ca4b2d23239e9b6a405d0868430e7cda18eea18d083c743b5112b40279bed9da","independent_reconstructed_sha256":"ca4b2d23239e9b6a405d0868430e7cda18eea18d083c743b5112b40279bed9da","matches":True}
+ ]},
+ "cache_eviction_authorized":False,
+ "vm_launched":False,
+ "sdk_called_during_review":False,
+ "files_deleted_or_modified_during_review":[]
+}
+with p.open("xb") as f:f.write((json.dumps(review,indent=2,sort_keys=True)+"\n").encode())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:48:57.569370+00:00 · **UTC completion:** 2026-11-02T16:48:57.603541+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2a8625d95f584c6d87b5bb49492c5315/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 91bdc6c63d9245f18260e346f045ecfa</summary>
+
+**Why:** Prepare exact three-file cache eviction gated on fresh S3 packet/source checks, independent lossless proof, retained VM parents and explicit root target review; no eviction yet
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast
+p=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/reclaim.py'"'"');assert not p.exists();s="#!/usr/bin/env python3\n\"\"\"Evict exactly three cache bodies only after verified lossless S3 preservation.\"\"\"\nimport argparse,hashlib,json,os,shutil,subprocess\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent\nDATA=HERE/'"'"'actual-1'"'"';OUT=HERE/'"'"'cache-eviction-1'"'"'\nPACKET_SHA='"'"'f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5'"'"'\nINDEPENDENT_SHA='"'"'0ac51f86bc1130bae48d4a15da514e2d360c42440b5b4aa09198d24c4c6aa95b'"'"'\nACCOUNT='"'"'356764711652'"'"';FLOOR=51539607552\ndef sha(p):\n h=hashlib.sha256()\n with Path(p).open('"'"'rb'"'"') as f:\n  for b in iter(lambda:f.read(1048576),b'"'"''"'"'):h.update(b)\n return h.hexdigest()\ndef save(p,v):\n with p.open('"'"'xb'"'"') as f: f.write((json.dumps(v,indent=2,sort_keys=True,default=str)+'"'"'\\n'"'"').encode());f.flush();os.fsync(f.fileno())\ndef state(p):\n s=p.lstat()\n return {k:getattr(s,k) for k in ['"'"'st_dev'"'"','"'"'st_ino'"'"','"'"'st_size'"'"','"'"'st_mode'"'"','"'"'st_nlink'"'"','"'"'st_uid'"'"','"'"'st_mtime_ns'"'"','"'"'st_ctime_ns'"'"']}\ndef main(review_path):\n assert not OUT.exists() and not OUT.is_symlink()\n assert sha(DATA/'"'"'packet.json'"'"')==sha(DATA/'"'"'remote-packet-verified.json'"'"')==PACKET_SHA\n assert sha(DATA/'"'"'independent-review.json'"'"')==INDEPENDENT_SHA\n packet=json.loads((DATA/'"'"'packet.json'"'"').read_text());persisted=json.loads((DATA/'"'"'persisted.json'"'"').read_text())\n assert persisted['"'"'status'"'"']=='"'"'EXACT_LOSSLESS_ENCODING_PACKET_FULL_GET_VERIFIED_ON_S3'"'"' and persisted['"'"'sha256'"'"']==PACKET_SHA and persisted['"'"'bytes'"'"']==50135\n review=json.loads(Path(review_path).read_text())\n assert review['"'"'status'"'"']=='"'"'ROOT_APPROVED_EXACT_LOSSLESS_CACHE_EVICTION'"'"' and review['"'"'packet_sha256'"'"']==PACKET_SHA and review['"'"'independent_review_sha256'"'"']==INDEPENDENT_SHA\n expected=[ROOT/f'"'"'evidence/qualification/warm-off-ancestor-restore-{v}/actual-1/ranged/fresh-object.tar.gz'"'"' for v in ['"'"'v2'"'"','"'"'v3'"'"','"'"'v4'"'"']]\n manifests={Path(m['"'"'failed_cache'"'"']['"'"'path'"'"']):m for m in packet['"'"'manifests'"'"']}\n assert set(manifests)==set(expected[:2])\n targets=[]\n for p in expected:\n  digest=manifests[p]['"'"'failed_cache'"'"']['"'"'sha256'"'"'] if p in manifests else packet['"'"'source_archive'"'"']['"'"'sha256'"'"']\n  assert p.is_file() and not p.is_symlink() and p.stat().st_size==1481913275 and p.stat().st_nlink==1 and p.stat().st_uid==os.getuid() and p.stat().st_mode&0o777==0o600 and sha(p)==digest\n  opened=subprocess.run(['"'"'/usr/sbin/lsof'"'"','"'"'-t'"'"','"'"'--'"'"',str(p)],capture_output=True,text=True)\n  assert opened.returncode==1 and not opened.stdout.strip(),'"'"'Cache is still open or lsof failed'"'"'\n  targets.append({'"'"'path'"'"':str(p),'"'"'sha256'"'"':digest,'"'"'state'"'"':state(p)})\n assert review['"'"'target_refs'"'"']==[{'"'"'path'"'"':r['"'"'path'"'"'],'"'"'sha256'"'"':r['"'"'sha256'"'"'],'"'"'bytes'"'"':r['"'"'state'"'"']['"'"'st_size'"'"']} for r in targets]\n v4=ROOT/'"'"'evidence/qualification/warm-off-ancestor-restore-v4/actual-1'"'"'\n restore=json.loads((v4/'"'"'terminal.json'"'"').read_text());assert restore['"'"'status'"'"']=='"'"'RESTORED_TWO_ANCESTORS_VERIFIED_CANONICAL_CACHE_RETAINED'"'"'\n for r in restore['"'"'restored_files'"'"']:\n  p=ROOT/r['"'"'path'"'"'];assert p.is_file() and not p.is_symlink() and sha(p)==r['"'"'sha256'"'"']\n import boto3\n from botocore.config import Config\n config=Config(connect_timeout=10,read_timeout=60,retries={'"'"'total_max_attempts'"'"':1})\n session=boto3.Session(profile_name='"'"'edinburgh-shyam'"'"',region_name='"'"'us-west-1'"'"')\n identity=session.client('"'"'sts'"'"',config=config).get_caller_identity();assert identity['"'"'Account'"'"']==ACCOUNT and identity['"'"'Arn'"'"'].endswith('"'"':user/harsh'"'"')\n client=session.client('"'"'s3'"'"',config=config);source=packet['"'"'source_archive'"'"']\n head=client.head_object(Bucket=source['"'"'bucket'"'"'],Key=source['"'"'key'"'"'],IfMatch=source['"'"'etag'"'"'],ExpectedBucketOwner=ACCOUNT)\n assert head['"'"'ContentLength'"'"']==source['"'"'bytes'"'"'] and head['"'"'ETag'"'"']==source['"'"'etag'"'"'] and head.get('"'"'VersionId'"'"')==source['"'"'version_id'"'"'] and head.get('"'"'Metadata'"'"',{}).get('"'"'sha256'"'"')==source['"'"'sha256'"'"']\n response=client.get_object(Bucket=persisted['"'"'bucket'"'"'],Key=persisted['"'"'key'"'"'],IfMatch=persisted['"'"'etag'"'"'],ExpectedBucketOwner=ACCOUNT)\n body=response['"'"'Body'"'"']\n try: data=body.read(1048577);assert body.read(1)==b'"'"''"'"'\n finally:body.close()\n assert len(data)==50135 and hashlib.sha256(data).hexdigest()==PACKET_SHA and response['"'"'ResponseMetadata'"'"']['"'"'HTTPStatusCode'"'"']==200 and response['"'"'ResponseMetadata'"'"'].get('"'"'RetryAttempts'"'"',0)==0\n OUT.mkdir(mode=0o700)\n save(OUT/'"'"'intent.json'"'"',{'"'"'status'"'"':'"'"'STARTED'"'"','"'"'targets'"'"':targets,'"'"'packet_ref'"'"':persisted,'"'"'source_archive'"'"':source,'"'"'independent_review_sha256'"'"':INDEPENDENT_SHA,'"'"'root_review_sha256'"'"':sha(Path(review_path)),'"'"'fresh_packet_get_request_id'"'"':response['"'"'ResponseMetadata'"'"']['"'"'RequestId'"'"'],'"'"'fresh_source_head_request_id'"'"':head['"'"'ResponseMetadata'"'"']['"'"'RequestId'"'"'],'"'"'free_before_bytes'"'"':shutil.disk_usage(ROOT).free,'"'"'representation'"'"':'"'"'Exact old bytes remain reconstructible on S3 from immutable canonical archive plus GET-verified lossless spans/zeros packet; all error receipts remain'"'"'})\n for i,r in enumerate(targets):\n  p=Path(r['"'"'path'"'"'])\n  assert state(p)==r['"'"'state'"'"'] and sha(p)==r['"'"'sha256'"'"']\n  save(OUT/f'"'"'{i}-started.json'"'"',{'"'"'status'"'"':'"'"'STARTED'"'"',**r,'"'"'packet_sha256'"'"':PACKET_SHA})\n  assert state(p)==r['"'"'state'"'"']\n  p.unlink()\n  assert not p.exists() and not p.is_symlink()\n  save(OUT/f'"'"'{i}-done.json'"'"',{'"'"'status'"'"':'"'"'DONE'"'"','"'"'path'"'"':r['"'"'path'"'"'],'"'"'sha256'"'"':r['"'"'sha256'"'"'],'"'"'bytes'"'"':r['"'"'state'"'"']['"'"'st_size'"'"'],'"'"'absent'"'"':True,'"'"'lossless_s3_packet_sha256'"'"':PACKET_SHA})\n for r in restore['"'"'restored_files'"'"']:\n  p=ROOT/r['"'"'path'"'"'];assert p.is_file() and sha(p)==r['"'"'sha256'"'"']\n free=shutil.disk_usage(ROOT).free;assert free>=FLOOR\n save(OUT/'"'"'terminal.json'"'"',{'"'"'status'"'"':'"'"'THREE_EXACT_CACHE_BODIES_EVICTED_AFTER_LOSSLESS_S3_PROOF'"'"','"'"'target_count'"'"':3,'"'"'packet_sha256'"'"':PACKET_SHA,'"'"'restored_ancestors_unchanged'"'"':True,'"'"'all_error_and_range_receipts_retained'"'"':True,'"'"'free_after_bytes'"'"':free,'"'"'hard_floor_bytes'"'"':FLOOR,'"'"'headroom_bytes'"'"':free-FLOOR,'"'"'lambda_invocations'"'"':0})\n print('"'"'Cache bytes durably represented on S3; exact ancestors retained; free'"'"',free)\nif __name__=='"'"'__main__'"'"':\n a=argparse.ArgumentParser();a.add_argument('"'"'--review'"'"',required=True);v=a.parse_args();main(v.review)\n"
+ast.parse(s);p.write_text(s);print(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:50:31.334390+00:00 · **UTC completion:** 2026-11-02T16:50:31.369971+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/91bdc6c63d9245f18260e346f045ecfa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 013289f2fdb74ccea03ab51d6de81bdd</summary>
+
+**Why:** Bind cache-eviction execution to the exact reviewed source bytes before any unlink
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/reclaim.py'"'"');s=p.read_text()
+needle="review=json.loads(Path(review_path).read_text())"
+assert needle in s;s=s.replace(needle,needle+"\n assert review['"'"'reclaim_source_sha256'"'"']==sha(Path(__file__))",1)
+import ast;ast.parse(s);p.write_text(s);print('"'"'Require exact reclaim source hash in root target review'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:51:41.338681+00:00 · **UTC completion:** 2026-11-02T16:51:41.373951+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/013289f2fdb74ccea03ab51d6de81bdd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9f3760327f3847cd9c02d3bb03abb392</summary>
+
+**Why:** Apply reclaim review: require exact two original VM identities and terminal/index proof joins, and pin approval bytes in invocation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast
+p=Path('"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1/reclaim.py'"'"');s=p.read_text()
+s=s.replace("def main(review_path):","def main(review_path,review_sha):")
+needle="review=json.loads(Path(review_path).read_text())"
+s=s.replace(needle,"assert sha(Path(review_path))==review_sha\n "+needle,1)
+needle="restore=json.loads((v4/'"'"'terminal.json'"'"').read_text());assert restore['"'"'status'"'"']=='"'"'RESTORED_TWO_ANCESTORS_VERIFIED_CANONICAL_CACHE_RETAINED'"'"'"
+add=needle+"""
+ assert sha(v4/'"'"'terminal.json'"'"')==packet['"'"'restore_terminal_sha256'"'"'] and sha(v4/'"'"'decoded-proof.json'"'"')==packet['"'"'decoded_proof_sha256'"'"']
+ assert restore['"'"'archive_sha256'"'"']==packet['"'"'source_archive'"'"']['"'"'sha256'"'"'] and restore['"'"'archive_bytes'"'"']==packet['"'"'source_archive'"'"']['"'"'bytes'"'"'] and restore['"'"'decoded_original_count'"'"']==3 and restore['"'"'query_invocations'"'"']==0
+ index=ROOT/'"'"'evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json'"'"'
+ assert sha(index)==packet['"'"'original_index_sha256'"'"']=='"'"'215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472'"'"'
+ wanted={'"'"'db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb'"'"','"'"'04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94'"'"'}
+ key=lambda r:(r['"'"'path'"'"'],r['"'"'bytes'"'"'],r['"'"'sha256'"'"'],r['"'"'mode'"'"'])
+ assert sorted(map(key,restore['"'"'restored_files'"'"']))==sorted(key(r) for r in json.loads(index.read_text())['"'"'rows'"'"'] if r['"'"'sha256'"'"'] in wanted) and len(restore['"'"'restored_files'"'"'])==2
+"""
+assert needle in s;s=s.replace(needle,add)
+s=s.replace("a.add_argument('"'"'--review'"'"',required=True);v=a.parse_args();main(v.review)","a.add_argument('"'"'--review'"'"',required=True);a.add_argument('"'"'--review-sha256'"'"',required=True);v=a.parse_args();main(v.review,v.review_sha256)")
+ast.parse(s);p.write_text(s);print('"'"'Exact original VM parent identity set and recorded approval hash are required'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:53:07.960530+00:00 · **UTC completion:** 2026-11-02T16:53:07.996296+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9f3760327f3847cd9c02d3bb03abb392/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · adce311a3b4c4272ab20d7a88c4ac11d</summary>
+
+**Why:** Record exact engineering cache-eviction scope after independent byte reconstruction and durable S3 packet proof, retaining all logical bytes and error receipts
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json
+root=Path.cwd();d=root/'"'"'evidence/qualification/failed-read-cache-sparse-encoding-v1'"'"';a=d/'"'"'actual-1'"'"'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(a/'"'"'packet.json'"'"')==sha(a/'"'"'remote-packet-verified.json'"'"')=='"'"'f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5'"'"'
+assert sha(a/'"'"'independent-review.json'"'"')=='"'"'0ac51f86bc1130bae48d4a15da514e2d360c42440b5b4aa09198d24c4c6aa95b'"'"'
+packet=json.loads((a/'"'"'packet.json'"'"').read_text());m={Path(x['"'"'failed_cache'"'"']['"'"'path'"'"']):x for x in packet['"'"'manifests'"'"']}
+targets=[]
+for v in ['"'"'v2'"'"','"'"'v3'"'"','"'"'v4'"'"']:
+ p=root/f'"'"'evidence/qualification/warm-off-ancestor-restore-{v}/actual-1/ranged/fresh-object.tar.gz'"'"'
+ digest=m[p]['"'"'failed_cache'"'"']['"'"'sha256'"'"'] if p in m else packet['"'"'source_archive'"'"']['"'"'sha256'"'"']
+ targets.append({'"'"'path'"'"':str(p),'"'"'sha256'"'"':digest,'"'"'bytes'"'"':1481913275})
+review={'"'"'status'"'"':'"'"'ROOT_APPROVED_EXACT_LOSSLESS_CACHE_EVICTION'"'"','"'"'approval_kind'"'"':'"'"'Engineering review under user-approved S3-primary archive and bounded local cache; not a new user or cloud campaign admission'"'"','"'"'packet_sha256'"'"':sha(a/'"'"'packet.json'"'"'),'"'"'independent_review_sha256'"'"':sha(a/'"'"'independent-review.json'"'"'),'"'"'reclaim_source_sha256'"'"':sha(d/'"'"'reclaim.py'"'"'),'"'"'target_refs'"'"':targets,'"'"'all_raw_error_and_range_receipts_retained'"'"':True,'"'"'all_logical_cache_bytes_remain_losslessly_reconstructible'"'"':True,'"'"'hard_disk_floor_bytes'"'"':51539607552,'"'"'telemetry_limits_changed'"'"':False,'"'"'lambda_invocations_authorized'"'"':False}
+out=d/'"'"'cache-root-review.json'"'"';assert not out.exists();out.write_text(json.dumps(review,indent=2,sort_keys=True)+'"'"'\n'"'"');print(sha(out))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:54:00.274148+00:00 · **UTC completion:** 2026-11-02T16:54:00.313089+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/adce311a3b4c4272ab20d7a88c4ac11d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3973d51430f0473cacb3377e5f65b8a8</summary>
+
+**Why:** Evict exactly three verified diagnostic cache bodies only after fresh S3 source/encoding proof and retained ancestor checks; all original bytes remain losslessly archived
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/failed-read-cache-sparse-encoding-v1/reclaim.py --review evidence/qualification/failed-read-cache-sparse-encoding-v1/cache-root-review.json --review-sha256 735ebbe80e1c664e318041800d5e1158ccc9c9dbacbdca05455d535abe7bac81
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:54:34.777684+00:00 · **UTC completion:** 2026-11-02T16:54:53.428014+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3973d51430f0473cacb3377e5f65b8a8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d722b53a5ae34c2c932225ea2d075e19</summary>
+
+**Why:** Verify actual prepared VM and completed lossless cache eviction, fresh space headroom and absence of a running QEMU before local diagnostic launch
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json,shutil,subprocess
+root=Path.cwd();q=root/'"'"'evidence/qualification'"'"';work=q/'"'"'warm-off-vm-preparer-v3/warm-off-run002-work'"'"'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(work/'"'"'preparation.json'"'"')=='"'"'761ba4a7b3367404a49312314030d17bed5be7c076bf607b64bfd49014a3aca4'"'"'
+review=q/'"'"'warm-off-vm-preparer-v3/actual-preparation-review.json'"'"'
+assert sha(review)=='"'"'832bd4707ddd9bf04ca8f3a388bea2376ff62b2dc59539999b4695bacb0f8ebe'"'"'
+prep=json.loads((work/'"'"'preparation.json'"'"').read_text());assert prep['"'"'status'"'"']=='"'"'PREPARED_NOT_LAUNCHED'"'"' and prep['"'"'network'"'"']=='"'"'none'"'"' and prep['"'"'guard_seconds'"'"']==1800
+for r in prep['"'"'source_files'"'"']:assert sha(root/r['"'"'path'"'"'])==r['"'"'sha256'"'"']
+evict=q/'"'"'failed-read-cache-sparse-encoding-v1/cache-eviction-1/terminal.json'"'"'
+e=json.loads(evict.read_text());assert e['"'"'status'"'"']=='"'"'THREE_EXACT_CACHE_BODIES_EVICTED_AFTER_LOSSLESS_S3_PROOF'"'"' and e['"'"'restored_ancestors_unchanged'"'"'] is True and e['"'"'target_count'"'"']==3
+for v in ['"'"'v2'"'"','"'"'v3'"'"','"'"'v4'"'"']:assert not (q/f'"'"'warm-off-ancestor-restore-{v}/actual-1/ranged/fresh-object.tar.gz'"'"').exists()
+free=shutil.disk_usage(root).free;assert free>=51539607552+1073741824
+assert subprocess.run(['"'"'pgrep'"'"','"'"'-x'"'"','"'"'qemu-system-x86_64'"'"'],stdout=subprocess.DEVNULL).returncode==1
+out=work/'"'"'root-launch-review.json'"'"';assert not out.exists()
+out.write_text(json.dumps({'"'"'status'"'"':'"'"'ROOT_APPROVED_LOCAL_OFFLINE_DIAGNOSTIC_VM_ONLY'"'"','"'"'preparation_sha256'"'"':sha(work/'"'"'preparation.json'"'"'),'"'"'independent_review_sha256'"'"':sha(review),'"'"'cache_eviction_terminal_sha256'"'"':sha(evict),'"'"'free_before_bytes'"'"':free,'"'"'hard_floor_bytes'"'"':51539607552,'"'"'extra_launch_headroom_bytes'"'"':1073741824,'"'"'network'"'"':'"'"'none'"'"','"'"'memory_bytes'"'"':2147483648,'"'"'max_seconds'"'"':1800,'"'"'launch_argv'"'"':['"'"'/usr/bin/caffeinate'"'"','"'"'-i'"'"','"'"'bash'"'"',str(work/'"'"'launch-guard.sh'"'"')],'"'"'cloud_campaign_admitted'"'"':False,'"'"'query_invocations_authorized'"'"':False,'"'"'qualification_result_not_yet_claimed'"'"':True},indent=2,sort_keys=True)+'"'"'\n'"'"')
+print('"'"'Approved exact offline VM launch; free bytes'"'"',free)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:57:27.341153+00:00 · **UTC completion:** 2026-11-02T16:57:27.414053+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d722b53a5ae34c2c932225ea2d075e19/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9e98b09a8f594f629dfec353d6b352d5</summary>
+
+**Why:** Run unchanged-helper zero-event warm-session reproduction in reviewed no-NIC x86 Linux guest under 1800-second guard; no Lambda invocation
+
+**Command:**
+
+~~~sh
+/usr/bin/caffeinate -i bash evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-work/launch-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T16:57:28.269339+00:00 · **UTC completion:** 2026-11-02T17:01:01.538805+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9e98b09a8f594f629dfec353d6b352d5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b3f110f1b44e4d57a8668f0372b8f7b7</summary>
+
+**Why:** Create bounded offline assessment of saved Linux reports while preserving the original comparator-cap failure and diagnostic-only scope
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import ast
+p=Path('"'"'evidence/qualification/warm-off-offline-assessment-v1'"'"');p.mkdir(exist_ok=False);s="#!/usr/bin/env python3\n\"\"\"Bounded offline assessment of the saved Linux OFF diagnostic, not admission.\"\"\"\nimport hashlib,json,re\nfrom pathlib import Path,PurePosixPath\nROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent\nBASE=ROOT/'"'"'evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-output/warm-off-run002'"'"'\nCAP=32*1024**2\ndef read(p):\n p=Path(p);assert p.is_file() and not p.is_symlink() and p.stat().st_size<=CAP\n return p.read_bytes()\ndef sha(p):return hashlib.sha256(read(p)).hexdigest()\ndef data(p):return json.loads(read(p))\ndef main():\n verified=[]\n for line in read(BASE/'"'"'artifact-hashes.tsv'"'"').decode().splitlines():\n  h,name=line.split(maxsplit=1);name=name.lstrip('"'"'*'"'"');rel=PurePosixPath(name)\n  assert re.fullmatch('"'"'[0-9a-f]{64}'"'"',h) and not rel.is_absolute() and '"'"'..'"'"' not in rel.parts\n  p=BASE/rel;assert p.resolve().is_relative_to(BASE.resolve()) and sha(p)==h\n  verified.append({'"'"'path'"'"':str(rel),'"'"'sha256'"'"':h,'"'"'bytes'"'"':p.stat().st_size})\n assert len(verified)==len({r['"'"'path'"'"'] for r in verified})\n copy=data(BASE/'"'"'results-copy-status.json'"'"');assert copy['"'"'results_copy_status'"'"']=='"'"'COPIED'"'"' and copy['"'"'guest_exit_code'"'"']==1\n stderr=read(BASE/'"'"'full-helper-pressure.stderr.log'"'"').decode()\n assert '"'"'report size outside 1..2097152 byte bound'"'"' in stderr\n suites={}\n for name,count in [('"'"'warm-off-session'"'"',20),('"'"'fresh-process-control'"'"',2)]:\n  p=BASE/name/'"'"'evidence.json'"'"';v=data(p);rows=v['"'"'sequential_rounds'"'"']\n  assert v['"'"'complete'"'"'] is True and v['"'"'error'"'"'] is None and v['"'"'extension_exit_code'"'"']==0 and len(rows)==count and v.get('"'"'first_begin_failure'"'"') is None\n  assert [r['"'"'round'"'"'] for r in rows]==list(range(1,count+1))\n  assert v['"'"'helper_process_identity_stable'"'"'] is True and v['"'"'worker_identity_same_across_rounds'"'"'] is True\n  limits=v['"'"'helper_launcher_rlimit'"'"'];assert limits['"'"'effective_bytes'"'"']==limits['"'"'hard_bytes'"'"']==41943040\n  for snapshot in v['"'"'helper_allocator_snapshots'"'"']:\n   assert snapshot['"'"'cap_bytes'"'"']==32505856 and snapshot['"'"'denied_allocations'"'"']==0\n  samples=[];identities=set();workers=set()\n  for r in rows:\n   assert r['"'"'helper_receipt_settled'"'"'] is True and r['"'"'helper_receipt_incomplete'"'"'] is False and r['"'"'workspace_removed_after_receipt'"'"'] is True\n   w=r['"'"'worker_before_runtime_done'"'"'];assert w['"'"'trace_enabled'"'"'] is False and w['"'"'written_event_count'"'"']==w['"'"'attempted_event_count'"'"']==0\n   workers.add((w['"'"'worker_pid'"'"'],w['"'"'worker_start_ticks'"'"']))\n   for c in r['"'"'helper_memory_checkpoints'"'"']:\n    assert c['"'"'stage'"'"'] in ['"'"'before_begin'"'"','"'"'begin_ready'"'"','"'"'sealed'"'"','"'"'receipt_settled'"'"']\n    identities.add((c['"'"'pid'"'"'],c['"'"'start_ticks'"'"']))\n    heap=0;anon={}\n    for entry in c['"'"'maps_entries'"'"']:\n     a,b=(int(x,16) for x in entry['"'"'range'"'"'].split('"'"'-'"'"'));length=b-a;assert length>0\n     if entry['"'"'path'"'"']=='"'"'[heap]'"'"':heap+=length\n     if not entry['"'"'path'"'"'] and entry['"'"'permissions'"'"'].startswith('"'"'rw'"'"'):anon[str(length)]=anon.get(str(length),0)+1\n    vm=c['"'"'vmsize_kib'"'"']*1024;rss=c['"'"'vmrss_kib'"'"']*1024\n    assert vm<=41943040\n    samples.append({'"'"'round'"'"':r['"'"'round'"'"'],'"'"'stage'"'"':c['"'"'stage'"'"'],'"'"'vmsize_kib_native'"'"':c['"'"'vmsize_kib'"'"'],'"'"'vmsize_bytes'"'"':vm,'"'"'rss_kib_native'"'"':c['"'"'vmrss_kib'"'"'],'"'"'rss_bytes'"'"':rss,'"'"'threads'"'"':c['"'"'threads'"'"'],'"'"'heap_mapping_bytes'"'"':heap,'"'"'anonymous_rw_sizes_and_counts'"'"':anon,'"'"'maps_sha256'"'"':c['"'"'maps_sha256'"'"']})\n  assert len(identities)==len(workers)==1 and len(samples)==4*count\n  suites[name]={'"'"'raw_report_sha256'"'"':sha(p),'"'"'raw_report_bytes'"'"':p.stat().st_size,'"'"'complete'"'"':True,'"'"'rounds'"'"':count,'"'"'helper_pid_start_ticks'"'"':list(next(iter(identities))),'"'"'worker_pid_start_ticks'"'"':list(next(iter(workers))),'"'"'rlimit'"'"':limits,'"'"'allocator_snapshots'"'"':v['"'"'helper_allocator_snapshots'"'"'],'"'"'memory_checkpoints'"'"':samples,'"'"'max_vmsize_bytes'"'"':max(x['"'"'vmsize_bytes'"'"'] for x in samples),'"'"'max_observed_rss_bytes'"'"':max(x['"'"'rss_bytes'"'"'] for x in samples)}\n result={'"'"'status'"'"':'"'"'UNCHANGED_HELPER_OFF_ZERO_EVENT_DIAGNOSTIC_NOT_REPRODUCED'"'"','"'"'scope'"'"':'"'"'20 sequential warm OFF sessions and 2 fresh-control sessions under loopback mocks in emulated Linux; not real AWS/DataFusion workload or proof of fix'"'"','"'"'original_guest_exit_code'"'"':1,'"'"'original_reporting_failure'"'"':'"'"'2 MiB comparator input cap rejected valid 3.56 MiB maps report; original files and failure retained'"'"','"'"'bounded_offline_report_cap_bytes'"'"':CAP,'"'"'artifact_hashes_verified_count'"'"':len(verified),'"'"'artifact_rows'"'"':verified,'"'"'suites'"'"':suites,'"'"'production_changed'"'"':False,'"'"'cloud_campaign_admitted'"'"':False}\n out=HERE/'"'"'assessment.json'"'"';assert not out.exists();out.write_text(json.dumps(result,indent=2,sort_keys=True)+'"'"'\\n'"'"')\n print('"'"'NONREPRODUCTION; verified artifacts'"'"',len(verified),'"'"'warm20 fresh2; no admission'"'"')\nif __name__=='"'"'__main__'"'"':main()\n"
+ast.parse(s);(p/'"'"'assess.py'"'"').write_text(s);print(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:07:04.006244+00:00 · **UTC completion:** 2026-11-02T17:07:04.040609+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b3f110f1b44e4d57a8668f0372b8f7b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c927d1a0acaa44149d5f137c22f0866f</summary>
+
+**Why:** Verify saved Linux artifact hashes and actual OFF-session memory/identity data using 32 MiB bounded reads; no rerun or admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/warm-off-offline-assessment-v1/assess.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:07:04.923119+00:00 · **UTC completion:** 2026-11-02T17:07:05.064282+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c927d1a0acaa44149d5f137c22f0866f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 676e107e85114293b4eb42c9f72f8afb</summary>
+
+**Why:** Independently hash run-002 captured artifacts and summarize raw zero-event memory timeline without rerunning VM
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/warm-off-actual-linux-review-v1/review.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:07:34.985908+00:00 · **UTC completion:** 2026-11-02T17:07:35.092110+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/warm-off-actual-linux-review-v1/review.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/676e107e85114293b4eb42c9f72f8afb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 09fc56ef7dae4c64bd3dac858970a7bf</summary>
+
+**Why:** Independently hash run-002 captured artifacts and summarize raw zero-event memory timeline without rerunning VM
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/warm-off-actual-linux-review-v1/review.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:08:03.930227+00:00 · **UTC completion:** 2026-11-02T17:08:04.028892+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/09fc56ef7dae4c64bd3dac858970a7bf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 175a4c46d9724c0f80be5fd0caf5fc86</summary>
+
+**Why:** Save read-only comparison of the last successful real AWS overhead evidence and local offline warm-off diagnostic; no service calls or source changes
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path("evidence/qualification/overhead-failure-offline-diagnostic-comparison-v1/review.json"); p.parent.mkdir(parents=True,exist_ok=True); p.write_text("""{\n  \"schema_version\": 1,\n  \"scope\": \"read-only local evidence comparison; no AWS calls, S3 reads, SDK use, cache-body access, VM execution, or source changes\",\n  \"actual_last_success\": {\n    \"attempt_id\": \"e5b9d493-994b-4cee-9768-05be7c1de143\",\n    \"cell_id\": \"Q3-sf2-m1769-n1-off\",\n    \"artifact_index_sha256\": \"92510f5cd7865159903d213e4821c5834ef014dd96c52c1e465ef9745b821ae9\",\n    \"observation_sha256\": \"bc7b164003f408aa76b60da8b2283fee6d338e41b93b74137729a87b75432aae\",\n    \"application_timing_join_sha256\": \"eeacd986904026efb82e68bf777b02f721ee90c2ebd28cd1f3e4ff7fb9cefa14\",\n    \"helper_capture_join_sha256\": \"fcc017a20b2e7bed08d2a80f25dcd5e2d7317aec44f8f97e06bc20ab4881a103\",\n    \"application_handler_ns\": 11807811063,\n    \"application_prefix_ns\": 10579586382,\n    \"application_finalization_suffix_ns\": 1228224681,\n    \"helper_writer_elapsed_ns\": 10577757582,\n    \"helper_finalize_wait_ns\": 825793047,\n    \"trace_enabled\": false,\n    \"trace_attempted_events\": 0,\n    \"trace_written_events\": 0,\n    \"telemetry_arena_used_bytes\": 8110184,\n    \"telemetry_arena_capacity_bytes\": 8388608,\n    \"helper_resource_identity_sample_count\": 131,\n    \"target_process_artifact_bytes\": 679486,\n    \"target_process_sample_offset_span_ns\": 13000063942,\n    \"six_helper_trace_artifacts\": {\n      \"finalization.json\": 12256,\n      \"trace-index.json\": 17752,\n      \"chunks.jsonl\": 0,\n      \"uploads.jsonl\": 0,\n      \"collector-s3.jsonl\": 0,\n      \"retained-chunks.jsonl\": 0\n    },\n    \"other_acknowledged_uploads\": [\n      {\"kind\": \"observation.json\", \"bytes\": 325642, \"upload_ns\": 78430289},\n      {\"kind\": \"extension-artifact-acks.jsonl\", \"bytes\": 6192, \"upload_ns\": 26975509},\n      {\"kind\": \"pre-collection.json\", \"bytes\": 49417, \"upload_ns\": 40472511}\n    ],\n    \"helper_trace_artifacts_manifest_bytes\": 4743\n  },\n  \"actual_failure\": {\n    \"attempt_id\": \"156c33c9-6cdc-438a-a7c1-d9a319b12ae5\",\n    \"outcome\": \"RUNTIME_FAILURE_UNCLASSIFIED / PLATFORM_TERMINAL_NO_WORKER_RECORD\",\n    \"payload\": \"TRACE_WRITER_START_FAILED: remote helper arena allocation failed\",\n    \"requested_allocation_bytes\": 8388608,\n    \"allocator_cap_bytes\": 32505856,\n    \"allocator_live_bytes\": 975657,\n    \"allocator_high_water_bytes\": 9985629,\n    \"vm_size_bytes\": 38199296,\n    \"salvaged_completion_bytes\": 6789,\n    \"salvaged_platform_record_bytes\": 841,\n    \"helper_capture_completed\": false\n  },\n  \"offline_diagnostic\": {\n    \"path\": \"evidence/qualification/warm-off-vm-preparer-v3/warm-off-run002-output/warm-off-run002\",\n    \"warm_evidence_sha256\": \"9ca005a09776f53887e3e6d3b54995d6604c28f42d5e26a9c1914c7e563c307c\",\n    \"fresh_control_evidence_sha256\": \"e4c41f552a229358312bf07d6d3ef64ced1d1c14790b9fbd6445698dd95cfa39\",\n    \"warm_rounds\": 20,\n    \"warm_target_samples\": 22,\n    \"warm_target_process_bytes\": 122842,\n    \"warm_finalization_bytes\": 697,\n    \"warm_trace_index_bytes\": 2076,\n    \"warm_allocator_high_water_bytes\": 9362134,\n    \"warm_denied_allocations\": 0,\n    \"fresh_control_rounds\": 2,\n    \"fresh_control_target_samples\": 25,\n    \"fresh_control_target_process_bytes\": 139804,\n    \"fresh_control_allocator_high_water_bytes\": 9351625,\n    \"fresh_control_denied_allocations\": 0,\n    \"result\": \"20 warm and 2 fresh-control rounds completed; fault not reproduced\"\n  },\n  \"comparison\": {\n    \"finding\": \"The offline diagnostic reproduces the disabled-trace allocator configuration and repeated Begin lifecycle, but each saved diagnostic round has far less duration and artifact/sample volume than the successful AWS capture. It is not evidence that the AWS failure was reproduced or explained.\",\n    \"proposed_bounded_followup\": \"For a next offline-only diagnostic, retain a long-lived process and the existing 20 warm rounds, preserve the 100 ms sampler cadence, pace/hold the relevant helper lifecycle to the observed approximately 13 second window, and synthesize the observed six helper artifact kinds and 131-sample/~679 KB target-process record scale. Include one fresh control and record allocation-free failure telemetry. This is a proposed diagnostic parameter set, not an executed or approved run.\",\n    \"limitations\": [\"Offline Linux fixture, not AWS Lambda runtime evidence.\", \"Existing run used zero trace events and did not reproduce the system allocation failure.\", \"No causal attribution to AWS OOM, Rust heap cap, or a particular leak is established.\", \"Failed attempt has no complete helper capture; only salvaged completion and platform records are available.\"]\n  }\n}\n""")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:09:12.994756+00:00 · **UTC completion:** 2026-11-02T17:09:13.027054+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/175a4c46d9724c0f80be5fd0caf5fc86/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c76f2ccb09c5412d9c0c76c603400db7</summary>
+
+**Why:** Update current engineering account from verified offline Linux results and lossless cache preservation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+from datetime import datetime, timezone
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"')
+s=p.read_text()
+a=s.index('"'"'- **Active local work:**'"'"'); b=s.index('"'"'- **Completed calibration checkpoint:**'"'"',a)
+s=s[:a]+"""- **Offline Linux diagnostic completed:** the unchanged helper completed 20 warm tracing-disabled rounds and two fresh-control rounds without reproducing the allocation failure. Independent review verified all 469 artifact hashes, stable process identities, zero attempted/written trace events, settled receipts and zero denied helper allocations. Warm virtual size reached 35,132 KiB under the unchanged 40 MiB limit. This loopback fixture does not establish a production fix.
+- **Reporting failure retained:** the original guest exited 1 because its comparator rejected a valid 3,568,224-byte report against a 2 MiB input limit. Both raw suites completed. A separate bounded 32 MiB offline assessment verified the saved evidence; the original failure and bytes remain unchanged.
+- **Diagnostic coverage gap:** the real successful Lambda control had 131 sampler records spanning about 13 seconds and larger artifacts than this fixture. A separately identified follow-up candidate is being prepared to exercise those observed differences before selecting a repair.
+""" +s[b:]
+a=s.index('"'"'- **Storage and limits:**'"'"'); b=s.index('"'"'- **Model implementation'"'"',a)
+s=s[:a]+"""- **Storage and limits:** both exact VM ancestors were restored and hash-verified. The canonical S3 archive plus a remotely read-back 50,135-byte lossless mask packet preserves both failed sparse download bodies. Three exact closed local cache bodies were then evicted after independent reconstruction review; their error/range receipts and restored VM inputs remain. The Mac floor stays 51,539,607,552 bytes. Telemetry remains 64 MiB total including SDK/TLS/runtime, with a 100 ms producer-wait maximum.
+""" +s[b:]
+a=s.index('"'"'- **Next dependencies:**'"'"'); b=s.index('"'"'<!-- CURRENT ENGINEERING STATE END -->'"'"',a)
+s=s[:a]+"""- **Next dependencies:** review the evidence-matched offline follow-up; identify and validate a recorder repair; repeat affected qualification; finish overhead/fault and auxiliary work; collect discovery, fit/freeze, evaluate confirmation, capture the unopened reserve, finish archive/offline replay/report checks and scoped cleanup.
+
+Updated from observed evidence at """+datetime.now(timezone.utc).isoformat()+""". This panel grants no campaign admission.
+"""+s[b:]
+a=s.index('"'"'## Recorder investigation: offline VM prerequisites, 2 November'"'"'); b=s.index('"'"'## Read this first:'"'"',a)
+s=s[:a]+"""## Recorder investigation: offline Linux result, 2 November
+
+The first restore and preparation attempts failed visibly and remain in the action history. V3 recovery stopped at its physical metadata reserve. V4 completed the compressed archive hash check, decoded and verified all three original archive members, and restored only the two required ancestors with their original modes and private inodes. Action 4272bbd650e042168c3aa902949f23d9 is the successful restoration receipt.
+
+Failed sparse cache bodies were preserved through an exact alternate encoding: the unchanged canonical S3 archive supplies recorded byte ranges and the small mask packet records zero gaps and reconstruction identities. Independent review reconstructed both failed bodies and matched their full hashes. Conditional upload and full readback verified packet f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5. Only then did action 3973d51430f0473cacb3377e5f65b8a8 evict three exact closed cache bodies. This implements the approved S3-primary bounded-cache policy without discarding the error receipts or changing the disk floor.
+
+The actual no-network x86 Linux diagnostic ran as action 9e98b09a8f594f629dfec353d6b352d5. Its 20 warm and two control rounds completed with the unchanged production helper and memory limits. The independent review is [actual Linux review](capture-v10/evidence/qualification/warm-off-actual-linux-review-v1/review.json); the bounded derived assessment is [offline assessment](capture-v10/evidence/qualification/warm-off-offline-assessment-v1/assessment.json). Neither reproduced the failure. The original comparator'"'"'s 2 MiB report cap caused the guest'"'"'s final exit 1 and remains preserved as a reporting failure, separate from raw fixture completion.
+
+The [real Lambda versus fixture comparison](capture-v10/evidence/qualification/overhead-failure-offline-diagnostic-comparison-v1/review.json) documents a material coverage gap: the real control sampled for about 13 seconds and retained 131 samples, while the mock round was shorter and had smaller artifacts. The next candidate will exercise these observed conditions. No production repair, campaign admission, new model result or reserve access follows from this diagnostic.
+
+""" +s[b:]
+p.write_text(s)
+h=Path('"'"'../../../../reports/study-guide/edinburgh-study-guide.html'"'"')
+t=h.read_text()
+old='"'"'A separate offline Linux warm-session reproduction is being prepared using the unchanged helper binary and approved memory limits.'"'"'
+new='"'"'A separate offline Linux test completed 20 warm rounds and two control rounds with the unchanged helper and approved limits, without reproducing the failure. All 469 artifact hashes passed independent verification. The real Lambda control had a longer sampling window and larger artifacts; the next offline candidate will exercise those differences. The original comparator reporting failure is retained separately. This is diagnostic evidence, not a production repair or campaign admission.'"'"'
+assert old in t
+h.write_text(t.replace(old,new,1))
+print('"'"'JOURNAL_AND_STUDY_UPDATED'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:11:07.371944+00:00 · **UTC completion:** 2026-11-02T17:11:07.458484+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path\\nfrom datetime import datetime, timezone\\np=Path(\\'../ENGINEERING-JOURNAL.md\\')\\ns=p.read_text()\\na=s.index(\\'- **Active local work:**\\'); b=s.index(\\'- **Completed calibration checkpoint:**\\',a)\\ns=s[:a]+\"\"\"- **Offline Linux diagnostic completed:** the unchanged helper completed 20 warm tracing-disabled rounds and two fresh-control rounds without reproducing the allocation failure. Independent review verified all 469 artifact hashes, stable process identities, zero attempted/written trace events, settled receipts and zero denied helper allocations. Warm virtual size reached 35,132 KiB under the unchanged 40 MiB limit. This loopback fixture does not establish a production fix.\\n- **Reporting failure retained:** the original guest exited 1 because its comparator rejected a valid 3,568,224-byte report against a 2 MiB input limit. Both raw suites completed. A separate bounded 32 MiB offline assessment verified the saved evidence; the original failure and bytes remain unchanged.\\n- **Diagnostic coverage gap:** the real successful Lambda control had 131 sampler records spanning about 13 seconds and larger artifacts than this fixture. A separately identified follow-up candidate is being prepared to exercise those observed differences before selecting a repair.\\n\"\"\" +s[b:]\\na=s.index(\\'- **Storage and limits:**\\'); b=s.index(\\'- **Model implementation\\',a)\\ns=s[:a]+\"\"\"- **Storage and limits:** both exact VM ancestors were restored and hash-verified. The canonical S3 archive plus a remotely read-back 50,135-byte lossless mask packet preserves both failed sparse download bodies. Three exact closed local cache bodies were then evicted after independent reconstruction review; their error/range receipts and restored VM inputs remain. The Mac floor stays 51,539,607,552 bytes. Telemetry remains 64 MiB total including SDK/TLS/runtime, with a 100 ms producer-wait maximum.\\n\"\"\" +s[b:]\\na=s.index(\\'- **Next dependencies:**\\'); b=s.index(\\'<!-- CURRENT ENGINEERING STATE END -->\\',a)\\ns=s[:a]+\"\"\"- **Next dependencies:** review the evidence-matched offline follow-up; identify and validate a recorder repair; repeat affected qualification; finish overhead/fault and auxiliary work; collect discovery, fit/freeze, evaluate confirmation, capture the unopened reserve, finish archive/offline replay/report checks and scoped cleanup.\\n\\nUpdated from observed evidence at \"\"\"+datetime.now(timezone.utc).isoformat()+\"\"\". This panel grants no campaign admission.\\n\"\"\"+s[b:]\\na=s.index(\\'## Recorder investigation: offline VM prerequisites, 2 November\\'); b=s.index(\\'## Read this first:\\',a)\\ns=s[:a]+\"\"\"## Recorder investigation: offline Linux result, 2 November\\n\\nThe first restore and preparation attempts failed visibly and remain in the action history. V3 recovery stopped at its physical metadata reserve. V4 completed the compressed archive hash check, decoded and verified all three original archive members, and restored only the two required ancestors with their original modes and private inodes. Action 4272bbd650e042168c3aa902949f23d9 is the successful restoration receipt.\\n\\nFailed sparse cache bodies were preserved through an exact alternate encoding: the unchanged canonical S3 archive supplies recorded byte ranges and the small mask packet records zero gaps and reconstruction identities. Independent review reconstructed both failed bodies and matched their full hashes. Conditional upload and full readback verified packet f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5. Only then did action 3973d51430f0473cacb3377e5f65b8a8 evict three exact closed cache bodies. This implements the approved S3-primary bounded-cache policy without discarding the error receipts or changing the disk floor.\\n\\nThe actual no-network x86 Linux diagnostic ran as action 9e98b09a8f594f629dfec353d6b352d5. Its 20 warm and two control rounds completed with the unchanged production helper and memory limits. The independent review is [actual Linux review](capture-v10/evidence/qualification/warm-off-actual-linux-review-v1/review.json); the bounded derived assessment is [offline assessment](capture-v10/evidence/qualification/warm-off-offline-assessment-v1/assessment.json). Neither reproduced the failure. The original comparator\\'s 2 MiB report cap caused the guest\\'s final exit 1 and remains preserved as a reporting failure, separate from raw fixture completion.\\n\\nThe [real Lambda versus fixture comparison](capture-v10/evidence/qualification/overhead-failure-offline-diagnostic-comparison-v1/review.json) documents a material coverage gap: the real control sampled for about 13 seconds and retained 131 samples, while the mock round was shorter and had smaller artifacts. The next candidate will exercise these observed conditions. No production repair, campaign admission, new model result or reserve access follows from this diagnostic.\\n\\n\"\"\" +s[b:]\\np.write_text(s)\\nh=Path(\\'../../../../reports/study-guide/edinburgh-study-guide.html\\')\\nt=h.read_text()\\nold=\\'A separate offline Linux warm-session reproduction is being prepared using the unchanged helper binary and approved memory limits.\\'\\nnew=\\'A separate offline Linux test completed 20 warm rounds and two control rounds with the unchanged helper and approved limits, without reproducing the failure. All 469 artifact hashes passed independent verification. The real Lambda control had a longer sampling window and larger artifacts; the next offline candidate will exercise those differences. The original comparator reporting failure is retained separately. This is diagnostic evidence, not a production repair or campaign admission.\\'\\nassert old in t\\nh.write_text(t.replace(old,new,1))\\nprint(\\'JOURNAL_AND_STUDY_UPDATED\\')\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c76f2ccb09c5412d9c0c76c603400db7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d3df38adc5eb4190bb096217344ce794</summary>
+
+**Why:** Complete study-sheet update after correcting its relative path; journal update already persisted
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path("../../../../../reports/study-guide/edinburgh-study-guide.html"); s=p.read_text(); a="A separate offline Linux warm-session reproduction is being prepared using the unchanged helper binary and approved memory limits."; b="A separate offline Linux test completed 20 warm rounds and two control rounds with the unchanged helper and approved limits, without reproducing the failure. Independent review verified all 469 artifact hashes. The real Lambda control had a longer sampling window and larger artifacts; the next offline candidate will exercise those differences. The original comparator reporting failure remains recorded separately. This is diagnostic evidence, not a production repair or campaign admission."; assert s.count(a)==1; p.write_text(s.replace(a,b,1)); print("STUDY_UPDATED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T17:11:14.195557+00:00 · **UTC completion:** 2026-11-02T17:11:14.229093+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d3df38adc5eb4190bb096217344ce794/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

@@ -1,0 +1,67 @@
+{
+  "cache_eviction_authorized": false,
+  "canonical_archive": {
+    "bytes": 1481913275,
+    "range_proof_sha256": "145f480ee3cb88c8899a517c026646c5076704aa5c518a49a9d499eb28e9b4ba",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+    "terminal_sha256": "955cfaa3ba4c7c89ea982beff583a5c25faa68a898aad3725d9a98e547456b4b"
+  },
+  "classification": "READ_ONLY_REVIEW_NO_CACHE_EVICTION_AUTHORIZATION",
+  "files_deleted_or_modified_during_review": [],
+  "independent_reconstruction": {
+    "canonical_sha256_verified": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+    "encoder_helper_executed": false,
+    "method": "stream canonical archive once; for each manifest hash a zero-filled target block with only its kept same-offset spans copied from canonical bytes; compare against manifest reconstructed SHA and current cache full-file SHA",
+    "results": [
+      {
+        "allocated_bytes": 266338304,
+        "current_cache_sha256": "5461662b4873a341a60225a1dfe76951d0dea919febd91a03f016797c9320e2e",
+        "independent_reconstructed_sha256": "5461662b4873a341a60225a1dfe76951d0dea919febd91a03f016797c9320e2e",
+        "kept_span_count": 7,
+        "link_count": 1,
+        "logical_bytes": 1481913275,
+        "matches": true,
+        "mode_octal": "0600",
+        "path": "evidence/qualification/warm-off-ancestor-restore-v2/actual-1/ranged/fresh-object.tar.gz",
+        "proof_rows": 11,
+        "version": "v2",
+        "zero_gap_count": 7
+      },
+      {
+        "allocated_bytes": 1357135872,
+        "current_cache_sha256": "ca4b2d23239e9b6a405d0868430e7cda18eea18d083c743b5112b40279bed9da",
+        "independent_reconstructed_sha256": "ca4b2d23239e9b6a405d0868430e7cda18eea18d083c743b5112b40279bed9da",
+        "kept_span_count": 8,
+        "link_count": 1,
+        "logical_bytes": 1481913275,
+        "matches": true,
+        "mode_octal": "0600",
+        "path": "evidence/qualification/warm-off-ancestor-restore-v3/actual-1/ranged/fresh-object.tar.gz",
+        "proof_rows": 46,
+        "version": "v3",
+        "zero_gap_count": 8
+      }
+    ]
+  },
+  "packet": {
+    "bytes": 50135,
+    "path": "evidence/qualification/failed-read-cache-sparse-encoding-v1/actual-1/packet.json",
+    "remote_full_get_byte_equal_local": true,
+    "remote_full_get_path": "evidence/qualification/failed-read-cache-sparse-encoding-v1/actual-1/remote-packet-verified.json",
+    "sha256": "f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5"
+  },
+  "schema_version": 1,
+  "sdk_called_during_review": false,
+  "source_receipts": {
+    "persisted_packet_sha256": "f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5",
+    "persisted_sha256": "b23181a8c7766875f267efd1b5856e25d1f65d9943c99c1dcc5c6e87f4ed309b",
+    "persisted_status": "EXACT_LOSSLESS_ENCODING_PACKET_FULL_GET_VERIFIED_ON_S3",
+    "prepared_sha256": "e998c07f7145d001d14c7ad71e1c24b3a54897f637268bb741111cba318b5de7",
+    "source_head_matches_archive_length_etag_version_sha": true,
+    "source_head_retry_attempts": 0,
+    "source_head_sha256": "bdc7b499a9e21fa9c961c7127d04a1e0289b04347940b9e79041f22177c19137",
+    "source_head_status": 200
+  },
+  "status": "INDEPENDENT_ACTUAL_PACKET_AND_CACHE_RECONSTRUCTION_PASS",
+  "vm_launched": false
+}

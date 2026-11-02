@@ -1,0 +1,11 @@
+{
+  "all_error_and_range_receipts_retained": true,
+  "free_after_bytes": 53539876864,
+  "hard_floor_bytes": 51539607552,
+  "headroom_bytes": 2000269312,
+  "lambda_invocations": 0,
+  "packet_sha256": "f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5",
+  "restored_ancestors_unchanged": true,
+  "status": "THREE_EXACT_CACHE_BODIES_EVICTED_AFTER_LOSSLESS_S3_PROOF",
+  "target_count": 3
+}

@@ -1,0 +1,13 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 50135,
+  "cache_eviction_authorized": false,
+  "etag": "\"431ccdeccca464b3ef9fdb4a4083399c\"",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/failed-read-cache-encodings/v1/f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5/packet.json",
+  "put_had_error": false,
+  "request_id": "70B29GDF2BGAG977",
+  "sha256": "f82bf29e20a0f63ba51642d6b40bf5db0874b9ee3923d8bcc0ce27fae82d0eb5",
+  "source_archive_head_matches": true,
+  "status": "EXACT_LOSSLESS_ENCODING_PACKET_FULL_GET_VERIFIED_ON_S3",
+  "version_id": null
+}

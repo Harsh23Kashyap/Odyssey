@@ -1,0 +1,17 @@
+{
+  "encoder_sha256": "17dd14e3912c6a7ec09ead0a955238086f190c886a70bf4b6168c60a6bba11c7",
+  "files_modified_or_deleted": [],
+  "results": [
+    {
+      "max_prefix_bytes": 256901120,
+      "receipt_range_count": 11,
+      "version": "v2"
+    },
+    {
+      "max_prefix_bytes": 1354760192,
+      "receipt_range_count": 45,
+      "version": "v3"
+    }
+  ],
+  "status": "ACTUAL_RECEIPT_PARSER_ONLY_NO_BYTE_RECONSTRUCTION_CLAIM"
+}
