@@ -1,4 +1,5 @@
-import ast,importlib.util,json,subprocess,sys,tempfile,hashlib
+import ast,importlib.util,json,subprocess,sys,tempfile,hashlib,http.client,threading
+from http.server import ThreadingHTTPServer
 from types import SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
@@ -180,6 +181,93 @@ class V2StagingTests(__import__("unittest").TestCase):
   self.assertIn('int(fields["pressure_bytes"]) != 10 * 1024 * 1024',source)
   self.assertIn("live > 16 * 1024 * 1024",source)
   self.assertIn("40 * 1024 * 1024",source)
+ def test_v2_s3_http_prefix_retirement_verifies_archive_preserves_files_and_releases_capacity(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);output=root/"output";output.mkdir();objects={};events=[]
+   gate={"key_suffix":"/no-gate","entered":threading.Event(),"release":threading.Event(),
+         "timeout_seconds":1,"used":False,"lock":threading.Lock()}
+   handler=fixture_v2.gate_aware_s3_handler(objects,events,output,gate)
+   server=ThreadingHTTPServer(("127.0.0.1",0),handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   def put(key,body):
+    conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=15)
+    digest=hashlib.sha256(body).hexdigest()
+    conn.request("PUT",f"/{fixture_v2.BUCKET}/{key}",body=body,headers={
+     "Content-Length":str(len(body)),"If-None-Match":"*","x-amz-meta-sha256":digest})
+    response=conn.getresponse();status=response.status;response.read();conn.close();return status
+   try:
+    first_prefix="campaigns/fixture-campaign/requests/round-1"
+    unrelated="campaigns/fixture-campaign/requests/unrelated/object"
+    second_prefix="campaigns/fixture-campaign/requests/round-2"
+    self.assertEqual(fixture_v2.harness.MAX_S3_TOTAL_BYTES,64*1024*1024)
+    chunk_bytes=fixture_v2.harness.MAX_WORKER_PAYLOAD
+    first_bodies=[bytes([65+i])*chunk_bytes for i in range(7)]
+    for index,body in enumerate(first_bodies):
+     self.assertEqual(put(f"{first_prefix}/trace/chunk-{index}.bin",body),200)
+    unrelated_body=b"keep"
+    self.assertEqual(put(unrelated,unrelated_body),200)
+    self.assertGreater(sum(map(len,first_bodies))+len(unrelated_body)+chunk_bytes,
+                       fixture_v2.harness.MAX_S3_TOTAL_BYTES)
+    result=server.RequestHandlerClass.retire_prefix(first_prefix)
+    self.assertEqual(result["status"],"VERIFIED_PREFIX_PAYLOADS_RETIRED_FROM_MEMORY")
+    self.assertEqual(result["object_count"],7)
+    self.assertEqual(result["bytes"],sum(map(len,first_bodies)))
+    self.assertEqual(result["stored_bytes_after"],len(unrelated_body))
+    self.assertEqual(set(objects),{unrelated})
+    for row in result["retained_body_files"]:
+     retained=Path(row["path"])
+     self.assertTrue(retained.is_file())
+     self.assertEqual(hashlib.sha256(retained.read_bytes()).hexdigest(),row["sha256"])
+    second_body=b"B"*chunk_bytes
+    self.assertEqual(put(second_prefix+"/trace/chunk.bin",second_body),200)
+    self.assertEqual(set(objects),{unrelated,second_prefix+"/trace/chunk.bin"})
+   finally:
+    server.shutdown();server.server_close();thread.join(timeout=3)
+ def test_v2_s3_retirement_rejects_missing_or_changed_archived_body_without_mutation(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);output=root/"output";output.mkdir();objects={};events=[]
+   gate={"key_suffix":"/no-gate","entered":threading.Event(),"release":threading.Event(),
+         "timeout_seconds":1,"used":False,"lock":threading.Lock()}
+   handler=fixture_v2.gate_aware_s3_handler(objects,events,output,gate)
+   server=ThreadingHTTPServer(("127.0.0.1",0),handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   key="campaigns/fixture-campaign/requests/bad/trace/chunk.bin"
+   try:
+    conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=5);body=b"verified original"
+    conn.request("PUT",f"/{fixture_v2.BUCKET}/{key}",body=body,headers={
+     "Content-Length":str(len(body)),"If-None-Match":"*","x-amz-meta-sha256":hashlib.sha256(body).hexdigest()})
+    response=conn.getresponse();self.assertEqual(response.status,200);response.read();conn.close()
+    event=next(row for row in events if row.get("key")==key and row.get("method")=="PUT")
+    archived=Path(event["body_path"]);archived.write_bytes(b"corrupt! original")
+    with self.assertRaisesRegex(ValueError,"retained PUT body file failed SHA256"):
+     server.RequestHandlerClass.retire_prefix("campaigns/fixture-campaign/requests/bad")
+    self.assertIn(key,objects);self.assertEqual(objects[key]["body"],body)
+   finally:
+    server.shutdown();server.server_close();thread.join(timeout=3)
+ def test_warm_pacing_is_before_platform_runtime_done_and_not_after_worker_release(self):
+  source=Path(fixture_v2.__file__).read_text()
+  pace=source.index("runtime_done_pacing = (enforce_minimum_round_pacing(round_started_monotonic)")
+  runtime_done=source.index('"type": "platform.runtimeDone"',pace)
+  worker_release=source.index('release = f"RUNTIME_DONE {round_number}"',runtime_done)
+  next_invoke=source.index('state.event_queue.put({"eventType": "INVOKE"',worker_release)
+  self.assertLess(pace,runtime_done);self.assertLess(runtime_done,worker_release)
+  self.assertLess(worker_release,next_invoke)
+  self.assertIn('"elapsed_at_platform_runtime_done_send_seconds"',source)
+ def test_v2_handler_owns_explicit_accounting_without_closure_mutation(self):
+  source=Path(fixture_v2.__file__).read_text()
+  self.assertIn("class OwnedBoundedS3State:",source)
+  self.assertIn("state.stored_bytes += len(body)",source)
+  self.assertIn("self.stored_bytes -= freed_bytes",source)
+  self.assertNotIn(".__closure__",source);self.assertNotIn("cell_contents",source)
+ def test_warm_round_pacing_waits_only_remainder_before_runtime_done_window(self):
+  now=[100.0];sleeps=[]
+  def sleep(seconds):sleeps.append(seconds);now[0]+=seconds
+  result=fixture_v2.enforce_minimum_round_pacing(92.0,13.0,clock=lambda:now[0],sleep=sleep)
+  self.assertEqual(result["elapsed_before_wait_seconds"],8.0)
+  self.assertEqual(sleeps,[5.0]);self.assertEqual(result["wait_seconds"],5.0)
+  self.assertEqual(result["elapsed_after_wait_seconds"],13.0)
+  self.assertTrue(fixture_v2.warm_round_pacing_required(20,False,None))
+  self.assertFalse(fixture_v2.warm_round_pacing_required(1,False,None))
+  self.assertFalse(fixture_v2.warm_round_pacing_required(1,True,None))
+  self.assertFalse(fixture_v2.warm_round_pacing_required(1,False,"trace_cap"))
  def test_canonical_helper_hash_mismatch_and_symlink_are_rejected(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);helper=root/"helper";helper.write_bytes(b"approved helper")

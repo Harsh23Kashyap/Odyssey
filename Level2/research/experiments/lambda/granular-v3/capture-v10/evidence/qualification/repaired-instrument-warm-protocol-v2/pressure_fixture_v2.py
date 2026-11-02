@@ -7,6 +7,7 @@ combined 64 MiB proof.
 """
 import argparse
 import hashlib
+from http.server import BaseHTTPRequestHandler
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,7 @@ import sys
 import threading
 import time
 from urllib.request import ProxyHandler, Request, build_opener
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import exporter_memory_fixture as harness
 import helper_capture
@@ -257,6 +258,25 @@ def require_pressure_overlap(samples, helper_pid, response_hold_ns, result):
     return diagnostics
 
 
+MIN_WARM_ROUND_ELAPSED_SECONDS = 13.0
+
+def warm_round_pacing_required(rounds, fresh_process, fault_case):
+    return rounds > 1 and not fresh_process and fault_case is None
+
+def enforce_minimum_round_pacing(started_monotonic, minimum_seconds=MIN_WARM_ROUND_ELAPSED_SECONDS,
+                                 clock=None, sleep=None):
+    clock = clock or time.monotonic
+    sleep = sleep or time.sleep
+    before = max(0.0, clock() - started_monotonic)
+    remaining = max(0.0, minimum_seconds - before)
+    if remaining:
+        sleep(remaining)
+    after = max(0.0, clock() - started_monotonic)
+    return {"minimum_elapsed_seconds": minimum_seconds,
+            "elapsed_before_wait_seconds": before,
+            "wait_seconds": remaining,
+            "elapsed_after_wait_seconds": after}
+
 def completion_predicate(*, extension_exit_code, round_results, sampler_domains_count,
                          requested_rounds, pressure_overlap, fallible_exhaustion,
                          helper_launcher_rlimit, helper_allocator_snapshots, fault_case):
@@ -292,41 +312,204 @@ def completion_predicate(*, extension_exit_code, round_results, sampler_domains_
                             and item["partial_workspace_retained"] for item in round_results)
 
 
+class OwnedBoundedS3State:
+    """V2-owned object store accounting with hash-gated, prefix-scoped memory retirement."""
+    def __init__(self, objects, events, output):
+        self.objects = objects
+        self.events = events
+        self.output = Path(output)
+        self.lock = harness.objects_lock
+        self.stored_bytes = 0
+        self.body_counter = __import__("itertools").count(1)
+
+    def retire_prefix(self, prefix):
+        if (not isinstance(prefix, str)
+                or not prefix.startswith(f"campaigns/{CAMPAIGN}/requests/")
+                or prefix.endswith("/")):
+            raise ValueError("unsafe S3 retirement prefix")
+        with self.lock:
+            keys = sorted(key for key in self.objects if key.startswith(prefix + "/"))
+            if not keys:
+                raise ValueError("no S3 objects matched retirement prefix")
+            verified = []
+            for key in keys:
+                metadata = self.objects.get(key)
+                matching = [event for event in self.events if event.get("method") == "PUT"
+                            and event.get("status") == 200 and event.get("key") == key]
+                if len(matching) != 1 or not isinstance(metadata, dict):
+                    raise ValueError("retirement requires one successful PUT event per stored object")
+                event = matching[0]
+                body = metadata.get("body")
+                body_path = Path(event.get("body_path", ""))
+                if not isinstance(body, bytes) or body_path.is_symlink() or not body_path.is_file():
+                    raise ValueError("stored payload or retained body file is missing or unsafe")
+                body_bytes = len(body)
+                body_sha = hashlib.sha256(body).hexdigest()
+                if (body_bytes != event.get("bytes") or body_sha != metadata.get("sha256")
+                        or body_sha != event.get("sha256") or body_path.stat().st_size != body_bytes):
+                    raise ValueError("stored payload and PUT receipt identity differ")
+                archived_hash = hashlib.sha256()
+                with body_path.open("rb") as stream:
+                    while True:
+                        block = stream.read(1024 * 1024)
+                        if not block:
+                            break
+                        archived_hash.update(block)
+                archived_sha = archived_hash.hexdigest()
+                if archived_sha != body_sha:
+                    raise ValueError("retained PUT body file failed SHA256 verification")
+                verified.append((key, body_bytes, body_path, body_sha))
+            freed_bytes = sum(item[1] for item in verified)
+            if not isinstance(self.stored_bytes, int) or self.stored_bytes < freed_bytes:
+                raise RuntimeError("stored-byte accounting is smaller than verified retirement payloads")
+            before = self.stored_bytes
+            for key, _, _, _ in verified:
+                del self.objects[key]
+            self.stored_bytes -= freed_bytes
+        return {"status": "VERIFIED_PREFIX_PAYLOADS_RETIRED_FROM_MEMORY",
+                "object_count": len(verified), "bytes": freed_bytes,
+                "retained_body_files": [{"path": str(path), "bytes": size, "sha256": sha}
+                                        for _, size, path, sha in verified],
+                "stored_bytes_before": before, "stored_bytes_after": before - freed_bytes}
+
+
 def gate_aware_s3_handler(objects, events, output, put_gate):
-    """Wrap the unchanged bounded S3 mock and hold only its selected successful PUT response."""
-    handler = harness.s3_handler(objects, events, output)
-    original_send_response = handler.send_response
+    """V2-owned bounded S3 mock; preserves verified response files after prefix memory retirement."""
+    state = OwnedBoundedS3State(objects, events, output)
     gate_lock = put_gate.setdefault("lock", threading.Lock())
     put_gate.setdefault("used", False)
 
-    def send_response(self, code, message=None):
-        with gate_lock:
-            key_suffix = put_gate["key_suffix"]
-            entered = put_gate["entered"]
-            release_event = put_gate["release"]
-            timeout_seconds = put_gate["timeout_seconds"]
-            target = (code == 200 and self.command == "PUT"
-                      and urlsplit(self.path).path.endswith(key_suffix))
-            first = target and not put_gate["used"]
-            if first:
-                put_gate["used"] = True
-        if first:
-            started = time.monotonic_ns()
-            entered.set()
-            released = release_event.wait(timeout_seconds)
-            held_ns = time.monotonic_ns() - started
-            event = next((item for item in reversed(events)
-                          if item.get("method") == "PUT"
-                          and item.get("key", "").endswith(key_suffix)), None)
-            if event is not None:
-                event["response_hold_ns"] = held_ns
-                event["response_gate_released"] = released
-            put_gate["held_ns"] = held_ns
-            put_gate["released"] = released
-        return original_send_response(self, code, message)
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
 
-    handler.send_response = send_response
-    return handler
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(10)
+
+        def log_message(self, *_):
+            pass
+
+        def bucket_key(self):
+            path = unquote(urlsplit(self.path).path).lstrip("/")
+            host = self.headers.get("Host", "").split(":", 1)[0]
+            if path.startswith(BUCKET + "/"):
+                return BUCKET, path[len(BUCKET) + 1:]
+            if host == BUCKET + ".127.0.0.1" or host == BUCKET + ".localhost":
+                return BUCKET, path
+            return None, path
+
+        def response(self, status, body=b"", metadata=None, *, head=False):
+            self.send_response(status)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Connection", "close")
+            self.send_header("x-amz-request-id", f"fixture-{len(events)}")
+            if metadata:
+                self.send_header("ETag", metadata["etag"])
+                self.send_header("x-amz-meta-sha256", metadata["sha256"])
+                self.send_header("x-amz-version-id", "fixture-v1")
+            self.end_headers()
+            if body and not head:
+                self.wfile.write(body)
+            self.close_connection = True
+
+        def send_response(self, code, message=None):
+            with gate_lock:
+                key_suffix = put_gate["key_suffix"]
+                entered = put_gate["entered"]
+                release_event = put_gate["release"]
+                timeout_seconds = put_gate["timeout_seconds"]
+                target = (code == 200 and self.command == "PUT"
+                          and urlsplit(self.path).path.endswith(key_suffix))
+                first = target and not put_gate["used"]
+                if first:
+                    put_gate["used"] = True
+            if first:
+                started = time.monotonic_ns()
+                entered.set()
+                released = release_event.wait(timeout_seconds)
+                held_ns = time.monotonic_ns() - started
+                event = next((item for item in reversed(events)
+                              if item.get("method") == "PUT"
+                              and item.get("key", "").endswith(key_suffix)), None)
+                if event is not None:
+                    event["response_hold_ns"] = held_ns
+                    event["response_gate_released"] = released
+                put_gate["held_ns"] = held_ns
+                put_gate["released"] = released
+            BaseHTTPRequestHandler.send_response(self, code, message)
+
+        def do_PUT(self):
+            bucket, key = self.bucket_key()
+            try:
+                wire_body = harness.read_body(self)
+            except (ValueError, OSError):
+                self.response(413)
+                return
+            try:
+                body = harness.decode_aws_chunked(
+                    wire_body, "aws-chunked" in self.headers.get("Content-Encoding", ""))
+            except (ValueError, IndexError):
+                self.response(400, b"<Error><Code>InvalidChunkEncoding</Code></Error>")
+                return
+            if bucket != BUCKET or not key or not key.startswith(f"campaigns/{CAMPAIGN}/"):
+                self.response(400, b"<Error><Code>InvalidBucketOrKey</Code></Error>")
+                return
+            digest = hashlib.sha256(body).hexdigest()
+            if not harness.validate_immutable_put(self.headers, body):
+                self.response(400, b"<Error><Code>ImmutableIdentityRequired</Code></Error>")
+                return
+            metadata = {"body": body, "sha256": digest,
+                        "etag": '"' + hashlib.md5(body).hexdigest() + '"'}
+            with state.lock:
+                if key in objects:
+                    self.response(412, b"<Error><Code>PreconditionFailed</Code></Error>")
+                    events.append({"method": "PUT_DUPLICATE", "key": key,
+                                   "host": self.headers.get("Host")})
+                    return
+                if (len(objects) >= harness.MAX_S3_OBJECTS
+                        or state.stored_bytes + len(body) > harness.MAX_S3_TOTAL_BYTES):
+                    self.response(507, b"<Error><Code>FixtureCapacityExceeded</Code></Error>")
+                    return
+                objects[key] = metadata
+                state.stored_bytes += len(body)
+                index = next(state.body_counter)
+            body_path = state.output / "uploaded-objects" / f"object-{index:04d}.body"
+            body_path.parent.mkdir(parents=True, exist_ok=True)
+            body_path.write_bytes(body)
+            event = {"method": "PUT", "status": 200, "bucket": bucket, "key": key,
+                     "host": self.headers.get("Host"), "bytes": len(body),
+                     "sha256": digest, "body_path": str(body_path)}
+            events.append(event)
+            self.response(200, metadata=metadata)
+
+        def read_object(self, head=False):
+            bucket, key = self.bucket_key()
+            query = dict(item.split("=", 1) for item in urlsplit(self.path).query.split("&") if "=" in item)
+            with state.lock:
+                metadata = objects.get(key) if bucket == BUCKET else None
+            status = 200 if metadata is not None else 404
+            if metadata is not None and not harness.conditional_identity_matches(
+                    metadata, self.headers.get("If-Match"), query.get("versionId")):
+                status, metadata = 412, None
+            events.append({"method": "HEAD" if head else "GET", "bucket": bucket, "key": key,
+                           "host": self.headers.get("Host"), "status": status})
+            if metadata is None:
+                self.response(status, b"<Error><Code>NoSuchKey</Code></Error>" if status == 404 else
+                              b"<Error><Code>PreconditionFailed</Code></Error>", head=head)
+            else:
+                self.response(200, metadata["body"], metadata, head=head)
+
+        def do_HEAD(self):
+            self.read_object(head=True)
+
+        def do_GET(self):
+            self.read_object()
+
+        @classmethod
+        def retire_prefix(cls, prefix):
+            return state.retire_prefix(prefix)
+
+    return Handler
 
 
 def wait_gate_response_record(events, suffix, timeout=5):
@@ -1015,6 +1198,7 @@ def main():
                 deadline = time.monotonic() + args.timeout_seconds
                 line = read_worker_line(lines, worker_transcript, max(1, deadline - time.monotonic()))
                 pressure_marker = validate_pressure_marker(line, extension_process.pid)
+                round_started_monotonic = time.monotonic()
                 pressure_fields = pressure_marker["fields"]
                 worker_pressure_pid = pressure_marker["worker_pid"]
                 worker_pressure_live = pressure_marker["live"]
@@ -1138,12 +1322,31 @@ def main():
                                              expected_trace_complete, args.fault_case)
                 manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
 
-                # Keep the worker alive until this exact invocation's runtimeDone,
-                # helper sampler receipt, and archive cleanup are all verified.
+                # Warm sessions must be paced before the platform RuntimeDone event
+                # starts helper target sampling and before the next worker round.
+                pacing_required = warm_round_pacing_required(args.rounds, args.fresh_process, args.fault_case)
+                runtime_done_pacing = (enforce_minimum_round_pacing(round_started_monotonic)
+                    if pacing_required else {
+                        "minimum_elapsed_seconds": 0.0,
+                        "elapsed_before_wait_seconds": max(0.0, time.monotonic() - round_started_monotonic),
+                        "wait_seconds": 0.0,
+                        "elapsed_after_wait_seconds": max(0.0, time.monotonic() - round_started_monotonic)})
+                runtime_done_pacing["required"] = pacing_required
+                runtime_done_pacing["minimum_met_before_runtime_done"] = (
+                    not pacing_required or runtime_done_pacing["elapsed_after_wait_seconds"]
+                    >= runtime_done_pacing["minimum_elapsed_seconds"])
+                if not runtime_done_pacing["minimum_met_before_runtime_done"]:
+                    raise RuntimeError("warm round minimum pacing not met before platform RuntimeDone")
+                # Keep the worker alive through RuntimeDone, helper sampling, and cleanup.
+                runtime_done_send_started = time.monotonic()
                 telemetry_batches.append(send_telemetry([
                     {"type": "platform.runtimeDone", "record": {"requestId": request}},
                     {"type": "platform.report", "record": {"requestId": request}},
                 ]))
+                runtime_done_pacing["elapsed_at_platform_runtime_done_send_seconds"] = (
+                    runtime_done_send_started - round_started_monotonic)
+                runtime_done_pacing["elapsed_after_platform_runtime_done_send_seconds"] = (
+                    time.monotonic() - round_started_monotonic)
                 receipt_key = f"{prefix}/trace/helper-capture-receipt.json"
                 stored_receipt = wait_uploaded(objects, receipt_key)
                 helper_status = wait_helper_receipt_settled(
@@ -1193,6 +1396,7 @@ def main():
                                 "target_sample_count": sample_count,
                                 "workspace_removed_after_receipt": not workspace.exists(),
                                 "simultaneous_pressure_overlap": pressure_overlap,
+                                "runtime_done_pacing": runtime_done_pacing,
                                 "partial_workspace_retained": workspace.is_dir(),
                                 "retention_integrity": retention_result,
                                 "retained_workspace_trace_files": sorted(
