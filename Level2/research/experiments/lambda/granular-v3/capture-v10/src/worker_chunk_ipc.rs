@@ -194,6 +194,8 @@ pub struct ExtensionUploadCommand {
 pub struct TraceControlCommand {
     pub request: TraceControlRequest,
     pub reply: SyncSender<io::Result<TraceControlReply>>,
+    /// Same finite deadline used by the IPC server while awaiting this reply.
+    pub deadline: std::time::Instant,
 }
 
 fn encode_frame(value: &impl Serialize) -> io::Result<Vec<u8>> {
@@ -696,7 +698,7 @@ impl WorkerChunkServer {
                                             })?;
                                         let (reply, receiver) = mpsc::sync_channel(1);
                                         trace_sender
-                                            .try_send(TraceControlCommand { request, reply })
+                                            .try_send(TraceControlCommand { request, reply, deadline })
                                             .map_err(|error| match error {
                                                 mpsc::TrySendError::Full(_) => io::Error::new(
                                                     io::ErrorKind::WouldBlock,

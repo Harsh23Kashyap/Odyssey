@@ -1,0 +1,20 @@
+[
+  {
+    "source": "evidence/qualification/remote-trace-session-lifecycle-candidate-v2/source/remote_trace_session.rs",
+    "destination": "src/bin/remote_trace_session.rs",
+    "before_sha256": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b",
+    "after_sha256": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49"
+  },
+  {
+    "source": "evidence/qualification/remote-trace-session-lifecycle-candidate-v2/source/worker_chunk_ipc.rs",
+    "destination": "src/worker_chunk_ipc.rs",
+    "before_sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a",
+    "after_sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+  },
+  {
+    "source": "evidence/qualification/helper-allocator-launcher-candidate-v1/source/telemetry_limit_launcher.c",
+    "destination": "src/bin/telemetry_limit_launcher.c",
+    "before_sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+    "after_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+  }
+]
