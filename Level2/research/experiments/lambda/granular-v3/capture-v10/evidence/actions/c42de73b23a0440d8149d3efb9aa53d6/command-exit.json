@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "python/campaign.py",
+    "platform",
+    "--root",
+    ".",
+    "--block",
+    "readiness"
+  ],
+  "completed_utc_ns": 1793578794545645000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "185bfe9ea538312c0da04251a42436836e634c0fe4f0671351777f3b1dea8f9d"
+}

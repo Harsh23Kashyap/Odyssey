@@ -1,0 +1,123 @@
+{
+  "request": {
+    "endTime": 1793577593157,
+    "limit": 10000,
+    "logGroupName": "/aws/lambda/harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m10240",
+    "startTime": 1792864957773
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-length": "5197",
+        "content-type": "application/x-amz-json-1.1",
+        "date": "Sun, 01 Nov 2026 23:59:58 GMT",
+        "x-amzn-requestid": "e093340c-cdbf-4d1c-990d-ad9a8f2a7d15"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "e093340c-cdbf-4d1c-990d-ad9a8f2a7d15",
+      "RetryAttempts": 0
+    },
+    "events": [
+      {
+        "eventId": "39982457808467643599271931281371486005364689382558203904",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v193\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:0357f9ae662308d906a4bb6d3b9036ad1c7c35a6d8a974c63ff67ed5b2f2b741\n",
+        "timestamp": 1792875415262
+      },
+      {
+        "eventId": "39982457808512245089668992527654557441909986105570164737",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1792875415264
+      },
+      {
+        "eventId": "39982457809315071916816094960749843299725327119785459714",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18161664\n",
+        "timestamp": 1792875415300
+      },
+      {
+        "eventId": "39982457809359673407213156207032914736270623842797420547",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1792875415302
+      },
+      {
+        "eventId": "39982457810430109176742626117826629213357745195084480516",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1792875415350
+      },
+      {
+        "eventId": "39982457815849190259985567541219808753611297041037721605",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1792875415593
+      },
+      {
+        "eventId": "39982457815960693985978220656927487344974538848567623686",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "START RequestId: 28a04349-50da-4ee8-ba2c-b99f5d6767ab Version: 1\n",
+        "timestamp": 1792875415598
+      },
+      {
+        "eventId": "39982457832886959591662963621353097513914645231606759431",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: bounded file buffer allocation failed: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792875416357
+      },
+      {
+        "eventId": "39982457834046598341986556024712954864092360029917741064",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: bounded file buffer allocation failed: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792875416409
+      },
+      {
+        "eventId": "39982457836811890746604353294263383929900756856659312649",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: bounded file buffer allocation failed: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792875416533
+      },
+      {
+        "eventId": "39982457841428145002700192284561277612338967688397258762",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "memory allocation of 65543 bytes failed\n",
+        "timestamp": 1792875416740
+      },
+      {
+        "eventId": "39982457841428145002700192284561277612338967688397258763",
+        "ingestionTime": 1792875416940,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+        "timestamp": 1792875416740
+      },
+      {
+        "eventId": "39982457844617151566090071393825910904151354221569048576",
+        "ingestionTime": 1792875416961,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "END RequestId: 28a04349-50da-4ee8-ba2c-b99f5d6767ab\n",
+        "timestamp": 1792875416883
+      },
+      {
+        "eventId": "39982457844617151566090071393825910904151354221569048577",
+        "ingestionTime": 1792875416961,
+        "logStreamName": "2026/10/24/[1]5e2d009518d9476e9089fac6b2e0334a",
+        "message": "REPORT RequestId: 28a04349-50da-4ee8-ba2c-b99f5d6767ab\tDuration: 1284.13 ms\tBilled Duration: 1617 ms\tMemory Size: 10240 MB\tMax Memory Used: 235 MB\tInit Duration: 332.00 ms\tStatus: error\tError Type: Extension.Crash\n",
+        "timestamp": 1792875416883
+      }
+    ],
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCofFfgXlgFi5iWJw9JEpsMgWFQofqVMsluTGUdypAClryadMtmPSIXEuM5cwJj-YZlyArreWG98pVOk90mgLAhTAgGdwZuPQ1_8WWYmvxr5uCN1yiTZlY7gMhZq8KBY52tErh0OMyXcDD9k49dg2VvNjYsPkAEKgmfta3zW4Q_l-2m5gL9n8CnVZRebTEyLd6O-4s723ICgPTMf1hD61BQR6dDbp1acDvZEoHogDTySbnrIhqRFev6Ksf4KcSn6_cu_NmB-9nDGrgiwWperxxXC1NZ5FAM9-YKua8EbfPjnfw",
+    "searchedLogStreams": []
+  }
+}

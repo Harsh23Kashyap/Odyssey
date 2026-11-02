@@ -1,0 +1,1 @@
+[{"time":"2026-10-31T20:05:36.285Z","type":"platform.report","record":{"requestId":"e82f93ed-b8a0-48e7-94c9-8bf06628e40b","metrics":{"durationMs":13947.406,"billedDurationMs":13948,"memorySizeMB":10240,"maxMemoryUsedMB":785},"spans":[{"name":"extensionOverhead","start":"2026-10-31T20:05:34.189Z","durationMs":2095.313}],"status":"success"}}]

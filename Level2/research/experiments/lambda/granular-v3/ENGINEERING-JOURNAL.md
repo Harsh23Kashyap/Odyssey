@@ -11,7 +11,7 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Current checkpoint and next dependencies:** Storage preservation and recovery are complete for the reviewed scope. Native preservation `320d64309df042f198873228762ec6a9` retained 1,049 historical restoration proofs and completed 594 fresh ones; its four extra bounded SDK operations remain recorded. Reclaim `e82f52c3f0174fe49b368bcfd125a26a` removed all 1,643 exact archived compiler-cache originals, retaining both old failed spools. Independent post-reclaim review passed. Native COW action `db00dfcad1564e418258ad71dbf0bf07` then consolidated 95 historical copy destinations while retaining both paths, private-write semantics and original content identities; no hard-link fallback was used. Post-review passed with 73 later atime-only advances explicitly qualified, not interpreted as byte changes. Fresh free space was 52,210,536,448 bytes at 2026-11-01T23:19:07.978266Z, above the unchanged 51,539,607,552-byte floor. This does not grant query admission. AWS STS confirmed the expected account/user, and the V4 readiness offline inspection succeeded; apply action `790587dfe8cc4992bc1ac164aa22b1bf` succeeded with zero new attempts. Readiness platform validation and read-only stress inspection are now running. Next: successful readiness/stress renewal, platform and operator/calibration gates, overhead/fault qualification, auxiliary, discovery, modeling, confirmation and the unopened reserve. Standby S3 cache tools remain unused.
+- **Current checkpoint and next dependencies:** Storage preservation and recovery are complete for the reviewed scope. Native preservation `320d64309df042f198873228762ec6a9` retained 1,049 historical restoration proofs and completed 594 fresh ones; its four extra bounded SDK operations remain recorded. Reclaim `e82f52c3f0174fe49b368bcfd125a26a` removed all 1,643 exact archived compiler-cache originals, retaining both old failed spools. Independent post-reclaim review passed. Native COW action `db00dfcad1564e418258ad71dbf0bf07` then consolidated 95 historical copy destinations while retaining both paths, private-write semantics and original content identities; no hard-link fallback was used. Post-review passed with 73 later atime-only advances explicitly qualified, not interpreted as byte changes. Fresh free space was 52,210,536,448 bytes at 2026-11-01T23:19:07.978266Z, above the unchanged 51,539,607,552-byte floor. This does not grant query admission. AWS STS confirmed the expected account/user, and the V4 readiness offline inspection succeeded; apply action `790587dfe8cc4992bc1ac164aa22b1bf` succeeded with zero new attempts. Readiness platform validation succeeded and read-only stress inspection passed. Operator-metric mapping is running; stress apply has not started. Next: successful readiness/stress renewal, platform and operator/calibration gates, overhead/fault qualification, auxiliary, discovery, modeling, confirmation and the unopened reserve. Standby S3 cache tools remain unused.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
 Updated from current evidence at 2026-11-01T23:26:32.042933+00:00. This panel summarizes checkpoints; it grants no new admission.
@@ -126875,7 +126875,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 92b7cfbff0f7401ba6bb60edc976cbe5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/92b7cfbff0f7401ba6bb60edc976cbe5/terminal.json) |
 | f7c86240d5434483a071a025f0738b30 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7c86240d5434483a071a025f0738b30/terminal.json) |
 | 790587dfe8cc4992bc1ac164aa22b1bf | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/790587dfe8cc4992bc1ac164aa22b1bf/terminal.json) |
-| 9d8a822489494020b5457dc46d04e8e4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/9d8a822489494020b5457dc46d04e8e4/started.json) |
+| 9d8a822489494020b5457dc46d04e8e4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d8a822489494020b5457dc46d04e8e4/terminal.json) |
+| c42de73b23a0440d8149d3efb9aa53d6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c42de73b23a0440d8149d3efb9aa53d6/terminal.json) |
+| 1abe00b487d14c1da16c02054e92c1ac | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/1abe00b487d14c1da16c02054e92c1ac/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -246651,7 +246653,7 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 9d8a822489494020b5457dc46d04e8e4</summary>
+<details><summary>engineering-command · SUCCEEDED · 9d8a822489494020b5457dc46d04e8e4</summary>
 
 **Why:** Inspect reviewed stress zero-work cohort and exact source runtime pins read-only while readiness finalizes; no apply or query dispatch
 
@@ -246663,9 +246665,9 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T23:56:10.906712+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T23:56:10.906712+00:00 · **UTC completion:** 2026-11-02T00:01:19.702722+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -246674,7 +246676,75 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/9d8a822489494020b5457dc46d04e8e4/started.json)
+[Machine receipt](capture-v10/evidence/actions/9d8a822489494020b5457dc46d04e8e4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c42de73b23a0440d8149d3efb9aa53d6</summary>
+
+**Why:** Collect and validate actual retained readiness platform evidence after genuine zero-dispatch readiness gate renewal; no query reruns
+
+**Command:**
+
+~~~sh
+python -B python/campaign.py platform --root . --block readiness
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T23:58:02.984805+00:00 · **UTC completion:** 2026-11-02T00:19:54.547325+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c42de73b23a0440d8149d3efb9aa53d6/terminal.json)
+
+</details>
+
+<details><summary>platform · SUCCEEDED · 1abe00b487d14c1da16c02054e92c1ac</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpS4BWNY/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' platform --root . --block readiness
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T23:58:03.239597+00:00 · **UTC completion:** 2026-11-02T00:18:30.203419+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "all_recorded_platform_complete": false,
+  "all_recorded_runtime_done_complete": false,
+  "block": "readiness",
+  "current_cohort_platform_complete": true,
+  "current_cohort_runtime_done_complete": true,
+  "joined": 50,
+  "joins": 50,
+  "missing": 0,
+  "platform_complete": true,
+  "platform_completeness_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS",
+  "platform_gate_eligible": true,
+  "qualification_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS"
+}
+```
+
+- [Artifact: evidence/platform/readiness/7fcb646007c44d4683f3f8ffb193cc79/index.json](capture-v10/evidence/platform/readiness/7fcb646007c44d4683f3f8ffb193cc79/index.json) · SHA-256 `c0b9305a76d95696b48f35a5850232a9b3c6a633d87b19c369946d44fbbec8c2`
+
+[Machine receipt](capture-v10/evidence/actions/1abe00b487d14c1da16c02054e92c1ac/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -252377,3 +252447,24 @@ At this observation the terminal receipt was absent and the original process rem
 Observed at 2026-11-01T23:58:21.808272+00:00. Existing session 30658 exited zero. Native action `790587dfe8cc4992bc1ac164aa22b1bf` has a genuine SUCCEEDED terminal, SHA-256 `dc92e8e6d0b6cfa3959ca32f8a8a5f548b60b930d89df93ff9a88c5dd5effd69`; outer action `f7c86240d5434483a071a025f0738b30` also SUCCEEDED, terminal SHA-256 `9b8e60d800b2bd3fff6bd03dcffdcebdd94853b2cb2050b029365ebb39b415be`. The actual `capture-v10/evidence/gates/readiness.json` references the native terminal and exact hash. Its result confirms 40 completed cells, zero new attempts, CLOSED archive audit and unchanged protected ledgers; query execution, Lambda Invoke and auditor session start were forbidden. This supersedes the earlier pending observations without changing their recorded chronology.
 
 The next real command has started under the action recorder: `python -B python/campaign.py platform --root . --block readiness`, in the same pinned offline uv/Python 3.14 environment, session 67078. Read-only stress inspection, session 46178, was started independently using the unchanged reviewed V4 pins; stress apply has not run. Platform collection can perform bounded evidence/configuration reads but does not rerun benchmark queries. Neither of these new commands is yet claimed successful. Full qualification and main-campaign admission remain pending.
+
+
+## Stress offline inspection completed
+
+Observed at 2026-11-02T00:02:18.354112+00:00. Existing session 46178 exited zero; recorded action `9d8a822489494020b5457dc46d04e8e4` SUCCEEDED. Its actual stdout reports NATIVE_CURRENT_COHORT_ZERO_WORK_VALIDATED_OFFLINE for 16 stress cells: 14 complete, 18 current attempt IDs, no archive-only exceptions, would_dispatch=0 and invoke_allowed=false. The reviewed inspector requires every remaining cell to be CONFIRMED_INFEASIBLE_IN_CAPTURE; its successful return preserves that classification rather than fabricating successes. Reserve guard checked 11 ledger paths by metadata, with content reads forbidden.
+
+Stress apply is not yet started. Readiness platform validation session 67078 remains live and owns its ordinary campaign work; the next state-changing command will wait for its terminal result and campaign-lock release. No query invocation was added by the read-only stress inspection.
+
+
+## Temporary EC2 qualification-host cleanup scope check
+
+Observed at 2026-11-02T00:15:59.737717+00:00. A read-only review of saved project receipts found no evidenced EC2 instance created by the temporary qualification-host attempt. Dry-run action `1045a84e15044e0a95d0bfd3d69a65e1` was denied ec2:RunInstances; `capture-v10/evidence/qualification/host-permission-dryrun-v1.json` records return code 254, launch_authorized_by_dryrun=false and resources_created=false. The identifier `ami-01dbf3752d494c32a` in that command is an image identifier, not an instance. Later read-only discovery action `c176fc7bac8342038d2cd542b6559ffb` was denied ec2:DescribeInstances. Thus this review establishes no project-created host to terminate from that attempt; it does not establish account-wide absence or current EC2 inventory. No AWS call or cleanup mutation was made by this receipt review. Final scoped Lambda cleanup remains a separate requirement after archive verification.
+
+
+## Readiness platform gate renewed
+
+Observed at 2026-11-02T00:20:34.228381+00:00. Existing collector session 67078 exited zero; outer action `c42de73b23a0440d8149d3efb9aa53d6` SUCCEEDED. Native action `1abe00b487d14c1da16c02054e92c1ac` SUCCEEDED with terminal SHA-256 `4749eec358b7828445eb32b143e556dc53a94b21b14b76e69be0e0cd6b84d24f`. The actual platform-readiness gate references that receipt. Its scope is CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS: 50 of 50 recorded requests joined to reports, current cohort platform and runtime-done completeness true, no current missing runtime-done attempts, ledger stable and gate eligible. Three historical missing runtime-done attempts remain listed; all-recorded platform/runtime completeness is false. The successful current-cohort gate does not erase those historical gaps.
+
+The collector preserved actual bytes under `capture-v10/evidence/platform/readiness/7fcb646007c44d4683f3f8ffb193cc79/`. The completed global listings reported 983 raw objects, 1,675 status objects, 100 unjoined objects, and zero orphan/error objects. These are listing counts, not scientific sample counts. During collection, bounded unauthenticated endpoint checks returned actual HTTP responses from logs.us-west-1.amazonaws.com and s3.us-west-1.amazonaws.com; no login was needed. No benchmark query was rerun.
+
+Next actual command started in the pinned environment under the action recorder: `python -B python/campaign.py operator-mapping --root .`, session 25612. It exports the completed readiness evidence and validates metric names/types/units against pinned native definitions. It is not yet claimed successful. Read-only stress inspection already passed; stress apply remains next after operator mapping and lock release.

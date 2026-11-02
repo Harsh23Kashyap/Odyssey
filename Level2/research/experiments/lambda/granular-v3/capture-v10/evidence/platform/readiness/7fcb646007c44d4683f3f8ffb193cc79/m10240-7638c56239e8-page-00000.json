@@ -1,0 +1,207 @@
+{
+  "request": {
+    "endTime": 1793577593157,
+    "limit": 10000,
+    "logGroupName": "/aws/lambda/harsh-lambda-granular-v3-r10-m10240",
+    "startTime": 1792864957773
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-length": "11208",
+        "content-type": "application/x-amz-json-1.1",
+        "date": "Mon, 02 Nov 2026 00:00:09 GMT",
+        "x-amzn-requestid": "d0fe8cc0-eaef-4972-955d-51ea2027c70a"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "d0fe8cc0-eaef-4972-955d-51ea2027c70a",
+      "RetryAttempts": 0
+    },
+    "events": [
+      {
+        "eventId": "39982231320627558139160272444289404677504640793198854144",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v193\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:0357f9ae662308d906a4bb6d3b9036ad1c7c35a6d8a974c63ff67ed5b2f2b741\n",
+        "timestamp": 1792865259196
+      },
+      {
+        "eventId": "39982231320694460374755864313714011832322585877716795393",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1792865259199
+      },
+      {
+        "eventId": "39982231321519587947101497369950833408410575253438070786",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18157568\n",
+        "timestamp": 1792865259236
+      },
+      {
+        "eventId": "39982231321541888692300027993092369126683223614944051203",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1792865259237
+      },
+      {
+        "eventId": "39982231323883466938145743422953619545311301573071994884",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1792865259342
+      },
+      {
+        "eventId": "39982231329458653237778399208337549113473391949567098885",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [INVOKE, SHUTDOWN]\n",
+        "timestamp": 1792865259592
+      },
+      {
+        "eventId": "39982231329547856218572521700903691986563985395591020550",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "START RequestId: c774f0e3-b786-45e7-ac6b-47a6be4fd18f Version: 1\n",
+        "timestamp": 1792865259596
+      },
+      {
+        "eventId": "39982231347053941199419060867009230830592949177785647111",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865260381
+      },
+      {
+        "eventId": "39982231348994106031691225080322838320313356628805943304",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865260468
+      },
+      {
+        "eventId": "39982231352450721537463471667260874652573852662232907785",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865260623
+      },
+      {
+        "eventId": "39982231359230148077816781102287733007458954560050954250",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865260927
+      },
+      {
+        "eventId": "39982231368841769258383479676289627582970398369128513547",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865261358
+      },
+      {
+        "eventId": "39982231389492259312222836705351702703442781123666378764",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865262284
+      },
+      {
+        "eventId": "39982231427983345524886692247642352442033853082988576781",
+        "ingestionTime": 1792865264964,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865264010
+      },
+      {
+        "eventId": "39982231474948714912992184596005413132157632452106059776",
+        "ingestionTime": 1792865275129,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865266116
+      },
+      {
+        "eventId": "39982231521891783555899146308938100096082433422194835457",
+        "ingestionTime": 1792865275129,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865268221
+      },
+      {
+        "eventId": "39982231569526175299960557339258394326459333598969004034",
+        "ingestionTime": 1792865275129,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865270357
+      },
+      {
+        "eventId": "39982231616290837981279274067058795544202947677009936387",
+        "ingestionTime": 1792865275129,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865272454
+      },
+      {
+        "eventId": "39982231663055500662597990794859196761946561755050868740",
+        "ingestionTime": 1792865275129,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865274551
+      },
+      {
+        "eventId": "39982231709998569305504952520530037341441663268238983168",
+        "ingestionTime": 1792865285666,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865276656
+      },
+      {
+        "eventId": "39982231756651728260831016132622759967822035538750013441",
+        "ingestionTime": 1792865285666,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_INCOMPLETE {\"message\":\"export: memory allocation failed because the memory allocator returned an error\",\"scope\":\"export\"}\n",
+        "timestamp": 1792865278748
+      },
+      {
+        "eventId": "39982234070733155276758187788339240651612628839878688768",
+        "ingestionTime": 1792865391528,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "END RequestId: c774f0e3-b786-45e7-ac6b-47a6be4fd18f\n",
+        "timestamp": 1792865382515
+      },
+      {
+        "eventId": "39982234070733155276758187788339240651612628839878688769",
+        "ingestionTime": 1792865391528,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "REPORT RequestId: c774f0e3-b786-45e7-ac6b-47a6be4fd18f\tDuration: 122917.18 ms\tBilled Duration: 123314 ms\tMemory Size: 10240 MB\tMax Memory Used: 752 MB\tInit Duration: 396.32 ms\t\n",
+        "timestamp": 1792865382515
+      },
+      {
+        "eventId": "39982241947757772811347833011551350752636140135654555648",
+        "ingestionTime": 1792865735841,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_STATUS_RETRY export interrupted for finite shutdown\n",
+        "timestamp": 1792865735733
+      },
+      {
+        "eventId": "39982241949742539134017058471148029678901844309686812673",
+        "ingestionTime": 1792865735841,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"767b03d6-67a4-4519-8b5a-1a9b0911f025\",\"updated_unix_ms\":1792865735797,\"revision\":25,\"status_write_errors\":0,\"accepted_batches\":3,\"exported_batches\":3,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":369,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/767b03d6-67a4-4519-8b5a-1a9b0911f025/7fad0692-83b5-4c22-a9ac-cafc2b9c8972.json\",\"sha256\":\"1a1cff418af772ffc43347b89024d747891839d935847ca604ca2e623adafcba\",\"version_id\":null},\"runtime_done_archived_requests\":[\"c774f0e3-b786-45e7-ac6b-47a6be4fd18f\"],\"helper_capture_archived_requests\":[\"c774f0e3-b786-45e7-ac6b-47a6be4fd18f\"],\"helper_capture_incomplete_requests\":[\"c774f0e3-b786-45e7-ac6b-47a6be4fd18f\"],\"helper_capture_complete_requests\":[],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1338,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":14,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":199350782,\"last_errors\":[\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\",\"export: memory allocation failed because the memory allocator returned an error\"],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1792865735822
+      },
+      {
+        "eventId": "39982241949787140624414119717431101115447141032698773506",
+        "ingestionTime": 1792865735841,
+        "logStreamName": "2026/10/24/[1]79ce05ed1fcb4b0ea73d17ee4e468140",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=407490 high_water_bytes=15264799 denied_allocations=14 coverage=rust_global_alloc_only\n",
+        "timestamp": 1792865735824
+      }
+    ],
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCqImw_olLPLjNioEP-lxpxJu8jSZF1IUP0DsYh7rsZEsHt2ka7goDRwUvlBX7jytZOIsJyziPTrCLzZYr4vKq4xalEzYMDTPkX22cPm7SjiBEnrBEbDM1oLFAg4Ufgz69qJaUbYuV4LowjCCGQr90Cgmer6QuUuhPNDN5tGGMcXvyeYBRlPnisem4aqci15FDXi9qnK-ilr-LzbZsjyorOLDE39KO6EEK5R9iNqAkZa2EarndIkYf_PLu7H_sg47AHB0W80Y9Y2XL7vxWxbj2gAy8IiwP5bwG_ZIOHsTF3KgA",
+    "searchedLogStreams": []
+  }
+}

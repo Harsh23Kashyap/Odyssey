@@ -1,0 +1,24 @@
+{
+  "request": {
+    "endTime": 1793577593157,
+    "limit": 10000,
+    "logGroupName": "/aws/lambda/harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m10240",
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCrnLhx5lWqN-3qSNTBD-_ckL2zwbIzJxxqLqhQxKsRL5zYjjhIODJhNVkXiu6VdqKwSNkSA-MmXgTdGzs6kYH-xDntM8Drj8AAB0Z4oZ_3rTiqFUcJYPMu-I93dy0lzEnN_cs2FWaI6tfBGcg_1liqLPwczqOd5oNe9swRd3oFEIrM-UOr8UbtN4ziljzaTwI0G7hVFFut2Qbxcl1G-RnkqrfNr5Hxj0kZ1397GOgcUed02EuEWD_70m6I-RlngnIb9V2SVOvE5EccMqGc72uOUt9ID5BPVvmNPECMUHqT9znM0xednVFyh76D3jIV_hGw",
+    "startTime": 1792864957773
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-length": "121",
+        "content-type": "application/x-amz-json-1.1",
+        "date": "Mon, 02 Nov 2026 00:00:06 GMT",
+        "x-amzn-requestid": "be182c8b-d846-46ab-9a32-3bece0f70c0e"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "be182c8b-d846-46ab-9a32-3bece0f70c0e",
+      "RetryAttempts": 0
+    },
+    "events": [],
+    "searchedLogStreams": []
+  }
+}
