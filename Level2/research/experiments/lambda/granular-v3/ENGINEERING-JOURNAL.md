@@ -11,7 +11,7 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; readiness, stress, readiness-platform and operator-mapping renewals have passed; Stress-platform and calibration zero-dispatch renewals have also passed. Platform-calibration validation is running; full overhead/fault qualification remains pending.
-- **Current checkpoint and next dependencies:** Readiness, stress, platform-readiness, platform-stress, operator mapping and calibration renewals passed. Calibration native action `8b75c7ae0331485aa3d377e8ccc4dd15` completed with 47 complete cells, 37 carryforwards, one capped incomplete cell and zero new dispatches; independent review passed. Platform-calibration native action 5cae3fc4aa99409f95af0a1c4a99e7c9 and outer ee8248723d054a3da5b08ee0f24f8f3e succeeded. Its gate is issued and independent actual-result review passed (0f72a687853c14e663c4acf072bff471503635f1ff66736190efb99320d179f0). The fresh one-attempt overhead subject-2 passed preparation and independent review; its exact execution is now in native preflight (session89587). No overhead ledger was present at the latest check, so dispatch is not yet established. Main admission remains false.
+- **Current checkpoint and next dependencies:** Readiness, stress, platform-readiness, platform-stress, operator mapping and calibration renewals passed. Calibration native action `8b75c7ae0331485aa3d377e8ccc4dd15` completed with 47 complete cells, 37 carryforwards, one capped incomplete cell and zero new dispatches; independent review passed. Platform-calibration native action 5cae3fc4aa99409f95af0a1c4a99e7c9 and outer ee8248723d054a3da5b08ee0f24f8f3e succeeded. Its gate is issued and independent actual-result review passed (0f72a687853c14e663c4acf072bff471503635f1ff66736190efb99320d179f0). The fresh one-attempt overhead subject-2 passed preparation and independent review; its exact execution completed with one settled native-qualified conditioning trace-off control. The next limit50 subject is being prepared (session95690); no execution approval for it is issued yet. Main admission remains false.
 - **Current storage qualification:** V4 native action `a0d8f1f463684733b440b84a6af5b2d9` completed 32 selected private APFS destinations. Independent post-apply review verified all 66 output hashes, 32 STARTED/DONE pairs, all source/destination bytes and metadata, private destination inodes and absent staging paths. Source paths remain retained. Fresh free space at the review was 53,033,611,264 bytes, 1,494,003,712 bytes above the unchanged 51,539,607,552-byte dispatch floor. This is a point measurement with concurrent work, not an isolated net-gain claim or query admission. V3 remains rejected; V4 verifies the genuine 104 historical saved input bodies and explicitly preserves the 13 historical snapshot omissions. Earlier V2 recovery and its 13 destinations remain intact.
 - **Next scientific work:** Finish platform-calibration, reviewed overhead/fault capture and platform joins, then native qualification, auxiliary experiments, discovery, model fitting and freeze, confirmation, reserve capture without inspection, archive/replay/report completion and scoped cleanup. No overall percentage or finish date is presently supported by documented milestone weights and throughput.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
@@ -126950,9 +126950,18 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 0857fa9f0cf34c8fb3f676b8596039b9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0857fa9f0cf34c8fb3f676b8596039b9/terminal.json) |
 | b2097d92e1ac44b1bc7ebc65ec08b347 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b2097d92e1ac44b1bc7ebc65ec08b347/terminal.json) |
 | e230c70a9e8149ce9b30e36774a5a8e8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e230c70a9e8149ce9b30e36774a5a8e8/terminal.json) |
-| 9a6788fe3ef14a9bbbf8ab0d25035afd | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd/started.json) |
+| 9a6788fe3ef14a9bbbf8ab0d25035afd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd/terminal.json) |
 | 1afbda45c75c4580a7d465d6bab657c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1afbda45c75c4580a7d465d6bab657c7/terminal.json) |
 | 3f3f4e7817e44f06bd8e5a27a46b82cd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3f3f4e7817e44f06bd8e5a27a46b82cd/terminal.json) |
+| cff5e73859e04c2fa3e2e586669ece39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cff5e73859e04c2fa3e2e586669ece39/terminal.json) |
+| 7b372274bddb4b29a79a7c500908e8bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7b372274bddb4b29a79a7c500908e8bc/terminal.json) |
+| 9d6cce91eed44b8ca5c9837f121982b3 | overhead | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d6cce91eed44b8ca5c9837f121982b3/terminal.json) |
+| db0f3fcad2f24bad9d69f6d6c2ed8d37 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/db0f3fcad2f24bad9d69f6d6c2ed8d37/started.json) |
+| 9134eb09927c480d8648e9ca0825393f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9134eb09927c480d8648e9ca0825393f/terminal.json) |
+| be06f416487d40d8b8aa272fa24c6d55 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/be06f416487d40d8b8aa272fa24c6d55/terminal.json) |
+| 8cf4c29de596487e9e0bd44da6bc2b1b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8cf4c29de596487e9e0bd44da6bc2b1b/terminal.json) |
+| 63575bf2884b44a6be1be809643f7580 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63575bf2884b44a6be1be809643f7580/terminal.json) |
+| be86574dbbe94684850479f08b157345 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/be86574dbbe94684850479f08b157345/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -249414,7 +249423,7 @@ python3 -B evidence/qualification/readiness-page-codec-offline-candidate-v1/deco
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 9a6788fe3ef14a9bbbf8ab0d25035afd</summary>
+<details><summary>engineering-command · SUCCEEDED · 9a6788fe3ef14a9bbbf8ab0d25035afd</summary>
 
 **Why:** Root approve exact independently reviewed first overhead subject and execute bounded limit1 via unchanged native preflight and transactional runner; preserve all caps and evidence
 
@@ -249442,9 +249451,9 @@ subprocess.run([sys.executable,'"'"'-B'"'"',str(d/'"'"'runner.py'"'"'),'"'"'exec
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-02T13:28:55.786066+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-02T13:28:55.786066+00:00 · **UTC completion:** 2026-11-02T13:49:43.301937+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -249453,7 +249462,7 @@ subprocess.run([sys.executable,'"'"'-B'"'"',str(d/'"'"'runner.py'"'"'),'"'"'exec
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd/started.json)
+[Machine receipt](capture-v10/evidence/actions/9a6788fe3ef14a9bbbf8ab0d25035afd/terminal.json)
 
 </details>
 
@@ -249528,6 +249537,305 @@ print(v['"'"'status'"'"'])
 
 
 [Machine receipt](capture-v10/evidence/actions/3f3f4e7817e44f06bd8e5a27a46b82cd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cff5e73859e04c2fa3e2e586669ece39</summary>
+
+**Why:** Push canonical journal real Snappy page explanation and exact live-execution checkpoint only after scoped diff checks
+
+**Command:**
+
+~~~sh
+python3 -c 'import subprocess,re
+from pathlib import Path
+root=Path.cwd().parents[5]
+def run(a):return subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'gc.auto=0'"'"','"'"'-c'"'"','"'"'maintenance.auto=false'"'"',*a],cwd=root,check=True,text=True,capture_output=True).stdout
+assert run(['"'"'branch'"'"','"'"'--show-current'"'"']).strip()=='"'"'codex/lambda-granular-v3-r10'"'"'
+assert not run(['"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"']).strip()
+f='"'"'Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md'"'"';d=run(['"'"'diff'"'"','"'"'--'"'"',f])
+assert not re.search(r'"'"'AKIA[A-Z0-9]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|sk-[A-Za-z0-9]{30,}'"'"',d)
+run(['"'"'diff'"'"','"'"'--check'"'"','"'"'--'"'"',f]);run(['"'"'add'"'"','"'"'--'"'"',f])
+print(run(['"'"'commit'"'"','"'"'-m'"'"','"'"'docs: explain verified Snappy page timings and execution checkpoint'"'"']))
+print(run(['"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"']))
+print(run(['"'"'rev-parse'"'"','"'"'HEAD'"'"']))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:34:20.186813+00:00 · **UTC completion:** 2026-11-02T13:34:24.592305+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cff5e73859e04c2fa3e2e586669ece39/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7b372274bddb4b29a79a7c500908e8bc</summary>
+
+**Why:** Prevent idle sleep only for the exact confirmed live overhead runner after old assertion was absent; preserve reversible process scope
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import subprocess,json,time
+from datetime import datetime,timezone
+r=subprocess.run(['"'"'ps'"'"','"'"'-p'"'"','"'"'8972'"'"','"'"'-o'"'"','"'"'args='"'"'],check=True,text=True,capture_output=True)
+assert '"'"'runner.py execute --root'"'"'in r.stdout and '"'"'actual-first-overhead-subject-2.json'"'"'in r.stdout
+old=subprocess.run(['"'"'pgrep'"'"','"'"'-x'"'"','"'"'caffeinate'"'"'],text=True,capture_output=True);assert old.returncode==1
+p=subprocess.Popen(['"'"'/usr/bin/caffeinate'"'"','"'"'-i'"'"','"'"'-w'"'"','"'"'8972'"'"'],start_new_session=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+time.sleep(0.1);assert p.poll()is None
+d=Path('"'"'evidence/qualification/first-overhead-live-execution-checkpoint-v1'"'"')
+v={'"'"'observed_utc'"'"':datetime.now(timezone.utc).isoformat(),'"'"'status'"'"':'"'"'IDLE_SLEEP_ASSERTION_TIED_TO_EXACT_LIVE_RUNNER'"'"','"'"'caffeinate_pid'"'"':p.pid,'"'"'runner_pid'"'"':8972,'"'"'command'"'"':['"'"'/usr/bin/caffeinate'"'"','"'"'-i'"'"','"'"'-w'"'"','"'"'8972'"'"'],'"'"'scope'"'"':'"'"'Prevent idle system sleep only while this runner lives; exits with that PID. No persistent power setting or display assertion.'"'"'}
+with(d/'"'"'idle-sleep-assertion.json'"'"').open('"'"'x'"'"')as f:json.dump(v,f,indent=2);f.write('"'"'\n'"'"')
+with Path('"'"'../ENGINEERING-JOURNAL.md'"'"').open('"'"'a'"'"')as f:f.write('"'"'\n\n### '"'"'+v['"'"'observed_utc'"'"']+'"'"' — protect live preflight from idle sleep\n\nThe prior sleep-prevention process was absent. Exact runnerPID8972 remains live in the reviewed limit-one execution. Started process-scoped caffeinate -i -w8972 (PID'"'"'+str(p.pid)+'"'"') to prevent idle system sleep only while that runner exists. No persistent power setting or display assertion was changed. This does not alter any benchmark invocation or timing boundary.\n'"'"')
+print(json.dumps(v))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:36:17.743165+00:00 · **UTC completion:** 2026-11-02T13:36:17.914328+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7b372274bddb4b29a79a7c500908e8bc/terminal.json)
+
+</details>
+
+<details><summary>overhead · SUCCEEDED · 9d6cce91eed44b8ca5c9837f121982b3</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpkuhGbz/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' overhead --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:40:57.768360+00:00 · **UTC completion:** 2026-11-02T13:49:43.215337+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "overhead",
+  "carried_complete_cells": 0,
+  "completed_cells": 0,
+  "exhausted_cells": 0,
+  "new_attempts": 1,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/overhead.jsonl](capture-v10/evidence/raw/overhead.jsonl) · SHA-256 `0fe15ced10306d860e089bdba58237893ba5cd5ca73b430264645c92824d0fca`
+
+[Machine receipt](capture-v10/evidence/actions/9d6cce91eed44b8ca5c9837f121982b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · db0f3fcad2f24bad9d69f6d6c2ed8d37</summary>
+
+**Why:** Prepare next bounded overhead batch limit50 after actual first limit1 transaction completed and settled; no dispatch or budget reset
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/overhead-fault-bounded-resume-candidate-v5/runner.py prepare --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --block overhead --limit 50 --output evidence/qualification/overhead-fault-bounded-resume-candidate-v5/actual-overhead-subject-50-1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:51:28.413067+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/db0f3fcad2f24bad9d69f6d6c2ed8d37/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9134eb09927c480d8648e9ca0825393f</summary>
+
+**Why:** Record first settled native-qualified trace-off conditioning control and exact next limit50 preparation with process-scoped idle-sleep protection; no budget reset
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json,subprocess,time
+from datetime import datetime,timezone
+rows=[json.loads(x)for x in Path('"'"'evidence/raw/overhead.jsonl'"'"').read_text().splitlines()]
+assert [r['"'"'record_type'"'"']for r in rows]==['"'"'DISPATCH'"'"','"'"'OUTCOME'"'"'];o=rows[-1];assert o['"'"'attempt_id'"'"']=='"'"'b45e582d-9451-4ee1-a241-f03e0b292d37'"'"'and o['"'"'cohort'"'"']=='"'"'conditioning'"'"'
+assert all(o['"'"'qualification'"'"'][k]is True for k in('"'"'query_correct'"'"','"'"'trace_complete'"'"','"'"'archive_complete'"'"','"'"'collector_s3_capture_complete'"'"','"'"'platform_join_complete'"'"','"'"'identity_complete'"'"','"'"'cleanup_success'"'"','"'"'benchmark_eligible'"'"'))
+tx=Path('"'"'evidence/control/overhead-fault-bounded-batch-v4/6126697c1dc94affb36088498134a5e1/terminal.json'"'"');t=json.loads(tx.read_bytes());assert t['"'"'status'"'"']=='"'"'COMPLETED'"'"'and t['"'"'ack_removed'"'"']and t['"'"'stop_request_unchanged'"'"']and len(t['"'"'new_attempt_ids'"'"'])==1
+cmd=subprocess.run(['"'"'ps'"'"','"'"'-p'"'"','"'"'13882'"'"','"'"'-o'"'"','"'"'args='"'"'],capture_output=True,text=True,check=True).stdout;assert '"'"'runner.py prepare'"'"'in cmd and '"'"'actual-overhead-subject-50-1.json'"'"'in cmd
+c=subprocess.Popen(['"'"'/usr/bin/caffeinate'"'"','"'"'-i'"'"','"'"'-w'"'"','"'"'13882'"'"'],start_new_session=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.1);assert c.poll()is None
+d=Path('"'"'evidence/qualification/next-overhead-50-preparation-checkpoint-v1'"'"');d.mkdir();v={'"'"'observed_utc'"'"':datetime.now(timezone.utc).isoformat(),'"'"'session_id'"'"':95690,'"'"'runner_pid'"'"':13882,'"'"'caffeinate_pid'"'"':c.pid,'"'"'max_new_attempts_to_prepare'"'"':50,'"'"'status'"'"':'"'"'PREPARATION_RUNNING_NOT_EXECUTION_APPROVAL'"'"','"'"'previous_transaction'"'"':'"'"'6126697c1dc94affb36088498134a5e1'"'"','"'"'previous_charged_attempts'"'"':1,'"'"'previous_outcome'"'"':'"'"'NATIVE_QUALIFIED_CONDITIONING_TRACE_OFF_CONTROL'"'"'}
+(d/'"'"'checkpoint.json'"'"').write_text(json.dumps(v,indent=2)+'"'"'\n'"'"')
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"');s=p.read_text();s=s.replace('"'"'its exact execution is now in native preflight (session89587). No overhead ledger was present at the latest check, so dispatch is not yet established.'"'"','"'"'its exact execution completed with one settled native-qualified conditioning trace-off control. The next limit50 subject is being prepared (session95690); no execution approval for it is issued yet.'"'"')
+s+='"'"'\n\n### '"'"'+v['"'"'observed_utc'"'"']+'"'"' — first overhead control settled; next bounded preparation active\n\nExecution outer9a6788fe3ef14a9bbbf8ab0d25035afd succeeded. Exact transaction6126697c1dc94affb36088498134a5e1 completed one new charged attempt, removed ACK and preserved STOP. Attempt b45e582d-9451-4ee1-a241-f03e0b292d37 is Q3/SF5/1769MB/N2, tracing-off control, cohort conditioning. DISPATCH and OUTCOME are both durable; all eight native qualification flags are true with no qualification errors. A protocol-complete disabled trace is not a full event trace. This is not a retained warm observation, overhead estimate, matched on/off comparison, or main qualification. AWS REPORT duration34,361.36ms and controller roundtrip40,329,097,250ns have separate boundaries. Independent actual-settlement review is underway.\n\nThe next ordinary V5 prepare command has limit50 and outputactual-overhead-subject-50-1.json, within the existing reviewed1..50 mechanism and unchanged cell/shared/global budgets. Preparation only is running under session95690/runnerPID13882; scoped idle-sleep assertion PID'"'"'+str(c.pid)+'"'"' ends with that process. No next-batch execute review or dispatch is established.\n'"'"'
+p.write_text(s)
+print(v['"'"'status'"'"'])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:53:23.132633+00:00 · **UTC completion:** 2026-11-02T13:53:23.336974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9134eb09927c480d8648e9ca0825393f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · be06f416487d40d8b8aa272fa24c6d55</summary>
+
+**Why:** Update study guide current status and meeting examples from completed overhead control and reviewed actual page evidence; no experiment execution
+
+**Command:**
+
+~~~sh
+python3 -B -c '<command>'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:55:11.635171+00:00 · **UTC completion:** 2026-11-02T13:55:11.683432+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', '<command>']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/be06f416487d40d8b8aa272fa24c6d55/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8cf4c29de596487e9e0bd44da6bc2b1b</summary>
+
+**Why:** Update study guide current status and meeting examples from completed overhead control and reviewed actual page evidence; no experiment execution
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("../../../../../reports/study-guide/edinburgh-study-guide.html"); s=p.read_text(); marker="</section></main><script>window.initializeStudy"; addition="""<section id="november-overhead-and-trace-examples" class="chapter"><h2>Current granular-phase update — 2 November 2026</h2><p>The first overhead/fault control has now completed: transaction <code>6126697c1dc94affb36088498134a5e1</code> settled one charged attempt, removed its resume ACK, and left the original STOP unchanged. The attempt <code>b45e582d-9451-4ee1-a241-f03e0b292d37</code> is Q3/SF5/1,769 MB/N2 with tracing off, assigned to the conditioning cohort. All eight native qualification flags are true. Its disabled-trace protocol completed, but it is not a retained warm observation, an overhead estimate, a matched on/off comparison, or main-phase admission. Preparation of the next limit-50 subject is active in session <code>95690</code>; this is subject preparation only, and execution is not approved.</p><h3>Meeting example: tracing-off conditioning control</h3><p>“We completed one native-qualified Q3/SF5 conditioning control with tracing disabled. Its transaction settled one charged attempt, cleaned up the ACK and preserved STOP. That verifies this control run and its protocol; it does not count as a warm retained observation or establish a tracing overhead comparison.”</p><h3>Meeting example: one actual Parquet page</h3><p>A preliminary partial-trace selection links a SNAPPY page in <code>lineitem.l_orderkey</code> (INT64), row group 91, page 114965. The trace reports 37,727 compressed bytes to 37,721 uncompressed bytes, with a native recorded codec duration of 9,173 ns and a same-thread CPU field of 8,157 ns. The begin/end event offsets differ by 9,607 ns because trace-origin event offsets and span elapsed duration are recorded at separate instrumentation boundaries; they are distinct fields. This is one selected complete page codec span from recovered original chunks, not a full-trace audit, query-admission result, or model result. <a href="../../research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-two-chunk-recovery-candidate-v2/ACTUAL-PAGE-REVIEW.md">Read the bounded evidence review and provenance</a>.</p></section>"""; assert s.count(marker)==1; p.write_text(s.replace(marker,"</section>"+addition+"</main><script>window.initializeStudy",1))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:55:22.236398+00:00 · **UTC completion:** 2026-11-02T13:55:22.270542+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8cf4c29de596487e9e0bd44da6bc2b1b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63575bf2884b44a6be1be809643f7580</summary>
+
+**Why:** Parse updated study guide and verify linked actual-page evidence hash and requested status wording
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; from html.parser import HTMLParser; import hashlib; p=Path("../../../../../reports/study-guide/edinburgh-study-guide.html"); b=p.read_bytes(); q=HTMLParser(); q.feed(b.decode()); q.close(); s=b.decode(); review=Path("evidence/qualification/readiness-two-chunk-recovery-candidate-v2/ACTUAL-PAGE-REVIEW.md"); h=hashlib.sha256(review.read_bytes()).hexdigest(); assert "native recorded codec duration of 9,173 ns" in s and "same-thread CPU field of 8,157 ns" in s and "9,607 ns" in s; assert "not a retained warm observation" in s and "execution is not approved" in s and "session <code>95690</code>" in s; assert "ACTUAL-PAGE-REVIEW.md" in s; print("HTML_PARSE_PASS; REVIEW_SHA256="+h+"; CONTENT_ASSERTIONS_PASS")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:55:29.225326+00:00 · **UTC completion:** 2026-11-02T13:55:29.277135+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63575bf2884b44a6be1be809643f7580/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · be86574dbbe94684850479f08b157345</summary>
+
+**Why:** Record independently verified first overhead settlement and explicit disabled-trace completeness semantics in canonical journal
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib
+from datetime import datetime,timezone
+r=Path('"'"'evidence/qualification/overhead-fault-settlement-independent-review-v1/review.json'"'"');assert hashlib.sha256(r.read_bytes()).hexdigest()=='"'"'a4039d69130f9939df324428ac3dc6abb5102f8d7eb44388911a920c5f48116d'"'"'
+with Path('"'"'../ENGINEERING-JOURNAL.md'"'"').open('"'"'a'"'"')as f:f.write('"'"'\n\n### '"'"'+datetime.now(timezone.utc).isoformat()+'"'"' — first overhead settlement independently verified\n\n[Independent settlement review](capture-v10/'"'"'+str(r)+'"'"') SHA-256a4039d69130f9939df324428ac3dc6abb5102f8d7eb44388911a920c5f48116d verified actual outer/transaction provenance, exactly one DISPATCH/OUTCOME, all eight native qualification flags, unchanged STOP, removed ACK and all checked local output hashes. It checked13 artifact-index entries across10 unique local files and22 recursively found local hash references across14 unique files, with no integrity errors. Scope remains the successful conditioning trace-off control, not a retained overhead estimate or full campaign admission.\n\n**Why a complete trace flag can accompany zero events here:** this is the explicitly planned tracing-off control used to measure instrumentation overhead. Its index says enabled=false, complete=true, attempted_events=0, written_events=0 and chunks=0. The flag means this disabled-capture protocol completed; it does not prove a full worker event trace. Full event capture remains required for the main measurement blocks. The helper/archive and trace-upload journals completed their declared disabled-capture scope. No remote SDK or native validator was rerun by the independent review; previously recorded remote evidence and local body integrity remain distinct facts.\n'"'"')
+print('"'"'appended independent settlement scope'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-02T13:56:38.200645+00:00 · **UTC completion:** 2026-11-02T13:56:38.238244+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/be86574dbbe94684850479f08b157345/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -255407,3 +255715,22 @@ The span guard captures elapsed duration on drop, while event emission captures 
 ### 2026-11-02T13:33:19.742349+00:00 — first bounded overhead execution live checkpoint
 
 Prepared subject-2 (SHA79c428e3e94e41026c14410035d518f36e310bd4c2bbe3eb93192549c481723c) and independent review1f1545c93e4c3ea73c7b1da710fff6c9bc117e8a630e96c94269d6dbdc999ec6 passed exact root review. Execution outer9a6788fe3ef14a9bbbf8ab0d25035afd, tool session89587 and runnerPID8972 are live. RunID6126697c1dc94affb36088498134a5e1 has limit1. At this observation transaction_exists=False, overhead_ledger_exists=False. Native preflight remains active; this is not a successful query or completed overhead cell. On interruption reconcile the same action/transaction before any new execution.
+
+
+### 2026-11-02T13:36:17.906979+00:00 — protect live preflight from idle sleep
+
+The prior sleep-prevention process was absent. Exact runnerPID8972 remains live in the reviewed limit-one execution. Started process-scoped caffeinate -i -w8972 (PID11065) to prevent idle system sleep only while that runner exists. No persistent power setting or display assertion was changed. This does not alter any benchmark invocation or timing boundary.
+
+
+### 2026-11-02T13:53:23.290110+00:00 — first overhead control settled; next bounded preparation active
+
+Execution outer9a6788fe3ef14a9bbbf8ab0d25035afd succeeded. Exact transaction6126697c1dc94affb36088498134a5e1 completed one new charged attempt, removed ACK and preserved STOP. Attempt b45e582d-9451-4ee1-a241-f03e0b292d37 is Q3/SF5/1769MB/N2, tracing-off control, cohort conditioning. DISPATCH and OUTCOME are both durable; all eight native qualification flags are true with no qualification errors. A protocol-complete disabled trace is not a full event trace. This is not a retained warm observation, overhead estimate, matched on/off comparison, or main qualification. AWS REPORT duration34,361.36ms and controller roundtrip40,329,097,250ns have separate boundaries. Independent actual-settlement review is underway.
+
+The next ordinary V5 prepare command has limit50 and outputactual-overhead-subject-50-1.json, within the existing reviewed1..50 mechanism and unchanged cell/shared/global budgets. Preparation only is running under session95690/runnerPID13882; scoped idle-sleep assertion PID14595 ends with that process. No next-batch execute review or dispatch is established.
+
+
+### 2026-11-02T13:56:38.233072+00:00 — first overhead settlement independently verified
+
+[Independent settlement review](capture-v10/evidence/qualification/overhead-fault-settlement-independent-review-v1/review.json) SHA-256a4039d69130f9939df324428ac3dc6abb5102f8d7eb44388911a920c5f48116d verified actual outer/transaction provenance, exactly one DISPATCH/OUTCOME, all eight native qualification flags, unchanged STOP, removed ACK and all checked local output hashes. It checked13 artifact-index entries across10 unique local files and22 recursively found local hash references across14 unique files, with no integrity errors. Scope remains the successful conditioning trace-off control, not a retained overhead estimate or full campaign admission.
+
+**Why a complete trace flag can accompany zero events here:** this is the explicitly planned tracing-off control used to measure instrumentation overhead. Its index says enabled=false, complete=true, attempted_events=0, written_events=0 and chunks=0. The flag means this disabled-capture protocol completed; it does not prove a full worker event trace. Full event capture remains required for the main measurement blocks. The helper/archive and trace-upload journals completed their declared disabled-capture scope. No remote SDK or native validator was rerun by the independent review; previously recorded remote evidence and local body integrity remain distinct facts.
