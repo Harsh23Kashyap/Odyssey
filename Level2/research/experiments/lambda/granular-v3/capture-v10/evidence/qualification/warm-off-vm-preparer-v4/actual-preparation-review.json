@@ -1,0 +1,70 @@
+{
+  "diagnostic_manifest": {
+    "all_indexed_files_verified": true,
+    "entries": 40,
+    "no_unindexed_files_or_symlinks": true,
+    "path": "evidence/qualification/warm-off-vm-preparer-v4/warm-off-run003-diagnostic/vm-files.json",
+    "sha256": "6d09c070122606e5b3ca5894b1df1c708d9e38db4abb01f20d9f4b7b4bd0ce91"
+  },
+  "guest_profile": {
+    "exit_code_format_bytes_verified": "newline_byte_0a",
+    "fresh_control_rounds": 2,
+    "fresh_control_unpaced": true,
+    "only_warm_has_pacing_flag": true,
+    "production_artifacts_padding_or_event_policy_changed": false,
+    "shell_syntax": "PASS",
+    "warm_rounds": 20,
+    "warm_sampler_window_seconds": 13
+  },
+  "launch_controls": {
+    "disk_floor_bytes": 51539607552,
+    "free_after_bytes": 53456113664,
+    "free_before_bytes": 53460545536,
+    "guard_seconds": 1800,
+    "guest_docker_network": "none",
+    "launch_argv_is_guarded": true,
+    "qemu_nic": "none",
+    "qemu_snapshot": true,
+    "results_output_empty": true,
+    "vm_launched": false
+  },
+  "limitations": [
+    "Offline Linux x86 emulated diagnostic with loopback mocks only.",
+    "Not DataFusion or AWS runtime evidence, not a reproduced production failure, and not qualification or campaign admission."
+  ],
+  "pinned_runtime_inputs": {
+    "ancestor_seal_sha256": "1f76529994d8947ee269886c51c0345ba1fea486a948553b1550f31fed7e8021",
+    "base_image_sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+    "guest_disk_sha256": "db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb",
+    "helper_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+    "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+    "parent_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+    "probe_binary_sha256": "ae3044bbc7f6af62eee3dea8d04c11baeeb4a928f9450e9cf745e2ee937d4d07",
+    "vm_guard_sha256": "f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7"
+  },
+  "preparation": {
+    "action_id": "04c3eafc08864ef18c1a00974331bdc8",
+    "classification": "OFFLINE_DIAGNOSTIC_NOT_CAMPAIGN",
+    "exit_code": 0,
+    "path": "evidence/qualification/warm-off-vm-preparer-v4/warm-off-run003-work/preparation.json",
+    "sha256": "84822f4b73bbd130639add29df91606a7a8fc881f7f7cab1461a06314e5299c9",
+    "status": "PREPARED_NOT_LAUNCHED"
+  },
+  "schema_version": 1,
+  "scope": "independent read-only staged-preparation audit; no VM launch or AWS operation",
+  "source_copies": {
+    "baseline_inventory_sha256": "288672d5a158d12182d82d947cd098683fa3c252bcb3f577a901b25e57b2244b",
+    "baseline_rows_verified": 14,
+    "effective_fixture_module_comparator_match_followup": true,
+    "followup_inventory_sha256": "d00d62a33ae36d2b3d6fcfdb4a47d7199ae566e2005bef893256afd22b86987f",
+    "followup_rows_verified": 7
+  },
+  "status": "ACTUAL_PREPARATION_REVIEW_PASS_NOT_LAUNCHED",
+  "unchanged_memory_limits": {
+    "helper_allocator_cap_bytes": 32505856,
+    "helper_rlimit_as_bytes": 41943040,
+    "telemetry_budget_bytes": 8388608,
+    "worker_events_per_round": 0,
+    "worker_heap_bytes": 16777216
+  }
+}

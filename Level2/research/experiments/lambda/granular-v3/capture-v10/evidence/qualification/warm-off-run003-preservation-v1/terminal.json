@@ -1,0 +1,12 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 1983461,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/warm-off-diagnostic-run003/v1/737533e7d50f69c6f8c0cbfc9850f19d14637ad485d26090269336e4eba39bd8/diagnostic.tar.gz",
+  "local_source_evicted": false,
+  "local_source_unchanged": true,
+  "no_query_invocation": true,
+  "sha256": "737533e7d50f69c6f8c0cbfc9850f19d14637ad485d26090269336e4eba39bd8",
+  "source_bytes": 10049713,
+  "source_files": 205,
+  "status": "FULL_REMOTE_GET_HASH_VERIFIED"
+}

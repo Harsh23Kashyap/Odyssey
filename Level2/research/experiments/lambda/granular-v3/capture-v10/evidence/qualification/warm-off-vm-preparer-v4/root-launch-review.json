@@ -1,0 +1,10 @@
+{
+  "status": "ROOT_LOCAL_DIAGNOSTIC_LAUNCH_REVIEW_PASSED",
+  "independent_review_sha256": "521d98e587cad33c15c7f4019bef6cbcfea41f4d3b0233185930e5fabded4b2d",
+  "preparation_sha256": "84822f4b73bbd130639add29df91606a7a8fc881f7f7cab1461a06314e5299c9",
+  "free_bytes": 53102288896,
+  "disk_floor_bytes": 51539607552,
+  "production_helper_unchanged": true,
+  "no_cloud_campaign_admission": true,
+  "no_concurrent_build": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": "NEW_COMPILER_INTERMEDIATES_RECLAIMED",
+  "files": 1174,
+  "logical_bytes_removed": 1777018167,
+  "free_after_bytes": 53007716352,
+  "production_binary_sha256": "d8632ece7840082e0b2c79bc88c55e657d1a9842c059a496f66b39de954f15fb",
+  "production_binary_unchanged": true,
+  "source_and_test_failure_receipts_preserved": true,
+  "floor_breach_remains_recorded": true
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "classification": "BOUNDED_ACTUAL_GUEST_ARTIFACT_REVIEW_NOT_AWS_OR_LAMBDA_QUALIFICATION",
+  "outer_action": {
+    "id": "ccefd34d4fa9470b9486538837eed8f6",
+    "receipt_path": "evidence/actions/ccefd34d4fa9470b9486538837eed8f6/terminal.json",
+    "status": "SUCCEEDED",
+    "host_command_exit": 0,
+    "guest_exit": 1,
+    "warm_fixture_exit": 1,
+    "fresh_control_exit": 0
+  },
+  "assessment": "WARM_ROUND4_UNDERLYING_SYSTEM_ALLOCATION_FAILURE_REPRODUCED_IN_BOUNDED_OFFLINE_LINUX_GUEST; FINALIZER_EXCEPTION_IS_SECONDARY_AND_LOST_ITS_EVIDENCE_ROW",
+  "allocator_failure": {
+    "raw_line": "GRANULAR_TELEMETRY_ALLOC_FAILURE kind=UNDERLYING_SYSTEM_FAILURE requested_bytes=8388608 cap_bytes=32505856 live_bytes=488797 high_water_bytes=9378254 denied_allocations=1 vm_size_available=1 vm_size_bytes=36470784",
+    "units": {
+      "request": "8 MiB",
+      "rust_cap": "31 MiB",
+      "live": "488797 B (0.466 MiB)",
+      "high_water": "9378254 B (8.944 MiB)",
+      "helper_vm_size": "36470784 B (34.78 MiB)",
+      "RLIMIT_AS": "41943040 B (40 MiB)",
+      "remaining_address_space": "5472256 B (5.22 MiB)",
+      "shortfall_for_request": "2916352 B (2.78 MiB)"
+    },
+    "interpretation": "The allocator reports UNDERLYING_SYSTEM_FAILURE, not a Rust-cap denial. At the failure VmSize, the 40 MiB RLIMIT_AS leaves 5.22 MiB, less than the 8 MiB request. This is a sufficient observed address-space explanation; it is not proof of a specific mapping leak or full native heap root cause. cgroup OOM was not recorded in the preceding successful checkpoint samples; failure line itself concerns virtual address allocation."
+  },
+  "sequence": {
+    "worker_pid": 20,
+    "worker_start_ticks": 13275,
+    "helper_pid": 12,
+    "helper_start_ticks": 13238,
+    "warm_completed_before_failure": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "sample_count": 144,
+        "sample_span_ns": 14300610000,
+        "vm_kib": [
+          20944,
+          34440,
+          26028,
+          26016
+        ],
+        "maps_bytes": [
+          4391,
+          5458,
+          5164,
+          5076
+        ],
+        "maps_entries": [
+          56,
+          76,
+          70,
+          68
+        ],
+        "maps_total_virtual_bytes": [
+          21450752,
+          35270656,
+          26656768,
+          26644480
+        ]
+      },
+      {
+        "round": 2,
+        "sample_count": 142,
+        "sample_span_ns": 14101284000,
+        "vm_kib": [
+          26256,
+          35124,
+          35088,
+          35076
+        ],
+        "maps_bytes": [
+          5076,
+          5559,
+          5265,
+          5177
+        ],
+        "maps_entries": [
+          68,
+          78,
+          72,
+          70
+        ],
+        "maps_total_virtual_bytes": [
+          26890240,
+          35971072,
+          35934208,
+          35921920
+        ]
+      },
+      {
+        "round": 3,
+        "sample_count": 142,
+        "sample_span_ns": 14101088000,
+        "vm_kib": [
+          35076,
+          35640,
+          35604,
+          35592
+        ],
+        "maps_bytes": [
+          5177,
+          5657,
+          5363,
+          5275
+        ],
+        "maps_entries": [
+          70,
+          80,
+          74,
+          72
+        ],
+        "maps_total_virtual_bytes": [
+          35921920,
+          36499456,
+          36462592,
+          36450304
+        ]
+      }
+    ],
+    "checkpoint_order": "before_begin, begin_ready, sealed, receipt_settled; values are KiB for vm_kib, bytes for maps_bytes/maps_total_virtual_bytes, and nanoseconds for spans/timestamps",
+    "interpretation": "Helper VmSize grows across warm rounds, with end round3 at 35592 KiB and failure diagnostic at 35616 KiB. This identifies a repeatable within-process virtual-size increase before failure, but three successful rounds do not establish a leak mechanism."
+  },
+  "artifact_review": {
+    "scope": "local mock-S3 bodies produced by the offline fixture; not cloud objects",
+    "rounds_verified": 3,
+    "verified_references": 24,
+    "reference_hash_and_size_matches": 24,
+    "eight_artifact_sizes_by_round_bytes": [
+      {
+        "round": 1,
+        "chunks.jsonl": 0,
+        "collector-s3.jsonl": 0,
+        "finalization.json": 697,
+        "helper-trace-artifacts.json": 4061,
+        "retained-chunks.jsonl": 0,
+        "target-process.jsonl": 804356,
+        "trace-index.json": 2082,
+        "uploads.jsonl": 0,
+        "sample_count": 144,
+        "span_ns": 14300610000
+      },
+      {
+        "round": 2,
+        "chunks.jsonl": 0,
+        "collector-s3.jsonl": 0,
+        "finalization.json": 700,
+        "helper-trace-artifacts.json": 4171,
+        "retained-chunks.jsonl": 0,
+        "target-process.jsonl": 794819,
+        "trace-index.json": 2085,
+        "uploads.jsonl": 0,
+        "sample_count": 142,
+        "span_ns": 14101284000
+      },
+      {
+        "round": 3,
+        "chunks.jsonl": 0,
+        "collector-s3.jsonl": 0,
+        "finalization.json": 700,
+        "helper-trace-artifacts.json": 4171,
+        "retained-chunks.jsonl": 0,
+        "target-process.jsonl": 794904,
+        "trace-index.json": 2086,
+        "uploads.jsonl": 0,
+        "sample_count": 142,
+        "span_ns": 14101088000
+      }
+    ],
+    "reference_success_bytes": {
+      "finalization.json": 12256,
+      "helper-trace-artifacts.json": 4743,
+      "target-process.jsonl": 679486,
+      "trace-index.json": 17752,
+      "other_four_jsonl_files": 0,
+      "total": 714237
+    },
+    "local_completed_round_total_bytes": [
+      811196,
+      801775,
+      801861
+    ],
+    "shape_caveat": "The offline local payload contains no query/event metadata and does not match the successful-reference finalization/index payload sizes. Sample rows are actual paced output, not synthetic rows. The first three local rounds are not production captures."
+  },
+  "secondary_fixture_failure": {
+    "cause": "Python except target name error is deleted on exit from the except suite, shadowing the earlier outer error=None local; finalizer then reads the unbound local.",
+    "evidence": {
+      "catch_line": "warm_off-run003-diagnostic/fixture/warm_off_protocol_fixture.py:999-1001",
+      "finalizer_lines": "warm-off-run003-diagnostic/fixture/warm_off_protocol_fixture.py:1280-1283",
+      "stderr_line": "full-helper-pressure.stderr.log:26-33",
+      "missing_outputs": [
+        "warm-off-session/evidence.json",
+        "warm-off-session/report.json"
+      ],
+      "durable_partial_rounds": 3,
+      "failure_row_durability": "The fourth-round failure row is appended before bounded helper receipt settlement; the branch breaks before the successful-round write at line 1119. Thus it was not persisted in partial-round-results.json before the finalizer crashed."
+    }
+  },
+  "source_hashes": {
+    "warm_partial_results": "94b808aa9188e617664a629def56150ac5c828300c05ad46722e3d0fe37d57cf",
+    "warm_extension_stderr": "266cf2a54c35b1622a9d68cecd333aac13743dedd416c8273915753249d1f156",
+    "warm_probe_stdout": "2bf2dc2578ed684bb7b82205d203e44008196e0ed3127a7c9f6fd57401ca81c5",
+    "artifact_hash_manifest": "8cda6e68933f4b3f480262e1c1c88187e810c47ac0f74311b93d9068ea6dd392",
+    "warm_fixture_source": "f2b99d6bdf6478188bb12df307321ddd3e10ea3afd656a5c04596225381d198a",
+    "outer_terminal_receipt_sha256": "15a808ec048f96468300fe982984239ee95aebfe2e9936e7b9b7bef90879c0c8"
+  },
+  "limits": [
+    "No VM rerun, build, SDK, or cloud operation",
+    "The captured helper uses loopback mock S3 and fixture credentials",
+    "Failure classification does not establish Lambda production behavior or a native allocation leak mechanism"
+  ],
+  "status": "READ_ONLY_REVIEW_COMPLETE"
+}

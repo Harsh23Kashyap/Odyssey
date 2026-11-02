@@ -1,0 +1,24 @@
+{
+  "base_source_refs": {
+    "src/bin/remote_trace_session.rs": {
+      "base_path": "src/bin/remote_trace_session.rs",
+      "base_sha256": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b",
+      "candidate_path": "source/remote_trace_session.rs",
+      "candidate_sha256": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49"
+    },
+    "src/worker_chunk_ipc.rs": {
+      "base_path": "src/worker_chunk_ipc.rs",
+      "base_sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a",
+      "candidate_path": "source/worker_chunk_ipc.rs",
+      "candidate_sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    }
+  },
+  "candidate_diff_sha256": "a3ecd03f160c76b6bbf6874d78a06286f41efa9212e9c6437aa3b2c3b0081df1",
+  "candidate_id": "remote-trace-session-lifecycle-candidate-v2",
+  "candidate_v1_sha256": "fe5ab9e22ff16332c21263c1ceef606b0a69285ca1205c775c92a51f57796452",
+  "classification": "ISOLATED_SOURCE_CANDIDATE_NOT_BUILT_NOT_DEPLOYED",
+  "independent_v1_review_sha256": "9ca3be61a1ef0890147f51dca022d965a63fecfcab5b6020e885a60fab72a887",
+  "qualification_state": "SOURCE_CANDIDATE_ONLY_NO_BUILD_NO_VM_NO_DEPLOY",
+  "run_change": "bounded shutdown drain uses existing Shared::deadline_remaining; no new wait, memory cap, or instrumentation",
+  "schema_version": 1
+}

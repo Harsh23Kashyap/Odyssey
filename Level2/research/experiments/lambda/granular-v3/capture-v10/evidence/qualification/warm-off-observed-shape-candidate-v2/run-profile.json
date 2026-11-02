@@ -1,0 +1,50 @@
+{
+  "artifact_shape_reference": {
+    "helper-trace-artifacts.json": 4743,
+    "policy": "compare truthful offline actual byte sizes; no padding or fabricated rows",
+    "six_helper_trace_kinds": {
+      "chunks.jsonl": 0,
+      "collector-s3.jsonl": 0,
+      "finalization.json": 12256,
+      "retained-chunks.jsonl": 0,
+      "trace-index.json": 17752,
+      "uploads.jsonl": 0
+    },
+    "target-process.jsonl": 679486,
+    "total_uploaded_kinds": 8
+  },
+  "candidate_id": "warm-off-observed-shape-followup-v2",
+  "classification": "BOUNDED_OFFLINE_TRACE_DISABLED_ZERO_EVENT_DIAGNOSTIC",
+  "network": "loopback mocks only; no cloud dispatch",
+  "report_input_cap_bytes": 33554432,
+  "rounds": {
+    "fresh_control": 2,
+    "warm": 20
+  },
+  "runtime_scope": "unchanged local fixture/helper lifecycle; source-only candidate; no VM preparation or launch",
+  "sampler_window_seconds": {
+    "count_exactness": "timing-dependent; record actual, do not synthesize",
+    "fresh_control": 0.0,
+    "observed_sample_count_reference": 131,
+    "sample_period_ms": 100,
+    "warm_each_successful_round": 13.0
+  },
+  "status": "SOURCE_CANDIDATE_ONLY_NOT_PREPARED_NOT_RUN",
+  "helper_allocator_diagnostic": {
+    "option": "--helper-mmap-threshold-bytes",
+    "allowed_values_bytes": [0, 131072],
+    "default": 0,
+    "env_scope": "telemetry helper only; worker probe gets no allocator tunable",
+    "readback": "/proc/<helper-pid>/environ",
+    "hypothesis_only": true,
+    "rationale": "A fixed glibc mmap threshold may allow freed large chunks to return to the system; it disables dynamic adjustment and is not evidence of the observed failure cause.",
+    "primary_reference": "https://sourceware.org/glibc/manual/latest/html_node/Memory-Allocation-Tunables.html"
+  },
+  "unchanged_limits": {
+    "helper_allocator_cap_bytes": 32505856,
+    "helper_rlimit_as_bytes": 41943040,
+    "telemetry_budget_bytes": 8388608,
+    "worker_events_per_round": 0,
+    "worker_heap_bytes": 16777216
+  }
+}

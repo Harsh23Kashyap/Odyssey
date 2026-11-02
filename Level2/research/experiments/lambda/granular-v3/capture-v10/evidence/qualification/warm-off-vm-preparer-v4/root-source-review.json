@@ -1,0 +1,13 @@
+{
+  "status": "ROOT_SOURCE_REVIEW_PASSED_PREPARE_ONLY",
+  "pins": {
+    "evidence/qualification/warm-off-vm-preparer-v4/prepare.py": "984b120c98153a2baa123d8cca99cca764616dbfb6499f3989d2dde8423ee6a9",
+    "evidence/qualification/warm-off-vm-preparer-v4/source-inventory.json": "38f560a62c1b0a154460cf4e9595f7f5567f69780574433577de9fa2d320359d",
+    "evidence/qualification/warm-off-observed-shape-candidate-v1/source-inventory.json": "d00d62a33ae36d2b3d6fcfdb4a47d7199ae566e2005bef893256afd22b86987f"
+  },
+  "warm_only_pacing": true,
+  "exit_code_bytes_verified": "0\\n",
+  "manifest_after_merge": true,
+  "production_helper_unchanged": true,
+  "no_launch_or_campaign_admission": true
+}

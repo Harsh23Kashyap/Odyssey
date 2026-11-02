@@ -1,0 +1,54 @@
+{
+  "base_source_refs": {
+    "src/bin/remote_trace_session.rs": {
+      "candidate_copy": "source/remote_trace_session.rs",
+      "candidate_sha256": "a6adcb4840f3facc569ba1a09b17e7835d38f5547720b8aff06edfb8a116fb78",
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b"
+    },
+    "src/worker_chunk_ipc.rs": {
+      "candidate_copy": "source/worker_chunk_ipc.rs",
+      "candidate_sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697",
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a"
+    }
+  },
+  "candidate_diff": {
+    "path": "candidate.diff",
+    "sha256": "63bb29f964e3344a22916159f9eae11e7ab81977489c74c9339216e73bfd5a94"
+  },
+  "candidate_id": "remote-trace-session-lifecycle-candidate-v1",
+  "classification": "ISOLATED_SOURCE_CANDIDATE_NOT_BUILT_NOT_DEPLOYED",
+  "historical_reviews": {
+    "current_review_at_candidate_creation": {
+      "path": "source-history/prior-review-current-bytes.json",
+      "sha256": "52371f02a809da65ff1b4c1da2656bb44db5a4f83e748ebe678a2b2be7207e85"
+    },
+    "git_head_review_before_current_review": {
+      "path": "source-history/prior-review-git-head.json",
+      "sha256": "c03c06d418a9f49fd1a3ad3d9b597eaf550e39ab58a8d5ec29f21a2423033c3d"
+    }
+  },
+  "preserved_constants_and_timeouts": {
+    "instrumentation_removed": false,
+    "telemetry_memory_caps_modified": false,
+    "trace_rpc_deadline_from_existing_worker_chunk_ipc": true,
+    "writer_failure_receive_milliseconds": 100,
+    "writer_ready_seconds": 10
+  },
+  "qualification_state": "SOURCE_REVIEW_CANDIDATE_ONLY_NO_BUILD_NO_VM_NO_DEPLOY",
+  "schema_version": 1,
+  "substitution_map": [
+    {
+      "build_source_path": "src/bin/remote_trace_session.rs",
+      "candidate_source_path": "evidence/qualification/remote-trace-session-lifecycle-candidate-v1/source/remote_trace_session.rs",
+      "replace_bytes_only_after_independent_review": true
+    },
+    {
+      "build_source_path": "src/worker_chunk_ipc.rs",
+      "candidate_source_path": "evidence/qualification/remote-trace-session-lifecycle-candidate-v1/source/worker_chunk_ipc.rs",
+      "purpose": "propagate existing worker RPC deadline to session owner for bounded reaping",
+      "replace_bytes_only_after_independent_review": true
+    }
+  ]
+}

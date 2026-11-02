@@ -1,0 +1,508 @@
+--- a/src/bin/remote_trace_session.rs
++++ b/src/bin/remote_trace_session.rs
+@@ -22,7 +22,7 @@
+         mpsc, Arc,
+     },
+     thread,
+-    time::Duration,
++    time::{Duration, Instant},
+ };
+ use telemetry_shared_ring::Ring;
+ 
+@@ -78,7 +78,12 @@
+     finalization_upload: Option<PendingArtifactUpload>,
+     finalization_ref: Option<ArtifactRef>,
+     writer_rx: mpsc::Receiver<std::io::Result<TraceSummary>>,
++    writer_result_seen: bool,
++    writer_thread: Option<thread::JoinHandle<()>>,
+     sampler: Option<resources::TargetSampler>,
++    archive_thread: Option<thread::JoinHandle<()>>,
++    sampler_upload_thread: Option<thread::JoinHandle<()>>,
++    receipt_thread: Option<thread::JoinHandle<()>>,
+     runtime_done: bool,
+     terminal_rx: mpsc::Receiver<Result<TraceArtifacts>>,
+     terminal_tx: mpsc::Sender<Result<TraceArtifacts>>,
+@@ -97,6 +102,23 @@
+     writer_summary: Option<TraceSummary>,
+     trace_dir: PathBuf,
+     shared: Arc<Shared>,
++}
++
++impl Session {
++    fn threads_joined(&self) -> bool {
++        self.writer_result_seen
++            && self.writer_thread.is_none()
++            && self.archive_thread.is_none()
++            && self.sampler_upload_thread.is_none()
++            && self.receipt_thread.is_none()
++    }
++    fn retirement_ready(&self) -> bool {
++        session_can_replace(self.receipt_done, self.threads_joined())
++    }
++}
++
++fn session_can_replace(receipt_done: bool, all_joined: bool) -> bool {
++    receipt_done && all_joined
+ }
+ 
+ #[derive(Clone, Debug, Serialize)]
+@@ -294,6 +316,128 @@
+     summary_complete && prior_error.is_none()
+ }
+ 
++fn reap_finished(handle: &mut Option<thread::JoinHandle<()>>) -> Result<bool> {
++    let Some(current) = handle.as_ref() else { return Ok(false) };
++    if !current.is_finished() { return Ok(false) }
++    let current = handle.take().expect("finished handle remains present");
++    current.join().map_err(|_| anyhow!("TRACE_SESSION_TASK_PANICKED"))?;
++    Ok(true)
++}
++
++fn writer_result_poll_needed(result_seen: bool) -> bool { !result_seen }
++
++fn poll_writer_result(session: &mut Session) {
++    if !writer_result_poll_needed(session.writer_result_seen) { return; }
++    match session.writer_rx.try_recv() {
++        Ok(Ok(summary)) => {
++            session.writer_result_seen = true;
++            session.complete = writer_completion_after_error(summary.complete, session.error.as_deref());
++            session.durable_chunks = summary.sink_acknowledgements.len() as u32;
++            session.durable_bytes = summary.chunks.iter().filter(|chunk| {
++                summary.sink_uploads.iter().any(|upload| upload.ordinal == chunk.ordinal
++                    && upload.outcome == "ACKNOWLEDGED_AND_DELETED")
++            }).map(|chunk| chunk.bytes).sum();
++            session.writer_summary = Some(summary);
++        }
++        Ok(Err(error)) => {
++            session.writer_result_seen = true;
++            session.complete = false;
++            session.state = "incomplete".into();
++            session.terminal_done = true;
++            session.error = Some(error.to_string());
++            session.trace_artifacts = Some(TraceArtifacts {
++                complete:false, archive_complete:false, chunks:session.durable_chunks,
++                bytes:session.durable_bytes, retained_chunks_complete:false,
++                retained_chunk_count:0,
++                collector_s3_status:serde_json::json!({"availability":"ERROR","complete":false}),
++                artifacts:Vec::new(), errors:vec!["REMOTE_WRITER_FAILED".into()],
++            });
++        }
++        Err(mpsc::TryRecvError::Disconnected) => {
++            session.writer_result_seen = true;
++            session.complete = false;
++            session.state = "incomplete".into();
++            session.terminal_done = true;
++            session.error.get_or_insert_with(|| "REMOTE_WRITER_RESULT_CHANNEL_CLOSED".into());
++            session.trace_artifacts = Some(TraceArtifacts {
++                complete:false, archive_complete:false, chunks:session.durable_chunks,
++                bytes:session.durable_bytes, retained_chunks_complete:false,
++                retained_chunk_count:0,
++                collector_s3_status:serde_json::json!({"availability":"ERROR","complete":false}),
++                artifacts:Vec::new(), errors:vec!["REMOTE_WRITER_FAILED".into()],
++            });
++        }
++        Err(mpsc::TryRecvError::Empty) => {}
++    }
++}
++
++fn reap_session_threads(session: &mut Session) {
++    if session.writer_result_seen {
++        if let Err(error) = reap_finished(&mut session.writer_thread) {
++            session.complete = false;
++            session.state = "incomplete".into();
++            session.error = Some(format!("TRACE_SESSION_writer_JOIN_FAILED: {error}"));
++        }
++    }
++    for (handle, name) in [
++        (&mut session.archive_thread, "archive"),
++        (&mut session.sampler_upload_thread, "sampler upload"),
++    ] {
++        if let Err(error) = reap_finished(handle) {
++            session.complete = false;
++            session.state = "incomplete".into();
++            session.error = Some(format!("TRACE_SESSION_{name}_JOIN_FAILED: {error}"));
++        }
++    }
++    if session.receipt_done {
++        if let Err(error) = reap_finished(&mut session.receipt_thread) {
++            session.complete = false;
++            session.state = "incomplete".into();
++            session.error = Some(format!("TRACE_SESSION_receipt_JOIN_FAILED: {error}"));
++        }
++    }
++}
++
++fn reap_startup_threads(handles: &mut Vec<thread::JoinHandle<()>>, shared: &Shared) {
++    let mut index = 0;
++    while index < handles.len() {
++        if handles[index].is_finished() {
++            let handle = handles.swap_remove(index);
++            if handle.join().is_err() {
++                shared.error("trace", "TRACE_SESSION_STARTUP_WRITER_PANICKED");
++            }
++        } else {
++            index += 1;
++        }
++    }
++}
++
++fn begin_reap_ready(
++    active: &mut Option<Session>,
++    startup_threads: &mut Vec<thread::JoinHandle<()>>,
++    deadline: Instant,
++    stop: &AtomicBool,
++    shared: &Shared,
++) -> Result<()> {
++    loop {
++        reap_startup_threads(startup_threads, shared);
++        if let Some(session) = active.as_mut() {
++            if session.receipt_done {
++                poll_writer_result(session);
++                reap_session_threads(session);
++            }
++        }
++        let session_pending = active.as_ref().is_some_and(|session| {
++            session.receipt_done && !session.retirement_ready()
++        });
++        if startup_threads.is_empty() && !session_pending { return Ok(()) }
++        if stop.load(Ordering::Acquire) || Instant::now() >= deadline {
++            bail!("TRACE_SESSION_REAP_DEADLINE")
++        }
++        thread::sleep(Duration::from_millis(1).min(deadline.saturating_duration_since(Instant::now())));
++    }
++}
++
+ pub fn run(
+     commands: mpsc::Receiver<worker_chunk_ipc::TraceControlCommand>,
+     runtime_done: mpsc::Receiver<String>,
+@@ -302,7 +446,9 @@
+     shared: Arc<Shared>,
+ ) {
+     let mut active: Option<Session> = None;
++    let mut startup_threads = Vec::<thread::JoinHandle<()>>::new();
+     while !stop.load(Ordering::Acquire) {
++        reap_startup_threads(&mut startup_threads, &shared);
+         while let Ok(request_id) = runtime_done.try_recv() {
+             if let Some(session) = active.as_mut() {
+                 if session.identity.request == request_id {
+@@ -321,46 +467,7 @@
+             }
+         }
+         if let Some(session) = active.as_mut() {
+-            if let Ok(result) = session.writer_rx.try_recv() {
+-                match result {
+-                    Ok(summary) => {
+-                        session.complete = writer_completion_after_error(
+-                            summary.complete,
+-                            session.error.as_deref(),
+-                        );
+-                        session.durable_chunks = summary.sink_acknowledgements.len() as u32;
+-                        session.durable_bytes = summary
+-                            .chunks
+-                            .iter()
+-                            .filter(|chunk| {
+-                                summary.sink_uploads.iter().any(|upload| {
+-                                    upload.ordinal == chunk.ordinal
+-                                        && upload.outcome == "ACKNOWLEDGED_AND_DELETED"
+-                                })
+-                            })
+-                            .map(|chunk| chunk.bytes)
+-                            .sum();
+-                        session.writer_summary = Some(summary);
+-                    }
+-                    Err(error) => {
+-                        session.complete = false;
+-                        session.state = "incomplete".into();
+-                        session.terminal_done = true;
+-                        session.error = Some(error.to_string());
+-                        session.trace_artifacts = Some(TraceArtifacts {
+-                            complete: false,
+-                            archive_complete: false,
+-                            chunks: session.durable_chunks,
+-                            bytes: session.durable_bytes,
+-                            retained_chunks_complete: false,
+-                            retained_chunk_count: 0,
+-                            collector_s3_status: serde_json::json!({"availability":"ERROR","complete":false}),
+-                            artifacts: Vec::new(),
+-                            errors: vec!["REMOTE_WRITER_FAILED".into()],
+-                        });
+-                    }
+-                }
+-            }
++            poll_writer_result(session);
+             if let Some(mut pending) = session.finalization_upload.take() {
+                 match pending.poll(&uploads) {
+                     None => session.finalization_upload = Some(pending),
+@@ -466,7 +573,11 @@
+                     session.trace_artifacts.clone(),
+                     session.sampler_artifacts.clone(),
+                 ) {
+-                    start_receipt(session, trace, sampler, uploads.clone());
++                    if !receipt_would_cleanup(&trace, &sampler)
++                        || (session.writer_result_seen && session.writer_thread.is_none())
++                    {
++                        start_receipt(session, trace, sampler, uploads.clone());
++                    }
+                 }
+             }
+             if session.receipt_started && !session.receipt_done {
+@@ -528,16 +639,22 @@
+                     }
+                 }
+             }
++            reap_session_threads(session);
+         }
+         match commands.recv_timeout(Duration::from_millis(20)) {
+             Ok(command) => {
+-                let result = handle(
++                let deadline = command.deadline;
++                let is_begin = matches!(&command.request, worker_chunk_ipc::TraceControlRequest::Begin(_));
++                let prior_ready = if is_begin {
++                    begin_reap_ready(&mut active, &mut startup_threads, deadline, &stop, &shared)
++                } else { Ok(()) };
++                let result = prior_ready.and_then(|()| handle(
+                     &mut active,
+                     command.request,
+                     uploads.clone(),
+                     shared.clone(),
+-                )
+-                .map_err(std::io::Error::other);
++                    &mut startup_threads,
++                )).map_err(std::io::Error::other);
+                 let _ = command.reply.send(result);
+             }
+             Err(mpsc::RecvTimeoutError::Timeout) => {}
+@@ -551,6 +668,7 @@
+     request: worker_chunk_ipc::TraceControlRequest,
+     uploads: mpsc::SyncSender<worker_chunk_ipc::ExtensionUploadCommand>,
+     shared: Arc<Shared>,
++    startup_threads: &mut Vec<thread::JoinHandle<()>>,
+ ) -> Result<worker_chunk_ipc::TraceControlReply> {
+     use worker_chunk_ipc::TraceControlRequest as Request;
+     match request {
+@@ -572,10 +690,11 @@
+                 if session.identity == identity {
+                     return Ok(reply(session));
+                 }
+-                if !session.receipt_done {
++                if !session.retirement_ready() {
+                     bail!("TRACE_SESSION_ALREADY_ACTIVE")
+                 }
+             }
++            if !startup_threads.is_empty() { bail!("TRACE_SESSION_ALREADY_ACTIVE") }
+             *active = None;
+             let actual = resources::discover_target_identity(begin.worker_pid)?;
+             if actual.start_ticks != begin.worker_start_ticks {
+@@ -623,7 +742,7 @@
+                 fault_case: begin.fault_case,
+                 sender: uploads,
+             };
+-            thread::Builder::new()
++            let writer_thread = thread::Builder::new()
+                 .name("remote-trace-writer".into())
+                 .stack_size(512 * 1024)
+                 .spawn(move || {
+@@ -637,13 +756,26 @@
+                 })?;
+             match ready_rx.recv_timeout(Duration::from_secs(10)) {
+                 Ok(Ok(())) => {}
+-                Ok(Err(error)) => bail!("TRACE_WRITER_NOT_READY: {error}"),
++                Ok(Err(error)) => {
++                    startup_threads.push(writer_thread);
++                    bail!("TRACE_WRITER_NOT_READY: {error}")
++                }
+                 Err(error) => match writer_rx.recv_timeout(Duration::from_millis(100)) {
+-                    Ok(Err(writer_error)) => bail!("TRACE_WRITER_START_FAILED: {writer_error:#}"),
+-                    Ok(Ok(_)) => bail!("TRACE_WRITER_EXITED_BEFORE_READY"),
+-                    Err(_) => bail!("TRACE_WRITER_READY_TIMEOUT: {error}"),
++                    Ok(Err(writer_error)) => {
++                        startup_threads.push(writer_thread);
++                        bail!("TRACE_WRITER_START_FAILED: {writer_error:#}")
++                    }
++                    Ok(Ok(_)) => {
++                        startup_threads.push(writer_thread);
++                        bail!("TRACE_WRITER_EXITED_BEFORE_READY")
++                    }
++                    Err(_) => {
++                        startup_threads.push(writer_thread);
++                        bail!("TRACE_WRITER_READY_TIMEOUT: {error}")
++                    }
+                 },
+             }
++            let mut writer_thread = Some(writer_thread);
+             let (terminal_tx, terminal_rx) = mpsc::channel();
+             let (sampler_tx, sampler_rx) = mpsc::channel();
+             let (receipt_tx, receipt_rx) = mpsc::channel();
+@@ -660,7 +792,12 @@
+                 finalization_upload: None,
+                 finalization_ref: None,
+                 writer_rx,
++                writer_result_seen: false,
++                writer_thread: writer_thread.take(),
+                 sampler: Some(sampler),
++                archive_thread: None,
++                sampler_upload_thread: None,
++                receipt_thread: None,
+                 runtime_done: false,
+                 terminal_rx,
+                 terminal_tx,
+@@ -905,10 +1042,11 @@
+             })();
+             let _ = tx.send(result);
+         });
+-    if let Err(error) = spawn_result {
+-        let _ = spawn_failure_tx.send(Err(anyhow!(
++    match spawn_result {
++        Ok(handle) => session.archive_thread = Some(handle),
++        Err(error) => { let _ = spawn_failure_tx.send(Err(anyhow!(
+             "TRACE_ARTIFACT_ARCHIVE_THREAD_SPAWN_FAILED: {error}"
+-        )));
++        ))); }
+     }
+ }
+ 
+@@ -951,11 +1089,32 @@
+             })();
+             let _ = tx.send(result);
+         });
+-    if let Err(error) = spawn_result {
+-        let _ = spawn_failure_tx.send(Err(anyhow!(
++    match spawn_result {
++        Ok(handle) => session.sampler_upload_thread = Some(handle),
++        Err(error) => { let _ = spawn_failure_tx.send(Err(anyhow!(
+             "TRACE_SAMPLER_UPLOAD_THREAD_SPAWN_FAILED: {error}"
+-        )));
+-    }
++        ))); }
++    }
++}
++
++fn receipt_cleanup_allowed(
++    writer_joined: bool,
++    archive_complete: bool,
++    trace_complete: bool,
++    resources_complete: bool,
++) -> bool {
++    writer_joined && archive_complete && trace_complete && resources_complete
++}
++
++fn receipt_would_cleanup(trace: &TraceArtifacts, sampler: &SamplerArtifacts) -> bool {
++    let trace_complete = trace.complete;
++    let resources_complete = sampler.complete && sampler.artifact.is_some();
++    let archive_complete = trace.archive_complete
++        && has_required_trace_archives(&trace.artifacts, trace_complete)
++        && sampler.artifact.as_ref().is_some_and(|artifact| {
++            artifact.key.ends_with("/trace/target-process.jsonl")
++        });
++    archive_complete && trace_complete && resources_complete
+ }
+ 
+ fn start_receipt(
+@@ -966,6 +1125,7 @@
+ ) {
+     session.receipt_started = true;
+     let identity = session.identity.clone();
++    let writer_joined = session.writer_result_seen && session.writer_thread.is_none();
+     let trace_dir = session.trace_dir.clone();
+     let tx = session.receipt_tx.clone();
+     let spawn_failure_tx = tx.clone();
+@@ -989,7 +1149,7 @@
+                 if !trace_complete { errors.push("TRACE_CAPTURE_INCOMPLETE".into()); }
+                 if !resources_complete { errors.push("RESOURCE_CAPTURE_INCOMPLETE".into()); }
+                 if artifacts.len() > 64 { bail!("TRACE_RECEIPT_ARTIFACT_LIMIT_EXCEEDED") }
+-                if archive_complete && trace_complete && resources_complete {
++                if receipt_cleanup_allowed(writer_joined, archive_complete, trace_complete, resources_complete) {
+                     let work = trace_dir.parent().context("trace directory has no attempt parent")?;
+                     match fs::remove_dir_all(work) {
+                         Ok(()) => cleanup = true,
+@@ -1035,8 +1195,9 @@
+             })();
+             let _ = tx.send(result);
+         });
+-    if let Err(error) = spawn_result {
+-        let _ = spawn_failure_tx.send(Err(anyhow!("TRACE_RECEIPT_THREAD_SPAWN_FAILED: {error}")));
++    match spawn_result {
++        Ok(handle) => session.receipt_thread = Some(handle),
++        Err(error) => { let _ = spawn_failure_tx.send(Err(anyhow!("TRACE_RECEIPT_THREAD_SPAWN_FAILED: {error}"))); }
+     }
+ }
+ 
+@@ -1553,6 +1714,58 @@
+     use super::*;
+ 
+     #[test]
++    fn receipt_signal_before_thread_return_does_not_allow_replacement() {
++        let (sent_tx, sent_rx) = mpsc::channel();
++        let (release_tx, release_rx) = mpsc::channel();
++        let mut handle = Some(thread::spawn(move || {
++            sent_tx.send(()).unwrap();
++            release_rx.recv().unwrap();
++        }));
++        sent_rx.recv_timeout(Duration::from_secs(1)).unwrap();
++        assert!(!handle.as_ref().unwrap().is_finished());
++        assert!(!session_can_replace(true, handle.is_none()));
++        release_tx.send(()).unwrap();
++        let deadline = Instant::now() + Duration::from_secs(1);
++        while !handle.as_ref().unwrap().is_finished() && Instant::now() < deadline {
++            thread::yield_now();
++        }
++        assert!(reap_finished(&mut handle).unwrap());
++        assert!(handle.is_none());
++        assert!(session_can_replace(true, handle.is_none()));
++    }
++
++    #[test]
++    fn receipt_done_with_writer_still_live_is_not_retirement_ready() {
++        let (release_tx, release_rx) = mpsc::channel();
++        let mut writer = Some(thread::spawn(move || { release_rx.recv().unwrap(); }));
++        let receipt_done = true;
++        assert!(!writer.as_ref().unwrap().is_finished());
++        assert!(!session_can_replace(receipt_done, writer.is_none()));
++        release_tx.send(()).unwrap();
++        let deadline = Instant::now() + Duration::from_secs(1);
++        while !writer.as_ref().unwrap().is_finished() && Instant::now() < deadline {
++            thread::yield_now();
++        }
++        assert!(reap_finished(&mut writer).unwrap());
++        assert!(session_can_replace(receipt_done, writer.is_none()));
++    }
++
++    #[test]
++    fn writer_result_poll_is_idempotent_after_success() {
++        let writer_result_seen = true;
++        assert!(writer_result_seen);
++        // A completed success must not be overwritten by a second channel poll.
++        assert!(!writer_result_poll_needed(writer_result_seen));
++    }
++
++    #[test]
++    fn finalization_failure_cannot_cleanup_before_writer_join() {
++        assert!(!receipt_cleanup_allowed(false, true, true, true));
++        assert!(!receipt_cleanup_allowed(false, false, false, true));
++        assert!(receipt_cleanup_allowed(true, true, true, true));
++    }
++
++    #[test]
+     fn successful_writer_cannot_clear_an_earlier_finalization_failure() {
+         assert!(writer_completion_after_error(true, None));
+         assert!(!writer_completion_after_error(false, None));
+--- a/src/worker_chunk_ipc.rs
++++ b/src/worker_chunk_ipc.rs
+@@ -194,6 +194,8 @@
+ pub struct TraceControlCommand {
+     pub request: TraceControlRequest,
+     pub reply: SyncSender<io::Result<TraceControlReply>>,
++    /// Same finite deadline used by the IPC server while awaiting this reply.
++    pub deadline: std::time::Instant,
+ }
+ 
+ fn encode_frame(value: &impl Serialize) -> io::Result<Vec<u8>> {
+@@ -696,7 +698,7 @@
+                                             })?;
+                                         let (reply, receiver) = mpsc::sync_channel(1);
+                                         trace_sender
+-                                            .try_send(TraceControlCommand { request, reply })
++                                            .try_send(TraceControlCommand { request, reply, deadline })
+                                             .map_err(|error| match error {
+                                                 mpsc::TrySendError::Full(_) => io::Error::new(
+                                                     io::ErrorKind::WouldBlock,

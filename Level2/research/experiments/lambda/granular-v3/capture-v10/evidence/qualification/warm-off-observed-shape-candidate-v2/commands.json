@@ -1,0 +1,28 @@
+{
+  "classification": "OFFLINE_LOCAL_LOOPBACK_ONLY",
+  "helper_mmap_threshold_values_bytes": [
+    0,
+    131072
+  ],
+  "default_unsets_inherited_allocator_overrides": true,
+  "helper_environment_readback_required": true,
+  "worker_probe_receives_allocator_tunable": false,
+  "fresh_control_extra_argv": [
+    "--timeout-seconds",
+    "120",
+    "--rounds",
+    "2"
+  ],
+  "no_vm_preparer_or_launch_command": true,
+  "reuses_existing_probe_elf": true,
+  "warm_extra_argv": [
+    "--timeout-seconds",
+    "120",
+    "--rounds",
+    "20",
+    "--sampler-window-seconds",
+    "13",
+    "--helper-mmap-threshold-bytes",
+    "0"
+  ]
+}

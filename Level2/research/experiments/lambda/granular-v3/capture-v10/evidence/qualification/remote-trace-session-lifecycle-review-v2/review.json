@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "candidate": "remote-trace-session-lifecycle-candidate-v1",
+  "classification": "INDEPENDENT_SOURCE_ONLY_REVIEW_NOT_BUILD_OR_RUNTIME_EVIDENCE",
+  "source_sha256": {
+    "remote_trace_session.rs": "a6adcb4840f3facc569ba1a09b17e7835d38f5547720b8aff06edfb8a116fb78",
+    "worker_chunk_ipc.rs": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697",
+    "candidate.diff": "63bb29f964e3344a22916159f9eae11e7ab81977489c74c9339216e73bfd5a94"
+  },
+  "result": "SOURCE_REVIEW_WITH_ONE_LIFECYCLE_EXIT_GAP_AND_ONE_DOCUMENTATION_SCOPE_MISMATCH",
+  "findings": [
+    {
+      "severity": "P1",
+      "title": "Owner exit drops retained child JoinHandles without final bounded drain",
+      "evidence": "remote_trace_session.rs:450-451, 660-664. The run loop exits when stop is set or commands disconnect and returns directly. The active Session and startup_threads then drop their JoinHandles; Rust JoinHandle drop detaches rather than joins. This leaves any still-running writer/archive/sampler-upload/receipt/startup worker outside the owner lifecycle, despite tracking the handles during normal operation.",
+      "impact": "At shutdown, task ownership/reaping is not guaranteed; workers can outlive the session owner and cleanup/status finalization can remain incomplete.",
+      "recommendation": "Add a shutdown path bounded by the established shutdown deadline that continues draining result state and joins only finished tasks; if any remain at deadline, record incomplete/unjoined state and avoid claiming full cleanup."
+    },
+    {
+      "severity": "P2",
+      "title": "Begin wait wording is broader than implemented behavior",
+      "evidence": "README.md says a different Begin waits for joined ownership within the RPC deadline. remote_trace_session.rs:424-433 only treats an active session as pending when receipt_done is already true. When receipt_done is false, begin_reap_ready returns immediately and handle at lines 689-697 preserves TRACE_SESSION_ALREADY_ACTIVE. This preserves the intended rejection of a still-active session and avoids blocking owner progress while receipt events need polling; it does not wait for an in-progress receipt to settle.",
+      "impact": "The candidate documentation overstates when a different Begin is delayed/reaped.",
+      "recommendation": "Narrow README wording to say the deadline bounds reaping after receipt outcome has been observed; a session whose receipt is still in progress remains active and Begin is rejected."
+    }
+  ],
+  "checks": {
+    "writer_result_poll_idempotent": "PASS: result_seen is set for success/error/disconnect and subsequent polls return early",
+    "startup_failure_handle_retention": "PASS: all four readiness outcomes retain writer handle in startup_threads; finished handles are joined, live handles block later Begin",
+    "post_result_joins": "PASS: joins require is_finished; session reaping joins writer after result, archive/sampler after their completion, receipt after receipt_done",
+    "receipt_error_and_cleanup": "PASS: incomplete writer/finalization outcomes cannot satisfy cleanup predicate; cleanup requires writer joined plus archive, trace, resources complete",
+    "instrumentation_and_limits": "PASS: source diff changes lifecycle/IPC deadline plumbing only; manifest retains instrumentation and telemetry caps, original 10s ready and 100ms failure waits",
+    "deadline": "PASS_WITH_SCOPE_NOTE: propagated existing RPC deadline bounds reaping loop; does not change existing readiness timeout",
+    "execution": "NOT_RUN: no tests, compilation, build, VM, SDK, or cloud operation"
+  },
+  "scope": "Read-only review of frozen candidate source, diff, manifest, and README. Candidate files untouched."
+}

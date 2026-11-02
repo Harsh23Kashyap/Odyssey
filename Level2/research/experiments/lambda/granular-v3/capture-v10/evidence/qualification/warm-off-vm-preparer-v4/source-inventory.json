@@ -1,0 +1,16 @@
+{
+  "candidate_id": "warm-off-vm-preparer-v4",
+  "files": [
+    {
+      "bytes": 1338,
+      "path": "README.md",
+      "sha256": "fc1d366f4349522074d72918022c57897352f1a76c586096555384aca7ef8cfd"
+    },
+    {
+      "bytes": 10868,
+      "path": "prepare.py",
+      "sha256": "984b120c98153a2baa123d8cca99cca764616dbfb6499f3989d2dde8423ee6a9"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}

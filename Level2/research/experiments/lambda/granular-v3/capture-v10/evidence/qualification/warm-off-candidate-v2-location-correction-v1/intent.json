@@ -1,0 +1,19 @@
+{
+  "status": "STARTED",
+  "from": "evidence/qualification/warm-off-vm-preparer-v4/warm-off-run003-diagnostic/observed-shape-candidate-v2",
+  "to": "evidence/qualification/warm-off-observed-shape-candidate-v2",
+  "reason": "New candidate was incorrectly added inside already-prepared manifest tree; move only new folder and preserve every byte",
+  "files": {
+    "run-profile.json": "75e127aa18c1ec70fd8a5ffb40f327acc947deb55c9859850ddecdd14b6be709",
+    "source-inventory.json": "5f8496e2c070a26f8380767101f93d3af95389d3d5891b003a0f8486f0957485",
+    "commands.json": "eed68d784a948e19a15a493e887c58934ca2bd02429e7b2de64e95913d1fdab1",
+    "README.md": "fc9f425e553e2e98cdbd674a2b164741fcf1f64781327ac86e62a7ecba8376fb",
+    "candidate-manifest.json": "57dfacf4e6172b273861939e5576cc0e4d6f6e6ba76d07afe87a81688fed86d9",
+    "tools/compare_reports.py": "e4de1cbfa74e185b6f9c7c433e07bae27fc501e3206e60149e826fb50b2dd1f0",
+    "tools/allocator_failure_interval.py": "c1e63d480199e179321f180bb98aa985860573e5ba0c7fbef2e6a75168d7e364",
+    "fixture/warm_off_protocol_fixture.py": "4d4388f6425ff004b8d1f458246280c128fd77e4a663c4ed983f54e6efde8baa",
+    "fixture/observed_artifact_shape.py": "38eccfc87eb9cdac043a9a6cc733e4104450367be800031238bef5e61c52fe5d",
+    "tests/test_candidate.py": "e52ee359d0ef050271547ccdb101b4d9934e19ad89a586c2eaef624e9dff551b",
+    "tests/test_failure_persistence.py": "c95efa8b7724558e80a93255063d696e4de654efc585a2c64e65ad28518ae3a0"
+  }
+}

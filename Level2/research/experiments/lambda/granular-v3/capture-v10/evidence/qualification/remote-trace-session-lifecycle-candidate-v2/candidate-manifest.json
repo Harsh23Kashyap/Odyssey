@@ -1,0 +1,41 @@
+{
+  "candidate_diff": {
+    "path": "candidate.diff",
+    "sha256": "a3ecd03f160c76b6bbf6874d78a06286f41efa9212e9c6437aa3b2c3b0081df1"
+  },
+  "candidate_id": "remote-trace-session-lifecycle-candidate-v2",
+  "classification": "ISOLATED_SOURCE_CANDIDATE_NOT_BUILT_NOT_DEPLOYED",
+  "instrumentation_removed": false,
+  "parent_candidate": "remote-trace-session-lifecycle-candidate-v1",
+  "qualification_state": "SOURCE_CANDIDATE_ONLY_NO_BUILD_NO_VM_NO_DEPLOY",
+  "readme": {
+    "path": "README.md",
+    "sha256": "1b7398ed6ff04c5ae5465b2fa80003e9cc5212041eb657205ce4338179774f21"
+  },
+  "schema_version": 1,
+  "source_closure": {
+    "path": "source-closure.json",
+    "sha256": "d04035960a376401ab4b6248c30470ae7f156096f9294a720bf2cae147993c8a"
+  },
+  "source_files": {
+    "remote_trace_session.rs": {
+      "path": "source/remote_trace_session.rs",
+      "sha256": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49"
+    },
+    "worker_chunk_ipc.rs": {
+      "path": "source/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    }
+  },
+  "telemetry_caps_changed": false,
+  "tests": {
+    "compiled_or_run": false,
+    "delayed_owned_thread_shutdown_drain": true,
+    "finite_shutdown_deadline_exit": true,
+    "receipt_in_progress_blocks_replacement": true
+  },
+  "timeouts": {
+    "new_timeout_added": false,
+    "uses_existing_shared_deadline_remaining": true
+  }
+}

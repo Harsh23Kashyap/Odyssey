@@ -1,0 +1,7 @@
+{
+  "status": "NEW_REVIEW_REVISION_PRESERVED_PRIOR_FROZEN_REVIEW_RESTORED",
+  "original_path": "evidence/qualification/remote-trace-session-lifecycle-review-v1/review.json",
+  "prior_sha256": "c03c06d418a9f49fd1a3ad3d9b597eaf550e39ab58a8d5ec29f21a2423033c3d",
+  "new_revision_sha256": "52371f02a809da65ff1b4c1da2656bb44db5a4f83e748ebe678a2b2be7207e85",
+  "reason": "Agent overwrote a historical review path; retain both exact byte versions with new revision identity"
+}

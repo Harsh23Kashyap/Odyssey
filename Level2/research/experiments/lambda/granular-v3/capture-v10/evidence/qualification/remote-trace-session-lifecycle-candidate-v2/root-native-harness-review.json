@@ -1,0 +1,14 @@
+{
+  "status": "ROOT_IN_FLIGHT_DIAGNOSTIC_SOURCE_REVALIDATION_PASSED",
+  "runner_sha256": "63ad2687917be4d410cc04bb9f62aac3e73ea831f76cdbbd80072505581d1901",
+  "harness_manifest_sha256": "321b428f8b2a39e442771ffae8a67ebb7fb7a0b32da5ae21944e35453a0590b1",
+  "actual_s3_module": true,
+  "source_substitutions": [
+    "remote_trace_session.rs",
+    "worker_chunk_ipc.rs"
+  ],
+  "locked_package_ids_subset": true,
+  "free_before_bytes": 52813758464,
+  "scope": "Native diagnostic tests only; canonical release and Linux memory qualification still required",
+  "review_order_incident": "Initial stale runner pin review failed; local command batch proceeded before inspection; this actual source revalidation is after compilation began, not prelaunch admission"
+}

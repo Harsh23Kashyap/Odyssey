@@ -1,0 +1,11 @@
+{
+  "status": "THREE_COPIED_COMPILER_CACHE_DIRECTORIES_REMOVED",
+  "directories": [
+    "evidence/qualification/remote-trace-session-lifecycle-candidate-v1/native-test-closure-v1/crates/granular-trace/target",
+    "evidence/qualification/remote-trace-session-lifecycle-candidate-v1/native-test-closure-v1/crates/telemetry-fixed-heap/target",
+    "evidence/qualification/remote-trace-session-lifecycle-candidate-v1/native-test-closure-v1/crates/telemetry-shared-ring/target"
+  ],
+  "logical_bytes": 274346724,
+  "free_after_bytes": 52761935872,
+  "source_hashes_unchanged": true
+}

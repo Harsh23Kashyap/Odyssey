@@ -1,0 +1,52 @@
+{
+  "candidate_id": "warm-off-observed-shape-followup-v2",
+  "files": [
+    {
+      "bytes": 3405,
+      "path": "README.md",
+      "sha256": "fc9f425e553e2e98cdbd674a2b164741fcf1f64781327ac86e62a7ecba8376fb"
+    },
+    {
+      "bytes": 630,
+      "path": "commands.json",
+      "sha256": "eed68d784a948e19a15a493e887c58934ca2bd02429e7b2de64e95913d1fdab1"
+    },
+    {
+      "bytes": 2159,
+      "path": "fixture/observed_artifact_shape.py",
+      "sha256": "38eccfc87eb9cdac043a9a6cc733e4104450367be800031238bef5e61c52fe5d"
+    },
+    {
+      "bytes": 82154,
+      "path": "fixture/warm_off_protocol_fixture.py",
+      "sha256": "4d4388f6425ff004b8d1f458246280c128fd77e4a663c4ed983f54e6efde8baa"
+    },
+    {
+      "bytes": 1986,
+      "path": "run-profile.json",
+      "sha256": "75e127aa18c1ec70fd8a5ffb40f327acc947deb55c9859850ddecdd14b6be709"
+    },
+    {
+      "bytes": 2556,
+      "path": "tests/test_candidate.py",
+      "sha256": "e52ee359d0ef050271547ccdb101b4d9934e19ad89a586c2eaef624e9dff551b"
+    },
+    {
+      "bytes": 3211,
+      "path": "tests/test_failure_persistence.py",
+      "sha256": "c95efa8b7724558e80a93255063d696e4de654efc585a2c64e65ad28518ae3a0"
+    },
+    {
+      "bytes": 1594,
+      "path": "tools/allocator_failure_interval.py",
+      "sha256": "c1e63d480199e179321f180bb98aa985860573e5ba0c7fbef2e6a75168d7e364"
+    },
+    {
+      "bytes": 3284,
+      "path": "tools/compare_reports.py",
+      "sha256": "e4de1cbfa74e185b6f9c7c433e07bae27fc501e3206e60149e826fb50b2dd1f0"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_AND_LOCAL_REGRESSION_TESTS_ONLY_NOT_PREPARED_NOT_BUILT_NOT_RUN_IN_VM"
+}

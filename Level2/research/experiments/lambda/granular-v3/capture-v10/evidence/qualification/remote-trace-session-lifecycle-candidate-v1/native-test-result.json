@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--features",
+    "lambda",
+    "--bin",
+    "telemetry-extension"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/remote-trace-session-lifecycle-candidate-v1/native-test-closure-v1",
+  "disk_floor_bytes": 51539607552,
+  "exit_code": -15,
+  "floor_breached": true,
+  "free_after_bytes": 51539460096,
+  "free_before_bytes": 53160890368,
+  "free_min_observed_bytes": 51539464192,
+  "production_binary_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target/debug/telemetry-extension",
+  "production_binary_sha256_unchanged": true
+}

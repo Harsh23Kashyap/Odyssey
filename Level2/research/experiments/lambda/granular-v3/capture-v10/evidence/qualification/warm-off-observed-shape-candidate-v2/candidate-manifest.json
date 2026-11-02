@@ -1,0 +1,32 @@
+{
+  "aws_sdk_or_cloud_dispatch": false,
+  "candidate_id": "warm-off-observed-shape-followup-v2",
+  "changes": [
+    "settlement exception target renamed",
+    "failed Begin row persisted before and after bounded settlement",
+    "atomic partial-round JSON replacement",
+    "helper-only optional glibc mmap threshold 0 or 131072 with proc environ readback"
+  ],
+  "classification": "ISOLATED_OFFLINE_DIAGNOSTIC_SOURCE_CANDIDATE_ONLY",
+  "parent_candidate_id": "warm-off-observed-shape-followup-v1",
+  "production_tuning_claim": false,
+  "schema_version": 1,
+  "source_inventory": {
+    "bytes": 1629,
+    "path": "source-inventory.json",
+    "sha256": "5f8496e2c070a26f8380767101f93d3af95389d3d5891b003a0f8486f0957485"
+  },
+  "test_action_id": "9550a2a629db4858a534dc33e6d8834c",
+  "test_status": "9 tests passed",
+  "unchanged": {
+    "events_per_round": 0,
+    "helper_allocator_cap_bytes": 32505856,
+    "production_helper_source": true,
+    "rlimit_as_bytes": 41943040,
+    "telemetry_budget_bytes": 8388608,
+    "warm_sampler_seconds": 13,
+    "worker_heap_bytes": 16777216,
+    "worker_probe_elf": true
+  },
+  "vm_preparation_or_launch_included": false
+}
