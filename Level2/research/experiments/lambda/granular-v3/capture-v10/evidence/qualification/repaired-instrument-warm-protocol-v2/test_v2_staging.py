@@ -8,6 +8,7 @@ def load(path,name):
  spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
 stage=load(HERE/"stage_input_bundle_v2.py","stage_v2_under_test")
 prep=load(HERE/"prepare_vm_sources_v2.py","prep_v2_under_test")
+member_verifier=load(HERE/"source/verify_python_overlay_members.py","overlay_members_under_test")
 fixture=v1/"source/pressure_fixture.py"
 class V2StagingTests(__import__("unittest").TestCase):
  def test_actual_fixture_source_paths_are_present_in_frozen_closure(self):
@@ -20,13 +21,44 @@ class V2StagingTests(__import__("unittest").TestCase):
   normalized={"source-root/"+p for p in paths}
   self.assertTrue(normalized.issubset(frozen),sorted(normalized-frozen))
   self.assertEqual(len(normalized),27)
+ def test_trusted_member_verifier_checks_tiny_overlay_and_rejects_corruption(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);overlay=root/"overlay";(overlay/"pkg").mkdir(parents=True)
+   payload=b"known overlay member";member=overlay/"pkg"/"module.py";member.write_bytes(payload);member.chmod(0o644)
+   manifest={"entries":[{"type":"directory","path":"pkg","bytes":0,"mode":"0o755","sha256":None},
+    {"type":"file","path":"pkg/module.py","bytes":len(payload),"mode":"0o644","sha256":hashlib.sha256(payload).hexdigest()}]}
+   raw=json.dumps(manifest,sort_keys=True).encode();(overlay/"overlay-files.sha256.json").write_bytes(raw)
+   output=root/"out";output.mkdir();receipt=output/"verified.json"
+   result=member_verifier.verify(overlay,receipt,hashlib.sha256(raw).hexdigest())
+   self.assertEqual(result["status"],"OVERLAY_MEMBERS_VERIFIED")
+   self.assertEqual((result["verified_files"],result["verified_directories"]),(1,1))
+   member.write_bytes(b"changed overlay member")
+   with self.assertRaisesRegex(ValueError,"OVERLAY_SIZE_MISMATCH|OVERLAY_SHA256_MISMATCH"):
+    member_verifier.verify(overlay,output/"rejected.json",hashlib.sha256(raw).hexdigest())
+ def test_v11_guest_verifies_overlay_with_system_python_before_docker_and_runtime_smoke(self):
+  guest=prep.render_guest_run();seed=prep.render_seed("on-warm20")
+  outer=guest.index('"$SYSTEM_PYTHON" "$TOOLS/verify_python_overlay_members.py"')
+  docker=guest.index("docker load --input")
+  workload=guest.index('"$python" /qualification/run_matrix.py')
+  runtime=guest.index('"$python" /tools/verify_python_overlay.py')
+  self.assertLess(outer,docker);self.assertLess(docker,guest.index("docker run"))
+  self.assertLess(runtime,workload)
+  self.assertIn('--output "$RESULTS/overlay-member-verification.json"',guest)
+  self.assertIn('/output/python-runtime-probe-from-verified-overlay.json',guest)
+  self.assertIn('test -e /var/lib/edinburgh-x86-qualification/test-done',seed)
+  self.assertLess(seed.index("test-done"),seed.index("mount -t 9p"))
+ def test_v11_tools_manifest_pins_exact_original_and_derived_verifiers(self):
+  manifest=prep.overlay_tools_manifest();files={row["path"]:row for row in manifest["files"]}
+  self.assertEqual(files["verify_python_overlay.py"]["sha256"],"9a8510e6a4139f54d70a56ee167a1bc72c1fcaa07fb4044bab2d6b753bda94d6")
+  self.assertEqual(files["verify_python_overlay_members.py"]["sha256"],hashlib.sha256((HERE/"source/verify_python_overlay_members.py").read_bytes()).hexdigest())
+  self.assertEqual(files["verify_python_overlay_members.py"]["derived_from_sha256"],files["verify_python_overlay.py"]["sha256"])
  def test_guest_sets_python_runtime_and_extension_mount(self):
   guest=prep.render_guest_run()
   self.assertIn("--env PYTHONHOME=/var/lang",guest);self.assertIn("--env LD_LIBRARY_PATH=/var/lang/lib",guest)
   self.assertIn("src=$CANDIDATE/telemetry-extension/bootstrap,dst=/opt/granular-telemetry/telemetry-extension,readonly",guest)
   self.assertIn("/qualification/source-root/python",guest)
- def test_generated_v10_shell_templates_are_syntax_valid_and_executable(self):
-  root=HERE/"vm-source-templates-v10"
+ def test_generated_v11_shell_templates_are_syntax_valid_and_executable(self):
+  root=HERE/"vm-source-templates-v11"
   for name in ("guest-run.sh","launch-host.sh","make-seed-iso.sh","run_al2023_no_nic.sh"):
    path=root/name
    self.assertTrue(path.is_file())
@@ -37,6 +69,9 @@ class V2StagingTests(__import__("unittest").TestCase):
   plan=json.loads((root/"host-launch-plan.json").read_text())
   self.assertEqual(plan["status"],"SCRIPTS_GENERATED_NOT_STAGED_NOT_LAUNCHED")
   self.assertEqual(plan["vm_guard_seconds"],1800)
+  tools=root/"tools";tools_manifest=json.loads((tools/"tools-manifest.json").read_text())
+  for row in tools_manifest["files"]:
+   self.assertEqual(hashlib.sha256((tools/row["path"]).read_bytes()).hexdigest(),row["sha256"])
  def test_tls_receipt_contract_executes_and_never_archives_private_key(self):
   guest=prep.render_guest_run();src=guest.split("<<'PYTLS'\n",1)[1].split("\nPYTLS",1)[0]
   with tempfile.TemporaryDirectory() as td:
