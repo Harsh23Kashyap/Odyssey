@@ -1,0 +1,16 @@
+{
+  "action_id": "ca077b7116dc4cd49045205f73bc3637",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport importlib.util,json\np=Path('evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/assemble.py')\nspec=importlib.util.spec_from_file_location('assembler_actual_partial_check',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\ntry:m._raw_archives(Path.cwd())\nexcept m.Refusal as e:\n print(json.dumps({'status':'EXPECTED_PENDING','reason':str(e),'cloud_called':False,'candidate_written':False}))\n if not str(e).startswith(('RAW_ARCHIVE_RUN_ROOT_MISSING:','RAW_ARCHIVE_PROOF_CANDIDATE_COUNT:')): raise\nelse:raise RuntimeError('Unexpected complete archive set')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793676432447095000,
+  "status": "STARTED",
+  "why": "Check existing Q6 and ON-warm archive descriptor paths and restore mapping before pending raw proofs"
+}

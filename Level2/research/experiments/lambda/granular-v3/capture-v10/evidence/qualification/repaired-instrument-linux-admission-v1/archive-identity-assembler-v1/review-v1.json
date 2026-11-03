@@ -1,0 +1,51 @@
+{
+  "limitations": [
+    "No complete assembly was possible because the required remote archive proof objects do not yet exist locally.",
+    "Unit tests use synthetic proof fixtures and do not establish qualification.",
+    "No AWS request, candidate assembly, qualification issuance, or gate mutation was performed in this review."
+  ],
+  "review_findings": {
+    "exact_10_raw_archives_including_q6_onwarm_and_eight_planned_jobs": true,
+    "exact_36_source_shards_and_member_union_checked_by_assembler_and_validator": true,
+    "fault_run_id_aliases_explicit": true,
+    "fixed_current_source_build_manifest_and_control_v3": true,
+    "no_concrete_blocker_found": true,
+    "proof_discovery_precedes_output_creation": true,
+    "q6_expected_bucket_key_bound_to_identity_map": true,
+    "q6_native_full_object_method_separate_and_no_get_claim": true,
+    "reserved_path_and_symlink_component_rejection": true,
+    "stream_archives_require_full_get_single_full_get_and_source_retained": true
+  },
+  "reviewed_utc_date": "2026-11-03",
+  "reviewer": "Codex independent read-only review",
+  "schema": "archive-identity-assembler-independent-review-v1",
+  "scope": "Read-only review of fixed current candidate archive identity assembler; no AWS, issuance, gate writes, or candidate assembly.",
+  "source_pins": {
+    "README.md": "1bd918fbc4ecb0c6d9e83e1185a7c6eb5b21f5c84e60a4fa166941b284ea1be7",
+    "assemble.py": "02d8a68ee6a73dd4f8d240621fad2733b4662cfdf58c1c40067cc2e60b1b2fba",
+    "test_assemble.py": "b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab"
+  },
+  "status": "GO_SOURCE_ONLY_ASSEMBLER_READINESS",
+  "verification": {
+    "actual_absent_proof_refusal": {
+      "action_id": "8309f8f0d4fe431787e74336e491b33e",
+      "result": "REFUSED RUN_ROOT_MISSING before candidate/output directory creation"
+    },
+    "author_preflight": {
+      "action_id": "f3f086e61e7a4373a030a481187fe234",
+      "result": "read-only metadata binding check; 36/36 source proofs missing; control missing; 0/8 raw proofs"
+    },
+    "q6_onwarm_descriptor_check": {
+      "action_id": "ca077b7116dc4cd49045205f73bc3637",
+      "result": "EXPECTED_PENDING RAW_ARCHIVE_PROOF_CANDIDATE_COUNT:off-warm20-run001:0; cloud_called=false; candidate_written=false"
+    },
+    "read_only_metadata_preflight": {
+      "action_id": "1f215785a0394a93b85031ac513d4ae8",
+      "result": "36 shard manifests/reviews and control plus 8 raw jobs checked; 36 source proofs missing, control proof missing, 0/8 raw proofs present; no output writes"
+    },
+    "synthetic_tests": {
+      "action_id": "3fb64893a8d24326aa6bcc29d4949330",
+      "result": "6/6 passed"
+    }
+  }
+}

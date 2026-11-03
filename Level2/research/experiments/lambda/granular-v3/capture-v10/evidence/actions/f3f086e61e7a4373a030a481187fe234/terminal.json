@@ -1,0 +1,21 @@
+{
+  "action_id": "f3f086e61e7a4373a030a481187fe234",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/assemble.py",
+    "--preflight"
+  ],
+  "completed_utc_ns": 1793676388957148000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 520354333,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793676388435822000,
+  "status": "SUCCEEDED",
+  "why": "Read-only preflight all 36 source shard reviews, control manifest/review, and eight raw archive manifest/review bindings with existing proof counts; no output writes."
+}

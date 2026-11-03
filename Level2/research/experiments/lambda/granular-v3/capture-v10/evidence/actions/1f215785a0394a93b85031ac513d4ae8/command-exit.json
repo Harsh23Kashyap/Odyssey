@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/assemble.py",
+    "--preflight"
+  ],
+  "completed_utc_ns": 1793676396609612000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "806d3e38e62f6274aea0df2915507fad72f17d413d7ea3ba9a57175d681bb146"
+}

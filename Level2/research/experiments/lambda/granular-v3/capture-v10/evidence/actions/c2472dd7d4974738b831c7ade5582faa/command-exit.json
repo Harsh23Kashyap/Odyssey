@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/review-v1.json\");b=p.read_bytes();p.write_bytes(b[:-2]+b\"\\n\" if b.endswith(b\"\\\\n\") else b)"
+  ],
+  "completed_utc_ns": 1793676497762870000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/review-v1.json\");b=p.read_bytes();p.write_bytes(b[:-2]+b\"\\n\" if b.endswith(b\"\\\\n\") else b)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793676497741206000,
+  "status": "STARTED"
+}

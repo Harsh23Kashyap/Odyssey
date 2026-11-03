@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport importlib.util,json\np=Path('evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/assemble.py')\nspec=importlib.util.spec_from_file_location('assembler_actual_partial_check',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\ntry:m._raw_archives(Path.cwd())\nexcept m.Refusal as e:\n print(json.dumps({'status':'EXPECTED_PENDING','reason':str(e),'cloud_called':False,'candidate_written':False}))\n if not str(e).startswith(('RAW_ARCHIVE_RUN_ROOT_MISSING:','RAW_ARCHIVE_PROOF_CANDIDATE_COUNT:')): raise\nelse:raise RuntimeError('Unexpected complete archive set')\n"
+  ],
+  "completed_utc_ns": 1793676432495842000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1f4ca6f3e3ce5297ecf4df28ea9342d5494e40bed55353624e8623dfb410d120"
+}

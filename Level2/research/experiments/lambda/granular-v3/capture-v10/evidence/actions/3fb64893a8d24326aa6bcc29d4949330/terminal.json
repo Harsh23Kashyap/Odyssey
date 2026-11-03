@@ -1,0 +1,26 @@
+{
+  "action_id": "3fb64893a8d24326aa6bcc29d4949330",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1",
+    "-p",
+    "test_assemble.py"
+  ],
+  "completed_utc_ns": 1793676384994454000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 57187292,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793676384936404000,
+  "status": "SUCCEEDED",
+  "why": "Final assembler unit tests for strict proof matching, namespace digest aliases, and safe directory traversal; no candidate output."
+}

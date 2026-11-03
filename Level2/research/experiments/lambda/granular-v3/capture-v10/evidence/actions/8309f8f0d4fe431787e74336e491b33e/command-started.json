@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/assemble.py",
+    "--output-dir",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/archive-identity-assembler-v1/actual-pending-check-v1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793676155752126000,
+  "status": "STARTED"
+}
