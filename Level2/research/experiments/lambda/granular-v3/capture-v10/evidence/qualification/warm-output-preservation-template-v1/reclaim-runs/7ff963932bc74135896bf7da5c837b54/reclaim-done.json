@@ -1,0 +1,16 @@
+{
+  "archive_bucket": "harsh-lambda-full-v1-356764711652",
+  "archive_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-warm20/on-warm20-run007/53038f75ef974044a20d6557db166305/fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f/output.tar.gz",
+  "archive_sha256": "60a4501d41972292af8a4753d90e8035c7708086adaae7bd3a17bcd2d0afaf0f",
+  "build_admission": false,
+  "hard_free_space_after": 54805417984,
+  "inventory_sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734",
+  "remaining_nonselected_files_verified": true,
+  "remote_proof_sha256": "ed1a7b389bb0510c2fcff0921834a10679ffebb15363186afa73ac59bdf33a49",
+  "removed_file_count": 326,
+  "removed_logical_bytes": 220047983,
+  "run_id": "on-warm20-run007",
+  "scenario_id": "on-warm20",
+  "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output",
+  "status": "EXACT_REVIEWED_WARM_CACHE_MEMBERS_RECLAIMED"
+}

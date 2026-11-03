@@ -1,0 +1,21 @@
+{
+  "archive_bytes": 17231936,
+  "archive_sha256": "60a4501d41972292af8a4753d90e8035c7708086adaae7bd3a17bcd2d0afaf0f",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "inventory_sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-warm20/on-warm20-run007/53038f75ef974044a20d6557db166305/fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f/output.tar.gz",
+  "manifest_sha256": "fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f",
+  "reclaimer_sha256": "638887147fa3199629d4b9459ce7397f6e5611775097e7591f029a4ab697e30d",
+  "remote_proof_sha256": "ed1a7b389bb0510c2fcff0921834a10679ffebb15363186afa73ac59bdf33a49",
+  "root_note": "Exact cache copies only after all466member and compressedSHA fullGET proof; mainreport, logs, controlreceipts and canonicalproductionbinaries remain local.",
+  "root_review_sha256": "1b653055c3634b28de3509b20912608bfa8d6a14a2a76d8bfebe8bbcd9ec2bfd",
+  "run_id": "on-warm20-run007",
+  "scenario_id": "on-warm20",
+  "selected_bytes": 220047983,
+  "selected_count": 326,
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output",
+  "source_dev": 16777231,
+  "source_inode": 131505965,
+  "status": "ROOT_APPROVED_EXACT_WARM_BODY_RECLAIM"
+}

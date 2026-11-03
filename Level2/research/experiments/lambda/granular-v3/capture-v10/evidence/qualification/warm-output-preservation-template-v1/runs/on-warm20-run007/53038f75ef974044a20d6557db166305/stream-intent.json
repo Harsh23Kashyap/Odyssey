@@ -1,0 +1,26 @@
+{
+  "archive_created": false,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "buffer_bytes": 8388608,
+  "expected_owner": "356764711652",
+  "file_count": 466,
+  "identity": {
+    "account": "356764711652",
+    "arn_suffix": "user/harsh"
+  },
+  "inventory_sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-warm20/on-warm20-run007/53038f75ef974044a20d6557db166305/fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f/output.tar.gz",
+  "manifest_file_sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734",
+  "manifest_sha256": "fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f",
+  "max_archive_bytes": 536870912,
+  "root_review_sha256": "1b653055c3634b28de3509b20912608bfa8d6a14a2a76d8bfebe8bbcd9ec2bfd",
+  "run_id": "on-warm20-run007",
+  "scenario_id": "on-warm20",
+  "selected_bytes": 220047983,
+  "selected_count": 326,
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output",
+  "source_bytes": 230777349,
+  "source_retained": true,
+  "status": "STARTED"
+}

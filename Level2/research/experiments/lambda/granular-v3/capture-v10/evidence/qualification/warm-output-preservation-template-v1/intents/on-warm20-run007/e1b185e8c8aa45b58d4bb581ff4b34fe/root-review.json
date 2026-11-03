@@ -1,0 +1,62 @@
+{
+  "file_count": 466,
+  "host_action": "7324c3cd6f624132a26d1d0463fd64f7",
+  "host_action_receipt_sha256": "fea28ec6a648f06115b791ddc944b59dd03d38f3e33850418199551e70d396a1",
+  "manifest_sha256": "fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f",
+  "namespace": "repaired-instrument-warm-protocol-v2",
+  "reviewed_code_sha256": {
+    "archive_core.py": "76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f",
+    "prepare.py": "6705f7962343f3f5a3b9edba37e9245dbf1728422dd4a0fd08f796ba086f8dbc",
+    "preserve.py": "cc23644f6f8a216918d19b9dfd641577ec3b65c5efbdb9bc166832110610b654",
+    "reclaim.py": "638887147fa3199629d4b9459ce7397f6e5611775097e7591f029a4ab697e30d",
+    "scope.py": "aeb97e46702585a9dcb305350ffac4853929b906895a4379df1ab8fb37464ba6",
+    "verify.py": "a0f05168a4cb39b141ccaccb6106f5dc21aece810253d06662bca9d736340ad0"
+  },
+  "root_review_note": "Read source, shared proof/reclaim integration tests, exact20-round terminal assessment and all466file inventory; preserve full archive before selectedcache copies are offloaded.",
+  "run_id": "on-warm20-run007",
+  "scenario_id": "on-warm20",
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source_bytes": 230777349,
+  "source_dev": 16777231,
+  "source_fixture_sha256": "41e21801d4f65c1dca8d02bb41ddf17007ce5bbafdcaeb6a76bd748e99e7b444",
+  "source_inode": 131505965,
+  "source_rel": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output",
+  "status": "ROOT_APPROVED_WARM_OUTPUT_PRESERVATION_SCOPE",
+  "terminal_receipts": [
+    {
+      "category": "container",
+      "path": "container-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "category": "guest_exit",
+      "path": "guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "category": "guest",
+      "path": "guest-exit-receipt.json",
+      "sha256": "65cd4bc9e848fce799e5105b781f7de81d6e7afeb4d08e4f44dc8874fb57ba7b"
+    },
+    {
+      "category": "copy_status",
+      "path": "results-copy-status.json",
+      "sha256": "099d356b180ecff52ec1713ff820857a1ed077632c6b87409ff9d1ff5697af9c"
+    },
+    {
+      "category": "matrix",
+      "path": "scenario/matrix-receipt.json",
+      "sha256": "b532a3c416f75552fdac974808d91667dc9d34f1c50ff2e6f9ad3e6417d131e8"
+    },
+    {
+      "category": "scenario_report",
+      "path": "scenario/on-warm20/capture/report.json",
+      "sha256": "6a33c75dcea18d0562663d24848b31140a4186b33293ff1b4e7c7f33cddb1dc8"
+    },
+    {
+      "category": "runner",
+      "path": "scenario/on-warm20/runner-receipt.json",
+      "sha256": "34d02176bbf1c198752223637c1869cbe67e635882481c7ce9ea6dd80d085a4c"
+    }
+  ]
+}

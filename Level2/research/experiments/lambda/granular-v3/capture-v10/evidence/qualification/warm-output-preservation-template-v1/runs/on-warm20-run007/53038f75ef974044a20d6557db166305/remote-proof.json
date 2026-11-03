@@ -1,0 +1,29 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 17231936,
+  "etag": "\"7f7fb3d7f40fb5b0c09cd6fb8aeb8095-3\"",
+  "file_count": 466,
+  "identity": {
+    "account": "356764711652",
+    "arn_suffix": "user/harsh"
+  },
+  "inventory_sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-warm20/on-warm20-run007/53038f75ef974044a20d6557db166305/fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f/output.tar.gz",
+  "manifest_file_sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734",
+  "manifest_sha256": "fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f",
+  "offload_performed": false,
+  "range": "FULL_GET",
+  "request_id": "YDX5MPE5GBMSH4TW",
+  "root_review_sha256": "1b653055c3634b28de3509b20912608bfa8d6a14a2a76d8bfebe8bbcd9ec2bfd",
+  "run_id": "on-warm20-run007",
+  "scenario_id": "on-warm20",
+  "selected_bytes": 220047983,
+  "selected_count": 326,
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "sha256": "60a4501d41972292af8a4753d90e8035c7708086adaae7bd3a17bcd2d0afaf0f",
+  "single_full_get": true,
+  "source_bytes": 230777349,
+  "source_retained": true,
+  "status": "REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED",
+  "version_id": null
+}

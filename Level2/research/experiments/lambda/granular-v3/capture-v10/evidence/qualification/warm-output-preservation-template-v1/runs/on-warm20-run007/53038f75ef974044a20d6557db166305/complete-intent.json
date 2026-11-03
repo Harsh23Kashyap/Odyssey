@@ -1,0 +1,22 @@
+{
+  "bytes": 17231936,
+  "part_count": 3,
+  "parts": [
+    {
+      "ChecksumSHA256": "IsuV5GqCFnznXeXGhCSuLoxQZ+Fcvbv5Y8qZo2yZkNQ=",
+      "ETag": "\"a15b24d6f49fd4762ca2e79d74aac031\"",
+      "PartNumber": 1
+    },
+    {
+      "ChecksumSHA256": "UrHhwbz1J/OWJlmt9F7J7/z4v5lWFYCFJ247P8nU0x8=",
+      "ETag": "\"e65ea7ed6d87f5505c5139ad31d8a01f\"",
+      "PartNumber": 2
+    },
+    {
+      "ChecksumSHA256": "hJWbS7E6J0fX2ptmZjPuWtKRIcaiyUlmuwEUu1wsuOM=",
+      "ETag": "\"725324330351c2d2982e0a646a55db74\"",
+      "PartNumber": 3
+    }
+  ],
+  "sha256": "60a4501d41972292af8a4753d90e8035c7708086adaae7bd3a17bcd2d0afaf0f"
+}
