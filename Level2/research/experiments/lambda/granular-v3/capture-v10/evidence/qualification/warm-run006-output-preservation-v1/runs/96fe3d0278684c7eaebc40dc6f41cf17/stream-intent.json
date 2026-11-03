@@ -1,0 +1,15 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "buffer_bytes": 8388608,
+  "file_count": 432,
+  "inventory_sha256": "c54927df5c324881d73e4444a0963396ea200a803749c5fe011ff3b430e694aa",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-run006-output-preservation-v1/v1/96fe3d0278684c7eaebc40dc6f41cf17/dd4c75feed5eaa2ea8a3233d2dcde5ef550857e0dde498ea88f7fb2263e03e80/run006-output.tar.gz",
+  "max_compressed_bytes": 536870912,
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "run_id": "96fe3d0278684c7eaebc40dc6f41cf17",
+  "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run006-output",
+  "source_bytes": 211157763,
+  "source_retained": true,
+  "status": "STARTED_SOURCE_RETAINED"
+}

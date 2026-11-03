@@ -1,0 +1,2873 @@
+{
+  "archive_bucket": "harsh-lambda-full-v1-356764711652",
+  "archive_bytes": 16156594,
+  "archive_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-run006-output-preservation-v1/v1/96fe3d0278684c7eaebc40dc6f41cf17/dd4c75feed5eaa2ea8a3233d2dcde5ef550857e0dde498ea88f7fb2263e03e80/run006-output.tar.gz",
+  "archive_sha256": "288e1966f46dc7ae324233cda3bf267e38d75ada66a090b343afae81e82ffdae",
+  "inventory_sha256": "c54927df5c324881d73e4444a0963396ea200a803749c5fe011ff3b430e694aa",
+  "remote_proof_sha256": "476c56808363893cbb1c730084fd95d6eb32061aaa5ab2e8e5558869430058ba",
+  "root_review_sha256": "f2cefdabd0abaf832c37b4f0cc6cec92e701410f466f75d5663e6db2b24c575c",
+  "run_id": "e2682beb39044ba9aacfda951e6094f2",
+  "selected_bytes": 176954052,
+  "selected_count": 285,
+  "selected_directory": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run006-output/scenario/on-warm20/capture/uploaded-objects",
+  "selected_directory_dev": 16777231,
+  "selected_directory_inode": 131500188,
+  "selected_directory_mode": 448,
+  "selected_paths": [
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0001.body",
+      "bytes": 735,
+      "dev": 16777231,
+      "inode": 131500189,
+      "mode": 384,
+      "mtime_ns": 1793663946841844361,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0001.body",
+      "sha256": "cc61b89627741babff31258cf80c80a30af77561e2b1a473b69d97348c1e2bc9"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0002.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500190,
+      "mode": 384,
+      "mtime_ns": 1793663946919675543,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0002.body",
+      "sha256": "95b3f976ef98959df2785a26ab4c2ee9d4b155e285ebd2b1d4f879b47e4e2d19"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0003.body",
+      "bytes": 131898,
+      "dev": 16777231,
+      "inode": 131500191,
+      "mode": 384,
+      "mtime_ns": 1793663946929436622,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0003.body",
+      "sha256": "f1c7f86fbf7d7de116228a4275ec148b04c2c71855d8b5ec20c53e31da29ae37"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0004.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500192,
+      "mode": 384,
+      "mtime_ns": 1793663947003043487,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0004.body",
+      "sha256": "db6a63204c755d326c9d1f659441737512ee313b8d51a92b3d06564768a8a0f3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0005.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500193,
+      "mode": 384,
+      "mtime_ns": 1793663947013916426,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0005.body",
+      "sha256": "d34589cf04ea61862443c17683caf3582669bb9f0384ce9fded10a1c475d381f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0006.body",
+      "bytes": 138521,
+      "dev": 16777231,
+      "inode": 131500194,
+      "mode": 384,
+      "mtime_ns": 1793663947021076820,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0006.body",
+      "sha256": "1848e40759f17da74e23358070da3549447fb06aa4f65d6d478fbe1d42d23ec3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0007.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500195,
+      "mode": 384,
+      "mtime_ns": 1793663947024082174,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0007.body",
+      "sha256": "95ff8478d67452bb43b76fe133738103aa71a95e9492931e8c68fa119795a926"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0008.body",
+      "bytes": 2314,
+      "dev": 16777231,
+      "inode": 131500196,
+      "mode": 384,
+      "mtime_ns": 1793663947026897732,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0008.body",
+      "sha256": "30a388afa6e03da0c3f5a59b6367e323d50b79914b2349aeb6f0216b49b5c05f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0009.body",
+      "bytes": 3978,
+      "dev": 16777231,
+      "inode": 131500197,
+      "mode": 384,
+      "mtime_ns": 1793663947029462967,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0009.body",
+      "sha256": "706ebb2ea788888c34f0ffe3ebd196308078cc40173f0b0a4d8ef7f8e339034f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0010.body",
+      "bytes": 2253,
+      "dev": 16777231,
+      "inode": 131500198,
+      "mode": 384,
+      "mtime_ns": 1793663947032242491,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0010.body",
+      "sha256": "ca12a49a6158b7c05ba3a025e8ffa0da4bf841d99c911f031917972ab5b757cc"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0011.body",
+      "bytes": 4096,
+      "dev": 16777231,
+      "inode": 131500199,
+      "mode": 384,
+      "mtime_ns": 1793663947035542077,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0011.body",
+      "sha256": "bde4e9c189d2d47c53de99f0c55d55505052ce5fb396b1ec8ebc241aa4e748db"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0012.body",
+      "bytes": 739,
+      "dev": 16777231,
+      "inode": 131500200,
+      "mode": 384,
+      "mtime_ns": 1793663947038630331,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0012.body",
+      "sha256": "04a396e66407d62fce9e4c395e929c2826ed9e8de957b7eb048e09aec2a9c0cd"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0013.body",
+      "bytes": 160,
+      "dev": 16777231,
+      "inode": 131500201,
+      "mode": 384,
+      "mtime_ns": 1793663947041399150,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0013.body",
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0014.body",
+      "bytes": 529,
+      "dev": 16777231,
+      "inode": 131500202,
+      "mode": 384,
+      "mtime_ns": 1793663947044045951,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0014.body",
+      "sha256": "6453b8d765bf3b1c1f9a3a5285258a617fbade1ef274bf8a374400392a579bd8"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0015.body",
+      "bytes": 754590,
+      "dev": 16777231,
+      "inode": 131500203,
+      "mode": 384,
+      "mtime_ns": 1793663947060450860,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0015.body",
+      "sha256": "7f604f3040e86355cd02efcd887463cc8eae2d6477e917da38dc0240fd380fc3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0016.body",
+      "bytes": 8125,
+      "dev": 16777231,
+      "inode": 131500204,
+      "mode": 384,
+      "mtime_ns": 1793663947064160948,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0016.body",
+      "sha256": "6b811117fee04a8ff2f83c2435d0df3608d75c6909eaf81f62c0776cdceb86b6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0017.body",
+      "bytes": 1086,
+      "dev": 16777231,
+      "inode": 131500205,
+      "mode": 384,
+      "mtime_ns": 1793663947067122352,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0017.body",
+      "sha256": "3e31f102112ba53282a5916944f5f7aed7b2b50690e0f676398cd6a5889c14ba"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0018.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500206,
+      "mode": 384,
+      "mtime_ns": 1793663947145543541,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0018.body",
+      "sha256": "045193f326b7c7eba68908ca20aa85162966cadb4ee59d414379a054f59e8064"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0019.body",
+      "bytes": 131901,
+      "dev": 16777231,
+      "inode": 131500207,
+      "mode": 384,
+      "mtime_ns": 1793663947155610058,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0019.body",
+      "sha256": "7a7550e785dd84f8eca0ff749047091fb105615ebebc04520dd12ca87810b992"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0020.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500208,
+      "mode": 384,
+      "mtime_ns": 1793663947233979216,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0020.body",
+      "sha256": "2ef3bece33e56635a4c4559fae0087750c64e9c86e5cf40f544adc7daad03de9"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0021.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500209,
+      "mode": 384,
+      "mtime_ns": 1793663947245291900,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0021.body",
+      "sha256": "78ae52f829646c25e033e40ed3466bdf323e424f6af544ffb8531d3fa6168fe6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0022.body",
+      "bytes": 138558,
+      "dev": 16777231,
+      "inode": 131500210,
+      "mode": 384,
+      "mtime_ns": 1793663947251486612,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0022.body",
+      "sha256": "ec98c59ac387f26675456689bc77e3ad21b2208a5b9d4650759678fabdd56f53"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0023.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500211,
+      "mode": 384,
+      "mtime_ns": 1793663947254472970,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0023.body",
+      "sha256": "59c8a53076896ed2116ae740460772285bbcecc132e742ce54dbe0bf1e080322"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0024.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500212,
+      "mode": 384,
+      "mtime_ns": 1793663947257471242,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0024.body",
+      "sha256": "f951a60717bdec8e79c23fa7a3dddab588416c6c87697e06d4cd92b15cffd6d4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0025.body",
+      "bytes": 3983,
+      "dev": 16777231,
+      "inode": 131500213,
+      "mode": 384,
+      "mtime_ns": 1793663947260493135,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0025.body",
+      "sha256": "1d19a8ef19c38320443665b5b43c9ba0a6f2588b618b6d8466e739eb36ed11b1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0026.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500214,
+      "mode": 384,
+      "mtime_ns": 1793663947264929034,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0026.body",
+      "sha256": "55eb4e40f1205366745144a110431889549014c5b5f31eaecb331431b4fdf376"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0027.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500215,
+      "mode": 384,
+      "mtime_ns": 1793663947269016712,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0027.body",
+      "sha256": "f0ed31910d991df95eb09671064b35f8dff30fac2f92a3097f3adf231c614d67"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0028.body",
+      "bytes": 1088,
+      "dev": 16777231,
+      "inode": 131500216,
+      "mode": 384,
+      "mtime_ns": 1793663947272193115,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0028.body",
+      "sha256": "e9aad04ab4ad7e0641acee7b475b8050fce8b0f4fcfcc6b399ba20a6d80e8bb6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0029.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500217,
+      "mode": 384,
+      "mtime_ns": 1793663947274887823,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0029.body",
+      "sha256": "842f5720d5ac3cc3c8e1309966e966c86ec755cdf094d14a18eb2014e5a32253"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0030.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500218,
+      "mode": 384,
+      "mtime_ns": 1793663947277550871,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0030.body",
+      "sha256": "d1d02a14b490483cbb8332daf158e16f3bd2a277f1cd87e2cc11f64972470f08"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0031.body",
+      "bytes": 778001,
+      "dev": 16777231,
+      "inode": 131500219,
+      "mode": 384,
+      "mtime_ns": 1793663947293961779,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0031.body",
+      "sha256": "a5dbf7cb0bd1a8d92a7274e842c4368bbad1f7d7d70eca3d8662f64d8f889a39"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0032.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500220,
+      "mode": 384,
+      "mtime_ns": 1793663947298360562,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0032.body",
+      "sha256": "250323bd911dfa8b8cf023e894cb294e700d4b21c4157953a35fb37ebfbacf13"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0033.body",
+      "bytes": 1176,
+      "dev": 16777231,
+      "inode": 131500221,
+      "mode": 384,
+      "mtime_ns": 1793663947301808410,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0033.body",
+      "sha256": "b685edf0f8901c15140ba85111f365a2c80ec07b941613415654d521ece87594"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0034.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500222,
+      "mode": 384,
+      "mtime_ns": 1793663947378602426,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0034.body",
+      "sha256": "fc71dc66a6772092507d6947ec37e362818d3bdf46e37f591ec15260fb05bfd0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0035.body",
+      "bytes": 131901,
+      "dev": 16777231,
+      "inode": 131500223,
+      "mode": 384,
+      "mtime_ns": 1793663947386596110,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0035.body",
+      "sha256": "edc6d531dd4e92821dc0604374c6b1c6ba8c5b66542b2bb3abcbd89fd209265e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0036.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500224,
+      "mode": 384,
+      "mtime_ns": 1793663947464972517,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0036.body",
+      "sha256": "dfc03769e93ed9278f3444acbf2a6c9519ac496a9116109489f5c0a1bb763214"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0037.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500225,
+      "mode": 384,
+      "mtime_ns": 1793663947478131121,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0037.body",
+      "sha256": "96e7825cde75941e86b021fbc294c3791529177a12f34fd5b0be7e100907ee47"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0038.body",
+      "bytes": 138557,
+      "dev": 16777231,
+      "inode": 131500226,
+      "mode": 384,
+      "mtime_ns": 1793663947484971828,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0038.body",
+      "sha256": "471b10bfb022834a047dbcf6d47cd3f3f0bd3ee67c58b35ab13760db3e4eea7a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0039.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500227,
+      "mode": 384,
+      "mtime_ns": 1793663947488152272,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0039.body",
+      "sha256": "6b65931bc320d673b5879b9313ca6d5d80d517413539efd4e7f855596b1c2ae5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0040.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500228,
+      "mode": 384,
+      "mtime_ns": 1793663947491142338,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0040.body",
+      "sha256": "14818eec90325b7ed0f644282e37f7201e45cfd27d9a8d97af80527714b8f863"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0041.body",
+      "bytes": 3983,
+      "dev": 16777231,
+      "inode": 131500229,
+      "mode": 384,
+      "mtime_ns": 1793663947494292288,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0041.body",
+      "sha256": "41f194bc62407dfcf8023b2f7e29915270e09fa6b1eee25f27adc816d9ed08f2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0042.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500230,
+      "mode": 384,
+      "mtime_ns": 1793663947497077686,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0042.body",
+      "sha256": "85335f5e39a017b6ff5a148ef8666ef5c4959d099a7fec82c183af3ee144fd2e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0043.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500231,
+      "mode": 384,
+      "mtime_ns": 1793663947500358234,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0043.body",
+      "sha256": "5a25f1b49468d752ffd4671676d5525308cf265af52d7c1c0ef350969e220ba2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0044.body",
+      "bytes": 1178,
+      "dev": 16777231,
+      "inode": 131500232,
+      "mode": 384,
+      "mtime_ns": 1793663947504311148,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0044.body",
+      "sha256": "3b34234234592392b98d6dfa1ca50ab4b33c38a106afb2d65762a2bc14221575"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0045.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500233,
+      "mode": 384,
+      "mtime_ns": 1793663947507984576,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0045.body",
+      "sha256": "e603e105fba03099a7f7a6127d0f97e579619d1db2780b5dc94f032aa050b19f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0046.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500234,
+      "mode": 384,
+      "mtime_ns": 1793663947510768933,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0046.body",
+      "sha256": "a88c4aab31f6fa9af5a6856cfb68013fa39cc8505f84826ad919148d02e316f4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0047.body",
+      "bytes": 778782,
+      "dev": 16777231,
+      "inode": 131500235,
+      "mode": 384,
+      "mtime_ns": 1793663947526561757,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0047.body",
+      "sha256": "f42cdc36e9f6b61b7c1d8c4f77a507cec4b77b2ed9f8422bb1e98f9ed9719a60"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0048.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500236,
+      "mode": 384,
+      "mtime_ns": 1793663947530265970,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0048.body",
+      "sha256": "c835bea2a90c63a0c07ca2fd38feccddb567a44d9d3c8e0914ed69594f8ea695"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0049.body",
+      "bytes": 1268,
+      "dev": 16777231,
+      "inode": 131500237,
+      "mode": 384,
+      "mtime_ns": 1793663947533902281,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0049.body",
+      "sha256": "c11a379060163c4881ef0bbcc02c1b661e92cca68e678d939af3e3d9a7258126"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0050.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500238,
+      "mode": 384,
+      "mtime_ns": 1793663947610391114,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0050.body",
+      "sha256": "8aa82bc03be1811f9f86ba56f8af9c06dc03f79687275f490cba2cdfe0b171f2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0051.body",
+      "bytes": 131900,
+      "dev": 16777231,
+      "inode": 131500239,
+      "mode": 384,
+      "mtime_ns": 1793663947616620898,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0051.body",
+      "sha256": "c675e8aeb45635f80b32b0065477038504b5c2a66575d2325371cf6df1ad0e18"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0052.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500240,
+      "mode": 384,
+      "mtime_ns": 1793663947690950558,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0052.body",
+      "sha256": "d7def88334b8b3eaf38cb185662b31c908c10ea677b4262d3d7e725bd5d328d2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0053.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500241,
+      "mode": 384,
+      "mtime_ns": 1793663947705396127,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0053.body",
+      "sha256": "231b18e8a4b17a9b2d07a8273d6054bc83e2dc9ba6329a8186a2ada2ffb84c1c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0054.body",
+      "bytes": 138561,
+      "dev": 16777231,
+      "inode": 131500242,
+      "mode": 384,
+      "mtime_ns": 1793663947712800690,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0054.body",
+      "sha256": "bd6bf00440dd5ce4f5079944ef5fbdde3196819538ec5dff4dfe4b46ec94a5e8"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0055.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500243,
+      "mode": 384,
+      "mtime_ns": 1793663947716170347,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0055.body",
+      "sha256": "a0ca8190b8b92b565319882d8f94a886fa7aefda677e799f8da1262927099579"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0056.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500244,
+      "mode": 384,
+      "mtime_ns": 1793663947719286593,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0056.body",
+      "sha256": "088ee2f199636d46c18645b6507f6b76d198a3edcfe53e11758ee1f151fdd807"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0057.body",
+      "bytes": 3983,
+      "dev": 16777231,
+      "inode": 131500245,
+      "mode": 384,
+      "mtime_ns": 1793663947722844964,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0057.body",
+      "sha256": "d1422ba5be86490736c10f97bfe64b927cbf44e55baa932a185310ecf7aa3e70"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0058.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500246,
+      "mode": 384,
+      "mtime_ns": 1793663947725741502,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0058.body",
+      "sha256": "0175a7a244ffb4726f9b4ecb291f311655b58fbf2b8fc81455cde39339b36e07"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0059.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500247,
+      "mode": 384,
+      "mtime_ns": 1793663947728586882,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0059.body",
+      "sha256": "42ae84916d9e10b241d5b911aef8096f7944849c7be52a3896436aafae29ae98"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0060.body",
+      "bytes": 1270,
+      "dev": 16777231,
+      "inode": 131500248,
+      "mode": 384,
+      "mtime_ns": 1793663947732430449,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0060.body",
+      "sha256": "f4999296e3b6d652ad22f46f1b401efdf9dfab4d6772cd66c086004621c015c2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0061.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500249,
+      "mode": 384,
+      "mtime_ns": 1793663947735399848,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0061.body",
+      "sha256": "f54358a01c3ca8a43f5337efa93b5dbc6b27abd50a06f3f39a8fc25a7fec43b4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0062.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500250,
+      "mode": 384,
+      "mtime_ns": 1793663947738838450,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0062.body",
+      "sha256": "c9a68550ee5df743de8f8670d35340515becda5ca34be0ff848791230ee51e87"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0063.body",
+      "bytes": 778982,
+      "dev": 16777231,
+      "inode": 131500251,
+      "mode": 384,
+      "mtime_ns": 1793663947757437529,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0063.body",
+      "sha256": "5914e75d4873edcdfafa7f76a17747a071ff7bd80456593dc9136a0ec5bd684e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0064.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500252,
+      "mode": 384,
+      "mtime_ns": 1793663947761427902,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0064.body",
+      "sha256": "1946040edf3d0f68bb1e9ef7b9f86462531de85a38d4a6c5680272a7d1d8e2a1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0065.body",
+      "bytes": 1358,
+      "dev": 16777231,
+      "inode": 131500253,
+      "mode": 384,
+      "mtime_ns": 1793663947765304713,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0065.body",
+      "sha256": "4657398683559073613985806cb8a3a7f181ef977ec94df69596023dd7673db1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0066.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500254,
+      "mode": 384,
+      "mtime_ns": 1793663947841290519,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0066.body",
+      "sha256": "7e3f1a66cabf6c80acdfdb440678313707e8ecc114a66b4abf21508e87d6adf1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0067.body",
+      "bytes": 131900,
+      "dev": 16777231,
+      "inode": 131500255,
+      "mode": 384,
+      "mtime_ns": 1793663947847951389,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0067.body",
+      "sha256": "b8d11c967f833645cdc8a7efd76a3e349cd55645a76f2ebb963da5f9c58ed874"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0068.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500256,
+      "mode": 384,
+      "mtime_ns": 1793663947925201415,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0068.body",
+      "sha256": "c3e19425aeb6b85cad9d2c006481842e5e9781f535e5b167f13a1ca36eacbe53"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0069.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500257,
+      "mode": 384,
+      "mtime_ns": 1793663947935951056,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0069.body",
+      "sha256": "b88ffd603c4ac4af27c0e6298c54e03d8afb07c8f79e59b1e92d5369010797e2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0070.body",
+      "bytes": 138562,
+      "dev": 16777231,
+      "inode": 131500258,
+      "mode": 384,
+      "mtime_ns": 1793663947941722593,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0070.body",
+      "sha256": "c20f5d655008224e6f85e576bcd7f6704825776c471b64075868aae6c350113b"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0071.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500259,
+      "mode": 384,
+      "mtime_ns": 1793663947944853087,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0071.body",
+      "sha256": "33d351066aeb40778b36828de99e87b7ffef41c21c72cc6ed9a432ae95bbbdad"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0072.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500260,
+      "mode": 384,
+      "mtime_ns": 1793663947947600902,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0072.body",
+      "sha256": "6cffb83c5fab8cdaa2dddfd85c0838850627348e7351710ec119a7b8f3416068"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0073.body",
+      "bytes": 3983,
+      "dev": 16777231,
+      "inode": 131500261,
+      "mode": 384,
+      "mtime_ns": 1793663947950409081,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0073.body",
+      "sha256": "9ddafb34176d59effda639d2465db85197f262c3fdd2e7f0b634f6521b845e76"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0074.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500262,
+      "mode": 384,
+      "mtime_ns": 1793663947953098241,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0074.body",
+      "sha256": "044f2400652c07aa2d096a56908e707fb2f9ca5a938dee1267fe937e12244bcc"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0075.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500263,
+      "mode": 384,
+      "mtime_ns": 1793663947955878176,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0075.body",
+      "sha256": "ffe5731c352ea4340275823c69e5833a85693702308db7b461e095eff75bd977"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0076.body",
+      "bytes": 1360,
+      "dev": 16777231,
+      "inode": 131500264,
+      "mode": 384,
+      "mtime_ns": 1793663947958306426,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0076.body",
+      "sha256": "bad47aba3710c02aebe7d796929ee86fec13b2e19a23ea403fe45f18e75f1ad3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0077.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500265,
+      "mode": 384,
+      "mtime_ns": 1793663947960695685,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0077.body",
+      "sha256": "a1b59987f47d7f1684d2c71f0787f9ad631ac0d34660a05c20b3d87f7fdc220c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0078.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500266,
+      "mode": 384,
+      "mtime_ns": 1793663947963603053,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0078.body",
+      "sha256": "f103542fe3bbce53003d5f0f236a317d65b15912f0c08ddac596a8a8d04912de"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0079.body",
+      "bytes": 779368,
+      "dev": 16777231,
+      "inode": 131500267,
+      "mode": 384,
+      "mtime_ns": 1793663947978969449,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0079.body",
+      "sha256": "a4c8c540c9cc92b2dff13362e72d59db1054824e1d3470a2fc916bf0c1b9efcf"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0080.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500268,
+      "mode": 384,
+      "mtime_ns": 1793663947982776732,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0080.body",
+      "sha256": "c71464002983d91fbbe251ab2950dc3b55f518c964d2b76acfd883be59cf29b4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0081.body",
+      "bytes": 1448,
+      "dev": 16777231,
+      "inode": 131500269,
+      "mode": 384,
+      "mtime_ns": 1793663947985686558,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0081.body",
+      "sha256": "38617365589bfa14aae35f2618df0fee31434dd39d331dbebc398e0ca39cc988"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0082.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500270,
+      "mode": 384,
+      "mtime_ns": 1793663948058390566,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0082.body",
+      "sha256": "443c59f89e32ff0dfe23bbb2b151526ba7ba15386612bcd3d468a3c260e1f915"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0083.body",
+      "bytes": 131901,
+      "dev": 16777231,
+      "inode": 131500271,
+      "mode": 384,
+      "mtime_ns": 1793663948069097507,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0083.body",
+      "sha256": "ad15acde13a5b4742504f042f8b2790dbd5be118dc92d5a7245993896dca150c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0084.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500272,
+      "mode": 384,
+      "mtime_ns": 1793663948146280338,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0084.body",
+      "sha256": "122b3330287dd543513023d2f5ab7f4db6d301132100658ada46cbbb1b649597"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0085.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500273,
+      "mode": 384,
+      "mtime_ns": 1793663948157875153,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0085.body",
+      "sha256": "d89a7613bd98e752536d6b8248246f0c8e1cbeeea5637dbc47fda415335dd7f7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0086.body",
+      "bytes": 138562,
+      "dev": 16777231,
+      "inode": 131500274,
+      "mode": 384,
+      "mtime_ns": 1793663948163685349,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0086.body",
+      "sha256": "58924254bf2c7f5814f3cb2b82e29ab16e802ad6a31c5559be1bacc54fe79dcc"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0087.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500275,
+      "mode": 384,
+      "mtime_ns": 1793663948167073211,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0087.body",
+      "sha256": "911889f8d719ebbd2cfd4046c59b216f0f35b237a43a86ffdf879d8a41147357"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0088.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500276,
+      "mode": 384,
+      "mtime_ns": 1793663948169871392,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0088.body",
+      "sha256": "cd616836033dbb6f5a7b35c79ada4731e42956dfcb07ac8e730320e9323b6ba6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0089.body",
+      "bytes": 3983,
+      "dev": 16777231,
+      "inode": 131500277,
+      "mode": 384,
+      "mtime_ns": 1793663948172995970,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0089.body",
+      "sha256": "8e94e7e9d0182e358822f63e377751fcdea466dbfd9827ca061312fae58bccf0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0090.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500278,
+      "mode": 384,
+      "mtime_ns": 1793663948176217904,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0090.body",
+      "sha256": "b8cdf9044f7995cb81c50f22ec9de7c715c331393c20c1cdf84d3049d4f06c73"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0091.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500279,
+      "mode": 384,
+      "mtime_ns": 1793663948178796543,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0091.body",
+      "sha256": "81266034d4fbf65ca3b53175fab403658fa95b809bd55bc75a922a85883a8ef1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0092.body",
+      "bytes": 1450,
+      "dev": 16777231,
+      "inode": 131500280,
+      "mode": 384,
+      "mtime_ns": 1793663948181354561,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0092.body",
+      "sha256": "358350ac5d93e4e50d9ed21a3d142ca572764d6492a24aff01a2ee5575ac54ae"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0093.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500281,
+      "mode": 384,
+      "mtime_ns": 1793663948183845259,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0093.body",
+      "sha256": "4bbda85f906677fec48b8f9ef1b53fa40d9cdd45d53ee48b97b7ff62e92379d7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0094.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500282,
+      "mode": 384,
+      "mtime_ns": 1793663948187216248,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0094.body",
+      "sha256": "6dc97228ee064165fe6c93a19af5109482a1a0197ec1d7c2cacdfb0e18260424"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0095.body",
+      "bytes": 780165,
+      "dev": 16777231,
+      "inode": 131500283,
+      "mode": 384,
+      "mtime_ns": 1793663948204490368,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0095.body",
+      "sha256": "cb27e1bd840d3664f55f4fa3f3d6295d7b5d9932966fe2591f4e3837c89d4246"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0096.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500284,
+      "mode": 384,
+      "mtime_ns": 1793663948208403714,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0096.body",
+      "sha256": "fc20787c23afa84a593c406fa08199b3ffb648adc507c1b592f6d8d8ce559f71"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0097.body",
+      "bytes": 1538,
+      "dev": 16777231,
+      "inode": 131500285,
+      "mode": 384,
+      "mtime_ns": 1793663948211553662,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0097.body",
+      "sha256": "f7ffd0de8791697b1eedc7a33f279f4b6b334bd169b60a8d99d263bd8a483ff6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0098.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500286,
+      "mode": 384,
+      "mtime_ns": 1793663948293763962,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0098.body",
+      "sha256": "ffec0d14b355a76f6a0a0e6184e7b0c25eaf49812d5c342e80d7a862ade829ea"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0099.body",
+      "bytes": 131901,
+      "dev": 16777231,
+      "inode": 131500287,
+      "mode": 384,
+      "mtime_ns": 1793663948304618625,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0099.body",
+      "sha256": "e86a851f60f263ec1f88e0ba7178d89b6150d332a212d608e0d3ec6587b4a9e7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0100.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500288,
+      "mode": 384,
+      "mtime_ns": 1793663948395315658,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0100.body",
+      "sha256": "e08cebb66d42633d611ebcc7503dd863a98c3c615a23ebc54a1b5f83cbe7da85"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0101.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500289,
+      "mode": 384,
+      "mtime_ns": 1793663948412156777,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0101.body",
+      "sha256": "85174e2f856a8a0ec4dd3f8b5d09e8d012c2a448d34816be158b2ee5464f99d7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0102.body",
+      "bytes": 138563,
+      "dev": 16777231,
+      "inode": 131500290,
+      "mode": 384,
+      "mtime_ns": 1793663948419345839,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0102.body",
+      "sha256": "cac64bd68aa27473ce295ad67cd31281f0fd602faa16ff855bce61da9f5c7e3a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0103.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500291,
+      "mode": 384,
+      "mtime_ns": 1793663948422770152,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0103.body",
+      "sha256": "42f7da528095255c37440708a6357a796aeb2e3a610367a19b5499bcedc758f0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0104.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500292,
+      "mode": 384,
+      "mtime_ns": 1793663948425573957,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0104.body",
+      "sha256": "390c9bb05f707d48fb7f3beb824d638dbad54c306b317ca83128c6cde7096f3e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0105.body",
+      "bytes": 3987,
+      "dev": 16777231,
+      "inode": 131500293,
+      "mode": 384,
+      "mtime_ns": 1793663948428545188,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0105.body",
+      "sha256": "d4e7ce9636a6f113a4b6f4069350c5517edfee0226d90c250b8388065a83ea89"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0106.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500294,
+      "mode": 384,
+      "mtime_ns": 1793663948432051944,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0106.body",
+      "sha256": "95b564efbd2775b68433b143f051a0df0e926fa7e67b52b4a0b8ec79ca2ed500"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0107.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500295,
+      "mode": 384,
+      "mtime_ns": 1793663948435455095,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0107.body",
+      "sha256": "a5a200fa0fcb341050266903d4bbfba818f555bcead7ee1cbb2403983ab89abf"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0108.body",
+      "bytes": 1540,
+      "dev": 16777231,
+      "inode": 131500296,
+      "mode": 384,
+      "mtime_ns": 1793663948439543616,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0108.body",
+      "sha256": "55f5c472ce3e758a0b2b071d4d0966944678a05e6ccf2b2e392cda6a9157fce5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0109.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500297,
+      "mode": 384,
+      "mtime_ns": 1793663948442835995,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0109.body",
+      "sha256": "b3e8ef36d51b7ca3863b8fd5b1c71a9b10228deba55c233e1b0bd3465cb31f92"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0110.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500298,
+      "mode": 384,
+      "mtime_ns": 1793663948445470041,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0110.body",
+      "sha256": "b1f0dc60ecceef2e7312d39bd13c9ea396e947b7a1c09701dbdb835e94360e61"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0111.body",
+      "bytes": 780555,
+      "dev": 16777231,
+      "inode": 131500299,
+      "mode": 384,
+      "mtime_ns": 1793663948462387894,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0111.body",
+      "sha256": "0614ba15850c1c48f03f84ca3e48f0c8bca0ef59c8a22498639eddf887bd5f10"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0112.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500300,
+      "mode": 384,
+      "mtime_ns": 1793663948466705539,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0112.body",
+      "sha256": "8459b4c6fddcf3317f229a1dfd5becb128f49f286a6c14f1636bf0dc53deb4a7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0113.body",
+      "bytes": 1628,
+      "dev": 16777231,
+      "inode": 131500301,
+      "mode": 384,
+      "mtime_ns": 1793663948469861528,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0113.body",
+      "sha256": "fdb2d5a118e31b9fdacb7b120b765e032dbc11828acf1a9ffcb46b5bff8e014e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0114.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500302,
+      "mode": 384,
+      "mtime_ns": 1793663948559830971,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0114.body",
+      "sha256": "f92a00fb8fbd10e9a82325786468c0032df08601de6b9b2666ba824e259b214a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0115.body",
+      "bytes": 131900,
+      "dev": 16777231,
+      "inode": 131500303,
+      "mode": 384,
+      "mtime_ns": 1793663948571656008,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0115.body",
+      "sha256": "5db79756663165282ecf068fa43fd7d4c2b931d1e785a6f838b319f51ea58352"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0116.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500304,
+      "mode": 384,
+      "mtime_ns": 1793663948659671007,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0116.body",
+      "sha256": "160229ffdfb8e142aa962c167686bfd65a6ed9f269bf261c609d76ded6895229"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0117.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500305,
+      "mode": 384,
+      "mtime_ns": 1793663948673952485,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0117.body",
+      "sha256": "f54941c5491b3e0d86eafac7a490996ba534d1b53604952dfe2af06dbc3be62a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0118.body",
+      "bytes": 138561,
+      "dev": 16777231,
+      "inode": 131500306,
+      "mode": 384,
+      "mtime_ns": 1793663948680491955,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0118.body",
+      "sha256": "9b3555149775bee96d71bc459dad47fbaf7df13427e9c6c19b3f6f3637d8fb88"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0119.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500307,
+      "mode": 384,
+      "mtime_ns": 1793663948683790914,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0119.body",
+      "sha256": "819bf4f27d964ad37933d55761c61afbbb10f600aabe56699a18259e38052526"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0120.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500308,
+      "mode": 384,
+      "mtime_ns": 1793663948686557384,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0120.body",
+      "sha256": "607ef9672527647092d02d3d5368a26867bb9839f55d051c616252ae062861b9"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0121.body",
+      "bytes": 3991,
+      "dev": 16777231,
+      "inode": 131500309,
+      "mode": 384,
+      "mtime_ns": 1793663948689412796,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0121.body",
+      "sha256": "ea79f75dc764b91f96effb11fcf193b8bc58fb30902985cf3614fcc8aeeafb03"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0122.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500310,
+      "mode": 384,
+      "mtime_ns": 1793663948692288788,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0122.body",
+      "sha256": "850e29510c12e16c6dadbe52fc7279f0e8a9099f7056361144221c1156a37770"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0123.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500311,
+      "mode": 384,
+      "mtime_ns": 1793663948695297924,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0123.body",
+      "sha256": "7e5f313721822a4e385388987a8d044aac0ac88730841fedb720b659b83e4c02"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0124.body",
+      "bytes": 1630,
+      "dev": 16777231,
+      "inode": 131500312,
+      "mode": 384,
+      "mtime_ns": 1793663948698424622,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0124.body",
+      "sha256": "a2760535655ac4b586dcb51b7ab9e885a827cf1be22422bea3b9a5862b44d7cf"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0125.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500313,
+      "mode": 384,
+      "mtime_ns": 1793663948701442630,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0125.body",
+      "sha256": "da1ba02a91af1eb39f6d7f629168b64225e01e9384bfaaa6df81822b33968a9b"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0126.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500314,
+      "mode": 384,
+      "mtime_ns": 1793663948705235544,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0126.body",
+      "sha256": "4cbb7f3e60cefb34f1a0297a909881b7e308e0e8a6bab87b9f676472947941d6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0127.body",
+      "bytes": 780754,
+      "dev": 16777231,
+      "inode": 131500315,
+      "mode": 384,
+      "mtime_ns": 1793663948721588948,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0127.body",
+      "sha256": "a7638f65dac400b6a0eb03525af0c3cbdfd97aa79e8e5d6a1ef0a9fa0b8b0e82"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0128.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500316,
+      "mode": 384,
+      "mtime_ns": 1793663948725493342,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0128.body",
+      "sha256": "f0352f477778468d916fd1285b5672a26b554f0b4ec38f82f699341786b8c222"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0129.body",
+      "bytes": 1718,
+      "dev": 16777231,
+      "inode": 131500317,
+      "mode": 384,
+      "mtime_ns": 1793663948728201613,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0129.body",
+      "sha256": "990f2738498810c872c8e8dca1ab45cecb266fda1d6c4c8b58fc3f33e1d4a6d4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0130.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500318,
+      "mode": 384,
+      "mtime_ns": 1793663948803446034,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0130.body",
+      "sha256": "01db5edb17ac74df28a83ffb9090460057e10b70865c53e8c1e8713215cb4a5d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0131.body",
+      "bytes": 131899,
+      "dev": 16777231,
+      "inode": 131500319,
+      "mode": 384,
+      "mtime_ns": 1793663948814193636,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0131.body",
+      "sha256": "cf5ea49a3d04cb2c31acb83f0369c577303b43cd915f82b28b4ab714f5484e16"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0132.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500320,
+      "mode": 384,
+      "mtime_ns": 1793663948891110429,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0132.body",
+      "sha256": "f877f63a21c2ae08b07b05b88c6e3ff66e045fc76718019f41bc1bab70efc48a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0133.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500321,
+      "mode": 384,
+      "mtime_ns": 1793663948907037450,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0133.body",
+      "sha256": "1e886279b3e387b581987490bc108f887548be893ab033deeabe270ac4f98a3c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0134.body",
+      "bytes": 138559,
+      "dev": 16777231,
+      "inode": 131500322,
+      "mode": 384,
+      "mtime_ns": 1793663948913960769,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0134.body",
+      "sha256": "503769bcbc46443a014efbdaba6b4e6e77f5fe71674c1b50c82802cfd453dea8"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0135.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500323,
+      "mode": 384,
+      "mtime_ns": 1793663948917169077,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0135.body",
+      "sha256": "f0d056bf4941665ca6c1baad0facf37fce75f92b7ff407e1ed52f39f0eefbfb5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0136.body",
+      "bytes": 2357,
+      "dev": 16777231,
+      "inode": 131500324,
+      "mode": 384,
+      "mtime_ns": 1793663948919991620,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0136.body",
+      "sha256": "d6c7b287825a76bf45d991aeb93da9168d28be5db01b4a9ff60cd1fee9af33e7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0137.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500325,
+      "mode": 384,
+      "mtime_ns": 1793663948922932684,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0137.body",
+      "sha256": "1c35ebf1eccad41685dea084a29a298eaef7a4875783bbc2e9e1274069d7e184"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0138.body",
+      "bytes": 2301,
+      "dev": 16777231,
+      "inode": 131500326,
+      "mode": 384,
+      "mtime_ns": 1793663948925654870,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0138.body",
+      "sha256": "36f5d6b09648ef7d06b6b1e575e9ff606f8701477177fe3248debb2107e19d05"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0139.body",
+      "bytes": 4206,
+      "dev": 16777231,
+      "inode": 131500327,
+      "mode": 384,
+      "mtime_ns": 1793663948928410758,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0139.body",
+      "sha256": "5918e56bfde0a6a77f9f171651a07aba141d36ed0e91e6a326c24b285b3c5eae"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0140.body",
+      "bytes": 1720,
+      "dev": 16777231,
+      "inode": 131500328,
+      "mode": 384,
+      "mtime_ns": 1793663948931070456,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0140.body",
+      "sha256": "fda556da3a85fcf3d5039d637a7675a67690a56017cdb2cf754b431a8a317a4a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0141.body",
+      "bytes": 166,
+      "dev": 16777231,
+      "inode": 131500329,
+      "mode": 384,
+      "mtime_ns": 1793663948934077549,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0141.body",
+      "sha256": "fdd3ecad4b91b63936522dd44e16c2c18eb6f7b8c7768092688f469220307898"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0142.body",
+      "bytes": 535,
+      "dev": 16777231,
+      "inode": 131500330,
+      "mode": 384,
+      "mtime_ns": 1793663948936844852,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0142.body",
+      "sha256": "cbf46a5ed76aa3a09bfd30eb9c70031bba688397680b3c52f30d2c057935782f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0143.body",
+      "bytes": 780888,
+      "dev": 16777231,
+      "inode": 131500331,
+      "mode": 384,
+      "mtime_ns": 1793663948953040409,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0143.body",
+      "sha256": "1e0a830997acded237cb43b489335d6c17bf69a7934c5209c2cb5160097934c0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0144.body",
+      "bytes": 8331,
+      "dev": 16777231,
+      "inode": 131500332,
+      "mode": 384,
+      "mtime_ns": 1793663948956797079,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0144.body",
+      "sha256": "7b65fc477c6ece5956346ce22de31d98fa26575d5e46f6e78b4dbe5b71576a0e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0145.body",
+      "bytes": 1808,
+      "dev": 16777231,
+      "inode": 131500333,
+      "mode": 384,
+      "mtime_ns": 1793663948959780219,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0145.body",
+      "sha256": "b826cd7c1a6e8bc74a4d72ed834c96b9a13c38d44aab59a5aa53537ffd6a850f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0146.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500334,
+      "mode": 384,
+      "mtime_ns": 1793663949047096508,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0146.body",
+      "sha256": "a3f38553f0a1d1b12bfbd667b484ac27acd876dfce421278af568a07eb012ffd"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0147.body",
+      "bytes": 131902,
+      "dev": 16777231,
+      "inode": 131500335,
+      "mode": 384,
+      "mtime_ns": 1793663949057299831,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0147.body",
+      "sha256": "c343740cf6dceebb8dd175215feb1ef37351f0fe58aed79e45d1f5ed771da805"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0148.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500336,
+      "mode": 384,
+      "mtime_ns": 1793663949135795470,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0148.body",
+      "sha256": "c4c95dc4c6026bf2e5e4e724597cd5f56aa4b4d681da44edb82b518632c70346"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0149.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500337,
+      "mode": 384,
+      "mtime_ns": 1793663949149516463,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0149.body",
+      "sha256": "a481a96227f4a4657645fb36ac36d7fe11a326c50398abad0d56842d015bfc54"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0150.body",
+      "bytes": 138567,
+      "dev": 16777231,
+      "inode": 131500338,
+      "mode": 384,
+      "mtime_ns": 1793663949156932779,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0150.body",
+      "sha256": "1be70756fd0d19e3ceaa7b59ba9d88aadc70a38b0739105123f1e6f4127694ee"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0151.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500339,
+      "mode": 384,
+      "mtime_ns": 1793663949160160459,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0151.body",
+      "sha256": "69fe7ee326ade98459f58c9558db1fe53d0514d0374e6bf5605f84162a1fcc25"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0152.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500340,
+      "mode": 384,
+      "mtime_ns": 1793663949162692387,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0152.body",
+      "sha256": "72342900c0aa6d349587a9e05d20b7deda10ef9a0531fa27a9a5f2d8e6ecd0a2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0153.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500341,
+      "mode": 384,
+      "mtime_ns": 1793663949165655947,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0153.body",
+      "sha256": "fc748e94ed203c8f4e39a9efc79b222b3b4d94f64805ede5de7ee5fdf85c2230"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0154.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500342,
+      "mode": 384,
+      "mtime_ns": 1793663949168471783,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0154.body",
+      "sha256": "b79ac4d837bc75609004225f192c67404a7569ba011d74abd4263eef7240da64"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0155.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500343,
+      "mode": 384,
+      "mtime_ns": 1793663949171272580,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0155.body",
+      "sha256": "7ac97dca875096781afc0b9b2545da19960a6e871a76faa217bf85e8fad9b014"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0156.body",
+      "bytes": 1811,
+      "dev": 16777231,
+      "inode": 131500344,
+      "mode": 384,
+      "mtime_ns": 1793663949174619697,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0156.body",
+      "sha256": "cdefe9bf28115f4407506efd81dd935c504004d450c3ff0d500e76aa03c3c9ff"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0157.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500345,
+      "mode": 384,
+      "mtime_ns": 1793663949178067797,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0157.body",
+      "sha256": "0d853aceed6a71e9f98f5380378ca6b5a85c941fe321aaf2ccbb877439b8b97d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0158.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500346,
+      "mode": 384,
+      "mtime_ns": 1793663949180923792,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0158.body",
+      "sha256": "5093c89431ffa14cb2bf67e40e4a0cfb7ddea9484be5023beac91838664e0d27"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0159.body",
+      "bytes": 781608,
+      "dev": 16777231,
+      "inode": 131500347,
+      "mode": 384,
+      "mtime_ns": 1793663949197530610,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0159.body",
+      "sha256": "198ecfaba5fee07dc4f8242518037e78034f3f267a04ecbb6c8c2d3435997bb5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0160.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500348,
+      "mode": 384,
+      "mtime_ns": 1793663949201352726,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0160.body",
+      "sha256": "10b7b6f3b418f79cb86f08b1ef04b3a931c1a74595a60ada181543ee0fdc5b0f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0161.body",
+      "bytes": 1903,
+      "dev": 16777231,
+      "inode": 131500349,
+      "mode": 384,
+      "mtime_ns": 1793663949204450846,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0161.body",
+      "sha256": "5ac8670a1e676940f04c7135604c3557553ab6fff17c30f1f58ad0ba39e25140"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0162.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500350,
+      "mode": 384,
+      "mtime_ns": 1793663949279140323,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0162.body",
+      "sha256": "d65b1f23a584b8d32d992f7354de959365fbd8330d86ea866a419c0afae6f89a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0163.body",
+      "bytes": 131902,
+      "dev": 16777231,
+      "inode": 131500351,
+      "mode": 384,
+      "mtime_ns": 1793663949286534517,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0163.body",
+      "sha256": "a7fb294866e23cf686b8ea0fd65fc9db573b75556f4b38cef7f18725d4187fd4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0164.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500352,
+      "mode": 384,
+      "mtime_ns": 1793663949361095476,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0164.body",
+      "sha256": "055a8bf4d2bf9955f911e0d14d79eb3d60ea4399fce1e2892ea868ab61e9aca1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0165.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500353,
+      "mode": 384,
+      "mtime_ns": 1793663949377277076,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0165.body",
+      "sha256": "ef1e9dd184658d716ca5a35e43f728309e61559d4953cb5d9415ce01e096d87a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0166.body",
+      "bytes": 138565,
+      "dev": 16777231,
+      "inode": 131500354,
+      "mode": 384,
+      "mtime_ns": 1793663949383339548,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0166.body",
+      "sha256": "d404e1e36c726721044921074dc3c59ebcc8826a0e977d12496275357558b896"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0167.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500355,
+      "mode": 384,
+      "mtime_ns": 1793663949387088969,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0167.body",
+      "sha256": "0dbea725bacaae110f3dac7a4a1118718a09f0dbb0592f8ec7656bac900e233d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0168.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500356,
+      "mode": 384,
+      "mtime_ns": 1793663949389858105,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0168.body",
+      "sha256": "3a5e43a3b7fd8d23a06efd9c7cc947e05be2f2170bbd757615cdf069d26a8d84"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0169.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500357,
+      "mode": 384,
+      "mtime_ns": 1793663949392525884,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0169.body",
+      "sha256": "b41a8ed34f8a4ca3a52cfb6a00b1634516e6976f131f675263466e0f1e74eb1f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0170.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500358,
+      "mode": 384,
+      "mtime_ns": 1793663949395056270,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0170.body",
+      "sha256": "c121e06a43732e8f6e1381efe957ac0a42a4c6a3c878ab16b2d1e70858555022"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0171.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500359,
+      "mode": 384,
+      "mtime_ns": 1793663949398020080,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0171.body",
+      "sha256": "e881968a597df2c80588cdb6b6789a4fe88a423d571429b7e5df49af1d8cad10"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0172.body",
+      "bytes": 1905,
+      "dev": 16777231,
+      "inode": 131500360,
+      "mode": 384,
+      "mtime_ns": 1793663949400842998,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0172.body",
+      "sha256": "97407c2f086567625188f333931d3c10b924a9d5ad721989ff6254425186dc78"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0173.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500361,
+      "mode": 384,
+      "mtime_ns": 1793663949404289181,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0173.body",
+      "sha256": "cf1c51a9513ffc6fbeb87f0a2c3da965b83271b20c32e14be244cedd5b1c9693"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0174.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500362,
+      "mode": 384,
+      "mtime_ns": 1793663949408431450,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0174.body",
+      "sha256": "55b18a1b8819bc9bd9d1c770f2021458475a6100d4b64fde15495c000a437b3e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0175.body",
+      "bytes": 781851,
+      "dev": 16777231,
+      "inode": 131500363,
+      "mode": 384,
+      "mtime_ns": 1793663949424890085,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0175.body",
+      "sha256": "f828e46b6d055914af5516e2207457337aed8650d7310e7004d28ade0c1adaa5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0176.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500364,
+      "mode": 384,
+      "mtime_ns": 1793663949428493615,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0176.body",
+      "sha256": "d278adde7273059dbd7f6491677924ba542ba82c0384f228925083b3910a7e73"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0177.body",
+      "bytes": 1996,
+      "dev": 16777231,
+      "inode": 131500365,
+      "mode": 384,
+      "mtime_ns": 1793663949431426139,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0177.body",
+      "sha256": "576221fa3bd66da0156dc6c64991be510dbe3337318db751091a0aaef589b1c3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0178.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500366,
+      "mode": 384,
+      "mtime_ns": 1793663949508952241,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0178.body",
+      "sha256": "00bf99c4d126e51b9f3d9c1ccf882c994dba3b054a55671e6e96a91266648613"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0179.body",
+      "bytes": 131903,
+      "dev": 16777231,
+      "inode": 131500367,
+      "mode": 384,
+      "mtime_ns": 1793663949518619783,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0179.body",
+      "sha256": "229f3022cfad75794213ceb8a66614040360ea69c494816ff4efb14ce6288b7c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0180.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500368,
+      "mode": 384,
+      "mtime_ns": 1793663949599054527,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0180.body",
+      "sha256": "eafe2d308ed3a9e6efef8f1afaafe57ee571c1f9981503940669bde93ec701cf"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0181.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500369,
+      "mode": 384,
+      "mtime_ns": 1793663949615113536,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0181.body",
+      "sha256": "e639852d468e000279a96e6fd09753fd511f1d203938a0b9b1a959cd57e8a228"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0182.body",
+      "bytes": 138567,
+      "dev": 16777231,
+      "inode": 131500370,
+      "mode": 384,
+      "mtime_ns": 1793663949621080174,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0182.body",
+      "sha256": "287bc7a01d3c17440f38553927e7951ec3f39d696684748c5f255f8c0d42d86c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0183.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500371,
+      "mode": 384,
+      "mtime_ns": 1793663949624086426,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0183.body",
+      "sha256": "3f5a30460e2814bbeec1f08bf7d82d2f877340d332bec9fd09dac0b1ad2347f1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0184.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500372,
+      "mode": 384,
+      "mtime_ns": 1793663949627007443,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0184.body",
+      "sha256": "6e0e5cc77895fd6537933a33f08164af5203459d1a83e2cd21e07bdbce698069"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0185.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500373,
+      "mode": 384,
+      "mtime_ns": 1793663949630238992,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0185.body",
+      "sha256": "0e520f9a478f7267fff14a8ff0267de982ed60787dd8ba981a20ee4489983170"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0186.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500374,
+      "mode": 384,
+      "mtime_ns": 1793663949633554568,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0186.body",
+      "sha256": "5eb1e4f30fa6ce203a4471779bccec420e3f6d39b59ad555078102acc4fe0f1e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0187.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500375,
+      "mode": 384,
+      "mtime_ns": 1793663949637177010,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0187.body",
+      "sha256": "3ee54adf4857a5b7c100517d993e2ebb2c1c8555f9d2ccc5d8b99d3e30e0f199"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0188.body",
+      "bytes": 1998,
+      "dev": 16777231,
+      "inode": 131500376,
+      "mode": 384,
+      "mtime_ns": 1793663949640474048,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0188.body",
+      "sha256": "351983647c874fee4cc19d72f6eccc0e0a474a6014866e3fe61cf5e0f1b9f72b"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0189.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500377,
+      "mode": 384,
+      "mtime_ns": 1793663949643340115,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0189.body",
+      "sha256": "b687fe3163778011c64d6d4ad4947b1ea9f09193abc0bfc6ed542fb761ae42f3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0190.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500378,
+      "mode": 384,
+      "mtime_ns": 1793663949645981053,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0190.body",
+      "sha256": "4c2c12571f586a6f15d2d84165af7348fa6b9fe0897ba554f34f9c72d700d5b6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0191.body",
+      "bytes": 782037,
+      "dev": 16777231,
+      "inode": 131500379,
+      "mode": 384,
+      "mtime_ns": 1793663949662434414,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0191.body",
+      "sha256": "43844e8341746a3f84b50574c9d05b092d4a02406e5fc696f6e4ab30bcc5f41b"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0192.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500380,
+      "mode": 384,
+      "mtime_ns": 1793663949666949334,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0192.body",
+      "sha256": "a858e27a2c1cedd343f03bfed3f739161a7c2224e007be47e5c4849645bad1f0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0193.body",
+      "bytes": 2089,
+      "dev": 16777231,
+      "inode": 131500381,
+      "mode": 384,
+      "mtime_ns": 1793663949670174342,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0193.body",
+      "sha256": "5d2ce8d1313c7ab4565c72739f4f9cbc97937bf590b09780a405c6aedc702f76"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0194.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500382,
+      "mode": 384,
+      "mtime_ns": 1793663949747491505,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0194.body",
+      "sha256": "5c4d0dfe1e31b5d86feee6bcef3f9f5b485b18dd22e695ab98941100dbf70b77"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0195.body",
+      "bytes": 131902,
+      "dev": 16777231,
+      "inode": 131500383,
+      "mode": 384,
+      "mtime_ns": 1793663949758524638,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0195.body",
+      "sha256": "330f37b52b1c4d31f6fb241950eff3b59fcaeb4f4dbba08991769752596a5094"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0196.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500384,
+      "mode": 384,
+      "mtime_ns": 1793663949837722991,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0196.body",
+      "sha256": "7861d02f98d59393a3b99e39fa06362675755753f0efdb09f65a1020ffd8abf0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0197.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500386,
+      "mode": 384,
+      "mtime_ns": 1793663949852200137,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0197.body",
+      "sha256": "ef6820349801aa74ba8726d3de9f98058e60da44f5f8782a171707cbd4bfac4b"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0198.body",
+      "bytes": 138568,
+      "dev": 16777231,
+      "inode": 131500387,
+      "mode": 384,
+      "mtime_ns": 1793663949858906902,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0198.body",
+      "sha256": "a5181fe6b7bb753171ff919b8c4f2a76e3e17435ae169ce5e8d1f203b3f731a9"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0199.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500388,
+      "mode": 384,
+      "mtime_ns": 1793663949861578501,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0199.body",
+      "sha256": "681ad2b7f4af907ac4228dc784c444f34f3bb6467f60abf4a903e4bc39392edb"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0200.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500389,
+      "mode": 384,
+      "mtime_ns": 1793663949864182571,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0200.body",
+      "sha256": "cf051125003cb44ef4001bacf9106ce6a392aacc164d5cfee5a0b7e032221615"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0201.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500390,
+      "mode": 384,
+      "mtime_ns": 1793663949867205279,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0201.body",
+      "sha256": "a79f9551c1b0cd93f76e890407caf74bdb70e7453b0d850254e9b109a824d50c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0202.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500391,
+      "mode": 384,
+      "mtime_ns": 1793663949870277270,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0202.body",
+      "sha256": "03e0bc225c14b1a9b0b082edf4d21bf2a8973dab2cfdd646d04bbbf2fd456551"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0203.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500392,
+      "mode": 384,
+      "mtime_ns": 1793663949874069435,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0203.body",
+      "sha256": "6dfe36b70ad63ed0d2ca57c0a5c79215b9b2fec2aeb650687831ffe661475b10"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0204.body",
+      "bytes": 2091,
+      "dev": 16777231,
+      "inode": 131500393,
+      "mode": 384,
+      "mtime_ns": 1793663949877629512,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0204.body",
+      "sha256": "420425214698bb56ff222fb49298417a3871c2f82b2a7daa81e70d25ab008dab"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0205.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500394,
+      "mode": 384,
+      "mtime_ns": 1793663949880377682,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0205.body",
+      "sha256": "da4577aac7cf5e933ff698e5ac3b0959e1ba6716455879577aabb2ca9781e5d5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0206.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500395,
+      "mode": 384,
+      "mtime_ns": 1793663949883052948,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0206.body",
+      "sha256": "2684baa58b657bb513da2a389304b1679e4828cd1cb556032f7e739304859bff"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0207.body",
+      "bytes": 782133,
+      "dev": 16777231,
+      "inode": 131500396,
+      "mode": 384,
+      "mtime_ns": 1793663949898703275,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0207.body",
+      "sha256": "26367767c277121f33d3ce5a416ab2219e06941fb4aae32c4411b74813d51143"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0208.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500397,
+      "mode": 384,
+      "mtime_ns": 1793663949902769852,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0208.body",
+      "sha256": "f2804ef4609455310779192cc4f79846d4236829b9b5d9f60c4a01bf64793267"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0209.body",
+      "bytes": 2182,
+      "dev": 16777231,
+      "inode": 131500398,
+      "mode": 384,
+      "mtime_ns": 1793663949905929996,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0209.body",
+      "sha256": "4badae70dcc4c55b430d45b938172c30ac0291fd9de5e6b07936ac97dd12158e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0210.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500399,
+      "mode": 384,
+      "mtime_ns": 1793663949983048318,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0210.body",
+      "sha256": "c4c715d106231b0c1c6403d9065116e071c074b3981a69ba95db3d2f5c5500e8"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0211.body",
+      "bytes": 131903,
+      "dev": 16777231,
+      "inode": 131500400,
+      "mode": 384,
+      "mtime_ns": 1793663949993697805,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0211.body",
+      "sha256": "db70c4816c5f9b1392b9dae0aeb38c48b5e3d7b39e1b8d30d9fee6ef2d6f6f57"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0212.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500401,
+      "mode": 384,
+      "mtime_ns": 1793663950073296634,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0212.body",
+      "sha256": "e9b1156e5251faf0582cc4177e606ae58b76c10ec3875d6f3e180bf7eac68ab0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0213.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500402,
+      "mode": 384,
+      "mtime_ns": 1793663950088876389,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0213.body",
+      "sha256": "5ca32be86b21ed7ca1009067feaa04f3a76c6c8dc408bbebe833bba8cffce2d7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0214.body",
+      "bytes": 138566,
+      "dev": 16777231,
+      "inode": 131500403,
+      "mode": 384,
+      "mtime_ns": 1793663950095249251,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0214.body",
+      "sha256": "94fb1e9341f6d833c3bc525a15580b12ebf9e259c60cbe46a0c4a6b46da0da61"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0215.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500404,
+      "mode": 384,
+      "mtime_ns": 1793663950098971468,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0215.body",
+      "sha256": "13c927b24845509a0ef7cf22dc2be321250dc7d86b12bf1253a49f901329a951"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0216.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500405,
+      "mode": 384,
+      "mtime_ns": 1793663950101544251,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0216.body",
+      "sha256": "5f917d00bc5dce2dc89853ee5f887ed5c94aff8ae93bfa89db50a152f68e6ed4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0217.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500406,
+      "mode": 384,
+      "mtime_ns": 1793663950104350828,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0217.body",
+      "sha256": "0d7b14e39a1ca09e40454d2297f3c6713e9fa49fffc76ef913cffb1af45a3ff1"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0218.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500407,
+      "mode": 384,
+      "mtime_ns": 1793663950106786467,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0218.body",
+      "sha256": "506d39852cf6156e8c238f0354ea64afed19e8bcd862cd8cfaaf4a92374b1179"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0219.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500408,
+      "mode": 384,
+      "mtime_ns": 1793663950109753184,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0219.body",
+      "sha256": "4d0f9d7d6dc7c62b378f74c895043a36ecc5c1452110e19d5f400f33de210cdf"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0220.body",
+      "bytes": 2184,
+      "dev": 16777231,
+      "inode": 131500409,
+      "mode": 384,
+      "mtime_ns": 1793663950112806179,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0220.body",
+      "sha256": "d990fb98ccd975a45b875856b1a927492bc803dc422e695c34d65875de8604fd"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0221.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500410,
+      "mode": 384,
+      "mtime_ns": 1793663950116244527,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0221.body",
+      "sha256": "ee2c145c6dfc51c7e1637ac16ae0a1c63b9a6ebf5839ce09f9deab4a48a312bf"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0222.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500411,
+      "mode": 384,
+      "mtime_ns": 1793663950118922625,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0222.body",
+      "sha256": "f0fc352f8c37c87f898b6f658898fad009a72bb564593ebb4131d0273be69dc5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0223.body",
+      "bytes": 776554,
+      "dev": 16777231,
+      "inode": 131500412,
+      "mode": 384,
+      "mtime_ns": 1793663950134840366,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0223.body",
+      "sha256": "b51e59e648d1a2c938152174ea4c0cd7c87eba0f0484f162c661808afeb970fc"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0224.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500413,
+      "mode": 384,
+      "mtime_ns": 1793663950138751385,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0224.body",
+      "sha256": "28b02a625e1e7d83b9276bc1caadb6a36daeaa09b7335ed9537306c58117c075"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0225.body",
+      "bytes": 2275,
+      "dev": 16777231,
+      "inode": 131500414,
+      "mode": 384,
+      "mtime_ns": 1793663950142969521,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0225.body",
+      "sha256": "77d9da0c096a3177315f20fb3784ab8e2b38b4ef485557083350011bb6e00502"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0226.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500415,
+      "mode": 384,
+      "mtime_ns": 1793663950215720149,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0226.body",
+      "sha256": "4baac76cba95ca0d70f367ff2103cacf720675c4af4e61fc82d51905789eb7d0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0227.body",
+      "bytes": 131903,
+      "dev": 16777231,
+      "inode": 131500416,
+      "mode": 384,
+      "mtime_ns": 1793663950225018069,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0227.body",
+      "sha256": "2086d10d3da72ccf0486924254ed4768c82194c9671b899115f1f2ef9b2572ad"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0228.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500417,
+      "mode": 384,
+      "mtime_ns": 1793663950302130683,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0228.body",
+      "sha256": "7b6e85440081981e713697ab5282b1a5c6287acc8bfb1cc371d7d0861be1edf7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0229.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500418,
+      "mode": 384,
+      "mtime_ns": 1793663950316989599,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0229.body",
+      "sha256": "97b883ee568391d62e265e167a1f95445bd0ee8c80db7c58812e14c940d243f3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0230.body",
+      "bytes": 138568,
+      "dev": 16777231,
+      "inode": 131500419,
+      "mode": 384,
+      "mtime_ns": 1793663950323313178,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0230.body",
+      "sha256": "f6e37b41055f272d00ddd0a3659d28b4e55cbf1457bdb08c847b238ead1b400d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0231.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500420,
+      "mode": 384,
+      "mtime_ns": 1793663950326493068,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0231.body",
+      "sha256": "7ffbd27e69037597c3304a8f5891c9c2cd4186e152c61cb5d6a842fec0211963"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0232.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500421,
+      "mode": 384,
+      "mtime_ns": 1793663950329228324,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0232.body",
+      "sha256": "adb2cfe6f2ef528606d72da424ded5c453d422decd48f173a3d3dc531adeedf6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0233.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500422,
+      "mode": 384,
+      "mtime_ns": 1793663950332007239,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0233.body",
+      "sha256": "490d1dacef7e3567d9124f9487dea8326678a8a2df32dae37a3de7b0b66c04f3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0234.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500423,
+      "mode": 384,
+      "mtime_ns": 1793663950334747786,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0234.body",
+      "sha256": "62cbb85c71f2f2f799eb8e761fe61a10b948cef18df64987ce838096813fb97b"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0235.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500424,
+      "mode": 384,
+      "mtime_ns": 1793663950337340940,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0235.body",
+      "sha256": "29b40ba26915f78ffde2c574372c7f351a7ee36144b5cec4cd8872326aa47251"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0236.body",
+      "bytes": 2277,
+      "dev": 16777231,
+      "inode": 131500425,
+      "mode": 384,
+      "mtime_ns": 1793663950339989085,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0236.body",
+      "sha256": "7c138931030716025c0221cf79fccc979ebba3f91c502e8f43d8ee3a98952804"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0237.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500426,
+      "mode": 384,
+      "mtime_ns": 1793663950344078408,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0237.body",
+      "sha256": "7004c4de2a0f5fd1277ef658deb28d5fd6d8247f3c319090f44c8d6ddddfc326"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0238.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500427,
+      "mode": 384,
+      "mtime_ns": 1793663950347192976,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0238.body",
+      "sha256": "99b44e6a2275fbbc4130c781c7ba9bbd07d88c6cb869703f25a10ef9b94a0975"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0239.body",
+      "bytes": 776560,
+      "dev": 16777231,
+      "inode": 131500428,
+      "mode": 384,
+      "mtime_ns": 1793663950362335554,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0239.body",
+      "sha256": "f204a42efaa1f18121952e5ea1d7579fbd4b835dff92b523edb8c258266b9474"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0240.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500429,
+      "mode": 384,
+      "mtime_ns": 1793663950367804690,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0240.body",
+      "sha256": "3d75ec37083aec12845c446143123f07c0afb349c191f85a4eec40aa61bd9c96"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0241.body",
+      "bytes": 2368,
+      "dev": 16777231,
+      "inode": 131500430,
+      "mode": 384,
+      "mtime_ns": 1793663950372661928,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0241.body",
+      "sha256": "e85020548c85b6f1d8babff4f28560068cf8e2d66adf34df12e33f5b92a9809a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0242.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500431,
+      "mode": 384,
+      "mtime_ns": 1793663950457309713,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0242.body",
+      "sha256": "26db649fa88afca910430ff3d56dae64befe2988c35ec60206ab5eb279edeb2a"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0243.body",
+      "bytes": 131901,
+      "dev": 16777231,
+      "inode": 131500444,
+      "mode": 384,
+      "mtime_ns": 1793663950468418208,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0243.body",
+      "sha256": "1c9ab7862790a255d0cc90296d5a2b543d542eba51472e7c3ed743d2149d5d29"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0244.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500445,
+      "mode": 384,
+      "mtime_ns": 1793663950547419384,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0244.body",
+      "sha256": "b25e912227c45230a83f834f21dae4d5839fadac865277fcff5e4cacdb956715"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0245.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500452,
+      "mode": 384,
+      "mtime_ns": 1793663950563850711,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0245.body",
+      "sha256": "57b937601fe9b3ad5ebe9ef01bdac02cc6f4b0d19f0c825fe4d234cada6fa868"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0246.body",
+      "bytes": 138567,
+      "dev": 16777231,
+      "inode": 131500453,
+      "mode": 384,
+      "mtime_ns": 1793663950571351423,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0246.body",
+      "sha256": "fa1771b9770ce048f2bc89e20627b415b5d89907d028da96b4147eb280c3d5a4"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0247.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500454,
+      "mode": 384,
+      "mtime_ns": 1793663950575947877,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0247.body",
+      "sha256": "a351f1299959897b951875e0f3d5cb08a8c536e70ff4325df663c0652a3289c6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0248.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500455,
+      "mode": 384,
+      "mtime_ns": 1793663950579933508,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0248.body",
+      "sha256": "0d810b804c6e6761f95c64c5a9a8a6a470aadd6f491acfae1ff9f136bcaf480d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0249.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500456,
+      "mode": 384,
+      "mtime_ns": 1793663950583267700,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0249.body",
+      "sha256": "5264b707681522656d4cb090d55ab4d1b3df9a5f98eb15219738b1740e0f805c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0250.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500457,
+      "mode": 384,
+      "mtime_ns": 1793663950586170166,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0250.body",
+      "sha256": "85c6c3fd16c406acb212ad3d4b3006a9f05fea1f3ad8337f229794d945d7b8d2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0251.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500458,
+      "mode": 384,
+      "mtime_ns": 1793663950589776524,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0251.body",
+      "sha256": "1f78fa91e0d4e005a0feeff6783e5649a66165ce022ec4a74caf3a1f591cbf55"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0252.body",
+      "bytes": 2370,
+      "dev": 16777231,
+      "inode": 131500459,
+      "mode": 384,
+      "mtime_ns": 1793663950593431582,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0252.body",
+      "sha256": "7d86b9531d4590d9e32becb3f82da19c0941d3a2883b82aa8bcbe4931dd066e6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0253.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500460,
+      "mode": 384,
+      "mtime_ns": 1793663950596561264,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0253.body",
+      "sha256": "61a4ced2083ae24cf7fbdae11d623e4868104ba4f5ef99b429367f74077f1f73"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0254.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500461,
+      "mode": 384,
+      "mtime_ns": 1793663950599667240,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0254.body",
+      "sha256": "ca4ac0ad15b4d1db32dd8dbd60a4f910d8a57c69db7ce8b918afdc2e8e7257f3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0255.body",
+      "bytes": 776679,
+      "dev": 16777231,
+      "inode": 131500462,
+      "mode": 384,
+      "mtime_ns": 1793663950617839006,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0255.body",
+      "sha256": "b7b2329488a0bcf909d87b403a147640a42c581c07f35fc22a29e79101fbd215"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0256.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500463,
+      "mode": 384,
+      "mtime_ns": 1793663950622034980,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0256.body",
+      "sha256": "c01a0f7de236ee14e400979d94179a1ebfcca71fd62cb31b67a2ed83c2259434"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0257.body",
+      "bytes": 2461,
+      "dev": 16777231,
+      "inode": 131500464,
+      "mode": 384,
+      "mtime_ns": 1793663950625406666,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0257.body",
+      "sha256": "0b7bafab9c6fae24879a5db72a3c0148eaea689e5c73c37a9219749aee2940d0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0258.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500465,
+      "mode": 384,
+      "mtime_ns": 1793663950703134780,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0258.body",
+      "sha256": "d6f6fa1c0d76262597e5e7778e11366976e392f26e4848a142c185016795b8a3"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0259.body",
+      "bytes": 131902,
+      "dev": 16777231,
+      "inode": 131500466,
+      "mode": 384,
+      "mtime_ns": 1793663950710480224,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0259.body",
+      "sha256": "75554168eee722aaaecf3eb03591912d40bcd1053e12ec8f0e321ddf37511866"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0260.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500467,
+      "mode": 384,
+      "mtime_ns": 1793663950783060470,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0260.body",
+      "sha256": "cd0e4fabc7a7c8140a6ada5dff15bd0f9bd167797c3ba8f9a94c8cd00c16bab5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0261.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500468,
+      "mode": 384,
+      "mtime_ns": 1793663950799176346,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0261.body",
+      "sha256": "e599fcaa436cec172f95a416d51ec971f8f3aa1f7d07527debff2852c21f711e"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0262.body",
+      "bytes": 138568,
+      "dev": 16777231,
+      "inode": 131500469,
+      "mode": 384,
+      "mtime_ns": 1793663950805547275,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0262.body",
+      "sha256": "9c563d5a36a85de4732968272a1dfdac59885b4c895f074f9a504c7992f3a04d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0263.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500470,
+      "mode": 384,
+      "mtime_ns": 1793663950809182711,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0263.body",
+      "sha256": "a896198aa2c6012e5adaa75dc5fe5ecf49cdb3bc4bf93d6aadb4dfd055e69de8"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0264.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500471,
+      "mode": 384,
+      "mtime_ns": 1793663950812148709,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0264.body",
+      "sha256": "b82c98ee848afa5bb06213930374e5c42a7b0e015acd020637a7ab6bd52287f2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0265.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500472,
+      "mode": 384,
+      "mtime_ns": 1793663950815235689,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0265.body",
+      "sha256": "8e1478f3d3d48edb44a176fc985cefd4f4a9557b1bd0bd95fc2af4d67253dab8"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0266.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500473,
+      "mode": 384,
+      "mtime_ns": 1793663950818277051,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0266.body",
+      "sha256": "067e198a5a47ec45e20642121e6b66eedc6efaf634a84c08484a674af7e30f46"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0267.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500474,
+      "mode": 384,
+      "mtime_ns": 1793663950821369488,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0267.body",
+      "sha256": "d23691c1c4480351a6ed459b5b4fdbcf62618d97ced879d0b83a208857d75a16"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0268.body",
+      "bytes": 2463,
+      "dev": 16777231,
+      "inode": 131500475,
+      "mode": 384,
+      "mtime_ns": 1793663950824381604,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0268.body",
+      "sha256": "5b34c47e26dd9a6dcebe448f93e6af8c1b41a773f473753df07e04bfa192a45d"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0269.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500476,
+      "mode": 384,
+      "mtime_ns": 1793663950827300485,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0269.body",
+      "sha256": "1c1e8f0688fc327af15bc97ed8b58e8e76691741a0019bc08bbcf9d010525159"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0270.body",
+      "bytes": 537,
+      "dev": 16777231,
+      "inode": 131500477,
+      "mode": 384,
+      "mtime_ns": 1793663950830539649,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0270.body",
+      "sha256": "ada4446f101f56f4bcd8786c82d52a4638183505c12cb74d9a7134e291f63fba"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0271.body",
+      "bytes": 776695,
+      "dev": 16777231,
+      "inode": 131500478,
+      "mode": 384,
+      "mtime_ns": 1793663950848008024,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0271.body",
+      "sha256": "0558d69ee22093b7b8db18e8cc0449eb93fdd3e3b5f58de79213544501b650ed"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0272.body",
+      "bytes": 8358,
+      "dev": 16777231,
+      "inode": 131500479,
+      "mode": 384,
+      "mtime_ns": 1793663950852347309,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0272.body",
+      "sha256": "5f5ccb4cfd8527c01ab3ce3dde46ea846ee2b4014aff7103f22d601f818834e2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0273.body",
+      "bytes": 2554,
+      "dev": 16777231,
+      "inode": 131500480,
+      "mode": 384,
+      "mtime_ns": 1793663950855396711,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0273.body",
+      "sha256": "711f586c8fda8f317c8d0f90ed400fc04edb361ec5e0b15165d1261fc1f2e8b6"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0274.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500481,
+      "mode": 384,
+      "mtime_ns": 1793663950931938968,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0274.body",
+      "sha256": "954d310bfd24e9ac3b518e620b2e44e9a0cfd82397101d174be645c9be93ffe2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0275.body",
+      "bytes": 131902,
+      "dev": 16777231,
+      "inode": 131500482,
+      "mode": 384,
+      "mtime_ns": 1793663950943011501,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0275.body",
+      "sha256": "fb700cd0eee834f957a41b53e5d4718900d415ce84af56b11ad74ea362b82a5c"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0276.body",
+      "bytes": 4194264,
+      "dev": 16777231,
+      "inode": 131500483,
+      "mode": 384,
+      "mtime_ns": 1793663951020176911,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0276.body",
+      "sha256": "d8b88f6a5d35d11231177e3ac9cb382f65ac6ca0089710e5728a9b5ba0aabdff"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0277.body",
+      "bytes": 411496,
+      "dev": 16777231,
+      "inode": 131500484,
+      "mode": 384,
+      "mtime_ns": 1793663951036430682,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0277.body",
+      "sha256": "6d6c77517e0f1ac1222a05c1b335f43970ec899009b3ddc31a40637a7a2d6c7f"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0278.body",
+      "bytes": 138566,
+      "dev": 16777231,
+      "inode": 131500485,
+      "mode": 384,
+      "mtime_ns": 1793663951043743881,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0278.body",
+      "sha256": "24ebdccebf3e0cc7ecd73b4ecc5fb56538cde5c03f024b5faa39c0ac1d93a937"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0279.body",
+      "bytes": 597,
+      "dev": 16777231,
+      "inode": 131500486,
+      "mode": 384,
+      "mtime_ns": 1793663951047200095,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0279.body",
+      "sha256": "6fe685e74f396301113944e359e97ee897e5996bd4bbb36a1f5bf43b97211eb7"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0280.body",
+      "bytes": 2366,
+      "dev": 16777231,
+      "inode": 131500487,
+      "mode": 384,
+      "mtime_ns": 1793663951050240707,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0280.body",
+      "sha256": "b2bd25dc45e48a0122ed10ed0d592a782f389e6312ac2ac4372480c86b28c1d0"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0281.body",
+      "bytes": 3989,
+      "dev": 16777231,
+      "inode": 131500488,
+      "mode": 384,
+      "mtime_ns": 1793663951053131551,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0281.body",
+      "sha256": "f4bdc062a7798a9cd6ef37c728fadc66b82bfaa94814cc0f6ad84b5e3d8a43dd"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0282.body",
+      "bytes": 2307,
+      "dev": 16777231,
+      "inode": 131500489,
+      "mode": 384,
+      "mtime_ns": 1793663951056288186,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0282.body",
+      "sha256": "1ec9ca9e56808714c029de8d822d7d93a3544ff4b98d7afdb4539ab72ff170f5"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0283.body",
+      "bytes": 4221,
+      "dev": 16777231,
+      "inode": 131500490,
+      "mode": 384,
+      "mtime_ns": 1793663951059394829,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0283.body",
+      "sha256": "c084336e391eb133dac813702cb53592e54440ca8100f03d63ca73bb9ef63766"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0284.body",
+      "bytes": 2556,
+      "dev": 16777231,
+      "inode": 131500491,
+      "mode": 384,
+      "mtime_ns": 1793663951062278466,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0284.body",
+      "sha256": "564b9c68650e831a005817855b03c54eb778e60685d5f95383fdfd824580efb2"
+    },
+    {
+      "archive_member_path": "scenario/on-warm20/capture/uploaded-objects/object-0285.body",
+      "bytes": 168,
+      "dev": 16777231,
+      "inode": 131500492,
+      "mode": 384,
+      "mtime_ns": 1793663951065285249,
+      "path": "scenario/on-warm20/capture/uploaded-objects/object-0285.body",
+      "sha256": "8bdc027e70e3c5f81d7dd061435afc23b4e71ca038c08411bda1d6f2d4c7960b"
+    }
+  ],
+  "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run006-output",
+  "source_dev": 16777231,
+  "source_inode": 131498669,
+  "source_retained_until_individual_unlink": true,
+  "status": "STARTED_EXACT_RUN006_BODY_RECLAIM"
+}

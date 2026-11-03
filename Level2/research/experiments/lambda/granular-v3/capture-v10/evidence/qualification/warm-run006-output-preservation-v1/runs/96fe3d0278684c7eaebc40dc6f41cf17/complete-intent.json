@@ -1,0 +1,17 @@
+{
+  "bytes": 16156594,
+  "part_count": 2,
+  "parts": [
+    {
+      "ChecksumSHA256": "SjjSgxuVWWtrb9imkMdPLYFoqE+O3BonTC5e6PXqNQU=",
+      "ETag": "\"0217f9763a1b1f96644e38680ea67651\"",
+      "PartNumber": 1
+    },
+    {
+      "ChecksumSHA256": "GXfzs0jkGQwuZtdtPpqWtAi23Q4KtNz4Rm2RYT/kh+8=",
+      "ETag": "\"9fa59b7d091bcc180005ca486c50a780\"",
+      "PartNumber": 2
+    }
+  ],
+  "sha256": "288e1966f46dc7ae324233cda3bf267e38d75ada66a090b343afae81e82ffdae"
+}

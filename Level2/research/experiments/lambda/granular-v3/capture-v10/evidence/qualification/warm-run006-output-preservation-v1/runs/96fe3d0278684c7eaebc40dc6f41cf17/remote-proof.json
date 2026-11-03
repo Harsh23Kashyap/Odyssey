@@ -1,0 +1,21 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 16156594,
+  "etag": "\"428b66a0ae4d7d8c1d8bcfbcd02cf91a-2\"",
+  "file_count": 432,
+  "identity": {
+    "account": "356764711652",
+    "arn_suffix": "user/harsh"
+  },
+  "inventory_sha256": "c54927df5c324881d73e4444a0963396ea200a803749c5fe011ff3b430e694aa",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-run006-output-preservation-v1/v1/96fe3d0278684c7eaebc40dc6f41cf17/dd4c75feed5eaa2ea8a3233d2dcde5ef550857e0dde498ea88f7fb2263e03e80/run006-output.tar.gz",
+  "offload_performed": false,
+  "range": "FULL_GET",
+  "request_id": "JJSQB3V2KY0THHXV",
+  "sha256": "288e1966f46dc7ae324233cda3bf267e38d75ada66a090b343afae81e82ffdae",
+  "single_full_get": true,
+  "source_bytes": 211157763,
+  "source_retained": true,
+  "status": "REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED",
+  "version_id": null
+}
