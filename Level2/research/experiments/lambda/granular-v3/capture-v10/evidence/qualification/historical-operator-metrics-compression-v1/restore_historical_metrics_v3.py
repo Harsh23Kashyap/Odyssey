@@ -14,7 +14,7 @@ FULL_PROOF_SHA="ed1623203d80fa7345377a20ff9cf6638792a6dc278b67f6c316e2d026b29a3a
 MAPS={
  "capture":{
   "source":"evidence/historical/v2/operator-metrics.jsonl","index":"evidence/historical/v2/index.json",
-  "index_sha":"6ff5624a8685682c62fc6e3bd95fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+  "index_sha":"6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344",
   "map_name":"RESTORE-MAP.json","map_sha":"4b71dedf50a290e2adbefabfdc4ddaa7763d1a42615b235d42c9e441634e2204",
   "started_name":"ROOT-OFFLOAD-STARTED.json","started_sha":"6e98a3dd81a65ad906d1c6d969ad097a4413741838e95404bed64f90afd772c7",
   "done_name":"ROOT-OFFLOAD-DONE.json","done_sha":"3ec9aff6464f626169bfe7cdbc2332ab0a747a727435df932b76eb01793c38f7",

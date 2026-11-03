@@ -17,4 +17,10 @@ class ReceiptTests(unittest.TestCase):
   with self.assertRaises(KeyError):m.check_receipts("other")
  def test_fixed_three_paths_only(self):
   self.assertEqual(set(m.MAPS),{"capture","historical-import","legacy-historical"})
+ def test_all_index_hashes_and_full_sidecar_decode(self):
+  for kind,c in m.MAPS.items():
+   with self.subTest(copy=kind):
+    self.assertEqual(m.digest(m.ROOT/Path(c["index"]))[0],c["index_sha"])
+  self.assertEqual(m.verify_sidecar(),{"sidecar_sha256":m.ARCHIVE_SHA,"sidecar_bytes":m.ARCHIVE_BYTES,
+   "decoded_sha256":m.SOURCE_SHA,"decoded_bytes":m.SOURCE_BYTES})
 if __name__=="__main__":unittest.main()
