@@ -1,0 +1,378 @@
+{
+  "admission_gate_changed": false,
+  "cloud_or_vm_action": false,
+  "created_utc_ns": 1793669883573298000,
+  "current_source_build_identity": {
+    "architecture": "x86_64",
+    "build_manifest_path": "evidence/build/manifest.json",
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "launcher_rlimit_as_bytes": 41943040,
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "verified_source_identity_sha256": "e035d833b57bee1e271cca32be0dd96bd637a044d95f78049d9b000ce07665fa"
+  },
+  "limitations": [
+    "Q6 preparation receipt itself does not state source-freeze or build-manifest hashes; exact binding is transitive through the Q6 fixture plan, copied canonical build manifest, selected-file manifest, and binary rows.",
+    "The worker ZIP and telemetry layer ZIP are current-source artifacts, but Q6 selected files contain extracted runtime binaries rather than ZIP files.",
+    "Q6 is one local functional capture; its memory summaries explicitly do not establish warm stability or campaign admission.",
+    "This identity map does not update requirements.json or any canonical qualification receipt."
+  ],
+  "main_admission": false,
+  "q6_current_build_identity": {
+    "architecture": "x86_64",
+    "file_count": 117,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/selected-files.sha256.json",
+    "q6_binary_rows": [
+      {
+        "bytes": 86305192,
+        "current_artifact_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/bootstrap/bootstrap",
+        "current_manifest_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+        "current_matches_manifest": true,
+        "current_observed_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+        "name": "bootstrap",
+        "q6_bundle_matches_current": true,
+        "q6_bundle_observed_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+        "q6_bundle_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/binaries/bootstrap",
+        "q6_fixture_manifest_matches_observed": true,
+        "q6_fixture_manifest_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+        "q6_fixture_matches_current": true,
+        "q6_fixture_observed_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+        "q6_fixture_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/bootstrap",
+        "q6_selected_manifest_bytes": 86305192,
+        "q6_selected_manifest_matches_observed": true,
+        "q6_selected_manifest_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+      },
+      {
+        "bytes": 14495640,
+        "current_artifact_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/telemetry-extension/bootstrap",
+        "current_manifest_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+        "current_matches_manifest": true,
+        "current_observed_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+        "name": "telemetry-extension",
+        "q6_bundle_matches_current": true,
+        "q6_bundle_observed_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+        "q6_bundle_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/binaries/telemetry-extension",
+        "q6_fixture_manifest_matches_observed": true,
+        "q6_fixture_manifest_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+        "q6_fixture_matches_current": true,
+        "q6_fixture_observed_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+        "q6_fixture_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/telemetry-extension",
+        "q6_selected_manifest_bytes": 14495640,
+        "q6_selected_manifest_matches_observed": true,
+        "q6_selected_manifest_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+      },
+      {
+        "bytes": 23632,
+        "current_artifact_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-limit-launcher",
+        "current_manifest_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+        "current_matches_manifest": true,
+        "current_observed_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+        "name": "telemetry-limit-launcher",
+        "q6_bundle_matches_current": true,
+        "q6_bundle_observed_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+        "q6_bundle_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/binaries/telemetry-limit-launcher",
+        "q6_fixture_manifest_matches_observed": true,
+        "q6_fixture_manifest_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+        "q6_fixture_matches_current": true,
+        "q6_fixture_observed_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+        "q6_fixture_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/telemetry-limit-launcher",
+        "q6_selected_manifest_bytes": 23632,
+        "q6_selected_manifest_matches_observed": true,
+        "q6_selected_manifest_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+      }
+    ],
+    "q6_canonical_build_manifest_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/build-identities/canonical-build-manifest.json",
+    "q6_canonical_build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "q6_fixture_manifest_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/preparation-manifest.json",
+    "q6_fixture_manifest_sha256": "0839bc27e40cd98e0a6522014d6548af7f5e27d0addb0f8c57e22b9206fb9295",
+    "q6_fixture_plan_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/fixture-plan.json",
+    "q6_fixture_plan_sha256": "6feee677e34c44d7a534a28923b192947cacbf3c326b52900fe070b5cdfd33b6",
+    "q6_preparation_receipt_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-work/preparation-receipt.json",
+    "q6_preparation_receipt_sha256": "9da763a1dc9b321766fac1fef0625062457e53c9dfbb77b6e100fc22423d0a1c",
+    "q6_selected_manifest_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/selected-files.sha256.json",
+    "q6_selected_manifest_sha256": "043f9e0913ba06d6cfba829b6ba6c4ab8eba58a8ed9a4fb76a63745725800028",
+    "q6_zip_artifacts": {
+      "telemetry_layer": {
+        "current_matches_manifest": true,
+        "current_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-layer.zip",
+        "expected_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+        "observed_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+        "present_as_zip_in_q6_selected_file_manifest": false,
+        "q6_runtime_identity": "EXECUTED_EXTRACTED_MEMBER_HASHES_RECORDED_SEPARATELY"
+      },
+      "worker_package": {
+        "current_matches_manifest": true,
+        "current_path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/worker.zip",
+        "expected_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+        "observed_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+        "present_as_zip_in_q6_selected_file_manifest": false,
+        "q6_runtime_identity": "EXECUTED_EXTRACTED_MEMBER_HASHES_RECORDED_SEPARATELY"
+      }
+    },
+    "repair_manifest_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/repair-manifest.json",
+    "repair_manifest_sha256": "3b694a7bd6bdc1925b9540e3139ce2f1ca4a9ff385e866d24c1ff7040268d7c9",
+    "repair_runner_sources": {
+      "al2023_guest_runner.py": {
+        "bytes": 13133,
+        "sha256": "a9c797ea03bc0ed2ff8691dd2ce3f0eb1b14096564697d80565b52042456cac6"
+      },
+      "al2023_target_preflight.py": {
+        "bytes": 3771,
+        "sha256": "9aaa9d3a8c9d2aebb0354686ecf727a9af95891e1487907932fab90f499e635c"
+      },
+      "full_bootstrap_container-runtime-v3.py": {
+        "bytes": 43424,
+        "sha256": "e2aa035a97a9616a78786cc643a5efb65801065124c775ac5fef9961ef3e8921"
+      },
+      "guest_second_run.sh": {
+        "bytes": 996,
+        "sha256": "92c2b9722983e10c9b422e4bd4465c116b7315a6194f49384caf4e39831e6442"
+      },
+      "seed-user-data.yaml": {
+        "bytes": 604,
+        "sha256": "ccdf81f41d02a33d3846d4d01cad0a8a02c4cb594628422b364c6d4f0526758d"
+      },
+      "vm_prepare.py": {
+        "bytes": 17594,
+        "sha256": "9f594815ed12eadc75ccc294e58bc389e3c35f208ebabacac726fb7cc1a086e2"
+      }
+    },
+    "runtime_environment": {
+      "docker_image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+      "executed_container_image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+      "helper_address_space_limit_bytes": 41943040,
+      "image_archive_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run009-work/input-images/provided-al2023-linux-amd64-v1.tar",
+      "image_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+      "network": "none",
+      "parent_disk_sha256_from_preparation": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+      "python_overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+      "ram_bytes": 2147483648,
+      "worker_fixed_heap_bytes": 16777216
+    },
+    "runtime_overlay": {
+      "executed_archive_member_sha256": "e2aa035a97a9616a78786cc643a5efb65801065124c775ac5fef9961ef3e8921",
+      "repair_manifest_sha256": "e2aa035a97a9616a78786cc643a5efb65801065124c775ac5fef9961ef3e8921",
+      "source_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py",
+      "source_sha256": "e2aa035a97a9616a78786cc643a5efb65801065124c775ac5fef9961ef3e8921"
+    },
+    "sha256": "043f9e0913ba06d6cfba829b6ba6c4ab8eba58a8ed9a4fb76a63745725800028",
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "trace_archive_evidence": {
+      "archive_bytes": 3054440,
+      "archive_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+      "archive_receipt_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.receipt.json",
+      "archive_receipt_sha256": "017f184096b221b9a7a105a98f385e99602283b0f0756731d8a7ae9674abab28",
+      "archive_sha256": "014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795",
+      "assessment_non_admission_flags": {
+        "benchmark_eligible": false,
+        "main_campaign_admission": false,
+        "platform_join_complete": false
+      },
+      "assessment_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/actual-assessment.json",
+      "assessment_sha256": "24275749ae06f9c8a5f2886a63c72c90927018e28fa1d9d6e54274ad91e0b0ad",
+      "assessment_source_state": "LOCAL_AL2023_Q6_FUNCTIONAL_CAPTURE_VERIFIED_NOT_ADMISSION",
+      "local_archive_matches_receipt_and_proof": true,
+      "memory_observations_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/memory-observations.json",
+      "memory_observations_sha256": "88deb98908a645594d200b8e28bc10b72d37b56c22f424b52480f1334ebd4666",
+      "memory_sampling_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/helper-sampled-resources.json",
+      "memory_sampling_sha256": "f9b218dddf3218d86dc734b75e7ec3921936fe4828a8cb3dbbdce5ff770b7c5c",
+      "s3_proof_bucket": "harsh-lambda-full-v1-356764711652",
+      "s3_proof_checksum_type": "FULL_OBJECT",
+      "s3_proof_key": "campaigns/lambda-granular-v3-capture-r10/qualification/repaired-al2023-run003/014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795/a8d4da3fb55f458ab98450f34cb54fd2/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+      "s3_proof_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/s3-preservation-proof.json",
+      "s3_proof_sha256": "4657bdc740f148c13c8fee566b31e63ad9068731d6cbace92847ff5275fcfe2b",
+      "s3_proof_source_state": "RESULT_ARCHIVE_S3_FULL_SHA_VERIFIED_LOCAL_RETAINED",
+      "s3_proof_version_id": null,
+      "trace_audit_complete_field": true,
+      "trace_audit_input_bytes": 31472398,
+      "trace_audit_input_file_count": 16,
+      "trace_audit_input_files": [
+        {
+          "bytes": 1944,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000000.gtrace"
+        },
+        {
+          "bytes": 290408,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000001.gtrace"
+        },
+        {
+          "bytes": 393896,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000002.gtrace"
+        },
+        {
+          "bytes": 346200,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000003.gtrace"
+        },
+        {
+          "bytes": 464824,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000004.gtrace"
+        },
+        {
+          "bytes": 402696,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000005.gtrace"
+        },
+        {
+          "bytes": 152424,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000006.gtrace"
+        },
+        {
+          "bytes": 62312,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000007.gtrace"
+        },
+        {
+          "bytes": 4194264,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000008.gtrace"
+        },
+        {
+          "bytes": 4194264,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000009.gtrace"
+        },
+        {
+          "bytes": 4194264,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000010.gtrace"
+        },
+        {
+          "bytes": 4194264,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000011.gtrace"
+        },
+        {
+          "bytes": 4194264,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000012.gtrace"
+        },
+        {
+          "bytes": 4194264,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000013.gtrace"
+        },
+        {
+          "bytes": 4098696,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000014.gtrace"
+        },
+        {
+          "bytes": 93414,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/trace-index.json"
+        }
+      ],
+      "trace_error_count": 0,
+      "trace_event_count": 178289,
+      "trace_integrity_audit_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-integrity-audit.json",
+      "trace_integrity_audit_sha256": "9eb7b07140787388c48fc63458288b94ccf26d5124968cbf275c4d3a535e0c88",
+      "trace_unfinished_spans": 0,
+      "warm_stability_proven": false
+    },
+    "verified_source_identity_sha256": "e035d833b57bee1e271cca32be0dd96bd637a044d95f78049d9b000ce07665fa"
+  },
+  "schema": "q6-current-build-identity-map-v1",
+  "state": "IDENTITY_MAP_ONLY_NOT_ADMISSION",
+  "trace_archive_evidence": {
+    "archive_bytes": 3054440,
+    "archive_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+    "archive_receipt_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.receipt.json",
+    "archive_receipt_sha256": "017f184096b221b9a7a105a98f385e99602283b0f0756731d8a7ae9674abab28",
+    "archive_sha256": "014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795",
+    "assessment_non_admission_flags": {
+      "benchmark_eligible": false,
+      "main_campaign_admission": false,
+      "platform_join_complete": false
+    },
+    "assessment_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/actual-assessment.json",
+    "assessment_sha256": "24275749ae06f9c8a5f2886a63c72c90927018e28fa1d9d6e54274ad91e0b0ad",
+    "assessment_source_state": "LOCAL_AL2023_Q6_FUNCTIONAL_CAPTURE_VERIFIED_NOT_ADMISSION",
+    "local_archive_matches_receipt_and_proof": true,
+    "memory_observations_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/memory-observations.json",
+    "memory_observations_sha256": "88deb98908a645594d200b8e28bc10b72d37b56c22f424b52480f1334ebd4666",
+    "memory_sampling_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/helper-sampled-resources.json",
+    "memory_sampling_sha256": "f9b218dddf3218d86dc734b75e7ec3921936fe4828a8cb3dbbdce5ff770b7c5c",
+    "s3_proof_bucket": "harsh-lambda-full-v1-356764711652",
+    "s3_proof_checksum_type": "FULL_OBJECT",
+    "s3_proof_key": "campaigns/lambda-granular-v3-capture-r10/qualification/repaired-al2023-run003/014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795/a8d4da3fb55f458ab98450f34cb54fd2/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+    "s3_proof_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/s3-preservation-proof.json",
+    "s3_proof_sha256": "4657bdc740f148c13c8fee566b31e63ad9068731d6cbace92847ff5275fcfe2b",
+    "s3_proof_source_state": "RESULT_ARCHIVE_S3_FULL_SHA_VERIFIED_LOCAL_RETAINED",
+    "s3_proof_version_id": null,
+    "trace_audit_complete_field": true,
+    "trace_audit_input_bytes": 31472398,
+    "trace_audit_input_file_count": 16,
+    "trace_audit_input_files": [
+      {
+        "bytes": 1944,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000000.gtrace"
+      },
+      {
+        "bytes": 290408,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000001.gtrace"
+      },
+      {
+        "bytes": 393896,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000002.gtrace"
+      },
+      {
+        "bytes": 346200,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000003.gtrace"
+      },
+      {
+        "bytes": 464824,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000004.gtrace"
+      },
+      {
+        "bytes": 402696,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000005.gtrace"
+      },
+      {
+        "bytes": 152424,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000006.gtrace"
+      },
+      {
+        "bytes": 62312,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000007.gtrace"
+      },
+      {
+        "bytes": 4194264,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000008.gtrace"
+      },
+      {
+        "bytes": 4194264,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000009.gtrace"
+      },
+      {
+        "bytes": 4194264,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000010.gtrace"
+      },
+      {
+        "bytes": 4194264,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000011.gtrace"
+      },
+      {
+        "bytes": 4194264,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000012.gtrace"
+      },
+      {
+        "bytes": 4194264,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000013.gtrace"
+      },
+      {
+        "bytes": 4098696,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/chunk-00000014.gtrace"
+      },
+      {
+        "bytes": 93414,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-audit-input/trace-index.json"
+      }
+    ],
+    "trace_error_count": 0,
+    "trace_event_count": 178289,
+    "trace_integrity_audit_path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/trace-integrity-audit.json",
+    "trace_integrity_audit_sha256": "9eb7b07140787388c48fc63458288b94ccf26d5124968cbf275c4d3a535e0c88",
+    "trace_unfinished_spans": 0,
+    "warm_stability_proven": false
+  }
+}
