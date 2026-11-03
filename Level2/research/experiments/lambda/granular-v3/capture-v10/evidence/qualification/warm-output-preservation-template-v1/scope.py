@@ -62,9 +62,24 @@ def validate_host_action(root,run_id,action_id,expected_sha=None):
  need(not path.is_symlink() and path.is_file() and path.stat().st_size<=MAX_BYTES, "HOST_ACTION_RECEIPT_MISSING")
  try: value=json.loads(path.read_text())
  except Exception as error: raise ValueError("HOST_ACTION_RECEIPT_JSON") from error
- expected_argv=["bash",f"evidence/qualification/{NAMESPACE}/{run_id}-work/launch-reviewed.sh"]
+ root_path=Path(root).resolve(strict=True)
+ expected_rel=f"evidence/qualification/{NAMESPACE}/{run_id}-work/launch-reviewed.sh"
+ expected_path=root_path/expected_rel
+ need(not expected_path.is_symlink() and expected_path.is_file(),"HOST_ACTION_SCRIPT_MISSING_OR_UNSAFE")
+ expected_real=expected_path.resolve(strict=True)
+ need(expected_real==expected_path,"HOST_ACTION_SCRIPT_PATH_NOT_CANONICAL")
+ argv=value.get("argv")
+ relative_ok=argv==["bash",expected_rel]
+ absolute_ok=False
+ if isinstance(argv,list) and len(argv)==2 and argv[0]=="bash" and isinstance(argv[1],str):
+  candidate=Path(argv[1])
+  try:
+   absolute_ok=(candidate.is_absolute() and str(candidate)==str(expected_path)
+    and not candidate.is_symlink() and candidate.resolve(strict=True)==expected_real)
+  except (OSError,RuntimeError):
+   absolute_ok=False
  need(value.get("action_id")==action_id and value.get("operation")=="engineering-command"
-  and value.get("cwd")==str(Path(root).resolve()) and value.get("argv")==expected_argv
+  and value.get("cwd")==str(root_path) and (relative_ok or absolute_ok)
   and value.get("status") in ("SUCCEEDED","FAILED")
   and isinstance(value.get("exit_code"),int)
   and ((value["status"]=="SUCCEEDED" and value["exit_code"]==0)

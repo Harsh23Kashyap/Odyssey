@@ -24,6 +24,8 @@ class WarmOutputScopeTests(unittest.TestCase):
   run_id=scenario+"-run007"
   action_id="a"*32
   action=root/"evidence/actions"/action_id/"terminal.json";action.parent.mkdir(parents=True)
+  launch_script=root/"evidence/qualification"/scope.NAMESPACE/(run_id+"-work")/"launch-reviewed.sh"
+  launch_script.parent.mkdir(parents=True);launch_script.write_text("#!/bin/sh\nexit 0\n")
   action.write_text(json.dumps({"action_id":action_id,"operation":"engineering-command",
    "cwd":str(root.resolve()),"argv":["bash",f"evidence/qualification/{scope.NAMESPACE}/{run_id}-work/launch-reviewed.sh"],
    "status":"SUCCEEDED","exit_code":0}))
@@ -66,6 +68,41 @@ class WarmOutputScopeTests(unittest.TestCase):
    "source_bytes":sum(r["bytes"] for r in files),"terminal_receipts":receipts,
    "selected_scope":"none"}
   return temp,root,source,manifest
+
+
+ def test_host_action_accepts_exact_absolute_launch_script(self):
+  temp,root,source,manifest=self.fixture();self.addCleanup(temp.cleanup)
+  action=root/"evidence/actions"/manifest["host_action"]/"terminal.json"
+  value=json.loads(action.read_text())
+  script=root/"evidence/qualification"/scope.NAMESPACE/(manifest["run_id"]+"-work")/"launch-reviewed.sh"
+  value["argv"]=["bash",str(script.resolve(strict=True))]
+  action.write_text(json.dumps(value))
+  manifest["host_action_receipt_sha256"]=scope.sha_file(action)
+  self.assertEqual(scope.validate_manifest_shape(manifest,root)[0],source.resolve())
+
+ def test_absolute_launch_script_rejects_wrong_root_scenario_traversal_and_symlink(self):
+  temp,root,source,manifest=self.fixture();self.addCleanup(temp.cleanup)
+  action=root/"evidence/actions"/manifest["host_action"]/"terminal.json"
+  value=json.loads(action.read_text())
+  expected=root/"evidence/qualification"/scope.NAMESPACE/(manifest["run_id"]+"-work")/"launch-reviewed.sh"
+  other_root=Path(temp.name)/"other"
+  wrong_root=other_root/expected.relative_to(root);wrong_root.parent.mkdir(parents=True);wrong_root.write_text("x")
+  wrong_scenario=root/"evidence/qualification"/scope.NAMESPACE/"off-fresh1-run007-work"/"launch-reviewed.sh"
+  wrong_scenario.parent.mkdir(parents=True);wrong_scenario.write_text("x")
+  symlink=root/"evidence/qualification"/scope.NAMESPACE/(manifest["run_id"]+"-work")/"launch-alias.sh"
+  symlink.symlink_to(expected)
+  candidates=(
+   str(wrong_root),
+   str(wrong_scenario),
+   str(expected.parent/".."/expected.parent.name/expected.name),
+   str(symlink),
+  )
+  for candidate in candidates:
+   with self.subTest(candidate=candidate):
+    value["argv"]=["bash",candidate];action.write_text(json.dumps(value))
+    manifest["host_action_receipt_sha256"]=scope.sha_file(action)
+    with self.assertRaisesRegex(ValueError,"HOST_ACTION_TERMINAL_MISMATCH"):
+     scope.validate_manifest_shape(manifest,root)
 
  def test_eight_fixed_scenario_families_resolve_to_exact_outputs(self):
   for scenario in scope.SCENARIOS:
