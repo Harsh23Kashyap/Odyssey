@@ -39,11 +39,12 @@ PINNED_HOST_LAUNCH_SHA256 = "3bc432c5b7f8267fdf8657dad1e5dfa6e9575ad9484630aa063
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 LEGACY_Q6_FIXTURE = "b1ccd8671cdb353c18fd12c9afffe9647556911eb7d0c25e4fb9c0f9289035ed"
 CURRENT_V6_FIXTURE = "663d931c152737d6a39f07eafd5a0ecd38dd0bd14969f80beb61e4f3e0484ce4"  # approved run006 v6 source digest
+CURRENT_V4_FIXTURE = "41e21801d4f65c1dca8d02bb41ddf17007ce5bbafdcaeb6a76bd748e99e7b444"  # reviewed V4 fixture
 SCENARIO_IDS = ("on-warm20", "off-warm20", "on-fresh1", "on-fresh2",
                 "off-fresh1", "off-fresh2", "failure-trace_cap", "failure-collector_sink_failure")
 APPROVED_FIXTURES_BY_SCENARIO = {
-    scenario: ({LEGACY_Q6_FIXTURE, CURRENT_V6_FIXTURE} if scenario == "on-warm20"
-               else {CURRENT_V6_FIXTURE})
+    scenario: (({LEGACY_Q6_FIXTURE, CURRENT_V6_FIXTURE} if scenario == "on-warm20"
+                else {CURRENT_V6_FIXTURE}) | {CURRENT_V4_FIXTURE})
     for scenario in SCENARIO_IDS
 }
 
@@ -245,6 +246,151 @@ def _check_bindings(report: dict) -> dict:
     return bindings
 
 
+def _helper_memory_caps(report: dict) -> dict:
+    """Check the helper RLIMIT and allocator bounds from every scenario report."""
+    rlimit = report.get("helper_launcher_rlimit") or {}
+    rlimit_checks = {
+        "requested_40_mib": type(rlimit.get("requested_bytes")) is int
+            and rlimit.get("requested_bytes") == 40 * 1024 * 1024,
+        "effective_limit_within_40_mib": type(rlimit.get("effective_bytes")) is int
+            and 0 < rlimit["effective_bytes"] <= 40 * 1024 * 1024,
+        "hard_limit_within_40_mib": type(rlimit.get("hard_bytes")) is int
+            and 0 < rlimit["hard_bytes"] <= 40 * 1024 * 1024,
+        "initial_helper_vmsize_below_effective_limit": type(rlimit.get("vm_size_before_bytes")) is int
+            and type(rlimit.get("effective_bytes")) is int
+            and rlimit["vm_size_before_bytes"] < rlimit["effective_bytes"],
+    }
+    snapshots = report.get("helper_allocator_snapshots")
+    snapshot_checks = {
+        "startup_shutdown_boundaries": isinstance(snapshots, list) and len(snapshots) == 2
+            and all(isinstance(item, dict) for item in snapshots)
+            and {item.get("boundary") for item in snapshots if isinstance(item, dict)}
+                == {"startup", "shutdown"},
+        "31_mib_cap_and_high_water": isinstance(snapshots, list) and len(snapshots) == 2
+            and all(isinstance(item, dict)
+                    and item.get("cap_bytes") == 31 * 1024 * 1024
+                    and type(item.get("high_water_bytes")) is int
+                    and 0 <= item["high_water_bytes"] <= 31 * 1024 * 1024
+                    for item in snapshots),
+        "no_helper_allocator_denials": isinstance(snapshots, list) and len(snapshots) == 2
+            and all(isinstance(item, dict)
+                    and type(item.get("denied_allocations")) is int
+                    and item["denied_allocations"] == 0
+                    for item in snapshots),
+    }
+    checks = {**rlimit_checks, **snapshot_checks}
+    return {"passed": all(checks.values()), "checks": checks,
+            "helper_launcher_rlimit": rlimit,
+            "helper_allocator_snapshots": snapshots if isinstance(snapshots, list) else None}
+
+
+def _verify_sink_failure(report: dict, scenario_id: str, rounds: list,
+                         requested: int) -> dict:
+    """Validate the expected collector sink fault without fabricating overlap."""
+    _require(scenario_id == "failure-collector_sink_failure",
+             "SINK_FAILURE_SCENARIO_MISMATCH")
+    _require(report.get("fault_case") == "collector_sink_failure"
+             and report.get("failure_case") == "collector_sink_failure",
+             "SINK_FAILURE_FAULT_IDENTITY_MISMATCH")
+    _require(report.get("failure_type") == "COLLECTOR_SINK_FAILURE",
+             "SINK_FAILURE_TYPE_MISMATCH")
+    _require(report.get("fault_triggered") is True
+             and report.get("helper_teardown_complete") is True
+             and report.get("worker_teardown_complete") is True
+             and report.get("partial_evidence_retained") is True,
+             "SINK_FAILURE_TEARDOWN_OR_RETENTION_INCOMPLETE")
+    _require(report.get("complete") is True and report.get("error") is None
+             and report.get("fallible_exhaustion", {}).get("observed") is True,
+             "SINK_FAILURE_FIXTURE_COMPLETION_INVALID")
+    _require(requested == 1 and len(rounds) == 1,
+             "SINK_FAILURE_ROUND_COUNT_INVALID")
+    policy = report.get("network_overlap_policy") or {}
+    _require(policy.get("applicability") == "NOT_APPLICABLE"
+             and policy.get("key_suffix") is None
+             and policy.get("gate_kind") == "none",
+             "SINK_FAILURE_POLICY_NOT_NON_APPLICABLE")
+    row = rounds[0]
+    worker = row.get("worker_before_runtime_done") or {}
+    worker_heap = worker.get("heap") or {}
+    _require(worker.get("pressure_bytes") == 10 * 1024 * 1024
+             and worker_heap.get("capacity_bytes") == 16 * 1024 * 1024
+             and type(worker_heap.get("charged_peak_bytes")) is int
+             and 12 * 1024 * 1024 <= worker_heap["charged_peak_bytes"] <= 16 * 1024 * 1024,
+             "SINK_FAILURE_WORKER_PRESSURE_CAPACITY_INVALID")
+    _require(worker.get("fault_case") == "collector_sink_failure"
+             and worker.get("trace_complete") is False
+             and worker.get("trace_status") != "complete"
+             and type(worker.get("attempted_event_count")) is int
+             and worker.get("attempted_event_count") == 1000
+             and type(worker.get("written_event_count")) is int
+             and worker.get("written_event_count") > 0,
+             "SINK_FAILURE_WORKER_FAULT_EVIDENCE_INVALID")
+    receipt = row.get("late_receipt") or {}
+    _require(row.get("helper_receipt_settled") is True
+             and row.get("helper_receipt_incomplete") is True
+             and receipt.get("status") == "INCOMPLETE"
+             and receipt.get("trace_complete") is False
+             and receipt.get("resources_complete") is True
+             and receipt.get("archive_complete") is True
+             and receipt.get("final_workspace_cleanup") is False
+             and receipt.get("retained_chunks_complete") is True
+             and type(receipt.get("retained_chunk_count")) is int
+             and receipt.get("retained_chunk_count") > 0,
+             "SINK_FAILURE_LATE_RECEIPT_INVALID")
+    _require(row.get("partial_workspace_retained") is True
+             and row.get("workspace_removed_after_receipt") is False
+             and (row.get("retention_integrity") or {}).get("audit", {}).get("complete") is True,
+             "SINK_FAILURE_PARTIAL_RETENTION_AUDIT_INVALID")
+    overlap = row.get("simultaneous_pressure_overlap") or {}
+    hold_peak = overlap.get("worker_charged_peak_bytes_at_hold")
+    _require(overlap.get("worker_capacity_bytes") == 16 * 1024 * 1024
+             and type(hold_peak) is int
+             and 12 * 1024 * 1024 <= hold_peak <= 16 * 1024 * 1024
+             and hold_peak <= worker_heap["charged_peak_bytes"],
+             "SINK_FAILURE_OVERLAP_WORKER_PRESSURE_CAPACITY_INVALID")
+    _require(overlap.get("applicability") == "NOT_APPLICABLE"
+             and overlap.get("verified") is False
+             and overlap.get("gate_observed") is False
+             and overlap.get("gate_kind") == "none"
+             and overlap.get("observed_worker_chunk_put_count") == 0
+             and overlap.get("helper_vm_samples_during_held_put") == [],
+             "SINK_FAILURE_OVERLAP_NOT_EXPLICITLY_NON_APPLICABLE")
+    prefix = row.get("artifact_prefix")
+    _require(isinstance(prefix, str) and prefix.startswith("campaigns/"),
+             "SINK_FAILURE_PREFIX_INVALID")
+    events = report.get("s3_events")
+    _require(isinstance(events, list), "SINK_FAILURE_RAW_S3_EVENTS_MISSING")
+    chunk_puts = [event for event in events if isinstance(event, dict)
+                  and event.get("method") == "PUT"
+                  and isinstance(event.get("key"), str)
+                  and event["key"].startswith(prefix + "/trace/chunk-")
+                  and event["key"].endswith(".gtrace")]
+    _require(not chunk_puts, "SINK_FAILURE_RAW_CHUNK_PUT_OBSERVED")
+    helper_memory = _helper_memory_caps(report)
+    _require(helper_memory["passed"], "SINK_FAILURE_HELPER_MEMORY_CAP_EVIDENCE_INVALID")
+    return {
+        "status": "VERIFIED_EXPECTED_SINK_FAILURE",
+        "fault_case": "collector_sink_failure",
+        "attempted_event_count": 1000,
+        "worker_trace_incomplete": True,
+        "late_receipt_status": "INCOMPLETE",
+        "resources_complete": True,
+        "archive_complete": True,
+        "partial_workspace_retained_and_audited": True,
+        "network_overlap": "NOT_APPLICABLE_NO_WORKER_CHUNK_PUT",
+        "request_chunk_put_count_from_raw_events": 0,
+        "helper_rlimit_cap_check": all(helper_memory["checks"][name] for name in (
+            "requested_40_mib", "effective_limit_within_40_mib",
+            "hard_limit_within_40_mib", "initial_helper_vmsize_below_effective_limit")),
+        "helper_allocator_cap_check": all(helper_memory["checks"][name] for name in (
+            "startup_shutdown_boundaries", "31_mib_cap_and_high_water",
+            "no_helper_allocator_denials")),
+        "late_sampler_target_samples": receipt.get("sampler_summary", {}).get("samples"),
+        "late_sampler_scope": "target worker sampling in helper receipt; not helper VmSize",
+        "helper_vmsize_sample_available": False,
+    }
+
+
 def assess(output_dir: Path) -> dict:
     root = Path(output_dir)
     if root.is_symlink() or not root.is_dir():
@@ -284,6 +430,12 @@ def assess(output_dir: Path) -> dict:
     report_path = f"scenario/{scenario_id}/capture/report.json"
     runner = read_json(root, runner_path)
     report = read_json(root, report_path)
+    report_fault = report.get("fault_case")
+    if scenario_id.startswith("failure-"):
+        _require(isinstance(report_fault, str) and scenario_id == "failure-" + report_fault,
+                 "SCENARIO_FAULT_CASE_MISMATCH")
+    else:
+        _require(report_fault is None, "NORMAL_SCENARIO_HAS_FAULT_CASE")
     evidence_path = f"scenario/{scenario_id}/capture/evidence.json"
     evidence = read_json(root, evidence_path)
     _require(sha256_file(root / report_path)[0] == sha256_file(root / evidence_path)[0],
@@ -321,6 +473,7 @@ def assess(output_dir: Path) -> dict:
     helper_sample_vmsize_bytes = []
     all_pressure_samples = []
     for row in rounds:
+        worker = row.get("worker_before_runtime_done") or {}
         overlap = row.get("simultaneous_pressure_overlap") or {}
         identity = overlap.get("helper_target_identity") or {}
         raw_samples = overlap.get("helper_vm_samples_during_held_put")
@@ -345,9 +498,17 @@ def assess(output_dir: Path) -> dict:
                 sample.get("within_40_mib_vmsize") is True and type(sample.get("vmsize_kib")) is int and sample["vmsize_kib"] <= 40 * 1024
                 for sample in samples),
             "canonical_helper_executable": identity.get("exe") == "/opt/granular-telemetry/telemetry-extension",
+            "worker_pressure_bytes_exactly_10mib": worker.get("pressure_bytes") == 10 * 1024 * 1024,
+            "worker_heap_capacity_exactly_16mib": type((worker.get("heap") or {}).get("capacity_bytes")) is int and
+                worker["heap"]["capacity_bytes"] == 16 * 1024 * 1024,
+            "worker_heap_peak_within_16mib": type((worker.get("heap") or {}).get("charged_peak_bytes")) is int and
+                12 * 1024 * 1024 <= worker["heap"]["charged_peak_bytes"] <= 16 * 1024 * 1024,
             "worker_peak_within_capacity": type(overlap.get("worker_charged_peak_bytes_at_hold")) is int and
                 type(overlap.get("worker_capacity_bytes")) is int and
-                overlap["worker_charged_peak_bytes_at_hold"] <= overlap["worker_capacity_bytes"],
+                overlap.get("worker_capacity_bytes") == 16 * 1024 * 1024 and
+                12 * 1024 * 1024 <= overlap["worker_charged_peak_bytes_at_hold"] <= 16 * 1024 * 1024 and
+                overlap["worker_charged_peak_bytes_at_hold"] <=
+                    (worker.get("heap") or {}).get("charged_peak_bytes", -1),
         }
         round_pressure.append({"round": row.get("round"), "checks": checks, "passed": all(checks.values()),
                                "sample_count": len(samples), "response_hold_ns": overlap.get("s3_response_hold_ns")})
@@ -378,6 +539,10 @@ def assess(output_dir: Path) -> dict:
               "requested_rounds": requested, "observed_rounds": len(rounds),
               "round_attestations": pacing_rows}
 
+    helper_memory = _helper_memory_caps(report)
+    sink_fault = None
+    if report.get("fixture_sha256") == CURRENT_V4_FIXTURE and report.get("fault_case") == "collector_sink_failure":
+        sink_fault = _verify_sink_failure(report, scenario_id, rounds, requested)
     worker_rounds = [row.get("worker_before_runtime_done", {}) for row in rounds]
     runtime_limits = {
         "worker_heap_capacity_bytes": sorted({w.get("heap", {}).get("capacity_bytes") for w in worker_rounds if w.get("heap")}),
@@ -385,13 +550,18 @@ def assess(output_dir: Path) -> dict:
         "remote_producer_arena_bytes": sorted({w.get("trace_index_before_runtime_done", {}).get("remote_producer_arena_bytes") for w in rounds if w.get("trace_index_before_runtime_done")}),
         "pressure_payload_bytes": sorted({w.get("pressure_bytes") for w in worker_rounds if w.get("pressure_bytes") is not None}),
         "max_sampled_helper_virtual_bytes": max(helper_sample_vmsize_bytes) if helper_sample_vmsize_bytes else None,
-        "helper_vm_limit_check": bool(round_pressure) and all(item["checks"]["all_samples_within_40mib_vmsize"] for item in round_pressure),
+        "helper_vm_limit_check": (bool(round_pressure) and all(item["checks"]["all_samples_within_40mib_vmsize"] for item in round_pressure)),
+        "helper_vm_limit_status": ("NOT_SAMPLED_NO_GATED_PUT" if sink_fault is not None else
+                                   "SAMPLED" if round_pressure else "NOT_ATTESTED"),
+        "helper_rlimit_and_allocator_cap_check": helper_memory["passed"],
+        "helper_memory_cap_evidence": helper_memory,
     }
     resource_caps = _resource_contract()
     execution_pass = (
         guest_exit == 0 and container_exit == 0 and runner.get("passed") is True and
         report.get("complete") is True and error is None and len(rounds) == requested and
-        matrix.get("passed_count") == 1 and pressure_pass and workload_marker.is_file() and
+        matrix.get("passed_count") == 1 and (pressure_pass or sink_fault is not None) and
+        helper_memory["passed"] and workload_marker.is_file() and
         (not warm_pacing_required or pacing_valid)
     )
     failure_reasons = []
@@ -401,8 +571,9 @@ def assess(output_dir: Path) -> dict:
     if report.get("complete") is not True: failure_reasons.append("FIXTURE_REPORT_INCOMPLETE")
     if error: failure_reasons.append("FIXTURE_ERROR_PRESENT")
     if len(rounds) != requested: failure_reasons.append("REQUESTED_ROUNDS_NOT_COMPLETED")
-    if not pressure_pass: failure_reasons.append("PRESSURE_OVERLAP_CHECKS_INCOMPLETE")
+    if not pressure_pass and sink_fault is None: failure_reasons.append("PRESSURE_OVERLAP_CHECKS_INCOMPLETE")
     if warm_pacing_required and not pacing_valid: failure_reasons.append("WARM_ROUND_PACING_INCOMPLETE")
+    if not helper_memory["passed"]: failure_reasons.append("HELPER_MEMORY_CAP_EVIDENCE_INCOMPLETE")
     status = "PASSED_DIAGNOSTIC_ONLY" if execution_pass else "FAILED_DIAGNOSTIC_ONLY"
     return {
         "schema_version": 1,
@@ -423,10 +594,12 @@ def assess(output_dir: Path) -> dict:
                      "fresh_process": report.get("fresh_process"), "requested_rounds": requested,
                      "actual_rounds": len(rounds), "round_sequence": observed_rounds},
         "error": error,
-        "pressure": {"status": ("COMPLETE_ALL_REQUESTED_ROUNDS" if pressure_pass else
+        "pressure": {"status": ("NOT_APPLICABLE_VERIFIED_COLLECTOR_SINK_FAILURE" if sink_fault is not None else
+                                  "COMPLETE_ALL_REQUESTED_ROUNDS" if pressure_pass else
                                   "PASS_FOR_RECORDED_ROUND(S)" if pressure_checks_pass else "INCOMPLETE_OR_FAILED"),
                      "rounds": round_pressure, "recorded_round_count": len(round_pressure),
                      "sample_count": len(all_pressure_samples)},
+        "fault_assessment": sink_fault,
         "pacing": pacing,
         "resource_caps": resource_caps,
         "runtime_limits_observed": runtime_limits,

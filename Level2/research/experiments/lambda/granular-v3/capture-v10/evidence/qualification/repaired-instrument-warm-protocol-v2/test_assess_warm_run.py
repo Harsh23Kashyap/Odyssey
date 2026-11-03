@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 MODULE_PATH = HERE / "source" / "assess_warm_run.py"
@@ -43,10 +44,18 @@ def make_output(root, terminal=True, requested=20, actual=1, fixture_sha=None):
             "supplemental_pressure_probe": {"sha256": assess_mod.EXPECTED_BINDINGS["probe_sha256"]}},
         "extension_sha256": assess_mod.EXPECTED_BINDINGS["helper_sha256"],
         "error": "synthetic partial diagnostic", "complete": False,
+        "helper_launcher_rlimit": {"requested_bytes": 40*1024*1024,
+                                   "effective_bytes": 40*1024*1024,
+                                   "hard_bytes": 40*1024*1024,
+                                   "vm_size_before_bytes": 8*1024*1024},
+        "helper_allocator_snapshots": [
+            {"boundary": boundary, "cap_bytes": 31*1024*1024,
+             "high_water_bytes": 24*1024*1024, "denied_allocations": 0}
+            for boundary in ("startup", "shutdown")],
         "sequential_rounds": [
             {"round": i, "worker_before_runtime_done": {
                 "round": i, "pressure_bytes": 10485760,
-                "heap": {"capacity_bytes": 16777216},
+                "heap": {"capacity_bytes": 16777216, "charged_peak_bytes": 14943880},
                 "trace_index_before_runtime_done": {
                     "telemetry_arena_capacity_bytes": 8388608,
                     "remote_producer_arena_bytes": 4194304}},
@@ -97,6 +106,124 @@ def make_output(root, terminal=True, requested=20, actual=1, fixture_sha=None):
         digest = hashlib.sha256(p.read_bytes()).hexdigest()
         rows.append(f"{digest}  ./{p.relative_to(root).as_posix()}")
     (root / "artifact-hashes.tsv").write_text("\n".join(rows) + "\n")
+
+
+
+
+def refresh_manifest(root):
+    rows = []
+    excluded = {"artifact-hashes.tsv", "results-copy-status.json", "actual-assessment.json"}
+    for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name not in excluded):
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        rows.append(f"{digest}  ./{path.relative_to(root).as_posix()}")
+    (root / "artifact-hashes.tsv").write_text("\n".join(rows) + "\n")
+
+
+def make_v4_sink_failure_output(root):
+    make_output(root, terminal=True, requested=1, actual=1,
+                fixture_sha=assess_mod.CURRENT_V4_FIXTURE)
+    old = root / "scenario/on-warm20"
+    new = root / "scenario/failure-collector_sink_failure"
+    old.rename(new)
+    report_path = new / "capture/report.json"
+    report = json.loads(report_path.read_text())
+    report.update({
+        "fixture_sha256": assess_mod.CURRENT_V4_FIXTURE,
+        "complete": True, "error": None, "fault_case": "collector_sink_failure",
+        "failure_case": "collector_sink_failure", "failure_type": "COLLECTOR_SINK_FAILURE",
+        "fault_triggered": True, "helper_teardown_complete": True,
+        "worker_teardown_complete": True, "partial_evidence_retained": True,
+        "fallible_exhaustion": {"observed": True},
+        "network_overlap_policy": {"applicability": "NOT_APPLICABLE",
+                                   "gate_kind": "none", "key_suffix": None},
+        "s3_events": [
+            {"method": "PUT", "key": "campaigns/fixture-campaign/faults/collector_sink_failure/a/trace/trace-index.json"},
+            {"method": "PUT", "key": "campaigns/fixture-campaign/faults/collector_sink_failure/a/trace/retained-chunks.jsonl"},
+        ],
+        "extension_exit_code": 0, "probe_exit_code": 0,
+        "helper_launcher_rlimit": {"requested_bytes": 40*1024*1024,
+                                   "effective_bytes": 40*1024*1024,
+                                   "hard_bytes": 40*1024*1024,
+                                   "vm_size_before_bytes": 8*1024*1024},
+        "helper_allocator_snapshots": [
+            {"boundary": boundary, "cap_bytes": 31*1024*1024,
+             "high_water_bytes": 24*1024*1024, "denied_allocations": 0}
+            for boundary in ("startup", "shutdown")],
+    })
+    row = report["sequential_rounds"][0]
+    prefix = "campaigns/fixture-campaign/faults/collector_sink_failure/a"
+    row["artifact_prefix"] = prefix
+    row["worker_before_runtime_done"].update({
+        "fault_case": "collector_sink_failure", "trace_complete": False,
+        "trace_status": "incomplete", "attempted_event_count": 1000,
+        "pressure_bytes": 10*1024*1024,
+        "heap": {"capacity_bytes": 16*1024*1024, "charged_peak_bytes": 14943880},
+        "written_event_count": 100})
+    row["late_receipt"] = {
+        "status": "INCOMPLETE", "trace_complete": False, "resources_complete": True,
+        "archive_complete": True, "final_workspace_cleanup": False,
+        "retained_chunks_complete": True, "retained_chunk_count": 1,
+        "sampler_summary": {"samples": 5}}
+    row["helper_receipt_settled"] = True
+    row["helper_receipt_incomplete"] = True
+    row["partial_workspace_retained"] = True
+    row["workspace_removed_after_receipt"] = False
+    row["retention_integrity"] = {"audit": {"complete": True}}
+    row["simultaneous_pressure_overlap"] = {
+        "applicability": "NOT_APPLICABLE", "verified": False,
+        "gate_observed": False, "gate_kind": "none",
+        "observed_worker_chunk_put_count": 0,
+        "worker_capacity_bytes": 16*1024*1024,
+        "worker_charged_peak_bytes_at_hold": 14681552,
+        "helper_vm_samples_during_held_put": []}
+    write_json(root, "scenario/failure-collector_sink_failure/capture/report.json", report)
+    write_json(root, "scenario/failure-collector_sink_failure/capture/evidence.json", report)
+    runner = json.loads((new / "runner-receipt.json").read_text())
+    runner.update({"scenario": {"id": "failure-collector_sink_failure",
+                               "rounds": 1, "trace_mode": "on"},
+                   "result": {"error": None}, "exit_code": 0, "passed": True})
+    write_json(root, "scenario/failure-collector_sink_failure/runner-receipt.json", runner)
+    write_json(root, "scenario/matrix-receipt.json", {
+        "scenario_id": "failure-collector_sink_failure", "scenario_count": 1,
+        "passed_count": 1, "status": "SCENARIO_PASSED_DIAGNOSTIC_ONLY",
+        "scenarios": [{"id": "failure-collector_sink_failure", "passed": True}]})
+    (root / "guest-exit-code.txt").write_text("0\n")
+    (root / "container-exit-code.txt").write_text("0\n")
+    write_json(root, "guest-exit-receipt.json", {
+        "status": "GUEST_RUN_SUCCEEDED", "guest_exit_code": 0,
+        "container_exit_code": 0, "container_started": True,
+        "workload_started": True, "overlay_members_verified": True})
+    write_json(root, "results-copy-status.json", {
+        "results_copy_status": "COPIED", "copy_exit_code": 0,
+        "guest_exit_code": 0, "container_exit_code": 0})
+    refresh_manifest(root)
+
+
+def make_complete_normal_output(root):
+    make_output(root, terminal=True, requested=1, actual=1)
+    report_path = root / "scenario/on-warm20/capture/report.json"
+    report = json.loads(report_path.read_text())
+    report.update(complete=True, error=None)
+    write_json(root, "scenario/on-warm20/capture/report.json", report)
+    write_json(root, "scenario/on-warm20/capture/evidence.json", report)
+    runner_path = root / "scenario/on-warm20/runner-receipt.json"
+    runner = json.loads(runner_path.read_text())
+    runner.update(exit_code=0, passed=True, result={"error": None})
+    write_json(root, "scenario/on-warm20/runner-receipt.json", runner)
+    write_json(root, "scenario/matrix-receipt.json", {
+        "scenario_id": "on-warm20", "scenario_count": 1, "passed_count": 1,
+        "status": "SCENARIO_PASSED_DIAGNOSTIC_ONLY",
+        "scenarios": [{"id": "on-warm20", "passed": True}]})
+    (root / "guest-exit-code.txt").write_text("0\n")
+    (root / "container-exit-code.txt").write_text("0\n")
+    write_json(root, "guest-exit-receipt.json", {
+        "status": "GUEST_RUN_SUCCEEDED", "guest_exit_code": 0,
+        "container_exit_code": 0, "container_started": True,
+        "workload_started": True, "overlay_members_verified": True})
+    write_json(root, "results-copy-status.json", {
+        "results_copy_status": "COPIED", "copy_exit_code": 0,
+        "guest_exit_code": 0, "container_exit_code": 0})
+    refresh_manifest(root)
 
 
 class WarmAssessmentTests(unittest.TestCase):
@@ -212,6 +339,111 @@ class WarmAssessmentTests(unittest.TestCase):
             p.write_text("0" * 64 + "  ./../outside\n")
             with self.assertRaisesRegex(assess_mod.AssessmentRefused, "ARTIFACT_PATH_INVALID"):
                 assess_mod.assess(root)
+
+    def test_normal_run_requires_helper_rlimit_and_allocator_caps(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            make_complete_normal_output(root)
+            got = assess_mod.assess(root)
+            self.assertEqual(got["status"], "PASSED_DIAGNOSTIC_ONLY")
+            self.assertTrue(got["runtime_limits_observed"]["helper_rlimit_and_allocator_cap_check"])
+            report_path = root / "scenario/on-warm20/capture/report.json"
+            report = json.loads(report_path.read_text())
+            report["helper_launcher_rlimit"]["effective_bytes"] = 41*1024*1024
+            write_json(root, "scenario/on-warm20/capture/report.json", report)
+            write_json(root, "scenario/on-warm20/capture/evidence.json", report)
+            refresh_manifest(root)
+            got = assess_mod.assess(root)
+            self.assertEqual(got["status"], "FAILED_DIAGNOSTIC_ONLY")
+            self.assertFalse(got["main_admission"])
+            self.assertFalse(got["runtime_limits_observed"]["helper_rlimit_and_allocator_cap_check"])
+            self.assertIn("HELPER_MEMORY_CAP_EVIDENCE_INCOMPLETE", got["failure_reasons"])
+
+    def test_v4_sink_failure_is_truthfully_non_overlapping_diagnostic(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            make_v4_sink_failure_output(root)
+            got = assess_mod.assess(root)
+            self.assertEqual(got["status"], "PASSED_DIAGNOSTIC_ONLY")
+            self.assertIs(got["main_admission"], False)
+            self.assertEqual(got["pressure"]["status"],
+                             "NOT_APPLICABLE_VERIFIED_COLLECTOR_SINK_FAILURE")
+            self.assertEqual(got["fault_assessment"]["request_chunk_put_count_from_raw_events"], 0)
+            self.assertTrue(got["fault_assessment"]["helper_rlimit_cap_check"])
+            self.assertTrue(got["fault_assessment"]["helper_allocator_cap_check"])
+            self.assertIsNone(got["runtime_limits_observed"]["max_sampled_helper_virtual_bytes"])
+            self.assertEqual(got["runtime_limits_observed"]["helper_vm_limit_status"],
+                             "NOT_SAMPLED_NO_GATED_PUT")
+
+    def test_v4_sink_failure_rejects_bad_gate_or_hidden_chunk_put(self):
+        mutations = (
+            ("gate claimed", lambda r: r["sequential_rounds"][0]["simultaneous_pressure_overlap"].update(
+                applicability="REQUIRED")),
+            ("hidden chunk PUT", lambda r: r["s3_events"].append({
+                "method": "PUT",
+                "key": r["sequential_rounds"][0]["artifact_prefix"] +
+                      "/trace/chunk-00000000.gtrace"})),
+        )
+        for label, mutate in mutations:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                make_v4_sink_failure_output(root)
+                report_path = root / "scenario/failure-collector_sink_failure/capture/report.json"
+                report = json.loads(report_path.read_text())
+                evidence_path = root / "scenario/failure-collector_sink_failure/capture/evidence.json"
+                mutate(report)
+                report_path.write_text(json.dumps(report, sort_keys=True) + "\n")
+                evidence_path.write_text(json.dumps(report, sort_keys=True) + "\n")
+                refresh_manifest(root)
+                with self.assertRaises(assess_mod.AssessmentRefused):
+                    assess_mod.assess(root)
+
+    def test_v4_sink_failure_rejects_worker_heap_capacity_drift(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            make_v4_sink_failure_output(root)
+            report_path = root / "scenario/failure-collector_sink_failure/capture/report.json"
+            report = json.loads(report_path.read_text())
+            report["sequential_rounds"][0]["worker_before_runtime_done"]["heap"]["capacity_bytes"] = 15*1024*1024
+            evidence_path = root / "scenario/failure-collector_sink_failure/capture/evidence.json"
+            report_path.write_text(json.dumps(report, sort_keys=True) + "\n")
+            evidence_path.write_text(json.dumps(report, sort_keys=True) + "\n")
+            refresh_manifest(root)
+            with self.assertRaisesRegex(assess_mod.AssessmentRefused,
+                                        "SINK_FAILURE_WORKER_PRESSURE_CAPACITY_INVALID"):
+                assess_mod.assess(root)
+
+    def test_v4_failure_scenario_rejects_wrong_fault_identity(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            make_v4_sink_failure_output(root)
+            report_path = root / "scenario/failure-collector_sink_failure/capture/report.json"
+            report = json.loads(report_path.read_text())
+            report["fault_case"] = "trace_cap"
+            evidence_path = root / "scenario/failure-collector_sink_failure/capture/evidence.json"
+            report_path.write_text(json.dumps(report, sort_keys=True) + "\n")
+            evidence_path.write_text(json.dumps(report, sort_keys=True) + "\n")
+            refresh_manifest(root)
+            with self.assertRaisesRegex(assess_mod.AssessmentRefused,
+                                        "SCENARIO_FAULT_CASE_MISMATCH"):
+                assess_mod.assess(root)
+
+    def test_resource_cap_source_drift_is_refused(self):
+        with mock.patch.object(assess_mod, "PINNED_GUEST_RUN_SHA256", "0" * 64):
+            with self.assertRaisesRegex(assess_mod.AssessmentRefused,
+                                        "PINNED_GUEST_RESOURCE_CONTRACT_CHANGED"):
+                assess_mod._resource_contract()
+
+    def test_missing_round_cannot_be_reported_as_complete(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            make_output(root, requested=2, actual=1,
+                        fixture_sha=assess_mod.CURRENT_V4_FIXTURE)
+            got = assess_mod.assess(root)
+            self.assertEqual(got["status"], "FAILED_DIAGNOSTIC_ONLY")
+            self.assertFalse(got["main_admission"])
+            self.assertIn("REQUESTED_ROUNDS_NOT_COMPLETED", got["failure_reasons"])
+            self.assertNotEqual(got["pressure"]["status"], "COMPLETE_ALL_REQUESTED_ROUNDS")
 
     def test_binding_mismatch_and_wrong_report_copy_are_refused(self):
         with tempfile.TemporaryDirectory() as td:
