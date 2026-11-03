@@ -1,0 +1,17 @@
+{
+  "status": "MOCK_OBJECT_COUNT_EXHAUSTION_ESTABLISHED",
+  "source": "run006 immutable report PUT events minus verified retirement receipts",
+  "live_objects": 64,
+  "live_bytes": 9150193,
+  "max_hot_objects": 64,
+  "max_payload_bytes": 67108864,
+  "classes": {
+    "platform-status": 36,
+    "platform-raw": 18,
+    "request-trace": 10
+  },
+  "retired_request_objects": 221,
+  "failed_put_key": "NOT_OBSERVED_NO_507_EVENT_ROW",
+  "production_memory_failure_proven": false,
+  "main_admission": false
+}

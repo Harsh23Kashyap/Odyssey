@@ -1,0 +1,14 @@
+{
+  "status": "HASH_VERIFIED_FAILED_DIAGNOSTIC_ONLY",
+  "host_action": "fce11522e6f041a4a04400d17c72b88d",
+  "files": 430,
+  "bytes": 211100367,
+  "requested_rounds": 20,
+  "recorded_rounds": 17,
+  "complete": false,
+  "error": "TimeoutError: mock S3 did not receive campaigns/fixture-campaign/requests/fixture-remote-request-1/round-18/trace/helper-capture-receipt.json",
+  "fixture_sha256": "663d931c152737d6a39f07eafd5a0ecd38dd0bd14969f80beb61e4f3e0484ce4",
+  "rounds_paced_before_runtime_done": true,
+  "recorded_rounds_overlap_verified": true,
+  "main_admission": false
+}
