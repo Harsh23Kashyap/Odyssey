@@ -1,0 +1,25 @@
+{
+  "status": "REVIEWED_LOCAL_TESTED_NOT_STAGED_OR_RUN",
+  "reviewed_utc": "2026-11-03T00:10:15.805839+00:00",
+  "test_action": "6360e3a4d8524d70a98d99abde5cb243",
+  "tests": 14,
+  "fixture_sha256": "41e21801d4f65c1dca8d02bb41ddf17007ce5bbafdcaeb6a76bd748e99e7b444",
+  "stager_sha256": "53acdf87770fd92fbb66bb1bc8e459265b928ffd5321d40bfc828e3a2221ff5e",
+  "test_sha256": "05e3c12fe0d0d0234e7ca1b927d611c9763c4852bbe72c0915a27c529d169999",
+  "caps": {
+    "hot_objects": 64,
+    "hot_payload_bytes": 67108864,
+    "retired_metadata_entries": 4096,
+    "retired_metadata_bytes": 4194304
+  },
+  "root_review": [
+    "full V3/V4 diff",
+    "atomic body write before map publish",
+    "existing file collision never unlinked",
+    "durable hash-verified disk reads",
+    "exact request identity and locked global retirement",
+    "positive and negative conditional identities",
+    "corrected final V4 manifest classification"
+  ],
+  "main_admission": false
+}
