@@ -1,0 +1,22 @@
+{
+  "action_id": "6a62649bc6f940309d740f39aa33c56e",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1",
+    "-p",
+    "test_issuer.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793675981280477000,
+  "status": "STARTED",
+  "why": "Verify issuer self-hash binding, issue-path temp-root rollback, and existing refusal semantics"
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1/issuer.py",
+    "--prepare-review",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1/actual-pending-check-v1"
+  ],
+  "completed_utc_ns": 1793675776905873000,
+  "exit_code": 2,
+  "stderr_sha256": "6b8c29c9864fdb80d50905225330418b8c9442df719c510c0c19366783bced99",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

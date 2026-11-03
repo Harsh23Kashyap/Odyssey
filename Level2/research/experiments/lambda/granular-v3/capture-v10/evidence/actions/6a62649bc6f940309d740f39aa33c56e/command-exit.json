@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1",
+    "-p",
+    "test_issuer.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793675981373419000,
+  "exit_code": 0,
+  "stderr_sha256": "6af730c7b41912a44cecf410f10e694ddc67cf9b16688dfbd515b77934a0744f",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

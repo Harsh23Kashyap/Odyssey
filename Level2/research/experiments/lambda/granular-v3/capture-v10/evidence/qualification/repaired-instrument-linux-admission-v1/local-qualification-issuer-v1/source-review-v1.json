@@ -1,0 +1,59 @@
+{
+  "actual_candidate_refusal": {
+    "action_id": "0119fe2e43e14e648a8ff90a8549f367",
+    "candidate_path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json",
+    "exit_code": 2,
+    "issuer_sha256_at_refusal": "f85b1bf83fad808cea2cf10b7ccb450bc83db42bd55f42ff3fc599fae9d4496a",
+    "output_directory_created": false,
+    "reason": "CANDIDATE_NOT_REVIEW_READY:PENDING_EVIDENCE_OR_VALIDATION",
+    "status": "REFUSED"
+  },
+  "canonical_written": false,
+  "issuance_attempted": false,
+  "limitations": [
+    "No qualification was issued and the actual candidate remains archive-pending.",
+    "The actual refusal action predates the source self-hash hardening; it demonstrates the same candidate validator gate, not the new issuer digest field.",
+    "Temporary-root tests cover file/history/rollback transitions but do not execute successful production validation against a ready candidate."
+  ],
+  "review_findings": [
+    {
+      "area": "candidate gate",
+      "finding": "The bound actual partial candidate has seven checked categories and archive_identity missing; its recorded prepare-review attempt refused before output directory creation."
+    },
+    {
+      "area": "review binding",
+      "finding": "The approved template binds candidate, validation result, validator and issuer source hashes plus source/build/package/layer/binary identity and prior canonical receipt; issue reruns validation and checks the review and result bytes."
+    },
+    {
+      "area": "production checks",
+      "finding": "The proposed receipt is checked in a disposable root before writes; after canonical replacement the production guards run again, and rejection restores exact prior canonical bytes."
+    },
+    {
+      "area": "campaign lock",
+      "finding": "Issue uses the same nonblocking evidence/locks/campaign.lock path and flock behavior as python/actions.py campaign_lock."
+    },
+    {
+      "area": "scope",
+      "finding": "Issuer sets main_campaign_admitted false and cloud_admission_separate true; it performs no AWS or deployment calls."
+    }
+  ],
+  "schema": "local-qualification-issuer-source-review-v1",
+  "source_pins": {
+    "candidate_base_path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json",
+    "candidate_base_sha256": "d701ca6cd44f018e233c20a134881d56dbb40d14c7b9f8359642b346f84adcfd",
+    "candidate_validator_path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py",
+    "candidate_validator_sha256": "f416862e80541cafe30c7f614d9347e854c101ba981ef1c808cfe662e13f2c9c",
+    "control_manifest_path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json",
+    "control_manifest_sha256": "5403f93d439b8fdb7cd08b300c2b9b2accd9e55003e90396ca83911e77d3daab",
+    "issuer_path": "evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1/issuer.py",
+    "issuer_sha256": "155f08e634e3daae37d2145916e9f6a8c9a9ffd6522e3f9299d58c80ff58fb02",
+    "production_guard_path": "python/campaign.py",
+    "production_guard_sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+  },
+  "status": "SOURCE_REVIEW_COMPLETE_NOT_APPROVAL",
+  "test_action": {
+    "action_id": "6a62649bc6f940309d740f39aa33c56e",
+    "result": "8 tests passed",
+    "scope": "temporary roots; issue-path production validation dependencies mocked; no canonical capture-root operation"
+  }
+}

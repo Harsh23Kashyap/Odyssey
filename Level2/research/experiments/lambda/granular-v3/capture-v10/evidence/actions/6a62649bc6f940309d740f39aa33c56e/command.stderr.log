@@ -1,0 +1,13 @@
+test_candidate_reference_conflicts_fail_closed (test_issuer.IssuerTests.test_candidate_reference_conflicts_fail_closed) ... ok
+test_issue_postreplace_guard_rejection_restores_exact_old_bytes (test_issuer.IssuerTests.test_issue_postreplace_guard_rejection_restores_exact_old_bytes) ... ok
+test_issue_precheck_rejection_leaves_canonical_history_and_action_untouched (test_issuer.IssuerTests.test_issue_precheck_rejection_leaves_canonical_history_and_action_untouched) ... ok
+test_issue_success_preserves_exact_old_canonical_and_completes (test_issuer.IssuerTests.test_issue_success_preserves_exact_old_canonical_and_completes) ... ok
+test_receipt_uses_verified_identity_and_never_admits_campaign (test_issuer.IssuerTests.test_receipt_uses_verified_identity_and_never_admits_campaign) ... ok
+test_reserved_and_symlink_paths_are_rejected (test_issuer.IssuerTests.test_reserved_and_symlink_paths_are_rejected) ... ok
+test_review_requires_exact_hashes_and_nonempty_reviewer (test_issuer.IssuerTests.test_review_requires_exact_hashes_and_nonempty_reviewer) ... ok
+test_write_new_does_not_replace_existing_bytes (test_issuer.IssuerTests.test_write_new_does_not_replace_existing_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK
