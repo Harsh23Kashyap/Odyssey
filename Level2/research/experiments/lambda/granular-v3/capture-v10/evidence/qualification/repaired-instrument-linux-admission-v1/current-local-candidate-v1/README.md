@@ -57,3 +57,8 @@ JSON whose members hash-bind all evidence reports and current
 freeze/build/package/layer artifacts. Each raw_archive member must bind a
 separate proof file containing the matching key, byte count, SHA-256, and
 FULL_OBJECT full-GET verification, with a restoration key.
+
+
+## Typed fault evidence
+
+The `failure_teardown` category requires one corrected TRACE_CAP output and one COLLECTOR_SINK_FAILURE output, plus per-run runner, matrix, fixture-source, and independent assessor action bindings. The validator checks the exact current fixture hash, expected typed fault, intentionally incomplete trace/index, settled incomplete receipt, retained workspace audit, complete worker/helper teardown, and `PASSED_DIAGNOSTIC_ONLY` assessor result. A failed prefix-retirement attempt is not eligible. The copied `candidate-input-partial-v2.json` binds the two corrected terminal runs and leaves only `archive_identity` pending; it remains a partial candidate, never a qualification result.
