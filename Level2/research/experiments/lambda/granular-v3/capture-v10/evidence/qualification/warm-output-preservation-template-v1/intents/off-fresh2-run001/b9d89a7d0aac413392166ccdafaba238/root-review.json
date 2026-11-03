@@ -1,0 +1,53 @@
+{
+  "file_count": 102,
+  "host_action": "94d73b94ff9648b9b60d7e1d56203ff0",
+  "host_action_receipt_sha256": "b16341a4f62cec63a22cf3d785494689f59ba01e61e8b4c43888ca96090a8ed0",
+  "manifest_sha256": "7ff9b20e03efd3d22e3580a29dcf21d793e016bb3d78bb05658a44db9d935f3a",
+  "namespace": "repaired-instrument-warm-protocol-v2",
+  "run_id": "off-fresh2-run001",
+  "scenario_id": "off-fresh2",
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source_bytes": 17398095,
+  "source_dev": 16777231,
+  "source_fixture_sha256": "41e21801d4f65c1dca8d02bb41ddf17007ce5bbafdcaeb6a76bd748e99e7b444",
+  "source_inode": 131522963,
+  "source_rel": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-output",
+  "status": "ROOT_APPROVED_WARM_OUTPUT_PRESERVATION_SCOPE",
+  "terminal_receipts": [
+    {
+      "category": "container",
+      "path": "container-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "category": "guest_exit",
+      "path": "guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "category": "guest",
+      "path": "guest-exit-receipt.json",
+      "sha256": "65cd4bc9e848fce799e5105b781f7de81d6e7afeb4d08e4f44dc8874fb57ba7b"
+    },
+    {
+      "category": "copy_status",
+      "path": "results-copy-status.json",
+      "sha256": "099d356b180ecff52ec1713ff820857a1ed077632c6b87409ff9d1ff5697af9c"
+    },
+    {
+      "category": "matrix",
+      "path": "scenario/matrix-receipt.json",
+      "sha256": "29c4a9904f12df0d9b5f210de2c7804ff8684a00fa8201fdaddbcbeef893cd71"
+    },
+    {
+      "category": "scenario_report",
+      "path": "scenario/off-fresh2/capture/report.json",
+      "sha256": "1e3bc25ad1abe46892b76897ad3dfea04bbf573f3252071ace729d73a5714477"
+    },
+    {
+      "category": "runner",
+      "path": "scenario/off-fresh2/runner-receipt.json",
+      "sha256": "77a6a83227c63d203def7238dda96c6ecde71e11d4878893b2e4d877864e24ff"
+    }
+  ]
+}
