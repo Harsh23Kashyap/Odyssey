@@ -1,0 +1,75 @@
+{
+  "artifact_hash_manifest_sha256": "ce9f5d8c0fd4db21c86be88941af20a64e6f3e2de0bd92f675ddcdbfe2b245e1",
+  "file_count": 116,
+  "host_launch": {
+    "action_id": "aed9c47054914750a1c2e7d002d6167a",
+    "receipt_sha256": "aa1ae70447d89ac6ef92f7c0c3bf5624dcfe1eef55ff3fbe9f7d28f8eff45e13",
+    "script_rel": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-work/launch-reviewed.sh",
+    "script_sha256": "555950cb89f0e51dbfdb4f353b090893981db0aa0df93c32ff64fcbc5780059a"
+  },
+  "independent_assessment": {
+    "action_id": "95722294817342069267c8fd8f5d85e3",
+    "assessment_source_sha256": "8e2af36a0c390ba19c4e89b83422d233025ef0ac6faa410e370048d20c67c0b6",
+    "failure_reasons": [],
+    "fault_assessment": {
+      "archive_complete": true,
+      "attempted_event_count": 1000,
+      "fault_case": "collector_sink_failure",
+      "helper_allocator_cap_check": true,
+      "helper_rlimit_cap_check": true,
+      "helper_vmsize_sample_available": false,
+      "late_receipt_status": "INCOMPLETE",
+      "late_sampler_scope": "target worker sampling in helper receipt; not helper VmSize",
+      "late_sampler_target_samples": 19,
+      "network_overlap": "NOT_APPLICABLE_NO_WORKER_CHUNK_PUT",
+      "partial_workspace_retained_and_audited": true,
+      "request_chunk_put_count_from_raw_events": 0,
+      "resources_complete": true,
+      "status": "VERIFIED_EXPECTED_SINK_FAILURE",
+      "worker_trace_incomplete": true
+    },
+    "main_admission": false,
+    "manifest_sha256": "ce9f5d8c0fd4db21c86be88941af20a64e6f3e2de0bd92f675ddcdbfe2b245e1",
+    "pressure_status": "NOT_APPLICABLE_VERIFIED_COLLECTOR_SINK_FAILURE",
+    "qualification_state": "DIAGNOSTIC_ONLY_NOT_QUALIFICATION",
+    "receipt_sha256": "c13940f7ff5403afbf14ed3aab677126ad48ab8da7438565fca45be275349255",
+    "scenario": {
+      "actual_rounds": 1,
+      "fresh_process": true,
+      "id": "failure-collector_sink_failure",
+      "requested_rounds": 1,
+      "round_sequence": [
+        1
+      ],
+      "trace_mode": "on"
+    },
+    "status": "PASSED_DIAGNOSTIC_ONLY",
+    "stdout_sha256": "c16eab73ba631410b571784f86a66006eac88a0180abbf0308fa218c798a4db5"
+  },
+  "manifest_sha256": "33c1c8c4bd7b175f12ccd24c3794de02baa8274d08661f497dd7806af3d31e07",
+  "namespace": "fault-diagnostic-output-preservation-v1",
+  "run_id": "failure-collector_sink_failure-run001",
+  "scenario_id": "failure-collector_sink_failure",
+  "selected_bytes": 15805184,
+  "selected_count": 20,
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source_bytes": 18958277,
+  "source_dev": 16777231,
+  "source_inode": 131532335,
+  "source_rel": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-output",
+  "status": "ROOT_APPROVED_DIAGNOSTIC_FAULT_ARCHIVE",
+  "terminal": {
+    "classification": "PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE",
+    "fault_case": "collector_sink_failure",
+    "guest_status": "GUEST_RUN_SUCCEEDED",
+    "late_receipt_status": "INCOMPLETE",
+    "main_admission": false,
+    "matrix_status": "SCENARIO_COMPLETE",
+    "scenario_id": "failure-collector_sink_failure",
+    "trace_failure_type": "COLLECTOR_SINK_FAILURE",
+    "trace_triggered": true,
+    "worker_attempted_events": 1000,
+    "worker_trace_complete": false,
+    "worker_written_events": 1000
+  }
+}
