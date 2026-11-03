@@ -1,0 +1,21 @@
+{
+  "archive_and_reclaim": false,
+  "driver_sha256": "efc2e9cd02b538721e32fd820e1c1ff6e1a33c053465bc46a15527406ce3ec4b",
+  "execution_mode": "local-capture-only",
+  "jobs": [
+    "on-fresh1",
+    "on-fresh2",
+    "off-fresh1",
+    "off-fresh2",
+    "failure-trace_cap",
+    "failure-collector_sink_failure"
+  ],
+  "main_admission": false,
+  "no_lambda_or_deploy": true,
+  "retry": false,
+  "review_basis": "Root inspected local-only execution stages, scenario contracts, exact source pins, no-NIC VM guards, independent assessment, serial lock and fail-stop behavior",
+  "serial": true,
+  "source_plan_sha256": "342174923099a40dfa60e25808252ecbb7a69bef88d972e58518e534adf33eb1",
+  "status": "ROOT_APPROVED_SERIAL_SIX_JOB_DIAGNOSTIC_RUN",
+  "stop_on_first_error": true
+}
