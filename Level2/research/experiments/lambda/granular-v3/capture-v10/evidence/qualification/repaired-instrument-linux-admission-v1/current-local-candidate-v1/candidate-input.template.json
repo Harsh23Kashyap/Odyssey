@@ -1,0 +1,35 @@
+{
+  "schema": "current-local-candidate-input-v1",
+  "identity": {
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8"
+  },
+  "categories": {
+    "actual_bootstrap_full_trace": {
+      "reports": []
+    },
+    "warm_trace_on": {
+      "reports": []
+    },
+    "warm_trace_off": {
+      "reports": []
+    },
+    "fresh_controls": {
+      "reports": []
+    },
+    "whole_memory_scope": {
+      "reports": []
+    },
+    "producer_wait": {
+      "reports": []
+    },
+    "failure_teardown": {
+      "reports": []
+    },
+    "archive_identity": {
+      "reports": []
+    }
+  }
+}

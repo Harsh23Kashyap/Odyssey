@@ -1,0 +1,228 @@
+{
+  "categories": {
+    "actual_bootstrap_full_trace": {
+      "reports": [
+        {
+          "bytes": 521,
+          "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/actual-assessment.json",
+          "sha256": "24275749ae06f9c8a5f2886a63c72c90927018e28fa1d9d6e54274ad91e0b0ad"
+        },
+        {
+          "bytes": 24693,
+          "path": "evidence/qualification/repaired-instrument-linux-admission-v1/evidence-collector-v1/q6-current-build-identity-map-v1.json",
+          "sha256": "3e5f0933c7c32fa70c1143a475b3e0182f9db64c9c1516b13980150df5700c5d"
+        }
+      ]
+    },
+    "archive_identity": {
+      "reports": []
+    },
+    "failure_teardown": {
+      "reports": [
+        {
+          "bytes": 53688,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/failure-trace_cap-run001-output/scenario/failure-trace_cap/capture/report.json",
+          "sha256": "f9f1c89bab9a7d795f808e5e92d6feaf4f6bb3c1c23ec4f5f8d722b2ebed0779"
+        }
+      ]
+    },
+    "fresh_controls": {
+      "reports": [
+        {
+          "bytes": 351502,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-output/scenario/on-fresh1/capture/report.json",
+          "sha256": "d03cf07b4fe639d12007d2bbd414c85c9d8785b3c1020044c660dfef0d55dd6f"
+        },
+        {
+          "bytes": 351501,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-output/scenario/on-fresh2/capture/report.json",
+          "sha256": "f07b12634c8aab8337aca457787e852a38292f08601c5f03c039a04af5783ecf"
+        },
+        {
+          "bytes": 75051,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-output/scenario/off-fresh1/capture/report.json",
+          "sha256": "8f007441e76f967ea2070492cd287a0b03007378f0ada0c23e322ab988b4d5db"
+        },
+        {
+          "bytes": 75002,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-output/scenario/off-fresh2/capture/report.json",
+          "sha256": "1e3bc25ad1abe46892b76897ad3dfea04bbf573f3252071ace729d73a5714477"
+        }
+      ],
+      "run_bindings": [
+        {
+          "host_guard_receipt": {
+            "bytes": 3735,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-work/host-guard-repaired-instrument-warm-protocol.json",
+            "sha256": "540248700c4d253c95a60ac6b6f92e408d50b5ee4130fb3fa1ef133f32a34626"
+          },
+          "preparation_receipt": {
+            "bytes": 6968,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-work/preparation-receipt.json",
+            "sha256": "4b03e99485c8196bfe06e75f3ac77cc02577b763b562a457c2cecd82d757771e"
+          },
+          "private_qcow": {
+            "bytes": 196864,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-work/private-child.qcow2",
+            "sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+          },
+          "qmp_path_file": {
+            "bytes": 67,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-work/qmp-path.txt",
+            "sha256": "45d698e504948a0db39316b1e73f13295f9952e858b78906c22e41c39a936d7d"
+          },
+          "report_path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-output/scenario/on-fresh1/capture/report.json",
+          "runner_receipt": {
+            "bytes": 356694,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-output/scenario/on-fresh1/runner-receipt.json",
+            "sha256": "f0d273deb0ef429428a4a52ddbe5485f6735cb6b81770c7531981db764cda8cb"
+          }
+        },
+        {
+          "host_guard_receipt": {
+            "bytes": 3735,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-work/host-guard-repaired-instrument-warm-protocol.json",
+            "sha256": "6c4c7474a3181184b04593a953c11d75bf8dcc045ced6ec7509a6e350ed09323"
+          },
+          "preparation_receipt": {
+            "bytes": 6968,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-work/preparation-receipt.json",
+            "sha256": "f34b179995ab28d67bd0131e6711ab6fe22d73af55c6cfcf9d0b73a856a4e221"
+          },
+          "private_qcow": {
+            "bytes": 196864,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-work/private-child.qcow2",
+            "sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+          },
+          "qmp_path_file": {
+            "bytes": 67,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-work/qmp-path.txt",
+            "sha256": "5a788ddee5f64a00256db8de0711e79b97ddb5572f627c33f39b4491144926cc"
+          },
+          "report_path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-output/scenario/on-fresh2/capture/report.json",
+          "runner_receipt": {
+            "bytes": 356693,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-output/scenario/on-fresh2/runner-receipt.json",
+            "sha256": "516c35610c9567552c4209ac153aee60a384349adee9bef6ea88e9d246b9c787"
+          }
+        },
+        {
+          "host_guard_receipt": {
+            "bytes": 3746,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-work/host-guard-repaired-instrument-warm-protocol.json",
+            "sha256": "bdc36d51cfe5916b3a8d910bde87a2e8d882043149131f743dc3ba5e0ac93ed3"
+          },
+          "preparation_receipt": {
+            "bytes": 6977,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-work/preparation-receipt.json",
+            "sha256": "ea0faf2d767a4dab68dc689859770315547aa0f50e38217724977d3df5669e5c"
+          },
+          "private_qcow": {
+            "bytes": 196864,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-work/private-child.qcow2",
+            "sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+          },
+          "qmp_path_file": {
+            "bytes": 68,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-work/qmp-path.txt",
+            "sha256": "039280ddc01198f7f2e369369626ce8d128d537ec26fe2a9a023b308805bf176"
+          },
+          "report_path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-output/scenario/off-fresh1/capture/report.json",
+          "runner_receipt": {
+            "bytes": 79589,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-output/scenario/off-fresh1/runner-receipt.json",
+            "sha256": "81ddab936922762936348213bad881007c67703cd67198470bcb66054beb0ef3"
+          }
+        },
+        {
+          "host_guard_receipt": {
+            "bytes": 3746,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-work/host-guard-repaired-instrument-warm-protocol.json",
+            "sha256": "afd1d03267e99167f466ad871762195d62d3e73bcb2f64025549e0172a5deecd"
+          },
+          "preparation_receipt": {
+            "bytes": 6977,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-work/preparation-receipt.json",
+            "sha256": "7ea426b2dab4aa61807daecd8b6478527470d0af1b4f7dc4adf7a1c97180f1c6"
+          },
+          "private_qcow": {
+            "bytes": 196864,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-work/private-child.qcow2",
+            "sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+          },
+          "qmp_path_file": {
+            "bytes": 68,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-work/qmp-path.txt",
+            "sha256": "159d5bc52ba57b8ca9caa7574007c1af89599266c43298a5afc30354b00aed23"
+          },
+          "report_path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-output/scenario/off-fresh2/capture/report.json",
+          "runner_receipt": {
+            "bytes": 79532,
+            "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-output/scenario/off-fresh2/runner-receipt.json",
+            "sha256": "77a6a83227c63d203def7238dda96c6ecde71e11d4878893b2e4d877864e24ff"
+          }
+        }
+      ]
+    },
+    "producer_wait": {
+      "reports": [
+        {
+          "bytes": 5966,
+          "path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-nonheap-telemetry-accounting-v1.json",
+          "sha256": "2b12f46f69682c44c45c14f68538c4bbc5a8c23eb595353ce1eceaab2a8cdf6f"
+        },
+        {
+          "bytes": 3827780,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output/scenario/on-warm20/capture/report.json",
+          "sha256": "6a33c75dcea18d0562663d24848b31140a4186b33293ff1b4e7c7f33cddb1dc8"
+        }
+      ]
+    },
+    "warm_trace_off": {
+      "reports": [
+        {
+          "bytes": 895439,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-warm20-run001-output/scenario/off-warm20/capture/report.json",
+          "sha256": "a7903b0f0a508c328dbbd577b878a8521ddaccb77250fd1d55b1bbd797d6513c"
+        }
+      ]
+    },
+    "warm_trace_on": {
+      "reports": [
+        {
+          "bytes": 3827780,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output/scenario/on-warm20/capture/report.json",
+          "sha256": "6a33c75dcea18d0562663d24848b31140a4186b33293ff1b4e7c7f33cddb1dc8"
+        }
+      ]
+    },
+    "whole_memory_scope": {
+      "reports": [
+        {
+          "bytes": 5966,
+          "path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-nonheap-telemetry-accounting-v1.json",
+          "sha256": "2b12f46f69682c44c45c14f68538c4bbc5a8c23eb595353ce1eceaab2a8cdf6f"
+        },
+        {
+          "bytes": 3827780,
+          "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run007-output/scenario/on-warm20/capture/report.json",
+          "sha256": "6a33c75dcea18d0562663d24848b31140a4186b33293ff1b4e7c7f33cddb1dc8"
+        }
+      ]
+    }
+  },
+  "classification": "PARTIAL_ACTUAL_EVIDENCE_INVENTORY_NOT_ADMISSION",
+  "cloud_admission_separate": true,
+  "identity": {
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+  },
+  "main_campaign_admitted": false,
+  "missing_categories": [
+    "failure_teardown",
+    "archive_identity"
+  ],
+  "schema": "current-local-candidate-input-v1"
+}
