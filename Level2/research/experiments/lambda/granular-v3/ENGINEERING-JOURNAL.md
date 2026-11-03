@@ -2,7 +2,7 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-**Latest verified checkpoint:** tracing-enabled run007 and tracing-disabled warm run001 each passed 20/20 local diagnostic rounds. All four fresh-process controls (on-fresh1, on-fresh2, off-fresh1 and off-fresh2) passed independent assessment and postflight checks. Serial driver run d1e02ebee5754e0195fd534e0a431f45 then stopped at failure-trace_cap: the intended TRACE_CAP triggered, but the harness raised ValueError unsafe S3 retirement prefix and recorded incomplete worker teardown (guest/container exit 1). This is a failed diagnostic, not qualification. The collector-sink test was not started. Original outputs and terminal failure remain retained. The archive-validator absolute-path repair passed 13 tests; root action a330ec29b3dc4a848776f825c77908c3 verified all four control inventories (414 files, 90,346,337 bytes) without cloud upload or deletion. The fault-only harness repair remains under review. Main admission remains false, with no new Lambda invocation. ON warm evidence is S3-verified; OFF and new controls remain local pending authentication. Discovery, fitting, confirmation and reserve capture have not started. Independent partial-candidate action 49bd495c5e67491a8f48a008692d85d5 checked semantics and hashes for real Q6, warm ON/OFF, four fresh controls, memory accounting and producer wait. It remains PENDING for failure teardown and archive identity, with no canonical receipt written. Corrected two-fault plan review b7965d2554fa4a50b2a4affddd02cd16 passed; preparation c49df1c7c2bc4c9da874503c835a129d stopped before VM/work creation because free disk was below the unchanged 48 GiB plus 3 GiB preflight requirement. Exact regenerable-cache reclamation is being investigated; no disk limit was relaxed.
+**Latest verified checkpoint:** the current-build local run set is complete: real Q6, warm ON/OFF (20/20 each), four fresh-process controls, and both corrected intentional-failure tests passed diagnostic assessment. Trace-cap run002 (launch7331a9d382e84824b4f57a45106659a5, assessment75612cd5f08b428d91a2d4dc0ceccaf6) triggered TRACE_CAP, retained partial evidence and completed worker/helper teardown. Collector-sink run001 (launchaed9c47054914750a1c2e7d002d6167a, assessment95722294817342069267c8fd8f5d85e3) likewise triggered COLLECTOR_SINK_FAILURE and passed teardown/retention checks. The original failed trace-cap run001 remains retained and ineligible. All these are DIAGNOSTIC_ONLY, not Lambda campaign admission. Archive closure is still pending and AWS authentication needs renewal. No Lambda invocation occurred. Three byte-identical historical metrics caches were losslessly deduplicated into one verified local gzip (18,550,479 bytes; full decode764,802,755 bytes; originalSHA2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965). Original indexes are unchanged; the three uncompressed paths require explicit restoration before historical-index use. All restore maps and offload receipts reside under evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000. The exact restore command is python3 -B evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py --restore-copy capture (or historical-import, or legacy-historical); it checks archive/index/receipt identities and disk headroom. Root revalidation99334cc9de9c46b88f491a630a4bf3d0 checked all three actual indexes plus full gzip recovery without restoring. Disk limits and production binaries remain unchanged. Discovery, model fitting, confirmation and reserve capture have not started. Partial-v2 candidate independently checked by 8bdcbe9068a5499b937c30782e0153aa now has exactly seven SEMANTICS_AND_HASHES_CHECKED categories; only archive_identity remains pending. It writes no canonical receipt and does not admit the campaign. AWS identity check b0e55a4ef4014114be285b751295bf03 explicitly returned session expired; a fresh Terminal login is required for cloud archival.
 
 The corrected V4 mock preserves immutable historical objects on disk while retaining its original hot-object and byte limits. Run006's earlier 64-object failure remains preserved; its full S3 archive passed readback before selective local offload. Run007 full S3 preservation and selective cache offload passed. The reviewed OFF warm20 control is now live; its outcome is pending. Seven other local control/fault scenarios and current-build deployment/readiness and campaign admission work remain. The archived 32-input proofs were revalidated offline, and a separate fresh 32-object HEAD audit passed without any object-body hash claim. Discovery, fitting, confirmation and reserve have not started. Main Lambda dispatch remains paused; the reserve remains unopened.
 
@@ -128624,6 +128624,139 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5f9f60612d834d6699f51ba4a11bfddc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f9f60612d834d6699f51ba4a11bfddc/terminal.json) |
 | 86c05bd61f094100ac6c7ef10c6eaca4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/86c05bd61f094100ac6c7ef10c6eaca4/terminal.json) |
 | 075c52950cae403483a6e31a0022eb15 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/075c52950cae403483a6e31a0022eb15/terminal.json) |
+| 2f6fb0720db546f295c88fceaf207462 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2f6fb0720db546f295c88fceaf207462/terminal.json) |
+| 4c3769dc447f4d29b1a42e1d034b713c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4c3769dc447f4d29b1a42e1d034b713c/terminal.json) |
+| 5ac0bdc0f1954a3ebda60b7b0b70468e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ac0bdc0f1954a3ebda60b7b0b70468e/terminal.json) |
+| d0124c0e48144baa82a32ae2c8cac358 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d0124c0e48144baa82a32ae2c8cac358/terminal.json) |
+| d5881f4c498a48749e6bdfe4a6d7cc42 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d5881f4c498a48749e6bdfe4a6d7cc42/terminal.json) |
+| ac7c074a2d5541a3b45a5d3e9080606e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac7c074a2d5541a3b45a5d3e9080606e/terminal.json) |
+| 7af68b526abf4dc5a1f5ee72b4300299 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7af68b526abf4dc5a1f5ee72b4300299/terminal.json) |
+| 9c4257d2c11744a29489724e06701f78 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c4257d2c11744a29489724e06701f78/terminal.json) |
+| eecb3e48814d4062baa8d326ccb749c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eecb3e48814d4062baa8d326ccb749c6/terminal.json) |
+| 19c17a96371c4adab7f90072f9211a44 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19c17a96371c4adab7f90072f9211a44/terminal.json) |
+| ef3c7a6c8bf74307a84a531aa7348474 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef3c7a6c8bf74307a84a531aa7348474/terminal.json) |
+| d161acc6fab94476bff3721d9bf30fd2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d161acc6fab94476bff3721d9bf30fd2/terminal.json) |
+| 9733bfa05e3b4c719fae2746c1af0ed3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9733bfa05e3b4c719fae2746c1af0ed3/terminal.json) |
+| d3596b2561d24b9c9bc468dd264e868e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3596b2561d24b9c9bc468dd264e868e/terminal.json) |
+| 6d41b450803d4ca5b6baf535fdaafc85 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d41b450803d4ca5b6baf535fdaafc85/terminal.json) |
+| a194f10823944c2792012e0a6057d15d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a194f10823944c2792012e0a6057d15d/terminal.json) |
+| b34b9529113f482daa241fa26a41d900 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b34b9529113f482daa241fa26a41d900/terminal.json) |
+| c0e6120032ab48c4b2f3b6e3878c0c8e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c0e6120032ab48c4b2f3b6e3878c0c8e/terminal.json) |
+| daf1359b001d469d9ef672a52bf79a4d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/daf1359b001d469d9ef672a52bf79a4d/terminal.json) |
+| 087b4d58f45645289fc3069da2fd27fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/087b4d58f45645289fc3069da2fd27fb/terminal.json) |
+| 9b387e6b1e2649168ae7c60d4a6ebfc8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9b387e6b1e2649168ae7c60d4a6ebfc8/terminal.json) |
+| 3fe768b061d5414a806f5caa79695889 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3fe768b061d5414a806f5caa79695889/terminal.json) |
+| c78189ea0c4f44f5976e08fdd45144d2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c78189ea0c4f44f5976e08fdd45144d2/terminal.json) |
+| 382f7f349148472dbf5bf32f0a350935 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/382f7f349148472dbf5bf32f0a350935/terminal.json) |
+| 8627bd073e094dc7bd8529de5a505be4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8627bd073e094dc7bd8529de5a505be4/terminal.json) |
+| 824ce7fc3dbf4a66974aaa95893c7fa0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/824ce7fc3dbf4a66974aaa95893c7fa0/terminal.json) |
+| 3856c5d1113e493ebc2d77c5bd570ba6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3856c5d1113e493ebc2d77c5bd570ba6/terminal.json) |
+| 6e3b70d9a3464071be886363a26e18ed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6e3b70d9a3464071be886363a26e18ed/terminal.json) |
+| 602e417b0d3f46a588408a840213bbaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/602e417b0d3f46a588408a840213bbaf/terminal.json) |
+| d895855ac28642679f8d7c62396db59b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d895855ac28642679f8d7c62396db59b/terminal.json) |
+| 0237dd131dac4da49608c3d971e5422c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0237dd131dac4da49608c3d971e5422c/terminal.json) |
+| ffbd8c43310c44b68cd92115b791358a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ffbd8c43310c44b68cd92115b791358a/terminal.json) |
+| e0b9108cd60641b1a420b3101e10b319 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0b9108cd60641b1a420b3101e10b319/terminal.json) |
+| 738dc5cbd6aa46f0994f74a7d1b9c8d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/738dc5cbd6aa46f0994f74a7d1b9c8d1/terminal.json) |
+| 0192ae849dcc4d7e8f89d4b04e9aecc7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0192ae849dcc4d7e8f89d4b04e9aecc7/terminal.json) |
+| 91df56f061b540abacf07b47bf27a1e1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/91df56f061b540abacf07b47bf27a1e1/terminal.json) |
+| 034c9c7311a141ea9b249cf43fae5c55 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/034c9c7311a141ea9b249cf43fae5c55/terminal.json) |
+| 622d4ca8a1cb42c6b08132f039f18275 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/622d4ca8a1cb42c6b08132f039f18275/terminal.json) |
+| ac2684d16483400e95ccb102447b4f51 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ac2684d16483400e95ccb102447b4f51/terminal.json) |
+| cf2fa8e5ae2148a7a3ab031c693bf0a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cf2fa8e5ae2148a7a3ab031c693bf0a1/terminal.json) |
+| aebbfac817374b118826d391e19b0aa9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aebbfac817374b118826d391e19b0aa9/terminal.json) |
+| ce2f2949b8d8419ab3105a80aece47e2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce2f2949b8d8419ab3105a80aece47e2/terminal.json) |
+| 2d667a08e890414589d68f4017b136fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2d667a08e890414589d68f4017b136fd/terminal.json) |
+| df3ae999037f477786cb9fb8fef80dea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/df3ae999037f477786cb9fb8fef80dea/terminal.json) |
+| cc5e979cc0b145e9b770b5a1cc2bf4d5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc5e979cc0b145e9b770b5a1cc2bf4d5/terminal.json) |
+| b98ee68a8a2e4a8ba9661bdc40640cc4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b98ee68a8a2e4a8ba9661bdc40640cc4/terminal.json) |
+| cf7cc95e68e1471b80b84b444c3eb123 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cf7cc95e68e1471b80b84b444c3eb123/terminal.json) |
+| 5651ad99d7bd4bd9b138994b8d6b8dd5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5651ad99d7bd4bd9b138994b8d6b8dd5/terminal.json) |
+| 6e5a9bbd4ed34c39ab81eef53ee3c5c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6e5a9bbd4ed34c39ab81eef53ee3c5c1/terminal.json) |
+| 6cae64b986334a5c89105b6a7172966d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6cae64b986334a5c89105b6a7172966d/terminal.json) |
+| e9c4657cbf0b4cec95ea1c337489d67f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e9c4657cbf0b4cec95ea1c337489d67f/terminal.json) |
+| 7331a9d382e84824b4f57a45106659a5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7331a9d382e84824b4f57a45106659a5/terminal.json) |
+| 685b34aca20f45c687c829e327912166 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/685b34aca20f45c687c829e327912166/terminal.json) |
+| cf9dc47f35894eb6818e1091e97d15ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cf9dc47f35894eb6818e1091e97d15ff/terminal.json) |
+| 741adaaa27574076950331ebc6c0b27b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/741adaaa27574076950331ebc6c0b27b/terminal.json) |
+| 0153fdfad2e54592ba760bfef5ab99dd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0153fdfad2e54592ba760bfef5ab99dd/terminal.json) |
+| d5ae1ca5c70c43d5a1ce9b31c006bbf4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d5ae1ca5c70c43d5a1ce9b31c006bbf4/terminal.json) |
+| 22bc1d03e994418488428b9b087660c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/22bc1d03e994418488428b9b087660c4/terminal.json) |
+| 75612cd5f08b428d91a2d4dc0ceccaf6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/75612cd5f08b428d91a2d4dc0ceccaf6/terminal.json) |
+| 67ed20adb6d349b7be8d254048abef37 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/67ed20adb6d349b7be8d254048abef37/terminal.json) |
+| 11f8688246f340daac750b828ab593d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/11f8688246f340daac750b828ab593d9/terminal.json) |
+| 4bd3f25240a74c2e8de2c105079face3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4bd3f25240a74c2e8de2c105079face3/terminal.json) |
+| c767c4c3c5964255a131a934eed3e882 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c767c4c3c5964255a131a934eed3e882/terminal.json) |
+| aed9c47054914750a1c2e7d002d6167a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aed9c47054914750a1c2e7d002d6167a/terminal.json) |
+| 3ca60a83eba848fb9273bc9d34ae703f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3ca60a83eba848fb9273bc9d34ae703f/terminal.json) |
+| c61698db1bd4431fa2a7c056d4388e68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c61698db1bd4431fa2a7c056d4388e68/terminal.json) |
+| 4cff000085404b56ae499dd36785f395 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cff000085404b56ae499dd36785f395/terminal.json) |
+| 5df5edc3e4034e289e6f744af956dbf2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5df5edc3e4034e289e6f744af956dbf2/terminal.json) |
+| efdeb615c78747519cf56cf50b791e36 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/efdeb615c78747519cf56cf50b791e36/terminal.json) |
+| 0dd97a5df6c240c9ab81e14a0f746ae5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0dd97a5df6c240c9ab81e14a0f746ae5/terminal.json) |
+| 5bfc81632c584363b7958694d6c8fb43 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5bfc81632c584363b7958694d6c8fb43/terminal.json) |
+| b69d99fa11e24226b026ba4afb81e8ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b69d99fa11e24226b026ba4afb81e8ff/terminal.json) |
+| 47d1ace20f954d11a1cda09a68271387 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/47d1ace20f954d11a1cda09a68271387/terminal.json) |
+| 7e5cb421471544b9a30898b7f27c6faa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7e5cb421471544b9a30898b7f27c6faa/terminal.json) |
+| dd93668093d248b4991182f5712687a3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/dd93668093d248b4991182f5712687a3/terminal.json) |
+| 553fe5494ffe4cb1bea64a99b54cbade | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/553fe5494ffe4cb1bea64a99b54cbade/terminal.json) |
+| 9a91c3e5e4944b11bbc5527fbaa9184c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a91c3e5e4944b11bbc5527fbaa9184c/terminal.json) |
+| d8013102ac854e88b1d863702c9954d7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8013102ac854e88b1d863702c9954d7/terminal.json) |
+| 010a4578d3004f128e10e067ba8d58c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/010a4578d3004f128e10e067ba8d58c6/terminal.json) |
+| a2fa4d943abe4752a782f76d787cd2a9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a2fa4d943abe4752a782f76d787cd2a9/terminal.json) |
+| 95722294817342069267c8fd8f5d85e3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/95722294817342069267c8fd8f5d85e3/terminal.json) |
+| 424dcbef82674fbdbca46b37a4745d78 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/424dcbef82674fbdbca46b37a4745d78/terminal.json) |
+| 72e4645cffae4ad4a9919b987a90dd07 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/72e4645cffae4ad4a9919b987a90dd07/terminal.json) |
+| a2d2a45b29564b9dbd6cc3246cf8cfde | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a2d2a45b29564b9dbd6cc3246cf8cfde/terminal.json) |
+| 4c7e8767746948b58f57046546b65654 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c7e8767746948b58f57046546b65654/terminal.json) |
+| 10ab7f5ed95345d68d69882de032cb8c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/10ab7f5ed95345d68d69882de032cb8c/terminal.json) |
+| 99334cc9de9c46b88f491a630a4bf3d0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/99334cc9de9c46b88f491a630a4bf3d0/terminal.json) |
+| 468fa40002c64118a72acd00e8974fe3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/468fa40002c64118a72acd00e8974fe3/terminal.json) |
+| 5622a35dc277439082fafe327b5b5080 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5622a35dc277439082fafe327b5b5080/terminal.json) |
+| ca9fedda33b74c5dab63237854613d79 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca9fedda33b74c5dab63237854613d79/terminal.json) |
+| e7c62082901147d283ec49ac0926a220 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e7c62082901147d283ec49ac0926a220/terminal.json) |
+| b0e55a4ef4014114be285b751295bf03 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b0e55a4ef4014114be285b751295bf03/terminal.json) |
+| 37775d61fc3a4c8195be6d9156af23cf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/37775d61fc3a4c8195be6d9156af23cf/terminal.json) |
+| 74798f741f8b4f3bbf3c66333bdbd131 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/74798f741f8b4f3bbf3c66333bdbd131/terminal.json) |
+| 0caa1fa5fb5d46f0aafa0f308533789a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0caa1fa5fb5d46f0aafa0f308533789a/terminal.json) |
+| 9faaba89e80e415e92cdb69fab25fc7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9faaba89e80e415e92cdb69fab25fc7a/terminal.json) |
+| 26148672ce48495c87be28e1537298c3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/26148672ce48495c87be28e1537298c3/terminal.json) |
+| 9e59ead76dc242648d74cd0a32dbc8bf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e59ead76dc242648d74cd0a32dbc8bf/terminal.json) |
+| 17bac7850afd4d27bdc71c608740a59b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/17bac7850afd4d27bdc71c608740a59b/terminal.json) |
+| 22446c2bca9a473c8f2de169c24817ce | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/22446c2bca9a473c8f2de169c24817ce/terminal.json) |
+| 5944a897578841fe972868bfc36044a8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5944a897578841fe972868bfc36044a8/terminal.json) |
+| 0652ccc30b2f4af3a568bfdf03c2f041 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0652ccc30b2f4af3a568bfdf03c2f041/terminal.json) |
+| 9947a76b72a5495199bdfd8d9780205a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9947a76b72a5495199bdfd8d9780205a/terminal.json) |
+| e8560bb1acc34e10856cd3704b20e5bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e8560bb1acc34e10856cd3704b20e5bc/terminal.json) |
+| 5fcef13974fb4df485c4517e2399188d | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5fcef13974fb4df485c4517e2399188d/terminal.json) |
+| 8bdcbe9068a5499b937c30782e0153aa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8bdcbe9068a5499b937c30782e0153aa/terminal.json) |
+| 5dc71ecefe9448df80c469d8d2eb3e97 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5dc71ecefe9448df80c469d8d2eb3e97/terminal.json) |
+| d744276133044ae289b99c68b7e57976 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d744276133044ae289b99c68b7e57976/terminal.json) |
+| c7ceac25980f41748fbe2c3f41f62520 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c7ceac25980f41748fbe2c3f41f62520/terminal.json) |
+| f9a5b194e5e84f8782a12c4b05b8a846 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f9a5b194e5e84f8782a12c4b05b8a846/terminal.json) |
+| c4ef683dd24e4bd88284d8db9160455b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c4ef683dd24e4bd88284d8db9160455b/terminal.json) |
+| a7c2b666da034d3e8661a81ae924b821 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7c2b666da034d3e8661a81ae924b821/terminal.json) |
+| 28d3730edd9e49479f01a0ea30366607 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/28d3730edd9e49479f01a0ea30366607/terminal.json) |
+| f0f37d2eadae452d8765932e49a3fadf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f0f37d2eadae452d8765932e49a3fadf/terminal.json) |
+| 99f79dd34b7447299a418953acc28e35 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/99f79dd34b7447299a418953acc28e35/terminal.json) |
+| 2768d42a5aa24bf38cf2d26b21a88d30 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2768d42a5aa24bf38cf2d26b21a88d30/terminal.json) |
+| fd76920755eb4684bbb95c0fb1a189ae | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd76920755eb4684bbb95c0fb1a189ae/terminal.json) |
+| 4abe30d3bfe9443d81632cdfdc005757 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4abe30d3bfe9443d81632cdfdc005757/terminal.json) |
+| b812a09ba638409b8f09d22948d59d1b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b812a09ba638409b8f09d22948d59d1b/terminal.json) |
+| 0e4608055e8c4f8cb8691700168ee6b0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0e4608055e8c4f8cb8691700168ee6b0/terminal.json) |
+| 1b991f2e532e47b98b4622a3523f3906 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1b991f2e532e47b98b4622a3523f3906/terminal.json) |
+| 7c3a4d8a17f04c89b58c78ac70ca7a01 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7c3a4d8a17f04c89b58c78ac70ca7a01/terminal.json) |
+| 56ea04a753eb41b38e5be4baab628a35 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56ea04a753eb41b38e5be4baab628a35/terminal.json) |
+| 6f8151e6de3a4067931067eb27bda48d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6f8151e6de3a4067931067eb27bda48d/terminal.json) |
+| c3c071805d9c4b83a6e138485041d6b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c3c071805d9c4b83a6e138485041d6b5/terminal.json) |
+| de4a8542ffcc43f8ad4ddbeef17932fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/de4a8542ffcc43f8ad4ddbeef17932fb/terminal.json) |
+| 134aa43a5c3748919f648c463a2be5aa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/134aa43a5c3748919f648c463a2be5aa/terminal.json) |
+| a7ea9c265e8e4810986a782ad1b8d5b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7ea9c265e8e4810986a782ad1b8d5b8/terminal.json) |
+| 1c52862fd2104e739e0d45449b529095 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1c52862fd2104e739e0d45449b529095/terminal.json) |
+| 7431a38e9b294443bb7f59ac8156133c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7431a38e9b294443bb7f59ac8156133c/terminal.json) |
+| 0984b567571b4daea7eb06bfbfbdc2c5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0984b567571b4daea7eb06bfbfbdc2c5/terminal.json) |
+| 5b7c0531818c4a5f91d3f39d710eea03 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5b7c0531818c4a5f91d3f39d710eea03/terminal.json) |
+| 124343a1998242768000a94764b13a76 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/124343a1998242768000a94764b13a76/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -305601,6 +305734,4773 @@ sys.exit(1 if hits else 0)'
 
 
 [Machine receipt](capture-v10/evidence/actions/075c52950cae403483a6e31a0022eb15/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2f6fb0720db546f295c88fceaf207462</summary>
+
+**Why:** Stage only the reviewed engineering journal and study guide requested by root
+
+**Command:**
+
+~~~sh
+git add -- ../ENGINEERING-JOURNAL.md ../../../../../reports/study-guide/edinburgh-study-guide.html
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:48:32.352437+00:00 · **UTC completion:** 2026-11-03T01:48:32.612900+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2f6fb0720db546f295c88fceaf207462/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4c3769dc447f4d29b1a42e1d034b713c</summary>
+
+**Why:** Recheck staged document additions for credentials after the stage action receipt updated the journal
+
+**Command:**
+
+~~~sh
+python3 -c 'import re,subprocess,sys
+paths=["../ENGINEERING-JOURNAL.md","../../../../../reports/study-guide/edinburgh-study-guide.html"]
+d=subprocess.run(["git","diff","--cached","--unified=0","--",*paths],check=True,text=True,capture_output=True).stdout
+patterns={"cloud_key":r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b","credential_field":r"(?i)(?:AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|Authorization:\\s*Bearer|secret_access_key)\\s*[:=]","signed_url":r"(?i)(?:X-Amz-Signature|X-Amz-Credential|AWSAccessKeyId|Signature=)"}
+hits=[]; current="unknown"
+for line in d.splitlines():
+    if line.startswith("+++ b/"): current=line[6:]
+    if line.startswith("+") and not line.startswith("+++"):
+        for name,pat in patterns.items():
+            if re.search(pat,line): hits.append((current,name))
+print("staged_added_lines_scanned",sum(1 for x in d.splitlines() if x.startswith("+") and not x.startswith("+++")))
+print("credential_pattern_hits",len(hits))
+for path,kind in hits: print(path,kind)
+sys.exit(1 if hits else 0)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:48:37.972165+00:00 · **UTC completion:** 2026-11-03T01:48:38.138762+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import re,subprocess,sys\\npaths=[\"../ENGINEERING-JOURNAL.md\",\"../../../../../reports/study-guide/edinburgh-study-guide.html\"]\\nd=subprocess.run([\"git\",\"diff\",\"--cached\",\"--unified=0\",\"--\",*paths],check=True,text=True,capture_output=True).stdout\\npatterns={\"cloud_key\":r\"\\\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\\\b\",\"credential_field\":r\"(?i)(?:AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|Authorization:\\\\\\\\s*Bearer|secret_access_key)\\\\\\\\s*[:=]\",\"signed_url\":r\"(?i)(?:X-Amz-Signature|X-Amz-Credential|AWSAccessKeyId|Signature=)\"}\\nhits=[]; current=\"unknown\"\\nfor line in d.splitlines():\\n    if line.startswith(\"+++ b/\"): current=line[6:]\\n    if line.startswith(\"+\") and not line.startswith(\"+++\"):\\n        for name,pat in patterns.items():\\n            if re.search(pat,line): hits.append((current,name))\\nprint(\"staged_added_lines_scanned\",sum(1 for x in d.splitlines() if x.startswith(\"+\") and not x.startswith(\"+++\")))\\nprint(\"credential_pattern_hits\",len(hits))\\nfor path,kind in hits: print(path,kind)\\nsys.exit(1 if hits else 0)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4c3769dc447f4d29b1a42e1d034b713c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5ac0bdc0f1954a3ebda60b7b0b70468e</summary>
+
+**Why:** Commit only the reviewed engineering journal and Edinburgh study guide updates requested by root
+
+**Command:**
+
+~~~sh
+git commit -m 'docs: update engineering journal and study guide'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:48:51.601692+00:00 · **UTC completion:** 2026-11-03T01:48:51.754732+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5ac0bdc0f1954a3ebda60b7b0b70468e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d0124c0e48144baa82a32ae2c8cac358</summary>
+
+**Why:** Fetch origin before pushing the scoped documentation commit
+
+**Command:**
+
+~~~sh
+git fetch origin
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:48:54.536285+00:00 · **UTC completion:** 2026-11-03T01:48:56.203497+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d0124c0e48144baa82a32ae2c8cac358/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d5881f4c498a48749e6bdfe4a6d7cc42</summary>
+
+**Why:** Push the scoped documentation commit to its existing origin branch after confirming no remote divergence
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:48:58.870935+00:00 · **UTC completion:** 2026-11-03T01:49:02.635337+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d5881f4c498a48749e6bdfe4a6d7cc42/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac7c074a2d5541a3b45a5d3e9080606e</summary>
+
+**Why:** Root review exact failed trace-cap inventory while retaining its failure and incomplete teardown classification
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,sys,os;ns=Path("evidence/qualification/warm-failed-output-preservation-v1").resolve();sys.path.insert(0,str(ns));import prepare_failed as m;d=ns/"intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8";p=d/"manifest.json";v=m.read_json(p);r=d/"root-review.json";assert not r.exists();fd=os.open(r,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+with os.fdopen(fd,"w") as f:json.dump(m.review_payload(v),f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
+print(json.dumps(m.verify_reviewed_inventory(p,r,Path.cwd())))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:49:16.697768+00:00 · **UTC completion:** 2026-11-03T01:49:16.760584+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac7c074a2d5541a3b45a5d3e9080606e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7af68b526abf4dc5a1f5ee72b4300299</summary>
+
+**Why:** Add source-only reviewed archive route for the explicitly failed trace-cap diagnostic; no AWS invocation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/warm-failed-output-preservation-v1/preserve_failed.py").write_text("\"\"\"Reviewed archive writer for the one preserved failed trace-cap diagnostic.\"\"\"\nfrom __future__ import annotations\nimport argparse, hashlib, json, shutil, subprocess, sys, uuid\nfrom pathlib import Path\nimport boto3\nfrom botocore.config import Config\nimport archive_core, prepare_failed\n\nROOT=Path(__file__).resolve().parents[3]\nHERE=Path(__file__).resolve().parent\nACCOUNT=\"356764711652\"\nPROFILE=\"edinburgh-shyam\"\nREGION=\"us-west-1\"\nBUCKET=\"harsh-lambda-full-v1-356764711652\"\nPREFIX=\"campaigns/lambda-granular-v3-capture-r10/qualification/warm-failed-output-preservation-v1\"\nFLOOR=51539607552\nHEADROOM=64*1024**2\n\ndef sha(path):\n h=hashlib.sha256()\n with Path(path).open(\"rb\") as f:\n  for block in iter(lambda:f.read(1024*1024),b\"\"):h.update(block)\n return h.hexdigest()\n\ndef read_json(path):\n p=Path(path)\n if p.is_symlink() or not p.is_file() or p.stat().st_size>32*1024**2:raise ValueError(\"FAILED_ARCHIVE_RECEIPT_UNSAFE\")\n return json.loads(p.read_text())\n\ndef require_headroom():\n free=shutil.disk_usage(ROOT).free\n if free<=FLOOR+HEADROOM:raise ValueError(\"HARD_FREE_FLOOR_OR_ARCHIVE_HEADROOM\")\n return free\n\ndef require_no_users(source):\n result=subprocess.run([\"/usr/sbin/lsof\",\"-nP\",\"-t\",\"+D\",str(source)],capture_output=True,text=True)\n if result.returncode!=1 or result.stdout.strip() or result.stderr.strip():\n  raise ValueError(\"FAILED_SOURCE_IN_USE_OR_LSOF_FAILED\")\n\ndef caller_identity(session):\n ident=session.client(\"sts\",config=Config(connect_timeout=10,read_timeout=30,\n  retries={\"total_max_attempts\":1})).get_caller_identity()\n if ident.get(\"Account\")!=ACCOUNT or not ident.get(\"Arn\",\"\").endswith(\":user/harsh\"):\n  raise ValueError(\"AWS_IDENTITY\")\n return {\"account\":ACCOUNT,\"arn_suffix\":\"user/harsh\"}\n\ndef archive_failure(*,s3,manifest_path,review_path,root,run_dir,headroom=require_headroom):\n \"\"\"Revalidate the exact failed terminal and review, then write/read back one archive.\"\"\"\n root=Path(root).resolve(strict=True); manifest_path=Path(manifest_path); review_path=Path(review_path)\n # This rechecks the fixed source tree, report, failed guest/container terminal,\n # fixture pins, launch receipt, and root review before any archive request.\n checked=prepare_failed.verify_reviewed_inventory(manifest_path,review_path,root)\n manifest=read_json(manifest_path); review=read_json(review_path)\n if checked.get(\"terminal_classification\")!=\"FAILED_FAIL_CLOSED_DIAGNOSTIC\" or manifest.get(\"terminal\",{}).get(\"classification\")!=\"FAILED_FAIL_CLOSED_DIAGNOSTIC\":\n  raise ValueError(\"FAILED_TERMINAL_CLASSIFICATION_REQUIRED\")\n source=root/prepare_failed.SOURCE_REL\n if source.is_symlink() or not source.is_dir():raise ValueError(\"FAILED_SOURCE_PATH_CHANGED\")\n require_no_users(source);free_before=headroom()\n rows=manifest[\"files\"]\n selected=prepare_failed.selected_members(rows,manifest.get(\"selected_scope\"))\n run_id=manifest[\"run_id\"];scenario=manifest[\"scenario_id\"]\n manifest_file_sha=sha(manifest_path);review_file_sha=sha(review_path)\n key=f\"{PREFIX}/v1/{scenario}/{run_id}/{uuid.uuid4().hex}/{manifest_file_sha}/output.tar.gz\"\n run_dir=Path(run_dir)\n run_dir.mkdir(parents=True,mode=0o700,exist_ok=False)\n result=archive_core.archive_output(s3=s3,source=source,rows=rows,\n  source_identity={\"dev\":manifest[\"source_dev\"],\"inode\":manifest[\"source_inode\"],\n   \"mode\":manifest[\"source_mode\"],\"mtime_ns\":manifest[\"source_mtime_ns\"]},\n  bucket=BUCKET,key=key,expected_owner=ACCOUNT,run_dir=run_dir,\n  manifest_sha256=review[\"manifest_sha256\"],manifest_file_sha256=manifest_file_sha,\n  root_review_sha256=review_file_sha,scenario_id=scenario,run_id=run_id,\n  selected_scope=manifest[\"selected_scope\"],selected_count=len(selected),\n  selected_bytes=sum(r[\"bytes\"] for r in selected),\n  identity={\"account\":ACCOUNT,\"arn_suffix\":\"user/harsh\"},headroom=headroom)\n result.update({\"manifest_path\":str(manifest_path),\"review_path\":str(review_path),\n  \"terminal_classification\":\"FAILED_FAIL_CLOSED_DIAGNOSTIC\",\n  \"workload_passed\":False,\"failure_type\":\"TRACE_CAP\",\n  \"failure_error\":prepare_failed.EXPECTED_FAILURE,\n  \"free_before\":free_before,\"source_retained\":True,\"local_offload\":False,\n  \"reclaim_authorized\":False})\n archive_core.write_receipt(run_dir,\"preservation-result.json\",result)\n return result\n\ndef main():\n p=argparse.ArgumentParser()\n p.add_argument(\"--manifest\",required=True,type=Path)\n p.add_argument(\"--review\",required=True,type=Path)\n p.add_argument(\"--execute-reviewed\",action=\"store_true\")\n a=p.parse_args()\n if not a.execute_reviewed:p.error(\"requires --execute-reviewed\")\n sys.path.insert(0,str(ROOT/\"python\"))\n from actions import campaign_lock\n with campaign_lock(ROOT):\n  session=boto3.Session(profile_name=PROFILE,region_name=REGION)\n  identity=caller_identity(session)\n  s3=session.client(\"s3\",config=Config(connect_timeout=10,read_timeout=90,\n   retries={\"total_max_attempts\":1}))\n  run_dir=HERE/\"runs\"/prepare_failed.RUN_ID/uuid.uuid4().hex\n  result=archive_failure(s3=s3,manifest_path=a.manifest,review_path=a.review,\n   root=ROOT,run_dir=run_dir)\n  print(json.dumps({\"status\":result[\"status\"],\"terminal_classification\":result[\"terminal_classification\"],\n   \"workload_passed\":False,\"scenario_id\":result[\"scenario_id\"],\"run_id\":result[\"run_id\"],\n   \"bucket\":result[\"bucket\"],\"key\":result[\"key\"],\"archive_bytes\":result[\"bytes\"],\n   \"archive_sha256\":result[\"sha256\"],\"source_retained\":True,\"local_offload\":False,\n   \"reclaim_authorized\":False},sort_keys=True))\nif __name__==\"__main__\":main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:49:46.767257+00:00 · **UTC completion:** 2026-11-03T01:49:46.790589+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7af68b526abf4dc5a1f5ee72b4300299/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c4257d2c11744a29489724e06701f78</summary>
+
+**Why:** Add tiny fake archive tests for failed-terminal gating and full archive readback route
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/warm-failed-output-preservation-v1/test_preserve_failed.py").write_text("import hashlib,json,sys,tempfile,unittest\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nHERE=Path(__file__).resolve().parent\nTEMPLATE=HERE.parent/\"warm-output-preservation-template-v1\"\nsys.path.insert(0,str(HERE));sys.path.insert(0,str(TEMPLATE))\nimport preserve_failed,prepare_failed\nfrom test_archive_core import FakeS3\n\ndef make_rows(source):\n rows=[]\n for p in sorted(x for x in source.rglob(\"*\") if x.is_file()):\n  st=p.lstat();data=p.read_bytes()\n  rows.append({\"path\":p.relative_to(source).as_posix(),\"bytes\":len(data),\n   \"sha256\":hashlib.sha256(data).hexdigest(),\"mode\":st.st_mode&0o777,\n   \"dev\":st.st_dev,\"inode\":st.st_ino,\"mtime_ns\":st.st_mtime_ns})\n st=source.lstat()\n return rows,{\"dev\":st.st_dev,\"inode\":st.st_ino,\"mode\":st.st_mode&0o777,\"mtime_ns\":st.st_mtime_ns}\n\nclass FailedArchiveTests(unittest.TestCase):\n def setup_fixture(self,td):\n  root=Path(td);source=root/\"captured\";base=source/\"scenario/failure-trace_cap/capture\"\n  (base/\"uploaded-objects\").mkdir(parents=True)\n  files={\n   \"scenario/failure-trace_cap/capture/uploaded-objects/a.body\":b\"captured-request-body\",\n   \"scenario/failure-trace_cap/capture/telemetry-extension.bin\":b\"helper\",\n   \"scenario/failure-trace_cap/capture/supplemental-pressure-probe.bin\":b\"probe\",\n   \"scenario/failure-trace_cap/capture/report.json\":b'"'"'{\"complete\":false}'"'"',\n   \"scenario/failure-trace_cap/capture/evidence.json\":b'"'"'{\"complete\":false}'"'"',\n   \"scenario/failure-trace_cap/capture/partial-round-results.json\":b\"[]\",\n   \"guest-exit-code.txt\":b\"1\\n\",\n  }\n  for rel,data in files.items():\n   p=source/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)\n  rows,ident=make_rows(source)\n  selected_scope=prepare_failed.SELECTED_SCOPE\n  manifest={\"run_id\":prepare_failed.RUN_ID,\"scenario_id\":prepare_failed.SCENARIO,\n   \"source_dev\":ident[\"dev\"],\"source_inode\":ident[\"inode\"],\"source_mode\":ident[\"mode\"],\n   \"source_mtime_ns\":ident[\"mtime_ns\"],\"files\":rows,\"selected_scope\":selected_scope,\n   \"terminal\":{\"classification\":\"FAILED_FAIL_CLOSED_DIAGNOSTIC\"}}\n  review={\"manifest_sha256\":\"a\"*64}\n  mp=root/\"manifest.json\";rp=root/\"review.json\"\n  mp.write_text(json.dumps(manifest));rp.write_text(json.dumps(review))\n  return root,source,mp,rp,manifest\n\n def test_failed_terminal_archive_runs_full_get_and_preserves_failed_label(self):\n  with tempfile.TemporaryDirectory() as td:\n   root,source,mp,rp,manifest=self.setup_fixture(td);run=Path(td)/\"runs\"/\"one\"\n   s3=FakeS3()\n   with patch.object(prepare_failed,\"SOURCE_REL\",Path(\"captured\")), \\\n        patch.object(prepare_failed,\"verify_reviewed_inventory\",return_value={\"terminal_classification\":\"FAILED_FAIL_CLOSED_DIAGNOSTIC\"}), \\\n        patch.object(preserve_failed,\"require_no_users\"):\n    out=preserve_failed.archive_failure(s3=s3,manifest_path=mp,review_path=rp,root=root,\n     run_dir=run,headroom=lambda:10**12)\n   self.assertEqual(out[\"terminal_classification\"],\"FAILED_FAIL_CLOSED_DIAGNOSTIC\")\n   self.assertFalse(out[\"workload_passed\"]);self.assertFalse(out[\"reclaim_authorized\"])\n   proof=json.loads((run/\"remote-proof.json\").read_text())\n   self.assertEqual(proof[\"status\"],\"REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED\")\n   self.assertEqual(proof[\"file_count\"],len(manifest[\"files\"]))\n   self.assertEqual(s3.complete_calls,1);self.assertTrue(source.is_dir())\n\n def test_pass_terminal_cannot_enter_failed_archive_route(self):\n  with tempfile.TemporaryDirectory() as td:\n   root,source,mp,rp,manifest=self.setup_fixture(td);manifest[\"terminal\"][\"classification\"]=\"PASSED_DIAGNOSTIC_ONLY\"\n   mp.write_text(json.dumps(manifest));s3=FakeS3()\n   with patch.object(prepare_failed,\"SOURCE_REL\",Path(\"captured\")), \\\n        patch.object(prepare_failed,\"verify_reviewed_inventory\",return_value={\"terminal_classification\":\"PASSED_DIAGNOSTIC_ONLY\"}), \\\n        patch.object(preserve_failed,\"require_no_users\"):\n    with self.assertRaisesRegex(ValueError,\"FAILED_TERMINAL_CLASSIFICATION_REQUIRED\"):\n     preserve_failed.archive_failure(s3=s3,manifest_path=mp,review_path=rp,root=root,\n      run_dir=Path(td)/\"run\",headroom=lambda:10**12)\n   self.assertEqual(s3.created,[])\n\n def test_review_failure_stops_before_archive_creation(self):\n  with tempfile.TemporaryDirectory() as td:\n   root,source,mp,rp,_=self.setup_fixture(td);s3=FakeS3()\n   with patch.object(prepare_failed,\"SOURCE_REL\",Path(\"captured\")), \\\n        patch.object(prepare_failed,\"verify_reviewed_inventory\",side_effect=ValueError(\"review mismatch\")), \\\n        patch.object(preserve_failed,\"require_no_users\"):\n    with self.assertRaisesRegex(ValueError,\"review mismatch\"):\n     preserve_failed.archive_failure(s3=s3,manifest_path=mp,review_path=rp,root=root,\n      run_dir=Path(td)/\"run\",headroom=lambda:10**12)\n   self.assertEqual(s3.created,[])\n\nif __name__==\"__main__\":unittest.main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:00.951291+00:00 · **UTC completion:** 2026-11-03T01:50:00.974460+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c4257d2c11744a29489724e06701f78/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eecb3e48814d4062baa8d326ccb749c6</summary>
+
+**Why:** Run tiny source-only failed archive route tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/warm-failed-output-preservation-v1 -p test_preserve_failed.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:05.195639+00:00 · **UTC completion:** 2026-11-03T01:50:05.487889+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eecb3e48814d4062baa8d326ccb749c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 19c17a96371c4adab7f90072f9211a44</summary>
+
+**Why:** Write failed-output archive route documentation through the action recorder
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/warm-failed-output-preservation-v1/README.md")
+s=p.read_text()
+marker="\n## Reviewed archive route\n"
+if marker in s:s=s.split(marker,1)[0].rstrip()+"\n"
+s += "\n## Reviewed archive route\n\n`preserve_failed.py` is the separate archive stage. It requires the exact manifest and independently authored `root-review.json`, and calls `verify_reviewed_inventory()` again before any S3 operation. The archive writer uses the existing bounded multipart stream and then performs a single full GET that decodes every tar member, checks each member SHA/length, and checks the complete compressed archive SHA/length. Its archive receipt keeps `terminal_classification=FAILED_FAIL_CLOSED_DIAGNOSTIC`, `workload_passed=false`, and `reclaim_authorized=false`; archive integrity does not convert the workload failure into a pass.\n\nNo local source offload or deletion is implemented. Execution requires the explicit `--execute-reviewed` flag. Until a separate authorized action, the source output remains in place.\n\nTiny fake archive tests exercise full GET/member proof, failed-terminal labeling, and review/pass-terminal rejection:\n\n    python3 -B -m unittest discover -s evidence/qualification/warm-failed-output-preservation-v1 -p '"'"'test_preserve_failed.py'"'"'\n";
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:18.052127+00:00 · **UTC completion:** 2026-11-03T01:50:18.075819+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/19c17a96371c4adab7f90072f9211a44/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ef3c7a6c8bf74307a84a531aa7348474</summary>
+
+**Why:** Remove only the py_compile cache generated for the failed-output archive source review
+
+**Command:**
+
+~~~sh
+python3 -c 'import shutil; from pathlib import Path; p=Path("evidence/qualification/warm-failed-output-preservation-v1/__pycache__"); shutil.rmtree(p,ignore_errors=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:22.659317+00:00 · **UTC completion:** 2026-11-03T01:50:22.687715+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ef3c7a6c8bf74307a84a531aa7348474/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d161acc6fab94476bff3721d9bf30fd2</summary>
+
+**Why:** Run all tiny tests for the failed-output inventory and archive route
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/warm-failed-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:49.337676+00:00 · **UTC completion:** 2026-11-03T01:50:49.717549+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d161acc6fab94476bff3721d9bf30fd2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9733bfa05e3b4c719fae2746c1af0ed3</summary>
+
+**Why:** Revalidate the independently authored review against the exact failed run source before committing its review evidence
+
+**Command:**
+
+~~~sh
+python3 -c 'import json; from pathlib import Path; from evidence.qualification.warm_failed_output_preservation_v1 import prepare_failed'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:53.979717+00:00 · **UTC completion:** 2026-11-03T01:50:54.012314+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import json; from pathlib import Path; from evidence.qualification.warm_failed_output_preservation_v1 import prepare_failed']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9733bfa05e3b4c719fae2746c1af0ed3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d3596b2561d24b9c9bc468dd264e868e</summary>
+
+**Why:** Revalidate independent root review against the exact failed run source before committing its review evidence
+
+**Command:**
+
+~~~sh
+python3 -c 'import sys,json; from pathlib import Path; sys.path.insert(0,"evidence/qualification/warm-failed-output-preservation-v1"); import prepare_failed; base=Path("evidence/qualification/warm-failed-output-preservation-v1/intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8"); result=prepare_failed.verify_reviewed_inventory(base/"manifest.json",base/"root-review.json",Path.cwd()); print(json.dumps(result,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:50:57.348034+00:00 · **UTC completion:** 2026-11-03T01:50:57.400974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d3596b2561d24b9c9bc468dd264e868e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d41b450803d4ca5b6baf535fdaafc85</summary>
+
+**Why:** Pin the existing archive_core sibling explicitly and test documented CLI import without PYTHONPATH
+
+**Command:**
+
+~~~sh
+python3 -c 'exec("from pathlib import Path\np=Path(\"evidence/qualification/warm-failed-output-preservation-v1/preserve_failed.py\")\ns=p.read_text()\nold='"'"''"'"''"'"'from pathlib import Path\nimport boto3\nfrom botocore.config import Config\nimport archive_core, prepare_failed\n\nROOT=Path(__file__).resolve().parents[3]\nHERE=Path(__file__).resolve().parent\n'"'"''"'"''"'"'\nnew='"'"''"'"''"'"'from pathlib import Path\nimport boto3\nfrom botocore.config import Config\n\nROOT=Path(__file__).resolve().parents[3]\nHERE=Path(__file__).resolve().parent\nTEMPLATE=HERE.parent/\"warm-output-preservation-template-v1\"\nARCHIVE_CORE_SHA256=\"76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f\"\nif TEMPLATE.is_symlink() or not TEMPLATE.is_dir():\n raise RuntimeError(\"PINNED_ARCHIVE_CORE_DIRECTORY\")\n_core_path=TEMPLATE/\"archive_core.py\"\nif _core_path.is_symlink() or not _core_path.is_file() or hashlib.sha256(_core_path.read_bytes()).hexdigest()!=ARCHIVE_CORE_SHA256:\n raise RuntimeError(\"PINNED_ARCHIVE_CORE_SHA\")\nsys.path.insert(0,str(TEMPLATE))\nimport archive_core, prepare_failed\n'"'"''"'"''"'"'\nif old not in s: raise SystemExit(\"expected import block not found\")\np.write_text(s.replace(old,new,1))\nt=Path(\"evidence/qualification/warm-failed-output-preservation-v1/test_preserve_failed.py\")\nts=t.read_text()\nts=ts.replace(\"import hashlib,json,sys,tempfile,unittest\",\"import hashlib,json,os,subprocess,sys,tempfile,unittest\",1)\nneedle='"'"''"'"''"'"'class FailedArchiveTests(unittest.TestCase):\n def setup_fixture(self,td):\n'"'"''"'"''"'"'\nrepl='"'"''"'"''"'"'class FailedArchiveTests(unittest.TestCase):\n def test_cli_help_imports_pinned_sibling_without_pythonpath(self):\n  env=os.environ.copy();env.pop(\"PYTHONPATH\",None)\n  proc=subprocess.run([sys.executable,str(HERE/\"preserve_failed.py\"),\"--help\"],\n   cwd=Path.cwd(),env=env,text=True,capture_output=True,timeout=10)\n  self.assertEqual(proc.returncode,0,proc.stderr)\n  self.assertIn(\"--execute-reviewed\",proc.stdout)\n\n def setup_fixture(self,td):\n'"'"''"'"''"'"'\nif needle not in ts: raise SystemExit(\"test insertion point missing\")\nt.write_text(ts.replace(needle,repl,1))\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:15.247428+00:00 · **UTC completion:** 2026-11-03T01:51:15.271683+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d41b450803d4ca5b6baf535fdaafc85/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a194f10823944c2792012e0a6057d15d</summary>
+
+**Why:** Run the full failed-output preservation suite including CLI sibling import verification
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/warm-failed-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:18.706885+00:00 · **UTC completion:** 2026-11-03T01:51:19.145848+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a194f10823944c2792012e0a6057d15d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b34b9529113f482daa241fa26a41d900</summary>
+
+**Why:** Scan only the failed preservation source and approved inventory/review files for credentials or signed authentication URLs
+
+**Command:**
+
+~~~sh
+python3 -c 'import re,sys; from pathlib import Path
+base=Path("evidence/qualification/warm-failed-output-preservation-v1")
+paths=[base/"prepare_failed.py",base/"preserve_failed.py",base/"test_prepare_failed.py",base/"test_preserve_failed.py",base/"README.md",base/"intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8/manifest.json",base/"intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8/root-review.json"]
+patterns={"cloud_key":r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b","credential_field":r"(?i)(?:AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|secret_access_key)\s*[:=]","signed_url":r"(?i)(?:X-Amz-Signature|X-Amz-Credential|AWSAccessKeyId)"}
+hits=[]
+for p in paths:
+ data=p.read_text()
+ for name,pat in patterns.items():
+  if re.search(pat,data):hits.append((str(p),name))
+print("files_scanned",len(paths),"credential_matches",len(hits))
+for path,name in hits: print(path,name)
+sys.exit(bool(hits))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:29.124827+00:00 · **UTC completion:** 2026-11-03T01:51:29.153364+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b34b9529113f482daa241fa26a41d900/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c0e6120032ab48c4b2f3b6e3878c0c8e</summary>
+
+**Why:** Force-add only the reviewed failed-preservation package source, tests, README, and actual failure inventory/root review
+
+**Command:**
+
+~~~sh
+git add -f -- evidence/qualification/warm-failed-output-preservation-v1/prepare_failed.py evidence/qualification/warm-failed-output-preservation-v1/preserve_failed.py evidence/qualification/warm-failed-output-preservation-v1/test_prepare_failed.py evidence/qualification/warm-failed-output-preservation-v1/test_preserve_failed.py evidence/qualification/warm-failed-output-preservation-v1/README.md evidence/qualification/warm-failed-output-preservation-v1/intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8/manifest.json evidence/qualification/warm-failed-output-preservation-v1/intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8/root-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:32.646394+00:00 · **UTC completion:** 2026-11-03T01:51:32.684594+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c0e6120032ab48c4b2f3b6e3878c0c8e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · daf1359b001d469d9ef672a52bf79a4d</summary>
+
+**Why:** Fetch origin before committing and pushing the reviewed failed-output archive package
+
+**Command:**
+
+~~~sh
+git fetch origin
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:37.432532+00:00 · **UTC completion:** 2026-11-03T01:51:39.038294+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/daf1359b001d469d9ef672a52bf79a4d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 087b4d58f45645289fc3069da2fd27fb</summary>
+
+**Why:** Commit only the reviewed failed-output preservation source and approved failed-run inventory/review
+
+**Command:**
+
+~~~sh
+git commit -m 'feat: preserve failed warm diagnostic output'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:41.494646+00:00 · **UTC completion:** 2026-11-03T01:51:41.574073+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/087b4d58f45645289fc3069da2fd27fb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9b387e6b1e2649168ae7c60d4a6ebfc8</summary>
+
+**Why:** Push the reviewed failed-output preservation package commit to the existing origin branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:51:44.215046+00:00 · **UTC completion:** 2026-11-03T01:51:46.425625+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9b387e6b1e2649168ae7c60d4a6ebfc8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3fe768b061d5414a806f5caa79695889</summary>
+
+**Why:** Create isolated, source-retaining historical metrics gzip sidecar tool and tiny local tests
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+base=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1'"'"')
+assert not base.exists()
+base.mkdir()
+files={"compress.py":"#!/usr/bin/env python3\n\"\"\"Exact-path, source-retaining gzip sidecar preparation; deletion is not implemented.\"\"\"\nfrom __future__ import annotations\nimport argparse, gzip, hashlib, json, os, stat, subprocess, sys, tempfile, time\nfrom pathlib import Path\n\nROOT_REL = Path(\"evidence/historical/v2/operator-metrics.jsonl\")\nPLAN_REL = Path(\"evidence/qualification/historical-operator-metrics-compression-v1/plan.json\")\nSIDECAR_REL = Path(\"evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz\")\nTX_REL = Path(\"evidence/qualification/historical-operator-metrics-compression-v1/transactions\")\nMAX_SOURCE_BYTES = 800 * 1024 * 1024\nCHUNK = 1024 * 1024\nEXPECTED_SHA256 = \"2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965\"\nEXPECTED_BYTES = 764802755\nEXPECTED_STAT = {\n    \"dev\": 16777231,\n    \"ino\": 130766204,\n    \"size\": 764802755,\n    \"mode\": 0o644,\n    \"uid\": 501,\n    \"gid\": 20,\n    \"nlink\": 1,\n    \"mtime_ns\": 1792479918395778612,\n}\n\ndef need(ok: bool, code: str) -> None:\n    if not ok:\n        raise RuntimeError(code)\n\ndef digest(path: Path) -> tuple[str, int]:\n    h = hashlib.sha256(); total = 0\n    with path.open(\"rb\") as f:\n        while True:\n            block = f.read(CHUNK)\n            if not block: break\n            total += len(block)\n            need(total <= MAX_SOURCE_BYTES, \"SOURCE_BYTES_CAP\")\n            h.update(block)\n    return h.hexdigest(), total\n\ndef source_stat(path: Path) -> dict:\n    s = path.lstat()\n    need(stat.S_ISREG(s.st_mode) and not path.is_symlink(), \"SOURCE_NOT_REGULAR\")\n    return {\"dev\":s.st_dev,\"ino\":s.st_ino,\"size\":s.st_size,\n            \"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\n            \"nlink\":s.st_nlink,\"mtime_ns\":s.st_mtime_ns}\n\ndef no_open_handles(path: Path) -> None:\n    result = subprocess.run([\"/usr/sbin/lsof\",\"-t\",\"--\",str(path)],\n                            capture_output=True,text=True,timeout=10)\n    need(result.returncode in (0,1), \"LSOF_FAILED\")\n    need(not result.stdout.strip(), \"SOURCE_HAS_OPEN_HANDLES\")\n\ndef fsync_dir(path: Path) -> None:\n    fd=os.open(path,os.O_RDONLY)\n    try: os.fsync(fd)\n    finally: os.close(fd)\n\ndef stream_gzip(source: Path, destination: Path, expected_stat: dict,\n                expected_sha256: str, expected_bytes: int) -> dict:\n    need(source_stat(source)==expected_stat, \"SOURCE_STAT_CHANGED_BEFORE\")\n    no_open_handles(source)\n    got_sha,got_bytes=digest(source)\n    need((got_sha,got_bytes)==(expected_sha256,expected_bytes),\"SOURCE_HASH_OR_SIZE_CHANGED\")\n    need(not destination.exists() and not destination.is_symlink(),\"SIDECAR_EXISTS\")\n    destination.parent.mkdir(parents=True,exist_ok=True)\n    fd,tmp_name=tempfile.mkstemp(prefix=\".operator-metrics.\",suffix=\".partial\",dir=destination.parent)\n    tmp=Path(tmp_name)\n    try:\n        with os.fdopen(fd,\"wb\") as raw:\n            with gzip.GzipFile(filename=\"\",mode=\"wb\",fileobj=raw,compresslevel=6,mtime=0) as gz, source.open(\"rb\") as inp:\n                while True:\n                    block=inp.read(CHUNK)\n                    if not block: break\n                    gz.write(block)\n            raw.flush();os.fsync(raw.fileno())\n        # Full decode and SHA/length proof, with bounded buffers and no restore spool.\n        rh=hashlib.sha256();decoded=0\n        with gzip.open(tmp,\"rb\") as inp:\n            while True:\n                block=inp.read(CHUNK)\n                if not block: break\n                decoded+=len(block);need(decoded<=MAX_SOURCE_BYTES,\"DECODED_BYTES_CAP\");rh.update(block)\n        need((rh.hexdigest(),decoded)==(expected_sha256,expected_bytes),\"ROUNDTRIP_HASH_OR_SIZE_MISMATCH\")\n        need(source_stat(source)==expected_stat,\"SOURCE_STAT_CHANGED_AFTER\")\n        no_open_handles(source)\n        os.replace(tmp,destination);fsync_dir(destination.parent)\n        compressed_sha,compressed_bytes=digest(destination)\n        after=source_stat(source)\n        need(after==expected_stat,\"SOURCE_CHANGED_AFTER_PUBLISH\")\n        return {\"status\":\"SIDECAR_FULL_DECODE_SHA_VERIFIED_SOURCE_RETAINED\",\n                \"source_path\":str(source),\"source_sha256\":expected_sha256,\"source_bytes\":expected_bytes,\n                \"source_stat\":after,\"sidecar_path\":str(destination),\"sidecar_sha256\":compressed_sha,\n                \"sidecar_bytes\":compressed_bytes,\"decoded_sha256\":rh.hexdigest(),\n                \"decoded_bytes\":decoded,\"source_retained\":True,\"source_path_still_present\":True,\n                \"created_utc_ns\":time.time_ns()}\n    except BaseException:\n        try: tmp.unlink(missing_ok=True)\n        except OSError: pass\n        raise\n\ndef execute(root: Path, review_path: Path, review_sha: str) -> dict:\n    root=root.resolve();need(root==Path.cwd().resolve(),\"ROOT_MUST_BE_CWD\")\n    plan_path=root/PLAN_REL;source=root/ROOT_REL;destination=root/SIDECAR_REL\n    review_bytes=review_path.read_bytes()\n    need(hashlib.sha256(review_bytes).hexdigest()==review_sha,\"REVIEW_SHA_MISMATCH\")\n    review=json.loads(review_bytes)\n    plan_bytes=plan_path.read_bytes();plan=json.loads(plan_bytes)\n    plan_sha=hashlib.sha256(plan_bytes).hexdigest()\n    tool_sha,_=digest(Path(__file__))\n    need(review.get(\"status\")==\"ROOT_APPROVED_EXACT_SIDECAR_COMPRESSION\",\"ROOT_REVIEW_REQUIRED\")\n    need(review.get(\"plan_sha256\")==plan_sha and review.get(\"tool_sha256\")==tool_sha,\"REVIEW_BINDING_MISMATCH\")\n    need(plan.get(\"source_path\")==ROOT_REL.as_posix() and plan.get(\"source_sha256\")==EXPECTED_SHA256,\"PLAN_SOURCE_MISMATCH\")\n    sys.path.insert(0,str(root/\"python\"))\n    from actions import campaign_lock\n    txroot=root/TX_REL\n    with campaign_lock(root):\n        txroot.mkdir(parents=True,exist_ok=True)\n        tx=txroot/(\"metrics-\"+str(time.time_ns()))\n        tx.mkdir()\n        intent={\"status\":\"SIDECAR_COMPRESSION_STARTED_SOURCE_RETAINED\",\"plan_sha256\":plan_sha,\n                \"tool_sha256\":tool_sha,\"review_sha256\":review_sha,\"source_path\":ROOT_REL.as_posix(),\n                \"source_sha256\":EXPECTED_SHA256,\"source_bytes\":EXPECTED_BYTES,\n                \"restore_path\":ROOT_REL.as_posix(),\"restore_mode\":plan[\"source_stat\"][\"mode\"],\n                \"restore_mtime_ns\":plan[\"source_stat\"][\"mtime_ns\"]}\n        create_json(tx/\"STARTED.json\",intent)\n        proof=stream_gzip(source,destination,plan[\"source_stat\"],EXPECTED_SHA256,EXPECTED_BYTES)\n        proof[\"plan_sha256\"]=plan_sha;proof[\"tool_sha256\"]=tool_sha\n        create_json(tx/\"PROOF.json\",proof)\n        restore={\"status\":\"RESTORE_MAP_READY_SOURCE_STILL_PRESENT\",\n                 \"archive_path\":SIDECAR_REL.as_posix(),\"archive_sha256\":proof[\"sidecar_sha256\"],\n                 \"archive_bytes\":proof[\"sidecar_bytes\"],\"restore_path\":ROOT_REL.as_posix(),\n                 \"restore_bytes\":EXPECTED_BYTES,\"restore_sha256\":EXPECTED_SHA256,\n                 \"restore_mode\":plan[\"source_stat\"][\"mode\"],\"restore_uid\":plan[\"source_stat\"][\"uid\"],\n                 \"restore_gid\":plan[\"source_stat\"][\"gid\"],\"restore_mtime_ns\":plan[\"source_stat\"][\"mtime_ns\"],\n                 \"restore_required_before_historical_index_reliance\":True}\n        create_json(tx/\"RESTORE-MAP.json\",restore)\n        create_json(tx/\"TERMINAL.json\",{\"status\":\"SIDECAR_VERIFIED_NO_SOURCE_REMOVAL\",\n                   \"source_retained\":True,\"source_path_still_present\":source.is_file(),\n                   \"sidecar_sha256\":proof[\"sidecar_sha256\"],\"sidecar_bytes\":proof[\"sidecar_bytes\"]})\n        return {\"transaction\":str(tx.relative_to(root)),\"proof\":proof,\"restore_map\":restore}\n\ndef create_json(path: Path, value: dict) -> None:\n    body=(json.dumps(value,indent=2,sort_keys=True)+\"\\n\").encode()\n    with path.open(\"xb\") as f:f.write(body);f.flush();os.fsync(f.fileno())\n    fsync_dir(path.parent)\n\ndef main() -> int:\n    ap=argparse.ArgumentParser()\n    ap.add_argument(\"--execute-reviewed\",action=\"store_true\")\n    ap.add_argument(\"--review\",type=Path)\n    ap.add_argument(\"--review-sha256\")\n    args=ap.parse_args()\n    if not args.execute_reviewed:\n        print(json.dumps({\"status\":\"SOURCE_ONLY_NOT_EXECUTED\",\"plan\":PLAN_REL.as_posix(),\n                          \"source_retained\":True,\"deletion_implemented\":False},sort_keys=True))\n        return 0\n    if args.review is None or args.review_sha256 is None: ap.error(\"review and SHA required\")\n    print(json.dumps(execute(Path.cwd(),args.review,args.review_sha256),sort_keys=True))\n    return 0\n\nif __name__==\"__main__\": raise SystemExit(main())\n","test_compress.py":"import gzip\nimport importlib.util\nimport tempfile\nfrom pathlib import Path\nimport unittest\n\nHERE=Path(__file__).resolve().parent\nspec=importlib.util.spec_from_file_location(\"historical_metrics_compress\",HERE/\"compress.py\")\nmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\n\nclass SidecarTests(unittest.TestCase):\n def test_stream_roundtrip_source_retained(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);src=root/\"metrics.jsonl\";dst=root/\"archive.gz\"\n   src.write_bytes((b'"'"'{\"x\":1,\"msg\":\"sample\"}\\n'"'"'*4000))\n   expected_stat=module.source_stat(src);expected_sha,expected_bytes=module.digest(src)\n   module.no_open_handles=lambda _p:None\n   result=module.stream_gzip(src,dst,expected_stat,expected_sha,expected_bytes)\n   self.assertEqual(result[\"status\"],\"SIDECAR_FULL_DECODE_SHA_VERIFIED_SOURCE_RETAINED\")\n   self.assertEqual(src.stat().st_size,expected_bytes)\n   self.assertEqual(module.digest(src),(expected_sha,expected_bytes))\n   self.assertEqual(gzip.open(dst,\"rb\").read(),src.read_bytes())\n def test_source_drift_refuses_before_sidecar(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);src=root/\"metrics.jsonl\";dst=root/\"archive.gz\";src.write_bytes(b\"small\")\n   st=module.source_stat(src);module.no_open_handles=lambda _p:None\n   with self.assertRaisesRegex(RuntimeError,\"SOURCE_HASH_OR_SIZE_CHANGED\"):\n    module.stream_gzip(src,dst,st,\"0\"*64,5)\n   self.assertFalse(dst.exists())\n def test_changed_stat_refuses(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);src=root/\"metrics.jsonl\";dst=root/\"archive.gz\";src.write_bytes(b\"small\")\n   st=module.source_stat(src);module.no_open_handles=lambda _p:None\n   with self.assertRaisesRegex(RuntimeError,\"SOURCE_STAT_CHANGED_BEFORE\"):\n    module.stream_gzip(src,dst,{**st,\"ino\":st[\"ino\"]+1},*module.digest(src))\n   self.assertFalse(dst.exists())\n def test_existing_sidecar_refuses(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);src=root/\"metrics.jsonl\";dst=root/\"archive.gz\";src.write_bytes(b\"small\");dst.write_bytes(b\"prior\")\n   st=module.source_stat(src);module.no_open_handles=lambda _p:None;sha,n=module.digest(src)\n   with self.assertRaisesRegex(RuntimeError,\"SIDECAR_EXISTS\"):module.stream_gzip(src,dst,st,sha,n)\nif __name__==\"__main__\":unittest.main()\n"}
+for name,text in files.items():
+ p=base/name
+ p.write_text(text)
+ if name=='"'"'compress.py'"'"': p.chmod(0o700)
+print('"'"'WROTE'"'"',*[str(base/name) for name in files],sep='"'"'\n'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:27.446018+00:00 · **UTC completion:** 2026-11-03T01:52:27.471099+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3fe768b061d5414a806f5caa79695889/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c78189ea0c4f44f5976e08fdd45144d2</summary>
+
+**Why:** Run tiny tempfile-only gzip sidecar tests; no historical source read, compression, or deletion
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:33.336616+00:00 · **UTC completion:** 2026-11-03T01:52:33.394501+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c78189ea0c4f44f5976e08fdd45144d2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 382f7f349148472dbf5bf32f0a350935</summary>
+
+**Why:** Run the scoped Q6 identity collector tests before commit.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest evidence/qualification/repaired-instrument-linux-admission-v1/evidence-collector-v1/test_collect.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:34.247473+00:00 · **UTC completion:** 2026-11-03T01:52:34.303409+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/382f7f349148472dbf5bf32f0a350935/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8627bd073e094dc7bd8529de5a505be4</summary>
+
+**Why:** Create source-bound plan for lossless historical operator metrics compression; no compression or source deletion
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json,os,stat,time
+r=Path.cwd()
+base=r/'"'"'evidence/qualification/historical-operator-metrics-compression-v1'"'"'
+src=r/'"'"'evidence/historical/v2/operator-metrics.jsonl'"'"'
+index=r/'"'"'evidence/historical/v2/index.json'"'"'
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('"'"'rb'"'"') as f:
+  for b in iter(lambda:f.read(1024*1024),b'"'"''"'"'):h.update(b)
+ return h.hexdigest()
+s=src.lstat()
+plan={
+ '"'"'schema_version'"'"':1,
+ '"'"'status'"'"':'"'"'SOURCE_BOUND_NOT_COMPRESSED_NOT_RECLAIMED'"'"',
+ '"'"'scope'"'"':'"'"'One historical indexed JSONL metric file; create verified gzip sidecar while source remains; no delete or index rewrite.'"'"',
+ '"'"'source_path'"'"':'"'"'evidence/historical/v2/operator-metrics.jsonl'"'"',
+ '"'"'source_sha256'"'"':sha(src),
+ '"'"'source_bytes'"'"':s.st_size,
+ '"'"'source_stat'"'"':{'"'"'dev'"'"':s.st_dev,'"'"'ino'"'"':s.st_ino,'"'"'size'"'"':s.st_size,'"'"'mode'"'"':stat.S_IMODE(s.st_mode),'"'"'uid'"'"':s.st_uid,'"'"'gid'"'"':s.st_gid,'"'"'nlink'"'"':s.st_nlink,'"'"'mtime_ns'"'"':s.st_mtime_ns},
+ '"'"'historical_index_path'"'"':'"'"'evidence/historical/v2/index.json'"'"',
+ '"'"'historical_index_sha256'"'"':sha(index),
+ '"'"'index_entry'"'"':{'"'"'path'"'"':'"'"'evidence/historical/v2/operator-metrics.jsonl'"'"','"'"'sha256'"'"':'"'"'2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965'"'"'},
+ '"'"'compression'"'"':{'"'"'method'"'"':'"'"'gzip stream level 6, mtime 0, 1 MiB buffers, temp output + fsync + atomic publication'"'"','"'"'estimated_sidecar_bytes'"'"':18550479,'"'"'estimated_allocated_bytes_saved'"'"':s.st_blocks*512-18550479,'"'"'full_decode_sha256_required'"'"':True,'"'"'full_decode_bytes_required'"'"':s.st_size},
+ '"'"'sidecar_path'"'"':'"'"'evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz'"'"',
+ '"'"'deletion'"'"':{'"'"'implemented'"'"':False,'"'"'source_removed'"'"':False,'"'"'index_rewritten'"'"':False,'"'"'restore_required_before_historical_index_reliance'"'"':True},
+ '"'"'open_handle_check'"'"':{'"'"'status'"'"':'"'"'NO_OPEN_HANDLES_OBSERVED'"'"','"'"'check'"'"':'"'"'lsof -- exact source path'"'"','"'"'checked_at_plan_generation'"'"':True},
+ '"'"'tool_path'"'"':'"'"'evidence/qualification/historical-operator-metrics-compression-v1/compress.py'"'"',
+ '"'"'tool_sha256'"'"':sha(base/'"'"'compress.py'"'"'),
+ '"'"'test_path'"'"':'"'"'evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py'"'"',
+ '"'"'test_sha256'"'"':sha(base/'"'"'test_compress.py'"'"'),
+ '"'"'test_action_id'"'"':'"'"'c78189ea0c4f44f5976e08fdd45144d2'"'"',
+ '"'"'created_utc_ns'"'"':time.time_ns(),
+}
+out=base/'"'"'plan.json'"'"'
+assert not out.exists()
+out.write_text(json.dumps(plan,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print('"'"'PLAN'"'"',sha(out),'"'"'SOURCE'"'"',plan['"'"'source_sha256'"'"'],'"'"'ESTIMATED_SAVINGS'"'"',plan['"'"'compression'"'"']['"'"'estimated_allocated_bytes_saved'"'"'])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:42.731376+00:00 · **UTC completion:** 2026-11-03T01:52:43.079032+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8627bd073e094dc7bd8529de5a505be4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 824ce7fc3dbf4a66974aaa95893c7fa0</summary>
+
+**Why:** Stage only the reviewed current local candidate validator, its tests, and usage documentation.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:44.664781+00:00 · **UTC completion:** 2026-11-03T01:52:44.694929+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/824ce7fc3dbf4a66974aaa95893c7fa0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3856c5d1113e493ebc2d77c5bd570ba6</summary>
+
+**Why:** Remove extraneous blank line at EOF from validator tests before commit.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'p='"'"'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py'"'"';s=open(p).read();open(p,'"'"'w'"'"').write(s.rstrip()+'"'"'\n'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:49.881602+00:00 · **UTC completion:** 2026-11-03T01:52:49.903158+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3856c5d1113e493ebc2d77c5bd570ba6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6e3b70d9a3464071be886363a26e18ed</summary>
+
+**Why:** Restage exact test file after whitespace cleanup.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:50.597093+00:00 · **UTC completion:** 2026-11-03T01:52:50.628481+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6e3b70d9a3464071be886363a26e18ed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 602e417b0d3f46a588408a840213bbaf</summary>
+
+**Why:** Commit the scoped candidate validator implementation, tests, and README only.
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'feat: add pending local qualification candidate validator'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:53.809329+00:00 · **UTC completion:** 2026-11-03T01:52:53.895918+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/602e417b0d3f46a588408a840213bbaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d895855ac28642679f8d7c62396db59b</summary>
+
+**Why:** Harden sidecar run with unchanged historical index pin and durable transaction directory; bind new plan version
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1/compress.py'"'"')
+t=p.read_text()
+t=t.replace('"'"'PLAN_REL = Path("evidence/qualification/historical-operator-metrics-compression-v1/plan.json")'"'"','"'"'PLAN_REL = Path("evidence/qualification/historical-operator-metrics-compression-v1/plan-v2.json")'"'"')
+old='"'"''"'"''"'"'    plan_bytes=plan_path.read_bytes();plan=json.loads(plan_bytes)
+    plan_sha=hashlib.sha256(plan_bytes).hexdigest()
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'    plan_bytes=plan_path.read_bytes();plan=json.loads(plan_bytes)
+    plan_sha=hashlib.sha256(plan_bytes).hexdigest()
+    index_path=root/Path("evidence/historical/v2/index.json")
+    index_sha,index_bytes=digest(index_path)
+    need(index_sha==plan.get("historical_index_sha256"),"HISTORICAL_INDEX_CHANGED")
+'"'"''"'"''"'"'
+assert t.count(old)==1
+t=t.replace(old,new)
+old2='"'"''"'"''"'"'        proof["plan_sha256"]=plan_sha;proof["tool_sha256"]=tool_sha
+        create_json(tx/"PROOF.json",proof)
+'"'"''"'"''"'"'
+new2='"'"''"'"''"'"'        proof["plan_sha256"]=plan_sha;proof["tool_sha256"]=tool_sha
+        proof["historical_index_sha256"]=index_sha;proof["historical_index_bytes"]=index_bytes
+        need(digest(index_path)[0]==index_sha,"HISTORICAL_INDEX_CHANGED_AFTER_COMPRESSION")
+        create_json(tx/"PROOF.json",proof)
+'"'"''"'"''"'"'
+assert t.count(old2)==1
+t=t.replace(old2,new2)
+old3='"'"''"'"''"'"'        txroot.mkdir(parents=True,exist_ok=True)
+        tx=txroot/("metrics-"+str(time.time_ns()))
+        tx.mkdir()
+        intent='"'"''"'"''"'"'
+new3='"'"''"'"''"'"'        txroot.mkdir(parents=True,exist_ok=True)
+        fsync_dir(txroot.parent)
+        tx=txroot/("metrics-"+str(time.time_ns()))
+        tx.mkdir()
+        fsync_dir(txroot)
+        intent='"'"''"'"''"'"'
+assert t.count(old3)==1
+t=t.replace(old3,new3)
+p.write_text(t)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:57.009193+00:00 · **UTC completion:** 2026-11-03T01:52:57.032343+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d895855ac28642679f8d7c62396db59b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0237dd131dac4da49608c3d971e5422c</summary>
+
+**Why:** Run tempfile-only gzip sidecar tests after index and durability binding changes
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:59.453010+00:00 · **UTC completion:** 2026-11-03T01:52:59.507026+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0237dd131dac4da49608c3d971e5422c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ffbd8c43310c44b68cd92115b791358a</summary>
+
+**Why:** Stage only the empty PENDING template and partial actual-evidence manifest; no outcomes or gate states altered.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input.template.json evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:52:59.827327+00:00 · **UTC completion:** 2026-11-03T01:52:59.856239+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ffbd8c43310c44b68cd92115b791358a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e0b9108cd60641b1a420b3101e10b319</summary>
+
+**Why:** Require final no-open-handle and exact source identity checks in sidecar proof
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1/compress.py'"'"')
+t=p.read_text()
+old='"'"''"'"''"'"'        after=source_stat(source)
+        need(after==expected_stat,"SOURCE_CHANGED_AFTER_PUBLISH")
+        return'"'"''"'"''"'"'
+new='"'"''"'"''"'"'        after=source_stat(source)
+        need(after==expected_stat,"SOURCE_CHANGED_AFTER_PUBLISH")
+        no_open_handles(source)
+        need(source_stat(source)==expected_stat,"SOURCE_STAT_CHANGED_AFTER_HANDLE_CHECK")
+        return'"'"''"'"''"'"'
+assert t.count(old)==1
+p.write_text(t.replace(old,new))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:05.991691+00:00 · **UTC completion:** 2026-11-03T01:53:06.015572+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e0b9108cd60641b1a420b3101e10b319/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 738dc5cbd6aa46f0994f74a7d1b9c8d1</summary>
+
+**Why:** Commit current-build pending candidate inputs separately from validator code; no PASS or gate update.
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'docs: add pending current local evidence inputs'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:06.282794+00:00 · **UTC completion:** 2026-11-03T01:53:06.370167+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/738dc5cbd6aa46f0994f74a7d1b9c8d1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0192ae849dcc4d7e8f89d4b04e9aecc7</summary>
+
+**Why:** Run tempfile-only gzip sidecar tests for final no-open-handle check revision
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:08.472102+00:00 · **UTC completion:** 2026-11-03T01:53:08.525732+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0192ae849dcc4d7e8f89d4b04e9aecc7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 91df56f061b540abacf07b47bf27a1e1</summary>
+
+**Why:** Stage only Q6 identity collector source, tests, and identity map; exclude observation inventories.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/evidence-collector-v1/collect.py evidence/qualification/repaired-instrument-linux-admission-v1/evidence-collector-v1/test_collect.py evidence/qualification/repaired-instrument-linux-admission-v1/evidence-collector-v1/q6_identity_map.py evidence/qualification/repaired-instrument-linux-admission-v1/evidence-collector-v1/q6-current-build-identity-map-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:10.269336+00:00 · **UTC completion:** 2026-11-03T01:53:10.304956+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/91df56f061b540abacf07b47bf27a1e1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 034c9c7311a141ea9b249cf43fae5c55</summary>
+
+**Why:** Commit scoped Q6 identity collection source, tests, and identity map only; omit observation inventories.
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'feat: preserve current Q6 build identity evidence'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:14.866580+00:00 · **UTC completion:** 2026-11-03T01:53:14.947304+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/034c9c7311a141ea9b249cf43fae5c55/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 622d4ca8a1cb42c6b08132f039f18275</summary>
+
+**Why:** Push the three exact scoped candidate/Q6 identity commits to the existing branch after range agent finished; leave unrelated worktree changes unstaged.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:20.534258+00:00 · **UTC completion:** 2026-11-03T01:53:22.700232+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/622d4ca8a1cb42c6b08132f039f18275/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ac2684d16483400e95ccb102447b4f51</summary>
+
+**Why:** Pin exact source/index identity and bound compression estimate for root review
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json,stat,time
+r=Path.cwd();base=r/'"'"'evidence/qualification/historical-operator-metrics-compression-v1'"'"'
+src=r/'"'"'evidence/historical/v2/operator-metrics.jsonl'"'"';idx=r/'"'"'evidence/historical/v2/index.json'"'"'
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('"'"'rb'"'"') as f:
+  for b in iter(lambda:f.read(1024*1024),b'"'"''"'"'):h.update(b)
+ return h.hexdigest()
+s=src.lstat();ix=idx.lstat()
+plan={
+ '"'"'schema_version'"'"':1,'"'"'status'"'"':'"'"'SOURCE_BOUND_NOT_COMPRESSED_NOT_RECLAIMED'"'"',
+ '"'"'scope'"'"':'"'"'Create one full-SHA-verified gzip sidecar at an isolated qualification path while retaining the indexed source. No source unlink or index edit.'"'"',
+ '"'"'source_path'"'"':'"'"'evidence/historical/v2/operator-metrics.jsonl'"'"',
+ '"'"'source_sha256'"'"':sha(src),'"'"'source_bytes'"'"':s.st_size,
+ '"'"'source_stat'"'"':{'"'"'dev'"'"':s.st_dev,'"'"'ino'"'"':s.st_ino,'"'"'size'"'"':s.st_size,'"'"'mode'"'"':stat.S_IMODE(s.st_mode),'"'"'uid'"'"':s.st_uid,'"'"'gid'"'"':s.st_gid,'"'"'nlink'"'"':s.st_nlink,'"'"'mtime_ns'"'"':s.st_mtime_ns},
+ '"'"'historical_index_path'"'"':'"'"'evidence/historical/v2/index.json'"'"','"'"'historical_index_sha256'"'"':sha(idx),
+ '"'"'historical_index_stat'"'"':{'"'"'dev'"'"':ix.st_dev,'"'"'ino'"'"':ix.st_ino,'"'"'size'"'"':ix.st_size,'"'"'nlink'"'"':ix.st_nlink,'"'"'mtime_ns'"'"':ix.st_mtime_ns},
+ '"'"'index_entry'"'"':{'"'"'path'"'"':'"'"'evidence/historical/v2/operator-metrics.jsonl'"'"','"'"'sha256'"'"':'"'"'2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965'"'"'},
+ '"'"'compression'"'"':{'"'"'encoding'"'"':'"'"'gzip'"'"','"'"'level'"'"':6,'"'"'mtime'"'"':0,'"'"'stream_buffer_bytes'"'"':1048576,'"'"'expected_decoded_sha256'"'"':sha(src),'"'"'expected_decoded_bytes'"'"':s.st_size,'"'"'estimated_sidecar_bytes'"'"':18550479,'"'"'estimated_source_allocated_bytes'"'"':s.st_blocks*512,'"'"'estimated_net_allocated_bytes_saved_after_separate_review'"'"':s.st_blocks*512-18550479,'"'"'full_decode_sha_length_verification'"'"':True,'"'"'fsync_before_atomic_publish'"'"':True},
+ '"'"'sidecar_path'"'"':'"'"'evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz'"'"',
+ '"'"'offload_boundary'"'"':{'"'"'source_kept_during_compression'"'"':True,'"'"'separate_root_review_required_before_source_removal'"'"':True,'"'"'restore_map_required'"'"':True,'"'"'historical_index_path_temporarily_unavailable_if_source_removed'"'"':True},
+ '"'"'active_handle_check'"'"':{'"'"'command'"'"':['"'"'lsof'"'"','"'"'-t'"'"','"'"'--'"'"','"'"'evidence/historical/v2/operator-metrics.jsonl'"'"'],'"'"'observed_no_output'"'"':True,'"'"'observed_at_plan_creation'"'"':True},
+ '"'"'tool_path'"'"':'"'"'evidence/qualification/historical-operator-metrics-compression-v1/compress.py'"'"',
+ '"'"'tool_sha256'"'"':sha(base/'"'"'compress.py'"'"'),
+ '"'"'test_path'"'"':'"'"'evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py'"'"',
+ '"'"'test_sha256'"'"':sha(base/'"'"'test_compress.py'"'"'),'"'"'test_action_id'"'"':'"'"'0192ae849dcc4d7e8f89d4b04e9aecc7'"'"',
+ '"'"'prior_metadata_only_inventory'"'"':'"'"'evidence/qualification/historical-json-transparent-compression-fallback-metadata-v1/metadata.json'"'"',
+ '"'"'created_utc_ns'"'"':time.time_ns()
+}
+out=base/'"'"'plan-v2.json'"'"';assert not out.exists();out.write_text(json.dumps(plan,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print('"'"'PLAN'"'"',sha(out),'"'"'TOOL'"'"',plan['"'"'tool_sha256'"'"'],'"'"'TEST'"'"',plan['"'"'test_sha256'"'"'],'"'"'SOURCE'"'"',plan['"'"'source_sha256'"'"'],'"'"'SAVED_EST'"'"',plan['"'"'compression'"'"']['"'"'estimated_net_allocated_bytes_saved'"'"'])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:20.969268+00:00 · **UTC completion:** 2026-11-03T01:53:21.606176+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', \"from pathlib import Path\\nimport hashlib,json,stat,time\\nr=Path.cwd();base=r/'evidence/qualification/historical-operator-metrics-compression-v1'\\nsrc=r/'evidence/historical/v2/operator-metrics.jsonl';idx=r/'evidence/historical/v2/index.json'\\ndef sha(p):\\n h=hashlib.sha256()\\n with p.open('rb') as f:\\n  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)\\n return h.hexdigest()\\ns=src.lstat();ix=idx.lstat()\\nplan={\\n 'schema_version':1,'status':'SOURCE_BOUND_NOT_COMPRESSED_NOT_RECLAIMED',\\n 'scope':'Create one full-SHA-verified gzip sidecar at an isolated qualification path while retaining the indexed source. No source unlink or index edit.',\\n 'source_path':'evidence/historical/v2/operator-metrics.jsonl',\\n 'source_sha256':sha(src),'source_bytes':s.st_size,\\n 'source_stat':{'dev':s.st_dev,'ino':s.st_ino,'size':s.st_size,'mode':stat.S_IMODE(s.st_mode),'uid':s.st_uid,'gid':s.st_gid,'nlink':s.st_nlink,'mtime_ns':s.st_mtime_ns},\\n 'historical_index_path':'evidence/historical/v2/index.json','historical_index_sha256':sha(idx),\\n 'historical_index_stat':{'dev':ix.st_dev,'ino':ix.st_ino,'size':ix.st_size,'nlink':ix.st_nlink,'mtime_ns':ix.st_mtime_ns},\\n 'index_entry':{'path':'evidence/historical/v2/operator-metrics.jsonl','sha256':'2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965'},\\n 'compression':{'encoding':'gzip','level':6,'mtime':0,'stream_buffer_bytes':1048576,'expected_decoded_sha256':sha(src),'expected_decoded_bytes':s.st_size,'estimated_sidecar_bytes':18550479,'estimated_source_allocated_bytes':s.st_blocks*512,'estimated_net_allocated_bytes_saved_after_separate_review':s.st_blocks*512-18550479,'full_decode_sha_length_verification':True,'fsync_before_atomic_publish':True},\\n 'sidecar_path':'evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz',\\n 'offload_boundary':{'source_kept_during_compression':True,'separate_root_review_required_before_source_removal':True,'restore_map_required':True,'historical_index_path_temporarily_unavailable_if_source_removed':True},\\n 'active_handle_check':{'command':['lsof','-t','--','evidence/historical/v2/operator-metrics.jsonl'],'observed_no_output':True,'observed_at_plan_creation':True},\\n 'tool_path':'evidence/qualification/historical-operator-metrics-compression-v1/compress.py',\\n 'tool_sha256':sha(base/'compress.py'),\\n 'test_path':'evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py',\\n 'test_sha256':sha(base/'test_compress.py'),'test_action_id':'0192ae849dcc4d7e8f89d4b04e9aecc7',\\n 'prior_metadata_only_inventory':'evidence/qualification/historical-json-transparent-compression-fallback-metadata-v1/metadata.json',\\n 'created_utc_ns':time.time_ns()\\n}\\nout=base/'plan-v2.json';assert not out.exists();out.write_text(json.dumps(plan,indent=2,sort_keys=True)+'\\\\n')\\nprint('PLAN',sha(out),'TOOL',plan['tool_sha256'],'TEST',plan['test_sha256'],'SOURCE',plan['source_sha256'],'SAVED_EST',plan['compression']['estimated_net_allocated_bytes_saved'])\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ac2684d16483400e95ccb102447b4f51/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cf2fa8e5ae2148a7a3ab031c693bf0a1</summary>
+
+**Why:** Root review exact historical metrics lossless compression plan; retain source and index during full verification
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,hashlib,os;ns=Path("evidence/qualification/historical-operator-metrics-compression-v1");p=ns/"plan-v2.json";d=json.loads(p.read_text());sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest();assert sha(Path(d["tool_path"]))==d["tool_sha256"];assert sha(Path(d["historical_index_path"]))==d["historical_index_sha256"];assert sha(Path(d["test_path"]))==d["test_sha256"];r=ns/"root-review-v2.json";assert not r.exists();v={"status":"ROOT_APPROVED_EXACT_SIDECAR_COMPRESSION","plan_sha256":sha(p),"tool_sha256":d["tool_sha256"],"source_removal_authorized":False,"index_edit_authorized":False};fd=os.open(r,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+with os.fdopen(fd,"w") as f:json.dump(v,f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
+print(json.dumps({"review":str(r),"sha256":sha(r)}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:49.629291+00:00 · **UTC completion:** 2026-11-03T01:53:49.656677+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cf2fa8e5ae2148a7a3ab031c693bf0a1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aebbfac817374b118826d391e19b0aa9</summary>
+
+**Why:** Create and fully verify lossless historical metrics sidecar; keep uncompressed source intact
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import hashlib,subprocess,sys;r=Path("evidence/qualification/historical-operator-metrics-compression-v1/root-review-v2.json");h=hashlib.file_digest(r.open("rb"),"sha256").hexdigest();sys.exit(subprocess.run([sys.executable,"-B","evidence/qualification/historical-operator-metrics-compression-v1/compress.py","--execute-reviewed","--review",str(r),"--review-sha256",h]).returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:53:55.095364+00:00 · **UTC completion:** 2026-11-03T01:53:58.319614+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aebbfac817374b118826d391e19b0aa9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ce2f2949b8d8419ab3105a80aece47e2</summary>
+
+**Why:** Root reverify full lossless recovery and offload one redundant historical uncompressed cache; retain gzip, proof, index and restore map
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,gzip,os,subprocess,time,sys
+r=Path.cwd();ns=r/"evidence/qualification/historical-operator-metrics-compression-v1";tx=ns/"transactions/metrics-1793670835164284000";s=r/"evidence/historical/v2/operator-metrics.jsonl";z=ns/"operator-metrics.jsonl.gz";idx=r/"evidence/historical/v2/index.json"
+sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
+p=json.loads((tx/"PROOF.json").read_text());m=json.loads((tx/"RESTORE-MAP.json").read_text())
+assert p["status"]=="SIDECAR_FULL_DECODE_SHA_VERIFIED_SOURCE_RETAINED"
+assert sha(z)==m["archive_sha256"]=="c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db" and z.stat().st_size==18550479
+h=hashlib.sha256();n=0
+with gzip.open(z,"rb") as f:
+ while True:
+  b=f.read(1048576)
+  if not b:break
+  h.update(b);n+=len(b);assert n<=764802755
+assert n==764802755 and h.hexdigest()==m["restore_sha256"]==p["source_sha256"]
+assert sha(idx)==p["historical_index_sha256"]
+def ident():
+ st=s.lstat();assert not s.is_symlink() and s.is_file() and st.st_nlink==1
+ return dict(dev=st.st_dev,ino=st.st_ino,size=st.st_size,mode=st.st_mode&511,uid=st.st_uid,gid=st.st_gid,nlink=st.st_nlink,mtime_ns=st.st_mtime_ns)
+assert ident()==p["source_stat"] and sha(s)==p["source_sha256"]
+check=subprocess.run(["/usr/sbin/lsof","-nP","-t","--",str(s)],capture_output=True,text=True)
+assert check.returncode==1 and not check.stdout.strip() and not check.stderr.strip()
+def save(path,v):
+ with path.open("x") as f:json.dump(v,f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
+ fd=os.open(path.parent,os.O_RDONLY)
+ try:os.fsync(fd)
+ finally:os.close(fd)
+intent={"status":"ROOT_REVIEWED_SINGLE_REDUNDANT_CACHE_OFFLOAD_STARTED","source_path":str(s),"source_sha256":p["source_sha256"],"source_bytes":n,"sidecar_sha256":m["archive_sha256"],"restore_map_sha256":sha(tx/"RESTORE-MAP.json"),"proof_sha256":sha(tx/"PROOF.json"),"index_unchanged":True,"only_uncompressed_copy_removed":True,"raw_bytes_retained_losslessly_local":True,"utc_ns":time.time_ns()}
+save(tx/"ROOT-OFFLOAD-STARTED.json",intent)
+assert ident()==p["source_stat"] and sha(z)==m["archive_sha256"] and sha(idx)==p["historical_index_sha256"]
+s.unlink();fd=os.open(s.parent,os.O_RDONLY)
+try:os.fsync(fd)
+finally:os.close(fd)
+done={**intent,"status":"SINGLE_REDUNDANT_UNCOMPRESSED_CACHE_OFFLOADED","source_path_present":s.exists(),"sidecar_retained":z.is_file(),"restore_required_before_historical_index_reliance":True,"main_admission":False}
+assert not s.exists() and z.is_file()
+save(tx/"ROOT-OFFLOAD-DONE.json",done)
+print(json.dumps(done))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:56:48.805028+00:00 · **UTC completion:** 2026-11-03T01:56:49.745290+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ce2f2949b8d8419ab3105a80aece47e2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2d667a08e890414589d68f4017b136fd</summary>
+
+**Why:** Write isolated restore-only CLI for locally verified historical metrics sidecar; no offload or execution
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64
+from pathlib import Path
+base=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1'"'"')
+for name,data in {'"'"'restore_historical_metrics.py'"'"':"IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJSZXN0b3JlIHRoZSBleGFjdCBoaXN0b3JpY2FsIG9wZXJhdG9yLW1ldHJpY3MgcGF0aCBmcm9tIGl0cyBsb2NhbGx5IHZlcmlmaWVkIGd6aXAgc2lkZWNhci4iIiIKaW1wb3J0IGFyZ3BhcnNlLGd6aXAsaGFzaGxpYixqc29uLG9zLHNodXRpbCxzdGF0LHRlbXBmaWxlCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aApST09UPVBhdGguY3dkKCkucmVzb2x2ZSgpClNPVVJDRT1QYXRoKCJldmlkZW5jZS9oaXN0b3JpY2FsL3YyL29wZXJhdG9yLW1ldHJpY3MuanNvbmwiKQpJTkRFWD1QYXRoKCJldmlkZW5jZS9oaXN0b3JpY2FsL3YyL2luZGV4Lmpzb24iKQpTSURFQ0FSPVBhdGgoImV2aWRlbmNlL3F1YWxpZmljYXRpb24vaGlzdG9yaWNhbC1vcGVyYXRvci1tZXRyaWNzLWNvbXByZXNzaW9uLXYxL29wZXJhdG9yLW1ldHJpY3MuanNvbmwuZ3oiKQpDT01QX1RYPVBhdGgoImV2aWRlbmNlL3F1YWxpZmljYXRpb24vaGlzdG9yaWNhbC1vcGVyYXRvci1tZXRyaWNzLWNvbXByZXNzaW9uLXYxL3RyYW5zYWN0aW9ucy9tZXRyaWNzLTE3OTM2NzA4MzUxNjQyODQwMDAiKQpQUk9PRl9TSEE9ImVkMTYyMzIwM2Q4MGZhNzM0NTM3N2EyMGZmOWNmNjYzODc5MmE2ZGMyNzhiNjdmNmMzMTZlMmQwMjZiMjlhM2EiCk1BUF9TSEE9IjRiNzFkZWRmNTBhMjkwZTJhZGJlZmFiZmRjNGRkYWE3NzYzZDFhNDI2MTViMjM1ZDQyYzllNDQxNjM0ZTIyMDQiClRFUk1fU0hBPSIwODYzMWI0YjVkYzhhNDkwNmExNjA3NjJmNzZiMmVlOTQ3ZWNlMWRhODgxY2JkYTJjNzMxMjg3YWZlN2Q4Yjg2IgpBUkNISVZFX1NIQT0iYzYxMzVjMTA5NmRmYTU5ODczNGRhY2YyN2U2MDRiMjRiNDZkYTA1MTFiYjY1NTQyZDNhYjgyMzlmZDQ2NzhkYiIKU09VUkNFX1NIQT0iMmY4YzhmNmFjYWMwMjdkYzY0NGQ4NDI2ZmQ4NGZkZDVkMGU5Zjc2MjNkMGU1YmFhY2Y5YTdmMzNjYzVmNzk2NSIKSU5ERVhfU0hBPSI2ZmY1NjI0YTg2ODU2ODJjNjJmYzZlM2JkOTVmZGQ2YjdmZjE0M2ViMWRhYjE2OGM5MjFjNTY1ZjUwMjc5MzQ0IgpTT1VSQ0VfQllURVM9NzY0ODAyNzU1CkNIVU5LPTEwMjQqMTAyNApMSU1JVD04MDAqMTAyNCoxMDI0CkZMT09SPTUxNTM5NjA3NTUyCmRlZiBuZWVkKG9rLGNvZGUpOgogaWYgbm90IG9rOnJhaXNlIFJ1bnRpbWVFcnJvcihjb2RlKQpkZWYgZGlnZXN0KHApOgogaD1oYXNobGliLnNoYTI1NigpO249MAogd2l0aCBwLm9wZW4oInJiIikgYXMgZjoKICB3aGlsZSBUcnVlOgogICBiPWYucmVhZChDSFVOSykKICAgaWYgbm90IGI6YnJlYWsKICAgbis9bGVuKGIpO25lZWQobjw9TElNSVQsIlNJWkVfQ0FQIik7aC51cGRhdGUoYikKIHJldHVybiBoLmhleGRpZ2VzdCgpLG4KZGVmIGZzeW5jX2RpcihwKToKIGZkPW9zLm9wZW4ocCxvcy5PX1JET05MWSkKIHRyeTpvcy5mc3luYyhmZCkKIGZpbmFsbHk6b3MuY2xvc2UoZmQpCmRlZiB3cml0ZV9qc29uKHAsb2JqKToKIHdpdGggcC5vcGVuKCJ4YiIpIGFzIGY6CiAgZi53cml0ZSgoanNvbi5kdW1wcyhvYmosaW5kZW50PTIsc29ydF9rZXlzPVRydWUpKyJcbiIpLmVuY29kZSgpKTtmLmZsdXNoKCk7b3MuZnN5bmMoZi5maWxlbm8oKSkKIGZzeW5jX2RpcihwLnBhcmVudCkKZGVmIHZlcmlmeSgpOgogcHA9Uk9PVC9DT01QX1RYLyJQUk9PRi5qc29uIjttcD1ST09UL0NPTVBfVFgvIlJFU1RPUkUtTUFQLmpzb24iO3RwPVJPT1QvQ09NUF9UWC8iVEVSTUlOQUwuanNvbiIKIGZvciBwIGluIChwcCxtcCx0cCk6bmVlZChwLmlzX2ZpbGUoKSBhbmQgbm90IHAuaXNfc3ltbGluaygpLCJQUk9PRl9NSVNTSU5HIikKIG5lZWQoZGlnZXN0KHBwKVswXT09UFJPT0ZfU0hBIGFuZCBkaWdlc3QobXApWzBdPT1NQVBfU0hBIGFuZCBkaWdlc3QodHApWzBdPT1URVJNX1NIQSwiUFJPT0ZfSEFTSCIpCiBwcm9vZj1qc29uLmxvYWRzKHBwLnJlYWRfYnl0ZXMoKSk7cm09anNvbi5sb2FkcyhtcC5yZWFkX2J5dGVzKCkpO3Rlcm09anNvbi5sb2Fkcyh0cC5yZWFkX2J5dGVzKCkpCiBuZWVkKHRlcm0uZ2V0KCJzdGF0dXMiKT09IlNJREVDQVJfVkVSSUZJRURfTk9fU09VUkNFX1JFTU9WQUwiLCJTSURFQ0FSX1RFUk1JTkFMIikKIG5lZWQocHJvb2YuZ2V0KCJzdGF0dXMiKT09IlNJREVDQVJfRlVMTF9ERUNPREVfU0hBX1ZFUklGSUVEX1NPVVJDRV9SRVRBSU5FRCIsIlBST09GX1NUQVRVUyIpCiBuZWVkKHByb29mLmdldCgiZGVjb2RlZF9zaGEyNTYiKT09U09VUkNFX1NIQSBhbmQgcHJvb2YuZ2V0KCJkZWNvZGVkX2J5dGVzIik9PVNPVVJDRV9CWVRFUyBhbmQKICAgICAgcHJvb2YuZ2V0KCJoaXN0b3JpY2FsX2luZGV4X3NoYTI1NiIpPT1JTkRFWF9TSEEsIlBST09GX0JJTkRJTkciKQogbmVlZChybS5nZXQoImFyY2hpdmVfcGF0aCIpPT1TSURFQ0FSLmFzX3Bvc2l4KCkgYW5kIHJtLmdldCgiYXJjaGl2ZV9zaGEyNTYiKT09QVJDSElWRV9TSEEgYW5kCiAgICAgIHJtLmdldCgicmVzdG9yZV9wYXRoIik9PVNPVVJDRS5hc19wb3NpeCgpIGFuZCBybS5nZXQoInJlc3RvcmVfc2hhMjU2Iik9PVNPVVJDRV9TSEEgYW5kCiAgICAgIHJtLmdldCgicmVzdG9yZV9ieXRlcyIpPT1TT1VSQ0VfQllURVMsIlJFU1RPUkVfTUFQX0JJTkRJTkciKQogc2lkZWNhcj1ST09UL1NJREVDQVIKIG5lZWQoZGlnZXN0KHNpZGVjYXIpPT0oQVJDSElWRV9TSEEsMTg1NTA0NzkpLCJTSURFQ0FSX1NIQSIpCiBuZWVkKGRpZ2VzdChST09UL0lOREVYKVswXT09SU5ERVhfU0hBLCJJTkRFWF9TSEEiKQogcmV0dXJuIHByb29mLHJtCmRlZiBkZWNvZGVfdmVyaWZpZWQoc3JjLGRzdCxleHBlY3RlZF9zaGEsZXhwZWN0ZWRfYnl0ZXMsbW9kZSx1aWQsZ2lkLG10aW1lX25zKToKIGg9aGFzaGxpYi5zaGEyNTYoKTtuPTAKIHdpdGggZ3ppcC5vcGVuKHNyYywicmIiKSBhcyBpbnAsZHN0Lm9wZW4oInhiIikgYXMgb3V0OgogIHdoaWxlIFRydWU6CiAgIGI9aW5wLnJlYWQoQ0hVTkspCiAgIGlmIG5vdCBiOmJyZWFrCiAgIG4rPWxlbihiKTtuZWVkKG48PUxJTUlULCJERUNPREVfTElNSVQiKTtoLnVwZGF0ZShiKTtvdXQud3JpdGUoYikKICBvdXQuZmx1c2goKTtvcy5mc3luYyhvdXQuZmlsZW5vKCkpCiBuZWVkKChoLmhleGRpZ2VzdCgpLG4pPT0oZXhwZWN0ZWRfc2hhLGV4cGVjdGVkX2J5dGVzKSwiREVDT0RFX1NIQV9PUl9TSVpFIikKIG9zLmNob3duKGRzdCx1aWQsZ2lkKTtvcy5jaG1vZChkc3QsbW9kZSk7b3MudXRpbWUoZHN0LG5zPShtdGltZV9ucyxtdGltZV9ucykpCiB3aXRoIGRzdC5vcGVuKCJyYiIpIGFzIGY6b3MuZnN5bmMoZi5maWxlbm8oKSkKIG5lZWQoZGlnZXN0KGRzdCk9PShleHBlY3RlZF9zaGEsZXhwZWN0ZWRfYnl0ZXMpLCJQT1NUX01FVEFEQVRBX1NIQSIpCiByZXR1cm4gbgpkZWYgcmVzdG9yZSh0eF9yZWwpOgogbmVlZChST09UPT1QYXRoLmN3ZCgpLnJlc29sdmUoKSwiUk9PVF9DV0QiKQogcHJvb2Yscm09dmVyaWZ5KCk7c3JjPVJPT1QvU09VUkNFCiBpZiBzcmMuZXhpc3RzKCk6CiAgbmVlZChkaWdlc3Qoc3JjKT09KFNPVVJDRV9TSEEsU09VUkNFX0JZVEVTKSwiUkVTVE9SRV9ERVNUSU5BVElPTl9PQ0NVUElFRCIpCiAgcmV0dXJuIHsic3RhdHVzIjoiUkVTVE9SRV9BTFJFQURZX1BSRVNFTlRfQllURV9WRVJJRklFRCIsInNvdXJjZV9wYXRoIjpTT1VSQ0UuYXNfcG9zaXgoKX0KIG5lZWQoc3JjLnBhcmVudC5pc19kaXIoKSBhbmQgbm90IHNyYy5wYXJlbnQuaXNfc3ltbGluaygpLCJSRVNUT1JFX1BBUkVOVCIpCiB0eHJlbD1QYXRoKHR4X3JlbCkKIG5lZWQodHhyZWwucGFyZW50PT1QYXRoKCJldmlkZW5jZS9xdWFsaWZpY2F0aW9uL2hpc3RvcmljYWwtb3BlcmF0b3ItbWV0cmljcy1jb21wcmVzc2lvbi12MS9vZmZsb2FkLXJ1bnMiKQogICAgICBhbmQgdHhyZWwubmFtZS5zdGFydHN3aXRoKCJvcGVyYXRvci1tZXRyaWNzLSIpLCJPRkZMT0FEX1RSQU5TQUNUSU9OX1BBVEgiKQogdHg9Uk9PVC90eHJlbAogbmVlZCh0eC5pc19kaXIoKSBhbmQgKHR4LyJTVEFSVEVELmpzb24iKS5pc19maWxlKCksIk9GRkxPQURfU1RBUlRfTUlTU0lORyIpCiBuZWVkKG5vdCAodHgvIlJFU1RPUkVELmpzb24iKS5leGlzdHMoKSwiUkVTVE9SRV9BTFJFQURZX1JFQ09SREVEIikKIG5lZWQoc2h1dGlsLmRpc2tfdXNhZ2UoUk9PVCkuZnJlZT49RkxPT1IrU09VUkNFX0JZVEVTLCJSRVNUT1JFX0hFQURST09NIikKIGZyb20gc3lzIGltcG9ydCBwYXRoIGFzIHN5c19wYXRoCiBzeXNfcGF0aC5pbnNlcnQoMCxzdHIoUk9PVC8icHl0aG9uIikpCiBmcm9tIGFjdGlvbnMgaW1wb3J0IGNhbXBhaWduX2xvY2sKIHdpdGggY2FtcGFpZ25fbG9jayhST09UKToKICBuZWVkKG5vdCBzcmMuZXhpc3RzKCksIlJFU1RPUkVfREVTVElOQVRJT05fUkFDRSIpCiAgZmQsdG1wbmFtZT10ZW1wZmlsZS5ta3N0ZW1wKHByZWZpeD0iLm9wZXJhdG9yLW1ldHJpY3MtcmVzdG9yZS0iLHN1ZmZpeD0iLnBhcnRpYWwiLGRpcj1zcmMucGFyZW50KQogIG9zLmNsb3NlKGZkKTt0bXA9UGF0aCh0bXBuYW1lKTt0bXAudW5saW5rKCkKICB0cnk6CiAgIGRlY29kZV92ZXJpZmllZChST09UL1NJREVDQVIsdG1wLFNPVVJDRV9TSEEsU09VUkNFX0JZVEVTLHJtWyJyZXN0b3JlX21vZGUiXSxybVsicmVzdG9yZV91aWQiXSxybVsicmVzdG9yZV9naWQiXSxybVsicmVzdG9yZV9tdGltZV9ucyJdKQogICBzdD1wcm9vZlsic291cmNlX3N0YXQiXTthY3R1YWw9dG1wLmxzdGF0KCkKICAgZXhwZWN0ZWQ9eyJkZXYiOnN0WyJkZXYiXSwic2l6ZSI6c3RbInNpemUiXSwibW9kZSI6c3RbIm1vZGUiXSwidWlkIjpzdFsidWlkIl0sImdpZCI6c3RbImdpZCJdLCJubGluayI6MSwibXRpbWVfbnMiOnN0WyJtdGltZV9ucyJdfQogICBnb3Q9eyJkZXYiOmFjdHVhbC5zdF9kZXYsInNpemUiOmFjdHVhbC5zdF9zaXplLCJtb2RlIjpzdGF0LlNfSU1PREUoYWN0dWFsLnN0X21vZGUpLCJ1aWQiOmFjdHVhbC5zdF91aWQsCiAgICAgICAgImdpZCI6YWN0dWFsLnN0X2dpZCwibmxpbmsiOmFjdHVhbC5zdF9ubGluaywibXRpbWVfbnMiOmFjdHVhbC5zdF9tdGltZV9uc30KICAgbmVlZChnb3Q9PWV4cGVjdGVkLCJSRVNUT1JFX01FVEFEQVRBX01JU01BVENIIikKICAgbmVlZChub3Qgc3JjLmV4aXN0cygpLCJSRVNUT1JFX0RFU1RJTkFUSU9OX1JBQ0UiKQogICBvcy5saW5rKHRtcCxzcmMpO3RtcC51bmxpbmsoKTtmc3luY19kaXIoc3JjLnBhcmVudCkKICAgbmVlZChkaWdlc3Qoc3JjKT09KFNPVVJDRV9TSEEsU09VUkNFX0JZVEVTKSBhbmQgZGlnZXN0KFJPT1QvSU5ERVgpWzBdPT1JTkRFWF9TSEEsIlJFU1RPUkVfUFVCTElTSEVEX0NIRUNLIikKICAgd3JpdGVfanNvbih0eC8iUkVTVE9SRUQuanNvbiIseyJzdGF0dXMiOiJFWEFDVF9TT1VSQ0VfUkVTVE9SRUQiLCJzb3VyY2VfcGF0aCI6U09VUkNFLmFzX3Bvc2l4KCksCiAgICAgInNvdXJjZV9zaGEyNTYiOlNPVVJDRV9TSEEsInNvdXJjZV9ieXRlcyI6U09VUkNFX0JZVEVTLCJoaXN0b3JpY2FsX2luZGV4X3NoYTI1NiI6SU5ERVhfU0hBLAogICAgICJzb3VyY2Vfc3RhdF9hZnRlciI6eyJkZXYiOnNyYy5zdGF0KCkuc3RfZGV2LCJpbm8iOnNyYy5zdGF0KCkuc3RfaW5vLCJubGluayI6c3JjLnN0YXQoKS5zdF9ubGluaywKICAgICAgICJtb2RlIjpzdGF0LlNfSU1PREUoc3JjLnN0YXQoKS5zdF9tb2RlKSwidWlkIjpzcmMuc3RhdCgpLnN0X3VpZCwiZ2lkIjpzcmMuc3RhdCgpLnN0X2dpZCwKICAgICAgICJtdGltZV9ucyI6c3JjLnN0YXQoKS5zdF9tdGltZV9uc319KQogICByZXR1cm4geyJzdGF0dXMiOiJFWEFDVF9TT1VSQ0VfUkVTVE9SRUQiLCJzb3VyY2VfcGF0aCI6U09VUkNFLmFzX3Bvc2l4KCksInNvdXJjZV9zaGEyNTYiOlNPVVJDRV9TSEF9CiAgZXhjZXB0IEJhc2VFeGNlcHRpb246CiAgIHRyeTp0bXAudW5saW5rKG1pc3Npbmdfb2s9VHJ1ZSkKICAgZXhjZXB0IE9TRXJyb3I6cGFzcwogICByYWlzZQpkZWYgbWFpbigpOgogYXA9YXJncGFyc2UuQXJndW1lbnRQYXJzZXIoKTthcC5hZGRfYXJndW1lbnQoIi0tcmVzdG9yZSIsYWN0aW9uPSJzdG9yZV90cnVlIixyZXF1aXJlZD1UcnVlKQogYXAuYWRkX2FyZ3VtZW50KCItLW9mZmxvYWQtdHJhbnNhY3Rpb24iLHJlcXVpcmVkPVRydWUpO2E9YXAucGFyc2VfYXJncygpCiBwcmludChqc29uLmR1bXBzKHJlc3RvcmUoYS5vZmZsb2FkX3RyYW5zYWN0aW9uKSxzb3J0X2tleXM9VHJ1ZSkpCmlmIF9fbmFtZV9fPT0iX19tYWluX18iOm1haW4oKQo=",'"'"'test_restore_historical_metrics.py'"'"':"aW1wb3J0IGd6aXAsaGFzaGxpYixpbXBvcnRsaWIudXRpbCx0ZW1wZmlsZQpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKaW1wb3J0IHVuaXR0ZXN0CkhFUkU9UGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudApzcGVjPWltcG9ydGxpYi51dGlsLnNwZWNfZnJvbV9maWxlX2xvY2F0aW9uKCJyZXN0b3JlX21ldHJpY3MiLEhFUkUvInJlc3RvcmVfaGlzdG9yaWNhbF9tZXRyaWNzLnB5IikKbT1pbXBvcnRsaWIudXRpbC5tb2R1bGVfZnJvbV9zcGVjKHNwZWMpO3NwZWMubG9hZGVyLmV4ZWNfbW9kdWxlKG0pCmNsYXNzIFJlc3RvcmVUZXN0cyh1bml0dGVzdC5UZXN0Q2FzZSk6CiBkZWYgdGVzdF9kZWNvZGVfc3RyZWFtX3ByZXNlcnZlc19ieXRlc19hbmRfbW9kZV9tdGltZShzZWxmKToKICB3aXRoIHRlbXBmaWxlLlRlbXBvcmFyeURpcmVjdG9yeSgpIGFzIGQ6CiAgIHJvb3Q9UGF0aChkKTthcmM9cm9vdC8iYXJjLmd6IjtvdXQ9cm9vdC8ib3V0IgogICBkYXRhPWIneyJzbWFsbCI6dHJ1ZX1cbicqMTAwCiAgIHdpdGggZ3ppcC5vcGVuKGFyYywid2IiKSBhcyBmOmYud3JpdGUoZGF0YSkKICAgc2hhPWhhc2hsaWIuc2hhMjU2KGRhdGEpLmhleGRpZ2VzdCgpO210aW1lPTFfNzAwXzAwMF8wMDBfMDAwXzAwMF8wMDAKICAgbS5kZWNvZGVfdmVyaWZpZWQoYXJjLG91dCxzaGEsbGVuKGRhdGEpLDBvNjQwLG9zLmdldHVpZCgpLG9zLmdldGdpZCgpLG10aW1lKQogICBzZWxmLmFzc2VydEVxdWFsKG91dC5yZWFkX2J5dGVzKCksZGF0YSk7c2VsZi5hc3NlcnRFcXVhbChvdXQuc3RhdCgpLnN0X210aW1lX25zLG10aW1lKQogZGVmIHRlc3RfYmFkX3NoYV9rZWVwc19ub19kZXN0aW5hdGlvbihzZWxmKToKICB3aXRoIHRlbXBmaWxlLlRlbXBvcmFyeURpcmVjdG9yeSgpIGFzIGQ6CiAgIHJvb3Q9UGF0aChkKTthcmM9cm9vdC8iYXJjLmd6IjtvdXQ9cm9vdC8ib3V0IgogICB3aXRoIGd6aXAub3BlbihhcmMsIndiIikgYXMgZjpmLndyaXRlKGIiYWJjIikKICAgd2l0aCBzZWxmLmFzc2VydFJhaXNlc1JlZ2V4KFJ1bnRpbWVFcnJvciwiREVDT0RFX1NIQV9PUl9TSVpFIik6CiAgICBtLmRlY29kZV92ZXJpZmllZChhcmMsb3V0LCIwIio2NCwzLDBvNjAwLG9zLmdldHVpZCgpLG9zLmdldGdpZCgpLDEpCmlmIF9fbmFtZV9fPT0iX19tYWluX18iOnVuaXR0ZXN0Lm1haW4oKQo="}.items():
+ p=base/name
+ assert not p.exists()
+ p.write_bytes(base64.b64decode(data))
+ if name=='"'"'restore_historical_metrics.py'"'"':p.chmod(0o700)
+print('"'"'RESTORE_ONLY_TOOL_AND_TEST_WRITTEN'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:56:50.879713+00:00 · **UTC completion:** 2026-11-03T01:56:50.905042+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2d667a08e890414589d68f4017b136fd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · df3ae999037f477786cb9fb8fef80dea</summary>
+
+**Why:** Fix test import for the restore-only temporary-file checks
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics.py'"'"')
+t=p.read_text()
+assert t.startswith('"'"'import gzip,hashlib,importlib.util,tempfile'"'"')
+p.write_text(t.replace('"'"'import gzip,hashlib,importlib.util,tempfile'"'"','"'"'import gzip,hashlib,importlib.util,os,tempfile'"'"',1))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:56:55.339381+00:00 · **UTC completion:** 2026-11-03T01:56:55.362904+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/df3ae999037f477786cb9fb8fef80dea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cc5e979cc0b145e9b770b5a1cc2bf4d5</summary>
+
+**Why:** Run restore-only temporary-file tests; no historical source, sidecar, or offload path touched
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:56:57.805713+00:00 · **UTC completion:** 2026-11-03T01:56:57.861326+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cc5e979cc0b145e9b770b5a1cc2bf4d5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b98ee68a8a2e4a8ba9661bdc40640cc4</summary>
+
+**Why:** Root verify and deduplicate second identical historical cache against full lossless local archive; preserve both indexes and restore identities
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,gzip,os,subprocess,time
+r=Path.cwd();ns=r/"evidence/qualification/historical-operator-metrics-compression-v1";tx=ns/"transactions/metrics-1793670835164284000";s=(r/"../evidence/historical-import/v2/operator-metrics.jsonl").resolve();idx=s.parent/"index.json";z=ns/"operator-metrics.jsonl.gz"
+sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
+expected="2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965"
+assert s==r.parent/"evidence/historical-import/v2/operator-metrics.jsonl" and not s.is_symlink()
+st=s.stat();assert st.st_ino==130766030 and st.st_nlink==1 and st.st_size==764802755 and sha(s)==expected
+index_sha=sha(idx);assert json.loads(idx.read_text())["operator_metrics"]["sha256"]==expected
+assert sha(z)=="c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db"
+h=hashlib.sha256();n=0
+with gzip.open(z,"rb") as f:
+ while True:
+  b=f.read(1048576)
+  if not b:break
+  h.update(b);n+=len(b);assert n<=764802755
+assert n==764802755 and h.hexdigest()==expected
+c=subprocess.run(["/usr/sbin/lsof","-nP","-t","--",str(s)],capture_output=True,text=True)
+assert c.returncode==1 and not c.stdout.strip() and not c.stderr.strip()
+def save(path,v):
+ with path.open("x") as f:json.dump(v,f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
+ fd=os.open(path.parent,os.O_RDONLY)
+ try:os.fsync(fd)
+ finally:os.close(fd)
+v={"status":"ROOT_REVIEWED_DUPLICATE_HISTORICAL_CACHE_OFFLOAD_STARTED","source_path":str(s),"source_bytes":n,"source_sha256":expected,"source_stat":{"dev":st.st_dev,"ino":st.st_ino,"bytes":st.st_size,"mode":st.st_mode&511,"uid":st.st_uid,"gid":st.st_gid,"nlink":st.st_nlink,"mtime_ns":st.st_mtime_ns},"historical_index_path":str(idx),"historical_index_sha256":index_sha,"sidecar_path":str(z),"sidecar_sha256":sha(z),"sidecar_bytes":z.stat().st_size,"full_decode_bytes":n,"full_decode_sha256":expected,"restore_required_before_historical_index_reliance":True,"source_bytes_retained_losslessly_local":True,"utc_ns":time.time_ns()}
+save(tx/"DUPLICATE-RESTORE-MAP.json",v);save(tx/"ROOT-DUPLICATE-OFFLOAD-STARTED.json",v)
+now=s.stat();assert (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns,now.st_nlink)==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,1) and sha(idx)==index_sha
+s.unlink();fd=os.open(s.parent,os.O_RDONLY)
+try:os.fsync(fd)
+finally:os.close(fd)
+v={**v,"status":"DUPLICATE_UNCOMPRESSED_CACHE_OFFLOADED","source_path_present":s.exists(),"main_admission":False}
+save(tx/"ROOT-DUPLICATE-OFFLOAD-DONE.json",v);print(json.dumps(v))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T01:59:56.814181+00:00 · **UTC completion:** 2026-11-03T01:59:57.562470+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b98ee68a8a2e4a8ba9661bdc40640cc4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cf7cc95e68e1471b80b84b444c3eb123</summary>
+
+**Why:** Create restore CLI revision bound to actual root offload receipt paths and hashes; no restore execution
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+base=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1'"'"')
+src=base/'"'"'restore_historical_metrics.py'"'"'
+t=src.read_text()
+# New independent revision; keep prior CLI immutable.
+t=t.replace('"'"'TERM_SHA="08631b4b5dc8a4906a160762f76b2ee947ece1da881cbda2c731287afe7d8b86"'"'"','"'"''"'"''"'"'TERM_SHA="08631b4b5dc8a4906a160762f76b2ee947ece1da881cbda2c731287afe7d8b86"
+ROOT_OFFLOAD_STARTED_SHA="6e98a3dd81a65ad906d1c6d969ad097a4413741838e95404bed64f90afd772c7"
+ROOT_OFFLOAD_DONE_SHA="3ec9aff6464f626169bfe7cdbc2332ab0a747a727435df932b76eb01793c38f7"'"'"''"'"''"'"')
+old='"'"''"'"''"'"'def verify():
+ pp=ROOT/COMP_TX/"PROOF.json";mp=ROOT/COMP_TX/"RESTORE-MAP.json";tp=ROOT/COMP_TX/"TERMINAL.json"
+ for p in (pp,mp,tp):need(p.is_file() and not p.is_symlink(),"PROOF_MISSING")
+ need(digest(pp)[0]==PROOF_SHA and digest(mp)[0]==MAP_SHA and digest(tp)[0]==TERM_SHA,"PROOF_HASH")
+ proof=json.loads(pp.read_bytes());rm=json.loads(mp.read_bytes());term=json.loads(tp.read_bytes())
+ need(term.get("status")=="SIDECAR_VERIFIED_NO_SOURCE_REMOVAL","SIDECAR_TERMINAL")
+ need(proof.get("status")=="SIDECAR_FULL_DECODE_SHA_VERIFIED_SOURCE_RETAINED","PROOF_STATUS")
+ need(proof.get("decoded_sha256")==SOURCE_SHA and proof.get("decoded_bytes")==SOURCE_BYTES and
+      proof.get("historical_index_sha256")==INDEX_SHA,"PROOF_BINDING")
+ need(rm.get("archive_path")==SIDECAR.as_posix() and rm.get("archive_sha256")==ARCHIVE_SHA and
+      rm.get("restore_path")==SOURCE.as_posix() and rm.get("restore_sha256")==SOURCE_SHA and
+      rm.get("restore_bytes")==SOURCE_BYTES,"RESTORE_MAP_BINDING")
+ sidecar=ROOT/SIDECAR
+ need(digest(sidecar)==(ARCHIVE_SHA,18550479),"SIDECAR_SHA")
+ need(digest(ROOT/INDEX)[0]==INDEX_SHA,"INDEX_SHA")
+ return proof,rm
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'def check_root_offload_records(start,done):
+ expected_source=str(ROOT/SOURCE)
+ need(start.get("status")=="ROOT_REVIEWED_SINGLE_REDUNDANT_CACHE_OFFLOAD_STARTED","ROOT_OFFLOAD_START_STATUS")
+ need(done.get("status")=="SINGLE_REDUNDANT_UNCOMPRESSED_CACHE_OFFLOADED","ROOT_OFFLOAD_DONE_STATUS")
+ for doc in (start,done):
+  need(doc.get("source_path")==expected_source and doc.get("source_sha256")==SOURCE_SHA
+       and doc.get("source_bytes")==SOURCE_BYTES,"ROOT_OFFLOAD_SOURCE_BINDING")
+  need(doc.get("index_unchanged") is True and doc.get("only_uncompressed_copy_removed") is True
+       and doc.get("raw_bytes_retained_losslessly_local") is True,"ROOT_OFFLOAD_POLICY_BINDING")
+  need(doc.get("proof_sha256")==PROOF_SHA and doc.get("restore_map_sha256")==MAP_SHA
+       and doc.get("sidecar_sha256")==ARCHIVE_SHA,"ROOT_OFFLOAD_ARTIFACT_BINDING")
+ need(done.get("sidecar_retained") is True and done.get("source_path_present") is False
+      and done.get("restore_required_before_historical_index_reliance") is True,"ROOT_OFFLOAD_TERMINAL")
+ return True
+
+def verify():
+ pp=ROOT/COMP_TX/"PROOF.json";mp=ROOT/COMP_TX/"RESTORE-MAP.json";tp=ROOT/COMP_TX/"TERMINAL.json"
+ rosp=ROOT/COMP_TX/"ROOT-OFFLOAD-STARTED.json";rodp=ROOT/COMP_TX/"ROOT-OFFLOAD-DONE.json"
+ for p in (pp,mp,tp,rosp,rodp):need(p.is_file() and not p.is_symlink(),"PROOF_MISSING")
+ need(digest(pp)[0]==PROOF_SHA and digest(mp)[0]==MAP_SHA and digest(tp)[0]==TERM_SHA,"PROOF_HASH")
+ need(digest(rosp)[0]==ROOT_OFFLOAD_STARTED_SHA and digest(rodp)[0]==ROOT_OFFLOAD_DONE_SHA,"ROOT_OFFLOAD_RECORD_HASH")
+ proof=json.loads(pp.read_bytes());rm=json.loads(mp.read_bytes());term=json.loads(tp.read_bytes())
+ need(term.get("status")=="SIDECAR_VERIFIED_NO_SOURCE_REMOVAL","SIDECAR_TERMINAL")
+ need(proof.get("status")=="SIDECAR_FULL_DECODE_SHA_VERIFIED_SOURCE_RETAINED","PROOF_STATUS")
+ need(proof.get("decoded_sha256")==SOURCE_SHA and proof.get("decoded_bytes")==SOURCE_BYTES and
+      proof.get("historical_index_sha256")==INDEX_SHA,"PROOF_BINDING")
+ need(rm.get("archive_path")==SIDECAR.as_posix() and rm.get("archive_sha256")==ARCHIVE_SHA and
+      rm.get("restore_path")==SOURCE.as_posix() and rm.get("restore_sha256")==SOURCE_SHA and
+      rm.get("restore_bytes")==SOURCE_BYTES,"RESTORE_MAP_BINDING")
+ check_root_offload_records(json.loads(rosp.read_bytes()),json.loads(rodp.read_bytes()))
+ sidecar=ROOT/SIDECAR
+ need(digest(sidecar)==(ARCHIVE_SHA,18550479),"SIDECAR_SHA")
+ need(digest(ROOT/INDEX)[0]==INDEX_SHA,"INDEX_SHA")
+ return proof,rm
+'"'"''"'"''"'"'
+assert t.count(old)==1
+t=t.replace(old,new)
+t=t.replace('"'"'def restore(tx_rel):'"'"','"'"'def restore_current():'"'"')
+old2='"'"''"'"''"'"' txrel=Path(tx_rel)
+ need(txrel.parent==Path("evidence/qualification/historical-operator-metrics-compression-v1/offload-runs")
+      and txrel.name.startswith("operator-metrics-"),"OFFLOAD_TRANSACTION_PATH")
+ tx=ROOT/txrel
+ need(tx.is_dir() and (tx/"STARTED.json").is_file(),"OFFLOAD_START_MISSING")
+ need(not (tx/"RESTORED.json").exists(),"RESTORE_ALREADY_RECORDED")
+'"'"''"'"''"'"'
+new2='"'"''"'"''"'"' tx=ROOT/COMP_TX
+ need(tx.is_dir() and (tx/"ROOT-OFFLOAD-STARTED.json").is_file() and (tx/"ROOT-OFFLOAD-DONE.json").is_file(),"ROOT_OFFLOAD_RECORD_MISSING")
+ need(not (tx/"ROOT-OFFLOAD-RESTORED.json").exists(),"RESTORE_ALREADY_RECORDED")
+'"'"''"'"''"'"'
+assert t.count(old2)==1
+t=t.replace(old2,new2)
+t=t.replace('"'"'write_json(tx/"RESTORED.json",'"'"','"'"'write_json(tx/"ROOT-OFFLOAD-RESTORED.json",'"'"')
+t=t.replace('"'"'ap.add_argument("--offload-transaction",required=True);a=ap.parse_args()'"'"','"'"'a=ap.parse_args()'"'"')
+t=t.replace('"'"'print(json.dumps(restore(a.offload_transaction),sort_keys=True))'"'"','"'"'print(json.dumps(restore_current(),sort_keys=True))'"'"')
+out=base/'"'"'restore_historical_metrics_v2.py'"'"'
+assert not out.exists()
+out.write_text(t);out.chmod(0o700)
+print('"'"'RESTORE_V2_WRITTEN'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:00:13.138976+00:00 · **UTC completion:** 2026-11-03T02:00:13.162443+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cf7cc95e68e1471b80b84b444c3eb123/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5651ad99d7bd4bd9b138994b8d6b8dd5</summary>
+
+**Why:** Verify actual root offload STARTED and DONE metadata against fixed schema, hashes, source/index/sidecar bindings; no source/sidecar restore
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -c 'import importlib.util,json; from pathlib import Path; p=Path("evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v2.py"); s=importlib.util.spec_from_file_location("restore_v2",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); tx=Path("evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000"); a=json.loads((tx/"ROOT-OFFLOAD-STARTED.json").read_bytes()); b=json.loads((tx/"ROOT-OFFLOAD-DONE.json").read_bytes()); assert m.check_root_offload_records(a,b); print("ACTUAL_ROOT_OFFLOAD_SCHEMA_AND_BINDINGS_VERIFIED_ONLY")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:00:20.322790+00:00 · **UTC completion:** 2026-11-03T02:00:20.366329+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5651ad99d7bd4bd9b138994b8d6b8dd5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6e5a9bbd4ed34c39ab81eef53ee3c5c1</summary>
+
+**Why:** Root verify and deduplicate third identical legacy historical cache with complete lossless local recovery proof and exact restore map
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,gzip,os,subprocess,time
+r=Path.cwd();tx=r/"evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000";s=(r/"../evidence/historical/v2/operator-metrics.jsonl").resolve();idx=s.parent/"index.json";z=tx.parent.parent/"operator-metrics.jsonl.gz";sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest();expected="2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965"
+assert s==r.parent/"evidence/historical/v2/operator-metrics.jsonl" and not s.is_symlink()
+st=s.stat();assert st.st_ino==110627345 and st.st_nlink==1 and st.st_size==764802755 and sha(s)==expected
+ih=sha(idx);assert json.loads(idx.read_text())["operator_metrics"]["sha256"]==expected
+assert sha(z)=="c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db"
+h=hashlib.sha256();n=0
+with gzip.open(z,"rb") as f:
+ while True:
+  b=f.read(1048576)
+  if not b:break
+  h.update(b);n+=len(b);assert n<=764802755
+assert n==764802755 and h.hexdigest()==expected
+c=subprocess.run(["/usr/sbin/lsof","-nP","-t","--",str(s)],capture_output=True,text=True)
+assert c.returncode==1 and not c.stdout.strip() and not c.stderr.strip()
+def save(p,v):
+ with p.open("x") as f:json.dump(v,f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
+ fd=os.open(p.parent,os.O_RDONLY)
+ try:os.fsync(fd)
+ finally:os.close(fd)
+v={"status":"ROOT_REVIEWED_LEGACY_HISTORICAL_CACHE_OFFLOAD_STARTED","source_path":str(s),"source_bytes":n,"source_sha256":expected,"source_stat":{"dev":st.st_dev,"ino":st.st_ino,"bytes":st.st_size,"mode":st.st_mode&511,"uid":st.st_uid,"gid":st.st_gid,"nlink":1,"mtime_ns":st.st_mtime_ns},"historical_index_path":str(idx),"historical_index_sha256":ih,"sidecar_path":str(z),"sidecar_sha256":sha(z),"sidecar_bytes":z.stat().st_size,"full_decode_bytes":n,"full_decode_sha256":expected,"restore_required_before_historical_index_reliance":True,"source_bytes_retained_losslessly_local":True,"utc_ns":time.time_ns()}
+save(tx/"LEGACY-RESTORE-MAP.json",v);save(tx/"ROOT-LEGACY-OFFLOAD-STARTED.json",v)
+t=s.stat();assert (t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_nlink)==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,1) and sha(idx)==ih
+s.unlink();fd=os.open(s.parent,os.O_RDONLY)
+try:os.fsync(fd)
+finally:os.close(fd)
+v={**v,"status":"LEGACY_UNCOMPRESSED_CACHE_OFFLOADED","source_path_present":s.exists(),"main_admission":False}
+save(tx/"ROOT-LEGACY-OFFLOAD-DONE.json",v);print(json.dumps(v))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:00:23.834537+00:00 · **UTC completion:** 2026-11-03T02:00:24.671833+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6e5a9bbd4ed34c39ab81eef53ee3c5c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6cae64b986334a5c89105b6a7172966d</summary>
+
+**Why:** Resume corrected trace-cap run002 preparation after verified lossless dedup restored unchanged disk headroom
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/prepare-failure-trace_cap-run002-faultfix-v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:00:48.451874+00:00 · **UTC completion:** 2026-11-03T02:00:49.008147+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6cae64b986334a5c89105b6a7172966d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e9c4657cbf0b4cec95ea1c337489d67f</summary>
+
+**Why:** Root verify corrected trace-cap prepared file inventory and unchanged no-network guard before local launch
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import hashlib,json;ns=Path("evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1");w=ns/"failure-trace_cap-run002-work";d=json.loads((w/"preparation-receipt.json").read_text());sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest();assert d["status"]=="PREPARED_NOT_LAUNCHED" and d["fresh_process"] is True and d["fault_fixture_sha256"]=="152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc"
+for row in d["files"]:
+ p=w/row["path"];assert not p.is_symlink() and p.stat().st_size==row["bytes"] and sha(p)==row["sha256"]
+assert {p.relative_to(w).as_posix() for p in w.rglob("*") if p.is_file()}=={x["path"] for x in d["files"]}|{"preparation-receipt.json"};assert d["template_plan"]["network"]=="none" and d["template_plan"]["vm_guard_seconds"]==1800;assert not any((ns/"failure-trace_cap-run002-output").iterdir());print(json.dumps({"status":"ROOT_PREPARED_TRACE_CAP_VERIFIED","files":len(d["files"]),"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:01:17.780754+00:00 · **UTC completion:** 2026-11-03T02:01:17.809574+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e9c4657cbf0b4cec95ea1c337489d67f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7331a9d382e84824b4f57a45106659a5</summary>
+
+**Why:** Launch root-reviewed corrected trace-cap local x86 diagnostic with unchanged no-NIC memory and storage limits
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-trace_cap-run002-work/launch-reviewed.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:01:23.571280+00:00 · **UTC completion:** 2026-11-03T02:03:20.070653+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7331a9d382e84824b4f57a45106659a5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 685b34aca20f45c687c829e327912166</summary>
+
+**Why:** Update canonical journal after verified lossless historical dedup and live corrected trace-cap test
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json;p=Path("../ENGINEERING-JOURNAL.md");t=p.read_text();a=t.index("**Latest verified checkpoint:**");b=t.index("\n\n",a);new="**Latest verified checkpoint:** current-build local Q6, warm ON/OFF (20/20 each) and all four fresh-process controls passed their diagnostic checks. The first trace-cap fault run remains FAILED with incomplete teardown; no collector-sink run has executed. The corrected fault-only plan passed source/bundle/guard review. After a failed disk preflight, three byte-identical historical operator-metric caches were losslessly deduplicated into one 18,550,479-byte local gzip. Repeated full decoding reproduced 764,802,755 bytes and SHA-256 2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965. Original indexes are unchanged; each missing uncompressed path has an explicit restoration map under evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000 and must be restored before relying on its historical index. Actual free space reached 54,924,623,872 bytes, passing the unchanged 48 GiB plus 3 GiB preflight. Corrected trace-cap run002 is now live (session26748), prepared under action6cae64b986334a5c89105b6a7172966d and independently checked by e9c4657cbf0b4cec95ea1c337489d67f. No Lambda invocation or admission promotion occurred. Partial candidate evidence has six local categories checked, with failure teardown and archive identity pending. Discovery, fitting, confirmation and reserve capture have not started.";p.write_text(t[:a]+new+t[b:]);print(json.dumps({"journal_updated":True,"corrected_fault_live":True,"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:01:51.060994+00:00 · **UTC completion:** 2026-11-03T02:01:51.119881+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/685b34aca20f45c687c829e327912166/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cf9dc47f35894eb6818e1091e97d15ff</summary>
+
+**Why:** Create exact three-path restore CLI pinned to all completed offload maps and root receipts; no restore execution
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64
+from pathlib import Path
+base=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1'"'"')
+for name,data in {'"'"'restore_historical_metrics_v3.py'"'"':"IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJSZXN0b3JlIG9uZSBvZiB0aHJlZSBleGFjdCBpbmRleGVkIGhpc3RvcmljYWwgbWV0cmljcyBwYXRocyBmcm9tIG9uZSB2ZXJpZmllZCBsb2NhbCBnemlwIHNpZGVjYXIuIiIiCmltcG9ydCBhcmdwYXJzZSxnemlwLGhhc2hsaWIsanNvbixvcyxzaHV0aWwsc3RhdCxzeXMsdGVtcGZpbGUKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpST09UPVBhdGguY3dkKCkucmVzb2x2ZSgpClRYPVBhdGgoImV2aWRlbmNlL3F1YWxpZmljYXRpb24vaGlzdG9yaWNhbC1vcGVyYXRvci1tZXRyaWNzLWNvbXByZXNzaW9uLXYxL3RyYW5zYWN0aW9ucy9tZXRyaWNzLTE3OTM2NzA4MzUxNjQyODQwMDAiKQpTSURFQ0FSPVBhdGgoImV2aWRlbmNlL3F1YWxpZmljYXRpb24vaGlzdG9yaWNhbC1vcGVyYXRvci1tZXRyaWNzLWNvbXByZXNzaW9uLXYxL29wZXJhdG9yLW1ldHJpY3MuanNvbmwuZ3oiKQpBUkNISVZFX1NIQT0iYzYxMzVjMTA5NmRmYTU5ODczNGRhY2YyN2U2MDRiMjRiNDZkYTA1MTFiYjY1NTQyZDNhYjgyMzlmZDQ2NzhkYiIKQVJDSElWRV9CWVRFUz0xODU1MDQ3OQpTT1VSQ0VfU0hBPSIyZjhjOGY2YWNhYzAyN2RjNjQ0ZDg0MjZmZDg0ZmRkNWQwZTlmNzYyM2QwZTViYWFjZjlhN2YzM2NjNWY3OTY1IgpTT1VSQ0VfQllURVM9NzY0ODAyNzU1CkZVTExfUFJPT0ZfU0hBPSJlZDE2MjMyMDNkODBmYTczNDUzNzdhMjBmZjljZjY2Mzg3OTJhNmRjMjc4YjY3ZjZjMzE2ZTJkMDI2YjI5YTNhIgpNQVBTPXsKICJjYXB0dXJlIjp7CiAgInNvdXJjZSI6ImV2aWRlbmNlL2hpc3RvcmljYWwvdjIvb3BlcmF0b3ItbWV0cmljcy5qc29ubCIsImluZGV4IjoiZXZpZGVuY2UvaGlzdG9yaWNhbC92Mi9pbmRleC5qc29uIiwKICAiaW5kZXhfc2hhIjoiNmZmNTYyNGE4Njg1NjgyYzYyZmM2ZTNiZDk1ZmRkNWQwZTlmNzYyM2QwZTViYWFjZjlhN2YzM2NjNWY3OTY1IiwKICAibWFwX25hbWUiOiJSRVNUT1JFLU1BUC5qc29uIiwibWFwX3NoYSI6IjRiNzFkZWRmNTBhMjkwZTJhZGJlZmFiZmRjNGRkYWE3NzYzZDFhNDI2MTViMjM1ZDQyYzllNDQxNjM0ZTIyMDQiLAogICJzdGFydGVkX25hbWUiOiJST09ULU9GRkxPQUQtU1RBUlRFRC5qc29uIiwic3RhcnRlZF9zaGEiOiI2ZTk4YTNkZDgxYTY1YWQ5MDZkMWM2ZDk2OWFkMDk3YTQ0MTM3NDE4MzhlOTU0MDRiZWQ2NGY5MGFmZDc3MmM3IiwKICAiZG9uZV9uYW1lIjoiUk9PVC1PRkZMT0FELURPTkUuanNvbiIsImRvbmVfc2hhIjoiM2VjOWFmZjY0NjRmNjI2MTY5YmZlN2NkYmMyMzMyYWIwYTc0N2E3Mjc0MzVkZjkzMmI3NmViMDE3OTNjMzhmNyIsCiAgInN0YXJ0X3N0YXR1cyI6IlJPT1RfUkVWSUVXRURfU0lOR0xFX1JFRFVOREFOVF9DQUNIRV9PRkZMT0FEX1NUQVJURUQiLCJkb25lX3N0YXR1cyI6IlNJTkdMRV9SRURVTkRBTlRfVU5DT01QUkVTU0VEX0NBQ0hFX09GRkxPQURFRCIsCiAgInNvdXJjZV9zdGF0Ijp7ImRldiI6MTY3NzcyMzEsImlubyI6MTMwNzY2MjA0LCJzaXplIjo3NjQ4MDI3NTUsIm1vZGUiOjQyMCwidWlkIjo1MDEsImdpZCI6MjAsIm5saW5rIjoxLCJtdGltZV9ucyI6MTc5MjQ3OTkxODM5NTc3ODYxMn0sCiAgInJlY2VpcHRfbmFtZSI6IlJPT1QtT0ZGTE9BRC1SRVNUT1JFRC5qc29uIiwibWFwX3N0eWxlIjoiY2FwdHVyZSIKIH0sCiAiaGlzdG9yaWNhbC1pbXBvcnQiOnsKICAic291cmNlIjoiLi4vZXZpZGVuY2UvaGlzdG9yaWNhbC1pbXBvcnQvdjIvb3BlcmF0b3ItbWV0cmljcy5qc29ubCIsImluZGV4IjoiLi4vZXZpZGVuY2UvaGlzdG9yaWNhbC1pbXBvcnQvdjIvaW5kZXguanNvbiIsCiAgImluZGV4X3NoYSI6IjZlNWQ5MDQyMGQxOGZkMzdmOGFkZDNmZTJmNjQ1NTI1MDA3ODE5MGQzYjU2OTgwODJhY2Q0MmFlYjc0NzczMzYiLAogICJtYXBfbmFtZSI6IkRVUExJQ0FURS1SRVNUT1JFLU1BUC5qc29uIiwibWFwX3NoYSI6IjljOWE0YTdkNjc4NWEwYzY3ZWQ5NmM2MWQ2YTFkNDc5NGM0NGJjZjRlY2U2ZjM5MDJkNDlkZGQ5M2JmOWM3YzgiLAogICJzdGFydGVkX25hbWUiOiJST09ULURVUExJQ0FURS1PRkZMT0FELVNUQVJURUQuanNvbiIsInN0YXJ0ZWRfc2hhIjoiOWM5YTRhN2Q2Nzg1YTBjNjdlZDk2YzYxZDZhMWQ0Nzk0YzQ0YmNmNGVjZTZmMzkwMmQ0OWRkZDkzYmY5YzdjOCIsCiAgImRvbmVfbmFtZSI6IlJPT1QtRFVQTElDQVRFLU9GRkxPQUQtRE9ORS5qc29uIiwiZG9uZV9zaGEiOiJkMzIxOWUxMWI4MWExMDcyYTljNTQ5ZDYzYWU3MDA5ODg4OTE1ZDYzNWNjMjk2MTg1YzE5NGMzZDEwMWE2NTRiIiwKICAic3RhcnRfc3RhdHVzIjoiUk9PVF9SRVZJRVdFRF9EVVBMSUNBVEVfSElTVE9SSUNBTF9DQUNIRV9PRkZMT0FEX1NUQVJURUQiLCJkb25lX3N0YXR1cyI6IkRVUExJQ0FURV9VTkNPTVBSRVNTRURfQ0FDSEVfT0ZGTE9BREVEIiwKICAic291cmNlX3N0YXQiOnsiZGV2IjoxNjc3NzIzMSwiaW5vIjoxMzA3NjYwMzAsInNpemUiOjc2NDgwMjc1NSwibW9kZSI6NDIwLCJ1aWQiOjUwMSwiZ2lkIjoyMCwibmxpbmsiOjEsIm10aW1lX25zIjoxNzkyNDc2NjU5Nzk1NTY5ODk1fSwKICAicmVjZWlwdF9uYW1lIjoiUk9PVC1EVVBMSUNBVEUtUkVTVE9SRUQuanNvbiIsIm1hcF9zdHlsZSI6InNhbWVfYXNfc3RhcnQiCiB9LAogImxlZ2FjeS1oaXN0b3JpY2FsIjp7CiAgInNvdXJjZSI6Ii4uL2V2aWRlbmNlL2hpc3RvcmljYWwvdjIvb3BlcmF0b3ItbWV0cmljcy5qc29ubCIsImluZGV4IjoiLi4vZXZpZGVuY2UvaGlzdG9yaWNhbC92Mi9pbmRleC5qc29uIiwKICAiaW5kZXhfc2hhIjoiNmZmNTYyNGE4Njg1NjgyYzYyZmM2ZTNiZDk1ZmRkNWQwZTlmNzYyM2QwZTViYWFjZjlhN2YzM2NjNWY3OTY1IiwKICAibWFwX25hbWUiOiJMRUdBQ1ktUkVTVE9SRS1NQVAuanNvbiIsIm1hcF9zaGEiOiJmZjc4MWRiYTgwOWU1NjNlZmM5ZTA5NmU3Njk2NmEyZjA0NzFjZDE2MjU4MjA0N2NhZjVjYjJjZTBhZjJiMjc0IiwKICAic3RhcnRlZF9uYW1lIjoiUk9PVC1MRUdBQ1ktT0ZGTE9BRC1TVEFSVEVELmpzb24iLCJzdGFydGVkX3NoYSI6ImZmNzgxZGJhODA5ZTU2M2VmYzllMDk2ZTc2OTY2YTJmMDQ3MWNkMTYyNTgyMDQ3Y2FmNWNiMmNlMGFmMmIyNzQiLAogICJkb25lX25hbWUiOiJST09ULUxFR0FDWS1PRkZMT0FELURPTkUuanNvbiIsImRvbmVfc2hhIjoiMTI4ZTY4N2FkNWQ2YjA4Y2NlOWRjMjI3YWRhM2FjNjM0M2IxMmZkOGFmY2IyZjdlNTUyN2JkZjgyMzhkZjEzZiIsCiAgInN0YXJ0X3N0YXR1cyI6IlJPT1RfUkVWSUVXRURfTEVHQUNZX0hJU1RPUklDQUxfQ0FDSEVfT0ZGTE9BRF9TVEFSVEVEIiwiZG9uZV9zdGF0dXMiOiJMRUdBQ1lfVU5DT01QUkVTU0VEX0NBQ0hFX09GRkxPQURFRCIsCiAgInNvdXJjZV9zdGF0Ijp7ImRldiI6MTY3NzcyMzEsImlubyI6MTEwNjI3MzQ1LCJzaXplIjo3NjQ4MDI3NTUsIm1vZGUiOjQyMCwidWlkIjo1MDEsImdpZCI6MjAsIm5saW5rIjoxLCJtdGltZV9ucyI6MTc5MjMzNzUwMjc0NDQ2NjkxM30sCiAgInJlY2VpcHRfbmFtZSI6IlJPT1QtTEVHQUNZLVJFU1RPUkVELmpzb24iLCJtYXBfc3R5bGUiOiJzYW1lX2FzX3N0YXJ0IgogfQp9CkNIVU5LPTEwMjQqMTAyNApMSU1JVD04MDAqMTAyNCoxMDI0CkZMT09SPTUxNTM5NjA3NTUyCmRlZiBuZWVkKG9rLGNvZGUpOgogaWYgbm90IG9rOnJhaXNlIFJ1bnRpbWVFcnJvcihjb2RlKQpkZWYgZGlnZXN0KHApOgogaD1oYXNobGliLnNoYTI1NigpO249MAogd2l0aCBwLm9wZW4oInJiIikgYXMgZjoKICB3aGlsZSBUcnVlOgogICBiPWYucmVhZChDSFVOSykKICAgaWYgbm90IGI6YnJlYWsKICAgbis9bGVuKGIpO25lZWQobjw9TElNSVQsIkZJTEVfU0laRV9DQVAiKTtoLnVwZGF0ZShiKQogcmV0dXJuIGguaGV4ZGlnZXN0KCksbgpkZWYgZnN5bmNfZGlyKHApOgogZmQ9b3Mub3BlbihwLG9zLk9fUkRPTkxZKQogdHJ5Om9zLmZzeW5jKGZkKQogZmluYWxseTpvcy5jbG9zZShmZCkKZGVmIHdyaXRlX2pzb24ocCxvYmopOgogd2l0aCBwLm9wZW4oInhiIikgYXMgZjoKICBmLndyaXRlKChqc29uLmR1bXBzKG9iaixpbmRlbnQ9Mixzb3J0X2tleXM9VHJ1ZSkrIlxuIikuZW5jb2RlKCkpO2YuZmx1c2goKTtvcy5mc3luYyhmLmZpbGVubygpKQogZnN5bmNfZGlyKHAucGFyZW50KQpkZWYgdmVyaWZ5X3NpZGVjYXIoKToKIHA9Uk9PVC9TSURFQ0FSCiBuZWVkKGRpZ2VzdChwKT09KEFSQ0hJVkVfU0hBLEFSQ0hJVkVfQllURVMpLCJTSURFQ0FSX0hBU0giKQogaD1oYXNobGliLnNoYTI1NigpO249MAogd2l0aCBnemlwLm9wZW4ocCwicmIiKSBhcyBmOgogIHdoaWxlIFRydWU6CiAgIGI9Zi5yZWFkKENIVU5LKQogICBpZiBub3QgYjpicmVhawogICBuKz1sZW4oYik7bmVlZChuPD1MSU1JVCwiREVDT0RFX0xJTUlUIik7aC51cGRhdGUoYikKIG5lZWQoKGguaGV4ZGlnZXN0KCksbik9PShTT1VSQ0VfU0hBLFNPVVJDRV9CWVRFUyksIlNJREVDQVJfREVDT0RFX1NIQV9MRU5HVEgiKQogcmV0dXJuIHsic2lkZWNhcl9zaGEyNTYiOkFSQ0hJVkVfU0hBLCJzaWRlY2FyX2J5dGVzIjpBUkNISVZFX0JZVEVTLCJkZWNvZGVkX3NoYTI1NiI6aC5oZXhkaWdlc3QoKSwiZGVjb2RlZF9ieXRlcyI6bn0KZGVmIGNoZWNrX3JlY2VpcHRzKGtpbmQpOgogYz1NQVBTW2tpbmRdO3R4PVJPT1QvVFgKIHBwPXR4LyJQUk9PRi5qc29uIjt0cD10eC8iVEVSTUlOQUwuanNvbiI7bXA9dHgvY1sibWFwX25hbWUiXQogc3A9dHgvY1sic3RhcnRlZF9uYW1lIl07ZHA9dHgvY1siZG9uZV9uYW1lIl0KIGZvciBwIGluIChwcCx0cCxtcCxzcCxkcCk6bmVlZChwLmlzX2ZpbGUoKSBhbmQgbm90IHAuaXNfc3ltbGluaygpLCJPRkZMT0FEX0VWSURFTkNFX01JU1NJTkciKQogbmVlZChkaWdlc3QocHApWzBdPT1GVUxMX1BST09GX1NIQSwiRlVMTF9QUk9PRl9TSEEiKQogcHJvb2Y9anNvbi5sb2FkcyhwcC5yZWFkX2J5dGVzKCkpO3Rlcm09anNvbi5sb2Fkcyh0cC5yZWFkX2J5dGVzKCkpCiBuZWVkKHRlcm0uZ2V0KCJzdGF0dXMiKT09IlNJREVDQVJfVkVSSUZJRURfTk9fU09VUkNFX1JFTU9WQUwiIGFuZCB0ZXJtLmdldCgic291cmNlX3JldGFpbmVkIikgaXMgVHJ1ZSwiQ09NUFJFU1NJT05fVEVSTUlOQUwiKQogbmVlZChwcm9vZi5nZXQoInN0YXR1cyIpPT0iU0lERUNBUl9GVUxMX0RFQ09ERV9TSEFfVkVSSUZJRURfU09VUkNFX1JFVEFJTkVEIiBhbmQKICAgICAgcHJvb2YuZ2V0KCJkZWNvZGVkX3NoYTI1NiIpPT1TT1VSQ0VfU0hBIGFuZCBwcm9vZi5nZXQoImRlY29kZWRfYnl0ZXMiKT09U09VUkNFX0JZVEVTIGFuZAogICAgICBwcm9vZi5nZXQoInNpZGVjYXJfc2hhMjU2Iik9PUFSQ0hJVkVfU0hBLCJGVUxMX0daSVBfUFJPT0YiKQogbmVlZChkaWdlc3QobXApWzBdPT1jWyJtYXBfc2hhIl0gYW5kIGRpZ2VzdChzcClbMF09PWNbInN0YXJ0ZWRfc2hhIl0gYW5kIGRpZ2VzdChkcClbMF09PWNbImRvbmVfc2hhIl0sIk9GRkxPQURfUkVDRUlQVF9TSEEiKQogbT1qc29uLmxvYWRzKG1wLnJlYWRfYnl0ZXMoKSk7c3RhcnQ9anNvbi5sb2FkcyhzcC5yZWFkX2J5dGVzKCkpO2RvbmU9anNvbi5sb2FkcyhkcC5yZWFkX2J5dGVzKCkpCiBleHBlY3RlZF9wYXRoPXN0cigoUk9PVC9QYXRoKGNbInNvdXJjZSJdKSkucmVzb2x2ZSgpKQogZXhwZWN0ZWRfaW5kZXg9c3RyKChST09UL1BhdGgoY1siaW5kZXgiXSkpLnJlc29sdmUoKSkKIG5lZWQoc3RhcnQuZ2V0KCJzdGF0dXMiKT09Y1sic3RhcnRfc3RhdHVzIl0gYW5kIGRvbmUuZ2V0KCJzdGF0dXMiKT09Y1siZG9uZV9zdGF0dXMiXSwiT0ZGTE9BRF9TVEFUVVMiKQogbmVlZChzdGFydC5nZXQoInNvdXJjZV9wYXRoIik9PWV4cGVjdGVkX3BhdGggYW5kIGRvbmUuZ2V0KCJzb3VyY2VfcGF0aCIpPT1leHBlY3RlZF9wYXRoLCJPRkZMT0FEX1NPVVJDRV9QQVRIIikKIGZvciBkIGluIChzdGFydCxkb25lKToKICBuZWVkKGQuZ2V0KCJzb3VyY2Vfc2hhMjU2Iik9PVNPVVJDRV9TSEEgYW5kIGQuZ2V0KCJzb3VyY2VfYnl0ZXMiKT09U09VUkNFX0JZVEVTLCJPRkZMT0FEX1NPVVJDRV9IQVNIIikKICBuZWVkKGQuZ2V0KCJoaXN0b3JpY2FsX2luZGV4X3BhdGgiKT09ZXhwZWN0ZWRfaW5kZXggYW5kIGQuZ2V0KCJoaXN0b3JpY2FsX2luZGV4X3NoYTI1NiIpPT1jWyJpbmRleF9zaGEiXSwiT0ZGTE9BRF9JTkRFWF9CSU5ESU5HIikKICBuZWVkKGQuZ2V0KCJzaWRlY2FyX3BhdGgiKT09c3RyKChST09UL1NJREVDQVIpLnJlc29sdmUoKSkgYW5kIGQuZ2V0KCJzaWRlY2FyX3NoYTI1NiIpPT1BUkNISVZFX1NIQSwiT0ZGTE9BRF9TSURFQ0FSX0JJTkRJTkciKQogIG5lZWQoZC5nZXQoImZ1bGxfZGVjb2RlX3NoYTI1NiIpPT1TT1VSQ0VfU0hBIGFuZCBkLmdldCgiZnVsbF9kZWNvZGVfYnl0ZXMiKT09U09VUkNFX0JZVEVTLCJPRkZMT0FEX0ZVTExfREVDT0RFIikKICBuZWVkKGQuZ2V0KCJyZXN0b3JlX3JlcXVpcmVkX2JlZm9yZV9oaXN0b3JpY2FsX2luZGV4X3JlbGlhbmNlIikgaXMgVHJ1ZSwiT0ZGTE9BRF9SRVNUT1JFX1JFUVVJUkVEIikKIG5lZWQoZG9uZS5nZXQoInNvdXJjZV9wYXRoX3ByZXNlbnQiKSBpcyBGYWxzZSwiU09VUkNFX05PVF9PRkZMT0FERUQiKQogbmVlZChzdGFydC5nZXQoInNvdXJjZV9zdGF0IixjWyJzb3VyY2Vfc3RhdCJdKT09Y1sic291cmNlX3N0YXQiXSBhbmQgZG9uZS5nZXQoInNvdXJjZV9zdGF0IixjWyJzb3VyY2Vfc3RhdCJdKT09Y1sic291cmNlX3N0YXQiXSwiT0ZGTE9BRF9TT1VSQ0VfU1RBVCIpCiBpZiBjWyJtYXBfc3R5bGUiXT09InNhbWVfYXNfc3RhcnQiOgogIG5lZWQobT09c3RhcnQsIlJFU1RPUkVfTUFQX1NUQVJUX0JJTkRJTkciKQogZWxzZToKICBuZWVkKG0uZ2V0KCJhcmNoaXZlX3NoYTI1NiIpPT1BUkNISVZFX1NIQSBhbmQgbS5nZXQoInJlc3RvcmVfc2hhMjU2Iik9PVNPVVJDRV9TSEEgYW5kCiAgICAgICBtLmdldCgicmVzdG9yZV9ieXRlcyIpPT1TT1VSQ0VfQllURVMgYW5kIG0uZ2V0KCJyZXN0b3JlX3BhdGgiKT09UGF0aChjWyJzb3VyY2UiXSkuYXNfcG9zaXgoKSwiUkVTVE9SRV9NQVBfQklORElORyIpCiByZXR1cm4gYyxtLHN0YXJ0LGRvbmUscHJvb2YKZGVmIHJlc3RvcmVfY29weShraW5kKToKIG5lZWQoUk9PVD09UGF0aC5jd2QoKS5yZXNvbHZlKCksIlJPT1RfQ1dEIikKIGMsbSxzdGFydCxkb25lLHByb29mPWNoZWNrX3JlY2VpcHRzKGtpbmQpCiBhcmNoaXZlX3Byb29mPXZlcmlmeV9zaWRlY2FyKCkKIHNvdXJjZV9yZWw9UGF0aChjWyJzb3VyY2UiXSk7aW5kZXhfcmVsPVBhdGgoY1siaW5kZXgiXSkKIHNvdXJjZT1ST09UL3NvdXJjZV9yZWw7aW5kZXg9Uk9PVC9pbmRleF9yZWwKIG5lZWQoZGlnZXN0KGluZGV4KVswXT09Y1siaW5kZXhfc2hhIl0sIklOREVYX0NIQU5HRUQiKQogaWYgc291cmNlLmV4aXN0cygpOgogIG5lZWQoZGlnZXN0KHNvdXJjZSk9PShTT1VSQ0VfU0hBLFNPVVJDRV9CWVRFUyksIlJFU1RPUkVfUEFUSF9PQ0NVUElFRCIpCiAgcmV0dXJuIHsic3RhdHVzIjoiUkVTVE9SRV9BTFJFQURZX1BSRVNFTlRfQllURV9WRVJJRklFRCIsImNvcHkiOmtpbmR9CiBuZWVkKHNvdXJjZS5wYXJlbnQuaXNfZGlyKCkgYW5kIG5vdCBzb3VyY2UucGFyZW50LmlzX3N5bWxpbmsoKSwiUkVTVE9SRV9QQVJFTlQiKQogbmVlZChzaHV0aWwuZGlza191c2FnZShST09UKS5mcmVlPj1GTE9PUitTT1VSQ0VfQllURVMsIlJFU1RPUkVfSEVBRFJPT00iKQogc3lzLnBhdGguaW5zZXJ0KDAsc3RyKFJPT1QvInB5dGhvbiIpKQogZnJvbSBhY3Rpb25zIGltcG9ydCBjYW1wYWlnbl9sb2NrCiB3aXRoIGNhbXBhaWduX2xvY2soUk9PVCk6CiAgbmVlZChub3Qgc291cmNlLmV4aXN0cygpLCJSRVNUT1JFX0RFU1RJTkFUSU9OX1JBQ0UiKQogIGZkLHRtcG5hbWU9dGVtcGZpbGUubWtzdGVtcChwcmVmaXg9Ii5vcGVyYXRvci1tZXRyaWNzLXJlc3RvcmUtIixzdWZmaXg9Ii5wYXJ0aWFsIixkaXI9c291cmNlLnBhcmVudCkKICBvcy5jbG9zZShmZCk7dG1wPVBhdGgodG1wbmFtZSk7dG1wLnVubGluaygpCiAgdHJ5OgogICB3aXRoIGd6aXAub3BlbihST09UL1NJREVDQVIsInJiIikgYXMgaW5wLHRtcC5vcGVuKCJ4YiIpIGFzIG91dDoKICAgIGg9aGFzaGxpYi5zaGEyNTYoKTtuPTAKICAgIHdoaWxlIFRydWU6CiAgICAgYj1pbnAucmVhZChDSFVOSykKICAgICBpZiBub3QgYjpicmVhawogICAgIG4rPWxlbihiKTtuZWVkKG48PUxJTUlULCJSRVNUT1JFX0xJTUlUIik7aC51cGRhdGUoYik7b3V0LndyaXRlKGIpCiAgICBvdXQuZmx1c2goKTtvcy5mc3luYyhvdXQuZmlsZW5vKCkpCiAgIG5lZWQoKGguaGV4ZGlnZXN0KCksbik9PShTT1VSQ0VfU0hBLFNPVVJDRV9CWVRFUyksIlJFU1RPUkVfSEFTSF9TSVpFIikKICAgc3Q9Y1sic291cmNlX3N0YXQiXQogICBvcy5jaG93bih0bXAsc3RbInVpZCJdLHN0WyJnaWQiXSk7b3MuY2htb2QodG1wLHN0WyJtb2RlIl0pO29zLnV0aW1lKHRtcCxucz0oc3RbIm10aW1lX25zIl0sc3RbIm10aW1lX25zIl0pKQogICB3aXRoIHRtcC5vcGVuKCJyYiIpIGFzIGY6b3MuZnN5bmMoZi5maWxlbm8oKSkKICAgbmVlZChkaWdlc3QodG1wKT09KFNPVVJDRV9TSEEsU09VUkNFX0JZVEVTKSwiUkVTVE9SRV9QT1NUX01FVEFEQVRBX0hBU0giKQogICBhY3R1YWw9dG1wLmxzdGF0KCkKICAgd2FudD17ImRldiI6c3RbImRldiJdLCJzaXplIjpzdFsic2l6ZSJdLCJtb2RlIjpzdFsibW9kZSJdLCJ1aWQiOnN0WyJ1aWQiXSwiZ2lkIjpzdFsiZ2lkIl0sIm5saW5rIjoxLCJtdGltZV9ucyI6c3RbIm10aW1lX25zIl19CiAgIGdvdD17ImRldiI6YWN0dWFsLnN0X2Rldiwic2l6ZSI6YWN0dWFsLnN0X3NpemUsIm1vZGUiOnN0YXQuU19JTU9ERShhY3R1YWwuc3RfbW9kZSksInVpZCI6YWN0dWFsLnN0X3VpZCwKICAgICAgICAiZ2lkIjphY3R1YWwuc3RfZ2lkLCJubGluayI6YWN0dWFsLnN0X25saW5rLCJtdGltZV9ucyI6YWN0dWFsLnN0X210aW1lX25zfQogICBuZWVkKGdvdD09d2FudCwiUkVTVE9SRV9NRVRBREFUQSIpCiAgIG5lZWQobm90IHNvdXJjZS5leGlzdHMoKSBhbmQgZGlnZXN0KGluZGV4KVswXT09Y1siaW5kZXhfc2hhIl0sIlJFU1RPUkVfUEFUSF9PUl9JTkRFWF9SQUNFIikKICAgb3MubGluayh0bXAsc291cmNlKTt0bXAudW5saW5rKCk7ZnN5bmNfZGlyKHNvdXJjZS5wYXJlbnQpCiAgIG5lZWQoZGlnZXN0KHNvdXJjZSk9PShTT1VSQ0VfU0hBLFNPVVJDRV9CWVRFUykgYW5kIGRpZ2VzdChpbmRleClbMF09PWNbImluZGV4X3NoYSJdLCJSRVNUT1JFX1BPU1RfUFVCTElTSCIpCiAgIHJlY2VpcHQ9dHgvY1sicmVjZWlwdF9uYW1lIl07bmVlZChub3QgcmVjZWlwdC5leGlzdHMoKSwiUkVTVE9SRURfUkVDRUlQVF9FWElTVFMiKQogICB3cml0ZV9qc29uKHJlY2VpcHQseyJzdGF0dXMiOiJFWEFDVF9JTkRFWEVEX1NPVVJDRV9SRVNUT1JFRCIsImNvcHkiOmtpbmQsInNvdXJjZV9wYXRoIjpzdHIoc291cmNlLnJlc29sdmUoKSksCiAgICAgInNvdXJjZV9zaGEyNTYiOlNPVVJDRV9TSEEsInNvdXJjZV9ieXRlcyI6U09VUkNFX0JZVEVTLCJoaXN0b3JpY2FsX2luZGV4X3BhdGgiOnN0cihpbmRleC5yZXNvbHZlKCkpLAogICAgICJoaXN0b3JpY2FsX2luZGV4X3NoYTI1NiI6Y1siaW5kZXhfc2hhIl0sInNpZGVjYXJfc2hhMjU2IjpBUkNISVZFX1NIQSwKICAgICAib2ZmbG9hZF9tYXBfc2hhMjU2IjpjWyJtYXBfc2hhIl0sIm9mZmxvYWRfZG9uZV9zaGEyNTYiOmNbImRvbmVfc2hhIl0sImFyY2hpdmVfcmV2YWxpZGF0ZWQiOmFyY2hpdmVfcHJvb2YsCiAgICAgInNvdXJjZV9zdGF0X2FmdGVyIjp7ImRldiI6c291cmNlLnN0YXQoKS5zdF9kZXYsImlubyI6c291cmNlLnN0YXQoKS5zdF9pbm8sIm5saW5rIjpzb3VyY2Uuc3RhdCgpLnN0X25saW5rLAogICAgICAgIm1vZGUiOnN0YXQuU19JTU9ERShzb3VyY2Uuc3RhdCgpLnN0X21vZGUpLCJ1aWQiOnNvdXJjZS5zdGF0KCkuc3RfdWlkLCJnaWQiOnNvdXJjZS5zdGF0KCkuc3RfZ2lkLAogICAgICAgIm10aW1lX25zIjpzb3VyY2Uuc3RhdCgpLnN0X210aW1lX25zfX0pCiAgIHJldHVybiB7InN0YXR1cyI6IkVYQUNUX0lOREVYRURfU09VUkNFX1JFU1RPUkVEIiwiY29weSI6a2luZCwic291cmNlX3BhdGgiOnN0cihzb3VyY2UucmVzb2x2ZSgpKSwic2hhMjU2IjpTT1VSQ0VfU0hBfQogIGV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICB0cnk6dG1wLnVubGluayhtaXNzaW5nX29rPVRydWUpCiAgIGV4Y2VwdCBPU0Vycm9yOnBhc3MKICAgcmFpc2UKZGVmIG1haW4oKToKIGFwPWFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKCkKIGFwLmFkZF9hcmd1bWVudCgiLS1yZXN0b3JlLWNvcHkiLGNob2ljZXM9dHVwbGUoTUFQUykscmVxdWlyZWQ9VHJ1ZSkKIGE9YXAucGFyc2VfYXJncygpCiBwcmludChqc29uLmR1bXBzKHJlc3RvcmVfY29weShhLnJlc3RvcmVfY29weSksc29ydF9rZXlzPVRydWUpKQppZiBfX25hbWVfXz09Il9fbWFpbl9fIjptYWluKCkK",'"'"'test_restore_historical_metrics_v3.py'"'"':"aW1wb3J0IGltcG9ydGxpYi51dGlsCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgdW5pdHRlc3QsanNvbgpIRVJFPVBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQKc3BlYz1pbXBvcnRsaWIudXRpbC5zcGVjX2Zyb21fZmlsZV9sb2NhdGlvbigicmVzdG9yZV90aHJlZSIsSEVSRS8icmVzdG9yZV9oaXN0b3JpY2FsX21ldHJpY3NfdjMucHkiKQptPWltcG9ydGxpYi51dGlsLm1vZHVsZV9mcm9tX3NwZWMoc3BlYyk7c3BlYy5sb2FkZXIuZXhlY19tb2R1bGUobSkKVFg9bS5ST09UL20uVFgKY2xhc3MgUmVjZWlwdFRlc3RzKHVuaXR0ZXN0LlRlc3RDYXNlKToKIGRlZiB0ZXN0X2FjdHVhbF9jYXB0dXJlX29mZmxvYWRfcmVjZWlwdHMoc2VsZik6CiAgYz1tLk1BUFNbImNhcHR1cmUiXQogIHNlbGYuYXNzZXJ0VHJ1ZShtLmNoZWNrX3JlY2VpcHRzKCJjYXB0dXJlIilbMF0gaXMgYykKIGRlZiB0ZXN0X2FjdHVhbF9oaXN0b3JpY2FsX2ltcG9ydF9yZWNlaXB0cyhzZWxmKToKICBzZWxmLmFzc2VydEVxdWFsKG0uY2hlY2tfcmVjZWlwdHMoImhpc3RvcmljYWwtaW1wb3J0IilbMF1bIm1hcF9zaGEiXSwiOWM5YTRhN2Q2Nzg1YTBjNjdlZDk2YzYxZDZhMWQ0Nzk0YzQ0YmNmNGVjZTZmMzkwMmQ0OWRkZDkzYmY5YzdjOCIpCiBkZWYgdGVzdF9hY3R1YWxfbGVnYWN5X3JlY2VpcHRzKHNlbGYpOgogIHNlbGYuYXNzZXJ0RXF1YWwobS5jaGVja19yZWNlaXB0cygibGVnYWN5LWhpc3RvcmljYWwiKVswXVsibWFwX3NoYSJdLCJmZjc4MWRiYTgwOWU1NjNlZmM5ZTA5NmU3Njk2NmEyZjA0NzFjZDE2MjU4MjA0N2NhZjVjYjJjZTBhZjJiMjc0IikKIGRlZiB0ZXN0X3Vua25vd25fY29weV9ub3Rfc3VwcG9ydGVkKHNlbGYpOgogIHdpdGggc2VsZi5hc3NlcnRSYWlzZXMoS2V5RXJyb3IpOm0uY2hlY2tfcmVjZWlwdHMoIm90aGVyIikKIGRlZiB0ZXN0X2ZpeGVkX3RocmVlX3BhdGhzX29ubHkoc2VsZik6CiAgc2VsZi5hc3NlcnRFcXVhbChzZXQobS5NQVBTKSx7ImNhcHR1cmUiLCJoaXN0b3JpY2FsLWltcG9ydCIsImxlZ2FjeS1oaXN0b3JpY2FsIn0pCmlmIF9fbmFtZV9fPT0iX19tYWluX18iOnVuaXR0ZXN0Lm1haW4oKQo="}.items():
+ p=base/name
+ assert not p.exists()
+ p.write_bytes(base64.b64decode(data))
+ if name=='"'"'restore_historical_metrics_v3.py'"'"':p.chmod(0o700)
+print('"'"'THREE_COPY_RESTORE_CLI_WRITTEN'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:02:21.600086+00:00 · **UTC completion:** 2026-11-03T02:02:21.626867+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cf9dc47f35894eb6818e1091e97d15ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 741adaaa27574076950331ebc6c0b27b</summary>
+
+**Why:** Verify three exact restore modes against completed root receipts only; no sidecar read or restore
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:02:31.384050+00:00 · **UTC completion:** 2026-11-03T02:02:31.444151+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', 'evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/741adaaa27574076950331ebc6c0b27b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0153fdfad2e54592ba760bfef5ab99dd</summary>
+
+**Why:** Correct restore receipt validator to handle exact root capture receipt schema separately from duplicate and legacy schemas
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py'"'"')
+t=p.read_text()
+old='"'"''"'"''"'"'  need(d.get("historical_index_path")==expected_index and d.get("historical_index_sha256")==c["index_sha"],"OFFLOAD_INDEX_BINDING")
+  need(d.get("sidecar_path")==str((ROOT/SIDECAR).resolve()) and d.get("sidecar_sha256")==ARCHIVE_SHA,"OFFLOAD_SIDECAR_BINDING")
+  need(d.get("full_decode_sha256")==SOURCE_SHA and d.get("full_decode_bytes")==SOURCE_BYTES,"OFFLOAD_FULL_DECODE")
+  need(d.get("restore_required_before_historical_index_reliance") is True,"OFFLOAD_RESTORE_REQUIRED")
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'  if kind=="capture":
+   need(d.get("index_unchanged") is True,"OFFLOAD_INDEX_UNCHANGED")
+   need(d.get("proof_sha256")==FULL_PROOF_SHA and d.get("restore_map_sha256")==c["map_sha"],"CAPTURE_PROOF_BINDING")
+   need(d.get("only_uncompressed_copy_removed") is True and d.get("raw_bytes_retained_losslessly_local") is True,"CAPTURE_CACHE_POLICY")
+  else:
+   need(d.get("historical_index_path")==expected_index and d.get("historical_index_sha256")==c["index_sha"],"OFFLOAD_INDEX_BINDING")
+   need(d.get("full_decode_sha256")==SOURCE_SHA and d.get("full_decode_bytes")==SOURCE_BYTES,"OFFLOAD_FULL_DECODE")
+  need(d.get("sidecar_sha256")==ARCHIVE_SHA,"OFFLOAD_SIDECAR_BINDING")
+  need(d.get("restore_required_before_historical_index_reliance") is True,"OFFLOAD_RESTORE_REQUIRED")
+'"'"''"'"''"'"'
+assert t.count(old)==1
+p.write_text(t.replace(old,new))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:02:46.920899+00:00 · **UTC completion:** 2026-11-03T02:02:46.945619+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0153fdfad2e54592ba760bfef5ab99dd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d5ae1ca5c70c43d5a1ce9b31c006bbf4</summary>
+
+**Why:** Run three-mode actual receipt tests only; verify schemas and hashes, not gzip restore
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:02:50.625162+00:00 · **UTC completion:** 2026-11-03T02:02:50.684391+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', 'evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d5ae1ca5c70c43d5a1ce9b31c006bbf4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 22bc1d03e994418488428b9b087660c4</summary>
+
+**Why:** Update study-sheet checkpoint with live corrected fault test and lossless historical cache storage
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import re,json;p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html");t=p.read_text();pat=r"<p data-checkpoint=\"warm007-passed-20261103\">.*?</p>";new="<p data-checkpoint=\"warm007-passed-20261103\"><b>Current qualification checkpoint:</b> current-build Q6, both 20-round warm treatments and all four fresh-process controls passed local diagnostic checks. The first trace-cap fault run is preserved as failed because its mock-object retirement error prevented complete teardown. The corrected trace-cap run002 is now running with unchanged production binaries, memory caps and a no-network x86 VM. To recover approved disk headroom, three identical historical operator-metric caches were losslessly deduplicated into one verified 18.55 MB gzip; complete decoding reproduces the original 764,802,755 bytes and recorded SHA-256. Their indexes are unchanged and their uncompressed paths must be restored from the explicit maps before historical-index use. The collector fault and full archive closure remain pending. Lambda admission remains false; discovery, model fitting, confirmation and reserve capture have not started.</p>";out,n=re.subn(pat,lambda m:new,t,count=1);assert n==1;p.write_text(out);print(json.dumps({"study_sheet_updated":True,"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:03:16.838760+00:00 · **UTC completion:** 2026-11-03T02:03:16.866296+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/22bc1d03e994418488428b9b087660c4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 75612cd5f08b428d91a2d4dc0ceccaf6</summary>
+
+**Why:** Independently assess corrected trace-cap local fault capture and teardown; no admission promotion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/assess_warm_run_faultfix_v1.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-trace_cap-run002-output
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:03:38.796445+00:00 · **UTC completion:** 2026-11-03T02:03:38.867084+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/75612cd5f08b428d91a2d4dc0ceccaf6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 67ed20adb6d349b7be8d254048abef37</summary>
+
+**Why:** Validate three fixed historical metrics restore receipt bindings only; do not restore any source copy
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:03:42.060147+00:00 · **UTC completion:** 2026-11-03T02:03:42.118106+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', 'evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/67ed20adb6d349b7be8d254048abef37/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 11f8688246f340daac750b828ab593d9</summary>
+
+**Why:** Prepare collector-sink fault only after corrected trace-cap guest and independent assessment pass
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/prepare-failure-collector_sink_failure-run001-faultfix-v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:03:52.962935+00:00 · **UTC completion:** 2026-11-03T02:03:53.507701+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/11f8688246f340daac750b828ab593d9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4bd3f25240a74c2e8de2c105079face3</summary>
+
+**Why:** Recheck the three fixed restore receipt bindings after correcting their documented schema variants; no restoration
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:04:06.713098+00:00 · **UTC completion:** 2026-11-03T02:04:06.766074+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', 'evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4bd3f25240a74c2e8de2c105079face3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c767c4c3c5964255a131a934eed3e882</summary>
+
+**Why:** Root verify collector-sink prepared file inventory and fixed no-network guard before local launch
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import hashlib,json;ns=Path("evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1");w=ns/"failure-collector_sink_failure-run001-work";d=json.loads((w/"preparation-receipt.json").read_text());sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest();assert d["status"]=="PREPARED_NOT_LAUNCHED" and d["scenario"]=="failure-collector_sink_failure" and d["fresh_process"] is True and d["fault_fixture_sha256"]=="152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc"
+for row in d["files"]:
+ p=w/row["path"];assert not p.is_symlink() and p.stat().st_size==row["bytes"] and sha(p)==row["sha256"]
+assert {p.relative_to(w).as_posix() for p in w.rglob("*") if p.is_file()}=={x["path"] for x in d["files"]}|{"preparation-receipt.json"};assert d["template_plan"]["network"]=="none" and d["template_plan"]["vm_guard_seconds"]==1800;assert not any((ns/"failure-collector_sink_failure-run001-output").iterdir());print(json.dumps({"status":"ROOT_PREPARED_COLLECTOR_SINK_VERIFIED","files":len(d["files"]),"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:04:27.736299+00:00 · **UTC completion:** 2026-11-03T02:04:27.765932+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c767c4c3c5964255a131a934eed3e882/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aed9c47054914750a1c2e7d002d6167a</summary>
+
+**Why:** Launch independently reviewed collector-sink local fault diagnostic after corrected trace-cap assessment passed
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-work/launch-reviewed.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:04:32.083643+00:00 · **UTC completion:** 2026-11-03T02:06:29.080079+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aed9c47054914750a1c2e7d002d6167a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3ca60a83eba848fb9273bc9d34ae703f</summary>
+
+**Why:** Validate three fixed historical metrics restore receipt bindings only; no historical source restoration
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:04:35.185254+00:00 · **UTC completion:** 2026-11-03T02:04:35.238725+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3ca60a83eba848fb9273bc9d34ae703f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c61698db1bd4431fa2a7c056d4388e68</summary>
+
+**Why:** Record corrected trace-cap independent diagnostic pass and live collector-sink test
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json;p=Path("../ENGINEERING-JOURNAL.md");t=p.read_text();a=t.index("**Latest verified checkpoint:**");b=t.index("\n\n",a);h=t[a:b];h=h.replace("no collector-sink run has executed.","the collector-sink test has now launched after the corrected trace-cap result passed.");h=h.replace("Corrected trace-cap run002 is now live (session26748), prepared under action6cae64b986334a5c89105b6a7172966d and independently checked by e9c4657cbf0b4cec95ea1c337489d67f.","Corrected trace-cap run002 completed with guest/container exit 0 and passed independent diagnostic assessment 75612cd5f08b428d91a2d4dc0ceccaf6: TRACE_CAP triggered, partial evidence retained, worker/helper teardown complete. Its launch receipt is 7331a9d382e84824b4f57a45106659a5. Collector-sink run001 is now live (session63150), prepared under 11f8688246f340daac750b828ab593d9 and independently checked before launch by c767c4c3c5964255a131a934eed3e882.");p.write_text(t[:a]+h+t[b:]);print(json.dumps({"tracecap_diagnostic_passed":True,"collector_sink_live":True,"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:04:57.882808+00:00 · **UTC completion:** 2026-11-03T02:04:57.958406+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c61698db1bd4431fa2a7c056d4388e68/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4cff000085404b56ae499dd36785f395</summary>
+
+**Why:** Revalidate immutable two-fault source bundle pins and retirement prefix contract before scoped source commit; no VM/cloud actions
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/test_fault_recovery_bindings.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:05:31.131139+00:00 · **UTC completion:** 2026-11-03T02:05:31.192141+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4cff000085404b56ae499dd36785f395/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 5df5edc3e4034e289e6f744af956dbf2</summary>
+
+**Why:** Independently verify all three fixed restoration receipt sets and full local gzip recovery without restoring caches
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import importlib.util,json;p=Path("evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py");s=importlib.util.spec_from_file_location("restore_check",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);rows=[]
+for name in m.MAPS:
+ c,*_=m.check_receipts(name);assert m.digest(m.ROOT/Path(c["index"]))[0]==c["index_sha"];rows.append({"copy":name,"receipts_verified":True,"index_verified":True,"source_cache_present":(m.ROOT/Path(c["source"])).exists()})
+print(json.dumps({"copies":rows,"archive":m.verify_sidecar(),"restore_executed":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:05:40.695550+00:00 · **UTC completion:** 2026-11-03T02:05:40.745460+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path;import importlib.util,json;p=Path(\"evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py\");s=importlib.util.spec_from_file_location(\"restore_check\",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);rows=[]\\nfor name in m.MAPS:\\n c,*_=m.check_receipts(name);assert m.digest(m.ROOT/Path(c[\"index\"]))[0]==c[\"index_sha\"];rows.append({\"copy\":name,\"receipts_verified\":True,\"index_verified\":True,\"source_cache_present\":(m.ROOT/Path(c[\"source\"])).exists()})\\nprint(json.dumps({\"copies\":rows,\"archive\":m.verify_sidecar(),\"restore_executed\":False}))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/5df5edc3e4034e289e6f744af956dbf2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · efdeb615c78747519cf56cf50b791e36</summary>
+
+**Why:** Stage only the reviewed historical cache restoration source and bounded fault qualification source/plan metadata; exclude raw archives, bundles, work/output trees, and all unrelated edits
+
+**Command:**
+
+~~~sh
+git add -f -- evidence/qualification/historical-operator-metrics-compression-v1/compress.py evidence/qualification/historical-operator-metrics-compression-v1/plan-v2.json evidence/qualification/historical-operator-metrics-compression-v1/root-review-v2.json evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics.py evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v2.py evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics.py evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/PROOF.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/TERMINAL.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/RESTORE-MAP.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/DUPLICATE-RESTORE-MAP.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/LEGACY-RESTORE-MAP.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/ROOT-OFFLOAD-STARTED.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/ROOT-OFFLOAD-DONE.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/ROOT-DUPLICATE-OFFLOAD-STARTED.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/ROOT-DUPLICATE-OFFLOAD-DONE.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/ROOT-LEGACY-OFFLOAD-STARTED.json evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/ROOT-LEGACY-OFFLOAD-DONE.json evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/assess_warm_run_faultfix_v1.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/prepare_fault_bundle.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/prepare-failure-collector_sink_failure-run001-faultfix-v1.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/prepare-failure-trace_cap-run002-faultfix-v1.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/source/pressure_fixture.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/test_fault_recovery_bindings.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/test_retirement_prefix.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/two-fault-plan-v2.json evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/root-review-two-fault-plan-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:05:46.572028+00:00 · **UTC completion:** 2026-11-03T02:05:46.634610+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/efdeb615c78747519cf56cf50b791e36/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0dd97a5df6c240c9ab81e14a0f746ae5</summary>
+
+**Why:** Commit only the explicitly reviewed restore/offload receipts and fault-recovery source/plan allowlist; keep unrelated workspace changes unstaged
+
+**Command:**
+
+~~~sh
+git commit -m 'Preserve bounded metrics cache restore and fault qualification sources'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:05:57.155081+00:00 · **UTC completion:** 2026-11-03T02:05:57.243139+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0dd97a5df6c240c9ab81e14a0f746ae5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5bfc81632c584363b7958694d6c8fb43</summary>
+
+**Why:** Prepare exact trace-cap run002 diagnostic inventory and terminal verifier in a separate namespace
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py").parent.mkdir(parents=True,exist_ok=True); Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py").write_text("\"\"\"Prepare an exact source inventory for the completed trace-cap diagnostic run.\"\"\"\nfrom __future__ import annotations\nimport argparse,hashlib,json,os,re,stat,time,uuid\nfrom pathlib import Path\n\nHERE=Path(__file__).resolve().parent\nNAMESPACE=\"fault-diagnostic-output-preservation-v1\"\nRUN_ID=\"failure-trace_cap-run002\"\nSCENARIO=\"failure-trace_cap\"\nSOURCE_REL=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1\")/(RUN_ID+\"-output\")\nWORK_REL=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1\")/(RUN_ID+\"-work\")\nHOST_ACTION=\"7331a9d382e84824b4f57a45106659a5\"\nASSESSOR_ACTION=\"75612cd5f08b428d91a2d4dc0ceccaf6\"\nASSESSOR_REL=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/assess_warm_run_faultfix_v1.py\")\nASSESSOR_SHA256=\"8e2af36a0c390ba19c4e89b83422d233025ef0ac6faa410e370048d20c67c0b6\"\nFIXTURE_SHA256=\"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\"\nBUILD_SHA256=\"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\"\nIMAGE=\"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\"\nARCHIVE_CORE_SHA256=\"76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f\"\nSELECTED_SCOPE=\"uploaded-bodies-and-verified-copies\"\nROOT_REVIEW_STATUS=\"ROOT_APPROVED_TRACE_CAP_DIAGNOSTIC_ARCHIVE\"\nMAX_FILES=600\nMAX_BYTES=512*1024**2\nMAX_JSON=32*1024**2\nHEX64=re.compile(r\"[0-9a-f]{64}\\\\Z\")\nACTION_RE=re.compile(r\"[0-9a-f]{32}\\\\Z\")\n\nclass PreparationError(RuntimeError): pass\ndef need(ok,code):\n if not ok:raise PreparationError(code)\ndef sha(path):\n h=hashlib.sha256()\n with Path(path).open(\"rb\") as f:\n  for block in iter(lambda:f.read(1024*1024),b\"\"):h.update(block)\n return h.hexdigest()\ndef read_json(path,cap=MAX_JSON):\n p=Path(path);need(not p.is_symlink() and p.is_file() and p.stat().st_size<=cap,\"JSON_UNSAFE_OR_OVERSIZE:\"+str(p))\n try:return json.loads(p.read_text())\n except Exception as e:raise PreparationError(\"JSON_INVALID:\"+str(p)) from e\ndef identity(path):\n st=Path(path).lstat()\n need(stat.S_ISREG(st.st_mode) and st.st_nlink==1,\"SOURCE_MEMBER_TYPE_OR_LINK:\"+str(path))\n return {\"bytes\":st.st_size,\"mode\":st.st_mode&0o777,\"dev\":st.st_dev,\"inode\":st.st_ino,\"mtime_ns\":st.st_mtime_ns}\ndef inventory(source):\n hp=source/\"artifact-hashes.tsv\"\n need(not hp.is_symlink() and hp.is_file() and hp.stat().st_size<=MAX_JSON,\"ARTIFACT_HASHES_UNSAFE\")\n listed={}\n for line in hp.read_text().splitlines():\n  pieces=line.split(\"  \",1);need(len(pieces)==2 and HEX64.fullmatch(pieces[0]),\"ARTIFACT_HASH_ROW\")\n  raw=pieces[1];need(raw.startswith(\"./\") and raw!=\"./\",\"ARTIFACT_HASH_PATH\")\n  rel=raw[2:];p=Path(rel)\n  need(not p.is_absolute() and \"..\" not in p.parts and p.as_posix()==rel and rel not in listed,\"ARTIFACT_HASH_PATH\")\n  listed[rel]=pieces[0]\n paths=list(source.rglob(\"*\"));need(not any(p.is_symlink() for p in paths),\"SOURCE_TREE_SYMLINK\")\n files=sorted((p for p in paths if p.is_file()),key=lambda p:p.relative_to(source).as_posix())\n names={p.relative_to(source).as_posix() for p in files}\n need(names==set(listed)|{\"artifact-hashes.tsv\",\"results-copy-status.json\"},\"SOURCE_FILE_SET\")\n st=source.lstat();need(stat.S_ISDIR(st.st_mode),\"SOURCE_ROOT_TYPE\")\n rows=[];total=0;listed_bytes=0\n for p in files:\n  rel=p.relative_to(source).as_posix();before=identity(p);digest=sha(p);after=identity(p)\n  need(before==after,\"SOURCE_MEMBER_CHANGED_WHILE_HASHING:\"+rel)\n  if rel in listed:\n   need(digest==listed[rel],\"ARTIFACT_HASH_MISMATCH:\"+rel);listed_bytes+=before[\"bytes\"]\n  rows.append({\"path\":rel,**before,\"sha256\":digest});total+=before[\"bytes\"]\n  need(total<=MAX_BYTES and len(rows)<=MAX_FILES,\"SOURCE_CAP\")\n need(len(listed)==113 and listed_bytes==22906198,\"PINNED_LISTED_INVENTORY\")\n return rows,total,listed_bytes,{\"dev\":st.st_dev,\"inode\":st.st_ino,\"mode\":st.st_mode&0o777,\"mtime_ns\":st.st_mtime_ns},sha(hp)\n\ndef verify_launch(root,action_id=HOST_ACTION):\n root=Path(root).resolve(strict=True);need(action_id==HOST_ACTION and ACTION_RE.fullmatch(action_id),\"HOST_ACTION_PIN\")\n recpath=root/\"evidence/actions\"/action_id/\"terminal.json\";rec=read_json(recpath)\n script=root/WORK_REL/\"launch-reviewed.sh\"\n need(not script.is_symlink() and script.is_file(),\"HOST_LAUNCH_SCRIPT\")\n relative=(WORK_REL/\"launch-reviewed.sh\").as_posix()\n need(rec.get(\"action_id\")==action_id and rec.get(\"operation\")==\"engineering-command\"\n  and rec.get(\"cwd\")==str(root) and rec.get(\"argv\")==[\"bash\",relative]\n  and rec.get(\"status\")==\"SUCCEEDED\" and rec.get(\"exit_code\")==0,\"HOST_LAUNCH_RECEIPT\")\n return {\"action_id\":action_id,\"receipt_sha256\":sha(recpath),\"script_rel\":relative,\n  \"script_sha256\":sha(script)}\n\ndef _assessment(root,source,hash_manifest_sha,listed_bytes):\n root=Path(root);aid=ASSESSOR_ACTION;ap=root/\"evidence/actions\"/aid\n term=read_json(ap/\"terminal.json\")\n argv=[\"python3\",\"-B\",ASSESSOR_REL.as_posix(),SOURCE_REL.as_posix()]\n script=root/ASSESSOR_REL\n need(not script.is_symlink() and script.is_file() and sha(script)==ASSESSOR_SHA256,\"ASSESSOR_SOURCE_PIN\")\n need(term.get(\"action_id\")==aid and term.get(\"operation\")==\"engineering-command\"\n  and term.get(\"cwd\")==str(root) and term.get(\"argv\")==argv and term.get(\"status\")==\"SUCCEEDED\"\n  and term.get(\"exit_code\")==0,\"ASSESSOR_ACTION_TERMINAL\")\n outpath=ap/\"command.stdout.log\";raw=outpath.read_bytes()\n need(len(raw)<=MAX_JSON,\"ASSESSOR_OUTPUT_CAP\")\n try:d=json.loads(raw)\n except Exception as e:raise PreparationError(\"ASSESSOR_JSON_INVALID\") from e\n inv=d.get(\"artifact_inventory\",{});binding=d.get(\"fixture_build_bindings\",{})\n outcomes=d.get(\"terminal_outcomes\",{})\n need(d.get(\"status\")==\"PASSED_DIAGNOSTIC_ONLY\" and d.get(\"error\") is None\n  and d.get(\"failure_reasons\")==[] and d.get(\"main_admission\") is False\n  and d.get(\"qualification_state\")==\"DIAGNOSTIC_ONLY_NOT_QUALIFICATION\",\"ASSESSOR_DISPOSITION\")\n need(d.get(\"output_directory\")==str(root/SOURCE_REL) and d.get(\"assessment_scope\")==\"offline single-output diagnostic; synthetic fixture is never main admission\",\"ASSESSOR_SCOPE\")\n need(binding.get(\"fixture_sha256\")==FIXTURE_SHA256 and binding.get(\"build_manifest_sha256\")==BUILD_SHA256\n  and binding.get(\"container_image\")==IMAGE,\"ASSESSOR_BINDINGS\")\n need(inv.get(\"manifest_sha256\")==hash_manifest_sha and inv.get(\"listed_files\")==113\n  and inv.get(\"listed_bytes\")==listed_bytes and inv.get(\"unlisted_sidecars\")==[\"artifact-hashes.tsv\",\"results-copy-status.json\"]\n  and inv.get(\"host_assessment_sidecar_used\") is False,\"ASSESSOR_INVENTORY_BINDING\")\n need(d.get(\"scenario\")=={\"requested_rounds\":1,\"actual_rounds\":1},\"ASSESSOR_ROUND_COUNT\")\n need(d.get(\"terminal_outcomes\")=={\"container_exit_code\":0,\"container_started\":True,\"guest_exit_code\":0,\n  \"guest_receipt_status\":\"GUEST_RUN_SUCCEEDED\",\"host_action\":None,\"host_assessment_sidecar_used\":False,\n  \"matrix_passed_count\":1,\"matrix_status\":\"SCENARIO_COMPLETE\",\"output_copy_status\":\"COPIED\",\n  \"runner_exit_code\":0,\"runner_passed\":True,\"workload_started\":True},\"ASSESSOR_TERMINAL\")\n pressure=d.get(\"pressure\",{});rounds=pressure.get(\"rounds\",[])\n need(pressure.get(\"status\")==\"COMPLETE_ALL_REQUESTED_ROUNDS\" and len(rounds)==1\n  and rounds[0].get(\"round\")==1 and rounds[0].get(\"passed\") is True,\"ASSESSOR_PRESSURE\")\n return {\"action_id\":aid,\"receipt_sha256\":sha(ap/\"terminal.json\"),\n  \"stdout_sha256\":sha(outpath),\"assessment_source_sha256\":ASSESSOR_SHA256,\n  \"status\":d[\"status\"],\"qualification_state\":d[\"qualification_state\"],\n  \"failure_reasons\":[],\"main_admission\":False,\"scenario_rounds\":d[\"scenario\"],\n  \"pressure_status\":pressure[\"status\"],\"manifest_sha256\":hash_manifest_sha}\n\ndef verify_output(root,source):\n root=Path(root).resolve(strict=True);source=Path(source)\n need(source==root/SOURCE_REL and not source.is_symlink() and source.is_dir(),\"SOURCE_PATH_PIN\")\n need((source/\"container-exit-code.txt\").read_text().strip()==\"0\"\n  and (source/\"guest-exit-code.txt\").read_text().strip()==\"0\",\"OUTER_EXIT_CODES\")\n guest=read_json(source/\"guest-exit-receipt.json\");copy=read_json(source/\"results-copy-status.json\")\n matrix=read_json(source/\"scenario/matrix-receipt.json\")\n runner=read_json(source/f\"scenario/{SCENARIO}/runner-receipt.json\")\n report=read_json(source/f\"scenario/{SCENARIO}/capture/report.json\")\n need(guest.get(\"status\")==\"GUEST_RUN_SUCCEEDED\" and guest.get(\"classification\")==\"AL2023_WARM_PROTOCOL_LOCAL_FIXTURE_ONLY\"\n  and guest.get(\"container_exit_code\")==0 and guest.get(\"guest_exit_code\")==0\n  and guest.get(\"overlay_members_verified\") is True and guest.get(\"workload_started\") is True\n  and guest.get(\"main_admission\") is False,\"GUEST_TERMINAL\")\n need(copy=={\"container_exit_code\":0,\"copy_exit_code\":0,\"guest_exit_code\":0,\"results_copy_status\":\"COPIED\"},\"OUTPUT_COPY_TERMINAL\")\n need(matrix=={\"passed_count\":1,\"scenario_count\":1,\"scenario_id\":SCENARIO,\n  \"scenarios\":[{\"id\":SCENARIO,\"passed\":True}],\"status\":\"SCENARIO_COMPLETE\"},\"MATRIX_TERMINAL\")\n scenario=runner.get(\"scenario\",{});result=runner.get(\"result\",{})\n need(runner.get(\"exit_code\")==0 and runner.get(\"passed\") is True and runner.get(\"drains_done\") is True\n  and scenario=={\"fault_case\":\"trace_cap\",\"fresh_process\":True,\"id\":SCENARIO,\"kind\":\"failure\",\"rounds\":1,\"trace_mode\":\"on\"},\n  \"RUNNER_SUCCESSFUL_DIAGNOSTIC\")\n need(result==report and report.get(\"complete\") is True and report.get(\"error\") is None\n  and report.get(\"fixture_sha256\")==FIXTURE_SHA256 and report.get(\"build_manifest_sha256\")==BUILD_SHA256\n  and report.get(\"container_image\")==IMAGE,\"REPORT_BINDING\")\n need(report.get(\"fault_case\")==\"trace_cap\" and report.get(\"failure_case\")==\"trace_cap\"\n  and report.get(\"failure_type\")==\"TRACE_CAP\" and report.get(\"fault_triggered\") is True\n  and report.get(\"trace_mode\")==\"on\" and report.get(\"fresh_process\") is True\n  and report.get(\"partial_evidence_retained\") is True\n  and report.get(\"worker_teardown_complete\") is True and report.get(\"helper_teardown_complete\") is True,\n  \"TYPED_FAILURE_TERMINAL\")\n worker=report.get(\"worker_before_runtime_done\",{})\n late=report.get(\"late_receipt\",{})\n ti=report.get(\"trace_index_before_runtime_done\",{})\n hm=report.get(\"helper_manifest_before_runtime_done\",{})\n need(worker.get(\"status\")==\"incomplete\" and worker.get(\"trace_complete\") is False\n  and worker.get(\"fault_case\")==\"trace_cap\" and worker.get(\"attempted_event_count\")==50000\n  and worker.get(\"written_event_count\")==23831 and late.get(\"status\")==\"INCOMPLETE\"\n  and late.get(\"trace_complete\") is False and ti.get(\"complete\") is False\n  and hm.get(\"trace_complete\") is False,\"INTENTIONAL_TRACE_INCOMPLETE_PROOF\")\n need(sha(source/f\"scenario/{SCENARIO}/capture/evidence.json\")==sha(source/f\"scenario/{SCENARIO}/capture/report.json\"),\n  \"REPORT_EVIDENCE_BYTES\")\n return {\"classification\":\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_TRACE_CAP\",\n  \"scenario_id\":SCENARIO,\"trace_failure_type\":\"TRACE_CAP\",\"trace_triggered\":True,\n  \"worker_trace_complete\":False,\"worker_attempted_events\":50000,\"worker_written_events\":23831,\n  \"late_receipt_status\":\"INCOMPLETE\",\"guest_status\":\"GUEST_RUN_SUCCEEDED\",\n  \"matrix_status\":\"SCENARIO_COMPLETE\",\"main_admission\":False}\n\ndef review_payload(manifest):\n core={k:v for k,v in manifest.items() if k not in (\"prepared_utc_ns\",\"manifest_id\")}\n return {\"status\":ROOT_REVIEW_STATUS,\"namespace\":NAMESPACE,\"run_id\":RUN_ID,\n  \"scenario_id\":SCENARIO,\n  \"manifest_sha256\":hashlib.sha256(json.dumps(core,sort_keys=True,separators=(\",\",\":\")).encode()).hexdigest(),\n  \"source_rel\":manifest[\"source_rel\"],\"source_dev\":manifest[\"source_dev\"],\n  \"source_inode\":manifest[\"source_inode\"],\"source_bytes\":manifest[\"source_bytes\"],\n  \"file_count\":manifest[\"file_count\"],\"artifact_hash_manifest_sha256\":manifest[\"artifact_hash_manifest_sha256\"],\n  \"terminal\":manifest[\"terminal\"],\"host_launch\":manifest[\"host_launch\"],\"independent_assessment\":manifest[\"independent_assessment\"],\n  \"selected_scope\":manifest[\"selected_scope\"],\"selected_count\":manifest[\"selected_count\"],\n  \"selected_bytes\":manifest[\"selected_bytes\"]}\n\ndef prepare(root,output_home,host_action=HOST_ACTION,assessor_action=ASSESSOR_ACTION):\n root=Path(root).resolve(strict=True);output_home=Path(output_home).resolve()\n need(host_action==HOST_ACTION and assessor_action==ASSESSOR_ACTION,\"ACTION_PIN\")\n source=root/SOURCE_REL\n need(not source.is_symlink() and source.is_dir(),\"SOURCE_NOT_FIXED_OUTPUT\")\n host=verify_launch(root,host_action)\n terminal=verify_output(root,source)\n rows,total,listed_bytes,source_ident,artifact_sha=inventory(source)\n assessment=_assessment(root,source,artifact_sha,listed_bytes)\n after,after_total,after_listed,after_ident,after_artifact=inventory(source)\n need(rows==after and total==after_total and listed_bytes==after_listed and source_ident==after_ident and artifact_sha==after_artifact,\n  \"SOURCE_CHANGED_DURING_INVENTORY\")\n selected=[r for r in rows if r[\"path\"].startswith(f\"scenario/{SCENARIO}/capture/uploaded-objects/\")\n  and \"/\" not in r[\"path\"][len(f\"scenario/{SCENARIO}/capture/uploaded-objects/\"):]\n  and r[\"path\"].endswith(\".body\")]\n copies={f\"scenario/{SCENARIO}/capture/{n}\" for n in (\"telemetry-extension.bin\",\"supplemental-pressure-probe.bin\",\"evidence.json\",\"partial-round-results.json\")}\n selected += [r for r in rows if r[\"path\"] in copies]\n need(selected and copies.issubset({r[\"path\"] for r in selected}),\"SELECTED_CONTENT_MISSING\")\n selected=sorted(selected,key=lambda r:r[\"path\"])\n need(next(r for r in selected if r[\"path\"].endswith(\"telemetry-extension.bin\"))[\"sha256\"]==\"8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9\"\n  and next(r for r in selected if r[\"path\"].endswith(\"supplemental-pressure-probe.bin\"))[\"sha256\"]==\"b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01\",\"PINNED_BINARY_COPY\")\n manifest={\"schema_version\":1,\"namespace\":NAMESPACE,\"run_id\":RUN_ID,\"scenario_id\":SCENARIO,\n  \"source_rel\":SOURCE_REL.as_posix(),\"source_dev\":source_ident[\"dev\"],\"source_inode\":source_ident[\"inode\"],\n  \"source_mode\":source_ident[\"mode\"],\"source_mtime_ns\":source_ident[\"mtime_ns\"],\n  \"host_launch\":host,\"independent_assessment\":assessment,\"fixture_sha256\":FIXTURE_SHA256,\n  \"build_manifest_sha256\":BUILD_SHA256,\"container_image\":IMAGE,\"terminal\":terminal,\n  \"artifact_hash_manifest_sha256\":artifact_sha,\"listed_file_count\":113,\"listed_bytes\":listed_bytes,\n  \"files\":rows,\"file_count\":len(rows),\"source_bytes\":total,\"selected_scope\":SELECTED_SCOPE,\n  \"selected_count\":len(selected),\"selected_bytes\":sum(r[\"bytes\"] for r in selected),\n  \"source_modified\":False,\"archive_created\":False,\"cloud_called\":False,\"main_admission\":False,\n  \"prepared_utc_ns\":time.time_ns()}\n out=output_home/\"intents\"/RUN_ID/uuid.uuid4().hex;out.mkdir(parents=True,mode=0o700)\n raw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\\\n\").encode()\n fd=os.open(out/\"manifest.json\",os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n with os.fdopen(fd,\"wb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n dfd=os.open(out,os.O_RDONLY)\n try:os.fsync(dfd)\n finally:os.close(dfd)\n return out,manifest\n\ndef verify_reviewed_inventory(manifest_path,review_path,root):\n root=Path(root).resolve(strict=True);manifest=read_json(manifest_path)\n need(manifest.get(\"namespace\")==NAMESPACE and manifest.get(\"run_id\")==RUN_ID\n  and manifest.get(\"scenario_id\")==SCENARIO and manifest.get(\"terminal\",{}).get(\"classification\")==\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_TRACE_CAP\",\n  \"MANIFEST_SCOPE\")\n source=root/SOURCE_REL;terminal=verify_output(root,source)\n rows,total,listed_bytes,ident,artifact_sha=inventory(source)\n need(rows==manifest.get(\"files\") and total==manifest.get(\"source_bytes\")\n  and len(rows)==manifest.get(\"file_count\") and listed_bytes==manifest.get(\"listed_bytes\")\n  and artifact_sha==manifest.get(\"artifact_hash_manifest_sha256\")\n  and (ident[\"dev\"],ident[\"inode\"],ident[\"mode\"],ident[\"mtime_ns\"])==\n   (manifest.get(\"source_dev\"),manifest.get(\"source_inode\"),manifest.get(\"source_mode\"),manifest.get(\"source_mtime_ns\"))\n  and terminal==manifest.get(\"terminal\"),\"SOURCE_OR_TERMINAL_CHANGED\")\n host=verify_launch(root,manifest.get(\"host_launch\",{}).get(\"action_id\"))\n need(host==manifest.get(\"host_launch\"),\"HOST_ACTION_CHANGED\")\n assessment=_assessment(root,source,artifact_sha,listed_bytes)\n need(assessment==manifest.get(\"independent_assessment\"),\"ASSESSMENT_CHANGED\")\n review=read_json(review_path);expected=review_payload(manifest)\n need(all(review.get(k)==v for k,v in expected.items()),\"ROOT_REVIEW_BINDING\")\n return {\"status\":\"ROOT_REVIEWED_TRACE_CAP_DIAGNOSTIC_SOURCE_VERIFIED\",\"run_id\":RUN_ID,\n  \"scenario_id\":SCENARIO,\"terminal_classification\":terminal[\"classification\"],\n  \"source_file_count\":len(rows),\"source_bytes\":total,\"selected_count\":manifest[\"selected_count\"],\n  \"selected_bytes\":manifest[\"selected_bytes\"],\"source_modified\":False,\"archive_created\":False,\n  \"cloud_called\":False,\"main_admission\":False}\n\ndef main():\n p=argparse.ArgumentParser()\n p.add_argument(\"--prepare-trace-cap-run002\",action=\"store_true\")\n a=p.parse_args()\n need(a.prepare_trace_cap_run002,\"EXPLICIT_INVENTORY_PREPARATION_REQUIRED\")\n root=Path(__file__).resolve().parents[3];out,manifest=prepare(root,HERE)\n print(json.dumps({\"status\":\"TRACE_CAP_DIAGNOSTIC_INVENTORY_PREPARED_ROOT_REVIEW_REQUIRED\",\n  \"manifest_path\":str(out/\"manifest.json\"),\"root_review_path\":str(out/\"root-review.json\"),\n  \"run_id\":RUN_ID,\"scenario_id\":SCENARIO,\"terminal_classification\":manifest[\"terminal\"][\"classification\"],\n  \"file_count\":manifest[\"file_count\"],\"source_bytes\":manifest[\"source_bytes\"],\n  \"selected_count\":manifest[\"selected_count\"],\"selected_bytes\":manifest[\"selected_bytes\"],\n  \"source_modified\":False,\"archive_created\":False,\"cloud_called\":False,\"main_admission\":False},sort_keys=True))\nif __name__==\"__main__\":main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:02.773059+00:00 · **UTC completion:** 2026-11-03T02:06:02.797976+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5bfc81632c584363b7958694d6c8fb43/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b69d99fa11e24226b026ba4afb81e8ff</summary>
+
+**Why:** Push the reviewed scoped restore/fault-source commit on the existing branch; no unrelated files are included in that commit
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:03.400661+00:00 · **UTC completion:** 2026-11-03T02:06:08.501925+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b69d99fa11e24226b026ba4afb81e8ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 47d1ace20f954d11a1cda09a68271387</summary>
+
+**Why:** Correct regex end anchors and ensure generated manifests use real newline bytes
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text().replace(r"\\Z",r"\Z").replace(r'"'"'+"\\n"'"'"',r'"'"'+"\n"'"'"')
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:11.090509+00:00 · **UTC completion:** 2026-11-03T02:06:11.114137+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/47d1ace20f954d11a1cda09a68271387/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7e5cb421471544b9a30898b7f27c6faa</summary>
+
+**Why:** Bind selected archive members to the fixed binaries, report-equal evidence, and exact partial trace derivative
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text()
+anchor='"'"''"'"''"'"'def prepare(root,output_home,host_action=HOST_ACTION,assessor_action=ASSESSOR_ACTION):
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def select_members(rows,source):
+ prefix=f"scenario/{SCENARIO}/capture/uploaded-objects/"
+ copies={f"scenario/{SCENARIO}/capture/{n}" for n in
+  ("telemetry-extension.bin","supplemental-pressure-probe.bin","evidence.json","partial-round-results.json")}
+ bodies=[r for r in rows if r["path"].startswith(prefix) and "/" not in r["path"][len(prefix):] and r["path"].endswith(".body")]
+ selected=bodies+[r for r in rows if r["path"] in copies]
+ need(bodies and copies.issubset({r["path"] for r in selected}),"SELECTED_CONTENT_MISSING")
+ selected=sorted(selected,key=lambda r:r["path"])
+ by={r["path"]:r for r in rows};base=f"scenario/{SCENARIO}/capture/"
+ need(by[base+"telemetry-extension.bin"]["sha256"]=="8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+  and by[base+"supplemental-pressure-probe.bin"]["sha256"]=="b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01","PINNED_BINARY_COPY")
+ report=read_json(source/(base+"report.json"))
+ partial=read_json(source/(base+"partial-round-results.json"))
+ need(partial==report.get("sequential_rounds") and len(partial)==1,"PARTIAL_ROUNDS_NOT_REPORT_DERIVATIVE")
+ need(sha(source/(base+"evidence.json"))==sha(source/(base+"report.json")),"EVIDENCE_REPORT_BYTES")
+ return selected
+
+def prepare(root,output_home,host_action=HOST_ACTION,assessor_action=ASSESSOR_ACTION):
+'"'"''"'"''"'"'
+if anchor not in s:raise SystemExit("prepare insertion point missing")
+s=s.replace(anchor,helper,1)
+old='"'"''"'"''"'"' selected=[r for r in rows if r["path"].startswith(f"scenario/{SCENARIO}/capture/uploaded-objects/")
+  and "/" not in r["path"][len(f"scenario/{SCENARIO}/capture/uploaded-objects/"):]
+  and r["path"].endswith(".body")]
+ copies={f"scenario/{SCENARIO}/capture/{n}" for n in ("telemetry-extension.bin","supplemental-pressure-probe.bin","evidence.json","partial-round-results.json")}
+ selected += [r for r in rows if r["path"] in copies]
+ need(selected and copies.issubset({r["path"] for r in selected}),"SELECTED_CONTENT_MISSING")
+ selected=sorted(selected,key=lambda r:r["path"])
+ need(next(r for r in selected if r["path"].endswith("telemetry-extension.bin"))["sha256"]=="8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+  and next(r for r in selected if r["path"].endswith("supplemental-pressure-probe.bin"))["sha256"]=="b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01","PINNED_BINARY_COPY")
+'"'"''"'"''"'"'
+if old not in s:raise SystemExit("old selected block missing")
+s=s.replace(old," selected=select_members(rows,source)\n",1)
+old2='"'"''"'"''"'"' rows,total,listed_bytes,ident,artifact_sha=inventory(source)
+ need(rows==manifest.get("files") and total==manifest.get("source_bytes")
+'"'"''"'"''"'"'
+new2='"'"''"'"''"'"' rows,total,listed_bytes,ident,artifact_sha=inventory(source)
+ selected=select_members(rows,source)
+ need(manifest.get("selected_scope")==SELECTED_SCOPE
+  and manifest.get("selected_count")==len(selected)
+  and manifest.get("selected_bytes")==sum(r["bytes"] for r in selected),"SELECTED_SCOPE_CHANGED")
+ need(rows==manifest.get("files") and total==manifest.get("source_bytes")
+'"'"''"'"''"'"'
+if old2 not in s:raise SystemExit("verify insertion missing")
+s=s.replace(old2,new2,1)
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:28.961748+00:00 · **UTC completion:** 2026-11-03T02:06:28.985213+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7e5cb421471544b9a30898b7f27c6faa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · dd93668093d248b4991182f5712687a3</summary>
+
+**Why:** Update fault evidence validation to require intentional incomplete trace, fixture snapshot and independent assessor action/receipt chain for each fault.
+
+**Command:**
+
+~~~sh
+python3 -c '
+p="evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py"
+s=open(p).read()
+s=s.replace('"'"'IDENTITY = {'"'"','"'"'FAULTFIX_FIXTURE_SHA256 = "152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc"\nIDENTITY = {'"'"')
+needle="""def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None = None) -> None:
+"""
+helper="""def validate_fault_run(report_row: dict, run: dict, pins: dict) -> dict:
+    """Verify one intentional typed fault plus its independent assessment chain."""
+    report_path=report_row["path"]
+    report=read_json(report_path)
+    fault=report.get("fault_case")
+    expected_type={"trace_cap":"TRACE_CAP","collector_sink_failure":"COLLECTOR_SINK_FAILURE"}.get(fault)
+    if expected_type is None or report.get("failure_case") != fault or report.get("failure_type") != expected_type:
+        raise Pending("failure_teardown:fault_type_or_case_mismatch")
+    if (report.get("source_freeze_sha256") != pins["source_freeze_sha256"] or
+        report.get("build_manifest_sha256") != pins["build_manifest_sha256"]):
+        raise Pending("failure_teardown:report_identity_mismatch")
+    if (report.get("complete") is not True or report.get("error") is not None or
+        report.get("fault_triggered") is not True or report.get("helper_teardown_complete") is not True or
+        report.get("worker_teardown_complete") is not True or report.get("partial_evidence_retained") is not True):
+        raise Pending("failure_teardown:intentional_fault_or_teardown_incomplete")
+    if report.get("fixture_sha256") != FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:fixture_snapshot_mismatch")
+    executed=[x for x in report.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(executed)!=1 or executed[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:executed_fixture_snapshot_missing")
+    rounds=report.get("sequential_rounds")
+    if not isinstance(rounds,list) or len(rounds)!=1:
+        raise Pending("failure_teardown:requires_one_fault_round")
+    row=rounds[0]; worker=row.get("worker_before_runtime_done",{})
+    idx=row.get("trace_index_before_runtime_done",{})
+    if (worker.get("fault_case")!=fault or worker.get("trace_complete") is not False or
+        worker.get("trace_status")=="complete" or worker.get("status")!="incomplete" or
+        type(worker.get("attempted_event_count")) is not int or
+        type(worker.get("written_event_count")) is not int or
+        worker["attempted_event_count"]<=worker["written_event_count"] or
+        idx.get("complete") is not False or idx.get("written_events")!=worker.get("written_event_count")):
+        raise Pending("failure_teardown:intentional_incomplete_trace_not_proven")
+    if fault=="trace_cap":
+        if worker.get("attempted_event_count")!=50000 or "TRACE_STORAGE_CAP_EXCEEDED" not in idx.get("failure_reasons",[]):
+            raise Pending("failure_teardown:trace_cap_fault_not_observed")
+    else:
+        if worker.get("attempted_event_count")!=1000:
+            raise Pending("failure_teardown:collector_sink_fault_event_count_mismatch")
+    late=row.get("late_receipt",{})
+    retention=row.get("retention_integrity",{}).get("audit",{})
+    if (row.get("helper_receipt_settled") is not True or row.get("helper_receipt_incomplete") is not True or
+        late.get("status")!="INCOMPLETE" or late.get("trace_complete") is not False or
+        late.get("resources_complete") is not True or late.get("archive_complete") is not True or
+        late.get("final_workspace_cleanup") is not False or late.get("retained_chunks_complete") is not True or
+        type(late.get("retained_chunk_count")) is not int or late.get("retained_chunk_count")<1 or
+        row.get("partial_workspace_retained") is not True or row.get("workspace_removed_after_receipt") is not False or
+        retention.get("complete") is not True):
+        raise Pending("failure_teardown:incomplete_receipt_or_retention_audit_missing")
+    # Verify linked execution and assessment artifacts by direct file hashes.
+    runner=read_bound_json(run.get("runner_receipt",{}))
+    if runner.get("passed") is not True or runner.get("exit_code")!=0 or runner.get("drains_done") is not True:
+        raise Pending("failure_teardown:runner_receipt_failed")
+    rr=runner.get("result",{})
+    if (rr.get("fault_case")!=fault or rr.get("failure_case")!=fault or rr.get("failure_type")!=expected_type or
+        rr.get("fault_triggered") is not True or rr.get("complete") is not True or rr.get("error") is not None or
+        rr.get("helper_teardown_complete") is not True or rr.get("worker_teardown_complete") is not True or
+        rr.get("partial_evidence_retained") is not True or rr.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        rr.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or rr.get("build_manifest_sha256")!=pins["build_manifest_sha256"]):
+        raise Pending("failure_teardown:runner_report_disagrees")
+    runner_fixture=[x for x in rr.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(runner_fixture)!=1 or runner_fixture[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:runner_fixture_snapshot_mismatch")
+    matrix=read_bound_json(run.get("matrix_receipt",{}))
+    if matrix.get("status")!="SCENARIO_COMPLETE" or matrix.get("scenario_id")!="failure-"+fault or matrix.get("passed_count")!=1:
+        raise Pending("failure_teardown:matrix_scenario_not_complete")
+    fixture_path=bind(run.get("fixture_source",{}))
+    if digest(fixture_path)!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:local_fixture_source_hash_mismatch")
+    assess_script=bind(run.get("assessor_script",{}))
+    assess_stdout_row=run.get("assessor_stdout",{})
+    assess_stdout_path=bind(assess_stdout_row)
+    assess_exit=read_bound_json(run.get("assessor_exit",{}))
+    assess_terminal=read_bound_json(run.get("assessor_terminal",{}))
+    assessment=read_json(assess_stdout_row["path"])
+    if (assessment.get("status")!="PASSED_DIAGNOSTIC_ONLY" or
+        assessment.get("qualification_state")!="DIAGNOSTIC_ONLY_NOT_QUALIFICATION" or
+        assessment.get("error") is not None or assessment.get("failure_reasons")!=[] or
+        assessment.get("main_admission") is not False):
+        raise Pending("failure_teardown:independent_assessor_did_not_pass_diagnostic")
+    ab=assessment.get("fixture_build_bindings",{})
+    if (ab.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or
+        ab.get("build_manifest_sha256")!=pins["build_manifest_sha256"] or
+        ab.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        ab.get("helper_sha256")!=pins.get("extension_helper_sha256",ab.get("helper_sha256"))):
+        raise Pending("failure_teardown:assessor_identity_or_fixture_mismatch")
+    outcomes=assessment.get("terminal_outcomes",{})
+    if outcomes.get("guest_exit_code")!=0 or outcomes.get("container_exit_code")!=0 or outcomes.get("runner_passed") is not True or outcomes.get("matrix_status")!="SCENARIO_COMPLETE":
+        raise Pending("failure_teardown:assessor_terminal_outcomes_mismatch")
+    if (assess_exit.get("exit_code")!=0 or assess_exit.get("stdout_sha256")!=digest(assess_stdout_path) or
+        assess_terminal.get("status")!="SUCCEEDED" or assess_terminal.get("exit_code")!=0):
+        raise Pending("failure_teardown:assessor_action_receipt_or_output_digest_mismatch")
+    if assess_terminal.get("action_id")!=Path(run["assessor_terminal"]["path"]).parent.name:
+        raise Pending("failure_teardown:assessor_action_id_mismatch")
+    argv=assess_terminal.get("argv",[])
+    if not any(str(arg).endswith("assess_warm_run_faultfix_v1.py") for arg in argv) or run["assessor_script"]["path"] not in argv:
+        raise Pending("failure_teardown:assessor_script_not_action_input")
+    output_dir=Path(report_path).parents[3].as_posix()
+    if output_dir not in argv:
+        raise Pending("failure_teardown:assessor_did_not_assess_bound_run")
+    return {"fault_case":fault,"failure_type":expected_type,"report_sha256":report_row["sha256"],
+            "assessor_status":assessment["status"],"fixture_sha256":FAULTFIX_FIXTURE_SHA256}
+
+"""
+assert needle in s
+s=s.replace(needle,helper+needle)
+old="""    elif cat == "failure_teardown":
+        if any(d.get("error") == "ValueError: unsafe S3 retirement prefix" or d.get("worker_teardown_complete") is False for d in docs):
+            raise Pending(cat + ":trace_cap_prefix_failure_has_incomplete_worker_teardown")
+        if len(docs) != 2:
+            raise Pending(cat + ":requires_corrected_trace_cap_and_sink_failure_reports")
+        faults = {d.get("fault_case") for d in docs}
+        if faults != {"trace_cap", "collector_sink_failure"}:
+            raise Pending(cat + ":fault_cases_incomplete")
+        for d in docs:
+            if (d.get("complete") is not False or d.get("fault_triggered") is not True or
+                d.get("failure_type") not in ("TRACE_CAP", "COLLECTOR_SINK_FAILURE") or
+                d.get("partial_evidence_retained") is not True or d.get("helper_teardown_complete") is not True or
+                d.get("worker_teardown_complete") is not True or d.get("error") == "ValueError: unsafe S3 retirement prefix"):
+                raise Pending(cat + ":typed_fault_or_complete_teardown_semantics")
+            cleanup=d.get("probe_failure_cleanup",{})
+            if cleanup.get("status") not in ("TERMINATED","EXITED") or not isinstance(cleanup.get("returncode"),int):
+                raise Pending(cat + ":worker_process_cleanup_receipt_missing")
+"""
+new="""    elif cat == "failure_teardown":
+        if len(docs) != 2:
+            raise Pending(cat + ":requires_corrected_trace_cap_and_sink_failure_reports")
+        bindings=(entry or {}).get("run_bindings",[])
+        if len(bindings)!=2:
+            raise Pending(cat + ":requires_independent_fault_assessment_bindings")
+        outcomes=[validate_fault_run(row,b,pins) for row,b in zip(reports,bindings)]
+        if {x["fault_case"] for x in outcomes}!={"trace_cap","collector_sink_failure"}:
+            raise Pending(cat + ":fault_cases_incomplete")
+"""
+assert old in s
+s=s.replace(old,new)
+open(p,"w").write(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:37.699110+00:00 · **UTC completion:** 2026-11-03T02:06:37.732239+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', '\\np=\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py\"\\ns=open(p).read()\\ns=s.replace(\\'IDENTITY = {\\',\\'FAULTFIX_FIXTURE_SHA256 = \"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\"\\\\nIDENTITY = {\\')\\nneedle=\"\"\"def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None = None) -> None:\\n\"\"\"\\nhelper=\"\"\"def validate_fault_run(report_row: dict, run: dict, pins: dict) -> dict:\\n    \"\"\"Verify one intentional typed fault plus its independent assessment chain.\"\"\"\\n    report_path=report_row[\"path\"]\\n    report=read_json(report_path)\\n    fault=report.get(\"fault_case\")\\n    expected_type={\"trace_cap\":\"TRACE_CAP\",\"collector_sink_failure\":\"COLLECTOR_SINK_FAILURE\"}.get(fault)\\n    if expected_type is None or report.get(\"failure_case\") != fault or report.get(\"failure_type\") != expected_type:\\n        raise Pending(\"failure_teardown:fault_type_or_case_mismatch\")\\n    if (report.get(\"source_freeze_sha256\") != pins[\"source_freeze_sha256\"] or\\n        report.get(\"build_manifest_sha256\") != pins[\"build_manifest_sha256\"]):\\n        raise Pending(\"failure_teardown:report_identity_mismatch\")\\n    if (report.get(\"complete\") is not True or report.get(\"error\") is not None or\\n        report.get(\"fault_triggered\") is not True or report.get(\"helper_teardown_complete\") is not True or\\n        report.get(\"worker_teardown_complete\") is not True or report.get(\"partial_evidence_retained\") is not True):\\n        raise Pending(\"failure_teardown:intentional_fault_or_teardown_incomplete\")\\n    if report.get(\"fixture_sha256\") != FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:fixture_snapshot_mismatch\")\\n    executed=[x for x in report.get(\"executed_fixture_inputs\",[]) if isinstance(x,dict) and x.get(\"path\")==\"/qualification/pressure_fixture.py\"]\\n    if len(executed)!=1 or executed[0].get(\"sha256\")!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:executed_fixture_snapshot_missing\")\\n    rounds=report.get(\"sequential_rounds\")\\n    if not isinstance(rounds,list) or len(rounds)!=1:\\n        raise Pending(\"failure_teardown:requires_one_fault_round\")\\n    row=rounds[0]; worker=row.get(\"worker_before_runtime_done\",{})\\n    idx=row.get(\"trace_index_before_runtime_done\",{})\\n    if (worker.get(\"fault_case\")!=fault or worker.get(\"trace_complete\") is not False or\\n        worker.get(\"trace_status\")==\"complete\" or worker.get(\"status\")!=\"incomplete\" or\\n        type(worker.get(\"attempted_event_count\")) is not int or\\n        type(worker.get(\"written_event_count\")) is not int or\\n        worker[\"attempted_event_count\"]<=worker[\"written_event_count\"] or\\n        idx.get(\"complete\") is not False or idx.get(\"written_events\")!=worker.get(\"written_event_count\")):\\n        raise Pending(\"failure_teardown:intentional_incomplete_trace_not_proven\")\\n    if fault==\"trace_cap\":\\n        if worker.get(\"attempted_event_count\")!=50000 or \"TRACE_STORAGE_CAP_EXCEEDED\" not in idx.get(\"failure_reasons\",[]):\\n            raise Pending(\"failure_teardown:trace_cap_fault_not_observed\")\\n    else:\\n        if worker.get(\"attempted_event_count\")!=1000:\\n            raise Pending(\"failure_teardown:collector_sink_fault_event_count_mismatch\")\\n    late=row.get(\"late_receipt\",{})\\n    retention=row.get(\"retention_integrity\",{}).get(\"audit\",{})\\n    if (row.get(\"helper_receipt_settled\") is not True or row.get(\"helper_receipt_incomplete\") is not True or\\n        late.get(\"status\")!=\"INCOMPLETE\" or late.get(\"trace_complete\") is not False or\\n        late.get(\"resources_complete\") is not True or late.get(\"archive_complete\") is not True or\\n        late.get(\"final_workspace_cleanup\") is not False or late.get(\"retained_chunks_complete\") is not True or\\n        type(late.get(\"retained_chunk_count\")) is not int or late.get(\"retained_chunk_count\")<1 or\\n        row.get(\"partial_workspace_retained\") is not True or row.get(\"workspace_removed_after_receipt\") is not False or\\n        retention.get(\"complete\") is not True):\\n        raise Pending(\"failure_teardown:incomplete_receipt_or_retention_audit_missing\")\\n    # Verify linked execution and assessment artifacts by direct file hashes.\\n    runner=read_bound_json(run.get(\"runner_receipt\",{}))\\n    if runner.get(\"passed\") is not True or runner.get(\"exit_code\")!=0 or runner.get(\"drains_done\") is not True:\\n        raise Pending(\"failure_teardown:runner_receipt_failed\")\\n    rr=runner.get(\"result\",{})\\n    if (rr.get(\"fault_case\")!=fault or rr.get(\"failure_case\")!=fault or rr.get(\"failure_type\")!=expected_type or\\n        rr.get(\"fault_triggered\") is not True or rr.get(\"complete\") is not True or rr.get(\"error\") is not None or\\n        rr.get(\"helper_teardown_complete\") is not True or rr.get(\"worker_teardown_complete\") is not True or\\n        rr.get(\"partial_evidence_retained\") is not True or rr.get(\"fixture_sha256\")!=FAULTFIX_FIXTURE_SHA256 or\\n        rr.get(\"source_freeze_sha256\")!=pins[\"source_freeze_sha256\"] or rr.get(\"build_manifest_sha256\")!=pins[\"build_manifest_sha256\"]):\\n        raise Pending(\"failure_teardown:runner_report_disagrees\")\\n    runner_fixture=[x for x in rr.get(\"executed_fixture_inputs\",[]) if isinstance(x,dict) and x.get(\"path\")==\"/qualification/pressure_fixture.py\"]\\n    if len(runner_fixture)!=1 or runner_fixture[0].get(\"sha256\")!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:runner_fixture_snapshot_mismatch\")\\n    matrix=read_bound_json(run.get(\"matrix_receipt\",{}))\\n    if matrix.get(\"status\")!=\"SCENARIO_COMPLETE\" or matrix.get(\"scenario_id\")!=\"failure-\"+fault or matrix.get(\"passed_count\")!=1:\\n        raise Pending(\"failure_teardown:matrix_scenario_not_complete\")\\n    fixture_path=bind(run.get(\"fixture_source\",{}))\\n    if digest(fixture_path)!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:local_fixture_source_hash_mismatch\")\\n    assess_script=bind(run.get(\"assessor_script\",{}))\\n    assess_stdout_row=run.get(\"assessor_stdout\",{})\\n    assess_stdout_path=bind(assess_stdout_row)\\n    assess_exit=read_bound_json(run.get(\"assessor_exit\",{}))\\n    assess_terminal=read_bound_json(run.get(\"assessor_terminal\",{}))\\n    assessment=read_json(assess_stdout_row[\"path\"])\\n    if (assessment.get(\"status\")!=\"PASSED_DIAGNOSTIC_ONLY\" or\\n        assessment.get(\"qualification_state\")!=\"DIAGNOSTIC_ONLY_NOT_QUALIFICATION\" or\\n        assessment.get(\"error\") is not None or assessment.get(\"failure_reasons\")!=[] or\\n        assessment.get(\"main_admission\") is not False):\\n        raise Pending(\"failure_teardown:independent_assessor_did_not_pass_diagnostic\")\\n    ab=assessment.get(\"fixture_build_bindings\",{})\\n    if (ab.get(\"source_freeze_sha256\")!=pins[\"source_freeze_sha256\"] or\\n        ab.get(\"build_manifest_sha256\")!=pins[\"build_manifest_sha256\"] or\\n        ab.get(\"fixture_sha256\")!=FAULTFIX_FIXTURE_SHA256 or\\n        ab.get(\"helper_sha256\")!=pins.get(\"extension_helper_sha256\",ab.get(\"helper_sha256\"))):\\n        raise Pending(\"failure_teardown:assessor_identity_or_fixture_mismatch\")\\n    outcomes=assessment.get(\"terminal_outcomes\",{})\\n    if outcomes.get(\"guest_exit_code\")!=0 or outcomes.get(\"container_exit_code\")!=0 or outcomes.get(\"runner_passed\") is not True or outcomes.get(\"matrix_status\")!=\"SCENARIO_COMPLETE\":\\n        raise Pending(\"failure_teardown:assessor_terminal_outcomes_mismatch\")\\n    if (assess_exit.get(\"exit_code\")!=0 or assess_exit.get(\"stdout_sha256\")!=digest(assess_stdout_path) or\\n        assess_terminal.get(\"status\")!=\"SUCCEEDED\" or assess_terminal.get(\"exit_code\")!=0):\\n        raise Pending(\"failure_teardown:assessor_action_receipt_or_output_digest_mismatch\")\\n    if assess_terminal.get(\"action_id\")!=Path(run[\"assessor_terminal\"][\"path\"]).parent.name:\\n        raise Pending(\"failure_teardown:assessor_action_id_mismatch\")\\n    argv=assess_terminal.get(\"argv\",[])\\n    if not any(str(arg).endswith(\"assess_warm_run_faultfix_v1.py\") for arg in argv) or run[\"assessor_script\"][\"path\"] not in argv:\\n        raise Pending(\"failure_teardown:assessor_script_not_action_input\")\\n    output_dir=Path(report_path).parents[3].as_posix()\\n    if output_dir not in argv:\\n        raise Pending(\"failure_teardown:assessor_did_not_assess_bound_run\")\\n    return {\"fault_case\":fault,\"failure_type\":expected_type,\"report_sha256\":report_row[\"sha256\"],\\n            \"assessor_status\":assessment[\"status\"],\"fixture_sha256\":FAULTFIX_FIXTURE_SHA256}\\n\\n\"\"\"\\nassert needle in s\\ns=s.replace(needle,helper+needle)\\nold=\"\"\"    elif cat == \"failure_teardown\":\\n        if any(d.get(\"error\") == \"ValueError: unsafe S3 retirement prefix\" or d.get(\"worker_teardown_complete\") is False for d in docs):\\n            raise Pending(cat + \":trace_cap_prefix_failure_has_incomplete_worker_teardown\")\\n        if len(docs) != 2:\\n            raise Pending(cat + \":requires_corrected_trace_cap_and_sink_failure_reports\")\\n        faults = {d.get(\"fault_case\") for d in docs}\\n        if faults != {\"trace_cap\", \"collector_sink_failure\"}:\\n            raise Pending(cat + \":fault_cases_incomplete\")\\n        for d in docs:\\n            if (d.get(\"complete\") is not False or d.get(\"fault_triggered\") is not True or\\n                d.get(\"failure_type\") not in (\"TRACE_CAP\", \"COLLECTOR_SINK_FAILURE\") or\\n                d.get(\"partial_evidence_retained\") is not True or d.get(\"helper_teardown_complete\") is not True or\\n                d.get(\"worker_teardown_complete\") is not True or d.get(\"error\") == \"ValueError: unsafe S3 retirement prefix\"):\\n                raise Pending(cat + \":typed_fault_or_complete_teardown_semantics\")\\n            cleanup=d.get(\"probe_failure_cleanup\",{})\\n            if cleanup.get(\"status\") not in (\"TERMINATED\",\"EXITED\") or not isinstance(cleanup.get(\"returncode\"),int):\\n                raise Pending(cat + \":worker_process_cleanup_receipt_missing\")\\n\"\"\"\\nnew=\"\"\"    elif cat == \"failure_teardown\":\\n        if len(docs) != 2:\\n            raise Pending(cat + \":requires_corrected_trace_cap_and_sink_failure_reports\")\\n        bindings=(entry or {}).get(\"run_bindings\",[])\\n        if len(bindings)!=2:\\n            raise Pending(cat + \":requires_independent_fault_assessment_bindings\")\\n        outcomes=[validate_fault_run(row,b,pins) for row,b in zip(reports,bindings)]\\n        if {x[\"fault_case\"] for x in outcomes}!={\"trace_cap\",\"collector_sink_failure\"}:\\n            raise Pending(cat + \":fault_cases_incomplete\")\\n\"\"\"\\nassert old in s\\ns=s.replace(old,new)\\nopen(p,\"w\").write(s)\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/dd93668093d248b4991182f5712687a3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 553fe5494ffe4cb1bea64a99b54cbade</summary>
+
+**Why:** Regression-check the exact bytes of all three indexed paths and fully decode/hash the local lossless sidecar; read-only, no restore or AWS
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:39.752164+00:00 · **UTC completion:** 2026-11-03T02:06:40.132280+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/553fe5494ffe4cb1bea64a99b54cbade/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9a91c3e5e4944b11bbc5527fbaa9184c</summary>
+
+**Why:** Add explicit-reviewed trace-cap diagnostic archive wrapper pinned to immutable archive core
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/preserve_diagnostic.py").write_text("\"\"\"Reviewed archive route for one successful diagnostic whose trace intentionally failed closed.\"\"\"\nfrom __future__ import annotations\nimport argparse,hashlib,json,shutil,subprocess,sys,uuid\nfrom pathlib import Path\nimport boto3\nfrom botocore.config import Config\n\nHERE=Path(__file__).resolve().parent\nROOT=Path(__file__).resolve().parents[3]\nTEMPLATE=HERE.parent/\"warm-output-preservation-template-v1\"\nARCHIVE_CORE_SHA256=\"76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f\"\nif TEMPLATE.is_symlink() or not TEMPLATE.is_dir():raise RuntimeError(\"PINNED_ARCHIVE_CORE_DIRECTORY\")\n_core=TEMPLATE/\"archive_core.py\"\nif _core.is_symlink() or not _core.is_file() or hashlib.sha256(_core.read_bytes()).hexdigest()!=ARCHIVE_CORE_SHA256:\n raise RuntimeError(\"PINNED_ARCHIVE_CORE_SHA\")\nsys.path.insert(0,str(TEMPLATE))\nimport archive_core,prepare_diagnostic\n\nACCOUNT=\"356764711652\"\nPROFILE=\"edinburgh-shyam\"\nREGION=\"us-west-1\"\nBUCKET=\"harsh-lambda-full-v1-356764711652\"\nPREFIX=\"campaigns/lambda-granular-v3-capture-r10/qualification/fault-diagnostic-output-preservation-v1\"\nFLOOR=51539607552\nHEADROOM=64*1024**2\n\ndef sha(path):\n h=hashlib.sha256()\n with Path(path).open(\"rb\") as f:\n  for block in iter(lambda:f.read(1024*1024),b\"\"):h.update(block)\n return h.hexdigest()\ndef read_json(path):\n p=Path(path)\n if p.is_symlink() or not p.is_file() or p.stat().st_size>32*1024**2:raise ValueError(\"REVIEW_RECEIPT_UNSAFE\")\n return json.loads(p.read_text())\ndef require_headroom():\n free=shutil.disk_usage(ROOT).free\n if free<=FLOOR+HEADROOM:raise ValueError(\"HARD_FREE_FLOOR_OR_ARCHIVE_HEADROOM\")\n return free\ndef require_no_users(source):\n r=subprocess.run([\"/usr/sbin/lsof\",\"-nP\",\"-t\",\"+D\",str(source)],capture_output=True,text=True)\n if r.returncode!=1 or r.stdout.strip() or r.stderr.strip():raise ValueError(\"SOURCE_IN_USE_OR_LSOF_FAILED\")\ndef caller_identity(session):\n d=session.client(\"sts\",config=Config(connect_timeout=10,read_timeout=30,\n  retries={\"total_max_attempts\":1})).get_caller_identity()\n if d.get(\"Account\")!=ACCOUNT or not d.get(\"Arn\",\"\").endswith(\":user/harsh\"):raise ValueError(\"AWS_IDENTITY\")\n return {\"account\":ACCOUNT,\"arn_suffix\":\"user/harsh\"}\n\ndef archive_diagnostic(*,s3,manifest_path,review_path,root,run_dir,headroom=require_headroom):\n root=Path(root).resolve(strict=True);manifest_path=Path(manifest_path);review_path=Path(review_path)\n # Recheck entire source, guest/matrix terminal, typed trace failure, independent\n # assessment action and root review before issuing any archive request.\n verified=prepare_diagnostic.verify_reviewed_inventory(manifest_path,review_path,root)\n if verified.get(\"terminal_classification\")!=\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_TRACE_CAP\":\n  raise ValueError(\"DIAGNOSTIC_TERMINAL_REQUIRED\")\n manifest=read_json(manifest_path);review=read_json(review_path)\n source=root/prepare_diagnostic.SOURCE_REL\n if source.is_symlink() or not source.is_dir():raise ValueError(\"SOURCE_PATH_CHANGED\")\n require_no_users(source);free_before=headroom()\n rows=manifest[\"files\"]\n selected=prepare_diagnostic.select_members(rows,source)\n run_dir=Path(run_dir);run_dir.mkdir(parents=True,mode=0o700,exist_ok=False)\n manifest_file_sha=sha(manifest_path);review_file_sha=sha(review_path)\n key=f\"{PREFIX}/v1/{prepare_diagnostic.SCENARIO}/{prepare_diagnostic.RUN_ID}/{uuid.uuid4().hex}/{manifest_file_sha}/output.tar.gz\"\n result=archive_core.archive_output(s3=s3,source=source,rows=rows,\n  source_identity={\"dev\":manifest[\"source_dev\"],\"inode\":manifest[\"source_inode\"],\n   \"mode\":manifest[\"source_mode\"],\"mtime_ns\":manifest[\"source_mtime_ns\"]},\n  bucket=BUCKET,key=key,expected_owner=ACCOUNT,run_dir=run_dir,\n  manifest_sha256=review[\"manifest_sha256\"],manifest_file_sha256=manifest_file_sha,\n  root_review_sha256=review_file_sha,scenario_id=manifest[\"scenario_id\"],run_id=manifest[\"run_id\"],\n  selected_scope=manifest[\"selected_scope\"],selected_count=len(selected),\n  selected_bytes=sum(x[\"bytes\"] for x in selected),identity={\"account\":ACCOUNT,\"arn_suffix\":\"user/harsh\"},\n  headroom=headroom)\n result.update({\"manifest_path\":str(manifest_path),\"review_path\":str(review_path),\n  \"qualification_status\":\"PASSED_DIAGNOSTIC_ONLY_NOT_QUALIFICATION\",\n  \"terminal_classification\":\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_TRACE_CAP\",\n  \"workload_trace_complete\":False,\"fault_type\":\"TRACE_CAP\",\"fault_triggered\":True,\n  \"main_admission\":False,\"source_retained\":True,\"local_offload\":False,\"reclaim_authorized\":False,\n  \"independent_assessment_action\":manifest[\"independent_assessment\"][\"action_id\"],\n  \"free_before\":free_before})\n archive_core.write_receipt(run_dir,\"preservation-result.json\",result)\n return result\n\ndef main():\n p=argparse.ArgumentParser()\n p.add_argument(\"--manifest\",required=True,type=Path);p.add_argument(\"--review\",required=True,type=Path)\n p.add_argument(\"--execute-reviewed\",action=\"store_true\");a=p.parse_args()\n if not a.execute_reviewed:p.error(\"requires --execute-reviewed\")\n sys.path.insert(0,str(ROOT/\"python\"))\n from actions import campaign_lock\n with campaign_lock(ROOT):\n  session=boto3.Session(profile_name=PROFILE,region_name=REGION)\n  caller_identity(session)\n  s3=session.client(\"s3\",config=Config(connect_timeout=10,read_timeout=90,\n   retries={\"total_max_attempts\":1}))\n  run_dir=HERE/\"runs\"/prepare_diagnostic.RUN_ID/uuid.uuid4().hex\n  result=archive_diagnostic(s3=s3,manifest_path=a.manifest,review_path=a.review,\n   root=ROOT,run_dir=run_dir)\n  print(json.dumps({\"status\":result[\"status\"],\"qualification_status\":result[\"qualification_status\"],\n   \"terminal_classification\":result[\"terminal_classification\"],\"workload_trace_complete\":False,\n   \"fault_type\":\"TRACE_CAP\",\"scenario_id\":result[\"scenario_id\"],\"run_id\":result[\"run_id\"],\n   \"bucket\":result[\"bucket\"],\"key\":result[\"key\"],\"archive_bytes\":result[\"bytes\"],\n   \"archive_sha256\":result[\"sha256\"],\"source_retained\":True,\"local_offload\":False,\n   \"reclaim_authorized\":False},sort_keys=True))\nif __name__==\"__main__\":main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:42.509634+00:00 · **UTC completion:** 2026-11-03T02:06:42.532665+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a91c3e5e4944b11bbc5527fbaa9184c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d8013102ac854e88b1d863702c9954d7</summary>
+
+**Why:** Stage only the corrected capture index pin and regression covering all three actual indexes plus full sidecar decode
+
+**Command:**
+
+~~~sh
+git add -f -- evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py evidence/qualification/historical-operator-metrics-compression-v1/test_restore_historical_metrics_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:47.308642+00:00 · **UTC completion:** 2026-11-03T02:06:47.340108+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d8013102ac854e88b1d863702c9954d7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 010a4578d3004f128e10e067ba8d58c6</summary>
+
+**Why:** Commit the reviewed capture-index correction and read-only regression only
+
+**Command:**
+
+~~~sh
+git commit -m 'Correct historical capture index restore binding'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:48.115648+00:00 · **UTC completion:** 2026-11-03T02:06:48.192537+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/010a4578d3004f128e10e067ba8d58c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a2fa4d943abe4752a782f76d787cd2a9</summary>
+
+**Why:** Push the correction to the already reviewed scoped branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:48.900845+00:00 · **UTC completion:** 2026-11-03T02:06:50.856476+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a2fa4d943abe4752a782f76d787cd2a9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 95722294817342069267c8fd8f5d85e3</summary>
+
+**Why:** Independently assess collector-sink intentional failure capture and teardown under unchanged telemetry limits
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/assess_warm_run_faultfix_v1.py evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-output
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:06:52.165594+00:00 · **UTC completion:** 2026-11-03T02:06:52.223872+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/95722294817342069267c8fd8f5d85e3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 424dcbef82674fbdbca46b37a4745d78</summary>
+
+**Why:** Add local tests for actual trace-cap diagnostic inventory, independent review gate, and CLI sibling archive-core import
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/test_diagnostic_preservation.py").write_text("import json,os,subprocess,sys,tempfile,unittest\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nHERE=Path(__file__).resolve().parent\nROOT=Path(__file__).resolve().parents[3]\nsys.path.insert(0,str(HERE))\nimport prepare_diagnostic,preserve_diagnostic\nfrom test_archive_core import FakeS3\n\nclass DiagnosticPreservationTests(unittest.TestCase):\n def test_actual_tracecap_run002_inventory_preserves_typed_incomplete_failure(self):\n  with tempfile.TemporaryDirectory() as td:\n   out,manifest=prepare_diagnostic.prepare(ROOT,Path(td))\n   self.assertEqual(manifest[\"terminal\"][\"classification\"],\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_TRACE_CAP\")\n   self.assertEqual(manifest[\"terminal\"][\"trace_failure_type\"],\"TRACE_CAP\")\n   self.assertTrue(manifest[\"terminal\"][\"trace_triggered\"])\n   self.assertFalse(manifest[\"terminal\"][\"worker_trace_complete\"])\n   self.assertEqual(manifest[\"terminal\"][\"worker_attempted_events\"],50000)\n   self.assertEqual(manifest[\"terminal\"][\"worker_written_events\"],23831)\n   self.assertEqual(manifest[\"independent_assessment\"][\"status\"],\"PASSED_DIAGNOSTIC_ONLY\")\n   self.assertEqual(manifest[\"independent_assessment\"][\"action_id\"],prepare_diagnostic.ASSESSOR_ACTION)\n   self.assertFalse(manifest[\"main_admission\"]);self.assertFalse(manifest[\"archive_created\"])\n   self.assertFalse((out/\"root-review.json\").exists())\n   selected={r[\"path\"] for r in manifest[\"files\"] if r[\"path\"] in {\n    \"scenario/failure-trace_cap/capture/telemetry-extension.bin\",\n    \"scenario/failure-trace_cap/capture/supplemental-pressure-probe.bin\",\n    \"scenario/failure-trace_cap/capture/evidence.json\",\n    \"scenario/failure-trace_cap/capture/partial-round-results.json\"}}\n   self.assertEqual(len(selected),4);self.assertGreater(manifest[\"selected_count\"],4)\n\n def test_archive_requires_independent_review_before_s3(self):\n  s3=FakeS3()\n  with tempfile.TemporaryDirectory() as td, patch.object(\n    prepare_diagnostic,\"verify_reviewed_inventory\",side_effect=prepare_diagnostic.PreparationError(\"ROOT_REVIEW_BINDING\")\n  ):\n   with self.assertRaisesRegex(prepare_diagnostic.PreparationError,\"ROOT_REVIEW_BINDING\"):\n    preserve_diagnostic.archive_diagnostic(s3=s3,manifest_path=Path(td)/\"manifest.json\",\n     review_path=Path(td)/\"root-review.json\",root=ROOT,run_dir=Path(td)/\"run\",\n     headroom=lambda:10**12)\n   self.assertEqual(s3.created,[])\n\n def test_writer_cli_imports_pinned_archive_core_without_pythonpath(self):\n  env=os.environ.copy();env.pop(\"PYTHONPATH\",None)\n  result=subprocess.run([sys.executable,str(HERE/\"preserve_diagnostic.py\"),\"--help\"],\n   cwd=ROOT,env=env,text=True,capture_output=True,timeout=10)\n  self.assertEqual(result.returncode,0,result.stderr)\n  self.assertIn(\"--execute-reviewed\",result.stdout)\n\nif __name__==\"__main__\":unittest.main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:07.059318+00:00 · **UTC completion:** 2026-11-03T02:07:07.081706+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/424dcbef82674fbdbca46b37a4745d78/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 72e4645cffae4ad4a9919b987a90dd07</summary>
+
+**Why:** Run source-only diagnostic preservation unit tests, including the actual completed trace-cap inventory contract
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:10.708943+00:00 · **UTC completion:** 2026-11-03T02:07:11.172565+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/fault-diagnostic-output-preservation-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/72e4645cffae4ad4a9919b987a90dd07/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a2d2a45b29564b9dbd6cc3246cf8cfde</summary>
+
+**Why:** Update fault candidate validation to bind intentional incomplete traces, fixture snapshot, runner/matrix receipts, and independent assessor action.
+
+**Command:**
+
+~~~sh
+python3 -c '
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py")
+s=p.read_text()
+if "FAULTFIX_FIXTURE_SHA256" not in s:
+ s=s.replace("IDENTITY = {", "FAULTFIX_FIXTURE_SHA256 = \"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\"\nIDENTITY = {")
+helper = '"'"''"'"''"'"'
+def validate_fault_run(report_row: dict, run: dict, pins: dict) -> dict:
+    """Check one current fault run and its independent diagnostic assessor."""
+    report_path=report_row["path"]
+    report=read_json(report_path)
+    fault=report.get("fault_case")
+    expected_type={"trace_cap":"TRACE_CAP","collector_sink_failure":"COLLECTOR_SINK_FAILURE"}.get(fault)
+    if expected_type is None or report.get("failure_case")!=fault or report.get("failure_type")!=expected_type:
+        raise Pending("failure_teardown:fault_type_or_case_mismatch")
+    if report.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or report.get("build_manifest_sha256")!=pins["build_manifest_sha256"]:
+        raise Pending("failure_teardown:report_identity_mismatch")
+    if (report.get("complete") is not True or report.get("error") is not None or
+        report.get("fault_triggered") is not True or report.get("helper_teardown_complete") is not True or
+        report.get("worker_teardown_complete") is not True or report.get("partial_evidence_retained") is not True):
+        raise Pending("failure_teardown:intentional_fault_or_teardown_incomplete")
+    if report.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:fixture_snapshot_mismatch")
+    executed=[x for x in report.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(executed)!=1 or executed[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:executed_fixture_snapshot_missing")
+    rounds=report.get("sequential_rounds")
+    if not isinstance(rounds,list) or len(rounds)!=1:
+        raise Pending("failure_teardown:requires_one_fault_round")
+    row=rounds[0]; worker=row.get("worker_before_runtime_done",{}); idx=row.get("trace_index_before_runtime_done",{})
+    if (worker.get("fault_case")!=fault or worker.get("trace_complete") is not False or
+        worker.get("trace_status")=="complete" or worker.get("status")!="incomplete" or
+        type(worker.get("attempted_event_count")) is not int or type(worker.get("written_event_count")) is not int or
+        worker["attempted_event_count"]<=worker["written_event_count"] or idx.get("complete") is not False or
+        idx.get("written_events")!=worker.get("written_event_count")):
+        raise Pending("failure_teardown:intentional_incomplete_trace_not_proven")
+    if fault=="trace_cap":
+        if worker.get("attempted_event_count")!=50000 or "TRACE_STORAGE_CAP_EXCEEDED" not in idx.get("failure_reasons",[]):
+            raise Pending("failure_teardown:trace_cap_fault_not_observed")
+    elif worker.get("attempted_event_count")!=1000:
+        raise Pending("failure_teardown:collector_sink_fault_event_count_mismatch")
+    late=row.get("late_receipt",{}); retention=row.get("retention_integrity",{}).get("audit",{})
+    if (row.get("helper_receipt_settled") is not True or row.get("helper_receipt_incomplete") is not True or
+        late.get("status")!="INCOMPLETE" or late.get("trace_complete") is not False or
+        late.get("resources_complete") is not True or late.get("archive_complete") is not True or
+        late.get("final_workspace_cleanup") is not False or late.get("retained_chunks_complete") is not True or
+        type(late.get("retained_chunk_count")) is not int or late.get("retained_chunk_count")<1 or
+        row.get("partial_workspace_retained") is not True or row.get("workspace_removed_after_receipt") is not False or
+        retention.get("complete") is not True):
+        raise Pending("failure_teardown:incomplete_receipt_or_retention_audit_missing")
+    runner=read_bound_json(run.get("runner_receipt",{}))
+    if runner.get("passed") is not True or runner.get("exit_code")!=0 or runner.get("drains_done") is not True:
+        raise Pending("failure_teardown:runner_receipt_failed")
+    rr=runner.get("result",{})
+    if (rr.get("fault_case")!=fault or rr.get("failure_case")!=fault or rr.get("failure_type")!=expected_type or
+        rr.get("fault_triggered") is not True or rr.get("complete") is not True or rr.get("error") is not None or
+        rr.get("helper_teardown_complete") is not True or rr.get("worker_teardown_complete") is not True or
+        rr.get("partial_evidence_retained") is not True or rr.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        rr.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or rr.get("build_manifest_sha256")!=pins["build_manifest_sha256"]):
+        raise Pending("failure_teardown:runner_report_disagrees")
+    runner_fixture=[x for x in rr.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(runner_fixture)!=1 or runner_fixture[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:runner_fixture_snapshot_mismatch")
+    matrix=read_bound_json(run.get("matrix_receipt",{}))
+    if matrix.get("status")!="SCENARIO_COMPLETE" or matrix.get("scenario_id")!="failure-"+fault or matrix.get("passed_count")!=1:
+        raise Pending("failure_teardown:matrix_scenario_not_complete")
+    fixture_path=bind(run.get("fixture_source",{}))
+    if digest(fixture_path)!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:local_fixture_source_hash_mismatch")
+    script_path=bind(run.get("assessor_script",{}))
+    stdout_row=run.get("assessor_stdout",{}); stdout_path=bind(stdout_row)
+    exit_doc=read_bound_json(run.get("assessor_exit",{})); terminal=read_bound_json(run.get("assessor_terminal",{}))
+    assessment=read_json(stdout_row["path"])
+    build=read_json(BUILD_PATH)
+    ab=assessment.get("fixture_build_bindings",{})
+    if (assessment.get("status")!="PASSED_DIAGNOSTIC_ONLY" or
+        assessment.get("qualification_state")!="DIAGNOSTIC_ONLY_NOT_QUALIFICATION" or
+        assessment.get("error") is not None or assessment.get("failure_reasons")!=[] or
+        assessment.get("main_admission") is not False or
+        ab.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or
+        ab.get("build_manifest_sha256")!=pins["build_manifest_sha256"] or
+        ab.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        ab.get("helper_sha256")!=build.get("extension_sha256") or ab.get("launcher_sha256")!=build.get("launcher_sha256")):
+        raise Pending("failure_teardown:independent_assessor_identity_or_diagnostic_result")
+    outcomes=assessment.get("terminal_outcomes",{})
+    if (outcomes.get("guest_exit_code")!=0 or outcomes.get("container_exit_code")!=0 or
+        outcomes.get("runner_passed") is not True or outcomes.get("matrix_status")!="SCENARIO_COMPLETE"):
+        raise Pending("failure_teardown:assessor_terminal_outcomes_mismatch")
+    if (exit_doc.get("exit_code")!=0 or exit_doc.get("stdout_sha256")!=digest(stdout_path) or
+        terminal.get("status")!="SUCCEEDED" or terminal.get("exit_code")!=0 or
+        terminal.get("action_id")!=Path(run["assessor_terminal"]["path"]).parent.name):
+        raise Pending("failure_teardown:assessor_action_receipt_or_output_digest_mismatch")
+    argv=terminal.get("argv",[])
+    if run["assessor_script"]["path"] not in argv or not any(str(a).endswith("assess_warm_run_faultfix_v1.py") for a in argv):
+        raise Pending("failure_teardown:assessor_script_not_action_input")
+    output_dir=Path(report_path).parents[3].as_posix()
+    if output_dir not in argv:
+        raise Pending("failure_teardown:assessor_did_not_assess_bound_run")
+    return {"fault_case":fault,"failure_type":expected_type,"report_sha256":report_row["sha256"],
+            "assessor_status":assessment["status"],"fixture_sha256":FAULTFIX_FIXTURE_SHA256}
+
+'"'"''"'"''"'"'
+marker="def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None = None) -> None:"
+if "def validate_fault_run(" not in s:
+ s=s.replace(marker,helper+marker)
+start=s.index('"'"'    elif cat == "failure_teardown":'"'"')
+end=s.index('"'"'    elif cat == "archive_identity":'"'"',start)
+new='"'"''"'"''"'"'    elif cat == "failure_teardown":
+        if len(docs) != 2:
+            raise Pending(cat + ":requires_corrected_trace_cap_and_sink_failure_reports")
+        bindings=(entry or {}).get("run_bindings",[])
+        if len(bindings)!=2:
+            raise Pending(cat + ":requires_independent_fault_assessment_bindings")
+        outcomes=[validate_fault_run(row,b,pins) for row,b in zip(reports,bindings)]
+        if {x["fault_case"] for x in outcomes}!={"trace_cap","collector_sink_failure"}:
+            raise Pending(cat + ":fault_cases_incomplete")
+'"'"''"'"''"'"'
+s=s[:start]+new+s[end:]
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:13.313060+00:00 · **UTC completion:** 2026-11-03T02:07:13.342762+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', '\\np=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py\")\\ns=p.read_text()\\nif \"FAULTFIX_FIXTURE_SHA256\" not in s:\\n s=s.replace(\"IDENTITY = {\", \"FAULTFIX_FIXTURE_SHA256 = \\\\\"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\\\\\"\\\\nIDENTITY = {\")\\nhelper = \\'\\'\\'\\ndef validate_fault_run(report_row: dict, run: dict, pins: dict) -> dict:\\n    \"\"\"Check one current fault run and its independent diagnostic assessor.\"\"\"\\n    report_path=report_row[\"path\"]\\n    report=read_json(report_path)\\n    fault=report.get(\"fault_case\")\\n    expected_type={\"trace_cap\":\"TRACE_CAP\",\"collector_sink_failure\":\"COLLECTOR_SINK_FAILURE\"}.get(fault)\\n    if expected_type is None or report.get(\"failure_case\")!=fault or report.get(\"failure_type\")!=expected_type:\\n        raise Pending(\"failure_teardown:fault_type_or_case_mismatch\")\\n    if report.get(\"source_freeze_sha256\")!=pins[\"source_freeze_sha256\"] or report.get(\"build_manifest_sha256\")!=pins[\"build_manifest_sha256\"]:\\n        raise Pending(\"failure_teardown:report_identity_mismatch\")\\n    if (report.get(\"complete\") is not True or report.get(\"error\") is not None or\\n        report.get(\"fault_triggered\") is not True or report.get(\"helper_teardown_complete\") is not True or\\n        report.get(\"worker_teardown_complete\") is not True or report.get(\"partial_evidence_retained\") is not True):\\n        raise Pending(\"failure_teardown:intentional_fault_or_teardown_incomplete\")\\n    if report.get(\"fixture_sha256\")!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:fixture_snapshot_mismatch\")\\n    executed=[x for x in report.get(\"executed_fixture_inputs\",[]) if isinstance(x,dict) and x.get(\"path\")==\"/qualification/pressure_fixture.py\"]\\n    if len(executed)!=1 or executed[0].get(\"sha256\")!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:executed_fixture_snapshot_missing\")\\n    rounds=report.get(\"sequential_rounds\")\\n    if not isinstance(rounds,list) or len(rounds)!=1:\\n        raise Pending(\"failure_teardown:requires_one_fault_round\")\\n    row=rounds[0]; worker=row.get(\"worker_before_runtime_done\",{}); idx=row.get(\"trace_index_before_runtime_done\",{})\\n    if (worker.get(\"fault_case\")!=fault or worker.get(\"trace_complete\") is not False or\\n        worker.get(\"trace_status\")==\"complete\" or worker.get(\"status\")!=\"incomplete\" or\\n        type(worker.get(\"attempted_event_count\")) is not int or type(worker.get(\"written_event_count\")) is not int or\\n        worker[\"attempted_event_count\"]<=worker[\"written_event_count\"] or idx.get(\"complete\") is not False or\\n        idx.get(\"written_events\")!=worker.get(\"written_event_count\")):\\n        raise Pending(\"failure_teardown:intentional_incomplete_trace_not_proven\")\\n    if fault==\"trace_cap\":\\n        if worker.get(\"attempted_event_count\")!=50000 or \"TRACE_STORAGE_CAP_EXCEEDED\" not in idx.get(\"failure_reasons\",[]):\\n            raise Pending(\"failure_teardown:trace_cap_fault_not_observed\")\\n    elif worker.get(\"attempted_event_count\")!=1000:\\n        raise Pending(\"failure_teardown:collector_sink_fault_event_count_mismatch\")\\n    late=row.get(\"late_receipt\",{}); retention=row.get(\"retention_integrity\",{}).get(\"audit\",{})\\n    if (row.get(\"helper_receipt_settled\") is not True or row.get(\"helper_receipt_incomplete\") is not True or\\n        late.get(\"status\")!=\"INCOMPLETE\" or late.get(\"trace_complete\") is not False or\\n        late.get(\"resources_complete\") is not True or late.get(\"archive_complete\") is not True or\\n        late.get(\"final_workspace_cleanup\") is not False or late.get(\"retained_chunks_complete\") is not True or\\n        type(late.get(\"retained_chunk_count\")) is not int or late.get(\"retained_chunk_count\")<1 or\\n        row.get(\"partial_workspace_retained\") is not True or row.get(\"workspace_removed_after_receipt\") is not False or\\n        retention.get(\"complete\") is not True):\\n        raise Pending(\"failure_teardown:incomplete_receipt_or_retention_audit_missing\")\\n    runner=read_bound_json(run.get(\"runner_receipt\",{}))\\n    if runner.get(\"passed\") is not True or runner.get(\"exit_code\")!=0 or runner.get(\"drains_done\") is not True:\\n        raise Pending(\"failure_teardown:runner_receipt_failed\")\\n    rr=runner.get(\"result\",{})\\n    if (rr.get(\"fault_case\")!=fault or rr.get(\"failure_case\")!=fault or rr.get(\"failure_type\")!=expected_type or\\n        rr.get(\"fault_triggered\") is not True or rr.get(\"complete\") is not True or rr.get(\"error\") is not None or\\n        rr.get(\"helper_teardown_complete\") is not True or rr.get(\"worker_teardown_complete\") is not True or\\n        rr.get(\"partial_evidence_retained\") is not True or rr.get(\"fixture_sha256\")!=FAULTFIX_FIXTURE_SHA256 or\\n        rr.get(\"source_freeze_sha256\")!=pins[\"source_freeze_sha256\"] or rr.get(\"build_manifest_sha256\")!=pins[\"build_manifest_sha256\"]):\\n        raise Pending(\"failure_teardown:runner_report_disagrees\")\\n    runner_fixture=[x for x in rr.get(\"executed_fixture_inputs\",[]) if isinstance(x,dict) and x.get(\"path\")==\"/qualification/pressure_fixture.py\"]\\n    if len(runner_fixture)!=1 or runner_fixture[0].get(\"sha256\")!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:runner_fixture_snapshot_mismatch\")\\n    matrix=read_bound_json(run.get(\"matrix_receipt\",{}))\\n    if matrix.get(\"status\")!=\"SCENARIO_COMPLETE\" or matrix.get(\"scenario_id\")!=\"failure-\"+fault or matrix.get(\"passed_count\")!=1:\\n        raise Pending(\"failure_teardown:matrix_scenario_not_complete\")\\n    fixture_path=bind(run.get(\"fixture_source\",{}))\\n    if digest(fixture_path)!=FAULTFIX_FIXTURE_SHA256:\\n        raise Pending(\"failure_teardown:local_fixture_source_hash_mismatch\")\\n    script_path=bind(run.get(\"assessor_script\",{}))\\n    stdout_row=run.get(\"assessor_stdout\",{}); stdout_path=bind(stdout_row)\\n    exit_doc=read_bound_json(run.get(\"assessor_exit\",{})); terminal=read_bound_json(run.get(\"assessor_terminal\",{}))\\n    assessment=read_json(stdout_row[\"path\"])\\n    build=read_json(BUILD_PATH)\\n    ab=assessment.get(\"fixture_build_bindings\",{})\\n    if (assessment.get(\"status\")!=\"PASSED_DIAGNOSTIC_ONLY\" or\\n        assessment.get(\"qualification_state\")!=\"DIAGNOSTIC_ONLY_NOT_QUALIFICATION\" or\\n        assessment.get(\"error\") is not None or assessment.get(\"failure_reasons\")!=[] or\\n        assessment.get(\"main_admission\") is not False or\\n        ab.get(\"source_freeze_sha256\")!=pins[\"source_freeze_sha256\"] or\\n        ab.get(\"build_manifest_sha256\")!=pins[\"build_manifest_sha256\"] or\\n        ab.get(\"fixture_sha256\")!=FAULTFIX_FIXTURE_SHA256 or\\n        ab.get(\"helper_sha256\")!=build.get(\"extension_sha256\") or ab.get(\"launcher_sha256\")!=build.get(\"launcher_sha256\")):\\n        raise Pending(\"failure_teardown:independent_assessor_identity_or_diagnostic_result\")\\n    outcomes=assessment.get(\"terminal_outcomes\",{})\\n    if (outcomes.get(\"guest_exit_code\")!=0 or outcomes.get(\"container_exit_code\")!=0 or\\n        outcomes.get(\"runner_passed\") is not True or outcomes.get(\"matrix_status\")!=\"SCENARIO_COMPLETE\"):\\n        raise Pending(\"failure_teardown:assessor_terminal_outcomes_mismatch\")\\n    if (exit_doc.get(\"exit_code\")!=0 or exit_doc.get(\"stdout_sha256\")!=digest(stdout_path) or\\n        terminal.get(\"status\")!=\"SUCCEEDED\" or terminal.get(\"exit_code\")!=0 or\\n        terminal.get(\"action_id\")!=Path(run[\"assessor_terminal\"][\"path\"]).parent.name):\\n        raise Pending(\"failure_teardown:assessor_action_receipt_or_output_digest_mismatch\")\\n    argv=terminal.get(\"argv\",[])\\n    if run[\"assessor_script\"][\"path\"] not in argv or not any(str(a).endswith(\"assess_warm_run_faultfix_v1.py\") for a in argv):\\n        raise Pending(\"failure_teardown:assessor_script_not_action_input\")\\n    output_dir=Path(report_path).parents[3].as_posix()\\n    if output_dir not in argv:\\n        raise Pending(\"failure_teardown:assessor_did_not_assess_bound_run\")\\n    return {\"fault_case\":fault,\"failure_type\":expected_type,\"report_sha256\":report_row[\"sha256\"],\\n            \"assessor_status\":assessment[\"status\"],\"fixture_sha256\":FAULTFIX_FIXTURE_SHA256}\\n\\n\\'\\'\\'\\nmarker=\"def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None = None) -> None:\"\\nif \"def validate_fault_run(\" not in s:\\n s=s.replace(marker,helper+marker)\\nstart=s.index(\\'    elif cat == \"failure_teardown\":\\')\\nend=s.index(\\'    elif cat == \"archive_identity\":\\',start)\\nnew=\\'\\'\\'    elif cat == \"failure_teardown\":\\n        if len(docs) != 2:\\n            raise Pending(cat + \":requires_corrected_trace_cap_and_sink_failure_reports\")\\n        bindings=(entry or {}).get(\"run_bindings\",[])\\n        if len(bindings)!=2:\\n            raise Pending(cat + \":requires_independent_fault_assessment_bindings\")\\n        outcomes=[validate_fault_run(row,b,pins) for row,b in zip(reports,bindings)]\\n        if {x[\"fault_case\"] for x in outcomes}!={\"trace_cap\",\"collector_sink_failure\"}:\\n            raise Pending(cat + \":fault_cases_incomplete\")\\n\\'\\'\\'\\ns=s[:start]+new+s[end:]\\np.write_text(s)\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a2d2a45b29564b9dbd6cc3246cf8cfde/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c7e8767746948b58f57046546b65654</summary>
+
+**Why:** Match independent assessor's actual host-assessment-sidecar field without weakening the source inventory gate
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text().replace('"'"'and inv.get("host_assessment_sidecar_used") is False,"ASSESSOR_INVENTORY_BINDING")'"'"','"'"'and inv.get("host_assessment_optional_and_untrusted") is False,"ASSESSOR_INVENTORY_BINDING")'"'"')
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:21.424292+00:00 · **UTC completion:** 2026-11-03T02:07:21.447474+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c7e8767746948b58f57046546b65654/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 10ab7f5ed95345d68d69882de032cb8c</summary>
+
+**Why:** Rerun source-only diagnostic preservation tests after aligning the assessor-sidecar field
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:24.300291+00:00 · **UTC completion:** 2026-11-03T02:07:24.563933+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/fault-diagnostic-output-preservation-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/10ab7f5ed95345d68d69882de032cb8c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 99334cc9de9c46b88f491a630a4bf3d0</summary>
+
+**Why:** Revalidate corrected restoration pins against all actual indexes and full lossless archive; do not restore caches
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import importlib.util,json;p=Path("evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py");s=importlib.util.spec_from_file_location("restore_check",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);rows=[]
+for name in m.MAPS:
+ c,*_=m.check_receipts(name);assert m.digest(m.ROOT/Path(c["index"]))[0]==c["index_sha"];rows.append({"copy":name,"receipts_verified":True,"index_verified":True,"source_cache_present":(m.ROOT/Path(c["source"])).exists()})
+print(json.dumps({"copies":rows,"archive":m.verify_sidecar(),"restore_executed":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:35.854938+00:00 · **UTC completion:** 2026-11-03T02:07:36.205029+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/99334cc9de9c46b88f491a630a4bf3d0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 468fa40002c64118a72acd00e8974fe3</summary>
+
+**Why:** Update fault candidate validation to bind intentional incomplete traces, fixture snapshot, runner/matrix receipts, and independent assessor action.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py")
+s=p.read_text()
+if "FAULTFIX_FIXTURE_SHA256" not in s:
+ s=s.replace("IDENTITY = {", "FAULTFIX_FIXTURE_SHA256 = \"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\"\nIDENTITY = {")
+helper = '"'"''"'"''"'"'
+def validate_fault_run(report_row: dict, run: dict, pins: dict) -> dict:
+    """Check one current fault run and its independent diagnostic assessor."""
+    report_path=report_row["path"]
+    report=read_json(report_path)
+    fault=report.get("fault_case")
+    expected_type={"trace_cap":"TRACE_CAP","collector_sink_failure":"COLLECTOR_SINK_FAILURE"}.get(fault)
+    if expected_type is None or report.get("failure_case")!=fault or report.get("failure_type")!=expected_type:
+        raise Pending("failure_teardown:fault_type_or_case_mismatch")
+    if report.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or report.get("build_manifest_sha256")!=pins["build_manifest_sha256"]:
+        raise Pending("failure_teardown:report_identity_mismatch")
+    if (report.get("complete") is not True or report.get("error") is not None or
+        report.get("fault_triggered") is not True or report.get("helper_teardown_complete") is not True or
+        report.get("worker_teardown_complete") is not True or report.get("partial_evidence_retained") is not True):
+        raise Pending("failure_teardown:intentional_fault_or_teardown_incomplete")
+    if report.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:fixture_snapshot_mismatch")
+    executed=[x for x in report.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(executed)!=1 or executed[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:executed_fixture_snapshot_missing")
+    rounds=report.get("sequential_rounds")
+    if not isinstance(rounds,list) or len(rounds)!=1:
+        raise Pending("failure_teardown:requires_one_fault_round")
+    row=rounds[0]; worker=row.get("worker_before_runtime_done",{}); idx=row.get("trace_index_before_runtime_done",{})
+    if (worker.get("fault_case")!=fault or worker.get("trace_complete") is not False or
+        worker.get("trace_status")=="complete" or worker.get("status")!="incomplete" or
+        type(worker.get("attempted_event_count")) is not int or type(worker.get("written_event_count")) is not int or
+        worker["attempted_event_count"]<=worker["written_event_count"] or idx.get("complete") is not False or
+        idx.get("written_events")!=worker.get("written_event_count")):
+        raise Pending("failure_teardown:intentional_incomplete_trace_not_proven")
+    if fault=="trace_cap":
+        if worker.get("attempted_event_count")!=50000 or "TRACE_STORAGE_CAP_EXCEEDED" not in idx.get("failure_reasons",[]):
+            raise Pending("failure_teardown:trace_cap_fault_not_observed")
+    elif worker.get("attempted_event_count")!=1000:
+        raise Pending("failure_teardown:collector_sink_fault_event_count_mismatch")
+    late=row.get("late_receipt",{}); retention=row.get("retention_integrity",{}).get("audit",{})
+    if (row.get("helper_receipt_settled") is not True or row.get("helper_receipt_incomplete") is not True or
+        late.get("status")!="INCOMPLETE" or late.get("trace_complete") is not False or
+        late.get("resources_complete") is not True or late.get("archive_complete") is not True or
+        late.get("final_workspace_cleanup") is not False or late.get("retained_chunks_complete") is not True or
+        type(late.get("retained_chunk_count")) is not int or late.get("retained_chunk_count")<1 or
+        row.get("partial_workspace_retained") is not True or row.get("workspace_removed_after_receipt") is not False or
+        retention.get("complete") is not True):
+        raise Pending("failure_teardown:incomplete_receipt_or_retention_audit_missing")
+    runner=read_bound_json(run.get("runner_receipt",{}))
+    if runner.get("passed") is not True or runner.get("exit_code")!=0 or runner.get("drains_done") is not True:
+        raise Pending("failure_teardown:runner_receipt_failed")
+    rr=runner.get("result",{})
+    if (rr.get("fault_case")!=fault or rr.get("failure_case")!=fault or rr.get("failure_type")!=expected_type or
+        rr.get("fault_triggered") is not True or rr.get("complete") is not True or rr.get("error") is not None or
+        rr.get("helper_teardown_complete") is not True or rr.get("worker_teardown_complete") is not True or
+        rr.get("partial_evidence_retained") is not True or rr.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        rr.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or rr.get("build_manifest_sha256")!=pins["build_manifest_sha256"]):
+        raise Pending("failure_teardown:runner_report_disagrees")
+    runner_fixture=[x for x in rr.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(runner_fixture)!=1 or runner_fixture[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:runner_fixture_snapshot_mismatch")
+    matrix=read_bound_json(run.get("matrix_receipt",{}))
+    if matrix.get("status")!="SCENARIO_COMPLETE" or matrix.get("scenario_id")!="failure-"+fault or matrix.get("passed_count")!=1:
+        raise Pending("failure_teardown:matrix_scenario_not_complete")
+    fixture_path=bind(run.get("fixture_source",{}))
+    if digest(fixture_path)!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:local_fixture_source_hash_mismatch")
+    stdout_row=run.get("assessor_stdout",{}); stdout_path=bind(stdout_row)
+    exit_doc=read_bound_json(run.get("assessor_exit",{})); terminal=read_bound_json(run.get("assessor_terminal",{}))
+    assessment=read_json(stdout_row["path"]); build=read_json(BUILD_PATH)
+    if bind(run.get("assessor_script",{})) is None: raise Pending("failure_teardown:assessor_script_missing")
+    ab=assessment.get("fixture_build_bindings",{})
+    if (assessment.get("status")!="PASSED_DIAGNOSTIC_ONLY" or
+        assessment.get("qualification_state")!="DIAGNOSTIC_ONLY_NOT_QUALIFICATION" or
+        assessment.get("error") is not None or assessment.get("failure_reasons")!=[] or
+        assessment.get("main_admission") is not False or
+        ab.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or
+        ab.get("build_manifest_sha256")!=pins["build_manifest_sha256"] or
+        ab.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        ab.get("helper_sha256")!=build.get("extension_sha256") or ab.get("launcher_sha256")!=build.get("launcher_sha256")):
+        raise Pending("failure_teardown:independent_assessor_identity_or_diagnostic_result")
+    outcomes=assessment.get("terminal_outcomes",{})
+    if (outcomes.get("guest_exit_code")!=0 or outcomes.get("container_exit_code")!=0 or
+        outcomes.get("runner_passed") is not True or outcomes.get("matrix_status")!="SCENARIO_COMPLETE"):
+        raise Pending("failure_teardown:assessor_terminal_outcomes_mismatch")
+    if (exit_doc.get("exit_code")!=0 or exit_doc.get("stdout_sha256")!=digest(stdout_path) or
+        terminal.get("status")!="SUCCEEDED" or terminal.get("exit_code")!=0 or
+        terminal.get("action_id")!=Path(run["assessor_terminal"]["path"]).parent.name):
+        raise Pending("failure_teardown:assessor_action_receipt_or_output_digest_mismatch")
+    argv=terminal.get("argv",[])
+    if run["assessor_script"]["path"] not in argv or not any(str(a).endswith("assess_warm_run_faultfix_v1.py") for a in argv):
+        raise Pending("failure_teardown:assessor_script_not_action_input")
+    output_dir=Path(report_path).parents[3].as_posix()
+    if output_dir not in argv:
+        raise Pending("failure_teardown:assessor_did_not_assess_bound_run")
+    return {"fault_case":fault,"failure_type":expected_type,"report_sha256":report_row["sha256"],
+            "assessor_status":assessment["status"],"fixture_sha256":FAULTFIX_FIXTURE_SHA256}
+
+'"'"''"'"''"'"'
+marker="def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None = None) -> None:"
+if "def validate_fault_run(" not in s: s=s.replace(marker,helper+marker)
+start=s.index('"'"'    elif cat == "failure_teardown":'"'"')
+end=s.index('"'"'    elif cat == "archive_identity":'"'"',start)
+new='"'"''"'"''"'"'    elif cat == "failure_teardown":
+        if len(docs) != 2:
+            raise Pending(cat + ":requires_corrected_trace_cap_and_sink_failure_reports")
+        bindings=(entry or {}).get("run_bindings",[])
+        if len(bindings)!=2:
+            raise Pending(cat + ":requires_independent_fault_assessment_bindings")
+        outcomes=[validate_fault_run(row,b,pins) for row,b in zip(reports,bindings)]
+        if {x["fault_case"] for x in outcomes}!={"trace_cap","collector_sink_failure"}:
+            raise Pending(cat + ":fault_cases_incomplete")
+'"'"''"'"''"'"'
+s=s[:start]+new+s[end:]
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:38.490348+00:00 · **UTC completion:** 2026-11-03T02:07:38.513592+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/468fa40002c64118a72acd00e8974fe3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5622a35dc277439082fafe327b5b5080</summary>
+
+**Why:** Update canonical checkpoint with both corrected fault tests independently passed and remaining archive boundary
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json;p=Path("../ENGINEERING-JOURNAL.md");t=p.read_text();a=t.index("**Latest verified checkpoint:**");b=t.index("\n\n",a);new="**Latest verified checkpoint:** the current-build local run set is complete: real Q6, warm ON/OFF (20/20 each), four fresh-process controls, and both corrected intentional-failure tests passed diagnostic assessment. Trace-cap run002 (launch7331a9d382e84824b4f57a45106659a5, assessment75612cd5f08b428d91a2d4dc0ceccaf6) triggered TRACE_CAP, retained partial evidence and completed worker/helper teardown. Collector-sink run001 (launchaed9c47054914750a1c2e7d002d6167a, assessment95722294817342069267c8fd8f5d85e3) likewise triggered COLLECTOR_SINK_FAILURE and passed teardown/retention checks. The original failed trace-cap run001 remains retained and ineligible. All these are DIAGNOSTIC_ONLY, not Lambda campaign admission. Archive closure is still pending and AWS authentication needs renewal. No Lambda invocation occurred. Three byte-identical historical metrics caches were losslessly deduplicated into one verified local gzip (18,550,479 bytes; full decode764,802,755 bytes; originalSHA2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965). Original indexes are unchanged; the three uncompressed paths require explicit restoration before historical-index use. All restore maps and offload receipts reside under evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000. The exact restore command is python3 -B evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py --restore-copy capture (or historical-import, or legacy-historical); it checks archive/index/receipt identities and disk headroom. Root revalidation99334cc9de9c46b88f491a630a4bf3d0 checked all three actual indexes plus full gzip recovery without restoring. Disk limits and production binaries remain unchanged. Discovery, model fitting, confirmation and reserve capture have not started.";p.write_text(t[:a]+new+t[b:]);print(json.dumps({"local_run_set_complete":True,"archive_closure_complete":False,"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:07:54.815758+00:00 · **UTC completion:** 2026-11-03T02:07:54.865142+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5622a35dc277439082fafe327b5b5080/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ca9fedda33b74c5dab63237854613d79</summary>
+
+**Why:** Match intentional fault trace semantics: trace cap stops before all attempted writes; collector-sink fault completes its 1000 local writes but helper receipt remains incomplete.
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py")
+s=p.read_text().replace("""        worker["attempted_event_count"]<=worker["written_event_count"] or idx.get("complete") is not False or
+""","""        worker["written_event_count"]<=0 or worker["written_event_count"]>worker["attempted_event_count"] or idx.get("complete") is not False or
+""")
+s=s.replace("""    if fault=="trace_cap":
+        if worker.get("attempted_event_count")!=50000 or "TRACE_STORAGE_CAP_EXCEEDED" not in idx.get("failure_reasons",[]):
+            raise Pending("failure_teardown:trace_cap_fault_not_observed")
+    elif worker.get("attempted_event_count")!=1000:
+        raise Pending("failure_teardown:collector_sink_fault_event_count_mismatch")
+""","""    if fault=="trace_cap":
+        if worker.get("attempted_event_count")!=50000 or worker.get("written_event_count")>=50000 or "TRACE_STORAGE_CAP_EXCEEDED" not in idx.get("failure_reasons",[]):
+            raise Pending("failure_teardown:trace_cap_fault_not_observed")
+    elif worker.get("attempted_event_count")!=1000 or worker.get("written_event_count")!=1000:
+        raise Pending("failure_teardown:collector_sink_fault_event_count_mismatch")
+""")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:03.906749+00:00 · **UTC completion:** 2026-11-03T02:08:03.930407+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ca9fedda33b74c5dab63237854613d79/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e7c62082901147d283ec49ac0926a220</summary>
+
+**Why:** Validate both actual terminal fault reports and independent assessor chains against the new candidate logic without modifying a candidate or gate.
+
+**Command:**
+
+~~~sh
+python3 -c 'import sys,hashlib
+sys.dont_write_bytecode=True
+from pathlib import Path
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py")
+ns={"__file__":str(p)}
+exec(compile(p.read_text(),str(p),"exec"),ns)
+ROOT=Path(".")
+def bind(rel):
+ b=(ROOT/rel).read_bytes()
+ return {"path":rel,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+pins={"source_freeze_sha256":"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039","build_manifest_sha256":"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715"}
+base="evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/"
+run_bindings=[]; reports=[]
+for fault, dirname, action in [
+ ("trace_cap","failure-trace_cap-run002-output","75612cd5f08b428d91a2d4dc0ceccaf6"),
+ ("collector_sink_failure","failure-collector_sink_failure-run001-output","95722294817342069267c8fd8f5d85e3")]:
+ out=base+dirname
+ report=out+"/scenario/failure-"+fault+"/capture/report.json"
+ reports.append(bind(report))
+ run_bindings.append({"report_path":report,
+  "runner_receipt":bind(out+"/scenario/failure-"+fault+"/runner-receipt.json"),
+  "matrix_receipt":bind(out+"/scenario/matrix-receipt.json"),
+  "fixture_source":bind(base+"input-bundle-faultfix-v1/pressure_fixture.py"),
+  "assessor_script":bind(base+"assess_warm_run_faultfix_v1.py"),
+  "assessor_stdout":bind("evidence/actions/"+action+"/command.stdout.log"),
+  "assessor_exit":bind("evidence/actions/"+action+"/command-exit.json"),
+  "assessor_terminal":bind("evidence/actions/"+action+"/terminal.json")})
+print(ns["validate_fault_run"](reports[0],run_bindings[0],pins))
+print(ns["validate_fault_run"](reports[1],run_bindings[1],pins))
+ns["check_report"]("failure_teardown",reports,pins,{"run_bindings":run_bindings})
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:09.919354+00:00 · **UTC completion:** 2026-11-03T02:08:09.961718+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e7c62082901147d283ec49ac0926a220/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b0e55a4ef4014114be285b751295bf03</summary>
+
+**Why:** Check whether authorized Edinburgh AWS identity can resume evidence archival after local diagnostic completion
+
+**Command:**
+
+~~~sh
+aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 5 --query '{Account:Account,Arn:Arn}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:15.797555+00:00 · **UTC completion:** 2026-11-03T02:08:17.212257+00:00
+
+**Actual status:** FAILED; **exit code:** 255
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['aws', 'sts', 'get-caller-identity', '--profile', 'edinburgh-shyam', '--region', 'us-west-1', '--cli-connect-timeout', '5', '--cli-read-timeout', '5', '--query', '{Account:Account,Arn:Arn}']' returned non-zero exit status 255.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b0e55a4ef4014114be285b751295bf03/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 37775d61fc3a4c8195be6d9156af23cf</summary>
+
+**Why:** Update existing regressions to keep the old failed trace-cap attempt rejected under the corrected fault schema.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py")
+s=p.read_text()
+s=s.replace("""try: ns['"'"'check_report'"'"']('"'"'failure_teardown'"'"',[{'"'"'path'"'"':str(r),'"'"'bytes'"'"':len(b),'"'"'sha256'"'"':hashlib.sha256(b).hexdigest()}],pins)
+except ns['"'"'Pending'"'"'] as e: assert '"'"'trace_cap_prefix_failure_has_incomplete_worker_teardown'"'"' in str(e)
+else: raise AssertionError('"'"'prefix failure must not qualify as trace-cap teardown evidence'"'"')
+""","""try: ns['"'"'validate_fault_run'"'"']({'"'"'path'"'"':str(r),'"'"'bytes'"'"':len(b),'"'"'sha256'"'"':hashlib.sha256(b).hexdigest()},{},pins)
+except ns['"'"'Pending'"'"'] as e: assert '"'"'intentional_fault_or_teardown_incomplete'"'"' in str(e)
+else: raise AssertionError('"'"'prefix failure must not qualify as trace-cap teardown evidence'"'"')
+""")
+s=s.replace('"'"'"failure_teardown:trace_cap_prefix_failure_has_incomplete_worker_teardown",'"'"','"'"'"failure_teardown:requires_corrected_trace_cap_and_sink_failure_reports",'"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:20.936163+00:00 · **UTC completion:** 2026-11-03T02:08:20.958257+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/37775d61fc3a4c8195be6d9156af23cf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 74798f741f8b4f3bbf3c66333bdbd131</summary>
+
+**Why:** Test corrected two-fault assessment chains against both terminal outputs while retaining pending status for old evidence.
+
+**Command:**
+
+~~~sh
+sh -c 'cat >> evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py <<'"'"'EOF'"'"'
+
+class CurrentFaultEvidenceTests(unittest.TestCase):
+    def test_both_corrected_faults_bind_reports_fixture_and_assessor_actions(self):
+        script = """import sys,hashlib
+sys.dont_write_bytecode=True
+from pathlib import Path
+p=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py'"'"')
+ns={'"'"'__file__'"'"':str(p)}
+exec(compile(p.read_text(),str(p),'"'"'exec'"'"'),ns)
+root=Path('"'"'.'"'"')
+def bind(rel):
+ b=(root/rel).read_bytes()
+ return {'"'"'path'"'"':rel,'"'"'bytes'"'"':len(b),'"'"'sha256'"'"':hashlib.sha256(b).hexdigest()}
+pins={'"'"'source_freeze_sha256'"'"':'"'"'0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039'"'"','"'"'build_manifest_sha256'"'"':'"'"'0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715'"'"'}
+base='"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/'"'"'
+reports=[]; runs=[]
+for fault,dirname,action in [('"'"'trace_cap'"'"','"'"'failure-trace_cap-run002-output'"'"','"'"'75612cd5f08b428d91a2d4dc0ceccaf6'"'"'),('"'"'collector_sink_failure'"'"','"'"'failure-collector_sink_failure-run001-output'"'"','"'"'95722294817342069267c8fd8f5d85e3'"'"')]:
+ out=base+dirname; report=out+'"'"'/scenario/failure-'"'"'+fault+'"'"'/capture/report.json'"'"'; reports.append(bind(report))
+ runs.append({'"'"'report_path'"'"':report,'"'"'runner_receipt'"'"':bind(out+'"'"'/scenario/failure-'"'"'+fault+'"'"'/runner-receipt.json'"'"'),'"'"'matrix_receipt'"'"':bind(out+'"'"'/scenario/matrix-receipt.json'"'"'),'"'"'fixture_source'"'"':bind(base+'"'"'input-bundle-faultfix-v1/pressure_fixture.py'"'"'),'"'"'assessor_script'"'"':bind(base+'"'"'assess_warm_run_faultfix_v1.py'"'"'),'"'"'assessor_stdout'"'"':bind('"'"'evidence/actions/'"'"'+action+'"'"'/command.stdout.log'"'"'),'"'"'assessor_exit'"'"':bind('"'"'evidence/actions/'"'"'+action+'"'"'/command-exit.json'"'"'),'"'"'assessor_terminal'"'"':bind('"'"'evidence/actions/'"'"'+action+'"'"'/terminal.json'"'"')})
+ns['"'"'check_report'"'"']('"'"'failure_teardown'"'"',reports,pins,{'"'"'run_bindings'"'"':runs})
+"""
+        p = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT,
+                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                           text=True, capture_output=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+
+    def test_old_failed_tracecap_and_current_single_fault_remain_pending(self):
+        old=ROOT/"evidence/qualification/repaired-instrument-warm-protocol-v2/failure-trace_cap-run001-output/scenario/failure-trace_cap/capture/report.json"
+        p=subprocess.run([sys.executable,"-B",str(SCRIPT),str((ROOT/"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v1.json").relative_to(ROOT))],
+                         cwd=ROOT,env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1"),
+                         text=True,capture_output=True)
+        self.assertEqual(p.returncode,2)
+        body=json.loads(p.stdout)
+        self.assertEqual(body["candidate_status"],"PENDING_EVIDENCE_OR_VALIDATION")
+        self.assertIn("missing_reports:archive_identity",body["pending_reasons"])
+        self.assertFalse(body["canonical_receipt_written"])
+
+EOF'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:29.250657+00:00 · **UTC completion:** 2026-11-03T02:08:29.259116+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/74798f741f8b4f3bbf3c66333bdbd131/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0caa1fa5fb5d46f0aafa0f308533789a</summary>
+
+**Why:** Expand isolated diagnostic inventory route to exactly the two terminal fixed-fault outputs
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py").write_text("\"\"\"Prepare exact inventories for two fixed, successful-but-incomplete diagnostic fault runs.\"\"\"\nfrom __future__ import annotations\nimport argparse,hashlib,json,os,re,stat,time,uuid\nfrom pathlib import Path\n\nHERE=Path(__file__).resolve().parent\nNAMESPACE=\"fault-diagnostic-output-preservation-v1\"\nCOMMON=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1\")\nASSESSOR_REL=COMMON/\"assess_warm_run_faultfix_v1.py\"\nASSESSOR_SHA256=\"8e2af36a0c390ba19c4e89b83422d233025ef0ac6faa410e370048d20c67c0b6\"\nFIXTURE_SHA256=\"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\"\nBUILD_SHA256=\"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\"\nIMAGE=\"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\"\nHELPER_SHA256=\"8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9\"\nPROBE_SHA256=\"b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01\"\nARCHIVE_CORE_SHA256=\"76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f\"\nSELECTED_SCOPE=\"uploaded-bodies-and-verified-copies\"\nROOT_REVIEW_STATUS=\"ROOT_APPROVED_DIAGNOSTIC_FAULT_ARCHIVE\"\nMAX_FILES=600\nMAX_BYTES=512*1024**2\nMAX_JSON=32*1024**2\nHEX64=re.compile(r\"[0-9a-f]{64}\\Z\")\nACTION_RE=re.compile(r\"[0-9a-f]{32}\\Z\")\nCONFIGS={\n \"trace_cap\":{\n  \"run_id\":\"failure-trace_cap-run002\",\"scenario_id\":\"failure-trace_cap\",\"fault_case\":\"trace_cap\",\n  \"failure_type\":\"TRACE_CAP\",\"attempted_events\":50000,\"written_events\":23831,\n  \"source_rel\":COMMON/\"failure-trace_cap-run002-output\",\"work_rel\":COMMON/\"failure-trace_cap-run002-work\",\n  \"host_action\":\"7331a9d382e84824b4f57a45106659a5\",\"assessor_action\":\"75612cd5f08b428d91a2d4dc0ceccaf6\",\n  \"listed_files\":113,\"listed_bytes\":22906198},\n \"collector_sink_failure\":{\n  \"run_id\":\"failure-collector_sink_failure-run001\",\"scenario_id\":\"failure-collector_sink_failure\",\n  \"fault_case\":\"collector_sink_failure\",\"failure_type\":\"COLLECTOR_SINK_FAILURE\",\n  \"attempted_events\":1000,\"written_events\":1000,\n  \"source_rel\":COMMON/\"failure-collector_sink_failure-run001-output\",\n  \"work_rel\":COMMON/\"failure-collector_sink_failure-run001-work\",\n  \"host_action\":\"aed9c47054914750a1c2e7d002d6167a\",\n  \"assessor_action\":\"95722294817342069267c8fd8f5d85e3\",\n  \"listed_files\":114,\"listed_bytes\":18942169},\n}\n\nclass PreparationError(RuntimeError):pass\ndef need(ok,code):\n if not ok:raise PreparationError(code)\ndef sha(path):\n h=hashlib.sha256()\n with Path(path).open(\"rb\") as f:\n  for block in iter(lambda:f.read(1024*1024),b\"\"):h.update(block)\n return h.hexdigest()\ndef read_json(path,cap=MAX_JSON):\n p=Path(path);need(not p.is_symlink() and p.is_file() and p.stat().st_size<=cap,\"JSON_UNSAFE_OR_OVERSIZE:\"+str(p))\n try:return json.loads(p.read_text())\n except Exception as e:raise PreparationError(\"JSON_INVALID:\"+str(p)) from e\ndef identity(path):\n st=Path(path).lstat()\n need(stat.S_ISREG(st.st_mode) and st.st_nlink==1,\"SOURCE_MEMBER_TYPE_OR_LINK:\"+str(path))\n return {\"bytes\":st.st_size,\"mode\":st.st_mode&0o777,\"dev\":st.st_dev,\"inode\":st.st_ino,\"mtime_ns\":st.st_mtime_ns}\ndef config_for_scenario(scenario):\n for cfg in CONFIGS.values():\n  if cfg[\"scenario_id\"]==scenario:return cfg\n raise PreparationError(\"SCENARIO_NOT_IN_FIXED_FAULT_ALLOWLIST\")\ndef config_for_run(run_id):\n for cfg in CONFIGS.values():\n  if cfg[\"run_id\"]==run_id:return cfg\n raise PreparationError(\"RUN_NOT_IN_FIXED_FAULT_ALLOWLIST\")\ndef inventory(source,cfg):\n hp=source/\"artifact-hashes.tsv\"\n need(not hp.is_symlink() and hp.is_file() and hp.stat().st_size<=MAX_JSON,\"ARTIFACT_HASHES_UNSAFE\")\n listed={}\n for line in hp.read_text().splitlines():\n  parts=line.split(\"  \",1);need(len(parts)==2 and HEX64.fullmatch(parts[0]),\"ARTIFACT_HASH_ROW\")\n  raw=parts[1];need(raw.startswith(\"./\") and raw!=\"./\",\"ARTIFACT_HASH_PATH\")\n  rel=raw[2:];p=Path(rel)\n  need(not p.is_absolute() and \"..\" not in p.parts and p.as_posix()==rel and rel not in listed,\"ARTIFACT_HASH_PATH\")\n  listed[rel]=parts[0]\n paths=list(source.rglob(\"*\"));need(not any(p.is_symlink() for p in paths),\"SOURCE_TREE_SYMLINK\")\n files=sorted((p for p in paths if p.is_file()),key=lambda p:p.relative_to(source).as_posix())\n names={p.relative_to(source).as_posix() for p in files}\n need(names==set(listed)|{\"artifact-hashes.tsv\",\"results-copy-status.json\"},\"SOURCE_FILE_SET\")\n st=source.lstat();need(stat.S_ISDIR(st.st_mode),\"SOURCE_ROOT_TYPE\")\n rows=[];total=0;listed_bytes=0\n for p in files:\n  rel=p.relative_to(source).as_posix();before=identity(p);digest=sha(p);after=identity(p)\n  need(before==after,\"SOURCE_MEMBER_CHANGED_WHILE_HASHING:\"+rel)\n  if rel in listed:\n   need(digest==listed[rel],\"ARTIFACT_HASH_MISMATCH:\"+rel);listed_bytes+=before[\"bytes\"]\n  rows.append({\"path\":rel,**before,\"sha256\":digest});total+=before[\"bytes\"]\n  need(total<=MAX_BYTES and len(rows)<=MAX_FILES,\"SOURCE_CAP\")\n need(len(listed)==cfg[\"listed_files\"] and listed_bytes==cfg[\"listed_bytes\"],\"PINNED_LISTED_INVENTORY\")\n return rows,total,listed_bytes,{\"dev\":st.st_dev,\"inode\":st.st_ino,\"mode\":st.st_mode&0o777,\"mtime_ns\":st.st_mtime_ns},sha(hp)\ndef verify_launch(root,cfg):\n root=Path(root).resolve(strict=True);aid=cfg[\"host_action\"]\n need(ACTION_RE.fullmatch(aid),\"HOST_ACTION_ID\")\n rp=root/\"evidence/actions\"/aid/\"terminal.json\";rec=read_json(rp)\n script=root/cfg[\"work_rel\"]/\"launch-reviewed.sh\"\n need(not script.is_symlink() and script.is_file(),\"HOST_LAUNCH_SCRIPT\")\n argv=[\"bash\",(cfg[\"work_rel\"]/\"launch-reviewed.sh\").as_posix()]\n need(rec.get(\"action_id\")==aid and rec.get(\"operation\")==\"engineering-command\"\n  and rec.get(\"cwd\")==str(root) and rec.get(\"argv\")==argv\n  and rec.get(\"status\")==\"SUCCEEDED\" and rec.get(\"exit_code\")==0,\"HOST_LAUNCH_RECEIPT\")\n return {\"action_id\":aid,\"receipt_sha256\":sha(rp),\n  \"script_rel\":(cfg[\"work_rel\"]/\"launch-reviewed.sh\").as_posix(),\"script_sha256\":sha(script)}\ndef _assessment(root,source,cfg,artifact_sha,listed_bytes):\n root=Path(root).resolve(strict=True);aid=cfg[\"assessor_action\"];ap=root/\"evidence/actions\"/aid\n term=read_json(ap/\"terminal.json\");script=root/ASSESSOR_REL\n need(not script.is_symlink() and script.is_file() and sha(script)==ASSESSOR_SHA256,\"ASSESSOR_SOURCE_PIN\")\n argv=[\"python3\",\"-B\",ASSESSOR_REL.as_posix(),cfg[\"source_rel\"].as_posix()]\n need(term.get(\"action_id\")==aid and term.get(\"operation\")==\"engineering-command\"\n  and term.get(\"cwd\")==str(root) and term.get(\"argv\")==argv\n  and term.get(\"status\")==\"SUCCEEDED\" and term.get(\"exit_code\")==0,\"ASSESSOR_ACTION_TERMINAL\")\n op=ap/\"command.stdout.log\";raw=op.read_bytes();need(len(raw)<=MAX_JSON,\"ASSESSOR_OUTPUT_CAP\")\n try:d=json.loads(raw)\n except Exception as e:raise PreparationError(\"ASSESSOR_JSON_INVALID\") from e\n inv=d.get(\"artifact_inventory\",{});binding=d.get(\"fixture_build_bindings\",{})\n outcomes=d.get(\"terminal_outcomes\",{});scenario=d.get(\"scenario\",{})\n need(d.get(\"status\")==\"PASSED_DIAGNOSTIC_ONLY\" and d.get(\"error\") is None\n  and d.get(\"failure_reasons\")==[] and d.get(\"main_admission\") is False\n  and d.get(\"qualification_state\")==\"DIAGNOSTIC_ONLY_NOT_QUALIFICATION\",\"ASSESSOR_DISPOSITION\")\n need(d.get(\"output_directory\")==str(root/cfg[\"source_rel\"])\n  and d.get(\"assessment_scope\")==\"offline single-output diagnostic; synthetic fixture is never main admission\",\"ASSESSOR_SCOPE\")\n need(binding.get(\"fixture_sha256\")==FIXTURE_SHA256 and binding.get(\"build_manifest_sha256\")==BUILD_SHA256\n  and binding.get(\"container_image\")==IMAGE,\"ASSESSOR_BINDINGS\")\n need(inv.get(\"manifest_sha256\")==artifact_sha and inv.get(\"listed_files\")==cfg[\"listed_files\"]\n  and inv.get(\"listed_bytes\")==listed_bytes\n  and inv.get(\"unlisted_sidecars\")==[\"artifact-hashes.tsv\",\"results-copy-status.json\"]\n  and inv.get(\"host_assessment_optional_and_untrusted\") is False,\"ASSESSOR_INVENTORY_BINDING\")\n need(scenario.get(\"id\")==cfg[\"scenario_id\"] and scenario.get(\"requested_rounds\")==1\n  and scenario.get(\"actual_rounds\")==1 and scenario.get(\"round_sequence\")==[1]\n  and scenario.get(\"fresh_process\") is True and scenario.get(\"trace_mode\")==\"on\",\"ASSESSOR_ROUND_BINDING\")\n need(outcomes.get(\"container_exit_code\")==0 and outcomes.get(\"guest_exit_code\")==0\n  and outcomes.get(\"guest_receipt_status\")==\"GUEST_RUN_SUCCEEDED\"\n  and outcomes.get(\"matrix_status\")==\"SCENARIO_COMPLETE\" and outcomes.get(\"matrix_passed_count\")==1\n  and outcomes.get(\"output_copy_status\")==\"COPIED\" and outcomes.get(\"runner_exit_code\")==0\n  and outcomes.get(\"runner_passed\") is True and outcomes.get(\"workload_started\") is True\n  and outcomes.get(\"host_assessment_sidecar_used\") is False,\"ASSESSOR_TERMINAL\")\n pressure=d.get(\"pressure\",{});rounds=pressure.get(\"rounds\",[])\n need(pressure.get(\"status\")==\"COMPLETE_ALL_REQUESTED_ROUNDS\" and len(rounds)==1\n  and rounds[0].get(\"round\")==1 and rounds[0].get(\"passed\") is True,\"ASSESSOR_PRESSURE\")\n return {\"action_id\":aid,\"receipt_sha256\":sha(ap/\"terminal.json\"),\n  \"stdout_sha256\":sha(op),\"assessment_source_sha256\":ASSESSOR_SHA256,\n  \"status\":d[\"status\"],\"qualification_state\":d[\"qualification_state\"],\n  \"failure_reasons\":[],\"main_admission\":False,\"scenario\":scenario,\n  \"pressure_status\":pressure[\"status\"],\"manifest_sha256\":artifact_sha}\ndef verify_output(root,source,cfg):\n root=Path(root).resolve(strict=True);source=Path(source)\n need(source==root/cfg[\"source_rel\"] and not source.is_symlink() and source.is_dir(),\"SOURCE_PATH_PIN\")\n need((source/\"container-exit-code.txt\").read_text().strip()==\"0\"\n  and (source/\"guest-exit-code.txt\").read_text().strip()==\"0\",\"OUTER_EXIT_CODES\")\n guest=read_json(source/\"guest-exit-receipt.json\");copy=read_json(source/\"results-copy-status.json\")\n matrix=read_json(source/\"scenario/matrix-receipt.json\")\n runner=read_json(source/f\"scenario/{cfg['"'"'scenario_id'"'"']}/runner-receipt.json\")\n report=read_json(source/f\"scenario/{cfg['"'"'scenario_id'"'"']}/capture/report.json\")\n need(guest.get(\"status\")==\"GUEST_RUN_SUCCEEDED\" and guest.get(\"classification\")==\"AL2023_WARM_PROTOCOL_LOCAL_FIXTURE_ONLY\"\n  and guest.get(\"container_exit_code\")==0 and guest.get(\"guest_exit_code\")==0\n  and guest.get(\"overlay_members_verified\") is True and guest.get(\"workload_started\") is True\n  and guest.get(\"main_admission\") is False,\"GUEST_TERMINAL\")\n need(copy=={\"container_exit_code\":0,\"copy_exit_code\":0,\"guest_exit_code\":0,\"results_copy_status\":\"COPIED\"},\"COPY_TERMINAL\")\n need(matrix.get(\"passed_count\")==1 and matrix.get(\"scenario_count\")==1\n  and matrix.get(\"scenario_id\")==cfg[\"scenario_id\"] and matrix.get(\"status\")==\"SCENARIO_COMPLETE\"\n  and matrix.get(\"scenarios\")==[{\"id\":cfg[\"scenario_id\"],\"passed\":True}],\"MATRIX_TERMINAL\")\n scenario=runner.get(\"scenario\",{});result=runner.get(\"result\",{})\n need(runner.get(\"exit_code\")==0 and runner.get(\"passed\") is True and runner.get(\"drains_done\") is True\n  and scenario=={\"fault_case\":cfg[\"fault_case\"],\"fresh_process\":True,\"id\":cfg[\"scenario_id\"],\n   \"kind\":\"failure\",\"rounds\":1,\"trace_mode\":\"on\"},\"RUNNER_SUCCESSFUL_DIAGNOSTIC\")\n need(result==report and report.get(\"complete\") is True and report.get(\"error\") is None\n  and report.get(\"fixture_sha256\")==FIXTURE_SHA256 and report.get(\"build_manifest_sha256\")==BUILD_SHA256\n  and report.get(\"container_image\")==IMAGE,\"REPORT_BINDING\")\n need(report.get(\"fault_case\")==cfg[\"fault_case\"] and report.get(\"failure_case\")==cfg[\"fault_case\"]\n  and report.get(\"failure_type\")==cfg[\"failure_type\"] and report.get(\"fault_triggered\") is True\n  and report.get(\"trace_mode\")==\"on\" and report.get(\"fresh_process\") is True\n  and report.get(\"partial_evidence_retained\") is True\n  and report.get(\"worker_teardown_complete\") is True and report.get(\"helper_teardown_complete\") is True,\n  \"TYPED_FAILURE_TERMINAL\")\n worker=report.get(\"worker_before_runtime_done\",{});late=report.get(\"late_receipt\",{})\n ti=report.get(\"trace_index_before_runtime_done\",{});hm=report.get(\"helper_manifest_before_runtime_done\",{})\n need(worker.get(\"status\")==\"incomplete\" and worker.get(\"trace_complete\") is False\n  and worker.get(\"fault_case\")==cfg[\"fault_case\"]\n  and worker.get(\"attempted_event_count\")==cfg[\"attempted_events\"]\n  and worker.get(\"written_event_count\")==cfg[\"written_events\"]\n  and late.get(\"status\")==\"INCOMPLETE\" and late.get(\"trace_complete\") is False\n  and ti.get(\"complete\") is False and hm.get(\"trace_complete\") is False,\n  \"INTENTIONAL_TRACE_INCOMPLETE_PROOF\")\n base=source/f\"scenario/{cfg['"'"'scenario_id'"'"']}/capture/\"\n need(sha(base/\"evidence.json\")==sha(base/\"report.json\"),\"REPORT_EVIDENCE_BYTES\")\n need(read_json(base/\"partial-round-results.json\")==report.get(\"sequential_rounds\")\n  and len(report.get(\"sequential_rounds\",[]))==1,\"PARTIAL_ROUNDS_REPORT_BINDING\")\n return {\"classification\":\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE\",\n  \"scenario_id\":cfg[\"scenario_id\"],\"fault_case\":cfg[\"fault_case\"],\"trace_failure_type\":cfg[\"failure_type\"],\n  \"trace_triggered\":True,\"worker_trace_complete\":False,\"worker_attempted_events\":cfg[\"attempted_events\"],\n  \"worker_written_events\":cfg[\"written_events\"],\"late_receipt_status\":\"INCOMPLETE\",\n  \"guest_status\":\"GUEST_RUN_SUCCEEDED\",\"matrix_status\":\"SCENARIO_COMPLETE\",\"main_admission\":False}\ndef select_members(rows,source,cfg):\n scenario=cfg[\"scenario_id\"];prefix=f\"scenario/{scenario}/capture/uploaded-objects/\"\n copies={f\"scenario/{scenario}/capture/{n}\" for n in\n  (\"telemetry-extension.bin\",\"supplemental-pressure-probe.bin\",\"evidence.json\",\"partial-round-results.json\")}\n bodies=[r for r in rows if r[\"path\"].startswith(prefix) and \"/\" not in r[\"path\"][len(prefix):] and r[\"path\"].endswith(\".body\")]\n selected=bodies+[r for r in rows if r[\"path\"] in copies]\n need(bodies and copies.issubset({r[\"path\"] for r in selected}),\"SELECTED_CONTENT_MISSING\")\n by={r[\"path\"]:r for r in rows};base=f\"scenario/{scenario}/capture/\"\n need(by[base+\"telemetry-extension.bin\"][\"sha256\"]==HELPER_SHA256\n  and by[base+\"supplemental-pressure-probe.bin\"][\"sha256\"]==PROBE_SHA256,\"PINNED_BINARY_COPY\")\n report=read_json(source/(base+\"report.json\"))\n need(read_json(source/(base+\"partial-round-results.json\"))==report.get(\"sequential_rounds\")\n  and len(report.get(\"sequential_rounds\",[]))==1,\"PARTIAL_ROUNDS_NOT_REPORT_DERIVATIVE\")\n need(sha(source/(base+\"evidence.json\"))==sha(source/(base+\"report.json\")),\"EVIDENCE_REPORT_BYTES\")\n return sorted(selected,key=lambda r:r[\"path\"])\ndef review_payload(manifest):\n core={k:v for k,v in manifest.items() if k not in (\"prepared_utc_ns\",\"manifest_id\")}\n return {\"status\":ROOT_REVIEW_STATUS,\"namespace\":NAMESPACE,\"run_id\":manifest[\"run_id\"],\n  \"scenario_id\":manifest[\"scenario_id\"],\n  \"manifest_sha256\":hashlib.sha256(json.dumps(core,sort_keys=True,separators=(\",\",\":\")).encode()).hexdigest(),\n  \"source_rel\":manifest[\"source_rel\"],\"source_dev\":manifest[\"source_dev\"],\"source_inode\":manifest[\"source_inode\"],\n  \"source_bytes\":manifest[\"source_bytes\"],\"file_count\":manifest[\"file_count\"],\n  \"artifact_hash_manifest_sha256\":manifest[\"artifact_hash_manifest_sha256\"],\n  \"terminal\":manifest[\"terminal\"],\"host_launch\":manifest[\"host_launch\"],\n  \"independent_assessment\":manifest[\"independent_assessment\"],\n  \"selected_scope\":manifest[\"selected_scope\"],\"selected_count\":manifest[\"selected_count\"],\n  \"selected_bytes\":manifest[\"selected_bytes\"]}\ndef prepare(root,output_home,scenario_key):\n need(scenario_key in CONFIGS,\"SCENARIO_NOT_IN_FIXED_FAULT_ALLOWLIST\")\n cfg=CONFIGS[scenario_key];root=Path(root).resolve(strict=True);output_home=Path(output_home).resolve()\n source=root/cfg[\"source_rel\"];need(not source.is_symlink() and source.is_dir(),\"SOURCE_NOT_FIXED_OUTPUT\")\n host=verify_launch(root,cfg);terminal=verify_output(root,source,cfg)\n rows,total,listed_bytes,source_ident,artifact_sha=inventory(source,cfg)\n assessment=_assessment(root,source,cfg,artifact_sha,listed_bytes)\n after,after_total,after_listed,after_ident,after_sha=inventory(source,cfg)\n need(rows==after and total==after_total and listed_bytes==after_listed\n  and source_ident==after_ident and artifact_sha==after_sha,\"SOURCE_CHANGED_DURING_INVENTORY\")\n selected=select_members(rows,source,cfg)\n manifest={\"schema_version\":1,\"namespace\":NAMESPACE,\"run_id\":cfg[\"run_id\"],\"scenario_id\":cfg[\"scenario_id\"],\n  \"source_rel\":cfg[\"source_rel\"].as_posix(),\"source_dev\":source_ident[\"dev\"],\"source_inode\":source_ident[\"inode\"],\n  \"source_mode\":source_ident[\"mode\"],\"source_mtime_ns\":source_ident[\"mtime_ns\"],\n  \"host_launch\":host,\"independent_assessment\":assessment,\"fixture_sha256\":FIXTURE_SHA256,\n  \"build_manifest_sha256\":BUILD_SHA256,\"container_image\":IMAGE,\"terminal\":terminal,\n  \"artifact_hash_manifest_sha256\":artifact_sha,\"listed_file_count\":cfg[\"listed_files\"],\n  \"listed_bytes\":listed_bytes,\"files\":rows,\"file_count\":len(rows),\"source_bytes\":total,\n  \"selected_scope\":SELECTED_SCOPE,\"selected_count\":len(selected),\n  \"selected_bytes\":sum(r[\"bytes\"] for r in selected),\"source_modified\":False,\n  \"archive_created\":False,\"cloud_called\":False,\"main_admission\":False,\n  \"prepared_utc_ns\":time.time_ns()}\n out=output_home/\"intents\"/cfg[\"run_id\"]/uuid.uuid4().hex;out.mkdir(parents=True,mode=0o700)\n raw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\n fd=os.open(out/\"manifest.json\",os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n with os.fdopen(fd,\"wb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n dfd=os.open(out,os.O_RDONLY)\n try:os.fsync(dfd)\n finally:os.close(dfd)\n return out,manifest\ndef verify_reviewed_inventory(manifest_path,review_path,root):\n root=Path(root).resolve(strict=True);manifest=read_json(manifest_path)\n need(manifest.get(\"namespace\")==NAMESPACE,\"MANIFEST_NAMESPACE\")\n cfg=config_for_run(manifest.get(\"run_id\"))\n need(manifest.get(\"scenario_id\")==cfg[\"scenario_id\"]\n  and manifest.get(\"terminal\",{}).get(\"classification\")==\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE\",\n  \"MANIFEST_SCOPE\")\n source=root/cfg[\"source_rel\"];terminal=verify_output(root,source,cfg)\n rows,total,listed_bytes,ident,artifact_sha=inventory(source,cfg)\n selected=select_members(rows,source,cfg)\n need(manifest.get(\"selected_scope\")==SELECTED_SCOPE\n  and manifest.get(\"selected_count\")==len(selected)\n  and manifest.get(\"selected_bytes\")==sum(r[\"bytes\"] for r in selected),\"SELECTED_SCOPE_CHANGED\")\n need(rows==manifest.get(\"files\") and total==manifest.get(\"source_bytes\")\n  and len(rows)==manifest.get(\"file_count\") and listed_bytes==manifest.get(\"listed_bytes\")\n  and artifact_sha==manifest.get(\"artifact_hash_manifest_sha256\")\n  and (ident[\"dev\"],ident[\"inode\"],ident[\"mode\"],ident[\"mtime_ns\"])==\n   (manifest.get(\"source_dev\"),manifest.get(\"source_inode\"),manifest.get(\"source_mode\"),manifest.get(\"source_mtime_ns\"))\n  and terminal==manifest.get(\"terminal\"),\"SOURCE_OR_TERMINAL_CHANGED\")\n host=verify_launch(root,cfg);need(host==manifest.get(\"host_launch\"),\"HOST_ACTION_CHANGED\")\n assessment=_assessment(root,source,cfg,artifact_sha,listed_bytes)\n need(assessment==manifest.get(\"independent_assessment\"),\"ASSESSMENT_CHANGED\")\n review=read_json(review_path);expected=review_payload(manifest)\n need(all(review.get(k)==v for k,v in expected.items()),\"ROOT_REVIEW_BINDING\")\n return {\"status\":\"ROOT_REVIEWED_DIAGNOSTIC_SOURCE_VERIFIED\",\"run_id\":cfg[\"run_id\"],\n  \"scenario_id\":cfg[\"scenario_id\"],\"terminal_classification\":terminal[\"classification\"],\n  \"fault_type\":cfg[\"failure_type\"],\"trace_complete\":False,\"source_file_count\":len(rows),\n  \"source_bytes\":total,\"selected_count\":len(selected),\"selected_bytes\":sum(r[\"bytes\"] for r in selected),\n  \"source_modified\":False,\"archive_created\":False,\"cloud_called\":False,\"main_admission\":False}\ndef main():\n p=argparse.ArgumentParser()\n p.add_argument(\"--scenario\",required=True,choices=sorted(CONFIGS))\n a=p.parse_args()\n root=Path(__file__).resolve().parents[3];out,manifest=prepare(root,HERE,a.scenario)\n print(json.dumps({\"status\":\"DIAGNOSTIC_INVENTORY_PREPARED_ROOT_REVIEW_REQUIRED\",\n  \"manifest_path\":str(out/\"manifest.json\"),\"root_review_path\":str(out/\"root-review.json\"),\n  \"run_id\":manifest[\"run_id\"],\"scenario_id\":manifest[\"scenario_id\"],\n  \"terminal_classification\":manifest[\"terminal\"][\"classification\"],\"fault_type\":config_for_run(manifest[\"run_id\"])[\"failure_type\"],\n  \"file_count\":manifest[\"file_count\"],\"source_bytes\":manifest[\"source_bytes\"],\n  \"selected_count\":manifest[\"selected_count\"],\"selected_bytes\":manifest[\"selected_bytes\"],\n  \"source_modified\":False,\"archive_created\":False,\"cloud_called\":False,\"main_admission\":False},sort_keys=True))\nif __name__==\"__main__\":main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:31.467257+00:00 · **UTC completion:** 2026-11-03T02:08:31.490240+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0caa1fa5fb5d46f0aafa0f308533789a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9faaba89e80e415e92cdb69fab25fc7a</summary>
+
+**Why:** Create a copied partial-v2 candidate from both terminal assessed fault runs; preserve v1 and leave archive closure pending.
+
+**Command:**
+
+~~~sh
+python3 -c 'import copy,hashlib,json,pathlib
+src=pathlib.Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v1.json")
+dst=src.with_name("candidate-input-partial-v2.json")
+m=json.loads(src.read_text())
+base=pathlib.Path("evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1")
+def bind(rel):
+ p=pathlib.Path(rel);b=p.read_bytes();return {"path":p.as_posix(),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+reports=[];runs=[]
+for fault,dirname,action in [
+ ("trace_cap","failure-trace_cap-run002-output","75612cd5f08b428d91a2d4dc0ceccaf6"),
+ ("collector_sink_failure","failure-collector_sink_failure-run001-output","95722294817342069267c8fd8f5d85e3")]:
+ out=base/dirname
+ report=out/"scenario"/("failure-"+fault)/"capture/report.json"
+ reports.append(bind(report))
+ runs.append({
+  "report_path":report.as_posix(),
+  "runner_receipt":bind(out/"scenario"/("failure-"+fault)/"runner-receipt.json"),
+  "matrix_receipt":bind(out/"scenario/matrix-receipt.json"),
+  "fixture_source":bind(base/"input-bundle-faultfix-v1/pressure_fixture.py"),
+  "assessor_script":bind(base/"assess_warm_run_faultfix_v1.py"),
+  "assessor_stdout":bind(pathlib.Path("evidence/actions")/action/"command.stdout.log"),
+  "assessor_exit":bind(pathlib.Path("evidence/actions")/action/"command-exit.json"),
+  "assessor_terminal":bind(pathlib.Path("evidence/actions")/action/"terminal.json")
+ })
+m["categories"]["failure_teardown"]={"reports":reports,"run_bindings":runs}
+m["classification"]="PARTIAL_ACTUAL_EVIDENCE_WITH_TWO_ASSESSED_TYPED_FAULTS_NOT_ADMISSION"
+m["missing_categories"]=["archive_identity"]
+m["supersedes_input"]="candidate-input-partial-v1.json"
+m["unchanged_previous_candidate"]=True
+dst.write_text(json.dumps(m,sort_keys=True,indent=2)+"\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:36.904088+00:00 · **UTC completion:** 2026-11-03T02:08:36.930842+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9faaba89e80e415e92cdb69fab25fc7a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 26148672ce48495c87be28e1537298c3</summary>
+
+**Why:** Support exactly both fixed diagnostic fault outputs in the reviewed archive wrapper
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/preserve_diagnostic.py").write_text("\"\"\"Reviewed full-archive writer for the two fixed diagnostic fault outputs.\"\"\"\nfrom __future__ import annotations\nimport argparse,hashlib,json,shutil,subprocess,sys,uuid\nfrom pathlib import Path\nimport boto3\nfrom botocore.config import Config\n\nHERE=Path(__file__).resolve().parent\nROOT=Path(__file__).resolve().parents[3]\nTEMPLATE=HERE.parent/\"warm-output-preservation-template-v1\"\nARCHIVE_CORE_SHA256=\"76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f\"\nif TEMPLATE.is_symlink() or not TEMPLATE.is_dir():raise RuntimeError(\"PINNED_ARCHIVE_CORE_DIRECTORY\")\n_core=TEMPLATE/\"archive_core.py\"\nif _core.is_symlink() or not _core.is_file() or hashlib.sha256(_core.read_bytes()).hexdigest()!=ARCHIVE_CORE_SHA256:\n raise RuntimeError(\"PINNED_ARCHIVE_CORE_SHA\")\nsys.path.insert(0,str(TEMPLATE))\nimport archive_core,prepare_diagnostic\n\nACCOUNT=\"356764711652\"\nPROFILE=\"edinburgh-shyam\"\nREGION=\"us-west-1\"\nBUCKET=\"harsh-lambda-full-v1-356764711652\"\nPREFIX=\"campaigns/lambda-granular-v3-capture-r10/qualification/fault-diagnostic-output-preservation-v1\"\nFLOOR=51539607552\nHEADROOM=64*1024**2\n\ndef sha(path):\n h=hashlib.sha256()\n with Path(path).open(\"rb\") as f:\n  for block in iter(lambda:f.read(1024*1024),b\"\"):h.update(block)\n return h.hexdigest()\ndef read_json(path):\n p=Path(path)\n if p.is_symlink() or not p.is_file() or p.stat().st_size>32*1024**2:raise ValueError(\"REVIEW_RECEIPT_UNSAFE\")\n return json.loads(p.read_text())\ndef require_headroom():\n free=shutil.disk_usage(ROOT).free\n if free<=FLOOR+HEADROOM:raise ValueError(\"HARD_FREE_FLOOR_OR_ARCHIVE_HEADROOM\")\n return free\ndef require_no_users(source):\n r=subprocess.run([\"/usr/sbin/lsof\",\"-nP\",\"-t\",\"+D\",str(source)],capture_output=True,text=True)\n if r.returncode!=1 or r.stdout.strip() or r.stderr.strip():raise ValueError(\"SOURCE_IN_USE_OR_LSOF_FAILED\")\ndef caller_identity(session):\n d=session.client(\"sts\",config=Config(connect_timeout=10,read_timeout=30,\n  retries={\"total_max_attempts\":1})).get_caller_identity()\n if d.get(\"Account\")!=ACCOUNT or not d.get(\"Arn\",\"\").endswith(\":user/harsh\"):raise ValueError(\"AWS_IDENTITY\")\n return {\"account\":ACCOUNT,\"arn_suffix\":\"user/harsh\"}\n\ndef archive_diagnostic(*,s3,manifest_path,review_path,root,run_dir,headroom=require_headroom):\n root=Path(root).resolve(strict=True);manifest_path=Path(manifest_path);review_path=Path(review_path)\n verified=prepare_diagnostic.verify_reviewed_inventory(manifest_path,review_path,root)\n if verified.get(\"terminal_classification\")!=\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE\":\n  raise ValueError(\"DIAGNOSTIC_TERMINAL_REQUIRED\")\n manifest=read_json(manifest_path);review=read_json(review_path)\n cfg=prepare_diagnostic.config_for_run(manifest[\"run_id\"])\n source=root/cfg[\"source_rel\"]\n if source.is_symlink() or not source.is_dir():raise ValueError(\"SOURCE_PATH_CHANGED\")\n require_no_users(source);free_before=headroom()\n rows=manifest[\"files\"];selected=prepare_diagnostic.select_members(rows,source,cfg)\n run_dir=Path(run_dir);run_dir.mkdir(parents=True,mode=0o700,exist_ok=False)\n manifest_file_sha=sha(manifest_path);review_file_sha=sha(review_path)\n key=f\"{PREFIX}/v1/{cfg['"'"'scenario_id'"'"']}/{cfg['"'"'run_id'"'"']}/{uuid.uuid4().hex}/{manifest_file_sha}/output.tar.gz\"\n result=archive_core.archive_output(s3=s3,source=source,rows=rows,\n  source_identity={\"dev\":manifest[\"source_dev\"],\"inode\":manifest[\"source_inode\"],\n   \"mode\":manifest[\"source_mode\"],\"mtime_ns\":manifest[\"source_mtime_ns\"]},\n  bucket=BUCKET,key=key,expected_owner=ACCOUNT,run_dir=run_dir,\n  manifest_sha256=review[\"manifest_sha256\"],manifest_file_sha256=manifest_file_sha,\n  root_review_sha256=review_file_sha,scenario_id=cfg[\"scenario_id\"],run_id=cfg[\"run_id\"],\n  selected_scope=manifest[\"selected_scope\"],selected_count=len(selected),\n  selected_bytes=sum(x[\"bytes\"] for x in selected),\n  identity={\"account\":ACCOUNT,\"arn_suffix\":\"user/harsh\"},headroom=headroom)\n result.update({\"manifest_path\":str(manifest_path),\"review_path\":str(review_path),\n  \"qualification_status\":\"PASSED_DIAGNOSTIC_ONLY_NOT_QUALIFICATION\",\n  \"terminal_classification\":\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE\",\n  \"workload_trace_complete\":False,\"fault_type\":cfg[\"failure_type\"],\"fault_triggered\":True,\n  \"attempted_events\":cfg[\"attempted_events\"],\"written_events\":cfg[\"written_events\"],\n  \"main_admission\":False,\"source_retained\":True,\"local_offload\":False,\"reclaim_authorized\":False,\n  \"independent_assessment_action\":cfg[\"assessor_action\"],\"free_before\":free_before})\n archive_core.write_receipt(run_dir,\"preservation-result.json\",result)\n return result\n\ndef main():\n p=argparse.ArgumentParser()\n p.add_argument(\"--manifest\",required=True,type=Path);p.add_argument(\"--review\",required=True,type=Path)\n p.add_argument(\"--execute-reviewed\",action=\"store_true\");a=p.parse_args()\n if not a.execute_reviewed:p.error(\"requires --execute-reviewed\")\n sys.path.insert(0,str(ROOT/\"python\"))\n from actions import campaign_lock\n with campaign_lock(ROOT):\n  session=boto3.Session(profile_name=PROFILE,region_name=REGION);caller_identity(session)\n  s3=session.client(\"s3\",config=Config(connect_timeout=10,read_timeout=90,\n   retries={\"total_max_attempts\":1}))\n  manifest=read_json(a.manifest);cfg=prepare_diagnostic.config_for_run(manifest[\"run_id\"])\n  run_dir=HERE/\"runs\"/cfg[\"run_id\"]/uuid.uuid4().hex\n  result=archive_diagnostic(s3=s3,manifest_path=a.manifest,review_path=a.review,\n   root=ROOT,run_dir=run_dir)\n  print(json.dumps({\"status\":result[\"status\"],\"qualification_status\":result[\"qualification_status\"],\n   \"terminal_classification\":result[\"terminal_classification\"],\"workload_trace_complete\":False,\n   \"fault_type\":result[\"fault_type\"],\"scenario_id\":result[\"scenario_id\"],\"run_id\":result[\"run_id\"],\n   \"bucket\":result[\"bucket\"],\"key\":result[\"key\"],\"archive_bytes\":result[\"bytes\"],\n   \"archive_sha256\":result[\"sha256\"],\"source_retained\":True,\"local_offload\":False,\n   \"reclaim_authorized\":False},sort_keys=True))\nif __name__==\"__main__\":main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:48.906661+00:00 · **UTC completion:** 2026-11-03T02:08:48.928963+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/26148672ce48495c87be28e1537298c3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9e59ead76dc242648d74cd0a32dbc8bf</summary>
+
+**Why:** Test both exact diagnostic fault inventories, typed-failure separation, root-review gate, and bounded archive wrapper import
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/test_diagnostic_preservation.py").write_text("import os,subprocess,sys,tempfile,unittest\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nHERE=Path(__file__).resolve().parent\nROOT=Path(__file__).resolve().parents[3]\nsys.path.insert(0,str(HERE))\nimport prepare_diagnostic,preserve_diagnostic\nfrom test_archive_core import FakeS3\n\nclass DiagnosticPreservationTests(unittest.TestCase):\n def test_both_fixed_fault_outputs_keep_successful_diagnostic_and_incomplete_trace(self):\n  with tempfile.TemporaryDirectory() as td:\n   for key,fault_type in [(\"trace_cap\",\"TRACE_CAP\"),(\"collector_sink_failure\",\"COLLECTOR_SINK_FAILURE\")]:\n    out,manifest=prepare_diagnostic.prepare(ROOT,Path(td)/key,key)\n    self.assertEqual(manifest[\"terminal\"][\"classification\"],\"PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE\")\n    self.assertEqual(manifest[\"terminal\"][\"trace_failure_type\"],fault_type)\n    self.assertTrue(manifest[\"terminal\"][\"trace_triggered\"])\n    self.assertFalse(manifest[\"terminal\"][\"worker_trace_complete\"])\n    self.assertEqual(manifest[\"independent_assessment\"][\"status\"],\"PASSED_DIAGNOSTIC_ONLY\")\n    self.assertEqual(manifest[\"independent_assessment\"][\"action_id\"],prepare_diagnostic.config_for_run(manifest[\"run_id\"])[\"assessor_action\"])\n    self.assertFalse(manifest[\"main_admission\"]);self.assertFalse(manifest[\"archive_created\"])\n    self.assertFalse((out/\"root-review.json\").exists())\n    self.assertGreater(manifest[\"selected_count\"],4)\n    self.assertEqual(manifest[\"selected_scope\"],prepare_diagnostic.SELECTED_SCOPE)\n\n def test_wrong_typed_fault_is_rejected_for_each_fixed_output(self):\n  for key in prepare_diagnostic.CONFIGS:\n   cfg=dict(prepare_diagnostic.CONFIGS[key])\n   cfg[\"failure_type\"]=\"TRACE_CAP\" if cfg[\"failure_type\"]!=\"TRACE_CAP\" else \"COLLECTOR_SINK_FAILURE\"\n   with self.subTest(key=key):\n    with self.assertRaisesRegex(prepare_diagnostic.PreparationError,\"TYPED_FAILURE_TERMINAL\"):\n     prepare_diagnostic.verify_output(ROOT,ROOT/cfg[\"source_rel\"],cfg)\n\n def test_archive_requires_independent_review_before_s3(self):\n  s3=FakeS3()\n  with tempfile.TemporaryDirectory() as td, patch.object(\n    prepare_diagnostic,\"verify_reviewed_inventory\",side_effect=prepare_diagnostic.PreparationError(\"ROOT_REVIEW_BINDING\")\n  ):\n   with self.assertRaisesRegex(prepare_diagnostic.PreparationError,\"ROOT_REVIEW_BINDING\"):\n    preserve_diagnostic.archive_diagnostic(s3=s3,manifest_path=Path(td)/\"manifest.json\",\n     review_path=Path(td)/\"root-review.json\",root=ROOT,run_dir=Path(td)/\"run\",\n     headroom=lambda:10**12)\n   self.assertEqual(s3.created,[])\n\n def test_writer_cli_imports_pinned_archive_core_without_pythonpath(self):\n  env=os.environ.copy();env.pop(\"PYTHONPATH\",None)\n  result=subprocess.run([sys.executable,str(HERE/\"preserve_diagnostic.py\"),\"--help\"],\n   cwd=ROOT,env=env,text=True,capture_output=True,timeout=10)\n  self.assertEqual(result.returncode,0,result.stderr)\n  self.assertIn(\"--execute-reviewed\",result.stdout)\n\n def test_unknown_run_or_scenario_is_rejected(self):\n  with self.assertRaisesRegex(prepare_diagnostic.PreparationError,\"SCENARIO_NOT_IN_FIXED_FAULT_ALLOWLIST\"):\n   prepare_diagnostic.prepare(ROOT,ROOT/\"unused-test-output\",\"unknown\")\n  with self.assertRaisesRegex(prepare_diagnostic.PreparationError,\"RUN_NOT_IN_FIXED_FAULT_ALLOWLIST\"):\n   prepare_diagnostic.config_for_run(\"other-run\")\n\nif __name__==\"__main__\":unittest.main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:08:57.602542+00:00 · **UTC completion:** 2026-11-03T02:08:57.625338+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9e59ead76dc242648d74cd0a32dbc8bf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 17bac7850afd4d27bdc71c608740a59b</summary>
+
+**Why:** Run source-only tests for both completed diagnostic fault archival routes
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:00.245378+00:00 · **UTC completion:** 2026-11-03T02:09:00.525963+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/fault-diagnostic-output-preservation-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/17bac7850afd4d27bdc71c608740a59b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 22446c2bca9a473c8f2de169c24817ce</summary>
+
+**Why:** Validate the prepared partial current-build candidate with corrected terminal trace-cap and sink-failure diagnostic evidence; no gate changes
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:10.704434+00:00 · **UTC completion:** 2026-11-03T02:09:10.953455+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/22446c2bca9a473c8f2de169c24817ce/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5944a897578841fe972868bfc36044a8</summary>
+
+**Why:** Update candidate regression coverage for the corrected partial-v2 fault pair while keeping v1 immutable
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py")
+s=p.read_text()
+s=s.replace("def test_partial_actual_candidate_has_six_checked_two_pending(self):\n        manifest=ROOT/\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v1.json\"", "def test_partial_v1_remains_six_checked_two_pending(self):\n        manifest=ROOT/\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v1.json\"")
+needle="class CurrentFaultEvidenceTests(unittest.TestCase):\n"
+insert="""class CurrentFaultEvidenceTests(unittest.TestCase):
+    def test_partial_v2_checks_seven_categories_and_only_archive_is_pending(self):
+        manifest=ROOT/\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json\"
+        p=subprocess.run([sys.executable,\"-B\",str(SCRIPT),str(manifest.relative_to(ROOT))],
+                         cwd=ROOT,env=dict(os.environ,PYTHONDONTWRITEBYTECODE=\"1\"),
+                         text=True,capture_output=True)
+        self.assertEqual(p.returncode,2)
+        body=json.loads(p.stdout)
+        self.assertEqual(body[\"candidate_status\"],\"PENDING_EVIDENCE_OR_VALIDATION\")
+        self.assertEqual(set(body[\"categories_checked\"]),{
+            \"actual_bootstrap_full_trace\",\"warm_trace_on\",\"warm_trace_off\",\"fresh_controls\",
+            \"whole_memory_scope\",\"producer_wait\",\"failure_teardown\"})
+        self.assertEqual(body[\"pending_reasons\"],[\"missing_reports:archive_identity\"])
+        self.assertFalse(body[\"canonical_receipt_written\"])
+        self.assertFalse(body[\"main_campaign_admitted\"])
+
+"""
+s=s.replace(needle,insert)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:22.690288+00:00 · **UTC completion:** 2026-11-03T02:09:22.711984+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5944a897578841fe972868bfc36044a8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0652ccc30b2f4af3a568bfdf03c2f041</summary>
+
+**Why:** Document actual corrected typed-fault evidence bindings and pending status semantics for candidate v2
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md")
+s=p.read_text()
+s += "\n\n## Typed fault evidence\n\nThe `failure_teardown` category requires one corrected TRACE_CAP output and one COLLECTOR_SINK_FAILURE output, plus per-run runner, matrix, fixture-source, and independent assessor action bindings. The validator checks the exact current fixture hash, expected typed fault, intentionally incomplete trace/index, settled incomplete receipt, retained workspace audit, complete worker/helper teardown, and `PASSED_DIAGNOSTIC_ONLY` assessor result. A failed prefix-retirement attempt is not eligible. The copied `candidate-input-partial-v2.json` binds the two corrected terminal runs and leaves only `archive_identity` pending; it remains a partial candidate, never a qualification result.\n"
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:28.380168+00:00 · **UTC completion:** 2026-11-03T02:09:28.403362+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0652ccc30b2f4af3a568bfdf03c2f041/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9947a76b72a5495199bdfd8d9780205a</summary>
+
+**Why:** Run candidate validator regression tests including corrected fault outputs, old failed-run rejection, and v2 pending-only archive status
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:30.803080+00:00 · **UTC completion:** 2026-11-03T02:09:31.806548+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9947a76b72a5495199bdfd8d9780205a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e8560bb1acc34e10856cd3704b20e5bc</summary>
+
+**Why:** Accept only the two proven post-verification retirement fields omitted from exact partial-round derivatives; support assessor scenario metadata
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"' need(scenario.get("id")==cfg["scenario_id"] and scenario.get("requested_rounds")==1
+  and scenario.get("actual_rounds")==1 and scenario.get("round_sequence")==[1]
+  and scenario.get("fresh_process") is True and scenario.get("trace_mode")=="on","ASSESSOR_ROUND_BINDING")
+'"'"''"'"''"'"','"'"''"'"''"'"' need(scenario.get("id")==cfg["scenario_id"] and scenario.get("requested_rounds")==1
+  and scenario.get("actual_rounds")==1 and scenario.get("round_sequence")==[1]
+  and scenario.get("fresh_process") is True and scenario.get("trace_mode")=="on","ASSESSOR_ROUND_BINDING")
+'"'"''"'"''"'"')
+# The initial exact comparison occurs in an earlier pre-registry version; replace it if still present.
+s=s.replace('"'"'need(d.get("scenario")=={"requested_rounds":1,"actual_rounds":1},"ASSESSOR_ROUND_COUNT")'"'"',
+'"'"''"'"''"'"'scenario=d.get("scenario",{})
+ need(scenario.get("requested_rounds")==1 and scenario.get("actual_rounds")==1
+  and scenario.get("round_sequence")==[1] and scenario.get("fresh_process") is True
+  and scenario.get("trace_mode")=="on","ASSESSOR_ROUND_COUNT")'"'"''"'"''"'"')
+anchor='"'"''"'"''"'"'def verify_output(root,source,cfg):
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def partial_rounds_match(report,partial):
+ rows=report.get("sequential_rounds")
+ need(isinstance(rows,list) and len(rows)==1 and isinstance(partial,list) and len(partial)==1,
+  "PARTIAL_ROUND_COUNT")
+ expected=dict(rows[0])
+ allowed={"mock_s3_payloads_retired_after_verification",
+  "mock_s3_platform_payloads_retired_after_verification"}
+ need(allowed.issubset(expected) and not (allowed & set(partial[0])),"PARTIAL_ROUND_FIELDS")
+ # The partial file is captured before exactly these two post-verification retirement receipts.
+ for key in allowed:expected.pop(key)
+ need(partial[0]==expected,"PARTIAL_ROUNDS_REPORT_BINDING")
+ retired=rows[0]["mock_s3_payloads_retired_after_verification"]
+ platform=rows[0]["mock_s3_platform_payloads_retired_after_verification"]
+ need(retired.get("status")=="VERIFIED_PREFIX_PAYLOADS_RETIRED_FROM_MEMORY"
+  and isinstance(retired.get("object_count"),int) and retired["object_count"]>0
+  and isinstance(retired.get("retained_body_files"),list) and len(retired["retained_body_files"])>0
+  and isinstance(platform.get("retired"),list) and len(platform["retired"])==1
+  and isinstance(platform.get("skipped"),list) and len(platform["skipped"])==2,
+  "RETIREMENT_PROOF_FIELDS")
+ return True
+
+def verify_output(root,source,cfg):
+'"'"''"'"''"'"'
+if anchor not in s:raise SystemExit("verify_output insertion point missing")
+s=s.replace(anchor,helper,1)
+s=s.replace('"'"''"'"''"'"' need(read_json(base/"partial-round-results.json")==report.get("sequential_rounds")
+  and len(report.get("sequential_rounds",[]))==1,"PARTIAL_ROUNDS_REPORT_BINDING")
+'"'"''"'"''"'"','"'"''"'"''"'"' partial_rounds_match(report,read_json(base/"partial-round-results.json"))
+'"'"''"'"''"'"',1)
+s=s.replace('"'"''"'"''"'"' need(read_json(source/(base+"partial-round-results.json"))==report.get("sequential_rounds")
+  and len(report.get("sequential_rounds",[]))==1,"PARTIAL_ROUNDS_NOT_REPORT_DERIVATIVE")
+'"'"''"'"''"'"','"'"''"'"''"'"' partial_rounds_match(report,read_json(source/(base+"partial-round-results.json")))
+'"'"''"'"''"'"',1)
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:33.306927+00:00 · **UTC completion:** 2026-11-03T02:09:33.330830+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e8560bb1acc34e10856cd3704b20e5bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 5fcef13974fb4df485c4517e2399188d</summary>
+
+**Why:** Run updated source-only tests for both fixed fault diagnostics and their exact partial-trace derivation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:09:40.067019+00:00 · **UTC completion:** 2026-11-03T02:09:40.460814+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/fault-diagnostic-output-preservation-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/5fcef13974fb4df485c4517e2399188d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8bdcbe9068a5499b937c30782e0153aa</summary>
+
+**Why:** Independently verify actual partial-v2 qualification has exactly seven checked categories and only archive closure pending
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess,sys,json;cmd=[sys.executable,"-B","evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py","evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json"];p=subprocess.run(cmd,capture_output=True,text=True);d=json.loads(p.stdout);assert p.returncode==2 and d["candidate_status"]=="PENDING_EVIDENCE_OR_VALIDATION" and len(d["categories_checked"])==7 and d["pending_reasons"]==["missing_reports:archive_identity"] and d["canonical_receipt_written"] is False and d["main_campaign_admitted"] is False;print(json.dumps(d,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:10:24.663432+00:00 · **UTC completion:** 2026-11-03T02:10:24.924795+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8bdcbe9068a5499b937c30782e0153aa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5dc71ecefe9448df80c469d8d2eb3e97</summary>
+
+**Why:** Add independent collector-sink non-applicable overlap, raw request-chunk PUT, and pressure-capacity checks
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text()
+old='"'"''"'"''"'"' pressure=d.get("pressure",{});rounds=pressure.get("rounds",[])
+ need(pressure.get("status")=="COMPLETE_ALL_REQUESTED_ROUNDS" and len(rounds)==1
+  and rounds[0].get("round")==1 and rounds[0].get("passed") is True,"ASSESSOR_PRESSURE")
+ return {"action_id":aid,"receipt_sha256":sha(ap/"terminal.json"),
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"' pressure=d.get("pressure",{});rounds=pressure.get("rounds",[])
+ fault_assessment=d.get("fault_assessment")
+ if cfg["fault_case"]=="collector_sink_failure":
+  need(pressure.get("status")=="NOT_APPLICABLE_VERIFIED_COLLECTOR_SINK_FAILURE"
+   and len(rounds)==1 and rounds[0].get("round")==1
+   and rounds[0].get("checks",{}).get("worker_heap_capacity_exactly_16mib") is True
+   and rounds[0].get("checks",{}).get("worker_heap_peak_within_16mib") is True
+   and rounds[0].get("checks",{}).get("worker_pressure_bytes_exactly_10mib") is True,
+   "ASSESSOR_SINK_PRESSURE_CAPS")
+  need(isinstance(fault_assessment,dict)
+   and fault_assessment.get("status")=="VERIFIED_EXPECTED_SINK_FAILURE"
+   and fault_assessment.get("fault_case")=="collector_sink_failure"
+   and fault_assessment.get("attempted_event_count")==cfg["attempted_events"]
+   and fault_assessment.get("worker_trace_incomplete") is True
+   and fault_assessment.get("late_receipt_status")=="INCOMPLETE"
+   and fault_assessment.get("resources_complete") is True
+   and fault_assessment.get("archive_complete") is True
+   and fault_assessment.get("partial_workspace_retained_and_audited") is True
+   and fault_assessment.get("network_overlap")=="NOT_APPLICABLE_NO_WORKER_CHUNK_PUT"
+   and fault_assessment.get("request_chunk_put_count_from_raw_events")==0
+   and fault_assessment.get("helper_vmsize_sample_available") is False
+   and fault_assessment.get("late_sampler_target_samples",0)>0,
+   "ASSESSOR_SINK_FAULT_PROOF")
+ else:
+  need(pressure.get("status")=="COMPLETE_ALL_REQUESTED_ROUNDS" and len(rounds)==1
+   and rounds[0].get("round")==1 and rounds[0].get("passed") is True,"ASSESSOR_PRESSURE")
+ return {"action_id":aid,"receipt_sha256":sha(ap/"terminal.json"),
+'"'"''"'"''"'"'
+if old not in s:raise SystemExit("pressure block missing")
+s=s.replace(old,new)
+s=s.replace('"'"''"'"''"'"'  "pressure_status":pressure["status"],"manifest_sha256":artifact_sha}
+'"'"''"'"''"'"','"'"''"'"''"'"'  "pressure_status":pressure["status"],"fault_assessment":fault_assessment,
+  "manifest_sha256":artifact_sha}
+'"'"''"'"''"'"',1)
+old2='"'"''"'"''"'"' need(report.get("fault_case")==cfg["fault_case"] and report.get("failure_case")==cfg["fault_case"]
+'"'"''"'"''"'"'
+new2='"'"''"'"''"'"' if cfg["fault_case"]=="collector_sink_failure":
+  overlap=report.get("simultaneous_pressure_overlap",{});rounds=overlap.get("rounds",[])
+  worker_heap=report.get("worker_before_runtime_done",{}).get("heap",{})
+  need(overlap.get("applicability")=="NOT_APPLICABLE" and overlap.get("verified") is False
+   and len(rounds)==1 and rounds[0].get("applicability")=="NOT_APPLICABLE"
+   and rounds[0].get("verified") is False and rounds[0].get("gate_observed") is False
+   and rounds[0].get("gate_kind")=="none" and rounds[0].get("observed_worker_chunk_put_count")==0
+   and rounds[0].get("worker_capacity_bytes")==16*1024*1024
+   and 12*1024*1024<=rounds[0].get("worker_charged_peak_bytes",0)<=16*1024*1024
+   and rounds[0].get("helper_vm_samples_during_held_put")==[],
+   "SINK_OVERLAP_NOT_APPLICABLE_PROOF")
+  prefix=report.get("sequential_rounds",[{}])[0].get("artifact_prefix","")
+  events=report.get("s3_events")
+  need(isinstance(events,list) and prefix.startswith("campaigns/"),"SINK_RAW_S3_EVENTS")
+  chunk_puts=[e for e in events if isinstance(e,dict) and e.get("method")=="PUT"
+   and isinstance(e.get("key"),str) and e["key"].startswith(prefix+"/trace/chunk-")
+   and e["key"].endswith(".gtrace")]
+  need(not chunk_puts and worker_heap.get("capacity_bytes")==16*1024*1024
+   and worker_heap.get("charged_peak_bytes",0)<=16*1024*1024
+   and worker.get("pressure_bytes")==10*1024*1024,"SINK_RAW_EVENTS_OR_CAPACITY")
+ need(report.get("fault_case")==cfg["fault_case"] and report.get("failure_case")==cfg["fault_case"]
+'"'"''"'"''"'"'
+# worker is established just before the insertion in current source.
+if old2 not in s:raise SystemExit("typed failure block missing")
+s=s.replace(old2,new2,1)
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:10:45.859586+00:00 · **UTC completion:** 2026-11-03T02:10:45.883725+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5dc71ecefe9448df80c469d8d2eb3e97/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d744276133044ae289b99c68b7e57976</summary>
+
+**Why:** Stage only the four root-approved candidate-v2 validator files for scoped commit
+
+**Command:**
+
+~~~sh
+git add evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:10:49.592839+00:00 · **UTC completion:** 2026-11-03T02:10:49.627683+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['git', 'add', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d744276133044ae289b99c68b7e57976/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c7ceac25980f41748fbe2c3f41f62520</summary>
+
+**Why:** Define worker report binding before sink-specific raw event and pressure checks
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"' need(result==report and report.get("complete") is True and report.get("error") is None
+  and report.get("fixture_sha256")==FIXTURE_SHA256 and report.get("build_manifest_sha256")==BUILD_SHA256
+  and report.get("container_image")==IMAGE,"REPORT_BINDING")
+ if cfg["fault_case"]=="collector_sink_failure":
+'"'"''"'"''"'"','"'"''"'"''"'"' need(result==report and report.get("complete") is True and report.get("error") is None
+  and report.get("fixture_sha256")==FIXTURE_SHA256 and report.get("build_manifest_sha256")==BUILD_SHA256
+  and report.get("container_image")==IMAGE,"REPORT_BINDING")
+ worker=report.get("worker_before_runtime_done",{})
+ if cfg["fault_case"]=="collector_sink_failure":
+'"'"''"'"''"'"',1)
+s=s.replace('"'"''"'"''"'"' worker=report.get("worker_before_runtime_done",{});late=report.get("late_receipt",{})
+'"'"''"'"''"'"','"'"''"'"''"'"' late=report.get("late_receipt",{})
+'"'"''"'"''"'"',1)
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:10:54.677340+00:00 · **UTC completion:** 2026-11-03T02:10:54.699060+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c7ceac25980f41748fbe2c3f41f62520/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f9a5b194e5e84f8782a12c4b05b8a846</summary>
+
+**Why:** Force-stage only the four root-approved candidate-v2 files because evidence namespace is gitignored; no other evidence is staged
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:10:55.301104+00:00 · **UTC completion:** 2026-11-03T02:10:55.348327+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f9a5b194e5e84f8782a12c4b05b8a846/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c4ef683dd24e4bd88284d8db9160455b</summary>
+
+**Why:** Run the dual-route diagnostics preservation tests after adding the verified non-applicable sink overlap branch
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:10:58.509853+00:00 · **UTC completion:** 2026-11-03T02:10:58.900789+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/fault-diagnostic-output-preservation-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c4ef683dd24e4bd88284d8db9160455b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a7c2b666da034d3e8661a81ae924b821</summary>
+
+**Why:** Remove trailing blank line flagged by staged diff hygiene check in candidate tests
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py")
+p.write_text(p.read_text().rstrip()+"\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:03.219578+00:00 · **UTC completion:** 2026-11-03T02:11:03.241668+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a7c2b666da034d3e8661a81ae924b821/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 28d3730edd9e49479f01a0ea30366607</summary>
+
+**Why:** Restage the whitespace-cleaned candidate regression test within the approved allowlist
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/test_validate_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:06.700385+00:00 · **UTC completion:** 2026-11-03T02:11:06.729449+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28d3730edd9e49479f01a0ea30366607/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f0f37d2eadae452d8765932e49a3fadf</summary>
+
+**Why:** Rerun candidate validator tests against the exact staged candidate package before commit
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:07.443729+00:00 · **UTC completion:** 2026-11-03T02:11:08.469365+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f0f37d2eadae452d8765932e49a3fadf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 99f79dd34b7447299a418953acc28e35</summary>
+
+**Why:** Use the report's exact worker charged peak at hold field for collector-sink overlap audit
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py")
+s=p.read_text().replace('"'"'rounds[0].get("worker_charged_peak_bytes",0)'"'"','"'"'rounds[0].get("worker_charged_peak_bytes_at_hold",0)'"'"')
+p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:08.580137+00:00 · **UTC completion:** 2026-11-03T02:11:08.603561+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/99f79dd34b7447299a418953acc28e35/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2768d42a5aa24bf38cf2d26b21a88d30</summary>
+
+**Why:** Rerun the two completed diagnostic fault preservation tests with corrected sink peak field
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:11.109542+00:00 · **UTC completion:** 2026-11-03T02:11:11.453016+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2768d42a5aa24bf38cf2d26b21a88d30/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fd76920755eb4684bbb95c0fb1a189ae</summary>
+
+**Why:** Prepare trace-cap run002 source inventory for independent review; no AWS or source mutation
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py --scenario trace_cap
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:19.514707+00:00 · **UTC completion:** 2026-11-03T02:11:19.593557+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fd76920755eb4684bbb95c0fb1a189ae/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4abe30d3bfe9443d81632cdfdc005757</summary>
+
+**Why:** Split the approved source/test change from the candidate input and README for focused commits
+
+**Command:**
+
+~~~sh
+git restore --staged evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:20.072411+00:00 · **UTC completion:** 2026-11-03T02:11:20.103920+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4abe30d3bfe9443d81632cdfdc005757/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b812a09ba638409b8f09d22948d59d1b</summary>
+
+**Why:** Commit the candidate validator fault-evidence checks and their regression tests
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'fix: validate corrected typed-fault candidate evidence'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:22.939342+00:00 · **UTC completion:** 2026-11-03T02:11:23.025599+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b812a09ba638409b8f09d22948d59d1b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0e4608055e8c4f8cb8691700168ee6b0</summary>
+
+**Why:** Prepare collector-sink run001 source inventory for independent review; no AWS or source mutation
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py --scenario collector_sink_failure
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:24.512411+00:00 · **UTC completion:** 2026-11-03T02:11:24.599686+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0e4608055e8c4f8cb8691700168ee6b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1b991f2e532e47b98b4622a3523f3906</summary>
+
+**Why:** Stage only the candidate-v2 manifest and matching README within the approved allowlist
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/README.md evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:26.115387+00:00 · **UTC completion:** 2026-11-03T02:11:26.144680+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1b991f2e532e47b98b4622a3523f3906/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7c3a4d8a17f04c89b58c78ac70ca7a01</summary>
+
+**Why:** Commit the copied partial-v2 evidence input and documentation
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'docs: add corrected partial candidate evidence v2'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:28.762706+00:00 · **UTC completion:** 2026-11-03T02:11:28.836070+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7c3a4d8a17f04c89b58c78ac70ca7a01/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 56ea04a753eb41b38e5be4baab628a35</summary>
+
+**Why:** Refresh origin tracking refs before pushing the two scoped candidate commits
+
+**Command:**
+
+~~~sh
+git fetch origin
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:32.687315+00:00 · **UTC completion:** 2026-11-03T02:11:34.256884+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/56ea04a753eb41b38e5be4baab628a35/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6f8151e6de3a4067931067eb27bda48d</summary>
+
+**Why:** Document exact two-fault diagnostic archive scope and root-review-only gate
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; Path("evidence/qualification/fault-diagnostic-output-preservation-v1/README.md").write_text("# Fixed diagnostic fault output preservation\n\nThis namespace is separate from the ordinary warm-run package. It handles exactly two successful local fixture diagnostics whose worker trace is intentionally incomplete:\n\n| Scenario | Captured output | Host launch action | Independent assessment action | Outcome |\n|---|---|---|---|---|\n| trace cap | `fault-recovery-v1/failure-trace_cap-run002-output` | `7331a9d382e84824b4f57a45106659a5` | `75612cd5f08b428d91a2d4dc0ceccaf6` | `TRACE_CAP`, attempted 50,000 events, written 23,831 |\n| collector sink failure | `fault-recovery-v1/failure-collector_sink_failure-run001-output` | `aed9c47054914750a1c2e7d002d6167a` | `95722294817342069267c8fd8f5d85e3` | `COLLECTOR_SINK_FAILURE`, attempted and written 1,000 |\n\nBoth guest/container and matrix runs completed successfully. In each report, the worker trace is `incomplete`, the late helper receipt is `INCOMPLETE`, the failure type is triggered and typed, partial evidence is retained, and worker/helper teardown completed. The independent assessor classified each run as `PASSED_DIAGNOSTIC_ONLY`; neither is main admission or qualification evidence.\n\nThe sink-failure path reports network overlap as `NOT_APPLICABLE_NO_WORKER_CHUNK_PUT`. The checker verifies this status and gate=false directly, validates the independent assessor'"'"'s fault record and memory caps, and separately filters raw report S3 events for zero request-chunk PUTs. It does not claim a network-overlap pass. The partial-round file is compared against the report after omitting exactly the two post-verification retirement fields; their verification receipts are checked.\n\n## Prepared inventories\n\nTrace-cap manifest:\n\n`intents/failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4/manifest.json`\n\n115 source files, 22,921,027 bytes; 20 selected files, 19,881,029 bytes.\n\nCollector-sink manifest:\n\n`intents/failure-collector_sink_failure-run001/18756dba10384a3dadee10c75346d8e3/manifest.json`\n\n116 source files, 18,958,277 bytes; 20 selected files, 15,805,184 bytes.\n\nThese manifests have no root-review file yet. The preparer never writes a root approval, archives, or modifies source outputs. The archive wrapper revalidates the full inventory, launch and assessor action receipts, report terminal, and independent root review before it can issue any archive request. It pins the existing shared archive writer by SHA and requires a single full readback proving every member and the complete compressed archive bytes. Archive success remains separate from diagnostic success. No deletion or local offload is implemented.\n\nRun local tests:\n\n```sh\npython3 -B -m unittest discover -s evidence/qualification/fault-diagnostic-output-preservation-v1 -p '"'"'test_*.py'"'"'\n```\n\nPrepare or refresh one fixed inventory with:\n\n```sh\npython3 python/record_command.py --why '"'"'Prepare fixed diagnostic inventory for review'"'"' -- \\\n  python3 evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py --scenario trace_cap\n```\n\nUse `--scenario collector_sink_failure` for the other fixed output. No AWS call is part of preparation.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:36.464809+00:00 · **UTC completion:** 2026-11-03T02:11:36.487961+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6f8151e6de3a4067931067eb27bda48d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c3c071805d9c4b83a6e138485041d6b5</summary>
+
+**Why:** Push the two root-approved candidate-v2 commits on the current branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:36.643710+00:00 · **UTC completion:** 2026-11-03T02:11:38.694292+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c3c071805d9c4b83a6e138485041d6b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · de4a8542ffcc43f8ad4ddbeef17932fb</summary>
+
+**Why:** Align journal and study sheet with seven checked local categories and archive-only pending candidate
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import re,json;j=Path("../ENGINEERING-JOURNAL.md");t=j.read_text();a=t.index("**Latest verified checkpoint:**");b=t.index("\n\n",a);h=t[a:b];h+=" Partial-v2 candidate independently checked by 8bdcbe9068a5499b937c30782e0153aa now has exactly seven SEMANTICS_AND_HASHES_CHECKED categories; only archive_identity remains pending. It writes no canonical receipt and does not admit the campaign. AWS identity check b0e55a4ef4014114be285b751295bf03 explicitly returned session expired; a fresh Terminal login is required for cloud archival.";j.write_text(t[:a]+h+t[b:]);p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html");t=p.read_text();pat=r"<p data-checkpoint=\"warm007-passed-20261103\">.*?</p>";new="<p data-checkpoint=\"warm007-passed-20261103\"><b>Local test set completed:</b> current-build real Q6, both 20-round warm treatments, four fresh-process controls and both corrected fault tests passed independent diagnostic checks. The trace-capacity and collector-sink cases triggered their expected failures, retained partial evidence and completed worker/helper teardown. The original failed fault run remains preserved and rejected. The assembled candidate verifies seven local categories; archive identity and closure alone remain pending. No canonical qualification receipt or Lambda admission has been issued. AWS authentication is expired. Historical operator metrics remain losslessly available in a fully verified 18.55 MB gzip with exact restoration maps for three deduplicated uncompressed paths; original indexes are unchanged and require restoration before use. Production binaries and memory/storage limits remain unchanged. Discovery, new model fitting, confirmation and reserve capture have not started.</p>";out,n=re.subn(pat,lambda m:new,t,count=1);assert n==1;p.write_text(out);print(json.dumps({"journal_updated":True,"study_sheet_updated":True,"local_categories_checked":7,"archive_identity_pending":True,"main_admission":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:11:44.106962+00:00 · **UTC completion:** 2026-11-03T02:11:44.179715+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/de4a8542ffcc43f8ad4ddbeef17932fb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 134aa43a5c3748919f648c463a2be5aa</summary>
+
+**Why:** Root review and rehash both completed fault-diagnostic archive inventories; preserve typed incomplete traces
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import sys,json,os;ns=Path("evidence/qualification/fault-diagnostic-output-preservation-v1").resolve();sys.path.insert(0,str(ns));import prepare_diagnostic as m;results=[]
+for rel in ["failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4","failure-collector_sink_failure-run001/18756dba10384a3dadee10c75346d8e3"]:
+ d=ns/"intents"/rel;p=d/"manifest.json";v=m.read_json(p);r=d/"root-review.json";assert not r.exists();fd=os.open(r,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ with os.fdopen(fd,"w") as f:json.dump(m.review_payload(v),f,indent=2,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
+ results.append(m.verify_reviewed_inventory(p,r,Path.cwd()))
+print(json.dumps({"reviews":results,"cloud_called":False,"source_modified":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:12:23.766970+00:00 · **UTC completion:** 2026-11-03T02:12:23.862275+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/134aa43a5c3748919f648c463a2be5aa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a7ea9c265e8e4810986a782ad1b8d5b8</summary>
+
+**Why:** Revalidate both independently root-reviewed diagnostic source inventories before scoped commit
+
+**Command:**
+
+~~~sh
+python3 -c 'import sys,json; from pathlib import Path; sys.path.insert(0,"evidence/qualification/fault-diagnostic-output-preservation-v1"); import prepare_diagnostic; root=Path.cwd(); pairs=[("failure-trace_cap-run002","76141c9a96a24391be30da05e24f75f4"),("failure-collector_sink_failure-run001","18756dba10384a3dadee10c75346d8e3")]; out=[]
+for run,mid in pairs:
+ base=Path("evidence/qualification/fault-diagnostic-output-preservation-v1/intents")/run/mid
+ out.append(prepare_diagnostic.verify_reviewed_inventory(base/"manifest.json",base/"root-review.json",root))
+print(json.dumps(out,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:12:57.577824+00:00 · **UTC completion:** 2026-11-03T02:12:57.674865+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a7ea9c265e8e4810986a782ad1b8d5b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1c52862fd2104e739e0d45449b529095</summary>
+
+**Why:** Verify reviewed archive CLI imports with the pinned local SDK and PYTHONPATH unset; help only
+
+**Command:**
+
+~~~sh
+env -u PYTHONPATH python3 evidence/qualification/fault-diagnostic-output-preservation-v1/preserve_diagnostic.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:12:59.287639+00:00 · **UTC completion:** 2026-11-03T02:12:59.456024+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1c52862fd2104e739e0d45449b529095/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7431a38e9b294443bb7f59ac8156133c</summary>
+
+**Why:** Force-add only reviewed diagnostic archive source, tests, README, and the two approved inventory/review pairs
+
+**Command:**
+
+~~~sh
+git add -f -- evidence/qualification/fault-diagnostic-output-preservation-v1/prepare_diagnostic.py evidence/qualification/fault-diagnostic-output-preservation-v1/preserve_diagnostic.py evidence/qualification/fault-diagnostic-output-preservation-v1/test_diagnostic_preservation.py evidence/qualification/fault-diagnostic-output-preservation-v1/README.md evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4/manifest.json evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4/root-review.json evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-collector_sink_failure-run001/18756dba10384a3dadee10c75346d8e3/manifest.json evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-collector_sink_failure-run001/18756dba10384a3dadee10c75346d8e3/root-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:13:07.679022+00:00 · **UTC completion:** 2026-11-03T02:13:07.718960+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7431a38e9b294443bb7f59ac8156133c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0984b567571b4daea7eb06bfbfbdc2c5</summary>
+
+**Why:** Fetch origin before committing the reviewed diagnostic archive package
+
+**Command:**
+
+~~~sh
+git fetch origin
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:13:12.732491+00:00 · **UTC completion:** 2026-11-03T02:13:14.283253+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0984b567571b4daea7eb06bfbfbdc2c5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5b7c0531818c4a5f91d3f39d710eea03</summary>
+
+**Why:** Commit only the root-reviewed two-fault diagnostic inventory and archive route
+
+**Command:**
+
+~~~sh
+git commit -m 'feat: archive reviewed diagnostic fault outputs'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:13:16.918697+00:00 · **UTC completion:** 2026-11-03T02:13:17.024694+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5b7c0531818c4a5f91d3f39d710eea03/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 124343a1998242768000a94764b13a76</summary>
+
+**Why:** Push the reviewed two-fault diagnostic archive package to the existing origin branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-03T02:13:20.598362+00:00 · **UTC completion:** 2026-11-03T02:13:22.433506+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/124343a1998242768000a94764b13a76/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
