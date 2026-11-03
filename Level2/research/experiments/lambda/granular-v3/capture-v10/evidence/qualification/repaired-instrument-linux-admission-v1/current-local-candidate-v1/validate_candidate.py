@@ -14,6 +14,7 @@ NS = Path(__file__).resolve().parent
 FREEZE_PATH = "evidence/source/freeze.json"
 BUILD_PATH = "evidence/build/manifest.json"
 CONTRACT_PATH = "config/telemetry-allocation-contract-v2.json"
+FAULTFIX_FIXTURE_SHA256 = "152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc"
 IDENTITY = {
     "worker_fixed_heap_bytes": 16 * 1024**2,
     "worker_producer_arena_bytes": 4 * 1024**2,
@@ -153,6 +154,100 @@ def check_identity(manifest: dict) -> dict:
         if digest(artifact) != expected_hash:
             raise Pending("current_build_artifact_hash_mismatch:" + key)
     return {**expected, "remote_trace_memory_identity": IDENTITY}
+
+
+def validate_fault_run(report_row: dict, run: dict, pins: dict) -> dict:
+    """Check one current fault run and its independent diagnostic assessor."""
+    report_path=report_row["path"]
+    report=read_json(report_path)
+    fault=report.get("fault_case")
+    expected_type={"trace_cap":"TRACE_CAP","collector_sink_failure":"COLLECTOR_SINK_FAILURE"}.get(fault)
+    if expected_type is None or report.get("failure_case")!=fault or report.get("failure_type")!=expected_type:
+        raise Pending("failure_teardown:fault_type_or_case_mismatch")
+    if report.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or report.get("build_manifest_sha256")!=pins["build_manifest_sha256"]:
+        raise Pending("failure_teardown:report_identity_mismatch")
+    if (report.get("complete") is not True or report.get("error") is not None or
+        report.get("fault_triggered") is not True or report.get("helper_teardown_complete") is not True or
+        report.get("worker_teardown_complete") is not True or report.get("partial_evidence_retained") is not True):
+        raise Pending("failure_teardown:intentional_fault_or_teardown_incomplete")
+    if report.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:fixture_snapshot_mismatch")
+    executed=[x for x in report.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(executed)!=1 or executed[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:executed_fixture_snapshot_missing")
+    rounds=report.get("sequential_rounds")
+    if not isinstance(rounds,list) or len(rounds)!=1:
+        raise Pending("failure_teardown:requires_one_fault_round")
+    row=rounds[0]; worker=row.get("worker_before_runtime_done",{}); idx=row.get("trace_index_before_runtime_done",{})
+    if (worker.get("fault_case")!=fault or worker.get("trace_complete") is not False or
+        worker.get("trace_status")=="complete" or worker.get("status")!="incomplete" or
+        type(worker.get("attempted_event_count")) is not int or type(worker.get("written_event_count")) is not int or
+        worker["written_event_count"]<=0 or worker["written_event_count"]>worker["attempted_event_count"] or idx.get("complete") is not False or
+        idx.get("written_events")!=worker.get("written_event_count")):
+        raise Pending("failure_teardown:intentional_incomplete_trace_not_proven")
+    if fault=="trace_cap":
+        if worker.get("attempted_event_count")!=50000 or worker.get("written_event_count")>=50000 or "TRACE_STORAGE_CAP_EXCEEDED" not in idx.get("failure_reasons",[]):
+            raise Pending("failure_teardown:trace_cap_fault_not_observed")
+    elif worker.get("attempted_event_count")!=1000 or worker.get("written_event_count")!=1000:
+        raise Pending("failure_teardown:collector_sink_fault_event_count_mismatch")
+    late=row.get("late_receipt",{}); retention=row.get("retention_integrity",{}).get("audit",{})
+    if (row.get("helper_receipt_settled") is not True or row.get("helper_receipt_incomplete") is not True or
+        late.get("status")!="INCOMPLETE" or late.get("trace_complete") is not False or
+        late.get("resources_complete") is not True or late.get("archive_complete") is not True or
+        late.get("final_workspace_cleanup") is not False or late.get("retained_chunks_complete") is not True or
+        type(late.get("retained_chunk_count")) is not int or late.get("retained_chunk_count")<1 or
+        row.get("partial_workspace_retained") is not True or row.get("workspace_removed_after_receipt") is not False or
+        retention.get("complete") is not True):
+        raise Pending("failure_teardown:incomplete_receipt_or_retention_audit_missing")
+    runner=read_bound_json(run.get("runner_receipt",{}))
+    if runner.get("passed") is not True or runner.get("exit_code")!=0 or runner.get("drains_done") is not True:
+        raise Pending("failure_teardown:runner_receipt_failed")
+    rr=runner.get("result",{})
+    if (rr.get("fault_case")!=fault or rr.get("failure_case")!=fault or rr.get("failure_type")!=expected_type or
+        rr.get("fault_triggered") is not True or rr.get("complete") is not True or rr.get("error") is not None or
+        rr.get("helper_teardown_complete") is not True or rr.get("worker_teardown_complete") is not True or
+        rr.get("partial_evidence_retained") is not True or rr.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        rr.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or rr.get("build_manifest_sha256")!=pins["build_manifest_sha256"]):
+        raise Pending("failure_teardown:runner_report_disagrees")
+    runner_fixture=[x for x in rr.get("executed_fixture_inputs",[]) if isinstance(x,dict) and x.get("path")=="/qualification/pressure_fixture.py"]
+    if len(runner_fixture)!=1 or runner_fixture[0].get("sha256")!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:runner_fixture_snapshot_mismatch")
+    matrix=read_bound_json(run.get("matrix_receipt",{}))
+    if matrix.get("status")!="SCENARIO_COMPLETE" or matrix.get("scenario_id")!="failure-"+fault or matrix.get("passed_count")!=1:
+        raise Pending("failure_teardown:matrix_scenario_not_complete")
+    fixture_path=bind(run.get("fixture_source",{}))
+    if digest(fixture_path)!=FAULTFIX_FIXTURE_SHA256:
+        raise Pending("failure_teardown:local_fixture_source_hash_mismatch")
+    stdout_row=run.get("assessor_stdout",{}); stdout_path=bind(stdout_row)
+    exit_doc=read_bound_json(run.get("assessor_exit",{})); terminal=read_bound_json(run.get("assessor_terminal",{}))
+    assessment=read_json(stdout_row["path"]); build=read_json(BUILD_PATH)
+    if bind(run.get("assessor_script",{})) is None: raise Pending("failure_teardown:assessor_script_missing")
+    ab=assessment.get("fixture_build_bindings",{})
+    if (assessment.get("status")!="PASSED_DIAGNOSTIC_ONLY" or
+        assessment.get("qualification_state")!="DIAGNOSTIC_ONLY_NOT_QUALIFICATION" or
+        assessment.get("error") is not None or assessment.get("failure_reasons")!=[] or
+        assessment.get("main_admission") is not False or
+        ab.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or
+        ab.get("build_manifest_sha256")!=pins["build_manifest_sha256"] or
+        ab.get("fixture_sha256")!=FAULTFIX_FIXTURE_SHA256 or
+        ab.get("helper_sha256")!=build.get("extension_sha256") or ab.get("launcher_sha256")!=build.get("launcher_sha256")):
+        raise Pending("failure_teardown:independent_assessor_identity_or_diagnostic_result")
+    outcomes=assessment.get("terminal_outcomes",{})
+    if (outcomes.get("guest_exit_code")!=0 or outcomes.get("container_exit_code")!=0 or
+        outcomes.get("runner_passed") is not True or outcomes.get("matrix_status")!="SCENARIO_COMPLETE"):
+        raise Pending("failure_teardown:assessor_terminal_outcomes_mismatch")
+    if (exit_doc.get("exit_code")!=0 or exit_doc.get("stdout_sha256")!=digest(stdout_path) or
+        terminal.get("status")!="SUCCEEDED" or terminal.get("exit_code")!=0 or
+        terminal.get("action_id")!=Path(run["assessor_terminal"]["path"]).parent.name):
+        raise Pending("failure_teardown:assessor_action_receipt_or_output_digest_mismatch")
+    argv=terminal.get("argv",[])
+    if run["assessor_script"]["path"] not in argv or not any(str(a).endswith("assess_warm_run_faultfix_v1.py") for a in argv):
+        raise Pending("failure_teardown:assessor_script_not_action_input")
+    output_dir=Path(report_path).parents[3].as_posix()
+    if output_dir not in argv:
+        raise Pending("failure_teardown:assessor_did_not_assess_bound_run")
+    return {"fault_case":fault,"failure_type":expected_type,"report_sha256":report_row["sha256"],
+            "assessor_status":assessment["status"],"fixture_sha256":FAULTFIX_FIXTURE_SHA256}
 
 def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None = None) -> None:
     """Validate known actual report semantics; unknown schemas remain pending."""
@@ -337,22 +432,14 @@ def check_report(cat: str, reports: list[dict], pins: dict, entry: dict | None =
         if not values or max(values) > 100:
             raise Pending(cat + ":measured_wait_not_found_or_over_100ms")
     elif cat == "failure_teardown":
-        if any(d.get("error") == "ValueError: unsafe S3 retirement prefix" or d.get("worker_teardown_complete") is False for d in docs):
-            raise Pending(cat + ":trace_cap_prefix_failure_has_incomplete_worker_teardown")
         if len(docs) != 2:
             raise Pending(cat + ":requires_corrected_trace_cap_and_sink_failure_reports")
-        faults = {d.get("fault_case") for d in docs}
-        if faults != {"trace_cap", "collector_sink_failure"}:
+        bindings=(entry or {}).get("run_bindings",[])
+        if len(bindings)!=2:
+            raise Pending(cat + ":requires_independent_fault_assessment_bindings")
+        outcomes=[validate_fault_run(row,b,pins) for row,b in zip(reports,bindings)]
+        if {x["fault_case"] for x in outcomes}!={"trace_cap","collector_sink_failure"}:
             raise Pending(cat + ":fault_cases_incomplete")
-        for d in docs:
-            if (d.get("complete") is not False or d.get("fault_triggered") is not True or
-                d.get("failure_type") not in ("TRACE_CAP", "COLLECTOR_SINK_FAILURE") or
-                d.get("partial_evidence_retained") is not True or d.get("helper_teardown_complete") is not True or
-                d.get("worker_teardown_complete") is not True or d.get("error") == "ValueError: unsafe S3 retirement prefix"):
-                raise Pending(cat + ":typed_fault_or_complete_teardown_semantics")
-            cleanup=d.get("probe_failure_cleanup",{})
-            if cleanup.get("status") not in ("TERMINATED","EXITED") or not isinstance(cleanup.get("returncode"),int):
-                raise Pending(cat + ":worker_process_cleanup_receipt_missing")
     elif cat == "archive_identity":
         if len(docs) != 1:
             raise Pending(cat + ":archive_closure_manifest_required")
