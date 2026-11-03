@@ -1,0 +1,12 @@
+{
+  "action_id": "0119fe2e43e14e648a8ff90a8549f367",
+  "archive_queue_jobs": 45,
+  "campaign_admitted": false,
+  "canonical_current_sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+  "canonical_source_freeze_sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "current_build_source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "pushed_head": "85d188225d11544330d768fab4166778a60cf5a5",
+  "reason": "CANDIDATE_NOT_REVIEW_READY:PENDING_EVIDENCE_OR_VALIDATION",
+  "review_directory_created": false,
+  "status": "EXPECTED_REFUSAL_VERIFIED_NOT_QUALIFICATION"
+}
