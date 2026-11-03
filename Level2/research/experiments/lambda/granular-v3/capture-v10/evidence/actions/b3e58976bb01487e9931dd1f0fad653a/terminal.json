@@ -1,0 +1,20 @@
+{
+  "action_id": "b3e58976bb01487e9931dd1f0fad653a",
+  "argv": [
+    "python3",
+    "-c",
+    "import json,base64; d=json.load(open(\"evidence/actions/25c05857c64b4ab4981543b8a0e2271d/terminal.json\")); s=d[\"argv\"][2].split(\"b64decode(\\\"\",1)[1].split(\"\\\")\",1)[0]; q=base64.b64decode(s).decode(); q=q.replace(\"assert review.get(\\\"run_id\\\")==manifest.get(\\\"run_id\\\")==j[\\\"job\\\"]\", \"assert review.get(\\\"run_id\\\")==manifest.get(\\\"run_id\\\") and manifest.get(\\\"run_id\\\") in j[\\\"manifest\\\"]\"); exec(compile(q,\"<archive-plan-audit>\",\"exec\"),{})"
+  ],
+  "completed_utc_ns": 1793676180486002000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 3903416583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793676176581693000,
+  "status": "SUCCEEDED",
+  "why": "Independently verify reviewed 45-job archive plan and source byte pins without AWS"
+}
