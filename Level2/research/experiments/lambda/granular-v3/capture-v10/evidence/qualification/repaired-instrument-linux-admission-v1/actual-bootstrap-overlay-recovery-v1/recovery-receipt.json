@@ -1,0 +1,44 @@
+{
+  "candidate_bytes": 196864,
+  "candidate_inode": 131539391,
+  "candidate_mode": 420,
+  "candidate_path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/candidate-fresh-overlay.qcow2",
+  "candidate_sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc",
+  "created_utc_ns": 1793673816429702000,
+  "creation_action_id": "fd71461a0a3d4074ad690ce51c1ca2a8",
+  "expected_original_bytes": 196864,
+  "expected_original_sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc",
+  "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-work/fresh-overlay.qcow2",
+  "original_provenance": "The missing original file was not restored; this is a newly generated candidate checked byte-identical against the prior preparation receipt.",
+  "parent_bytes": 473563136,
+  "parent_matches_preparation_receipt": true,
+  "parent_path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+  "parent_sha256_after_create": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "parent_sha256_expected": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "qemu_img_argv": [
+    "qemu-img",
+    "create",
+    "-f",
+    "qcow2",
+    "-F",
+    "qcow2",
+    "-b",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/candidate-fresh-overlay.qcow2",
+    "16G"
+  ],
+  "qemu_img_version": "qemu-img version 11.1.1",
+  "schema": "q6-private-overlay-byte-identity-recovery-v1",
+  "source_preparation_receipt": {
+    "bytes": 5752,
+    "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-work/preparation-receipt.json",
+    "sha256": "9da763a1dc9b321766fac1fef0625062457e53c9dfbb77b6e100fc22423d0a1c"
+  },
+  "source_vm_prepare": {
+    "bytes": 17439,
+    "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/vm_prepare.py",
+    "sha256": "c35b10d0856e0b3f0344611659d6b269f7e26c92ea0e97976cfeb60a7b3e2fb9"
+  },
+  "status": "RECOVERED_BYTE_IDENTICAL_CANDIDATE_NOT_ORIGINAL",
+  "vm_started": false
+}\n

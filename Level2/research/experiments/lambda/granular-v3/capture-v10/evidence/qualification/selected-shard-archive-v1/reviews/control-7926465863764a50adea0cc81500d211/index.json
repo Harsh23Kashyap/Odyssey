@@ -1,0 +1,12 @@
+{
+  "cloud_called": false,
+  "destination_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v1/v1/control/5403f93d439b8fdb7cd08b300c2b9b2accd9e55003e90396ca83911e77d3daab/7926465863764a50adea0cc81500d211/control.tar.gz",
+  "file_count": 433,
+  "main_admission": false,
+  "manifest": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json",
+  "manifest_sha256": "5403f93d439b8fdb7cd08b300c2b9b2accd9e55003e90396ca83911e77d3daab",
+  "review": "evidence/qualification/selected-shard-archive-v1/reviews/control-7926465863764a50adea0cc81500d211/control.json",
+  "review_sha256": "228cd6ef8b336eb8384a09b54a5035f02b8330b5fac20ab4a9673e51c616b197",
+  "source_bytes": 372974206,
+  "status": "ROOT_REVIEWED_CONTROL_METADATA_NOT_UPLOADED"
+}

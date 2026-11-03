@@ -1,64 +1,94 @@
 # Current local candidate validator
 
-This namespace is a source-only route, not an issuer and not a gate update.
-It deliberately never emits `PASS` or writes the canonical receipt.
-The only success-shaped output is `READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED`; final
-receipt application remains a separately reviewed operation through the
-official campaign validator.
+This namespace is a source-only candidate checker. It never issues PASS, writes
+the canonical receipt, changes gates, deploys, invokes Lambda, or admits the
+main campaign. A successful local result can only say
+READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED.
 
-## Input schema
+## Input and local evidence
 
-The input JSON has `schema: current-local-candidate-input-v1`, `identity` pins
-for the SHA-256 of the current freeze, build manifest, worker package, and
-telemetry layer, and `categories`. Each of the eight local categories has
-`reports`, a list of `{path, sha256, bytes}` bindings. The validator hashes
-the files itself and checks required report semantics. The Q6 category also
-requires a `q6-current-build-identity-map-v1` report. Archive identity
-requires a closure JSON whose members are also locally hash-bound; each
-`raw_archive` member must have FULL_OBJECT / full GET proof and a restoration
-key. The validator reports all missing/mismatched categories as PENDING.
+The input uses schema current-local-candidate-input-v1, exact current freeze,
+build, worker package, and telemetry layer SHA pins, and eight required local
+categories. Each report binding has a path, SHA-256, and byte count. The
+validator hashes bound files and checks each known report schema and its
+required semantics.
 
-The expected category IDs are the eight local requirements in
-`requirements.json`, excluding `cloud_admission`. Cloud readiness,
-deployment, and main dispatch are separate gates.
+The Q6 path binds the current identity map to the exact build-manifest worker,
+helper, and launcher roles, then verifies the three current, Q6 bundle, and
+fixture copies by path, size, and SHA. The full trace result keeps its existing
+native FULL_OBJECT proof method. This is a separate proof route from the
+compressed selected-shard archives, which require one explicit FULL_GET to
+EOF and exact compressed and member hashes.
 
-This schema is intentionally not inferred from the existing collector's
-presence/hash inventory. That inventory is provenance input only. No input may
-claim category completion solely by setting a status or boolean.
+## Archive identity closure
+
+The archive_identity category requires one
+current-local-archive-identity-closure-v1 report. It must bind:
+
+- the current source/build v2 inventory and all 36 selected shard archives;
+- the selected control metadata archive, including all direct candidate
+  evidence witnesses and transitive Q6 image, trace, overlay, and parent assets;
+- exactly ten result archives: Q6, ON warm20, and the eight planned scenario
+  outputs.
+
+The source/build checker compares the v2 inventory against the current freeze,
+its full source mapping table, the fixed current executable/package roles, and
+all external shard manifests. Each selected shard proof must agree with its
+root review, global and shard hashes, source root identity, source/build pins,
+writer/validator/core/lock hashes, destination, full-GET semantics, and complete
+member rows.
+
+The Q6 result uses its existing native FULL_OBJECT proof and receipt. The
+other result archives use the distinct streamed FULL_GET proof path, with
+exact inventory rows and restoration-map binding for any missing source body.
+The validator does not convert a native checksum proof into a GET proof or
+treat local gzip decoding as an S3 archive proof.
+
+Before archive_identity can be reviewed, the validator matches this control manifest's candidate path, digest, and full 43-row direct reference set to the frozen partial-v2 input. The supplied final input must preserve its exact build identity and all seven non-archive category descriptors. Q6's native FULL_OBJECT bucket and key are checked against the Q6 identity map as well as the proof document.
+
+The current draft control manifest is
+control-closure-v1/manifest-v3.json. It binds 417 exact files totaling
+372,974,206 bytes, including the issued index and 36 source-shard root reviews, below the selected archive writer's 600-file and 384 MiB
+limits. It contains the complete local gzip sidecar for the 473,563,136-byte
+parent disk with its full-decode SHA proof and restore map, plus a new overlay
+candidate whose bytes match the prior preparation receipt. The overlay
+receipt explicitly says the original file was not restored. The validator
+rechecks the parent source hash and stat, replays the gzip stream to EOF, and
+checks the overlay recovery receipt. These are local representation checks;
+the control shard still requires reviewed S3 archival and full remote readback.
+
+Archive proofs, root reviews, and the final control manifest are separate
+bindings. Missing a shard, result archive, proof, member, restore map, or
+transitive asset keeps the category pending. The archive report does not
+include itself as a member; its path and hash are bound by the candidate input
+and a separately published terminal index, avoiding an impossible self-hash.
 
 ## Run
 
-After all actual outputs and archive proofs are present, use the recorded
+After all actual archive proofs and reviews exist, use the recorded
 source-only command form:
 
-```sh
-python3 -B python/record_command.py --why 'Validate reviewed current local evidence candidate; no canonical write.' --   python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py   evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input.json
-```
+    python3 -B python/record_command.py --why 'Validate reviewed current local evidence candidate; no canonical write.' -- python3 -B evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json
 
-A PENDING result is expected until all actual evidence exists. Do not use test
-fixtures as a qualification candidate. The validator never evaluates or alters
-the cloud-admission requirement.
+A PENDING result is expected until all actual evidence and archive proofs
+exist. Do not use test fixtures as a qualification candidate. Cloud readiness,
+deployment, dispatch, and admission remain separate official gates.
 
+## Control evidence details
 
-## Actual control bindings
+The fresh-controls category binds four separate run reports, runner receipts,
+preparation receipts, host guards, private QCOW files, and QMP path files. It
+checks successful runs, distinct VM identities, guard receipts, and worker and
+helper PID/start-tick pairs. Namespace PIDs may be reused between guest runs;
+PID inequality alone does not establish VM freshness.
 
-The fresh_controls category includes four run_bindings in addition to its
-report rows. Each binds a report path, runner receipt, preparation receipt,
-host guard receipt, private QCOW file, and QMP path file. The validator checks
-the four successful VM records, distinct host guard PIDs, QMP sockets, and
-private disk file identities, plus actual worker/helper PID and start-tick
-pairs. Namespace PIDs may be reused between separate guest runs; PID
-inequality alone does not establish VM freshness.
+The fault category binds corrected TRACE_CAP and
+COLLECTOR_SINK_FAILURE outputs to their exact fixture, runner, matrix, and
+independent assessor action records. It checks the observed typed fault,
+intentionally incomplete trace/index, retained partial evidence, and complete
+worker/helper teardown. A failed prefix-retirement run is not eligible.
 
-The Q6 category consumes the q6-current-build-identity-map-v1 report and
-independently checks its three current/build/fixture binary rows and local
-archive, receipt, and FULL_OBJECT proof. Archive identity requires a closure
-JSON whose members hash-bind all evidence reports and current
-freeze/build/package/layer artifacts. Each raw_archive member must bind a
-separate proof file containing the matching key, byte count, SHA-256, and
-FULL_OBJECT full-GET verification, with a restoration key.
-
-
-## Typed fault evidence
-
-The `failure_teardown` category requires one corrected TRACE_CAP output and one COLLECTOR_SINK_FAILURE output, plus per-run runner, matrix, fixture-source, and independent assessor action bindings. The validator checks the exact current fixture hash, expected typed fault, intentionally incomplete trace/index, settled incomplete receipt, retained workspace audit, complete worker/helper teardown, and `PASSED_DIAGNOSTIC_ONLY` assessor result. A failed prefix-retirement attempt is not eligible. The copied `candidate-input-partial-v2.json` binds the two corrected terminal runs and leaves only `archive_identity` pending; it remains a partial candidate, never a qualification result.
+The actual partial v2 candidate was revalidated after the checker changes:
+seven local categories are hash- and semantics-checked; archive_identity is
+still missing its closure report and remains PENDING. No canonical receipt is
+written and main-campaign admission remains false.

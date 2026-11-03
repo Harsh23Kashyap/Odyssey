@@ -1,0 +1,21 @@
+{
+  "action_id": "3b539635acdd4510846f82a6c9a06478",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport importlib.util,hashlib,json,os,time\nr=Path.cwd();ns=r/\"evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1\";p=r/\"evidence/qualification/historical-operator-metrics-compression-v1/compress.py\";sha=lambda x:hashlib.file_digest(x.open(\"rb\"),\"sha256\").hexdigest()\nassert sha(p)==\"90e1f86ef644fd35d539cfd708616e2158b64284c7f9b1fbd782982658c9b75b\"\ns=importlib.util.spec_from_file_location(\"source_retaining_gzip\",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nsource=r/\"evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2\";destination=ns/\"offline-run.qcow2.gz\";expected=\"5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7\"\nstat=m.source_stat(source);assert stat[\"size\"]==473563136 and stat[\"nlink\"]==1\nintent={\"status\":\"ROOT_APPROVED_SOURCE_RETAINING_PARENT_GZIP_STARTED\",\"source\":str(source),\"source_stat\":stat,\"expected_sha256\":expected,\"expected_bytes\":473563136,\"destination\":str(destination),\"tool_sha256\":sha(p),\"source_removal_authorized\":False,\"cloud_called\":False,\"utc_ns\":time.time_ns()}\nm.create_json(ns/\"parent-gzip-started.json\",intent)\nproof=m.stream_gzip(source,destination,stat,expected,473563136)\nproof.update({\"classification\":\"LOCAL_PARENT_LOSSLESS_SIDECAR_SOURCE_RETAINED_NOT_S3_ARCHIVED\",\"tool_sha256\":sha(p),\"source_retained\":True,\"main_admission\":False,\"cloud_called\":False})\nm.create_json(ns/\"parent-gzip-proof.json\",proof)\nrestore={\"source_path\":str(source.relative_to(r)),\"source_sha256\":expected,\"source_bytes\":473563136,\"source_stat\":stat,\"sidecar_path\":str(destination.relative_to(r)),\"sidecar_sha256\":proof[\"sidecar_sha256\"],\"sidecar_bytes\":proof[\"sidecar_bytes\"],\"encoding\":\"gzip\",\"full_decode_sha256\":proof[\"decoded_sha256\"],\"full_decode_bytes\":proof[\"decoded_bytes\"],\"source_retained\":True,\"cloud_called\":False}\nm.create_json(ns/\"parent-restore-map.json\",restore)\nprint(json.dumps({\"proof\":proof,\"restore_map\":restore}))\n"
+  ],
+  "completed_utc_ns": 1793673989998861000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 10895853458,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793673979101716000,
+  "status": "SUCCEEDED",
+  "why": "Root approve and create lossless qualification parent image sidecar; verify full decode and preserve raw parent unchanged"
+}

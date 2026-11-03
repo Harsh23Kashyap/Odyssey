@@ -1,0 +1,23 @@
+{
+  "cloud_called": false,
+  "encoding": "gzip",
+  "full_decode_bytes": 473563136,
+  "full_decode_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "sidecar_bytes": 178299303,
+  "sidecar_path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/offline-run.qcow2.gz",
+  "sidecar_sha256": "f6ceb45f6472f5bb9328641a0421873d195afb2b24feae5c29be3951c7c4df92",
+  "source_bytes": 473563136,
+  "source_path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+  "source_retained": true,
+  "source_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "source_stat": {
+    "dev": 16777231,
+    "gid": 20,
+    "ino": 115580096,
+    "mode": 384,
+    "mtime_ns": 1792524190932595595,
+    "nlink": 1,
+    "size": 473563136,
+    "uid": 501
+  }
+}

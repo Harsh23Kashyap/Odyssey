@@ -1,0 +1,21 @@
+{
+  "cloud_called": false,
+  "destination": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/offline-run.qcow2.gz",
+  "expected_bytes": 473563136,
+  "expected_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+  "source_removal_authorized": false,
+  "source_stat": {
+    "dev": 16777231,
+    "gid": 20,
+    "ino": 115580096,
+    "mode": 384,
+    "mtime_ns": 1792524190932595595,
+    "nlink": 1,
+    "size": 473563136,
+    "uid": 501
+  },
+  "status": "ROOT_APPROVED_SOURCE_RETAINING_PARENT_GZIP_STARTED",
+  "tool_sha256": "90e1f86ef644fd35d539cfd708616e2158b64284c7f9b1fbd782982658c9b75b",
+  "utc_ns": 1793673979150929000
+}
