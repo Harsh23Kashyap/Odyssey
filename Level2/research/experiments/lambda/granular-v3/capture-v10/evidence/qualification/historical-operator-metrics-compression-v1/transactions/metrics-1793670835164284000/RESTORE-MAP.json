@@ -1,0 +1,14 @@
+{
+  "archive_bytes": 18550479,
+  "archive_path": "evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz",
+  "archive_sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db",
+  "restore_bytes": 764802755,
+  "restore_gid": 20,
+  "restore_mode": 420,
+  "restore_mtime_ns": 1792479918395778612,
+  "restore_path": "evidence/historical/v2/operator-metrics.jsonl",
+  "restore_required_before_historical_index_reliance": true,
+  "restore_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+  "restore_uid": 501,
+  "status": "RESTORE_MAP_READY_SOURCE_STILL_PRESENT"
+}

@@ -1,0 +1,7 @@
+{
+  "sidecar_bytes": 18550479,
+  "sidecar_sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db",
+  "source_path_still_present": true,
+  "source_retained": true,
+  "status": "SIDECAR_VERIFIED_NO_SOURCE_REMOVAL"
+}

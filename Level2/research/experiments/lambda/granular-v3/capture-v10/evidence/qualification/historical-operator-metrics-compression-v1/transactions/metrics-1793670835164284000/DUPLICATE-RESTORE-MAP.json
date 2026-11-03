@@ -1,0 +1,26 @@
+{
+  "full_decode_bytes": 764802755,
+  "full_decode_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+  "historical_index_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/historical-import/v2/index.json",
+  "historical_index_sha256": "6e5d90420d18fd37f8add3fe2f6455250078190d3b5698082acd42aeb7477336",
+  "restore_required_before_historical_index_reliance": true,
+  "sidecar_bytes": 18550479,
+  "sidecar_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz",
+  "sidecar_sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db",
+  "source_bytes": 764802755,
+  "source_bytes_retained_losslessly_local": true,
+  "source_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/historical-import/v2/operator-metrics.jsonl",
+  "source_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+  "source_stat": {
+    "bytes": 764802755,
+    "dev": 16777231,
+    "gid": 20,
+    "ino": 130766030,
+    "mode": 420,
+    "mtime_ns": 1792476659795569895,
+    "nlink": 1,
+    "uid": 501
+  },
+  "status": "ROOT_REVIEWED_DUPLICATE_HISTORICAL_CACHE_OFFLOAD_STARTED",
+  "utc_ns": 1793671197548226000
+}

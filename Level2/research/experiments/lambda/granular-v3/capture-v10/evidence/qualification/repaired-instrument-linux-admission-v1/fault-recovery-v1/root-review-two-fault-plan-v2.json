@@ -1,0 +1,10 @@
+{
+  "status": "ROOT_REVIEWED_TWO_LOCAL_FAULTS_ONLY",
+  "plan_sha256": "913a8befe825b3cdc638304e82e5b045003767f39990f9bf9524d62aa9e7c15b",
+  "bundle_members_verified": 153,
+  "production_unchanged": true,
+  "no_cloud": true,
+  "no_admission": true,
+  "stop_on_first_failure": true,
+  "utc_ns": 1793670385475922000
+}

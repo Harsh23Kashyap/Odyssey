@@ -1,0 +1,68 @@
+{
+  "active_handle_check": {
+    "command": [
+      "lsof",
+      "-t",
+      "--",
+      "evidence/historical/v2/operator-metrics.jsonl"
+    ],
+    "observed_at_plan_creation": true,
+    "observed_no_output": true
+  },
+  "compression": {
+    "encoding": "gzip",
+    "estimated_net_allocated_bytes_saved_after_separate_review": 746254641,
+    "estimated_sidecar_bytes": 18550479,
+    "estimated_source_allocated_bytes": 764805120,
+    "expected_decoded_bytes": 764802755,
+    "expected_decoded_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+    "fsync_before_atomic_publish": true,
+    "full_decode_sha_length_verification": true,
+    "level": 6,
+    "mtime": 0,
+    "stream_buffer_bytes": 1048576
+  },
+  "created_utc_ns": 1793670801593430000,
+  "historical_index_path": "evidence/historical/v2/index.json",
+  "historical_index_sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344",
+  "historical_index_stat": {
+    "dev": 16777231,
+    "ino": 113057351,
+    "mtime_ns": 1792479918891302533,
+    "nlink": 1,
+    "size": 23215
+  },
+  "index_entry": {
+    "path": "evidence/historical/v2/operator-metrics.jsonl",
+    "sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965"
+  },
+  "offload_boundary": {
+    "historical_index_path_temporarily_unavailable_if_source_removed": true,
+    "restore_map_required": true,
+    "separate_root_review_required_before_source_removal": true,
+    "source_kept_during_compression": true
+  },
+  "prior_metadata_only_inventory": "evidence/qualification/historical-json-transparent-compression-fallback-metadata-v1/metadata.json",
+  "schema_version": 1,
+  "scope": "Create one full-SHA-verified gzip sidecar at an isolated qualification path while retaining the indexed source. No source unlink or index edit.",
+  "sidecar_path": "evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz",
+  "source_bytes": 764802755,
+  "source_path": "evidence/historical/v2/operator-metrics.jsonl",
+  "source_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+  "source_stat": {
+    "dev": 16777231,
+    "gid": 20,
+    "ino": 130766204,
+    "mode": 420,
+    "mtime_ns": 1792479918395778612,
+    "nlink": 1,
+    "size": 764802755,
+    "uid": 501
+  },
+  "status": "SOURCE_BOUND_NOT_COMPRESSED_NOT_RECLAIMED",
+  "test_action_id": "0192ae849dcc4d7e8f89d4b04e9aecc7",
+  "test_path": "evidence/qualification/historical-operator-metrics-compression-v1/test_compress.py",
+  "test_sha256": "080368dd7eca7270403d4783c20bb0b03f6e2217e0f23062017a7cffbfcc176c",
+  "tool_path": "evidence/qualification/historical-operator-metrics-compression-v1/compress.py",
+  "tool_sha256": "90e1f86ef644fd35d539cfd708616e2158b64284c7f9b1fbd782982658c9b75b"
+}
