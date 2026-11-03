@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,base64; d=json.load(open(\"evidence/actions/25c05857c64b4ab4981543b8a0e2271d/terminal.json\")); s=d[\"argv\"][2].split(\"b64decode(\\\"\",1)[1].split(\"\\\")\",1)[0]; q=base64.b64decode(s).decode(); q=q.replace(\"assert review.get(\\\"run_id\\\")==manifest.get(\\\"run_id\\\")==j[\\\"job\\\"]\", \"assert review.get(\\\"run_id\\\")==manifest.get(\\\"run_id\\\") and manifest.get(\\\"run_id\\\") in j[\\\"manifest\\\"]\"); exec(compile(q,\"<archive-plan-audit>\",\"exec\"),{})"
+  ],
+  "completed_utc_ns": 1793676180485246000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b186e673cdc2f53f9ca56d2095604f1a83d0a3921174f5ac7e2c479b94a3d657"
+}

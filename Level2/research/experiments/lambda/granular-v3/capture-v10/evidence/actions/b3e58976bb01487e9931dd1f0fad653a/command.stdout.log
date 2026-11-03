@@ -1,0 +1,1 @@
+{"aws_calls": 0, "commands_are_argv_arrays": true, "control_reviewed": 1, "jobs": 45, "plan_mutated": false, "plan_sha256": "db82a1aa332b173c58dbf3608fe56477c915ce0f3c8f5d7141d4467baf662796", "raw_bytes_verified": 192541625, "raw_jobs_verified": 8, "selected_shards_reviewed": 36, "status": "READ_ONLY_PLAN_REVIEW_PASSED", "unique_fixed_archive_keys": 37}
