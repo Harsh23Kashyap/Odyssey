@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+from unittest.mock import patch
 import tempfile
 import unittest
 from actions import append_jsonl,atomic_create_json,artifact,digest
@@ -211,7 +212,13 @@ class R10ContinuationTests(unittest.TestCase):
   self.assertIn(path,{p.resolve() for p in source_paths(self.root)})
 
  def test_r10_resolves_approved_plus_sixty_and_preserves_other_allocations(self):
-  summary=shared_budget_summary(self.root,self.config)
+  # Preserve the legacy 181 allocation assertion; the current 231 overlay is
+  # exercised separately with its actual contract and approval artifacts.
+  with patch('readiness_budget_epoch_admission.overlay_readiness_allocation',
+             side_effect=lambda root, config, allocations, policy: (allocations, policy)), \
+       patch('fresh_qualification_budget_policy.overlay_allocations',
+             side_effect=lambda root, config, allocations, policy: (allocations, policy)):
+   summary=shared_budget_summary(self.root,self.config)
   self.assertEqual(summary['blocks']['readiness'],{'dispatches':101,'allocation':181,'remaining':80})
   self.assertEqual(summary['attempt_ceiling'],15584)
   self.assertTrue(summary['allocation_policy']['new_owner_consent'])
@@ -224,9 +231,13 @@ class R10ContinuationTests(unittest.TestCase):
 
  def test_r10_eighty_attempts_exhaust_shared_cap_and_eighty_one_fails_closed(self):
   for n in range(80):append_jsonl(ledger_path(self.root,'readiness'),{'record_type':'DISPATCH','attempt_id':f'r10-{n}'})
-  with self.assertRaisesRegex(RuntimeError,'SHARED_BLOCK_ATTEMPT_CAP_REACHED:readiness'):
-   assert_dispatch_budget(self.root,self.config,'readiness')
-  self.assertEqual(shared_budget_summary(self.root,self.config)['blocks']['readiness']['dispatches'],181)
+  with patch('readiness_budget_epoch_admission.overlay_readiness_allocation',
+             side_effect=lambda root, config, allocations, policy: (allocations, policy)), \
+       patch('fresh_qualification_budget_policy.overlay_allocations',
+             side_effect=lambda root, config, allocations, policy: (allocations, policy)):
+   with self.assertRaisesRegex(RuntimeError,'SHARED_BLOCK_ATTEMPT_CAP_REACHED:readiness'):
+    assert_dispatch_budget(self.root,self.config,'readiness')
+   self.assertEqual(shared_budget_summary(self.root,self.config)['blocks']['readiness']['dispatches'],181)
 
  def test_r10_historical_or_predecessor_charge_change_fails_closed(self):
   append_jsonl(ledger_path(self.r9root,'readiness'),{'record_type':'DISPATCH','attempt_id':'r9-extra'})

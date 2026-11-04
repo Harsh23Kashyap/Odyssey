@@ -9,6 +9,7 @@ import itertools
 import json
 import os
 import shutil
+import stat
 import random
 import re
 from pathlib import Path
@@ -26,12 +27,14 @@ FAULT_CASES = ('checksum_mismatch', 'input_corruption', 'storage_guard', 'trace_
 MAX_REFERENCE_JSON_BYTES = 128 * 1024
 
 
-def calibration_epoch_requested(root, block='calibration'):
+def calibration_epoch_requested(root, block='calibration', config=None):
+    if config is not None and config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        return False
     return block == 'calibration' and (Path(root) / 'python/calibration_epoch_binding.json').exists()
 
 
 def calibration_epoch_view(root, config, block, order, records, generation=None):
-    if not calibration_epoch_requested(root, block):
+    if not calibration_epoch_requested(root, block, config):
         return None
     # Admission is separate from both the reviewed historical proof and deployment creation.
     from calibration_epoch_admission import load_admitted_epoch
@@ -299,7 +302,7 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
     layer = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
         root, 'telemetry_layer_path', 'telemetry-layer.zip')
     if generation_override is None:
-        generation, generation_bridge = resolve_controller_generation(root, config, worker, layer, purpose=block)
+        generation, generation_bridge = resolve_operation_generation(root, config, worker, layer, purpose=block)
     else:
         generation = generation_override
     index = load_generation_index(generation, config)
@@ -667,6 +670,66 @@ def _assert_generation_identity_matches(label, supplied, generation, build, sour
             raise ValueError('ARCHIVE_AUDITOR_' + label + '_ACTUAL_IDENTITY_MISMATCH:' + key)
 
 
+def resolve_operation_generation(root, config, worker_package, layer_package=None, *, purpose=None):
+    """Current-generation auditor campaigns never reuse an older deployed cohort."""
+    if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from deployment_generation import resolve_generation
+        return resolve_generation(root, config, worker_package, layer_package), None
+    return resolve_controller_generation(root, config, worker_package, layer_package, purpose=purpose)
+
+
+def select_current_generation_auditor_mode(root, config, block):
+    """Use the reviewed static selector for this campaign; never fall back to legacy compatibility."""
+    if config.get('campaign_id') != 'lambda-granular-v3-capture-r10':
+        return None
+    from current_generation_archive_auditor import select_audit_mode
+    selected = select_audit_mode(Path(root), block)
+    if not isinstance(selected, dict) or selected.get('campaign_admission') is not False:
+        raise RuntimeError('CURRENT_GENERATION_AUDITOR_SELECTION_INVALID')
+    if selected.get('mode') not in ('LOCAL_FULL_GET_BOOTSTRAP', 'REMOTE_SESSION'):
+        raise RuntimeError('CURRENT_GENERATION_AUDITOR_MODE_INVALID')
+    return selected
+
+
+def assert_current_generation_auditor_selection(root, config, block, cell, generation,
+                                                 deployment_index_sha256, expected):
+    """Re-read the selector under the shared dispatch lock before every query dispatch."""
+    selected = select_current_generation_auditor_mode(root, config, block)
+    if selected is None:
+        raise RuntimeError('CURRENT_GENERATION_AUDITOR_SELECTION_MISSING')
+    generation_identity = {
+        'source_freeze_sha256': generation.source_freeze_sha256,
+        'build_manifest_sha256': generation.build_manifest_sha256,
+        'worker_package_sha256': generation.worker_package_sha256,
+        'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+        'function_prefix': generation.function_prefix,
+    }
+    if (selected.get('current_generation') != generation_identity
+            or selected.get('deployment_index_sha256') != deployment_index_sha256
+            or selected.get('mode') != expected.get('mode')):
+        raise RuntimeError('CURRENT_GENERATION_AUDITOR_SELECTION_CHANGED')
+    if selected['mode'] == 'LOCAL_FULL_GET_BOOTSTRAP':
+        if (block != 'readiness' or selected.get('cell_id') != cell.get('cell_id')
+                or cell.get('treatment') == 'off'
+                or type(selected.get('remaining_dispatches_for_cell')) is not int
+                or selected['remaining_dispatches_for_cell'] <= 0):
+            raise RuntimeError('CURRENT_GENERATION_AUDITOR_BOOTSTRAP_SCOPE_OR_CAP')
+    else:
+        for key in ('activation_path', 'activation_sha256', 'auditor_binding_sha256'):
+            if selected.get(key) != expected.get(key):
+                raise RuntimeError('CURRENT_GENERATION_AUDITOR_ACTIVATION_CHANGED')
+    return selected
+
+
+def current_generation_auditor_bootstrap_stop(error):
+    code = str(error)
+    if code == 'BOOTSTRAP_SEED_COMPLETE_WAIT_FOR_ROOT_ACTIVATION':
+        return 'WAITING_FOR_ROOT_AUDITOR_ACTIVATION'
+    if code == 'BOOTSTRAP_ATTEMPTS_EXHAUSTED_NO_SEED':
+        return 'BOOTSTRAP_ATTEMPTS_EXHAUSTED_NO_SEED'
+    return None
+
+
 def resolve_controller_generation(root, config, worker_package, layer_package=None, *, purpose=None):
     """Use an old deployed generation only through a byte-checked Python-only bridge.
 
@@ -678,7 +741,9 @@ def resolve_controller_generation(root, config, worker_package, layer_package=No
         generation_index_path, load_generation_index)
     root = Path(root).resolve()
     current = resolve_generation(root, config, worker_package, layer_package)
-    if calibration_epoch_requested(root, purpose):
+    if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        return current, None
+    if calibration_epoch_requested(root, purpose, config):
         from calibration_epoch_runtime import load_context
         runtime_context = load_context(root)
         if runtime_context is not None:
@@ -793,8 +858,96 @@ def archive_auditor_block_enabled(policy, block):
     return True
 
 
-def create_archive_auditor_client(root, config, session, block):
+def create_activated_current_generation_archive_auditor_client(root, config, session, block, selection):
+    """Build SessionClient from a selector-validated activation, without a legacy bridge."""
+    from current_generation_archive_auditor import POLICY_REL, POLICY_SHA256
+    from archive_auditor_session import (SessionClient, validate_auditor_binding,
+        verify_published_lambda_config, existing_admission_terminal_callback)
+    from botocore.config import Config
+    root = Path(root).resolve()
+    policy_path = contained(root, POLICY_REL)
+    if digest(policy_path) != POLICY_SHA256:
+        raise ValueError('CURRENT_GENERATION_AUDITOR_STATIC_POLICY_CHANGED')
+    policy = json.loads(policy_path.read_text())
+    if policy.get('status') != 'ROOT_REVIEWED_STATIC_POLICY':
+        raise ValueError('CURRENT_GENERATION_AUDITOR_STATIC_POLICY_NOT_REVIEWED')
+    if selection.get('mode') != 'REMOTE_SESSION' or selection.get('campaign_admission') is not False:
+        raise ValueError('CURRENT_GENERATION_AUDITOR_REMOTE_ACTIVATION_REQUIRED')
+    expected_binding = policy.get('auditor_binding') or {}
+    binding_path = contained(root, expected_binding.get('path', ''))
+    if digest(binding_path) != expected_binding.get('sha256'):
+        raise ValueError('CURRENT_GENERATION_AUDITOR_BINDING_BYTES_CHANGED')
+    binding_wrapper = json.loads(binding_path.read_text())
+    if not isinstance(binding_wrapper, dict) or not isinstance(binding_wrapper.get('binding'), dict):
+        raise ValueError('CURRENT_GENERATION_AUDITOR_BINDING_WRAPPER_INVALID')
+    binding = validate_auditor_binding(binding_wrapper['binding'])
+    if (binding != selection.get('auditor_binding')
+            or digest(binding_path) != selection.get('auditor_binding_sha256')):
+        raise ValueError('CURRENT_GENERATION_AUDITOR_BINDING_SELECTION_MISMATCH')
+    aws = config['aws']
+    if (binding['region'] != aws['region'] or binding['bucket'] != aws['bucket']
+            or aws['account'] not in binding['function_arn']):
+        raise ValueError('AUDITOR_AWS_SCOPE_MISMATCH')
+    lambda_client = session.client('lambda', region_name=binding['region'], config=Config(
+        connect_timeout=5, read_timeout=900, retries={'total_max_attempts': 1, 'mode': 'standard'}))
+    actual = lambda_client.get_function_configuration(FunctionName=binding['function_arn'])
+    live = verify_published_lambda_config(actual, binding)
+    if live != selection.get('live_configuration_verified'):
+        raise ValueError('CURRENT_GENERATION_AUDITOR_LIVE_CONFIG_CHANGED')
+    auditor_session = session.client('s3', region_name=binding['region'], config=Config(
+        connect_timeout=5, read_timeout=30, retries={'total_max_attempts': 1, 'mode': 'standard'},
+        s3={'addressing_style': 'path'}))
+    admission_ref = policy.get('auditor_admission')
+    if (not isinstance(admission_ref, dict)
+            or admission_ref.get('path') != 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py'
+            or set(admission_ref) != {'path', 'sha256'}):
+        raise ValueError('CURRENT_GENERATION_AUDITOR_ADMISSION_REFERENCE_INVALID')
+    admission_path = contained(root, admission_ref['path'])
+    if not admission_path.is_file() or digest(admission_path) != admission_ref['sha256']:
+        raise ValueError('CURRENT_GENERATION_AUDITOR_ADMISSION_BYTES_CHANGED')
+    ledgers = policy.get('auditor_ledgers')
+    if not isinstance(ledgers, dict) or set(ledgers) != {'session', 'jobs', 'registry', 'status'}:
+        raise ValueError('CURRENT_GENERATION_AUDITOR_LEDGER_BINDINGS_INVALID')
+    for value in ledgers.values():
+        contained(root, value)
+    shared_root = shared_governance_root(root, config)
+    budget_path = shared_root / ledgers['session']
+    job_budget_path = shared_root / ledgers['jobs']
+    job_registry_path = shared_root / ledgers['registry']
+    job_status_path = shared_root / ledgers['status']
+    def dispatch_admission(row, append_record):
+        return admit_archive_auditor_session_dispatch(root, config, row, append_record)
+    if admission_path.is_symlink() or not admission_path.is_file():
+        raise ValueError('AUDITOR_TERMINAL_ADMISSION_MODULE_MISSING')
+    import importlib.util
+    admission_spec = importlib.util.spec_from_file_location(
+        'campaign_current_generation_archive_auditor_admission', admission_path)
+    if admission_spec is None or admission_spec.loader is None:
+        raise ValueError('AUDITOR_TERMINAL_ADMISSION_MODULE_INVALID')
+    admission_module = importlib.util.module_from_spec(admission_spec)
+    admission_spec.loader.exec_module(admission_module)
+    terminal_admission = existing_admission_terminal_callback(
+        root, admission_module, expected_ledger_path=budget_path)
+    return SessionClient(root, auditor_session, lambda_client, binding,
+                         session_budget_path=budget_path,
+                         analysis_budget_path=job_budget_path,
+                         job_registry_path=job_registry_path,
+                         job_status_path=job_status_path,
+                         dispatch_admission=dispatch_admission,
+                         terminal_admission=terminal_admission,
+                         sealed_mode=(block == 'reserve'))
+
+
+def create_archive_auditor_client(root, config, session, block, *, current_generation_selection=None):
     """Create the frozen-sidecar, version-pinned auditor client, never `$LATEST`."""
+    if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        selected = current_generation_selection or select_current_generation_auditor_mode(root, config, block)
+        if selected is None:
+            raise RuntimeError('CURRENT_GENERATION_AUDITOR_SELECTION_REQUIRED')
+        if selected.get('mode') == 'LOCAL_FULL_GET_BOOTSTRAP':
+            return None
+        return create_activated_current_generation_archive_auditor_client(
+            root, config, session, block, selected)
     policy = load_archive_auditor_policy(root)
     if policy is None or not archive_auditor_block_enabled(policy, block):
         return None
@@ -1238,9 +1391,8 @@ def deploy(root, config, *, purpose=None):
     root = Path(root); source_sha = verify_sources(root)
     package = build_artifact_path(root, 'worker_package_path', 'worker.zip'); package_sha = digest(package)
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    from deployment_generation import (resolve_generation, generation_index_path,
-        validate_generation_index, load_generation_index)
-    generation, generation_bridge = resolve_controller_generation(root, config, package, layer_package, purpose=purpose)
+    from deployment_generation import (generation_index_path, validate_generation_index, load_generation_index)
+    generation, generation_bridge = resolve_operation_generation(root, config, package, layer_package, purpose=purpose)
     if generation_bridge is None:
         if generation.source_freeze_sha256 != source_sha or generation.worker_package_sha256 != package_sha:
             raise ValueError('DEPLOYMENT_GENERATION_ACTIVE_IDENTITY_MISMATCH')
@@ -1339,10 +1491,10 @@ def deploy(root, config, *, purpose=None):
 def cleanup(root, config):
     """Delete only exactly matching dedicated v3 functions; retain every S3 artifact."""
     root = Path(root)
-    from deployment_generation import resolve_generation, load_generation_index
+    from deployment_generation import load_generation_index
     package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation, generation_bridge = resolve_controller_generation(root, config, package, layer_package)
+    generation, generation_bridge = resolve_operation_generation(root, config, package, layer_package, purpose='cleanup')
     deployment = load_generation_index(generation, config)
     _, client, _, _ = session_clients(config)
     outputs = []
@@ -2251,7 +2403,9 @@ def settle_function_failure(root, block, cell, state, base, request, dispatch, r
 
 
 def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None,
-                    worker_selection=None):
+                    worker_selection=None, readiness_epoch_generation=None,
+                    readiness_generation_index=None, readiness_epoch_context=None,
+                    current_generation_auditor_selection=None, current_generation_index_sha256=None):
     if block == 'auxiliary':
         if not isinstance(worker_selection, dict) or worker_selection.get('role') not in ('output', 'auxiliary_t'):
             raise ValueError('AUXILIARY_ROLE_NOT_QUALIFIED')
@@ -2294,9 +2448,19 @@ def execute_attempt(root, config, block, cell, state, client, s3, deployment, au
                     'controller_timing_directory': str(timer.directory.relative_to(root))}
         path = ledger_path(root, block)
         with shared_budget_lock(root, config):
-            if calibration_epoch_requested(root, block):
+            if current_generation_auditor_selection is not None:
+                timed_call('current_generation_auditor_dispatch_selector', assert_current_generation_auditor_selection,
+                           root, config, block, cell, readiness_epoch_generation,
+                           current_generation_index_sha256, current_generation_auditor_selection)
+            if calibration_epoch_requested(root, block, config):
                 from calibration_epoch_admission import admit_dispatch
                 timed_call('calibration_epoch_dispatch_admission', admit_dispatch, root, config, cell, deployment)
+            if (block == 'readiness'
+                    and config.get('campaign_id') == 'lambda-granular-v3-capture-r10'):
+                from readiness_budget_epoch_admission import admit_readiness_dispatch
+                timed_call('readiness_budget_epoch_dispatch_admission', admit_readiness_dispatch,
+                           root, config, cell, deployment, readiness_epoch_generation,
+                           readiness_generation_index, readiness_epoch_context)
             timed_call('shared_budget_validation', assert_dispatch_budget, root, config, block)
             timed_call('dispatch_ledger_fsync', append_jsonl, path, dispatch); state.consume(dispatch)
             if state.eligible_attempt_ids is not None:
@@ -2432,18 +2596,104 @@ def recorder_pause_result(root, block, failure, new_attempts, existing=False, se
     return result
 
 
+def require_no_unresolved_query_dispatches(root, config):
+    """Prevent any new query until all current-root non-reserve dispatches settle."""
+    root = Path(root)
+    blocks = config.get('blocks')
+    if not isinstance(blocks, dict):
+        raise RuntimeError('QUERY_BLOCK_CONFIGURATION_INVALID')
+    pending = {}
+    scanned = []
+    for name in sorted(blocks):
+        if name == 'reserve':
+            continue
+        if not isinstance(name, str) or not re.fullmatch(r'[a-z][a-z0-9_-]*', name):
+            raise RuntimeError('QUERY_BLOCK_NAME_INVALID')
+        path = ledger_path(root, name)
+        try:
+            relative = path.relative_to(root)
+        except ValueError:
+            raise RuntimeError('QUERY_LEDGER_PATH_ESCAPE:' + name) from None
+        current = root
+        parts = relative.parts
+        for index, part in enumerate(parts):
+            current = current / part
+            try:
+                component = current.lstat()
+            except FileNotFoundError:
+                break
+            if stat.S_ISLNK(component.st_mode):
+                raise RuntimeError('QUERY_LEDGER_SYMLINK_COMPONENT:' + name)
+            if index < len(parts) - 1 and not stat.S_ISDIR(component.st_mode):
+                raise RuntimeError('QUERY_LEDGER_NON_DIRECTORY_COMPONENT:' + name)
+        records = read_records(path)
+        dispatches = {}
+        outcomes = set()
+        for row in records:
+            if not isinstance(row, dict):
+                raise RuntimeError('QUERY_LEDGER_RECORD_INVALID:' + name)
+            kind = row.get('record_type')
+            attempt = row.get('attempt_id')
+            cell_id = row.get('cell_id')
+            if (kind not in ('DISPATCH', 'OUTCOME', 'RESOLUTION')
+                    or not isinstance(attempt, str) or not attempt
+                    or row.get('block') != name
+                    or not isinstance(cell_id, str) or not cell_id):
+                raise RuntimeError('QUERY_LEDGER_RECORD_INVALID:' + name)
+            if kind == 'DISPATCH':
+                if attempt in dispatches:
+                    raise RuntimeError('QUERY_LEDGER_DUPLICATE_DISPATCH:' + name)
+                dispatches[attempt] = row
+            else:
+                if (attempt not in dispatches or attempt in outcomes
+                        or row.get('cell_id') != dispatches[attempt].get('cell_id')):
+                    raise RuntimeError('QUERY_LEDGER_ORPHAN_OR_DUPLICATE_SETTLEMENT:' + name)
+                outcomes.add(attempt)
+        unsettled = sorted(set(dispatches) - outcomes)
+        if unsettled:
+            pending[name] = unsettled
+        scanned.append(name)
+    if pending:
+        raise RuntimeError('UNRESOLVED_INVOCATION_REQUIRES_RECONCILIATION:'
+                           + json.dumps(pending, sort_keys=True, separators=(',', ':')))
+    return {'scanned_blocks': scanned, 'unresolved': {}}
+
+
 def run_block(root, config, block, limit=None):
-    root = Path(root); verify_sources(root)
+    root = Path(root)
+    require_no_unresolved_query_dispatches(root, config)
+    verify_sources(root)
     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
     records = read_records(ledger_path(root, block)); attempted = 0
     states = {c['cell_id']: CellState(config['blocks'][block], [r for r in records if r['cell_id'] == c['cell_id']], cell_id=c['cell_id']) for c in order}
     if any(s.pending for s in states.values()):
         raise RuntimeError('UNRESOLVED_INVOCATION_REQUIRES_RECONCILIATION')
-    from deployment_generation import resolve_generation, load_generation_index
+    from deployment_generation import load_generation_index
     worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package, purpose=block)
+    generation, generation_bridge = resolve_operation_generation(root, config, worker_package, layer_package, purpose=block)
     deployment = load_generation_index(generation, config)
+    current_auditor_selection = select_current_generation_auditor_mode(root, config, block)
+    current_auditor_index_sha256 = None
+    if current_auditor_selection is not None:
+        from deployment_generation import generation_index_path
+        current_auditor_index_sha256 = digest(generation_index_path(generation))
+        expected_generation = {
+            'source_freeze_sha256': generation.source_freeze_sha256,
+            'build_manifest_sha256': generation.build_manifest_sha256,
+            'worker_package_sha256': generation.worker_package_sha256,
+            'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+            'function_prefix': generation.function_prefix,
+        }
+        if (current_auditor_selection.get('current_generation') != expected_generation
+                or current_auditor_selection.get('deployment_index_sha256') != current_auditor_index_sha256):
+            raise RuntimeError('CURRENT_GENERATION_AUDITOR_SELECTION_GENERATION_MISMATCH')
+    readiness_epoch_context = None
+    if (block == 'readiness'
+            and config.get('campaign_id') == 'lambda-granular-v3-capture-r10'):
+        from readiness_budget_epoch_admission import prepare_readiness_context
+        readiness_epoch_context = prepare_readiness_context(root, config, generation, deployment,
+                                                             deployment['functions'][next(i for i,row in enumerate(deployment['functions']) if row.get('memory_mb') == 10240)])
     role_selections = {}
     role_bindings = None
     output_role = None
@@ -2524,13 +2774,20 @@ def run_block(root, config, block, limit=None):
                 'role': 'output', 'deployment': row,
                 'package_sha256': output_role['manifest']['package_sha256']})
     guards = storage_guard_catalog(root, block)
-    auditor = create_archive_auditor_client(root, config, session, block)
+    auditor = create_archive_auditor_client(root, config, session, block,
+        current_generation_selection=current_auditor_selection)
     guard_path = root / 'evidence/orders' / (block + '-storage-guard.json')
     guard_sha = digest(guard_path)
     # Reserve counts can be used for integrity/cap checks without exposing its outcomes.
     total_dispatch = shared_dispatch_count(root, config)
     last_partial_audit_outcome = None
     for cell in order:
+        if (current_auditor_selection is not None
+                and current_auditor_selection.get('mode') == 'LOCAL_FULL_GET_BOOTSTRAP'
+                and cell.get('cell_id') != current_auditor_selection.get('cell_id')):
+            return {'block': block, 'state': 'LOCAL_FULL_GET_BOOTSTRAP_CELL_BOUNDARY',
+                    'new_attempts': attempted, 'campaign_admission': False,
+                    'artifact_paths': [ledger_path(root, block)]}
         key = f"{cell['query']}-sf{cell['scale_factor']}-n{cell['target_partitions']}"
         cell['spill_allowance_bytes'] = guards['allowance_bytes'].get(key, guards['default_bytes'])
         cell['resource_guard'] = {'spill_allowance_bytes': cell['spill_allowance_bytes'], 'catalog_sha256': guard_sha,
@@ -2557,9 +2814,17 @@ def run_block(root, config, block, limit=None):
             previous_outcomes = set(state.outcomes)
             settlement_error = None
             try:
+                attempt_kwargs = {'auditor': auditor, 'worker_selection': worker_selection}
+                if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+                    attempt_kwargs.update(
+                        readiness_epoch_generation=generation,
+                        readiness_generation_index=deployment,
+                        readiness_epoch_context=readiness_epoch_context,
+                        current_generation_auditor_selection=current_auditor_selection,
+                        current_generation_index_sha256=current_auditor_index_sha256)
                 outcome = execute_attempt(root, config, block, cell, state, client, s3,
-                                          (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]), auditor=auditor,
-                                          worker_selection=worker_selection)
+                                          (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]),
+                                          **attempt_kwargs)
             except CacheHoldError:
                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
                 if len(settled) > 1:
@@ -2600,6 +2865,29 @@ def run_block(root, config, block, limit=None):
                 if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
                     return partial_audit_close_pause(root, block, attempted, close_status)
                 return recorder_pause_result(root, block, failure, attempted, settlement_error=settlement_error)
+            if (current_auditor_selection is not None
+                    and current_auditor_selection.get('mode') == 'LOCAL_FULL_GET_BOOTSTRAP'):
+                try:
+                    refreshed = select_current_generation_auditor_mode(root, config, block)
+                except Exception as error:
+                    stop_state = current_generation_auditor_bootstrap_stop(error)
+                    if stop_state is None:
+                        raise
+                    return {'block': block, 'state': stop_state, 'new_attempts': attempted,
+                            'campaign_admission': False, 'selector_error': str(error),
+                            'artifact_paths': [ledger_path(root, block)]}
+                if (refreshed is None or refreshed.get('mode') != 'LOCAL_FULL_GET_BOOTSTRAP'
+                        or refreshed.get('cell_id') != current_auditor_selection.get('cell_id')):
+                    return {'block': block, 'state': 'BOOTSTRAP_SELECTOR_CHANGED_REQUIRES_RERUN',
+                            'new_attempts': attempted, 'campaign_admission': False,
+                            'artifact_paths': [ledger_path(root, block)]}
+                current_auditor_selection = refreshed
+        if (current_auditor_selection is not None
+                and current_auditor_selection.get('mode') == 'LOCAL_FULL_GET_BOOTSTRAP'):
+            return {'block': block, 'state': 'LOCAL_FULL_GET_BOOTSTRAP_PENDING',
+                    'new_attempts': attempted, 'campaign_admission': False,
+                    'remaining_dispatches_for_cell': current_auditor_selection.get('remaining_dispatches_for_cell'),
+                    'artifact_paths': [ledger_path(root, block)]}
         if limit is not None and attempted >= limit:
             break
     close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
@@ -2660,8 +2948,13 @@ def resolve_attempt(root, block, attempt_id, proof_path, config=None):
     if proof.get('kind') in ('FINAL_INVOKE_RESPONSE', 'FINAL_WORKER_ARTIFACT'):
         if config is None:
             raise ValueError('RECOVERY_CONFIG_REQUIRED')
+        current_auditor_selection = select_current_generation_auditor_mode(root, config, block)
         session, _, s3, _ = session_clients(config)
-        auditor = create_archive_auditor_client(root, config, session, block)
+        if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+            auditor = create_archive_auditor_client(root, config, session, block,
+                current_generation_selection=current_auditor_selection)
+        else:
+            auditor = create_archive_auditor_client(root, config, session, block)
         if proof['kind'] == 'FINAL_INVOKE_RESPONSE':
             payload_path = base / 'invoke-response.bin'; metadata_path = base / 'invoke-metadata.json'
             if digest(payload_path) != proof.get('response_sha256') or digest(metadata_path) != proof.get('metadata_sha256'):

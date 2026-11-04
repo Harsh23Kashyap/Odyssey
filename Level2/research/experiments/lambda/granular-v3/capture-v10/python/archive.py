@@ -291,6 +291,21 @@ def source_paths(root, allow_pending_approvals=False):
     sources += [root / n for n in ('Cargo.toml', 'Cargo.lock', 'requirements.txt', 'requirements-control.txt') if (root / n).exists()]
     if (root / 'evidence/dependencies/index.json').exists():
         sources.append(root / 'evidence/dependencies/index.json')
+    current_auditor_policy_path = root / 'python/current_generation_archive_auditor_policy.json'
+    if current_auditor_policy_path.is_file():
+        current_auditor_policy = json.loads(current_auditor_policy_path.read_text())
+        admission_ref = current_auditor_policy.get('auditor_admission')
+        if admission_ref is not None:
+            expected_admission_path = 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py'
+            if (not isinstance(admission_ref, dict)
+                    or set(admission_ref) != {'path', 'sha256'}
+                    or admission_ref.get('path') != expected_admission_path
+                    or not isinstance(admission_ref.get('sha256'), str)):
+                raise ValueError('CURRENT_AUDITOR_ADMISSION_SOURCE_REFERENCE_INVALID')
+            admission_source = contained(root, expected_admission_path)
+            if not admission_source.is_file() or digest(admission_source) != admission_ref['sha256']:
+                raise ValueError('CURRENT_AUDITOR_ADMISSION_SOURCE_HASH_MISMATCH')
+            sources.append(admission_source)
     config_path = root / 'config/campaign.json'
     if config_path.exists():
         config = json.loads(config_path.read_text())
