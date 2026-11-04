@@ -1,0 +1,20 @@
+{
+  "no_gate_or_cloud_action": true,
+  "original_snapshot_sha256": {
+    "README.md": "2df3bccfaa77f661fa41fbed732daea5fe9288d7ee05f68e2138617dcbbc6589",
+    "assemble.py": "168eabca6d1e6454c3e6a542ffae75f36372935b84dab1b9e0df7946cb543b8e",
+    "prepare_control_v4.py": "f82ca38916307c802a34f9a0141fdae5abda1593ef1e0bf04866efb5d40926dd",
+    "test_assemble.py": "b3def2b49460d4fdf8000daaa1ba022ee285c706f9c7d7199bb15b4041e8ce46",
+    "test_device_rebind.py": "685eb053a5f9610c96c597860dfa9274ad953d72920a2e1faa96df35f887c090",
+    "test_prepare_control_v4.py": "0cb3fd767d748b168bf8ddd9057f2ceb81969bbf3698cac15561421d114796cb",
+    "test_validate_candidate.py": "4b701ceba3a432803b9e4a4f04c6d73e7dfa0ad715659efbf7b69d5d65c32f3c",
+    "validate_candidate.py": "a54b58fc42412e4ff1fec2732a7e3c9e8936fb7142b3ef6501921916cd97da83"
+  },
+  "pending_v2_test_restore": "test_validate_candidate.py",
+  "restored_v2": {
+    "assemble.py": "3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed",
+    "test_assemble.py": "b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab",
+    "validate_candidate.py": "83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286"
+  },
+  "status": "CORRECTED_CONSUMER_VERSIONED_V3_ARCHIVED_V2_CORE_RESTORED"
+}

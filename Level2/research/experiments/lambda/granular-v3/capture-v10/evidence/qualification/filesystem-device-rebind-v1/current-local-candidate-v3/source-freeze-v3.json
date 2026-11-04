@@ -1,0 +1,160 @@
+{
+  "assembled_outputs": [
+    {
+      "bytes": 16703,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json",
+      "sha256": "4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab"
+    },
+    {
+      "bytes": 64524,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/archive-identity-closure.json",
+      "sha256": "689da367ad79f7ae8b8f5a1c67ba9a83727bbc1e2f60d00fe243836da473ebff"
+    },
+    {
+      "bytes": 2557,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/validation-result.json",
+      "sha256": "2631fa0d73893745d000e354ed148c45d17370029e5ea0e21a613a8dcc794128"
+    }
+  ],
+  "assembly_scope": {
+    "control_parts": 2,
+    "native_full_object_checksum_claim_for_stream_archives": false,
+    "raw_archives": 10,
+    "source_shards": 36,
+    "status": "LOCAL_CLOSURE_AND_VALIDATION_ONLY"
+  },
+  "created_utc": "2026-11-04T13:23:00.802115+00:00",
+  "freeze_does_not_hash_itself": true,
+  "limitations": [
+    "READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED is not canonical local qualification.",
+    "No deployment, Lambda dispatch, campaign qualification gate, or main campaign admission is established.",
+    "The 48-test suite uses local fixtures; actual archive closure and candidate validation are separately bound by assembly action and outputs."
+  ],
+  "preserved_v2_migration_inputs": [
+    {
+      "bytes": 39685,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/migration-input-v2/assemble.py",
+      "sha256": "168eabca6d1e6454c3e6a542ffae75f36372935b84dab1b9e0df7946cb543b8e"
+    },
+    {
+      "bytes": 116404,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/migration-input-v2/validate_candidate.py",
+      "sha256": "a54b58fc42412e4ff1fec2732a7e3c9e8936fb7142b3ef6501921916cd97da83"
+    },
+    {
+      "bytes": 13970,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/migration-input-v2/test_assemble.py",
+      "sha256": "b3def2b49460d4fdf8000daaa1ba022ee285c706f9c7d7199bb15b4041e8ce46"
+    },
+    {
+      "bytes": 33647,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/migration-input-v2/test_validate_candidate.py",
+      "sha256": "4b701ceba3a432803b9e4a4f04c6d73e7dfa0ad715659efbf7b69d5d65c32f3c"
+    }
+  ],
+  "schema": "current-local-candidate-v3-source-freeze-v1",
+  "source_files": [
+    {
+      "bytes": 39685,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assemble.py",
+      "sha256": "6cf8f5668086ffda99290e62c3f8e2e401a6420e6230935eba99fae188f73a44"
+    },
+    {
+      "bytes": 116404,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/validate_candidate.py",
+      "sha256": "a54b58fc42412e4ff1fec2732a7e3c9e8936fb7142b3ef6501921916cd97da83"
+    },
+    {
+      "bytes": 22732,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/prepare_control_v4.py",
+      "sha256": "f82ca38916307c802a34f9a0141fdae5abda1593ef1e0bf04866efb5d40926dd"
+    },
+    {
+      "bytes": 14030,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/test_assemble.py",
+      "sha256": "e5c5d088a5ac087f0bf30ffa92714c50b338d293469f11e954a1dcdc4a6f5dd7"
+    },
+    {
+      "bytes": 33647,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/test_validate_candidate.py",
+      "sha256": "4b701ceba3a432803b9e4a4f04c6d73e7dfa0ad715659efbf7b69d5d65c32f3c"
+    },
+    {
+      "bytes": 9006,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/test_prepare_control_v4.py",
+      "sha256": "0cb3fd767d748b168bf8ddd9057f2ceb81969bbf3698cac15561421d114796cb"
+    },
+    {
+      "bytes": 2671,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/test_device_rebind.py",
+      "sha256": "685eb053a5f9610c96c597860dfa9274ad953d72920a2e1faa96df35f887c090"
+    },
+    {
+      "bytes": 2078,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/README.md",
+      "sha256": "2df3bccfaa77f661fa41fbed732daea5fe9288d7ee05f68e2138617dcbbc6589"
+    },
+    {
+      "bytes": 1264,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/migration-receipt.json",
+      "sha256": "76183539ac3b577c12589771929ffea0f1df2c7eb7cbfa452198f966a1f4186f"
+    }
+  ],
+  "status": "SOURCE_AND_TEST_BYTES_FROZEN_FOR_INDEPENDENT_REVIEW_ONLY",
+  "verification": {
+    "assembly_action": {
+      "action_id": "f5f9410c21014f5cb26b4e1a4ce3f67f",
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assemble.py",
+        "--candidate",
+        "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json",
+        "--output-dir",
+        "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001"
+      ],
+      "operation": "engineering-command",
+      "started_path": "evidence/actions/f5f9410c21014f5cb26b4e1a4ce3f67f/started.json",
+      "started_sha256": "417ec136bdad995551a74bc2ecc6abe3df22041d95301ae64f6547181e4ba935",
+      "status": "SUCCEEDED",
+      "stdout_path": "evidence/actions/f5f9410c21014f5cb26b4e1a4ce3f67f/command.stdout.log",
+      "stdout_sha256": "1b3aece96a4fcd41238caec7022330a67dacd6b54dbcd32b1130a57bc376830c",
+      "terminal_path": "evidence/actions/f5f9410c21014f5cb26b4e1a4ce3f67f/terminal.json",
+      "terminal_sha256": "5a4b8741a1442615d378271d9b75e025cfda2ddad78ddd220177ff751bcc90e9"
+    },
+    "candidate_status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED",
+    "canonical_receipt_written": false,
+    "categories_checked": {
+      "actual_bootstrap_full_trace": "SEMANTICS_AND_HASHES_CHECKED",
+      "archive_identity": "SEMANTICS_AND_HASHES_CHECKED",
+      "failure_teardown": "SEMANTICS_AND_HASHES_CHECKED",
+      "fresh_controls": "SEMANTICS_AND_HASHES_CHECKED",
+      "producer_wait": "SEMANTICS_AND_HASHES_CHECKED",
+      "warm_trace_off": "SEMANTICS_AND_HASHES_CHECKED",
+      "warm_trace_on": "SEMANTICS_AND_HASHES_CHECKED",
+      "whole_memory_scope": "SEMANTICS_AND_HASHES_CHECKED"
+    },
+    "cloud_called": false,
+    "main_campaign_admitted": false,
+    "pending_reasons": [],
+    "test_action": {
+      "action_id": "cf0c69659f7e4273b1637319e2a98d82",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import subprocess; p=subprocess.run([\"python3\",\"-B\",\"-m\",\"unittest\",\"discover\",\"-s\",\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3\",\"-p\",\"test*.py\",\"-v\"],text=True,capture_output=True); print(\"INNER_EXIT\",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)"
+      ],
+      "operation": "engineering-command",
+      "started_path": "evidence/actions/cf0c69659f7e4273b1637319e2a98d82/started.json",
+      "started_sha256": "1f59f97b98e22bb9248c6abd3d61f21d52f8c593b1a09e842b3f22fa29e102e2",
+      "status": "SUCCEEDED",
+      "stdout_path": "evidence/actions/cf0c69659f7e4273b1637319e2a98d82/command.stdout.log",
+      "stdout_sha256": "22eae425cc69973575e077c7beb9f79ffb0b225e2a88ddef7701d46b3cf61c01",
+      "terminal_path": "evidence/actions/cf0c69659f7e4273b1637319e2a98d82/terminal.json",
+      "terminal_sha256": "4506f14603a1e91d24d1d2966664d30bf04952f4daf5f1255d65e183610ac419"
+    },
+    "test_count": 48,
+    "test_result": "PASS"
+  }
+}

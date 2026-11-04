@@ -1,0 +1,11 @@
+{
+  "status": "EXACT_PREDECESSOR_TEST_RESTORED_FROM_VERIFIED_ARCHIVE",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/control/candidate-v2-control-metadata-part-b/afd30478842505d5e248909b22cc902bdb3d645544173156517592c2d0e69012/296f4d0df9a94f9e9a98d49473ed2eb1/candidate-v2-control-metadata-part-b.tar.gz",
+  "archive_sha256": "fc9536b0e881eb1c3aae3f0be042a637a27627e110f7a4fb9dee3300758da34b",
+  "bytes": 32523,
+  "sha256": "080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60",
+  "member": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py",
+  "request_id": "29B9HQJZHN8ZK2PX",
+  "new_tests_preserved": "current-local-candidate-v3"
+}

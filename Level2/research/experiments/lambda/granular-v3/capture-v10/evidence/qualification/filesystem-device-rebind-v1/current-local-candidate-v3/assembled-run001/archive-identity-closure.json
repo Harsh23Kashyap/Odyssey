@@ -1,0 +1,1062 @@
+{
+  "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "control_index": {
+    "bytes": 2375,
+    "path": "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json",
+    "sha256": "6cbbbc2629fcd866d5a94277176a79ecc03533ba2d4bf26e7492275d7d5dc9c2"
+  },
+  "control_metadata_archives": [
+    {
+      "control_part_id": "candidate-v2-control-metadata-part-a",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/control/candidate-v2-control-metadata-part-a/c87152511dc2b3ededfbbd4617950323a2f64a35546013e87ece8843fc3d92b6/296f4d0df9a94f9e9a98d49473ed2eb1/candidate-v2-control-metadata-part-a.tar.gz",
+      "remote_proof": {
+        "bytes": 114190,
+        "path": "evidence/qualification/selected-shard-archive-v2/runs/candidate-v2-control-metadata-part-a/763e0d41bacf4391ba4cf58d9e6883bb/remote-proof.json",
+        "sha256": "95a65f130b22c3511d0426ba392d6b4891bd1ab239902106383c2a744fce5cd2"
+      },
+      "review_index": {
+        "bytes": 1265,
+        "path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/index.json",
+        "sha256": "c658766a4abe586ae860358466be985bb7b02b887afb676b7c84e89709fa08df"
+      },
+      "review_index_path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/index.json",
+      "root_review": {
+        "bytes": 3639,
+        "path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/root-review.json",
+        "sha256": "d98acb06c0ce018cf3f3fa5366c6a962a706d627f94e42cbb28200c2e98c096f"
+      },
+      "source_inventory": {
+        "bytes": 221044,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json",
+        "sha256": "c87152511dc2b3ededfbbd4617950323a2f64a35546013e87ece8843fc3d92b6"
+      }
+    },
+    {
+      "control_part_id": "candidate-v2-control-metadata-part-b",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/control/candidate-v2-control-metadata-part-b/afd30478842505d5e248909b22cc902bdb3d645544173156517592c2d0e69012/296f4d0df9a94f9e9a98d49473ed2eb1/candidate-v2-control-metadata-part-b.tar.gz",
+      "remote_proof": {
+        "bytes": 47533,
+        "path": "evidence/qualification/selected-shard-archive-v2/runs/candidate-v2-control-metadata-part-b/087ce4e034e84475a031082c76d39525/remote-proof.json",
+        "sha256": "13dff838c9f73743d52003fa2a874a3e449ad48e534149665c854f6a8d52b037"
+      },
+      "review_index": {
+        "bytes": 1264,
+        "path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/index.json",
+        "sha256": "1a2b200fac7984789e41b77b1d7fd205f015019297b2d13da4cf3d17ac046684"
+      },
+      "review_index_path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/index.json",
+      "root_review": {
+        "bytes": 3637,
+        "path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/root-review.json",
+        "sha256": "b195e272ccb220f5ef8d8dad3f7b4bf40af37d035fc35ab659e8d3b7a14e09c5"
+      },
+      "source_inventory": {
+        "bytes": 78765,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-b.json",
+        "sha256": "afd30478842505d5e248909b22cc902bdb3d645544173156517592c2d0e69012"
+      }
+    }
+  ],
+  "raw_archives": [
+    {
+      "archive_file": {
+        "bytes": 3054440,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+        "sha256": "014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795"
+      },
+      "archive_id": "q6-actual-bootstrap-run003",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/repaired-al2023-run003/014a2c7e9f447935e548149004aedb13e7fcd7ffed49b61bc1e67fced8562795/a8d4da3fb55f458ab98450f34cb54fd2/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.tar.gz",
+      "method": "native_full_object",
+      "receipt": {
+        "bytes": 355,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/al2023-full-bootstrap-5e2da099-79d2-48f7-9386-a2014a6ca93e.receipt.json",
+        "sha256": "017f184096b221b9a7a105a98f385e99602283b0f0756731d8a7ae9674abab28"
+      },
+      "remote_proof": {
+        "bytes": 578,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-output/s3-preservation-proof.json",
+        "sha256": "4657bdc740f148c13c8fee566b31e63ad9068731d6cbace92847ff5275fcfe2b"
+      }
+    },
+    {
+      "archive_id": "on-warm20-run007",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-warm20/on-warm20-run007/53038f75ef974044a20d6557db166305/fa5025ad16e15645715289b647e6f1e745a927a8a0ca1f8fbc17dab41bc9029f/output.tar.gz",
+      "method": "stream_full_get",
+      "offload_intent": {
+        "bytes": 100404,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/reclaim-runs/7ff963932bc74135896bf7da5c837b54/reclaim-intent.json",
+        "sha256": "1eedf8615384c918d5335c77fcd37e5ac436346209866a6f25e82b8b59f9345a"
+      },
+      "offload_receipt": {
+        "bytes": 1109,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/reclaim-runs/7ff963932bc74135896bf7da5c837b54/reclaim-done.json",
+        "sha256": "45f082e6b5fad85a598d6190828b4ce6edeba648341e631f0128b55a896b96c4"
+      },
+      "offload_review": {
+        "bytes": 1548,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/intents/on-warm20-run007/e1b185e8c8aa45b58d4bb581ff4b34fe/reclaim-review.json",
+        "sha256": "e924a86ddab1b002898745dc578e013489092bad1cbe8e3cc45708296aed5b7c"
+      },
+      "remote_proof": {
+        "bytes": 1361,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/runs/on-warm20-run007/53038f75ef974044a20d6557db166305/remote-proof.json",
+        "sha256": "ed1a7b389bb0510c2fcff0921834a10679ffebb15363186afa73ac59bdf33a49"
+      },
+      "restore_map": {
+        "bytes": 99331,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/reclaim-runs/7ff963932bc74135896bf7da5c837b54/restore-map.json",
+        "sha256": "a5aec1315aa790fffa4da5f02d0b72a9f0fb71a329fccbf72c0e8222647c8683"
+      },
+      "root_review": {
+        "bytes": 2774,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/intents/on-warm20-run007/e1b185e8c8aa45b58d4bb581ff4b34fe/root-review.json",
+        "sha256": "1b653055c3634b28de3509b20912608bfa8d6a14a2a76d8bfebe8bbcd9ec2bfd"
+      },
+      "source_inventory": {
+        "bytes": 144914,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/intents/on-warm20-run007/e1b185e8c8aa45b58d4bb581ff4b34fe/manifest.json",
+        "sha256": "cb7cae1fa3295619d03eafc5e98f19f8ae16705aedbb2874f6f7199cf69c7734"
+      }
+    },
+    {
+      "archive_id": "off-warm20-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/off-warm20/off-warm20-run001/e6469378c9b245ec9b1f7ee994a6d3ba/bfe31a0755134004a2b9c4bcea3c3cc448c6f8079db2f7f5f19f3c9250983a5d/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1362,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/runs/off-warm20-run001/e6469378c9b245ec9b1f7ee994a6d3ba/remote-proof.json",
+        "sha256": "cccfbcc67c6f3cc9abf9149a60fb4a7720571300e1288698b391a3d5d179560e"
+      },
+      "root_review": {
+        "bytes": 2948,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/root-review.json",
+        "sha256": "b00b0331ed0ff034b871114de8b7318b547b2eedff302df09259399a7a4d3b81"
+      },
+      "source_inventory": {
+        "bytes": 126685,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/manifest-v2.json",
+        "sha256": "a2c260bcaf22bd22dd071abfe55bbc40bf70cc5e1a00fc1b71f2cc4221ca7f4f"
+      }
+    },
+    {
+      "archive_id": "on-fresh1-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-fresh1/on-fresh1-run001/c50a8f06e4a84c0aa1df062919dc5494/a7c71e0e19094e834b331816d93148adbef90425f07f6daa8a163921c4ffcd7d/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1357,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/runs/on-fresh1-run001/c50a8f06e4a84c0aa1df062919dc5494/remote-proof.json",
+        "sha256": "24582513bde1900df756559eee02143113943185d50071cda8033c9a4fbf2569"
+      },
+      "root_review": {
+        "bytes": 2941,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/root-review.json",
+        "sha256": "c0a07a4d7e69e4cd53b5696b37a3cd4ed4fb468a0dd0e6b13312234b27eeb95e"
+      },
+      "source_inventory": {
+        "bytes": 33095,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/manifest-v2.json",
+        "sha256": "e2c1e7dda1cd064b4ebd2738d60f270cff002c64e6684475a089011b0a305135"
+      }
+    },
+    {
+      "archive_id": "on-fresh2-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/on-fresh2/on-fresh2-run001/1e7fb045808c408b87bb80b4a9004333/5a9e094d8c63573a52e0b4d11abfffc298c345d4dec764e6fc064c286684fff0/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1357,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/runs/on-fresh2-run001/1e7fb045808c408b87bb80b4a9004333/remote-proof.json",
+        "sha256": "f4459fb7c613ed5f6bfd8c2172a69b0d3c77205038b7da2880485c46e9012f77"
+      },
+      "root_review": {
+        "bytes": 2941,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/root-review.json",
+        "sha256": "15c2f6c48813668ba93952630f925bafc35e32e1479b756417d087566830c017"
+      },
+      "source_inventory": {
+        "bytes": 33095,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/manifest-v2.json",
+        "sha256": "35f429c101d3fd49f46777888ca2e53847b1cee0647ba1e712c749b0bd8a2c1c"
+      }
+    },
+    {
+      "archive_id": "off-fresh1-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/off-fresh1/off-fresh1-run001/1fb16e7808214460891214284b0b818c/6817d248b56df0f18c5898f2e4ceb828d4aa58ca50b937832b6e5cdb83ad77a4/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1361,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/runs/off-fresh1-run001/1fb16e7808214460891214284b0b818c/remote-proof.json",
+        "sha256": "f2f427476bbc718210149be0e9fd0401d97011a2219c82d174be3e40295b0038"
+      },
+      "root_review": {
+        "bytes": 2948,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/root-review.json",
+        "sha256": "15c26aa0b5dd99a2d8aefd470696bc98ea15e48003c7f72cb6d3211e03429b75"
+      },
+      "source_inventory": {
+        "bytes": 32234,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/manifest-v2.json",
+        "sha256": "d6a7f7ca2c9ccd70abbc55d7f7962a40110e12919084bdc00a1968059209c40a"
+      }
+    },
+    {
+      "archive_id": "off-fresh2-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-output-preservation-template-v1/v1/off-fresh2/off-fresh2-run001/81d35d4360cc461aa031e6995108b723/d09bae533c6c273f279ce5a262d11e12b0478bd4d057893c2f0c8b04d46ec30c/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1361,
+        "path": "evidence/qualification/warm-output-preservation-template-v1/runs/off-fresh2-run001/81d35d4360cc461aa031e6995108b723/remote-proof.json",
+        "sha256": "aaf0b43d7e818dbc318aa89b86bc7170459b278f276fece4cced0e07aface5c7"
+      },
+      "root_review": {
+        "bytes": 2948,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/root-review.json",
+        "sha256": "1bb2414090e2d74c254f0765ab66db5ebf4891c65efd9e47160e89f03a009dab"
+      },
+      "source_inventory": {
+        "bytes": 32234,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/manifest-v2.json",
+        "sha256": "97b310fd4794c994284b262c0c3ac09161053c97b021b3ab81d09ecad2d9525d"
+      }
+    },
+    {
+      "archive_id": "failed-tracecap-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm-failed-output-preservation-v1/v1/failure-trace_cap/failure-trace_cap-run001/2333699e4d894185a652b2cbd4479575/b7c29995bc31e107348e5ef820a531803401bf410d9ded328d2d08e1f15fa426/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1387,
+        "path": "evidence/qualification/warm-failed-output-preservation-v1/runs/failure-trace_cap-run001/c39fbf4ce8704fc687f55571a886ce24/remote-proof.json",
+        "sha256": "253867b3f2da77578f8f48e53234fb17cf31d544a3f0866ee21c392b74df4624"
+      },
+      "root_review": {
+        "bytes": 2528,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/root-review.json",
+        "sha256": "a46547a2d4399255721cc85c89f78353146cfb584219f085901e7c9d665c6a76"
+      },
+      "source_inventory": {
+        "bytes": 35839,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/manifest-v2.json",
+        "sha256": "b7c29995bc31e107348e5ef820a531803401bf410d9ded328d2d08e1f15fa426"
+      }
+    },
+    {
+      "archive_id": "tracecap-run002",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/fault-diagnostic-output-preservation-v1/v1/failure-trace_cap/failure-trace_cap-run002/429cf9e5ec4f48f38348f0435591a23a/032b7cf93a4eecb4915ccc7ba97314212de11fc2fcf565242621ede4ffc708a4/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1392,
+        "path": "evidence/qualification/fault-diagnostic-output-preservation-v1/runs/failure-trace_cap-run002/72f0e03ba971413e9906abea164ae306/remote-proof.json",
+        "sha256": "b87463c2bdb0e75959d4d25deb01357bff359f1852e9efb38592d2ea62f7be98"
+      },
+      "root_review": {
+        "bytes": 3499,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/root-review.json",
+        "sha256": "1b6ea857c492069c5de8a391d7d5fe8527ad31c8e94daccb2435eabdbf5b1619"
+      },
+      "source_inventory": {
+        "bytes": 37766,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/manifest-v2.json",
+        "sha256": "032b7cf93a4eecb4915ccc7ba97314212de11fc2fcf565242621ede4ffc708a4"
+      }
+    },
+    {
+      "archive_id": "collector-sink-run001",
+      "expected_bucket": "harsh-lambda-full-v1-356764711652",
+      "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/fault-diagnostic-output-preservation-v1/v1/failure-collector_sink_failure/failure-collector_sink_failure-run001/bd52f4d52e074717b0999a7299bf6c93/9c7b5949f8540740054d9e8a7170e05ae3a5d30edb608435a23d970799ce3d70/output.tar.gz",
+      "method": "stream_full_get",
+      "remote_proof": {
+        "bytes": 1444,
+        "path": "evidence/qualification/fault-diagnostic-output-preservation-v1/runs/failure-collector_sink_failure-run001/52b29fdb60ba436ebb2d9f42b684fa09/remote-proof.json",
+        "sha256": "9684ddf4b2944f80ff55b94cd7e7691beb663cb175bc6a9b0491ad99d007d8be"
+      },
+      "root_review": {
+        "bytes": 4349,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/root-review.json",
+        "sha256": "94e83e784b74d54164ea9a2a7e5a5abcaae6756905d6b1779bb65e9269664a64"
+      },
+      "source_inventory": {
+        "bytes": 40047,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/manifest-v2.json",
+        "sha256": "9c7b5949f8540740054d9e8a7170e05ae3a5d30edb608435a23d970799ce3d70"
+      }
+    }
+  ],
+  "schema": "current-local-archive-identity-closure-v2",
+  "source_build": {
+    "global_manifest": {
+      "bytes": 25236677,
+      "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json",
+      "sha256": "23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961"
+    },
+    "shard_archives": [
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-000.tar.gz",
+        "remote_proof": {
+          "bytes": 139020,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-000/16bf4e95552f4d55ac0263bcd37c7b0a/remote-proof.json",
+          "sha256": "915e4e3955c877df9d2f75926cf315b94d6029336a01aead56255f05f898110e"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-000/root-review.json",
+          "sha256": "880344199d8797ee820fe3c71a2db9b7b25b81e7f63cbd757bf516b0c3a7145b"
+        },
+        "shard_index": 0,
+        "source_inventory": {
+          "bytes": 247810,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-000.json",
+          "sha256": "8ecd634c16d9677c284c06d2fbce765dc6e3049ccded558fc560d554d2f2b3b1"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-001.tar.gz",
+        "remote_proof": {
+          "bytes": 138989,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-001/46c64f0f149f404ebc24c040428ba3d2/remote-proof.json",
+          "sha256": "34cc17ec0fdce2f604db70bfd7bd56b5ae9bfeb53668e280ed50c16c485225dc"
+        },
+        "root_review": {
+          "bytes": 3377,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-001/root-review.json",
+          "sha256": "ca120ac17d73c7d7fe3004d3539ca9a2f86cbbf9d2e4bbba1416be4c6fab0428"
+        },
+        "shard_index": 1,
+        "source_inventory": {
+          "bytes": 247785,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-001.json",
+          "sha256": "cfcf2345904685048bdae736ab0a483d3f991190583abff214062748d35a9491"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-002.tar.gz",
+        "remote_proof": {
+          "bytes": 138995,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-002/512d15975a9444079a307ebe224f94a9/remote-proof.json",
+          "sha256": "e12bd77c72db3b306f3b61fdfee2221cbd1b7706b343247c61e7c71f47ca9a5e"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-002/root-review.json",
+          "sha256": "7e26dbbfcc745eb667c192c2bd92123dd2fbbaf2755b0505e7f81ef538da964e"
+        },
+        "shard_index": 2,
+        "source_inventory": {
+          "bytes": 247789,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-002.json",
+          "sha256": "93b16cf51a3c2ffdf24ef9e4890c708b3b206912c235d9d717aa9d8b716a5d46"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-003.tar.gz",
+        "remote_proof": {
+          "bytes": 138983,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-003/c00e495f292448d3ac65d90d6ded08e8/remote-proof.json",
+          "sha256": "3cdd8f5ea8e885058a324e5a8dc8658cf23a96cbeb6f890ed43e9c7999122211"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-003/root-review.json",
+          "sha256": "5a61efbfd95ddd8c2b98b4d60f94f542a3684a4ebdc8a9f99ba58375774dfbb7"
+        },
+        "shard_index": 3,
+        "source_inventory": {
+          "bytes": 247777,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-003.json",
+          "sha256": "06ad3f5f5734e70b8a721eda3735a4b1e2f124fc7141dce42f5d6711ccd250a5"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-004.tar.gz",
+        "remote_proof": {
+          "bytes": 138989,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-004/d9e0cf02a55c4488be2bdab8956c3d70/remote-proof.json",
+          "sha256": "403e3b5d2f596d6e8da6bd811712612f47152a9d73799a282dba171e439c8484"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-004/root-review.json",
+          "sha256": "84205149e78d058bdfe0ff1eea7bccd8e1e0eebf54896153d09fe5736ada3f47"
+        },
+        "shard_index": 4,
+        "source_inventory": {
+          "bytes": 247783,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-004.json",
+          "sha256": "c0ac636cfba38a09298da701f03b0a2c480dbd8e9fe5c6a2d19316aff2648a38"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-005.tar.gz",
+        "remote_proof": {
+          "bytes": 138976,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-005/787509670c924a64914269cb392cfa8c/remote-proof.json",
+          "sha256": "2373a4e1440564ca42835ade10350f1f93e0709971fb94d95b3df61977b5f0fc"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-005/root-review.json",
+          "sha256": "ccd4b9a3c9f093c381958427b4112b7880d9c1a15e76e65de722e8ac7df38529"
+        },
+        "shard_index": 5,
+        "source_inventory": {
+          "bytes": 247770,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-005.json",
+          "sha256": "57f178a7ea17b4205d69792e5ba7ee1cec48b2a0e39e0247013bb6f31b9d016c"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-006.tar.gz",
+        "remote_proof": {
+          "bytes": 139001,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-006/483698cb42b94ac7a0db510bc768ec7e/remote-proof.json",
+          "sha256": "3c5f422036ddbec5b5255649d1d059491e117a95a2ed5c9368873d636729c691"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-006/root-review.json",
+          "sha256": "d2bb9a1a5a015a959bd353cb5b0e48032a0747a39f73312da25b2e75318bb833"
+        },
+        "shard_index": 6,
+        "source_inventory": {
+          "bytes": 247794,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-006.json",
+          "sha256": "e4cd50c4605f9459224a9426e8a4b64a66ba66aaf64b7de04be8e446fb03583b"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-007.tar.gz",
+        "remote_proof": {
+          "bytes": 139019,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-007/8ba250e13b5c4e2998b9c3d5c59bab02/remote-proof.json",
+          "sha256": "a6b1f2b7ae7e47f9fb4b1430894b0bb21583d3f14cf9bdbe4c6cb26dde6a3e77"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-007/root-review.json",
+          "sha256": "1ea60e3c448cb062669300a5d803eb1a13e83bea60e8b190bca0c1bc981be4db"
+        },
+        "shard_index": 7,
+        "source_inventory": {
+          "bytes": 247813,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-007.json",
+          "sha256": "c45bd77e15991d79b1be3a66291c6c0f1b9a88b54c788c634aea343ad1f49b09"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-008.tar.gz",
+        "remote_proof": {
+          "bytes": 138984,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-008/2e30341c665f4ef6b1820ceaf9a32f45/remote-proof.json",
+          "sha256": "0d05f772e136ddba16ca1d2890346f6ac5310a8cdda263fe14ff881d83ea9adb"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-008/root-review.json",
+          "sha256": "c0d41eaa44ce21051af62585ca0c559e9569facf68f35606b4afd67f697d7552"
+        },
+        "shard_index": 8,
+        "source_inventory": {
+          "bytes": 247778,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-008.json",
+          "sha256": "0d273751f6d4ea7b9c555ea0fae6f4d78da41408da2afc6b5d4ccef039b6d126"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-009.tar.gz",
+        "remote_proof": {
+          "bytes": 138995,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-009/61a3e63da840495082d191b4e100c2b3/remote-proof.json",
+          "sha256": "e9cdd064716b236eb0dada706992433916b24524400e9ce740760e720d1d8ab8"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-009/root-review.json",
+          "sha256": "79751bf57c0fbbc988f26296d91d064aace061e00927037c642c25eca3aa3652"
+        },
+        "shard_index": 9,
+        "source_inventory": {
+          "bytes": 247789,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-009.json",
+          "sha256": "ed313ae44ce368873bdba9d815e6b4540ce7347e53b3ac27eb44e996672fb653"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-010.tar.gz",
+        "remote_proof": {
+          "bytes": 139009,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-010/9066ffe742eb4efb9e7ffa2b17c69e15/remote-proof.json",
+          "sha256": "45c5d5a3d9361c484aa0189445100819a36b26bc23d86c1886ddf95ea36e755c"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-010/root-review.json",
+          "sha256": "6ce49e0ae73a395cfaf67eba2bc35ce68d12619919b38cc4f5a0c09ae6d31faa"
+        },
+        "shard_index": 10,
+        "source_inventory": {
+          "bytes": 247803,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-010.json",
+          "sha256": "3bcecf29cc7806045cde3bb90a0afc872e2459f0b82a958da769d2e7cc98d22a"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-011.tar.gz",
+        "remote_proof": {
+          "bytes": 138990,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-011/0634f827b1364c98b5750cf1d5e2540f/remote-proof.json",
+          "sha256": "1e9ffc2aa6a4ae8ac2e3fd6fd8e1ab8af85e5440d8c265b77fae22c15ec50365"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-011/root-review.json",
+          "sha256": "74e8b76fcbe731b55c08ab9488e1c2147969597eb3fa6af71c066a42f7f98abc"
+        },
+        "shard_index": 11,
+        "source_inventory": {
+          "bytes": 247784,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-011.json",
+          "sha256": "7564162553a61fad6354d4bae35611f9f5ae54aaf6153ee370b5826d1dc0064b"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-012.tar.gz",
+        "remote_proof": {
+          "bytes": 138997,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-012/36857c0e518c40d8bbd25226d359bbd4/remote-proof.json",
+          "sha256": "fdd6a08e472ab940c6f4594b4d1dba1fec17f6ecae2c4c6668b611642486c8b4"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-012/root-review.json",
+          "sha256": "7b1dee02037a0ede409e7718456df830ffb2df9f20bc35b4dc42e482f7c62d4b"
+        },
+        "shard_index": 12,
+        "source_inventory": {
+          "bytes": 247791,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-012.json",
+          "sha256": "e48838c6340e8bfd6277f69794caf333813719ca592ced59b56e4cf320409901"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-013.tar.gz",
+        "remote_proof": {
+          "bytes": 139026,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-013/e55167a314c147d4af1a74d8f9fb2db2/remote-proof.json",
+          "sha256": "ae08ee36aee8f9f97fc0b4dfd9399392faa8cefa1ad52cd54a475782eb6e0f5c"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-013/root-review.json",
+          "sha256": "880a696aa74881f6ba689af919faa14db9bb89765cbdb48d74a6a1e475612c08"
+        },
+        "shard_index": 13,
+        "source_inventory": {
+          "bytes": 247822,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-013.json",
+          "sha256": "be51f02d469b8f22431af23cc9e9b4bd5dfa59e81d1a28f984c1a3096be1e43f"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-014.tar.gz",
+        "remote_proof": {
+          "bytes": 138995,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-014/72bc9ddad23246e1b6dcb9cb1f91abdf/remote-proof.json",
+          "sha256": "bc6c1a9120850549b9ab48a085d87cf74f9fe113439a2b39868af6cf78248755"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-014/root-review.json",
+          "sha256": "2196052bbbbe6ccdf1ec008317665028805e7ed2aeaba7eb500c6f211abdc4eb"
+        },
+        "shard_index": 14,
+        "source_inventory": {
+          "bytes": 247788,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-014.json",
+          "sha256": "3ba26691f76648b05807f8e08e95094678b548c65e3d4cbcbb8e3c4ed0b35e8c"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-015.tar.gz",
+        "remote_proof": {
+          "bytes": 139013,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-015/278e4b9b0c4e493d93348dac5249800d/remote-proof.json",
+          "sha256": "823bcf9935792657cf30ef59945409b5a95ad4715aef75cb1c11a58d6219839e"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-015/root-review.json",
+          "sha256": "5a3d70b7fff4da6087f866ca5de22249804451c6de9eb1235e45fcccd0c44a11"
+        },
+        "shard_index": 15,
+        "source_inventory": {
+          "bytes": 247807,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-015.json",
+          "sha256": "4c39c393f8125b64804f070c6e39381ee6bba70a08ca5866c143a77f4dd200f5"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-016.tar.gz",
+        "remote_proof": {
+          "bytes": 139003,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-016/41a63a1aa6354f83bffc278ebfc2a081/remote-proof.json",
+          "sha256": "4278862b5d0140414a9a4a2203f42981749a6c7e0445cd2a17d52460dbcd9435"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-016/root-review.json",
+          "sha256": "2284c7e672af23ca4c8983308439871f28ae812cba4bf0c7182e37aa0aad7eaa"
+        },
+        "shard_index": 16,
+        "source_inventory": {
+          "bytes": 247799,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-016.json",
+          "sha256": "39f2d0627d1d969bf074fb6cf82b42dc2be1289abbb27489a109e1b00798779f"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-017.tar.gz",
+        "remote_proof": {
+          "bytes": 139007,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-017/a118af2474284555bbdf58425e195d93/remote-proof.json",
+          "sha256": "264d34dfc8479ccb547cd9aa89892e78635bfbed2cdcb7a2e8b297afe3882634"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-017/root-review.json",
+          "sha256": "5337a253199efb0cfea6b21ec2d4496e06a4173034d21ebf2bb0fefcb3b3017c"
+        },
+        "shard_index": 17,
+        "source_inventory": {
+          "bytes": 247801,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-017.json",
+          "sha256": "35bec12471660c406b12c28c438fa9207d97a1d27a0abd3a92619064ae9e1522"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-018.tar.gz",
+        "remote_proof": {
+          "bytes": 139018,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-018/0cb4376827be406e912d042218ce7812/remote-proof.json",
+          "sha256": "1b2957787937418aa7937d00c61dbbbbe248c4faaca688afa6edc80634821da7"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-018/root-review.json",
+          "sha256": "f19d5533c79951f224c28ec96f09da5edf5ddf6054651a1ecee185e35a79f3f3"
+        },
+        "shard_index": 18,
+        "source_inventory": {
+          "bytes": 247812,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-018.json",
+          "sha256": "cbe13d6d469a1ca85f728cac2d427f1f819d295afdb0c1be8e0489b2a35e5755"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-019.tar.gz",
+        "remote_proof": {
+          "bytes": 139021,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-019/e6aba456288f4dabb77e6029af2a8de0/remote-proof.json",
+          "sha256": "3ca50165031f07214f8ab1b0a3eaf9cd3298b69effbd44bc2516ee1654b6a228"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-019/root-review.json",
+          "sha256": "128841f6295711e478d0416d5acc679543dd59a97e611f38fd219c1c7f8ae71f"
+        },
+        "shard_index": 19,
+        "source_inventory": {
+          "bytes": 247815,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-019.json",
+          "sha256": "2a8441ea5bf765cf8820ed87f77654e3ebf5241ff5e3a1c40197605a7cc9d5b5"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-020.tar.gz",
+        "remote_proof": {
+          "bytes": 139011,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-020/97b957a2f55c488fa862a92661836475/remote-proof.json",
+          "sha256": "773d20fcd74754ee41d88b9efe4725e27a4b4db84910785a75984446a1654f1a"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-020/root-review.json",
+          "sha256": "cf0973b20a7e30224f7c3510b658663ceb92df63deeb66cab8a33683c003d173"
+        },
+        "shard_index": 20,
+        "source_inventory": {
+          "bytes": 247805,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-020.json",
+          "sha256": "744812b91f095289b24d2842c1dad5570e7ea5fda9c8bc0bec9fc23ab8d4c467"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-021.tar.gz",
+        "remote_proof": {
+          "bytes": 139005,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-021/835de0309e564aceb6352f13879f00d9/remote-proof.json",
+          "sha256": "0d5611b4a1ea7f9ba78131c3f0ac5ffaf844bcf1c42b0a71407bca0cc813162d"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-021/root-review.json",
+          "sha256": "454a0725fed33af2c5d5cdd2a4210ff184b274df94f86252e1f8a97432102806"
+        },
+        "shard_index": 21,
+        "source_inventory": {
+          "bytes": 247799,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-021.json",
+          "sha256": "507b61284df9edafb107b0129c0f173a909d12802f9970f71256a3a53392ce25"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-022.tar.gz",
+        "remote_proof": {
+          "bytes": 139003,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-022/7ee3ac4e11af4f478d5e9d915281d816/remote-proof.json",
+          "sha256": "a7d8500a9a013903f53e6fa961f24c5e65a43a266626e04d0d43bd93bc8a99af"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-022/root-review.json",
+          "sha256": "5f216d82206cc8eba8bf0c502f2d9cef361f9a06fb815574ebd2c693ccd7fe45"
+        },
+        "shard_index": 22,
+        "source_inventory": {
+          "bytes": 247799,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-022.json",
+          "sha256": "c78220a187a561057f0482ca3d80d0f1c099431f3aed2d040a4e186d3ea63977"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-023.tar.gz",
+        "remote_proof": {
+          "bytes": 139022,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-023/7b9f9477f80f4bad99f100faa7e4571b/remote-proof.json",
+          "sha256": "0ae0d3a410f53999489aed32e67cc657e2170fbee33fcb1fdfdd7243dcd02d90"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-023/root-review.json",
+          "sha256": "3bbc42d426e362f4e5369f0685077689305339741d037b9e652d853c587091c3"
+        },
+        "shard_index": 23,
+        "source_inventory": {
+          "bytes": 247818,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-023.json",
+          "sha256": "94756568c84d67b6790229c35bf1ee16ee6784bb18cf5117ffc6ee94cc76b947"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-024.tar.gz",
+        "remote_proof": {
+          "bytes": 138973,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-024/e4fe15d0e1d74523b4a5e789c4cdce7c/remote-proof.json",
+          "sha256": "8a9ac111976f1b180b39fb71ba203c4e9a0d1caf463a4197f69621f0942e18fa"
+        },
+        "root_review": {
+          "bytes": 3380,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-024/root-review.json",
+          "sha256": "98cf6fd27ca25efd9f4120d6fc992f03c15ffcda2ecd645b4d835b0ca1fb5ff8"
+        },
+        "shard_index": 24,
+        "source_inventory": {
+          "bytes": 247764,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-024.json",
+          "sha256": "6e67c958dbe26ba2cfc0705a2484240dd905d71525bf9568c8ce95038fcfe3d0"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-025.tar.gz",
+        "remote_proof": {
+          "bytes": 139023,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-025/a8463f8e2a214c15a853ffdf08f0cb03/remote-proof.json",
+          "sha256": "7ec2f855ee1ff625814dd996415fc864e04b5ca981ffd668c35029eee0361794"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-025/root-review.json",
+          "sha256": "bbf08a1b9b795ad268e9d7db402a282df4c69868f7704afbd8bf2a9a2a00e3ff"
+        },
+        "shard_index": 25,
+        "source_inventory": {
+          "bytes": 247817,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-025.json",
+          "sha256": "aa58b9cac7fe333eee10bd7ac7e32815f61b08166b3fd63bc875ceb52e4fe1d5"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-026.tar.gz",
+        "remote_proof": {
+          "bytes": 138966,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-026/7931f3ca1a00404aad8acb9799a25ae8/remote-proof.json",
+          "sha256": "cf19827e3b6cc1748d3029387e65931af78a97178f4533bdd9b9f93733fd9d7e"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-026/root-review.json",
+          "sha256": "996fb39e6100215959eb4bd11be819fa5cf4036cd7806720d9e16525d54ceebe"
+        },
+        "shard_index": 26,
+        "source_inventory": {
+          "bytes": 247762,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-026.json",
+          "sha256": "6d2d2c3bc69710f1a3e9216a734679510da9c84926eef05f0b42a4284546aea6"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-027.tar.gz",
+        "remote_proof": {
+          "bytes": 138984,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-027/12b16f0bdf8a4a3794060d72933f937e/remote-proof.json",
+          "sha256": "9d3fb65413d7a82db859f87a395316f8a9add66b0d8b5955a3d01112be45609d"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-027/root-review.json",
+          "sha256": "1f613dc166f7e6e17141286d82db487d9267293d9ae69637aea6a8b053d4859c"
+        },
+        "shard_index": 27,
+        "source_inventory": {
+          "bytes": 247780,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-027.json",
+          "sha256": "6be488d9f38e3b9626159b02c85d1951784116aa16c430f95449f0e213d10e07"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-028.tar.gz",
+        "remote_proof": {
+          "bytes": 138994,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-028/954f0b9ef40f4265b4904f2f4326dcc0/remote-proof.json",
+          "sha256": "1e9fab9c31ca9e0a27e3a855bac28160e3cb03cd58bc3f6b4facc38dbc4660a6"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-028/root-review.json",
+          "sha256": "7035c0545514c650e0a286187c2fce2f30f0773ee7911f210cc2435e2092460c"
+        },
+        "shard_index": 28,
+        "source_inventory": {
+          "bytes": 247788,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-028.json",
+          "sha256": "f15dd095f78b398595f2cbd68fd717c5d3ff23ae58bbfb60113e14e619f3fef5"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-029.tar.gz",
+        "remote_proof": {
+          "bytes": 138977,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-029/6427d9a50e034e6fb22218c04b6c7376/remote-proof.json",
+          "sha256": "32d3ea47ed9f4051746316461ede91690d79d3ed9eb31ce6fc3f7955920427f2"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-029/root-review.json",
+          "sha256": "2d788870ff9313a0f4114740ad1f5690661b841ecc13f3ab630cf146611a481d"
+        },
+        "shard_index": 29,
+        "source_inventory": {
+          "bytes": 247773,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-029.json",
+          "sha256": "95d5485a397de394658acf1f7be09ed905aa60bd25b03369a8ac21dcd815e167"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-030.tar.gz",
+        "remote_proof": {
+          "bytes": 139017,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-030/63511c5a127e4671bb55502f675906cf/remote-proof.json",
+          "sha256": "aec46615267af826d943b3b17fecb30cd9b16f4c9ec4b0037c1a68ccfe9a33be"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-030/root-review.json",
+          "sha256": "349df04a14ca42e6bdcfe4cd8376d20e3aa7a1161db94c1b71c84bc91b28cedf"
+        },
+        "shard_index": 30,
+        "source_inventory": {
+          "bytes": 247813,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-030.json",
+          "sha256": "25af760c09bc48f41057e4d0dadbb57453a1038c8ac7baf691231a88b24434ea"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-031.tar.gz",
+        "remote_proof": {
+          "bytes": 139016,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-031/aa81a246192b4464ad6c436c97d62403/remote-proof.json",
+          "sha256": "e906d5fe577c46a14d5c0ecee382c276cc7a22cecad1d51d09cb2ba7a2c22767"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-031/root-review.json",
+          "sha256": "f9f859f8f397f5a61037819b0db35abd046612b21ca80b46229639187ebfedb8"
+        },
+        "shard_index": 31,
+        "source_inventory": {
+          "bytes": 247812,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-031.json",
+          "sha256": "67295b06b14f9d7bdb91f8e23e5fe0a49834f558edf7c6c428107228df0a9042"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-032.tar.gz",
+        "remote_proof": {
+          "bytes": 139064,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-032/a317bcc61a034f688e09303c1d3c3f59/remote-proof.json",
+          "sha256": "be9fbe197bdf131d74c24ad9d130d5392bbfd21f3e6b98ec4b5d8086937ac63e"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-032/root-review.json",
+          "sha256": "bb33c15bb758d8c3e01022b7d34d683a54c254efa748aca9dfc0ae2ff46f5978"
+        },
+        "shard_index": 32,
+        "source_inventory": {
+          "bytes": 247856,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-032.json",
+          "sha256": "6f2fcc85a9de697b5b51bbc6df1f41b45fecf238cbaaabad8b8d23285168efc6"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-033.tar.gz",
+        "remote_proof": {
+          "bytes": 138990,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-033/4562ab59b722438a98b912d2a787b6e7/remote-proof.json",
+          "sha256": "94642706391e0a861bad07565a126367e277756c12e0c570a0997fcee8f9c383"
+        },
+        "root_review": {
+          "bytes": 3379,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-033/root-review.json",
+          "sha256": "27728ced8f05e47864d9699266d1e819def23606d358f813925d67b89a9c2c4f"
+        },
+        "shard_index": 33,
+        "source_inventory": {
+          "bytes": 247784,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-033.json",
+          "sha256": "f1326187e095e79d893086447cfc5fb52824093d2328e2ffa24de06d1e4058cf"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-034.tar.gz",
+        "remote_proof": {
+          "bytes": 138951,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-034/7ae926817aa24104b30dcba77fee4055/remote-proof.json",
+          "sha256": "69faa7fee4b2d94b78898e8d97f5ce1fd8697d60aaffb6e1c838fd25f1a83383"
+        },
+        "root_review": {
+          "bytes": 3378,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-034/root-review.json",
+          "sha256": "10434ddec5a43a067eebed2ded343c03cb3886e91b81fbd2ad341a5b491f7cc6"
+        },
+        "shard_index": 34,
+        "source_inventory": {
+          "bytes": 247747,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-034.json",
+          "sha256": "cf6546694e3c1cc91273f9c67ee64cac67dafd06342d72e2f2405e4d66a74849"
+        },
+        "source_rel": "."
+      },
+      {
+        "expected_bucket": "harsh-lambda-full-v1-356764711652",
+        "expected_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-035.tar.gz",
+        "remote_proof": {
+          "bytes": 54234,
+          "path": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-035/d00cfe89d4214420bf909a78110190f8/remote-proof.json",
+          "sha256": "aef4a6ead8e2665d6958c8705911c872afece9200bebc6a5ed9223408722fd8d"
+        },
+        "root_review": {
+          "bytes": 3377,
+          "path": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-035/root-review.json",
+          "sha256": "e9fc9db15d3fe18bb1798878ca9268d4cdfe4ca7ba670f848fea73c77158635e"
+        },
+        "shard_index": 35,
+        "source_inventory": {
+          "bytes": 91212,
+          "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/shards/shard-035.json",
+          "sha256": "5e9b1ad460879e32e193cee6d557e595bdddfe4d85b6ba9ef585870147ae1c3f"
+        },
+        "source_rel": "."
+      }
+    ]
+  },
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "status": "ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION"
+}

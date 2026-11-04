@@ -1,0 +1,59 @@
+{
+  "candidate_status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED",
+  "canonical_receipt_written": false,
+  "categories_checked": {
+    "actual_bootstrap_full_trace": "SEMANTICS_AND_HASHES_CHECKED",
+    "archive_identity": "SEMANTICS_AND_HASHES_CHECKED",
+    "failure_teardown": "SEMANTICS_AND_HASHES_CHECKED",
+    "fresh_controls": "SEMANTICS_AND_HASHES_CHECKED",
+    "producer_wait": "SEMANTICS_AND_HASHES_CHECKED",
+    "warm_trace_off": "SEMANTICS_AND_HASHES_CHECKED",
+    "warm_trace_on": "SEMANTICS_AND_HASHES_CHECKED",
+    "whole_memory_scope": "SEMANTICS_AND_HASHES_CHECKED"
+  },
+  "cloud_admission_separate": true,
+  "identity": {
+    "binary_roles": {
+      "bootstrap": {
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/bootstrap/bootstrap",
+        "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+      },
+      "telemetry_extension": {
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/telemetry-extension/bootstrap",
+        "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+      },
+      "telemetry_limit_launcher": {
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-limit-launcher",
+        "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+      }
+    },
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+  },
+  "local_categories_required": [
+    "actual_bootstrap_full_trace",
+    "warm_trace_on",
+    "warm_trace_off",
+    "fresh_controls",
+    "whole_memory_scope",
+    "producer_wait",
+    "failure_teardown",
+    "archive_identity"
+  ],
+  "main_campaign_admitted": false,
+  "pending_reasons": [],
+  "schema_version": 1
+}

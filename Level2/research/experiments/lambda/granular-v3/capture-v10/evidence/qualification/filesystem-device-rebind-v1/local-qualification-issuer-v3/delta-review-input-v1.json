@@ -1,0 +1,74 @@
+{
+  "base_namespace": "local-qualification-issuer-v2",
+  "campaign_gate_changed": false,
+  "candidate_namespace": "local-qualification-issuer-v3",
+  "candidate_v3_file_sha256": {
+    "README.md": "e24633a7ca7f94d9208ef8691724e380401709c420c88746bea27fe83358e691",
+    "issuer.py": "80d79118ef76e1710e57f8df49db196838e358fac2ff3d5c2279f3c2d0ed06ad",
+    "test_issuer.py": "82854e48b1446b75d71205d06f70baa2eb8ee22b955c275a65a17b514f42d3f3"
+  },
+  "canonical_receipt_written": false,
+  "cloud_called": false,
+  "exact_changes": [
+    {
+      "fields": [
+        "VALIDATOR_REL",
+        "PINNED_VALIDATOR_REL",
+        "ISSUER_REL"
+      ],
+      "file": "issuer.py",
+      "new": "current-local-candidate-v3 and local-qualification-issuer-v3 fixed paths",
+      "old": "current-local-candidate-v2 and local-qualification-issuer-v2 fixed paths"
+    },
+    {
+      "fields": [
+        "review schema",
+        "pending review status",
+        "approved review status",
+        "receipt independent_review status"
+      ],
+      "file": "issuer.py",
+      "new": [
+        "local-pinned-x86-qualification-independent-review-v3",
+        "PENDING_ROOT_REVIEW_V3",
+        "APPROVED_V3"
+      ],
+      "old": [
+        "local-pinned-x86-qualification-independent-review-v2",
+        "PENDING_ROOT_REVIEW_V2",
+        "APPROVED_V2"
+      ]
+    },
+    {
+      "assertion": "v2 approval is rejected by issuer v3",
+      "fields": [
+        "pinned validator path test",
+        "review version test"
+      ],
+      "file": "test_issuer.py"
+    },
+    {
+      "assertion": "documents v3 namespace and states v2 package is unchanged",
+      "fields": [
+        "issuer/validator paths",
+        "review version and commands"
+      ],
+      "file": "README.md"
+    }
+  ],
+  "no_real_candidate_prepare_or_issue_by_this_change": true,
+  "preserved_v2_file_sha256": {
+    "README.md": "bf948ea06ee6b328cdb7d49dee61f1f5997d6f9b7b1f455fdc30b1a5003ea274",
+    "issuer.py": "95cbca22c52ac2fffb97c66b6ec123d641fd25255f056b051099ee7da6dc5a04",
+    "test_issuer.py": "030968a8a666e19268c35a00748c048aa1bdaf61e538ef90fa1e115bbbd6e20b"
+  },
+  "schema": "local-qualification-issuer-v3-exact-delta-review-input-v1",
+  "source_freeze_path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/source-freeze-v1.json",
+  "source_freeze_sha256": "0175b625c16a62798a8674bc5668a1dbc08e2a720f11d037997407781015fb4e",
+  "status": "PENDING_INDEPENDENT_ROOT_SOURCE_REVIEW",
+  "tests": {
+    "action_id": "6d30601c4c54429aa87d79490c424f22",
+    "failed": 0,
+    "passed": 11
+  }
+}

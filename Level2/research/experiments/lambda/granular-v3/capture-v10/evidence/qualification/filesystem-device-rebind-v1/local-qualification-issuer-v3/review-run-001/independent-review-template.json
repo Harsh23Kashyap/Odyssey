@@ -1,0 +1,84 @@
+{
+  "action": "ISSUE_CANONICAL_LOCAL_QUALIFICATION",
+  "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+  "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "candidate_path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json",
+  "candidate_sha256": "4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab",
+  "canonical_precondition_bytes": 1046097,
+  "canonical_precondition_sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+  "cloud_admission_separate": true,
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "covered_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
+  ],
+  "issuer_path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py",
+  "issuer_sha256": "80d79118ef76e1710e57f8df49db196838e358fac2ff3d5c2279f3c2d0ed06ad",
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "main_campaign_admitted": false,
+  "no_deployment_authorized": true,
+  "reviewer": "",
+  "schema": "local-pinned-x86-qualification-independent-review-v3",
+  "scope_category_coverage": {
+    "AWS SDK allocations used by telemetry export": [
+      "actual_bootstrap_full_trace",
+      "whole_memory_scope",
+      "warm_trace_on",
+      "warm_trace_off"
+    ],
+    "TLS allocations used by telemetry export": [
+      "actual_bootstrap_full_trace",
+      "whole_memory_scope",
+      "warm_trace_on",
+      "warm_trace_off"
+    ],
+    "cross-process shared trace ring mapping": [
+      "actual_bootstrap_full_trace",
+      "warm_trace_on",
+      "warm_trace_off",
+      "fresh_controls",
+      "whole_memory_scope"
+    ],
+    "native allocation paths and process memory observations": [
+      "whole_memory_scope",
+      "actual_bootstrap_full_trace"
+    ],
+    "telemetry exporter runtime allocations": [
+      "actual_bootstrap_full_trace",
+      "whole_memory_scope",
+      "warm_trace_on",
+      "warm_trace_off",
+      "fresh_controls"
+    ],
+    "worker telemetry allocations": [
+      "actual_bootstrap_full_trace",
+      "whole_memory_scope",
+      "warm_trace_on",
+      "warm_trace_off",
+      "fresh_controls"
+    ]
+  },
+  "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "status": "PENDING_ROOT_REVIEW_V3",
+  "telemetry_extension_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+  "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+  "validated_categories": [
+    "actual_bootstrap_full_trace",
+    "warm_trace_on",
+    "warm_trace_off",
+    "fresh_controls",
+    "whole_memory_scope",
+    "producer_wait",
+    "failure_teardown",
+    "archive_identity"
+  ],
+  "validation_result_path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json",
+  "validation_result_sha256": "2631fa0d73893745d000e354ed148c45d17370029e5ea0e21a613a8dcc794128",
+  "validator_path": "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/validate_candidate.py",
+  "validator_sha256": "a54b58fc42412e4ff1fec2732a7e3c9e8936fb7142b3ef6501921916cd97da83",
+  "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+}

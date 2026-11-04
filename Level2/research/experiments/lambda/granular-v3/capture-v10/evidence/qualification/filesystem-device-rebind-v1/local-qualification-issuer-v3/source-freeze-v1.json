@@ -1,0 +1,48 @@
+{
+  "campaign_gate_changed": false,
+  "canonical_receipt_written": false,
+  "cloud_called": false,
+  "predecessor": {
+    "files": [
+      {
+        "path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/issuer.py",
+        "sha256": "95cbca22c52ac2fffb97c66b6ec123d641fd25255f056b051099ee7da6dc5a04"
+      },
+      {
+        "path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/test_issuer.py",
+        "sha256": "030968a8a666e19268c35a00748c048aa1bdaf61e538ef90fa1e115bbbd6e20b"
+      },
+      {
+        "path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/README.md",
+        "sha256": "bf948ea06ee6b328cdb7d49dee61f1f5997d6f9b7b1f455fdc30b1a5003ea274"
+      }
+    ],
+    "namespace": "local-qualification-issuer-v2"
+  },
+  "schema": "local-qualification-issuer-v3-source-freeze-v1",
+  "source_files": [
+    {
+      "path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py",
+      "sha256": "80d79118ef76e1710e57f8df49db196838e358fac2ff3d5c2279f3c2d0ed06ad"
+    },
+    {
+      "path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/test_issuer.py",
+      "sha256": "82854e48b1446b75d71205d06f70baa2eb8ee22b955c275a65a17b514f42d3f3"
+    },
+    {
+      "path": "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/README.md",
+      "sha256": "e24633a7ca7f94d9208ef8691724e380401709c420c88746bea27fe83358e691"
+    }
+  ],
+  "status": "SOURCE_TESTED_NOT_ROOT_REVIEWED_NO_CANDIDATE_ISSUED",
+  "test_run": {
+    "action_id": "6d30601c4c54429aa87d79490c424f22",
+    "stderr_path": "evidence/actions/6d30601c4c54429aa87d79490c424f22/command.stderr.log",
+    "stderr_sha256": "6e132c92147cac921bf83cd1984311084e4cbaafb816be444dc3dab4be9ec7ba",
+    "terminal_path": "evidence/actions/6d30601c4c54429aa87d79490c424f22/terminal.json",
+    "terminal_sha256": "649759d95cdd4f619f19db95693129012335e83f5b43444c5d8f97995ba6cf06",
+    "tests_failed": 0,
+    "tests_passed": 11
+  },
+  "v2_unchanged": true
+}
