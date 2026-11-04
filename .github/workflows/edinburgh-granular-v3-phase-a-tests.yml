@@ -1,0 +1,321 @@
+name: Bounded x86 Phase A granular-trace tests (candidate)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-phase-a-tests.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bounded-x86-phase-a
+  cancel-in-progress: false
+
+jobs:
+  phase-a-granular-trace:
+    name: AL2023 x86_64 granular-trace unit tests only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EDINBURGH_R10_PHASE_A_BUNDLE_20261104: ${{ secrets.EDINBURGH_R10_PHASE_A_BUNDLE_20261104 }}
+      EDINBURGH_R10_PHASE_A_IMAGE_20261104: ${{ secrets.EDINBURGH_R10_PHASE_A_IMAGE_20261104 }}
+      PHASE_A_OUT: ${{ runner.temp }}/phase-a-results
+    steps:
+      - name: Run pinned Phase A driver without checkout
+        shell: bash
+        run: |
+          set +x
+          mkdir -p "$PHASE_A_OUT"
+          python3 - <<'PY'
+          #!/usr/bin/env python3
+          """Isolated Phase A runner: verify pinned inputs, load AL2023, run one test ELF."""
+          from __future__ import annotations
+
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import platform
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import tarfile
+          import tempfile
+          import time
+
+          BUNDLE_SHA256 = "248440b6bb19452827bd8a84334ecc288bde94fb5b4b8f50f92a8006f6e2d24b"
+          BUNDLE_BYTES = 1_562_020
+          MANIFEST_SHA256 = "18aaab9f8330241c115fae477b1938d4bbb8769c849f2a20b95233f4a183dd71"
+          IMAGE_SHA256 = "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+          IMAGE_BYTES = 120_753_664
+          IMAGE_ID = "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+          SOURCE_COMMIT = "a4c9219ddb338da339d20e98e8debee32188b5d2"
+          EXPECTED_MEMBERS = [
+              {"path":"bin/granular-trace-tests","bytes":4_839_256,"sha256":"23b7f87074e86b21b1059407c22d6ef9071ffc14f4fcd6ac7e5ed52302304b8e","mode":0o755},
+              {"path":"evidence/build-result.json","bytes":9_152,"sha256":"84adc64ef2192bbfbff2c4827a91506fc60fefff59527a8c41b63e9a94476834","mode":0o644},
+              {"path":"evidence/input-pins.json","bytes":2_618,"sha256":"e6bc04044c2bbf3a76023a2f3d86237f3d447ab3a81bd48480d7a247ba389407","mode":0o644},
+              {"path":"evidence/root-build-review.json","bytes":771,"sha256":"559cdc06fdfd958a4bb95fe37be428b614b748cb3d096ea0cd723c035d1807be","mode":0o644},
+              {"path":"evidence/cargo.stderr.log","bytes":2_025,"sha256":"497cdf55afa4f750453eb2461e0e0f85a337825b933b38ed416993a2a2ccb3a8","mode":0o644},
+              {"path":"evidence/cargo.stdout.jsonl","bytes":61_654,"sha256":"01850f8df39a06174a876b66be915ec5c4d57b78046d322ba3ef446ac5299538","mode":0o644},
+          ]
+          MAX_ARCHIVE_MEMBERS = 8
+          MAX_UNPACKED_BYTES = 8 * 1024 * 1024
+          DOWNLOAD_TIMEOUT_SECONDS = 60
+          CONTAINER_TIMEOUT_SECONDS = 240
+          DOCKER_ARGS = [
+              "--rm", "--network=none", "--read-only", "--cap-drop=ALL",
+              "--security-opt=no-new-privileges", "--cpus=2", "--memory=512m",
+              "--memory-swap=512m", "--pids-limit=128",
+              "--tmpfs", "/tmp:rw,nosuid,nodev,size=128m,mode=1777",
+              "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "TMPDIR=/tmp",
+              "--workdir", "/input",
+              "--mount", "type=bind,src={bundle_root},dst=/input,readonly",
+              "--entrypoint", "/input/bin/granular-trace-tests",
+          ]
+          def sha_file(path: Path) -> str:
+              h = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      h.update(block)
+              return h.hexdigest()
+          def fail(code: str) -> None:
+              raise RuntimeError(code)
+          def safe_name(name: str) -> str:
+              if not isinstance(name,str) or not name or "\\" in name:
+                  fail("UNSAFE_ARCHIVE_MEMBER_NAME")
+              rel=PurePosixPath(name)
+              if rel.is_absolute() or any(part in ("",".","..") for part in rel.parts) or rel.as_posix()!=name:
+                  fail("UNSAFE_ARCHIVE_MEMBER_PATH")
+              return name
+          def validate_embedded_manifest(raw: bytes) -> dict:
+              if len(raw)>64*1024 or hashlib.sha256(raw).hexdigest()!=MANIFEST_SHA256:
+                  fail("BUNDLE_MANIFEST_DIGEST_MISMATCH")
+              manifest=json.loads(raw)
+              if manifest.get("schema_version")!=1 or manifest.get("scope")!="PHASE_A_CRATE_UNIT_ELF_ONLY_NOT_HELPER_QUALIFICATION":
+                  fail("BUNDLE_MANIFEST_SCOPE_MISMATCH")
+              if manifest.get("source_commit")!=SOURCE_COMMIT or manifest.get("test_count_expected")!=87:
+                  fail("BUNDLE_MANIFEST_SOURCE_OR_TEST_COUNT_MISMATCH")
+              if manifest.get("lambda_invoked") is not False:
+                  fail("BUNDLE_MANIFEST_LAMBDA_FLAG")
+              if manifest.get("argv")!=["/input/bin/granular-trace-tests","--test-threads=1"]:
+                  fail("BUNDLE_MANIFEST_ARGV_MISMATCH")
+              if manifest.get("members")!=EXPECTED_MEMBERS:
+                  fail("BUNDLE_MEMBER_LIST_MISMATCH")
+              return manifest
+          def safe_extract_bundle(bundle_path: Path, destination: Path) -> dict:
+              if destination.exists() or destination.is_symlink():
+                  fail("EXTRACTION_DESTINATION_EXISTS")
+              destination.mkdir(mode=0o755,parents=True,exist_ok=False)
+              try:
+                  with tarfile.open(bundle_path,"r:gz") as archive:
+                      members=archive.getmembers()
+                      if len(members)!=len(EXPECTED_MEMBERS)+1 or len(members)>MAX_ARCHIVE_MEMBERS:
+                          fail("BUNDLE_MEMBER_COUNT")
+                      by_name={}
+                      total=0
+                      for member in members:
+                          name=safe_name(member.name)
+                          if name in by_name or not member.isfile() or member.issym() or member.islnk() or member.pax_headers:
+                              fail("BUNDLE_MEMBER_TYPE_OR_DUPLICATE")
+                          if member.size<0 or member.size>MAX_UNPACKED_BYTES:
+                              fail("BUNDLE_MEMBER_SIZE")
+                          total+=member.size
+                          by_name[name]=member
+                      expected_names={row["path"] for row in EXPECTED_MEMBERS}|{"manifest.json"}
+                      if set(by_name)!=expected_names or total>MAX_UNPACKED_BYTES:
+                          fail("BUNDLE_MEMBER_SET_OR_TOTAL_SIZE")
+                      mf=archive.extractfile(by_name["manifest.json"])
+                      if mf is None: fail("BUNDLE_MANIFEST_MISSING")
+                      manifest_raw=mf.read(64*1024+1)
+                      manifest=validate_embedded_manifest(manifest_raw)
+                      if by_name["manifest.json"].size!=len(manifest_raw):
+                          fail("BUNDLE_MANIFEST_LENGTH")
+                      checks=[]
+                      rows={row["path"]:row for row in EXPECTED_MEMBERS}
+                      rows["manifest.json"]={"path":"manifest.json","bytes":len(manifest_raw),"sha256":MANIFEST_SHA256,"mode":0o644}
+                      for name,row in rows.items():
+                          member=by_name[name]
+                          if member.size!=row["bytes"] or member.mode & 0o777 != row["mode"]:
+                              fail("BUNDLE_MEMBER_METADATA:"+name)
+                          rel=PurePosixPath(name)
+                          parent=destination
+                          for part in rel.parts[:-1]:
+                              parent=parent/part
+                              parent.mkdir(mode=0o755,exist_ok=True)
+                              if parent.is_symlink() or not parent.is_dir():
+                                  fail("BUNDLE_PARENT_UNSAFE")
+                              parent.chmod(0o755)
+                          target=destination.joinpath(*rel.parts)
+                          source=archive.extractfile(member)
+                          if source is None: fail("BUNDLE_MEMBER_UNREADABLE:"+name)
+                          h=hashlib.sha256(); count=0
+                          with target.open("xb") as out:
+                              while True:
+                                  block=source.read(1024*1024)
+                                  if not block: break
+                                  count+=len(block)
+                                  if count>row["bytes"]: fail("BUNDLE_MEMBER_OVERFLOW:"+name)
+                                  h.update(block); out.write(block)
+                          if count!=row["bytes"] or h.hexdigest()!=row["sha256"]:
+                              fail("BUNDLE_MEMBER_CONTENT_MISMATCH:"+name)
+                          target.chmod(row["mode"])
+                          checks.append({"path":name,"bytes":count,"sha256":h.hexdigest(),"mode":row["mode"]})
+                      elf=destination/"bin/granular-trace-tests"
+                      head=elf.read_bytes()[:20]
+                      if len(head)!=20 or head[:4]!=b"\x7fELF" or head[4]!=2 or head[5]!=1 or int.from_bytes(head[18:20],"little")!=62:
+                          fail("TEST_ELF_ARCHITECTURE_MISMATCH")
+                      result_json=json.loads((destination/"evidence/build-result.json").read_bytes())
+                      if (result_json.get("status")!="BUILT_X86_TEST_ELF_NOT_EXECUTED"
+                          or result_json.get("test_elf",{}).get("sha256")!=EXPECTED_MEMBERS[0]["sha256"]
+                          or result_json.get("source_tool_identities",{}).get("rustup_target_installed")!="x86_64-unknown-linux-gnu"):
+                          fail("BUILD_RECEIPT_IDENTITY_MISMATCH")
+                      input_pins=json.loads((destination/"evidence/input-pins.json").read_bytes())
+                      if input_pins.get("source_commit")!=SOURCE_COMMIT or input_pins.get("target")!="x86_64-unknown-linux-gnu":
+                          fail("BUILD_INPUT_PINS_MISMATCH")
+                      root_review=json.loads((destination/"evidence/root-build-review.json").read_bytes())
+                      if root_review.get("status")!="ROOT_REVIEWED_BOUNDED_X86_TEST_ELF_BUILD" or root_review.get("lambda_invoked") is not False:
+                          fail("BUILD_REVIEW_RECEIPT_MISMATCH")
+                      return {"manifest_sha256":MANIFEST_SHA256,"members":checks,"total_unpacked_bytes":total}
+              except Exception:
+                  shutil.rmtree(destination,ignore_errors=True)
+                  raise
+          def fetch_url(env_name: str, destination: Path, expected_size: int, code: str) -> dict:
+              url=os.environ.get(env_name,"")
+              if not url.startswith("https://") or len(url)>4096 or any(c in url for c in "\r\n"):
+                  fail("MISSING_OR_INVALID_OBJECT_READ_URL:"+code)
+              config=("url = "+json.dumps(url)+"\n").encode()
+              args=["curl","--config","-","--fail","--silent","--show-error",
+                    "--max-time",str(DOWNLOAD_TIMEOUT_SECONDS),"--max-filesize",str(expected_size),
+                    "--output",str(destination)]
+              try:
+                  proc=subprocess.run(args,input=config,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                                      timeout=DOWNLOAD_TIMEOUT_SECONDS+10,check=False)
+              except Exception:
+                  fail("OBJECT_DOWNLOAD_FAILED:"+code)
+              if proc.returncode!=0:
+                  fail("OBJECT_DOWNLOAD_FAILED:"+code)
+              size=destination.stat().st_size
+              if size!=expected_size:
+                  fail("OBJECT_SIZE_MISMATCH:"+code)
+              return {"bytes":size,"sha256":sha_file(destination)}
+          def run_cmd(args: list[str], timeout: int=60) -> subprocess.CompletedProcess:
+              try:
+                  return subprocess.run(args,capture_output=True,text=True,timeout=timeout,check=False)
+              except subprocess.TimeoutExpired:
+                  fail("HOST_COMMAND_TIMEOUT:"+args[0])
+          def docker_metadata_argv(container_name: str, image_id: str) -> list[str]:
+              args=["docker","run"]
+              i=0
+              while i<len(DOCKER_ARGS):
+                  item=DOCKER_ARGS[i]
+                  if item in ("--mount","--workdir","--entrypoint"):
+                      i+=2
+                      continue
+                  args.append(item.format(bundle_root="/input"))
+                  i+=1
+              args += ["--workdir","/tmp","--name",container_name,"--entrypoint","/bin/sh",
+                       image_id,"-c","cat /etc/os-release; getconf GNU_LIBC_VERSION"]
+              if args.count("--entrypoint")!=1 or "/bin/sh" not in args or "/input" in args:
+                  fail("METADATA_PREFLIGHT_ARGV_INVARIANT")
+              return args
+          def docker_run(container_name: str, bundle_root: Path, image_id: str, out: Path) -> dict:
+              docker=["docker","run",*DOCKER_ARGS]
+              docker=[x.format(bundle_root=str(bundle_root)) for x in docker]
+              docker += ["--name",container_name,image_id,"--test-threads=1"]
+              stdout_path=out/"test.stdout.log"; stderr_path=out/"test.stderr.log"
+              started=time.monotonic()
+              with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:
+                  proc=subprocess.Popen(docker,stdout=stdout,stderr=stderr,start_new_session=True)
+                  try:
+                      code=proc.wait(timeout=CONTAINER_TIMEOUT_SECONDS)
+                      timed_out=False
+                  except subprocess.TimeoutExpired:
+                      timed_out=True
+                      run_cmd(["docker","kill",container_name],timeout=15)
+                      try: proc.wait(timeout=15)
+                      except subprocess.TimeoutExpired:
+                          proc.kill(); proc.wait()
+                      code=proc.returncode
+              stdout=stdout_path.read_text(errors="replace")
+              matches=re.findall(r"test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed;",stdout)
+              count=int(matches[-1][0]) if matches else None
+              failures=int(matches[-1][1]) if matches else None
+              return {"argv":docker,"exit_code":code,"timed_out":timed_out,
+                      "duration_seconds":round(time.monotonic()-started,3),
+                      "test_count_passed":count,"test_count_failed":failures,
+                      "status":"PASS_87_TESTS" if code==0 and not timed_out and count==87 and failures==0 else "FAIL",
+                      "stdout_path":str(stdout_path),"stderr_path":str(stderr_path)}
+          def main() -> int:
+              out=Path(os.environ.get("PHASE_A_OUT","")).resolve()
+              out.mkdir(parents=True,exist_ok=True)
+              result={"schema":"hosted-x86-phase-a-result-v1","status":"FAILED",
+                      "scope":"PHASE_A_GRANULAR_TRACE_TEST_ELF_ONLY",
+                      "lambda_invoked":False,"phase_b_started":False,"campaign_admission":False}
+              scratch=Path(tempfile.mkdtemp(prefix="phase-a-"))
+              try:
+                  host={"platform":platform.platform(),"machine":platform.machine(),
+                        "python":platform.python_version(),"uname":list(os.uname()),
+                        "github_run_id":os.environ.get("GITHUB_RUN_ID"),
+                        "github_run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}
+                  (out/"host.json").write_text(json.dumps(host,indent=2)+"\n")
+                  if platform.machine()!="x86_64": fail("HOST_NOT_X86_64")
+                  server=run_cmd(["docker","version","--format","{{.Server.Os}}/{{.Server.Arch}}/{{.Server.Version}}"],timeout=30)
+                  (out/"docker-server-version.txt").write_text(server.stdout)
+                  if server.returncode!=0 or not server.stdout.strip().startswith("linux/amd64/"):
+                      fail("DOCKER_SERVER_NOT_LINUX_AMD64")
+                  bundle=scratch/"phase-a-bundle.tar.gz"; image=scratch/"al2023-image.tar"
+                  bundle_fetch=fetch_url("EDINBURGH_R10_PHASE_A_BUNDLE_20261104",bundle,BUNDLE_BYTES,"BUNDLE")
+                  if bundle_fetch["sha256"]!=BUNDLE_SHA256: fail("BUNDLE_ARCHIVE_SHA_MISMATCH")
+                  image_fetch=fetch_url("EDINBURGH_R10_PHASE_A_IMAGE_20261104",image,IMAGE_BYTES,"IMAGE")
+                  if image_fetch["sha256"]!=IMAGE_SHA256: fail("AL2023_IMAGE_SHA_MISMATCH")
+                  bundle_root=scratch/"bundle"
+                  extraction=safe_extract_bundle(bundle,bundle_root)
+                  result["bundle"]={"bytes":BUNDLE_BYTES,"sha256":BUNDLE_SHA256,
+                                    "manifest_sha256":MANIFEST_SHA256,"extraction":extraction}
+                  result["image_archive"]={"bytes":IMAGE_BYTES,"sha256":IMAGE_SHA256}
+                  load=run_cmd(["docker","load","--input",str(image)],timeout=60)
+                  (out/"docker-load.stdout.log").write_text(load.stdout)
+                  (out/"docker-load.stderr.log").write_text(load.stderr)
+                  if load.returncode!=0: fail("DOCKER_IMAGE_LOAD_FAILED")
+                  inspect=run_cmd(["docker","image","inspect","--format","{{.Id}}/{{.Os}}/{{.Architecture}}",IMAGE_ID],timeout=30)
+                  (out/"docker-inspect.stdout.txt").write_text(inspect.stdout)
+                  if inspect.returncode!=0 or inspect.stdout.strip()!=IMAGE_ID+"/linux/amd64":
+                      fail("PINNED_AL2023_IMAGE_ID_OR_ARCH_MISMATCH")
+                  result["docker_image"]={"id":IMAGE_ID,"inspect":inspect.stdout.strip(),
+                                          "archive_bytes":IMAGE_BYTES,"archive_sha256":IMAGE_SHA256}
+                  metadata_name="phase-a-meta-"+re.sub(r"[^A-Za-z0-9_.-]","-",os.environ.get("GITHUB_RUN_ID","local"))+"-"+re.sub(r"[^A-Za-z0-9_.-]","-",os.environ.get("GITHUB_RUN_ATTEMPT","1"))
+                  metadata_args=docker_metadata_argv(metadata_name,IMAGE_ID)
+                  metadata=run_cmd(metadata_args,timeout=30)
+                  (out/"guest-runtime-metadata.txt").write_text(metadata.stdout)
+                  if metadata.returncode!=0 or not re.search(r'^ID="?amzn"?$',metadata.stdout,re.M) or not re.search(r'^VERSION_ID="?2023"?$',metadata.stdout,re.M) or "glibc 2.34" not in metadata.stdout:
+                      fail("PINNED_GUEST_OS_OR_GLIBC_MISMATCH")
+                  result["guest_runtime_metadata"]={"status":"AL2023_GLIBC_2_34_CONFIRMED","stdout_path":str(out/"guest-runtime-metadata.txt")}
+                  run_id=os.environ.get("GITHUB_RUN_ID","local")
+                  attempt=os.environ.get("GITHUB_RUN_ATTEMPT","1")
+                  container_name="phase-a-"+re.sub(r"[^A-Za-z0-9_.-]","-",run_id)+"-"+re.sub(r"[^A-Za-z0-9_.-]","-",attempt)
+                  result["container"]=docker_run(container_name,bundle_root,IMAGE_ID,out)
+                  result["status"]=result["container"]["status"]
+              except Exception as exc:
+                  result["error_code"]=str(exc) if isinstance(exc,RuntimeError) else "UNEXPECTED_PHASE_A_ERROR"
+              finally:
+                  shutil.rmtree(scratch,ignore_errors=True)
+                  (out/"result.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+              print("Phase A result:",result["status"])
+              return 0 if result["status"]=="PASS_87_TESTS" else 1
+          if __name__=="__main__":
+              raise SystemExit(main())
+          PY
+      - name: Upload Phase A result logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-a-granular-trace-${{ github.run_id }}
+          path: ${{ runner.temp }}/phase-a-results/
+          if-no-files-found: error
+          retention-days: 7
