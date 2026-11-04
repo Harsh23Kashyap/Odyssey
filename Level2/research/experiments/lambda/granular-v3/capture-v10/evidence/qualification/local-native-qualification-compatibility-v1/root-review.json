@@ -1,0 +1,537 @@
+{
+  "campaign_admission": false,
+  "fresh_native_measurement": false,
+  "local_native_evidence_reused": true,
+  "native_equality_sha256": "286758d20bcb90acc34e62bce0ec4310d3a492022e6f085860ae2e39a4398abf",
+  "parent_asset_copy_manifest_sha256": "d215ed1f151c639f61caaa03c15595cc1a050835926e3e6d9cd083d02e2e8a96",
+  "parent_build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "parent_native_identity": {
+    "architecture": "x86_64",
+    "artifacts": {
+      "bootstrap": {
+        "bytes": 86305192,
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/bootstrap/bootstrap",
+        "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+      },
+      "extension": {
+        "bytes": 14495640,
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/telemetry-extension/bootstrap",
+        "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+      },
+      "launcher": {
+        "bytes": 23632,
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-limit-launcher",
+        "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+      },
+      "telemetry_layer_path": {
+        "bytes": 5843080,
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/telemetry-layer.zip",
+        "sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8"
+      },
+      "worker_package_path": {
+        "bytes": 29796288,
+        "path": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/worker.zip",
+        "sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+      }
+    },
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "build_toolchain": {
+      "build_note": "Tool archive and wheel are preserved; extracted tool hashes must match this manifest before use. Exploratory build is not a source-freeze or deployment gate.",
+      "cargo_lambda_expected_release_sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "cargo_lambda_release_url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "cargo_lambda_version": "1.9.2",
+      "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "commands": {
+        "bootstrap": [
+          "cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "bootstrap",
+          "--lambda-dir",
+          "evidence/build/artifacts/<source_freeze_sha256>/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "4"
+        ],
+        "extension": [
+          "cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "telemetry-extension",
+          "--lambda-dir",
+          "evidence/build/artifacts/<source_freeze_sha256>/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "4",
+          "--config",
+          "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+        ]
+      },
+      "docker_engine_available": false,
+      "host": "aarch64-apple-darwin",
+      "install_method": "official Cargo Lambda GitHub release tarball plus phase-local extraction of PyPI ziglang wheel",
+      "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "schema_version": 1,
+      "status": "PINNED_LOCAL_BUILD_TOOLCHAIN",
+      "target": "x86_64-unknown-linux-gnu",
+      "tools": {
+        "cargo_lambda_archive": {
+          "bytes": 12616969,
+          "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+          "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+        },
+        "cargo_lambda_executable": {
+          "bytes": 28174416,
+          "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+          "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+        },
+        "zig_executable": {
+          "bytes": 181186528,
+          "path": "tools/zig/0.14.1/ziglang/zig",
+          "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+        },
+        "zig_wheel": {
+          "bytes": 82418439,
+          "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+          "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+        }
+      },
+      "zig_version": "0.14.1",
+      "zig_wheel_name": "ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "zig_wheel_sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    },
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+    "launcher_rlimit_as_bytes": 41943040,
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    }
+  },
+  "parent_receipt_sha256": "6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348",
+  "parent_source_byte_verification": {
+    "row_count": 45971,
+    "rows_sha256": "e25fa214eb2441f49c11339589728df4dda69a8152b8cb2ed78ffac93b324a2e",
+    "total_bytes": 1596435055,
+    "verified_from": "PARENT_CONTENT_ADDRESSED_OBJECTS"
+  },
+  "parent_source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+  "parent_verified_source_identity_sha256": "e035d833b57bee1e271cca32be0dd96bd637a044d95f78049d9b000ce07665fa",
+  "rationale": "All 28 changes are closed controller allowlist paths; full parent and successor source-byte verification and all five native artifacts match. This derives local native qualification only and does not admit cloud capture.",
+  "reviewed_by": "root with independent range_read_recovery review",
+  "reviewed_utc": "2026-11-04T17:33:18.552403+00:00",
+  "schema": "local-native-controller-only-derivation-review-v2",
+  "source_diff": [
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 25851,
+      "new_sha256": "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 23793,
+      "new_sha256": "b594a89383251a6ecf5dbf0b424b5d4dc4910e85ca43abce328fce3c30fece36",
+      "old_bytes": 22679,
+      "old_sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1",
+      "path": "python/archive.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 40440,
+      "new_sha256": "6130423f649d79c34faeb071c686effa243c2a70e44f54bd508871b138198f26",
+      "old_bytes": 40117,
+      "old_sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+      "path": "python/budget_policy.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 91501,
+      "new_sha256": "dba56163b4b57568af82e72eae95373863eed70fe991bf06de328544438d59c8",
+      "old_bytes": 86417,
+      "old_sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+      "path": "python/campaign.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 197838,
+      "new_sha256": "e1b410f6be262f71fc29dce3cd92ede5518073b5db40a58cce9cb8fa2c87b6b3",
+      "old_bytes": 179922,
+      "old_sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+      "path": "python/controller.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 41459,
+      "new_sha256": "71ea50df88ee216ebc43ae19987ae5ffe7ac4cbe19bba0c61bcdba83653d253e",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/current_generation_archive_auditor.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 2930,
+      "new_sha256": "8a9f18359bf5ff0be3c43bbd73464003c5e866780305bad1008f9de77c5d7c3f",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/current_generation_archive_auditor_policy.json"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 1521,
+      "new_sha256": "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/fresh_qualification_budget_approval.json"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 7363,
+      "new_sha256": "4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/fresh_qualification_budget_contract.json"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 18431,
+      "new_sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/fresh_qualification_budget_policy.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 32154,
+      "new_sha256": "2997df335000e01fba2c39bcc6d534ac75f371dd1327626ad69623fce86f6862",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/local_native_qualification_compatibility.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 17811,
+      "new_sha256": "00f99a674d0115e0faf2d988e2cdc99ee5d12ef2e17c499c08444c6f8991e1ab",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/native_test_evidence_reuse.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 27975,
+      "new_sha256": "d585d3e487ab7512d85d5a15d5caff7f66c97cafb67f21c83a0f7eaec9945202",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/readiness_budget_epoch_admission.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 694,
+      "new_sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/readiness_budget_epoch_approval.json"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 8889,
+      "new_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/readiness_budget_epoch_contract.json"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 30901,
+      "new_sha256": "7aa936606a9bd135b91152d55e092c3583ab99cb30b15ef21af6495c2bc93114",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "python/readiness_budget_epoch_policy.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 15813,
+      "new_sha256": "4741cd5d8ed9e60136176d799f3db9a8b3efcb5bf3634132b1a6d4787f6cfb8e",
+      "old_bytes": 14902,
+      "old_sha256": "82e584ad375c71b0a271fd358774f2a2969c5cf5b99544e0ba46e5552e14b5f6",
+      "path": "tests/test_budget_reallocation.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 16805,
+      "new_sha256": "8034354f2f0693ca8ba97323b4102c29be6d2cb4f6c95d539ef20ef48e2fe280",
+      "old_bytes": 15962,
+      "old_sha256": "ddcb67410912d5785f9bc260eb881b2cd612173283fc55624a7a0b0d4209f26b",
+      "path": "tests/test_cell_cap_amendment.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 25595,
+      "new_sha256": "da09467b9eb62c2be23894043068c30d319d0e5179de4389471f070f5888b6a5",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_controller_current_generation_auditor.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 27487,
+      "new_sha256": "6a3b5e03cfd3588881f353a1435f4c1672dae54138a4776d62b0711f711d6000",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_current_generation_archive_auditor.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 17670,
+      "new_sha256": "f7e32971dba0f140c88302e7982c0be338e34784b3fb1a3f57d84bd3a5f1862c",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_fresh_qualification_budget_policy.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 29827,
+      "new_sha256": "850fb885b11761e68bc5ac062eaaf340cd8b4506dec78f6175d79151bcde9bf2",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_local_native_qualification_compatibility.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 7603,
+      "new_sha256": "e2e3ffe1199db93de8795175a9e06fa22ee4635329e9449f62285e29fef7ba2e",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_native_test_evidence_reuse.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 18246,
+      "new_sha256": "d33a3d73a06e9a63137f07a1a91d0bd2c0ec5379eb06a2639623a3d6d84dfb71",
+      "old_bytes": 17395,
+      "old_sha256": "ffabf017b98819ce2c098025e5c152c083745a35956f3e5c48216ad7617264a8",
+      "path": "tests/test_phase_continuation.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 17415,
+      "new_sha256": "f35871c9e43e3fe14ff0c9a7c682c5df924931747d0f2b85d61a62320e90d2f1",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_readiness_budget_epoch_admission.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 16819,
+      "new_sha256": "627a208c8b69a437adc7149bd996dab6eb5e3dbbd8ca5c714c7ca3220a59b213",
+      "old_bytes": null,
+      "old_sha256": null,
+      "path": "tests/test_readiness_budget_epoch_policy.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 14508,
+      "new_sha256": "35d2faa46097f942d076b61cf6095748e359ed8646d84e1a0211cf1df5d82ac3",
+      "old_bytes": 13590,
+      "old_sha256": "56ec8535ee7e8d9f53e1fc4a7e8578eb7b42924d71e01782622e666261b1d5fe",
+      "path": "tests/test_telemetry_memory_pool.py"
+    },
+    {
+      "kind": "controller_allowlist",
+      "new_bytes": 3784,
+      "new_sha256": "5b123a0c8cb045c65052f1a6c6406af9a5fc21529a2a460b468d8f64a887d7d3",
+      "old_bytes": 1786,
+      "old_sha256": "ec9ddf7d18430741a01ccf87d5bf5679c981db318d0e5e3ae0d8134e2761465b",
+      "path": "tests/test_worker_build_inputs.py"
+    }
+  ],
+  "source_diff_sha256": "4c786b3ceb0acc5526d58bda2a7e78158c3be78febbae3646708d7899101f27e",
+  "status": "ROOT_APPROVED_CONTROLLER_ONLY_NATIVE_DERIVATION_V2",
+  "successor_build_manifest_sha256": "d69bf9bafb3a59fde6a752cf617dd0e86362dd2dacee80309f5846e9d574c8b1",
+  "successor_native_identity": {
+    "architecture": "x86_64",
+    "artifacts": {
+      "bootstrap": {
+        "bytes": 86305192,
+        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/lambda/bootstrap/bootstrap",
+        "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+      },
+      "extension": {
+        "bytes": 14495640,
+        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/lambda/telemetry-extension/bootstrap",
+        "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+      },
+      "launcher": {
+        "bytes": 23632,
+        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/telemetry-limit-launcher",
+        "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+      },
+      "telemetry_layer_path": {
+        "bytes": 5843080,
+        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/telemetry-layer.zip",
+        "sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8"
+      },
+      "worker_package_path": {
+        "bytes": 29796288,
+        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/worker.zip",
+        "sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+      }
+    },
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "build_toolchain": {
+      "build_note": "Tool archive and wheel are preserved; extracted tool hashes must match this manifest before use. Exploratory build is not a source-freeze or deployment gate.",
+      "cargo_lambda_expected_release_sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "cargo_lambda_release_url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "cargo_lambda_version": "1.9.2",
+      "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "commands": {
+        "bootstrap": [
+          "cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "bootstrap",
+          "--lambda-dir",
+          "evidence/build/artifacts/<source_freeze_sha256>/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "4"
+        ],
+        "extension": [
+          "cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "telemetry-extension",
+          "--lambda-dir",
+          "evidence/build/artifacts/<source_freeze_sha256>/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "4",
+          "--config",
+          "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+        ]
+      },
+      "docker_engine_available": false,
+      "host": "aarch64-apple-darwin",
+      "install_method": "official Cargo Lambda GitHub release tarball plus phase-local extraction of PyPI ziglang wheel",
+      "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "schema_version": 1,
+      "status": "PINNED_LOCAL_BUILD_TOOLCHAIN",
+      "target": "x86_64-unknown-linux-gnu",
+      "tools": {
+        "cargo_lambda_archive": {
+          "bytes": 12616969,
+          "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+          "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+        },
+        "cargo_lambda_executable": {
+          "bytes": 28174416,
+          "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+          "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+        },
+        "zig_executable": {
+          "bytes": 181186528,
+          "path": "tools/zig/0.14.1/ziglang/zig",
+          "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+        },
+        "zig_wheel": {
+          "bytes": 82418439,
+          "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+          "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+        }
+      },
+      "zig_version": "0.14.1",
+      "zig_wheel_name": "ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "zig_wheel_sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    },
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+    "launcher_rlimit_as_bytes": 41943040,
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    }
+  },
+  "successor_source_byte_verification": {
+    "row_count": 45990,
+    "rows_sha256": "4fdff89706f491df32a7f10c3c5213906bee312dd05332153861c0b6e43f7cbe",
+    "total_bytes": 1596823408,
+    "verified_from": "SUCCESSOR_CURRENT_CHECKOUT"
+  },
+  "successor_source_freeze_sha256": "0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da",
+  "successor_verified_source_identity_sha256": "7ab5cf8caf866533a70cc6c76299253e84b38afaf8c64c568eeff0d21efeff4a",
+  "verifier_sha256": "2997df335000e01fba2c39bcc6d534ac75f371dd1327626ad69623fce86f6862"
+}
