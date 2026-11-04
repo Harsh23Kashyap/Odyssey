@@ -1,0 +1,57 @@
+{
+  "account": "356764711652",
+  "archive_sha256": "724c6abe64bd2a32a0181f8e7bdd2661d93be7130eaf6c6cfecf5b3a9a9fc309",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "build_manifest_sha256": "d5add5c0a539f7be916eeaf56f67e6f53eebff71205f8b847d48870dc1c12aa4",
+  "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+  "campaign_admission": false,
+  "delta_paths": [
+    "python/readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_admission.py"
+  ],
+  "deployment_or_readiness_claim": false,
+  "fresh_native_measurement": false,
+  "manifest_sha256": "5cf7f4a97a8632336035c4eacb832ef300b9d097a50dbb281d88607b5c66ffa7",
+  "member_count": 61,
+  "objects": [
+    {
+      "bytes": 4825515,
+      "get_etag": "\"df082db7c350709894a042e4af044370\"",
+      "get_request_id": "AXJC1SFWBNXTJQ6W",
+      "get_version_id": null,
+      "head_checksum_type": "FULL_OBJECT",
+      "head_etag": "\"df082db7c350709894a042e4af044370\"",
+      "head_version_id": null,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/readiness-budget-composition-repair-delta-v1/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/d5add5c0a539f7be916eeaf56f67e6f53eebff71205f8b847d48870dc1c12aa4/724c6abe64bd2a32a0181f8e7bdd2661d93be7130eaf6c6cfecf5b3a9a9fc309/repair-delta.tar.gz",
+      "name": "archive",
+      "put_etag": "\"df082db7c350709894a042e4af044370\"",
+      "put_request_id": "CD75RN8BWVBX0M3X",
+      "put_version_id": null,
+      "sha256": "724c6abe64bd2a32a0181f8e7bdd2661d93be7130eaf6c6cfecf5b3a9a9fc309",
+      "verification": "FULL_GET_SHA256_AND_EXACT_LOCAL_BYTES"
+    },
+    {
+      "bytes": 15339,
+      "get_etag": "\"921e1156be7efb18c8f20f4253f84d5b\"",
+      "get_request_id": "4CQX4N0S2CCWG1MY",
+      "get_version_id": null,
+      "head_checksum_type": "FULL_OBJECT",
+      "head_etag": "\"921e1156be7efb18c8f20f4253f84d5b\"",
+      "head_version_id": null,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/readiness-budget-composition-repair-delta-v1/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/d5add5c0a539f7be916eeaf56f67e6f53eebff71205f8b847d48870dc1c12aa4/724c6abe64bd2a32a0181f8e7bdd2661d93be7130eaf6c6cfecf5b3a9a9fc309/manifest-v1.json",
+      "name": "manifest",
+      "put_etag": "\"921e1156be7efb18c8f20f4253f84d5b\"",
+      "put_request_id": "EXGYP161N7AWMC28",
+      "put_version_id": null,
+      "sha256": "5cf7f4a97a8632336035c4eacb832ef300b9d097a50dbb281d88607b5c66ffa7",
+      "verification": "FULL_GET_SHA256_AND_EXACT_LOCAL_BYTES"
+    }
+  ],
+  "previous_delta_archive_sha256": "a499d803c901f29b30c5d674da0b902b6c6b13693cbed8b1c72a50a93bd16362",
+  "previous_delta_remote_proof_sha256": "d9548c3d095dd384fad7136088e3bfa5e95e47d478e1994d1009c65e78e83852",
+  "raw_member_bytes": 25961553,
+  "schema": "readiness-budget-repair-delta-remote-proof-v1",
+  "source_freeze_sha256": "f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64",
+  "source_retained": true,
+  "status": "REPAIR_DELTA_ARCHIVED_AND_FULL_GET_VERIFIED"
+}
