@@ -1,0 +1,1132 @@
+{
+  "archive_created": false,
+  "artifact_hash_manifest_sha256": "ce9f5d8c0fd4db21c86be88941af20a64e6f3e2de0bd92f675ddcdbfe2b245e1",
+  "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+  "cloud_called": false,
+  "container_image": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+  "file_count": 116,
+  "files": [
+    {
+      "bytes": 16005,
+      "dev": 16777234,
+      "inode": 131532914,
+      "mode": 384,
+      "mtime_ns": 1793671580931462520,
+      "path": "artifact-hashes.tsv",
+      "sha256": "ce9f5d8c0fd4db21c86be88941af20a64e6f3e2de0bd92f675ddcdbfe2b245e1"
+    },
+    {
+      "bytes": 413,
+      "dev": 16777234,
+      "inode": 131532907,
+      "mode": 384,
+      "mtime_ns": 1793671580922984831,
+      "path": "base-command.json",
+      "sha256": "0972981d5576bb11d37209981da070e41f27328f7de112d7cf175f1b5513e166"
+    },
+    {
+      "bytes": 2,
+      "dev": 16777234,
+      "inode": 131532910,
+      "mode": 384,
+      "mtime_ns": 1793671580926168647,
+      "path": "container-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532909,
+      "mode": 384,
+      "mtime_ns": 1793671580924721678,
+      "path": "container.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 331,
+      "dev": 16777234,
+      "inode": 131532908,
+      "mode": 384,
+      "mtime_ns": 1793671580924169423,
+      "path": "container.stdout.log",
+      "sha256": "d00ac43eaaa9458fc66cc36bf751eb7e3a3aa2846dd140241c1b3ee4b4074ec2"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532906,
+      "mode": 384,
+      "mtime_ns": 1793671580921398527,
+      "path": "docker-load.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 89,
+      "dev": 16777234,
+      "inode": 131532905,
+      "mode": 384,
+      "mtime_ns": 1793671580920788898,
+      "path": "docker-load.stdout.log",
+      "sha256": "a5c60c404a8a511f71ba6bfb6470b854d1928612dc721c1fcd1dd6ce59dd5ae8"
+    },
+    {
+      "bytes": 1167,
+      "dev": 16777234,
+      "inode": 131532899,
+      "mode": 384,
+      "mtime_ns": 1793671580914246015,
+      "path": "guest-copy-normalization-receipt.json",
+      "sha256": "ae7bd010af6943f58d615fe3c6fbf6258216ddff2695b95a54aab43c0430d7ae"
+    },
+    {
+      "bytes": 2,
+      "dev": 16777234,
+      "inode": 131532911,
+      "mode": 384,
+      "mtime_ns": 1793671580927339739,
+      "path": "guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 321,
+      "dev": 16777234,
+      "inode": 131532912,
+      "mode": 384,
+      "mtime_ns": 1793671580928500581,
+      "path": "guest-exit-receipt.json",
+      "sha256": "65cd4bc9e848fce799e5105b781f7de81d6e7afeb4d08e4f44dc8874fb57ba7b"
+    },
+    {
+      "bytes": 310,
+      "dev": 16777234,
+      "inode": 131532917,
+      "mode": 384,
+      "mtime_ns": 1793671580936024763,
+      "path": "helper-ldd.txt",
+      "sha256": "af8738d4ec251c2e5d0bcffc85b31fdcedf8a63596a100dc7682775d779e4da2"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532901,
+      "mode": 384,
+      "mtime_ns": 1793671580916016945,
+      "path": "input-copy-verification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 137,
+      "dev": 16777234,
+      "inode": 131532900,
+      "mode": 384,
+      "mtime_ns": 1793671580915468274,
+      "path": "input-copy-verification.stdout.log",
+      "sha256": "6308a9df38c1149a63684cfc4803f949b2c8e26ac376c62adbdf78645f1cd923"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532893,
+      "mode": 384,
+      "mtime_ns": 1793671580906809875,
+      "path": "input-source-verification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 137,
+      "dev": 16777234,
+      "inode": 131532892,
+      "mode": 384,
+      "mtime_ns": 1793671580906193912,
+      "path": "input-source-verification.stdout.log",
+      "sha256": "6308a9df38c1149a63684cfc4803f949b2c8e26ac376c62adbdf78645f1cd923"
+    },
+    {
+      "bytes": 65,
+      "dev": 16777234,
+      "inode": 131532888,
+      "mode": 384,
+      "mtime_ns": 1793671580900345160,
+      "path": "outer-openssl-version.txt",
+      "sha256": "54668ea977da3703d07ac46186e7c727c114a5243657f46b69a83c69ec005f34"
+    },
+    {
+      "bytes": 277,
+      "dev": 16777234,
+      "inode": 131532904,
+      "mode": 384,
+      "mtime_ns": 1793671580919690140,
+      "path": "overlay-member-verification.json",
+      "sha256": "5a557870e0d46b12ed339254637bf461b2697081698f0f9fb43cfb847d78fa85"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532903,
+      "mode": 384,
+      "mtime_ns": 1793671580918121461,
+      "path": "overlay-member-verification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "dev": 16777234,
+      "inode": 131532902,
+      "mode": 384,
+      "mtime_ns": 1793671580917604415,
+      "path": "overlay-member-verification.stdout.log",
+      "sha256": "5a557870e0d46b12ed339254637bf461b2697081698f0f9fb43cfb847d78fa85"
+    },
+    {
+      "bytes": 277,
+      "dev": 16777234,
+      "inode": 131532896,
+      "mode": 384,
+      "mtime_ns": 1793671580910614237,
+      "path": "overlay-source-member-verification.json",
+      "sha256": "5a557870e0d46b12ed339254637bf461b2697081698f0f9fb43cfb847d78fa85"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532895,
+      "mode": 384,
+      "mtime_ns": 1793671580909004309,
+      "path": "overlay-source-member-verification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "dev": 16777234,
+      "inode": 131532894,
+      "mode": 384,
+      "mtime_ns": 1793671580908425513,
+      "path": "overlay-source-member-verification.stdout.log",
+      "sha256": "5a557870e0d46b12ed339254637bf461b2697081698f0f9fb43cfb847d78fa85"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532898,
+      "mode": 384,
+      "mtime_ns": 1793671580912516419,
+      "path": "private-copy.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1071,
+      "dev": 16777234,
+      "inode": 131532897,
+      "mode": 384,
+      "mtime_ns": 1793671580911858330,
+      "path": "private-copy.stdout.log",
+      "sha256": "06421c869a8746932e28f7757a82c23f396b1aa32f535ba6e7a77a11783833d1"
+    },
+    {
+      "bytes": 474,
+      "dev": 16777234,
+      "inode": 131532915,
+      "mode": 384,
+      "mtime_ns": 1793671580933458660,
+      "path": "python-runtime-probe-from-verified-overlay.json",
+      "sha256": "eae3ecb403edd596f78133da563b5322fb3445c70fdf98b234b5278704bc3eb8"
+    },
+    {
+      "bytes": 474,
+      "dev": 16777234,
+      "inode": 131532913,
+      "mode": 384,
+      "mtime_ns": 1793671580929663632,
+      "path": "python-runtime-probe.json",
+      "sha256": "eae3ecb403edd596f78133da563b5322fb3445c70fdf98b234b5278704bc3eb8"
+    },
+    {
+      "bytes": 103,
+      "dev": 16777234,
+      "inode": 131533025,
+      "mode": 384,
+      "mtime_ns": 1793671581891343956,
+      "path": "results-copy-status.json",
+      "sha256": "099d356b180ecff52ec1713ff820857a1ed077632c6b87409ff9d1ff5697af9c"
+    },
+    {
+      "bytes": 64,
+      "dev": 16777234,
+      "inode": 131532916,
+      "mode": 384,
+      "mtime_ns": 1793671580934670253,
+      "path": "runtime-os.txt",
+      "sha256": "97f28aa54b5c3dfeb9ad8c6624591f8eac0441ef1674c96597b1a4bc89915158"
+    },
+    {
+      "bytes": 433,
+      "dev": 16777234,
+      "inode": 131532971,
+      "mode": 384,
+      "mtime_ns": 1793671581477545322,
+      "path": "scenario/failure-collector_sink_failure/capture/certificate-generation-mode.json",
+      "sha256": "a90fc1b98773115de5eca2343ff1fce2ff9b89e1891d4954c7c44b49cb7f4198"
+    },
+    {
+      "bytes": 103,
+      "dev": 16777234,
+      "inode": 131532970,
+      "mode": 384,
+      "mtime_ns": 1793671581475120804,
+      "path": "scenario/failure-collector_sink_failure/capture/certificate-generation.stderr.log",
+      "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55"
+    },
+    {
+      "bytes": 219550,
+      "dev": 16777234,
+      "inode": 131532974,
+      "mode": 384,
+      "mtime_ns": 1793671581493192691,
+      "path": "scenario/failure-collector_sink_failure/capture/combined-truststore.pem",
+      "sha256": "48d98b68a096bc89460aab91b8f14cfb85aabcaa9f534ebab172849ae2fc437b"
+    },
+    {
+      "bytes": 218374,
+      "dev": 16777234,
+      "inode": 131532973,
+      "mode": 384,
+      "mtime_ns": 1793671581486418639,
+      "path": "scenario/failure-collector_sink_failure/capture/default-ca-certificates.crt",
+      "sha256": "9c927a9eefb9117fce0228bc5e4c859e9342ef9e6be8fd44246273c54ce69abb"
+    },
+    {
+      "bytes": 82545,
+      "dev": 16777234,
+      "inode": 131533021,
+      "mode": 384,
+      "mtime_ns": 1793671581676121576,
+      "path": "scenario/failure-collector_sink_failure/capture/evidence.json",
+      "sha256": "f971455cd99f9871184c664dc85a0fe2373b793547405618fb3700f3aadbf1d1"
+    },
+    {
+      "bytes": 1849,
+      "dev": 16777234,
+      "inode": 131532977,
+      "mode": 384,
+      "mtime_ns": 1793671581499827449,
+      "path": "scenario/failure-collector_sink_failure/capture/extension.stderr.log",
+      "sha256": "dc6d0d084b65fe93950f86ba7d16853bb3642f0caeafa543d1ba37cebc637644"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532976,
+      "mode": 384,
+      "mtime_ns": 1793671581496918177,
+      "path": "scenario/failure-collector_sink_failure/capture/extension.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1069,
+      "dev": 16777234,
+      "inode": 131532999,
+      "mode": 384,
+      "mtime_ns": 1793671581567858089,
+      "path": "scenario/failure-collector_sink_failure/capture/fault-retention-audit/retained-chunks.jsonl",
+      "sha256": "8cd24c7c405dc76e093df266ad624eee8b0dfdfd4490bbbd9d4b360a3997794e"
+    },
+    {
+      "bytes": 3747,
+      "dev": 16777234,
+      "inode": 131533000,
+      "mode": 384,
+      "mtime_ns": 1793671581570439692,
+      "path": "scenario/failure-collector_sink_failure/capture/fault-retention-audit/trace-index.json",
+      "sha256": "cb8ef6f9a24319ca74e47d7d58e95381798852f89b86a6e9b9ea34af74d21af8"
+    },
+    {
+      "bytes": 481,
+      "dev": 16777234,
+      "inode": 131532978,
+      "mode": 384,
+      "mtime_ns": 1793671581502465761,
+      "path": "scenario/failure-collector_sink_failure/capture/helper-inherited-environment.json",
+      "sha256": "43f585af7709ce86ef2e6f5ff82904bb3ea59ff049c0cdaa9cda24170c40d77d"
+    },
+    {
+      "bytes": 26589,
+      "dev": 16777234,
+      "inode": 131533001,
+      "mode": 384,
+      "mtime_ns": 1793671581573073795,
+      "path": "scenario/failure-collector_sink_failure/capture/partial-round-results.json",
+      "sha256": "0a227ec3d71056951066a13199c3793dedcf3d7473253d788bad3dc58448fa4f"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532979,
+      "mode": 384,
+      "mtime_ns": 1793671581504079565,
+      "path": "scenario/failure-collector_sink_failure/capture/probe.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1091,
+      "dev": 16777234,
+      "inode": 131532980,
+      "mode": 384,
+      "mtime_ns": 1793671581506889253,
+      "path": "scenario/failure-collector_sink_failure/capture/probe.stdout.log",
+      "sha256": "6681ee771e43c3300451600a01f44e127aac22ca76e2dd590770e4cafa78c935"
+    },
+    {
+      "bytes": 1176,
+      "dev": 16777234,
+      "inode": 131532972,
+      "mode": 384,
+      "mtime_ns": 1793671581479922549,
+      "path": "scenario/failure-collector_sink_failure/capture/public-certificate.pem",
+      "sha256": "b949f4aeefd80c8d1cbde254e0dc34109570e40b5832dcf2ea411901f2819d85"
+    },
+    {
+      "bytes": 82545,
+      "dev": 16777234,
+      "inode": 131533022,
+      "mode": 384,
+      "mtime_ns": 1793671581680539609,
+      "path": "scenario/failure-collector_sink_failure/capture/report.json",
+      "sha256": "f971455cd99f9871184c664dc85a0fe2373b793547405618fb3700f3aadbf1d1"
+    },
+    {
+      "bytes": 5066,
+      "dev": 16777234,
+      "inode": 131533002,
+      "mode": 384,
+      "mtime_ns": 1793671581575466772,
+      "path": "scenario/failure-collector_sink_failure/capture/retired-object-registry.jsonl",
+      "sha256": "054ff0c980f0626efeff221f8143473da6152623beb05cc5d917579f3776e852"
+    },
+    {
+      "bytes": 119755,
+      "dev": 16777234,
+      "inode": 131532926,
+      "mode": 384,
+      "mtime_ns": 1793671580961111703,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 2473,
+      "dev": 16777234,
+      "inode": 131532925,
+      "mode": 384,
+      "mtime_ns": 1793671580956345001,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "bytes": 521,
+      "dev": 16777234,
+      "inode": 131532953,
+      "mode": 384,
+      "mtime_ns": 1793671581072560380,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "bytes": 166726,
+      "dev": 16777234,
+      "inode": 131532955,
+      "mode": 384,
+      "mtime_ns": 1793671581085237727,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/crates/granular-trace/src/lib.rs",
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+    },
+    {
+      "bytes": 109,
+      "dev": 16777234,
+      "inode": 131532957,
+      "mode": 384,
+      "mtime_ns": 1793671581093840542,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "bytes": 36732,
+      "dev": 16777234,
+      "inode": 131532959,
+      "mode": 384,
+      "mtime_ns": 1793671581103507865,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 147,
+      "dev": 16777234,
+      "inode": 131532961,
+      "mode": 384,
+      "mtime_ns": 1793671581112084013,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "bytes": 35967,
+      "dev": 16777234,
+      "inode": 131532963,
+      "mode": 384,
+      "mtime_ns": 1793671581124298397,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "bytes": 17402,
+      "dev": 16777234,
+      "inode": 131532932,
+      "mode": 384,
+      "mtime_ns": 1793671580984583381,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 34507,
+      "dev": 16777234,
+      "inode": 131532928,
+      "mode": 384,
+      "mtime_ns": 1793671580968480509,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 20914,
+      "dev": 16777234,
+      "inode": 131532931,
+      "mode": 384,
+      "mtime_ns": 1793671580981369357,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 49916,
+      "dev": 16777234,
+      "inode": 131532930,
+      "mode": 384,
+      "mtime_ns": 1793671580977789954,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "bytes": 10285,
+      "dev": 16777234,
+      "inode": 131532929,
+      "mode": 384,
+      "mtime_ns": 1793671580973484297,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 7067,
+      "dev": 16777234,
+      "inode": 131532942,
+      "mode": 384,
+      "mtime_ns": 1793671581026654616,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/remote_query_probe.rs",
+      "sha256": "6408b7b6a11856ed6e77ab20a12e38db21c2dc4855703022cb86492787c6a301"
+    },
+    {
+      "bytes": 93513,
+      "dev": 16777234,
+      "inode": 131532937,
+      "mode": 384,
+      "mtime_ns": 1793671581005978710,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/remote_trace_session.rs",
+      "sha256": "400c81f7c9410484c7ab8ddc28913ee3d5ed597db56aeb2ce3c33478176e7b49"
+    },
+    {
+      "bytes": 68783,
+      "dev": 16777234,
+      "inode": 131532935,
+      "mode": 384,
+      "mtime_ns": 1793671580996579722,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 18297,
+      "dev": 16777234,
+      "inode": 131532941,
+      "mode": 384,
+      "mtime_ns": 1793671581022051790,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "bytes": 1343,
+      "dev": 16777234,
+      "inode": 131532938,
+      "mode": 384,
+      "mtime_ns": 1793671581010566786,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 10341,
+      "dev": 16777234,
+      "inode": 131532940,
+      "mode": 384,
+      "mtime_ns": 1793671581018094968,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/telemetry_limit_launcher.c",
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+    },
+    {
+      "bytes": 6780,
+      "dev": 16777234,
+      "inode": 131532939,
+      "mode": 384,
+      "mtime_ns": 1793671581014317231,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 41773,
+      "dev": 16777234,
+      "inode": 131532936,
+      "mode": 384,
+      "mtime_ns": 1793671581000849712,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 33507,
+      "dev": 16777234,
+      "inode": 131532944,
+      "mode": 384,
+      "mtime_ns": 1793671581034846387,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "bytes": 55719,
+      "dev": 16777234,
+      "inode": 131532947,
+      "mode": 384,
+      "mtime_ns": 1793671581048896326,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 39849,
+      "dev": 16777234,
+      "inode": 131532945,
+      "mode": 384,
+      "mtime_ns": 1793671581038752916,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 29191,
+      "dev": 16777234,
+      "inode": 131532949,
+      "mode": 384,
+      "mtime_ns": 1793671581057606142,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/resources/target_process.rs",
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+    },
+    {
+      "bytes": 74431,
+      "dev": 16777234,
+      "inode": 131532946,
+      "mode": 384,
+      "mtime_ns": 1793671581043414201,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "bytes": 1176,
+      "dev": 16777234,
+      "inode": 131532950,
+      "mode": 384,
+      "mtime_ns": 1793671581061632506,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 61388,
+      "dev": 16777234,
+      "inode": 131532943,
+      "mode": 384,
+      "mtime_ns": 1793671581031026358,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/src/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    {
+      "bytes": 5982,
+      "dev": 16777234,
+      "inode": 131532967,
+      "mode": 384,
+      "mtime_ns": 1793671581138451046,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/supplemental/Cargo.lock",
+      "sha256": "67379cfc42627d6c293fd2158728085d110e5ca0cde96401d41eef03883a99ed"
+    },
+    {
+      "bytes": 522,
+      "dev": 16777234,
+      "inode": 131532966,
+      "mode": 384,
+      "mtime_ns": 1793671581134897269,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/supplemental/Cargo.toml",
+      "sha256": "f849a6d6bf69da100e8118dec96c8730b2b41b4c5b4de70975372e6407ed80f1"
+    },
+    {
+      "bytes": 7049,
+      "dev": 16777234,
+      "inode": 131532965,
+      "mode": 384,
+      "mtime_ns": 1793671581131532369,
+      "path": "scenario/failure-collector_sink_failure/capture/source-snapshot/supplemental/pressure_probe.rs",
+      "sha256": "f9915cf63a6250342d02d94d35a2a1a8689b35c8dd565d6a44d0a2685983bad8"
+    },
+    {
+      "bytes": 891424,
+      "dev": 16777234,
+      "inode": 131532969,
+      "mode": 448,
+      "mtime_ns": 1793671581470734687,
+      "path": "scenario/failure-collector_sink_failure/capture/supplemental-pressure-probe.bin",
+      "sha256": "b9646288e8b0bea83623212a7df670e9a0506327952a90ce7cc740b059820f01"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131533006,
+      "mode": 384,
+      "mtime_ns": 1793671581588453704,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/capture.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 176008,
+      "dev": 16777234,
+      "inode": 131533007,
+      "mode": 384,
+      "mtime_ns": 1793671581597504689,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/chunk-00000000.gtrace",
+      "sha256": "eebc6f1c8a8417cd48c585659f32709262d394f11bde623e989e8046458411fd"
+    },
+    {
+      "bytes": 193,
+      "dev": 16777234,
+      "inode": 131533008,
+      "mode": 384,
+      "mtime_ns": 1793671581602041432,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/chunks.jsonl",
+      "sha256": "3f5dda1934e6850d21d12d80d8a406d678503b718dcd10bb54eeeb544800898b"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131533009,
+      "mode": 384,
+      "mtime_ns": 1793671581604716452,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/collector-s3.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 799,
+      "dev": 16777234,
+      "inode": 131533010,
+      "mode": 384,
+      "mtime_ns": 1793671581609249903,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/finalization.json",
+      "sha256": "8de0cf6146b63b22639892e888e9ea1d22e941dee6f80a07325472c77c20275f"
+    },
+    {
+      "bytes": 4805,
+      "dev": 16777234,
+      "inode": 131533011,
+      "mode": 384,
+      "mtime_ns": 1793671581613425643,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/helper-trace-artifacts.json",
+      "sha256": "3601672cb328f53dbb0998f047ff257324f726e1fe0a483fcf51497f79bf643b"
+    },
+    {
+      "bytes": 1069,
+      "dev": 16777234,
+      "inode": 131533012,
+      "mode": 384,
+      "mtime_ns": 1793671581617777717,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/retained-chunks.jsonl",
+      "sha256": "8cd24c7c405dc76e093df266ad624eee8b0dfdfd4490bbbd9d4b360a3997794e"
+    },
+    {
+      "bytes": 1052672,
+      "dev": 16777234,
+      "inode": 131533013,
+      "mode": 384,
+      "mtime_ns": 1793671581641257562,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/ring.bin",
+      "sha256": "79eb3d5083ed78834f077fa33877108042f82c7d3a8576fcb4e3f78c72548312"
+    },
+    {
+      "bytes": 107432,
+      "dev": 16777234,
+      "inode": 131533014,
+      "mode": 384,
+      "mtime_ns": 1793671581648958454,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/target-process.jsonl",
+      "sha256": "f9cfd1fa952e1b43e70ef595cae1351b42d0686b4141dc74a13c5e8da619a981"
+    },
+    {
+      "bytes": 3747,
+      "dev": 16777234,
+      "inode": 131533015,
+      "mode": 384,
+      "mtime_ns": 1793671581653546322,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/trace-index.json",
+      "sha256": "cb8ef6f9a24319ca74e47d7d58e95381798852f89b86a6e9b9ea34af74d21af8"
+    },
+    {
+      "bytes": 766,
+      "dev": 16777234,
+      "inode": 131533016,
+      "mode": 384,
+      "mtime_ns": 1793671581657723728,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/attempt-1/trace/uploads.jsonl",
+      "sha256": "8cc8084d348c02fc872c95969f7cbecec4d633d52f9763dfc2c4086c5f5c95b6"
+    },
+    {
+      "bytes": 8110,
+      "dev": 16777234,
+      "inode": 131533018,
+      "mode": 384,
+      "mtime_ns": 1793671581664608489,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/correlations/fixture-remote-attempt-1-fault-collector-sink-failure.extension-artifact-acks.jsonl",
+      "sha256": "d270c35c90853fe61d430b56715edfb2330eb108ee0d076fa689d5ceb2ae7ccf"
+    },
+    {
+      "bytes": 9544,
+      "dev": 16777234,
+      "inode": 131533019,
+      "mode": 384,
+      "mtime_ns": 1793671581668035765,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/correlations/fixture-remote-request-1-fault-collector-sink-failure.helper-capture.json",
+      "sha256": "7c1dea7bda9850e1005dc470f1ced28f6e3f000e67bcd12c84bd84d23615eb04"
+    },
+    {
+      "bytes": 133,
+      "dev": 16777234,
+      "inode": 131533020,
+      "mode": 384,
+      "mtime_ns": 1793671581671374540,
+      "path": "scenario/failure-collector_sink_failure/capture/surviving-workspace/correlations/fixture-remote-request-1-fault-collector-sink-failure.json",
+      "sha256": "f7c174ae524eb918269e65cec911a48e379a264d8f1a0c7fe972b86d91e47be6"
+    },
+    {
+      "bytes": 14495640,
+      "dev": 16777234,
+      "inode": 131532968,
+      "mode": 384,
+      "mtime_ns": 1793671581447639804,
+      "path": "scenario/failure-collector_sink_failure/capture/telemetry-extension.bin",
+      "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+    },
+    {
+      "bytes": 2183,
+      "dev": 16777234,
+      "inode": 131532975,
+      "mode": 384,
+      "mtime_ns": 1793671581495525750,
+      "path": "scenario/failure-collector_sink_failure/capture/truststore-metadata.json",
+      "sha256": "5b18435aeb607e5393e7592147c0c3614f3b69339bc6186ef253916db33ce612"
+    },
+    {
+      "bytes": 735,
+      "dev": 16777234,
+      "inode": 131532982,
+      "mode": 384,
+      "mtime_ns": 1793671581512733630,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0001.body",
+      "sha256": "6e69bae73ef2accbfdbd06efe55718221c6de399a7770179510b063425ba0a52"
+    },
+    {
+      "bytes": 799,
+      "dev": 16777234,
+      "inode": 131532983,
+      "mode": 384,
+      "mtime_ns": 1793671581515523026,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0002.body",
+      "sha256": "8de0cf6146b63b22639892e888e9ea1d22e941dee6f80a07325472c77c20275f"
+    },
+    {
+      "bytes": 3747,
+      "dev": 16777234,
+      "inode": 131532984,
+      "mode": 384,
+      "mtime_ns": 1793671581519079512,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0003.body",
+      "sha256": "cb8ef6f9a24319ca74e47d7d58e95381798852f89b86a6e9b9ea34af74d21af8"
+    },
+    {
+      "bytes": 193,
+      "dev": 16777234,
+      "inode": 131532985,
+      "mode": 384,
+      "mtime_ns": 1793671581521988659,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0004.body",
+      "sha256": "3f5dda1934e6850d21d12d80d8a406d678503b718dcd10bb54eeeb544800898b"
+    },
+    {
+      "bytes": 766,
+      "dev": 16777234,
+      "inode": 131532986,
+      "mode": 384,
+      "mtime_ns": 1793671581524695679,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0005.body",
+      "sha256": "8cc8084d348c02fc872c95969f7cbecec4d633d52f9763dfc2c4086c5f5c95b6"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532987,
+      "mode": 384,
+      "mtime_ns": 1793671581526370525,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0006.body",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 176008,
+      "dev": 16777234,
+      "inode": 131532988,
+      "mode": 384,
+      "mtime_ns": 1793671581533454329,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0007.body",
+      "sha256": "eebc6f1c8a8417cd48c585659f32709262d394f11bde623e989e8046458411fd"
+    },
+    {
+      "bytes": 1069,
+      "dev": 16777234,
+      "inode": 131532989,
+      "mode": 384,
+      "mtime_ns": 1793671581536917814,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0008.body",
+      "sha256": "8cd24c7c405dc76e093df266ad624eee8b0dfdfd4490bbbd9d4b360a3997794e"
+    },
+    {
+      "bytes": 4805,
+      "dev": 16777234,
+      "inode": 131532990,
+      "mode": 384,
+      "mtime_ns": 1793671581540015754,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0009.body",
+      "sha256": "3601672cb328f53dbb0998f047ff257324f726e1fe0a483fcf51497f79bf643b"
+    },
+    {
+      "bytes": 739,
+      "dev": 16777234,
+      "inode": 131532991,
+      "mode": 384,
+      "mtime_ns": 1793671581542715899,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0010.body",
+      "sha256": "da980bef8d4b3a9f8e8069266ce21493799a5abc659e7c4fb0cee18b7c4c1381"
+    },
+    {
+      "bytes": 218,
+      "dev": 16777234,
+      "inode": 131532992,
+      "mode": 384,
+      "mtime_ns": 1793671581545702463,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0011.body",
+      "sha256": "14665e91c0536fd94b9adfa9744eebada5b9cd6474c324aa15cc24ef9ecb79f1"
+    },
+    {
+      "bytes": 587,
+      "dev": 16777234,
+      "inode": 131532993,
+      "mode": 384,
+      "mtime_ns": 1793671581548230899,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0012.body",
+      "sha256": "fa802b82298cbc2808f7fe6eeee567bf1604465046c9599d4534e08b6a21eb87"
+    },
+    {
+      "bytes": 107432,
+      "dev": 16777234,
+      "inode": 131532994,
+      "mode": 384,
+      "mtime_ns": 1793671581552848601,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0013.body",
+      "sha256": "f9cfd1fa952e1b43e70ef595cae1351b42d0686b4141dc74a13c5e8da619a981"
+    },
+    {
+      "bytes": 9544,
+      "dev": 16777234,
+      "inode": 131532995,
+      "mode": 384,
+      "mtime_ns": 1793671581555765789,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0014.body",
+      "sha256": "7c1dea7bda9850e1005dc470f1ced28f6e3f000e67bcd12c84bd84d23615eb04"
+    },
+    {
+      "bytes": 1173,
+      "dev": 16777234,
+      "inode": 131532996,
+      "mode": 384,
+      "mtime_ns": 1793671581559059065,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0015.body",
+      "sha256": "0fbee103830a25c3366c057831af2ce43f1610e43894616d699d4be2afe0b5e0"
+    },
+    {
+      "bytes": 1171,
+      "dev": 16777234,
+      "inode": 131532997,
+      "mode": 384,
+      "mtime_ns": 1793671581562429965,
+      "path": "scenario/failure-collector_sink_failure/capture/uploaded-objects/object-0016.body",
+      "sha256": "6ff83b1b9e47245c36a0a9bbd6b1780f7fcc5566f074fcad4ff85ce0264e6db9"
+    },
+    {
+      "bytes": 87144,
+      "dev": 16777234,
+      "inode": 131533023,
+      "mode": 384,
+      "mtime_ns": 1793671581684487806,
+      "path": "scenario/failure-collector_sink_failure/runner-receipt.json",
+      "sha256": "0ed8d147859a03d3cf94742cbfbdb00c8f345fe564f7e947c4bdc09ead51fe4a"
+    },
+    {
+      "bytes": 1309,
+      "dev": 16777234,
+      "inode": 131532922,
+      "mode": 384,
+      "mtime_ns": 1793671580948822152,
+      "path": "scenario/failure-collector_sink_failure/stderr.log",
+      "sha256": "1866f2ef98654b21c84056c14cd810d051a2a9fa8c7377f8093db47ce603f3ac"
+    },
+    {
+      "bytes": 82545,
+      "dev": 16777234,
+      "inode": 131532921,
+      "mode": 384,
+      "mtime_ns": 1793671580946584760,
+      "path": "scenario/failure-collector_sink_failure/stdout.log",
+      "sha256": "f971455cd99f9871184c664dc85a0fe2373b793547405618fb3700f3aadbf1d1"
+    },
+    {
+      "bytes": 232,
+      "dev": 16777234,
+      "inode": 131533024,
+      "mode": 384,
+      "mtime_ns": 1793671581686165527,
+      "path": "scenario/matrix-receipt.json",
+      "sha256": "62a287161f2f4d50fef91f0329c6ae0dcd499a24d5eff36bb166313795acaf35"
+    },
+    {
+      "bytes": 3206,
+      "dev": 16777234,
+      "inode": 131532891,
+      "mode": 384,
+      "mtime_ns": 1793671580904962945,
+      "path": "tls-certificate-inspection.txt",
+      "sha256": "88ec3ce46fd9f25d6ddc273998a59d133f43244c012b70969efc8a1d2df7e397"
+    },
+    {
+      "bytes": 1269,
+      "dev": 16777234,
+      "inode": 131532890,
+      "mode": 384,
+      "mtime_ns": 1793671580903660352,
+      "path": "tls-generation.stderr.log",
+      "sha256": "bc493c8d517437fb7768002f1a70eb0d06638724537a041205be599d53a0610b"
+    },
+    {
+      "bytes": 0,
+      "dev": 16777234,
+      "inode": 131532889,
+      "mode": 384,
+      "mtime_ns": 1793671580901668045,
+      "path": "tls-generation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "dev": 16777234,
+      "inode": 131532918,
+      "mode": 384,
+      "mtime_ns": 1793671580937506275,
+      "path": "workload-started.marker",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    }
+  ],
+  "fixture_sha256": "152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc",
+  "host_launch": {
+    "action_id": "aed9c47054914750a1c2e7d002d6167a",
+    "receipt_sha256": "aa1ae70447d89ac6ef92f7c0c3bf5624dcfe1eef55ff3fbe9f7d28f8eff45e13",
+    "script_rel": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-work/launch-reviewed.sh",
+    "script_sha256": "555950cb89f0e51dbfdb4f353b090893981db0aa0df93c32ff64fcbc5780059a"
+  },
+  "independent_assessment": {
+    "action_id": "95722294817342069267c8fd8f5d85e3",
+    "assessment_source_sha256": "8e2af36a0c390ba19c4e89b83422d233025ef0ac6faa410e370048d20c67c0b6",
+    "failure_reasons": [],
+    "fault_assessment": {
+      "archive_complete": true,
+      "attempted_event_count": 1000,
+      "fault_case": "collector_sink_failure",
+      "helper_allocator_cap_check": true,
+      "helper_rlimit_cap_check": true,
+      "helper_vmsize_sample_available": false,
+      "late_receipt_status": "INCOMPLETE",
+      "late_sampler_scope": "target worker sampling in helper receipt; not helper VmSize",
+      "late_sampler_target_samples": 19,
+      "network_overlap": "NOT_APPLICABLE_NO_WORKER_CHUNK_PUT",
+      "partial_workspace_retained_and_audited": true,
+      "request_chunk_put_count_from_raw_events": 0,
+      "resources_complete": true,
+      "status": "VERIFIED_EXPECTED_SINK_FAILURE",
+      "worker_trace_incomplete": true
+    },
+    "main_admission": false,
+    "manifest_sha256": "ce9f5d8c0fd4db21c86be88941af20a64e6f3e2de0bd92f675ddcdbfe2b245e1",
+    "pressure_status": "NOT_APPLICABLE_VERIFIED_COLLECTOR_SINK_FAILURE",
+    "qualification_state": "DIAGNOSTIC_ONLY_NOT_QUALIFICATION",
+    "receipt_sha256": "c13940f7ff5403afbf14ed3aab677126ad48ab8da7438565fca45be275349255",
+    "scenario": {
+      "actual_rounds": 1,
+      "fresh_process": true,
+      "id": "failure-collector_sink_failure",
+      "requested_rounds": 1,
+      "round_sequence": [
+        1
+      ],
+      "trace_mode": "on"
+    },
+    "status": "PASSED_DIAGNOSTIC_ONLY",
+    "stdout_sha256": "c16eab73ba631410b571784f86a66006eac88a0180abbf0308fa218c798a4db5"
+  },
+  "listed_bytes": 18942169,
+  "listed_file_count": 114,
+  "main_admission": false,
+  "namespace": "fault-diagnostic-output-preservation-v1",
+  "prepared_utc_ns": 1793671884594222000,
+  "run_id": "failure-collector_sink_failure-run001",
+  "scenario_id": "failure-collector_sink_failure",
+  "schema_version": 1,
+  "selected_bytes": 15805184,
+  "selected_count": 20,
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source_bytes": 18958277,
+  "source_dev": 16777234,
+  "source_inode": 131532335,
+  "source_mode": 493,
+  "source_modified": false,
+  "source_mtime_ns": 1793671581889858278,
+  "source_rel": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-output",
+  "terminal": {
+    "classification": "PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE",
+    "fault_case": "collector_sink_failure",
+    "guest_status": "GUEST_RUN_SUCCEEDED",
+    "late_receipt_status": "INCOMPLETE",
+    "main_admission": false,
+    "matrix_status": "SCENARIO_COMPLETE",
+    "scenario_id": "failure-collector_sink_failure",
+    "trace_failure_type": "COLLECTOR_SINK_FAILURE",
+    "trace_triggered": true,
+    "worker_attempted_events": 1000,
+    "worker_trace_complete": false,
+    "worker_written_events": 1000
+  }
+}

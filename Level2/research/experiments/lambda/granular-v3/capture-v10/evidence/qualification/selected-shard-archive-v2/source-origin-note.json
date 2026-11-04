@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "current_v2_sha256": "b2b6d379b134bc1751900d034489ae88a486112c5d9288242cc848e8823388bb",
+      "path": "README.md",
+      "v1_sha256": "b79d86aabd4d50b4ae8aed1d968ec8d980525e81f10d8827d6d765f7a58d6eb6"
+    },
+    {
+      "current_v2_sha256": "65cce4a0c4368a81ab873d5e4fcdcc89759a6b79e124657faab1244ad057f11a",
+      "path": "archive_core_shard.py",
+      "v1_sha256": "65cce4a0c4368a81ab873d5e4fcdcc89759a6b79e124657faab1244ad057f11a"
+    },
+    {
+      "current_v2_sha256": "2f72e021859f7b813d0eb3080b28e40b33f7a9c25bd7e43116bb0bbf4941b687",
+      "path": "preserve_shard.py",
+      "v1_sha256": "41ff81ee30dcea6f7d456b432a2f4e51728d92707820f902d02c1fd8c7990e8c"
+    },
+    {
+      "current_v2_sha256": "b91449756930fe9b4c2ea0070bbcf9887db473a83a6e5a358abdfe9582c92141",
+      "path": "shard_manifest.py",
+      "v1_sha256": "d44c03586bc71526cb20e7d4b6399b55ecc14b59024f6a3809aad623160a16ec"
+    },
+    {
+      "current_v2_sha256": "f1a0a184faafba6a331b3dc11d49cdb7ecdbe5642b6ba0b4dff2dcb92adb584e",
+      "path": "test_archive_core_shard.py",
+      "v1_sha256": "f1a0a184faafba6a331b3dc11d49cdb7ecdbe5642b6ba0b4dff2dcb92adb584e"
+    },
+    {
+      "current_v2_sha256": "9ed9ee8f261b2e5ea206dfba62feca7f69abe980d620f34d0095f9349567faba",
+      "path": "test_preserve_shard.py",
+      "v1_sha256": "f98c26c547a9920c82a8e0efb2a08ad62c0cf74bcb12303712b8610e348f87a0"
+    },
+    {
+      "current_v2_sha256": "0dff4e3f36fbef2304aab24c6ecaf6d8e1eed4c7a58665d55d9620f7d609312a",
+      "path": "test_shard_manifest.py",
+      "v1_sha256": "a52903161c3b591462a9acce07ff7e9487a4751266019eaa6e2e4c2a2e36cd1b"
+    }
+  ],
+  "initial_copy_action_id": "e8b7573c445a4022a8a170b2fc505bcf",
+  "input_namespace": "evidence/qualification/selected-shard-archive-v1",
+  "later_v2_modifications": "All subsequent v2 edits and tests were run through python/record_command.py; exact records remain in evidence/actions.",
+  "latest_test_action_id": "99884cd830b64e71a67d44b8d5d29351",
+  "output_namespace": "evidence/qualification/selected-shard-archive-v2",
+  "schema": "selected-shard-v2-source-origin-note-v1",
+  "status": "SOURCE_COPY_AND_UNWRAPPED_INITIAL_EDITS_DISCLOSED_CURRENT_HASHES_RECORDED",
+  "unwrapped_edit_note": "After the recorded copy, one direct Python command changed namespace/review/global-manifest constants in shard_manifest.py and package/prefix/review-path constants in preserve_shard.py. Those edits were not executed through record_command. This note does not claim otherwise."
+}

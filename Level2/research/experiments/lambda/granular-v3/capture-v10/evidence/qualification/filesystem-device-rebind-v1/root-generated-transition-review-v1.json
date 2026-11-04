@@ -1,0 +1,180 @@
+{
+  "changed_row_field": "dev_only",
+  "gate_update_authorized": false,
+  "historical_volume_uuid_continuity_claimed": false,
+  "new_device": 16777234,
+  "new_global_manifest": {
+    "bytes": 25236677,
+    "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json",
+    "sha256": "23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961"
+  },
+  "old_device": 16777231,
+  "old_global_manifest": {
+    "bytes": 25236689,
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/source-build-archive-closure-v1/selected-source-build-manifest-v2/manifest.json",
+    "sha256": "81312af0e1125bbed24a68fa46eb2a84f6d36ca57dd47e6a763e43dee82fe056"
+  },
+  "parent_restore_map": {
+    "bytes": 2628,
+    "path": "evidence/qualification/filesystem-device-rebind-v1/parent-restore-map-v2.json",
+    "sha256": "a74069050af642095dd372be72d315ca4460588b6758d35dcbefcb62d97cc680"
+  },
+  "query_dispatch_authorized": false,
+  "raw_archives": [
+    {
+      "job": "off-warm20-run001",
+      "manifest": {
+        "bytes": 126685,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/manifest-v2.json",
+        "sha256": "a2c260bcaf22bd22dd071abfe55bbc40bf70cc5e1a00fc1b71f2cc4221ca7f4f"
+      },
+      "review_input": {
+        "bytes": 3036,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/review-input-v1.json",
+        "sha256": "6822c20f182d2d9f31a372c843ca105c2be84d2b698d98da89507e17e8971779"
+      },
+      "root_review": {
+        "bytes": 2948,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/root-review.json",
+        "sha256": "b00b0331ed0ff034b871114de8b7318b547b2eedff302df09259399a7a4d3b81"
+      }
+    },
+    {
+      "job": "on-fresh1-run001",
+      "manifest": {
+        "bytes": 33095,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/manifest-v2.json",
+        "sha256": "e2c1e7dda1cd064b4ebd2738d60f270cff002c64e6684475a089011b0a305135"
+      },
+      "review_input": {
+        "bytes": 3028,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/review-input-v1.json",
+        "sha256": "571e6ef1b29c9572d4ffd95bed3655ee1b542aa124e25b23e53a32dc99f1a60d"
+      },
+      "root_review": {
+        "bytes": 2941,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/root-review.json",
+        "sha256": "c0a07a4d7e69e4cd53b5696b37a3cd4ed4fb468a0dd0e6b13312234b27eeb95e"
+      }
+    },
+    {
+      "job": "on-fresh2-run001",
+      "manifest": {
+        "bytes": 33095,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/manifest-v2.json",
+        "sha256": "35f429c101d3fd49f46777888ca2e53847b1cee0647ba1e712c749b0bd8a2c1c"
+      },
+      "review_input": {
+        "bytes": 3028,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/review-input-v1.json",
+        "sha256": "42fc86716ee144a77270eb47962a25d66755bbcabe7aa52cd885eec1cb71eec9"
+      },
+      "root_review": {
+        "bytes": 2941,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/root-review.json",
+        "sha256": "15c2f6c48813668ba93952630f925bafc35e32e1479b756417d087566830c017"
+      }
+    },
+    {
+      "job": "off-fresh1-run001",
+      "manifest": {
+        "bytes": 32234,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/manifest-v2.json",
+        "sha256": "d6a7f7ca2c9ccd70abbc55d7f7962a40110e12919084bdc00a1968059209c40a"
+      },
+      "review_input": {
+        "bytes": 3036,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/review-input-v1.json",
+        "sha256": "cb3815787518dab008e8a64abb824a4173ffb59b1f642a149121d189e816a498"
+      },
+      "root_review": {
+        "bytes": 2948,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/root-review.json",
+        "sha256": "15c26aa0b5dd99a2d8aefd470696bc98ea15e48003c7f72cb6d3211e03429b75"
+      }
+    },
+    {
+      "job": "off-fresh2-run001",
+      "manifest": {
+        "bytes": 32234,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/manifest-v2.json",
+        "sha256": "97b310fd4794c994284b262c0c3ac09161053c97b021b3ab81d09ecad2d9525d"
+      },
+      "review_input": {
+        "bytes": 3036,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/review-input-v1.json",
+        "sha256": "758701a8fd4403e3d48b57c733eca9c0399f7391c6ec4525efe7e8dc59ed13ff"
+      },
+      "root_review": {
+        "bytes": 2948,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/root-review.json",
+        "sha256": "1bb2414090e2d74c254f0765ab66db5ebf4891c65efd9e47160e89f03a009dab"
+      }
+    },
+    {
+      "job": "failed-tracecap-run001",
+      "manifest": {
+        "bytes": 35839,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/manifest-v2.json",
+        "sha256": "b7c29995bc31e107348e5ef820a531803401bf410d9ded328d2d08e1f15fa426"
+      },
+      "review_input": {
+        "bytes": 2590,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/review-input-v1.json",
+        "sha256": "852e13bc567c3283dc202b92a976abe5bdb43f958f6ad09201bbf6e6af9ae159"
+      },
+      "root_review": {
+        "bytes": 2528,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/root-review.json",
+        "sha256": "a46547a2d4399255721cc85c89f78353146cfb584219f085901e7c9d665c6a76"
+      }
+    },
+    {
+      "job": "tracecap-run002",
+      "manifest": {
+        "bytes": 37766,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/manifest-v2.json",
+        "sha256": "032b7cf93a4eecb4915ccc7ba97314212de11fc2fcf565242621ede4ffc708a4"
+      },
+      "review_input": {
+        "bytes": 3595,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/review-input-v1.json",
+        "sha256": "b18a73f056ec4dccf6fb358ae95e8c7d4486940670e6ab833e2d5715c42a521b"
+      },
+      "root_review": {
+        "bytes": 3499,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/root-review.json",
+        "sha256": "1b6ea857c492069c5de8a391d7d5fe8527ad31c8e94daccb2435eabdbf5b1619"
+      }
+    },
+    {
+      "job": "collector-sink-run001",
+      "manifest": {
+        "bytes": 40047,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/manifest-v2.json",
+        "sha256": "9c7b5949f8540740054d9e8a7170e05ae3a5d30edb608435a23d970799ce3d70"
+      },
+      "review_input": {
+        "bytes": 4490,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/review-input-v1.json",
+        "sha256": "d03dbaa91cd38afc6ee88e7cdfca108878074bb93e7be1cf963dc1eee5616c9e"
+      },
+      "root_review": {
+        "bytes": 4349,
+        "path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/root-review.json",
+        "sha256": "94e83e784b74d54164ea9a2a7e5a5abcaae6756905d6b1779bb65e9269664a64"
+      }
+    }
+  ],
+  "reserve_access_authorized": false,
+  "reviewer": "root",
+  "schema": "root-generated-device-transition-review-v1",
+  "source_rows_compared": 21220,
+  "status": "ROOT_APPROVED_DEVICE_TRANSITION_IDENTITY_EVIDENCE_ONLY",
+  "transition_receipt": {
+    "bytes": 17193,
+    "path": "evidence/qualification/filesystem-device-rebind-v1/device-transition-receipt-v1.json",
+    "sha256": "1a23fc11ecb1a606483e23e7494c7f73ac60a76f8c69dc8c73d0d946a2c4ec93"
+  },
+  "upload_authorized": false
+}

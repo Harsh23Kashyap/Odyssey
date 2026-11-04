@@ -1,0 +1,20 @@
+{
+  "abort_receipt_sha256": "d258657de980dedc7fb5dcdc6c85d319465dbb3b78aa2f6f7f3e9351fdc21043",
+  "automatic_retry_authorized": false,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "code_changes_authorized": false,
+  "failed_receipt_sha256": "7d0eabf282bf56c279d0b4165315cbbb7246b3e9540cab6946f9b273ad5c4cc3",
+  "failed_run": "evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-000/d37938de596140fe98801fe6624d3225",
+  "head_action": "9df410c4356c48f59b49b6f1fd8fc5e7",
+  "head_stdout_sha256": "7c022c0b00b5d9518fd19c80d96ae8c28158d0dc455e617e4514765399858989",
+  "independent_reviewer": "bounded_build_route",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-000.tar.gz",
+  "maximum_additional_attempts_for_shard_000": 1,
+  "other_shards_previously_attempted": false,
+  "query_dispatch_authorized": false,
+  "reviewer": "root",
+  "same_destination_required": true,
+  "schema": "precompletion-multipart-recovery-review-v1",
+  "source_plan_sha256": "0ea4dc6cad05514b841d4e5fd717ca136fe4545b27674237bf45b737368a23ef",
+  "status": "ROOT_APPROVED_ONE_RETRY_AFTER_CONFIRMED_ABORT_AND_HEAD_404"
+}

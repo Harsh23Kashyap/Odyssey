@@ -1,0 +1,339 @@
+{
+  "cloud_called": false,
+  "core_sha256": "65cce4a0c4368a81ab873d5e4fcdcc89759a6b79e124657faab1244ad057f11a",
+  "jobs": [
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-000.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-000/root-review.json",
+      "review_sha256": "880344199d8797ee820fe3c71a2db9b7b25b81e7f63cbd757bf516b0c3a7145b",
+      "shard_index": 0,
+      "source_bytes": 166464488
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-001.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-001/root-review.json",
+      "review_sha256": "ca120ac17d73c7d7fe3004d3539ca9a2f86cbbf9d2e4bbba1416be4c6fab0428",
+      "shard_index": 1,
+      "source_bytes": 8197499
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-002.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-002/root-review.json",
+      "review_sha256": "7e26dbbfcc745eb667c192c2bd92123dd2fbbaf2755b0505e7f81ef538da964e",
+      "shard_index": 2,
+      "source_bytes": 11494787
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-003.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-003/root-review.json",
+      "review_sha256": "5a61efbfd95ddd8c2b98b4d60f94f542a3684a4ebdc8a9f99ba58375774dfbb7",
+      "shard_index": 3,
+      "source_bytes": 11659364
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-004.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-004/root-review.json",
+      "review_sha256": "84205149e78d058bdfe0ff1eea7bccd8e1e0eebf54896153d09fe5736ada3f47",
+      "shard_index": 4,
+      "source_bytes": 10720454
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-005.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-005/root-review.json",
+      "review_sha256": "ccd4b9a3c9f093c381958427b4112b7880d9c1a15e76e65de722e8ac7df38529",
+      "shard_index": 5,
+      "source_bytes": 15792524
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-006.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-006/root-review.json",
+      "review_sha256": "d2bb9a1a5a015a959bd353cb5b0e48032a0747a39f73312da25b2e75318bb833",
+      "shard_index": 6,
+      "source_bytes": 41436626
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-007.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-007/root-review.json",
+      "review_sha256": "1ea60e3c448cb062669300a5d803eb1a13e83bea60e8b190bca0c1bc981be4db",
+      "shard_index": 7,
+      "source_bytes": 21626519
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-008.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-008/root-review.json",
+      "review_sha256": "c0d41eaa44ce21051af62585ca0c559e9569facf68f35606b4afd67f697d7552",
+      "shard_index": 8,
+      "source_bytes": 12205633
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-009.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-009/root-review.json",
+      "review_sha256": "79751bf57c0fbbc988f26296d91d064aace061e00927037c642c25eca3aa3652",
+      "shard_index": 9,
+      "source_bytes": 16810517
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-010.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-010/root-review.json",
+      "review_sha256": "6ce49e0ae73a395cfaf67eba2bc35ce68d12619919b38cc4f5a0c09ae6d31faa",
+      "shard_index": 10,
+      "source_bytes": 26176750
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-011.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-011/root-review.json",
+      "review_sha256": "74e8b76fcbe731b55c08ab9488e1c2147969597eb3fa6af71c066a42f7f98abc",
+      "shard_index": 11,
+      "source_bytes": 12467186
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-012.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-012/root-review.json",
+      "review_sha256": "7b1dee02037a0ede409e7718456df830ffb2df9f20bc35b4dc42e482f7c62d4b",
+      "shard_index": 12,
+      "source_bytes": 22102944
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-013.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-013/root-review.json",
+      "review_sha256": "880a696aa74881f6ba689af919faa14db9bb89765cbdb48d74a6a1e475612c08",
+      "shard_index": 13,
+      "source_bytes": 9041722
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-014.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-014/root-review.json",
+      "review_sha256": "2196052bbbbe6ccdf1ec008317665028805e7ed2aeaba7eb500c6f211abdc4eb",
+      "shard_index": 14,
+      "source_bytes": 21836482
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-015.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-015/root-review.json",
+      "review_sha256": "5a3d70b7fff4da6087f866ca5de22249804451c6de9eb1235e45fcccd0c44a11",
+      "shard_index": 15,
+      "source_bytes": 10298417
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-016.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-016/root-review.json",
+      "review_sha256": "2284c7e672af23ca4c8983308439871f28ae812cba4bf0c7182e37aa0aad7eaa",
+      "shard_index": 16,
+      "source_bytes": 8225556
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-017.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-017/root-review.json",
+      "review_sha256": "5337a253199efb0cfea6b21ec2d4496e06a4173034d21ebf2bb0fefcb3b3017c",
+      "shard_index": 17,
+      "source_bytes": 19552861
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-018.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-018/root-review.json",
+      "review_sha256": "f19d5533c79951f224c28ec96f09da5edf5ddf6054651a1ecee185e35a79f3f3",
+      "shard_index": 18,
+      "source_bytes": 13493133
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-019.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-019/root-review.json",
+      "review_sha256": "128841f6295711e478d0416d5acc679543dd59a97e611f38fd219c1c7f8ae71f",
+      "shard_index": 19,
+      "source_bytes": 29787306
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-020.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-020/root-review.json",
+      "review_sha256": "cf0973b20a7e30224f7c3510b658663ceb92df63deeb66cab8a33683c003d173",
+      "shard_index": 20,
+      "source_bytes": 12154674
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-021.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-021/root-review.json",
+      "review_sha256": "454a0725fed33af2c5d5cdd2a4210ff184b274df94f86252e1f8a97432102806",
+      "shard_index": 21,
+      "source_bytes": 40344554
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-022.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-022/root-review.json",
+      "review_sha256": "5f216d82206cc8eba8bf0c502f2d9cef361f9a06fb815574ebd2c693ccd7fe45",
+      "shard_index": 22,
+      "source_bytes": 8854227
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-023.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-023/root-review.json",
+      "review_sha256": "3bbc42d426e362f4e5369f0685077689305339741d037b9e652d853c587091c3",
+      "shard_index": 23,
+      "source_bytes": 8173902
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-024.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-024/root-review.json",
+      "review_sha256": "98cf6fd27ca25efd9f4120d6fc992f03c15ffcda2ecd645b4d835b0ca1fb5ff8",
+      "shard_index": 24,
+      "source_bytes": 190549020
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-025.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-025/root-review.json",
+      "review_sha256": "bbf08a1b9b795ad268e9d7db402a282df4c69868f7704afbd8bf2a9a2a00e3ff",
+      "shard_index": 25,
+      "source_bytes": 13957496
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-026.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-026/root-review.json",
+      "review_sha256": "996fb39e6100215959eb4bd11be819fa5cf4036cd7806720d9e16525d54ceebe",
+      "shard_index": 26,
+      "source_bytes": 8889547
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-027.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-027/root-review.json",
+      "review_sha256": "1f613dc166f7e6e17141286d82db487d9267293d9ae69637aea6a8b053d4859c",
+      "shard_index": 27,
+      "source_bytes": 7453507
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-028.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-028/root-review.json",
+      "review_sha256": "7035c0545514c650e0a286187c2fce2f30f0773ee7911f210cc2435e2092460c",
+      "shard_index": 28,
+      "source_bytes": 18442277
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-029.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-029/root-review.json",
+      "review_sha256": "2d788870ff9313a0f4114740ad1f5690661b841ecc13f3ab630cf146611a481d",
+      "shard_index": 29,
+      "source_bytes": 9839149
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-030.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-030/root-review.json",
+      "review_sha256": "349df04a14ca42e6bdcfe4cd8376d20e3aa7a1161db94c1b71c84bc91b28cedf",
+      "shard_index": 30,
+      "source_bytes": 8324073
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-031.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-031/root-review.json",
+      "review_sha256": "f9f859f8f397f5a61037819b0db35abd046612b21ca80b46229639187ebfedb8",
+      "shard_index": 31,
+      "source_bytes": 9105875
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-032.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-032/root-review.json",
+      "review_sha256": "bb33c15bb758d8c3e01022b7d34d683a54c254efa748aca9dfc0ae2ff46f5978",
+      "shard_index": 32,
+      "source_bytes": 94945021
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-033.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-033/root-review.json",
+      "review_sha256": "27728ced8f05e47864d9699266d1e819def23606d358f813925d67b89a9c2c4f",
+      "shard_index": 33,
+      "source_bytes": 10347479
+    },
+    {
+      "archive_executed": false,
+      "file_count": 600,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-034.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-034/root-review.json",
+      "review_sha256": "10434ddec5a43a067eebed2ded343c03cb3886e91b81fbd2ad341a5b491f7cc6",
+      "shard_index": 34,
+      "source_bytes": 8186400
+    },
+    {
+      "archive_executed": false,
+      "file_count": 220,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/source-build/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961/f58e9b1f0b9b421994675d5a4626828b/shard-035.tar.gz",
+      "review": "evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-035/root-review.json",
+      "review_sha256": "e9fc9db15d3fe18bb1798878ca9268d4cdfe4ca7ba670f848fea73c77158635e",
+      "shard_index": 35,
+      "source_bytes": 4165881
+    }
+  ],
+  "main_admission": false,
+  "manifest": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json",
+  "manifest_sha256": "23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961",
+  "namespace": "selected-shard-archive-v2",
+  "review_id": "f58e9b1f0b9b421994675d5a4626828b",
+  "source_removed": false,
+  "status": "ROOT_REVIEWED_36_SELECTED_SOURCE_SHARDS_NOT_UPLOADED",
+  "validator_sha256": "b91449756930fe9b4c2ea0070bbcf9887db473a83a6e5a358abdfe9582c92141",
+  "writer_sha256": "2f72e021859f7b813d0eb3080b28e40b33f7a9c25bd7e43116bb0bbf4941b687"
+}

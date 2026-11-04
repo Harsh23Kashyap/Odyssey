@@ -1,0 +1,64 @@
+{
+  "device_rederivation": {
+    "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/manifest-v2.json",
+    "new_manifest_sha256": "35f429c101d3fd49f46777888ca2e53847b1cee0647ba1e712c749b0bd8a2c1c",
+    "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/on-fresh2-run001/d3da794ee7ae4fcba5cb345705fbab67/manifest.json",
+    "old_manifest_sha256": "6f393510c42a8ea34f3f8dc7990d1362677a0d77cc52313a3bc1d924a6c5b3b8",
+    "reviewer": "root",
+    "transition_path": "evidence/qualification/filesystem-device-rebind-v1/device-transition-receipt-v1.json",
+    "transition_sha256": "1a23fc11ecb1a606483e23e7494c7f73ac60a76f8c69dc8c73d0d946a2c4ec93",
+    "writer_path": "evidence/qualification/warm-output-preservation-template-v1/preserve.py",
+    "writer_sha256": "cc23644f6f8a216918d19b9dfd641577ec3b65c5efbdb9bc166832110610b654"
+  },
+  "file_count": 105,
+  "host_action": "0747d6bd4db5430ca92e3a8b4e0ed3d0",
+  "host_action_receipt_sha256": "6e4102697928375befee522860d0255017cb05e074290394327fa5c8e0eafb23",
+  "manifest_sha256": "5a9e094d8c63573a52e0b4d11abfffc298c345d4dec764e6fc064c286684fff0",
+  "namespace": "repaired-instrument-warm-protocol-v2",
+  "run_id": "on-fresh2-run001",
+  "scenario_id": "on-fresh2",
+  "selected_scope": "uploaded-bodies-and-verified-copies",
+  "source_bytes": 27778284,
+  "source_dev": 16777234,
+  "source_fixture_sha256": "41e21801d4f65c1dca8d02bb41ddf17007ce5bbafdcaeb6a76bd748e99e7b444",
+  "source_inode": 131521190,
+  "source_rel": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-output",
+  "status": "ROOT_APPROVED_WARM_OUTPUT_PRESERVATION_SCOPE",
+  "terminal_receipts": [
+    {
+      "category": "container",
+      "path": "container-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "category": "guest_exit",
+      "path": "guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "category": "guest",
+      "path": "guest-exit-receipt.json",
+      "sha256": "65cd4bc9e848fce799e5105b781f7de81d6e7afeb4d08e4f44dc8874fb57ba7b"
+    },
+    {
+      "category": "copy_status",
+      "path": "results-copy-status.json",
+      "sha256": "099d356b180ecff52ec1713ff820857a1ed077632c6b87409ff9d1ff5697af9c"
+    },
+    {
+      "category": "matrix",
+      "path": "scenario/matrix-receipt.json",
+      "sha256": "0379edfb87a4ac05aa340c4ba0a89bb19c765c63806c3e4c8380d1a02ef95933"
+    },
+    {
+      "category": "scenario_report",
+      "path": "scenario/on-fresh2/capture/report.json",
+      "sha256": "f07b12634c8aab8337aca457787e852a38292f08601c5f03c039a04af5783ecf"
+    },
+    {
+      "category": "runner",
+      "path": "scenario/on-fresh2/runner-receipt.json",
+      "sha256": "516c35610c9567552c4209ac153aee60a384349adee9bef6ea88e9d246b9c787"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/filesystem-device-rebind-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793790428523476000,
+  "exit_code": 0,
+  "stderr_sha256": "29cefe48744b67fb9479e44c08f5b2da104239dfbe4f71114fc31a6c2c996991",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

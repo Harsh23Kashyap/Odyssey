@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "bytes": 3823,
+    "path": "evidence/actions/53be9bf6b8104dd9bcb0d501d3c1f444/command.stdout.log",
+    "sha256": "372b20ad4423f095e72865da3364ae49d7d54d09f616749fbf7dd01237fbdd4a"
+  },
+  "created_utc_ns": 1793789617767337000,
+  "current_device": 16777234,
+  "current_volume_uuid": "3F5FE3D4-1216-4130-83F0-A591EC2279AA",
+  "gate_update_authorized": false,
+  "historical_volume_uuid_available": false,
+  "historical_volume_uuid_continuity_claimed": false,
+  "mandatory_checks": [
+    "All original bytes retained unchanged",
+    "Every existing row path bytes SHA inode mode mtime ctime nlink must match; only dev may rebind",
+    "Reject symlink ancestors hardlinks path escapes reserve components and file changes during hashing",
+    "Retain original failure and both audit receipts",
+    "Recompute structural manifest hashes and link exact predecessor path and SHA",
+    "New execution requires independent review of exact new manifests writer code and destinations"
+  ],
+  "old_control_manifest": {
+    "bytes": 222204,
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json",
+    "sha256": "5403f93d439b8fdb7cd08b300c2b9b2accd9e55003e90396ca83911e77d3daab"
+  },
+  "old_global_manifest": {
+    "bytes": 25236689,
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/source-build-archive-closure-v1/selected-source-build-manifest-v2/manifest.json",
+    "sha256": "81312af0e1125bbed24a68fa46eb2a84f6d36ca57dd47e6a763e43dee82fe056"
+  },
+  "old_plan": {
+    "bytes": 84044,
+    "path": "evidence/qualification/archive-resume-after-local-qualification-v1/plan-v2.json",
+    "sha256": "db82a1aa332b173c58dbf3608fe56477c915ce0f3c8f5d7141d4467baf662796"
+  },
+  "permitted_action": "Create new versioned manifests and review candidates linked to immutable original bytes after full current checks",
+  "query_dispatch_authorized": false,
+  "recorded_device": 16777231,
+  "reserve_access_authorized": false,
+  "reviewer": "root",
+  "schema": "filesystem-device-transition-review-v1",
+  "status": "ROOT_APPROVED_CONTENT_VERIFIED_DEVICE_REDERIVATION",
+  "upload_authorized": false
+}

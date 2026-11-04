@@ -1,0 +1,344 @@
+{
+  "audit": {
+    "action_id": "53be9bf6b8104dd9bcb0d501d3c1f444",
+    "output_path": "evidence/actions/53be9bf6b8104dd9bcb0d501d3c1f444/command.stdout.log",
+    "output_sha256": "372b20ad4423f095e72865da3364ae49d7d54d09f616749fbf7dd01237fbdd4a",
+    "terminal_path": "evidence/actions/53be9bf6b8104dd9bcb0d501d3c1f444/terminal.json",
+    "terminal_sha256": "cd3104eb14376a4245dc8d91edf536577baa88bbe93315fee28c04a25e66165c"
+  },
+  "audit_totals": {
+    "bytes_sha256_checked": 1508639681,
+    "control_jobs": 1,
+    "hardlink_count": 0,
+    "jobs": 45,
+    "nondevice_stat_mismatches": 0,
+    "raw_jobs": 8,
+    "raw_tree_extra_or_missing": 0,
+    "rows": 22816,
+    "sha_mismatches": 0,
+    "source_build_shards": 36,
+    "symlink_count": 0
+  },
+  "current_volume": {
+    "apfs_container": "disk3",
+    "device_identifier": "disk3s5",
+    "device_node": "/dev/disk3s5",
+    "mount_point": "/System/Volumes/Data",
+    "volume_uuid": "3F5FE3D4-1216-4130-83F0-A591EC2279AA"
+  },
+  "gate_update_authorized": false,
+  "historical_volume_uuid_known": false,
+  "new_control_manifest": {
+    "status": "PENDING_CURRENT_CACHE_GENERATION_LAST"
+  },
+  "new_global_manifest": {
+    "content_sha256": "574888babb81a8a5f62a38ed13efb9648a0a59225361333c6b6f1c3232622d6a",
+    "file_sha256": "23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961",
+    "path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json",
+    "row_count": 21220,
+    "shard_count": 36,
+    "source_bytes": 943123850
+  },
+  "new_root_identity": {
+    "dev": 16777234,
+    "inode": 112942624,
+    "mode": 493,
+    "mtime_ns": 1793644253108996892,
+    "path": "."
+  },
+  "old_control_manifest": {
+    "bytes": 222204,
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json",
+    "sha256": "5403f93d439b8fdb7cd08b300c2b9b2accd9e55003e90396ca83911e77d3daab"
+  },
+  "old_global_manifest": {
+    "bytes": 25236689,
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/source-build-archive-closure-v1/selected-source-build-manifest-v2/manifest.json",
+    "sha256": "81312af0e1125bbed24a68fa46eb2a84f6d36ca57dd47e6a763e43dee82fe056"
+  },
+  "old_plan": {
+    "bytes": 84044,
+    "path": "evidence/qualification/archive-resume-after-local-qualification-v1/plan-v2.json",
+    "sha256": "db82a1aa332b173c58dbf3608fe56477c915ce0f3c8f5d7141d4467baf662796"
+  },
+  "old_root_identity": {
+    "dev": 16777231,
+    "inode": 112942624,
+    "mode": 493,
+    "mtime_ns": 1793644253108996892,
+    "path": "."
+  },
+  "parent_restore_map": {
+    "decoded_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+    "new_map_path": "evidence/qualification/filesystem-device-rebind-v1/parent-restore-map-v2.json",
+    "new_source_stat": {
+      "dev": 16777234,
+      "gid": 20,
+      "ino": 115580096,
+      "mode": 384,
+      "mtime_ns": 1792524190932595595,
+      "nlink": 1,
+      "size": 473563136,
+      "uid": 501
+    },
+    "old_map": {
+      "bytes": 869,
+      "path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/parent-restore-map.json",
+      "sha256": "8b395475efda182652cc31b7882f3d4e2f8f8d7952c05c4d461cf146535427b5"
+    },
+    "old_proof": {
+      "bytes": 1420,
+      "path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/parent-gzip-proof.json",
+      "sha256": "f111f7b3a8b65638defd248e3c29bd616d173b45048318556394498dfee392f8"
+    },
+    "old_source_stat": {
+      "dev": 16777231,
+      "gid": 20,
+      "ino": 115580096,
+      "mode": 384,
+      "mtime_ns": 1792524190932595595,
+      "nlink": 1,
+      "size": 473563136,
+      "uid": 501
+    },
+    "old_started": {
+      "bytes": 1038,
+      "path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/parent-gzip-started.json",
+      "sha256": "ccd3a65a0ef434da97d06a59a236435a4621835d77bffc7e87397526701231bd"
+    },
+    "sidecar_bytes": 178299303,
+    "sidecar_path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/offline-run.qcow2.gz",
+    "sidecar_sha256": "f6ceb45f6472f5bb9328641a0421873d195afb2b24feae5c29be3951c7c4df92",
+    "source_bytes": 473563136,
+    "source_path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+    "source_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+    "verification_action": {
+      "action_id": "f51a74bf9292457893e618b0ac7b9717",
+      "output_sha256": "f3b38a90036cca64cdd7b33db730aa750135363b6fa11bd40779763c6960a0e6",
+      "terminal_sha256": "e9dfaadeb104e093b7fb0671cff3b7d373986f4d8e66140d3c66f1ce1ab424d1"
+    }
+  },
+  "query_dispatch_authorized": false,
+  "raw_drafts": [
+    {
+      "bytes": 37539839,
+      "job": "off-warm20-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/manifest-v2.json",
+      "new_manifest_sha256": "a2c260bcaf22bd22dd071abfe55bbc40bf70cc5e1a00fc1b71f2cc4221ca7f4f",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/review-input-v1.json",
+      "new_review_input_sha256": "6822c20f182d2d9f31a372c843ca105c2be84d2b698d98da89507e17e8971779",
+      "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/off-warm20-run001/3e8ceba7486b414aa35f1b08b0ef584a/manifest.json",
+      "old_manifest_sha256": "74b0fdb1d98fd5899b402886fbc90f84610609238238115e30d51ce822b14eb6",
+      "old_review_sha256": "dfa75dba84e999e42ab0e77c984d87e4d244249f937e596fa4c41d16b4dd6617",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/root-review.json",
+      "rows": 406,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131516921,
+        "mode": 493,
+        "mtime_ns": 1793668274520464154,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-warm20-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131516921,
+        "mode": 493,
+        "mtime_ns": 1793668274520464154
+      }
+    },
+    {
+      "bytes": 27771476,
+      "job": "on-fresh1-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/manifest-v2.json",
+      "new_manifest_sha256": "e2c1e7dda1cd064b4ebd2738d60f270cff002c64e6684475a089011b0a305135",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/review-input-v1.json",
+      "new_review_input_sha256": "571e6ef1b29c9572d4ffd95bed3655ee1b542aa124e25b23e53a32dc99f1a60d",
+      "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/on-fresh1-run001/3f09a7cf47c241999c360ff34950975f/manifest.json",
+      "old_manifest_sha256": "f6c8283769ba5684e063bf8cc242e1ae6aea2dcf98a35b6f3e5098735f045034",
+      "old_review_sha256": "87309544cf6db83d28a064f8a2bde4ccf0f39c38a7bc4043524e97863afb610a",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh1-run001/root-review.json",
+      "rows": 105,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131520501,
+        "mode": 493,
+        "mtime_ns": 1793669468244687476,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131520501,
+        "mode": 493,
+        "mtime_ns": 1793669468244687476
+      }
+    },
+    {
+      "bytes": 27778284,
+      "job": "on-fresh2-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/manifest-v2.json",
+      "new_manifest_sha256": "35f429c101d3fd49f46777888ca2e53847b1cee0647ba1e712c749b0bd8a2c1c",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/review-input-v1.json",
+      "new_review_input_sha256": "42fc86716ee144a77270eb47962a25d66755bbcabe7aa52cd885eec1cb71eec9",
+      "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/on-fresh2-run001/d3da794ee7ae4fcba5cb345705fbab67/manifest.json",
+      "old_manifest_sha256": "6f393510c42a8ea34f3f8dc7990d1362677a0d77cc52313a3bc1d924a6c5b3b8",
+      "old_review_sha256": "5ada5bd44859b71d9e50f51650e5bee340e5ca4f6c8e33c8a6c4e5c63259d6af",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/root-review.json",
+      "rows": 105,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131521190,
+        "mode": 493,
+        "mtime_ns": 1793669588464667720,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131521190,
+        "mode": 493,
+        "mtime_ns": 1793669588464667720
+      }
+    },
+    {
+      "bytes": 17398482,
+      "job": "off-fresh1-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/manifest-v2.json",
+      "new_manifest_sha256": "d6a7f7ca2c9ccd70abbc55d7f7962a40110e12919084bdc00a1968059209c40a",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/review-input-v1.json",
+      "new_review_input_sha256": "cb3815787518dab008e8a64abb824a4173ffb59b1f642a149121d189e816a498",
+      "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/off-fresh1-run001/f4cc2c20c0ef4e7b927f5feb86fb4323/manifest.json",
+      "old_manifest_sha256": "2ab4e39dcc4ca9685ce5450257d8858cd8e8de37dd46cc9e84060d4b226a20be",
+      "old_review_sha256": "320d69d2adc7a5da538b0c230513e6bb581f5c3b394ba530210c36e008d7b674",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh1-run001/root-review.json",
+      "rows": 102,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131522404,
+        "mode": 493,
+        "mtime_ns": 1793669718190194403,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131522404,
+        "mode": 493,
+        "mtime_ns": 1793669718190194403
+      }
+    },
+    {
+      "bytes": 17398095,
+      "job": "off-fresh2-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/manifest-v2.json",
+      "new_manifest_sha256": "97b310fd4794c994284b262c0c3ac09161053c97b021b3ab81d09ecad2d9525d",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/review-input-v1.json",
+      "new_review_input_sha256": "758701a8fd4403e3d48b57c733eca9c0399f7391c6ec4525efe7e8dc59ed13ff",
+      "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/off-fresh2-run001/b9d89a7d0aac413392166ccdafaba238/manifest.json",
+      "old_manifest_sha256": "4e018475935087fffcb42edb3a828501f6214c8e0e59b05ec620b21900702b7b",
+      "old_review_sha256": "ac1d939ea5409d2d8311418b72e7218bf0bdbf703dc3541532cb3b9cfd13f465",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-fresh2-run001/root-review.json",
+      "rows": 102,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131522963,
+        "mode": 493,
+        "mtime_ns": 1793669839744340022,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131522963,
+        "mode": 493,
+        "mtime_ns": 1793669839744340022
+      }
+    },
+    {
+      "bytes": 22776145,
+      "job": "failed-tracecap-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/manifest-v2.json",
+      "new_manifest_sha256": "b7c29995bc31e107348e5ef820a531803401bf410d9ded328d2d08e1f15fa426",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/review-input-v1.json",
+      "new_review_input_sha256": "852e13bc567c3283dc202b92a976abe5bdb43f958f6ad09201bbf6e6af9ae159",
+      "old_manifest_path": "evidence/qualification/warm-failed-output-preservation-v1/intents/failure-trace_cap-run001/30560cf5e914487ca66f3039326b39a8/manifest.json",
+      "old_manifest_sha256": "0cfaa332e37e0439d2dcc00055a0a08b345cd8f9b608d48d2bda5aee30eb6af8",
+      "old_review_sha256": "f272a8e5898f83ee2119fa59c1cb85b96c53766fd3d87d60f52b658ae0517323",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/failed-tracecap-run001/root-review.json",
+      "rows": 112,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131523467,
+        "mode": 493,
+        "mtime_ns": 1793669952542983310,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/failure-trace_cap-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131523467,
+        "mode": 493,
+        "mtime_ns": 1793669952542983310
+      }
+    },
+    {
+      "bytes": 22921027,
+      "job": "tracecap-run002",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/manifest-v2.json",
+      "new_manifest_sha256": "032b7cf93a4eecb4915ccc7ba97314212de11fc2fcf565242621ede4ffc708a4",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/review-input-v1.json",
+      "new_review_input_sha256": "b18a73f056ec4dccf6fb358ae95e8c7d4486940670e6ab833e2d5715c42a521b",
+      "old_manifest_path": "evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4/manifest.json",
+      "old_manifest_sha256": "91c7f7d1259b927431f1cb51735f0cd863fb1b3fce18a35e798445ea1ddfb452",
+      "old_review_sha256": "897a219c489f180bdf4da84787302c9d97be318b3367d601dfd9fa19c554921e",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/root-review.json",
+      "rows": 115,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131531757,
+        "mode": 493,
+        "mtime_ns": 1793671392499170879,
+        "path": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-trace_cap-run002-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131531757,
+        "mode": 493,
+        "mtime_ns": 1793671392499170879
+      }
+    },
+    {
+      "bytes": 18958277,
+      "job": "collector-sink-run001",
+      "new_manifest_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/manifest-v2.json",
+      "new_manifest_sha256": "9c7b5949f8540740054d9e8a7170e05ae3a5d30edb608435a23d970799ce3d70",
+      "new_review_input_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/review-input-v1.json",
+      "new_review_input_sha256": "d03dbaa91cd38afc6ee88e7cdfca108878074bb93e7be1cf963dc1eee5616c9e",
+      "old_manifest_path": "evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-collector_sink_failure-run001/18756dba10384a3dadee10c75346d8e3/manifest.json",
+      "old_manifest_sha256": "b1d9374592e9897bf2e04bf4b4f19854ab77068d3fcf7e0f3a5fc71220a3d9ad",
+      "old_review_sha256": "1678b64a8278603bc4feb42b719212e761e483c435c67040aa486109fbdbb469",
+      "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/collector-sink-run001/root-review.json",
+      "rows": 116,
+      "source_root_new": {
+        "dev": 16777234,
+        "inode": 131532335,
+        "mode": 493,
+        "mtime_ns": 1793671581889858278,
+        "path": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-output"
+      },
+      "source_root_old": {
+        "dev": 16777231,
+        "inode": 131532335,
+        "mode": 493,
+        "mtime_ns": 1793671581889858278
+      }
+    }
+  ],
+  "root_rederivation_review": {
+    "path": "evidence/qualification/filesystem-device-rebind-v1/root-rederivation-review-v1.json",
+    "sha256": "6e1476cedf2ccc442a3d673fea9813846ab5b10faa80db5af8d469498391ac81"
+  },
+  "schema": "filesystem-device-transition-receipt-v1",
+  "status": "DRAFT_DEVICE_REBIND_REQUIRES_ROOT_REVIEW",
+  "transition_scope": {
+    "new_st_dev": 16777234,
+    "old_st_dev": 16777231,
+    "only_changed_identity_field": "st_dev"
+  },
+  "upload_authorized": false
+}

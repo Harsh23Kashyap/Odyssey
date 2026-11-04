@@ -1,0 +1,64 @@
+{
+  "cloud_called": false,
+  "encoding": "gzip",
+  "full_decode_bytes": 473563136,
+  "full_decode_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "gate_update_authorized": false,
+  "predecessor_map": {
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/parent-restore-map.json",
+    "sha256": "8b395475efda182652cc31b7882f3d4e2f8f8d7952c05c4d461cf146535427b5",
+    "source_stat": {
+      "dev": 16777231,
+      "gid": 20,
+      "ino": 115580096,
+      "mode": 384,
+      "mtime_ns": 1792524190932595595,
+      "nlink": 1,
+      "size": 473563136,
+      "uid": 501
+    }
+  },
+  "query_dispatch_authorized": false,
+  "schema": "parent-gzip-restore-map-device-rebind-v2",
+  "sidecar_bytes": 178299303,
+  "sidecar_path": "evidence/qualification/repaired-instrument-linux-admission-v1/actual-bootstrap-overlay-recovery-v1/offline-run.qcow2.gz",
+  "sidecar_sha256": "f6ceb45f6472f5bb9328641a0421873d195afb2b24feae5c29be3951c7c4df92",
+  "source_bytes": 473563136,
+  "source_path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+  "source_retained": true,
+  "source_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "source_stat": {
+    "dev": 16777234,
+    "gid": 20,
+    "ino": 115580096,
+    "mode": 384,
+    "mtime_ns": 1792524190932595595,
+    "nlink": 1,
+    "size": 473563136,
+    "uid": 501
+  },
+  "status": "CURRENT_DEVICE_STAT_BOUND_TO_PRIOR_FULL_DECODE_VERIFICATION",
+  "transition_receipt_path": "evidence/qualification/filesystem-device-rebind-v1/device-transition-receipt-v1.json",
+  "upload_authorized": false,
+  "verification": {
+    "action_id": "f51a74bf9292457893e618b0ac7b9717",
+    "current_source_stat": {
+      "dev": 16777234,
+      "gid": 20,
+      "ino": 115580096,
+      "mode": 384,
+      "mtime_ns": 1792524190932595595,
+      "nlink": 1,
+      "size": 473563136,
+      "uid": 501
+    },
+    "full_decode_bytes": 473563136,
+    "full_decode_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+    "sidecar_sha256": "f6ceb45f6472f5bb9328641a0421873d195afb2b24feae5c29be3951c7c4df92",
+    "status": "PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED",
+    "stdout_path": "evidence/actions/f51a74bf9292457893e618b0ac7b9717/command.stdout.log",
+    "stdout_sha256": "f3b38a90036cca64cdd7b33db730aa750135363b6fa11bd40779763c6960a0e6",
+    "terminal_path": "evidence/actions/f51a74bf9292457893e618b0ac7b9717/terminal.json",
+    "terminal_sha256": "e9dfaadeb104e093b7fb0671cff3b7d373986f4d8e66140d3c66f1ce1ab424d1"
+  }
+}

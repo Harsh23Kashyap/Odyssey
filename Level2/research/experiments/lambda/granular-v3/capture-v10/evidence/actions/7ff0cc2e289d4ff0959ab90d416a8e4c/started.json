@@ -1,0 +1,16 @@
+{
+  "action_id": "7ff0cc2e289d4ff0959ab90d416a8e4c",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,hashlib,pathlib,sys\nR=pathlib.Path.cwd();pkg=R/\"evidence/qualification/selected-shard-archive-v2\"\nsys.path.insert(0,str(pkg));import shard_manifest as sm,archive_core_shard as core\nnewp=R/\"evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json\"\noldp=R/\"evidence/qualification/repaired-instrument-linux-admission-v1/source-build-archive-closure-v1/selected-source-build-manifest-v2/manifest.json\"\ndef sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\npins={x:sha(pkg/x) for x in (\"preserve_shard.py\",\"shard_manifest.py\",\"archive_core_shard.py\")}\nctx=sm._global_context(R,newp)\nassert sha(oldp)==\"81312af0e1125bbed24a68fa46eb2a84f6d36ca57dd47e6a763e43dee82fe056\"\nrows=raw=0; oldg=json.loads(oldp.read_text()); newg=ctx[\"manifest\"]\nfor k in oldg:\n if k in (\"schema\",\"status\",\"content_sha256\",\"source_root\",\"shards\"):continue\n assert oldg[k]==newg[k],k\nassert {k:v for k,v in oldg[\"source_root\"].items() if k!=\"dev\"}=={k:v for k,v in newg[\"source_root\"].items() if k!=\"dev\"}\nfor ix,sh in enumerate(ctx[\"shards\"]):\n ext=ctx[\"manifest_path\"].parent/sh[\"source_rel\"]; doc=sm.read_json(ext,sm.MAX_SHARD_FILE_BYTES)\n assert doc[\"schema\"]==\"selected-source-build-archive-shard-v3\"\n assert doc[\"shard_index\"]==ix and doc[\"files\"]==sh[\"files\"]\n assert doc[\"source_root\"]==ctx[\"authority\"][\"source_root\"]\n total=core.verify_source(ctx[\"source\"],sh[\"files\"],ctx[\"source_identity\"])\n assert total==sh[\"source_bytes\"]\n rows+=sh[\"file_count\"];raw+=total\nassert (rows,raw)==(21220,943123850)\nassert pins=={x:sha(pkg/x) for x in pins},\"V2_SOURCE_CHANGED_DURING_REVIEW\"\nprint(json.dumps({\"status\":\"V2_SOURCE_POSITIVE_FULLHASH_REVIEW_PASSED\",\"shards\":len(ctx[\"shards\"]),\"rows_verified\":rows,\"bytes_sha256_verified\":raw,\"transition_sha256\":ctx[\"authority\"][\"device_transition\"][\"sha256\"],\"transition_review_sha256\":ctx[\"authority\"][\"device_transition\"][\"device_transition_review_sha256\"],\"source_delta\":\"dev_only\",\"writer_sha256\":pins[\"preserve_shard.py\"],\"validator_sha256\":pins[\"shard_manifest.py\"],\"core_sha256\":pins[\"archive_core_shard.py\"],\"writer_runtime_calls\":0},sort_keys=True))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793790737889304000,
+  "status": "STARTED",
+  "why": "Read-only final selected-shard v2 transition and all 36 source rows verification"
+}

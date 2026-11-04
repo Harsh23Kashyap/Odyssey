@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "python/record_command.py",
+    "--why",
+    "Archive reviewed local qualification evidence on-fresh2-run001",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/warm-output-preservation-template-v1/preserve.py",
+    "--execute-reviewed",
+    "--manifest",
+    "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/manifest-v2.json",
+    "--review",
+    "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/on-fresh2-run001/root-review.json"
+  ],
+  "job": "on-fresh2-run001",
+  "started_utc_ns": 1793790390337788000
+}

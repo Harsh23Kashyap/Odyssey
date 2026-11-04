@@ -1,0 +1,24 @@
+{
+  "action_id": "99884cd830b64e71a67d44b8d5d29351",
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/selected-shard-archive-v2",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793790880868947000,
+  "status": "STARTED",
+  "why": "Run the finalized v2 fake-S3 and actual v3 source-lineage suite after removing stale control-v1 reassignment"
+}

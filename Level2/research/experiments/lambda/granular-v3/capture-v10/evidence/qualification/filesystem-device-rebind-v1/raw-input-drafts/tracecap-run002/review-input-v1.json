@@ -1,0 +1,71 @@
+{
+  "expected_review_payload": {
+    "artifact_hash_manifest_sha256": "a0674ab6e3f91243dac667d3b0f87b1c620abcde84e0f5b22cd5125f7caf8b3f",
+    "file_count": 115,
+    "host_launch": {
+      "action_id": "7331a9d382e84824b4f57a45106659a5",
+      "receipt_sha256": "53e22fbed263424870b0298b53f91bc1b99a6554b1a8e63acdbef516f41a2e27",
+      "script_rel": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-trace_cap-run002-work/launch-reviewed.sh",
+      "script_sha256": "56e3109590187ade114cfe82e6297e78780f3299cd2637b7bae04955188d3087"
+    },
+    "independent_assessment": {
+      "action_id": "75612cd5f08b428d91a2d4dc0ceccaf6",
+      "assessment_source_sha256": "8e2af36a0c390ba19c4e89b83422d233025ef0ac6faa410e370048d20c67c0b6",
+      "failure_reasons": [],
+      "fault_assessment": null,
+      "main_admission": false,
+      "manifest_sha256": "a0674ab6e3f91243dac667d3b0f87b1c620abcde84e0f5b22cd5125f7caf8b3f",
+      "pressure_status": "COMPLETE_ALL_REQUESTED_ROUNDS",
+      "qualification_state": "DIAGNOSTIC_ONLY_NOT_QUALIFICATION",
+      "receipt_sha256": "43f6982747202be513b2932e999e9c943564c00473781391a8e60e5195843baa",
+      "scenario": {
+        "actual_rounds": 1,
+        "fresh_process": true,
+        "id": "failure-trace_cap",
+        "requested_rounds": 1,
+        "round_sequence": [
+          1
+        ],
+        "trace_mode": "on"
+      },
+      "status": "PASSED_DIAGNOSTIC_ONLY",
+      "stdout_sha256": "ba87b48fa180732de1034801b943dffbbb465bc69e67686d323c16fb877f7d60"
+    },
+    "manifest_sha256": "12842a118a1717e72d54d78787059713a32d585109fe6290bd4d671536487d4d",
+    "namespace": "fault-diagnostic-output-preservation-v1",
+    "run_id": "failure-trace_cap-run002",
+    "scenario_id": "failure-trace_cap",
+    "selected_bytes": 19881029,
+    "selected_count": 20,
+    "selected_scope": "uploaded-bodies-and-verified-copies",
+    "source_bytes": 22921027,
+    "source_dev": 16777234,
+    "source_inode": 131531757,
+    "source_rel": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-trace_cap-run002-output",
+    "status": "ROOT_APPROVED_DIAGNOSTIC_FAULT_ARCHIVE",
+    "terminal": {
+      "classification": "PASSED_DIAGNOSTIC_ONLY_WITH_TYPED_INCOMPLETE_TRACE",
+      "fault_case": "trace_cap",
+      "guest_status": "GUEST_RUN_SUCCEEDED",
+      "late_receipt_status": "INCOMPLETE",
+      "main_admission": false,
+      "matrix_status": "SCENARIO_COMPLETE",
+      "scenario_id": "failure-trace_cap",
+      "trace_failure_type": "TRACE_CAP",
+      "trace_triggered": true,
+      "worker_attempted_events": 50000,
+      "worker_trace_complete": false,
+      "worker_written_events": 23831
+    }
+  },
+  "new_manifest_sha256": "032b7cf93a4eecb4915ccc7ba97314212de11fc2fcf565242621ede4ffc708a4",
+  "new_source_dev": 16777234,
+  "old_manifest_path": "evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4/manifest.json",
+  "old_manifest_sha256": "91c7f7d1259b927431f1cb51735f0cd863fb1b3fce18a35e798445ea1ddfb452",
+  "old_review_path": "evidence/qualification/fault-diagnostic-output-preservation-v1/intents/failure-trace_cap-run002/76141c9a96a24391be30da05e24f75f4/root-review.json",
+  "old_review_sha256": "897a219c489f180bdf4da84787302c9d97be318b3367d601dfd9fa19c554921e",
+  "old_source_dev": 16777231,
+  "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/root-review.json",
+  "schema": "device-rebind-review-input-v1",
+  "status": "DRAFT_NOT_ROOT_APPROVED"
+}

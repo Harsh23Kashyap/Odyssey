@@ -1,0 +1,16 @@
+{
+  "action_id": "5f72bd72391b40d3bf3bc4e56af65179",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; compile(Path(\"evidence/qualification/filesystem-device-rebind-v1/generate_rebind_v1.py\").read_text(), \"generate_rebind_v1.py\", \"exec\")"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793790429357446000,
+  "status": "STARTED",
+  "why": "Compile filesystem device rebind generator source"
+}

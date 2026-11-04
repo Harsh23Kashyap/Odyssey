@@ -1,0 +1,24 @@
+{
+  "action_id": "03d0c2e1465b4c3dbc6a0abe7de499ef",
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/selected-shard-archive-v2",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793790739259031000,
+  "status": "STARTED",
+  "why": "Run local fake-S3 selected-shard v2 tests including actual v3 global and exact old/new row lineage; no AWS calls"
+}

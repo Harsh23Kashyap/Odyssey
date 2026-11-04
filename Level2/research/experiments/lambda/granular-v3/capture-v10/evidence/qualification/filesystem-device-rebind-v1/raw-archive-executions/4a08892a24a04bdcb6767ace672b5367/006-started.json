@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "python/record_command.py",
+    "--why",
+    "Archive reviewed local qualification evidence tracecap-run002",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/fault-diagnostic-output-preservation-v1/preserve_diagnostic.py",
+    "--execute-reviewed",
+    "--manifest",
+    "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/manifest-v2.json",
+    "--review",
+    "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/tracecap-run002/root-review.json"
+  ],
+  "job": "tracecap-run002",
+  "started_utc_ns": 1793790537070735000
+}

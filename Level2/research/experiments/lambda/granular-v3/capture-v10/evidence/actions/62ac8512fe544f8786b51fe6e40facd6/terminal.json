@@ -1,0 +1,21 @@
+{
+  "action_id": "62ac8512fe544f8786b51fe6e40facd6",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport importlib.util,hashlib,json,uuid,os\nr=Path.cwd();ns=Path(\"evidence/qualification/selected-shard-archive-v1\");vp=ns/\"shard_manifest.py\";sha=lambda p:hashlib.file_digest(p.open(\"rb\"),\"sha256\").hexdigest()\nassert sha(vp)==\"d44c03586bc71526cb20e7d4b6399b55ecc14b59024f6a3809aad623160a16ec\"\nassert sha(ns/\"archive_core_shard.py\")==\"65cce4a0c4368a81ab873d5e4fcdcc89759a6b79e124657faab1244ad057f11a\"\nassert sha(ns/\"preserve_shard.py\")==\"41ff81ee30dcea6f7d456b432a2f4e51728d92707820f902d02c1fd8c7990e8c\"\ns=importlib.util.spec_from_file_location(\"root_shard_review\",vp.resolve());m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nmanifest=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/source-build-archive-closure-v1/selected-source-build-manifest-v2/manifest.json\")\nassert sha(manifest)==\"81312af0e1125bbed24a68fa46eb2a84f6d36ca57dd47e6a763e43dee82fe056\"\nreview_id=uuid.uuid4().hex;out=ns/\"reviews\"/review_id;out.mkdir(parents=True,mode=0o700)\njobs=[]\nfor i in range(36):\n c=m.selected_global_shard(r,manifest,i)\n assert c[\"authority\"][\"source_freeze_sha256\"]==\"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\"\n assert c[\"authority\"][\"build_manifest_sha256\"]==\"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\"\n assert c[\"authority\"][\"source_mapping_count\"]==45971 and c[\"authority\"][\"artifacts_count\"]==7\n key=\"campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v1/v1/source-build/\"+c[\"authority\"][\"source_freeze_sha256\"]+\"/\"+sha(manifest)+\"/\"+review_id+\"/shard-\"+str(i).zfill(3)+\".tar.gz\"\n payload=m.review_payload(c,writer_sha256=sha(ns/\"preserve_shard.py\"),validator_sha256=sha(vp),core_sha256=sha(ns/\"archive_core_shard.py\"),base_core_sha256=sha(Path(\"evidence/qualification/warm-output-preservation-template-v1/archive_core.py\")),campaign_lock_sha256=sha(Path(\"python/actions.py\")),destination_bucket=\"harsh-lambda-full-v1-356764711652\",destination_key=key)\n p=out/(\"shard-\"+str(i).zfill(3)+\".json\")\n with p.open(\"x\") as f:json.dump(payload,f,sort_keys=True,indent=2);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\n m.validate_review(json.loads(p.read_text()),payload)\n jobs.append({\"shard_index\":i,\"review\":str(p),\"review_sha256\":sha(p),\"key\":key,\"file_count\":c[\"file_count\"],\"source_bytes\":c[\"source_bytes\"],\"archive_executed\":False})\nindex={\"status\":\"ROOT_REVIEWED_36_SELECTED_SOURCE_SHARDS_NOT_UPLOADED\",\"manifest\":str(manifest),\"manifest_sha256\":sha(manifest),\"review_id\":review_id,\"jobs\":jobs,\"cloud_called\":False,\"main_admission\":False,\"source_removed\":False}\np=out/\"index.json\"\nwith p.open(\"x\") as f:json.dump(index,f,indent=2,sort_keys=True);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\nfd=os.open(out,os.O_RDONLY)\ntry:os.fsync(fd)\nfinally:os.close(fd)\nprint(json.dumps({\"status\":index[\"status\"],\"index\":str(p),\"reviews\":len(jobs),\"files\":sum(x[\"file_count\"] for x in jobs),\"raw_bytes\":sum(x[\"source_bytes\"] for x in jobs),\"cloud_called\":False,\"main_admission\":False}))\n"
+  ],
+  "completed_utc_ns": 1793674440675566000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 53163813667,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793674387510515000,
+  "status": "SUCCEEDED",
+  "why": "Root independently review exact complete source/build mapping and authorize 36 fixed archival shards only; no cloud call or gate mutation"
+}

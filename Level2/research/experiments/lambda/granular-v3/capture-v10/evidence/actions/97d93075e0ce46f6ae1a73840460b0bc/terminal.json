@@ -1,0 +1,21 @@
+{
+  "action_id": "97d93075e0ce46f6ae1a73840460b0bc",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,os,datetime\nr=Path.cwd();b=r/'evidence/qualification/filesystem-device-rebind-v1'\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nplan=json.loads((b/'raw-archive-execution-plan-v1.json').read_text())\nexecution=b/'raw-archive-executions/4a08892a24a04bdcb6767ace672b5367'\nassert (execution/'complete.json').exists() and not (execution/'stopped.json').exists()\nproofs=[];compressed=0;sourcebytes=0\nfor i,j in enumerate(plan['jobs']):\n terminal=json.loads((execution/('%03d-terminal.json'%i)).read_text());assert terminal['exit_code']==0 and terminal['job']==j['job']\n m=json.loads((r/j['manifest']).read_text());parent=(r/j['writer']).parent/'runs'/m['run_id']\n matches=[]\n for child in parent.iterdir():\n  if child.is_symlink() or not child.is_dir():continue\n  p=child/'remote-proof.json'\n  if not p.is_file() or p.is_symlink():continue\n  d=json.loads(p.read_text())\n  if d.get('manifest_file_sha256')==j['manifest_sha256'] and d.get('root_review_sha256')==j['review_sha256']:matches.append((p,d))\n assert len(matches)==1,(j['job'],len(matches))\n p,d=matches[0]\n assert d['status']=='REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED' and d['range']=='FULL_GET' and d['single_full_get'] is True and d['source_retained'] is True\n assert d['bucket']=='harsh-lambda-full-v1-356764711652' and d['scenario_id']==m['scenario_id'] and d['run_id']==m['run_id']\n assert d['file_count']==m['file_count']\n assert len(d['sha256'])==64 and d['bytes']>0\n proofs.append({'job':j['job'],'proof_path':str(p.relative_to(r)),'proof_sha256':sha(p),'bucket':d['bucket'],'key':d['key'],'archive_bytes':d['bytes'],'archive_sha256':d['sha256'],'file_count':d['file_count'],'source_bytes':j['source_bytes'],'manifest_sha256':j['manifest_sha256'],'root_review_sha256':j['review_sha256']})\n compressed+=d['bytes'];sourcebytes+=j['source_bytes']\nout=b/'raw-eight-proof-review-v1.json'\nreport={'status':'EIGHT_RAW_REMOTE_ARCHIVE_PROOFS_INDEPENDENTLY_CHECKED_NOT_QUALIFICATION','execution':str(execution.relative_to(r)),'job_count':8,'source_bytes':sourcebytes,'compressed_archive_bytes':compressed,'proofs':proofs,'network_called_by_this_check':False,'source_deleted':False,'canonical_qualification_written':False,'main_campaign_admitted':False}\nwith out.open('x') as f:json.dump(report,f,indent=2,sort_keys=True);f.write('\\n');f.flush();os.fsync(f.fileno())\nwith Path('../ENGINEERING-JOURNAL.md').open('a') as f:f.write('\\n'+datetime.datetime.now(datetime.timezone.utc).isoformat()+': Eight device-rederived raw archive jobs completed (execution4a08892a24a04bdcb6767ace672b5367,parentaction93d2043e9947441e84d9085a6098d9bc). Rootchecked each local FULL_GET proof against exact newmanifest/rootreview/run/scenario and filecount. All192,541,625sourcebytes remain local. TotalcompressedS3archives '+str(compressed)+'bytes. Rawproofreview at capture-v10/evidence/qualification/filesystem-device-rebind-v1/raw-eight-proof-review-v1.json. No native FULL_OBJECT claim is made for these multipart/streamed archives. Source/controlshards and finalqualification remain pending; noLambdaquerywasrun.\\n')\nprint(json.dumps({'path':str(out.relative_to(r)),'sha256':sha(out),'jobs':8,'source_bytes':sourcebytes,'compressed_archive_bytes':compressed}))\n"
+  ],
+  "completed_utc_ns": 1793790675619126000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 31241292,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793790675587053000,
+  "status": "SUCCEEDED",
+  "why": "Independently reconcile all eight completed raw archive proofs against exact new manifests and reviews"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/filesystem-device-rebind-v1/generate_rebind_v1.py",
+    "--prepare"
+  ],
+  "completed_utc_ns": 1793790227757345000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "efd676eeb357d2dfde66fe4541cff5da7d0624e33b6ae4e35358ebde775b0ec5"
+}

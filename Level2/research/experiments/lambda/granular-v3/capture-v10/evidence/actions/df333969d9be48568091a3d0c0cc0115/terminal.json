@@ -1,0 +1,27 @@
+{
+  "action_id": "df333969d9be48568091a3d0c0cc0115",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/filesystem-device-rebind-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793790428524198000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 62370333,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793790428460841000,
+  "status": "SUCCEEDED",
+  "why": "Run final filesystem device rebind source tests including output path guards"
+}

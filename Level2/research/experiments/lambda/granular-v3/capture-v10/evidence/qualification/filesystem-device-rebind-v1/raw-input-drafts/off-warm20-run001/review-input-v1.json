@@ -1,0 +1,65 @@
+{
+  "expected_review_payload": {
+    "file_count": 406,
+    "host_action": "c521085c5ff64373aba2c6130b9d3e94",
+    "host_action_receipt_sha256": "23bfca6fb11f23119eb803ce346ae84f80fd69cfab174e5c22463d249f39b590",
+    "manifest_sha256": "bfe31a0755134004a2b9c4bcea3c3cc448c6f8079db2f7f5f19f3c9250983a5d",
+    "namespace": "repaired-instrument-warm-protocol-v2",
+    "run_id": "off-warm20-run001",
+    "scenario_id": "off-warm20",
+    "selected_scope": "uploaded-bodies-and-verified-copies",
+    "source_bytes": 37539839,
+    "source_dev": 16777234,
+    "source_fixture_sha256": "41e21801d4f65c1dca8d02bb41ddf17007ce5bbafdcaeb6a76bd748e99e7b444",
+    "source_inode": 131516921,
+    "source_rel": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-warm20-run001-output",
+    "status": "ROOT_APPROVED_WARM_OUTPUT_PRESERVATION_SCOPE",
+    "terminal_receipts": [
+      {
+        "category": "container",
+        "path": "container-exit-code.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "category": "guest_exit",
+        "path": "guest-exit-code.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "category": "guest",
+        "path": "guest-exit-receipt.json",
+        "sha256": "65cd4bc9e848fce799e5105b781f7de81d6e7afeb4d08e4f44dc8874fb57ba7b"
+      },
+      {
+        "category": "copy_status",
+        "path": "results-copy-status.json",
+        "sha256": "099d356b180ecff52ec1713ff820857a1ed077632c6b87409ff9d1ff5697af9c"
+      },
+      {
+        "category": "matrix",
+        "path": "scenario/matrix-receipt.json",
+        "sha256": "aaade7aca4081c4d5ce9484c786c9e7726debbf93efc1fd2f3c643508cf1dd98"
+      },
+      {
+        "category": "scenario_report",
+        "path": "scenario/off-warm20/capture/report.json",
+        "sha256": "a7903b0f0a508c328dbbd577b878a8521ddaccb77250fd1d55b1bbd797d6513c"
+      },
+      {
+        "category": "runner",
+        "path": "scenario/off-warm20/runner-receipt.json",
+        "sha256": "a8049acf82767f9c5519dee0381db502a054248c5be892720ecb5bff8962d966"
+      }
+    ]
+  },
+  "new_manifest_sha256": "a2c260bcaf22bd22dd071abfe55bbc40bf70cc5e1a00fc1b71f2cc4221ca7f4f",
+  "new_source_dev": 16777234,
+  "old_manifest_path": "evidence/qualification/warm-output-preservation-template-v1/intents/off-warm20-run001/3e8ceba7486b414aa35f1b08b0ef584a/manifest.json",
+  "old_manifest_sha256": "74b0fdb1d98fd5899b402886fbc90f84610609238238115e30d51ce822b14eb6",
+  "old_review_path": "evidence/qualification/warm-output-preservation-template-v1/intents/off-warm20-run001/3e8ceba7486b414aa35f1b08b0ef584a/root-review.json",
+  "old_review_sha256": "dfa75dba84e999e42ab0e77c984d87e4d244249f937e596fa4c41d16b4dd6617",
+  "old_source_dev": 16777231,
+  "root_review_output_path": "evidence/qualification/filesystem-device-rebind-v1/raw-input-drafts/off-warm20-run001/root-review.json",
+  "schema": "device-rebind-review-input-v1",
+  "status": "DRAFT_NOT_ROOT_APPROVED"
+}

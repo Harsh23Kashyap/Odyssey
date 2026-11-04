@@ -1,0 +1,27 @@
+{
+  "all_sha_and_other_metadata_equal": true,
+  "changed_field": "dev_only",
+  "new_global_content_sha256": "574888babb81a8a5f62a38ed13efb9648a0a59225361333c6b6f1c3232622d6a",
+  "new_global_file_sha256": "23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961",
+  "new_global_path": "evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json",
+  "new_root_identity": {
+    "dev": 16777234,
+    "inode": 112942624,
+    "mode": 493,
+    "mtime_ns": 1793644253108996892,
+    "path": "."
+  },
+  "old_global_file_sha256": "81312af0e1125bbed24a68fa46eb2a84f6d36ca57dd47e6a763e43dee82fe056",
+  "old_global_path": "evidence/qualification/repaired-instrument-linux-admission-v1/source-build-archive-closure-v1/selected-source-build-manifest-v2/manifest.json",
+  "old_root_identity": {
+    "dev": 16777231,
+    "inode": 112942624,
+    "mode": 493,
+    "mtime_ns": 1793644253108996892,
+    "path": "."
+  },
+  "old_to_new_row_count": 21220,
+  "schema": "source-build-device-rebind-derivation-v1",
+  "source_bytes": 943123850,
+  "status": "DRAFT_NOT_ROOT_APPROVED"
+}

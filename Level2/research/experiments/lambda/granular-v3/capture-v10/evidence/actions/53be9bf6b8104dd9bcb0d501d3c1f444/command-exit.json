@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json; d=json.load(open(\"evidence/actions/b857fe7ee95b44f2829cc07cd2a4d36c/terminal.json\")); q=d[\"argv\"][3]; q=q.replace('!=\"regular\"', ' not in (\"regular\",\"file\")'); exec(compile(q,\"<corrected-full-audit>\",\"exec\"),{})"
+  ],
+  "completed_utc_ns": 1793789500594251000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "372b20ad4423f095e72865da3364ae49d7d54d09f616749fbf7dd01237fbdd4a"
+}
