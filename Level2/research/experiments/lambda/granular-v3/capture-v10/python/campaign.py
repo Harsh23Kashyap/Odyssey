@@ -187,8 +187,15 @@ def configuration(root):
     telemetry_resource_contract(value, root)
     from budget_policy import approved_cell_caps
     overrides = approved_cell_caps(root, value)
+    if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from readiness_budget_epoch_admission import approved_absolute_cell_caps
+        overrides = approved_absolute_cell_caps(root, value, overrides)
     if overrides:
         value['blocks']['readiness']['approved_cell_caps'] = overrides
+    if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from fresh_qualification_budget_policy import approved_cell_caps as approved_fresh_cell_caps
+        for block, caps in approved_fresh_cell_caps(root, value).items():
+            value['blocks'][block]['approved_cell_caps'] = caps
     value['_config_sha256'] = digest(path)
     value['_data_sha256'] = digest(Path(root) / 'config/dataset-manifest.json')
     return value
@@ -300,6 +307,32 @@ def prepare(root, config):
     return {'status': 'PREPARED_NOT_EXECUTED', 'artifact_paths': outputs}
 
 
+CURRENT_AUDITOR_ADMISSION_SOURCE = 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py'
+CURRENT_AUDITOR_ADMISSION_SHA256 = '225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f'
+CURRENT_AUDITOR_POLICY_SOURCE = 'python/current_generation_archive_auditor_policy.json'
+CURRENT_AUDITOR_POLICY_SHA256 = '8a9f18359bf5ff0be3c43bbd73464003c5e866780305bad1008f9de77c5d7c3f'
+
+
+def _is_verified_current_auditor_admission_dependency(root, relative):
+    if relative != CURRENT_AUDITOR_ADMISSION_SOURCE:
+        return False
+    policy_path = root / CURRENT_AUDITOR_POLICY_SOURCE
+    admission_path = root / CURRENT_AUDITOR_ADMISSION_SOURCE
+    if (policy_path.is_symlink() or not policy_path.is_file()
+            or digest(policy_path) != CURRENT_AUDITOR_POLICY_SHA256
+            or admission_path.is_symlink() or not admission_path.is_file()
+            or digest(admission_path) != CURRENT_AUDITOR_ADMISSION_SHA256):
+        return False
+    try:
+        policy = json.loads(policy_path.read_text())
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    return (policy.get('status') == 'ROOT_REVIEWED_STATIC_POLICY'
+            and policy.get('auditor_admission') == {
+                'path': CURRENT_AUDITOR_ADMISSION_SOURCE,
+                'sha256': CURRENT_AUDITOR_ADMISSION_SHA256})
+
+
 def requires_worker_rebuild(root, source):
     """Only root controller code and tests can change without rebuilding Rust.
 
@@ -308,12 +341,17 @@ def requires_worker_rebuild(root, source):
     Keep every other frozen input in the conservative reuse comparison.
     """
     root = Path(root).resolve()
-    source = Path(source).resolve()
+    source_arg = Path(source)
+    if source_arg.is_symlink():
+        return True
+    source = source_arg.resolve()
     relative = source.relative_to(root)
     from output_fixture_contract import ARCHIVED_CATALOG_RELATIVE
     if str(relative) == ARCHIVED_CATALOG_RELATIVE:
         from output_fixture_contract import archived_catalog_source_paths
         return source not in archived_catalog_source_paths(root)
+    if str(relative) == CURRENT_AUDITOR_ADMISSION_SOURCE:
+        return not _is_verified_current_auditor_admission_dependency(root, str(relative))
     if (root / 'python/calibration_epoch_binding.json').exists():
         from calibration_epoch_admission import controller_only_historical_paths
         if str(relative) in controller_only_historical_paths(root):
@@ -386,7 +424,8 @@ def require_pinned_operator_mapping_sources(root, mapping=None):
 def require_verified_sources(root):
     gate = require_gate(root, 'verify-local')
     receipt = json.loads((Path(root) / gate['receipt_path']).read_text())
-    matches = [item for item in receipt.get('outputs', []) if Path(item['path']).name == 'verified-source-identity.json']
+    expected_identity = Path(gate['receipt_path']).parent / 'verified-source-identity.json'
+    matches = [item for item in receipt.get('outputs', []) if Path(item['path']) == expected_identity]
     if len(matches) != 1:
         raise ValueError('LOCAL_VERIFICATION_SOURCE_IDENTITY_REQUIRED; preserve prior receipt and re-run verify-local')
     verified = json.loads((Path(root) / matches[0]['path']).read_text())
@@ -395,21 +434,31 @@ def require_verified_sources(root):
     return verified
 
 
-def verify_local(root, directory):
+def verify_local(root, directory, reuse_identical_native_tests=False):
+    if reuse_identical_native_tests:
+        from native_test_evidence_reuse import check_floor
+        check_floor(root)
     before = source_identity(root, allow_pending_approvals=True)
     identity_path = Path(directory) / 'verified-source-identity.json'
     atomic_create_json(identity_path, before)
     subprocess_checked([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], root, directory, 'python-tests')
-    fixture_environment = os.environ.copy()
-    fixture_environment['CAPTURE_FIXTURE_EVIDENCE_DIR'] = str(Path(directory) / 'fixtures')
-    subprocess_checked(['cargo', 'test', '--offline', '--locked', '--workspace', '--features', 'lambda', '-j', '4'], root, directory, 'rust-tests', env=fixture_environment)
-    # These isolated manifests are in the frozen source closure but are not
-    # Cargo workspace members. Run their suites explicitly so the source gate
-    # cannot qualify a changed foundation using only the worker's tests.
-    for name in ('telemetry-fixed-heap', 'telemetry-shared-ring'):
-        subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path',
-                            f'crates/{name}/Cargo.toml'], root, directory, name + '-tests')
-    subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path', 'crates/granular-trace/Cargo.toml'], root, directory, 'recorder-tests')
+    reuse_path = None
+    if reuse_identical_native_tests:
+        from native_test_evidence_reuse import verify as verify_parent_native_tests
+        reuse_path = Path(directory) / 'native-test-reuse.json'
+        reuse_proof = verify_parent_native_tests(root, before)
+        atomic_create_json(reuse_path, reuse_proof)
+    else:
+        fixture_environment = os.environ.copy()
+        fixture_environment['CAPTURE_FIXTURE_EVIDENCE_DIR'] = str(Path(directory) / 'fixtures')
+        subprocess_checked(['cargo', 'test', '--offline', '--locked', '--workspace', '--features', 'lambda', '-j', '4'], root, directory, 'rust-tests', env=fixture_environment)
+        # These isolated manifests are in the frozen source closure but are not
+        # Cargo workspace members. Run their suites explicitly so the source gate
+        # cannot qualify a changed foundation using only the worker's tests.
+        for name in ('telemetry-fixed-heap', 'telemetry-shared-ring'):
+            subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path',
+                                f'crates/{name}/Cargo.toml'], root, directory, name + '-tests')
+        subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path', 'crates/granular-trace/Cargo.toml'], root, directory, 'recorder-tests')
     from auxiliary_schema import require_compatible
     auxiliary_schema_path = Path(directory) / 'auxiliary-schema-compatibility.json'
     require_compatible(root, auxiliary_schema_path)
@@ -427,14 +476,26 @@ def verify_local(root, directory):
     if source_identity(root, allow_pending_approvals=True) != before:
         raise ValueError('SOURCE_CHANGED_DURING_LOCAL_VERIFICATION; no successful gate may be issued')
     output = Path(directory) / 'local-checks.json'
-    atomic_create_json(output, {'status': 'LOCAL_TESTS_AND_REFERENCES_PRESENT', 'references': checked,
+    atomic_create_json(output, {'status': 'LOCAL_TESTS_AND_REFERENCES_PRESENT',
+                               'native_test_execution': ('PARENT_SUCCESSFUL_RUST_TESTS_REUSED_NOT_FRESH'
+                                   if reuse_identical_native_tests else 'FRESH_RUST_TESTS_EXECUTED'),
+                               'references': checked,
                                'cloud_readiness': 'REQUIRES_DEPLOYED_SMOKE_AND_TRACE_QUALIFICATION'})
-    fixture_assertions = sorted((Path(directory) / 'fixtures').rglob('scenario-checks.json'))
-    fixture_markers = sorted((Path(directory) / 'fixtures').rglob('fixture-passed.json'))
-    fixture_shapes = sorted((Path(directory) / 'fixtures').rglob('shape-*.json'))
-    fixture_metrics = sorted((Path(directory) / 'fixtures').rglob('metric-records.json'))
-    fixture_traces = sorted((Path(directory) / 'fixtures').rglob('trace-index.json'))
-    return {'status': 'VERIFIED_LOCAL_ONLY', 'artifact_paths': [output, identity_path, auxiliary_schema_path, *references, *fixture_assertions, *fixture_markers, *fixture_shapes, *fixture_metrics, *fixture_traces]}
+    fixture_dir = Path(directory) / 'fixtures'
+    fixture_assertions = sorted(fixture_dir.rglob('scenario-checks.json')) if fixture_dir.is_dir() else []
+    fixture_markers = sorted(fixture_dir.rglob('fixture-passed.json')) if fixture_dir.is_dir() else []
+    fixture_shapes = sorted(fixture_dir.rglob('shape-*.json')) if fixture_dir.is_dir() else []
+    fixture_metrics = sorted(fixture_dir.rglob('metric-records.json')) if fixture_dir.is_dir() else []
+    fixture_traces = sorted(fixture_dir.rglob('trace-index.json')) if fixture_dir.is_dir() else []
+    status = ('VERIFIED_LOCAL_ONLY_WITH_PARENT_RUST_TEST_REUSE'
+              if reuse_identical_native_tests else 'VERIFIED_LOCAL_ONLY')
+    extra = [reuse_path] if reuse_path else []
+    if reuse_identical_native_tests:
+        extra.extend(root / rel for rel in reuse_proof['artifact_paths'])
+    artifacts = list(dict.fromkeys([output, identity_path, auxiliary_schema_path, *references,
+                                    *fixture_assertions, *fixture_markers, *fixture_shapes,
+                                    *fixture_metrics, *fixture_traces, *extra]))
+    return {'status': status, 'artifact_paths': artifacts}
 
 
 def build(root, directory, reuse_identical_worker=False):
@@ -761,8 +822,10 @@ def require_telemetry_allocation_qualification(root, allocation):
         telemetry_layer = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
     except (OSError, ValueError) as error:
         raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_BUILD_ARTIFACT_MISSING') from error
+    import local_native_qualification_compatibility as compatibility
     identity_matches = (
-        receipt.get('qualification_stage') == 'LOCAL_PINNED_X86_READINESS'
+        digest(path) == compatibility.PARENT_RECEIPT_SHA256
+        and receipt.get('qualification_stage') == 'LOCAL_PINNED_X86_READINESS'
         and receipt.get('architecture') == 'x86_64'
         and receipt.get('source_freeze_sha256') == digest(freeze_path) == build.get('source_freeze_sha256')
         and receipt.get('build_manifest_sha256') == digest(build_path)
@@ -777,6 +840,22 @@ def require_telemetry_allocation_qualification(root, allocation):
         and build.get('bootstrap_build_profile') == BOOTSTRAP_BUILD_PROFILE
         and build.get('extension_profile_override') == EXTENSION_PROFILE_OVERRIDE
     )
+    if not identity_matches:
+        import local_native_qualification_compatibility as compatibility
+        try:
+            derivation = compatibility.verify(root)
+        except (compatibility.CompatibilityError, OSError, ValueError) as error:
+            raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_SCOPE_NOT_PROVEN') from error
+        identity_matches = (
+            derivation.get('status') == 'COMPATIBLE_LOCAL_NATIVE_PARENT_NOT_CAMPAIGN_ADMISSION'
+            and derivation.get('parent_receipt_sha256') == digest(path)
+            and derivation.get('successor_source_freeze_sha256') == digest(freeze_path)
+            and derivation.get('successor_build_manifest_sha256') == digest(build_path)
+            and derivation.get('local_native_evidence_reused') is True
+            and derivation.get('fresh_native_measurement') is False
+            and derivation.get('campaign_admission') is False
+            and derivation.get('deployment_or_readiness_claim') is False
+        )
     if (receipt.get('contract_id') != allocation.get('contract_id')
             or receipt.get('outcome') != 'PASS' or not required_scope.issubset(covered_scope)
             or not identity_matches):
@@ -1037,7 +1116,7 @@ def dispatch(args, root, config, directory):
         return {'artifact_paths': list((root / 'evidence/references').glob('*.json'))}
     if command == 'verify-local':
         require_gate(root, 'references')
-        return verify_local(root, directory)
+        return verify_local(root, directory, reuse_identical_native_tests=getattr(args, 'reuse_identical_native_tests', False))
     if command == 'freeze-source':
         require_verified_sources(root)
         output = freeze_sources(root, allow_pending_approvals=True)
@@ -1241,11 +1320,15 @@ def main(argv=None):
     parser.add_argument('--archive-scope', choices=['full-local', 'local-analysis', 'remote-complete'], default='full-local')
     parser.add_argument('--archive-path', action='append', help='Exact relative manifest payload path to restore; repeat to select multiple. Omit to restore every referenced raw payload.')
     parser.add_argument('--limit', type=int); parser.add_argument('--attempt-id')
+    parser.add_argument('--reuse-identical-native-tests', action='store_true',
+                        help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
     parser.add_argument('--reuse-identical-worker', action='store_true',
                         help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
     parser.add_argument('--proof', type=Path); parser.add_argument('--unseal-receipt', type=Path)
     args = parser.parse_args(raw); root = args.root.resolve(); config = configuration(root)
     if args.model_runbook and root != ROOT.resolve():raise ValueError('SCHEMA4_FRONTDOOR_CONTROLLER_ROOT_MISMATCH')
+    if args.reuse_identical_native_tests and args.command != 'verify-local':
+        parser.error('--reuse-identical-native-tests is valid only with verify-local')
     if args.reuse_identical_worker and args.command != 'build':
         parser.error('--reuse-identical-worker is valid only with the build command')
     if args.limit is not None and args.limit <= 0:
