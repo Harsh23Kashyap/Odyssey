@@ -36,6 +36,23 @@ class BudgetReallocationTests(unittest.TestCase):
         }
         self.campaigns = self._campaigns()
         self.decision_path = self.root / 'evidence/decisions/r10-within-global-reallocation.json'
+        # These tests exercise the historical 181-allocation boundary. The
+        # current 231 epoch overlay has separate contract-backed tests; keep
+        # that production gate out of this isolated legacy fixture.
+        epoch = patch(
+            'readiness_budget_epoch_admission.overlay_readiness_allocation',
+            side_effect=lambda root, config, allocations, policy: (allocations, policy),
+        )
+        epoch.start()
+        self.addCleanup(epoch.stop)
+        # The newly approved stress/calibration overlay is validated separately;
+        # this suite remains a regression for the original within-global decision.
+        fresh_budget = patch(
+            'fresh_qualification_budget_policy.overlay_allocations',
+            side_effect=lambda root, config, allocations, policy: (allocations, policy),
+        )
+        fresh_budget.start()
+        self.addCleanup(fresh_budget.stop)
 
     def _campaigns(self):
         names = ('readiness','stress','calibration','overhead','auxiliary',

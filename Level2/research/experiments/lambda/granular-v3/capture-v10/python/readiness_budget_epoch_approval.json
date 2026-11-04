@@ -1,0 +1,19 @@
+{
+  "authenticated_signature": false,
+  "call_id": "call_b61bd67e4d5f436c98382020f532f024",
+  "cryptographic_consent_claimed": false,
+  "recorded_from": "conversation_response_relayed_by_parent",
+  "response": "Approve +50 readiness attempts; global ceiling unchanged",
+  "schema": "readiness-budget-user-approval-observation-v1",
+  "scope": {
+    "additional_limit_per_cell": 2,
+    "additional_shared_readiness_attempts": 50,
+    "cell_count": 40,
+    "global_attempt_ceiling": 15584,
+    "other_allocations_unchanged": true,
+    "preserve_prior_charges": true,
+    "shared_readiness_ceiling_after": 231,
+    "shared_readiness_ceiling_before": 181
+  },
+  "status": "USER_APPROVED_RECORDED"
+}

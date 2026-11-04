@@ -56,6 +56,10 @@ def shared_allocations(root, config, allocations, campaigns):
                 reallocation_explicit_numeric_owner_consent=False,
                 engineering_decision_authority='Delegated routine discretion from direct user instruction; no explicit numeric owner approval is asserted.',
                 allocation_sum=sum(baseline.values()))
+        from readiness_budget_epoch_admission import overlay_readiness_allocation
+        baseline, policy = overlay_readiness_allocation(root, config, baseline, policy)
+        from fresh_qualification_budget_policy import overlay_allocations
+        baseline, policy = overlay_allocations(root, config, baseline, policy)
         return baseline,policy
     if config.get('campaign_id') == CONTINUATION_CAMPAIGN:
         continuation=validate_phase_continuation(root,config,campaigns)

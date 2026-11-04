@@ -1,0 +1,282 @@
+import hashlib
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from readiness_budget_epoch_admission import (
+    APPROVAL_REL, CONTRACT_REL, CONTRACT_SHA256, _read_regular,
+    admit_readiness_dispatch, approved_absolute_cell_caps, ensure_prospective_allowance,
+    _artifact_paths,
+    load_epoch_inputs, overlay_readiness_allocation,
+    validate_transition_document_graph, compact_transition_candidate,
+    TRANSITION_REL, TRANSITION_REVIEW_REL,
+)
+from readiness_budget_epoch_policy import (
+    PolicyError, MAX_LEDGER_BYTES, MAX_LEDGER_LINE_BYTES,
+    create_validated_ledger_state, refresh_validated_ledger_state,
+)
+
+ROOT=Path(__file__).resolve().parents[1]
+CONTRACT=json.loads((ROOT/CONTRACT_REL).read_bytes())
+
+class ReadinessEpochAdmissionTests(unittest.TestCase):
+    def test_streaming_ledger_state_supports_80_attempt_bounded_worst_case_and_refresh(self):
+        baseline_bytes=CONTRACT["baseline_ledger"]["bytes"]
+        self.assertGreater(MAX_LEDGER_BYTES,baseline_bytes+160*MAX_LEDGER_LINE_BYTES)
+        source=ROOT/CONTRACT["baseline_ledger"]["path"]
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"readiness.jsonl"
+            shutil.copyfile(source,path)
+            state=create_validated_ledger_state(path,CONTRACT)
+            cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+            deployment={"function_name":"candidate-m10240","version":"1","package_sha256":"a"*64}
+            rows=[
+                {"record_type":"DISPATCH","block":"readiness","cell_id":cell,
+                 "attempt_id":"stream-refresh-one","deployment_identity":deployment},
+                {"record_type":"OUTCOME","block":"readiness","cell_id":cell,
+                 "attempt_id":"stream-refresh-one"},
+            ]
+            with path.open("ab") as out:
+                for row in rows:
+                    out.write((json.dumps(row,separators=(",",":"))+"\n").encode())
+            refresh_validated_ledger_state(path,state)
+            self.assertEqual(state.counts[cell],CONTRACT["scope"]["baseline_current_campaign_dispatches"][cell]+1)
+            self.assertEqual(state.offset,path.stat().st_size)
+            self.assertEqual(len(state.dispatches),51)
+
+    def test_streaming_ledger_rejects_same_length_suffix_rewrite(self):
+        source=ROOT/CONTRACT["baseline_ledger"]["path"]
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"readiness.jsonl";shutil.copyfile(source,path)
+            state=create_validated_ledger_state(path,CONTRACT)
+            row={"record_type":"DISPATCH","block":"readiness","cell_id":cell,"attempt_id":"rewrite-target",
+                 "deployment_identity":{"function_name":"candidate","version":"1","package_sha256":"a"*64}}
+            row_outcome={"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":"rewrite-target"}
+            line=((json.dumps(row,separators=(",",":"))+"\n")
+                  +(json.dumps(row_outcome,separators=(",",":"))+"\n")).encode()
+            with path.open("ab") as out:out.write(line)
+            refresh_validated_ledger_state(path,state)
+            raw=path.read_bytes()
+            pos=raw.rfind(b"candidate")
+            changed=raw[:pos]+b"otherxxxx"+raw[pos+9:]
+            self.assertEqual(len(raw),len(changed))
+            path.write_bytes(changed)
+            with self.assertRaisesRegex(PolicyError,"SAME_SIZE_METADATA_CHANGED|PREFIX_CHANGED"):
+                refresh_validated_ledger_state(path,state)
+
+    def test_streaming_ledger_rejects_rewrite_then_append(self):
+        source=ROOT/CONTRACT["baseline_ledger"]["path"]
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"readiness.jsonl";shutil.copyfile(source,path)
+            state=create_validated_ledger_state(path,CONTRACT)
+            dispatch={"record_type":"DISPATCH","block":"readiness","cell_id":cell,"attempt_id":"rewrite-append",
+                      "deployment_identity":{"function_name":"candidate","version":"1","package_sha256":"a"*64}}
+            outcome={"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":"rewrite-append"}
+            suffix=(json.dumps(dispatch,separators=(",",":"))+"\n"+json.dumps(outcome,separators=(",",":"))+"\n").encode()
+            with path.open("ab") as out:out.write(suffix)
+            refresh_validated_ledger_state(path,state)
+            raw=path.read_bytes();pos=raw.rfind(b"candidate")
+            changed=raw[:pos]+b"otherxxxx"+raw[pos+9:]
+            with path.open("wb") as out:out.write(changed)
+            with path.open("ab") as out:out.write(suffix)
+            with self.assertRaisesRegex(PolicyError,"PREFIX_CHANGED"):
+                refresh_validated_ledger_state(path,state)
+
+    def test_raw_contract_and_approval_bytes_are_checked(self):
+        contract, approval, raw=load_epoch_inputs(ROOT)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),contract["approval_record_ref"]["sha256"])
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp);(target/"python").mkdir()
+            shutil.copyfile(ROOT/CONTRACT_REL,target/CONTRACT_REL)
+            raw=bytearray((ROOT/APPROVAL_REL).read_bytes());raw[-2]=ord(" ")
+            (target/APPROVAL_REL).write_bytes(raw)
+            with self.assertRaisesRegex(ValueError,"APPROVAL_RAW_BYTES_MISMATCH"):
+                load_epoch_inputs(target)
+
+    def test_approved_overlay_is_limited_to_readiness(self):
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        allocations=dict(CONTRACT["scope"]["other_allocations_after"],readiness=181)
+        result,policy=overlay_readiness_allocation(ROOT,config,allocations,{"status":"ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION"})
+        self.assertEqual(result["readiness"],231)
+        self.assertEqual({k:v for k,v in result.items() if k!="readiness"},CONTRACT["scope"]["other_allocations_after"])
+        self.assertEqual(policy["status"],"ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION")
+        self.assertTrue(policy["readiness_epoch_overlay"]["source_epoch_requalification_required"])
+
+    def test_changed_manifest_paths_refuse_before_target_stat(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/"evidence/build").mkdir(parents=True)
+            target=root/"outside-target"
+            manifest={"lambda_dir":"evidence/build/artifacts/test/lambda",
+                      "worker_package_path":"../outside-target",
+                      "telemetry_layer_path":"evidence/build/artifacts/test/layer.zip"}
+            manifest_path=root/"evidence/build/manifest.json"
+            manifest_path.write_text(json.dumps(manifest))
+            expected=hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            original=Path.is_symlink
+            def guarded_is_symlink(path):
+                if path==target:
+                    raise AssertionError("untrusted manifest target was inspected")
+                return original(path)
+            with patch.object(Path,"is_symlink",guarded_is_symlink):
+                with self.assertRaisesRegex(ValueError,"BUILD_ARTIFACT_PATH_INVALID"):
+                    _artifact_paths(root,expected)
+
+    def test_manifest_hash_is_checked_before_manifest_targets_are_inspected(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/"evidence/build").mkdir(parents=True)
+            target=root/"outside-target"
+            (root/"evidence/build/manifest.json").write_text(json.dumps({
+                "lambda_dir":"evidence/build/artifacts/test/lambda",
+                "worker_package_path":"../outside-target",
+                "telemetry_layer_path":"evidence/build/artifacts/test/layer.zip"}))
+            original=Path.is_symlink
+            def guarded_is_symlink(path):
+                if path==target:
+                    raise AssertionError("untrusted manifest target was inspected")
+                return original(path)
+            with patch.object(Path,"is_symlink",guarded_is_symlink):
+                with self.assertRaisesRegex(ValueError,"BUILD_MANIFEST_IDENTITY_MISMATCH"):
+                    _artifact_paths(root,"0"*64)
+
+    def test_current_native_artifacts_match_pinned_build_manifest(self):
+        from types import SimpleNamespace
+        from readiness_budget_epoch_admission import _active_build_identity
+        build=CONTRACT["build_identity"]
+        gen=SimpleNamespace(build_manifest_sha256=build["build_manifest_sha256"],
+            source_freeze_sha256=build["source_freeze_sha256"],
+            worker_package_sha256=build["worker_package_sha256"],
+            telemetry_layer_sha256=build["telemetry_layer_sha256"])
+        identity=_active_build_identity(ROOT,gen)
+        for key in ("bootstrap_sha256","helper_sha256","launcher_sha256",
+                    "worker_package_sha256","telemetry_layer_sha256"):
+            self.assertEqual(identity[key],build[key])
+
+    def test_every_absolute_cap_is_baseline_plus_two(self):
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        caps=approved_absolute_cell_caps(ROOT,config,{"Q3-sf2-m10240-n1":6})
+        base=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
+        self.assertEqual(set(caps),set(base))
+        self.assertEqual(caps,{cell:count+2 for cell,count in base.items()})
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],7)
+
+    def test_campaign_configuration_projects_all_40_approved_absolute_caps(self):
+        from campaign import configuration
+        config=configuration(ROOT)
+        caps=config["blocks"]["readiness"]["approved_cell_caps"]
+        baseline=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
+        self.assertEqual(set(caps),set(baseline))
+        self.assertEqual(caps,{cell:count+2 for cell,count in baseline.items()})
+
+    def test_readiness_resolution_never_uses_archive_auditor_old_generation(self):
+        from unittest.mock import patch
+        import controller
+        current=object()
+        with patch("deployment_generation.resolve_generation",return_value=current) as resolve_current, \
+             patch.object(controller,"resolve_controller_generation",side_effect=AssertionError("old bridge called")):
+            generation,bridge=controller.resolve_operation_generation(ROOT,{"campaign_id":"lambda-granular-v3-capture-r10"},Path("worker.zip"),Path("layer.zip"),purpose="readiness")
+        self.assertIs(generation,current)
+        self.assertIsNone(bridge)
+        resolve_current.assert_called_once()
+
+    def test_other_campaigns_keep_existing_reviewed_generation_resolution(self):
+        from unittest.mock import patch
+        import controller
+        prior=object()
+        with patch.object(controller,"resolve_controller_generation",return_value=(prior,{"bridge":"reviewed"})) as resolver, \
+             patch("deployment_generation.resolve_generation",side_effect=AssertionError("forced current generation")):
+            result=controller.resolve_operation_generation(ROOT,{"campaign_id":"lambda-granular-v3-capture-r9"},
+                Path("worker.zip"),Path("layer.zip"),purpose="readiness")
+        self.assertEqual(result,(prior,{"bridge":"reviewed"}))
+        resolver.assert_called_once()
+
+    def test_readiness_dispatch_refuses_missing_real_generation_index(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as temp:
+            generation=SimpleNamespace(directory=Path(temp)/"generations"/"source"/"build")
+            with self.assertRaisesRegex(ValueError,"VERIFIED_CONTEXT_REQUIRED"):
+                admit_readiness_dispatch(ROOT,{},{"cell_id":next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))},
+                    {"function_name":"candidate","version":"1","package_sha256":"a"*64},
+                    generation,{"schema_version":1,"functions":[]})
+
+    def test_prospective_dispatch_stops_at_two_per_cell_or_eighty_total(self):
+        scope=CONTRACT["scope"];cell=next(iter(scope["baseline_current_campaign_dispatches"]))
+        counts=dict(scope["baseline_current_campaign_dispatches"])
+        counts[cell]+=1
+        self.assertEqual(ensure_prospective_allowance(scope,cell,counts,79)["new_dispatches_before"],79)
+        counts[cell]+=1
+        with self.assertRaisesRegex(RuntimeError,"PROSPECTIVE_CELL_CAP"):
+            ensure_prospective_allowance(scope,cell,counts,79)
+        counts=dict(scope["baseline_current_campaign_dispatches"])
+        with self.assertRaisesRegex(RuntimeError,"PROSPECTIVE_SHARED_CAP"):
+            ensure_prospective_allowance(scope,cell,counts,80)
+
+    def test_large_transition_candidate_serializes_compactly_and_pins_path_delta(self):
+        old={f"src/generated/{n:05d}.rs":hashlib.sha256(f"old{n}".encode()).hexdigest()
+             for n in range(45971)}
+        new=dict(old);new["python/controller.py"]="f"*64
+        old_identity={"source_map":old,"worker_input_map":old,"function_base":"base",
+                      "generation":{"source_freeze_sha256":"a"*64},
+                      "bootstrap_sha256":"b"*64,"scientific_qualification_reuse":False}
+        new_identity={"source_map":new,"worker_input_map":old,"function_base":"base",
+                      "generation":{"source_freeze_sha256":"c"*64},
+                      "bootstrap_sha256":"b"*64,"scientific_qualification_reuse":False,
+                      "requalification_required":True}
+        candidate=compact_transition_candidate(
+            {"path":"evidence/source/objects/"+"a"*64,"bytes":15135346,"sha256":"a"*64},
+            {"path":"evidence/source/freeze.json","bytes":15135346,"sha256":"c"*64},
+            old_identity,new_identity,["python/controller.py"])
+        raw=json.dumps(candidate,sort_keys=True,separators=(",",":")).encode()
+        self.assertLess(len(raw),256*1024)
+        self.assertEqual(candidate["old"]["source_map"]["count"],45971)
+        self.assertEqual(candidate["old"]["worker_input_map"]["canonical_sha256"],
+                         candidate["new"]["worker_input_map"]["canonical_sha256"])
+        self.assertEqual(candidate["changed_paths"],[{"path":"python/controller.py",
+                         "old_sha256":None,"new_sha256":"f"*64}])
+
+    def test_real_json_transition_review_activation_graph_has_no_hash_cycle(self):
+        deployment={"function_name":"f-m10240","version":"7","package_sha256":"a"*64}
+        transition={"schema":"readiness-budget-controller-transition-v1",
+                    "status":"CONTROLLER_ONLY_TRANSITION_CANDIDATE",
+                    "old":{"source_map":{"python/controller.py":"1"*64}},
+                    "new":{"source_map":{"python/controller.py":"2"*64}},
+                    "changed_paths":["python/controller.py"],
+                    "scientific_qualification_reuse":False}
+        transition_raw=(json.dumps(transition,sort_keys=True,separators=(",",":"))+"\n").encode()
+        transition_sha=hashlib.sha256(transition_raw).hexdigest()
+        review={"schema":"readiness-budget-controller-transition-review-v1",
+                "status":"ROOT_REVIEWED_CONTROLLER_ONLY_TRANSITION",
+                "transition_path":TRANSITION_REL,"transition_sha256":transition_sha,
+                "source_freeze_sha256":"b"*64,"build_manifest_sha256":"c"*64,
+                "generation_index_sha256":"d"*64,"deployment_identity":deployment}
+        review_raw=(json.dumps(review,sort_keys=True,separators=(",",":"))+"\n").encode()
+        review_sha=hashlib.sha256(review_raw).hexdigest()
+        activation={"schema":"readiness-budget-controller-transition-activation-v1",
+                   "status":"ACTIVE_FOR_CONTROLLER_BUDGET_ONLY",
+                   "transition_path":TRANSITION_REL,"transition_sha256":transition_sha,
+                   "review_path":TRANSITION_REVIEW_REL,"review_sha256":review_sha,
+                   "source_freeze_sha256":"b"*64,"build_manifest_sha256":"c"*64,
+                   "generation_index_sha256":"d"*64,"deployment_identity":deployment,
+                   "scientific_qualification_reuse":False}
+        activation_raw=(json.dumps(activation,sort_keys=True,separators=(",",":"))+"\n").encode()
+        result=validate_transition_document_graph(transition_raw,review_raw,activation_raw,
+            "b"*64,"c"*64,"d"*64,deployment)
+        self.assertEqual(result,transition)
+        transition["review_sha256"]="e"*64
+        cyclic=(json.dumps(transition,sort_keys=True,separators=(",",":"))+"\n").encode()
+        with self.assertRaisesRegex(ValueError,"TRANSITION_DOCUMENT_INVALID"):
+            validate_transition_document_graph(cyclic,review_raw,activation_raw,
+                "b"*64,"c"*64,"d"*64,deployment)
+
+    def test_missing_transition_and_generation_context_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError,"INPUT_MISSING"):
+                _read_regular(temp,"evidence/qualification/readiness-budget-epoch-v1/controller-only-transition.json")
+        self.assertEqual(CONTRACT["scientific_qualification_reuse"],False)
+
+if __name__=="__main__":
+    unittest.main()

@@ -1,0 +1,264 @@
+{
+  "approval": {
+    "path": "python/fresh_qualification_budget_approval.json",
+    "sha256": "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"
+  },
+  "base_allocations": {
+    "auxiliary": 992,
+    "calibration": 634,
+    "confirmation": 3840,
+    "discovery": 3840,
+    "faults": 16,
+    "overhead": 2291,
+    "readiness": 231,
+    "reserve": 3840,
+    "stress": 51
+  },
+  "block_specs": {
+    "auxiliary": {
+      "cap": 8,
+      "cells": 124
+    },
+    "calibration": {
+      "cap": 8,
+      "cells": 48
+    },
+    "confirmation": {
+      "cap": 24,
+      "cells": 160
+    },
+    "discovery": {
+      "cap": 24,
+      "cells": 160
+    },
+    "faults": {
+      "cap": 1,
+      "cells": 16
+    },
+    "overhead": {
+      "cap": 8,
+      "cells": 320
+    },
+    "readiness": {
+      "cap": 2,
+      "cells": 40
+    },
+    "reserve": {
+      "cap": 24,
+      "cells": 160
+    },
+    "stress": {
+      "cap": 2,
+      "cells": 16
+    }
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "global_attempt_ceiling": 15584,
+  "ledger_baselines": {
+    "calibration": {
+      "additional_per_cell": 8,
+      "approved_cells": [
+        "Q3-sf2-m3072-n1",
+        "Q9-sf2-m1769-n1",
+        "Q9-sf1-m10240-n1",
+        "Q6-sf1-m10240-n1",
+        "Q3-sf1-m3072-n1",
+        "Q9-sf2-m6144-n1",
+        "Q3-sf5-m10240-n1",
+        "Q9-sf2-m3072-n1",
+        "Q3-sf1-m6144-n1",
+        "Q6-sf1-m6144-n1",
+        "Q6-sf5-m1769-n1",
+        "Q3-sf10-m6144-n1",
+        "Q3-sf10-m10240-n1",
+        "Q9-sf10-m3072-n1",
+        "Q3-sf10-m3072-n1",
+        "Q6-sf5-m3072-n1",
+        "Q9-sf1-m1769-n1",
+        "Q3-sf5-m1769-n1",
+        "Q3-sf1-m1769-n1",
+        "Q3-sf2-m10240-n1",
+        "Q9-sf1-m3072-n1",
+        "Q9-sf5-m1769-n1",
+        "Q9-sf10-m6144-n1",
+        "Q6-sf2-m3072-n1",
+        "Q9-sf5-m3072-n1",
+        "Q9-sf10-m1769-n1",
+        "Q9-sf10-m10240-n1",
+        "Q6-sf1-m1769-n1",
+        "Q3-sf5-m3072-n1",
+        "Q6-sf5-m6144-n1",
+        "Q3-sf10-m1769-n1",
+        "Q6-sf10-m3072-n1",
+        "Q9-sf5-m6144-n1",
+        "Q9-sf5-m10240-n1",
+        "Q6-sf10-m1769-n1",
+        "Q3-sf2-m6144-n1",
+        "Q3-sf5-m6144-n1",
+        "Q6-sf1-m3072-n1",
+        "Q6-sf2-m1769-n1",
+        "Q6-sf10-m10240-n1",
+        "Q6-sf10-m6144-n1",
+        "Q9-sf2-m10240-n1",
+        "Q6-sf2-m6144-n1",
+        "Q3-sf2-m1769-n1",
+        "Q9-sf1-m6144-n1",
+        "Q3-sf1-m10240-n1",
+        "Q6-sf2-m10240-n1",
+        "Q6-sf5-m10240-n1"
+      ],
+      "baseline_dispatch_count": 265,
+      "baseline_dispatches_by_cell": {
+        "Q3-sf1-m10240-n1": 6,
+        "Q3-sf1-m1769-n1": 5,
+        "Q3-sf1-m3072-n1": 8,
+        "Q3-sf1-m6144-n1": 6,
+        "Q3-sf10-m10240-n1": 5,
+        "Q3-sf10-m1769-n1": 5,
+        "Q3-sf10-m3072-n1": 7,
+        "Q3-sf10-m6144-n1": 5,
+        "Q3-sf2-m10240-n1": 5,
+        "Q3-sf2-m1769-n1": 5,
+        "Q3-sf2-m3072-n1": 5,
+        "Q3-sf2-m6144-n1": 6,
+        "Q3-sf5-m10240-n1": 5,
+        "Q3-sf5-m1769-n1": 5,
+        "Q3-sf5-m3072-n1": 5,
+        "Q3-sf5-m6144-n1": 5,
+        "Q6-sf1-m10240-n1": 5,
+        "Q6-sf1-m1769-n1": 5,
+        "Q6-sf1-m3072-n1": 8,
+        "Q6-sf1-m6144-n1": 5,
+        "Q6-sf10-m10240-n1": 5,
+        "Q6-sf10-m1769-n1": 5,
+        "Q6-sf10-m3072-n1": 5,
+        "Q6-sf10-m6144-n1": 5,
+        "Q6-sf2-m10240-n1": 5,
+        "Q6-sf2-m1769-n1": 5,
+        "Q6-sf2-m3072-n1": 5,
+        "Q6-sf2-m6144-n1": 7,
+        "Q6-sf5-m10240-n1": 7,
+        "Q6-sf5-m1769-n1": 5,
+        "Q6-sf5-m3072-n1": 5,
+        "Q6-sf5-m6144-n1": 5,
+        "Q9-sf1-m10240-n1": 7,
+        "Q9-sf1-m1769-n1": 5,
+        "Q9-sf1-m3072-n1": 7,
+        "Q9-sf1-m6144-n1": 5,
+        "Q9-sf10-m10240-n1": 7,
+        "Q9-sf10-m1769-n1": 5,
+        "Q9-sf10-m3072-n1": 5,
+        "Q9-sf10-m6144-n1": 5,
+        "Q9-sf2-m10240-n1": 5,
+        "Q9-sf2-m1769-n1": 7,
+        "Q9-sf2-m3072-n1": 5,
+        "Q9-sf2-m6144-n1": 5,
+        "Q9-sf5-m10240-n1": 5,
+        "Q9-sf5-m1769-n1": 5,
+        "Q9-sf5-m3072-n1": 5,
+        "Q9-sf5-m6144-n1": 7
+      },
+      "baseline_prefix_bytes": 34558087,
+      "baseline_prefix_sha256": "414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a",
+      "baseline_row_count": 530,
+      "block_local_cap": 8,
+      "ledger_path": "evidence/raw/calibration.jsonl",
+      "order_cell_count": 48,
+      "order_path": "evidence/orders/calibration.json",
+      "order_sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+    },
+    "overhead": {
+      "additional_per_cell": 8,
+      "approved_cells": [
+        "Q3-sf2-m1769-n1-off",
+        "Q3-sf5-m1769-n2-off"
+      ],
+      "baseline_dispatch_count": 10,
+      "baseline_dispatches_by_cell": {
+        "Q3-sf2-m1769-n1-off": 4,
+        "Q3-sf5-m1769-n2-off": 6
+      },
+      "baseline_prefix_bytes": 4937810,
+      "baseline_prefix_sha256": "a0b53284f79bf7cc82b38e0fbf63b1595d3f631929e197d1960a868396cf5576",
+      "baseline_row_count": 20,
+      "block_local_cap": 8,
+      "ledger_path": "evidence/raw/overhead.jsonl",
+      "order_cell_count": 320,
+      "order_path": "evidence/orders/overhead.json",
+      "order_sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb"
+    },
+    "stress": {
+      "additional_per_cell": 2,
+      "approved_cells": [
+        "Q6-sf10-m1769-n2",
+        "Q6-sf10-m1769-n1",
+        "Q9-sf1-m1769-n1",
+        "Q18-sf10-m1769-n2",
+        "Q6-sf1-m1769-n1",
+        "Q9-sf10-m1769-n1",
+        "Q1-sf10-m1769-n2",
+        "Q18-sf1-m1769-n1",
+        "Q9-sf10-m1769-n2",
+        "Q18-sf1-m1769-n2",
+        "Q1-sf1-m1769-n2",
+        "Q1-sf1-m1769-n1",
+        "Q1-sf10-m1769-n1",
+        "Q6-sf1-m1769-n2",
+        "Q9-sf1-m1769-n2",
+        "Q18-sf10-m1769-n1"
+      ],
+      "baseline_dispatch_count": 18,
+      "baseline_dispatches_by_cell": {
+        "Q1-sf1-m1769-n1": 1,
+        "Q1-sf1-m1769-n2": 1,
+        "Q1-sf10-m1769-n1": 1,
+        "Q1-sf10-m1769-n2": 1,
+        "Q18-sf1-m1769-n1": 1,
+        "Q18-sf1-m1769-n2": 1,
+        "Q18-sf10-m1769-n1": 2,
+        "Q18-sf10-m1769-n2": 2,
+        "Q6-sf1-m1769-n1": 1,
+        "Q6-sf1-m1769-n2": 1,
+        "Q6-sf10-m1769-n1": 1,
+        "Q6-sf10-m1769-n2": 1,
+        "Q9-sf1-m1769-n1": 1,
+        "Q9-sf1-m1769-n2": 1,
+        "Q9-sf10-m1769-n1": 1,
+        "Q9-sf10-m1769-n2": 1
+      },
+      "baseline_prefix_bytes": 11739882,
+      "baseline_prefix_sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b",
+      "baseline_row_count": 36,
+      "block_local_cap": 2,
+      "ledger_path": "evidence/raw/stress.jsonl",
+      "order_cell_count": 16,
+      "order_path": "evidence/orders/stress.json",
+      "order_sha256": "1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c"
+    }
+  },
+  "new_allocations": {
+    "auxiliary": 992,
+    "calibration": 899,
+    "confirmation": 3840,
+    "discovery": 3840,
+    "faults": 16,
+    "overhead": 2291,
+    "readiness": 231,
+    "reserve": 3840,
+    "stress": 69
+  },
+  "preservation": {
+    "campaign_admission": false,
+    "historical_dispatches_refunded": false,
+    "other_allocations_changed": false,
+    "readiness_changed": false
+  },
+  "readiness_allocation": 231,
+  "schema": "fresh-qualification-budget-contract-v1",
+  "shared_deltas": {
+    "calibration": 265,
+    "overhead": 0,
+    "stress": 18
+  },
+  "status": "USER_APPROVED_BUDGET_OVERLAY_NOT_CAMPAIGN_ADMISSION"
+}

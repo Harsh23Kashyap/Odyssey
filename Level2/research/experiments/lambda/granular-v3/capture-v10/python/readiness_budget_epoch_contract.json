@@ -1,0 +1,246 @@
+{
+  "active_deployment_index": {
+    "path": "evidence/deployment/generations/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715/index.json",
+    "present_at_candidate_creation": false,
+    "required": true
+  },
+  "approval_record_canonical_sha256": "02b8962821d76f3ef293fb226d79f25c0c3bbf89ae3113ea2f50dd36cf9d2a53",
+  "approval_record_ref": {
+    "bytes": 694,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/approval-record.json",
+    "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+  },
+  "baseline_ledger": {
+    "bytes": 27262026,
+    "path": "evidence/raw/readiness.jsonl",
+    "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+  },
+  "build_identity": {
+    "architecture": "x86_64",
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+    "helper_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "launcher_rlimit_as_bytes": 41943040,
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+  },
+  "draft_ref": {
+    "bytes": 21349,
+    "path": "evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json",
+    "sha256": "87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69"
+  },
+  "draft_sha256": "87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69",
+  "function_base": "harsh-lambda-granular-v3-r10",
+  "generation": {
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g0f600b9cf958-0e6407e2",
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+  },
+  "input_refs": {
+    "budget_policy_source": {
+      "bytes": 40117,
+      "path": "python/budget_policy.py",
+      "sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"
+    },
+    "campaign_config": {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "configured_within_global_decision_ref": {
+      "bytes": 3600,
+      "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+      "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+    },
+    "current_build_manifest": {
+      "bytes": 7218,
+      "path": "evidence/build/manifest.json",
+      "sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715"
+    },
+    "current_source_freeze": {
+      "bytes": 15135346,
+      "path": "evidence/source/freeze.json",
+      "sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+    },
+    "direct_r10_plus_60_approval": {
+      "bytes": 1349,
+      "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+      "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+    },
+    "historical_r10_budget_snapshot": {
+      "bytes": 1366,
+      "path": "evidence/budget/r10-readiness-allocation-amendment.json",
+      "sha256": "2ff4563edc82ea41eed43716ed6ed80e493431c0e3ee937d6e3978709b147d75"
+    },
+    "readiness_ledger": {
+      "bytes": 27262026,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+    },
+    "telemetry_allocation_contract": {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    }
+  },
+  "qualification_compatibility": {
+    "native_byte_equality_may_be_checked": true,
+    "requalification_required_after_source_epoch": true,
+    "scientific_qualification_reuse": false
+  },
+  "schema": "readiness-budget-epoch-contract-v1",
+  "scientific_qualification_reuse": false,
+  "scope": {
+    "architecture": "x86_64",
+    "baseline_current_build_dispatches": 0,
+    "baseline_current_campaign_dispatch_count": 50,
+    "baseline_current_campaign_dispatches": {
+      "Q1-sf1-m10240-n1": 1,
+      "Q1-sf1-m10240-n2": 1,
+      "Q1-sf10-m10240-n1": 1,
+      "Q1-sf10-m10240-n2": 1,
+      "Q1-sf2-m10240-n1": 1,
+      "Q1-sf2-m10240-n2": 1,
+      "Q1-sf5-m10240-n1": 3,
+      "Q1-sf5-m10240-n2": 1,
+      "Q18-sf1-m10240-n1": 1,
+      "Q18-sf1-m10240-n2": 1,
+      "Q18-sf10-m10240-n1": 1,
+      "Q18-sf10-m10240-n2": 1,
+      "Q18-sf2-m10240-n1": 1,
+      "Q18-sf2-m10240-n2": 1,
+      "Q18-sf5-m10240-n1": 1,
+      "Q18-sf5-m10240-n2": 1,
+      "Q3-sf1-m10240-n1": 1,
+      "Q3-sf1-m10240-n2": 1,
+      "Q3-sf10-m10240-n1": 1,
+      "Q3-sf10-m10240-n2": 2,
+      "Q3-sf2-m10240-n1": 5,
+      "Q3-sf2-m10240-n2": 1,
+      "Q3-sf5-m10240-n1": 1,
+      "Q3-sf5-m10240-n2": 1,
+      "Q6-sf1-m10240-n1": 1,
+      "Q6-sf1-m10240-n2": 1,
+      "Q6-sf10-m10240-n1": 1,
+      "Q6-sf10-m10240-n2": 1,
+      "Q6-sf2-m10240-n1": 3,
+      "Q6-sf2-m10240-n2": 1,
+      "Q6-sf5-m10240-n1": 1,
+      "Q6-sf5-m10240-n2": 2,
+      "Q9-sf1-m10240-n1": 1,
+      "Q9-sf1-m10240-n2": 1,
+      "Q9-sf10-m10240-n1": 1,
+      "Q9-sf10-m10240-n2": 1,
+      "Q9-sf2-m10240-n1": 1,
+      "Q9-sf2-m10240-n2": 1,
+      "Q9-sf5-m10240-n1": 1,
+      "Q9-sf5-m10240-n2": 1
+    },
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "cell_count": 40,
+    "cell_ids": [
+      "Q1-sf1-m10240-n1",
+      "Q1-sf1-m10240-n2",
+      "Q1-sf10-m10240-n1",
+      "Q1-sf10-m10240-n2",
+      "Q1-sf2-m10240-n1",
+      "Q1-sf2-m10240-n2",
+      "Q1-sf5-m10240-n1",
+      "Q1-sf5-m10240-n2",
+      "Q18-sf1-m10240-n1",
+      "Q18-sf1-m10240-n2",
+      "Q18-sf10-m10240-n1",
+      "Q18-sf10-m10240-n2",
+      "Q18-sf2-m10240-n1",
+      "Q18-sf2-m10240-n2",
+      "Q18-sf5-m10240-n1",
+      "Q18-sf5-m10240-n2",
+      "Q3-sf1-m10240-n1",
+      "Q3-sf1-m10240-n2",
+      "Q3-sf10-m10240-n1",
+      "Q3-sf10-m10240-n2",
+      "Q3-sf2-m10240-n1",
+      "Q3-sf2-m10240-n2",
+      "Q3-sf5-m10240-n1",
+      "Q3-sf5-m10240-n2",
+      "Q6-sf1-m10240-n1",
+      "Q6-sf1-m10240-n2",
+      "Q6-sf10-m10240-n1",
+      "Q6-sf10-m10240-n2",
+      "Q6-sf2-m10240-n1",
+      "Q6-sf2-m10240-n2",
+      "Q6-sf5-m10240-n1",
+      "Q6-sf5-m10240-n2",
+      "Q9-sf1-m10240-n1",
+      "Q9-sf1-m10240-n2",
+      "Q9-sf10-m10240-n1",
+      "Q9-sf10-m10240-n2",
+      "Q9-sf2-m10240-n1",
+      "Q9-sf2-m10240-n2",
+      "Q9-sf5-m10240-n1",
+      "Q9-sf5-m10240-n2"
+    ],
+    "charged_before": 151,
+    "dispatch_refunds": false,
+    "global_attempt_ceiling_after": 15584,
+    "global_attempt_ceiling_before": 15584,
+    "historical_readiness_dispatches": 101,
+    "max_additional_per_cell": 2,
+    "max_new_build_dispatches": 80,
+    "memory_mb": 10240,
+    "other_allocations_after": {
+      "auxiliary": 992,
+      "calibration": 634,
+      "confirmation": 3840,
+      "discovery": 3840,
+      "faults": 16,
+      "overhead": 2291,
+      "reserve": 3840,
+      "stress": 51
+    },
+    "other_allocations_before": {
+      "auxiliary": 992,
+      "calibration": 634,
+      "confirmation": 3840,
+      "discovery": 3840,
+      "faults": 16,
+      "overhead": 2291,
+      "reserve": 3840,
+      "stress": 51
+    },
+    "shared_ceiling_after": 231,
+    "shared_ceiling_before": 181
+  },
+  "status": "APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE"
+}

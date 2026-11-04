@@ -1,0 +1,58 @@
+{
+  "approvals": [
+    {
+      "call_id": "call_f6abbb577dcd4185a93ff7f4a5a6c625",
+      "response": "Approve both; keep global ceiling unchanged",
+      "scope": {
+        "global_attempt_ceiling_unchanged": true,
+        "historical_dispatches_refunded": false,
+        "per_cell_new_attempts": {
+          "calibration": {
+            "additional_per_cell": 8,
+            "cells": 48
+          },
+          "stress": {
+            "additional_per_cell": 2,
+            "cells": 16
+          }
+        },
+        "readiness_allocation_unchanged": 231,
+        "shared_allocations": {
+          "calibration": {
+            "after": 899,
+            "before": 634
+          },
+          "overhead": {
+            "after": 2291,
+            "before": 2291
+          },
+          "stress": {
+            "after": 69,
+            "before": 51
+          }
+        }
+      }
+    },
+    {
+      "call_id": "call_3abc2a768d774f5f9b1243688277fe86",
+      "response": "Approve these two per-cell extensions",
+      "scope": {
+        "additional_per_cell": 8,
+        "block": "overhead",
+        "cells": [
+          "Q3-sf2-m1769-n1-off",
+          "Q3-sf5-m1769-n2-off"
+        ],
+        "shared_overhead_allocation_unchanged": 2291
+      }
+    }
+  ],
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "claims": {
+    "campaign_dispatch_authorization": false,
+    "main_campaign_admission": false
+  },
+  "global_attempt_ceiling": 15584,
+  "schema": "fresh-qualification-budget-approval-v1",
+  "status": "USER_APPROVED"
+}

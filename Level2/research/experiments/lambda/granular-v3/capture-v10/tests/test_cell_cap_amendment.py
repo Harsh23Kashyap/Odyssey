@@ -33,6 +33,21 @@ class ReadinessCellCapAmendmentTests(unittest.TestCase):
                 'cells': 40, 'cap': 2, 'conditioning': 0, 'retained': 1,
             }},
         }
+        # This suite verifies the pre-epoch cell-approval/amendment layer.
+        # The independent epoch suite verifies the real 231-cap contract; this
+        # test-only identity overlay preserves these fixtures' original scope.
+        epoch = patch(
+            'readiness_budget_epoch_admission.approved_absolute_cell_caps',
+            side_effect=lambda root, config, prior_caps=None: dict(prior_caps or {}),
+        )
+        epoch.start()
+        self.addCleanup(epoch.stop)
+        # Keep this suite on the existing single/three-cell approval contract;
+        # the new stress/calibration/overhead caps have independent tests.
+        fresh_budget = patch('fresh_qualification_budget_policy.approved_cell_caps',
+                             return_value={})
+        fresh_budget.start()
+        self.addCleanup(fresh_budget.stop)
 
     def install_approval(self, payload=None):
         path = self.root / CELL_CAP_APPROVAL_PATH
