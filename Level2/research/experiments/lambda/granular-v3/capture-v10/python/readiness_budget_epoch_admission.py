@@ -30,6 +30,10 @@ class VerifiedReadinessContext:
     artifact_stats: dict
     artifact_paths: dict
     ledger_state: object
+    restart_review_path: str
+    restart_review_sha256: str | None
+    historical_postbaseline_attempts: tuple
+    historical_postbaseline_deployments: tuple
     _seal: object
 
 def _read_regular(root, rel, maximum=256 * 1024):
@@ -407,11 +411,66 @@ def _stat_identity(path):
     return {"dev":st.st_dev,"inode":st.st_ino,"mode":st.st_mode & 0o777,
             "bytes":st.st_size,"mtime_ns":st.st_mtime_ns,"ctime_ns":st.st_ctime_ns}
 
+def _reviewed_postbaseline_charges(root, config, generation, ledger_state):
+    """Bind settled post-baseline old-generation charges to the normal restart review."""
+    from controller import deployment_generation_cohort, ledger_path, read_records
+
+    root = Path(root).resolve()
+    order_path = root / "evidence/orders/readiness.json"
+    if order_path.is_symlink() or not order_path.is_file():
+        raise ValueError("READINESS_EPOCH_ORDER_MISSING_OR_SYMLINK")
+    order = json.loads(order_path.read_bytes())
+    records = read_records(ledger_path(root, "readiness"))
+    cohort = deployment_generation_cohort(
+        root, config, "readiness", order, records,
+        require_restart_review=True, generation_override=generation)
+    if not isinstance(cohort, dict) or cohort.get("identity") != _generation_dict(generation):
+        raise ValueError("READINESS_EPOCH_RESTART_COHORT_MISSING_OR_STALE")
+
+    review_rel = "evidence/reviews/deployment-generation-restarts/readiness.json"
+    review_raw = _read_regular(root, review_rel, 4 * 1024 * 1024)
+    review_sha = hashlib.sha256(review_raw).hexdigest()
+    if cohort.get("restart_review_sha256") != review_sha:
+        raise ValueError("READINESS_EPOCH_RESTART_REVIEW_IDENTITY_MISMATCH")
+
+    baseline_ids = set(ledger_state.baseline_dispatches)
+    postbaseline_ids = set(ledger_state.dispatches) - baseline_ids
+    current_ids = set(cohort.get("current_attempt_ids") or ())
+    historical_ids = set(cohort.get("historical_attempt_ids") or ())
+    need_rows = set(ledger_state.outcomes)
+    if postbaseline_ids - need_rows:
+        raise ValueError("READINESS_EPOCH_POSTBASELINE_ATTEMPT_UNSETTLED")
+    reviewed_historical = postbaseline_ids & historical_ids
+    current_postbaseline = postbaseline_ids & current_ids
+    if reviewed_historical | current_postbaseline != postbaseline_ids:
+        raise ValueError("READINESS_EPOCH_POSTBASELINE_COHORT_UNREVIEWED")
+    if reviewed_historical and not review_sha:
+        raise ValueError("READINESS_EPOCH_HISTORICAL_RESTART_REVIEW_REQUIRED")
+
+    deployments = {}
+    for attempt_id in sorted(reviewed_historical):
+        row = ledger_state.dispatches[attempt_id]
+        identity = row.get("deployment_identity")
+        if (not isinstance(identity, dict)
+                or set(identity) != {"function_name", "version", "package_sha256"}
+                or not isinstance(identity.get("function_name"), str)
+                or not isinstance(identity.get("version"), str)
+                or not identity["version"].isdigit()
+                or not isinstance(identity.get("package_sha256"), str)
+                or len(identity["package_sha256"]) != 64
+                or any(char not in "0123456789abcdef" for char in identity["package_sha256"])):
+            raise ValueError("READINESS_EPOCH_HISTORICAL_IDENTITY_INVALID")
+        deployments[attempt_id] = json.loads(json.dumps(identity, sort_keys=True))
+    return review_rel, review_sha, tuple(sorted(reviewed_historical)), deployments
+
+
 def prepare_readiness_context(root, config, generation, generation_index, deployment):
     """Validate the complete source/native transition once before the cell loop."""
     contract, _approval, _approval_raw = load_epoch_inputs(root)
     transition=_verified_controller_transition(root,contract,generation,generation_index,deployment)
     ledger_state=_ledger_parts(root,contract)
+    review_rel, restart_review_sha, historical_ids, historical_deployments = (
+        _reviewed_postbaseline_charges(root, config, generation, ledger_state))
     index_path=Path(generation.directory)/"index.json"
     index_raw=index_path.read_bytes()
     deployment_identity={key:deployment.get(key) for key in ("function_name","version","package_sha256")}
@@ -431,6 +490,11 @@ def prepare_readiness_context(root, config, generation, generation_index, deploy
         review_sha256=hashlib.sha256(review_raw).hexdigest(),
         activation_sha256=hashlib.sha256(activation_raw).hexdigest(),
         artifact_stats=stats,artifact_paths=relative_paths,ledger_state=ledger_state,
+        restart_review_path=review_rel, restart_review_sha256=restart_review_sha,
+        historical_postbaseline_attempts=historical_ids,
+        historical_postbaseline_deployments=tuple(
+            (attempt, tuple(sorted(identity.items())))
+            for attempt, identity in sorted(historical_deployments.items())),
         _seal=_VERIFIED_CONTEXT_SEAL)
 
 def _check_locked_context(root, context, generation, generation_index, deployment):
@@ -453,9 +517,21 @@ def _check_locked_context(root, context, generation, generation_index, deploymen
             raise ValueError("READINESS_EPOCH_LOCKED_ARTIFACT_PATH_CHANGED:"+name)
         if _stat_identity(path)!=context.artifact_stats[name]:
             raise ValueError("READINESS_EPOCH_LOCKED_ARTIFACT_STAT_CHANGED:"+name)
+    snapshot=context.historical_postbaseline_deployments
+    if (not isinstance(snapshot,tuple)
+            or tuple(attempt for attempt,_identity in snapshot)!=context.historical_postbaseline_attempts
+            or tuple(sorted(context.historical_postbaseline_attempts))!=context.historical_postbaseline_attempts):
+        raise ValueError("READINESS_EPOCH_HISTORICAL_RESTART_BINDING_INVALID")
+    historical_deployments={attempt:dict(identity_items) for attempt,identity_items in snapshot}
+    for attempt_id in context.historical_postbaseline_attempts:
+        row=context.ledger_state.dispatches.get(attempt_id)
+        if (attempt_id not in context.ledger_state.outcomes or not isinstance(row,dict)
+                or row.get("deployment_identity")!=historical_deployments.get(attempt_id)):
+            raise ValueError("READINESS_EPOCH_HISTORICAL_RESTART_BINDING_CHANGED")
     for rel,expected in ((TRANSITION_REL,context.transition_sha256),
                          (TRANSITION_REVIEW_REL,context.review_sha256),
-                         (TRANSITION_ACTIVATION_REL,context.activation_sha256)):
+                         (TRANSITION_ACTIVATION_REL,context.activation_sha256),
+                         (context.restart_review_path,context.restart_review_sha256)):
         raw=_read_regular(root,rel)
         if hashlib.sha256(raw).hexdigest()!=expected:
             raise ValueError("READINESS_EPOCH_LOCKED_TRANSITION_DOCUMENT_CHANGED")
@@ -499,7 +575,10 @@ def admit_readiness_dispatch(root, config, cell, deployment, generation, generat
     deployed_identity = {key: deployment.get(key) for key in ("function_name", "version", "package_sha256")}
     result = validate_epoch(contract, approval, b"", b"", _generation_dict(generation),
                             _active_build_identity(root, generation), generation_index, deployed_identity,
-                            budget_state, compatibility_transition=transition, ledger_state=ledger_state)
+                            budget_state, compatibility_transition=transition, ledger_state=ledger_state,
+                            reviewed_historical_postbaseline={
+                                attempt:dict(identity_items)
+                                for attempt,identity_items in readiness_context.historical_postbaseline_deployments})
     cell_id = cell.get("cell_id")
     prospective = ensure_prospective_allowance(contract["scope"], cell_id, ledger_state.counts,
                                                 result["new_dispatches"])

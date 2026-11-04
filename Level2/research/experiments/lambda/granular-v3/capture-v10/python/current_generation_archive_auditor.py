@@ -10,7 +10,7 @@ import sys
 from pathlib import Path, PurePosixPath
 
 POLICY_REL = "python/current_generation_archive_auditor_policy.json"
-POLICY_SHA256 = "8a9f18359bf5ff0be3c43bbd73464003c5e866780305bad1008f9de77c5d7c3f"
+POLICY_SHA256 = "8dc43522758db2dba07d04661e156380784a087968ecad7753860b5bf5cd8965"
 AUDITOR_BINDING_SHA256 = "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
 PARSER_SHA256 = "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
 ACTIVATION_REL = "evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json"
@@ -134,6 +134,7 @@ def _policy(root):
         "stop_after_first_eligible_seed": True,
         "trace_enabled_required": True,
         "trace_index_complete_required": True,
+        "trace_index_schema_version": 3,
         "local_get_verification": "DOWNLOADED_FULL_OBJECT_SHA256",
         "local_parser_contract": "parquet-reader-page-batch-v1",
         "trace_schema_version": 1,
@@ -321,7 +322,8 @@ def _attempt_paths(root, dispatch, outcome, expected_cell, config, policy):
     _need(isinstance(observation, dict), "BOOTSTRAP_OBSERVATION_NOT_OBJECT")
     trace = observation.get("trace_index")
     _need(isinstance(trace, dict) and trace.get("complete") is True
-          and trace.get("schema_version") == 1 and isinstance(trace.get("chunks"), list)
+          and trace.get("schema_version") == policy["bootstrap"]["trace_index_schema_version"]
+          and isinstance(trace.get("chunks"), list)
           and trace["chunks"] and all(isinstance(row, dict) for row in trace["chunks"]),
           "BOOTSTRAP_TRACE_INDEX_INCOMPLETE")
     _need(audit.get("complete") is True and audit.get("errors") == []

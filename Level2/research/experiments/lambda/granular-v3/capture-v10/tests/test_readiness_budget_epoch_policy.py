@@ -16,7 +16,11 @@ def jsonl(rows):
 
 def fixture():
     contract = copy.deepcopy(CONTRACT)
-    baseline = (HERE / contract["baseline_ledger"]["path"]).read_bytes()
+    ref=contract["baseline_ledger"]
+    raw=(HERE/ref["path"]).read_bytes()
+    baseline=raw[:ref["bytes"]]
+    if len(baseline)!=ref["bytes"] or hashlib.sha256(baseline).hexdigest()!=ref["sha256"]:
+        raise AssertionError("pinned readiness baseline changed")
     generation = copy.deepcopy(contract["generation"])
     deployment = {"function_name":generation["function_prefix"]+"-m10240",
                   "version":"7","package_sha256":generation["worker_package_sha256"]}
@@ -252,13 +256,102 @@ class ReadinessEpochTests(unittest.TestCase):
             self.assertEqual(len(state.dispatches),52)
             self.assertEqual(state.dispatches.keys(),state.outcomes)
 
-    def test_actual_pinned_baseline_ledger_matches_contract(self):
+    def test_reviewed_settled_f9_suffix_is_preserved_and_charged_after_new_generation(self):
+        c,a,b,oldgen,oldbuild,_oldindex,_olddeploy,budget=fixture()
+        base="harsh-lambda-granular-v3-r10"
+        newgen={**oldgen,"source_freeze_sha256":"1"*64,
+                "build_manifest_sha256":"2"*64,
+                "function_prefix":base+"-g111111111111-22222222"}
+        newbuild={**oldbuild,"source_freeze_sha256":"1"*64,
+                  "build_manifest_sha256":"2"*64}
+        def side(gen, build, source_digest):
+            source_map={"python/controller.py":source_digest}
+            return {"function_base":base,"generation":gen,"source_map":source_map,
+                    "worker_input_map":{"src/lib.rs":"a"*64},
+                    "scientific_qualification_reuse":False,**build}
+        transition={"old":side(oldgen,oldbuild,"3"*64),
+                    "new":{**side(newgen,newbuild,"4"*64),"requalification_required":True},
+                    "changed_paths":["python/controller.py"],
+                    "scientific_qualification_reuse":False}
+        deployment={"function_name":newgen["function_prefix"]+"-m10240",
+                    "version":"9","package_sha256":newgen["worker_package_sha256"]}
+        index={"schema_version":1,"generation":newgen,"functions":[
+            {"memory_mb":10240,**deployment,
+             "source_freeze_sha256":newgen["source_freeze_sha256"],
+             "build_manifest_sha256":newgen["build_manifest_sha256"],
+             "telemetry_layer_sha256":newgen["telemetry_layer_sha256"]}]}
+        cell=sorted(c["scope"]["baseline_current_campaign_dispatches"])[0]
+        prior={"function_name":"harsh-lambda-granular-v3-r10-gf9c018f64144-d5add5c0-m10240",
+               "version":"4","package_sha256":"e"*64}
+        attempt="settled-f9-postbaseline"
+        rows=[
+            {"record_type":"DISPATCH","block":"readiness","cell_id":cell,
+             "attempt_id":attempt,"deployment_identity":prior},
+            {"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":attempt},
+        ]
+        raw=b+jsonl(rows)
+        result=validate_epoch(c,a,b,raw,newgen,newbuild,index,deployment,budget,
+                              compatibility_transition=transition,
+                              reviewed_historical_postbaseline={attempt:prior})
+        self.assertEqual(result["new_dispatches"],1)
+        self.assertEqual(result["reviewed_historical_postbaseline_dispatches"],1)
+        self.assertEqual(result["total_shared_charges"],152)
+        self.assertFalse(result["scientific_qualification_reuse"])
+
+    def test_historical_f9_suffix_without_exact_reviewed_identity_is_rejected(self):
+        c,a,b,oldgen,oldbuild,_oldindex,_olddeploy,budget=fixture()
+        base="harsh-lambda-granular-v3-r10"
+        newgen={**oldgen,"source_freeze_sha256":"1"*64,"build_manifest_sha256":"2"*64,
+                "function_prefix":base+"-g111111111111-22222222"}
+        newbuild={**oldbuild,"source_freeze_sha256":"1"*64,"build_manifest_sha256":"2"*64}
+        old={"source_map":{"python/controller.py":"3"*64},"worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":oldgen,"scientific_qualification_reuse":False,**oldbuild}
+        new={"source_map":{"python/controller.py":"4"*64},"worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":newgen,"scientific_qualification_reuse":False,
+             "requalification_required":True,**newbuild}
+        transition={"old":old,"new":new,"changed_paths":["python/controller.py"],
+                    "scientific_qualification_reuse":False}
+        deployment={"function_name":newgen["function_prefix"]+"-m10240","version":"9",
+                    "package_sha256":newgen["worker_package_sha256"]}
+        index={"schema_version":1,"generation":newgen,"functions":[
+            {"memory_mb":10240,**deployment,"source_freeze_sha256":newgen["source_freeze_sha256"],
+             "build_manifest_sha256":newgen["build_manifest_sha256"],
+             "telemetry_layer_sha256":newgen["telemetry_layer_sha256"]}]}
+        cell=sorted(c["scope"]["baseline_current_campaign_dispatches"])[0]
+        prior={"function_name":"prior-f9-m10240","version":"4","package_sha256":"e"*64}
+        attempt="unreviewed-f9"
+        rows=[{"record_type":"DISPATCH","block":"readiness","cell_id":cell,
+               "attempt_id":attempt,"deployment_identity":prior},
+              {"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":attempt}]
+        with self.assertRaisesRegex(PolicyError,"HISTORICAL_POSTBASELINE_REQUIRES_CONTROLLER_TRANSITION"):
+            validate_epoch(c,a,b,b+jsonl(rows),oldgen,oldbuild,_oldindex,_olddeploy,budget,
+                           reviewed_historical_postbaseline={attempt:prior})
+        with self.assertRaisesRegex(PolicyError,"NEW_DISPATCH_GENERATION_MISMATCH"):
+            validate_epoch(c,a,b,b+jsonl(rows),newgen,newbuild,index,deployment,budget,
+                           compatibility_transition=transition)
+        with self.assertRaisesRegex(PolicyError,"HISTORICAL_RESTART_DEPLOYMENT_MISMATCH"):
+            validate_epoch(c,a,b,b+jsonl(rows),newgen,newbuild,index,deployment,budget,
+                           compatibility_transition=transition,
+                           reviewed_historical_postbaseline={attempt:{**prior,"version":"5"}})
+        with self.assertRaisesRegex(PolicyError,"HISTORICAL_RESTART_ID_NOT_IN_LEDGER"):
+            validate_epoch(c,a,b,b,newgen,newbuild,index,deployment,budget,
+                           compatibility_transition=transition,
+                           reviewed_historical_postbaseline={"not-in-ledger":prior})
+
+    def test_actual_pinned_baseline_and_settled_f9_suffix_are_distinct(self):
         root=HERE
         actual=(root/CONTRACT["baseline_ledger"]["path"]).read_bytes()
-        self.assertEqual(len(actual),CONTRACT["baseline_ledger"]["bytes"])
-        self.assertEqual(hashlib.sha256(actual).hexdigest(),CONTRACT["baseline_ledger"]["sha256"])
+        ref=CONTRACT["baseline_ledger"]
+        baseline=actual[:ref["bytes"]]
+        suffix=actual[ref["bytes"]:]
+        self.assertEqual(len(baseline),ref["bytes"])
+        self.assertEqual(hashlib.sha256(baseline).hexdigest(),ref["sha256"])
+        suffix_rows=[json.loads(line) for line in suffix.splitlines()]
+        self.assertEqual([row.get("record_type") for row in suffix_rows],["DISPATCH","OUTCOME"])
+        self.assertEqual(suffix_rows[0].get("attempt_id"),suffix_rows[1].get("attempt_id"))
+        self.assertEqual(suffix_rows[0].get("deployment_identity",{}).get("package_sha256"),
+                         CONTRACT["build_identity"]["worker_package_sha256"])
         c=copy.deepcopy(CONTRACT)
-        c["baseline_ledger"]={"bytes":len(actual),"sha256":hashlib.sha256(actual).hexdigest()}
         generation=copy.deepcopy(c["generation"])
         deployment={"function_name":generation["function_prefix"]+"-m10240",
                     "version":"7","package_sha256":generation["worker_package_sha256"]}
@@ -268,7 +361,7 @@ class ReadinessEpochTests(unittest.TestCase):
                "telemetry_layer_sha256":generation["telemetry_layer_sha256"]}]}
         budget={"global_attempt_ceiling":15584,
                 "effective_allocations":dict(c["scope"]["other_allocations_after"],readiness=231)}
-        result=validate_epoch(c,APPROVAL,actual,actual,generation,c["build_identity"],index,deployment,budget)
+        result=validate_epoch(c,APPROVAL,baseline,baseline,generation,c["build_identity"],index,deployment,budget)
         self.assertEqual(result["baseline_dispatches"],50)
         self.assertEqual(result["total_shared_charges"],151)
 

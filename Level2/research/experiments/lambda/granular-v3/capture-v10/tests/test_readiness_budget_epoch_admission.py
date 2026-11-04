@@ -20,14 +20,21 @@ from readiness_budget_epoch_policy import (
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=json.loads((ROOT/CONTRACT_REL).read_bytes())
 
+def pinned_baseline():
+    ref=CONTRACT["baseline_ledger"]
+    raw=(ROOT/ref["path"]).read_bytes()
+    baseline=raw[:ref["bytes"]]
+    if len(baseline)!=ref["bytes"] or hashlib.sha256(baseline).hexdigest()!=ref["sha256"]:
+        raise AssertionError("pinned readiness baseline changed")
+    return baseline
+
 class ReadinessEpochAdmissionTests(unittest.TestCase):
     def test_streaming_ledger_state_supports_80_attempt_bounded_worst_case_and_refresh(self):
         baseline_bytes=CONTRACT["baseline_ledger"]["bytes"]
         self.assertGreater(MAX_LEDGER_BYTES,baseline_bytes+160*MAX_LEDGER_LINE_BYTES)
-        source=ROOT/CONTRACT["baseline_ledger"]["path"]
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"readiness.jsonl"
-            shutil.copyfile(source,path)
+            path.write_bytes(pinned_baseline())
             state=create_validated_ledger_state(path,CONTRACT)
             cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
             deployment={"function_name":"candidate-m10240","version":"1","package_sha256":"a"*64}
@@ -46,10 +53,9 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
             self.assertEqual(len(state.dispatches),51)
 
     def test_streaming_ledger_rejects_same_length_suffix_rewrite(self):
-        source=ROOT/CONTRACT["baseline_ledger"]["path"]
         cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
         with tempfile.TemporaryDirectory() as temp:
-            path=Path(temp)/"readiness.jsonl";shutil.copyfile(source,path)
+            path=Path(temp)/"readiness.jsonl";path.write_bytes(pinned_baseline())
             state=create_validated_ledger_state(path,CONTRACT)
             row={"record_type":"DISPATCH","block":"readiness","cell_id":cell,"attempt_id":"rewrite-target",
                  "deployment_identity":{"function_name":"candidate","version":"1","package_sha256":"a"*64}}
@@ -67,10 +73,9 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
                 refresh_validated_ledger_state(path,state)
 
     def test_streaming_ledger_rejects_rewrite_then_append(self):
-        source=ROOT/CONTRACT["baseline_ledger"]["path"]
         cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
         with tempfile.TemporaryDirectory() as temp:
-            path=Path(temp)/"readiness.jsonl";shutil.copyfile(source,path)
+            path=Path(temp)/"readiness.jsonl";path.write_bytes(pinned_baseline())
             state=create_validated_ledger_state(path,CONTRACT)
             dispatch={"record_type":"DISPATCH","block":"readiness","cell_id":cell,"attempt_id":"rewrite-append",
                       "deployment_identity":{"function_name":"candidate","version":"1","package_sha256":"a"*64}}
@@ -146,15 +151,18 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
     def test_current_native_artifacts_match_pinned_build_manifest(self):
         from types import SimpleNamespace
         from readiness_budget_epoch_admission import _active_build_identity
-        build=CONTRACT["build_identity"]
-        gen=SimpleNamespace(build_manifest_sha256=build["build_manifest_sha256"],
+        manifest_path=ROOT/"evidence/build/manifest.json"
+        build=json.loads(manifest_path.read_bytes())
+        gen=SimpleNamespace(build_manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
             source_freeze_sha256=build["source_freeze_sha256"],
-            worker_package_sha256=build["worker_package_sha256"],
+            worker_package_sha256=build["package_sha256"],
             telemetry_layer_sha256=build["telemetry_layer_sha256"])
         identity=_active_build_identity(ROOT,gen)
+        manifest_keys={"helper_sha256":"extension_sha256",
+                       "worker_package_sha256":"package_sha256"}
         for key in ("bootstrap_sha256","helper_sha256","launcher_sha256",
                     "worker_package_sha256","telemetry_layer_sha256"):
-            self.assertEqual(identity[key],build[key])
+            self.assertEqual(identity[key],build[manifest_keys.get(key,key)])
 
     def test_every_absolute_cap_is_baseline_plus_two(self):
         config=json.loads((ROOT/"config/campaign.json").read_text())
@@ -209,7 +217,7 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         generation=SimpleNamespace(source_freeze_sha256="b"*64,build_manifest_sha256="c"*64,
             worker_package_sha256="d"*64,telemetry_layer_sha256="e"*64,function_prefix="candidate")
         index={"schema_version":1}
-        context=SimpleNamespace(ledger_state=object())
+        context=SimpleNamespace(ledger_state=object(),historical_postbaseline_deployments=())
         policy_result={"new_dispatches":0}
         with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
              patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
@@ -246,6 +254,75 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
                 admit_readiness_dispatch(ROOT,{},{"cell_id":next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))},
                     {"function_name":"candidate","version":"1","package_sha256":"a"*64},
                     generation,{"schema_version":1,"functions":[]})
+
+    def test_reviewed_postbaseline_history_binds_cohort_review_and_exact_settled_rows(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from readiness_budget_epoch_admission import _reviewed_postbaseline_charges
+
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        prior={"function_name":"prior-f9-m10240","version":"4","package_sha256":"e"*64}
+        state=SimpleNamespace(
+            baseline_dispatches={"old-baseline":{}},
+            dispatches={"old-baseline":{},
+                        "f9-settled":{"cell_id":cell,"deployment_identity":prior}},
+            outcomes={"old-baseline":{},"f9-settled":{}})
+        generation=SimpleNamespace(function_prefix="current-g", source_freeze_sha256="a"*64,
+                                   build_manifest_sha256="b"*64, worker_package_sha256="c"*64,
+                                   telemetry_layer_sha256="d"*64)
+        cohort={"identity":{
+                    "source_freeze_sha256":generation.source_freeze_sha256,
+                    "build_manifest_sha256":generation.build_manifest_sha256,
+                    "worker_package_sha256":generation.worker_package_sha256,
+                    "telemetry_layer_sha256":generation.telemetry_layer_sha256,
+                    "function_prefix":generation.function_prefix},
+                "current_attempt_ids":set(),
+                "historical_attempt_ids":["old-baseline","f9-settled"],
+                "restart_review_sha256":hashlib.sha256(
+                    (ROOT/"evidence/reviews/deployment-generation-restarts/readiness.json").read_bytes()
+                ).hexdigest()}
+        order=Path(ROOT/"evidence/orders/readiness.json")
+        with patch("controller.ledger_path",return_value=ROOT/"evidence/raw/readiness.jsonl"), \
+             patch("controller.read_records",return_value=[]), \
+             patch("controller.deployment_generation_cohort",return_value=cohort) as mocked:
+            review_path, review_sha, ids, deployments=_reviewed_postbaseline_charges(
+                ROOT,json.loads((ROOT/"config/campaign.json").read_text()),generation,state)
+        mocked.assert_called_once()
+        self.assertEqual(review_path,"evidence/reviews/deployment-generation-restarts/readiness.json")
+        self.assertEqual(review_sha,hashlib.sha256(
+            (ROOT/"evidence/reviews/deployment-generation-restarts/readiness.json").read_bytes()
+        ).hexdigest())
+        self.assertEqual(ids,("f9-settled",))
+        self.assertEqual(deployments,{"f9-settled":prior})
+
+    def test_postbaseline_historical_charge_requires_real_review_receipt(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from readiness_budget_epoch_admission import _reviewed_postbaseline_charges
+
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        state=SimpleNamespace(baseline_dispatches={},dispatches={
+            "f9-pending":{"cell_id":cell,"deployment_identity":{"function_name":"old","version":"4","package_sha256":"e"*64}}},
+            outcomes=set())
+        generation=SimpleNamespace(function_prefix="current-g", source_freeze_sha256="a"*64,
+                                   build_manifest_sha256="b"*64, worker_package_sha256="c"*64,
+                                   telemetry_layer_sha256="d"*64)
+        with patch("controller.ledger_path",return_value=ROOT/"evidence/raw/readiness.jsonl"), \
+             patch("controller.read_records",return_value=[]), \
+             patch("controller.deployment_generation_cohort",return_value={
+                 "identity":{
+                    "source_freeze_sha256":generation.source_freeze_sha256,
+                    "build_manifest_sha256":generation.build_manifest_sha256,
+                    "worker_package_sha256":generation.worker_package_sha256,
+                    "telemetry_layer_sha256":generation.telemetry_layer_sha256,
+                    "function_prefix":generation.function_prefix},
+                 "current_attempt_ids":set(),"historical_attempt_ids":["f9-pending"],
+                 "restart_review_sha256":hashlib.sha256(
+                    (ROOT/"evidence/reviews/deployment-generation-restarts/readiness.json").read_bytes()
+                 ).hexdigest()}):
+            with self.assertRaisesRegex(ValueError,"POSTBASELINE_ATTEMPT_UNSETTLED"):
+                _reviewed_postbaseline_charges(
+                    ROOT,json.loads((ROOT/"config/campaign.json").read_text()),generation,state)
 
     def test_prospective_dispatch_stops_at_two_per_cell_or_eighty_total(self):
         scope=CONTRACT["scope"];cell=next(iter(scope["baseline_current_campaign_dispatches"]))

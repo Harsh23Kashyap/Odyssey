@@ -120,7 +120,8 @@ class AuditorBootstrapTests(unittest.TestCase):
             for row in rows:
                 stream.write(json.dumps(row, sort_keys=True, separators=(",", ":")).encode() + b"\n")
 
-    def add_dispatch(self, attempt_id, cell=None, *, outcome=None, chunk_proof=True):
+    def add_dispatch(self, attempt_id, cell=None, *, outcome=None, chunk_proof=True,
+                     trace_index_override=None):
         cell = cell or self.first
         request = {
             "campaign_id": "lambda-granular-v3-capture-r10",
@@ -146,28 +147,34 @@ class AuditorBootstrapTests(unittest.TestCase):
         if outcome is True:
             audit = {"complete": True, "errors": [],
                      "identity_coverage": {"complete": True, "contract": "parquet-reader-page-batch-v1"}}
-            trace_bytes = b"abc"
-            chunk_sha = digest(trace_bytes)
-            filename = "chunk-00000000.gtrace"
-            chunk = {"filename": filename, "sha256": chunk_sha, "bytes": len(trace_bytes)}
-            key = request["artifact_prefix"] + "/trace/" + filename
-            proof = {
-                "verification": "DOWNLOADED_FULL_OBJECT_SHA256", "key": key,
-                "bucket": request["artifact_bucket"], "sha256": chunk_sha, "bytes": len(trace_bytes),
-                "version_id": "null", "etag": '"fixture"', "version_state": "VERSIONED",
-            }
-            artifact_index = {
-                "artifacts": [{"source": {"key": key, "sha256": chunk_sha, "bytes": len(trace_bytes),
+            if trace_index_override is None:
+                trace_bytes = b"abc"
+                chunk_sha = digest(trace_bytes)
+                trace_index = {"complete": True, "schema_version": 3,
+                               "chunks": [{"filename": "chunk-00000000.gtrace",
+                                           "sha256": chunk_sha, "bytes": len(trace_bytes)}]}
+            else:
+                trace_index = trace_index_override
+            artifact_rows = []
+            for chunk in trace_index["chunks"]:
+                key = request["artifact_prefix"] + "/trace/" + chunk["filename"]
+                proof = {
+                    "verification": "DOWNLOADED_FULL_OBJECT_SHA256", "key": key,
+                    "bucket": request["artifact_bucket"], "sha256": chunk["sha256"],
+                    "bytes": chunk["bytes"], "version_id": "null",
+                    "etag": '"fixture"', "version_state": "VERSIONED",
+                }
+                artifact_rows.append({
+                    "source": {"key": key, "sha256": chunk["sha256"], "bytes": chunk["bytes"],
                                "version_id": "null", "etag": '"fixture"', "version_state": "VERSIONED"},
-                               "remote_verification": proof}],
-                "remote_only_trace_objects": [],
-            }
+                    "remote_verification": proof})
+            artifact_index = {"artifacts": artifact_rows, "remote_only_trace_objects": []}
             dump(self.root, base + "/artifact-index.json", artifact_index)
             dump(self.root, base + "/trace-audit.json", audit)
             observation = {
                 "query_success": True, "correctness_success": True, "trace_complete": True,
                 "trace_identity_coverage": {"complete": True},
-                "trace_index": {"complete": True, "schema_version": 1, "chunks": [chunk]},
+                "trace_index": trace_index,
             }
             qualification = {"benchmark_eligible": True, "query_correct": True,
                              "trace_complete": True, "archive_complete": True,
@@ -331,6 +338,60 @@ class AuditorBootstrapTests(unittest.TestCase):
     def test_jsonl_row_must_be_an_object(self):
         self.append_rows([["not-an-object"]])
         with self.assertRaisesRegex(mod.BootstrapError, "READINESS_LEDGER_ROW_NOT_OBJECT"):
+            mod.select_audit_mode(self.root, "readiness")
+
+    def _actual_675_seed_trace_index(self):
+        wanted = b"675b4233-b2d9-42e8-b826-0eef360f4f5e"
+        with (CAPTURE / mod.LEDGER_REL).open("rb") as stream:
+            for line in stream:
+                if wanted not in line or b'"record_type":"OUTCOME"' not in line:
+                    continue
+                row = json.loads(line)
+                self.assertTrue(row["qualification"]["benchmark_eligible"])
+                self.assertEqual(row["qualification"]["qualification_errors"], [])
+                return row["observation"]["trace_index"]
+        self.fail("actual successful readiness seed trace index not found")
+
+    def test_actual_seed_attempt_paths_accept_trace_index_v3_with_wire_protocol_v1(self):
+        policy = json.loads((self.root / mod.POLICY_REL).read_text())
+        config, generation, index_sha, by_memory = mod._current_generation(self.root, policy)
+        deploy_index = json.loads((self.root / self.index_path).read_text())
+        self.assertEqual(deploy_index["schema_version"], 1)
+        actual_trace = self._actual_675_seed_trace_index()
+        self.assertEqual(actual_trace["schema_version"], 3)
+        self.assertTrue(actual_trace["complete"])
+        self.assertEqual(len(actual_trace["chunks"]), 25)
+        self.assertEqual(policy["bootstrap"]["trace_index_schema_version"], 3)
+        self.assertEqual(policy["bootstrap"]["trace_schema_version"], 1)
+        request, rows = self.add_dispatch("attempt-actual-675-trace-shape",
+                                           outcome=True, trace_index_override=actual_trace)
+        outcome = rows[1]
+        result = mod._attempt_paths(self.root, rows[0], outcome, self.first, config, policy)
+        self.assertEqual(result["trace_chunk_count"], 25)
+        self.assertEqual(result["trace_chunk_keys"], sorted(
+            request["artifact_prefix"] + "/trace/" + chunk["filename"]
+            for chunk in actual_trace["chunks"]))
+        self.assertEqual(outcome["observation"]["trace_index"], actual_trace)
+        with self.assertRaisesRegex(mod.BootstrapError, "BOOTSTRAP_SEED_COMPLETE_WAIT_FOR_ROOT_ACTIVATION"):
+            mod.select_audit_mode(self.root, "readiness")
+
+    def test_wrong_deployment_index_schema_three_is_rejected(self):
+        policy = json.loads((self.root / mod.POLICY_REL).read_text())
+        index = json.loads((self.root / self.index_path).read_text())
+        self.assertEqual(index["schema_version"], 1)
+        index["schema_version"] = 3
+        dump(self.root, self.index_path, index)
+        with self.assertRaisesRegex(mod.BootstrapError, "CURRENT_DEPLOYMENT_GENERATION_INDEX_MISMATCH"):
+            mod._current_generation(self.root, policy)
+
+    def test_wrong_trace_index_schema_one_is_rejected(self):
+        self.add_dispatch("attempt-wrong-trace-index-schema", outcome=True)
+        ledger = self.root / mod.LEDGER_REL
+        rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+        rows[1]["observation"]["trace_index"]["schema_version"] = 1
+        ledger.write_text("".join(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n"
+                                  for row in rows))
+        with self.assertRaisesRegex(mod.BootstrapError, "BOOTSTRAP_TRACE_INDEX_INCOMPLETE"):
             mod.select_audit_mode(self.root, "readiness")
 
     def test_no_activation_selects_local_bootstrap_for_only_first_cell(self):

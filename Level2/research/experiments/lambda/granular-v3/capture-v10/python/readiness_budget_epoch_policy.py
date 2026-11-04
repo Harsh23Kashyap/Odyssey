@@ -394,7 +394,8 @@ def validate_compatibility(old, new, changed_paths):
             "scientific_qualification_reuse": False}
 def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
                    active_generation, active_build_identity, generation_index, deployment, budget_state,
-                   compatibility_transition=None, ledger_state=None):
+                   compatibility_transition=None, ledger_state=None,
+                   reviewed_historical_postbaseline=None):
     """Validate exact baseline prefix, approved attempt ceilings, and active generation."""
     validate_approval(contract, approval)
     scope = contract["scope"]
@@ -481,12 +482,33 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
          and deployment.get("package_sha256") == expected_generation["worker_package_sha256"]
          and deployment.get("version") == row.get("version"),
          "DEPLOYMENT_INDEX_ROW_IDENTITY_MISMATCH")
+    reviewed_history = reviewed_historical_postbaseline or {}
+    need(isinstance(reviewed_history, dict), "HISTORICAL_RESTART_REVIEW_INVALID")
+    need(not reviewed_history or compatibility_transition is not None,
+         "HISTORICAL_POSTBASELINE_REQUIRES_CONTROLLER_TRANSITION")
+    need(all(isinstance(attempt, str) and attempt
+             and isinstance(identity, dict)
+             and set(identity) == {"function_name", "version", "package_sha256"}
+             and isinstance(identity.get("function_name"), str)
+             and isinstance(identity.get("version"), str)
+             and identity["version"].isdigit()
+             and is_sha(identity.get("package_sha256"))
+             for attempt, identity in reviewed_history.items()),
+         "HISTORICAL_RESTART_REVIEW_INVALID")
+    new_attempt_ids = set(dispatches) - set(base_dispatches)
+    need(set(reviewed_history).issubset(new_attempt_ids), "HISTORICAL_RESTART_ID_NOT_IN_LEDGER")
     for attempt, row in dispatches.items():
         if attempt in base_dispatches:
             continue
         need(row.get("block") == "readiness"
              and row.get("cell_id") in scope["baseline_current_campaign_dispatches"], "NEW_DISPATCH_SCOPE")
-        need(row.get("deployment_identity") == deployment, "NEW_DISPATCH_GENERATION_MISMATCH")
+        observed_identity = row.get("deployment_identity")
+        if attempt in reviewed_history:
+            need(observed_identity == reviewed_history[attempt]
+                 and observed_identity != deployment,
+                 "HISTORICAL_RESTART_DEPLOYMENT_MISMATCH")
+        else:
+            need(observed_identity == deployment, "NEW_DISPATCH_GENERATION_MISMATCH")
     allocations = budget_state.get("effective_allocations")
     need(type(budget_state.get("global_attempt_ceiling")) is int and budget_state.get("global_attempt_ceiling") == 15584, "GLOBAL_CEILING")
     need(isinstance(allocations, dict) and all(type(value) is int for value in allocations.values())
@@ -497,6 +519,7 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
             "baseline_dispatches":len(base_dispatches),
             "historical_charges_preserved":scope["historical_readiness_dispatches"],
             "new_dispatches":new_count,
+            "reviewed_historical_postbaseline_dispatches":len(reviewed_history),
             "total_shared_charges":scope["charged_before"] + new_count,
             "generation":expected_generation,
             "scientific_qualification_reuse":False}
