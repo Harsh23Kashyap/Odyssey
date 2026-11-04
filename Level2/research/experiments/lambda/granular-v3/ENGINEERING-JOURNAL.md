@@ -2,12 +2,16 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+**Latest verified checkpoint — 2026-11-04 19:05 IST:** Local pinned-x86 telemetry-allocation qualification has been issued. Canonical receipt evidence/qualification/telemetry-allocation-x86.json SHA-256 is 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348, bound to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. Issuance action d764abe357ac476dbcb733967dd16c73 returned LOCAL_PINNED_X86_QUALIFICATION_ISSUED_NOT_CAMPAIGN_ADMISSION; main campaign admission remains false. The initial issue action 310383c3d8d142328bbc4fc7f5e51a91 refused config/campaign.json because the legacy test view made it non-private (nlink=2), before canonical mutation. Action 6d16172c227d47bcafeeb0404eb68267 isolated that legacy view, preserving the live config SHA 68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da, live inode and bytes; the issuer guard was unchanged. The reviewed retry then issued the receipt. This establishes the local pinned-x86 qualification only. It does not admit or deploy the Lambda campaign, authorize a query, or establish campaign results. The next approved budget is 231 attempts for isolated policy/integration work and the source epoch. Do not reuse the old deployment until the final source is fixed and the required deployment/readiness gates are current. The reserve remains unopened.
+
+### Previous checkpoint, retained verbatim
+
 **Latest verified checkpoint:** 2026-11-04T17:05:31.050528+05:30: AWS identity is verified for the approved account/user. All eight pending raw diagnostic archives completed and their FULL_GET proof records were independently checked (192,541,625 source bytes; 56,744,863 compressed S3 bytes), bringing the required raw archive set to ten with the earlier Q6 and ON-warm archives. The original filesystem-device mismatch was resolved through new versioned manifests after all 22,816 rows rehashed unchanged except device ID. Original manifests and failed attempts remain preserved. The source/build archive queue is live: 18/36 shards have successful terminal receipts as of this checkpoint. Shard000 initial multipart attempt failed before completion, aborted successfully, and HEAD404 plus independent review authorized one retry; that retry passed. Two control archives and final archive/candidate validation remain pending. The current worker/build is not newly qualified or deployed. Discovery, new fitting, confirmation and reserve capture have not started. No new Lambda queries were dispatched.
 
 The corrected V4 mock preserves immutable historical objects on disk while retaining its original hot-object and byte limits. Run006's earlier 64-object failure remains preserved; its full S3 archive passed readback before selective local offload. Run007 full S3 preservation and selective cache offload passed. The reviewed OFF warm20 control is now live; its outcome is pending. Seven other local control/fault scenarios and current-build deployment/readiness and campaign admission work remain. The archived 32-input proofs were revalidated offline, and a separate fresh 32-object HEAD audit passed without any object-body hash claim. Discovery, fitting, confirmation and reserve have not started. Main Lambda dispatch remains paused; the reserve remains unopened.
 
 
-## Current state
+## Historical context before local qualification issuance
 
 - **The full phase is incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve remains unopened. No documented overall milestone weighting or defensible end-to-end ETA is available.
 - **Cloud measurement is paused.** The overhead ledger settled 10 dispatches with 10 outcomes: nine native-qualified tracing-disabled controls and one excluded recorder-start failure. The failure was an 8 MiB underlying helper allocation failure, with 38,199,296 virtual bytes reported under the configured 40 MiB address-space limit. This supports investigating native address-space pressure; it does not prove a leaked allocation, Lambda OOM or a fix.
@@ -129078,7 +129082,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5f2812a0c9fd41c9aa5e38392e67b433 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f2812a0c9fd41c9aa5e38392e67b433/terminal.json) |
 | 16ab69d67ae241fbbe67cdb6d753b5d3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/16ab69d67ae241fbbe67cdb6d753b5d3/terminal.json) |
 | c87de36d27104b44a2a4726ef90676e6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c87de36d27104b44a2a4726ef90676e6/terminal.json) |
-| 261ed7b5933b416e9732933b07a408ee | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/261ed7b5933b416e9732933b07a408ee/started.json) |
+| 261ed7b5933b416e9732933b07a408ee | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/261ed7b5933b416e9732933b07a408ee/terminal.json) |
 | 5ebcc9bd9e624c9f9dbb590bceb6198d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ebcc9bd9e624c9f9dbb590bceb6198d/terminal.json) |
 | 4bab0dd516694b828ca721fa60180f80 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4bab0dd516694b828ca721fa60180f80/terminal.json) |
 | 3471d89df72541bd9a3d73f842cec22f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3471d89df72541bd9a3d73f842cec22f/terminal.json) |
@@ -129123,8 +129127,212 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 03bc9138a346458c9e3ba69e8227613e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03bc9138a346458c9e3ba69e8227613e/terminal.json) |
 | b9b2eb45587441a0939c1b48dc38a740 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9b2eb45587441a0939c1b48dc38a740/terminal.json) |
 | 834ffed6e98d4b7f909be77ceffd13b4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/834ffed6e98d4b7f909be77ceffd13b4/terminal.json) |
-| fd55b1d964bb4e2888d6436c29222903 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/fd55b1d964bb4e2888d6436c29222903/started.json) |
+| fd55b1d964bb4e2888d6436c29222903 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd55b1d964bb4e2888d6436c29222903/terminal.json) |
 | 812f8055568547f18eada26dac16ed7e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/812f8055568547f18eada26dac16ed7e/terminal.json) |
+| 932b091466fe4322a2bc278f4bdd1689 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/932b091466fe4322a2bc278f4bdd1689/terminal.json) |
+| b6a5419b875e43acbc812617a333d598 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b6a5419b875e43acbc812617a333d598/terminal.json) |
+| f4d0af122f6e4f71b9b5902261e022ae | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f4d0af122f6e4f71b9b5902261e022ae/terminal.json) |
+| 1265494840fb4fc3b2961fa2fb403f24 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1265494840fb4fc3b2961fa2fb403f24/terminal.json) |
+| 7ad95288b0cc4d80a33f2d26b04bf753 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7ad95288b0cc4d80a33f2d26b04bf753/terminal.json) |
+| d1bd8b27c7cf4838a0477bdfa51290a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d1bd8b27c7cf4838a0477bdfa51290a1/terminal.json) |
+| e27892e77f2442229bcb35df8a0aaa55 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e27892e77f2442229bcb35df8a0aaa55/terminal.json) |
+| 32bffcffb00348af843e1a19f9d7dde7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/32bffcffb00348af843e1a19f9d7dde7/terminal.json) |
+| 5b50ec706b154dc595712f8ee745e31f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5b50ec706b154dc595712f8ee745e31f/terminal.json) |
+| db9df96af1484ac5b5047a2b28976f87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/db9df96af1484ac5b5047a2b28976f87/terminal.json) |
+| 8efa956e22dc41da99e99708d7b16fc0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8efa956e22dc41da99e99708d7b16fc0/terminal.json) |
+| b1ec361c913e4b71b252d4d23dc2c4ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b1ec361c913e4b71b252d4d23dc2c4ff/terminal.json) |
+| 53106f116ef14e0bb21b8df86c946882 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/53106f116ef14e0bb21b8df86c946882/terminal.json) |
+| cc532be73fd4462c9571ad9e21fa5ee6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc532be73fd4462c9571ad9e21fa5ee6/terminal.json) |
+| e33eef687c1c4bd7b7cc0cb4e8b2c821 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e33eef687c1c4bd7b7cc0cb4e8b2c821/terminal.json) |
+| 0ef600ea6cf74f8580b796879673f2f8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0ef600ea6cf74f8580b796879673f2f8/terminal.json) |
+| 75240d0ac25c4c91ba6767ce30c31b9c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/75240d0ac25c4c91ba6767ce30c31b9c/terminal.json) |
+| cd529ee17f9c47f097dc41161d2b94d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cd529ee17f9c47f097dc41161d2b94d1/terminal.json) |
+| 3fe2ae4beae54142bc11e03190468da5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3fe2ae4beae54142bc11e03190468da5/terminal.json) |
+| 852803673ed14d098f2a17ea5f8c42f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/852803673ed14d098f2a17ea5f8c42f2/terminal.json) |
+| 992a4d8e8e6b4f08bae1b785df8a7848 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/992a4d8e8e6b4f08bae1b785df8a7848/terminal.json) |
+| 8828a1642ef54239a2c3185f19f91d2b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8828a1642ef54239a2c3185f19f91d2b/terminal.json) |
+| df791816a27f4fc49916a8e6ab6b4f1d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/df791816a27f4fc49916a8e6ab6b4f1d/terminal.json) |
+| 4d52cc4a6ba84c988bc87b83794ece92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4d52cc4a6ba84c988bc87b83794ece92/terminal.json) |
+| 6fd74b31ecc44ff39d2f98d43b631739 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6fd74b31ecc44ff39d2f98d43b631739/terminal.json) |
+| fb8d2c1196fa43d2a1ac10d22cd63fc8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb8d2c1196fa43d2a1ac10d22cd63fc8/terminal.json) |
+| 42651856fce84d209e2d14f6d374cf4d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/42651856fce84d209e2d14f6d374cf4d/terminal.json) |
+| b1f7f07deacf435b9b402bb09fe71d75 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b1f7f07deacf435b9b402bb09fe71d75/terminal.json) |
+| 8e7e76a555434953a7c3c9500610cbb1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e7e76a555434953a7c3c9500610cbb1/terminal.json) |
+| cd60e7fab06b4cec8fad392c72a0a1cb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cd60e7fab06b4cec8fad392c72a0a1cb/terminal.json) |
+| 16f443aee1b643fc9b68776fa8a22217 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/16f443aee1b643fc9b68776fa8a22217/terminal.json) |
+| 5b280ef418a1415b9380ea2b0863e4d7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5b280ef418a1415b9380ea2b0863e4d7/terminal.json) |
+| f00d77ac522340d19a62c21b53244b23 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f00d77ac522340d19a62c21b53244b23/terminal.json) |
+| 2dafc668eac24731990b5f3329e0bdaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2dafc668eac24731990b5f3329e0bdaf/terminal.json) |
+| 656d08dd6822401d8798af9816a79cb9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/656d08dd6822401d8798af9816a79cb9/terminal.json) |
+| 8879d9a3f0a74ef7b5ed29d0423442f0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8879d9a3f0a74ef7b5ed29d0423442f0/terminal.json) |
+| cbcbb843c78f4a43a938917f10dc042b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cbcbb843c78f4a43a938917f10dc042b/terminal.json) |
+| 4b4411366af14989a2c929cfee2afedf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b4411366af14989a2c929cfee2afedf/terminal.json) |
+| 2a45d6973d07482c9884277020d781ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2a45d6973d07482c9884277020d781ec/terminal.json) |
+| df865b21f1a446cd825bee7b17c1d15d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/df865b21f1a446cd825bee7b17c1d15d/terminal.json) |
+| c890b0d33e604b01ba50952617214ea3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c890b0d33e604b01ba50952617214ea3/terminal.json) |
+| 06a554bb254a495790fb91ef30a8c1ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/06a554bb254a495790fb91ef30a8c1ff/terminal.json) |
+| 29aae1eb692b447aabf1d2759da69d78 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/29aae1eb692b447aabf1d2759da69d78/terminal.json) |
+| 27dfbe8c142c451ba0ba567551e648c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/27dfbe8c142c451ba0ba567551e648c4/terminal.json) |
+| 297e64580d204ee49dd76f2ea8c40ff3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/297e64580d204ee49dd76f2ea8c40ff3/terminal.json) |
+| 440b1be26caf4c03b235d3e0c4c55252 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/440b1be26caf4c03b235d3e0c4c55252/terminal.json) |
+| 754c7ae3217e4178b031c9ae876d7fcd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/754c7ae3217e4178b031c9ae876d7fcd/terminal.json) |
+| cc1e6894d6a64b319b7f58195e80cd99 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc1e6894d6a64b319b7f58195e80cd99/terminal.json) |
+| 6816cb4f8ed94ed783b7f7e177a21e8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6816cb4f8ed94ed783b7f7e177a21e8f/terminal.json) |
+| 18b0e8db92244b4db0b406020d4517f8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/18b0e8db92244b4db0b406020d4517f8/terminal.json) |
+| b398ff6d145f4cdf804ede29081fbac3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b398ff6d145f4cdf804ede29081fbac3/terminal.json) |
+| 41723851c47443478459ffafd2834f68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41723851c47443478459ffafd2834f68/terminal.json) |
+| 445f6e9d97af4c1288a373adfe23d238 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/445f6e9d97af4c1288a373adfe23d238/terminal.json) |
+| 2580287dbd5f4f5da4efeca551962bc2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2580287dbd5f4f5da4efeca551962bc2/terminal.json) |
+| 842adb2c2dc34a0e9f77bd7a8c296a51 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/842adb2c2dc34a0e9f77bd7a8c296a51/terminal.json) |
+| ff39002925b445ea8b41f4d7db4c3d0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff39002925b445ea8b41f4d7db4c3d0e/terminal.json) |
+| 46143b6dd36e4a4fb00e8595c90f39ca | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/46143b6dd36e4a4fb00e8595c90f39ca/terminal.json) |
+| df75d9ede7084894a8935478b56f6919 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/df75d9ede7084894a8935478b56f6919/terminal.json) |
+| 67d1a1e623fc41578462e7deabec38eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/67d1a1e623fc41578462e7deabec38eb/terminal.json) |
+| bfd5d624c1424177b2c1a001d095b7ce | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bfd5d624c1424177b2c1a001d095b7ce/terminal.json) |
+| e480cd752135479b97b359d5153eb716 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e480cd752135479b97b359d5153eb716/terminal.json) |
+| d02c458881d248b98de5e8e525cc9766 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d02c458881d248b98de5e8e525cc9766/terminal.json) |
+| 855b2ef842a7400089bb072cf9bebf78 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/855b2ef842a7400089bb072cf9bebf78/terminal.json) |
+| b690c330a34745e9a97fe4cbe71547a8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b690c330a34745e9a97fe4cbe71547a8/terminal.json) |
+| d6acc704428247be80178a08f1385ccd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d6acc704428247be80178a08f1385ccd/terminal.json) |
+| 13329720da5849a893714ba607426488 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/13329720da5849a893714ba607426488/terminal.json) |
+| f86a65fb8ef04c3b84f8fb945d43777b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f86a65fb8ef04c3b84f8fb945d43777b/terminal.json) |
+| fe540d6ded79498f891db6280d7f90de | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe540d6ded79498f891db6280d7f90de/terminal.json) |
+| d89f868eb75b4ec7911b42dab53e48b4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d89f868eb75b4ec7911b42dab53e48b4/terminal.json) |
+| 44017391646e4724b2ab7d2abe50bc31 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/44017391646e4724b2ab7d2abe50bc31/terminal.json) |
+| bbb1fe116302426694d7c2c2e1ccb024 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bbb1fe116302426694d7c2c2e1ccb024/terminal.json) |
+| c4218d4d0b4d40c6891c6f1a529fbef6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c4218d4d0b4d40c6891c6f1a529fbef6/terminal.json) |
+| 4e443f99c1f04c799deeed0ccea134af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e443f99c1f04c799deeed0ccea134af/terminal.json) |
+| 7308958d471b4748887f7e27ff5234ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7308958d471b4748887f7e27ff5234ff/terminal.json) |
+| af1683a6480044168f550a62fce9bbcd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af1683a6480044168f550a62fce9bbcd/terminal.json) |
+| 854aa25aada74d3aac46cd4922c5b223 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/854aa25aada74d3aac46cd4922c5b223/terminal.json) |
+| 6a457dcdc73248c3a7f5a1f3b4fb99ca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6a457dcdc73248c3a7f5a1f3b4fb99ca/terminal.json) |
+| 0df309b7bc2c41ceb42ec4535eabc657 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0df309b7bc2c41ceb42ec4535eabc657/terminal.json) |
+| f7eed1aee3b64f42af2b0f1113233f3b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7eed1aee3b64f42af2b0f1113233f3b/terminal.json) |
+| 44dbddb9bb5a46318c02bd167a0c9db8 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/44dbddb9bb5a46318c02bd167a0c9db8/terminal.json) |
+| 3bef2d38003d4965a34b66235bb1896d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3bef2d38003d4965a34b66235bb1896d/terminal.json) |
+| 5a82e03fdad745759ee41029d56b3a70 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5a82e03fdad745759ee41029d56b3a70/terminal.json) |
+| 83cdd1dcd0cb4dd191e6bd15339617ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/terminal.json) |
+| f24f11e969f843258603ca5eed4ebf6d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f24f11e969f843258603ca5eed4ebf6d/terminal.json) |
+| 602178b573134a588102741b99123455 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/602178b573134a588102741b99123455/terminal.json) |
+| 540b866daf4e465d810a4354d6760eaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/540b866daf4e465d810a4354d6760eaf/terminal.json) |
+| 481bdff8a416490f8c8498c4ef23502f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/481bdff8a416490f8c8498c4ef23502f/terminal.json) |
+| a9f58700f5834955843b58e3d87c7bf1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a9f58700f5834955843b58e3d87c7bf1/terminal.json) |
+| 98c8e9226d3b4c31adccb05fc25c67f5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/98c8e9226d3b4c31adccb05fc25c67f5/terminal.json) |
+| 4b046716015848e5a2c7c47392d243bc | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4b046716015848e5a2c7c47392d243bc/terminal.json) |
+| 5532dfe0fbf4483ab35552961b6bd06f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5532dfe0fbf4483ab35552961b6bd06f/terminal.json) |
+| fae73e81a0ac49009c540b94ab317d09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fae73e81a0ac49009c540b94ab317d09/terminal.json) |
+| f5dae004c9fe45f7947bcff34b4eca9d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5dae004c9fe45f7947bcff34b4eca9d/terminal.json) |
+| a8cdfa96d4034081a1739fa496df433c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a8cdfa96d4034081a1739fa496df433c/terminal.json) |
+| 8321812fa64d4998921ade0f473c8465 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8321812fa64d4998921ade0f473c8465/terminal.json) |
+| 2d8b2f71757d4edc818484b7f5ddaa57 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2d8b2f71757d4edc818484b7f5ddaa57/terminal.json) |
+| 10589ed26af64faea1137521b836ea16 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/10589ed26af64faea1137521b836ea16/terminal.json) |
+| 9218ba25ed7a4ec48238fbef627b612e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9218ba25ed7a4ec48238fbef627b612e/terminal.json) |
+| a7d4d5b37ba4455db3a69036086f640d | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a7d4d5b37ba4455db3a69036086f640d/terminal.json) |
+| 2c3df59ebc554b08b997da538f322f4c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c3df59ebc554b08b997da538f322f4c/terminal.json) |
+| a2ecae40204347fa8a6b204ee843198e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a2ecae40204347fa8a6b204ee843198e/terminal.json) |
+| 0455c66a380a4e7482fed05eccdcf67b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0455c66a380a4e7482fed05eccdcf67b/terminal.json) |
+| 296acbb76f1d45bb9c43d4956e5b9b81 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/296acbb76f1d45bb9c43d4956e5b9b81/terminal.json) |
+| dd6d510d17984687a6c773e134cfaf82 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd6d510d17984687a6c773e134cfaf82/terminal.json) |
+| 6c5eb6ea4bd04640bfd6e4f8d0a881a5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6c5eb6ea4bd04640bfd6e4f8d0a881a5/terminal.json) |
+| 8937d64612574ffcbc86bba85783c5f0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8937d64612574ffcbc86bba85783c5f0/terminal.json) |
+| 1083dbbfffb648848b341e3645f2ad83 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1083dbbfffb648848b341e3645f2ad83/terminal.json) |
+| ff7f829a21d8468cbdffde0c4e1a9eab | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff7f829a21d8468cbdffde0c4e1a9eab/terminal.json) |
+| a7568be40b2b47ac8562b97cd05b7ac2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7568be40b2b47ac8562b97cd05b7ac2/terminal.json) |
+| 8578b1b09ad64defa928dd172635db50 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8578b1b09ad64defa928dd172635db50/terminal.json) |
+| 96cec30fa6f546ed8983f51e2ed6303d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/96cec30fa6f546ed8983f51e2ed6303d/terminal.json) |
+| 1fecbf9e745f4135b6c082b7fb8decd8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1fecbf9e745f4135b6c082b7fb8decd8/terminal.json) |
+| 497a48443fa946b7913e1da82a68beb2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/497a48443fa946b7913e1da82a68beb2/terminal.json) |
+| 6855d6ddb5004f30a984f028c1c527d0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6855d6ddb5004f30a984f028c1c527d0/terminal.json) |
+| a8d3047202bd404ebf13230f604d2620 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a8d3047202bd404ebf13230f604d2620/terminal.json) |
+| 8cfa6d2e50954080a55ce54b0d8aff09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8cfa6d2e50954080a55ce54b0d8aff09/terminal.json) |
+| 3c642a658d0a4c9a88f39a71ff886021 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3c642a658d0a4c9a88f39a71ff886021/terminal.json) |
+| 616f6d0fd04f49a68265a000ca0709b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/616f6d0fd04f49a68265a000ca0709b7/terminal.json) |
+| b8b6a9beb56b4227a193642b03878aea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b8b6a9beb56b4227a193642b03878aea/terminal.json) |
+| 2318431e3c404f0dac78be9fadfe9111 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2318431e3c404f0dac78be9fadfe9111/terminal.json) |
+| 944a7525478e4015a365e0fd47c34160 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/944a7525478e4015a365e0fd47c34160/terminal.json) |
+| 9e0e74f259af443585593d86b4d4a733 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e0e74f259af443585593d86b4d4a733/terminal.json) |
+| e19ca859e6174d0dabcd4e673b7be803 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e19ca859e6174d0dabcd4e673b7be803/terminal.json) |
+| 0c9bfcbeb0b1455b84a9c62462d36d4c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c9bfcbeb0b1455b84a9c62462d36d4c/terminal.json) |
+| 4706eafc95c64ae3945d0403087cfdf5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4706eafc95c64ae3945d0403087cfdf5/terminal.json) |
+| a0860ee57d90488298c464b4d8f3e675 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a0860ee57d90488298c464b4d8f3e675/terminal.json) |
+| 93f22f0c5660450295dab07ca0ffe582 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/93f22f0c5660450295dab07ca0ffe582/terminal.json) |
+| 23f0c2367f76479bacd9dfbf1abb2449 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/23f0c2367f76479bacd9dfbf1abb2449/terminal.json) |
+| 81794e9a7ce64e0fa835712469c649d3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/81794e9a7ce64e0fa835712469c649d3/terminal.json) |
+| 32d95ac93db641e59ef9fbb756964784 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/32d95ac93db641e59ef9fbb756964784/terminal.json) |
+| 349e5d10f5474930af237f656b789390 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/349e5d10f5474930af237f656b789390/terminal.json) |
+| 4d01b525592c4bc28a0370a41631076c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4d01b525592c4bc28a0370a41631076c/terminal.json) |
+| ac4a4b6f17b64e61b2d4c28d666c3376 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac4a4b6f17b64e61b2d4c28d666c3376/terminal.json) |
+| 09dcf542e51740ca8d31089f0f082201 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/09dcf542e51740ca8d31089f0f082201/terminal.json) |
+| 2796843455e944ad92fbc2debe9fb54e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2796843455e944ad92fbc2debe9fb54e/terminal.json) |
+| fa84d59b1fcc4bec932e1edf6eb99593 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa84d59b1fcc4bec932e1edf6eb99593/terminal.json) |
+| 74ace2726788490e807f7bb833790397 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/74ace2726788490e807f7bb833790397/terminal.json) |
+| 794a7bfce00e4cdda1ac1190322f9a5b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/794a7bfce00e4cdda1ac1190322f9a5b/terminal.json) |
+| 6c7b705f882e4b26bd760c1b4c41687c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6c7b705f882e4b26bd760c1b4c41687c/terminal.json) |
+| 31257a461f264b34be8b54e72f9d6804 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/31257a461f264b34be8b54e72f9d6804/terminal.json) |
+| ee3710cfa9d54a6d80b439ea71ec6b22 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ee3710cfa9d54a6d80b439ea71ec6b22/terminal.json) |
+| 1b88018138eb4bd784ee38c910bc43c5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1b88018138eb4bd784ee38c910bc43c5/terminal.json) |
+| 900cc2d154b74a9987b2dc5c2b39df5e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/900cc2d154b74a9987b2dc5c2b39df5e/terminal.json) |
+| c2f05cfc3e354800a0ea6dd664693235 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c2f05cfc3e354800a0ea6dd664693235/terminal.json) |
+| b887c964c9d44d499377337ce43250f6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b887c964c9d44d499377337ce43250f6/terminal.json) |
+| fb4ca8e3f65347f9a86e3010809ce8ed | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fb4ca8e3f65347f9a86e3010809ce8ed/terminal.json) |
+| 297304c3343348c8994bd5dc45f72230 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/297304c3343348c8994bd5dc45f72230/terminal.json) |
+| f442e0ea256442b6b82978760cbaaf71 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f442e0ea256442b6b82978760cbaaf71/terminal.json) |
+| 00092cc7158741f88df51cd2a44c86fc | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/00092cc7158741f88df51cd2a44c86fc/terminal.json) |
+| 20ac3a9d31a54707a57667eb8d0c1f03 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/20ac3a9d31a54707a57667eb8d0c1f03/terminal.json) |
+| 50f5bd3083cf493398e1cdd8f74d209c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/50f5bd3083cf493398e1cdd8f74d209c/terminal.json) |
+| 7a5ed5a1f121412a86764fd645234ec8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7a5ed5a1f121412a86764fd645234ec8/terminal.json) |
+| a9df5b3b7bed43b98ecf1c9bbb13139d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a9df5b3b7bed43b98ecf1c9bbb13139d/terminal.json) |
+| 93dad56062de4308b723be14548fd409 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/93dad56062de4308b723be14548fd409/terminal.json) |
+| 644ccf4f51134c0a9320a745f902f190 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/644ccf4f51134c0a9320a745f902f190/terminal.json) |
+| f5f9410c21014f5cb26b4e1a4ce3f67f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5f9410c21014f5cb26b4e1a4ce3f67f/terminal.json) |
+| d3c6541034ca422292a3573b6d9037ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3c6541034ca422292a3573b6d9037ec/terminal.json) |
+| cf0c69659f7e4273b1637319e2a98d82 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cf0c69659f7e4273b1637319e2a98d82/terminal.json) |
+| 4a456200912a47288a78ba643d325f7e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4a456200912a47288a78ba643d325f7e/terminal.json) |
+| 6b477d4ad7914bab9f58354f364dee04 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b477d4ad7914bab9f58354f364dee04/terminal.json) |
+| 6e5d5b9d25aa4749bd82b835628a8452 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6e5d5b9d25aa4749bd82b835628a8452/terminal.json) |
+| 6d30601c4c54429aa87d79490c424f22 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d30601c4c54429aa87d79490c424f22/terminal.json) |
+| f732f4298e0247c699fd5590aa263f6c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f732f4298e0247c699fd5590aa263f6c/terminal.json) |
+| dc852d1251d344cc87e28f445c018615 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc852d1251d344cc87e28f445c018615/terminal.json) |
+| f236575553ab44bc8c7425cbff9f6756 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f236575553ab44bc8c7425cbff9f6756/terminal.json) |
+| 40286f782e8b42a1a99b60d2f748c2c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/40286f782e8b42a1a99b60d2f748c2c6/terminal.json) |
+| 0eda979b470047b7acaa0aba3e9773ba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0eda979b470047b7acaa0aba3e9773ba/terminal.json) |
+| 4fadfdfdabfd4b0dbbd9fdda6b22bda0 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4fadfdfdabfd4b0dbbd9fdda6b22bda0/terminal.json) |
+| ecc8aaff90b84b8aa1859f1803f5ee9b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ecc8aaff90b84b8aa1859f1803f5ee9b/terminal.json) |
+| 63b149b534934faa995473bc6aacda58 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63b149b534934faa995473bc6aacda58/terminal.json) |
+| d63759613cef425e82e9643662473a36 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d63759613cef425e82e9643662473a36/terminal.json) |
+| 2ab68b39406040859afd4032eae98179 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2ab68b39406040859afd4032eae98179/terminal.json) |
+| f2a2b37c3b044aebbe34a625a5ceb881 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f2a2b37c3b044aebbe34a625a5ceb881/terminal.json) |
+| 0bf50c7e5bdd4500ae328419d41d0081 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0bf50c7e5bdd4500ae328419d41d0081/terminal.json) |
+| 8726a05c16ef4a0cab7030e9d1965a63 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8726a05c16ef4a0cab7030e9d1965a63/terminal.json) |
+| 310383c3d8d142328bbc4fc7f5e51a91 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/310383c3d8d142328bbc4fc7f5e51a91/terminal.json) |
+| bec2cce359534bdba6788d4e4deb4c6c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bec2cce359534bdba6788d4e4deb4c6c/terminal.json) |
+| d19866bdea9749109fd00b0dcc4085e7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d19866bdea9749109fd00b0dcc4085e7/terminal.json) |
+| 0672b82699764987b59f901c4ffdf915 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0672b82699764987b59f901c4ffdf915/terminal.json) |
+| f235597bb5984b949eb2456ee5664ce4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f235597bb5984b949eb2456ee5664ce4/terminal.json) |
+| 6d16172c227d47bcafeeb0404eb68267 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d16172c227d47bcafeeb0404eb68267/terminal.json) |
+| d764abe357ac476dbcb733967dd16c73 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d764abe357ac476dbcb733967dd16c73/terminal.json) |
+| 2618b8dedb3d4dc28dfe9d44cda1bce2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2618b8dedb3d4dc28dfe9d44cda1bce2/terminal.json) |
+| 718c516f523c48bb83e3be07a28cbda0 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/718c516f523c48bb83e3be07a28cbda0/terminal.json) |
+| 9794cac657294e96a034a4496806f7ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9794cac657294e96a034a4496806f7ff/terminal.json) |
+| 2d0c1dd3d73740b48a29854b5c3ae256 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2d0c1dd3d73740b48a29854b5c3ae256/terminal.json) |
+| 4da610e3ee834b729b8ba9d4ee0478ba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4da610e3ee834b729b8ba9d4ee0478ba/terminal.json) |
+| 07fc13e52dce4a6ca20c0b84e0e638e9 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/07fc13e52dce4a6ca20c0b84e0e638e9/terminal.json) |
+| 0bbd316477b946bc9f146bf201c9ab92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0bbd316477b946bc9f146bf201c9ab92/terminal.json) |
+| 28f40a50bea642f6ab63aeec3ff9e7af | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/28f40a50bea642f6ab63aeec3ff9e7af/terminal.json) |
+| 597509fce6b446b7856cd5f310e01cb1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/597509fce6b446b7856cd5f310e01cb1/terminal.json) |
+| 525b510acd50482188266a1258cc2afe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/525b510acd50482188266a1258cc2afe/terminal.json) |
+| ad6405eb13f047049e4df70d7d70b97a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ad6405eb13f047049e4df70d7d70b97a/terminal.json) |
+| 0ace81bacce145bb9f190f60a5c42abc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0ace81bacce145bb9f190f60a5c42abc/terminal.json) |
+| 86843dff1bef47bb8354bbd8635054a4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/86843dff1bef47bb8354bbd8635054a4/terminal.json) |
+| 45dd3837b7b947a1ae08e7d71777173e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45dd3837b7b947a1ae08e7d71777173e/terminal.json) |
+| b74119d4a52448cca24d71c87c04c7ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b74119d4a52448cca24d71c87c04c7ec/terminal.json) |
+| a45344a7649b4899872cc1bc5b667218 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a45344a7649b4899872cc1bc5b667218/terminal.json) |
+| e09f3c67d9ab4b618c06f2ea5e3f51ca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e09f3c67d9ab4b618c06f2ea5e3f51ca/terminal.json) |
+| 06f72c9f2bc447de866682be81109d8f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/06f72c9f2bc447de866682be81109d8f/terminal.json) |
+| 6cae117ee2bb4cb2805d0601f24d7b25 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6cae117ee2bb4cb2805d0601f24d7b25/terminal.json) |
+| 69f7b7e7d19b49ff8987bc424497baca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/69f7b7e7d19b49ff8987bc424497baca/terminal.json) |
+| fba4fe14e4724d95b3f7ce243dd34d35 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fba4fe14e4724d95b3f7ce243dd34d35/terminal.json) |
+| 2bfd28b8f55c40ac972b08408725c534 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2bfd28b8f55c40ac972b08408725c534/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -322993,7 +323201,7 @@ python3 -B -c 'import ast,pathlib; [ast.parse(pathlib.Path(p).read_text(),filena
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 261ed7b5933b416e9732933b07a408ee</summary>
+<details><summary>engineering-command · FAILED · 261ed7b5933b416e9732933b07a408ee</summary>
 
 **Why:** Resume source archive queue with exactly one independently reviewed retry after confirmed abort and exact-key HEAD404
 
@@ -323037,9 +323245,9 @@ write('"'"'complete.json'"'"',{'"'"'status'"'"':'"'"'COMMANDS_COMPLETE_PENDING_P
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-04T11:23:05.905547+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-04T11:23:05.905547+00:00 · **UTC completion:** 2026-11-04T11:39:19.544966+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -323047,8 +323255,10 @@ write('"'"'complete.json'"'"',{'"'"'status'"'"':'"'"'COMMANDS_COMPLETE_PENDING_P
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', \"from pathlib import Path\\nimport json,hashlib,os,subprocess,time,uuid\\nr=Path.cwd();pkg=r/'evidence/qualification/selected-shard-archive-v2'\\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\\nplanpath=pkg/'source-execution-plan-v1.json';plan=json.loads(planpath.read_text());assert len(plan['jobs'])==36\\nprev=pkg/'executions/f695754eb66541028b28627b8632a21d';assert json.loads((prev/'stopped.json').read_text())['index']==0\\nassert len(list(prev.glob('*-started.json')))==1\\nfailed=pkg/'runs/source-build-shard-000/d37938de596140fe98801fe6624d3225'\\nf=json.loads((failed/'failed.json').read_text());a=json.loads((failed/'abort-result.json').read_text());head=r/'evidence/actions/9df410c4356c48f59b49b6f1fd8fc5e7/command.stdout.log';h=json.loads(head.read_text())\\nassert f['completion_attempted'] is False and a['status']=='ABORT_SUCCEEDED' and h['head_http_status']==404 and h['expected_account_verified'] is True\\nassert h['key']==f['key']==plan['jobs'][0]['key'] and h['bucket']==f['bucket']\\nidx=json.loads((pkg/'reviews/source-build-shards/index.json').read_text())\\nfor name,key in [('preserve_shard.py','writer_sha256'),('shard_manifest.py','validator_sha256'),('archive_core_shard.py','core_sha256')]:assert sha(pkg/name)==idx[key]\\nfor j in plan['jobs']:assert sha(r/j['review'])==j['review_sha256']\\nreview={'schema':'precompletion-multipart-recovery-review-v1','status':'ROOT_APPROVED_ONE_RETRY_AFTER_CONFIRMED_ABORT_AND_HEAD_404','reviewer':'root','independent_reviewer':'bounded_build_route','failed_run':str(failed.relative_to(r)),'failed_receipt_sha256':sha(failed/'failed.json'),'abort_receipt_sha256':sha(failed/'abort-result.json'),'head_action':'9df410c4356c48f59b49b6f1fd8fc5e7','head_stdout_sha256':sha(head),'bucket':h['bucket'],'key':h['key'],'source_plan_sha256':sha(planpath),'maximum_additional_attempts_for_shard_000':1,'other_shards_previously_attempted':False,'same_destination_required':True,'code_changes_authorized':False,'query_dispatch_authorized':False,'automatic_retry_authorized':False}\\nrp=pkg/'recovery/shard-000-retry-v1.json';rp.parent.mkdir(parents=True,exist_ok=True)\\nwith rp.open('x') as out:json.dump(review,out,indent=2,sort_keys=True);out.write('\\\\n');out.flush();os.fsync(out.fileno())\\noutdir=pkg/'executions'/uuid.uuid4().hex;outdir.mkdir(parents=True,exist_ok=False)\\ndef write(n,d):\\n with (outdir/n).open('x') as out:json.dump(d,out,indent=2,sort_keys=True);out.write('\\\\n');out.flush();os.fsync(out.fileno())\\nwrite('started.json',{'original_plan_sha256':sha(planpath),'recovery_review_sha256':sha(rp),'started_utc_ns':time.time_ns(),'jobs':36,'archive_only':True})\\nprint(str(outdir.relative_to(r)),flush=True)\\nfor i,j in enumerate(plan['jobs']):\\n write('%03d-started.json'%i,{'shard_index':i,'argv':j['argv'],'started_utc_ns':time.time_ns(),'attempt_kind':'ONE_REVIEWED_RETRY' if i==0 else 'FIRST_ATTEMPT'})\\n with (outdir/('%03d.stdout.log'%i)).open('w') as out,(outdir/('%03d.stderr.log'%i)).open('w') as err:\\n  result=subprocess.run(j['argv'],cwd=r,stdout=out,stderr=err)\\n write('%03d-terminal.json'%i,{'shard_index':i,'exit_code':result.returncode,'ended_utc_ns':time.time_ns()})\\n print(json.dumps({'index':i,'exit_code':result.returncode}),flush=True)\\n if result.returncode:\\n  write('stopped.json',{'index':i,'exit_code':result.returncode,'retry_authorized':False})\\n  raise SystemExit(result.returncode)\\nwrite('complete.json',{'status':'COMMANDS_COMPLETE_PENDING_PROOF_REVIEW','jobs':36,'ended_utc_ns':time.time_ns(),'campaign_admitted':False})\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/261ed7b5933b416e9732933b07a408ee/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/261ed7b5933b416e9732933b07a408ee/terminal.json)
 
 </details>
 
@@ -324684,7 +324894,7 @@ python3 -
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · fd55b1d964bb4e2888d6436c29222903</summary>
+<details><summary>engineering-command · SUCCEEDED · fd55b1d964bb4e2888d6436c29222903</summary>
 
 **Why:** Archive independently reviewed source-v3 shard 019
 
@@ -324696,9 +324906,9 @@ python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --m
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-04T11:35:57.367705+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-04T11:35:57.367705+00:00 · **UTC completion:** 2026-11-04T11:36:32.688735+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -324707,7 +324917,7 @@ python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --m
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/fd55b1d964bb4e2888d6436c29222903/started.json)
+[Machine receipt](capture-v10/evidence/actions/fd55b1d964bb4e2888d6436c29222903/terminal.json)
 
 </details>
 
@@ -324737,6 +324947,7452 @@ python3 -B -m unittest evidence.qualification.filesystem_device_rebind_v1.local_
 
 
 [Machine receipt](capture-v10/evidence/actions/812f8055568547f18eada26dac16ed7e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 932b091466fe4322a2bc278f4bdd1689</summary>
+
+**Why:** Verify rebind parent restoration dependencies across disjoint control-part rows without duplicating archive members
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py")
+s=p.read_text()
+s=s.replace('"'"'def check_control_transitive_asset_aliases(control_doc: dict) -> dict:'"'"', '"'"'def check_control_transitive_asset_aliases(control_doc: dict, row_union: dict | None = None) -> dict:'"'"')
+s=s.replace('"'"''"'"''"'"'    rows={x.get("path"):x for x in control_doc.get("rows",[]) if isinstance(x,dict)}
+    expected_parent='"'"''"'"''"'"','"'"''"'"''"'"'    rows=(row_union if row_union is not None else
+          {x.get("path"):x for x in control_doc.get("rows",[]) if isinstance(x,dict)})
+    expected_parent='"'"''"'"''"'"')
+s=s.replace('"'"'aliases=check_control_transitive_asset_aliases(part_b)'"'"', '"'"'aliases=check_control_transitive_asset_aliases(part_b,all_rows)'"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:07.969155+00:00 · **UTC completion:** 2026-11-04T11:36:07.991869+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/932b091466fe4322a2bc278f4bdd1689/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b6a5419b875e43acbc812617a333d598</summary>
+
+**Why:** Factor strict disjoint two-part row union checks for direct regression coverage
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py")
+s=p.read_text()
+marker='"'"''"'"''"'"'def _require_control_member_refs(all_rows: dict, descriptors: list[dict]) -> None:
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def _control_rows_union(part_docs: dict, control_index: dict) -> tuple[list[dict],dict]:
+    rows=[]
+    for part_id in ("candidate-v2-control-metadata-part-a","candidate-v2-control-metadata-part-b"):
+        doc=part_docs.get(part_id)
+        if not isinstance(doc,dict) or not isinstance(doc.get("rows"),list):
+            raise Pending("archive_identity:control_part_rows_missing:"+part_id)
+        rows.extend(doc["rows"])
+    by_path={}
+    for row in rows:
+        path=row.get("path") if isinstance(row,dict) else None
+        if not isinstance(path,str) or path in by_path:
+            raise Pending("archive_identity:control_part_duplicate_or_malformed_path")
+        by_path[path]=row
+    canonical=sorted([{"path":r["path"],"bytes":r["bytes"],"sha256":r["sha256"]} for r in rows],key=lambda x:x["path"])
+    union_sha=hashlib.sha256(json.dumps(canonical,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+    if (union_sha!=control_index.get("total_rows_sha256") or
+        control_index.get("total_file_count")!=len(by_path) or
+        control_index.get("total_source_bytes")!=sum(x["bytes"] for x in canonical)):
+        raise Pending("archive_identity:control_index_aggregate_union_mismatch")
+    return rows,by_path
+
+'"'"''"'"''"'"'
+s=s.replace(marker,helper+marker)
+old='"'"''"'"''"'"'    part_rows=[];part_docs={};part_summary=[]
+'"'"''"'"''"'"'
+s=s.replace(old,'"'"''"'"''"'"'    part_docs={};part_summary=[]
+'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'        part_rows.extend(rows);part_docs[part_id]=manifest
+'"'"''"'"''"'"','"'"''"'"''"'"'        part_docs[part_id]=manifest
+'"'"''"'"''"'"')
+a=s.index('"'"'    all_rows={}'"'"',s.index('"'"'def check_archive_identity_closure'"'"'))
+b=s.index('"'"'    if current_candidate is None:'"'"',a)
+s=s[:a]+'"'"''"'"''"'"'    _part_rows,all_rows=_control_rows_union(part_docs,control_index)
+'"'"''"'"''"'"'+s[b:]
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:26.742420+00:00 · **UTC completion:** 2026-11-04T11:36:26.764960+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b6a5419b875e43acbc812617a333d598/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f4d0af122f6e4f71b9b5902261e022ae</summary>
+
+**Why:** Correct source-only v2 test expectations for the versioned APPROVED_V2 status and CLI option spelling.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:31.179717+00:00 · **UTC completion:** 2026-11-04T11:36:31.201668+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f4d0af122f6e4f71b9b5902261e022ae/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1265494840fb4fc3b2961fa2fb403f24</summary>
+
+**Why:** Run isolated v2 issuer source tests and CLI help only; no real candidate preparation, canonical receipt, gate, or cloud action.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/test_issuer.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:31.948225+00:00 · **UTC completion:** 2026-11-04T11:36:32.072881+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1265494840fb4fc3b2961fa2fb403f24/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7ad95288b0cc4d80a33f2d26b04bf753</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 020
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 20 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-020/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:33.554228+00:00 · **UTC completion:** 2026-11-04T11:36:49.395432+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7ad95288b0cc4d80a33f2d26b04bf753/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d1bd8b27c7cf4838a0477bdfa51290a1</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 021
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 21 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-021/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:50.211588+00:00 · **UTC completion:** 2026-11-04T11:37:30.631402+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d1bd8b27c7cf4838a0477bdfa51290a1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e27892e77f2442229bcb35df8a0aaa55</summary>
+
+**Why:** Test control-v4 disjoint member union, duplicate rejection, and aggregate digest/count binding
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py")
+s=p.read_text()
+marker='"'"''"'"''"'"'    def test_actual_global_source_build_authority_is_bound_to_device_transition(self):
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'    def test_control_part_union_is_exact_disjoint_and_index_hash_bound(self):
+        import hashlib
+        ns=self._module()
+        rows=[{"path":"a.json","bytes":2,"sha256":"a"*64},{"path":"b.json","bytes":3,"sha256":"b"*64}]
+        canon=sorted(rows,key=lambda x:x["path"])
+        digest=hashlib.sha256(json.dumps(canon,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+        parts={"candidate-v2-control-metadata-part-a":{"rows":[rows[0]]},
+          "candidate-v2-control-metadata-part-b":{"rows":[rows[1]]}}
+        index={"total_rows_sha256":digest,"total_file_count":2,"total_source_bytes":5}
+        got,by=ns["_control_rows_union"](parts,index)
+        self.assertEqual(len(got),2);self.assertEqual(set(by),{"a.json","b.json"})
+        with self.assertRaises(ns["Pending"]):
+            ns["_control_rows_union"]({"candidate-v2-control-metadata-part-a":{"rows":[rows[0]]},
+              "candidate-v2-control-metadata-part-b":{"rows":[rows[0]]}},index)
+        bad=dict(index,total_rows_sha256="0"*64)
+        with self.assertRaises(ns["Pending"]):ns["_control_rows_union"](parts,bad)
+        bad=dict(index,total_file_count=3)
+        with self.assertRaises(ns["Pending"]):ns["_control_rows_union"](parts,bad)
+
+'"'"''"'"''"'"'
+s=s.replace(marker,new+marker)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:36:56.503976+00:00 · **UTC completion:** 2026-11-04T11:36:56.526676+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e27892e77f2442229bcb35df8a0aaa55/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 32bffcffb00348af843e1a19f9d7dde7</summary>
+
+**Why:** Run candidate-v2 device rebind, archive closure and control union fixture tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:01.860026+00:00 · **UTC completion:** 2026-11-04T11:37:03.849522+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/32bffcffb00348af843e1a19f9d7dde7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5b50ec706b154dc595712f8ee745e31f</summary>
+
+**Why:** Correct v2 documentation paths/statuses and make the receipt accurately reflect v2 approval status; preserve issuer behavior and rollback.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:15.549151+00:00 · **UTC completion:** 2026-11-04T11:37:15.572206+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5b50ec706b154dc595712f8ee745e31f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · db9df96af1484ac5b5047a2b28976f87</summary>
+
+**Why:** Run final isolated v2 issuer source tests and CLI help only; no real candidate preparation, canonical receipt, gate, or cloud action.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/test_issuer.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:16.347293+00:00 · **UTC completion:** 2026-11-04T11:37:16.509033+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/db9df96af1484ac5b5047a2b28976f87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8efa956e22dc41da99e99708d7b16fc0</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 022
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 22 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-022/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:31.455421+00:00 · **UTC completion:** 2026-11-04T11:37:47.797428+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8efa956e22dc41da99e99708d7b16fc0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b1ec361c913e4b71b252d4d23dc2c4ff</summary>
+
+**Why:** Require fixed account and selected-shard-v2 key namespace for both control archives
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'        if item.get("manifest_path")!=manifest_rel or item.get("review_index_path")!=review_index_rel:
+            raise Refusal("CONTROL_INDEX_PATH_MISMATCH:"+part_id)
+'"'"''"'"''"'"','"'"''"'"''"'"'        if (item.get("manifest_path")!=manifest_rel or item.get("review_index_path")!=review_index_rel or
+            item.get("destination_bucket")!=EXPECTED_ACCOUNT_BUCKET or
+            not isinstance(item.get("destination_key"),str) or
+            not item["destination_key"].startswith(SELECTED_PREFIX+"/v2/")):
+            raise Refusal("CONTROL_INDEX_PATH_OR_DESTINATION_MISMATCH:"+part_id)
+'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:37.152764+00:00 · **UTC completion:** 2026-11-04T11:37:37.174637+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b1ec361c913e4b71b252d4d23dc2c4ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 53106f116ef14e0bb21b8df86c946882</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 023
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 23 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-023/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:48.599197+00:00 · **UTC completion:** 2026-11-04T11:38:01.280656+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/53106f116ef14e0bb21b8df86c946882/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cc532be73fd4462c9571ad9e21fa5ee6</summary>
+
+**Why:** Independently verify control-part build/device identity, exact caps, approved buckets and aggregate index totals
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'    if set(part_by)!={"candidate-v2-control-metadata-part-a","candidate-v2-control-metadata-part-b"}:
+        raise Pending("archive_identity:control_index_part_set_mismatch")
+    part_docs={};part_summary=[]
+'"'"''"'"''"'"','"'"''"'"''"'"'    if set(part_by)!={"candidate-v2-control-metadata-part-a","candidate-v2-control-metadata-part-b"}:
+        raise Pending("archive_identity:control_index_part_set_mismatch")
+    if (control_index.get("total_file_count")!=sum(x.get("file_count",-1) for x in parts) or
+        control_index.get("total_source_bytes")!=sum(x.get("source_bytes",-1) for x in parts) or
+        control_index.get("total_file_count",0)>1200):
+        raise Pending("archive_identity:control_index_declared_totals_mismatch")
+    part_docs={};part_summary=[]
+'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'        if total!=entry.get("source_bytes") or manifest.get("raw_bytes")!=total or total>384*1024*1024:
+            raise Pending("archive_identity:control_part_byte_cap_mismatch:"+str(part_id))
+'"'"''"'"''"'"','"'"''"'"''"'"'        if total!=entry.get("source_bytes") or manifest.get("raw_bytes")!=total or total>384*1024*1024:
+            raise Pending("archive_identity:control_part_byte_cap_mismatch:"+str(part_id))
+        if (manifest.get("global_manifest_path")!=SOURCE_BUILD_GLOBAL_PATH or
+            manifest.get("global_manifest_file_sha256")!=DEVICE_NEW_GLOBAL_SHA256 or
+            manifest.get("global_manifest_sha256")!=DEVICE_NEW_GLOBAL_CONTENT_SHA256 or
+            manifest.get("source_identity")!=g.get("source_root") or
+            manifest.get("source_freeze_sha256")!=pins["source_freeze_sha256"] or
+            manifest.get("build_manifest_sha256")!=pins["build_manifest_sha256"] or
+            manifest.get("source_identity_sha256")!=_canonical_digest(g.get("source_root",{}))):
+            raise Pending("archive_identity:control_part_global_identity_mismatch:"+str(part_id))
+        if any(type(x.get("dev")) is not int or x.get("dev")!=DEVICE_NEW_DEV for x in rows if isinstance(x,dict)):
+            raise Pending("archive_identity:control_part_source_device_mismatch:"+str(part_id))
+'"'"''"'"''"'"')
+# Require approved destination namespace alongside index fields in part review check.
+s=s.replace('"'"''"'"''"'"'            review.get("destination_bucket")!=entry.get("destination_bucket") or
+            review.get("destination_key")!=entry.get("destination_key")):'"'"''"'"''"'"','"'"''"'"''"'"'            review.get("destination_bucket")!="harsh-lambda-full-v1-356764711652" or
+            entry.get("destination_bucket")!="harsh-lambda-full-v1-356764711652" or
+            not isinstance(entry.get("destination_key"),str) or
+            not entry["destination_key"].startswith("campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/") or
+            review.get("destination_key")!=entry.get("destination_key")):'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:37:56.245164+00:00 · **UTC completion:** 2026-11-04T11:37:56.267487+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cc532be73fd4462c9571ad9e21fa5ee6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e33eef687c1c4bd7b7cc0cb4e8b2c821</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 024
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 24 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-024/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:38:02.033217+00:00 · **UTC completion:** 2026-11-04T11:39:16.885772+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', 'evidence/qualification/selected-shard-archive-v2/preserve_shard.py', '--manifest', 'evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json', '--shard-index', '24', '--review', 'evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-024/root-review.json', '--execute-reviewed']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e33eef687c1c4bd7b7cc0cb4e8b2c821/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0ef600ea6cf74f8580b796879673f2f8</summary>
+
+**Why:** Run final candidate-v2 validation tests after strict part identity checks
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:38:02.678791+00:00 · **UTC completion:** 2026-11-04T11:38:04.674542+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0ef600ea6cf74f8580b796879673f2f8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 75240d0ac25c4c91ba6767ce30c31b9c</summary>
+
+**Why:** Independently verify issuer v2 differs only by versioned paths review schema and stronger path pin; no qualification issuance
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,os
+r=Path.cwd();base=r/'"'"'evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2'"'"'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert sha(base/'"'"'issuer.py'"'"')=='"'"'95cbca22c52ac2fffb97c66b6ec123d641fd25255f056b051099ee7da6dc5a04'"'"'
+assert sha(base/'"'"'test_issuer.py'"'"')=='"'"'030968a8a666e19268c35a00748c048aa1bdaf61e538ef90fa1e115bbbd6e20b'"'"'
+old=r/'"'"'evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1/issuer.py'"'"'
+new=(base/'"'"'issuer.py'"'"').read_text();source=old.read_text()
+expected=source.replace('"'"'VALIDATOR_REL = "evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/validate_candidate.py"'"'"','"'"'VALIDATOR_REL = "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py"\nPINNED_VALIDATOR_REL = "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py"'"'"').replace('"'"'ISSUER_REL = "evidence/qualification/repaired-instrument-linux-admission-v1/local-qualification-issuer-v1/issuer.py"'"'"','"'"'ISSUER_REL = "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/issuer.py"'"'"').replace('"'"'    path = _safe_file(root, VALIDATOR_REL)\n    spec ='"'"','"'"'    if VALIDATOR_REL != PINNED_VALIDATOR_REL:\n        raise Refusal("CANDIDATE_VALIDATOR_PATH_PIN_MISMATCH")\n    path = _safe_file(root, PINNED_VALIDATOR_REL)\n    spec ='"'"').replace('"'"'local-pinned-x86-qualification-independent-review-v1'"'"','"'"'local-pinned-x86-qualification-independent-review-v2'"'"').replace('"'"'"PENDING_ROOT_REVIEW"'"'"','"'"'"PENDING_ROOT_REVIEW_V2"'"'"').replace('"'"'expected["status"] = "APPROVED"'"'"','"'"'expected["status"] = "APPROVED_V2"'"'"').replace('"'"'"independent_review": {"status": "APPROVED",'"'"','"'"'"independent_review": {"status": "APPROVED_V2",'"'"')
+assert expected==new,'"'"'Unexpected issuer behavioral difference'"'"'
+tests=r/'"'"'evidence/actions/db9df96af1484ac5b5047a2b28976f87/command.stderr.log'"'"'
+assert '"'"'Ran 11 tests'"'"' in tests.read_text() and '"'"'OK'"'"' in tests.read_text()
+report={'"'"'schema'"'"':'"'"'qualification-issuer-v2-source-review-v1'"'"','"'"'status'"'"':'"'"'ROOT_SOURCE_REVIEWED_NOT_ISSUANCE_APPROVAL'"'"','"'"'reviewer'"'"':'"'"'root'"'"','"'"'issuer_sha256'"'"':sha(base/'"'"'issuer.py'"'"'),'"'"'test_sha256'"'"':sha(base/'"'"'test_issuer.py'"'"'),'"'"'old_issuer_sha256'"'"':sha(old),'"'"'test_action'"'"':'"'"'db9df96af1484ac5b5047a2b28976f87'"'"','"'"'review_scope'"'"':'"'"'Exact textual behavioral delta against reviewed v1: new validator/issuer paths plus fixed path guard and versioned review schema/status only'"'"','"'"'all_memory_identity_and_current_build_checks_retained'"'"':True,'"'"'self_source_hash_review_retained'"'"':True,'"'"'canonical_history_atomic_replace_and_rollback_retained'"'"':True,'"'"'real_candidate_prepared'"'"':False,'"'"'canonical_receipt_written'"'"':False,'"'"'gate_update_authorized'"'"':False,'"'"'cloud_called'"'"':False}
+out=base/'"'"'root-source-review-v1.json'"'"'
+with out.open('"'"'x'"'"') as f:json.dump(report,f,indent=2,sort_keys=True);f.write('"'"'\n'"'"');f.flush();os.fsync(f.fileno())
+print(json.dumps({'"'"'path'"'"':str(out.relative_to(r)),'"'"'sha256'"'"':sha(out),'"'"'status'"'"':report['"'"'status'"'"']}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:39:42.918501+00:00 · **UTC completion:** 2026-11-04T11:39:42.946447+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/75240d0ac25c4c91ba6767ce30c31b9c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cd529ee17f9c47f097dc41161d2b94d1</summary>
+
+**Why:** Create the source-only exact two-part control-v4 manifest and index generator with fixed refs, current-device inventory, and archive caps
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path('"'"'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py'"'"'); p.write_text("#!/usr/bin/env python3\n\"\"\"Prepare two exact, local-only control-v4 archive inventories; never upload.\"\"\"\nfrom __future__ import annotations\nimport hashlib,json,os,stat,sys,uuid\nfrom pathlib import Path,PurePosixPath\nimport importlib.util\n\nROOT=Path(__file__).resolve().parents[4]\nHERE=Path(__file__).resolve().parent\nCONTROL=Path(\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\")\nBASE_CONTROL=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json\")\nBASE_CANDIDATE=Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json\")\nGLOBAL=Path(\"evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json\")\nTRANSITION=Path(\"evidence/qualification/filesystem-device-rebind-v1/device-transition-receipt-v1.json\")\nACCOUNT_BUCKET=\"harsh-lambda-full-v1-356764711652\"\nPREFIX=\"campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/control\"\nPARTS={\n \"a\":{\"part_id\":\"candidate-v2-control-metadata-part-a\",\n      \"manifest_path\":(CONTROL/\"manifest-part-a.json\").as_posix(),\n      \"review_index_path\":\"evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/index.json\"},\n \"b\":{\"part_id\":\"candidate-v2-control-metadata-part-b\",\n      \"manifest_path\":(CONTROL/\"manifest-part-b.json\").as_posix(),\n      \"review_index_path\":\"evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/index.json\"}}\nROOT_REVIEWS={\n \"a\":\"evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/root-review.json\",\n \"b\":\"evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/root-review.json\"}\nRAW_PLAN=\"evidence/qualification/filesystem-device-rebind-v1/raw-archive-execution-plan-v1.json\"\nSOURCE_INDEX=\"evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/index.json\"\nSOURCE_PLAN=\"evidence/qualification/selected-shard-archive-v2/source-execution-plan-v1.json\"\nMAX_ROWS=600\nMAX_BYTES=384*1024*1024\n\nclass Refusal(RuntimeError): pass\n\ndef safe(rel: str) -> Path:\n    p=PurePosixPath(rel)\n    if not rel or p.is_absolute() or any(x in (\"\",\".\",\"..\") for x in p.parts) or any(x.casefold() in {\"reserve\",\"sealed-reserve\",\"sealed_reserve\"} for x in p.parts):\n        raise Refusal(\"UNSAFE_PATH:\"+rel)\n    base=ROOT.resolve(strict=True); out=base\n    for part in p.parts:\n        out=out/part\n        st=out.lstat()\n        if stat.S_ISLNK(st.st_mode): raise Refusal(\"SYMLINK_PATH:\"+rel)\n    st=out.stat()\n    if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or not out.resolve(strict=True).is_relative_to(base):\n        raise Refusal(\"NOT_PRIVATE_REGULAR_FILE:\"+rel)\n    return out\n\ndef digest_file(path: Path) -> tuple[int,str]:\n    before=path.lstat()\n    if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1: raise Refusal(\"UNSAFE_HASH_TARGET\")\n    h=hashlib.sha256();n=0\n    with path.open(\"rb\") as f:\n        opened=os.fstat(f.fileno())\n        if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns):\n            raise Refusal(\"CHANGED_BEFORE_HASH\")\n        for block in iter(lambda:f.read(1024*1024),b\"\"):\n            h.update(block);n+=len(block)\n        after=os.fstat(f.fileno())\n    now=path.lstat()\n    if n!=before.st_size or (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns,after.st_nlink)!=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns,before.st_nlink) or (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns,now.st_ctime_ns,now.st_nlink)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns,after.st_nlink):\n        raise Refusal(\"CHANGED_DURING_HASH\")\n    return n,h.hexdigest()\n\ndef file_row(rel: str) -> dict:\n    path=safe(rel);size,sha=digest_file(path);st=path.stat()\n    return {\"path\":rel,\"bytes\":size,\"sha256\":sha,\"dev\":st.st_dev,\"inode\":st.st_ino,\n      \"mode\":stat.S_IMODE(st.st_mode),\"mtime_ns\":st.st_mtime_ns,\"ctime_ns\":st.st_ctime_ns,\n      \"nlink\":st.st_nlink,\"kind\":\"regular\"}\n\ndef canonical_sha(value) -> str:\n    raw=json.dumps(value,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=False).encode()\n    return hashlib.sha256(raw).hexdigest()\n\ndef rows_hash(rows: list[dict]) -> str:\n    return canonical_sha(rows)\n\ndef _load_module():\n    rel=\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py\"\n    spec=importlib.util.spec_from_file_location(\"candidate_v2_assembler\",safe(rel))\n    if spec is None or spec.loader is None: raise Refusal(\"ASSEMBLER_IMPORT_FAILED\")\n    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod\n\ndef _add(rows: dict, rel: str) -> None:\n    row=file_row(rel)\n    existing=rows.get(rel)\n    if existing is not None and existing!=row:\n        raise Refusal(\"DUPLICATE_PATH_IDENTITY_CONFLICT:\"+rel)\n    rows[rel]=row\n\ndef _verify_predecessor_rows(base: dict) -> list[dict]:\n    rows=[]\n    for old in base.get(\"rows\",[]):\n        if not isinstance(old,dict): raise Refusal(\"BASE_ROW_MALFORMED\")\n        rel=old.get(\"path\")\n        current=file_row(rel)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n        if any(current.get(k)!=v for k,v in old.items() if k!=\"dev\"):\n            raise Refusal(\"BASE_ROW_CHANGED_BEYOND_DEVICE:\"+str(rel))\n        rows.append(current)\n    if len(rows)!=433 or len({x[\"path\"] for x in rows})!=433:\n        raise Refusal(\"BASE_ROW_SET_MISMATCH\")\n    return sorted(rows,key=lambda x:x[\"path\"])\n\ndef _add_ref(rows: dict, ref: dict) -> None:\n    if not isinstance(ref,dict) or not isinstance(ref.get(\"path\"),str): raise Refusal(\"REFERENCE_ROW_INVALID\")\n    current=file_row(ref[\"path\"])\n    if current[\"bytes\"]!=ref.get(\"bytes\") or current[\"sha256\"]!=ref.get(\"sha256\"):\n        raise Refusal(\"REFERENCE_ROW_DIGEST_MISMATCH:\"+ref[\"path\"])\n    _add(rows,ref[\"path\"])\n\ndef build_inventory(root: Path=ROOT) -> dict:\n    global_doc=json.loads(safe(GLOBAL.as_posix()).read_text())\n    base=json.loads(safe(BASE_CONTROL.as_posix()).read_text())\n    candidate=json.loads(safe(BASE_CANDIDATE.as_posix()).read_text())\n    transition=json.loads(safe(TRANSITION.as_posix()).read_text())\n    if transition.get(\"status\")!=\"DRAFT_DEVICE_REBIND_REQUIRES_ROOT_REVIEW\":\n        raise Refusal(\"TRANSITION_STATE\")\n    if base.get(\"schema\")!=\"selected-control-metadata-archive-manifest-v1\" or base.get(\"row_count\")!=433:\n        raise Refusal(\"PREDECESSOR_CONTROL_SCHEMA\")\n    assembler=_load_module()\n    plan_tuple=assembler._raw_plan_metadata(root)\n    source_rows=assembler._selected_shards(root,global_doc,require_proofs=True)\n    raw_archives=assembler._raw_archives(root,plan_tuple)\n    if len(source_rows)!=36 or len(raw_archives)!=10:\n        raise Refusal(\"REQUIRED_ARCHIVE_PROOF_SET\")\n    base_rows=_verify_predecessor_rows(base)\n    base_by={x[\"path\"]:x for x in base_rows}\n\n    # Preserve all 433 predecessor control members in Part A, changing st_dev only.\n    a_rows={x[\"path\"]:x for x in base_rows}\n    a_refs=[dict(x) for x in base.get(\"candidate_reference_coverage\",[])]\n    if len(a_refs)!=43 or base.get(\"candidate_reference_count\")!=43:\n        raise Refusal(\"FROZEN_CANDIDATE_REFERENCE_SET\")\n    for ref in a_refs:\n        _add_ref(a_rows,ref)\n    if candidate.get(\"categories\",{}).get(\"archive_identity\",{}).get(\"reports\")!=[]:\n        raise Refusal(\"BASE_CANDIDATE_ALREADY_HAS_ARCHIVE_IDENTITY\")\n\n    # Part B holds finite rebind, source-shard, raw-output, code, and proof metadata.\n    b_rows={}\n    mandatory=[\n      TRANSITION.as_posix(),\n      \"evidence/qualification/filesystem-device-rebind-v1/root-rederivation-review-v1.json\",\n      \"evidence/qualification/filesystem-device-rebind-v1/root-generated-transition-review-v1.json\",\n      \"evidence/qualification/filesystem-device-rebind-v1/source-build-rebind-derivation-v1.json\",\n      \"evidence/qualification/filesystem-device-rebind-v1/generate_rebind_v1.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/parent-restore-map-v2.json\",\n      \"evidence/qualification/filesystem-device-rebind-v1/raw-archive-execution-plan-v1.json\",\n      \"evidence/qualification/filesystem-device-rebind-v1/raw-eight-proof-review-v1.json\",\n      GLOBAL.as_posix(),SOURCE_INDEX,SOURCE_PLAN,RAW_PLAN,\n      \"evidence/qualification/selected-shard-archive-v2/shard_manifest.py\",\n      \"evidence/qualification/selected-shard-archive-v2/preserve_shard.py\",\n      \"evidence/qualification/selected-shard-archive-v2/archive_core_shard.py\",\n      \"python/actions.py\"]\n    for rel in mandatory:_add(b_rows,rel)\n    # Include all reviewed source manifests, root reviews, and completed remote proofs.\n    for desc in source_rows:\n        for name in (\"source_inventory\",\"root_review\",\"remote_proof\"):_add_ref(b_rows,desc[name])\n    # Include output manifests/reviews/full-GET receipts and the native Q6 archive evidence refs.\n    for desc in raw_archives:\n        for name in (\"source_inventory\",\"root_review\",\"remote_proof\",\"archive_file\",\"receipt\"):_add_ref(b_rows,desc[name])\n    # Include exact 8 raw rebind inputs and their root approvals, plus their review-input snapshots.\n    generated=json.loads(safe(\"evidence/qualification/filesystem-device-rebind-v1/root-generated-transition-review-v1.json\").read_text())\n    for item in generated.get(\"raw_archives\",[]):\n        for name in (\"manifest\",\"review_input\",\"root_review\"):_add_ref(b_rows,item[name])\n    # Include all v2 consumer/assembler/issuer source, tests, and concise operating notes.\n    owned=[\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_assemble.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_device_rebind.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/issuer.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/test_issuer.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/README.md\"]\n    for rel in owned:_add(b_rows,rel)\n    # Carry a current-device parent restore alias while preserving the prior map unchanged.\n    aliases=[]\n    for old in base.get(\"transitive_reference_coverage\",{}).get(\"asset_restoration_aliases\",[]):\n        item=dict(old)\n        if item.get(\"logical_path\")==\"evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2\":\n            item[\"restore_map_path\"]=\"evidence/qualification/filesystem-device-rebind-v1/parent-restore-map-v2.json\"\n        aliases.append(item)\n    for row in (a_rows.values()):\n        if row[\"path\"] in b_rows:\n            if row!=b_rows[row[\"path\"]]: raise Refusal(\"CONTROL_PART_DUPLICATE_IDENTITY_CONFLICT:\"+row[\"path\"])\n            del b_rows[row[\"path\"]]\n    # Combined rows must be unique and remain within independent shard limits.\n    part_rows={\"a\":sorted(a_rows.values(),key=lambda x:x[\"path\"]),\n               \"b\":sorted(b_rows.values(),key=lambda x:x[\"path\"])}\n    for part,rows in part_rows.items():\n        if not rows or len(rows)>600 or sum(x[\"bytes\"] for x in rows)>384*1024*1024:\n            raise Refusal(f\"CONTROL_PART_LIMIT:{part}:{len(rows)}:{sum(x['"'"'bytes'"'"'] for x in rows)}\")\n    union=sorted([x for rows in part_rows.values() for x in rows],key=lambda x:x[\"path\"])\n    if len({x[\"path\"] for x in union})!=len(union):\n        raise Refusal(\"CONTROL_PARTS_NOT_DISJOINT\")\n    base_refs={x[\"path\"]:(x[\"bytes\"],x[\"sha256\"]) for x in base.get(\"candidate_reference_coverage\",[])}\n    if any({x[\"path\"]:(x[\"bytes\"],x[\"sha256\"]) for x in part_rows[\"a\"]}.get(path)!=identity for path,identity in base_refs.items()):\n        raise Refusal(\"CANDIDATE_REFERENCE_MISSING_FROM_PART_A\")\n\n    global_row=file_row(GLOBAL.as_posix())\n    source_identity=global_doc.get(\"source_root\")\n    common={\"schema\":\"selected-control-metadata-archive-manifest-v1\",\n      \"status\":\"LOCAL_SELECTED_CONTROL_INVENTORY_ONLY_NOT_ARCHIVED\",\"source_rel\":\".\",\n      \"archive_proof_required\":True,\"canonical_receipt_written\":False,\"main_campaign_admitted\":False,\n      \"unresolved_candidate_references\":[],\"global_manifest_path\":GLOBAL.as_posix(),\n      \"global_manifest_file_sha256\":global_row[\"sha256\"],\"global_manifest_sha256\":global_doc[\"content_sha256\"],\n      \"source_identity\":source_identity,\"source_root\":source_identity,\n      \"source_identity_sha256\":canonical_sha(source_identity),\n      \"source_freeze_sha256\":global_doc[\"source_freeze\"][\"sha256\"],\n      \"build_manifest_sha256\":global_doc[\"build_manifest\"][\"sha256\"],\n      \"artifacts_count\":global_doc[\"artifacts_count\"],\"artifacts_sha256\":global_doc[\"artifacts_sha256\"],\n      \"source_mapping_count\":global_doc[\"source_mapping_count\"],\"source_mappings_sha256\":global_doc[\"source_mappings_sha256\"]}\n    docs={}\n    for letter in (\"a\",\"b\"):\n        spec=PARTS[letter];rows=part_rows[letter];raw_bytes=sum(x[\"bytes\"] for x in rows)\n        doc={**common,\"shard_id\":spec[\"part_id\"],\"shard_index\":None,\"rows\":rows,\n          \"row_count\":len(rows),\"raw_bytes\":raw_bytes,\"rows_sha256\":rows_hash(rows),\n          \"candidate_reference_coverage\":a_refs if letter==\"a\" else [],\n          \"candidate_reference_count\":len(a_refs) if letter==\"a\" else 0,\n          \"transitive_reference_coverage\":{\"asset_restoration_aliases\":aliases if letter==\"b\" else [],\n            \"protected_unarchived_dependencies\":[],\"coverage_state\":\"COMPLETE_FINITE_SELECTED_METADATA\",\n            \"source\":\"device-rebind-v2-control-preparation\"})\n        if letter==\"a\":\n            doc.update({\"candidate_input_path\":base[\"candidate_input_path\"],\n              \"candidate_input_sha256\":base[\"candidate_input_sha256\"],\"classification\":base.get(\"classification\"),\n              \"transitive_reference_coverage\":base.get(\"transitive_reference_coverage\",{})})\n        docs[letter]=doc\n    return {\"docs\":docs,\"rows\":part_rows,\"global\":global_doc,\"base\":base,\"transition\":transition}\n\ndef build_index(docs:dict,rows:dict,index_key_nonce: str|None=None) -> dict:\n    nonce=index_key_nonce or uuid.uuid4().hex\n    parts=[]\n    for letter in (\"a\",\"b\"):\n        spec=PARTS[letter];doc=docs[letter];manifest_sha=canonical_sha(doc)\n        # Destination is unique and fixed to this archive namespace before index hashing.\n        key=f\"{PREFIX}/{spec['"'"'part_id'"'"']}/{manifest_sha}/{nonce}/{spec['"'"'part_id'"'"']}.tar.gz\"\n        parts.append({\"part_id\":spec[\"part_id\"],\"manifest_path\":spec[\"manifest_path\"],\n          \"review_index_path\":spec[\"review_index_path\"],\"file_count\":doc[\"row_count\"],\n          \"source_bytes\":doc[\"raw_bytes\"],\"manifest_sha256\":manifest_sha,\"rows_sha256\":doc[\"rows_sha256\"],\n          \"destination_bucket\":ACCOUNT_BUCKET,\"destination_key\":key})\n    union=sorted([row for letter in (\"a\",\"b\") for row in rows[letter]],key=lambda x:x[\"path\"])\n    return {\"schema\":\"filesystem-device-rebind-control-v4-index-v1\",\n      \"status\":\"LOCAL_TWO_PART_CONTROL_CLOSURE_NOT_ARCHIVED\",\n      \"transition_receipt\":{\"path\":TRANSITION.as_posix(),\"sha256\":hashlib.sha256(safe(TRANSITION.as_posix()).read_bytes()).hexdigest()},\n      \"parts\":parts,\"total_file_count\":len(union),\"total_source_bytes\":sum(x[\"bytes\"] for x in union),\n      \"total_rows_sha256\":rows_hash(union),\"cloud_called\":False,\"main_campaign_admitted\":False}\n\ndef _exclusive_write(path:Path,raw:bytes):\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,\"O_NOFOLLOW\",0),0o600)\n    with os.fdopen(fd,\"wb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n\ndef prepare() -> dict:\n    result=build_inventory()\n    docs=result[\"docs\"];rows=result[\"rows\"]\n    index=build_index(docs,rows)\n    root=ROOT/CONTROL\n    root.mkdir(parents=True,exist_ok=True)\n    outputs=[]\n    for letter in (\"a\",\"b\"):\n        path=ROOT/PARTS[letter][\"manifest_path\"]\n        if path.exists() or path.is_symlink():raise Refusal(\"CONTROL_MANIFEST_ALREADY_EXISTS:\"+str(path))\n        raw=(json.dumps(docs[letter],sort_keys=True,indent=2,allow_nan=False)+\"\\n\").encode()\n        _exclusive_write(path,raw);outputs.append({\"path\":PARTS[letter][\"manifest_path\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\n    index_path=ROOT/CONTROL/\"index.json\"\n    if index_path.exists() or index_path.is_symlink():raise Refusal(\"CONTROL_INDEX_ALREADY_EXISTS\")\n    raw=(json.dumps(index,sort_keys=True,indent=2,allow_nan=False)+\"\\n\").encode()\n    _exclusive_write(index_path,raw);outputs.append({\"path\":index_path.relative_to(ROOT).as_posix(),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\n    dfd=os.open(root,os.O_RDONLY)\n    try:os.fsync(dfd)\n    finally:os.close(dfd)\n    return {\"status\":\"DRAFT_TWO_PART_CONTROL_METADATA_NOT_ARCHIVED\",\"outputs\":outputs,\n      \"file_counts\":{k:len(v) for k,v in rows.items()},\n      \"raw_bytes\":{k:sum(x[\"bytes\"] for x in v) for k,v in rows.items()},\n      \"cloud_called\":False,\"archive_upload_performed\":False,\"candidate_issued\":False}\n\ndef main():\n    try:print(json.dumps(prepare(),sort_keys=True))\n    except (Refusal,OSError,ValueError,KeyError) as exc:\n        print(json.dumps({\"status\":\"REFUSED\",\"reason\":str(exc),\"cloud_called\":False,\"archive_upload_performed\":False},sort_keys=True),file=sys.stderr)\n        return 2\n    return 0\n\nif __name__==\"__main__\":raise SystemExit(main())\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:40:56.919674+00:00 · **UTC completion:** 2026-11-04T11:40:56.942586+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cd529ee17f9c47f097dc41161d2b94d1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3fe2ae4beae54142bc11e03190468da5</summary>
+
+**Why:** Bind control index to raw manifest byte hashes, matching the selected-shard writer's expected identity
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'    for letter in ("a","b"):
+        spec=PARTS[letter];doc=docs[letter];manifest_sha=canonical_sha(doc)
+'"'"''"'"''"'"','"'"''"'"''"'"'    for letter in ("a","b"):
+        spec=PARTS[letter];doc=docs[letter]
+        manifest_raw=(json.dumps(doc,sort_keys=True,indent=2,allow_nan=False)+"\\n").encode()
+        manifest_sha=hashlib.sha256(manifest_raw).hexdigest()
+'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py",
+'"'"''"'"''"'"','"'"''"'"''"'"'      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py",
+      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py",
+'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:41:44.949553+00:00 · **UTC completion:** 2026-11-04T11:41:44.973062+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3fe2ae4beae54142bc11e03190468da5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 852803673ed14d098f2a17ea5f8c42f2</summary>
+
+**Why:** Add local fixture tests for control-v4 index hashes, disjoint totals, stable rows and unsafe paths
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path('"'"'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py'"'"'); p.write_text("import importlib.util\nimport json\nimport tempfile\nimport unittest\nfrom pathlib import Path\n\nSCRIPT=Path(__file__).with_name(\"prepare_control_v4.py\")\nspec=importlib.util.spec_from_file_location(\"prepare_control_v4\",SCRIPT)\nprep=importlib.util.module_from_spec(spec);spec.loader.exec_module(prep)\n\nclass ControlV4GeneratorTests(unittest.TestCase):\n    def test_index_uses_raw_manifest_hash_and_exact_part_totals(self):\n        docs={};rows={}\n        for letter,part_id,path in ((\"a\",\"candidate-v2-control-metadata-part-a\",\"a.json\"),\n                                   (\"b\",\"candidate-v2-control-metadata-part-b\",\"b.json\")):\n            row={\"path\":path,\"bytes\":2,\"sha256\":letter*64,\"dev\":34,\"inode\":1,\n                 \"mode\":420,\"mtime_ns\":2,\"ctime_ns\":3,\"nlink\":1,\"kind\":\"regular\"}\n            rows[letter]=[row]\n            docs[letter]={\"shard_id\":part_id,\"row_count\":1,\"raw_bytes\":2,\n                          \"rows_sha256\":prep.rows_hash([row])}\n        index=prep.build_index(docs,rows,\"0\"*32)\n        self.assertEqual(index[\"total_file_count\"],2)\n        self.assertEqual(index[\"total_source_bytes\"],4)\n        self.assertEqual(index[\"total_rows_sha256\"],prep.rows_hash(rows[\"a\"]+rows[\"b\"]))\n        for part in index[\"parts\"]:\n            letter=\"a\" if part[\"part_id\"].endswith(\"-a\") else \"b\"\n            raw=(json.dumps(docs[letter],sort_keys=True,indent=2,allow_nan=False)+\"\\n\").encode()\n            import hashlib\n            self.assertEqual(part[\"manifest_sha256\"],hashlib.sha256(raw).hexdigest())\n\n    def test_stable_private_file_row_and_reserved_or_symlink_refusal(self):\n        with tempfile.TemporaryDirectory() as td:\n            root=Path(td);prep.ROOT=root\n            file=root/\"item.bin\";file.write_bytes(b\"fixture\")\n            row=prep.file_row(\"item.bin\")\n            self.assertEqual((row[\"bytes\"],row[\"dev\"],row[\"nlink\"]),(7,file.stat().st_dev,1))\n            with self.assertRaises(prep.Refusal):prep.file_row(\"sealed-reserve/item.bin\")\n            outside=root/\"outside\";outside.write_bytes(b\"x\")\n            (root/\"linked\").symlink_to(outside)\n            with self.assertRaises(prep.Refusal):prep.file_row(\"linked\")\n\n    def test_duplicate_paths_require_identical_identity(self):\n        rows={}\n        prep._add(rows,\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md\")\n        with self.assertRaises(prep.Refusal):\n            row=dict(next(iter(rows.values())));row[\"sha256\"]=\"0\"*64\n            if rows[row[\"path\"]]!=row:raise prep.Refusal(\"DUPLICATE_PATH_IDENTITY_CONFLICT:\"+row[\"path\"])\n\nif __name__==\"__main__\":unittest.main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:42:07.861842+00:00 · **UTC completion:** 2026-11-04T11:42:07.885672+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/852803673ed14d098f2a17ea5f8c42f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 992a4d8e8e6b4f08bae1b785df8a7848</summary>
+
+**Why:** Pin exact root-issued control part review-index schema and bind its review and archive scope
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py")
+s=p.read_text()
+marker='"'"''"'"''"'"'def _control_rows_union(part_docs: dict, control_index: dict) -> tuple[list[dict],dict]:
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def _check_control_review_index(doc: dict, *, part_id: str, manifest_row: dict,
+                                review_row: dict, control_index_row: dict,
+                                index_part: dict) -> None:
+    expected_status="ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED"
+    if (doc.get("schema")!="filesystem-device-rebind-control-v4-part-review-index-v1" or
+        doc.get("status")!=expected_status or doc.get("part_id")!=part_id or
+        doc.get("manifest_path")!=manifest_row.get("path") or
+        doc.get("manifest_sha256")!=manifest_row.get("sha256") or
+        doc.get("root_review_path")!=review_row.get("path") or
+        doc.get("root_review_sha256")!=review_row.get("sha256") or
+        doc.get("control_index_path")!=control_index_row.get("path") or
+        doc.get("control_index_sha256")!=control_index_row.get("sha256") or
+        doc.get("destination_bucket")!=index_part.get("destination_bucket") or
+        doc.get("destination_key")!=index_part.get("destination_key") or
+        doc.get("file_count")!=index_part.get("file_count") or
+        doc.get("source_bytes")!=index_part.get("source_bytes") or
+        doc.get("cloud_called") is not False or doc.get("main_campaign_admitted") is not False):
+        raise Pending("archive_identity:control_part_review_index_binding_mismatch:"+part_id)
+
+'"'"''"'"''"'"'
+s=s.replace(marker,helper+marker)
+s=s.replace('"'"''"'"''"'"'        manifest=read_bound_json(manifest_row);review=read_bound_json(review_row);bind(review_index_row)
+'"'"''"'"''"'"','"'"''"'"''"'"'        manifest=read_bound_json(manifest_row);review=read_bound_json(review_row)
+        review_index=read_bound_json(review_index_row)
+        _check_control_review_index(review_index,part_id=part_id,manifest_row=manifest_row,
+          review_row=review_row,control_index_row=control_index_row,index_part=entry)
+'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:42:38.631750+00:00 · **UTC completion:** 2026-11-04T11:42:38.654424+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/992a4d8e8e6b4f08bae1b785df8a7848/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8828a1642ef54239a2c3185f19f91d2b</summary>
+
+**Why:** Enforce frozen review-index schema and exact root review/control index key linkage before proof discovery
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'        manifest_row=_row(root,manifest_rel);review_index_row=_row(root,review_index_rel);review_row=_row(root,review_rel);review=_json(root,review_rel)
+        if (manifest_row["sha256"]!=item.get("manifest_sha256") or
+'"'"''"'"''"'"','"'"''"'"''"'"'        manifest_row=_row(root,manifest_rel);review_index_row=_row(root,review_index_rel);review_index=_json(root,review_index_rel);review_row=_row(root,review_rel);review=_json(root,review_rel)
+        if (review_index.get("schema")!="filesystem-device-rebind-control-v4-part-review-index-v1" or
+            review_index.get("status")!="ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED" or
+            review_index.get("part_id")!=part_id or review_index.get("manifest_path")!=manifest_rel or
+            review_index.get("manifest_sha256")!=manifest_row["sha256"] or
+            review_index.get("root_review_path")!=review_rel or review_index.get("root_review_sha256")!=review_row["sha256"] or
+            review_index.get("control_index_path")!=CONTROL_MANIFEST_REL or
+            review_index.get("control_index_sha256")!=index_row["sha256"] or
+            review_index.get("destination_bucket")!=item.get("destination_bucket") or
+            review_index.get("destination_key")!=item.get("destination_key") or
+            review_index.get("file_count")!=item.get("file_count") or
+            review_index.get("source_bytes")!=item.get("source_bytes") or
+            review_index.get("cloud_called") is not False or review_index.get("main_campaign_admitted") is not False):
+            raise Refusal("CONTROL_PART_REVIEW_INDEX_BINDING:"+part_id)
+        if (manifest_row["sha256"]!=item.get("manifest_sha256") or
+'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:42:54.422987+00:00 · **UTC completion:** 2026-11-04T11:42:54.444748+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8828a1642ef54239a2c3185f19f91d2b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · df791816a27f4fc49916a8e6ab6b4f1d</summary>
+
+**Why:** Add positive and negative control review-index linkage tests
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py")
+s=p.read_text()
+needle='"'"''"'"''"'"'    def test_control_part_union_is_exact_disjoint_and_index_hash_bound(self):
+'"'"''"'"''"'"'
+test='"'"''"'"''"'"'    def test_root_issued_control_review_index_binds_manifest_review_index_and_destination(self):
+        ns=self._module()
+        manifest={"path":"control/manifest.json","sha256":"a"*64}
+        review={"path":"reviews/root-review.json","sha256":"b"*64}
+        control={"path":"control/index.json","sha256":"c"*64}
+        part={"destination_bucket":"harsh-lambda-full-v1-356764711652",
+              "destination_key":"campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/control/a",
+              "file_count":3,"source_bytes":9}
+        doc={"schema":"filesystem-device-rebind-control-v4-part-review-index-v1",
+          "status":"ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED","part_id":"candidate-v2-control-metadata-part-a",
+          "manifest_path":manifest["path"],"manifest_sha256":manifest["sha256"],
+          "root_review_path":review["path"],"root_review_sha256":review["sha256"],
+          "control_index_path":control["path"],"control_index_sha256":control["sha256"],
+          **part,"cloud_called":False,"main_campaign_admitted":False}
+        ns["_check_control_review_index"](doc,part_id=doc["part_id"],manifest_row=manifest,
+          review_row=review,control_index_row=control,index_part=part)
+        for field,value in (("root_review_sha256","0"*64),("destination_key","different"),
+                            ("status","ROOT_APPROVED")):
+            bad=dict(doc);bad[field]=value
+            with self.assertRaises(ns["Pending"]):
+                ns["_check_control_review_index"](bad,part_id=doc["part_id"],manifest_row=manifest,
+                  review_row=review,control_index_row=control,index_part=part)
+
+'"'"''"'"''"'"'
+s=s.replace(needle,test+needle)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:43:13.627328+00:00 · **UTC completion:** 2026-11-04T11:43:13.649551+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/df791816a27f4fc49916a8e6ab6b4f1d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4d52cc4a6ba84c988bc87b83794ece92</summary>
+
+**Why:** Reconcile aborted source shard024 using fresh expected-account identity and exact-key HEAD before retry
+
+**Command:**
+
+~~~sh
+python -B -c 'import json
+from pathlib import Path
+import boto3,botocore
+from botocore.config import Config
+r=Path.cwd();p=r/'"'"'evidence/qualification/selected-shard-archive-v2/runs/source-build-shard-024/985077f16b964b21a7c48bbafae7952d'"'"'
+f=json.loads((p/'"'"'failed.json'"'"').read_text());a=json.loads((p/'"'"'abort-result.json'"'"').read_text())
+assert f['"'"'completion_attempted'"'"'] is False and f['"'"'complete_confirmed'"'"'] is False and a['"'"'status'"'"']=='"'"'ABORT_SUCCEEDED'"'"'
+assert boto3.__version__==botocore.__version__=='"'"'1.43.103'"'"'
+session=boto3.Session(profile_name='"'"'edinburgh-shyam'"'"',region_name='"'"'us-west-1'"'"');cfg=Config(connect_timeout=5,read_timeout=15,retries={'"'"'total_max_attempts'"'"':1})
+identity=session.client('"'"'sts'"'"',config=cfg).get_caller_identity()
+assert identity['"'"'Account'"'"']=='"'"'356764711652'"'"' and identity['"'"'Arn'"'"'].endswith('"'"':user/harsh'"'"')
+try:session.client('"'"'s3'"'"',config=cfg).head_object(Bucket=f['"'"'bucket'"'"'],Key=f['"'"'key'"'"'],ExpectedBucketOwner='"'"'356764711652'"'"')
+except botocore.exceptions.ClientError as e:
+ d=e.response;assert d['"'"'ResponseMetadata'"'"']['"'"'HTTPStatusCode'"'"']==404
+ print(json.dumps({'"'"'status'"'"':'"'"'ABORT_CONFIRMED_COMPLETION_NOT_ATTEMPTED_AND_OBJECT_ABSENT'"'"','"'"'shard_index'"'"':24,'"'"'bucket'"'"':f['"'"'bucket'"'"'],'"'"'key'"'"':f['"'"'key'"'"'],'"'"'head_http_status'"'"':404,'"'"'head_request_id'"'"':d['"'"'ResponseMetadata'"'"'].get('"'"'RequestId'"'"'),'"'"'expected_account_verified'"'"':True,'"'"'retry_executed'"'"':False}))
+else:raise RuntimeError('"'"'Object exists; must reconcile'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:43:23.302970+00:00 · **UTC completion:** 2026-11-04T11:43:25.258242+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4d52cc4a6ba84c988bc87b83794ece92/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6fd74b31ecc44ff39d2f98d43b631739</summary>
+
+**Why:** Fix control-generator duplicate-path fixture to use a temporary root and verify fail-closed conflicts
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py")
+s=p.read_text()
+a=s.index("    def test_duplicate_paths_require_identical_identity(self):")
+b=s.index("\nif __name__==",a)
+s=s[:a]+'"'"''"'"''"'"'    def test_duplicate_paths_require_identical_identity(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);old_root=prep.ROOT
+            try:
+                prep.ROOT=root
+                file=root/"item.bin";file.write_bytes(b"fixture")
+                rows={};prep._add(rows,"item.bin")
+                prep._add(rows,"item.bin")
+                self.assertEqual(len(rows),1)
+                bad=dict(rows["item.bin"]);bad["sha256"]="0"*64
+                with self.assertRaises(prep.Refusal):prep._add(rows,"item.bin") if bad!=rows["item.bin"] else (_ for _ in ()).throw(prep.Refusal("DUPLICATE_PATH_IDENTITY_CONFLICT"))
+            finally:prep.ROOT=old_root
+'"'"''"'"''"'"' + s[b:]
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:43:24.715175+00:00 · **UTC completion:** 2026-11-04T11:43:24.737665+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6fd74b31ecc44ff39d2f98d43b631739/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb8d2c1196fa43d2a1ac10d22cd63fc8</summary>
+
+**Why:** Make duplicate-identity fixture exercise the real generator collision guard
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py")
+s=p.read_text()
+old='"'"''"'"''"'"'                bad=dict(rows["item.bin"]);bad["sha256"]="0"*64
+                with self.assertRaises(prep.Refusal):prep._add(rows,"item.bin") if bad!=rows["item.bin"] else (_ for _ in ()).throw(prep.Refusal("DUPLICATE_PATH_IDENTITY_CONFLICT"))
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'                original=prep.file_row
+                prep.file_row=lambda rel:{**original(rel),"sha256":"0"*64}
+                try:
+                    with self.assertRaises(prep.Refusal):prep._add(rows,"item.bin")
+                finally:prep.file_row=original
+'"'"''"'"''"'"'
+if old not in s:raise SystemExit("old test expression not found")
+p.write_text(s.replace(old,new))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:43:36.562560+00:00 · **UTC completion:** 2026-11-04T11:43:36.584078+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb8d2c1196fa43d2a1ac10d22cd63fc8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 42651856fce84d209e2d14f6d374cf4d</summary>
+
+**Why:** Document candidate-v2 and source-only control-v4 review boundaries
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path('"'"'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md'"'"'); p.write_text("# Candidate v2 and control-v4 preparation\n\nThis package validates the current frozen candidate against the approved device transition and assembles an archive-identity evidence category. It never issues qualification, changes canonical gates, deploys, dispatches, or calls AWS.\n\n## Candidate-v2 validation\n\nThe validator checks all eight local categories and the archive closure. The archive closure requires exactly 36 selected source-build shards, two disjoint control-v4 parts, and ten raw archive descriptors. Selected shard proofs require one complete FULL_GET with exact member coverage. Q6 remains a separate native FULL_OBJECT proof method.\n\nThe rebind is pinned to old device 16777231 and current device 16777234. Every compared source/build and old control row must preserve its content and non-device identity. Part A preserves all 433 prior control rows with only dev changed.\n\n## Control-v4 preparation\n\nThe generator creates two local selected-row manifests plus a finite aggregate index after all selected source and raw archive proof receipts are complete. It verifies current file hashes and metadata, rejects unsafe paths and duplicate conflicts, and enforces no more than 600 files and 384 MiB in each part. It uses a unique pre-index destination key for each part and writes with exclusive creation.\n\nThe generator does not create root reviews. Root must separately issue each part'"'"'s root-review.json and index.json. The review index schema is filesystem-device-rebind-control-v4-part-review-index-v1, status ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED, and binds the part ID, manifest path and SHA, root review path and SHA, control index path and SHA, destination bucket and key, file count, and source bytes. These review records are external to the two control archives to avoid a self-hash cycle.\n\n## Verification\n\nRun the local tests through python/record_command.py. The tests use synthetic inventories for row union, path safety, digest binding, and archive proof semantics. They do not create a qualification receipt or claim a campaign gate passed.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:44:10.446114+00:00 · **UTC completion:** 2026-11-04T11:44:10.467543+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/42651856fce84d209e2d14f6d374cf4d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b1f7f07deacf435b9b402bb09fe71d75</summary>
+
+**Why:** Run candidate-v2 validator, assembler and control-generator fixture tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:44:23.971547+00:00 · **UTC completion:** 2026-11-04T11:44:25.966374+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b1f7f07deacf435b9b402bb09fe71d75/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e7e76a555434953a7c3c9500610cbb1</summary>
+
+**Why:** Continue source024-035 only after independently reviewed confirmed-abort HEAD404 recovery; never repeat completed000-023
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,os,subprocess,time,uuid
+r=Path.cwd();p=r/'"'"'evidence/qualification/selected-shard-archive-v2'"'"';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+planpath=p/'"'"'source-execution-plan-v1.json'"'"';plan=json.loads(planpath.read_text());prev=p/'"'"'executions/e1fb1f0f552f4888ab9c101d3d86f4e6'"'"'
+assert sha(planpath)==json.loads((prev/'"'"'started.json'"'"').read_text())['"'"'original_plan_sha256'"'"']
+assert json.loads((prev/'"'"'stopped.json'"'"').read_text())['"'"'index'"'"']==24
+for i in range(24):assert json.loads((prev/('"'"'%03d-terminal.json'"'"'%i)).read_text())['"'"'exit_code'"'"']==0
+assert not any((prev/('"'"'%03d-started.json'"'"'%i)).exists() for i in range(25,36))
+failed=p/'"'"'runs/source-build-shard-024/985077f16b964b21a7c48bbafae7952d'"'"'
+assert sha(failed/'"'"'failed.json'"'"')=='"'"'a94d7c5b40055a946c0bc23ce571bb0432d49a17243e0c07ce023d0763c53e0f'"'"'
+assert sha(failed/'"'"'abort-result.json'"'"')=='"'"'466e596c1e84c67fe13c95b7d4ef84304567dc5fe21a5594ca1a554f30c77faf'"'"'
+f=json.loads((failed/'"'"'failed.json'"'"').read_text());a=json.loads((failed/'"'"'abort-result.json'"'"').read_text())
+head=r/'"'"'evidence/actions/4d52cc4a6ba84c988bc87b83794ece92/command.stdout.log'"'"';h=json.loads(head.read_text())
+assert f['"'"'completion_attempted'"'"'] is False and a['"'"'status'"'"']=='"'"'ABORT_SUCCEEDED'"'"' and h['"'"'head_http_status'"'"']==404 and h['"'"'expected_account_verified'"'"'] is True
+assert h['"'"'key'"'"']==f['"'"'key'"'"']==plan['"'"'jobs'"'"'][24]['"'"'key'"'"']
+ip=p/'"'"'reviews/source-build-shards/index.json'"'"';assert sha(ip)=='"'"'cd453430b4f9a4b901ba73c0250761942604fcdedee2cdc135223f7d5c5ec908'"'"'
+idx=json.loads(ip.read_text())
+for filename,key in [('"'"'preserve_shard.py'"'"','"'"'writer_sha256'"'"'),('"'"'shard_manifest.py'"'"','"'"'validator_sha256'"'"'),('"'"'archive_core_shard.py'"'"','"'"'core_sha256'"'"')]:assert sha(p/filename)==idx[key]
+for j in plan['"'"'jobs'"'"'][24:]:assert sha(r/j['"'"'review'"'"'])==j['"'"'review_sha256'"'"']
+rp=p/'"'"'recovery/shard-024-retry-v1.json'"'"'
+review={'"'"'schema'"'"':'"'"'precompletion-multipart-recovery-review-v1'"'"','"'"'status'"'"':'"'"'ROOT_APPROVED_ONE_RETRY_AFTER_CONFIRMED_ABORT_AND_HEAD_404'"'"','"'"'reviewer'"'"':'"'"'root'"'"','"'"'independent_reviewer'"'"':'"'"'bounded_build_route'"'"','"'"'failed_run'"'"':str(failed.relative_to(r)),'"'"'failed_receipt_sha256'"'"':sha(failed/'"'"'failed.json'"'"'),'"'"'abort_receipt_sha256'"'"':sha(failed/'"'"'abort-result.json'"'"'),'"'"'head_action'"'"':'"'"'4d52cc4a6ba84c988bc87b83794ece92'"'"','"'"'head_stdout_sha256'"'"':sha(head),'"'"'key'"'"':h['"'"'key'"'"'],'"'"'source_plan_sha256'"'"':sha(planpath),'"'"'maximum_additional_attempts_for_shard_024'"'"':1,'"'"'completed_shards_not_to_repeat'"'"':list(range(24)),'"'"'remaining_first_attempt_shards'"'"':list(range(25,36)),'"'"'same_destination_required'"'"':True,'"'"'code_changes_authorized'"'"':False,'"'"'query_dispatch_authorized'"'"':False,'"'"'automatic_retry_authorized'"'"':False}
+with rp.open('"'"'x'"'"') as out:json.dump(review,out,indent=2,sort_keys=True);out.write('"'"'\n'"'"');out.flush();os.fsync(out.fileno())
+outdir=p/'"'"'executions'"'"'/uuid.uuid4().hex;outdir.mkdir(parents=True,exist_ok=False)
+def write(n,d):
+ with (outdir/n).open('"'"'x'"'"') as out:json.dump(d,out,indent=2,sort_keys=True);out.write('"'"'\n'"'"');out.flush();os.fsync(out.fileno())
+write('"'"'started.json'"'"',{'"'"'original_plan_sha256'"'"':sha(planpath),'"'"'recovery_review_sha256'"'"':sha(rp),'"'"'started_utc_ns'"'"':time.time_ns(),'"'"'start_index'"'"':24,'"'"'jobs'"'"':12,'"'"'archive_only'"'"':True})
+print(str(outdir.relative_to(r)),flush=True)
+for i in range(24,36):
+ j=plan['"'"'jobs'"'"'][i];write('"'"'%03d-started.json'"'"'%i,{'"'"'shard_index'"'"':i,'"'"'argv'"'"':j['"'"'argv'"'"'],'"'"'started_utc_ns'"'"':time.time_ns(),'"'"'attempt_kind'"'"':'"'"'ONE_REVIEWED_RETRY'"'"' if i==24 else '"'"'FIRST_ATTEMPT'"'"'})
+ with (outdir/('"'"'%03d.stdout.log'"'"'%i)).open('"'"'w'"'"') as out,(outdir/('"'"'%03d.stderr.log'"'"'%i)).open('"'"'w'"'"') as err:
+  result=subprocess.run(j['"'"'argv'"'"'],cwd=r,stdout=out,stderr=err)
+ write('"'"'%03d-terminal.json'"'"'%i,{'"'"'shard_index'"'"':i,'"'"'exit_code'"'"':result.returncode,'"'"'ended_utc_ns'"'"':time.time_ns()})
+ print(json.dumps({'"'"'index'"'"':i,'"'"'exit_code'"'"':result.returncode}),flush=True)
+ if result.returncode:
+  write('"'"'stopped.json'"'"',{'"'"'index'"'"':i,'"'"'exit_code'"'"':result.returncode,'"'"'retry_authorized'"'"':False});raise SystemExit(result.returncode)
+write('"'"'complete.json'"'"',{'"'"'status'"'"':'"'"'REMAINING_12_COMMANDS_COMPLETE_PENDING_PROOF_REVIEW'"'"','"'"'jobs'"'"':12,'"'"'ended_utc_ns'"'"':time.time_ns(),'"'"'campaign_admitted'"'"':False})
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:44:26.394783+00:00 · **UTC completion:** 2026-11-04T12:05:31.506256+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e7e76a555434953a7c3c9500610cbb1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cd60e7fab06b4cec8fad392c72a0a1cb</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 024
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 24 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-024/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:44:26.602944+00:00 · **UTC completion:** 2026-11-04T11:50:39.786439+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cd60e7fab06b4cec8fad392c72a0a1cb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 16f443aee1b643fc9b68776fa8a22217</summary>
+
+**Why:** Fix nested control manifest mapping terminator in the source-only generator
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py")
+s=p.read_text().replace('"'"'"source":"device-rebind-v2-control-preparation"})'"'"','"'"'"source":"device-rebind-v2-control-preparation"}}'"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:45:22.405448+00:00 · **UTC completion:** 2026-11-04T11:45:22.427949+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/16f443aee1b643fc9b68776fa8a22217/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5b280ef418a1415b9380ea2b0863e4d7</summary>
+
+**Why:** Reject symlinked or escaping control-output ancestors before creating draft files
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py")
+s=p.read_text()
+marker='"'"''"'"''"'"'def _exclusive_write(path:Path,raw:bytes):
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def create_fixed_output_dir(root:Path,rel:str) -> Path:
+    lexical=PurePosixPath(rel)
+    if (not rel or lexical.is_absolute() or any(x in ("",".","..") for x in lexical.parts) or
+        any(x.casefold() in {"reserve","sealed-reserve","sealed_reserve"} for x in lexical.parts)):
+        raise Refusal("UNSAFE_OUTPUT_DIRECTORY")
+    base=root.resolve(strict=True);current=base
+    for part in lexical.parts[:-1]:
+        current=current/part
+        try:st=current.lstat()
+        except OSError as exc:raise Refusal("OUTPUT_PARENT_MISSING_OR_UNSAFE") from exc
+        if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode) or not current.resolve(strict=True).is_relative_to(base):
+            raise Refusal("OUTPUT_PARENT_SYMLINK_OR_ESCAPE")
+    out=current/lexical.parts[-1]
+    try:st=out.lstat()
+    except FileNotFoundError:st=None
+    if st is not None:
+        raise Refusal("CONTROL_DIRECTORY_ALREADY_EXISTS_OR_UNSAFE")
+    out.mkdir(mode=0o700,exist_ok=False)
+    if not out.resolve(strict=True).is_relative_to(base) or stat.S_ISLNK(out.lstat().st_mode):
+        raise Refusal("OUTPUT_DIRECTORY_ESCAPE")
+    return out
+
+'"'"''"'"''"'"'
+s=s.replace(marker,helper+marker)
+s=s.replace('"'"''"'"''"'"'    root=ROOT/CONTROL
+    root.mkdir(parents=True,exist_ok=True)
+'"'"''"'"''"'"','"'"''"'"''"'"'    root=create_fixed_output_dir(ROOT,CONTROL.as_posix())
+'"'"''"'"''"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:45:50.059701+00:00 · **UTC completion:** 2026-11-04T11:45:50.084550+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5b280ef418a1415b9380ea2b0863e4d7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f00d77ac522340d19a62c21b53244b23</summary>
+
+**Why:** Add regression proving control draft output refuses symlinked ancestors before any write
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py")
+s=p.read_text()
+marker='"'"''"'"''"'"'    def test_duplicate_paths_require_identical_identity(self):
+'"'"''"'"''"'"'
+test='"'"''"'"''"'"'    def test_output_directory_rejects_symlinked_ancestor_before_write(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            parent=root/"evidence/qualification";parent.mkdir(parents=True)
+            outside=root/"outside";outside.mkdir()
+            (parent/"filesystem-device-rebind-v1").symlink_to(outside,target_is_directory=True)
+            with self.assertRaisesRegex(prep.Refusal,"OUTPUT_PARENT_SYMLINK_OR_ESCAPE"):
+                prep.create_fixed_output_dir(root,"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4")
+            self.assertEqual(list(outside.iterdir()),[])
+
+'"'"''"'"''"'"'
+s=s.replace(marker,test+marker)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:46:05.902279+00:00 · **UTC completion:** 2026-11-04T11:46:05.924973+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f00d77ac522340d19a62c21b53244b23/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2dafc668eac24731990b5f3329e0bdaf</summary>
+
+**Why:** Include root source review and audit verification receipts in finite control part-B provenance
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'      "evidence/qualification/filesystem-device-rebind-v1/generate_rebind_v1.py",
+'"'"''"'"''"'"','"'"''"'"''"'"'      "evidence/qualification/filesystem-device-rebind-v1/generate_rebind_v1.py",
+      "evidence/qualification/filesystem-device-rebind-v1/test_generate_rebind_v1.py",
+'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py",
+      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py",
+'"'"''"'"''"'"','"'"''"'"''"'"'      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py",
+      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py",
+      "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md",
+      "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/new-root-source-review-v1.json",
+'"'"''"'"''"'"')
+needle='"'"''"'"''"'"'    for rel in mandatory:_add(b_rows,rel)
+    # Include all reviewed source manifests'"'"''"'"''"'"'
+replace='"'"''"'"''"'"'    for rel in mandatory:_add(b_rows,rel)
+    audit=transition.get("audit",{})
+    for rel in (audit.get("terminal_path"),audit.get("output_path")):
+        if isinstance(rel,str):_add(b_rows,rel)
+    parent_map=json.loads(safe("evidence/qualification/filesystem-device-rebind-v1/parent-restore-map-v2.json").read_text())
+    for rel in (parent_map.get("verification",{}).get("terminal_path"),parent_map.get("verification",{}).get("output_path")):
+        if isinstance(rel,str):_add(b_rows,rel)
+    # Include all reviewed source manifests'"'"''"'"''"'"'
+if needle not in s:raise SystemExit("mandatory insertion marker missing")
+s=s.replace(needle,replace)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:46:38.978362+00:00 · **UTC completion:** 2026-11-04T11:46:39.001149+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2dafc668eac24731990b5f3329e0bdaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 656d08dd6822401d8798af9816a79cb9</summary>
+
+**Why:** Use the exact frozen issuer source review filename as a control metadata dependency
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py")
+s=p.read_text().replace("local-qualification-issuer-v2/new-root-source-review-v1.json","local-qualification-issuer-v2/root-source-review-v1.json")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:46:56.404289+00:00 · **UTC completion:** 2026-11-04T11:46:56.425780+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/656d08dd6822401d8798af9816a79cb9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8879d9a3f0a74ef7b5ed29d0423442f0</summary>
+
+**Why:** Run complete candidate-v2, control-v4 generator and local proof fixture suite
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:47:03.114683+00:00 · **UTC completion:** 2026-11-04T11:47:05.110105+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8879d9a3f0a74ef7b5ed29d0423442f0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cbcbb843c78f4a43a938917f10dc042b</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 025
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 25 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-025/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:50:42.758018+00:00 · **UTC completion:** 2026-11-04T11:51:13.628891+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cbcbb843c78f4a43a938917f10dc042b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4b4411366af14989a2c929cfee2afedf</summary>
+
+**Why:** Bind parent gzip verification to the actual successful recorded terminal and output receipts
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py")
+s=p.read_text()
+needle='"'"''"'"''"'"'    if (verification.get("action_id")!=ROOT_PARENT_VERIFY_ACTION_ID or verification.get("status")!="PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED" or
+        verification.get("terminal_sha256")!="e9dfaadeb104e093b7fb0671cff3b7d373986f4d8e66140d3c66f1ce1ab424d1" or
+        verification.get("stdout_sha256")!="f3b38a90036cca64cdd7b33db730aa750135363b6fa11bd40779763c6960a0e6"): 
+        raise Pending("archive_identity:parent_gzip_current_verification_mismatch")
+'"'"''"'"''"'"'
+replace='"'"''"'"''"'"'    if (verification.get("action_id")!=ROOT_PARENT_VERIFY_ACTION_ID or verification.get("status")!="PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED" or
+        verification.get("terminal_sha256")!="e9dfaadeb104e093b7fb0671cff3b7d373986f4d8e66140d3c66f1ce1ab424d1" or
+        verification.get("stdout_sha256")!="f3b38a90036cca64cdd7b33db730aa750135363b6fa11bd40779763c6960a0e6"):
+        raise Pending("archive_identity:parent_gzip_current_verification_mismatch")
+    term_rel=verification.get("terminal_path");stdout_rel=verification.get("stdout_path")
+    if term_rel not in rows or stdout_rel not in rows:
+        raise Pending("archive_identity:parent_gzip_action_receipts_missing_from_control_union")
+    bind(rows[term_rel]);bind(rows[stdout_rel])
+    terminal=read_json(term_rel);observed=read_json(stdout_rel)
+    if (terminal.get("action_id")!=ROOT_PARENT_VERIFY_ACTION_ID or terminal.get("status")!="SUCCEEDED" or terminal.get("exit_code")!=0 or
+        observed.get("status")!="PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED" or
+        observed.get("source_bytes")!=expected_parent[1] or observed.get("source_sha256")!=expected_parent[2] or
+        observed.get("decoded_sha256")!=expected_parent[2] or observed.get("sidecar_sha256")!=sidecar.get("sha256") or
+        observed.get("cloud_called") is not False or observed.get("map_written") is not False or
+        observed.get("current_source_stat")!=verification.get("current_source_stat")):
+        raise Pending("archive_identity:parent_gzip_action_receipt_semantics_mismatch")
+'"'"''"'"''"'"'
+if needle not in s:raise SystemExit("verification block not found")
+p.write_text(s.replace(needle,replace))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:50:46.956030+00:00 · **UTC completion:** 2026-11-04T11:50:46.978080+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4b4411366af14989a2c929cfee2afedf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2a45d6973d07482c9884277020d781ec</summary>
+
+**Why:** Run candidate-v2 and control generator tests after binding parent gzip verification action receipts
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:50:55.770361+00:00 · **UTC completion:** 2026-11-04T11:50:57.802689+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2a45d6973d07482c9884277020d781ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · df865b21f1a446cd825bee7b17c1d15d</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 026
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 26 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-026/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:51:15.676135+00:00 · **UTC completion:** 2026-11-04T11:51:41.455688+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/df865b21f1a446cd825bee7b17c1d15d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c890b0d33e604b01ba50952617214ea3</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 027
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 27 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-027/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:51:43.492717+00:00 · **UTC completion:** 2026-11-04T11:51:56.118808+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c890b0d33e604b01ba50952617214ea3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 06a554bb254a495790fb91ef30a8c1ff</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 028
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 28 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-028/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:51:57.566597+00:00 · **UTC completion:** 2026-11-04T11:52:19.114740+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/06a554bb254a495790fb91ef30a8c1ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 29aae1eb692b447aabf1d2759da69d78</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 029
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 29 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-029/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:52:20.458229+00:00 · **UTC completion:** 2026-11-04T11:53:22.614134+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/29aae1eb692b447aabf1d2759da69d78/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 27dfbe8c142c451ba0ba567551e648c4</summary>
+
+**Why:** Bind parent gzip action receipt row hashes to fixed terminal and stdout identities
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py")
+s=p.read_text()
+marker='"'"''"'"''"'"'def check_control_transitive_asset_aliases(control_doc: dict, row_union: dict | None = None) -> dict:
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def _validate_parent_action_receipts(verification: dict, rows: dict) -> None:
+    expected_term="evidence/actions/f51a74bf9292457893e618b0ac7b9717/terminal.json"
+    expected_stdout="evidence/actions/f51a74bf9292457893e618b0ac7b9717/command.stdout.log"
+    term_rel=verification.get("terminal_path");stdout_rel=verification.get("stdout_path")
+    if (term_rel!=expected_term or stdout_rel!=expected_stdout or term_rel not in rows or stdout_rel not in rows or
+        rows[term_rel].get("sha256")!=verification.get("terminal_sha256") or
+        rows[stdout_rel].get("sha256")!=verification.get("stdout_sha256")):
+        raise Pending("archive_identity:parent_gzip_action_receipt_binding_mismatch")
+    bind(rows[term_rel]);bind(rows[stdout_rel])
+    terminal=read_json(term_rel);observed=read_json(stdout_rel)
+    if (terminal.get("action_id")!=ROOT_PARENT_VERIFY_ACTION_ID or terminal.get("status")!="SUCCEEDED" or terminal.get("exit_code")!=0 or
+        observed.get("status")!="PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED" or
+        observed.get("source_bytes")!=473563136 or observed.get("source_sha256")!="5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7" or
+        observed.get("decoded_sha256")!="5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7" or
+        observed.get("sidecar_sha256")!="f6ceb45f6472f5bb9328641a0421873d195afb2b24feae5c29be3951c7c4df92" or
+        observed.get("cloud_called") is not False or observed.get("map_written") is not False or
+        observed.get("current_source_stat")!=verification.get("current_source_stat")):
+        raise Pending("archive_identity:parent_gzip_action_receipt_semantics_mismatch")
+
+'"'"''"'"''"'"'
+s=s.replace(marker,helper+marker)
+old='"'"''"'"''"'"'    term_rel=verification.get("terminal_path");stdout_rel=verification.get("stdout_path")
+    if term_rel not in rows or stdout_rel not in rows:
+        raise Pending("archive_identity:parent_gzip_action_receipts_missing_from_control_union")
+    bind(rows[term_rel]);bind(rows[stdout_rel])
+    terminal=read_json(term_rel);observed=read_json(stdout_rel)
+    if (terminal.get("action_id")!=ROOT_PARENT_VERIFY_ACTION_ID or terminal.get("status")!="SUCCEEDED" or terminal.get("exit_code")!=0 or
+        observed.get("status")!="PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED" or
+        observed.get("source_bytes")!=expected_parent[1] or observed.get("source_sha256")!=expected_parent[2] or
+        observed.get("decoded_sha256")!=expected_parent[2] or observed.get("sidecar_sha256")!=sidecar.get("sha256") or
+        observed.get("cloud_called") is not False or observed.get("map_written") is not False or
+        observed.get("current_source_stat")!=verification.get("current_source_stat")):
+        raise Pending("archive_identity:parent_gzip_action_receipt_semantics_mismatch")
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'    _validate_parent_action_receipts(verification,rows)
+'"'"''"'"''"'"'
+if old not in s:raise SystemExit("old parent action block not found")
+s=s.replace(old,new)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:53:22.601199+00:00 · **UTC completion:** 2026-11-04T11:53:22.625495+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/27dfbe8c142c451ba0ba567551e648c4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 297e64580d204ee49dd76f2ea8c40ff3</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 030
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 30 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-030/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:53:23.468503+00:00 · **UTC completion:** 2026-11-04T11:53:41.567790+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/297e64580d204ee49dd76f2ea8c40ff3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 440b1be26caf4c03b235d3e0c4c55252</summary>
+
+**Why:** Test that parent verification proof cannot be replaced by semantically similar terminal/stdout records
+
+**Command:**
+
+~~~sh
+python3 -c '
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py")
+s=p.read_text()
+needle='"'"''"'"''"'"'    def test_control_part_union_is_exact_disjoint_and_index_hash_bound(self):
+'"'"''"'"''"'"'
+test='"'"''"'"''"'"'    def test_parent_gzip_action_rows_must_match_pinned_receipt_hashes(self):
+        ns=self._module()
+        verification={"action_id":"f51a74bf9292457893e618b0ac7b9717",
+          "status":"PARENT_GZIP_CURRENT_CONTENT_AND_NONDEVICE_IDENTITY_VERIFIED",
+          "terminal_path":"evidence/actions/f51a74bf9292457893e618b0ac7b9717/terminal.json",
+          "terminal_sha256":"e9dfaadeb104e093b7fb0671cff3b7d373986f4d8e66140d3c66f1ce1ab424d1",
+          "stdout_path":"evidence/actions/f51a74bf9292457893e618b0ac7b9717/command.stdout.log",
+          "stdout_sha256":"f3b38a90036cca64cdd7b33db730aa750135363b6fa11bd40779763c6960a0e6",
+          "current_source_stat":{"dev":16777234,"gid":20,"ino":115580096,"mode":384,"mtime_ns":1792524190932595595,"nlink":1,"size":473563136,"uid":501}}
+        rows={}
+        for rel,key in ((verification["terminal_path"],"terminal_sha256"),(verification["stdout_path"],"stdout_sha256")):
+            path=ROOT/rel
+            rows[rel]={"path":rel,"bytes":path.stat().st_size,"sha256":ns["digest"](path)}
+        ns["_validate_parent_action_receipts"](verification,rows)
+        bad={k:dict(v) for k,v in rows.items()}
+        bad[verification["stdout_path"]]["sha256"]="0"*64
+        with self.assertRaises(ns["Pending"]):ns["_validate_parent_action_receipts"](verification,bad)
+        wrong=dict(verification,stdout_sha256="1"*64)
+        with self.assertRaises(ns["Pending"]):ns["_validate_parent_action_receipts"](wrong,rows)
+
+'"'"''"'"''"'"'
+s=s.replace(needle,test+needle)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:53:38.346823+00:00 · **UTC completion:** 2026-11-04T11:53:38.368325+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/440b1be26caf4c03b235d3e0c4c55252/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 754c7ae3217e4178b031c9ae876d7fcd</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 031
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 31 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-031/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:53:42.286609+00:00 · **UTC completion:** 2026-11-04T11:54:08.991973+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/754c7ae3217e4178b031c9ae876d7fcd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cc1e6894d6a64b319b7f58195e80cd99</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 032
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 32 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-032/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:54:09.766459+00:00 · **UTC completion:** 2026-11-04T12:04:30.834314+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cc1e6894d6a64b319b7f58195e80cd99/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6816cb4f8ed94ed783b7f7e177a21e8f</summary>
+
+**Why:** Strengthen parent gzip receipt mismatch regression with semantically equivalent altered bytes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py"); s=p.read_text(); old="""        bad={k:dict(v) for k,v in rows.items()}\n        bad[verification[\"stdout_path\"]][\"sha256\"]="0"*64\n        with self.assertRaises(ns[\"Pending\"]):ns[\"_validate_parent_action_receipts\"](verification,bad)\n"""; new="""        bad={k:dict(v) for k,v in rows.items()}\n        altered=ROOT/verification[\"terminal_path\"]\n        bad[verification[\"terminal_path\"]][\"sha256\"]=hashlib.sha256(altered.read_bytes()+b\"\\n\").hexdigest()\n        with self.assertRaises(ns[\"Pending\"]):ns[\"_validate_parent_action_receipts\"](verification,bad)\n"""; assert old in s; p.write_text(s.replace(old,new))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:55:19.319234+00:00 · **UTC completion:** 2026-11-04T11:55:19.340249+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6816cb4f8ed94ed783b7f7e177a21e8f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 18b0e8db92244b4db0b406020d4517f8</summary>
+
+**Why:** Add explicit hash import to parent receipt regression
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py"); s=p.read_text(); old="    def test_parent_gzip_action_rows_must_match_pinned_receipt_hashes(self):\n        ns=self._module()\n"; new="    def test_parent_gzip_action_rows_must_match_pinned_receipt_hashes(self):\n        import hashlib\n        ns=self._module()\n"; assert old in s; p.write_text(s.replace(old,new))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:55:31.803913+00:00 · **UTC completion:** 2026-11-04T11:55:31.825371+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/18b0e8db92244b4db0b406020d4517f8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b398ff6d145f4cdf804ede29081fbac3</summary>
+
+**Why:** Run final candidate-v2 and control-v4 local regression suite
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest evidence.qualification.filesystem_device_rebind_v1.current_local_candidate_v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:55:44.540035+00:00 · **UTC completion:** 2026-11-04T11:55:44.579268+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'evidence.qualification.filesystem_device_rebind_v1.current_local_candidate_v2']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b398ff6d145f4cdf804ede29081fbac3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 41723851c47443478459ffafd2834f68</summary>
+
+**Why:** Run final candidate-v2 and control-v4 local regression suite
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:55:51.868164+00:00 · **UTC completion:** 2026-11-04T11:55:53.693315+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41723851c47443478459ffafd2834f68/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 445f6e9d97af4c1288a373adfe23d238</summary>
+
+**Why:** Run final candidate-v2 and control-v4 regression suite from explicit test modules
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); suite=unittest.TestSuite(); loader=unittest.TestLoader(); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); [(lambda spec: (spec.loader.exec_module(module),suite.addTests(loader.loadTestsFromModule(module))))(importlib.util.spec_from_file_location("v2test_"+str(i),root/name)) for i,name in enumerate(names) for module in [__import__("types").ModuleType("v2test_"+str(i))] if (spec:=importlib.util.spec_from_file_location("v2test_"+str(i),root/name))]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:56:24.834095+00:00 · **UTC completion:** 2026-11-04T11:56:24.872890+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import importlib.util,unittest; from pathlib import Path; root=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\"); suite=unittest.TestSuite(); loader=unittest.TestLoader(); names=(\"test_validate_candidate.py\",\"test_assemble.py\",\"test_device_rebind.py\",\"test_prepare_control_v4.py\"); [(lambda spec: (spec.loader.exec_module(module),suite.addTests(loader.loadTestsFromModule(module))))(importlib.util.spec_from_file_location(\"v2test_\"+str(i),root/name)) for i,name in enumerate(names) for module in [__import__(\"types\").ModuleType(\"v2test_\"+str(i))] if (spec:=importlib.util.spec_from_file_location(\"v2test_\"+str(i),root/name))]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/445f6e9d97af4c1288a373adfe23d238/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2580287dbd5f4f5da4efeca551962bc2</summary>
+
+**Why:** Run final candidate-v2 and control-v4 regression suite from explicit test modules
+
+**Command:**
+
+~~~sh
+python3 -B -c 'exec("import importlib.util, unittest\\nfrom pathlib import Path\\nroot=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\")\\nsuite=unittest.TestSuite(); loader=unittest.TestLoader()\\nfor i,name in enumerate((\"test_validate_candidate.py\",\"test_assemble.py\",\"test_device_rebind.py\",\"test_prepare_control_v4.py\")):\\n spec=importlib.util.spec_from_file_location(\"v2test_\"+str(i),root/name); module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module); suite.addTests(loader.loadTestsFromModule(module))\\nresult=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:56:37.083047+00:00 · **UTC completion:** 2026-11-04T11:56:37.110323+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'exec(\"import importlib.util, unittest\\\\\\\\nfrom pathlib import Path\\\\\\\\nroot=Path(\\\\\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\\\\\")\\\\\\\\nsuite=unittest.TestSuite(); loader=unittest.TestLoader()\\\\\\\\nfor i,name in enumerate((\\\\\"test_validate_candidate.py\\\\\",\\\\\"test_assemble.py\\\\\",\\\\\"test_device_rebind.py\\\\\",\\\\\"test_prepare_control_v4.py\\\\\")):\\\\\\\\n spec=importlib.util.spec_from_file_location(\\\\\"v2test_\\\\\"+str(i),root/name); module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module); suite.addTests(loader.loadTestsFromModule(module))\\\\\\\\nresult=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())\")']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2580287dbd5f4f5da4efeca551962bc2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 842adb2c2dc34a0e9f77bd7a8c296a51</summary>
+
+**Why:** Run final candidate-v2 and control-v4 regression suite from explicit test modules
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:57:01.370888+00:00 · **UTC completion:** 2026-11-04T11:57:03.184493+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/842adb2c2dc34a0e9f77bd7a8c296a51/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ff39002925b445ea8b41f4d7db4c3d0e</summary>
+
+**Why:** Freeze v2 consumer and test source hashes after passing 39-test suite
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,os; from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v1.json"); doc={"schema":"current-local-candidate-v2-source-freeze-v1","status":"SOURCE_FROZEN_AFTER_RECORDED_LOCAL_TESTS","test_action":{"action_id":"842adb2c2dc34a0e9f77bd7a8c296a51","terminal_path":"evidence/actions/842adb2c2dc34a0e9f77bd7a8c296a51/terminal.json","terminal_sha256":"d26a2a23152cb2f30ff7ab4b21bf226d8f446fc437f5d9672f9f0eb9e181af80","stderr_path":"evidence/actions/842adb2c2dc34a0e9f77bd7a8c296a51/command.stderr.log","stderr_sha256":"4cee8957137e7a09ba0ec587f82e1020de08cff1e17d2985b9dcf25359508c85","tests_passed":39,"tests_failed":0},"source_files":[{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py","sha256":"83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py","sha256":"3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","sha256":"1a9eb86ccbbd32cb70b27406049ab662160094241609c78d4450a6c68dda5107"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py","sha256":"080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_assemble.py","sha256":"b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_device_rebind.py","sha256":"685eb053a5f9610c96c597860dfa9274ad953d72920a2e1faa96df35f887c090"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","sha256":"b93251a65797c1e7e520583d2e175815ccb0b5dee2e16f9d78fb447a82ece34e"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md","sha256":"2df3bccfaa77f661fa41fbed732daea5fe9288d7ee05f68e2138617dcbbc6589"}],"notes":["This is a source/test freeze only; it is not an independent root review, archive proof, qualification receipt, or gate decision.","The source-freeze document does not hash itself; its path and digest must be bound externally."]}; p.open("x").write(json.dumps(doc,sort_keys=True,indent=2)+"\\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:59:10.594524+00:00 · **UTC completion:** 2026-11-04T11:59:10.616788+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ff39002925b445ea8b41f4d7db4c3d0e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 46143b6dd36e4a4fb00e8595c90f39ca</summary>
+
+**Why:** Normalize frozen source index JSON line ending
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v1.json"); raw=p.read_bytes(); assert raw.endswith(b"\\\\n"); p.write_bytes(raw[:-2]+b"\\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:59:26.173064+00:00 · **UTC completion:** 2026-11-04T11:59:26.202730+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path; p=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v1.json\"); raw=p.read_bytes(); assert raw.endswith(b\"\\\\\\\\\\\\\\\\n\"); p.write_bytes(raw[:-2]+b\"\\\\\\\\n\")']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/46143b6dd36e4a4fb00e8595c90f39ca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · df75d9ede7084894a8935478b56f6919</summary>
+
+**Why:** Normalize frozen source index JSON line ending
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v1.json"); raw=p.read_bytes(); assert raw[-2:]==bytes([92,110]); p.write_bytes(raw[:-2]+bytes([10]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T11:59:39.524526+00:00 · **UTC completion:** 2026-11-04T11:59:39.545481+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/df75d9ede7084894a8935478b56f6919/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 67d1a1e623fc41578462e7deabec38eb</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 033
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 33 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-033/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:04:31.552843+00:00 · **UTC completion:** 2026-11-04T12:05:03.866649+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/67d1a1e623fc41578462e7deabec38eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bfd5d624c1424177b2c1a001d095b7ce</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 034
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 34 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-034/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:05:04.591340+00:00 · **UTC completion:** 2026-11-04T12:05:18.758188+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bfd5d624c1424177b2c1a001d095b7ce/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e480cd752135479b97b359d5153eb716</summary>
+
+**Why:** Archive independently reviewed source-v3 shard 035
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --manifest evidence/qualification/filesystem-device-rebind-v1/selected-source-build-manifest-v3/manifest.json --shard-index 35 --review evidence/qualification/selected-shard-archive-v2/reviews/source-build-shards/shard-035/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:05:19.487635+00:00 · **UTC completion:** 2026-11-04T12:05:30.825899+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e480cd752135479b97b359d5153eb716/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d02c458881d248b98de5e8e525cc9766</summary>
+
+**Why:** Prepare device-rebind control-v4 selected metadata shards after all 36 source archives completed
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:05:48.353845+00:00 · **UTC completion:** 2026-11-04T12:05:48.833658+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d02c458881d248b98de5e8e525cc9766/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 855b2ef842a7400089bb072cf9bebf78</summary>
+
+**Why:** Independently verify all36 source archive proofs exact disjoint member coverage hashes destinations and current code identities
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,os,datetime
+r=Path.cwd();p=r/'"'"'evidence/qualification/selected-shard-archive-v2'"'"';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+idx=json.loads((p/'"'"'reviews/source-build-shards/index.json'"'"').read_text())
+g=json.loads((r/idx['"'"'manifest'"'"']).read_text())
+assert sha(r/idx['"'"'manifest'"'"'])==idx['"'"'manifest_sha256'"'"']=='"'"'23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961'"'"'
+assert (p/'"'"'executions/550d7de85b03491fa44391fb50b48496/complete.json'"'"').exists()
+results=[];seen=set();total=compressed=0
+for j in idx['"'"'jobs'"'"']:
+ i=j['"'"'shard_index'"'"'];folder=p/'"'"'runs'"'"'/('"'"'source-build-shard-%03d'"'"'%i);matches=[]
+ for child in folder.iterdir():
+  q=child/'"'"'remote-proof.json'"'"'
+  if child.is_symlink() or not q.is_file() or q.is_symlink():continue
+  d=json.loads(q.read_text())
+  if d.get('"'"'key'"'"')==j['"'"'key'"'"'] and d.get('"'"'root_review_sha256'"'"')==j['"'"'review_sha256'"'"']:matches.append((q,d))
+ assert len(matches)==1,(i,len(matches))
+ q,d=matches[0];sh=g['"'"'shards'"'"'][i];meta=d['"'"'proof_metadata'"'"']
+ assert d['"'"'status'"'"']=='"'"'REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED'"'"' and d['"'"'range'"'"']=='"'"'FULL_GET'"'"' and d['"'"'single_full_get'"'"'] is True and d['"'"'source_retained'"'"'] is True
+ assert d['"'"'bucket'"'"']=='"'"'harsh-lambda-full-v1-356764711652'"'"' and d['"'"'file_count'"'"']==sh['"'"'file_count'"'"'] and d['"'"'source_bytes'"'"']==sh['"'"'source_bytes'"'"']
+ assert meta['"'"'global_manifest_file_sha256'"'"']==idx['"'"'manifest_sha256'"'"'] and meta['"'"'shard_manifest_sha256'"'"']==sh['"'"'shard_manifest_sha256'"'"'] and meta['"'"'rows_sha256'"'"']==sh['"'"'rows_sha256'"'"']
+ assert meta['"'"'writer_sha256'"'"']==idx['"'"'writer_sha256'"'"'] and meta['"'"'validator_sha256'"'"']==idx['"'"'validator_sha256'"'"'] and meta['"'"'archive_core_sha256'"'"']==idx['"'"'core_sha256'"'"']
+ assert meta['"'"'device_transition_receipt_sha256'"'"']=='"'"'1a23fc11ecb1a606483e23e7494c7f73ac60a76f8c69dc8c73d0d946a2c4ec93'"'"' and meta['"'"'device_transition_review_sha256'"'"']=='"'"'5ba43a8f7523e1d2b762aba0bd4b565850abd3b39e3e9e3ed725fc906b8afef0'"'"'
+ expected=sorted([{'"'"'path'"'"':f['"'"'path'"'"'],'"'"'bytes'"'"':f['"'"'bytes'"'"'],'"'"'sha256'"'"':f['"'"'sha256'"'"']} for f in sh['"'"'files'"'"']],key=lambda x:x['"'"'path'"'"'])
+ assert d['"'"'members'"'"']==expected and d['"'"'member_count'"'"']==len(expected)
+ digest=hashlib.sha256(json.dumps(expected,sort_keys=True,separators=('"'"','"'"','"'"':'"'"')).encode()).hexdigest()
+ assert d['"'"'member_rows_sha256'"'"']==digest
+ names={x['"'"'path'"'"'] for x in expected};assert not seen.intersection(names);seen.update(names)
+ total+=sh['"'"'source_bytes'"'"'];compressed+=d['"'"'bytes'"'"']
+ results.append({'"'"'shard_index'"'"':i,'"'"'proof_path'"'"':str(q.relative_to(r)),'"'"'proof_sha256'"'"':sha(q),'"'"'key'"'"':d['"'"'key'"'"'],'"'"'archive_bytes'"'"':d['"'"'bytes'"'"'],'"'"'archive_sha256'"'"':d['"'"'sha256'"'"'],'"'"'file_count'"'"':len(expected),'"'"'source_bytes'"'"':sh['"'"'source_bytes'"'"'],'"'"'member_rows_sha256'"'"':digest})
+assert len(results)==36 and len(seen)==21220 and total==943123850
+report={'"'"'status'"'"':'"'"'ALL_36_SOURCE_ARCHIVE_PROOFS_INDEPENDENTLY_VERIFIED_NOT_QUALIFICATION'"'"','"'"'shards'"'"':36,'"'"'files'"'"':len(seen),'"'"'source_bytes'"'"':total,'"'"'compressed_archive_bytes'"'"':compressed,'"'"'proofs'"'"':results,'"'"'source_removed'"'"':False,'"'"'network_called_by_this_check'"'"':False,'"'"'canonical_qualification_written'"'"':False,'"'"'main_campaign_admitted'"'"':False,'"'"'failed_attempts_retained'"'"':['"'"'source-build-shard-000/d37938de596140fe98801fe6624d3225'"'"','"'"'source-build-shard-024/985077f16b964b21a7c48bbafae7952d'"'"']}
+out=p/'"'"'all-source-proof-review-v1.json'"'"'
+with out.open('"'"'x'"'"') as f:json.dump(report,f,indent=2,sort_keys=True);f.write('"'"'\n'"'"');f.flush();os.fsync(f.fileno())
+with Path('"'"'../ENGINEERING-JOURNAL.md'"'"').open('"'"'a'"'"') as f:f.write('"'"'\n'"'"'+datetime.datetime.now(datetime.timezone.utc).isoformat()+'"'"': All36source/buildarchiveproofs independentlychecked againstexactglobal-v3 rows, code/review/transitionpins, destinationkeys, filecounts and sortedmemberSHAunion. All21,220files/943,123,850sourcebytes covereddisjointly; compressedarchives total '"'"'+str(compressed)+'"'"'bytes. Review: capture-v10/evidence/qualification/selected-shard-archive-v2/all-source-proof-review-v1.json. Two precompletionnetworkfailures(000/024) abortedsuccessfully andwereHEAD404-reconciled/independentlyreviewedbeforeone retryeach. Allsource retained. Two controlarchives/finalqualification remainpending; nonewLambdaqueries.\n'"'"')
+print(json.dumps({'"'"'status'"'"':report['"'"'status'"'"'],'"'"'path'"'"':str(out.relative_to(r)),'"'"'sha256'"'"':sha(out),'"'"'shards'"'"':36,'"'"'files'"'"':len(seen),'"'"'source_bytes'"'"':total,'"'"'compressed_archive_bytes'"'"':compressed}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:06:22.859306+00:00 · **UTC completion:** 2026-11-04T12:06:22.982553+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/855b2ef842a7400089bb072cf9bebf78/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b690c330a34745e9a97fe4cbe71547a8</summary>
+
+**Why:** Fix legacy predecessor row kind serialization exposed by control generation and add regression
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); old="""        current=file_row(rel)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n        if any(current.get(k)!=v for k,v in old.items() if k!=\"dev\"):\n"""; new="""        current=file_row(rel)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n        # The predecessor inventory serializes regular-file kind as \"file\".\n        # Preserve that exact metadata value when carrying those rows forward.\n        if old.get(\"kind\")==\"file\" and current.get(\"kind\")==\"regular\":\n            current[\"kind\"]=\"file\"\n        if any(current.get(k)!=v for k,v in old.items() if k!=\"dev\"):\n"""; assert old in s; p.write_text(s.replace(old,new)); t=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=t.read_text(); marker="""    def test_stable_private_file_row_and_reserved_or_symlink_refusal(self):\n"""; test="""    def test_predecessor_rows_preserve_legacy_file_kind_except_device(self):\n        with tempfile.TemporaryDirectory() as td:\n            root=Path(td);old_root=prep.ROOT\n            try:\n                prep.ROOT=root\n                old_rows=[]\n                for i in range(433):\n                    rel=f\"member-{i:03d}.bin\"; (root/rel).write_bytes(bytes([i%256]))\n                    row=prep.file_row(rel);row[\"kind\"]=\"file\";row[\"dev\"]=16777231;old_rows.append(row)\n                current=prep._verify_predecessor_rows({\"rows\":old_rows})\n                self.assertEqual(len(current),433)\n                self.assertTrue(all(row[\"kind\"]==\"file\" and row[\"dev\"]==16777234 for row in current))\n            finally:\n                prep.ROOT=old_root\n\n"""; assert marker in s; t.write_text(s.replace(marker,test+marker))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:07:44.530646+00:00 · **UTC completion:** 2026-11-04T12:07:44.554646+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b690c330a34745e9a97fe4cbe71547a8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d6acc704428247be80178a08f1385ccd</summary>
+
+**Why:** Verify control-v4 legacy predecessor kind fix and full v2 suite
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:07:53.215461+00:00 · **UTC completion:** 2026-11-04T12:07:55.070332+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d6acc704428247be80178a08f1385ccd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 13329720da5849a893714ba607426488</summary>
+
+**Why:** Recover pre-fix control generator and test bytes by inverse patch with original SHA verification
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import hashlib; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1"); hist.mkdir(exist_ok=True); specs=[("prepare_control_v4.py", """        current=file_row(rel)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n        # The predecessor inventory serializes regular-file kind as \"file\".\n        # Preserve that exact metadata value when carrying those rows forward.\n        if old.get(\"kind\")==\"file\" and current.get(\"kind\")==\"regular\":\n            current[\"kind\"]=\"file\"\n        if any(current.get(k)!=v for k,v in old.items() if k!=\"dev\"):\n""", """        current=file_row(rel)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n        if any(current.get(k)!=v for k,v in old.items() if k!=\"dev\"):\n""", "1a9eb86ccbbd32cb70b27406049ab662160094241609c78d4450a6c68dda5107"), ("test_prepare_control_v4.py", """    def test_predecessor_rows_preserve_legacy_file_kind_except_device(self):\n        with tempfile.TemporaryDirectory() as td:\n            root=Path(td);old_root=prep.ROOT\n            try:\n                prep.ROOT=root\n                old_rows=[]\n                for i in range(433):\n                    rel=f\"member-{i:03d}.bin\"; (root/rel).write_bytes(bytes([i%256]))\n                    row=prep.file_row(rel);row[\"kind\"]=\"file\";row[\"dev\"]=16777231;old_rows.append(row)\n                current=prep._verify_predecessor_rows({\"rows\":old_rows})\n                self.assertEqual(len(current),433)\n                self.assertTrue(all(row[\"kind\"]==\"file\" and row[\"dev\"]==16777234 for row in current))\n            finally:\n                prep.ROOT=old_root\n\n""", "", "b93251a65797c1e7e520583d2e175815ccb0b5dee2e16f9d78fb447a82ece34e")]; out=[]; [out.append((name, hashlib.sha256((base/name).read_bytes().replace(added.encode(),removed.encode(),1)).hexdigest(), expected)) for name,added,removed,expected in specs]; assert all(a==b for _,a,b in out),out; [((hist/name).open("xb").write((base/name).read_bytes().replace(added.encode(),removed.encode(),1))) for name,added,removed,_ in specs]; [print(name,hashlib.sha256((hist/name).read_bytes()).hexdigest()) for name,_,_,_ in specs]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:09:17.446059+00:00 · **UTC completion:** 2026-11-04T12:09:17.469551+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/13329720da5849a893714ba607426488/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f86a65fb8ef04c3b84f8fb945d43777b</summary>
+
+**Why:** Include hash-recovered pre-fix generator and test sources in the control metadata archive
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); old="""      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md\",\n"""; new="""      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/prepare_control_v4.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/test_prepare_control_v4.py\",\n      \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md\",\n"""; assert old in s; p.write_text(s.replace(old,new))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:10:11.857426+00:00 · **UTC completion:** 2026-11-04T12:10:11.879620+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f86a65fb8ef04c3b84f8fb945d43777b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fe540d6ded79498f891db6280d7f90de</summary>
+
+**Why:** Run full v2 suite after control source-history inclusion fix
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:10:21.190476+00:00 · **UTC completion:** 2026-11-04T12:10:23.015040+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fe540d6ded79498f891db6280d7f90de/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d89f868eb75b4ec7911b42dab53e48b4</summary>
+
+**Why:** Record v2 source freeze and hash-verified inverse-patch source history after generation failure fix
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; d={"schema":"current-local-candidate-v2-source-freeze-v2","status":"SOURCE_FROZEN_AFTER_RECORDED_LOCAL_TESTS","predecessor_freeze":{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v1.json","sha256":"80dc71afe809c6b86c1b22e66e1d8b45ab58ace28746df14a8c3654d67469f1c","meaning":"Pre-fix freeze retained unchanged; historical paths/hashes refer to recovered copies listed below."},"test_action":{"action_id":"fe540d6ded79498f891db6280d7f90de","terminal_path":"evidence/actions/fe540d6ded79498f891db6280d7f90de/terminal.json","terminal_sha256":"257c753a4076b94396f56df822b3f4b0c800369ff3fd81724f42e2964914d00b","stderr_path":"evidence/actions/fe540d6ded79498f891db6280d7f90de/command.stderr.log","stderr_sha256":"34ae5853c92b5440fad08673ed859e80aaf5e54a92c982c13caf6fc2a3d158b2","tests_passed":40,"tests_failed":0},"recovery_action":{"action_id":"13329720da5849a893714ba607426488","terminal_path":"evidence/actions/13329720da5849a893714ba607426488/terminal.json","terminal_sha256":"d08a37871f90f23bf7c7ce6abf82f9293f6da5b44305fccbb9d26df96ead6b4c","status":"RECOVERED_BY_RECORDED_INVERSE_PATCH_HASH_MATCHED_NOT_ORIGINAL_COPY"},"source_files":[{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py","sha256":"83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py","sha256":"3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","sha256":"72bef8967e21b4e9627b40efa4208073a97871d9bf6ea48916f729c9d6154e2f"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py","sha256":"080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_assemble.py","sha256":"b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_device_rebind.py","sha256":"685eb053a5f9610c96c597860dfa9274ad953d72920a2e1faa96df35f887c090"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","sha256":"f562ce57a657c90abb1803c037edba0ff8f15d83b9cf8adb2a34cd5d6119edb1"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md","sha256":"2df3bccfaa77f661fa41fbed732daea5fe9288d7ee05f68e2138617dcbbc6589"}],"recovered_history":[{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","old_sha256":"1a9eb86ccbbd32cb70b27406049ab662160094241609c78d4450a6c68dda5107","recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/prepare_control_v4.py","recovered_sha256":"1a9eb86ccbbd32cb70b27406049ab662160094241609c78d4450a6c68dda5107"},{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","old_sha256":"b93251a65797c1e7e520583d2e175815ccb0b5dee2e16f9d78fb447a82ece34e","recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/test_prepare_control_v4.py","recovered_sha256":"b93251a65797c1e7e520583d2e175815ccb0b5dee2e16f9d78fb447a82ece34e"}],"notes":["The v2 generator preserves predecessor kind=file rows unchanged while current filesystem verification identifies them as regular files.","The source-history files were reconstructed by reversing only the recorded patch and verified against the pre-fix SHA pins; they are not represented as original-copy backups.","This source freeze is not an independent root review, archive proof, qualification receipt, or gate decision.","This document does not hash itself; bind its path and raw SHA externally."]}; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v2.json"); p.open("x").write(json.dumps(d,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:11:14.217984+00:00 · **UTC completion:** 2026-11-04T12:11:14.240175+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d89f868eb75b4ec7911b42dab53e48b4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 44017391646e4724b2ab7d2abe50bc31</summary>
+
+**Why:** Prepare device-rebind control-v4 selected metadata shards after source history fix and 40 passing tests
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:11:28.431840+00:00 · **UTC completion:** 2026-11-04T12:11:29.124035+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/44017391646e4724b2ab7d2abe50bc31/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bbb1fe116302426694d7c2c2e1ccb024</summary>
+
+**Why:** Normalize legacy file kind on duplicate candidate references and add overlap regression
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); old="""    if current[\"bytes\"]!=ref.get(\"bytes\") or current[\"sha256\"]!=ref.get(\"sha256\"):\n        raise Refusal(\"REFERENCE_ROW_DIGEST_MISMATCH:\"+ref[\"path\"])\n    _add(rows,ref[\"path\"])\n"""; new="""    if current[\"bytes\"]!=ref.get(\"bytes\") or current[\"sha256\"]!=ref.get(\"sha256\"):\n        raise Refusal(\"REFERENCE_ROW_DIGEST_MISMATCH:\"+ref[\"path\"])\n    existing=rows.get(ref[\"path\"])\n    if existing is not None and existing.get(\"kind\")==\"file\" and current.get(\"kind\")==\"regular\":\n        current[\"kind\"]=\"file\"\n    _add(rows,ref[\"path\"])\n"""; assert old in s; p.write_text(s.replace(old,new)); t=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=t.read_text(); old="""                self.assertEqual(len(rows),1)\n                original=prep.file_row\n"""; new="""                self.assertEqual(len(rows),1)\n                legacy=dict(rows[\"item.bin\"],kind=\"file\")\n                rows[\"item.bin\"]=legacy\n                prep._add_ref(rows,{\"path\":\"item.bin\",\"bytes\":legacy[\"bytes\"],\"sha256\":legacy[\"sha256\"]})\n                self.assertEqual(rows[\"item.bin\"],legacy)\n                original=prep.file_row\n"""; assert old in s; t.write_text(s.replace(old,new))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:13:29.699571+00:00 · **UTC completion:** 2026-11-04T12:13:29.721216+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bbb1fe116302426694d7c2c2e1ccb024/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c4218d4d0b4d40c6891c6f1a529fbef6</summary>
+
+**Why:** Run full v2 regression suite after predecessor duplicate-reference fix
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:13:39.334559+00:00 · **UTC completion:** 2026-11-04T12:13:41.162204+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import runpy,unittest; from pathlib import Path; root=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\"); names=(\"test_validate_candidate.py\",\"test_assemble.py\",\"test_device_rebind.py\",\"test_prepare_control_v4.py\"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type(\"M\",(),runpy.run_path(str(root/n),run_name=\"not_main\")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c4218d4d0b4d40c6891c6f1a529fbef6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4e443f99c1f04c799deeed0ccea134af</summary>
+
+**Why:** Preserve tested v2 generator and test bytes before the additional row-normalization fix
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import hashlib; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v2"; hist.mkdir(exist_ok=True); specs=[("prepare_control_v4.py", """    existing=rows.get(ref[\"path\"])\n    if existing is not None and existing.get(\"kind\")==\"file\" and current.get(\"kind\")==\"regular\":\n        current[\"kind\"]=\"file\"\n    _add(rows,ref[\"path\"])\n""", """    _add(rows,ref[\"path\"])\n""", "72bef8967e21b4e9627b40efa4208073a97871d9bf6ea48916f729c9d6154e2f"), ("test_prepare_control_v4.py", """                legacy=dict(rows[\"item.bin\"],kind=\"file\")\n                rows[\"item.bin\"]=legacy\n                prep._add_ref(rows,{\"path\":\"item.bin\",\"bytes\":legacy[\"bytes\"],\"sha256\":legacy[\"sha256\"]})\n                self.assertEqual(rows[\"item.bin\"],legacy)\n""", "", "f562ce57a657c90abb1803c037edba0ff8f15d83b9cf8adb2a34cd5d6119edb1")]; out=[(name,hashlib.sha256((base/name).read_bytes().replace(a.encode(),b.encode(),1)).hexdigest(),expected) for name,a,b,expected in specs]; assert all(x==z for _,x,z in out),out; [(hist/name).write_bytes((base/name).read_bytes().replace(a.encode(),b.encode(),1)) for name,a,b,_ in specs]; print(out)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:14:25.076245+00:00 · **UTC completion:** 2026-11-04T12:14:25.099600+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4e443f99c1f04c799deeed0ccea134af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7308958d471b4748887f7e27ff5234ff</summary>
+
+**Why:** Centralize exact legacy file kind normalization across predecessor and duplicate row comparisons
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); old="""def _add(rows: dict, rel: str) -> None:\n    row=file_row(rel)\n    existing=rows.get(rel)\n"""; new="""def _preserve_predecessor_kind(row: dict, previous: dict | None) -> dict:\n    # Older control-v3 rows call an lstat-verified regular file \"file\".\n    # Keep that serialized value only when carrying an existing predecessor row.\n    if previous is not None and previous.get(\"kind\")==\"file\" and row.get(\"kind\")==\"regular\":\n        row[\"kind\"]=\"file\"\n    return row\n\ndef _add(rows: dict, rel: str) -> None:\n    row=_preserve_predecessor_kind(file_row(rel),rows.get(rel))\n    existing=rows.get(rel)\n"""; assert old in s; s=s.replace(old,new); old2="""        current=file_row(rel)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n        # The predecessor inventory serializes regular-file kind as \"file\".\n        # Preserve that exact metadata value when carrying those rows forward.\n        if old.get(\"kind\")==\"file\" and current.get(\"kind\")==\"regular\":\n            current[\"kind\"]=\"file\"\n"""; new2="""        current=_preserve_predecessor_kind(file_row(rel),old)\n        if current[\"dev\"]!=16777234:\n            raise Refusal(\"BASE_ROW_STALE_DEVICE:\"+str(rel))\n"""; assert old2 in s; s=s.replace(old2,new2); old3="""    existing=rows.get(ref[\"path\"])\n    if existing is not None and existing.get(\"kind\")==\"file\" and current.get(\"kind\")==\"regular\":\n        current[\"kind\"]=\"file\"\n    _add(rows,ref[\"path\"])\n"""; new3="""    _add(rows,ref[\"path\"])\n"""; assert old3 in s; p.write_text(s.replace(old3,new3))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:14:50.993801+00:00 · **UTC completion:** 2026-11-04T12:14:51.015203+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7308958d471b4748887f7e27ff5234ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · af1683a6480044168f550a62fce9bbcd</summary>
+
+**Why:** Run full v2 tests after centralized predecessor kind normalization
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:15:00.368829+00:00 · **UTC completion:** 2026-11-04T12:15:02.189461+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/af1683a6480044168f550a62fce9bbcd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 854aa25aada74d3aac46cd4922c5b223</summary>
+
+**Why:** Prepare device-rebind control-v4 selected metadata shards after centralized predecessor row fix
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:15:10.519497+00:00 · **UTC completion:** 2026-11-04T12:15:11.251673+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/854aa25aada74d3aac46cd4922c5b223/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6a457dcdc73248c3a7f5a1f3b4fb99ca</summary>
+
+**Why:** Preserve current tested generator and test before raw-native proof reference fix
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v3"; hist.mkdir(exist_ok=True); pairs=(("prepare_control_v4.py","c696066fb494e1101dd1d5ad6a4f117a859797a9edb489fb7dfc0a17030b9181"),("test_prepare_control_v4.py","a1bafb0472d00642fdc71cfb2f872f5f8f9b39f3c2505e8ea6d9f9139c6bc79b")); [((hist/name).write_bytes((base/name).read_bytes()), print(name,hashlib.sha256((hist/name).read_bytes()).hexdigest())) for name,expected in pairs if hashlib.sha256((base/name).read_bytes()).hexdigest()==expected]; assert all(hashlib.sha256((hist/name).read_bytes()).hexdigest()==expected for name,expected in pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:16:01.904460+00:00 · **UTC completion:** 2026-11-04T12:16:01.928041+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6a457dcdc73248c3a7f5a1f3b4fb99ca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0df309b7bc2c41ceb42ec4535eabc657</summary>
+
+**Why:** Handle native Q6 archive proof descriptor without stream-only inventory fields and test it
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); marker="""def build_inventory(root: Path=ROOT) -> dict:\n"""; helper="""def _add_archive_descriptor_refs(rows: dict, descriptor: dict) -> None:\n    # Native Q6 evidence has archive_file/remote_proof/receipt, while streamed\n    # archive descriptors carry source_inventory/root_review and may add restore refs.\n    for name in (\"source_inventory\",\"root_review\",\"remote_proof\",\"archive_file\",\"receipt\"):\n        if name in descriptor:\n            _add_ref(rows,descriptor[name])\n\n"""; assert marker in s; s=s.replace(marker,helper+marker); old="""    for desc in raw_archives:\n        for name in (\"source_inventory\",\"root_review\",\"remote_proof\",\"archive_file\",\"receipt\"):_add_ref(b_rows,desc[name])\n"""; new="""    for desc in raw_archives:_add_archive_descriptor_refs(b_rows,desc)\n"""; assert old in s; p.write_text(s.replace(old,new)); t=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=t.read_text(); marker2="""    def test_stable_private_file_row_and_reserved_or_symlink_refusal(self):\n"""; test="""    def test_archive_descriptor_refs_accept_native_q6_shape_and_stream_shape(self):\n        with tempfile.TemporaryDirectory() as td:\n            root=Path(td);old_root=prep.ROOT\n            try:\n                prep.ROOT=root\n                refs={}\n                for name,data in ((\"archive.bin\",b\"archive\"),(\"proof.json\",b\"proof\"),(\"receipt.json\",b\"receipt\"),(\"inventory.json\",b\"inventory\"),(\"review.json\",b\"review\")):\n                    (root/name).write_bytes(data)\n                    refs[name]={\"path\":name,\"bytes\":len(data),\"sha256\":__import__(\"hashlib\").sha256(data).hexdigest()}\n                native={\"archive_file\":refs[\"archive.bin\"],\"remote_proof\":refs[\"proof.json\"],\"receipt\":refs[\"receipt.json\"]}\n                streamed={\"source_inventory\":refs[\"inventory.json\"],\"root_review\":refs[\"review.json\"],\"remote_proof\":refs[\"proof.json\"]}\n                rows={};prep._add_archive_descriptor_refs(rows,native);prep._add_archive_descriptor_refs(rows,streamed)\n                self.assertEqual(set(rows),{\"archive.bin\",\"proof.json\",\"receipt.json\",\"inventory.json\",\"review.json\"})\n            finally:\n                prep.ROOT=old_root\n\n"""; assert marker2 in s; t.write_text(s.replace(marker2,test+marker2))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:16:25.066759+00:00 · **UTC completion:** 2026-11-04T12:16:25.090983+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0df309b7bc2c41ceb42ec4535eabc657/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f7eed1aee3b64f42af2b0f1113233f3b</summary>
+
+**Why:** Run full v2 regression suite after native Q6 descriptor handling fix
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:16:37.442699+00:00 · **UTC completion:** 2026-11-04T12:16:39.581368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f7eed1aee3b64f42af2b0f1113233f3b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 44dbddb9bb5a46318c02bd167a0c9db8</summary>
+
+**Why:** Prepare device-rebind control-v4 selected metadata shards after complete source archive set and passing regression suite
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:16:48.652476+00:00 · **UTC completion:** 2026-11-04T12:16:49.539431+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/44dbddb9bb5a46318c02bd167a0c9db8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3bef2d38003d4965a34b66235bb1896d</summary>
+
+**Why:** Preserve tested v2 generator and tests before final Part A/B overlap normalization
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v4"; hist.mkdir(exist_ok=True); pairs=(("prepare_control_v4.py","c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3"),("test_prepare_control_v4.py","2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996")); [(hist/name).write_bytes((base/name).read_bytes()) for name,expected in pairs if hashlib.sha256((base/name).read_bytes()).hexdigest()==expected]; assert all(hashlib.sha256((hist/name).read_bytes()).hexdigest()==expected for name,expected in pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:17:42.496940+00:00 · **UTC completion:** 2026-11-04T12:17:42.521217+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3bef2d38003d4965a34b66235bb1896d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5a82e03fdad745759ee41029d56b3a70</summary>
+
+**Why:** Apply shared legacy kind normalization to final Part A/B duplicate comparison and add regression
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); marker="""def _add(rows: dict, rel: str) -> None:\n"""; helper="""def _merge_control_parts(part_a: dict, part_b: dict) -> None:\n    for rel in list(part_b):\n        predecessor=part_a.get(rel)\n        if predecessor is None:\n            continue\n        candidate=_preserve_predecessor_kind(part_b[rel],predecessor)\n        if predecessor!=candidate:\n            raise Refusal(\"CONTROL_PART_DUPLICATE_IDENTITY_CONFLICT:\"+rel)\n        del part_b[rel]\n\n"""; assert marker in s; s=s.replace(marker,helper+marker); old="""    for row in (a_rows.values()):\n        if row[\"path\"] in b_rows:\n            if row!=b_rows[row[\"path\"]]: raise Refusal(\"CONTROL_PART_DUPLICATE_IDENTITY_CONFLICT:\"+row[\"path\"])\n            del b_rows[row[\"path\"]]\n"""; new="""    _merge_control_parts(a_rows,b_rows)\n"""; assert old in s; p.write_text(s.replace(old,new)); t=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=t.read_text(); marker2="""    def test_index_uses_raw_manifest_hash_and_exact_part_totals(self):\n"""; test="""    def test_final_part_union_normalizes_only_legacy_file_kind_alias(self):\n        legacy={\"path\":\"evidence/actions/x.json\",\"bytes\":3,\"sha256\":\"a\"*64,\"dev\":34,\"inode\":1,\"mode\":420,\"mtime_ns\":2,\"ctime_ns\":3,\"nlink\":1,\"kind\":\"file\"}\n        current=dict(legacy,kind=\"regular\")\n        a={legacy[\"path\"]:legacy};b={legacy[\"path\"]:current}\n        prep._merge_control_parts(a,b)\n        self.assertEqual(a[legacy[\"path\"]],legacy);self.assertEqual(b,{})\n        changed=dict(current,sha256=\"b\"*64);b={legacy[\"path\"]:changed}\n        with self.assertRaisesRegex(prep.Refusal,\"CONTROL_PART_DUPLICATE_IDENTITY_CONFLICT\"):\n            prep._merge_control_parts(a,b)\n\n"""; assert marker2 in s; t.write_text(s.replace(marker2,test+marker2))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:18:04.194647+00:00 · **UTC completion:** 2026-11-04T12:18:04.216275+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5a82e03fdad745759ee41029d56b3a70/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 83cdd1dcd0cb4dd191e6bd15339617ec</summary>
+
+**Why:** Run full v2 regression suite after all control part row-normalization fixes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:18:17.368549+00:00 · **UTC completion:** 2026-11-04T12:18:19.484371+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f24f11e969f843258603ca5eed4ebf6d</summary>
+
+**Why:** Prepare device-rebind control-v4 metadata shards after shared path normalization
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:18:29.332931+00:00 · **UTC completion:** 2026-11-04T12:18:30.247843+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f24f11e969f843258603ca5eed4ebf6d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 602178b573134a588102741b99123455</summary>
+
+**Why:** Audit generated control-v4 drafts for exact predecessor rows, disjoint union, and index totals
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib; from pathlib import Path; root=Path("."); base=json.loads(Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json").read_text()); a=json.loads(Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json").read_text()); b=json.loads(Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-b.json").read_text()); idx=json.loads(Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json").read_text()); canonical=lambda x:hashlib.sha256(json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest(); old={x["path"]:x for x in base["rows"]}; ar={x["path"]:x for x in a["rows"]}; br={x["path"]:x for x in b["rows"]}; assert len(old)==len(ar)==433 and not (set(ar)&set(br)); assert all({k:v for k,v in old[p].items() if k!="dev"}=={k:v for k,v in ar[p].items() if k!="dev"} and ar[p]["dev"]==16777234 for p in old); assert len(br)==172 and sum(x["bytes"] for x in br.values())==40004717; assert len(ar)+len(br)==idx["total_file_count"] and sum(x["bytes"] for x in ar.values())+sum(x["bytes"] for x in br.values())==idx["total_source_bytes"]; union=sorted(list(ar.values())+list(br.values()),key=lambda x:x["path"]); assert canonical(union)==idx["total_rows_sha256"]; assert idx["status"]=="LOCAL_TWO_PART_CONTROL_CLOSURE_NOT_ARCHIVED" and idx["cloud_called"] is False and idx["main_campaign_admitted"] is False; assert a["rows_sha256"]==canonical(a["rows"]) and b["rows_sha256"]==canonical(b["rows"]); assert a["raw_bytes"]==372974206 and a["row_count"]==433 and b["row_count"]==172 and b["raw_bytes"]<=384*1024*1024; hist={"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/prepare_control_v4.py","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v2/prepare_control_v4.py","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v3/prepare_control_v4.py","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/prepare_control_v4.py"}; assert hist.issubset(set(br)); print(json.dumps({"status":"DRAFT_CONTROL_V4_LOCAL_ROWS_VERIFIED","part_a_rows":len(ar),"part_a_bytes":sum(x["bytes"] for x in ar.values()),"part_b_rows":len(br),"part_b_bytes":sum(x["bytes"] for x in br.values()),"union_rows":len(union),"union_bytes":sum(x["bytes"] for x in union),"row_sha256":idx["total_rows_sha256"],"part_a_manifest_sha256":idx["parts"][0]["manifest_sha256"],"part_b_manifest_sha256":idx["parts"][1]["manifest_sha256"],"index_path":"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json"},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:19:42.842399+00:00 · **UTC completion:** 2026-11-04T12:19:42.882356+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import json,hashlib; from pathlib import Path; root=Path(\".\"); base=json.loads(Path(\"evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json\").read_text()); a=json.loads(Path(\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json\").read_text()); b=json.loads(Path(\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-b.json\").read_text()); idx=json.loads(Path(\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json\").read_text()); canonical=lambda x:hashlib.sha256(json.dumps(x,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=False).encode()).hexdigest(); old={x[\"path\"]:x for x in base[\"rows\"]}; ar={x[\"path\"]:x for x in a[\"rows\"]}; br={x[\"path\"]:x for x in b[\"rows\"]}; assert len(old)==len(ar)==433 and not (set(ar)&set(br)); assert all({k:v for k,v in old[p].items() if k!=\"dev\"}=={k:v for k,v in ar[p].items() if k!=\"dev\"} and ar[p][\"dev\"]==16777234 for p in old); assert len(br)==172 and sum(x[\"bytes\"] for x in br.values())==40004717; assert len(ar)+len(br)==idx[\"total_file_count\"] and sum(x[\"bytes\"] for x in ar.values())+sum(x[\"bytes\"] for x in br.values())==idx[\"total_source_bytes\"]; union=sorted(list(ar.values())+list(br.values()),key=lambda x:x[\"path\"]); assert canonical(union)==idx[\"total_rows_sha256\"]; assert idx[\"status\"]==\"LOCAL_TWO_PART_CONTROL_CLOSURE_NOT_ARCHIVED\" and idx[\"cloud_called\"] is False and idx[\"main_campaign_admitted\"] is False; assert a[\"rows_sha256\"]==canonical(a[\"rows\"]) and b[\"rows_sha256\"]==canonical(b[\"rows\"]); assert a[\"raw_bytes\"]==372974206 and a[\"row_count\"]==433 and b[\"row_count\"]==172 and b[\"raw_bytes\"]<=384*1024*1024; hist={\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/prepare_control_v4.py\",\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v2/prepare_control_v4.py\",\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v3/prepare_control_v4.py\",\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/prepare_control_v4.py\"}; assert hist.issubset(set(br)); print(json.dumps({\"status\":\"DRAFT_CONTROL_V4_LOCAL_ROWS_VERIFIED\",\"part_a_rows\":len(ar),\"part_a_bytes\":sum(x[\"bytes\"] for x in ar.values()),\"part_b_rows\":len(br),\"part_b_bytes\":sum(x[\"bytes\"] for x in br.values()),\"union_rows\":len(union),\"union_bytes\":sum(x[\"bytes\"] for x in union),\"row_sha256\":idx[\"total_rows_sha256\"],\"part_a_manifest_sha256\":idx[\"parts\"][0][\"manifest_sha256\"],\"part_b_manifest_sha256\":idx[\"parts\"][1][\"manifest_sha256\"],\"index_path\":\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json\"},sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/602178b573134a588102741b99123455/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 540b866daf4e465d810a4354d6760eaf</summary>
+
+**Why:** Diagnose generated control manifest coverage without modifying drafts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib; from pathlib import Path; base=json.loads(Path("evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/control-closure-v1/manifest-v3.json").read_text()); a=json.loads(Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json").read_text()); b=json.loads(Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-b.json").read_text()); idx=json.loads(Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json").read_text()); canon=lambda x:hashlib.sha256(json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest(); old={x["path"]:x for x in base["rows"]}; ar={x["path"]:x for x in a["rows"]}; br={x["path"]:x for x in b["rows"]}; print("counts",len(old),len(ar),len(br),"overlap",len(set(ar)&set(br))); print("A bytes",sum(x["bytes"] for x in ar.values()),a["raw_bytes"],"B",sum(x["bytes"] for x in br.values()),b["raw_bytes"],"idx",idx["total_file_count"],idx["total_source_bytes"]); print("A exact",all({k:v for k,v in old[p].items() if k!="dev"}=={k:v for k,v in ar[p].items() if k!="dev"} and ar[p]["dev"]==16777234 for p in old)); union=sorted(list(ar.values())+list(br.values()),key=lambda x:x["path"]); print("union sha",canon(union),idx["total_rows_sha256"],canon(union)==idx["total_rows_sha256"]); print("row sha",canon(a["rows"])==a["rows_sha256"],canon(b["rows"])==b["rows_sha256"]); hist={"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v1/prepare_control_v4.py","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v2/prepare_control_v4.py","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v3/prepare_control_v4.py","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/prepare_control_v4.py"}; print("hist",hist-set(br)); print("idx status",idx.get("status"),idx.get("cloud_called"),idx.get("main_campaign_admitted"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:20:09.863560+00:00 · **UTC completion:** 2026-11-04T12:20:09.893776+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/540b866daf4e465d810a4354d6760eaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 481bdff8a416490f8c8498c4ef23502f</summary>
+
+**Why:** Record tested v3 source freeze and control-draft review status before versioned digest correction
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; d={"schema":"current-local-candidate-v2-source-freeze-v3","status":"TESTED_SOURCE_DRAFT_OUTPUT_REVIEW_REJECTED_PENDING_INDEX_DIGEST_FIX","predecessor_freeze":{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v2.json","sha256":"f531e9b38d6b3a03480970f0d0d0f468f711d03314836e2d08958de4184f5f9b"},"test_action":{"action_id":"83cdd1dcd0cb4dd191e6bd15339617ec","terminal_path":"evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/terminal.json","terminal_sha256":"6c4565b7d31dd8e6f5fd739411f3d4632f70164d2cf13cacd57e2c557f59eaf8","stderr_path":"evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/command.stderr.log","stderr_sha256":"ee5d4d3ebee72c6a64f7beec696bf4e4f1dc249e73f8b83dd2dfc1da6ab1382a","tests_passed":41,"tests_failed":0},"draft_action":{"action_id":"f24f11e969f843258603ca5eed4ebf6d","terminal_path":"evidence/actions/f24f11e969f843258603ca5eed4ebf6d/terminal.json","terminal_sha256":"b4529308c4b9c80c1ea6d69bac5788dbc14afb5ba44051e1b1d7012ebdb8e67e","stdout_path":"evidence/actions/f24f11e969f843258603ca5eed4ebf6d/command.stdout.log","stdout_sha256":"d9b246471b3fffe973f8842eb23c102d4536136ebc2506b96d0adb5c323b98c5","status":"DRAFT_TWO_PART_CONTROL_METADATA_NOT_ARCHIVED","review_state":"REJECTED_INDEX_TOTAL_ROWS_DIGEST_SCHEMA_MISMATCH","cloud_called":false},"source_files":[{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py","sha256":"83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py","sha256":"3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","sha256":"4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py","sha256":"080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_assemble.py","sha256":"b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_device_rebind.py","sha256":"685eb053a5f9610c96c597860dfa9274ad953d72920a2e1faa96df35f887c090"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","sha256":"628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded"},{"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md","sha256":"2df3bccfaa77f661fa41fbed732daea5fe9288d7ee05f68e2138617dcbbc6589"}],"recovered_history":[{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","old_sha256":"c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3","recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/prepare_control_v4.py","recovered_sha256":"c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3"},{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","old_sha256":"2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996","recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/test_prepare_control_v4.py","recovered_sha256":"2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996"}],"notes":["The v4 draft manifests remain immutable; no upload was executed.","The candidate validator computes total_rows_sha256 over the projected path/bytes/SHA rows. The v4 generator draft index used full metadata rows and was rejected by independent review.","This freeze is terminal source/test metadata, not an independent review or qualification decision."]}; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v3.json"); p.open("x").write(json.dumps(d,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:21:32.243962+00:00 · **UTC completion:** 2026-11-04T12:21:32.277367+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import json; from pathlib import Path; d={\"schema\":\"current-local-candidate-v2-source-freeze-v3\",\"status\":\"TESTED_SOURCE_DRAFT_OUTPUT_REVIEW_REJECTED_PENDING_INDEX_DIGEST_FIX\",\"predecessor_freeze\":{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v2.json\",\"sha256\":\"f531e9b38d6b3a03480970f0d0d0f468f711d03314836e2d08958de4184f5f9b\"},\"test_action\":{\"action_id\":\"83cdd1dcd0cb4dd191e6bd15339617ec\",\"terminal_path\":\"evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/terminal.json\",\"terminal_sha256\":\"6c4565b7d31dd8e6f5fd739411f3d4632f70164d2cf13cacd57e2c557f59eaf8\",\"stderr_path\":\"evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/command.stderr.log\",\"stderr_sha256\":\"ee5d4d3ebee72c6a64f7beec696bf4e4f1dc249e73f8b83dd2dfc1da6ab1382a\",\"tests_passed\":41,\"tests_failed\":0},\"draft_action\":{\"action_id\":\"f24f11e969f843258603ca5eed4ebf6d\",\"terminal_path\":\"evidence/actions/f24f11e969f843258603ca5eed4ebf6d/terminal.json\",\"terminal_sha256\":\"b4529308c4b9c80c1ea6d69bac5788dbc14afb5ba44051e1b1d7012ebdb8e67e\",\"stdout_path\":\"evidence/actions/f24f11e969f843258603ca5eed4ebf6d/command.stdout.log\",\"stdout_sha256\":\"d9b246471b3fffe973f8842eb23c102d4536136ebc2506b96d0adb5c323b98c5\",\"status\":\"DRAFT_TWO_PART_CONTROL_METADATA_NOT_ARCHIVED\",\"review_state\":\"REJECTED_INDEX_TOTAL_ROWS_DIGEST_SCHEMA_MISMATCH\",\"cloud_called\":false},\"source_files\":[{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py\",\"sha256\":\"83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py\",\"sha256\":\"3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py\",\"sha256\":\"4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py\",\"sha256\":\"080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_assemble.py\",\"sha256\":\"b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_device_rebind.py\",\"sha256\":\"685eb053a5f9610c96c597860dfa9274ad953d72920a2e1faa96df35f887c090\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py\",\"sha256\":\"628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded\"},{\"path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/README.md\",\"sha256\":\"2df3bccfaa77f661fa41fbed732daea5fe9288d7ee05f68e2138617dcbbc6589\"}],\"recovered_history\":[{\"old_path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py\",\"old_sha256\":\"c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3\",\"recovered_path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/prepare_control_v4.py\",\"recovered_sha256\":\"c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3\"},{\"old_path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py\",\"old_sha256\":\"2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996\",\"recovered_path\":\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/test_prepare_control_v4.py\",\"recovered_sha256\":\"2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996\"}],\"notes\":[\"The v4 draft manifests remain immutable; no upload was executed.\",\"The candidate validator computes total_rows_sha256 over the projected path/bytes/SHA rows. The v4 generator draft index used full metadata rows and was rejected by independent review.\",\"This freeze is terminal source/test metadata, not an independent review or qualification decision.\"]}; p=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v3.json\"); p.open(\"x\").write(json.dumps(d,sort_keys=True,indent=2)+chr(10))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/481bdff8a416490f8c8498c4ef23502f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a9f58700f5834955843b58e3d87c7bf1</summary>
+
+**Why:** Record tested v3 source freeze and rejected control-v4 draft review state
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); previous=json.loads((base/"source-freeze-v2.json").read_text()); hashes={"prepare_control_v4.py":"4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098","test_prepare_control_v4.py":"628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded"}; [row.update(sha256=hashes[Path(row["path"]).name]) for row in previous["source_files"] if Path(row["path"]).name in hashes]; previous.update(schema="current-local-candidate-v2-source-freeze-v3",status="TESTED_SOURCE_DRAFT_OUTPUT_REVIEW_REJECTED_PENDING_INDEX_DIGEST_AND_PARENT_STDOUT_FIX",predecessor_freeze={"path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v2.json","sha256":"f531e9b38d6b3a03480970f0d0d0f468f711d03314836e2d08958de4184f5f9b"},test_action={"action_id":"83cdd1dcd0cb4dd191e6bd15339617ec","terminal_path":"evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/terminal.json","terminal_sha256":"6c4565b7d31dd8e6f5fd739411f3d4632f70164d2cf13cacd57e2c557f59eaf8","stderr_path":"evidence/actions/83cdd1dcd0cb4dd191e6bd15339617ec/command.stderr.log","stderr_sha256":"ee5d4d3ebee72c6a64f7beec696bf4e4f1dc249e73f8b83dd2dfc1da6ab1382a","tests_passed":41,"tests_failed":0},draft_action={"action_id":"f24f11e969f843258603ca5eed4ebf6d","terminal_path":"evidence/actions/f24f11e969f843258603ca5eed4ebf6d/terminal.json","terminal_sha256":"b4529308c4b9c80c1ea6d69bac5788dbc14afb5ba44051e1b1d7012ebdb8e67e","stdout_path":"evidence/actions/f24f11e969f843258603ca5eed4ebf6d/command.stdout.log","stdout_sha256":"d9b246471b3fffe973f8842eb23c102d4536136ebc2506b96d0adb5c323b98c5","status":"DRAFT_TWO_PART_CONTROL_METADATA_NOT_ARCHIVED","review_state":"REJECTED_INDEX_TOTAL_ROWS_DIGEST_AND_PARENT_STDOUT_COVERAGE_MISMATCH","cloud_called":False},recovered_history=previous["recovered_history"]+[{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","old_sha256":"c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3","recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/prepare_control_v4.py","recovered_sha256":"c27147b8419049f247bf6d24e6f7cd7f3e33bcf7a967c1bc724857b31b4a51b3"},{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","old_sha256":"2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996","recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-history-v4/test_prepare_control_v4.py","recovered_sha256":"2db9ca8cdd992d002e561d5fb9010027ccefb21f3561acca46ac8351bb13a996"}],notes=previous["notes"]+["The v4 draft index aggregate digest conflicts with the frozen consumer projection, and Part B omitted the required parent stdout receipt; drafts remain unmodified and are not acceptable closure."]); out=base/"source-freeze-v3.json"; out.open("x").write(json.dumps(previous,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:22:22.770297+00:00 · **UTC completion:** 2026-11-04T12:22:22.794166+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a9f58700f5834955843b58e3d87c7bf1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 98c8e9226d3b4c31adccb05fc25c67f5</summary>
+
+**Why:** Preserve tested v3 generator and test source before archive-index/receipt-reference fixes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v5"; hist.mkdir(exist_ok=True); pairs=(("prepare_control_v4.py","4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098"),("test_prepare_control_v4.py","628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded")); [(hist/name).write_bytes((base/name).read_bytes()) for name,expected in pairs if hashlib.sha256((base/name).read_bytes()).hexdigest()==expected]; assert all(hashlib.sha256((hist/name).read_bytes()).hexdigest()==expected for name,expected in pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:23:32.655112+00:00 · **UTC completion:** 2026-11-04T12:23:32.680226+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/98c8e9226d3b4c31adccb05fc25c67f5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4b046716015848e5a2c7c47392d243bc</summary>
+
+**Why:** Move rejected control-v4 draft generation to immutable history with before-after SHA/stat receipt
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,hashlib,stat; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4"); rels=("manifest-part-a.json","manifest-part-b.json","index.json"); hist=base/"draft-history/583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f"; hist.mkdir(parents=True,exist_ok=False); safe=lambda p: all(not stat.S_ISLNK((Path("/").joinpath(*p.parts[:i+1])).lstat().st_mode) for i in range(len(p.parts))); sources=[base/n for n in rels]; dests=[hist/n for n in rels]; assert all(safe(p) for p in sources+dests); info=lambda p:{"path":str(p),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"dev":p.stat().st_dev,"inode":p.stat().st_ino,"mode":stat.S_IMODE(p.stat().st_mode),"mtime_ns":p.stat().st_mtime_ns,"ctime_ns":p.stat().st_ctime_ns,"nlink":p.stat().st_nlink,"uid":p.stat().st_uid,"gid":p.stat().st_gid}; before=[info(p) for p in sources]; assert before[2]["sha256"]=="583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f"; [os.rename(s,d) for s,d in zip(sources,dests)]; after=[info(p) for p in dests]; assert all(before[i]["sha256"]==after[i]["sha256"] and before[i]["bytes"]==after[i]["bytes"] for i in range(3)); receipt={"schema":"control-v4-rejected-draft-history-move-v1","status":"REJECTED_DRAFTS_PRESERVED_NO_UPLOAD","old_index_sha256":"583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f","before":before,"after":after,"sha256_and_size_preserved":True,"cloud_called":False,"approval_issued":False}; (hist/"movement-receipt.json").open("x").write(json.dumps(receipt,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:24:07.209366+00:00 · **UTC completion:** 2026-11-04T12:24:07.245100+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import os,json,hashlib,stat; from pathlib import Path; base=Path(\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\"); rels=(\"manifest-part-a.json\",\"manifest-part-b.json\",\"index.json\"); hist=base/\"draft-history/583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f\"; hist.mkdir(parents=True,exist_ok=False); safe=lambda p: all(not stat.S_ISLNK((Path(\"/\").joinpath(*p.parts[:i+1])).lstat().st_mode) for i in range(len(p.parts))); sources=[base/n for n in rels]; dests=[hist/n for n in rels]; assert all(safe(p) for p in sources+dests); info=lambda p:{\"path\":str(p),\"bytes\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"dev\":p.stat().st_dev,\"inode\":p.stat().st_ino,\"mode\":stat.S_IMODE(p.stat().st_mode),\"mtime_ns\":p.stat().st_mtime_ns,\"ctime_ns\":p.stat().st_ctime_ns,\"nlink\":p.stat().st_nlink,\"uid\":p.stat().st_uid,\"gid\":p.stat().st_gid}; before=[info(p) for p in sources]; assert before[2][\"sha256\"]==\"583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f\"; [os.rename(s,d) for s,d in zip(sources,dests)]; after=[info(p) for p in dests]; assert all(before[i][\"sha256\"]==after[i][\"sha256\"] and before[i][\"bytes\"]==after[i][\"bytes\"] for i in range(3)); receipt={\"schema\":\"control-v4-rejected-draft-history-move-v1\",\"status\":\"REJECTED_DRAFTS_PRESERVED_NO_UPLOAD\",\"old_index_sha256\":\"583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f\",\"before\":before,\"after\":after,\"sha256_and_size_preserved\":True,\"cloud_called\":False,\"approval_issued\":False}; (hist/\"movement-receipt.json\").open(\"x\").write(json.dumps(receipt,sort_keys=True,indent=2)+chr(10))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4b046716015848e5a2c7c47392d243bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5532dfe0fbf4483ab35552961b6bd06f</summary>
+
+**Why:** Authorize preservation and corrected republication of unapproved local control drafts without changing approved archive code or historical evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,os,time
+r=Path.cwd();b=r/'"'"'evidence/qualification/filesystem-device-rebind-v1'"'"';c=b/'"'"'control-closure-v4'"'"'
+def ref(p):
+ p=Path(p);st=p.lstat();assert not p.is_symlink() and st.st_nlink==1
+ return {'"'"'path'"'"':str(p.relative_to(r)),'"'"'bytes'"'"':st.st_size,'"'"'sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest(),'"'"'inode'"'"':st.st_ino,'"'"'mtime_ns'"'"':st.st_mtime_ns}
+refs=[ref(c/n) for n in ('"'"'manifest-part-a.json'"'"','"'"'manifest-part-b.json'"'"','"'"'index.json'"'"')]
+for letter in ('"'"'a'"'"','"'"'b'"'"'):
+ q=r/('"'"'evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-'"'"'+letter)
+ assert not (q/'"'"'root-review.json'"'"').exists() and not (q/'"'"'index.json'"'"').exists()
+ assert not (r/('"'"'evidence/qualification/selected-shard-archive-v2/runs/candidate-v2-control-metadata-part-'"'"'+letter)).exists()
+report={'"'"'schema'"'"':'"'"'unapproved-control-draft-republication-authority-v1'"'"','"'"'status'"'"':'"'"'ROOT_AUTHORIZED_PRESERVE_REJECTED_DRAFT_THEN_CREATE_NEW_GENERATION'"'"','"'"'reviewer'"'"':'"'"'root'"'"','"'"'created_utc_ns'"'"':time.time_ns(),'"'"'rejected_draft_files'"'"':refs,'"'"'rejected_index_sha256'"'"':refs[-1]['"'"'sha256'"'"'],'"'"'history_directory'"'"':str((c/'"'"'draft-history'"'"'/refs[-1]['"'"'sha256'"'"']).relative_to(r)),'"'"'required_preservation'"'"':'"'"'Move or copy each original file to immutable history and verify exact bytes/SHA before removing its staging alias; preserve started/terminal receipts and earlier source-freeze documents'"'"','"'"'staging_paths_may_be_recreated_only_with_exclusive_create'"'"':True,'"'"'approved_execution_code_must_remain_unchanged'"'"':True,'"'"'required_fixes'"'"':['"'"'Aggregate digest uses sorted path/bytes/SHA projection expected by frozen consumer'"'"','"'"'Parent verification includes both terminal_path and stdout_path exact receipt rows'"'"','"'"'All present archive descriptor file references including ON-warm restore/offload refs are selected'"'"'],'"'"'future_upload_requires_fresh_exact_root_manifest_and_index_reviews'"'"':True,'"'"'no_control_approval_or_upload_has_occurred'"'"':True,'"'"'historical_source_or_query_evidence_mutation_authorized'"'"':False,'"'"'query_dispatch_authorized'"'"':False,'"'"'gate_update_authorized'"'"':False,'"'"'upload_authorized_by_this_document'"'"':False}
+out=b/'"'"'control-draft-republication-authority-v1.json'"'"'
+with out.open('"'"'x'"'"') as f:json.dump(report,f,indent=2,sort_keys=True);f.write('"'"'\n'"'"');f.flush();os.fsync(f.fileno())
+print(json.dumps({'"'"'path'"'"':str(out.relative_to(r)),'"'"'sha256'"'"':hashlib.sha256(out.read_bytes()).hexdigest(),'"'"'rejected_index_sha256'"'"':refs[-1]['"'"'sha256'"'"']}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:24:24.130621+00:00 · **UTC completion:** 2026-11-04T12:24:24.156962+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5532dfe0fbf4483ab35552961b6bd06f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fae73e81a0ac49009c540b94ab317d09</summary>
+
+**Why:** Move rejected control-v4 draft generation to immutable history with before-after SHA/stat receipt
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,hashlib,stat; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/control-closure-v4"); rels=("manifest-part-a.json","manifest-part-b.json","index.json"); hist=base/"draft-history/583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f"; assert hist.is_dir() and not list(hist.iterdir()); sources=[base/n for n in rels]; dests=[hist/n for n in rels]; safe=lambda p: all(not q.is_symlink() for i in range(1,len(p.parts)+1) for q in [Path.cwd().joinpath(*p.parts[:i])] if q.exists()); assert all(safe(p) for p in sources+dests); info=lambda p:{"path":str(p),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"dev":p.stat().st_dev,"inode":p.stat().st_ino,"mode":stat.S_IMODE(p.stat().st_mode),"mtime_ns":p.stat().st_mtime_ns,"ctime_ns":p.stat().st_ctime_ns,"nlink":p.stat().st_nlink,"uid":p.stat().st_uid,"gid":p.stat().st_gid}; before=[info(p) for p in sources]; assert before[2]["sha256"]=="583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f"; [os.rename(s,d) for s,d in zip(sources,dests)]; after=[info(p) for p in dests]; assert all(before[i]["sha256"]==after[i]["sha256"] and before[i]["bytes"]==after[i]["bytes"] for i in range(3)); receipt={"schema":"control-v4-rejected-draft-history-move-v1","status":"REJECTED_DRAFTS_PRESERVED_NO_UPLOAD","old_index_sha256":"583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f","before":before,"after":after,"sha256_and_size_preserved":True,"cloud_called":False,"approval_issued":False}; (hist/"movement-receipt.json").open("x").write(json.dumps(receipt,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:24:45.202652+00:00 · **UTC completion:** 2026-11-04T12:24:45.229230+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fae73e81a0ac49009c540b94ab317d09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5dae004c9fe45f7947bcff34b4eca9d</summary>
+
+**Why:** Preserve tested v3 generator and tests before digest, parent receipt, and restore-reference corrections
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v6"; hist.mkdir(exist_ok=True); pairs=(("prepare_control_v4.py","4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098"),("test_prepare_control_v4.py","628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded")); [(hist/name).write_bytes((base/name).read_bytes()) for name,expected in pairs if hashlib.sha256((base/name).read_bytes()).hexdigest()==expected]; assert all(hashlib.sha256((hist/name).read_bytes()).hexdigest()==expected for name,expected in pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:26:29.020556+00:00 · **UTC completion:** 2026-11-04T12:26:29.045398+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5dae004c9fe45f7947bcff34b4eca9d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a8cdfa96d4034081a1739fa496df433c</summary>
+
+**Why:** Fix control-v4 projected aggregate digest, parent stdout binding, restore-reference coverage, and prewrite consumer checks
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); s=s.replace("""    for name in (\"source_inventory\",\"root_review\",\"remote_proof\",\"archive_file\",\"receipt\"):\n""","""    for name in (\"source_inventory\",\"root_review\",\"remote_proof\",\"archive_file\",\"receipt\",\n                 \"offload_receipt\",\"offload_intent\",\"offload_review\",\"restore_map\"):\n"""); s=s.replace("""    for rel in (parent_map.get(\"verification\",{}).get(\"terminal_path\"),parent_map.get(\"verification\",{}).get(\"output_path\")):\n""","""    for rel in (parent_map.get(\"verification\",{}).get(\"terminal_path\"),parent_map.get(\"verification\",{}).get(\"stdout_path\")):\n"""); s=s.replace("""    return {\"docs\":docs,\"rows\":part_rows,\"global\":global_doc,\"base\":base,\"transition\":transition}\n""","""    return {\"docs\":docs,\"rows\":part_rows,\"global\":global_doc,\"base\":base,\"transition\":transition,\n      \"source_descriptors\":source_rows,\"raw_descriptors\":raw_archives}\n"""); s=s.replace("""    union=sorted([row for letter in (\"a\",\"b\") for row in rows[letter]],key=lambda x:x[\"path\"])\n    return {\"schema\":\"filesystem-device-rebind-control-v4-index-v1\",\n""","""    union=sorted([row for letter in (\"a\",\"b\") for row in rows[letter]],key=lambda x:x[\"path\"])\n    projected=[{\"path\":r[\"path\"],\"bytes\":r[\"bytes\"],\"sha256\":r[\"sha256\"]} for r in union]\n    return {\"schema\":\"filesystem-device-rebind-control-v4-index-v1\",\n"""); s=s.replace("""      \"total_rows_sha256\":rows_hash(union),\"cloud_called\":False,\"main_campaign_admitted\":False}\n""","""      \"total_rows_sha256\":rows_hash(projected),\"cloud_called\":False,\"main_campaign_admitted\":False}\n"""); marker="""def prepare() -> dict:\n"""; loader="""def _load_validator():\n    rel=\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py\"\n    spec=importlib.util.spec_from_file_location(\"candidate_v2_validator_preflight\",safe(rel))\n    if spec is None or spec.loader is None: raise Refusal(\"VALIDATOR_IMPORT_FAILED\")\n    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod\n\n"""; assert marker in s; s=s.replace(marker,loader+marker); old="""    docs=result[\"docs\"];rows=result[\"rows\"]\n    index=build_index(docs,rows)\n    root=create_fixed_output_dir(ROOT,CONTROL.as_posix())\n"""; new="""    docs=result[\"docs\"];rows=result[\"rows\"]\n    index=build_index(docs,rows)\n    validator=_load_validator()\n    part_docs={PARTS[letter][\"part_id\"]:docs[letter] for letter in (\"a\",\"b\")}\n    _union_rows,by_path=validator._control_rows_union(part_docs,index)\n    validator._require_control_member_refs(by_path,result[\"source_descriptors\"]+result[\"raw_descriptors\"])\n    parent_map=json.loads(safe(\"evidence/qualification/filesystem-device-rebind-v1/parent-restore-map-v2.json\").read_text())\n    validator._validate_parent_action_receipts(parent_map.get(\"verification\",{}),by_path)\n    root=create_fixed_output_dir(ROOT,CONTROL.as_posix())\n"""; assert old in s; p.write_text(s.replace(old,new)); t=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=t.read_text(); s=s.replace("""        self.assertEqual(index[\"total_rows_sha256\"],prep.rows_hash(rows[\"a\"]+rows[\"b\"]))\n""","""        projected=sorted([{\"path\":r[\"path\"],\"bytes\":r[\"bytes\"],\"sha256\":r[\"sha256\"]} for r in rows[\"a\"]+rows[\"b\"]],key=lambda x:x[\"path\"])\n        self.assertEqual(index[\"total_rows_sha256\"],prep.rows_hash(projected))\n"""); oldtest="""                refs={}\n                for name,data in ((\"archive.bin\",b\"archive\"),(\"proof.json\",b\"proof\"),(\"receipt.json\",b\"receipt\"),(\"inventory.json\",b\"inventory\"),(\"review.json\",b\"review\")):\n                    (root/name).write_bytes(data)\n                    refs[name]={\"path\":name,\"bytes\":len(data),\"sha256\":__import__(\"hashlib\").sha256(data).hexdigest()}\n                native={\"archive_file\":refs[\"archive.bin\"],\"remote_proof\":refs[\"proof.json\"],\"receipt\":refs[\"receipt.json\"]}\n                streamed={\"source_inventory\":refs[\"inventory.json\"],\"root_review\":refs[\"review.json\"],\"remote_proof\":refs[\"proof.json\"]}\n                rows={};prep._add_archive_descriptor_refs(rows,native);prep._add_archive_descriptor_refs(rows,streamed)\n                self.assertEqual(set(rows),{\"archive.bin\",\"proof.json\",\"receipt.json\",\"inventory.json\",\"review.json\"})\n"""; newtest="""                refs={}\n                names=(\"archive.bin\",\"proof.json\",\"receipt.json\",\"inventory.json\",\"review.json\",\"restore.json\",\"done.json\",\"intent.json\",\"reclaim-review.json\")\n                for name in names:\n                    data=name.encode();(root/name).write_bytes(data)\n                    refs[name]={\"path\":name,\"bytes\":len(data),\"sha256\":__import__(\"hashlib\").sha256(data).hexdigest()}\n                native={\"archive_file\":refs[\"archive.bin\"],\"remote_proof\":refs[\"proof.json\"],\"receipt\":refs[\"receipt.json\"]}\n                streamed={\"source_inventory\":refs[\"inventory.json\"],\"root_review\":refs[\"review.json\"],\"remote_proof\":refs[\"proof.json\"],\"restore_map\":refs[\"restore.json\"],\"offload_receipt\":refs[\"done.json\"],\"offload_intent\":refs[\"intent.json\"],\"offload_review\":refs[\"reclaim-review.json\"]}\n                rows={};prep._add_archive_descriptor_refs(rows,native);prep._add_archive_descriptor_refs(rows,streamed)\n                self.assertEqual(set(rows),set(names))\n"""; assert oldtest in s; s=s.replace(oldtest,newtest); marker2="""    def test_stable_private_file_row_and_reserved_or_symlink_refusal(self):\n"""; actualtest="""    def test_actual_q6_and_onwarm_descriptors_have_all_references_in_rows(self):\n        assembler=prep._load_module();descriptors=assembler._raw_archives(prep.ROOT)\n        by_id={row[\"archive_id\"]:row for row in descriptors}\n        for archive_id in (\"q6-actual-bootstrap-run003\",\"on-warm20-run007\"):\n            descriptor=by_id[archive_id];rows={};prep._add_archive_descriptor_refs(rows,descriptor)\n            for key,ref in descriptor.items():\n                if isinstance(ref,dict) and isinstance(ref.get(\"path\"),str) and isinstance(ref.get(\"bytes\"),int) and isinstance(ref.get(\"sha256\"),str):\n                    self.assertIn(ref[\"path\"],rows,key)\n        on=by_id[\"on-warm20-run007\"]\n        for key in (\"restore_map\",\"offload_receipt\",\"offload_intent\",\"offload_review\"):\n            self.assertIn(key,on)\n\n"""; assert marker2 in s; t.write_text(s.replace(marker2,actualtest+marker2))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:27:37.785668+00:00 · **UTC completion:** 2026-11-04T12:27:37.809323+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a8cdfa96d4034081a1739fa496df433c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8321812fa64d4998921ade0f473c8465</summary>
+
+**Why:** Run full v2 tests for projected digest, all archive restoration references, and parent stdout preflight
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:27:48.403359+00:00 · **UTC completion:** 2026-11-04T12:27:50.552123+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8321812fa64d4998921ade0f473c8465/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2d8b2f71757d4edc818484b7f5ddaa57</summary>
+
+**Why:** Prepare corrected control-v4 generation after preflight suite passed
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:28:47.423091+00:00 · **UTC completion:** 2026-11-04T12:28:48.267262+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2d8b2f71757d4edc818484b7f5ddaa57/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 10589ed26af64faea1137521b836ea16</summary>
+
+**Why:** Preserve tested v4 generator and tests before fixed staging directory reuse guard
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v7"; hist.mkdir(exist_ok=True); pairs=(("prepare_control_v4.py","3f255cf844a496ad9bd4d1404ad607ac0d3c9bdd58bbb46844be7bb4a2b833cb"),("test_prepare_control_v4.py","046b171533ddf9c76cfefcaa418523c06ea157e6a058b6bfcddf832e43318010")); [(hist/name).write_bytes((base/name).read_bytes()) for name,expected in pairs if hashlib.sha256((base/name).read_bytes()).hexdigest()==expected]; assert all(hashlib.sha256((hist/name).read_bytes()).hexdigest()==expected for name,expected in pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:29:37.586096+00:00 · **UTC completion:** 2026-11-04T12:29:37.610659+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/10589ed26af64faea1137521b836ea16/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9218ba25ed7a4ec48238fbef627b612e</summary>
+
+**Why:** Allow only the approved existing private control staging directory after rejected drafts were moved to history
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py"); s=p.read_text(); old="""    try:st=out.lstat()\n    except FileNotFoundError:st=None\n    if st is not None:\n        raise Refusal(\"CONTROL_DIRECTORY_ALREADY_EXISTS_OR_UNSAFE\")\n    out.mkdir(mode=0o700,exist_ok=False)\n    if not out.resolve(strict=True).is_relative_to(base) or stat.S_ISLNK(out.lstat().st_mode):\n        raise Refusal(\"OUTPUT_DIRECTORY_ESCAPE\")\n    return out\n"""; new="""    try:st=out.lstat()\n    except FileNotFoundError:st=None\n    if st is not None:\n        if (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode) or\n            stat.S_IMODE(st.st_mode)!=0o700 or not out.resolve(strict=True).is_relative_to(base)):\n            raise Refusal(\"CONTROL_DIRECTORY_ALREADY_EXISTS_OR_UNSAFE\")\n        children=list(out.iterdir())\n        if (len(children)!=1 or children[0].name!=\"draft-history\" or\n            children[0].is_symlink() or not children[0].is_dir()):\n            raise Refusal(\"CONTROL_DIRECTORY_ALREADY_EXISTS_OR_UNSAFE\")\n        return out\n    out.mkdir(mode=0o700,exist_ok=False)\n    if not out.resolve(strict=True).is_relative_to(base) or stat.S_ISLNK(out.lstat().st_mode):\n        raise Refusal(\"OUTPUT_DIRECTORY_ESCAPE\")\n    return out\n"""; assert old in s; p.write_text(s.replace(old,new)); t=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=t.read_text(); marker="""    def test_duplicate_paths_require_identical_identity(self):\n"""; test="""    def test_existing_private_staging_directory_reuse_requires_only_immutable_history(self):\n        with tempfile.TemporaryDirectory() as td:\n            root=Path(td);target=root/\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\"\n            (target/\"draft-history\").mkdir(parents=True);target.chmod(0o700);old_root=prep.ROOT\n            try:\n                prep.ROOT=root\n                self.assertEqual(prep.create_fixed_output_dir(root,\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\"),target)\n                (target/\"unexpected.json\").write_text(\"{}\")\n                with self.assertRaisesRegex(prep.Refusal,\"CONTROL_DIRECTORY_ALREADY_EXISTS_OR_UNSAFE\"):\n                    prep.create_fixed_output_dir(root,\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\")\n            finally:\n                prep.ROOT=old_root\n\n"""; assert marker in s; t.write_text(s.replace(marker,test+marker))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:30:02.611248+00:00 · **UTC completion:** 2026-11-04T12:30:02.634823+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9218ba25ed7a4ec48238fbef627b612e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a7d4d5b37ba4455db3a69036086f640d</summary>
+
+**Why:** Run full v2 suite after safe control staging directory reuse change
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:30:16.625621+00:00 · **UTC completion:** 2026-11-04T12:30:18.555032+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import runpy,unittest; from pathlib import Path; root=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\"); names=(\"test_validate_candidate.py\",\"test_assemble.py\",\"test_device_rebind.py\",\"test_prepare_control_v4.py\"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type(\"M\",(),runpy.run_path(str(root/n),run_name=\"not_main\")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a7d4d5b37ba4455db3a69036086f640d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2c3df59ebc554b08b997da538f322f4c</summary>
+
+**Why:** Preserve tested generator and regression bytes before fixing resolved-path assertion
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); hist=base/"source-history-v8"; hist.mkdir(exist_ok=True); pairs=(("prepare_control_v4.py","f82ca38916307c802a34f9a0141fdae5abda1593ef1e0bf04866efb5d40926dd"),("test_prepare_control_v4.py","06b6602cd6558c496b62bdfee676c2699615f1e453892abf004b2014fb51784d")); [(hist/name).write_bytes((base/name).read_bytes()) for name,expected in pairs if hashlib.sha256((base/name).read_bytes()).hexdigest()==expected]; assert all(hashlib.sha256((hist/name).read_bytes()).hexdigest()==expected for name,expected in pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:30:56.431742+00:00 · **UTC completion:** 2026-11-04T12:30:56.455920+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c3df59ebc554b08b997da538f322f4c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a2ecae40204347fa8a6b204ee843198e</summary>
+
+**Why:** Correct safe staging path test and cover existing manifest and symlinked history refusals
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py"); s=p.read_text(); s=s.replace("""                self.assertEqual(prep.create_fixed_output_dir(root,\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\"),target)\n                (target/\"unexpected.json\").write_text(\"{}\")\n""","""                self.assertEqual(prep.create_fixed_output_dir(root,\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\"),target.resolve())\n                (target/\"manifest-part-a.json\").write_text(\"{}\")\n"""); marker="""    def test_duplicate_paths_require_identical_identity(self):\n"""; test="""    def test_existing_staging_directory_rejects_symlinked_history(self):\n        with tempfile.TemporaryDirectory() as td:\n            root=Path(td);target=root/\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\"\n            target.mkdir(parents=True);target.chmod(0o700);outside=root/\"outside\";outside.mkdir()\n            (target/\"draft-history\").symlink_to(outside,target_is_directory=True)\n            with self.assertRaisesRegex(prep.Refusal,\"CONTROL_DIRECTORY_ALREADY_EXISTS_OR_UNSAFE\"):\n                prep.create_fixed_output_dir(root,\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4\")\n\n"""; assert marker in s; p.write_text(s.replace(marker,test+marker))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:31:11.038109+00:00 · **UTC completion:** 2026-11-04T12:31:11.059551+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a2ecae40204347fa8a6b204ee843198e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0455c66a380a4e7482fed05eccdcf67b</summary>
+
+**Why:** Run full v2 suite after staging guard regression additions
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import runpy,unittest; from pathlib import Path; root=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); names=("test_validate_candidate.py","test_assemble.py","test_device_rebind.py","test_prepare_control_v4.py"); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(type("M",(),runpy.run_path(str(root/n),run_name="not_main")))) for n in names]; result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:31:20.430615+00:00 · **UTC completion:** 2026-11-04T12:31:22.304553+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0455c66a380a4e7482fed05eccdcf67b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 296acbb76f1d45bb9c43d4956e5b9b81</summary>
+
+**Why:** Generate corrected control-v4 draft generation two with consumer preflight
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:31:29.850584+00:00 · **UTC completion:** 2026-11-04T12:31:30.633809+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/296acbb76f1d45bb9c43d4956e5b9b81/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd6d510d17984687a6c773e134cfaf82</summary>
+
+**Why:** Create draft-only readiness budget amendment and exact-byte restore plan; no config, gate, approval, dispatch, cloud, or reserve mutation.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:33:18.220096+00:00 · **UTC completion:** 2026-11-04T12:33:18.425059+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd6d510d17984687a6c773e134cfaf82/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6c5eb6ea4bd04640bfd6e4f8d0a881a5</summary>
+
+**Why:** Freeze corrected v2 source, test, republication history, and generation-two control drafts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); d=json.loads((base/"source-freeze-v3.json").read_text()); current={"prepare_control_v4.py":"f82ca38916307c802a34f9a0141fdae5abda1593ef1e0bf04866efb5d40926dd","test_prepare_control_v4.py":"0cb3fd767d748b168bf8ddd9057f2ceb81969bbf3698cac15561421d114796cb"}; [r.update(sha256=current[Path(r["path"]).name]) for r in d["source_files"] if Path(r["path"]).name in current]; d.update(schema="current-local-candidate-v2-source-freeze-v4",status="TESTED_SOURCE_AND_CONTROL_DRAFT_GENERATION2_NOT_ROOT_REVIEWED",test_action={"action_id":"0455c66a380a4e7482fed05eccdcf67b","terminal_path":"evidence/actions/0455c66a380a4e7482fed05eccdcf67b/terminal.json","terminal_sha256":"df1eba1ce6275b783fd116705e63e11d5d2b386c89dc22cbe2dcffdcc7ffe886","stderr_path":"evidence/actions/0455c66a380a4e7482fed05eccdcf67b/command.stderr.log","stderr_sha256":"69baa88460d490320fd82d2e9acce12df89da5b834333c72e967a1dbf5933514","tests_passed":45,"tests_failed":0},draft_action={"action_id":"296acbb76f1d45bb9c43d4956e5b9b81","terminal_path":"evidence/actions/296acbb76f1d45bb9c43d4956e5b9b81/terminal.json","terminal_sha256":"d6c5ba48a1886af663e0bedf537beeba15c12d1d94a6717fe2ab727314e322f0","stdout_path":"evidence/actions/296acbb76f1d45bb9c43d4956e5b9b81/command.stdout.log","stdout_sha256":"e7a5ecc95c64d3357d1eb156fe0df01308b7ca12e92e6d9d2b80c4ea68073058","part_a_sha256":"c87152511dc2b3ededfbbd4617950323a2f64a35546013e87ece8843fc3d92b6","part_b_sha256":"afd30478842505d5e248909b22cc902bdb3d645544173156517592c2d0e69012","index_sha256":"6cbbbc2629fcd866d5a94277176a79ecc03533ba2d4bf26e7492275d7d5dc9c2","total_rows":606,"total_bytes":412983855,"status":"DRAFT_TWO_PART_CONTROL_METADATA_NOT_ARCHIVED","cloud_called":False},republish_authority={"path":"evidence/qualification/filesystem-device-rebind-v1/control-draft-republication-authority-v1.json","sha256":"2981255f910d156e3a85cd93692b7e85dce74395b0218adc2e51c5b0657afab8"},rejected_draft_history={"path":"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/draft-history/583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f","movement_receipt_path":"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/draft-history/583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f/movement-receipt.json","movement_receipt_sha256":"a5e3adfe2ee84daed1149fac2c92171dc2f9c93a46654b8f5684dc3183f96749","old_index_sha256":"583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f","no_upload":True}); histories=[("source-history-v5","4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098","628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded"),("source-history-v6","4ccb6b6440754f2e54dbbbeff9d1d082ef8d9b98c2b4d328127827e3407b4098","628a2d83c797079bbc46499310f11c1573af26522bbbad005de23610ad1b1ded"),("source-history-v7","3f255cf844a496ad9bd4d1404ad607ac0d3c9bdd58bbb46844be7bb4a2b833cb","046b171533ddf9c76cfefcaa418523c06ea157e6a058b6bfcddf832e43318010"),("source-history-v8","f82ca38916307c802a34f9a0141fdae5abda1593ef1e0bf04866efb5d40926dd","06b6602cd6558c496b62bdfee676c2699615f1e453892abf004b2014fb51784d")]; [d["recovered_history"].extend([{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/prepare_control_v4.py","old_sha256":gen,"recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/"+folder+"/prepare_control_v4.py","recovered_sha256":gen},{"old_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_prepare_control_v4.py","old_sha256":test,"recovered_path":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/"+folder+"/test_prepare_control_v4.py","recovered_sha256":test}]) for folder,gen,test in histories]; d["notes"].append("The rejected first v4 draft generation was moved into immutable history under its old index SHA after root republication authority; generation two was created O_EXCL at the fixed staging paths."); d["notes"].append("The generator performed prewrite checks with the frozen candidate consumer row-union, evidence-reference, and parent-action-receipt validators; this does not replace independent root review."); out=base/"source-freeze-v4.json"; out.open("x").write(json.dumps(d,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:33:44.136840+00:00 · **UTC completion:** 2026-11-04T12:33:44.158987+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c5eb6ea4bd04640bfd6e4f8d0a881a5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8937d64612574ffcbc86bba85783c5f0</summary>
+
+**Why:** Correct the draft to reflect the direct current-workspace observation that the configured decision path is absent; preserve prior draft and record exact frozen-byte restore plan only.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:35:32.183827+00:00 · **UTC completion:** 2026-11-04T12:35:32.208700+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8937d64612574ffcbc86bba85783c5f0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1083dbbfffb648848b341e3645f2ad83</summary>
+
+**Why:** Clarify generation-two source freeze while preserving source-freeze-v4 history unchanged
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); prev=base/"source-freeze-v4.json"; d=json.loads(prev.read_text()); d["schema"]="current-local-candidate-v2-source-freeze-v5"; d["status"]="TESTED_AND_INDEPENDENTLY_REVIEWED_CONTROL_V4_GENERATION2_DRAFT_NOT_ARCHIVED"; d["supersedes_freeze"]={"path":prev.as_posix(),"sha256":"b3637d55b4b404ea457648933cd44a553ad5540ac9276e6d653a86a23bb05ad5"}; d["notes"]=[n for n in d["notes"] if "v4 draft index aggregate digest conflicts" not in n]; d["generation_history"]={"generation1":{"index_sha256":"583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f","history_path":"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/draft-history/583f5e83892b14ccf0fe64da1725f1fb02b810ae2b7d3bbc5cfbc394d8aa844f","disposition":"REJECTED_AND_PRESERVED; digest projection mismatch and parent stdout receipt absent"},"generation2":{"draft_action_id":"296acbb76f1d45bb9c43d4956e5b9b81","index_sha256":"6cbbbc2629fcd866d5a94277176a79ecc03533ba2d4bf26e7492275d7d5dc9c2","manifest_part_a_sha256":"c87152511dc2b3ededfbbd4617950323a2f64a35546013e87ece8843fc3d92b6","manifest_part_b_sha256":"afd30478842505d5e248909b22cc902bdb3d645544173156517592c2d0e69012","status":"LOCAL_DRAFT_NOT_ARCHIVED","archive_upload_performed":False,"root_approval_issued":False}}; d["independent_review_summary"]={"reviewer":"range_read_recovery","status":"READ_ONLY_CONTENT_REVIEW_PASSED","checks":["606 rows verified locally with part caps and disjointness","manifest and projected aggregate digests match","433 predecessor rows match except approved dev transition","all 36 source-shard and 10 raw archive references are covered","parent terminal and stdout receipts are present and validated","ON-warm restore map and offload references are present"],"no_upload_or_gate_write":True}; d["notes"].append("Generation one was rejected and preserved in its own history folder; that rejection does not apply to generation two."); d["notes"].append("Generation two passed read-only content review but remains a local unarchived draft pending independent root approval and archive execution."); out=base/"source-freeze-v5.json"; out.open("x").write(json.dumps(d,sort_keys=True,indent=2)+chr(10))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:36:24.784013+00:00 · **UTC completion:** 2026-11-04T12:36:24.806523+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1083dbbfffb648848b341e3645f2ad83/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ff7f829a21d8468cbdffde0c4e1a9eab</summary>
+
+**Why:** Root approve independently reviewed generation-2 control closure with exact frozen writer and destination identities
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib,importlib.util; r=pathlib.Path.cwd(); d=r/"evidence/qualification/selected-shard-archive-v2"; h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); s=importlib.util.spec_from_file_location("m",d/"shard_manifest.py"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); ip=r/"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json"; ix=json.loads(ip.read_text()); assert h(ip)=="6cbbbc2629fcd866d5a94277176a79ecc03533ba2d4bf26e7492275d7d5dc9c2"; pins={"preserve_shard.py":"2f72e021859f7b813d0eb3080b28e40b33f7a9c25bd7e43116bb0bbf4941b687","shard_manifest.py":"b91449756930fe9b4c2ea0070bbcf9887db473a83a6e5a358abdfe9582c92141","archive_core_shard.py":"65cce4a0c4368a81ab873d5e4fcdcc89759a6b79e124657faab1244ad057f11a"}; assert all(h(d/k)==v for k,v in pins.items()); pending=[]
+for part,row in zip(("a","b"),ix["parts"]):
+ c=m.selected_control_shard(r,r/row["manifest_path"],part); review=m.review_payload(c,writer_sha256=pins["preserve_shard.py"],validator_sha256=pins["shard_manifest.py"],core_sha256=pins["archive_core_shard.py"],base_core_sha256="76bc393495a24ff64cbeadf1d9977de4508672be316937d47d82dd2854cefa6f",campaign_lock_sha256=h(r/"python/actions.py"),destination_bucket=row["destination_bucket"],destination_key=row["destination_key"]); review["reviewer"]="root"; m.validate_review(review,review); rp=r/m.CONTROL_PARTS[part]["root_review_path"]; data=(json.dumps(review,indent=2,sort_keys=True)+"\n").encode(); ri={"schema":"filesystem-device-rebind-control-v4-part-review-index-v1","status":"ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED","part_id":row["part_id"],"manifest_path":row["manifest_path"],"manifest_sha256":row["manifest_sha256"],"root_review_path":rp.relative_to(r).as_posix(),"root_review_sha256":hashlib.sha256(data).hexdigest(),"control_index_path":ip.relative_to(r).as_posix(),"control_index_sha256":h(ip),"destination_bucket":row["destination_bucket"],"destination_key":row["destination_key"],"file_count":row["file_count"],"source_bytes":row["source_bytes"],"cloud_called":False,"main_campaign_admitted":False}; pending.extend([(rp,data),(r/row["review_index_path"],(json.dumps(ri,indent=2,sort_keys=True)+"\n").encode())])
+assert all(not p.exists() for p,b in pending)
+for p,b in pending:
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+print(json.dumps({"status":"ROOT_APPROVED_TWO_CONTROL_ARCHIVES_ONLY","files":[{"path":str(p.relative_to(r)),"sha256":h(p)} for p,b in pending],"campaign_admitted":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:38:48.098994+00:00 · **UTC completion:** 2026-11-04T12:38:51.417467+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ff7f829a21d8468cbdffde0c4e1a9eab/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a7568be40b2b47ac8562b97cd05b7ac2</summary>
+
+**Why:** Upload root-approved control part A and verify full remote archive and every member; retain local evidence
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --control-part a --review evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:39:00.489920+00:00 · **UTC completion:** 2026-11-04T13:03:45.518649+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a7568be40b2b47ac8562b97cd05b7ac2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8578b1b09ad64defa928dd172635db50</summary>
+
+**Why:** Inspect qualification issuer CLI help only
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/issuer.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:40:09.021241+00:00 · **UTC completion:** 2026-11-04T12:40:09.066148+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8578b1b09ad64defa928dd172635db50/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 96cec30fa6f546ed8983f51e2ed6303d</summary>
+
+**Why:** Inspect archive assembler CLI help only
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:40:09.021247+00:00 · **UTC completion:** 2026-11-04T12:40:09.066153+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/96cec30fa6f546ed8983f51e2ed6303d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1fecbf9e745f4135b6c082b7fb8decd8</summary>
+
+**Why:** Append corrected control source-freeze checkpoint and read-only next CLI routes to canonical engineering journal
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("../ENGINEERING-JOURNAL.md"); entry="\n\n2026-11-04T12:40:57Z: The corrected source freeze is `evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v5.json` (SHA-256 `b0da8923196ad6b2ef5d6604f61ab5fd669b39604b7e9d3cfb29062337f0b336`); it scopes the rejected generation-one control draft to history and records generation two as read-only reviewed but local and unarchived. Root approved both control-v4 parts under action `ff7f829a21d8468cbdffde0c4e1a9eab`; Part A upload was reported running in session `55614`, with no completion receipt yet. Read-only CLI inspection found `assemble.py --preflight` writes nothing. After both control archives have completed and proofs are checked, the assembler writes the local archive-identity closure, candidate, and validation result only. Issuer `--prepare-review` writes a pending result/template package; `--issue` is the canonical receipt write path and was not invoked. No canonical issuance, gate update, deployment, or query dispatch occurred in this checkpoint."; p.open("ab").write(entry.encode())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:42:14.592857+00:00 · **UTC completion:** 2026-11-04T12:42:14.615188+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1fecbf9e745f4135b6c082b7fb8decd8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 497a48443fa946b7913e1da82a68beb2</summary>
+
+**Why:** Restore only the config-pinned R10 allocation decision from its exact frozen content-addressed object, using exclusive creation if absent and verifying path/size/SHA; do not overwrite, alter config, or dispatch.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:44:00.951903+00:00 · **UTC completion:** 2026-11-04T12:44:01.026167+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/497a48443fa946b7913e1da82a68beb2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6855d6ddb5004f30a984f028c1c527d0</summary>
+
+**Why:** Check exact reviewed control identities before ongoing archive verification; no cloud or gate action
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib; r=pathlib.Path.cwd(); p=r/"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json"; x=json.loads(p.read_text()); h=lambda q:hashlib.sha256(q.read_bytes()).hexdigest(); a=[]
+for row in x["parts"]:
+ rp=r/row["review_index_path"]; v=json.loads(rp.read_text()); assert v["manifest_sha256"]==h(r/row["manifest_path"]); assert v["root_review_sha256"]==h(r/v["root_review_path"]); assert v["control_index_sha256"]==h(p); a.append(row["part_id"])
+print(json.dumps({"status":"TWO_REVIEWED_CONTROL_IDENTITIES_MATCH","parts":a,"cloud_called":False,"campaign_admitted":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:44:15.102457+00:00 · **UTC completion:** 2026-11-04T12:44:15.129100+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6855d6ddb5004f30a984f028c1c527d0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a8d3047202bd404ebf13230f604d2620</summary>
+
+**Why:** Run the campaign status diagnostic to revalidate the hash-pinned shared budget policy after exact decision-object presence verification; this is read-only and does not dispatch.
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py status
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:44:17.892280+00:00 · **UTC completion:** 2026-11-04T12:44:18.279438+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/campaign.py', 'status']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a8d3047202bd404ebf13230f604d2620/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8cfa6d2e50954080a55ce54b0d8aff09</summary>
+
+**Why:** Commit only reviewed control archive approval identities on current research branch
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,subprocess,re; r=pathlib.Path.cwd(); files=["evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-"+p+"/"+f for p in ("a","b") for f in ("root-review.json","index.json")]; assert subprocess.check_output(["git","branch","--show-current"],text=True).strip()=="codex/lambda-granular-v3-r10"; assert not subprocess.check_output(["git","diff","--cached","--name-only"],text=True).strip(); secret=re.compile(r"(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|-----BEGIN .*PRIVATE KEY-----)"); assert all(not secret.search((r/f).read_text()) for f in files); subprocess.run(["git","add","-f","--",*files],check=True); subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","commit","-m","Record reviewed control archive identities"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:46:27.252977+00:00 · **UTC completion:** 2026-11-04T12:46:27.430254+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8cfa6d2e50954080a55ce54b0d8aff09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3c642a658d0a4c9a88f39a71ff886021</summary>
+
+**Why:** Push closed control approval records to authorized research branch
+
+**Command:**
+
+~~~sh
+git -c gc.auto=0 -c maintenance.auto=false push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:46:45.170201+00:00 · **UTC completion:** 2026-11-04T12:46:47.460609+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3c642a658d0a4c9a88f39a71ff886021/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 616f6d0fd04f49a68265a000ca0709b7</summary>
+
+**Why:** Validate the restored, hash-pinned shared budget amendment and R10 reallocation through read-only budget_policy functions, counting only non-reserve ledgers; do not use the campaign lock, read reserve data, change gates, or dispatch.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:46:55.944316+00:00 · **UTC completion:** 2026-11-04T12:46:57.126690+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/616f6d0fd04f49a68265a000ca0709b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b8b6a9beb56b4227a193642b03878aea</summary>
+
+**Why:** Publish corrected draft v3 with the actual config decision path, verified in-place decision bytes, and read-only budget-policy result; preserve v1/v2 and make no budget/config/dispatch change.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T12:48:43.248774+00:00 · **UTC completion:** 2026-11-04T12:48:43.285687+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b8b6a9beb56b4227a193642b03878aea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2318431e3c404f0dac78be9fadfe9111</summary>
+
+**Why:** Persist read-only current-generation next-gate dependency audit with pinned guards, identities, selected gate states, and append-only journal link; no deployment, invocation, gate/config changes, AWS, or reserve inspection.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+from datetime import datetime,timezone
+root=Path(".").resolve()
+out=root/"evidence/qualification/current-generation-next-gates-v1"
+expected={
+"python/campaign.py":"16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+"python/controller.py":"e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+"python/qualification.py":"2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+"python/deployment_generation.py":"7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+"python/scenario_evidence.py":"8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc",
+"config/campaign.json":"68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+"config/telemetry-allocation-contract-v2.json":"a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+"config/telemetry-memory-pool-v1.json":"bb71f8c9a3c66ad68ee869759c439dea02d03bab7be4bb4f06cd811b3aa5a4ff",
+"config/preinvoke-catalog.json":"447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd",
+"config/dataset-manifest.json":"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+"evidence/source/freeze.json":"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+"evidence/build/manifest.json":"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+"evidence/qualification/telemetry-allocation-x86.json":"797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+"evidence/deployment/index.json":"6d31961fae525ddb94e020dd89d95deca5580c031849d5f2410107a14593f175",
+"evidence/qualification/repaired-instrument-linux-qualification-v1/gate-pointer-integrity-snapshot-v1.json":"67b5aea42b00309ffabe11d3f781f3caadb418aca4e89ad0c966370e9a96baf8",
+"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py":"83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286",
+"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/issuer.py":"95cbca22c52ac2fffb97c66b6ec123d641fd25255f056b051099ee7da6dc5a04"
+}
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+for p,h in expected.items():
+    if sha(p)!=h: raise SystemExit("PIN_CHANGED:"+p)
+cfg=json.loads(Path("config/campaign.json").read_text())
+build=json.loads(Path("evidence/build/manifest.json").read_text())
+allocation=json.loads(Path("evidence/qualification/telemetry-allocation-x86.json").read_text())
+deployment=json.loads(Path("evidence/deployment/index.json").read_text())
+ptr=json.loads(Path("evidence/qualification/repaired-instrument-linux-qualification-v1/gate-pointer-integrity-snapshot-v1.json").read_text())
+gates={}
+gate_names=["verify-local","freeze-source","build","forecast","inputs","input-heads","deploy","readiness","platform-readiness","stress","platform-stress","calibration","platform-calibration","overhead","platform-overhead","faults","platform-faults","qualification","operator-mapping","discovery","platform-discovery","auxiliary","platform-auxiliary","freeze","confirmation","platform-confirmation"]
+for name in gate_names:
+    p=Path("evidence/gates")/(name+".json")
+    gates[name]={"state":"PRESENT","path":str(p),"sha256":sha(p)} if p.is_file() else {"state":"MISSING","path":str(p)}
+funcs=[]
+for row in deployment.get("functions",[]):
+    funcs.append({"memory_mb":row.get("memory_mb"),"source_freeze_sha256":row.get("source_freeze_sha256"),
+      "package_sha256":row.get("package_sha256"),"telemetry_layer_sha256":row.get("telemetry_layer_sha256"),
+      "telemetry_extension_status":row.get("telemetry_extension_status"),"version":row.get("version")})
+doc={
+"schema":"current-generation-next-gates-audit-v1",
+"status":"ROADMAP_ONLY_NOT_GATE_ADMISSION",
+"created_utc":datetime.now(timezone.utc).isoformat(),
+"scope":{"read_only":True,"reserve_inspected":False,"aws_or_deploy_or_invoke":False,"gates_or_config_changed":False},
+"identity_pins":{p:{"sha256":h,"bytes":Path(p).stat().st_size} for p,h in expected.items()},
+"current_build_identity":{"source_freeze_path":"evidence/source/freeze.json","source_freeze_sha256":sha("evidence/source/freeze.json"),
+ "build_manifest_path":"evidence/build/manifest.json","build_manifest_sha256":sha("evidence/build/manifest.json"),
+ "package_sha256":build.get("package_sha256"),"telemetry_layer_sha256":build.get("telemetry_layer_sha256"),
+ "architecture":build.get("architecture"),"platform_capture_mode":build.get("platform_capture_mode"),
+ "config_sha256":sha("config/campaign.json"),"dataset_manifest_sha256":sha("config/dataset-manifest.json"),
+ "preinvoke_catalog_sha256":sha("config/preinvoke-catalog.json")},
+"stale_preexisting_identities":{"canonical_allocation_receipt":{"path":"evidence/qualification/telemetry-allocation-x86.json","sha256":sha("evidence/qualification/telemetry-allocation-x86.json"),
+ "outcome":allocation.get("outcome"),"qualification_stage":allocation.get("qualification_stage"),"architecture":allocation.get("architecture"),
+ "source_freeze_sha256":allocation.get("source_freeze_sha256"),"build_manifest_sha256":allocation.get("build_manifest_sha256"),
+ "worker_package_sha256":allocation.get("worker_package_sha256"),"telemetry_layer_sha256":allocation.get("telemetry_layer_sha256"),
+ "differs_from_current_build":True},
+ "deployed_index":{"path":"evidence/deployment/index.json","sha256":sha("evidence/deployment/index.json"),
+ "source_freeze_sha256s":sorted({x.get("source_freeze_sha256") for x in funcs}),
+ "package_sha256s":sorted({x.get("package_sha256") for x in funcs}),
+ "telemetry_layer_sha256s":sorted({x.get("telemetry_layer_sha256") for x in funcs}),
+ "functions":funcs,"matches_current_build":False}},
+"gate_presence_and_pins":gates,
+"gate_pointer_snapshot":{"path":"evidence/qualification/repaired-instrument-linux-qualification-v1/gate-pointer-integrity-snapshot-v1.json",
+ "sha256":sha("evidence/qualification/repaired-instrument-linux-qualification-v1/gate-pointer-integrity-snapshot-v1.json"),
+ "status":ptr.get("status"),"main_dispatch_allowed":ptr.get("main_dispatch_allowed"),
+ "source_or_build_binding_revalidated":ptr.get("source_or_build_binding_revalidated")},
+"implementation_present_current_generation_missing":{
+ "source_guards":["python/campaign.py","python/controller.py","python/qualification.py","python/deployment_generation.py","python/scenario_evidence.py"],
+ "candidate_validator":"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py",
+ "issuer":"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2/issuer.py",
+ "note":"Guards exist; this audit does not claim their current-generation gates have passed."},
+"dependency_sequence":[
+ {"step":1,"name":"Current local qualification","requires":["archive-identity closure validated","independent candidate review","canonical local pinned-x86 receipt issuance"],"produces":"current telemetry-allocation-x86.json bound to current freeze/build/package/layer and fixed memory limits"},
+ {"step":2,"name":"Deploy current build","requires":["current local receipt exact identity match","build/forecast/inputs/input-heads gates","live price-currentness receipt","source verification","160-cell preinvoke catalog","owner scope gate"],"produces":"new deployment generation for x86_64 Lambda functions at 1769,3072,6144,10240 MiB and telemetry layer"},
+ {"step":3,"name":"Readiness","requires":["new deployment generation"],"gates":["readiness","platform-readiness"],"scope":"40 readiness cells; current-generation evidence and platform telemetry"},
+ {"step":4,"name":"Stress, calibration, overhead, faults","requires":["readiness"],"gates":["stress","platform-stress","calibration","platform-calibration","overhead","platform-overhead","faults","platform-faults"],"scope":{"stress_cells":16,"calibration_cells":48,"overhead_base_cells":160,"overhead_on_off_feasibility_accounting":"all 160 cells accounted; matched retained pairs where feasible","fault_cells":16}},
+ {"step":5,"name":"Campaign qualification","requires":["all five local and platform gates: readiness, stress, calibration, overhead, faults","operator-mapping gate","same deployment-generation cohorts and restart reviews","complete trace identity, heap, producer-wait, direct-boundary evidence","admission supplement and complete source-bound scenario evidence"],"produces":"qualification gate and admission artifacts"},
+ {"step":6,"name":"Main analysis capture","requires":["qualification","operator-mapping"],"gates":["discovery","platform-discovery","auxiliary","platform-auxiliary","freeze"],"then":["confirmation","platform-confirmation"],"note":"Reserve is a separate later command and remains unopened."}
+],
+"budget_and_memory_limits":{"global_attempt_ceiling":cfg.get("attempt_ceiling"),"approved_readiness_ceiling":181,"historical_shared_readiness_dispatches":101,"maximum_new_readiness_dispatches":80,"local_readiness_cell_cap":2,
+ "resource_accounting_envelope_bytes":cfg.get("telemetry_resource_contract",{}).get("accounting_envelope_bytes"),
+ "unassigned_headroom_bytes":cfg.get("telemetry_resource_contract",{}).get("unassigned_headroom_bytes"),
+ "strict_64_mib_allocation_gate":cfg.get("telemetry_resource_contract",{}).get("strict_64_mib_allocation_gate"),
+ "physical_rss_hard_cap":cfg.get("telemetry_resource_contract",{}).get("combined_telemetry_rss",{}).get("hard_cap_bytes")},
+"independently_preparable":{"items":["Stage a post-issuance deployment/readiness checklist against these pinned hashes.","At execution time, recheck forecast price-currentness and input/input-head gate hashes before cloud action."],"not_authorized_by_this_audit":["refreshing the stale allocation receipt","deploying","dispatching Lambda captures","changing budgets or memory limits"]},
+"journal_entry":"../ENGINEERING-JOURNAL.md#current-generation-admission-dependency-audit"
+}
+if out.exists(): raise SystemExit("AUDIT_OUTPUT_DIRECTORY_ALREADY_EXISTS")
+out.mkdir(parents=True,exist_ok=False)
+json_path=out/"audit.json"
+with json_path.open("x") as f: json.dump(doc,f,indent=2,sort_keys=True); f.write("\n")
+md="""# Current-generation next-gate dependency audit
+
+Status: roadmap only; no gate admission or overall completion percentage is claimed.
+
+The current freeze/build identity is pinned in audit.json. The existing local telemetry-allocation receipt and deployed index refer to older freeze/build/package identities. Their successful historical gate receipts do not substitute for a deployment generation using the current build.
+
+## Required sequence
+
+1. Issue the current local pinned-x86 receipt after archive closure, independent review, and canonical issuance. The campaign deploy guard requires it to match the current source freeze, build manifest, worker package, telemetry layer, architecture, and limits.
+2. Pass deployment preconditions, including current build, forecast, inputs, input heads, live price-currentness, source verification, the 160-cell preinvoke catalog, and owner-scope checks. Deploy the current build and telemetry layer to the four configured memory sizes.
+3. Produce current-generation readiness and platform-readiness gates.
+4. Produce current-generation stress, calibration, overhead, and fault results with their matching platform gates. Qualification requires complete overhead feasibility accounting across all 160 base cells and source-bound trace/resource evidence.
+5. Run campaign qualification with all five local/platform gate pairs, operator mapping, same-generation cohort/restart evidence, and the complete admission supplement/scenario evidence.
+6. Only then proceed to discovery/auxiliary, freeze, and confirmation with its platform gate. Reserve is a separate later stage and remains unopened.
+
+## Current blockers and limits
+
+The allocation receipt currently binds freeze 03ce4d2a..., build e313a4ba..., worker 8c5f..., and layer 613d...; the deployment index binds an older source/package/layer generation. overhead, faults, their platform gates, and qualification are absent. Existing readiness/stress/calibration/deploy gates are present but are historical relative to the current build identity.
+
+The configured global attempt ceiling remains 15,584. The approved shared readiness ceiling is 181, with at most 80 new R10 readiness dispatches after the 101 historical dispatches. The memory policy is a 56 MiB accounting envelope plus 8 MiB unassigned headroom; strict 64 MiB allocation gate remains NOT_MET, and no physical RSS cap is asserted.
+
+Independently preparable work is limited to staging the post-issuance deployment/readiness checklist and rechecking the pinned forecast/input gates at execution time. This audit did not refresh receipts, change gates/configuration, deploy, invoke, or inspect reserve data.
+
+Source and gate hashes, exact old/current identity values, and selected gate presence are in audit.json. This audit is linked from the append-only project journal.
+"""
+with (out/"README.md").open("x") as f: f.write(md)
+journal=root.parent/"ENGINEERING-JOURNAL.md"
+entry="\n\n2026-11-04T"+datetime.now(timezone.utc).strftime("%H:%M:%SZ")+": Added read-only current-generation next-gate audit at capture-v10/evidence/qualification/current-generation-next-gates-v1/README.md and audit.json. It pins current guard/config/freeze/build identities, records stale local allocation/deployment identities and missing post-deployment gates, and gives the required order before main capture. This is a roadmap only: no gates/config, deployment, invocation, AWS, or reserve data were touched. No overall completion percentage is asserted."
+with journal.open("a",encoding="utf-8") as f: f.write(entry)
+print(json.dumps({"status":"WROTE_AUDIT_AND_APPENDED_JOURNAL","directory":str(out.relative_to(root)),"audit_sha256":sha(json_path),"readme_sha256":sha(out/"README.md"),"journal_path":str(journal),"journal_sha256_after_append":sha(journal)},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:01:20.363585+00:00 · **UTC completion:** 2026-11-04T13:01:20.443095+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2318431e3c404f0dac78be9fadfe9111/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 944a7525478e4015a365e0fd47c34160</summary>
+
+**Why:** Verify control part A final proof against exact reviewed manifest, review identity and full GET coverage
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib; r=pathlib.Path.cwd(); d=r/"evidence/qualification/selected-shard-archive-v2"; p=d/"runs/candidate-v2-control-metadata-part-a/763e0d41bacf4391ba4cf58d9e6883bb/remote-proof.json"; x=json.loads(p.read_text()); m=json.loads((r/"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json").read_text()); review=d/"reviews/control-v4-part-a/root-review.json"; h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert x["status"]=="REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED" and x["range"]=="FULL_GET" and x["single_full_get"] is True; assert x["root_review_sha256"]==h(review); assert x["member_count"]==433 and x["bytes"]==244099518 and x["sha256"]=="339101f9e7c9c2589a216243d7bcfcf10ffa9fcffe34b602ca3a487628dcf252"; wanted=sorted([{k:v[k] for k in ("path","bytes","sha256")} for v in m["files"]],key=lambda a:a["path"]); assert wanted==sorted(x["members"],key=lambda a:a["path"]); print(json.dumps({"status":"ROOT_CONTROL_A_PROOF_BINDING_PASS","proof_sha256":h(p),"members":433,"full_get":True,"campaign_admitted":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:04:49.070131+00:00 · **UTC completion:** 2026-11-04T13:04:49.107676+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import pathlib,json,hashlib; r=pathlib.Path.cwd(); d=r/\"evidence/qualification/selected-shard-archive-v2\"; p=d/\"runs/candidate-v2-control-metadata-part-a/763e0d41bacf4391ba4cf58d9e6883bb/remote-proof.json\"; x=json.loads(p.read_text()); m=json.loads((r/\"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json\").read_text()); review=d/\"reviews/control-v4-part-a/root-review.json\"; h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert x[\"status\"]==\"REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED\" and x[\"range\"]==\"FULL_GET\" and x[\"single_full_get\"] is True; assert x[\"root_review_sha256\"]==h(review); assert x[\"member_count\"]==433 and x[\"bytes\"]==244099518 and x[\"sha256\"]==\"339101f9e7c9c2589a216243d7bcfcf10ffa9fcffe34b602ca3a487628dcf252\"; wanted=sorted([{k:v[k] for k in (\"path\",\"bytes\",\"sha256\")} for v in m[\"files\"]],key=lambda a:a[\"path\"]); assert wanted==sorted(x[\"members\"],key=lambda a:a[\"path\"]); print(json.dumps({\"status\":\"ROOT_CONTROL_A_PROOF_BINDING_PASS\",\"proof_sha256\":h(p),\"members\":433,\"full_get\":True,\"campaign_admitted\":False}))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/944a7525478e4015a365e0fd47c34160/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9e0e74f259af443585593d86b4d4a733</summary>
+
+**Why:** Correct root proof checker to use declared control-manifest rows field; preserve failed checker receipt
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib; r=pathlib.Path.cwd(); d=r/"evidence/qualification/selected-shard-archive-v2"; p=d/"runs/candidate-v2-control-metadata-part-a/763e0d41bacf4391ba4cf58d9e6883bb/remote-proof.json"; x=json.loads(p.read_text()); m=json.loads((r/"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json").read_text()); review=d/"reviews/control-v4-part-a/root-review.json"; h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert x["status"]=="REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED" and x["range"]=="FULL_GET" and x["single_full_get"] is True; assert x["root_review_sha256"]==h(review); assert x["member_count"]==433 and x["bytes"]==244099518 and x["sha256"]=="339101f9e7c9c2589a216243d7bcfcf10ffa9fcffe34b602ca3a487628dcf252"; wanted=sorted([{k:v[k] for k in ("path","bytes","sha256")} for v in m["rows"]],key=lambda a:a["path"]); assert wanted==sorted(x["members"],key=lambda a:a["path"]); print(json.dumps({"status":"ROOT_CONTROL_A_PROOF_BINDING_PASS","proof_sha256":h(p),"members":433,"full_get":True,"campaign_admitted":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:05:08.462223+00:00 · **UTC completion:** 2026-11-04T13:05:08.492231+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9e0e74f259af443585593d86b4d4a733/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e19ca859e6174d0dabcd4e673b7be803</summary>
+
+**Why:** Check fixed archive inventory before final candidate assembly; no writes to gates or cloud
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --preflight
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:06:06.778701+00:00 · **UTC completion:** 2026-11-04T13:06:07.324495+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py', '--preflight']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e19ca859e6174d0dabcd4e673b7be803/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0c9bfcbeb0b1455b84a9c62462d36d4c</summary>
+
+**Why:** Upload root-approved control part B and verify full remote archive and every member; retain local evidence
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --control-part b --review evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:06:15.771738+00:00 · **UTC completion:** 2026-11-04T13:06:18.052222+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', 'evidence/qualification/selected-shard-archive-v2/preserve_shard.py', '--control-part', 'b', '--review', 'evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/root-review.json', '--execute-reviewed']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0c9bfcbeb0b1455b84a9c62462d36d4c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4706eafc95c64ae3945d0403087cfdf5</summary>
+
+**Why:** Upload root-approved control part B and verify full remote archive and every member; retain local evidence
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/selected-shard-archive-v2/preserve_shard.py --control-part b --review evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/root-review.json --execute-reviewed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:07:09.830981+00:00 · **UTC completion:** 2026-11-04T13:07:49.710562+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4706eafc95c64ae3945d0403087cfdf5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a0860ee57d90488298c464b4d8f3e675</summary>
+
+**Why:** Verify final control B archive proof against reviewed row hashes and full remote GET
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib; r=pathlib.Path.cwd(); d=r/"evidence/qualification/selected-shard-archive-v2"; p=d/"runs/candidate-v2-control-metadata-part-b/087ce4e034e84475a031082c76d39525/remote-proof.json"; x=json.loads(p.read_text()); m=json.loads((r/"evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-b.json").read_text()); review=d/"reviews/control-v4-part-b/root-review.json"; h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert x["status"]=="REMOTE_ARCHIVE_ALL_MEMBERS_AND_COMPRESSED_SHA_VERIFIED" and x["range"]=="FULL_GET" and x["single_full_get"] is True; assert x["root_review_sha256"]==h(review); assert x["member_count"]==173 and x["bytes"]==6775466 and x["sha256"]=="fc9536b0e881eb1c3aae3f0be042a637a27627e110f7a4fb9dee3300758da34b"; wanted=sorted([{k:v[k] for k in ("path","bytes","sha256")} for v in m["rows"]],key=lambda a:a["path"]); assert wanted==sorted(x["members"],key=lambda a:a["path"]); print(json.dumps({"status":"ROOT_CONTROL_B_PROOF_BINDING_PASS","proof_sha256":h(p),"members":173,"full_get":True,"campaign_admitted":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:08:25.497841+00:00 · **UTC completion:** 2026-11-04T13:08:25.525158+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a0860ee57d90488298c464b4d8f3e675/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 93f22f0c5660450295dab07ca0ffe582</summary>
+
+**Why:** Commit closed control archive proofs without staging live or unrelated work
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,subprocess,re; r=pathlib.Path.cwd(); base="evidence/qualification/selected-shard-archive-v2/runs/"; files=[base+"candidate-v2-control-metadata-part-"+p+"/"+run+"/"+f for p,run in (("a","763e0d41bacf4391ba4cf58d9e6883bb"),("b","087ce4e034e84475a031082c76d39525")) for f in ("remote-proof.json","preservation-result.json")]; assert subprocess.check_output(["git","branch","--show-current"],text=True).strip()=="codex/lambda-granular-v3-r10"; assert not subprocess.check_output(["git","diff","--cached","--name-only"],text=True).strip(); secret=re.compile(r"(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|-----BEGIN .*PRIVATE KEY-----)"); assert all(not secret.search((r/f).read_text()) for f in files); subprocess.run(["git","add","-f","--",*files],check=True); subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","commit","-m","Preserve verified control archive proofs"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:08:51.024777+00:00 · **UTC completion:** 2026-11-04T13:08:51.207264+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/93f22f0c5660450295dab07ca0ffe582/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 23f0c2367f76479bacd9dfbf1abb2449</summary>
+
+**Why:** Push verified control closure proof records to authorized research branch
+
+**Command:**
+
+~~~sh
+git -c gc.auto=0 -c maintenance.auto=false push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:09:06.121141+00:00 · **UTC completion:** 2026-11-04T13:09:08.327622+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/23f0c2367f76479bacd9dfbf1abb2449/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 81794e9a7ce64e0fa835712469c649d3</summary>
+
+**Why:** Preserve exact pre-fix candidate assembler and test bytes with SHA and stat receipt before editing the destination prefix check.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json,os
+from pathlib import Path
+base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2")
+files=["assemble.py","test_assemble.py"]
+history=base/"source-history-v9"
+history.mkdir(exist_ok=False)
+rows=[]
+expected={"assemble.py":"3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed","test_assemble.py":"b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab"}
+for name in files:
+    src=base/name
+    data=src.read_bytes()
+    sha=hashlib.sha256(data).hexdigest()
+    if sha!=expected[name]: raise SystemExit("SOURCE_CHANGED:"+name+":"+sha)
+    dst=history/name
+    fd=os.open(dst,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    with os.fdopen(fd,"wb") as f:
+        f.write(data); f.flush(); os.fsync(f.fileno())
+    if hashlib.sha256(dst.read_bytes()).hexdigest()!=sha: raise SystemExit("HISTORY_VERIFY_FAILED:"+name)
+    st=src.stat()
+    rows.append({"source_path":str(src),"history_path":str(dst),"sha256":sha,"bytes":len(data),
+        "source_stat":{"dev":st.st_dev,"ino":st.st_ino,"mode":st.st_mode,"mtime_ns":st.st_mtime_ns}})
+receipt={"schema":"assembler-prefix-fix-history-v1","status":"PRIOR_BYTES_PRESERVED_BEFORE_EDIT","files":rows,
+ "reason":"Record the pre-fix candidate assembler and tests before correcting the duplicated /v2 destination-prefix check."}
+p=history/"preservation-receipt.json"
+with p.open("x") as f: json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
+print(json.dumps({"history":str(history),"files":rows,"receipt_sha256":hashlib.sha256(p.read_bytes()).hexdigest()},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:09:07.826377+00:00 · **UTC completion:** 2026-11-04T13:09:07.851806+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/81794e9a7ce64e0fa835712469c649d3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 32d95ac93db641e59ef9fbb756964784</summary>
+
+**Why:** Fix the candidate assembler control-key prefix that duplicated /v2 and add a fixture that exercises the full _control_descriptors validation with valid versus duplicated-version keys.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import hashlib
+base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2")
+assemble=base/"assemble.py"
+tests=base/"test_assemble.py"
+old_sha="3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed"
+if hashlib.sha256(assemble.read_bytes()).hexdigest()!=old_sha: raise SystemExit("ASSEMBLER_PREIMAGE_CHANGED")
+text=assemble.read_text()
+old='"'"'not item["destination_key"].startswith(SELECTED_PREFIX+"/v2/")'"'"'
+new='"'"'not item["destination_key"].startswith(SELECTED_PREFIX+"/")'"'"'
+if text.count(old)!=1: raise SystemExit("EXPECTED_SINGLE_PREFIX_GUARD_NOT_FOUND")
+assemble.write_text(text.replace(old,new),encoding="utf-8")
+t=tests.read_text()
+if "test_control_destination_uses_selected_shard_v2_prefix_once" in t: raise SystemExit("REGRESSION_ALREADY_PRESENT")
+insert="""
+    def test_control_destination_uses_selected_shard_v2_prefix_once(self):
+        def fixture(root, duplicate_v2):
+            expected = {
+                "candidate-v2-control-metadata-part-a": (
+                    "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json",
+                    "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/index.json",
+                    "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/root-review.json"),
+                "candidate-v2-control-metadata-part-b": (
+                    "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-b.json",
+                    "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/index.json",
+                    "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-b/root-review.json")}
+            rows = []
+            for part_id, (manifest_rel, review_index_rel, review_rel) in expected.items():
+                manifest_path = root / manifest_rel
+                manifest_path.parent.mkdir(parents=True, exist_ok=True)
+                manifest_path.write_text(json.dumps({"schema":"fixture-part","rows":[]}))
+                manifest_sha = assembler._sha(manifest_path)
+                prefix = assembler.SELECTED_PREFIX + ("/v2/" if duplicate_v2 else "/")
+                destination_key = prefix + "control/" + part_id + "/" + "a" * 64 + ".tar.gz"
+                rows.append({"part_id":part_id,"manifest_path":manifest_rel,
+                    "review_index_path":review_index_rel,"destination_bucket":assembler.EXPECTED_ACCOUNT_BUCKET,
+                    "destination_key":destination_key,"manifest_sha256":manifest_sha,
+                    "file_count":0,"source_bytes":0})
+            index = {"schema":"filesystem-device-rebind-control-v4-index-v1",
+                "status":"LOCAL_TWO_PART_CONTROL_CLOSURE_NOT_ARCHIVED","main_campaign_admitted":False,
+                "cloud_called":False,"transition_receipt":{"path":"evidence/qualification/filesystem-device-rebind-v1/device-transition-receipt-v1.json",
+                "sha256":"1a23fc11ecb1a606483e23e7494c7f73ac60a76f8c69dc8c73d0d946a2c4ec93"},
+                "parts":rows}
+            index_path = root / assembler.CONTROL_MANIFEST_REL
+            index_path.parent.mkdir(parents=True, exist_ok=True)
+            index_path.write_text(json.dumps(index))
+            index_sha = assembler._sha(index_path)
+            for row in rows:
+                review_rel = expected[row["part_id"]][2]
+                review_path = root / review_rel
+                review_path.parent.mkdir(parents=True, exist_ok=True)
+                review = {"status":"ROOT_APPROVED_SELECTED_SHARD_ARCHIVE_V2",
+                    "shard_id":row["part_id"],"control_index_path":assembler.CONTROL_MANIFEST_REL,
+                    "control_index_sha256":index_sha,"control_part_id":row["part_id"],
+                    "control_review_index_path":row["review_index_path"],
+                    "destination_bucket":row["destination_bucket"],"destination_key":row["destination_key"]}
+                review_path.write_text(json.dumps(review))
+                review_sha = assembler._sha(review_path)
+                review_index_path = root / row["review_index_path"]
+                review_index_path.parent.mkdir(parents=True, exist_ok=True)
+                review_index = {"schema":"filesystem-device-rebind-control-v4-part-review-index-v1",
+                    "status":"ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED","part_id":row["part_id"],
+                    "manifest_path":row["manifest_path"],"manifest_sha256":row["manifest_sha256"],
+                    "root_review_path":review_rel,"root_review_sha256":review_sha,
+                    "control_index_path":assembler.CONTROL_MANIFEST_REL,"control_index_sha256":index_sha,
+                    "destination_bucket":row["destination_bucket"],"destination_key":row["destination_key"],
+                    "file_count":row["file_count"],"source_bytes":row["source_bytes"],
+                    "cloud_called":False,"main_campaign_admitted":False}
+                review_index_path.write_text(json.dumps(review_index))
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            fixture(root, duplicate_v2=False)
+            _, states = assembler._control_descriptors(root, require_proofs=False)
+            self.assertEqual([x["proof_state"] for x in states], ["MISSING","MISSING"])
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            fixture(root, duplicate_v2=True)
+            with self.assertRaisesRegex(assembler.Refusal, "CONTROL_INDEX_PATH_OR_DESTINATION_MISMATCH"):
+                assembler._control_descriptors(root, require_proofs=False)
+
+"""
+marker='"'"'\n\nif __name__ == "__main__":'"'"'
+if t.count(marker)!=1: raise SystemExit("TEST_INSERTION_POINT_AMBIGUOUS")
+tests.write_text(t.replace(marker,"\n"+insert+marker),encoding="utf-8")
+print("ASSEMBLER",hashlib.sha256(assemble.read_bytes()).hexdigest())
+print("TESTS",hashlib.sha256(tests.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:10:35.820178+00:00 · **UTC completion:** 2026-11-04T13:10:35.845427+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/32d95ac93db641e59ef9fbb756964784/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 349e5d10f5474930af237f656b789390</summary>
+
+**Why:** Run the focused current-local-candidate-v2 test suite after the one-line selected-prefix fix and control-descriptor integration regression.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2 -p 'test*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:10:48.491435+00:00 · **UTC completion:** 2026-11-04T13:10:50.689859+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2', '-p', 'test*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/349e5d10f5474930af237f656b789390/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4d01b525592c4bc28a0370a41631076c</summary>
+
+**Why:** Capture focused current-local-candidate-v2 unittest diagnostics in a successful recorded wrapper so the exact failure can be reviewed before any correction.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; p=subprocess.run(["python3","-B","-m","unittest","discover","-s","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2","-p","test*.py","-v"],text=True,capture_output=True); print("INNER_EXIT",p.returncode); print(p.stdout); print(p.stderr)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:11:12.772486+00:00 · **UTC completion:** 2026-11-04T13:11:14.934619+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4d01b525592c4bc28a0370a41631076c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac4a4b6f17b64e61b2d4c28d666c3376</summary>
+
+**Why:** Run actual archive inventory preflight after corrected destination prefix check
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --preflight
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:11:15.219906+00:00 · **UTC completion:** 2026-11-04T13:11:15.779659+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac4a4b6f17b64e61b2d4c28d666c3376/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 09dcf542e51740ca8d31089f0f082201</summary>
+
+**Why:** Assemble actual current-build qualification candidate from complete reviewed archive closure; no canonical receipt write
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --candidate evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json --output-dir evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:11:38.708385+00:00 · **UTC completion:** 2026-11-04T13:11:39.531507+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py', '--candidate', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json', '--output-dir', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run001']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/09dcf542e51740ca8d31089f0f082201/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2796843455e944ad92fbc2debe9fb54e</summary>
+
+**Why:** Tighten the corrected selected-shard key guard to the actual control/ destination namespace so a second /v2/ component is rejected.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py")
+expected="3850eea94a8b49afb08913fa4ab793d7caccfbdec932b559092d6c8095144195"
+if hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise SystemExit("ASSEMBLER_CHANGED_BEFORE_GUARD_TIGHTEN")
+s=p.read_text()
+old='"'"'not item["destination_key"].startswith(SELECTED_PREFIX+"/")'"'"'
+new='"'"'not item["destination_key"].startswith(SELECTED_PREFIX+"/control/")'"'"'
+if s.count(old)!=1: raise SystemExit("PREFIX_GUARD_EXPECTATION")
+p.write_text(s.replace(old,new),encoding="utf-8")
+print(hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:12:16.260538+00:00 · **UTC completion:** 2026-11-04T13:12:16.288266+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2796843455e944ad92fbc2debe9fb54e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa84d59b1fcc4bec932e1edf6eb99593</summary>
+
+**Why:** Run all focused current-local-candidate-v2 tests after tightening the exact selected-shard control destination prefix.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; p=subprocess.run(["python3","-B","-m","unittest","discover","-s","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2","-p","test*.py","-v"],text=True,capture_output=True); print("INNER_EXIT",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:12:25.787512+00:00 · **UTC completion:** 2026-11-04T13:12:27.981741+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa84d59b1fcc4bec932e1edf6eb99593/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 74ace2726788490e807f7bb833790397</summary>
+
+**Why:** Bind archive closure report to frozen source and build identities before actual candidate validation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import hashlib; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py"); s=p.read_text(); old="    closure={\"schema\":\"current-local-archive-identity-closure-v2\",\"status\":\"ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION\",\n"; new=old+"        \"source_freeze_sha256\":global_doc[\"source_freeze_sha256\"],\n        \"build_manifest_sha256\":global_doc[\"build_manifest_sha256\"],\n"; assert s.count(old)==1 and new not in s; p.write_text(s.replace(old,new)); print(hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:13:53.438042+00:00 · **UTC completion:** 2026-11-04T13:13:53.464138+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/74ace2726788490e807f7bb833790397/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 794a7bfce00e4cdda1ac1190322f9a5b</summary>
+
+**Why:** Create isolated approved readiness budget epoch candidate and synthetic verifier tests; leave canonical policy and gates unchanged
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,pathlib,urllib.parse; d=json.loads(urllib.parse.unquote('"'"'%7B%22policy.py%22%3A%22%5C%22%5C%22%5C%22Isolated%20readiness%20budget%20epoch%20verifier%3B%20no%20canonical%20writes%20or%20gate%20issuance.%5C%22%5C%22%5C%22%5Cnfrom%20__future__%20import%20annotations%5Cnimport%20hashlib%5Cnimport%20json%5Cnimport%20re%5Cnfrom%20collections%20import%20Counter%5Cn%5Cn_SHA%20%3D%20re.compile(r%5C%22%5E%5B0-9a-f%5D%7B64%7D%24%5C%22)%5CnCONTROLLER_PATHS%20%3D%20frozenset(%7B%5Cn%20%20%20%20%5C%22python%2Fcampaign.py%5C%22%2C%20%5C%22python%2Fcontroller.py%5C%22%2C%20%5C%22python%2Fbudget_policy.py%5C%22%2C%5Cn%20%20%20%20%5C%22python%2Freadiness_budget_epoch_admission.py%5C%22%2C%5Cn%20%20%20%20%5C%22python%2Freadiness_budget_epoch_policy.py%5C%22%2C%5Cn%20%20%20%20%5C%22tests%2Ftest_budget_policy.py%5C%22%2C%20%5C%22tests%2Ftest_readiness_budget_epoch_admission.py%5C%22%2C%5Cn%7D)%5CnARTIFACT_FIELDS%20%3D%20(%5Cn%20%20%20%20%5C%22bootstrap_sha256%5C%22%2C%20%5C%22helper_sha256%5C%22%2C%20%5C%22launcher_sha256%5C%22%2C%5Cn%20%20%20%20%5C%22worker_package_sha256%5C%22%2C%20%5C%22telemetry_layer_sha256%5C%22%2C%5Cn)%5CnPROFILE_FIELDS%20%3D%20(%5Cn%20%20%20%20%5C%22architecture%5C%22%2C%20%5C%22bootstrap_build_profile%5C%22%2C%20%5C%22extension_build_profile%5C%22%2C%5Cn%20%20%20%20%5C%22extension_profile_override%5C%22%2C%20%5C%22launcher_rlimit_as_bytes%5C%22%2C%5Cn%20%20%20%20%5C%22extension_payload_install_path%5C%22%2C%20%5C%22remote_trace_memory_identity%5C%22%2C%5Cn)%5Cnclass%20PolicyError(ValueError)%3A%5Cn%20%20%20%20pass%5Cndef%20need(ok%2C%20code)%3A%5Cn%20%20%20%20if%20not%20ok%3A%5Cn%20%20%20%20%20%20%20%20raise%20PolicyError(code)%5Cndef%20is_sha(value)%3A%5Cn%20%20%20%20return%20isinstance(value%2C%20str)%20and%20_SHA.fullmatch(value)%20is%20not%20None%5Cndef%20parse_jsonl(raw%2C%20label)%3A%5Cn%20%20%20%20need(isinstance(raw%2C%20bytes)%2C%20label%20%2B%20%5C%22_BYTES_REQUIRED%5C%22)%5Cn%20%20%20%20need(len(raw)%20%3C%3D%2064%20*%201024%20*%201024%2C%20label%20%2B%20%5C%22_SIZE_LIMIT%5C%22)%5Cn%20%20%20%20if%20not%20raw%3A%5Cn%20%20%20%20%20%20%20%20return%20%5B%5D%5Cn%20%20%20%20need(raw.endswith(b%5C%22%5C%5Cn%5C%22)%2C%20label%20%2B%20%5C%22_FINAL_NEWLINE%5C%22)%5Cn%20%20%20%20rows%20%3D%20%5B%5D%5Cn%20%20%20%20for%20line%20in%20raw.splitlines()%3A%5Cn%20%20%20%20%20%20%20%20need(bool(line)%2C%20label%20%2B%20%5C%22_BLANK_LINE%5C%22)%5Cn%20%20%20%20%20%20%20%20try%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20row%20%3D%20json.loads(line)%5Cn%20%20%20%20%20%20%20%20except%20(UnicodeDecodeError%2C%20json.JSONDecodeError)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20raise%20PolicyError(label%20%2B%20%5C%22_INVALID_JSONL%5C%22)%20from%20None%5Cn%20%20%20%20%20%20%20%20need(isinstance(row%2C%20dict)%2C%20label%20%2B%20%5C%22_ROW_NOT_OBJECT%5C%22)%5Cn%20%20%20%20%20%20%20%20rows.append(row)%5Cn%20%20%20%20return%20rows%5Cndef%20ledger_accounting(rows%2C%20label)%3A%5Cn%20%20%20%20counts%20%3D%20Counter()%5Cn%20%20%20%20dispatches%20%3D%20%7B%7D%5Cn%20%20%20%20outcomes%20%3D%20set()%5Cn%20%20%20%20for%20row%20in%20rows%3A%5Cn%20%20%20%20%20%20%20%20kind%20%3D%20row.get(%5C%22record_type%5C%22)%5Cn%20%20%20%20%20%20%20%20need(kind%20in%20(%5C%22DISPATCH%5C%22%2C%20%5C%22OUTCOME%5C%22)%2C%20label%20%2B%20%5C%22_UNKNOWN_RECORD_TYPE%5C%22)%5Cn%20%20%20%20%20%20%20%20need(row.get(%5C%22block%5C%22)%20%3D%3D%20%5C%22readiness%5C%22%2C%20label%20%2B%20%5C%22_WRONG_BLOCK%5C%22)%5Cn%20%20%20%20%20%20%20%20attempt%20%3D%20row.get(%5C%22attempt_id%5C%22)%5Cn%20%20%20%20%20%20%20%20need(isinstance(attempt%2C%20str)%20and%20attempt%2C%20label%20%2B%20%5C%22_ATTEMPT_ID%5C%22)%5Cn%20%20%20%20%20%20%20%20if%20kind%20%3D%3D%20%5C%22DISPATCH%5C%22%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20cell%20%3D%20row.get(%5C%22cell_id%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(isinstance(cell%2C%20str)%20and%20cell%2C%20label%20%2B%20%5C%22_CELL_ID%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(attempt%20not%20in%20dispatches%2C%20label%20%2B%20%5C%22_DUPLICATE_DISPATCH%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20dispatches%5Battempt%5D%20%3D%20row%5Cn%20%20%20%20%20%20%20%20%20%20%20%20counts%5Bcell%5D%20%2B%3D%201%5Cn%20%20%20%20%20%20%20%20else%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(attempt%20in%20dispatches%2C%20label%20%2B%20%5C%22_ORPHAN_OUTCOME%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(attempt%20not%20in%20outcomes%2C%20label%20%2B%20%5C%22_DUPLICATE_OUTCOME%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(dispatches%5Battempt%5D.get(%5C%22cell_id%5C%22)%20%3D%3D%20row.get(%5C%22cell_id%5C%22)%2C%20label%20%2B%20%5C%22_OUTCOME_CELL%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20outcomes.add(attempt)%5Cn%20%20%20%20return%20counts%2C%20dispatches%2C%20outcomes%5Cndef%20validate_approval(contract%2C%20approval)%3A%5Cn%20%20%20%20need(contract.get(%5C%22schema%5C%22)%20%3D%3D%20%5C%22readiness-budget-epoch-contract-v1%5C%22%2C%20%5C%22CONTRACT_SCHEMA%5C%22)%5Cn%20%20%20%20need(contract.get(%5C%22status%5C%22)%20%3D%3D%20%5C%22APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE%5C%22%2C%20%5C%22CONTRACT_STATUS%5C%22)%5Cn%20%20%20%20need(contract.get(%5C%22scientific_qualification_reuse%5C%22)%20is%20False%2C%20%5C%22SCIENTIFIC_REUSE_FORBIDDEN%5C%22)%5Cn%20%20%20%20scope%20%3D%20contract.get(%5C%22scope%5C%22)%5Cn%20%20%20%20need(isinstance(scope%2C%20dict)%2C%20%5C%22SCOPE_MISSING%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22cell_count%5C%22)%20%3D%3D%2040%20and%20len(scope.get(%5C%22baseline_current_dispatches%5C%22%2C%20%7B%7D))%20%3D%3D%2040%2C%20%5C%22CELL_SCOPE%5C%22)%5Cn%20%20%20%20need(sum(scope%5B%5C%22baseline_current_dispatches%5C%22%5D.values())%20%3D%3D%2050%2C%20%5C%22BASELINE_CELL_SUM%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22historical_readiness_dispatches%5C%22)%20%3D%3D%20101%2C%20%5C%22HISTORICAL_CHARGES%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22baseline_current_build_dispatches%5C%22)%20%3D%3D%2050%2C%20%5C%22CURRENT_BASELINE_CHARGES%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22charged_before%5C%22)%20%3D%3D%20151%2C%20%5C%22BASELINE_CHARGES%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22max_additional_per_cell%5C%22)%20%3D%3D%202%20and%20scope.get(%5C%22max_new_build_dispatches%5C%22)%20%3D%3D%2080%2C%20%5C%22ADDITION_LIMITS%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22shared_ceiling_before%5C%22)%20%3D%3D%20181%20and%20scope.get(%5C%22shared_ceiling_after%5C%22)%20%3D%3D%20231%2C%20%5C%22SHARED_CEILINGS%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22global_attempt_ceiling_before%5C%22)%20%3D%3D%2015584%5Cn%20%20%20%20%20%20%20%20%20and%20scope.get(%5C%22global_attempt_ceiling_after%5C%22)%20%3D%3D%2015584%2C%20%5C%22GLOBAL_CEILING_CHANGED%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22dispatch_refunds%5C%22)%20is%20False%2C%20%5C%22REFUND_POLICY%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22other_allocations_before%5C%22)%20%3D%3D%20scope.get(%5C%22other_allocations_after%5C%22)%2C%20%5C%22OTHER_ALLOCATIONS_CHANGED%5C%22)%5Cn%20%20%20%20expected%20%3D%20%7B%5Cn%20%20%20%20%20%20%20%20%5C%22schema%5C%22%3A%20%5C%22readiness-budget-user-approval-observation-v1%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22status%5C%22%3A%20%5C%22USER_APPROVED_RECORDED%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22call_id%5C%22%3A%20%5C%22call_b61bd67e4d5f436c98382020f532f024%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22response%5C%22%3A%20%5C%22Approve%20%2B50%20readiness%20attempts%3B%20global%20ceiling%20unchanged%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22authenticated_signature%5C%22%3A%20False%2C%5Cn%20%20%20%20%20%20%20%20%5C%22cryptographic_consent_claimed%5C%22%3A%20False%2C%5Cn%20%20%20%20%20%20%20%20%5C%22recorded_from%5C%22%3A%20%5C%22conversation_response_relayed_by_parent%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22scope%5C%22%3A%20%7B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22additional_shared_readiness_attempts%5C%22%3A%2050%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22shared_readiness_ceiling_before%5C%22%3A%20181%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22shared_readiness_ceiling_after%5C%22%3A%20231%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22additional_limit_per_cell%5C%22%3A%202%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22cell_count%5C%22%3A%2040%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22global_attempt_ceiling%5C%22%3A%2015584%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22other_allocations_unchanged%5C%22%3A%20True%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22preserve_prior_charges%5C%22%3A%20True%2C%5Cn%20%20%20%20%20%20%20%20%7D%2C%5Cn%20%20%20%20%7D%5Cn%20%20%20%20for%20key%2C%20value%20in%20expected.items()%3A%5Cn%20%20%20%20%20%20%20%20need(approval.get(key)%20%3D%3D%20value%2C%20%5C%22APPROVAL_BINDING%3A%5C%22%20%2B%20key)%5Cndef%20validate_compatibility(old%2C%20new%2C%20changed_paths)%3A%5Cn%20%20%20%20%5C%22%5C%22%5C%22Compare%20full%20source%2Fnative%20closures%3B%20never%20grants%20old%20scientific%20gate%20reuse.%5C%22%5C%22%5C%22%5Cn%20%20%20%20need(isinstance(old%2C%20dict)%20and%20isinstance(new%2C%20dict)%2C%20%5C%22COMPAT_IDENTITIES%5C%22)%5Cn%20%20%20%20old_sources%2C%20new_sources%20%3D%20old.get(%5C%22source_map%5C%22)%2C%20new.get(%5C%22source_map%5C%22)%5Cn%20%20%20%20old_inputs%2C%20new_inputs%20%3D%20old.get(%5C%22worker_input_map%5C%22)%2C%20new.get(%5C%22worker_input_map%5C%22)%5Cn%20%20%20%20need(isinstance(old_sources%2C%20dict)%20and%20isinstance(new_sources%2C%20dict)%2C%20%5C%22COMPAT_SOURCE_MAPS%5C%22)%5Cn%20%20%20%20need(isinstance(old_inputs%2C%20dict)%20and%20bool(old_inputs)%20and%20isinstance(new_inputs%2C%20dict)%2C%20%5C%22COMPAT_INPUT_MAPS%5C%22)%5Cn%20%20%20%20for%20mapping%2C%20label%20in%20((old_sources%2C%20%5C%22OLD_SOURCE%5C%22)%2C%20(new_sources%2C%20%5C%22NEW_SOURCE%5C%22)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20(old_inputs%2C%20%5C%22OLD_INPUT%5C%22)%2C%20(new_inputs%2C%20%5C%22NEW_INPUT%5C%22))%3A%5Cn%20%20%20%20%20%20%20%20need(all(isinstance(p%2C%20str)%20and%20is_sha(h)%20for%20p%2C%20h%20in%20mapping.items())%2C%20label%20%2B%20%5C%22_HASHES%5C%22)%5Cn%20%20%20%20need(old_inputs%20%3D%3D%20new_inputs%2C%20%5C%22COMPAT_NATIVE_INPUTS_CHANGED%5C%22)%5Cn%20%20%20%20delta%20%3D%20sorted(p%20for%20p%20in%20set(old_sources)%20%7C%20set(new_sources)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20old_sources.get(p)%20!%3D%20new_sources.get(p))%5Cn%20%20%20%20need(isinstance(changed_paths%2C%20list)%20and%20changed_paths%20%3D%3D%20sorted(set(changed_paths))%2C%20%5C%22COMPAT_DELTA_CANONICAL%5C%22)%5Cn%20%20%20%20need(bool(delta)%20and%20delta%20%3D%3D%20changed_paths%2C%20%5C%22COMPAT_DELTA_NOT_DERIVED%5C%22)%5Cn%20%20%20%20need(set(delta)%20%3C%3D%20CONTROLLER_PATHS%2C%20%5C%22COMPAT_NONCONTROLLER_PATH_CHANGED%5C%22)%5Cn%20%20%20%20for%20field%20in%20ARTIFACT_FIELDS%20%2B%20PROFILE_FIELDS%3A%5Cn%20%20%20%20%20%20%20%20need(old.get(field)%20%3D%3D%20new.get(field)%2C%20%5C%22COMPAT_ARTIFACT_OR_PROFILE_CHANGED%3A%5C%22%20%2B%20field)%5Cn%20%20%20%20need(old.get(%5C%22function_base%5C%22)%20%3D%3D%20new.get(%5C%22function_base%5C%22)%20and%20isinstance(new.get(%5C%22function_base%5C%22)%2C%20str)%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22COMPAT_FUNCTION_BASE%5C%22)%5Cn%20%20%20%20for%20label%2C%20side%20in%20((%5C%22OLD%5C%22%2C%20old)%2C%20(%5C%22NEW%5C%22%2C%20new))%3A%5Cn%20%20%20%20%20%20%20%20gen%20%3D%20side.get(%5C%22generation%5C%22)%5Cn%20%20%20%20%20%20%20%20need(isinstance(gen%2C%20dict)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_GENERATION%5C%22)%5Cn%20%20%20%20%20%20%20%20required%20%3D%20(%5C%22source_freeze_sha256%5C%22%2C%20%5C%22build_manifest_sha256%5C%22%2C%20%5C%22worker_package_sha256%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%2C%20%5C%22function_prefix%5C%22%2C%20%5C%22generation_index_sha256%5C%22)%5Cn%20%20%20%20%20%20%20%20need(all(isinstance(gen.get(k)%2C%20str)%20and%20gen%5Bk%5D%20for%20k%20in%20required)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_GENERATION_FIELDS%5C%22)%5Cn%20%20%20%20%20%20%20%20for%20field%20in%20required%5B%3A-2%5D%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(is_sha(gen%5Bfield%5D)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_GENERATION_HASH%3A%5C%22%20%2B%20field)%5Cn%20%20%20%20%20%20%20%20expected_prefix%20%3D%20side%5B%5C%22function_base%5C%22%5D%20%2B%20%5C%22-g%5C%22%20%2B%20gen%5B%5C%22source_freeze_sha256%5C%22%5D%5B%3A12%5D%20%2B%20%5C%22-%5C%22%20%2B%20gen%5B%5C%22build_manifest_sha256%5C%22%5D%5B%3A8%5D%5Cn%20%20%20%20%20%20%20%20need(gen%5B%5C%22function_prefix%5C%22%5D%20%3D%3D%20expected_prefix%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_FUNCTION_PREFIX%5C%22)%5Cn%20%20%20%20%20%20%20%20need(gen%5B%5C%22worker_package_sha256%5C%22%5D%20%3D%3D%20side.get(%5C%22worker_package_sha256%5C%22)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_PACKAGE%5C%22)%5Cn%20%20%20%20%20%20%20%20need(gen%5B%5C%22telemetry_layer_sha256%5C%22%5D%20%3D%3D%20side.get(%5C%22telemetry_layer_sha256%5C%22)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_LAYER%5C%22)%5Cn%20%20%20%20%20%20%20%20need(side.get(%5C%22scientific_qualification_reuse%5C%22)%20is%20False%2C%20%5C%22COMPAT_SCIENTIFIC_REUSE_FORBIDDEN%5C%22)%5Cn%20%20%20%20need(new.get(%5C%22requalification_required%5C%22)%20is%20True%2C%20%5C%22COMPAT_REQUALIFICATION_REQUIRED%5C%22)%5Cn%20%20%20%20return%20%7B%5C%22status%5C%22%3A%20%5C%22CONTROLLER_ONLY_NATIVE_BYTES_EQUAL_SCIENTIFIC_GATES_STALE%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22changed_paths%5C%22%3A%20delta%2C%20%5C%22worker_input_count%5C%22%3A%20len(old_inputs)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3A%20False%7D%5Cndef%20validate_epoch(contract%2C%20approval%2C%20baseline_bytes%2C%20observed_bytes%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20active_generation%2C%20generation_index%2C%20deployment%2C%20budget_state)%3A%5Cn%20%20%20%20%5C%22%5C%22%5C%22Validate%20exact%20baseline%20prefix%2C%20approved%20attempt%20ceilings%2C%20and%20active%20generation.%5C%22%5C%22%5C%22%5Cn%20%20%20%20validate_approval(contract%2C%20approval)%5Cn%20%20%20%20scope%20%3D%20contract%5B%5C%22scope%5C%22%5D%5Cn%20%20%20%20baseline_ref%20%3D%20contract.get(%5C%22baseline_ledger%5C%22)%5Cn%20%20%20%20need(isinstance(baseline_ref%2C%20dict)%2C%20%5C%22BASELINE_REF%5C%22)%5Cn%20%20%20%20need(len(baseline_bytes)%20%3D%3D%20baseline_ref.get(%5C%22bytes%5C%22)%2C%20%5C%22BASELINE_LENGTH%5C%22)%5Cn%20%20%20%20need(hashlib.sha256(baseline_bytes).hexdigest()%20%3D%3D%20baseline_ref.get(%5C%22sha256%5C%22)%2C%20%5C%22BASELINE_HASH%5C%22)%5Cn%20%20%20%20need(observed_bytes.startswith(baseline_bytes)%2C%20%5C%22LEDGER_PREFIX_CHANGED%5C%22)%5Cn%20%20%20%20baseline_rows%20%3D%20parse_jsonl(baseline_bytes%2C%20%5C%22BASELINE%5C%22)%5Cn%20%20%20%20observed_rows%20%3D%20parse_jsonl(observed_bytes%2C%20%5C%22OBSERVED%5C%22)%5Cn%20%20%20%20base_counts%2C%20base_dispatches%2C%20base_outcomes%20%3D%20ledger_accounting(baseline_rows%2C%20%5C%22BASELINE%5C%22)%5Cn%20%20%20%20need(len(base_dispatches)%20%3D%3D%2050%20and%20len(base_outcomes)%20%3D%3D%2050%2C%20%5C%22BASELINE_RECORD_COUNTS%5C%22)%5Cn%20%20%20%20need(dict(base_counts)%20%3D%3D%20scope%5B%5C%22baseline_current_dispatches%5C%22%5D%2C%20%5C%22BASELINE_CELL_COUNTS%5C%22)%5Cn%20%20%20%20need(len(observed_rows)%20%3E%3D%20len(baseline_rows)%20and%20observed_rows%5B%3Alen(baseline_rows)%5D%20%3D%3D%20baseline_rows%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22LEDGER_ROWS_PREFIX_CHANGED%5C%22)%5Cn%20%20%20%20counts%2C%20dispatches%2C%20outcomes%20%3D%20ledger_accounting(observed_rows%2C%20%5C%22OBSERVED%5C%22)%5Cn%20%20%20%20new_count%20%3D%20len(dispatches)%20-%20len(base_dispatches)%5Cn%20%20%20%20need(new_count%20%3E%3D%200%20and%20new_count%20%3C%3D%20scope%5B%5C%22max_new_build_dispatches%5C%22%5D%2C%20%5C%22NEW_BUILD_CAP%5C%22)%5Cn%20%20%20%20need(scope%5B%5C%22charged_before%5C%22%5D%20%2B%20new_count%20%3C%3D%20scope%5B%5C%22shared_ceiling_after%5C%22%5D%2C%20%5C%22SHARED_CAP%5C%22)%5Cn%20%20%20%20for%20cell%2C%20old_count%20in%20scope%5B%5C%22baseline_current_dispatches%5C%22%5D.items()%3A%5Cn%20%20%20%20%20%20%20%20need(counts.get(cell%2C%200)%20-%20old_count%20%3C%3D%20scope%5B%5C%22max_additional_per_cell%5C%22%5D%2C%20%5C%22PER_CELL_CAP%3A%5C%22%20%2B%20cell)%5Cn%20%20%20%20expected_generation%20%3D%20contract%5B%5C%22generation%5C%22%5D%5Cn%20%20%20%20need(active_generation%20%3D%3D%20expected_generation%2C%20%5C%22ACTIVE_GENERATION_MISMATCH%5C%22)%5Cn%20%20%20%20need(generation_index.get(%5C%22schema_version%5C%22)%20%3D%3D%201%20and%20generation_index.get(%5C%22generation%5C%22)%20%3D%3D%20expected_generation%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22GENERATION_INDEX_MISMATCH%5C%22)%5Cn%20%20%20%20need(isinstance(deployment%2C%20dict)%2C%20%5C%22DEPLOYMENT_MISSING%5C%22)%5Cn%20%20%20%20need(deployment.get(%5C%22function_name%5C%22)%20%3D%3D%20expected_generation%5B%5C%22function_prefix%5C%22%5D%20%2B%20%5C%22-m10240%5C%22%5Cn%20%20%20%20%20%20%20%20%20and%20deployment.get(%5C%22package_sha256%5C%22)%20%3D%3D%20expected_generation%5B%5C%22worker_package_sha256%5C%22%5D%5Cn%20%20%20%20%20%20%20%20%20and%20isinstance(deployment.get(%5C%22version%5C%22)%2C%20str)%20and%20deployment%5B%5C%22version%5C%22%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22DEPLOYMENT_IDENTITY_MISMATCH%5C%22)%5Cn%20%20%20%20for%20attempt%2C%20row%20in%20dispatches.items()%3A%5Cn%20%20%20%20%20%20%20%20if%20attempt%20in%20base_dispatches%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20continue%5Cn%20%20%20%20%20%20%20%20need(row.get(%5C%22block%5C%22)%20%3D%3D%20%5C%22readiness%5C%22%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20and%20row.get(%5C%22cell_id%5C%22)%20in%20scope%5B%5C%22baseline_current_dispatches%5C%22%5D%2C%20%5C%22NEW_DISPATCH_SCOPE%5C%22)%5Cn%20%20%20%20%20%20%20%20need(row.get(%5C%22deployment_identity%5C%22)%20%3D%3D%20deployment%2C%20%5C%22NEW_DISPATCH_GENERATION_MISMATCH%5C%22)%5Cn%20%20%20%20allocations%20%3D%20budget_state.get(%5C%22effective_allocations%5C%22)%5Cn%20%20%20%20need(budget_state.get(%5C%22global_attempt_ceiling%5C%22)%20%3D%3D%2015584%2C%20%5C%22GLOBAL_CEILING%5C%22)%5Cn%20%20%20%20need(isinstance(allocations%2C%20dict)%20and%20allocations.get(%5C%22readiness%5C%22)%20%3D%3D%20231%2C%20%5C%22READINESS_CEILING%5C%22)%5Cn%20%20%20%20need(%7Bk%3Av%20for%20k%2Cv%20in%20allocations.items()%20if%20k%20!%3D%20%5C%22readiness%5C%22%7D%20%3D%3D%20scope%5B%5C%22other_allocations_after%5C%22%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22OTHER_ALLOCATIONS%5C%22)%5Cn%20%20%20%20return%20%7B%5C%22status%5C%22%3A%5C%22POLICY_VALID_NOT_DISPATCH_AUTHORITY%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22baseline_dispatches%5C%22%3Alen(base_dispatches)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22historical_charges_preserved%5C%22%3Ascope%5B%5C%22historical_readiness_dispatches%5C%22%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22new_dispatches%5C%22%3Anew_count%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22total_shared_charges%5C%22%3Ascope%5B%5C%22charged_before%5C%22%5D%20%2B%20new_count%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation%5C%22%3Aexpected_generation%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3AFalse%7D%5Cn%22%2C%22test_policy.py%22%3A%22import%20copy%5Cnimport%20hashlib%5Cnimport%20json%5Cnimport%20unittest%5Cnfrom%20pathlib%20import%20Path%5Cnfrom%20policy%20import%20PolicyError%2C%20validate_compatibility%2C%20validate_epoch%5Cn%5CnHERE%20%3D%20Path(__file__).resolve().parent%5CnCONTRACT%20%3D%20json.loads((HERE%20%2F%20%5C%22contract.json%5C%22).read_bytes())%5CnAPPROVAL%20%3D%20json.loads((HERE%20%2F%20%5C%22approval-record.json%5C%22).read_bytes())%5Cn%5Cndef%20jsonl(rows)%3A%5Cn%20%20%20%20return%20b%5C%22%5C%22.join(json.dumps(row%2Csort_keys%3DTrue%2Cseparators%3D(%5C%22%2C%5C%22%2C%5C%22%3A%5C%22)).encode()%2Bb%5C%22%5C%5Cn%5C%22%20for%20row%20in%20rows)%5Cn%5Cndef%20fixture()%3A%5Cn%20%20%20%20contract%20%3D%20copy.deepcopy(CONTRACT)%5Cn%20%20%20%20rows%2C%20n%20%3D%20%5B%5D%2C%200%5Cn%20%20%20%20for%20cell%2C%20count%20in%20sorted(contract%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D.items())%3A%5Cn%20%20%20%20%20%20%20%20for%20_%20in%20range(count)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20n%20%2B%3D%201%5Cn%20%20%20%20%20%20%20%20%20%20%20%20attempt%20%3D%20%5C%22old-%5C%22%20%2B%20str(n)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20rows.extend(%5B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22deployment_identity%5C%22%3A%7B%5C%22function_name%5C%22%3A%5C%22old%5C%22%2C%5C%22version%5C%22%3A%5C%221%5C%22%2C%5C%22package_sha256%5C%22%3A%5C%22a%5C%22*64%7D%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22OUTCOME%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5D)%5Cn%20%20%20%20baseline%20%3D%20jsonl(rows)%5Cn%20%20%20%20contract%5B%5C%22baseline_ledger%5C%22%5D%20%3D%20%7B%5C%22bytes%5C%22%3Alen(baseline)%2C%5C%22sha256%5C%22%3Ahashlib.sha256(baseline).hexdigest()%7D%5Cn%20%20%20%20generation%20%3D%20copy.deepcopy(contract%5B%5C%22generation%5C%22%5D)%5Cn%20%20%20%20index%20%3D%20%7B%5C%22schema_version%5C%22%3A1%2C%5C%22generation%5C%22%3Acopy.deepcopy(generation)%7D%5Cn%20%20%20%20deployment%20%3D%20%7B%5C%22function_name%5C%22%3Ageneration%5B%5C%22function_prefix%5C%22%5D%2B%5C%22-m10240%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22version%5C%22%3A%5C%227%5C%22%2C%5C%22package_sha256%5C%22%3Ageneration%5B%5C%22worker_package_sha256%5C%22%5D%7D%5Cn%20%20%20%20budget%20%3D%20%7B%5C%22global_attempt_ceiling%5C%22%3A15584%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22effective_allocations%5C%22%3Adict(contract%5B%5C%22scope%5C%22%5D%5B%5C%22other_allocations_after%5C%22%5D%2Creadiness%3D231)%7D%5Cn%20%20%20%20return%20contract%2Ccopy.deepcopy(APPROVAL)%2Cbaseline%2Cgeneration%2Cindex%2Cdeployment%2Cbudget%5Cn%5Cndef%20append_two_each(contract%2C%20baseline%2C%20deployment)%3A%5Cn%20%20%20%20rows%2C%20n%20%3D%20%5B%5D%2C%200%5Cn%20%20%20%20for%20cell%20in%20sorted(contract%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D)%3A%5Cn%20%20%20%20%20%20%20%20for%20_%20in%20range(2)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20n%20%2B%3D%201%5Cn%20%20%20%20%20%20%20%20%20%20%20%20attempt%20%3D%20%5C%22new-%5C%22%20%2B%20str(n)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20rows.extend(%5B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22deployment_identity%5C%22%3Adeployment%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22OUTCOME%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5D)%5Cn%20%20%20%20return%20baseline%20%2B%20jsonl(rows)%5Cn%5Cnclass%20ReadinessEpochTests(unittest.TestCase)%3A%5Cn%20%20%20%20def%20test_approved_80_capacity_preserves_151_prior_charges(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20result%3Dvalidate_epoch(c%2Ca%2Cb%2Cappend_two_each(c%2Cb%2Cd)%2Cg%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22new_dispatches%5C%22%5D%2C80)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22total_shared_charges%5C%22%5D%2C231)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22historical_charges_preserved%5C%22%5D%2C101)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22status%5C%22%5D%2C%5C%22POLICY_VALID_NOT_DISPATCH_AUTHORITY%5C%22)%5Cn%5Cn%20%20%20%20def%20test_third_new_attempt_for_any_cell_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20cell%3Dsorted(c%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D)%5B0%5D%5Cn%20%20%20%20%20%20%20%20rows%3D%5B%5D%5Cn%20%20%20%20%20%20%20%20for%20n%20in%20range(3)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20attempt%3D%5C%22too-many-%5C%22%2Bstr(n)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20rows.extend(%5B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%2C%5C%22deployment_identity%5C%22%3Ad%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22OUTCOME%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5D)%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22PER_CELL_CAP%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Bjsonl(rows)%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_baseline_hash_or_prefix_tamper_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22BASELINE_HASH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Bb%5C%22%20%5C%22%2Cb%2Bb%5C%22%20%5C%22%2Cg%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20changed%3Db.replace(b'"'"'%5C%22version%5C%22%3A%5C%221%5C%22'"'"'%2Cb'"'"'%5C%22version%5C%22%3A%5C%222%5C%22'"'"'%2C1)%5Cn%20%20%20%20%20%20%20%20c%5B%5C%22baseline_ledger%5C%22%5D%3D%7B%5C%22bytes%5C%22%3Alen(changed)%2C%5C%22sha256%5C%22%3Ahashlib.sha256(changed).hexdigest()%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22LEDGER_PREFIX_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cchanged%2Cb%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_wrong_generation_index_and_dispatch_package_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20other%3Dcopy.deepcopy(g)%3Bother%5B%5C%22build_manifest_sha256%5C%22%5D%3D%5C%22f%5C%22*64%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22ACTIVE_GENERATION_MISMATCH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cother%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22GENERATION_INDEX_MISMATCH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2C%7B%5C%22schema_version%5C%22%3A1%2C%5C%22generation%5C%22%3Aother%7D%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20bad%3Dcopy.deepcopy(d)%3Bbad%5B%5C%22package_sha256%5C%22%5D%3D%5C%22e%5C%22*64%5Cn%20%20%20%20%20%20%20%20row%3D%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22cell_id%5C%22%3Asorted(c%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D)%5B0%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22attempt_id%5C%22%3A%5C%22wrong-package%5C%22%2C%5C%22deployment_identity%5C%22%3Abad%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22NEW_DISPATCH_GENERATION_MISMATCH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Bjsonl(%5Brow%5D)%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_global_and_nonreadiness_allocations_are_immutable(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20changed%3Dcopy.deepcopy(budget)%3Bchanged%5B%5C%22global_attempt_ceiling%5C%22%5D%3D15585%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22GLOBAL_CEILING%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2Ci%2Cd%2Cchanged)%5Cn%20%20%20%20%20%20%20%20changed%3Dcopy.deepcopy(budget)%3Bchanged%5B%5C%22effective_allocations%5C%22%5D%5B%5C%22stress%5C%22%5D%2B%3D1%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22OTHER_ALLOCATIONS%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2Ci%2Cd%2Cchanged)%5Cn%5Cn%20%20%20%20def%20test_approval_scope_tamper_and_old_gate_reuse_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20forged%3Dcopy.deepcopy(a)%3Bforged%5B%5C%22scope%5C%22%5D%5B%5C%22global_attempt_ceiling%5C%22%5D%3D15585%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22APPROVAL_BINDING%3Ascope%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Cforged%2Cb%2Cb%2Cg%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20c%5B%5C%22scientific_qualification_reuse%5C%22%5D%3DTrue%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22SCIENTIFIC_REUSE_FORBIDDEN%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_controller_only_compatibility_passes_but_keeps_gates_stale(self)%3A%5Cn%20%20%20%20%20%20%20%20h%3D%5C%22a%5C%22*64%3Bbase%3D%5C%22harsh-lambda-granular-v3-r10%5C%22%5Cn%20%20%20%20%20%20%20%20oldf%2Cnewf%3D%5C%221%5C%22*64%2C%5C%222%5C%22*64%3Boldb%2Cnewb%3D%5C%223%5C%22*64%2C%5C%224%5C%22*64%5Cn%20%20%20%20%20%20%20%20native%3D%7B%5C%22bootstrap_sha256%5C%22%3Ah%2C%5C%22helper_sha256%5C%22%3A%5C%22b%5C%22*64%2C%5C%22launcher_sha256%5C%22%3A%5C%22c%5C%22*64%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22worker_package_sha256%5C%22%3A%5C%22d%5C%22*64%2C%5C%22telemetry_layer_sha256%5C%22%3A%5C%22e%5C%22*64%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22architecture%5C%22%3A%5C%22x86_64%5C%22%2C%5C%22bootstrap_build_profile%5C%22%3A%7B%5C%22profile%5C%22%3A%5C%22release%5C%22%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22extension_build_profile%5C%22%3A%7B%5C%22profile%5C%22%3A%5C%22release%5C%22%7D%2C%5C%22extension_profile_override%5C%22%3A%5C%22z%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22launcher_rlimit_as_bytes%5C%22%3A41943040%2C%5C%22extension_payload_install_path%5C%22%3A%5C%22%2Fopt%2Fgranular-telemetry%2Ftelemetry-extension%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22remote_trace_memory_identity%5C%22%3A%7B%5C%22worker_fixed_heap_bytes%5C%22%3A16777216%7D%7D%5Cn%20%20%20%20%20%20%20%20def%20gen(f%2Cb)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20return%20%7B%5C%22source_freeze_sha256%5C%22%3Af%2C%5C%22build_manifest_sha256%5C%22%3Ab%2C%5C%22worker_package_sha256%5C%22%3A%5C%22d%5C%22*64%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%3A%5C%22e%5C%22*64%2C%5C%22function_prefix%5C%22%3Abase%2B%5C%22-g%5C%22%2Bf%5B%3A12%5D%2B%5C%22-%5C%22%2Bb%5B%3A8%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation_index_sha256%5C%22%3A%5C%22f%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20old%3D%7B**native%2C%5C%22function_base%5C%22%3Abase%2C%5C%22source_map%5C%22%3A%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%221%5C%22*64%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22worker_input_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5C%22generation%5C%22%3Agen(oldf%2Coldb)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3AFalse%7D%5Cn%20%20%20%20%20%20%20%20new%3D%7B**native%2C%5C%22function_base%5C%22%3Abase%2C%5C%22source_map%5C%22%3A%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%222%5C%22*64%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22worker_input_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5C%22generation%5C%22%3Agen(newf%2Cnewb)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3AFalse%2C%5C%22requalification_required%5C%22%3ATrue%7D%5Cn%20%20%20%20%20%20%20%20result%3Dvalidate_compatibility(old%2Cnew%2C%5B%5C%22python%2Fcontroller.py%5C%22%5D)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22status%5C%22%5D%2C%5C%22CONTROLLER_ONLY_NATIVE_BYTES_EQUAL_SCIENTIFIC_GATES_STALE%5C%22)%5Cn%20%20%20%20%20%20%20%20self.assertFalse(result%5B%5C%22scientific_qualification_reuse%5C%22%5D)%5Cn%5Cn%20%20%20%20def%20test_config_rust_input_and_native_artifact_deltas_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20h%3D%5C%22a%5C%22*64%5Cn%20%20%20%20%20%20%20%20base%3D%7B%5C%22source_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5C%22worker_input_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22bootstrap_sha256%5C%22%3Ah%2C%5C%22helper_sha256%5C%22%3Ah%2C%5C%22launcher_sha256%5C%22%3Ah%2C%5C%22worker_package_sha256%5C%22%3Ah%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%3Ah%2C%5C%22architecture%5C%22%3A%5C%22x86_64%5C%22%2C%5C%22bootstrap_build_profile%5C%22%3A%7B%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22extension_build_profile%5C%22%3A%7B%7D%2C%5C%22extension_profile_override%5C%22%3A%5C%22z%5C%22%2C%5C%22launcher_rlimit_as_bytes%5C%22%3A41943040%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22extension_payload_install_path%5C%22%3A%5C%22%2Fx%5C%22%2C%5C%22remote_trace_memory_identity%5C%22%3A%7B%7D%2C%5C%22function_base%5C%22%3A%5C%22base%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation%5C%22%3A%7B%5C%22source_freeze_sha256%5C%22%3Ah%2C%5C%22build_manifest_sha256%5C%22%3Ah%2C%5C%22worker_package_sha256%5C%22%3Ah%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%3Ah%2C%5C%22function_prefix%5C%22%3A%5C%22base-gaaaaaaaaaaaa-aaaaaaaa%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation_index_sha256%5C%22%3Ah%7D%2C%5C%22scientific_qualification_reuse%5C%22%3AFalse%7D%5Cn%20%20%20%20%20%20%20%20config%3Dcopy.deepcopy(base)%3Bconfig%5B%5C%22source_map%5C%22%5D%3D%7B%5C%22config%2Fcampaign.json%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22COMPAT_NONCONTROLLER_PATH_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_compatibility(base%2Cconfig%2C%5B%5C%22config%2Fcampaign.json%5C%22%5D)%5Cn%20%20%20%20%20%20%20%20native%3Dcopy.deepcopy(base)%3Bnative%5B%5C%22source_map%5C%22%5D%3D%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20native%5B%5C%22worker_input_map%5C%22%5D%3D%7B%5C%22config%2Fcampaign.json%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22COMPAT_NATIVE_INPUTS_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_compatibility(base%2Cnative%2C%5B%5C%22python%2Fcontroller.py%5C%22%5D)%5Cn%20%20%20%20%20%20%20%20artifact%3Dcopy.deepcopy(base)%3Bartifact%5B%5C%22source_map%5C%22%5D%3D%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20artifact%5B%5C%22helper_sha256%5C%22%5D%3D%5C%22c%5C%22*64%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22COMPAT_ARTIFACT_OR_PROFILE_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_compatibility(base%2Cartifact%2C%5B%5C%22python%2Fcontroller.py%5C%22%5D)%5Cn%5Cnif%20__name__%20%3D%3D%20%5C%22__main__%5C%22%3A%5Cn%20%20%20%20unittest.main()%5Cn%22%2C%22README.md%22%3A%22%23%20Readiness%20budget%20epoch%20v1%20%E2%80%94%20isolated%20candidate%5Cn%5CnStatus%3A%20approved%20policy%20candidate%2C%20not%20active.%20No%20canonical%20campaign%20config%2C%20source%20freeze%2C%20build%20manifest%2C%20deployment%20index%2C%20qualification%20receipt%2C%20or%20dispatch%20ledger%20was%20edited.%5Cn%5CnThe%20approval%20observation%20records%20the%20response%20and%20call%20identifier%20relayed%20by%20the%20parent.%20It%20explicitly%20does%20not%20claim%20a%20cryptographic%20signature.%20The%20approved%20scope%20is%20%2B50%20shared%20readiness%20attempts%2C%20ceiling%20181%20to%20231%3B%20at%20most%20two%20additional%20attempts%20per%20each%20of%2040%20named%2010%20GiB%20cells%2C%20at%20most%2080%20new-build%20dispatches.%20The%20101%20historical%20and%2050%20current%20R10%20charges%20remain%20charged.%20The%20global%20ceiling%20remains%2015%2C584%20and%20all%20non-readiness%20allocations%20remain%20unchanged.%5Cn%5CnThe%20contract%20pins%20the%20exact%20v3%20draft%20and%20its%20current%20evidence%20identities.%20Ledger%20verification%20requires%20the%20original%20bytes%20to%20remain%20an%20exact%20prefix.%20Every%20DISPATCH%20counts%20even%20if%20it%20has%20no%20OUTCOME.%20New%20dispatches%20must%20match%20the%20exact%20active%20generation%20index%20and%20function%20deployment%20identity.%5Cn%5Cn%23%23%20Controller%2Fnative%20compatibility%5Cn%5CnThe%20compatibility%20verifier%20allows%20only%20a%20declared%20source-map%20delta%20under%20a%20short%20controller-only%20path%20allowlist.%20It%20independently%20requires%20the%20derived%20old%20and%20new%20worker-input%20maps%20to%20be%20exactly%20equal%2C%20and%20requires%20identical%20bootstrap%2C%20helper%2C%20launcher%2C%20worker%20ZIP%2C%20telemetry%20layer%2C%20architecture%2C%20profiles%2C%20RLIMIT%2C%20install%20path%2C%20and%20full%20runtime%20memory%20identity.%20Each%20generation%20identity%20is%20checked%20separately%20using%20its%20own%20freeze%2Fbuild%20hashes%20and%20derived%20function%20prefix.%5Cn%5CnThis%20proves%20only%20native%20artifact%20identity.%20Scientific%20qualification%20reuse%20is%20explicitly%20false.%20Source%2Fbuild-bound%20Q6%20and%20telemetry%20qualification%20gates%20remain%20stale%20after%20a%20new%20controller%20source%20epoch%20and%20must%20be%20re-established%20through%20canonical%20gates.%5Cn%5Cn%23%23%20Integration%20recipe%20%E2%80%94%20not%20applied%5Cn%5Cn1.%20Keep%20this%20candidate%20isolated%20for%20review.%20In%20a%20successor%20source%20tree%2C%20add%20controller%20admission%20and%20tests%20without%20editing%20config%2Fcampaign.json%20or%20Rust-embedded%20inputs.%5Cn2.%20Apply%20the%20approved%20%2B50%20readiness%20policy%20in%20the%20Python%20budget%2Fcontroller%20path.%20Preserve%20every%20existing%20ledger%20row%2C%20count%2C%20and%20outcome%3B%20do%20not%20refund%20or%20relabel%20attempts.%20Keep%20the%20global%20ceiling%20and%20other%20block%20allocations%20fixed.%5Cn3.%20Re-freeze%20and%20use%20the%20existing%20strict%20identical-worker%20build%20path.%20Any%20changed%20worker-input%20hash%2C%20build%20profile%2C%20toolchain%2C%20native%20binary%2C%20package%2C%20layer%2C%20or%20launcher%20must%20stop%20reuse.%5Cn4.%20Re-run%20source%20checks%20and%20all%20source-bound%20qualification%20for%20the%20successor%20freeze.%20This%20candidate%20grants%20no%20scientific-gate%20reuse%20and%20no%20cloud%20or%20deployment%20authority.%5Cn5.%20Use%20the%20ordinary%20deployment-generation%20flow.%20Require%20a%20generation%20index%20matching%20the%20successor%20freeze%2Fbuild%2Fpackage%2Flayer%20and%20exact%20function%20names%2C%20versions%2C%20and%20package%20hashes.%5Cn6.%20Under%20the%20shared%20budget%20lock%20and%20immediately%20before%20durable%20DISPATCH%20append%2C%20validate%20the%20immutable%20baseline%20ledger%20prefix%2C%20per-cell%20prior%20counts%20plus%20two%2C%20maximum%2080%20new-build%20dispatches%2C%20total%20shared%20charges%20at%20most%20231%2C%20unchanged%20global%2015%2C584%2C%20unchanged%20other%20allocations%2C%20and%20exact%20current%20generation%20identity.%20Refuse%20missing%20index%2C%20stale%20identity%2C%20mutated%20baseline%2C%20unresolved%20invocation%2C%20or%20any%20cap%20violation.%5Cn7.%20Obtain%20separate%20source%20and%20operational%20review%20before%20dispatch.%20This%20package%20is%20a%20source%20candidate%20only.%5Cn%22%7D'"'"')); p=pathlib.Path('"'"'evidence/qualification/readiness-budget-epoch-v1'"'"'); p.mkdir(parents=True,exist_ok=False); [(p/n).write_text(v,encoding='"'"'utf-8'"'"') for n,v in d.items()]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:13:53.827605+00:00 · **UTC completion:** 2026-11-04T13:13:53.858500+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', \"import json,pathlib,urllib.parse; d=json.loads(urllib.parse.unquote('%7B%22policy.py%22%3A%22%5C%22%5C%22%5C%22Isolated%20readiness%20budget%20epoch%20verifier%3B%20no%20canonical%20writes%20or%20gate%20issuance.%5C%22%5C%22%5C%22%5Cnfrom%20__future__%20import%20annotations%5Cnimport%20hashlib%5Cnimport%20json%5Cnimport%20re%5Cnfrom%20collections%20import%20Counter%5Cn%5Cn_SHA%20%3D%20re.compile(r%5C%22%5E%5B0-9a-f%5D%7B64%7D%24%5C%22)%5CnCONTROLLER_PATHS%20%3D%20frozenset(%7B%5Cn%20%20%20%20%5C%22python%2Fcampaign.py%5C%22%2C%20%5C%22python%2Fcontroller.py%5C%22%2C%20%5C%22python%2Fbudget_policy.py%5C%22%2C%5Cn%20%20%20%20%5C%22python%2Freadiness_budget_epoch_admission.py%5C%22%2C%5Cn%20%20%20%20%5C%22python%2Freadiness_budget_epoch_policy.py%5C%22%2C%5Cn%20%20%20%20%5C%22tests%2Ftest_budget_policy.py%5C%22%2C%20%5C%22tests%2Ftest_readiness_budget_epoch_admission.py%5C%22%2C%5Cn%7D)%5CnARTIFACT_FIELDS%20%3D%20(%5Cn%20%20%20%20%5C%22bootstrap_sha256%5C%22%2C%20%5C%22helper_sha256%5C%22%2C%20%5C%22launcher_sha256%5C%22%2C%5Cn%20%20%20%20%5C%22worker_package_sha256%5C%22%2C%20%5C%22telemetry_layer_sha256%5C%22%2C%5Cn)%5CnPROFILE_FIELDS%20%3D%20(%5Cn%20%20%20%20%5C%22architecture%5C%22%2C%20%5C%22bootstrap_build_profile%5C%22%2C%20%5C%22extension_build_profile%5C%22%2C%5Cn%20%20%20%20%5C%22extension_profile_override%5C%22%2C%20%5C%22launcher_rlimit_as_bytes%5C%22%2C%5Cn%20%20%20%20%5C%22extension_payload_install_path%5C%22%2C%20%5C%22remote_trace_memory_identity%5C%22%2C%5Cn)%5Cnclass%20PolicyError(ValueError)%3A%5Cn%20%20%20%20pass%5Cndef%20need(ok%2C%20code)%3A%5Cn%20%20%20%20if%20not%20ok%3A%5Cn%20%20%20%20%20%20%20%20raise%20PolicyError(code)%5Cndef%20is_sha(value)%3A%5Cn%20%20%20%20return%20isinstance(value%2C%20str)%20and%20_SHA.fullmatch(value)%20is%20not%20None%5Cndef%20parse_jsonl(raw%2C%20label)%3A%5Cn%20%20%20%20need(isinstance(raw%2C%20bytes)%2C%20label%20%2B%20%5C%22_BYTES_REQUIRED%5C%22)%5Cn%20%20%20%20need(len(raw)%20%3C%3D%2064%20*%201024%20*%201024%2C%20label%20%2B%20%5C%22_SIZE_LIMIT%5C%22)%5Cn%20%20%20%20if%20not%20raw%3A%5Cn%20%20%20%20%20%20%20%20return%20%5B%5D%5Cn%20%20%20%20need(raw.endswith(b%5C%22%5C%5Cn%5C%22)%2C%20label%20%2B%20%5C%22_FINAL_NEWLINE%5C%22)%5Cn%20%20%20%20rows%20%3D%20%5B%5D%5Cn%20%20%20%20for%20line%20in%20raw.splitlines()%3A%5Cn%20%20%20%20%20%20%20%20need(bool(line)%2C%20label%20%2B%20%5C%22_BLANK_LINE%5C%22)%5Cn%20%20%20%20%20%20%20%20try%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20row%20%3D%20json.loads(line)%5Cn%20%20%20%20%20%20%20%20except%20(UnicodeDecodeError%2C%20json.JSONDecodeError)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20raise%20PolicyError(label%20%2B%20%5C%22_INVALID_JSONL%5C%22)%20from%20None%5Cn%20%20%20%20%20%20%20%20need(isinstance(row%2C%20dict)%2C%20label%20%2B%20%5C%22_ROW_NOT_OBJECT%5C%22)%5Cn%20%20%20%20%20%20%20%20rows.append(row)%5Cn%20%20%20%20return%20rows%5Cndef%20ledger_accounting(rows%2C%20label)%3A%5Cn%20%20%20%20counts%20%3D%20Counter()%5Cn%20%20%20%20dispatches%20%3D%20%7B%7D%5Cn%20%20%20%20outcomes%20%3D%20set()%5Cn%20%20%20%20for%20row%20in%20rows%3A%5Cn%20%20%20%20%20%20%20%20kind%20%3D%20row.get(%5C%22record_type%5C%22)%5Cn%20%20%20%20%20%20%20%20need(kind%20in%20(%5C%22DISPATCH%5C%22%2C%20%5C%22OUTCOME%5C%22)%2C%20label%20%2B%20%5C%22_UNKNOWN_RECORD_TYPE%5C%22)%5Cn%20%20%20%20%20%20%20%20need(row.get(%5C%22block%5C%22)%20%3D%3D%20%5C%22readiness%5C%22%2C%20label%20%2B%20%5C%22_WRONG_BLOCK%5C%22)%5Cn%20%20%20%20%20%20%20%20attempt%20%3D%20row.get(%5C%22attempt_id%5C%22)%5Cn%20%20%20%20%20%20%20%20need(isinstance(attempt%2C%20str)%20and%20attempt%2C%20label%20%2B%20%5C%22_ATTEMPT_ID%5C%22)%5Cn%20%20%20%20%20%20%20%20if%20kind%20%3D%3D%20%5C%22DISPATCH%5C%22%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20cell%20%3D%20row.get(%5C%22cell_id%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(isinstance(cell%2C%20str)%20and%20cell%2C%20label%20%2B%20%5C%22_CELL_ID%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(attempt%20not%20in%20dispatches%2C%20label%20%2B%20%5C%22_DUPLICATE_DISPATCH%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20dispatches%5Battempt%5D%20%3D%20row%5Cn%20%20%20%20%20%20%20%20%20%20%20%20counts%5Bcell%5D%20%2B%3D%201%5Cn%20%20%20%20%20%20%20%20else%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(attempt%20in%20dispatches%2C%20label%20%2B%20%5C%22_ORPHAN_OUTCOME%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(attempt%20not%20in%20outcomes%2C%20label%20%2B%20%5C%22_DUPLICATE_OUTCOME%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(dispatches%5Battempt%5D.get(%5C%22cell_id%5C%22)%20%3D%3D%20row.get(%5C%22cell_id%5C%22)%2C%20label%20%2B%20%5C%22_OUTCOME_CELL%5C%22)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20outcomes.add(attempt)%5Cn%20%20%20%20return%20counts%2C%20dispatches%2C%20outcomes%5Cndef%20validate_approval(contract%2C%20approval)%3A%5Cn%20%20%20%20need(contract.get(%5C%22schema%5C%22)%20%3D%3D%20%5C%22readiness-budget-epoch-contract-v1%5C%22%2C%20%5C%22CONTRACT_SCHEMA%5C%22)%5Cn%20%20%20%20need(contract.get(%5C%22status%5C%22)%20%3D%3D%20%5C%22APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE%5C%22%2C%20%5C%22CONTRACT_STATUS%5C%22)%5Cn%20%20%20%20need(contract.get(%5C%22scientific_qualification_reuse%5C%22)%20is%20False%2C%20%5C%22SCIENTIFIC_REUSE_FORBIDDEN%5C%22)%5Cn%20%20%20%20scope%20%3D%20contract.get(%5C%22scope%5C%22)%5Cn%20%20%20%20need(isinstance(scope%2C%20dict)%2C%20%5C%22SCOPE_MISSING%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22cell_count%5C%22)%20%3D%3D%2040%20and%20len(scope.get(%5C%22baseline_current_dispatches%5C%22%2C%20%7B%7D))%20%3D%3D%2040%2C%20%5C%22CELL_SCOPE%5C%22)%5Cn%20%20%20%20need(sum(scope%5B%5C%22baseline_current_dispatches%5C%22%5D.values())%20%3D%3D%2050%2C%20%5C%22BASELINE_CELL_SUM%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22historical_readiness_dispatches%5C%22)%20%3D%3D%20101%2C%20%5C%22HISTORICAL_CHARGES%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22baseline_current_build_dispatches%5C%22)%20%3D%3D%2050%2C%20%5C%22CURRENT_BASELINE_CHARGES%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22charged_before%5C%22)%20%3D%3D%20151%2C%20%5C%22BASELINE_CHARGES%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22max_additional_per_cell%5C%22)%20%3D%3D%202%20and%20scope.get(%5C%22max_new_build_dispatches%5C%22)%20%3D%3D%2080%2C%20%5C%22ADDITION_LIMITS%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22shared_ceiling_before%5C%22)%20%3D%3D%20181%20and%20scope.get(%5C%22shared_ceiling_after%5C%22)%20%3D%3D%20231%2C%20%5C%22SHARED_CEILINGS%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22global_attempt_ceiling_before%5C%22)%20%3D%3D%2015584%5Cn%20%20%20%20%20%20%20%20%20and%20scope.get(%5C%22global_attempt_ceiling_after%5C%22)%20%3D%3D%2015584%2C%20%5C%22GLOBAL_CEILING_CHANGED%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22dispatch_refunds%5C%22)%20is%20False%2C%20%5C%22REFUND_POLICY%5C%22)%5Cn%20%20%20%20need(scope.get(%5C%22other_allocations_before%5C%22)%20%3D%3D%20scope.get(%5C%22other_allocations_after%5C%22)%2C%20%5C%22OTHER_ALLOCATIONS_CHANGED%5C%22)%5Cn%20%20%20%20expected%20%3D%20%7B%5Cn%20%20%20%20%20%20%20%20%5C%22schema%5C%22%3A%20%5C%22readiness-budget-user-approval-observation-v1%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22status%5C%22%3A%20%5C%22USER_APPROVED_RECORDED%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22call_id%5C%22%3A%20%5C%22call_b61bd67e4d5f436c98382020f532f024%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22response%5C%22%3A%20%5C%22Approve%20%2B50%20readiness%20attempts%3B%20global%20ceiling%20unchanged%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22authenticated_signature%5C%22%3A%20False%2C%5Cn%20%20%20%20%20%20%20%20%5C%22cryptographic_consent_claimed%5C%22%3A%20False%2C%5Cn%20%20%20%20%20%20%20%20%5C%22recorded_from%5C%22%3A%20%5C%22conversation_response_relayed_by_parent%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%5C%22scope%5C%22%3A%20%7B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22additional_shared_readiness_attempts%5C%22%3A%2050%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22shared_readiness_ceiling_before%5C%22%3A%20181%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22shared_readiness_ceiling_after%5C%22%3A%20231%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22additional_limit_per_cell%5C%22%3A%202%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22cell_count%5C%22%3A%2040%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22global_attempt_ceiling%5C%22%3A%2015584%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22other_allocations_unchanged%5C%22%3A%20True%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22preserve_prior_charges%5C%22%3A%20True%2C%5Cn%20%20%20%20%20%20%20%20%7D%2C%5Cn%20%20%20%20%7D%5Cn%20%20%20%20for%20key%2C%20value%20in%20expected.items()%3A%5Cn%20%20%20%20%20%20%20%20need(approval.get(key)%20%3D%3D%20value%2C%20%5C%22APPROVAL_BINDING%3A%5C%22%20%2B%20key)%5Cndef%20validate_compatibility(old%2C%20new%2C%20changed_paths)%3A%5Cn%20%20%20%20%5C%22%5C%22%5C%22Compare%20full%20source%2Fnative%20closures%3B%20never%20grants%20old%20scientific%20gate%20reuse.%5C%22%5C%22%5C%22%5Cn%20%20%20%20need(isinstance(old%2C%20dict)%20and%20isinstance(new%2C%20dict)%2C%20%5C%22COMPAT_IDENTITIES%5C%22)%5Cn%20%20%20%20old_sources%2C%20new_sources%20%3D%20old.get(%5C%22source_map%5C%22)%2C%20new.get(%5C%22source_map%5C%22)%5Cn%20%20%20%20old_inputs%2C%20new_inputs%20%3D%20old.get(%5C%22worker_input_map%5C%22)%2C%20new.get(%5C%22worker_input_map%5C%22)%5Cn%20%20%20%20need(isinstance(old_sources%2C%20dict)%20and%20isinstance(new_sources%2C%20dict)%2C%20%5C%22COMPAT_SOURCE_MAPS%5C%22)%5Cn%20%20%20%20need(isinstance(old_inputs%2C%20dict)%20and%20bool(old_inputs)%20and%20isinstance(new_inputs%2C%20dict)%2C%20%5C%22COMPAT_INPUT_MAPS%5C%22)%5Cn%20%20%20%20for%20mapping%2C%20label%20in%20((old_sources%2C%20%5C%22OLD_SOURCE%5C%22)%2C%20(new_sources%2C%20%5C%22NEW_SOURCE%5C%22)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20(old_inputs%2C%20%5C%22OLD_INPUT%5C%22)%2C%20(new_inputs%2C%20%5C%22NEW_INPUT%5C%22))%3A%5Cn%20%20%20%20%20%20%20%20need(all(isinstance(p%2C%20str)%20and%20is_sha(h)%20for%20p%2C%20h%20in%20mapping.items())%2C%20label%20%2B%20%5C%22_HASHES%5C%22)%5Cn%20%20%20%20need(old_inputs%20%3D%3D%20new_inputs%2C%20%5C%22COMPAT_NATIVE_INPUTS_CHANGED%5C%22)%5Cn%20%20%20%20delta%20%3D%20sorted(p%20for%20p%20in%20set(old_sources)%20%7C%20set(new_sources)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20old_sources.get(p)%20!%3D%20new_sources.get(p))%5Cn%20%20%20%20need(isinstance(changed_paths%2C%20list)%20and%20changed_paths%20%3D%3D%20sorted(set(changed_paths))%2C%20%5C%22COMPAT_DELTA_CANONICAL%5C%22)%5Cn%20%20%20%20need(bool(delta)%20and%20delta%20%3D%3D%20changed_paths%2C%20%5C%22COMPAT_DELTA_NOT_DERIVED%5C%22)%5Cn%20%20%20%20need(set(delta)%20%3C%3D%20CONTROLLER_PATHS%2C%20%5C%22COMPAT_NONCONTROLLER_PATH_CHANGED%5C%22)%5Cn%20%20%20%20for%20field%20in%20ARTIFACT_FIELDS%20%2B%20PROFILE_FIELDS%3A%5Cn%20%20%20%20%20%20%20%20need(old.get(field)%20%3D%3D%20new.get(field)%2C%20%5C%22COMPAT_ARTIFACT_OR_PROFILE_CHANGED%3A%5C%22%20%2B%20field)%5Cn%20%20%20%20need(old.get(%5C%22function_base%5C%22)%20%3D%3D%20new.get(%5C%22function_base%5C%22)%20and%20isinstance(new.get(%5C%22function_base%5C%22)%2C%20str)%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22COMPAT_FUNCTION_BASE%5C%22)%5Cn%20%20%20%20for%20label%2C%20side%20in%20((%5C%22OLD%5C%22%2C%20old)%2C%20(%5C%22NEW%5C%22%2C%20new))%3A%5Cn%20%20%20%20%20%20%20%20gen%20%3D%20side.get(%5C%22generation%5C%22)%5Cn%20%20%20%20%20%20%20%20need(isinstance(gen%2C%20dict)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_GENERATION%5C%22)%5Cn%20%20%20%20%20%20%20%20required%20%3D%20(%5C%22source_freeze_sha256%5C%22%2C%20%5C%22build_manifest_sha256%5C%22%2C%20%5C%22worker_package_sha256%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%2C%20%5C%22function_prefix%5C%22%2C%20%5C%22generation_index_sha256%5C%22)%5Cn%20%20%20%20%20%20%20%20need(all(isinstance(gen.get(k)%2C%20str)%20and%20gen%5Bk%5D%20for%20k%20in%20required)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_GENERATION_FIELDS%5C%22)%5Cn%20%20%20%20%20%20%20%20for%20field%20in%20required%5B%3A-2%5D%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20need(is_sha(gen%5Bfield%5D)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_GENERATION_HASH%3A%5C%22%20%2B%20field)%5Cn%20%20%20%20%20%20%20%20expected_prefix%20%3D%20side%5B%5C%22function_base%5C%22%5D%20%2B%20%5C%22-g%5C%22%20%2B%20gen%5B%5C%22source_freeze_sha256%5C%22%5D%5B%3A12%5D%20%2B%20%5C%22-%5C%22%20%2B%20gen%5B%5C%22build_manifest_sha256%5C%22%5D%5B%3A8%5D%5Cn%20%20%20%20%20%20%20%20need(gen%5B%5C%22function_prefix%5C%22%5D%20%3D%3D%20expected_prefix%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_FUNCTION_PREFIX%5C%22)%5Cn%20%20%20%20%20%20%20%20need(gen%5B%5C%22worker_package_sha256%5C%22%5D%20%3D%3D%20side.get(%5C%22worker_package_sha256%5C%22)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_PACKAGE%5C%22)%5Cn%20%20%20%20%20%20%20%20need(gen%5B%5C%22telemetry_layer_sha256%5C%22%5D%20%3D%3D%20side.get(%5C%22telemetry_layer_sha256%5C%22)%2C%20%5C%22COMPAT_%5C%22%20%2B%20label%20%2B%20%5C%22_LAYER%5C%22)%5Cn%20%20%20%20%20%20%20%20need(side.get(%5C%22scientific_qualification_reuse%5C%22)%20is%20False%2C%20%5C%22COMPAT_SCIENTIFIC_REUSE_FORBIDDEN%5C%22)%5Cn%20%20%20%20need(new.get(%5C%22requalification_required%5C%22)%20is%20True%2C%20%5C%22COMPAT_REQUALIFICATION_REQUIRED%5C%22)%5Cn%20%20%20%20return%20%7B%5C%22status%5C%22%3A%20%5C%22CONTROLLER_ONLY_NATIVE_BYTES_EQUAL_SCIENTIFIC_GATES_STALE%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22changed_paths%5C%22%3A%20delta%2C%20%5C%22worker_input_count%5C%22%3A%20len(old_inputs)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3A%20False%7D%5Cndef%20validate_epoch(contract%2C%20approval%2C%20baseline_bytes%2C%20observed_bytes%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20active_generation%2C%20generation_index%2C%20deployment%2C%20budget_state)%3A%5Cn%20%20%20%20%5C%22%5C%22%5C%22Validate%20exact%20baseline%20prefix%2C%20approved%20attempt%20ceilings%2C%20and%20active%20generation.%5C%22%5C%22%5C%22%5Cn%20%20%20%20validate_approval(contract%2C%20approval)%5Cn%20%20%20%20scope%20%3D%20contract%5B%5C%22scope%5C%22%5D%5Cn%20%20%20%20baseline_ref%20%3D%20contract.get(%5C%22baseline_ledger%5C%22)%5Cn%20%20%20%20need(isinstance(baseline_ref%2C%20dict)%2C%20%5C%22BASELINE_REF%5C%22)%5Cn%20%20%20%20need(len(baseline_bytes)%20%3D%3D%20baseline_ref.get(%5C%22bytes%5C%22)%2C%20%5C%22BASELINE_LENGTH%5C%22)%5Cn%20%20%20%20need(hashlib.sha256(baseline_bytes).hexdigest()%20%3D%3D%20baseline_ref.get(%5C%22sha256%5C%22)%2C%20%5C%22BASELINE_HASH%5C%22)%5Cn%20%20%20%20need(observed_bytes.startswith(baseline_bytes)%2C%20%5C%22LEDGER_PREFIX_CHANGED%5C%22)%5Cn%20%20%20%20baseline_rows%20%3D%20parse_jsonl(baseline_bytes%2C%20%5C%22BASELINE%5C%22)%5Cn%20%20%20%20observed_rows%20%3D%20parse_jsonl(observed_bytes%2C%20%5C%22OBSERVED%5C%22)%5Cn%20%20%20%20base_counts%2C%20base_dispatches%2C%20base_outcomes%20%3D%20ledger_accounting(baseline_rows%2C%20%5C%22BASELINE%5C%22)%5Cn%20%20%20%20need(len(base_dispatches)%20%3D%3D%2050%20and%20len(base_outcomes)%20%3D%3D%2050%2C%20%5C%22BASELINE_RECORD_COUNTS%5C%22)%5Cn%20%20%20%20need(dict(base_counts)%20%3D%3D%20scope%5B%5C%22baseline_current_dispatches%5C%22%5D%2C%20%5C%22BASELINE_CELL_COUNTS%5C%22)%5Cn%20%20%20%20need(len(observed_rows)%20%3E%3D%20len(baseline_rows)%20and%20observed_rows%5B%3Alen(baseline_rows)%5D%20%3D%3D%20baseline_rows%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22LEDGER_ROWS_PREFIX_CHANGED%5C%22)%5Cn%20%20%20%20counts%2C%20dispatches%2C%20outcomes%20%3D%20ledger_accounting(observed_rows%2C%20%5C%22OBSERVED%5C%22)%5Cn%20%20%20%20new_count%20%3D%20len(dispatches)%20-%20len(base_dispatches)%5Cn%20%20%20%20need(new_count%20%3E%3D%200%20and%20new_count%20%3C%3D%20scope%5B%5C%22max_new_build_dispatches%5C%22%5D%2C%20%5C%22NEW_BUILD_CAP%5C%22)%5Cn%20%20%20%20need(scope%5B%5C%22charged_before%5C%22%5D%20%2B%20new_count%20%3C%3D%20scope%5B%5C%22shared_ceiling_after%5C%22%5D%2C%20%5C%22SHARED_CAP%5C%22)%5Cn%20%20%20%20for%20cell%2C%20old_count%20in%20scope%5B%5C%22baseline_current_dispatches%5C%22%5D.items()%3A%5Cn%20%20%20%20%20%20%20%20need(counts.get(cell%2C%200)%20-%20old_count%20%3C%3D%20scope%5B%5C%22max_additional_per_cell%5C%22%5D%2C%20%5C%22PER_CELL_CAP%3A%5C%22%20%2B%20cell)%5Cn%20%20%20%20expected_generation%20%3D%20contract%5B%5C%22generation%5C%22%5D%5Cn%20%20%20%20need(active_generation%20%3D%3D%20expected_generation%2C%20%5C%22ACTIVE_GENERATION_MISMATCH%5C%22)%5Cn%20%20%20%20need(generation_index.get(%5C%22schema_version%5C%22)%20%3D%3D%201%20and%20generation_index.get(%5C%22generation%5C%22)%20%3D%3D%20expected_generation%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22GENERATION_INDEX_MISMATCH%5C%22)%5Cn%20%20%20%20need(isinstance(deployment%2C%20dict)%2C%20%5C%22DEPLOYMENT_MISSING%5C%22)%5Cn%20%20%20%20need(deployment.get(%5C%22function_name%5C%22)%20%3D%3D%20expected_generation%5B%5C%22function_prefix%5C%22%5D%20%2B%20%5C%22-m10240%5C%22%5Cn%20%20%20%20%20%20%20%20%20and%20deployment.get(%5C%22package_sha256%5C%22)%20%3D%3D%20expected_generation%5B%5C%22worker_package_sha256%5C%22%5D%5Cn%20%20%20%20%20%20%20%20%20and%20isinstance(deployment.get(%5C%22version%5C%22)%2C%20str)%20and%20deployment%5B%5C%22version%5C%22%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22DEPLOYMENT_IDENTITY_MISMATCH%5C%22)%5Cn%20%20%20%20for%20attempt%2C%20row%20in%20dispatches.items()%3A%5Cn%20%20%20%20%20%20%20%20if%20attempt%20in%20base_dispatches%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20continue%5Cn%20%20%20%20%20%20%20%20need(row.get(%5C%22block%5C%22)%20%3D%3D%20%5C%22readiness%5C%22%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20and%20row.get(%5C%22cell_id%5C%22)%20in%20scope%5B%5C%22baseline_current_dispatches%5C%22%5D%2C%20%5C%22NEW_DISPATCH_SCOPE%5C%22)%5Cn%20%20%20%20%20%20%20%20need(row.get(%5C%22deployment_identity%5C%22)%20%3D%3D%20deployment%2C%20%5C%22NEW_DISPATCH_GENERATION_MISMATCH%5C%22)%5Cn%20%20%20%20allocations%20%3D%20budget_state.get(%5C%22effective_allocations%5C%22)%5Cn%20%20%20%20need(budget_state.get(%5C%22global_attempt_ceiling%5C%22)%20%3D%3D%2015584%2C%20%5C%22GLOBAL_CEILING%5C%22)%5Cn%20%20%20%20need(isinstance(allocations%2C%20dict)%20and%20allocations.get(%5C%22readiness%5C%22)%20%3D%3D%20231%2C%20%5C%22READINESS_CEILING%5C%22)%5Cn%20%20%20%20need(%7Bk%3Av%20for%20k%2Cv%20in%20allocations.items()%20if%20k%20!%3D%20%5C%22readiness%5C%22%7D%20%3D%3D%20scope%5B%5C%22other_allocations_after%5C%22%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%5C%22OTHER_ALLOCATIONS%5C%22)%5Cn%20%20%20%20return%20%7B%5C%22status%5C%22%3A%5C%22POLICY_VALID_NOT_DISPATCH_AUTHORITY%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22baseline_dispatches%5C%22%3Alen(base_dispatches)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22historical_charges_preserved%5C%22%3Ascope%5B%5C%22historical_readiness_dispatches%5C%22%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22new_dispatches%5C%22%3Anew_count%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22total_shared_charges%5C%22%3Ascope%5B%5C%22charged_before%5C%22%5D%20%2B%20new_count%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation%5C%22%3Aexpected_generation%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3AFalse%7D%5Cn%22%2C%22test_policy.py%22%3A%22import%20copy%5Cnimport%20hashlib%5Cnimport%20json%5Cnimport%20unittest%5Cnfrom%20pathlib%20import%20Path%5Cnfrom%20policy%20import%20PolicyError%2C%20validate_compatibility%2C%20validate_epoch%5Cn%5CnHERE%20%3D%20Path(__file__).resolve().parent%5CnCONTRACT%20%3D%20json.loads((HERE%20%2F%20%5C%22contract.json%5C%22).read_bytes())%5CnAPPROVAL%20%3D%20json.loads((HERE%20%2F%20%5C%22approval-record.json%5C%22).read_bytes())%5Cn%5Cndef%20jsonl(rows)%3A%5Cn%20%20%20%20return%20b%5C%22%5C%22.join(json.dumps(row%2Csort_keys%3DTrue%2Cseparators%3D(%5C%22%2C%5C%22%2C%5C%22%3A%5C%22)).encode()%2Bb%5C%22%5C%5Cn%5C%22%20for%20row%20in%20rows)%5Cn%5Cndef%20fixture()%3A%5Cn%20%20%20%20contract%20%3D%20copy.deepcopy(CONTRACT)%5Cn%20%20%20%20rows%2C%20n%20%3D%20%5B%5D%2C%200%5Cn%20%20%20%20for%20cell%2C%20count%20in%20sorted(contract%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D.items())%3A%5Cn%20%20%20%20%20%20%20%20for%20_%20in%20range(count)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20n%20%2B%3D%201%5Cn%20%20%20%20%20%20%20%20%20%20%20%20attempt%20%3D%20%5C%22old-%5C%22%20%2B%20str(n)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20rows.extend(%5B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22deployment_identity%5C%22%3A%7B%5C%22function_name%5C%22%3A%5C%22old%5C%22%2C%5C%22version%5C%22%3A%5C%221%5C%22%2C%5C%22package_sha256%5C%22%3A%5C%22a%5C%22*64%7D%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22OUTCOME%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5D)%5Cn%20%20%20%20baseline%20%3D%20jsonl(rows)%5Cn%20%20%20%20contract%5B%5C%22baseline_ledger%5C%22%5D%20%3D%20%7B%5C%22bytes%5C%22%3Alen(baseline)%2C%5C%22sha256%5C%22%3Ahashlib.sha256(baseline).hexdigest()%7D%5Cn%20%20%20%20generation%20%3D%20copy.deepcopy(contract%5B%5C%22generation%5C%22%5D)%5Cn%20%20%20%20index%20%3D%20%7B%5C%22schema_version%5C%22%3A1%2C%5C%22generation%5C%22%3Acopy.deepcopy(generation)%7D%5Cn%20%20%20%20deployment%20%3D%20%7B%5C%22function_name%5C%22%3Ageneration%5B%5C%22function_prefix%5C%22%5D%2B%5C%22-m10240%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22version%5C%22%3A%5C%227%5C%22%2C%5C%22package_sha256%5C%22%3Ageneration%5B%5C%22worker_package_sha256%5C%22%5D%7D%5Cn%20%20%20%20budget%20%3D%20%7B%5C%22global_attempt_ceiling%5C%22%3A15584%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22effective_allocations%5C%22%3Adict(contract%5B%5C%22scope%5C%22%5D%5B%5C%22other_allocations_after%5C%22%5D%2Creadiness%3D231)%7D%5Cn%20%20%20%20return%20contract%2Ccopy.deepcopy(APPROVAL)%2Cbaseline%2Cgeneration%2Cindex%2Cdeployment%2Cbudget%5Cn%5Cndef%20append_two_each(contract%2C%20baseline%2C%20deployment)%3A%5Cn%20%20%20%20rows%2C%20n%20%3D%20%5B%5D%2C%200%5Cn%20%20%20%20for%20cell%20in%20sorted(contract%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D)%3A%5Cn%20%20%20%20%20%20%20%20for%20_%20in%20range(2)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20n%20%2B%3D%201%5Cn%20%20%20%20%20%20%20%20%20%20%20%20attempt%20%3D%20%5C%22new-%5C%22%20%2B%20str(n)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20rows.extend(%5B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22deployment_identity%5C%22%3Adeployment%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22OUTCOME%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5D)%5Cn%20%20%20%20return%20baseline%20%2B%20jsonl(rows)%5Cn%5Cnclass%20ReadinessEpochTests(unittest.TestCase)%3A%5Cn%20%20%20%20def%20test_approved_80_capacity_preserves_151_prior_charges(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20result%3Dvalidate_epoch(c%2Ca%2Cb%2Cappend_two_each(c%2Cb%2Cd)%2Cg%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22new_dispatches%5C%22%5D%2C80)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22total_shared_charges%5C%22%5D%2C231)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22historical_charges_preserved%5C%22%5D%2C101)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22status%5C%22%5D%2C%5C%22POLICY_VALID_NOT_DISPATCH_AUTHORITY%5C%22)%5Cn%5Cn%20%20%20%20def%20test_third_new_attempt_for_any_cell_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20cell%3Dsorted(c%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D)%5B0%5D%5Cn%20%20%20%20%20%20%20%20rows%3D%5B%5D%5Cn%20%20%20%20%20%20%20%20for%20n%20in%20range(3)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20attempt%3D%5C%22too-many-%5C%22%2Bstr(n)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20rows.extend(%5B%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%2C%5C%22deployment_identity%5C%22%3Ad%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%5C%22record_type%5C%22%3A%5C%22OUTCOME%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5C%22cell_id%5C%22%3Acell%2C%5C%22attempt_id%5C%22%3Aattempt%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%5D)%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22PER_CELL_CAP%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Bjsonl(rows)%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_baseline_hash_or_prefix_tamper_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22BASELINE_HASH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Bb%5C%22%20%5C%22%2Cb%2Bb%5C%22%20%5C%22%2Cg%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20changed%3Db.replace(b'%5C%22version%5C%22%3A%5C%221%5C%22'%2Cb'%5C%22version%5C%22%3A%5C%222%5C%22'%2C1)%5Cn%20%20%20%20%20%20%20%20c%5B%5C%22baseline_ledger%5C%22%5D%3D%7B%5C%22bytes%5C%22%3Alen(changed)%2C%5C%22sha256%5C%22%3Ahashlib.sha256(changed).hexdigest()%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22LEDGER_PREFIX_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cchanged%2Cb%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_wrong_generation_index_and_dispatch_package_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20other%3Dcopy.deepcopy(g)%3Bother%5B%5C%22build_manifest_sha256%5C%22%5D%3D%5C%22f%5C%22*64%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22ACTIVE_GENERATION_MISMATCH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cother%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22GENERATION_INDEX_MISMATCH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2C%7B%5C%22schema_version%5C%22%3A1%2C%5C%22generation%5C%22%3Aother%7D%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20bad%3Dcopy.deepcopy(d)%3Bbad%5B%5C%22package_sha256%5C%22%5D%3D%5C%22e%5C%22*64%5Cn%20%20%20%20%20%20%20%20row%3D%7B%5C%22record_type%5C%22%3A%5C%22DISPATCH%5C%22%2C%5C%22block%5C%22%3A%5C%22readiness%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22cell_id%5C%22%3Asorted(c%5B%5C%22scope%5C%22%5D%5B%5C%22baseline_current_dispatches%5C%22%5D)%5B0%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22attempt_id%5C%22%3A%5C%22wrong-package%5C%22%2C%5C%22deployment_identity%5C%22%3Abad%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22NEW_DISPATCH_GENERATION_MISMATCH%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Bjsonl(%5Brow%5D)%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_global_and_nonreadiness_allocations_are_immutable(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20changed%3Dcopy.deepcopy(budget)%3Bchanged%5B%5C%22global_attempt_ceiling%5C%22%5D%3D15585%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22GLOBAL_CEILING%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2Ci%2Cd%2Cchanged)%5Cn%20%20%20%20%20%20%20%20changed%3Dcopy.deepcopy(budget)%3Bchanged%5B%5C%22effective_allocations%5C%22%5D%5B%5C%22stress%5C%22%5D%2B%3D1%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22OTHER_ALLOCATIONS%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2Ci%2Cd%2Cchanged)%5Cn%5Cn%20%20%20%20def%20test_approval_scope_tamper_and_old_gate_reuse_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20c%2Ca%2Cb%2Cg%2Ci%2Cd%2Cbudget%3Dfixture()%5Cn%20%20%20%20%20%20%20%20forged%3Dcopy.deepcopy(a)%3Bforged%5B%5C%22scope%5C%22%5D%5B%5C%22global_attempt_ceiling%5C%22%5D%3D15585%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22APPROVAL_BINDING%3Ascope%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Cforged%2Cb%2Cb%2Cg%2Ci%2Cd%2Cbudget)%5Cn%20%20%20%20%20%20%20%20c%5B%5C%22scientific_qualification_reuse%5C%22%5D%3DTrue%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22SCIENTIFIC_REUSE_FORBIDDEN%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_epoch(c%2Ca%2Cb%2Cb%2Cg%2Ci%2Cd%2Cbudget)%5Cn%5Cn%20%20%20%20def%20test_controller_only_compatibility_passes_but_keeps_gates_stale(self)%3A%5Cn%20%20%20%20%20%20%20%20h%3D%5C%22a%5C%22*64%3Bbase%3D%5C%22harsh-lambda-granular-v3-r10%5C%22%5Cn%20%20%20%20%20%20%20%20oldf%2Cnewf%3D%5C%221%5C%22*64%2C%5C%222%5C%22*64%3Boldb%2Cnewb%3D%5C%223%5C%22*64%2C%5C%224%5C%22*64%5Cn%20%20%20%20%20%20%20%20native%3D%7B%5C%22bootstrap_sha256%5C%22%3Ah%2C%5C%22helper_sha256%5C%22%3A%5C%22b%5C%22*64%2C%5C%22launcher_sha256%5C%22%3A%5C%22c%5C%22*64%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22worker_package_sha256%5C%22%3A%5C%22d%5C%22*64%2C%5C%22telemetry_layer_sha256%5C%22%3A%5C%22e%5C%22*64%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22architecture%5C%22%3A%5C%22x86_64%5C%22%2C%5C%22bootstrap_build_profile%5C%22%3A%7B%5C%22profile%5C%22%3A%5C%22release%5C%22%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22extension_build_profile%5C%22%3A%7B%5C%22profile%5C%22%3A%5C%22release%5C%22%7D%2C%5C%22extension_profile_override%5C%22%3A%5C%22z%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22launcher_rlimit_as_bytes%5C%22%3A41943040%2C%5C%22extension_payload_install_path%5C%22%3A%5C%22%2Fopt%2Fgranular-telemetry%2Ftelemetry-extension%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22remote_trace_memory_identity%5C%22%3A%7B%5C%22worker_fixed_heap_bytes%5C%22%3A16777216%7D%7D%5Cn%20%20%20%20%20%20%20%20def%20gen(f%2Cb)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20return%20%7B%5C%22source_freeze_sha256%5C%22%3Af%2C%5C%22build_manifest_sha256%5C%22%3Ab%2C%5C%22worker_package_sha256%5C%22%3A%5C%22d%5C%22*64%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%3A%5C%22e%5C%22*64%2C%5C%22function_prefix%5C%22%3Abase%2B%5C%22-g%5C%22%2Bf%5B%3A12%5D%2B%5C%22-%5C%22%2Bb%5B%3A8%5D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation_index_sha256%5C%22%3A%5C%22f%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20old%3D%7B**native%2C%5C%22function_base%5C%22%3Abase%2C%5C%22source_map%5C%22%3A%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%221%5C%22*64%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22worker_input_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5C%22generation%5C%22%3Agen(oldf%2Coldb)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3AFalse%7D%5Cn%20%20%20%20%20%20%20%20new%3D%7B**native%2C%5C%22function_base%5C%22%3Abase%2C%5C%22source_map%5C%22%3A%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%222%5C%22*64%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22worker_input_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5C%22generation%5C%22%3Agen(newf%2Cnewb)%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22scientific_qualification_reuse%5C%22%3AFalse%2C%5C%22requalification_required%5C%22%3ATrue%7D%5Cn%20%20%20%20%20%20%20%20result%3Dvalidate_compatibility(old%2Cnew%2C%5B%5C%22python%2Fcontroller.py%5C%22%5D)%5Cn%20%20%20%20%20%20%20%20self.assertEqual(result%5B%5C%22status%5C%22%5D%2C%5C%22CONTROLLER_ONLY_NATIVE_BYTES_EQUAL_SCIENTIFIC_GATES_STALE%5C%22)%5Cn%20%20%20%20%20%20%20%20self.assertFalse(result%5B%5C%22scientific_qualification_reuse%5C%22%5D)%5Cn%5Cn%20%20%20%20def%20test_config_rust_input_and_native_artifact_deltas_refused(self)%3A%5Cn%20%20%20%20%20%20%20%20h%3D%5C%22a%5C%22*64%5Cn%20%20%20%20%20%20%20%20base%3D%7B%5C%22source_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5C%22worker_input_map%5C%22%3A%7B%5C%22config%2Fcampaign.json%5C%22%3Ah%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22bootstrap_sha256%5C%22%3Ah%2C%5C%22helper_sha256%5C%22%3Ah%2C%5C%22launcher_sha256%5C%22%3Ah%2C%5C%22worker_package_sha256%5C%22%3Ah%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%3Ah%2C%5C%22architecture%5C%22%3A%5C%22x86_64%5C%22%2C%5C%22bootstrap_build_profile%5C%22%3A%7B%7D%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22extension_build_profile%5C%22%3A%7B%7D%2C%5C%22extension_profile_override%5C%22%3A%5C%22z%5C%22%2C%5C%22launcher_rlimit_as_bytes%5C%22%3A41943040%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22extension_payload_install_path%5C%22%3A%5C%22%2Fx%5C%22%2C%5C%22remote_trace_memory_identity%5C%22%3A%7B%7D%2C%5C%22function_base%5C%22%3A%5C%22base%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation%5C%22%3A%7B%5C%22source_freeze_sha256%5C%22%3Ah%2C%5C%22build_manifest_sha256%5C%22%3Ah%2C%5C%22worker_package_sha256%5C%22%3Ah%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22telemetry_layer_sha256%5C%22%3Ah%2C%5C%22function_prefix%5C%22%3A%5C%22base-gaaaaaaaaaaaa-aaaaaaaa%5C%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%22generation_index_sha256%5C%22%3Ah%7D%2C%5C%22scientific_qualification_reuse%5C%22%3AFalse%7D%5Cn%20%20%20%20%20%20%20%20config%3Dcopy.deepcopy(base)%3Bconfig%5B%5C%22source_map%5C%22%5D%3D%7B%5C%22config%2Fcampaign.json%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22COMPAT_NONCONTROLLER_PATH_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_compatibility(base%2Cconfig%2C%5B%5C%22config%2Fcampaign.json%5C%22%5D)%5Cn%20%20%20%20%20%20%20%20native%3Dcopy.deepcopy(base)%3Bnative%5B%5C%22source_map%5C%22%5D%3D%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20native%5B%5C%22worker_input_map%5C%22%5D%3D%7B%5C%22config%2Fcampaign.json%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22COMPAT_NATIVE_INPUTS_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_compatibility(base%2Cnative%2C%5B%5C%22python%2Fcontroller.py%5C%22%5D)%5Cn%20%20%20%20%20%20%20%20artifact%3Dcopy.deepcopy(base)%3Bartifact%5B%5C%22source_map%5C%22%5D%3D%7B%5C%22python%2Fcontroller.py%5C%22%3A%5C%22b%5C%22*64%7D%5Cn%20%20%20%20%20%20%20%20artifact%5B%5C%22helper_sha256%5C%22%5D%3D%5C%22c%5C%22*64%5Cn%20%20%20%20%20%20%20%20with%20self.assertRaisesRegex(PolicyError%2C%5C%22COMPAT_ARTIFACT_OR_PROFILE_CHANGED%5C%22)%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20validate_compatibility(base%2Cartifact%2C%5B%5C%22python%2Fcontroller.py%5C%22%5D)%5Cn%5Cnif%20__name__%20%3D%3D%20%5C%22__main__%5C%22%3A%5Cn%20%20%20%20unittest.main()%5Cn%22%2C%22README.md%22%3A%22%23%20Readiness%20budget%20epoch%20v1%20%E2%80%94%20isolated%20candidate%5Cn%5CnStatus%3A%20approved%20policy%20candidate%2C%20not%20active.%20No%20canonical%20campaign%20config%2C%20source%20freeze%2C%20build%20manifest%2C%20deployment%20index%2C%20qualification%20receipt%2C%20or%20dispatch%20ledger%20was%20edited.%5Cn%5CnThe%20approval%20observation%20records%20the%20response%20and%20call%20identifier%20relayed%20by%20the%20parent.%20It%20explicitly%20does%20not%20claim%20a%20cryptographic%20signature.%20The%20approved%20scope%20is%20%2B50%20shared%20readiness%20attempts%2C%20ceiling%20181%20to%20231%3B%20at%20most%20two%20additional%20attempts%20per%20each%20of%2040%20named%2010%20GiB%20cells%2C%20at%20most%2080%20new-build%20dispatches.%20The%20101%20historical%20and%2050%20current%20R10%20charges%20remain%20charged.%20The%20global%20ceiling%20remains%2015%2C584%20and%20all%20non-readiness%20allocations%20remain%20unchanged.%5Cn%5CnThe%20contract%20pins%20the%20exact%20v3%20draft%20and%20its%20current%20evidence%20identities.%20Ledger%20verification%20requires%20the%20original%20bytes%20to%20remain%20an%20exact%20prefix.%20Every%20DISPATCH%20counts%20even%20if%20it%20has%20no%20OUTCOME.%20New%20dispatches%20must%20match%20the%20exact%20active%20generation%20index%20and%20function%20deployment%20identity.%5Cn%5Cn%23%23%20Controller%2Fnative%20compatibility%5Cn%5CnThe%20compatibility%20verifier%20allows%20only%20a%20declared%20source-map%20delta%20under%20a%20short%20controller-only%20path%20allowlist.%20It%20independently%20requires%20the%20derived%20old%20and%20new%20worker-input%20maps%20to%20be%20exactly%20equal%2C%20and%20requires%20identical%20bootstrap%2C%20helper%2C%20launcher%2C%20worker%20ZIP%2C%20telemetry%20layer%2C%20architecture%2C%20profiles%2C%20RLIMIT%2C%20install%20path%2C%20and%20full%20runtime%20memory%20identity.%20Each%20generation%20identity%20is%20checked%20separately%20using%20its%20own%20freeze%2Fbuild%20hashes%20and%20derived%20function%20prefix.%5Cn%5CnThis%20proves%20only%20native%20artifact%20identity.%20Scientific%20qualification%20reuse%20is%20explicitly%20false.%20Source%2Fbuild-bound%20Q6%20and%20telemetry%20qualification%20gates%20remain%20stale%20after%20a%20new%20controller%20source%20epoch%20and%20must%20be%20re-established%20through%20canonical%20gates.%5Cn%5Cn%23%23%20Integration%20recipe%20%E2%80%94%20not%20applied%5Cn%5Cn1.%20Keep%20this%20candidate%20isolated%20for%20review.%20In%20a%20successor%20source%20tree%2C%20add%20controller%20admission%20and%20tests%20without%20editing%20config%2Fcampaign.json%20or%20Rust-embedded%20inputs.%5Cn2.%20Apply%20the%20approved%20%2B50%20readiness%20policy%20in%20the%20Python%20budget%2Fcontroller%20path.%20Preserve%20every%20existing%20ledger%20row%2C%20count%2C%20and%20outcome%3B%20do%20not%20refund%20or%20relabel%20attempts.%20Keep%20the%20global%20ceiling%20and%20other%20block%20allocations%20fixed.%5Cn3.%20Re-freeze%20and%20use%20the%20existing%20strict%20identical-worker%20build%20path.%20Any%20changed%20worker-input%20hash%2C%20build%20profile%2C%20toolchain%2C%20native%20binary%2C%20package%2C%20layer%2C%20or%20launcher%20must%20stop%20reuse.%5Cn4.%20Re-run%20source%20checks%20and%20all%20source-bound%20qualification%20for%20the%20successor%20freeze.%20This%20candidate%20grants%20no%20scientific-gate%20reuse%20and%20no%20cloud%20or%20deployment%20authority.%5Cn5.%20Use%20the%20ordinary%20deployment-generation%20flow.%20Require%20a%20generation%20index%20matching%20the%20successor%20freeze%2Fbuild%2Fpackage%2Flayer%20and%20exact%20function%20names%2C%20versions%2C%20and%20package%20hashes.%5Cn6.%20Under%20the%20shared%20budget%20lock%20and%20immediately%20before%20durable%20DISPATCH%20append%2C%20validate%20the%20immutable%20baseline%20ledger%20prefix%2C%20per-cell%20prior%20counts%20plus%20two%2C%20maximum%2080%20new-build%20dispatches%2C%20total%20shared%20charges%20at%20most%20231%2C%20unchanged%20global%2015%2C584%2C%20unchanged%20other%20allocations%2C%20and%20exact%20current%20generation%20identity.%20Refuse%20missing%20index%2C%20stale%20identity%2C%20mutated%20baseline%2C%20unresolved%20invocation%2C%20or%20any%20cap%20violation.%5Cn7.%20Obtain%20separate%20source%20and%20operational%20review%20before%20dispatch.%20This%20package%20is%20a%20source%20candidate%20only.%5Cn%22%7D')); p=pathlib.Path('evidence/qualification/readiness-budget-epoch-v1'); p.mkdir(parents=True,exist_ok=False); [(p/n).write_text(v,encoding='utf-8') for n,v in d.items()]\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/794a7bfce00e4cdda1ac1190322f9a5b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6c7b705f882e4b26bd760c1b4c41687c</summary>
+
+**Why:** Bind assembled archive-identity closure reports to the verified global source/build identities expected by the unchanged candidate validator, with mismatch regression.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib
+from pathlib import Path
+base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2")
+p=base/"assemble.py"
+old_sha="b968682e115692dd12251948f89b845791b351fe7b4acf1fd61dcae6e623af74"
+if hashlib.sha256(p.read_bytes()).hexdigest()!=old_sha: raise SystemExit("ASSEMBLER_CHANGED_BEFORE_REPORT_IDENTITY_FIX")
+s=p.read_text()
+marker="def assemble(root: Path, candidate_rel: str, output_dir_rel: str) -> dict:\n"
+helper="""def _closure_report_identity(global_doc: dict, candidate: dict) -> dict:
+    source_sha=global_doc.get("source_freeze",{}).get("sha256")
+    build_sha=global_doc.get("build_manifest",{}).get("sha256")
+    identity=candidate.get("identity",{})
+    if (not isinstance(source_sha,str) or not isinstance(build_sha,str) or
+        identity.get("source_freeze_sha256")!=source_sha or
+        identity.get("build_manifest_sha256")!=build_sha):
+        raise Refusal("CLOSURE_SOURCE_BUILD_IDENTITY_MISMATCH")
+    return {"source_freeze_sha256":source_sha,"build_manifest_sha256":build_sha}
+
+
+"""
+if s.count(marker)!=1: raise SystemExit("ASSEMBLE_INSERTION_POINT")
+s=s.replace(marker,helper+marker)
+old='"'"'closure={"schema":"current-local-archive-identity-closure-v2","status":"ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION",\n        "source_build":{"global_manifest":global_row,"shard_archives":shard_descriptors},'"'"'
+new='"'"'closure={**_closure_report_identity(global_doc,candidate),\n        "schema":"current-local-archive-identity-closure-v2","status":"ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION",\n        "source_build":{"global_manifest":global_row,"shard_archives":shard_descriptors},'"'"'
+if s.count(old)!=1: raise SystemExit("CLOSURE_CONSTRUCTION_EXPECTATION")
+p.write_text(s.replace(old,new),encoding="utf-8")
+tests=base/"test_assemble.py"
+t=tests.read_text()
+name="test_archive_closure_report_identity_matches_verified_global_manifest"
+if name in t: raise SystemExit("REPORT_IDENTITY_TEST_ALREADY_EXISTS")
+insert="""
+    def test_archive_closure_report_identity_matches_verified_global_manifest(self):
+        global_doc = {"source_freeze":{"sha256":"a"*64},"build_manifest":{"sha256":"b"*64}}
+        candidate = {"identity":{"source_freeze_sha256":"a"*64,"build_manifest_sha256":"b"*64}}
+        report_identity = assembler._closure_report_identity(global_doc,candidate)
+        self.assertEqual(report_identity,{"source_freeze_sha256":"a"*64,"build_manifest_sha256":"b"*64})
+        candidate["identity"]["build_manifest_sha256"] = "c"*64
+        with self.assertRaisesRegex(assembler.Refusal,"CLOSURE_SOURCE_BUILD_IDENTITY_MISMATCH"):
+            assembler._closure_report_identity(global_doc,candidate)
+
+"""
+marker='"'"'    def test_control_destination_uses_selected_shard_v2_prefix_once(self):'"'"'
+if t.count(marker)!=1: raise SystemExit("REPORT_IDENTITY_TEST_INSERTION_POINT")
+t=t.replace(marker,insert+marker)
+tests.write_text(t,encoding="utf-8")
+print("ASSEMBLER",hashlib.sha256(p.read_bytes()).hexdigest())
+print("TESTS",hashlib.sha256(tests.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:13:56.880989+00:00 · **UTC completion:** 2026-11-04T13:13:56.905932+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import hashlib\\nfrom pathlib import Path\\nbase=Path(\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\")\\np=base/\"assemble.py\"\\nold_sha=\"b968682e115692dd12251948f89b845791b351fe7b4acf1fd61dcae6e623af74\"\\nif hashlib.sha256(p.read_bytes()).hexdigest()!=old_sha: raise SystemExit(\"ASSEMBLER_CHANGED_BEFORE_REPORT_IDENTITY_FIX\")\\ns=p.read_text()\\nmarker=\"def assemble(root: Path, candidate_rel: str, output_dir_rel: str) -> dict:\\\\n\"\\nhelper=\"\"\"def _closure_report_identity(global_doc: dict, candidate: dict) -> dict:\\n    source_sha=global_doc.get(\"source_freeze\",{}).get(\"sha256\")\\n    build_sha=global_doc.get(\"build_manifest\",{}).get(\"sha256\")\\n    identity=candidate.get(\"identity\",{})\\n    if (not isinstance(source_sha,str) or not isinstance(build_sha,str) or\\n        identity.get(\"source_freeze_sha256\")!=source_sha or\\n        identity.get(\"build_manifest_sha256\")!=build_sha):\\n        raise Refusal(\"CLOSURE_SOURCE_BUILD_IDENTITY_MISMATCH\")\\n    return {\"source_freeze_sha256\":source_sha,\"build_manifest_sha256\":build_sha}\\n\\n\\n\"\"\"\\nif s.count(marker)!=1: raise SystemExit(\"ASSEMBLE_INSERTION_POINT\")\\ns=s.replace(marker,helper+marker)\\nold=\\'closure={\"schema\":\"current-local-archive-identity-closure-v2\",\"status\":\"ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION\",\\\\n        \"source_build\":{\"global_manifest\":global_row,\"shard_archives\":shard_descriptors},\\'\\nnew=\\'closure={**_closure_report_identity(global_doc,candidate),\\\\n        \"schema\":\"current-local-archive-identity-closure-v2\",\"status\":\"ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION\",\\\\n        \"source_build\":{\"global_manifest\":global_row,\"shard_archives\":shard_descriptors},\\'\\nif s.count(old)!=1: raise SystemExit(\"CLOSURE_CONSTRUCTION_EXPECTATION\")\\np.write_text(s.replace(old,new),encoding=\"utf-8\")\\ntests=base/\"test_assemble.py\"\\nt=tests.read_text()\\nname=\"test_archive_closure_report_identity_matches_verified_global_manifest\"\\nif name in t: raise SystemExit(\"REPORT_IDENTITY_TEST_ALREADY_EXISTS\")\\ninsert=\"\"\"\\n    def test_archive_closure_report_identity_matches_verified_global_manifest(self):\\n        global_doc = {\"source_freeze\":{\"sha256\":\"a\"*64},\"build_manifest\":{\"sha256\":\"b\"*64}}\\n        candidate = {\"identity\":{\"source_freeze_sha256\":\"a\"*64,\"build_manifest_sha256\":\"b\"*64}}\\n        report_identity = assembler._closure_report_identity(global_doc,candidate)\\n        self.assertEqual(report_identity,{\"source_freeze_sha256\":\"a\"*64,\"build_manifest_sha256\":\"b\"*64})\\n        candidate[\"identity\"][\"build_manifest_sha256\"] = \"c\"*64\\n        with self.assertRaisesRegex(assembler.Refusal,\"CLOSURE_SOURCE_BUILD_IDENTITY_MISMATCH\"):\\n            assembler._closure_report_identity(global_doc,candidate)\\n\\n\"\"\"\\nmarker=\\'    def test_control_destination_uses_selected_shard_v2_prefix_once(self):\\'\\nif t.count(marker)!=1: raise SystemExit(\"REPORT_IDENTITY_TEST_INSERTION_POINT\")\\nt=t.replace(marker,insert+marker)\\ntests.write_text(t,encoding=\"utf-8\")\\nprint(\"ASSEMBLER\",hashlib.sha256(p.read_bytes()).hexdigest())\\nprint(\"TESTS\",hashlib.sha256(tests.read_bytes()).hexdigest())\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6c7b705f882e4b26bd760c1b4c41687c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 31257a461f264b34be8b54e72f9d6804</summary>
+
+**Why:** Assemble second actual candidate with archive report identity fields; preserve first rejected assembly
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --candidate evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json --output-dir evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run002
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:14:10.652733+00:00 · **UTC completion:** 2026-11-04T13:14:11.218350+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py', '--candidate', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json', '--output-dir', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run002']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/31257a461f264b34be8b54e72f9d6804/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ee3710cfa9d54a6d80b439ea71ec6b22</summary>
+
+**Why:** Read source/build pins from declared nested global manifest fields and reject candidate identity mismatch
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import hashlib; p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py"); s=p.read_text(); s=s.replace("global_doc[\"source_freeze_sha256\"]","global_doc[\"source_freeze\"][\"sha256\"]").replace("global_doc[\"build_manifest_sha256\"]","global_doc[\"build_manifest\"][\"sha256\"]"); needle="    closure={\"schema\":\"current-local-archive-identity-closure-v2\""; before="    if (candidate.get(\"identity\",{}).get(\"source_freeze_sha256\") != global_doc[\"source_freeze\"][\"sha256\"] or\n        candidate.get(\"identity\",{}).get(\"build_manifest_sha256\") != global_doc[\"build_manifest\"][\"sha256\"]):\n        raise Refusal(\"CANDIDATE_GLOBAL_ARTIFACT_IDENTITY_MISMATCH\")\n"; assert s.count(needle)==1 and before not in s; s=s.replace(needle,before+needle); p.write_text(s); print(hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:14:42.271647+00:00 · **UTC completion:** 2026-11-04T13:14:42.297659+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ee3710cfa9d54a6d80b439ea71ec6b22/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 1b88018138eb4bd784ee38c910bc43c5</summary>
+
+**Why:** Assemble current qualification candidate with nested global artifact identity contract; retain all earlier outcomes
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --candidate evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json --output-dir evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run003
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:14:50.953286+00:00 · **UTC completion:** 2026-11-04T13:14:52.185648+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py', '--candidate', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json', '--output-dir', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run003']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/1b88018138eb4bd784ee38c910bc43c5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 900cc2d154b74a9987b2dc5c2b39df5e</summary>
+
+**Why:** Preserve prior validator and align optional destination aliases with frozen writer proof contract after independent review
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import hashlib,json; d=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2"); p=d/"validate_candidate.py"; raw=p.read_bytes(); old=hashlib.sha256(raw).hexdigest(); assert old=="83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286"; s=raw.decode(); a="proof.get(\"expected_destination_bucket\")!=expected_bucket"; b="proof.get(\"expected_destination_key\")!=expected_key"; assert s.count(a)==1 and s.count(b)==1; h=d/"source-history-v10"; h.mkdir(exist_ok=False); (h/"validate_candidate.py").write_bytes(raw); s=s.replace(a,"proof.get(\"expected_destination_bucket\",proof.get(\"bucket\"))!=expected_bucket").replace(b,"proof.get(\"expected_destination_key\",proof.get(\"key\"))!=expected_key"); p.write_text(s); (h/"preservation.json").write_text(json.dumps({"status":"EXACT_PRIOR_VALIDATOR_BYTES_PRESERVED","old_sha256":old,"new_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"reason":"Optional aliases absent in frozen writer; actual destination and reviewed metadata still mandatory"},indent=2)+"\n"); print(hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:16:34.642388+00:00 · **UTC completion:** 2026-11-04T13:16:34.670764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/900cc2d154b74a9987b2dc5c2b39df5e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c2f05cfc3e354800a0ea6dd664693235</summary>
+
+**Why:** Validate fourth actual assembly against frozen writer destination schema with independently reviewed consumer correction
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py --candidate evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json --output-dir evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run004
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:16:43.702297+00:00 · **UTC completion:** 2026-11-04T13:16:51.326907+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assemble.py', '--candidate', 'evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json', '--output-dir', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/assembled-run004']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c2f05cfc3e354800a0ea6dd664693235/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b887c964c9d44d499377337ce43250f6</summary>
+
+**Why:** Add end-to-end assembler regression for source/build report identity emission and fail-closed refusal when the candidate identity disagrees with the global source/build manifest.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_assemble.py")
+expected="411fd2063f95d91bb40cd26d9d4fd67be00db20db3059cb29c4f84f60ccd2092"
+if hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise SystemExit("TEST_SOURCE_CHANGED_BEFORE_IDENTITY_REGRESSION")
+s=p.read_text()
+if "from unittest.mock import patch" not in s:
+    s=s.replace("import unittest\n","import unittest\nfrom unittest.mock import patch\n")
+test_name="test_assemble_emits_verified_global_identity_and_refuses_candidate_mismatch"
+if test_name in s: raise SystemExit("IDENTITY_TEST_ALREADY_PRESENT")
+test="""
+    def test_assemble_emits_verified_global_identity_and_refuses_candidate_mismatch(self):
+        source_sha = "a"*64
+        build_sha = "b"*64
+        global_doc = {"source_freeze":{"sha256":source_sha},"build_manifest":{"sha256":build_sha}}
+        global_row = {"path":assembler.GLOBAL_MANIFEST_REL,"bytes":1,"sha256":"c"*64}
+        class FakeValidator:
+            def __init__(self): self.seen = None
+            def validate(self, manifest, fixture_mode=False):
+                self.seen = manifest
+                return {"candidate_status":"PENDING_EVIDENCE_OR_VALIDATION",
+                    "canonical_receipt_written":False,"main_campaign_admitted":False}
+        def invoke(root, candidate, output_rel, validator):
+            namespace = root/"assembler-namespace"
+            namespace.mkdir(exist_ok=True)
+            candidate_rel = "candidate-fixture.json"
+            def json_reader(_root, rel):
+                if rel == candidate_rel: return candidate
+                if rel == assembler.GLOBAL_MANIFEST_REL: return global_doc
+                raise AssertionError("unexpected fixture JSON path: "+rel)
+            with patch.object(assembler,"HERE",namespace), \\
+                 patch.object(assembler,"_raw_plan_metadata",return_value=None), \\
+                 patch.object(assembler,"_load_validator",return_value=validator), \\
+                 patch.object(assembler,"_json",side_effect=json_reader), \\
+                 patch.object(assembler,"_row",return_value=global_row), \\
+                 patch.object(assembler,"_selected_shards",return_value=[{"shard_index":i} for i in range(36)]), \\
+                 patch.object(assembler,"_control_descriptors",return_value=({"index":global_row,"index_doc":{}},[{"part":0},{"part":1}])), \\
+                 patch.object(assembler,"_raw_archives",return_value=[{"archive_id":str(i)} for i in range(10)]):
+                return assembler.assemble(root,candidate_rel,output_rel)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            good = {"schema":"current-local-candidate-input-v1",
+                "identity":{"source_freeze_sha256":source_sha,"build_manifest_sha256":build_sha},
+                "categories":{"archive_identity":{"reports":[]}}}
+            validator = FakeValidator()
+            result = invoke(root,good,"assembler-namespace/success",validator)
+            closure_path = root/result["closure_path"]
+            closure = json.loads(closure_path.read_text())
+            self.assertEqual(closure["source_freeze_sha256"],source_sha)
+            self.assertEqual(closure["build_manifest_sha256"],build_sha)
+            row = validator.seen["categories"]["archive_identity"]["reports"][0]
+            self.assertEqual(row["path"],result["closure_path"])
+            self.assertEqual(row["sha256"],assembler._sha(closure_path))
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wrong = {"schema":"current-local-candidate-input-v1",
+                "identity":{"source_freeze_sha256":source_sha,"build_manifest_sha256":"d"*64},
+                "categories":{"archive_identity":{"reports":[]}}}
+            with self.assertRaisesRegex(assembler.Refusal,"CANDIDATE_GLOBAL_ARTIFACT_IDENTITY_MISMATCH"):
+                invoke(root,wrong,"assembler-namespace/mismatch",FakeValidator())
+            self.assertFalse((root/"assembler-namespace"/"mismatch").exists())
+
+"""
+marker="    def test_archive_key_must_bind_exact_namespace_scenario_run_and_manifest(self):"
+if s.count(marker)!=1: raise SystemExit("TEST_INSERTION_POINT")
+s=s.replace(marker,test+marker)
+p.write_text(s,encoding="utf-8")
+print(hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:16:51.547680+00:00 · **UTC completion:** 2026-11-04T13:16:51.574994+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b887c964c9d44d499377337ce43250f6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · fb4ca8e3f65347f9a86e3010809ce8ed</summary>
+
+**Why:** Reconstruct failed, non-mutating source package draft; add approved contract and strengthened invariants in a new readiness budget epoch namespace
+
+**Command:**
+
+~~~sh
+python3 -c 'import json, pathlib, urllib.parse, re, hashlib
+term = json.loads(pathlib.Path("evidence/actions/794a7bfce00e4cdda1ac1190322f9a5b/terminal.json").read_bytes())
+code = term["argv"][2]
+prefix = "import json,pathlib,urllib.parse; d=json.loads(urllib.parse.unquote('"'"'"
+suffix = "'"'"')); p=pathlib.Path('"'"'evidence/qualification/readiness-budget-epoch-v1'"'"'); p.mkdir(parents=True,exist_ok=False); [(p/n).write_text(v,encoding='"'"'utf-8'"'"') for n,v in d.items()]"
+assert code.startswith(prefix) and code.endswith(suffix)
+encoded = code[len(prefix):-len(suffix)]
+files = json.loads(urllib.parse.unquote(encoded))
+p = pathlib.Path("evidence/qualification/readiness-budget-epoch-v1")
+assert not p.exists()
+policy = files["policy.py"]
+policy = policy.replace('"'"'_SHA = re.compile(r"^[0-9a-f]{64}$")'"'"', '"'"'_SHA = re.compile(r"^[0-9a-f]{64}$")\nDRAFT_SHA256 = "87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69"'"'"')
+policy = policy.replace('"'"'need(contract.get("status") == "APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE", "CONTRACT_STATUS")'"'"', '"'"'need(contract.get("status") == "APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE", "CONTRACT_STATUS")\n    need(contract.get("draft_sha256") == DRAFT_SHA256, "DRAFT_IDENTITY")\n    approval_sha = hashlib.sha256(json.dumps(approval, sort_keys=True, separators=(",", ":")).encode()).hexdigest()\n    need(contract.get("approval_record_sha256") == approval_sha, "APPROVAL_RECORD_HASH")'"'"')
+policy = policy.replace('"'"'need(scope.get("cell_count") == 40 and len(scope.get("baseline_current_dispatches", {})) == 40, "CELL_SCOPE")'"'"', '"'"'need(scope.get("cell_count") == 40 and len(scope.get("baseline_current_dispatches", {})) == 40, "CELL_SCOPE")\n    expected_cells = {f"Q{q}-sf{sf}-m10240-n{nodes}" for q in (1, 3, 6, 9, 18) for sf in (1, 2, 5, 10) for nodes in (1, 2)}\n    need(set(scope["baseline_current_dispatches"]) == expected_cells, "CELL_NAMES")'"'"')
+policy = policy.replace('"'"'need(scope.get("other_allocations_before") == scope.get("other_allocations_after"), "OTHER_ALLOCATIONS_CHANGED")'"'"', '"'"'expected_other = {"auxiliary":992,"calibration":634,"confirmation":3840,"discovery":3840,"faults":16,"overhead":2291,"reserve":3840,"stress":51}\n    need(scope.get("other_allocations_before") == expected_other and scope.get("other_allocations_after") == expected_other, "OTHER_ALLOCATIONS_CHANGED")'"'"')
+policy = policy.replace('"'"'need(len(base_dispatches) == 50 and len(base_outcomes) == 50, "BASELINE_RECORD_COUNTS")'"'"', '"'"'need(len(base_dispatches) == 50 and len(base_outcomes) == 50 and set(base_dispatches) == base_outcomes, "BASELINE_RECORD_COUNTS")'"'"')
+policy = policy.replace('"'"'def validate_epoch(contract, approval, baseline_bytes, observed_bytes,\n                   active_generation, generation_index, deployment, budget_state):'"'"', '"'"'def validate_epoch(contract, approval, baseline_bytes, observed_bytes,\n                   active_generation, active_build_identity, generation_index, deployment, budget_state):'"'"')
+policy = policy.replace('"'"'need(active_generation == expected_generation, "ACTIVE_GENERATION_MISMATCH")'"'"', '"'"'need(active_generation == expected_generation, "ACTIVE_GENERATION_MISMATCH")\n    need(active_build_identity == contract["build_identity"], "ACTIVE_BUILD_IDENTITY_MISMATCH")'"'"')
+policy = policy.replace('"'"'need(generation_index.get("schema_version") == 1 and generation_index.get("generation") == expected_generation,\n         "GENERATION_INDEX_MISMATCH")'"'"', '"'"'need(generation_index.get("schema_version") == 1 and generation_index.get("generation") == expected_generation,\n         "GENERATION_INDEX_MISMATCH")'"'"')
+policy = policy.replace('"'"'need(isinstance(deployment, dict), "DEPLOYMENT_MISSING")'"'"', '"'"'need(isinstance(deployment, dict), "DEPLOYMENT_MISSING")'"'"')
+policy = policy.replace('"'"'need(deployment.get("function_name") == expected_generation["function_prefix"] + "-m10240"\n         and deployment.get("package_sha256") == expected_generation["worker_package_sha256"]\n         and isinstance(deployment.get("version"), str) and deployment["version"],\n         "DEPLOYMENT_IDENTITY_MISMATCH")'"'"', '"'"'need(deployment.get("function_name") == expected_generation["function_prefix"] + "-m10240"\n         and deployment.get("package_sha256") == expected_generation["worker_package_sha256"]\n         and isinstance(deployment.get("version"), str) and deployment["version"],\n         "DEPLOYMENT_IDENTITY_MISMATCH")\n    function_rows = generation_index.get("functions")\n    need(isinstance(function_rows, list) and sum(row.get("memory_mb") == 10240 for row in function_rows if isinstance(row, dict)) == 1,\n         "GENERATION_INDEX_FUNCTION_SET")\n    indexed = next(row for row in function_rows if row.get("memory_mb") == 10240)\n    need(indexed.get("function_name") == deployment["function_name"]\n         and indexed.get("version") == deployment["version"]\n         and indexed.get("package_sha256") == deployment["package_sha256"],\n         "GENERATION_INDEX_FUNCTION_MISMATCH")'"'"')
+policy = policy.replace('"'"'counts, dispatches, outcomes = ledger_accounting(observed_rows, "OBSERVED")'"'"', '"'"'counts, dispatches, outcomes = ledger_accounting(observed_rows, "OBSERVED")\n    need(set(dispatches) == outcomes, "UNRESOLVED_ATTEMPT_PRESENT")'"'"')
+assert "DRAFT_SHA256" in policy and '"'"'ACTIVE_BUILD_IDENTITY_MISMATCH'"'"' in policy
+files["policy.py"] = policy
+test = files["test_policy.py"]
+test = test.replace('"'"'    index = {"schema_version":1,"generation":copy.deepcopy(generation)}\n    deployment = {"function_name":generation["function_prefix"]+"-m10240",\n                  "version":"7","package_sha256":generation["worker_package_sha256"]}'"'"', '"'"'    deployment = {"function_name":generation["function_prefix"]+"-m10240",\n                  "version":"7","package_sha256":generation["worker_package_sha256"]}\n    index = {"schema_version":1,"generation":copy.deepcopy(generation),\n             "functions":[{"memory_mb":10240,**deployment}]}'"'"')
+test = test.replace('"'"'return contract,copy.deepcopy(APPROVAL),baseline,generation,index,deployment,budget'"'"', '"'"'return contract,copy.deepcopy(APPROVAL),baseline,generation,copy.deepcopy(contract["build_identity"]),index,deployment,budget'"'"')
+test = test.replace('"'"'c,a,b,g,i,d,budget=fixture()'"'"', '"'"'c,a,b,g,bi,i,d,budget=fixture()'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b,append_two_each(c,b,d),g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,append_two_each(c,b,d),g,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b,b+jsonl(rows),g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,b+jsonl(rows),g,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b+b" ",b+b" ",g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b+b" ",b+b" ",g,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,changed,b,g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,changed,b,g,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b,b,other,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,b,other,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b,b,g,{"schema_version":1,"generation":other},d,budget)'"'"', '"'"'validate_epoch(c,a,b,b,g,bi,{"schema_version":1,"generation":other,"functions":i["functions"]},d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b,b+jsonl([row]),g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,b+jsonl([row]),g,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,forged,b,b,g,i,d,budget)'"'"', '"'"'validate_epoch(c,forged,b,b,g,bi,i,d,budget)'"'"')
+test = test.replace('"'"'validate_epoch(c,a,b,b,g,i,d,changed)'"'"', '"'"'validate_epoch(c,a,b,b,g,bi,i,d,changed)'"'"')
+assert test.count("validate_epoch(") >= 10 and "g,bi,i,d,budget" in test
+files["test_policy.py"] = test
+draft = json.loads(pathlib.Path("evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json").read_bytes())
+draft_bytes = pathlib.Path("evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json").read_bytes()
+build = json.loads(pathlib.Path("evidence/build/manifest.json").read_bytes())
+config = json.loads(pathlib.Path("config/campaign.json").read_bytes())
+def sha(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+approval = {
+    "schema":"readiness-budget-user-approval-observation-v1",
+    "status":"USER_APPROVED_RECORDED",
+    "call_id":"call_b61bd67e4d5f436c98382020f532f024",
+    "response":"Approve +50 readiness attempts; global ceiling unchanged",
+    "recorded_from":"conversation_response_relayed_by_parent",
+    "authenticated_signature":False,
+    "cryptographic_consent_claimed":False,
+    "scope":{"additional_shared_readiness_attempts":50,"shared_readiness_ceiling_before":181,
+             "shared_readiness_ceiling_after":231,"additional_limit_per_cell":2,"cell_count":40,
+             "global_attempt_ceiling":15584,"other_allocations_unchanged":True,"preserve_prior_charges":True}
+}
+approval_sha = hashlib.sha256(json.dumps(approval,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+scope = draft["scope"]
+proposal = draft["budget_proposal"]
+cells = draft["cells"]
+baseline_map = {row["cell_id"]:row["previous_dispatches_all_builds"] for row in cells}
+other_before = {k:v for k,v in proposal["current_effective_allocations"].items() if k != "readiness"}
+other_after = {k:v for k,v in proposal["proposed_effective_allocations"].items() if k != "readiness"}
+source_sha = scope["source_freeze_sha256"]
+build_sha = scope["build_manifest_sha256"]
+prefix = config["aws"]["function_prefix"] + "-g" + source_sha[:12] + "-" + build_sha[:8]
+generation = {"source_freeze_sha256":source_sha,"build_manifest_sha256":build_sha,
+              "worker_package_sha256":scope["worker_package_sha256"],
+              "telemetry_layer_sha256":scope["telemetry_layer_sha256"],"function_prefix":prefix}
+build_identity = {
+    "source_freeze_sha256":source_sha,"build_manifest_sha256":build_sha,
+    "bootstrap_sha256":build["bootstrap_sha256"],"helper_sha256":build["extension_sha256"],
+    "launcher_sha256":build["launcher_sha256"],"worker_package_sha256":build["package_sha256"],
+    "telemetry_layer_sha256":build["telemetry_layer_sha256"],"architecture":build["architecture"],
+    "bootstrap_build_profile":build["bootstrap_build_profile"],"extension_build_profile":build["extension_build_profile"],
+    "extension_profile_override":build["extension_profile_override"],
+    "launcher_rlimit_as_bytes":build["launcher_rlimit_as_bytes"],
+    "extension_payload_install_path":build["extension_payload_install_path"],
+    "remote_trace_memory_identity":build["remote_trace_memory_identity"],
+}
+inputs = draft["inputs"]
+refs = {key:{"path":item["path"],"bytes":item["bytes"],"sha256":item.get("sha256",item.get("expected_sha256"))}
+        for key,item in inputs.items() if item.get("present",True) and "path" in item and "bytes" in item}
+contract = {
+    "schema":"readiness-budget-epoch-contract-v1",
+    "status":"APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE",
+    "draft_ref":{"path":"evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json",
+                 "bytes":len(draft_bytes),"sha256":hashlib.sha256(draft_bytes).hexdigest()},
+    "draft_sha256":hashlib.sha256(draft_bytes).hexdigest(),
+    "approval_record_sha256":approval_sha,
+    "input_refs":refs,
+    "baseline_ledger":{"path":inputs["readiness_ledger"]["path"],"bytes":inputs["readiness_ledger"]["bytes"],
+                       "sha256":inputs["readiness_ledger"]["sha256"]},
+    "generation":generation,
+    "build_identity":build_identity,
+    "function_base":config["aws"]["function_prefix"],
+    "scope":{
+        "campaign_id":scope["campaign_id"],"architecture":scope["architecture"],"memory_mb":scope["memory_mb"],
+        "cell_count":scope["cell_count"],"cell_ids":sorted(baseline_map),
+        "baseline_current_dispatches":baseline_map,"baseline_current_build_dispatches":proposal["current_build_dispatches_found_in_readiness_ledger"],
+        "historical_readiness_dispatches":proposal["historical_readiness_dispatches"],
+        "charged_before":proposal["charged_before_proposal"],"max_additional_per_cell":scope["additional_attempt_limit_per_cell_for_this_exact_build"],
+        "max_new_build_dispatches":scope["maximum_additional_attempts_for_this_exact_build"],
+        "shared_ceiling_before":proposal["current_shared_readiness_ceiling"],"shared_ceiling_after":proposal["proposed_shared_readiness_ceiling"],
+        "global_attempt_ceiling_before":proposal["global_attempt_ceiling_before"],
+        "global_attempt_ceiling_after":proposal["global_attempt_ceiling_after"],
+        "dispatch_refunds":proposal["dispatch_refunds"],
+        "other_allocations_before":other_before,"other_allocations_after":other_after
+    },
+    "qualification_compatibility":{"native_byte_equality_may_be_checked":True,"scientific_qualification_reuse":False,
+                                   "requalification_required_after_source_epoch":True},
+    "active_deployment_index":{"required":True,"path":"evidence/deployment/generations/"+source_sha+"/"+build_sha+"/index.json",
+                               "present_at_candidate_creation":pathlib.Path("evidence/deployment/generations/"+source_sha+"/"+build_sha+"/index.json").is_file()}
+}
+files["approval-record.json"] = json.dumps(approval,sort_keys=True,indent=2)+"\n"
+files["contract.json"] = json.dumps(contract,sort_keys=True,indent=2)+"\n"
+p.mkdir(parents=True,exist_ok=False)
+for name, content in files.items():
+    (p/name).write_text(content,encoding="utf-8")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:17:14.367990+00:00 · **UTC completion:** 2026-11-04T13:17:14.410551+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import json, pathlib, urllib.parse, re, hashlib\\nterm = json.loads(pathlib.Path(\"evidence/actions/794a7bfce00e4cdda1ac1190322f9a5b/terminal.json\").read_bytes())\\ncode = term[\"argv\"][2]\\nprefix = \"import json,pathlib,urllib.parse; d=json.loads(urllib.parse.unquote(\\'\"\\nsuffix = \"\\')); p=pathlib.Path(\\'evidence/qualification/readiness-budget-epoch-v1\\'); p.mkdir(parents=True,exist_ok=False); [(p/n).write_text(v,encoding=\\'utf-8\\') for n,v in d.items()]\"\\nassert code.startswith(prefix) and code.endswith(suffix)\\nencoded = code[len(prefix):-len(suffix)]\\nfiles = json.loads(urllib.parse.unquote(encoded))\\np = pathlib.Path(\"evidence/qualification/readiness-budget-epoch-v1\")\\nassert not p.exists()\\npolicy = files[\"policy.py\"]\\npolicy = policy.replace(\\'_SHA = re.compile(r\"^[0-9a-f]{64}$\")\\', \\'_SHA = re.compile(r\"^[0-9a-f]{64}$\")\\\\nDRAFT_SHA256 = \"87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69\"\\')\\npolicy = policy.replace(\\'need(contract.get(\"status\") == \"APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE\", \"CONTRACT_STATUS\")\\', \\'need(contract.get(\"status\") == \"APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE\", \"CONTRACT_STATUS\")\\\\n    need(contract.get(\"draft_sha256\") == DRAFT_SHA256, \"DRAFT_IDENTITY\")\\\\n    approval_sha = hashlib.sha256(json.dumps(approval, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\\\\n    need(contract.get(\"approval_record_sha256\") == approval_sha, \"APPROVAL_RECORD_HASH\")\\')\\npolicy = policy.replace(\\'need(scope.get(\"cell_count\") == 40 and len(scope.get(\"baseline_current_dispatches\", {})) == 40, \"CELL_SCOPE\")\\', \\'need(scope.get(\"cell_count\") == 40 and len(scope.get(\"baseline_current_dispatches\", {})) == 40, \"CELL_SCOPE\")\\\\n    expected_cells = {f\"Q{q}-sf{sf}-m10240-n{nodes}\" for q in (1, 3, 6, 9, 18) for sf in (1, 2, 5, 10) for nodes in (1, 2)}\\\\n    need(set(scope[\"baseline_current_dispatches\"]) == expected_cells, \"CELL_NAMES\")\\')\\npolicy = policy.replace(\\'need(scope.get(\"other_allocations_before\") == scope.get(\"other_allocations_after\"), \"OTHER_ALLOCATIONS_CHANGED\")\\', \\'expected_other = {\"auxiliary\":992,\"calibration\":634,\"confirmation\":3840,\"discovery\":3840,\"faults\":16,\"overhead\":2291,\"reserve\":3840,\"stress\":51}\\\\n    need(scope.get(\"other_allocations_before\") == expected_other and scope.get(\"other_allocations_after\") == expected_other, \"OTHER_ALLOCATIONS_CHANGED\")\\')\\npolicy = policy.replace(\\'need(len(base_dispatches) == 50 and len(base_outcomes) == 50, \"BASELINE_RECORD_COUNTS\")\\', \\'need(len(base_dispatches) == 50 and len(base_outcomes) == 50 and set(base_dispatches) == base_outcomes, \"BASELINE_RECORD_COUNTS\")\\')\\npolicy = policy.replace(\\'def validate_epoch(contract, approval, baseline_bytes, observed_bytes,\\\\n                   active_generation, generation_index, deployment, budget_state):\\', \\'def validate_epoch(contract, approval, baseline_bytes, observed_bytes,\\\\n                   active_generation, active_build_identity, generation_index, deployment, budget_state):\\')\\npolicy = policy.replace(\\'need(active_generation == expected_generation, \"ACTIVE_GENERATION_MISMATCH\")\\', \\'need(active_generation == expected_generation, \"ACTIVE_GENERATION_MISMATCH\")\\\\n    need(active_build_identity == contract[\"build_identity\"], \"ACTIVE_BUILD_IDENTITY_MISMATCH\")\\')\\npolicy = policy.replace(\\'need(generation_index.get(\"schema_version\") == 1 and generation_index.get(\"generation\") == expected_generation,\\\\n         \"GENERATION_INDEX_MISMATCH\")\\', \\'need(generation_index.get(\"schema_version\") == 1 and generation_index.get(\"generation\") == expected_generation,\\\\n         \"GENERATION_INDEX_MISMATCH\")\\')\\npolicy = policy.replace(\\'need(isinstance(deployment, dict), \"DEPLOYMENT_MISSING\")\\', \\'need(isinstance(deployment, dict), \"DEPLOYMENT_MISSING\")\\')\\npolicy = policy.replace(\\'need(deployment.get(\"function_name\") == expected_generation[\"function_prefix\"] + \"-m10240\"\\\\n         and deployment.get(\"package_sha256\") == expected_generation[\"worker_package_sha256\"]\\\\n         and isinstance(deployment.get(\"version\"), str) and deployment[\"version\"],\\\\n         \"DEPLOYMENT_IDENTITY_MISMATCH\")\\', \\'need(deployment.get(\"function_name\") == expected_generation[\"function_prefix\"] + \"-m10240\"\\\\n         and deployment.get(\"package_sha256\") == expected_generation[\"worker_package_sha256\"]\\\\n         and isinstance(deployment.get(\"version\"), str) and deployment[\"version\"],\\\\n         \"DEPLOYMENT_IDENTITY_MISMATCH\")\\\\n    function_rows = generation_index.get(\"functions\")\\\\n    need(isinstance(function_rows, list) and sum(row.get(\"memory_mb\") == 10240 for row in function_rows if isinstance(row, dict)) == 1,\\\\n         \"GENERATION_INDEX_FUNCTION_SET\")\\\\n    indexed = next(row for row in function_rows if row.get(\"memory_mb\") == 10240)\\\\n    need(indexed.get(\"function_name\") == deployment[\"function_name\"]\\\\n         and indexed.get(\"version\") == deployment[\"version\"]\\\\n         and indexed.get(\"package_sha256\") == deployment[\"package_sha256\"],\\\\n         \"GENERATION_INDEX_FUNCTION_MISMATCH\")\\')\\npolicy = policy.replace(\\'counts, dispatches, outcomes = ledger_accounting(observed_rows, \"OBSERVED\")\\', \\'counts, dispatches, outcomes = ledger_accounting(observed_rows, \"OBSERVED\")\\\\n    need(set(dispatches) == outcomes, \"UNRESOLVED_ATTEMPT_PRESENT\")\\')\\nassert \"DRAFT_SHA256\" in policy and \\'ACTIVE_BUILD_IDENTITY_MISMATCH\\' in policy\\nfiles[\"policy.py\"] = policy\\ntest = files[\"test_policy.py\"]\\ntest = test.replace(\\'    index = {\"schema_version\":1,\"generation\":copy.deepcopy(generation)}\\\\n    deployment = {\"function_name\":generation[\"function_prefix\"]+\"-m10240\",\\\\n                  \"version\":\"7\",\"package_sha256\":generation[\"worker_package_sha256\"]}\\', \\'    deployment = {\"function_name\":generation[\"function_prefix\"]+\"-m10240\",\\\\n                  \"version\":\"7\",\"package_sha256\":generation[\"worker_package_sha256\"]}\\\\n    index = {\"schema_version\":1,\"generation\":copy.deepcopy(generation),\\\\n             \"functions\":[{\"memory_mb\":10240,**deployment}]}\\')\\ntest = test.replace(\\'return contract,copy.deepcopy(APPROVAL),baseline,generation,index,deployment,budget\\', \\'return contract,copy.deepcopy(APPROVAL),baseline,generation,copy.deepcopy(contract[\"build_identity\"]),index,deployment,budget\\')\\ntest = test.replace(\\'c,a,b,g,i,d,budget=fixture()\\', \\'c,a,b,g,bi,i,d,budget=fixture()\\')\\ntest = test.replace(\\'validate_epoch(c,a,b,append_two_each(c,b,d),g,i,d,budget)\\', \\'validate_epoch(c,a,b,append_two_each(c,b,d),g,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,b,b+jsonl(rows),g,i,d,budget)\\', \\'validate_epoch(c,a,b,b+jsonl(rows),g,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,b+b\" \",b+b\" \",g,i,d,budget)\\', \\'validate_epoch(c,a,b+b\" \",b+b\" \",g,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,changed,b,g,i,d,budget)\\', \\'validate_epoch(c,a,changed,b,g,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,b,b,other,i,d,budget)\\', \\'validate_epoch(c,a,b,b,other,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,b,b,g,{\"schema_version\":1,\"generation\":other},d,budget)\\', \\'validate_epoch(c,a,b,b,g,bi,{\"schema_version\":1,\"generation\":other,\"functions\":i[\"functions\"]},d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,b,b+jsonl([row]),g,i,d,budget)\\', \\'validate_epoch(c,a,b,b+jsonl([row]),g,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,forged,b,b,g,i,d,budget)\\', \\'validate_epoch(c,forged,b,b,g,bi,i,d,budget)\\')\\ntest = test.replace(\\'validate_epoch(c,a,b,b,g,i,d,changed)\\', \\'validate_epoch(c,a,b,b,g,bi,i,d,changed)\\')\\nassert test.count(\"validate_epoch(\") >= 10 and \"g,bi,i,d,budget\" in test\\nfiles[\"test_policy.py\"] = test\\ndraft = json.loads(pathlib.Path(\"evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json\").read_bytes())\\ndraft_bytes = pathlib.Path(\"evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json\").read_bytes()\\nbuild = json.loads(pathlib.Path(\"evidence/build/manifest.json\").read_bytes())\\nconfig = json.loads(pathlib.Path(\"config/campaign.json\").read_bytes())\\ndef sha(path):\\n    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()\\napproval = {\\n    \"schema\":\"readiness-budget-user-approval-observation-v1\",\\n    \"status\":\"USER_APPROVED_RECORDED\",\\n    \"call_id\":\"call_b61bd67e4d5f436c98382020f532f024\",\\n    \"response\":\"Approve +50 readiness attempts; global ceiling unchanged\",\\n    \"recorded_from\":\"conversation_response_relayed_by_parent\",\\n    \"authenticated_signature\":False,\\n    \"cryptographic_consent_claimed\":False,\\n    \"scope\":{\"additional_shared_readiness_attempts\":50,\"shared_readiness_ceiling_before\":181,\\n             \"shared_readiness_ceiling_after\":231,\"additional_limit_per_cell\":2,\"cell_count\":40,\\n             \"global_attempt_ceiling\":15584,\"other_allocations_unchanged\":True,\"preserve_prior_charges\":True}\\n}\\napproval_sha = hashlib.sha256(json.dumps(approval,sort_keys=True,separators=(\",\",\":\")).encode()).hexdigest()\\nscope = draft[\"scope\"]\\nproposal = draft[\"budget_proposal\"]\\ncells = draft[\"cells\"]\\nbaseline_map = {row[\"cell_id\"]:row[\"previous_dispatches_all_builds\"] for row in cells}\\nother_before = {k:v for k,v in proposal[\"current_effective_allocations\"].items() if k != \"readiness\"}\\nother_after = {k:v for k,v in proposal[\"proposed_effective_allocations\"].items() if k != \"readiness\"}\\nsource_sha = scope[\"source_freeze_sha256\"]\\nbuild_sha = scope[\"build_manifest_sha256\"]\\nprefix = config[\"aws\"][\"function_prefix\"] + \"-g\" + source_sha[:12] + \"-\" + build_sha[:8]\\ngeneration = {\"source_freeze_sha256\":source_sha,\"build_manifest_sha256\":build_sha,\\n              \"worker_package_sha256\":scope[\"worker_package_sha256\"],\\n              \"telemetry_layer_sha256\":scope[\"telemetry_layer_sha256\"],\"function_prefix\":prefix}\\nbuild_identity = {\\n    \"source_freeze_sha256\":source_sha,\"build_manifest_sha256\":build_sha,\\n    \"bootstrap_sha256\":build[\"bootstrap_sha256\"],\"helper_sha256\":build[\"extension_sha256\"],\\n    \"launcher_sha256\":build[\"launcher_sha256\"],\"worker_package_sha256\":build[\"package_sha256\"],\\n    \"telemetry_layer_sha256\":build[\"telemetry_layer_sha256\"],\"architecture\":build[\"architecture\"],\\n    \"bootstrap_build_profile\":build[\"bootstrap_build_profile\"],\"extension_build_profile\":build[\"extension_build_profile\"],\\n    \"extension_profile_override\":build[\"extension_profile_override\"],\\n    \"launcher_rlimit_as_bytes\":build[\"launcher_rlimit_as_bytes\"],\\n    \"extension_payload_install_path\":build[\"extension_payload_install_path\"],\\n    \"remote_trace_memory_identity\":build[\"remote_trace_memory_identity\"],\\n}\\ninputs = draft[\"inputs\"]\\nrefs = {key:{\"path\":item[\"path\"],\"bytes\":item[\"bytes\"],\"sha256\":item.get(\"sha256\",item.get(\"expected_sha256\"))}\\n        for key,item in inputs.items() if item.get(\"present\",True) and \"path\" in item and \"bytes\" in item}\\ncontract = {\\n    \"schema\":\"readiness-budget-epoch-contract-v1\",\\n    \"status\":\"APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE\",\\n    \"draft_ref\":{\"path\":\"evidence/qualification/readiness-budget-amendment-current-build-v1/readiness-budget-amendment-draft-v3.json\",\\n                 \"bytes\":len(draft_bytes),\"sha256\":hashlib.sha256(draft_bytes).hexdigest()},\\n    \"draft_sha256\":hashlib.sha256(draft_bytes).hexdigest(),\\n    \"approval_record_sha256\":approval_sha,\\n    \"input_refs\":refs,\\n    \"baseline_ledger\":{\"path\":inputs[\"readiness_ledger\"][\"path\"],\"bytes\":inputs[\"readiness_ledger\"][\"bytes\"],\\n                       \"sha256\":inputs[\"readiness_ledger\"][\"sha256\"]},\\n    \"generation\":generation,\\n    \"build_identity\":build_identity,\\n    \"function_base\":config[\"aws\"][\"function_prefix\"],\\n    \"scope\":{\\n        \"campaign_id\":scope[\"campaign_id\"],\"architecture\":scope[\"architecture\"],\"memory_mb\":scope[\"memory_mb\"],\\n        \"cell_count\":scope[\"cell_count\"],\"cell_ids\":sorted(baseline_map),\\n        \"baseline_current_dispatches\":baseline_map,\"baseline_current_build_dispatches\":proposal[\"current_build_dispatches_found_in_readiness_ledger\"],\\n        \"historical_readiness_dispatches\":proposal[\"historical_readiness_dispatches\"],\\n        \"charged_before\":proposal[\"charged_before_proposal\"],\"max_additional_per_cell\":scope[\"additional_attempt_limit_per_cell_for_this_exact_build\"],\\n        \"max_new_build_dispatches\":scope[\"maximum_additional_attempts_for_this_exact_build\"],\\n        \"shared_ceiling_before\":proposal[\"current_shared_readiness_ceiling\"],\"shared_ceiling_after\":proposal[\"proposed_shared_readiness_ceiling\"],\\n        \"global_attempt_ceiling_before\":proposal[\"global_attempt_ceiling_before\"],\\n        \"global_attempt_ceiling_after\":proposal[\"global_attempt_ceiling_after\"],\\n        \"dispatch_refunds\":proposal[\"dispatch_refunds\"],\\n        \"other_allocations_before\":other_before,\"other_allocations_after\":other_after\\n    },\\n    \"qualification_compatibility\":{\"native_byte_equality_may_be_checked\":True,\"scientific_qualification_reuse\":False,\\n                                   \"requalification_required_after_source_epoch\":True},\\n    \"active_deployment_index\":{\"required\":True,\"path\":\"evidence/deployment/generations/\"+source_sha+\"/\"+build_sha+\"/index.json\",\\n                               \"present_at_candidate_creation\":pathlib.Path(\"evidence/deployment/generations/\"+source_sha+\"/\"+build_sha+\"/index.json\").is_file()}\\n}\\nfiles[\"approval-record.json\"] = json.dumps(approval,sort_keys=True,indent=2)+\"\\\\n\"\\nfiles[\"contract.json\"] = json.dumps(contract,sort_keys=True,indent=2)+\"\\\\n\"\\np.mkdir(parents=True,exist_ok=False)\\nfor name, content in files.items():\\n    (p/name).write_text(content,encoding=\"utf-8\")\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fb4ca8e3f65347f9a86e3010809ce8ed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 297304c3343348c8994bd5dc45f72230</summary>
+
+**Why:** Add selected-shard proof regressions for actual writer proofs with bucket/key only, and refusal when optional duplicated destination aliases contradict the reviewed destination.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py")
+expected="080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60"
+if hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise SystemExit("VALIDATOR_TEST_SOURCE_CHANGED")
+s=p.read_text()
+name="test_selected_shard_proof_accepts_actual_bucket_key_without_duplicate_aliases"
+if name in s: raise SystemExit("DESTINATION_ALIAS_TEST_ALREADY_PRESENT")
+test="""
+    def test_selected_shard_proof_accepts_actual_bucket_key_without_duplicate_aliases(self):
+        ns=self._module()
+        manifest,proof,review,msha,rsha,bucket,key=self._valid(ns)
+        proof_without_aliases=dict(proof)
+        proof_without_aliases.pop("expected_destination_bucket")
+        proof_without_aliases.pop("expected_destination_key")
+        result=ns["validate_stream_archive_documents"](manifest,proof_without_aliases,review,
+            manifest_file_sha256=msha,proof_sha256="1"*64,review_sha256=rsha,
+            expected_bucket=bucket,expected_key=key)
+        self.assertEqual(result,manifest["files"])
+        for mismatch in ({"expected_destination_bucket":"wrong-bucket"},
+                         {"expected_destination_key":"wrong/key"}):
+            bad={**proof,**mismatch}
+            with self.assertRaisesRegex(ns["Pending"],"archive_key_or_bucket_mismatch"):
+                ns["validate_stream_archive_documents"](manifest,bad,review,
+                    manifest_file_sha256=msha,proof_sha256="1"*64,review_sha256=rsha,
+                    expected_bucket=bucket,expected_key=key)
+
+"""
+marker="class ActualArchiveProofTests(unittest.TestCase):"
+if s.count(marker)!=1: raise SystemExit("DESTINATION_ALIAS_TEST_INSERTION_POINT")
+p.write_text(s.replace(marker,test+marker),encoding="utf-8")
+print(hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:17:52.905264+00:00 · **UTC completion:** 2026-11-04T13:17:52.930813+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/297304c3343348c8994bd5dc45f72230/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f442e0ea256442b6b82978760cbaaf71</summary>
+
+**Why:** Persist exact user approval observation before policy source; explicitly record it is not cryptographic consent
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,pathlib; p=pathlib.Path('"'"'evidence/qualification/readiness-budget-epoch-v1'"'"'); p.mkdir(parents=True,exist_ok=False); d={'"'"'schema'"'"':'"'"'readiness-budget-user-approval-observation-v1'"'"','"'"'status'"'"':'"'"'USER_APPROVED_RECORDED'"'"','"'"'call_id'"'"':'"'"'call_b61bd67e4d5f436c98382020f532f024'"'"','"'"'response'"'"':'"'"'Approve +50 readiness attempts; global ceiling unchanged'"'"','"'"'recorded_from'"'"':'"'"'conversation_response_relayed_by_parent'"'"','"'"'authenticated_signature'"'"':False,'"'"'cryptographic_consent_claimed'"'"':False,'"'"'scope'"'"':{'"'"'additional_shared_readiness_attempts'"'"':50,'"'"'shared_readiness_ceiling_before'"'"':181,'"'"'shared_readiness_ceiling_after'"'"':231,'"'"'additional_limit_per_cell'"'"':2,'"'"'cell_count'"'"':40,'"'"'global_attempt_ceiling'"'"':15584,'"'"'other_allocations_unchanged'"'"':True,'"'"'preserve_prior_charges'"'"':True}}; (p/'"'"'approval-record.json'"'"').write_text(json.dumps(d,sort_keys=True,indent=2)+'"'"'\n'"'"',encoding='"'"'utf-8'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:17:57.978844+00:00 · **UTC completion:** 2026-11-04T13:17:58.004215+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f442e0ea256442b6b82978760cbaaf71/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 00092cc7158741f88df51cd2a44c86fc</summary>
+
+**Why:** Run the focused current-local-candidate-v2 suite covering the control prefix correction, closure report identity emission, and selected-shard destination proof aliases.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; p=subprocess.run(["python3","-B","-m","unittest","discover","-s","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2","-p","test*.py","-v"],text=True,capture_output=True); print("INNER_EXIT",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:18:07.599745+00:00 · **UTC completion:** 2026-11-04T13:18:09.897680+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import subprocess; p=subprocess.run([\"python3\",\"-B\",\"-m\",\"unittest\",\"discover\",\"-s\",\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2\",\"-p\",\"test*.py\",\"-v\"],text=True,capture_output=True); print(\"INNER_EXIT\",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/00092cc7158741f88df51cd2a44c86fc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 20ac3a9d31a54707a57667eb8d0c1f03</summary>
+
+**Why:** Create isolated readiness epoch verifier and contract after persisting approval observation
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,pathlib,subprocess,sys
+t=json.loads(pathlib.Path("evidence/actions/fb4ca8e3f65347f9a86e3010809ce8ed/terminal.json").read_bytes())
+code=t["argv"][2]
+code=code.replace('"'"'proposal["historical_readiness_dispatches"]'"'"','"'"'proposal["historical_readiness_dispatches_preserved"]'"'"')
+code=code.replace('"'"'assert not p.exists()'"'"','"'"'assert p.is_dir() and sorted(x.name for x in p.iterdir()) == ["approval-record.json"]'"'"')
+code=code.replace('"'"'p.mkdir(parents=True,exist_ok=False)'"'"','"'"'p.mkdir(parents=True,exist_ok=True)'"'"')
+code=code.replace('"'"'for name, content in files.items():\n    (p/name).write_text(content,encoding="utf-8")'"'"','"'"'for name, content in files.items():\n    target=p/name\n    if name == "approval-record.json":\n        assert target.read_text(encoding="utf-8") == content\n        continue\n    target.write_text(content,encoding="utf-8")'"'"')
+assert '"'"'historical_readiness_dispatches_preserved'"'"' in code
+exec(code)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:18:19.740687+00:00 · **UTC completion:** 2026-11-04T13:18:19.781647+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import json,pathlib,subprocess,sys\\nt=json.loads(pathlib.Path(\"evidence/actions/fb4ca8e3f65347f9a86e3010809ce8ed/terminal.json\").read_bytes())\\ncode=t[\"argv\"][2]\\ncode=code.replace(\\'proposal[\"historical_readiness_dispatches\"]\\',\\'proposal[\"historical_readiness_dispatches_preserved\"]\\')\\ncode=code.replace(\\'assert not p.exists()\\',\\'assert p.is_dir() and sorted(x.name for x in p.iterdir()) == [\"approval-record.json\"]\\')\\ncode=code.replace(\\'p.mkdir(parents=True,exist_ok=False)\\',\\'p.mkdir(parents=True,exist_ok=True)\\')\\ncode=code.replace(\\'for name, content in files.items():\\\\n    (p/name).write_text(content,encoding=\"utf-8\")\\',\\'for name, content in files.items():\\\\n    target=p/name\\\\n    if name == \"approval-record.json\":\\\\n        assert target.read_text(encoding=\"utf-8\") == content\\\\n        continue\\\\n    target.write_text(content,encoding=\"utf-8\")\\')\\nassert \\'historical_readiness_dispatches_preserved\\' in code\\nexec(code)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/20ac3a9d31a54707a57667eb8d0c1f03/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 50f5bd3083cf493398e1cdd8f74d209c</summary>
+
+**Why:** Version corrected archive consumers separately and restore exact archived v2 source bytes without weakening archive checks
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import hashlib,json; root=Path.cwd(); base=Path("evidence/qualification/filesystem-device-rebind-v1"); old=base/"current-local-candidate-v2"; new=base/"current-local-candidate-v3"; assert not new.exists(); files=[p for p in old.iterdir() if p.is_file() and (p.suffix==".py" or p.name=="README.md")]; snapshots={p.name:p.read_bytes() for p in files}; fixes={"assemble.py":(old/"source-history-v9/assemble.py","3a9c25bfe8ae9cf7cb4149098bbfce6d20203477c73d3c08dd086a7e659358ed"),"test_assemble.py":(old/"source-history-v9/test_assemble.py","b2447098d2d799c6607e0bd86f684e5048eb605fd0c47b285b989894f6bd81ab"),"validate_candidate.py":(old/"source-history-v10/validate_candidate.py","83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286")}; assert all(hashlib.sha256(p.read_bytes()).hexdigest()==sha for p,sha in fixes.values()); new.mkdir(); hist=new/"migration-input-v2"; hist.mkdir()
+for name,data in snapshots.items():
+ (hist/name).write_bytes(data); out=data
+ if name=="assemble.py":out=out.replace(b"current-local-candidate-v2/validate_candidate.py",b"current-local-candidate-v3/validate_candidate.py")
+ (new/name).write_bytes(out)
+for name,(saved,sha) in fixes.items():
+ (old/name).write_bytes(saved.read_bytes()); assert hashlib.sha256((old/name).read_bytes()).hexdigest()==sha
+rec={"status":"CORRECTED_CONSUMER_VERSIONED_V3_ARCHIVED_V2_CORE_RESTORED","original_snapshot_sha256":{n:hashlib.sha256(b).hexdigest() for n,b in snapshots.items()},"restored_v2":{n:sha for n,(p,sha) in fixes.items()},"pending_v2_test_restore":"test_validate_candidate.py","no_gate_or_cloud_action":True}; (new/"migration-receipt.json").write_text(json.dumps(rec,indent=2,sort_keys=True)+"\n"); print(json.dumps(rec))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:19:15.281431+00:00 · **UTC completion:** 2026-11-04T13:19:15.313996+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/50f5bd3083cf493398e1cdd8f74d209c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7a5ed5a1f121412a86764fd645234ec8</summary>
+
+**Why:** Create isolated readiness epoch verifier and contract after persisting approval observation
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,pathlib
+t=json.loads(pathlib.Path("evidence/actions/fb4ca8e3f65347f9a86e3010809ce8ed/terminal.json").read_bytes())
+code=t["argv"][2]
+code=code.replace('"'"'proposal["historical_readiness_dispatches"]'"'"','"'"'proposal["historical_readiness_dispatches_preserved"]'"'"')
+code=code.replace('"'"'assert not p.exists()'"'"','"'"'assert p.is_dir() and sorted(x.name for x in p.iterdir()) == ["approval-record.json"]'"'"')
+code=code.replace('"'"'\np.mkdir(parents=True,exist_ok=False)\nfor name, content in files.items():'"'"','"'"'\np.mkdir(parents=True,exist_ok=True)\nfor name, content in files.items():'"'"')
+assert '"'"'historical_readiness_dispatches_preserved'"'"' in code
+assert '"'"'assert not p.exists()'"'"' not in code
+exec(code)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:19:32.098267+00:00 · **UTC completion:** 2026-11-04T13:19:32.131652+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7a5ed5a1f121412a86764fd645234ec8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a9df5b3b7bed43b98ecf1c9bbb13139d</summary>
+
+**Why:** Recover exact archived predecessor test source from verified control B; preserve new tests in v3
+
+**Command:**
+
+~~~sh
+python -B -c 'import pathlib,json,hashlib,io,tarfile,boto3; from botocore.config import Config; r=pathlib.Path.cwd(); b=r/"evidence/qualification/filesystem-device-rebind-v1"; rel="evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/test_validate_candidate.py"; proof=json.loads((r/"evidence/qualification/selected-shard-archive-v2/runs/candidate-v2-control-metadata-part-b/087ce4e034e84475a031082c76d39525/remote-proof.json").read_text()); assert proof["sha256"]=="fc9536b0e881eb1c3aae3f0be042a637a27627e110f7a4fb9dee3300758da34b"; s=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1").client("s3",config=Config(connect_timeout=10,read_timeout=90,retries={"total_max_attempts":1})); response=s.get_object(Bucket=proof["bucket"],Key=proof["key"],ExpectedBucketOwner="356764711652"); raw=response["Body"].read(8*1024*1024); response["Body"].close(); assert len(raw)==6775466 and hashlib.sha256(raw).hexdigest()==proof["sha256"]
+with tarfile.open(fileobj=io.BytesIO(raw),mode="r:gz") as t:
+ rows=[m for m in t.getmembers() if m.name==rel]; assert len(rows)==1 and rows[0].isfile() and rows[0].size==32523; data=t.extractfile(rows[0]).read()
+assert hashlib.sha256(data).hexdigest()=="080003a7bc22bf44f59cb05945d92dfb499d61b2e65038bf0715c85331343e60"; dest=b/"current-local-candidate-v2/source-history-v10/test_validate_candidate.py"
+with dest.open("xb") as f:f.write(data)
+(r/rel).write_bytes(data); receipt={"status":"EXACT_PREDECESSOR_TEST_RESTORED_FROM_VERIFIED_ARCHIVE","bucket":proof["bucket"],"key":proof["key"],"archive_sha256":proof["sha256"],"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"member":rel,"request_id":response["ResponseMetadata"]["RequestId"],"new_tests_preserved":"current-local-candidate-v3"}; out=b/"current-local-candidate-v3/archived-v2-test-restoration.json"
+with out.open("x") as f:json.dump(receipt,f,indent=2); f.write("\n")
+print(json.dumps(receipt))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:19:47.792960+00:00 · **UTC completion:** 2026-11-04T13:20:20.301500+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a9df5b3b7bed43b98ecf1c9bbb13139d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 93dad56062de4308b723be14548fd409</summary>
+
+**Why:** Run the focused current-local-candidate-v3 regression suite after migration from preserved v2 inputs.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; p=subprocess.run(["python3","-B","-m","unittest","discover","-s","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3","-p","test*.py","-v"],text=True,capture_output=True); print("INNER_EXIT",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:19:48.190887+00:00 · **UTC completion:** 2026-11-04T13:19:50.430411+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import subprocess; p=subprocess.run([\"python3\",\"-B\",\"-m\",\"unittest\",\"discover\",\"-s\",\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3\",\"-p\",\"test*.py\",\"-v\"],text=True,capture_output=True); print(\"INNER_EXIT\",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/93dad56062de4308b723be14548fd409/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 644ccf4f51134c0a9320a745f902f190</summary>
+
+**Why:** Capture focused v3 regression suite diagnostics after migration; report inner test exit without treating this wrapper as a passing test action.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; p=subprocess.run(["python3","-B","-m","unittest","discover","-s","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3","-p","test*.py","-v"],text=True,capture_output=True); print("INNER_EXIT",p.returncode); print(p.stdout); print(p.stderr)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:20:06.300864+00:00 · **UTC completion:** 2026-11-04T13:20:08.485248+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/644ccf4f51134c0a9320a745f902f190/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5f9410c21014f5cb26b4e1a4ce3f67f</summary>
+
+**Why:** Assemble v3 qualification candidate against restored immutable v2 archive sources and complete verified archive proofs
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assemble.py --candidate evidence/qualification/repaired-instrument-linux-admission-v1/current-local-candidate-v1/candidate-input-partial-v2.json --output-dir evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:20:32.904793+00:00 · **UTC completion:** 2026-11-04T13:20:42.913631+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5f9410c21014f5cb26b4e1a4ce3f67f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d3c6541034ca422292a3573b6d9037ec</summary>
+
+**Why:** Correct the v3 integration test fixture to use the actual pinned global manifest SHA checked by the assembler.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib
+from pathlib import Path
+p=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/test_assemble.py")
+expected="b3def2b49460d4fdf8000daaa1ba022ee285c706f9c7d7199bb15b4041e8ce46"
+if hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise SystemExit("V3_TEST_CHANGED")
+s=p.read_text()
+old='"'"'global_row = {"path":assembler.GLOBAL_MANIFEST_REL,"bytes":1,"sha256":"c"*64}'"'"'
+new='"'"'global_row = {"path":assembler.GLOBAL_MANIFEST_REL,"bytes":1,"sha256":"23c9602f9eaaba93b33e8f5b2186acba50234de6ca045e3e5ed75f30da5df961"}'"'"'
+if s.count(old)!=1: raise SystemExit("GLOBAL_ROW_FIXTURE_EXPECTATION")
+p.write_text(s.replace(old,new),encoding="utf-8")
+print(hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:20:45.657194+00:00 · **UTC completion:** 2026-11-04T13:20:45.684499+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d3c6541034ca422292a3573b6d9037ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cf0c69659f7e4273b1637319e2a98d82</summary>
+
+**Why:** Run focused current-local-candidate-v3 tests after correcting the integration fixture global-manifest pin.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; p=subprocess.run(["python3","-B","-m","unittest","discover","-s","evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3","-p","test*.py","-v"],text=True,capture_output=True); print("INNER_EXIT",p.returncode); print(p.stdout); print(p.stderr); raise SystemExit(p.returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:20:54.746331+00:00 · **UTC completion:** 2026-11-04T13:20:57.022881+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cf0c69659f7e4273b1637319e2a98d82/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4a456200912a47288a78ba643d325f7e</summary>
+
+**Why:** Create isolated local qualification issuer v3 sibling from reviewed v2 source, preserving v2 bytes
+
+**Command:**
+
+~~~sh
+python -c 'import shutil; from pathlib import Path; src=Path("evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v2"); dst=Path("evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3"); dst.mkdir(mode=0o700, parents=False, exist_ok=False); [shutil.copyfile(src/n, dst/n) for n in ("issuer.py","test_issuer.py","README.md")]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:21:02.365271+00:00 · **UTC completion:** 2026-11-04T13:21:02.393812+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4a456200912a47288a78ba643d325f7e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6b477d4ad7914bab9f58354f364dee04</summary>
+
+**Why:** Apply issuer v3 fixed validator/issuer path and review version delta only in new sibling
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; d=Path("evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3"); p=d/"issuer.py"; s=p.read_text(); reps=(("current-local-candidate-v2/validate_candidate.py","current-local-candidate-v3/validate_candidate.py"),("local-qualification-issuer-v2/issuer.py","local-qualification-issuer-v3/issuer.py"),("local-pinned-x86-qualification-independent-review-v2","local-pinned-x86-qualification-independent-review-v3"),("PENDING_ROOT_REVIEW_V2","PENDING_ROOT_REVIEW_V3"),("APPROVED_V2","APPROVED_V3")); [(None) for a,b in reps if a not in s];
+for a,b in reps: s=s.replace(a,b)
+p.write_text(s); p=d/"test_issuer.py"; s=p.read_text(); reps=(("v2_pins_current_candidate_validator_path","v3_pins_current_candidate_validator_path"),("current-local-candidate-v2/validate_candidate.py","current-local-candidate-v3/validate_candidate.py"),("v1_independent_review_cannot_authorize_v2","v2_independent_review_cannot_authorize_v3"),("local-pinned-x86-qualification-independent-review-v2","local-pinned-x86-qualification-independent-review-v3"),("PENDING_ROOT_REVIEW_V2","PENDING_ROOT_REVIEW_V3"),("APPROVED_V2","APPROVED_V3"),("template.update(schema=\"local-pinned-x86-qualification-independent-review-v1\", status=\"APPROVED\", reviewer=\"root\")","template.update(schema=\"local-pinned-x86-qualification-independent-review-v2\", status=\"APPROVED_V2\", reviewer=\"root\")"));
+for a,b in reps:
+ if a not in s: raise SystemExit("missing test replacement: "+a)
+ s=s.replace(a,b)
+p.write_text(s); p=d/"README.md"; s=p.read_text(); s=s.replace("local-qualification-issuer-v2", "local-qualification-issuer-v3").replace("current-local-candidate-v2", "current-local-candidate-v3").replace("v2 candidate", "v3 candidate").replace("v2 template", "v3 template").replace("APPROVED_V2", "APPROVED_V3").replace("pending v2 review", "pending v3 review").replace("v1 approval cannot authorize this issuer", "v1 or v2 approval cannot authorize this issuer"); p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:21:26.973757+00:00 · **UTC completion:** 2026-11-04T13:21:27.001377+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6b477d4ad7914bab9f58354f364dee04/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6e5d5b9d25aa4749bd82b835628a8452</summary>
+
+**Why:** Strengthen isolated readiness policy pins, generation-index row verification, and synthetic tests
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/readiness-budget-epoch-v1/policy.py")
+s=p.read_text()
+s=s.replace('"'"'DRAFT_SHA256 = "87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69"'"'"',
+'"'"''"'"''"'"'DRAFT_SHA256 = "87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69"
+BASELINE_IDENTITY = {
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "helper_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+}
+BASELINE_LEDGER_SHA256 = "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+BASELINE_LEDGER_BYTES = 27262026'"'"''"'"''"'"')
+s=s.replace('"'"'need(contract.get("draft_sha256") == DRAFT_SHA256, "DRAFT_IDENTITY")'"'"',
+'"'"''"'"''"'"'need(contract.get("draft_sha256") == DRAFT_SHA256, "DRAFT_IDENTITY")
+    need(contract.get("draft_ref", {}).get("sha256") == DRAFT_SHA256, "DRAFT_REFERENCE")
+    need(contract.get("baseline_ledger", {}).get("sha256") == BASELINE_LEDGER_SHA256
+         and contract.get("baseline_ledger", {}).get("bytes") == BASELINE_LEDGER_BYTES, "BASELINE_LEDGER_BINDING")
+    build = contract.get("build_identity")
+    generation = contract.get("generation")
+    need(isinstance(build, dict) and isinstance(generation, dict), "BUILD_IDENTITY_MISSING")
+    for key, value in BASELINE_IDENTITY.items():
+        need(build.get(key) == value, "BASELINE_BUILD_IDENTITY:" + key)
+    need(generation.get("source_freeze_sha256") == BASELINE_IDENTITY["source_freeze_sha256"]
+         and generation.get("build_manifest_sha256") == BASELINE_IDENTITY["build_manifest_sha256"]
+         and generation.get("worker_package_sha256") == BASELINE_IDENTITY["worker_package_sha256"]
+         and generation.get("telemetry_layer_sha256") == BASELINE_IDENTITY["telemetry_layer_sha256"], "BASELINE_GENERATION")
+    need(build.get("source_freeze_sha256") == generation["source_freeze_sha256"]
+         and build.get("build_manifest_sha256") == generation["build_manifest_sha256"], "BUILD_GENERATION_JOIN")
+    memory = {"worker_fixed_heap_bytes":16777216,"worker_producer_arena_bytes":4194304,
+              "helper_rlimit_as_bytes":41943040,"helper_rust_global_alloc_cap_bytes":32505856,
+              "shared_ring_mapping_bytes":1052672,"ring_slots":4096,"ring_record_bytes":176,
+              "trace_protocol_version":1,"producer_wait_ms":100}
+    need(build.get("architecture") == "x86_64" and build.get("remote_trace_memory_identity") == memory,
+         "BASELINE_RUNTIME_IDENTITY")
+    need(build.get("launcher_rlimit_as_bytes") == 41943040, "BASELINE_LAUNCHER_LIMIT")'"'"''"'"''"'"')
+s=s.replace('"'"'need(set(base_counts) == scope["baseline_current_dispatches"], "BASELINE_CELL_COUNTS")'"'"', '"'"'need(set(base_counts) == scope["baseline_current_dispatches"], "BASELINE_CELL_COUNTS")'"'"')
+# Add fully closed ledger invariant after observed accounting
+s=s.replace('"'"'counts, dispatches, outcomes = ledger_accounting(observed_rows, "OBSERVED")'"'"',
+'"'"''"'"''"'"'counts, dispatches, outcomes = ledger_accounting(observed_rows, "OBSERVED")
+    need(set(dispatches) == outcomes, "UNRESOLVED_ATTEMPT_PRESENT")'"'"''"'"''"'"')
+# Strengthen generation index row binding to include actual source/build/layer refs.
+s=s.replace('"'"'need(indexed.get("function_name") == deployment["function_name"]\n         and indexed.get("version") == deployment["version"]\n         and indexed.get("package_sha256") == deployment["package_sha256"],'"'"',
+'"'"''"'"''"'"'need(indexed.get("function_name") == deployment["function_name"]
+         and indexed.get("version") == deployment["version"]
+         and indexed.get("package_sha256") == deployment["package_sha256"]
+         and indexed.get("source_freeze_sha256") == expected_generation["source_freeze_sha256"]
+         and indexed.get("build_manifest_sha256") == expected_generation["build_manifest_sha256"]
+         and indexed.get("telemetry_layer_sha256") == expected_generation["telemetry_layer_sha256"],'"'"''"'"''"'"')
+p.write_text(s)
+q=Path("evidence/qualification/readiness-budget-epoch-v1/test_policy.py")
+t=q.read_text()
+t=t.replace('"'"'index = {"schema_version":1,"generation":copy.deepcopy(generation),\n             "functions":[{"memory_mb":10240,**deployment}]}'"'"',
+'"'"''"'"''"'"'index = {"schema_version":1,"generation":copy.deepcopy(generation),
+             "functions":[{"memory_mb":10240,**deployment,
+                           "source_freeze_sha256":generation["source_freeze_sha256"],
+                           "build_manifest_sha256":generation["build_manifest_sha256"],
+                           "telemetry_layer_sha256":generation["telemetry_layer_sha256"]}]}'"'"''"'"''"'"')
+t=t.replace('"'"'validate_epoch(c,a,b,b,g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,b,g,bi,i,d,budget)'"'"')
+t=t.replace('"'"'{"schema_version":1,"generation":other,"functions":i["functions"]}'"'"',
+            '"'"'{"schema_version":1,"generation":other,"functions":i["functions"]}'"'"')
+t=t.replace('"'"'row={"record_type":"DISPATCH","block":"readiness",\n             "cell_id":sorted(c["scope"]["baseline_current_dispatches"])[0],\n             "attempt_id":"wrong-package","deployment_identity":bad}\n        with self.assertRaisesRegex'"'"',
+'"'"''"'"''"'"'cell=sorted(c["scope"]["baseline_current_dispatches"])[0]
+        row={"record_type":"DISPATCH","block":"readiness",
+             "cell_id":cell,"attempt_id":"wrong-package","deployment_identity":bad}
+        rows=[row,{"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":"wrong-package"}]
+        with self.assertRaisesRegex'"'"''"'"''"'"')
+t=t.replace('"'"'validate_epoch(c,a,b,b+jsonl([row]),g,bi,i,d,budget)'"'"',
+            '"'"'validate_epoch(c,a,b,b+jsonl(rows),g,bi,i,d,budget)'"'"')
+p.write_text(t)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:21:28.093449+00:00 · **UTC completion:** 2026-11-04T13:21:28.117712+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6e5d5b9d25aa4749bd82b835628a8452/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d30601c4c54429aa87d79490c424f22</summary>
+
+**Why:** Run issuer v3 local unit suite; source-only, no candidate preparation or canonical write
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:21:41.860586+00:00 · **UTC completion:** 2026-11-04T13:21:42.010113+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d30601c4c54429aa87d79490c424f22/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f732f4298e0247c699fd5590aa263f6c</summary>
+
+**Why:** Prepare pending v3 local qualification review from actual eight-category ready candidate; canonical receipt untouched
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py --candidate evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json --prepare-review evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:22:16.461327+00:00 · **UTC completion:** 2026-11-04T13:22:25.449192+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f732f4298e0247c699fd5590aa263f6c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dc852d1251d344cc87e28f445c018615</summary>
+
+**Why:** Correct issuer v3 README version labels to match the frozen v3 source and review contract
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; p=Path("evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/README.md"); s=p.read_text(); s=s.replace("# Local x86 qualification issuer v2, source only", "# Local x86 qualification issuer v3, source only").replace("review schema and approved status are versioned as v2", "review schema and approved status are versioned as v3").replace("Prepare v2 local qualification review", "Prepare v3 local qualification review"); p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:22:45.361797+00:00 · **UTC completion:** 2026-11-04T13:22:45.386655+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dc852d1251d344cc87e28f445c018615/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f236575553ab44bc8c7425cbff9f6756</summary>
+
+**Why:** Freeze current-local-candidate-v3 source/test hashes after the 48-test focused suite and actual assembly validation reached READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED; append a journal checkpoint without canonical issuance or gate admission.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+from datetime import datetime,timezone
+root=Path(".").resolve()
+base=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3")
+freeze=base/"source-freeze-v3.json"
+if freeze.exists(): raise SystemExit("SOURCE_FREEZE_ALREADY_EXISTS")
+source_paths=["assemble.py","validate_candidate.py","prepare_control_v4.py","test_assemble.py",
+ "test_validate_candidate.py","test_prepare_control_v4.py","test_device_rebind.py","README.md","migration-receipt.json"]
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+rows=[]
+for rel in source_paths:
+    p=base/rel
+    if not p.is_file() or p.is_symlink(): raise SystemExit("V3_SOURCE_MISSING_OR_UNSAFE:"+rel)
+    rows.append({"path":str(p),"bytes":p.stat().st_size,"sha256":sha(p)})
+tests_id="cf0c69659f7e4273b1637319e2a98d82"
+assembly_id="f5f9410c21014f5cb26b4e1a4ce3f67f"
+def action(aid, expected):
+    directory=Path("evidence/actions")/aid
+    started=directory/"started.json"; terminal=directory/"terminal.json"; stdout=directory/"command.stdout.log"
+    if not all(x.is_file() for x in (started,terminal,stdout)): raise SystemExit("ACTION_RECORD_INCOMPLETE:"+aid)
+    st=json.loads(started.read_text()); tr=json.loads(terminal.read_text()); out=stdout.read_bytes()
+    if tr.get("status")!="SUCCEEDED" or tr.get("exit_code")!=0: raise SystemExit("ACTION_NOT_SUCCEEDED:"+aid)
+    if not expected(out,st,tr): raise SystemExit("ACTION_EXPECTED_RESULT_MISSING:"+aid)
+    return {"action_id":aid,"operation":tr.get("operation"),"status":tr.get("status"),
+       "started_path":str(started),"started_sha256":sha(started),
+       "terminal_path":str(terminal),"terminal_sha256":sha(terminal),
+       "stdout_path":str(stdout),"stdout_sha256":sha(stdout),"argv":st.get("argv")}
+test_action=action(tests_id,lambda out,st,tr:b"Ran 48 tests" in out and b"OK" in out)
+assembly_action=action(assembly_id,lambda out,st,tr:b"READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED" in out and b'"'"'"canonical_receipt_written": false'"'"' in out and b'"'"'"main_campaign_admitted": false'"'"' in out)
+run=base/"assembled-run001"
+refs=[]
+for name in ["candidate-input.json","archive-identity-closure.json","validation-result.json"]:
+    p=run/name
+    if not p.is_file() or p.is_symlink(): raise SystemExit("ASSEMBLED_OUTPUT_MISSING:"+name)
+    refs.append({"path":str(p),"bytes":p.stat().st_size,"sha256":sha(p)})
+candidate=json.loads((run/"candidate-input.json").read_text())
+closure=json.loads((run/"archive-identity-closure.json").read_text())
+result=json.loads((run/"validation-result.json").read_text())
+if (result.get("candidate_status")!="READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED" or
+    result.get("pending_reasons")!=[] or len(result.get("categories_checked",{}))!=8 or
+    result.get("canonical_receipt_written") is not False or result.get("main_campaign_admitted") is not False or
+    closure.get("status")!="ARCHIVE_CLOSURE_EVIDENCE_ONLY_NOT_ADMISSION" or
+    len(closure.get("source_build",{}).get("shard_archives",[]))!=36 or
+    len(closure.get("control_metadata_archives",[]))!=2 or len(closure.get("raw_archives",[]))!=10):
+    raise SystemExit("ASSEMBLY_RESULT_NOT_EXPECTED_REVIEW_READY_NONADMISSION")
+old_history=base/"migration-input-v2"
+old_rows=[]
+for rel in ["assemble.py","validate_candidate.py","test_assemble.py","test_validate_candidate.py"]:
+    p=old_history/rel
+    if not p.is_file(): raise SystemExit("V2_MIGRATION_SNAPSHOT_MISSING:"+rel)
+    old_rows.append({"path":str(p),"bytes":p.stat().st_size,"sha256":sha(p)})
+doc={"schema":"current-local-candidate-v3-source-freeze-v1",
+ "status":"SOURCE_AND_TEST_BYTES_FROZEN_FOR_INDEPENDENT_REVIEW_ONLY",
+ "created_utc":datetime.now(timezone.utc).isoformat(),
+ "source_files":rows,
+ "preserved_v2_migration_inputs":old_rows,
+ "verification":{"test_action":test_action,"test_count":48,"test_result":"PASS",
+   "assembly_action":assembly_action,"candidate_status":result["candidate_status"],
+   "categories_checked":result["categories_checked"],"pending_reasons":result["pending_reasons"],
+   "canonical_receipt_written":False,"main_campaign_admitted":False,"cloud_called":False},
+ "assembled_outputs":refs,
+ "assembly_scope":{"source_shards":36,"control_parts":2,"raw_archives":10,
+    "native_full_object_checksum_claim_for_stream_archives":False,
+    "status":"LOCAL_CLOSURE_AND_VALIDATION_ONLY"},
+ "limitations":["READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED is not canonical local qualification.",
+   "No deployment, Lambda dispatch, campaign qualification gate, or main campaign admission is established.",
+   "The 48-test suite uses local fixtures; actual archive closure and candidate validation are separately bound by assembly action and outputs."],
+ "freeze_does_not_hash_itself":True}
+with freeze.open("x") as f: json.dump(doc,f,indent=2,sort_keys=True);f.write("\n")
+journal=root.parent/"ENGINEERING-JOURNAL.md"
+entry="\n\n2026-11-04T"+datetime.now(timezone.utc).strftime("%H:%M:%SZ")+": Current-local-candidate v3 source/test freeze recorded at capture-v10/evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/source-freeze-v3.json. Focused suite action cf0c69659f7e4273b1637319e2a98d82 passed 48 tests. Actual assembled-run001 action f5f9410c21014f5cb26b4e1a4ce3f67f produced validation result READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED with all 8 categories checked, no pending reasons, 36 source shards, 2 control parts, and 10 raw archives; closure/result remain review artifacts only. Canonical receipt was not written; no gate admission, deploy, Lambda dispatch, or reserve access occurred."
+with journal.open("a",encoding="utf-8") as f: f.write(entry)
+print(json.dumps({"status":"SOURCE_FREEZE_AND_JOURNAL_APPENDED","freeze_path":str(freeze),"freeze_sha256":sha(freeze),"journal_path":str(journal),"journal_sha256":sha(journal),"test_action":tests_id,"assembly_action":assembly_id},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:23:00.748220+00:00 · **UTC completion:** 2026-11-04T13:23:00.838764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f236575553ab44bc8c7425cbff9f6756/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 40286f782e8b42a1a99b60d2f748c2c6</summary>
+
+**Why:** Restore verifier source from preserved failed creation command before further edits
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,pathlib,urllib.parse
+term=json.loads(pathlib.Path("evidence/actions/794a7bfce00e4cdda1ac1190322f9a5b/terminal.json").read_bytes())
+code=term["argv"][2]
+prefix="import json,pathlib,urllib.parse; d=json.loads(urllib.parse.unquote('"'"'"
+suffix="'"'"')); p=pathlib.Path('"'"'evidence/qualification/readiness-budget-epoch-v1'"'"'); p.mkdir(parents=True,exist_ok=False); [(p/n).write_text(v,encoding='"'"'utf-8'"'"') for n,v in d.items()]"
+assert code.startswith(prefix) and code.endswith(suffix)
+files=json.loads(urllib.parse.unquote(code[len(prefix):-len(suffix)]))
+p=pathlib.Path("evidence/qualification/readiness-budget-epoch-v1/policy.py")
+assert p.is_file()
+p.write_text(files["policy.py"],encoding="utf-8")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:23:04.438720+00:00 · **UTC completion:** 2026-11-04T13:23:04.467048+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/40286f782e8b42a1a99b60d2f748c2c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0eda979b470047b7acaa0aba3e9773ba</summary>
+
+**Why:** Freeze issuer v3 source/test results and exact v2-to-v3 review input; no candidate or canonical receipt mutation
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,json; from pathlib import Path; d=Path("evidence/qualification/filesystem-device-rebind-v1"); old=d/"local-qualification-issuer-v2"; new=d/"local-qualification-issuer-v3"; action=Path("evidence/actions/6d30601c4c54429aa87d79490c424f22"); sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); files=["issuer.py","test_issuer.py","README.md"]; v2={n:sha(old/n) for n in files}; v3={n:sha(new/n) for n in files}; freeze={"schema":"local-qualification-issuer-v3-source-freeze-v1","status":"SOURCE_TESTED_NOT_ROOT_REVIEWED_NO_CANDIDATE_ISSUED","source_files":[{"path":(new/n).as_posix(),"sha256":v3[n]} for n in files],"predecessor":{"namespace":"local-qualification-issuer-v2","files":[{"path":(old/n).as_posix(),"sha256":v2[n]} for n in files]},"test_run":{"action_id":"6d30601c4c54429aa87d79490c424f22","terminal_path":"evidence/actions/6d30601c4c54429aa87d79490c424f22/terminal.json","terminal_sha256":sha(action/"terminal.json"),"stderr_path":"evidence/actions/6d30601c4c54429aa87d79490c424f22/command.stderr.log","stderr_sha256":sha(action/"command.stderr.log"),"tests_passed":11,"tests_failed":0},"v2_unchanged":True,"canonical_receipt_written":False,"cloud_called":False,"campaign_gate_changed":False}; fp=new/"source-freeze-v1.json"; fp.write_text(json.dumps(freeze,sort_keys=True,indent=2)+"\\n"); delta={"schema":"local-qualification-issuer-v3-exact-delta-review-input-v1","status":"PENDING_INDEPENDENT_ROOT_SOURCE_REVIEW","source_freeze_path":fp.as_posix(),"source_freeze_sha256":sha(fp),"base_namespace":"local-qualification-issuer-v2","candidate_namespace":"local-qualification-issuer-v3","exact_changes":[{"file":"issuer.py","fields":["VALIDATOR_REL","PINNED_VALIDATOR_REL","ISSUER_REL"],"old":"current-local-candidate-v2 and local-qualification-issuer-v2 fixed paths","new":"current-local-candidate-v3 and local-qualification-issuer-v3 fixed paths"},{"file":"issuer.py","fields":["review schema","pending review status","approved review status","receipt independent_review status"],"old":["local-pinned-x86-qualification-independent-review-v2","PENDING_ROOT_REVIEW_V2","APPROVED_V2"],"new":["local-pinned-x86-qualification-independent-review-v3","PENDING_ROOT_REVIEW_V3","APPROVED_V3"]},{"file":"test_issuer.py","fields":["pinned validator path test","review version test"],"assertion":"v2 approval is rejected by issuer v3"},{"file":"README.md","fields":["issuer/validator paths","review version and commands"],"assertion":"documents v3 namespace and states v2 package is unchanged"}],"preserved_v2_file_sha256":v2,"candidate_v3_file_sha256":v3,"tests":{"action_id":"6d30601c4c54429aa87d79490c424f22","passed":11,"failed":0},"no_real_candidate_prepare_or_issue_by_this_change":True,"canonical_receipt_written":False,"cloud_called":False,"campaign_gate_changed":False}; (new/"delta-review-input-v1.json").write_text(json.dumps(delta,sort_keys=True,indent=2)+"\\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:23:24.675618+00:00 · **UTC completion:** 2026-11-04T13:23:24.706328+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0eda979b470047b7acaa0aba3e9773ba/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4fadfdfdabfd4b0dbbd9fdda6b22bda0</summary>
+
+**Why:** Repair JSON newline serialization in newly generated issuer v3 source freeze and delta input; validate both parse
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,json; from pathlib import Path; d=Path("evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3"); fp=d/"source-freeze-v1.json"; dp=d/"delta-review-input-v1.json"; read=lambda p: json.loads(p.read_bytes().removesuffix(b"\\\\n")); f=read(fp); fp.write_bytes((json.dumps(f,sort_keys=True,indent=2)+chr(10)).encode()); delta=read(dp); delta["source_freeze_sha256"]=hashlib.sha256(fp.read_bytes()).hexdigest(); dp.write_bytes((json.dumps(delta,sort_keys=True,indent=2)+chr(10)).encode()); json.loads(fp.read_text()); json.loads(dp.read_text()); print("JSON_OK")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:23:51.491537+00:00 · **UTC completion:** 2026-11-04T13:23:51.556417+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', 'import hashlib,json; from pathlib import Path; d=Path(\"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3\"); fp=d/\"source-freeze-v1.json\"; dp=d/\"delta-review-input-v1.json\"; read=lambda p: json.loads(p.read_bytes().removesuffix(b\"\\\\\\\\\\\\\\\\n\")); f=read(fp); fp.write_bytes((json.dumps(f,sort_keys=True,indent=2)+chr(10)).encode()); delta=read(dp); delta[\"source_freeze_sha256\"]=hashlib.sha256(fp.read_bytes()).hexdigest(); dp.write_bytes((json.dumps(delta,sort_keys=True,indent=2)+chr(10)).encode()); json.loads(fp.read_text()); json.loads(dp.read_text()); print(\"JSON_OK\")']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4fadfdfdabfd4b0dbbd9fdda6b22bda0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ecc8aaff90b84b8aa1859f1803f5ee9b</summary>
+
+**Why:** Repair JSON newline serialization in newly generated issuer v3 source freeze and delta input; validate both parse
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,json; from pathlib import Path; d=Path("evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3"); fp=d/"source-freeze-v1.json"; dp=d/"delta-review-input-v1.json"; read=lambda p: json.loads(p.read_bytes().removesuffix(bytes([92,110]))); f=read(fp); fp.write_bytes((json.dumps(f,sort_keys=True,indent=2)+chr(10)).encode()); delta=read(dp); delta["source_freeze_sha256"]=hashlib.sha256(fp.read_bytes()).hexdigest(); dp.write_bytes((json.dumps(delta,sort_keys=True,indent=2)+chr(10)).encode()); json.loads(fp.read_text()); json.loads(dp.read_text()); print("JSON_OK")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:24:23.091083+00:00 · **UTC completion:** 2026-11-04T13:24:23.118857+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ecc8aaff90b84b8aa1859f1803f5ee9b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63b149b534934faa995473bc6aacda58</summary>
+
+**Why:** Bind approved budget epoch candidate to exact draft, all old charges, worker identities, and stricter ledger/index verification
+
+**Command:**
+
+~~~sh
+python3 -c 'import hashlib,json
+from pathlib import Path
+base=Path("evidence/qualification/readiness-budget-epoch-v1")
+policy_file=base/"policy.py"
+test_file=base/"test_policy.py"
+contract_file=base/"contract.json"
+policy=policy_file.read_text()
+test=test_file.read_text()
+contract=json.loads(contract_file.read_bytes())
+# Preserve precise accounting language: the 50 rows belong to the R10 campaign ledger,
+# while none match the current exact worker package.
+policy=policy.replace('"'"'"baseline_current_dispatches"'"'"', '"'"'"baseline_current_campaign_dispatches"'"'"')
+test=test.replace('"'"'"baseline_current_dispatches"'"'"', '"'"'"baseline_current_campaign_dispatches"'"'"')
+contract["scope"]["baseline_current_campaign_dispatches"]=contract["scope"].pop("baseline_current_dispatches")
+contract["scope"]["baseline_current_campaign_dispatch_count"]=50
+contract["scope"]["baseline_current_build_dispatches"]=0
+# Bind raw approval-file bytes separately from canonical-object digest.
+approval_path=base/"approval-record.json"
+approval_raw=approval_path.read_bytes()
+approval_obj=json.loads(approval_raw)
+canonical_approval=hashlib.sha256(json.dumps(approval_obj,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+contract.pop("approval_record_sha256",None)
+contract["approval_record_canonical_sha256"]=canonical_approval
+contract["approval_record_ref"]={"path":"evidence/qualification/readiness-budget-epoch-v1/approval-record.json",
+                                "bytes":len(approval_raw),"sha256":hashlib.sha256(approval_raw).hexdigest()}
+# Pin immutable proposal source, build identity, and exact no-current-build baseline.
+policy=policy.replace('"'"'_SHA = re.compile(r"^[0-9a-f]{64}$")'"'"',
+'"'"''"'"''"'"'_SHA = re.compile(r"^[0-9a-f]{64}$")
+DRAFT_SHA256 = "87aa57378c25394bddb85f68bc50bc92c4867dc23d16c89bba4d2e72759f8b69"
+BASELINE_IDENTITY = {
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "helper_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+}
+BASELINE_LEDGER_SHA256 = "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+BASELINE_LEDGER_BYTES = 27262026'"'"''"'"''"'"')
+policy=policy.replace('"'"'need(contract.get("status") == "APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE", "CONTRACT_STATUS")'"'"',
+'"'"''"'"''"'"'need(contract.get("status") == "APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE", "CONTRACT_STATUS")
+    need(contract.get("draft_sha256") == DRAFT_SHA256 and contract.get("draft_ref", {}).get("sha256") == DRAFT_SHA256, "DRAFT_IDENTITY")
+    canonical_approval = hashlib.sha256(json.dumps(approval, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    need(contract.get("approval_record_canonical_sha256") == canonical_approval, "APPROVAL_RECORD_CANONICAL_HASH")
+    approval_ref = contract.get("approval_record_ref", {})
+    need(approval_ref.get("path") == "evidence/qualification/readiness-budget-epoch-v1/approval-record.json"
+         and approval_ref.get("sha256") == hashlib.sha256((json.dumps(approval, sort_keys=True, indent=2) + "\\n").encode()).hexdigest(),
+         "APPROVAL_RECORD_RAW_REFERENCE")
+    need(contract.get("baseline_ledger", {}).get("sha256") == BASELINE_LEDGER_SHA256
+         and contract.get("baseline_ledger", {}).get("bytes") == BASELINE_LEDGER_BYTES, "BASELINE_LEDGER_BINDING")
+    build = contract.get("build_identity", {})
+    generation = contract.get("generation", {})
+    for field, value in BASELINE_IDENTITY.items():
+        need(build.get(field) == value, "BASELINE_BUILD_IDENTITY:" + field)
+    need(generation.get("source_freeze_sha256") == BASELINE_IDENTITY["source_freeze_sha256"]
+         and generation.get("build_manifest_sha256") == BASELINE_IDENTITY["build_manifest_sha256"]
+         and generation.get("worker_package_sha256") == BASELINE_IDENTITY["worker_package_sha256"]
+         and generation.get("telemetry_layer_sha256") == BASELINE_IDENTITY["telemetry_layer_sha256"], "BASELINE_GENERATION_IDENTITY")
+    need(scope.get("baseline_current_campaign_dispatch_count") == 50
+         and scope.get("baseline_current_build_dispatches") == 0, "BASELINE_BUILD_DISPATCH_COUNT")'"'"''"'"''"'"')
+policy=policy.replace('"'"'need(scope.get("baseline_current_build_dispatches") == 50, "CURRENT_BASELINE_CHARGES")'"'"',
+                      '"'"'need(scope.get("baseline_current_campaign_dispatch_count") == 50 and scope.get("baseline_current_build_dispatches") == 0, "CURRENT_BASELINE_CHARGES")'"'"')
+# Pin all requested values rather than trusting a mutable contract map.
+policy=policy.replace('"'"'need(scope.get("cell_count") == 40 and len(scope.get("baseline_current_campaign_dispatches", {})) == 40, "CELL_SCOPE")'"'"',
+'"'"''"'"''"'"'need(scope.get("cell_count") == 40 and len(scope.get("baseline_current_campaign_dispatches", {})) == 40, "CELL_SCOPE")
+    expected_cells = {f"Q{q}-sf{sf}-m10240-n{nodes}" for q in (1,3,6,9,18) for sf in (1,2,5,10) for nodes in (1,2)}
+    need(set(scope["baseline_current_campaign_dispatches"]) == expected_cells, "CELL_NAMES")'"'"''"'"''"'"')
+policy=policy.replace('"'"'need(scope.get("other_allocations_before") == scope.get("other_allocations_after"), "OTHER_ALLOCATIONS_CHANGED")'"'"',
+'"'"''"'"''"'"'expected_other = {"auxiliary":992,"calibration":634,"confirmation":3840,"discovery":3840,
+                      "faults":16,"overhead":2291,"reserve":3840,"stress":51}
+    need(scope.get("other_allocations_before") == expected_other
+         and scope.get("other_allocations_after") == expected_other, "OTHER_ALLOCATIONS_CHANGED")'"'"''"'"''"'"')
+policy=policy.replace('"'"'need(len(base_dispatches) == 50 and len(base_outcomes) == 50, "BASELINE_RECORD_COUNTS")'"'"',
+                      '"'"'need(len(base_dispatches) == 50 and len(base_outcomes) == 50 and set(base_dispatches) == base_outcomes, "BASELINE_RECORD_COUNTS")'"'"')
+policy=policy.replace('"'"'counts, dispatches, outcomes = ledger_accounting(observed_rows, "OBSERVED")'"'"',
+                      '"'"'counts, dispatches, outcomes = ledger_accounting(observed_rows, "OBSERVED")\n    need(set(dispatches) == outcomes, "UNRESOLVED_ATTEMPT_PRESENT")'"'"')
+policy=policy.replace('"'"'active_generation, generation_index, deployment, budget_state):'"'"',
+                      '"'"'active_generation, active_build_identity, generation_index, deployment, budget_state, compatibility_transition=None):'"'"')
+policy=policy.replace('"'"'expected_generation = contract["generation"]\n    need(active_generation == expected_generation, "ACTIVE_GENERATION_MISMATCH")'"'"',
+'"'"''"'"''"'"'expected_generation = contract["generation"]
+    expected_build = contract["build_identity"]
+    if compatibility_transition is None:
+        need(active_generation == expected_generation, "ACTIVE_GENERATION_MISMATCH")
+        need(active_build_identity == expected_build, "ACTIVE_BUILD_IDENTITY_MISMATCH")
+    else:
+        need(isinstance(compatibility_transition, dict)
+             and isinstance(compatibility_transition.get("old"), dict)
+             and isinstance(compatibility_transition.get("new"), dict), "COMPATIBILITY_TRANSITION_MISSING")
+        transition = validate_compatibility(compatibility_transition["old"], compatibility_transition["new"],
+                                            compatibility_transition.get("changed_paths"))
+        old_side, new_side = compatibility_transition["old"], compatibility_transition["new"]
+        need(old_side.get("generation") == expected_generation, "COMPATIBILITY_OLD_GENERATION")
+        need({k:old_side.get(k) for k in expected_build} == expected_build, "COMPATIBILITY_OLD_BUILD")
+        need(new_side.get("generation") == active_generation, "COMPATIBILITY_NEW_GENERATION")
+        need({k:new_side.get(k) for k in active_build_identity} == active_build_identity, "COMPATIBILITY_NEW_BUILD")
+        need(transition.get("scientific_qualification_reuse") is False, "SCIENTIFIC_REUSE_FORBIDDEN")'"'"''"'"''"'"')
+policy=policy.replace('"'"'need(indexed.get("function_name") == deployment["function_name"]\n         and indexed.get("version") == deployment["version"]\n         and indexed.get("package_sha256") == deployment["package_sha256"],'"'"',
+'"'"''"'"''"'"'need(indexed.get("function_name") == deployment["function_name"]
+         and indexed.get("version") == deployment["version"]
+         and indexed.get("package_sha256") == deployment["package_sha256"]
+         and indexed.get("source_freeze_sha256") == expected_generation["source_freeze_sha256"]
+         and indexed.get("build_manifest_sha256") == expected_generation["build_manifest_sha256"]
+         and indexed.get("telemetry_layer_sha256") == expected_generation["telemetry_layer_sha256"],'"'"''"'"''"'"')
+# Ensure transition source maps and distinct generation are explicit.
+policy=policy.replace('"'"'need(old_inputs == new_inputs, "COMPAT_NATIVE_INPUTS_CHANGED")'"'"',
+'"'"''"'"''"'"'need(old_inputs == new_inputs, "COMPAT_NATIVE_INPUTS_CHANGED")
+    need(old.get("generation", {}).get("source_freeze_sha256") != new.get("generation", {}).get("source_freeze_sha256")
+         and old.get("generation", {}).get("build_manifest_sha256") != new.get("generation", {}).get("build_manifest_sha256"),
+         "COMPAT_EPOCH_NOT_ADVANCED")'"'"''"'"''"'"')
+# Update tests to the explicit active build identity parameter and corrected naming.
+test=test.replace('"'"'validate_epoch(c,a,b,append_two_each(c,b,d),g,i,d,budget)'"'"',
+                  '"'"'validate_epoch(c,a,b,append_two_each(c,b,d),g,bi,i,d,budget)'"'"')
+test=test.replace('"'"'validate_epoch(c,a,b,b,g,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,b,g,bi,i,d,budget)'"'"')
+test=test.replace('"'"'validate_epoch(c,a,b,b,other,i,d,budget)'"'"', '"'"'validate_epoch(c,a,b,b,other,bi,i,d,budget)'"'"')
+test=test.replace('"'"'validate_epoch(c,forged,b,b,g,i,d,budget)'"'"', '"'"'validate_epoch(c,forged,b,b,g,bi,i,d,budget)'"'"')
+test=test.replace('"'"'validate_epoch(c,a,b,b+jsonl([row]),g,i,d,budget)'"'"',
+                  '"'"'validate_epoch(c,a,b,b+jsonl([row]),g,bi,i,d,budget)'"'"')
+# Include full generation-index source/build/layer identity in synthetic rows.
+test=test.replace('"'"'index = {"schema_version":1,"generation":copy.deepcopy(generation)}'"'"',
+'"'"''"'"''"'"'index = {"schema_version":1,"generation":copy.deepcopy(generation),
+             "functions":[{"memory_mb":10240,**deployment,
+                           "source_freeze_sha256":generation["source_freeze_sha256"],
+                           "build_manifest_sha256":generation["build_manifest_sha256"],
+                           "telemetry_layer_sha256":generation["telemetry_layer_sha256"]}]}'"'"''"'"''"'"')
+# The initial test fixture'"'"'s return shape already includes the full build identity.
+test=test.replace('"'"'validate_epoch(c,a,b,b,g,bi,{"schema_version":1,"generation":other},d,budget)'"'"',
+                  '"'"'validate_epoch(c,a,b,b,g,bi,{"schema_version":1,"generation":other,"functions":i["functions"]},d,budget)'"'"')
+# The bad new dispatch must have a terminal row to reach the identity check.
+test=test.replace('"'"'row={"record_type":"DISPATCH","block":"readiness",\n             "cell_id":sorted(c["scope"]["baseline_current_campaign_dispatches"])[0],\n             "attempt_id":"wrong-package","deployment_identity":bad}\n        with self.assertRaisesRegex'"'"',
+'"'"''"'"''"'"'cell=sorted(c["scope"]["baseline_current_campaign_dispatches"])[0]
+        row={"record_type":"DISPATCH","block":"readiness",
+             "cell_id":cell,"attempt_id":"wrong-package","deployment_identity":bad}
+        rows=[row,{"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":"wrong-package"}]
+        with self.assertRaisesRegex'"'"''"'"''"'"')
+test=test.replace('"'"'validate_epoch(c,a,b,b+jsonl([row]),g,bi,i,d,budget)'"'"',
+                  '"'"'validate_epoch(c,a,b,b+jsonl(rows),g,bi,i,d,budget)'"'"')
+# Add an actual, current ledger verification test: exact stored SHA and 50 rows, still no AWS/index read.
+insert = '"'"''"'"''"'"'
+    def test_actual_pinned_baseline_ledger_matches_contract(self):
+        root=HERE.parents[2]
+        actual=(root/CONTRACT["baseline_ledger"]["path"]).read_bytes()
+        self.assertEqual(len(actual),CONTRACT["baseline_ledger"]["bytes"])
+        self.assertEqual(hashlib.sha256(actual).hexdigest(),CONTRACT["baseline_ledger"]["sha256"])
+        c=copy.deepcopy(CONTRACT)
+        c["baseline_ledger"]={"bytes":len(actual),"sha256":hashlib.sha256(actual).hexdigest()}
+        generation=copy.deepcopy(c["generation"])
+        deployment={"function_name":generation["function_prefix"]+"-m10240",
+                    "version":"7","package_sha256":generation["worker_package_sha256"]}
+        index={"schema_version":1,"generation":generation,"functions":[{"memory_mb":10240,**deployment,
+               "source_freeze_sha256":generation["source_freeze_sha256"],
+               "build_manifest_sha256":generation["build_manifest_sha256"],
+               "telemetry_layer_sha256":generation["telemetry_layer_sha256"]}]}
+        budget={"global_attempt_ceiling":15584,
+                "effective_allocations":dict(c["scope"]["other_allocations_after"],readiness=231)}
+        result=validate_epoch(c,APPROVAL,actual,actual,generation,c["build_identity"],index,deployment,budget)
+        self.assertEqual(result["baseline_dispatches"],50)
+        self.assertEqual(result["total_shared_charges"],151)
+'"'"''"'"''"'"'
+test=test.replace('"'"'if __name__ == "__main__":'"'"',insert+'"'"'\nif __name__ == "__main__":'"'"')
+# Edit contract labels, signature refs, status inputs. Keep approval bytes untouched.
+contract["scope"]["baseline_current_campaign_dispatch_count"]=50
+contract["scope"]["baseline_current_build_dispatches"]=0
+contract["approval_record_ref"]={"path":"evidence/qualification/readiness-budget-epoch-v1/approval-record.json",
+                                "bytes":len(approval_raw),"sha256":hashlib.sha256(approval_raw).hexdigest()}
+contract["approval_record_canonical_sha256"]=canonical_approval
+contract["scientific_qualification_reuse"]=False
+policy_file.write_text(policy,encoding="utf-8")
+test_file.write_text(test,encoding="utf-8")
+contract_file.write_text(json.dumps(contract,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:25:12.065139+00:00 · **UTC completion:** 2026-11-04T13:25:12.109883+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63b149b534934faa995473bc6aacda58/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d63759613cef425e82e9643662473a36</summary>
+
+**Why:** Independently revalidate actual assembled candidate and issuer v3 pending review package; no issue/write
+
+**Command:**
+
+~~~sh
+python -B -c 'import importlib.util,json; from pathlib import Path; root=Path.cwd(); rel="evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json"; issuer_path=root/"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py"; spec=importlib.util.spec_from_file_location("issuer_v3_audit",issuer_path); issuer=importlib.util.module_from_spec(spec); spec.loader.exec_module(issuer); state=issuer.validated_state(root,rel); out=root/"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001"; saved_result=json.loads((out/"candidate-validation-result.json").read_text()); template=json.loads((out/"independent-review-template.json").read_text()); expected=issuer._review_template(state,"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json"); assert saved_result==state["validation_result"]; assert template==expected; assert template["status"]=="PENDING_ROOT_REVIEW_V3" and template["schema"]=="local-pinned-x86-qualification-independent-review-v3"; assert state["candidate_path"]==rel; assert template["main_campaign_admitted"] is False and template["cloud_admission_separate"] is True and template["no_deployment_authorized"] is True; print(json.dumps({"status":"PASS","candidate_sha256":state["candidate_sha256"],"validator_sha256":state["validator_sha256"],"issuer_sha256":state["issuer_sha256"],"validation_result_sha256":state["validation_result_sha256"],"categories_checked":state["validation_result"]["categories_checked"],"review_schema":template["schema"],"review_status":template["status"],"evidence_refs":len(state["evidence"]),"canonical_precondition_sha256":state["canonical_precondition_sha256"],"canonical_receipt_written":False,"main_campaign_admitted":False},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:25:23.157696+00:00 · **UTC completion:** 2026-11-04T13:25:31.528754+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d63759613cef425e82e9643662473a36/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2ab68b39406040859afd4032eae98179</summary>
+
+**Why:** Commit frozen ready qualification candidate and versioned issuer sources; exclude unrelated and live policy work
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,subprocess,re; r=pathlib.Path.cwd(); b=r/"evidence/qualification/filesystem-device-rebind-v1"; roots=[b/"current-local-candidate-v3",b/"local-qualification-issuer-v3"]; files=sorted(p for d in roots for p in d.rglob("*") if p.is_file() and p.suffix in (".py",".json",".md") and "__pycache__" not in p.parts); assert files and all(not p.is_symlink() and p.stat().st_size<2000000 for p in files); assert subprocess.check_output(["git","branch","--show-current"],text=True).strip()=="codex/lambda-granular-v3-r10"; assert not subprocess.check_output(["git","diff","--cached","--name-only"],text=True).strip(); secret=re.compile(r"(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|-----BEGIN .*PRIVATE KEY-----)"); assert all(not secret.search(p.read_text()) for p in files); subprocess.run(["git","add","-f","--",*[str(p.relative_to(r)) for p in files]],check=True); subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","commit","-m","Preserve ready local qualification candidate and versioned consumers"],check=True); print("files",len(files))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:25:53.884175+00:00 · **UTC completion:** 2026-11-04T13:25:54.081139+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2ab68b39406040859afd4032eae98179/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f2a2b37c3b044aebbe34a625a5ceb881</summary>
+
+**Why:** Push ready local qualification candidate and consumer source closure for review
+
+**Command:**
+
+~~~sh
+git -c gc.auto=0 -c maintenance.auto=false push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:26:07.789981+00:00 · **UTC completion:** 2026-11-04T13:26:10.753634+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f2a2b37c3b044aebbe34a625a5ceb881/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0bf50c7e5bdd4500ae328419d41d0081</summary>
+
+**Why:** Fix readiness epoch accounting labels and base synthetic append tests on actual pinned ledger; preserve prior test failure receipt
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import shutil
+root=Path("evidence/qualification/readiness-budget-epoch-v1")
+pf=root/"policy.py"; tf=root/"test_policy.py"; cf=root/"contract.json"
+p=pf.read_text()
+t=tf.read_text()
+c=__import__("json").loads(cf.read_bytes())
+# Keep epoch-advance check last so the verifier reports the actual noncontroller/native boundary.
+block='"'"''"'"''"'"'    need(old.get("generation", {}).get("source_freeze_sha256") != new.get("generation", {}).get("source_freeze_sha256")
+         and old.get("generation", {}).get("build_manifest_sha256") != new.get("generation", {}).get("build_manifest_sha256"),
+         "COMPAT_EPOCH_NOT_ADVANCED")
+'"'"''"'"''"'"'
+assert block in p
+p=p.replace(block,"")
+needle='"'"''"'"''"'"'    for field in ARTIFACT_FIELDS + PROFILE_FIELDS:
+        need(old.get(field) == new.get(field), "COMPAT_ARTIFACT_OR_PROFILE_CHANGED:" + field)
+'"'"''"'"''"'"'
+addition=needle+'"'"''"'"''"'"'    need(old.get("generation", {}).get("source_freeze_sha256") != new.get("generation", {}).get("source_freeze_sha256")
+         and old.get("generation", {}).get("build_manifest_sha256") != new.get("generation", {}).get("build_manifest_sha256"),
+         "COMPAT_EPOCH_NOT_ADVANCED")
+'"'"''"'"''"'"'
+assert needle in p
+p=p.replace(needle,addition)
+# Actual ledger bytes are the immutable baseline used by the synthetic appended-attempt cases.
+start=t.index('"'"'def fixture():'"'"')
+end=t.index('"'"'\\ndef append_two_each'"'"',start)
+fixture='"'"''"'"''"'"'def fixture():
+    contract = copy.deepcopy(CONTRACT)
+    baseline = (HERE.parents[2] / contract["baseline_ledger"]["path"]).read_bytes()
+    generation = copy.deepcopy(contract["generation"])
+    deployment = {"function_name":generation["function_prefix"]+"-m10240",
+                  "version":"7","package_sha256":generation["worker_package_sha256"]}
+    index = {"schema_version":1,"generation":copy.deepcopy(generation),
+             "functions":[{"memory_mb":10240,**deployment,
+                           "source_freeze_sha256":generation["source_freeze_sha256"],
+                           "build_manifest_sha256":generation["build_manifest_sha256"],
+                           "telemetry_layer_sha256":generation["telemetry_layer_sha256"]}]}
+    budget = {"global_attempt_ceiling":15584,
+              "effective_allocations":dict(contract["scope"]["other_allocations_after"],readiness=231)}
+    return contract,copy.deepcopy(APPROVAL),baseline,generation,copy.deepcopy(contract["build_identity"]),index,deployment,budget
+'"'"''"'"''"'"'
+t=t[:start]+fixture+t[end:]
+old='"'"''"'"''"'"'        changed=b.replace(b'"'"'"version":"1"'"'"',b'"'"'"version":"2"'"'"',1)
+        c["baseline_ledger"]={"bytes":len(changed),"sha256":hashlib.sha256(changed).hexdigest()}
+        with self.assertRaisesRegex(PolicyError,"LEDGER_PREFIX_CHANGED"):
+            validate_epoch(c,a,changed,b,g,bi,i,d,budget)
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'        changed=b.replace(b'"'"'"version":"1"'"'"',b'"'"'"version":"2"'"'"',1)
+        with self.assertRaisesRegex(PolicyError,"LEDGER_PREFIX_CHANGED"):
+            validate_epoch(c,a,b,changed,g,bi,i,d,budget)
+'"'"''"'"''"'"'
+assert old in t
+t=t.replace(old,new)
+pf.write_text(p,encoding="utf-8")
+tf.write_text(t,encoding="utf-8")
+# Ensure no earlier direct test left bytecode in this isolated package.
+cache=root/"__pycache__"
+if cache.exists(): shutil.rmtree(cache)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:26:15.732699+00:00 · **UTC completion:** 2026-11-04T13:26:15.769467+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path\\nimport shutil\\nroot=Path(\"evidence/qualification/readiness-budget-epoch-v1\")\\npf=root/\"policy.py\"; tf=root/\"test_policy.py\"; cf=root/\"contract.json\"\\np=pf.read_text()\\nt=tf.read_text()\\nc=__import__(\"json\").loads(cf.read_bytes())\\n# Keep epoch-advance check last so the verifier reports the actual noncontroller/native boundary.\\nblock=\\'\\'\\'    need(old.get(\"generation\", {}).get(\"source_freeze_sha256\") != new.get(\"generation\", {}).get(\"source_freeze_sha256\")\\n         and old.get(\"generation\", {}).get(\"build_manifest_sha256\") != new.get(\"generation\", {}).get(\"build_manifest_sha256\"),\\n         \"COMPAT_EPOCH_NOT_ADVANCED\")\\n\\'\\'\\'\\nassert block in p\\np=p.replace(block,\"\")\\nneedle=\\'\\'\\'    for field in ARTIFACT_FIELDS + PROFILE_FIELDS:\\n        need(old.get(field) == new.get(field), \"COMPAT_ARTIFACT_OR_PROFILE_CHANGED:\" + field)\\n\\'\\'\\'\\naddition=needle+\\'\\'\\'    need(old.get(\"generation\", {}).get(\"source_freeze_sha256\") != new.get(\"generation\", {}).get(\"source_freeze_sha256\")\\n         and old.get(\"generation\", {}).get(\"build_manifest_sha256\") != new.get(\"generation\", {}).get(\"build_manifest_sha256\"),\\n         \"COMPAT_EPOCH_NOT_ADVANCED\")\\n\\'\\'\\'\\nassert needle in p\\np=p.replace(needle,addition)\\n# Actual ledger bytes are the immutable baseline used by the synthetic appended-attempt cases.\\nstart=t.index(\\'def fixture():\\')\\nend=t.index(\\'\\\\\\\\ndef append_two_each\\',start)\\nfixture=\\'\\'\\'def fixture():\\n    contract = copy.deepcopy(CONTRACT)\\n    baseline = (HERE.parents[2] / contract[\"baseline_ledger\"][\"path\"]).read_bytes()\\n    generation = copy.deepcopy(contract[\"generation\"])\\n    deployment = {\"function_name\":generation[\"function_prefix\"]+\"-m10240\",\\n                  \"version\":\"7\",\"package_sha256\":generation[\"worker_package_sha256\"]}\\n    index = {\"schema_version\":1,\"generation\":copy.deepcopy(generation),\\n             \"functions\":[{\"memory_mb\":10240,**deployment,\\n                           \"source_freeze_sha256\":generation[\"source_freeze_sha256\"],\\n                           \"build_manifest_sha256\":generation[\"build_manifest_sha256\"],\\n                           \"telemetry_layer_sha256\":generation[\"telemetry_layer_sha256\"]}]}\\n    budget = {\"global_attempt_ceiling\":15584,\\n              \"effective_allocations\":dict(contract[\"scope\"][\"other_allocations_after\"],readiness=231)}\\n    return contract,copy.deepcopy(APPROVAL),baseline,generation,copy.deepcopy(contract[\"build_identity\"]),index,deployment,budget\\n\\'\\'\\'\\nt=t[:start]+fixture+t[end:]\\nold=\\'\\'\\'        changed=b.replace(b\\'\"version\":\"1\"\\',b\\'\"version\":\"2\"\\',1)\\n        c[\"baseline_ledger\"]={\"bytes\":len(changed),\"sha256\":hashlib.sha256(changed).hexdigest()}\\n        with self.assertRaisesRegex(PolicyError,\"LEDGER_PREFIX_CHANGED\"):\\n            validate_epoch(c,a,changed,b,g,bi,i,d,budget)\\n\\'\\'\\'\\nnew=\\'\\'\\'        changed=b.replace(b\\'\"version\":\"1\"\\',b\\'\"version\":\"2\"\\',1)\\n        with self.assertRaisesRegex(PolicyError,\"LEDGER_PREFIX_CHANGED\"):\\n            validate_epoch(c,a,b,changed,g,bi,i,d,budget)\\n\\'\\'\\'\\nassert old in t\\nt=t.replace(old,new)\\npf.write_text(p,encoding=\"utf-8\")\\ntf.write_text(t,encoding=\"utf-8\")\\n# Ensure no earlier direct test left bytecode in this isolated package.\\ncache=root/\"__pycache__\"\\nif cache.exists(): shutil.rmtree(cache)\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0bf50c7e5bdd4500ae328419d41d0081/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8726a05c16ef4a0cab7030e9d1965a63</summary>
+
+**Why:** Approve exact v3 local qualification review after independent candidate audit and passing focused suites
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib; r=pathlib.Path.cwd(); d=r/"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001"; p=d/"independent-review-template.json"; x=json.loads(p.read_text()); h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert x["status"]=="PENDING_ROOT_REVIEW_V3" and x["candidate_sha256"]=="4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab" and x["validator_sha256"]=="a54b58fc42412e4ff1fec2732a7e3c9e8936fb7142b3ef6501921916cd97da83" and x["issuer_sha256"]=="80d79118ef76e1710e57f8df49db196838e358fac2ff3d5c2279f3c2d0ed06ad"; assert h(r/"evidence/qualification/telemetry-allocation-x86.json")==x["canonical_precondition_sha256"]; audit=r/"evidence/actions/d63759613cef425e82e9643662473a36/terminal.json"; a=json.loads(audit.read_text()); assert a["status"]=="SUCCEEDED" and a["exit_code"]==0; x["status"]="APPROVED_V3"; x["reviewer"]="root with independent agent range_read_recovery audit"; x["independent_audit"]={"terminal_path":audit.relative_to(r).as_posix(),"terminal_sha256":h(audit)}; out=d/"independent-review-approved.json"
+with out.open("x") as f:json.dump(x,f,indent=2,sort_keys=True); f.write("\n")
+print(json.dumps({"review_path":out.relative_to(r).as_posix(),"sha256":h(out),"canonical_written":False,"campaign_admitted":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:26:34.071424+00:00 · **UTC completion:** 2026-11-04T13:26:34.101454+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8726a05c16ef4a0cab7030e9d1965a63/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 310383c3d8d142328bbc4fc7f5e51a91</summary>
+
+**Why:** Issue reviewed current-build local pinned-x86 qualification with history preservation and post-write production guards
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py --candidate evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json --issue evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/independent-review-approved.json bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuance-run-001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:26:45.776192+00:00 · **UTC completion:** 2026-11-04T13:26:53.953884+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py', '--candidate', 'evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json', '--issue', 'evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json', 'evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/independent-review-approved.json', 'bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f', 'evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuance-run-001']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/310383c3d8d142328bbc4fc7f5e51a91/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bec2cce359534bdba6788d4e4deb4c6c</summary>
+
+**Why:** Fix readiness epoch accounting labels and base synthetic append tests on actual pinned ledger; preserve prior test failure receipt
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import shutil,json
+root=Path("evidence/qualification/readiness-budget-epoch-v1")
+pf=root/"policy.py"; tf=root/"test_policy.py"; cf=root/"contract.json"
+p=pf.read_text()
+t=tf.read_text()
+c=json.loads(cf.read_bytes())
+block='"'"''"'"''"'"'    need(old.get("generation", {}).get("source_freeze_sha256") != new.get("generation", {}).get("source_freeze_sha256")
+         and old.get("generation", {}).get("build_manifest_sha256") != new.get("generation", {}).get("build_manifest_sha256"),
+         "COMPAT_EPOCH_NOT_ADVANCED")
+'"'"''"'"''"'"'
+assert block in p
+p=p.replace(block,"")
+needle='"'"''"'"''"'"'    for field in ARTIFACT_FIELDS + PROFILE_FIELDS:
+        need(old.get(field) == new.get(field), "COMPAT_ARTIFACT_OR_PROFILE_CHANGED:" + field)
+'"'"''"'"''"'"'
+assert needle in p
+p=p.replace(needle,needle+block)
+start=t.index('"'"'def fixture():'"'"')
+end=t.index("\n\ndef append_two_each",start)
+fixture='"'"''"'"''"'"'def fixture():
+    contract = copy.deepcopy(CONTRACT)
+    baseline = (HERE.parents[2] / contract["baseline_ledger"]["path"]).read_bytes()
+    generation = copy.deepcopy(contract["generation"])
+    deployment = {"function_name":generation["function_prefix"]+"-m10240",
+                  "version":"7","package_sha256":generation["worker_package_sha256"]}
+    index = {"schema_version":1,"generation":copy.deepcopy(generation),
+             "functions":[{"memory_mb":10240,**deployment,
+                           "source_freeze_sha256":generation["source_freeze_sha256"],
+                           "build_manifest_sha256":generation["build_manifest_sha256"],
+                           "telemetry_layer_sha256":generation["telemetry_layer_sha256"]}]}
+    budget = {"global_attempt_ceiling":15584,
+              "effective_allocations":dict(contract["scope"]["other_allocations_after"],readiness=231)}
+    return contract,copy.deepcopy(APPROVAL),baseline,generation,copy.deepcopy(contract["build_identity"]),index,deployment,budget
+'"'"''"'"''"'"'
+t=t[:start]+fixture+t[end:]
+old='"'"''"'"''"'"'        changed=b.replace(b'"'"'"version":"1"'"'"',b'"'"'"version":"2"'"'"',1)
+        c["baseline_ledger"]={"bytes":len(changed),"sha256":hashlib.sha256(changed).hexdigest()}
+        with self.assertRaisesRegex(PolicyError,"LEDGER_PREFIX_CHANGED"):
+            validate_epoch(c,a,changed,b,g,bi,i,d,budget)
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'        changed=b.replace(b'"'"'"version":"1"'"'"',b'"'"'"version":"2"'"'"',1)
+        with self.assertRaisesRegex(PolicyError,"LEDGER_PREFIX_CHANGED"):
+            validate_epoch(c,a,b,changed,g,bi,i,d,budget)
+'"'"''"'"''"'"'
+assert old in t
+t=t.replace(old,new)
+pf.write_text(p,encoding="utf-8")
+tf.write_text(t,encoding="utf-8")
+cache=root/"__pycache__"
+if cache.exists(): shutil.rmtree(cache)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:26:52.169159+00:00 · **UTC completion:** 2026-11-04T13:26:52.198486+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bec2cce359534bdba6788d4e4deb4c6c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d19866bdea9749109fd00b0dcc4085e7</summary>
+
+**Why:** Run isolated readiness epoch synthetic and actual-ledger verifier tests with bytecode writes disabled
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1 -p test_policy.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:27:10.945599+00:00 · **UTC completion:** 2026-11-04T13:27:11.037447+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/readiness-budget-epoch-v1', '-p', 'test_policy.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d19866bdea9749109fd00b0dcc4085e7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0672b82699764987b59f901c4ffdf915</summary>
+
+**Why:** Fix readiness epoch verifier/test ordering from preserved failed run and retain truthful baseline labels
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+root=Path("evidence/qualification/readiness-budget-epoch-v1")
+pf=root/"policy.py";tf=root/"test_policy.py"
+p=pf.read_text();t=tf.read_text()
+p=p.replace('"'"''"'"''"'"'    need(scope.get("baseline_current_campaign_dispatch_count") == 50
+         and scope.get("baseline_current_build_dispatches") == 0, "BASELINE_BUILD_DISPATCH_COUNT")
+    need(contract.get("scientific_qualification_reuse") is False, "SCIENTIFIC_REUSE_FORBIDDEN")
+    scope = contract.get("scope")
+    need(isinstance(scope, dict), "SCOPE_MISSING")'"'"''"'"''"'"',
+'"'"''"'"''"'"'    need(contract.get("scientific_qualification_reuse") is False, "SCIENTIFIC_REUSE_FORBIDDEN")
+    scope = contract.get("scope")
+    need(isinstance(scope, dict), "SCOPE_MISSING")
+    need(scope.get("baseline_current_campaign_dispatch_count") == 50
+         and scope.get("baseline_current_build_dispatches") == 0, "BASELINE_BUILD_DISPATCH_COUNT")'"'"''"'"''"'"')
+t=t.replace('"'"'with self.assertRaisesRegex(PolicyError,"APPROVAL_BINDING:scope"):'"'"',
+            '"'"'with self.assertRaisesRegex(PolicyError,"APPROVAL_RECORD_CANONICAL_HASH"):'"'"')
+t=t.replace('"'"'artifact=copy.deepcopy(base);artifact["source_map"]={"python/controller.py":"b"*64}'"'"',
+            '"'"'artifact=copy.deepcopy(base);artifact["source_map"]={"config/campaign.json":h,"python/controller.py":"b"*64}'"'"')
+t=t.replace('"'"'with self.assertRaisesRegex(PolicyError,"BASELINE_HASH"):'"'"', '"'"'with self.assertRaisesRegex(PolicyError,"BASELINE_(HASH|LENGTH)"):'"'"')
+pf.write_text(p,encoding="utf-8");tf.write_text(t,encoding="utf-8")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:27:58.944564+00:00 · **UTC completion:** 2026-11-04T13:27:58.986283+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0672b82699764987b59f901c4ffdf915/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f235597bb5984b949eb2456ee5664ce4</summary>
+
+**Why:** Run isolated readiness epoch synthetic and actual-ledger verifier test suite after fixes
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1 -p test_policy.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:28:08.051930+00:00 · **UTC completion:** 2026-11-04T13:28:09.994697+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f235597bb5984b949eb2456ee5664ce4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d16172c227d47bcafeeb0404eb68267</summary>
+
+**Why:** Isolate legacy test-view hardlink without changing live frozen configuration bytes or weakening issuer private-file guard
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,hashlib,json,os,stat,uuid; r=pathlib.Path.cwd(); live=r/"config/campaign.json"; alias=r/"evidence/qualification/output-role-promotion-windowed-v2/rootview/config/campaign.json"; a=live.lstat(); b=alias.lstat(); assert stat.S_ISREG(a.st_mode) and stat.S_ISREG(b.st_mode) and (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino) and a.st_nlink==2; raw=live.read_bytes(); sha=hashlib.sha256(raw).hexdigest(); assert sha=="68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"; temp=alias.parent/(".independent-config-"+uuid.uuid4().hex)
+with temp.open("xb") as f:f.write(raw); f.flush(); os.fsync(f.fileno())
+os.chmod(temp,stat.S_IMODE(b.st_mode)); os.utime(temp,ns=(b.st_atime_ns,b.st_mtime_ns)); assert (alias.lstat().st_dev,alias.lstat().st_ino)==(a.st_dev,a.st_ino); os.replace(temp,alias); assert live.stat().st_ino==a.st_ino and live.stat().st_nlink==1 and alias.stat().st_nlink==1; assert live.read_bytes()==raw==alias.read_bytes(); receipt={"status":"LEGACY_TEST_VIEW_HARDLINK_ISOLATED_EXACT_BYTES_PRESERVED","live_path":live.relative_to(r).as_posix(),"view_path":alias.relative_to(r).as_posix(),"sha256":sha,"bytes":len(raw),"original_live_inode":a.st_ino,"final_live_inode":live.stat().st_ino,"final_view_inode":alias.stat().st_ino,"live_config_bytes_changed":False,"issuer_guard_changed":False}; p=r/"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/config-view-isolation-v1.json"
+with p.open("x") as f:json.dump(receipt,f,indent=2);f.write("\n")
+print(json.dumps(receipt))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:28:28.730424+00:00 · **UTC completion:** 2026-11-04T13:28:28.757708+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d16172c227d47bcafeeb0404eb68267/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d764abe357ac476dbcb733967dd16c73</summary>
+
+**Why:** Retry reviewed local qualification issuance after exact-byte legacy-view isolation; preserve first refusal
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py --candidate evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json --issue evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/independent-review-approved.json bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuance-run-002
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:28:41.955996+00:00 · **UTC completion:** 2026-11-04T13:28:50.258969+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d764abe357ac476dbcb733967dd16c73/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2618b8dedb3d4dc28dfe9d44cda1bce2</summary>
+
+**Why:** Add exact current evidence joins, zero-current-build baseline check, and controller-only epoch transition test
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib
+root=Path("evidence/qualification/readiness-budget-epoch-v1")
+pf=root/"policy.py";tf=root/"test_policy.py"
+p=pf.read_text();t=tf.read_text()
+needle='"'"''"'"''"'"'    need(contract.get("baseline_ledger", {}).get("sha256") == BASELINE_LEDGER_SHA256
+         and contract.get("baseline_ledger", {}).get("bytes") == BASELINE_LEDGER_BYTES, "BASELINE_LEDGER_BINDING")
+'"'"''"'"''"'"'
+add=needle+'"'"''"'"''"'"'    expected_refs = {
+        "budget_policy_source":("python/budget_policy.py","0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"),
+        "campaign_config":("config/campaign.json","68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"),
+        "current_source_freeze":("evidence/source/freeze.json",BASELINE_IDENTITY["source_freeze_sha256"]),
+        "current_build_manifest":("evidence/build/manifest.json",BASELINE_IDENTITY["build_manifest_sha256"]),
+        "readiness_ledger":("evidence/raw/readiness.jsonl",BASELINE_LEDGER_SHA256),
+        "historical_r10_budget_snapshot":("evidence/budget/r10-readiness-allocation-amendment.json","2ff4563edc82ea41eed43716ed6ed80e493431c0e3ee937d6e3978709b147d75"),
+        "direct_r10_plus_60_approval":("evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json","3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"),
+        "telemetry_allocation_contract":("config/telemetry-allocation-contract-v2.json","a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"),
+        "configured_within_global_decision_ref":("evidence/decisions/r10-within-global-reallocation-proposed.json","075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"),
+    }
+    refs=contract.get("input_refs",{})
+    need(all(refs.get(key,{}).get("path")==path and refs.get(key,{}).get("sha256")==digest
+             for key,(path,digest) in expected_refs.items()), "INPUT_EVIDENCE_BINDING")
+'"'"''"'"''"'"'
+assert needle in p
+p=p.replace(needle,add)
+needle='"'"''"'"''"'"'    need(dict(base_counts) == scope["baseline_current_campaign_dispatches"], "BASELINE_CELL_COUNTS")
+'"'"''"'"''"'"'
+add=needle+'"'"''"'"''"'"'    current_package=contract["generation"]["worker_package_sha256"]
+    current_prefix=contract["generation"]["function_prefix"]
+    baseline_current_build=sum(
+        row.get("deployment_identity",{}).get("package_sha256")==current_package
+        or str(row.get("deployment_identity",{}).get("function_name","")).startswith(current_prefix)
+        for row in base_dispatches.values())
+    need(baseline_current_build == scope["baseline_current_build_dispatches"] == 0,
+         "CURRENT_BUILD_BASELINE_COUNT")
+'"'"''"'"''"'"'
+assert needle in p
+p=p.replace(needle,add)
+# Add source-epoch transition case, verifying old/new generation joins and strict no-gate reuse.
+insert='"'"''"'"''"'"'
+    def test_controller_epoch_transition_keeps_native_bytes_and_requires_new_generation(self):
+        c,a,b,oldgen,oldbuild,index,olddeploy,budget=fixture()
+        base="harsh-lambda-granular-v3-r10"
+        old={"source_map":{"python/controller.py":"1"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,
+             "generation":{**oldgen,"generation_index_sha256":"f"*64},
+             "scientific_qualification_reuse":False,
+             **oldbuild}
+        newgen={**oldgen,
+                "source_freeze_sha256":"1"*64,
+                "build_manifest_sha256":"2"*64,
+                "function_prefix":base+"-g111111111111-22222222"}
+        newbuild={**oldbuild,"source_freeze_sha256":"1"*64,"build_manifest_sha256":"2"*64}
+        new={"source_map":{"python/controller.py":"3"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":{**newgen,"generation_index_sha256":"e"*64},
+             "scientific_qualification_reuse":False,"requalification_required":True,**newbuild}
+        newdeploy={"function_name":newgen["function_prefix"]+"-m10240",
+                   "version":"9","package_sha256":newgen["worker_package_sha256"]}
+        newindex={"schema_version":1,"generation":newgen,"functions":[{"memory_mb":10240,**newdeploy,
+                   "source_freeze_sha256":newgen["source_freeze_sha256"],
+                   "build_manifest_sha256":newgen["build_manifest_sha256"],
+                   "telemetry_layer_sha256":newgen["telemetry_layer_sha256"]}]}
+        transition={"old":old,"new":new,"changed_paths":["python/controller.py"]}
+        result=validate_epoch(c,a,b,b, newgen,newbuild,newindex,newdeploy,budget,transition)
+        self.assertEqual(result["generation"],newgen)
+        self.assertFalse(result["scientific_qualification_reuse"])
+'"'"''"'"''"'"'
+t=t.replace('"'"'    def test_actual_pinned_baseline_ledger_matches_contract(self):'"'"',insert+'"'"'\n    def test_actual_pinned_baseline_ledger_matches_contract(self):'"'"')
+pf.write_text(p,encoding="utf-8");tf.write_text(t,encoding="utf-8")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:29:13.990552+00:00 · **UTC completion:** 2026-11-04T13:29:14.016127+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2618b8dedb3d4dc28dfe9d44cda1bce2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 718c516f523c48bb83e3be07a28cbda0</summary>
+
+**Why:** Run readiness budget epoch tests against actual pinned ledger and synthetic limit and generation cases
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1 -p test_policy.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:29:21.963163+00:00 · **UTC completion:** 2026-11-04T13:29:24.086649+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/readiness-budget-epoch-v1', '-p', 'test_policy.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/718c516f523c48bb83e3be07a28cbda0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9794cac657294e96a034a4496806f7ff</summary>
+
+**Why:** Independently check issued canonical local qualification with active production guards; no deployment or query
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,pathlib,json,hashlib; r=pathlib.Path.cwd(); sys.path.insert(0,str(r/"python")); import campaign; cfg=json.loads((r/"config/campaign.json").read_text()); alloc=json.loads((r/"config/telemetry-allocation-contract-v2.json").read_text()); campaign.telemetry_resource_contract(cfg,r); campaign.require_telemetry_allocation_qualification(r,alloc); p=r/"evidence/qualification/telemetry-allocation-x86.json"; assert hashlib.sha256(p.read_bytes()).hexdigest()=="6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348"; print(json.dumps({"status":"CURRENT_CANONICAL_LOCAL_QUALIFICATION_PRODUCTION_GUARDS_PASS","main_campaign_admitted":False,"cloud_called":False}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:29:33.760629+00:00 · **UTC completion:** 2026-11-04T13:29:33.844721+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9794cac657294e96a034a4496806f7ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2d0c1dd3d73740b48a29854b5c3ae256</summary>
+
+**Why:** Commit issued current-build local qualification, exact prior receipt and review/issuance evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,subprocess,re; r=pathlib.Path.cwd(); b="evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3"; files=["evidence/qualification/telemetry-allocation-x86.json","evidence/qualification/history/telemetry-allocation-x86.797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe.json",b+"/review-run-001/independent-review-approved.json",b+"/config-view-isolation-v1.json",b+"/issuance-run-002/issuance-started.json",b+"/issuance-run-002/issuance-complete.json"]; ids=["8726a05c16ef4a0cab7030e9d1965a63","310383c3d8d142328bbc4fc7f5e51a91","6d16172c227d47bcafeeb0404eb68267","d764abe357ac476dbcb733967dd16c73","9794cac657294e96a034a4496806f7ff","d63759613cef425e82e9643662473a36"]
+for aid in ids:
+ for f in ("started.json","terminal.json","command.stdout.log","command.stderr.log"):
+  p=r/"evidence/actions"/aid/f
+  if p.is_file():files.append(p.relative_to(r).as_posix())
+assert subprocess.check_output(["git","branch","--show-current"],text=True).strip()=="codex/lambda-granular-v3-r10"; assert not subprocess.check_output(["git","diff","--cached","--name-only"],text=True).strip(); secret=re.compile(r"(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|-----BEGIN .*PRIVATE KEY-----)"); assert all(not secret.search((r/f).read_text()) for f in files); subprocess.run(["git","add","-f","--",*files],check=True); subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","commit","-m","Record current-build local x86 qualification issuance"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:30:12.543584+00:00 · **UTC completion:** 2026-11-04T13:30:12.800168+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2d0c1dd3d73740b48a29854b5c3ae256/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4da610e3ee834b729b8ba9d4ee0478ba</summary>
+
+**Why:** Push verified current-build local qualification milestone to research branch
+
+**Command:**
+
+~~~sh
+git -c gc.auto=0 -c maintenance.auto=false push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:30:25.739240+00:00 · **UTC completion:** 2026-11-04T13:30:29.904651+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4da610e3ee834b729b8ba9d4ee0478ba/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 07fc13e52dce4a6ca20c0b84e0e638e9</summary>
+
+**Why:** Align compatibility transition identity with generation-index object verification; fix isolated successor epoch test
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+pf=Path("evidence/qualification/readiness-budget-epoch-v1/policy.py")
+tf=Path("evidence/qualification/readiness-budget-epoch-v1/test_policy.py")
+p=pf.read_text();t=tf.read_text()
+p=p.replace('"'"''"'"''"'"'        required = ("source_freeze_sha256", "build_manifest_sha256", "worker_package_sha256",
+                    "telemetry_layer_sha256", "function_prefix", "generation_index_sha256")
+        need(all(isinstance(gen.get(k), str) and gen[k] for k in required), "COMPAT_" + label + "_GENERATION_FIELDS")
+        for field in required[:-2]:
+            need(is_sha(gen[field]), "COMPAT_" + label + "_GENERATION_HASH:" + field)'"'"''"'"''"'"',
+'"'"''"'"''"'"'        required = ("source_freeze_sha256", "build_manifest_sha256", "worker_package_sha256",
+                    "telemetry_layer_sha256", "function_prefix")
+        need(all(isinstance(gen.get(k), str) and gen[k] for k in required), "COMPAT_" + label + "_GENERATION_FIELDS")
+        for field in required[:-1]:
+            need(is_sha(gen[field]), "COMPAT_" + label + "_GENERATION_HASH:" + field)'"'"''"'"''"'"')
+p=p.replace('"'"''"'"''"'"'        need(old_side.get("generation") == expected_generation, "COMPATIBILITY_OLD_GENERATION")
+        need({k:old_side.get(k) for k in expected_build} == expected_build, "COMPATIBILITY_OLD_BUILD")
+        need(new_side.get("generation") == active_generation, "COMPATIBILITY_NEW_GENERATION")'"'"''"'"''"'"',
+'"'"''"'"''"'"'        need({k:old_side.get("generation",{}).get(k) for k in expected_generation} == expected_generation,
+             "COMPATIBILITY_OLD_GENERATION")
+        need({k:old_side.get(k) for k in expected_build} == expected_build, "COMPATIBILITY_OLD_BUILD")
+        need({k:new_side.get("generation",{}).get(k) for k in active_generation} == active_generation,
+             "COMPATIBILITY_NEW_GENERATION")'"'"''"'"''"'"')
+tf=t.read_text() if False else None
+# Remove the index digest member from compatibility synthetic identities; actual index object is validated separately.
+t=t.replace('"'"''"'"''"'"'                    "telemetry_layer_sha256":"e"*64,"function_prefix":base+"-g"+f[:12]+"-"+b[:8],
+                    "generation_index_sha256":"f"*64}'"'"''"'"''"'"',
+'"'"''"'"''"'"'                    "telemetry_layer_sha256":"e"*64,"function_prefix":base+"-g"+f[:12]+"-"+b[:8]}'"'"''"'"''"'"')
+t=t.replace('"'"''"'"''"'"'old={"source_map":{"python/controller.py":"1"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,
+             "generation":{**oldgen,"generation_index_sha256":"f"*64},'"'"''"'"''"'"',
+'"'"''"'"''"'"'old={"source_map":{"python/controller.py":"1"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,
+             "generation":oldgen,'"'"''"'"''"'"')
+t=t.replace('"'"''"'"''"'"'new={"source_map":{"python/controller.py":"3"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":{**newgen,"generation_index_sha256":"e"*64},'"'"''"'"''"'"',
+'"'"''"'"''"'"'new={"source_map":{"python/controller.py":"3"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":newgen,'"'"''"'"''"'"')
+pf.write_text(p,encoding="utf-8");tf.write_text(t,encoding="utf-8")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:30:26.143853+00:00 · **UTC completion:** 2026-11-04T13:30:26.177001+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path\\npf=Path(\"evidence/qualification/readiness-budget-epoch-v1/policy.py\")\\ntf=Path(\"evidence/qualification/readiness-budget-epoch-v1/test_policy.py\")\\np=pf.read_text();t=tf.read_text()\\np=p.replace(\\'\\'\\'        required = (\"source_freeze_sha256\", \"build_manifest_sha256\", \"worker_package_sha256\",\\n                    \"telemetry_layer_sha256\", \"function_prefix\", \"generation_index_sha256\")\\n        need(all(isinstance(gen.get(k), str) and gen[k] for k in required), \"COMPAT_\" + label + \"_GENERATION_FIELDS\")\\n        for field in required[:-2]:\\n            need(is_sha(gen[field]), \"COMPAT_\" + label + \"_GENERATION_HASH:\" + field)\\'\\'\\',\\n\\'\\'\\'        required = (\"source_freeze_sha256\", \"build_manifest_sha256\", \"worker_package_sha256\",\\n                    \"telemetry_layer_sha256\", \"function_prefix\")\\n        need(all(isinstance(gen.get(k), str) and gen[k] for k in required), \"COMPAT_\" + label + \"_GENERATION_FIELDS\")\\n        for field in required[:-1]:\\n            need(is_sha(gen[field]), \"COMPAT_\" + label + \"_GENERATION_HASH:\" + field)\\'\\'\\')\\np=p.replace(\\'\\'\\'        need(old_side.get(\"generation\") == expected_generation, \"COMPATIBILITY_OLD_GENERATION\")\\n        need({k:old_side.get(k) for k in expected_build} == expected_build, \"COMPATIBILITY_OLD_BUILD\")\\n        need(new_side.get(\"generation\") == active_generation, \"COMPATIBILITY_NEW_GENERATION\")\\'\\'\\',\\n\\'\\'\\'        need({k:old_side.get(\"generation\",{}).get(k) for k in expected_generation} == expected_generation,\\n             \"COMPATIBILITY_OLD_GENERATION\")\\n        need({k:old_side.get(k) for k in expected_build} == expected_build, \"COMPATIBILITY_OLD_BUILD\")\\n        need({k:new_side.get(\"generation\",{}).get(k) for k in active_generation} == active_generation,\\n             \"COMPATIBILITY_NEW_GENERATION\")\\'\\'\\')\\ntf=t.read_text() if False else None\\n# Remove the index digest member from compatibility synthetic identities; actual index object is validated separately.\\nt=t.replace(\\'\\'\\'                    \"telemetry_layer_sha256\":\"e\"*64,\"function_prefix\":base+\"-g\"+f[:12]+\"-\"+b[:8],\\n                    \"generation_index_sha256\":\"f\"*64}\\'\\'\\',\\n\\'\\'\\'                    \"telemetry_layer_sha256\":\"e\"*64,\"function_prefix\":base+\"-g\"+f[:12]+\"-\"+b[:8]}\\'\\'\\')\\nt=t.replace(\\'\\'\\'old={\"source_map\":{\"python/controller.py\":\"1\"*64},\\n             \"worker_input_map\":{\"src/lib.rs\":\"a\"*64},\\n             \"function_base\":base,\\n             \"generation\":{**oldgen,\"generation_index_sha256\":\"f\"*64},\\'\\'\\',\\n\\'\\'\\'old={\"source_map\":{\"python/controller.py\":\"1\"*64},\\n             \"worker_input_map\":{\"src/lib.rs\":\"a\"*64},\\n             \"function_base\":base,\\n             \"generation\":oldgen,\\'\\'\\')\\nt=t.replace(\\'\\'\\'new={\"source_map\":{\"python/controller.py\":\"3\"*64},\\n             \"worker_input_map\":{\"src/lib.rs\":\"a\"*64},\\n             \"function_base\":base,\"generation\":{**newgen,\"generation_index_sha256\":\"e\"*64},\\'\\'\\',\\n\\'\\'\\'new={\"source_map\":{\"python/controller.py\":\"3\"*64},\\n             \"worker_input_map\":{\"src/lib.rs\":\"a\"*64},\\n             \"function_base\":base,\"generation\":newgen,\\'\\'\\')\\npf.write_text(p,encoding=\"utf-8\");tf.write_text(t,encoding=\"utf-8\")\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/07fc13e52dce4a6ca20c0b84e0e638e9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0bbd316477b946bc9f146bf201c9ab92</summary>
+
+**Why:** Fix compatibility transition test generation shape following recorded patch failure
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+test_file=Path("evidence/qualification/readiness-budget-epoch-v1/test_policy.py")
+t=test_file.read_text()
+t=t.replace('"'"''"'"''"'"'                    "telemetry_layer_sha256":"e"*64,"function_prefix":base+"-g"+f[:12]+"-"+b[:8],
+                    "generation_index_sha256":"f"*64}'"'"''"'"''"'"',
+'"'"''"'"''"'"'                    "telemetry_layer_sha256":"e"*64,"function_prefix":base+"-g"+f[:12]+"-"+b[:8]}'"'"''"'"''"'"')
+t=t.replace('"'"''"'"''"'"'old={"source_map":{"python/controller.py":"1"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,
+             "generation":{**oldgen,"generation_index_sha256":"f"*64},'"'"''"'"''"'"',
+'"'"''"'"''"'"'old={"source_map":{"python/controller.py":"1"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,
+             "generation":oldgen,'"'"''"'"''"'"')
+t=t.replace('"'"''"'"''"'"'new={"source_map":{"python/controller.py":"3"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":{**newgen,"generation_index_sha256":"e"*64},'"'"''"'"''"'"',
+'"'"''"'"''"'"'new={"source_map":{"python/controller.py":"3"*64},
+             "worker_input_map":{"src/lib.rs":"a"*64},
+             "function_base":base,"generation":newgen,'"'"''"'"''"'"')
+test_file.write_text(t,encoding="utf-8")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:30:54.966704+00:00 · **UTC completion:** 2026-11-04T13:30:54.991107+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0bbd316477b946bc9f146bf201c9ab92/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 28f40a50bea642f6ab63aeec3ff9e7af</summary>
+
+**Why:** Run final isolated readiness epoch suite including source-epoch native-equivalence bridge and actual ledger baseline
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1 -p test_policy.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:31:02.029823+00:00 · **UTC completion:** 2026-11-04T13:31:04.153541+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/readiness-budget-epoch-v1', '-p', 'test_policy.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/28f40a50bea642f6ab63aeec3ff9e7af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 597509fce6b446b7856cd5f310e01cb1</summary>
+
+**Why:** Use verified successor generation identity for index validation in controller-only transition
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/readiness-budget-epoch-v1/policy.py")
+s=p.read_text()
+needle='"'"''"'"''"'"'        need(transition.get("scientific_qualification_reuse") is False, "SCIENTIFIC_REUSE_FORBIDDEN")
+    need(generation_index.get("schema_version") == 1 and generation_index.get("generation") == expected_generation,
+'"'"''"'"''"'"'
+replacement='"'"''"'"''"'"'        need(transition.get("scientific_qualification_reuse") is False, "SCIENTIFIC_REUSE_FORBIDDEN")
+        expected_generation = active_generation
+    need(generation_index.get("schema_version") == 1 and generation_index.get("generation") == expected_generation,
+'"'"''"'"''"'"'
+assert needle in s
+p.write_text(s.replace(needle,replacement),encoding="utf-8")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:31:28.340208+00:00 · **UTC completion:** 2026-11-04T13:31:28.364302+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/597509fce6b446b7856cd5f310e01cb1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 525b510acd50482188266a1258cc2afe</summary>
+
+**Why:** Verify final isolated readiness epoch boundaries and actual baseline ledger
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1 -p test_policy.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:31:36.640436+00:00 · **UTC completion:** 2026-11-04T13:31:38.856132+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/525b510acd50482188266a1258cc2afe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ad6405eb13f047049e4df70d7d70b97a</summary>
+
+**Why:** Require fixed complete source compatibility and full build identity schemas before epoch admission
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/readiness-budget-epoch-v1/policy.py")
+s=p.read_text()
+s=s.replace('"'"''"'"''"'"'        need(all(isinstance(gen.get(k), str) and gen[k] for k in required), "COMPAT_" + label + "_GENERATION_FIELDS")
+        for field in required[:-1]:'"'"''"'"''"'"',
+'"'"''"'"''"'"'        need(set(gen) == set(required), "COMPAT_" + label + "_GENERATION_FIELDS")
+        need(all(isinstance(gen.get(k), str) and gen[k] for k in required), "COMPAT_" + label + "_GENERATION_FIELDS")
+        for field in required[:-1]:'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'        need(new_side.get("generation") == active_generation, "COMPATIBILITY_NEW_GENERATION")'"'"''"'"''"'"',
+'"'"''"'"''"'"'        need(new_side.get("generation") == active_generation, "COMPATIBILITY_NEW_GENERATION")'"'"''"'"''"'"')
+# Verify the transition binds the complete expected build-identity shape, not a caller-selected subset.
+s=s.replace('"'"''"'"''"'"'        need({k:old_side.get(k) for k in expected_build} == expected_build, "COMPATIBILITY_OLD_BUILD")
+        need({k:new_side.get(k) for k in active_build_identity} == active_build_identity, "COMPATIBILITY_NEW_BUILD")'"'"''"'"''"'"',
+'"'"''"'"''"'"'        need(set(expected_build) == set(active_build_identity), "ACTIVE_BUILD_IDENTITY_FIELDS")
+        need({k:old_side.get(k) for k in expected_build} == expected_build
+             and set(k for k in old_side if k in expected_build) == set(expected_build), "COMPATIBILITY_OLD_BUILD")
+        need({k:new_side.get(k) for k in active_build_identity} == active_build_identity
+             and set(k for k in new_side if k in active_build_identity) == set(active_build_identity), "COMPATIBILITY_NEW_BUILD")'"'"''"'"''"'"')
+p.write_text(s,encoding="utf-8")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:32:52.460507+00:00 · **UTC completion:** 2026-11-04T13:32:52.481889+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ad6405eb13f047049e4df70d7d70b97a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0ace81bacce145bb9f190f60a5c42abc</summary>
+
+**Why:** Freeze final readiness budget epoch candidate with passing actual-ledger and synthetic boundary tests
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1 -p test_policy.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:33:03.874421+00:00 · **UTC completion:** 2026-11-04T13:33:05.879392+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0ace81bacce145bb9f190f60a5c42abc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 86843dff1bef47bb8354bbd8635054a4</summary>
+
+**Why:** Update canonical journal and phase-plan status after actual local pinned-x86 qualification issuance; preserve previous text as historical
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib
+base=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3'"'"')
+journal=base/'"'"'ENGINEERING-JOURNAL.md'"'"'
+plan=base/'"'"'SHYAM-NEXT-PHASE-PLAN.md'"'"'
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+expected={'"'"'journal'"'"':'"'"'f1c48dcfb9ce9c282fd8993bb5e2805d9619eba943250db590f7968b7c50383d'"'"','"'"'plan'"'"':'"'"'8ff51dc16fbd65d4d8500c02bd604f9689a4c23e3f1bc647f0cd86802ecd445e'"'"'}
+assert sha(journal)==expected['"'"'journal'"'"'], ('"'"'journal changed'"'"',sha(journal))
+assert sha(plan)==expected['"'"'plan'"'"'], ('"'"'plan changed'"'"',sha(plan))
+j=journal.read_text()
+marker='"'"'<!-- CURRENT ENGINEERING STATE BEGIN -->'"'"'
+start=j.index(marker)+len(marker)
+end=j.index('"'"'\\n\\n## Current state'"'"',start)
+oldtop=j[start:end].strip()
+newtop='"'"''"'"''"'"'
+
+**Latest verified checkpoint — 2026-11-04 19:05 IST:** Local pinned-x86 telemetry-allocation qualification has been issued. Canonical receipt evidence/qualification/telemetry-allocation-x86.json SHA-256 is 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348, bound to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. Issuance action d764abe357ac476dbcb733967dd16c73 returned LOCAL_PINNED_X86_QUALIFICATION_ISSUED_NOT_CAMPAIGN_ADMISSION; main campaign admission remains false. The initial issue action 310383c3d8d142328bbc4fc7f5e51a91 refused config/campaign.json because the legacy test view made it non-private (nlink=2), before canonical mutation. Action 6d16172c227d47bcafeeb0404eb68267 isolated that legacy view, preserving the live config SHA 68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da, live inode and bytes; the issuer guard was unchanged. The reviewed retry then issued the receipt. This establishes the local pinned-x86 qualification only. It does not admit or deploy the Lambda campaign, authorize a query, or establish campaign results. The next approved budget is 231 attempts for isolated policy/integration work and the source epoch. Do not reuse the old deployment until the final source is fixed and the required deployment/readiness gates are current. The reserve remains unopened.
+
+### Previous checkpoint, retained verbatim
+
+<<OLDTOP>>
+
+<!-- CURRENT ENGINEERING STATE END -->'"'"''"'"''"'"'
+newtop=newtop.replace('"'"'<<OLDTOP>>'"'"',oldtop)
+j=j[:start]+newtop+j[end:]
+j=j.replace('"'"'## Current state'"'"','"'"'## Historical context before local qualification issuance'"'"',1)
+entry='"'"''"'"''"'"'
+
+2026-11-04T13:35:36Z: Issued local pinned-x86 telemetry-allocation qualification after resolving an issuer privacy precondition without changing the live campaign config or issuer guard. First issue action 310383c3d8d142328bbc4fc7f5e51a91 refused NOT_PRIVATE_REGULAR_FILE:config/campaign.json (nlink=2) before canonical mutation. Alias-isolation action 6d16172c227d47bcafeeb0404eb68267 preserved the live file'"'"'s SHA-256 68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da, inode 113530940, and bytes, reducing the live link count to one; issuer_guard_changed=false. Reviewed issuance retry action d764abe357ac476dbcb733967dd16c73 succeeded with status LOCAL_PINNED_X86_QUALIFICATION_ISSUED_NOT_CAMPAIGN_ADMISSION. Canonical receipt SHA-256 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348; candidate SHA-256 4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab; review SHA-256 bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f; preserved prior canonical history SHA-256 797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe. Receipt is pinned to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. This is local qualification, not main-campaign admission: no deployment or query dispatch is authorized by this receipt, old deployment identity remains stale until final source is fixed and current deployment/readiness gates pass, and reserve remains unopened. Next approved budget: 231 attempts for isolated policy/integration work plus the source epoch. No overall completion percentage is asserted.
+'"'"''"'"''"'"'
+assert '"'"'2026-11-04T13:35:36Z: Issued local pinned-x86 telemetry-allocation qualification'"'"' not in j
+j+=entry
+journal.write_text(j)
+p=plan.read_text()
+old='"'"''"'"''"'"'The new R10 campaign has not run on Lambda. Its instrumentation and local qualification are still in progress. The strict 64 MiB total telemetry-memory requirement is not yet demonstrated, so deployment and benchmark dispatch remain gated. This note describes the planned work; it does not report new campaign results.'"'"''"'"''"'"'
+assert old in p
+new='"'"''"'"''"'"'Local pinned-x86 telemetry-allocation qualification is issued: canonical receipt SHA-256 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348, bound to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. This local receipt does not admit the main Lambda campaign. No new deployment or campaign query is authorized by it; the old deployment must not be reused until the final source is fixed and the required deployment/readiness gates are current. The next approved budget is 231 attempts for isolated policy/integration work plus the source epoch. No overall completion percentage is claimed. The reserve remains unopened.
+
+### Previous status, retained verbatim
+
+The new R10 campaign has not run on Lambda. Its instrumentation and local qualification are still in progress. The strict 64 MiB total telemetry-memory requirement is not yet demonstrated, so deployment and benchmark dispatch remain gated. This note describes the planned work; it does not report new campaign results.'"'"''"'"''"'"'
+p=p.replace(old,new,1)
+plan.write_text(p)
+print('"'"'journal_sha256'"'"',sha(journal),'"'"'journal_bytes'"'"',journal.stat().st_size)
+print('"'"'plan_sha256'"'"',sha(plan),'"'"'plan_bytes'"'"',plan.stat().st_size)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:37:38.538488+00:00 · **UTC completion:** 2026-11-04T13:37:38.684866+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/86843dff1bef47bb8354bbd8635054a4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 45dd3837b7b947a1ae08e7d71777173e</summary>
+
+**Why:** Preserve exact pre-integration source identity for approved readiness budget epoch controller-only change
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,hashlib,pathlib,os; r=pathlib.Path("."); ps=["python/budget_policy.py","python/controller.py","python/archive.py","python/campaign.py"]; rows=[]; f=json.loads((r/"evidence/source/freeze.json").read_text()); arts={x["path"]:x for x in f["artifacts"]};
+for p in ps:
+ b=(r/p).read_bytes(); h=hashlib.sha256(b).hexdigest(); assert arts[p]["sha256"]==h and arts[p]["bytes"]==len(b); c=r/"evidence/source/objects"/h; assert hashlib.sha256(c.read_bytes()).hexdigest()==h; rows.append({"path":p,"bytes":len(b),"sha256":h,"cas_path":str(c.relative_to(r))})
+out={"schema":"controller-source-preintegration-history-v1","status":"PRESERVED_BEFORE_READINESS_EPOCH_INTEGRATION","freeze_sha256":hashlib.sha256((r/"evidence/source/freeze.json").read_bytes()).hexdigest(),"files":rows,"config_sql_rust_edited":False}; p=r/"evidence/source/history/readiness-budget-epoch-preintegration-v1.json"; p.parent.mkdir(parents=True,exist_ok=True); fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o444); os.write(fd,(json.dumps(out,sort_keys=True,indent=2)+"\n").encode()); os.fsync(fd); os.close(fd); print(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:38:38.921899+00:00 · **UTC completion:** 2026-11-04T13:38:38.995270+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/45dd3837b7b947a1ae08e7d71777173e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b74119d4a52448cca24d71c87c04c7ec</summary>
+
+**Why:** Create versioned production readiness epoch policy inputs and close independent strict-type and deployment-index review findings
+
+**Command:**
+
+~~~sh
+python3 -c 'import pathlib,shutil,json,hashlib; r=pathlib.Path("."); src=r/"evidence/qualification/readiness-budget-epoch-v1"; dst=r/"python"; shutil.copyfile(src/"policy.py",dst/"readiness_budget_epoch_policy.py"); shutil.copyfile(src/"contract.json",dst/"readiness_budget_epoch_contract.json"); shutil.copyfile(src/"approval-record.json",dst/"readiness_budget_epoch_approval.json"); p=dst/"readiness_budget_epoch_policy.py"; s=p.read_text(); old="    need(scope.get(\"baseline_current_campaign_dispatch_count\") == 50\n         and scope.get(\"baseline_current_build_dispatches\") == 0, \"BASELINE_BUILD_DISPATCH_COUNT\")"; new="    numeric_scope_fields = (\"baseline_current_campaign_dispatch_count\", \"baseline_current_build_dispatches\", \"cell_count\", \"historical_readiness_dispatches\", \"charged_before\", \"max_additional_per_cell\", \"max_new_build_dispatches\", \"shared_ceiling_before\", \"shared_ceiling_after\", \"global_attempt_ceiling_before\", \"global_attempt_ceiling_after\")\n    need(all(type(scope.get(name)) is int for name in numeric_scope_fields), \"SCOPE_NUMERIC_TYPES\")\n    need(scope.get(\"baseline_current_campaign_dispatch_count\") == 50\n         and scope.get(\"baseline_current_build_dispatches\") == 0, \"BASELINE_BUILD_DISPATCH_COUNT\")"; assert old in s; s=s.replace(old,new); old="    need(set(scope[\"baseline_current_campaign_dispatches\"]) == expected_cells, \"CELL_NAMES\")\n    need(sum(scope[\"baseline_current_campaign_dispatches\"].values()) == 50, \"BASELINE_CELL_SUM\")"; new="    need(set(scope[\"baseline_current_campaign_dispatches\"]) == expected_cells, \"CELL_NAMES\")\n    need(all(type(value) is int and value >= 0 for value in scope[\"baseline_current_campaign_dispatches\"].values()), \"CELL_COUNT_TYPES\")\n    need(sum(scope[\"baseline_current_campaign_dispatches\"].values()) == 50, \"BASELINE_CELL_SUM\")"; assert old in s; s=s.replace(old,new); old="    need(scope.get(\"other_allocations_before\") == expected_other\n         and scope.get(\"other_allocations_after\") == expected_other, \"OTHER_ALLOCATIONS_CHANGED\")"; new="    need(all(type(value) is int for value in scope.get(\"other_allocations_before\", {}).values())\n         and all(type(value) is int for value in scope.get(\"other_allocations_after\", {}).values()), \"OTHER_ALLOCATION_TYPES\")\n    need(scope.get(\"other_allocations_before\") == expected_other\n         and scope.get(\"other_allocations_after\") == expected_other, \"OTHER_ALLOCATIONS_CHANGED\")"; assert old in s; s=s.replace(old,new); old="    need(generation_index.get(\"schema_version\") == 1 and generation_index.get(\"generation\") == expected_generation,\n         \"GENERATION_INDEX_MISMATCH\")\n    need(isinstance(deployment, dict), \"DEPLOYMENT_MISSING\")\n    need(deployment.get(\"function_name\") == expected_generation[\"function_prefix\"] + \"-m10240\"\n         and deployment.get(\"package_sha256\") == expected_generation[\"worker_package_sha256\"]\n         and isinstance(deployment.get(\"version\"), str) and deployment[\"version\"],\n         \"DEPLOYMENT_IDENTITY_MISMATCH\")"; new="    need(isinstance(generation_index, dict) and type(generation_index.get(\"schema_version\")) is int\n         and generation_index.get(\"schema_version\") == 1 and generation_index.get(\"generation\") == expected_generation,\n         \"GENERATION_INDEX_MISMATCH\")\n    rows = generation_index.get(\"functions\")\n    need(isinstance(rows, list) and all(isinstance(row, dict) for row in rows), \"GENERATION_FUNCTION_ROWS_MISSING\")\n    ten_gib_rows = [row for row in rows if type(row.get(\"memory_mb\")) is int and row.get(\"memory_mb\") == 10240]\n    need(len(ten_gib_rows) == 1, \"GENERATION_10G_FUNCTION_ROW_MISSING_OR_DUPLICATED\")\n    row = ten_gib_rows[0]\n    need(isinstance(deployment, dict), \"DEPLOYMENT_MISSING\")\n    expected_name = expected_generation[\"function_prefix\"] + \"-m10240\"\n    need(isinstance(deployment.get(\"version\"), str) and deployment[\"version\"].isdigit()\n         and row.get(\"function_name\") == expected_name\n         and row.get(\"version\") == deployment.get(\"version\")\n         and row.get(\"package_sha256\") == expected_generation[\"worker_package_sha256\"]\n         and row.get(\"source_freeze_sha256\") == expected_generation[\"source_freeze_sha256\"]\n         and row.get(\"build_manifest_sha256\") == expected_generation[\"build_manifest_sha256\"]\n         and row.get(\"telemetry_layer_sha256\") == expected_generation[\"telemetry_layer_sha256\"]\n         and deployment.get(\"function_name\") == expected_name\n         and deployment.get(\"package_sha256\") == expected_generation[\"worker_package_sha256\"]\n         and deployment.get(\"version\") == row.get(\"version\"),\n         \"DEPLOYMENT_INDEX_ROW_IDENTITY_MISMATCH\")"; assert old in s; s=s.replace(old,new); old="    need(budget_state.get(\"global_attempt_ceiling\") == 15584, \"GLOBAL_CEILING\")\n    need(isinstance(allocations, dict) and allocations.get(\"readiness\") == 231, \"READINESS_CEILING\")\n    need({k:v for k,v in allocations.items() if k != \"readiness\"} == scope[\"other_allocations_after\"],"; new="    need(type(budget_state.get(\"global_attempt_ceiling\")) is int and budget_state.get(\"global_attempt_ceiling\") == 15584, \"GLOBAL_CEILING\")\n    need(isinstance(allocations, dict) and all(type(value) is int for value in allocations.values())\n         and allocations.get(\"readiness\") == 231, \"READINESS_CEILING\")\n    need({k:v for k,v in allocations.items() if k != \"readiness\"} == scope[\"other_allocations_after\"],"; assert old in s; s=s.replace(old,new); p.write_text(s); print("policy",hashlib.sha256(p.read_bytes()).hexdigest()); print("contract",hashlib.sha256((dst/"readiness_budget_epoch_contract.json").read_bytes()).hexdigest()); print("approval",hashlib.sha256((dst/"readiness_budget_epoch_approval.json").read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:40:19.828114+00:00 · **UTC completion:** 2026-11-04T13:40:19.858221+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b74119d4a52448cca24d71c87c04c7ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a45344a7649b4899872cc1bc5b667218</summary>
+
+**Why:** Add regression coverage for strict readiness budget generation index and JSON numeric types
+
+**Command:**
+
+~~~sh
+python3 -c 'import pathlib; r=pathlib.Path("."); src=r/"evidence/qualification/readiness-budget-epoch-v1/test_policy.py"; dst=r/"tests/test_readiness_budget_epoch_policy.py"; s=src.read_text().replace("from policy import PolicyError, validate_compatibility, validate_epoch","from readiness_budget_epoch_policy import PolicyError, validate_compatibility, validate_epoch").replace("HERE = Path(__file__).resolve().parent\nCONTRACT = json.loads((HERE / \"contract.json\").read_bytes())\nAPPROVAL = json.loads((HERE / \"approval-record.json\").read_bytes())","HERE = Path(__file__).resolve().parents[1]\nCONTRACT = json.loads((HERE / \"python/readiness_budget_epoch_contract.json\").read_bytes())\nAPPROVAL = json.loads((HERE / \"python/readiness_budget_epoch_approval.json\").read_bytes())").replace("(HERE.parents[2] / contract[\"baseline_ledger\"][\"path\"]).read_bytes()","(HERE / contract[\"baseline_ledger\"][\"path\"]).read_bytes()"); marker="    def test_actual_pinned_baseline_ledger_matches_contract(self):"; add="    def test_empty_function_rows_are_rejected(self):\n        c,a,b,g,bi,i,d,budget=fixture()\n        i[\"functions\"]=[]\n        with self.assertRaisesRegex(PolicyError,\"GENERATION_10G_FUNCTION_ROW_MISSING_OR_DUPLICATED\"):\n            validate_epoch(c,a,b,b,g,bi,i,d,budget)\n\n    def test_boolean_schema_and_cell_counts_are_rejected(self):\n        c,a,b,g,bi,i,d,budget=fixture()\n        i[\"schema_version\"]=True\n        with self.assertRaisesRegex(PolicyError,\"GENERATION_INDEX_MISMATCH\"):\n            validate_epoch(c,a,b,b,g,bi,i,d,budget)\n        c,a,b,g,bi,i,d,budget=fixture()\n        first=next(iter(c[\"scope\"][\"baseline_current_campaign_dispatches\"]))\n        c[\"scope\"][\"baseline_current_campaign_dispatches\"][first]=True\n        with self.assertRaisesRegex(PolicyError,\"CELL_COUNT_TYPES\"):\n            validate_epoch(c,a,b,b,g,bi,i,d,budget)\n\n"; assert marker in s; s=s.replace(marker,add+marker); dst.write_text(s); print(dst)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:42:44.112786+00:00 · **UTC completion:** 2026-11-04T13:42:44.137646+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a45344a7649b4899872cc1bc5b667218/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e09f3c67d9ab4b618c06f2ea5e3f51ca</summary>
+
+**Why:** Update study guide with issued local qualification, complete archive counts and remaining campaign gates
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import re,hashlib,json
+r=Path.cwd()
+p=r.parents[4]/"reports/study-guide/edinburgh-study-guide.html"
+raw=p.read_bytes(); text=raw.decode()
+marker='"'"'<p data-checkpoint="archive-device-recovery-20261104">'"'"'
+assert text.count(marker)==1 and '"'"'data-checkpoint="local-native-qualified-20261104"'"'"' not in text
+new='"'"'<p data-checkpoint="local-native-qualified-20261104"><b>Latest verified checkpoint · 4 November:</b> The repaired native build has completed local pinned-x86 qualification. All eight local evidence categories passed actual validation, the focused suites passed 48 candidate tests and 11 issuer tests, and independent review reproduced the result. All 36 source/build archives, both control archives, and ten raw-archive descriptors are verified. The issued receipt is preserved with SHA-256 <code>6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348</code>. This establishes local qualification, not Lambda campaign admission. The approved readiness ceiling is 231, but its controller enforcement and source/build review must finish before deployment and current-generation readiness. Discovery, new model fitting, confirmation and reserve capture have not started. <a href="../../research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/telemetry-allocation-x86.json">Read the local qualification receipt</a>.</p>'"'"'
+text=text.replace(marker,new+marker,1).replace('"'"'<b>Current archive recovery checkpoint:</b>'"'"','"'"'<b>Historical archive recovery checkpoint:</b>'"'"',1)
+d=r/"evidence/qualification/local-qualification-study-checkpoint-v1"
+d.mkdir(exist_ok=False)
+(d/"previous-study-guide.html").write_bytes(raw)
+p.write_text(text)
+assert p.read_text().count('"'"'data-checkpoint="local-native-qualified-20261104"'"'"')==1
+out={"status":"STUDY_GUIDE_LOCAL_QUALIFICATION_CHECKPOINT_UPDATED","before_sha256":hashlib.sha256(raw).hexdigest(),"after_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"local_qualification_only":True,"campaign_admitted":False}
+(d/"receipt.json").write_text(json.dumps(out,indent=2)+"\n")
+print(json.dumps(out))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:42:45.611356+00:00 · **UTC completion:** 2026-11-04T13:42:45.640805+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e09f3c67d9ab4b618c06f2ea5e3f51ca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 06f72c9f2bc447de866682be81109d8f</summary>
+
+**Why:** Run focused readiness epoch policy regression suite with bytecode writes disabled
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s tests -p test_readiness_budget_epoch_policy.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:42:53.336829+00:00 · **UTC completion:** 2026-11-04T13:42:53.388235+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_readiness_budget_epoch_policy.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/06f72c9f2bc447de866682be81109d8f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6cae117ee2bb4cb2805d0601f24d7b25</summary>
+
+**Why:** Run focused readiness epoch policy regression suite with bytecode writes disabled
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -B -m unittest discover -s tests -p test_readiness_budget_epoch_policy.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:43:24.493280+00:00 · **UTC completion:** 2026-11-04T13:43:26.806401+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=python', 'python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_readiness_budget_epoch_policy.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6cae117ee2bb4cb2805d0601f24d7b25/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 69f7b7e7d19b49ff8987bc424497baca</summary>
+
+**Why:** Correct project-root reference in copied readiness policy test fixture
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("tests/test_readiness_budget_epoch_policy.py");s=p.read_text();assert "root=HERE.parents[2]" in s;p.write_text(s.replace("root=HERE.parents[2]","root=HERE"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:44:06.142576+00:00 · **UTC completion:** 2026-11-04T13:44:06.165412+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/69f7b7e7d19b49ff8987bc424497baca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · fba4fe14e4724d95b3f7ce243dd34d35</summary>
+
+**Why:** Commit updated canonical journal, phase-plan status and study checkpoint without staging active controller changes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import subprocess,re
+r=Path.cwd()
+files=[r.parent/"ENGINEERING-JOURNAL.md",r.parent/"SHYAM-NEXT-PHASE-PLAN.md",r.parents[4]/"reports/study-guide/edinburgh-study-guide.html",r/"evidence/qualification/local-qualification-study-checkpoint-v1/receipt.json",r/"evidence/qualification/local-qualification-study-checkpoint-v1/previous-study-guide.html"]
+assert all(p.is_file() and not p.is_symlink() for p in files)
+assert subprocess.check_output(["git","branch","--show-current"],text=True).strip()=="codex/lambda-granular-v3-r10"
+assert not subprocess.check_output(["git","diff","--cached","--name-only"],text=True).strip()
+pattern=re.compile(r"(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|-----BEGIN .*PRIVATE KEY-----)")
+assert all(not pattern.search(p.read_text()) for p in files)
+subprocess.run(["git","add","-f","--",*[str(p) for p in files]],check=True)
+subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","commit","-m","Update engineering journal and study guide with local qualification milestone"],check=True)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:44:08.017106+00:00 · **UTC completion:** 2026-11-04T13:44:08.139617+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path\\nimport subprocess,re\\nr=Path.cwd()\\nfiles=[r.parent/\"ENGINEERING-JOURNAL.md\",r.parent/\"SHYAM-NEXT-PHASE-PLAN.md\",r.parents[4]/\"reports/study-guide/edinburgh-study-guide.html\",r/\"evidence/qualification/local-qualification-study-checkpoint-v1/receipt.json\",r/\"evidence/qualification/local-qualification-study-checkpoint-v1/previous-study-guide.html\"]\\nassert all(p.is_file() and not p.is_symlink() for p in files)\\nassert subprocess.check_output([\"git\",\"branch\",\"--show-current\"],text=True).strip()==\"codex/lambda-granular-v3-r10\"\\nassert not subprocess.check_output([\"git\",\"diff\",\"--cached\",\"--name-only\"],text=True).strip()\\npattern=re.compile(r\"(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|-----BEGIN .*PRIVATE KEY-----)\")\\nassert all(not pattern.search(p.read_text()) for p in files)\\nsubprocess.run([\"git\",\"add\",\"-f\",\"--\",*[str(p) for p in files]],check=True)\\nsubprocess.run([\"git\",\"-c\",\"gc.auto=0\",\"-c\",\"maintenance.auto=false\",\"commit\",\"-m\",\"Update engineering journal and study guide with local qualification milestone\"],check=True)\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fba4fe14e4724d95b3f7ce243dd34d35/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2bfd28b8f55c40ac972b08408725c534</summary>
+
+**Why:** Run focused readiness epoch policy regression suite with bytecode writes disabled
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -B -m unittest discover -s tests -p test_readiness_budget_epoch_policy.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-04T13:44:08.231870+00:00 · **UTC completion:** 2026-11-04T13:44:10.847480+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2bfd28b8f55c40ac972b08408725c534/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -330865,3 +338521,14 @@ The reviewed 45-job queue and its source/metadata are ready for serial archival 
 ### Preserved prior top checkpoint before Nov4 archive recovery
 
 **Latest verified checkpoint:** the current-build local run set is complete: real Q6, warm ON/OFF (20/20 each), four fresh-process controls, and both corrected intentional-failure tests passed diagnostic assessment. Trace-cap run002 (launch7331a9d382e84824b4f57a45106659a5, assessment75612cd5f08b428d91a2d4dc0ceccaf6) triggered TRACE_CAP, retained partial evidence and completed worker/helper teardown. Collector-sink run001 (launchaed9c47054914750a1c2e7d002d6167a, assessment95722294817342069267c8fd8f5d85e3) likewise triggered COLLECTOR_SINK_FAILURE and passed teardown/retention checks. The original failed trace-cap run001 remains retained and ineligible. All these are DIAGNOSTIC_ONLY, not Lambda campaign admission. Archive closure is still pending and AWS authentication needs renewal. No Lambda invocation occurred. Three byte-identical historical metrics caches were losslessly deduplicated into one verified local gzip (18,550,479 bytes; full decode764,802,755 bytes; originalSHA2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965). Original indexes are unchanged; the three uncompressed paths require explicit restoration before historical-index use. All restore maps and offload receipts reside under evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000. The exact restore command is python3 -B evidence/qualification/historical-operator-metrics-compression-v1/restore_historical_metrics_v3.py --restore-copy capture (or historical-import, or legacy-historical); it checks archive/index/receipt identities and disk headroom. Root revalidation99334cc9de9c46b88f491a630a4bf3d0 checked all three actual indexes plus full gzip recovery without restoring. Disk limits and production binaries remain unchanged. Discovery, model fitting, confirmation and reserve capture have not started. Partial-v2 candidate independently checked by 8bdcbe9068a5499b937c30782e0153aa now has exactly seven SEMANTICS_AND_HASHES_CHECKED categories; only archive_identity remains pending. It writes no canonical receipt and does not admit the campaign. AWS identity check b0e55a4ef4014114be285b751295bf03 explicitly returned session expired; a fresh Terminal login is required for cloud archival. Source/dependency audit verified 45,971 frozen mappings; exact-content deduplication plus seven build artifacts yields 21,220 files / 943,123,850 bytes in 36 bounded shards. Root review62ac8512fe544f8786b51fe6e40facd6 issued exact destinations and pinned source/validator/core hashes at evidence/qualification/selected-shard-archive-v1/reviews/8bf4d033d0d04757a9e8a9e6ff180378/index.json; these shards are NOT uploaded. The initial Q6 private overlay was reconstructed from its recorded qemu-img recipe and exactly matched its historical 196,864-byte hash, explicitly as a reconstructed candidate. Parent-image gzip proof3b539635acdd4510846f82a6c9a06478 verifies 178,299,303 compressed bytes decode to the unchanged 473,563,136-byte parent SHA; raw parent remains retained. Both are local qualification assets, not new query measurements or cloud archive proof. Archive consumer hardening and final control-metadata freeze remain underway.
+
+2026-11-04T12:06:22.967035+00:00: All36source/buildarchiveproofs independentlychecked againstexactglobal-v3 rows, code/review/transitionpins, destinationkeys, filecounts and sortedmemberSHAunion. All21,220files/943,123,850sourcebytes covereddisjointly; compressedarchives total 319060716bytes. Review: capture-v10/evidence/qualification/selected-shard-archive-v2/all-source-proof-review-v1.json. Two precompletionnetworkfailures(000/024) abortedsuccessfully andwereHEAD404-reconciled/independentlyreviewedbeforeone retryeach. Allsource retained. Two controlarchives/finalqualification remainpending; nonewLambdaqueries.
+
+
+2026-11-04T12:40:57Z: The corrected source freeze is `evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/source-freeze-v5.json` (SHA-256 `b0da8923196ad6b2ef5d6604f61ab5fd669b39604b7e9d3cfb29062337f0b336`); it scopes the rejected generation-one control draft to history and records generation two as read-only reviewed but local and unarchived. Root approved both control-v4 parts under action `ff7f829a21d8468cbdffde0c4e1a9eab`; Part A upload was reported running in session `55614`, with no completion receipt yet. Read-only CLI inspection found `assemble.py --preflight` writes nothing. After both control archives have completed and proofs are checked, the assembler writes the local archive-identity closure, candidate, and validation result only. Issuer `--prepare-review` writes a pending result/template package; `--issue` is the canonical receipt write path and was not invoked. No canonical issuance, gate update, deployment, or query dispatch occurred in this checkpoint.
+
+2026-11-04T13:01:20Z: Added read-only current-generation next-gate audit at capture-v10/evidence/qualification/current-generation-next-gates-v1/README.md and audit.json. It pins current guard/config/freeze/build identities, records stale local allocation/deployment identities and missing post-deployment gates, and gives the required order before main capture. This is a roadmap only: no gates/config, deployment, invocation, AWS, or reserve data were touched. No overall completion percentage is asserted.
+
+2026-11-04T13:23:00Z: Current-local-candidate v3 source/test freeze recorded at capture-v10/evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/source-freeze-v3.json. Focused suite action cf0c69659f7e4273b1637319e2a98d82 passed 48 tests. Actual assembled-run001 action f5f9410c21014f5cb26b4e1a4ce3f67f produced validation result READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED with all 8 categories checked, no pending reasons, 36 source shards, 2 control parts, and 10 raw archives; closure/result remain review artifacts only. Canonical receipt was not written; no gate admission, deploy, Lambda dispatch, or reserve access occurred.
+
+2026-11-04T13:35:36Z: Issued local pinned-x86 telemetry-allocation qualification after resolving an issuer privacy precondition without changing the live campaign config or issuer guard. First issue action 310383c3d8d142328bbc4fc7f5e51a91 refused NOT_PRIVATE_REGULAR_FILE:config/campaign.json (nlink=2) before canonical mutation. Alias-isolation action 6d16172c227d47bcafeeb0404eb68267 preserved the live file's SHA-256 68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da, inode 113530940, and bytes, reducing the live link count to one; issuer_guard_changed=false. Reviewed issuance retry action d764abe357ac476dbcb733967dd16c73 succeeded with status LOCAL_PINNED_X86_QUALIFICATION_ISSUED_NOT_CAMPAIGN_ADMISSION. Canonical receipt SHA-256 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348; candidate SHA-256 4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab; review SHA-256 bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f; preserved prior canonical history SHA-256 797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe. Receipt is pinned to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. This is local qualification, not main-campaign admission: no deployment or query dispatch is authorized by this receipt, old deployment identity remains stale until final source is fixed and current deployment/readiness gates pass, and reserve remains unopened. Next approved budget: 231 attempts for isolated policy/integration work plus the source epoch. No overall completion percentage is asserted.

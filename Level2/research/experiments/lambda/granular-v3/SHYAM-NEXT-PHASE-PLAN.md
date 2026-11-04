@@ -43,6 +43,10 @@ Before dispatching the new benchmark, I will finish the local instrumentation wo
 
 ## Current status
 
+Local pinned-x86 telemetry-allocation qualification is issued: canonical receipt SHA-256 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348, bound to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. This local receipt does not admit the main Lambda campaign. No new deployment or campaign query is authorized by it; the old deployment must not be reused until the final source is fixed and the required deployment/readiness gates are current. The next approved budget is 231 attempts for isolated policy/integration work plus the source epoch. No overall completion percentage is claimed. The reserve remains unopened.
+
+### Previous status, retained verbatim
+
 The new R10 campaign has not run on Lambda. Its instrumentation and local qualification are still in progress. The strict 64 MiB total telemetry-memory requirement is not yet demonstrated, so deployment and benchmark dispatch remain gated. This note describes the planned work; it does not report new campaign results.
 
 The full engineering record, including implementation details, commands, checks, decisions and limitations, is in [ENGINEERING-JOURNAL.md](ENGINEERING-JOURNAL.md).
