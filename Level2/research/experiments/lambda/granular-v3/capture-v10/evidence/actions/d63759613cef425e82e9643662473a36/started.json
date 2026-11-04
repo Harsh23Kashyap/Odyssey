@@ -1,0 +1,16 @@
+{
+  "action_id": "d63759613cef425e82e9643662473a36",
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "import importlib.util,json; from pathlib import Path; root=Path.cwd(); rel=\"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json\"; issuer_path=root/\"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py\"; spec=importlib.util.spec_from_file_location(\"issuer_v3_audit\",issuer_path); issuer=importlib.util.module_from_spec(spec); spec.loader.exec_module(issuer); state=issuer.validated_state(root,rel); out=root/\"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001\"; saved_result=json.loads((out/\"candidate-validation-result.json\").read_text()); template=json.loads((out/\"independent-review-template.json\").read_text()); expected=issuer._review_template(state,\"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json\"); assert saved_result==state[\"validation_result\"]; assert template==expected; assert template[\"status\"]==\"PENDING_ROOT_REVIEW_V3\" and template[\"schema\"]==\"local-pinned-x86-qualification-independent-review-v3\"; assert state[\"candidate_path\"]==rel; assert template[\"main_campaign_admitted\"] is False and template[\"cloud_admission_separate\"] is True and template[\"no_deployment_authorized\"] is True; print(json.dumps({\"status\":\"PASS\",\"candidate_sha256\":state[\"candidate_sha256\"],\"validator_sha256\":state[\"validator_sha256\"],\"issuer_sha256\":state[\"issuer_sha256\"],\"validation_result_sha256\":state[\"validation_result_sha256\"],\"categories_checked\":state[\"validation_result\"][\"categories_checked\"],\"review_schema\":template[\"schema\"],\"review_status\":template[\"status\"],\"evidence_refs\":len(state[\"evidence\"]),\"canonical_precondition_sha256\":state[\"canonical_precondition_sha256\"],\"canonical_receipt_written\":False,\"main_campaign_admitted\":False},sort_keys=True))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793798723157696000,
+  "status": "STARTED",
+  "why": "Independently revalidate actual assembled candidate and issuer v3 pending review package; no issue/write"
+}

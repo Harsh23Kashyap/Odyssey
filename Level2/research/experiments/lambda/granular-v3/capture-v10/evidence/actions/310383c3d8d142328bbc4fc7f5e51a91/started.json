@@ -1,0 +1,22 @@
+{
+  "action_id": "310383c3d8d142328bbc4fc7f5e51a91",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuer.py",
+    "--candidate",
+    "evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json",
+    "--issue",
+    "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/candidate-validation-result.json",
+    "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001/independent-review-approved.json",
+    "bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f",
+    "evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/issuance-run-001"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793798805776192000,
+  "status": "STARTED",
+  "why": "Issue reviewed current-build local pinned-x86 qualification with history preservation and post-write production guards"
+}

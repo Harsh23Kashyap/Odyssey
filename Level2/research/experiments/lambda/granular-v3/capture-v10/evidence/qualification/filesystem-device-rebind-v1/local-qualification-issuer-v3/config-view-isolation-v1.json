@@ -1,0 +1,12 @@
+{
+  "status": "LEGACY_TEST_VIEW_HARDLINK_ISOLATED_EXACT_BYTES_PRESERVED",
+  "live_path": "config/campaign.json",
+  "view_path": "evidence/qualification/output-role-promotion-windowed-v2/rootview/config/campaign.json",
+  "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "bytes": 11084,
+  "original_live_inode": 113530940,
+  "final_live_inode": 113530940,
+  "final_view_inode": 131690885,
+  "live_config_bytes_changed": false,
+  "issuer_guard_changed": false
+}

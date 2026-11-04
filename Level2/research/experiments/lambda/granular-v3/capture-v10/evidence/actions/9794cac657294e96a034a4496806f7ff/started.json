@@ -1,0 +1,16 @@
+{
+  "action_id": "9794cac657294e96a034a4496806f7ff",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import sys,pathlib,json,hashlib; r=pathlib.Path.cwd(); sys.path.insert(0,str(r/\"python\")); import campaign; cfg=json.loads((r/\"config/campaign.json\").read_text()); alloc=json.loads((r/\"config/telemetry-allocation-contract-v2.json\").read_text()); campaign.telemetry_resource_contract(cfg,r); campaign.require_telemetry_allocation_qualification(r,alloc); p=r/\"evidence/qualification/telemetry-allocation-x86.json\"; assert hashlib.sha256(p.read_bytes()).hexdigest()==\"6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348\"; print(json.dumps({\"status\":\"CURRENT_CANONICAL_LOCAL_QUALIFICATION_PRODUCTION_GUARDS_PASS\",\"main_campaign_admitted\":False,\"cloud_called\":False}))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793798973760629000,
+  "status": "STARTED",
+  "why": "Independently check issued canonical local qualification with active production guards; no deployment or query"
+}

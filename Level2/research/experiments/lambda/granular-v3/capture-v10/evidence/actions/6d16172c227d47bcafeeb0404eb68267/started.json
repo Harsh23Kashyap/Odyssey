@@ -1,0 +1,16 @@
+{
+  "action_id": "6d16172c227d47bcafeeb0404eb68267",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,hashlib,json,os,stat,uuid; r=pathlib.Path.cwd(); live=r/\"config/campaign.json\"; alias=r/\"evidence/qualification/output-role-promotion-windowed-v2/rootview/config/campaign.json\"; a=live.lstat(); b=alias.lstat(); assert stat.S_ISREG(a.st_mode) and stat.S_ISREG(b.st_mode) and (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino) and a.st_nlink==2; raw=live.read_bytes(); sha=hashlib.sha256(raw).hexdigest(); assert sha==\"68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da\"; temp=alias.parent/(\".independent-config-\"+uuid.uuid4().hex)\nwith temp.open(\"xb\") as f:f.write(raw); f.flush(); os.fsync(f.fileno())\nos.chmod(temp,stat.S_IMODE(b.st_mode)); os.utime(temp,ns=(b.st_atime_ns,b.st_mtime_ns)); assert (alias.lstat().st_dev,alias.lstat().st_ino)==(a.st_dev,a.st_ino); os.replace(temp,alias); assert live.stat().st_ino==a.st_ino and live.stat().st_nlink==1 and alias.stat().st_nlink==1; assert live.read_bytes()==raw==alias.read_bytes(); receipt={\"status\":\"LEGACY_TEST_VIEW_HARDLINK_ISOLATED_EXACT_BYTES_PRESERVED\",\"live_path\":live.relative_to(r).as_posix(),\"view_path\":alias.relative_to(r).as_posix(),\"sha256\":sha,\"bytes\":len(raw),\"original_live_inode\":a.st_ino,\"final_live_inode\":live.stat().st_ino,\"final_view_inode\":alias.stat().st_ino,\"live_config_bytes_changed\":False,\"issuer_guard_changed\":False}; p=r/\"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/config-view-isolation-v1.json\"\nwith p.open(\"x\") as f:json.dump(receipt,f,indent=2);f.write(\"\\n\")\nprint(json.dumps(receipt))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793798908730424000,
+  "status": "STARTED",
+  "why": "Isolate legacy test-view hardlink without changing live frozen configuration bytes or weakening issuer private-file guard"
+}

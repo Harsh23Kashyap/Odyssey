@@ -1,0 +1,21 @@
+{
+  "action_id": "8726a05c16ef4a0cab7030e9d1965a63",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,hashlib; r=pathlib.Path.cwd(); d=r/\"evidence/qualification/filesystem-device-rebind-v1/local-qualification-issuer-v3/review-run-001\"; p=d/\"independent-review-template.json\"; x=json.loads(p.read_text()); h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert x[\"status\"]==\"PENDING_ROOT_REVIEW_V3\" and x[\"candidate_sha256\"]==\"4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab\" and x[\"validator_sha256\"]==\"a54b58fc42412e4ff1fec2732a7e3c9e8936fb7142b3ef6501921916cd97da83\" and x[\"issuer_sha256\"]==\"80d79118ef76e1710e57f8df49db196838e358fac2ff3d5c2279f3c2d0ed06ad\"; assert h(r/\"evidence/qualification/telemetry-allocation-x86.json\")==x[\"canonical_precondition_sha256\"]; audit=r/\"evidence/actions/d63759613cef425e82e9643662473a36/terminal.json\"; a=json.loads(audit.read_text()); assert a[\"status\"]==\"SUCCEEDED\" and a[\"exit_code\"]==0; x[\"status\"]=\"APPROVED_V3\"; x[\"reviewer\"]=\"root with independent agent range_read_recovery audit\"; x[\"independent_audit\"]={\"terminal_path\":audit.relative_to(r).as_posix(),\"terminal_sha256\":h(audit)}; out=d/\"independent-review-approved.json\"\nwith out.open(\"x\") as f:json.dump(x,f,indent=2,sort_keys=True); f.write(\"\\n\")\nprint(json.dumps({\"review_path\":out.relative_to(r).as_posix(),\"sha256\":h(out),\"canonical_written\":False,\"campaign_admitted\":False}))"
+  ],
+  "completed_utc_ns": 1793798794101454000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 29179209,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793798794071424000,
+  "status": "SUCCEEDED",
+  "why": "Approve exact v3 local qualification review after independent candidate audit and passing focused suites"
+}

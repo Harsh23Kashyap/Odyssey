@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "4f5b3800dc315939d8148651d208672b59a70d8fb4f1667af3fff19d55d41bab",
+  "canonical_receipt_sha256": "6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348",
+  "cloud_admission_separate": true,
+  "history_sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe",
+  "main_campaign_admitted": false,
+  "review_sha256": "bacfccb16c2f42132aae093e53a1b132357fa38392acc0f8fdd993553734ed7f",
+  "status": "LOCAL_PINNED_X86_QUALIFICATION_ISSUED_NOT_CAMPAIGN_ADMISSION"
+}
