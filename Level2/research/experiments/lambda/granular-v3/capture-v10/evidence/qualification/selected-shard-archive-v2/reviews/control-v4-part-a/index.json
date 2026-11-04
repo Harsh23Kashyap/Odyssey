@@ -1,0 +1,17 @@
+{
+  "cloud_called": false,
+  "control_index_path": "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/index.json",
+  "control_index_sha256": "6cbbbc2629fcd866d5a94277176a79ecc03533ba2d4bf26e7492275d7d5dc9c2",
+  "destination_bucket": "harsh-lambda-full-v1-356764711652",
+  "destination_key": "campaigns/lambda-granular-v3-capture-r10/qualification/selected-shard-archive-v2/v2/control/candidate-v2-control-metadata-part-a/c87152511dc2b3ededfbbd4617950323a2f64a35546013e87ece8843fc3d92b6/296f4d0df9a94f9e9a98d49473ed2eb1/candidate-v2-control-metadata-part-a.tar.gz",
+  "file_count": 433,
+  "main_campaign_admitted": false,
+  "manifest_path": "evidence/qualification/filesystem-device-rebind-v1/control-closure-v4/manifest-part-a.json",
+  "manifest_sha256": "c87152511dc2b3ededfbbd4617950323a2f64a35546013e87ece8843fc3d92b6",
+  "part_id": "candidate-v2-control-metadata-part-a",
+  "root_review_path": "evidence/qualification/selected-shard-archive-v2/reviews/control-v4-part-a/root-review.json",
+  "root_review_sha256": "d98acb06c0ce018cf3f3fa5366c6a962a706d627f94e42cbb28200c2e98c096f",
+  "schema": "filesystem-device-rebind-control-v4-part-review-index-v1",
+  "source_bytes": 372974206,
+  "status": "ROOT_REVIEWED_CONTROL_V4_PART_NOT_UPLOADED"
+}
