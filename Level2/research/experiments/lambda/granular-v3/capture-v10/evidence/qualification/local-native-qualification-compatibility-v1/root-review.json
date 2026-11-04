@@ -1,8 +1,12 @@
 {
   "campaign_admission": false,
+  "delta_from_previous_deployed_source": [
+    "python/readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_admission.py"
+  ],
   "fresh_native_measurement": false,
   "local_native_evidence_reused": true,
-  "native_equality_sha256": "286758d20bcb90acc34e62bce0ec4310d3a492022e6f085860ae2e39a4398abf",
+  "native_equality_sha256": "3e52e29b0c049733b20f6010e496d3c5867aa44879fddf77054145b26600ebea",
   "parent_asset_copy_manifest_sha256": "d215ed1f151c639f61caaa03c15595cc1a050835926e3e6d9cd083d02e2e8a96",
   "parent_build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
   "parent_native_identity": {
@@ -153,9 +157,9 @@
   },
   "parent_source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
   "parent_verified_source_identity_sha256": "e035d833b57bee1e271cca32be0dd96bd637a044d95f78049d9b000ce07665fa",
-  "rationale": "All 28 changes are closed controller allowlist paths; full parent and successor source-byte verification and all five native artifacts match. This derives local native qualification only and does not admit cloud capture.",
-  "reviewed_by": "root with independent range_read_recovery review",
-  "reviewed_utc": "2026-11-04T17:33:18.552403+00:00",
+  "rationale": "Reviewed two-file budget composition repair and 735-test gate. Complete parent/current frozen byte audits and all five native artifacts match qualified parent; exactly two source deltas from previously reviewed deployed successor. Local derivation only; no scientific campaign admission.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-04T18:03:39.138208+00:00",
   "schema": "local-native-controller-only-derivation-review-v2",
   "source_diff": [
     {
@@ -256,8 +260,8 @@
     },
     {
       "kind": "controller_allowlist",
-      "new_bytes": 27975,
-      "new_sha256": "d585d3e487ab7512d85d5a15d5caff7f66c97cafb67f21c83a0f7eaec9945202",
+      "new_bytes": 28879,
+      "new_sha256": "d960fbfac555e7e8635ee69b6db3e0d88e3226c6b1f465216e4aac76d02d7746",
       "old_bytes": null,
       "old_sha256": null,
       "path": "python/readiness_budget_epoch_admission.py"
@@ -352,8 +356,8 @@
     },
     {
       "kind": "controller_allowlist",
-      "new_bytes": 17415,
-      "new_sha256": "f35871c9e43e3fe14ff0c9a7c682c5df924931747d0f2b85d61a62320e90d2f1",
+      "new_bytes": 20782,
+      "new_sha256": "4dda99bda02427830ff0c067157e908ba6446e1537b28664d92bc590449c3e2d",
       "old_bytes": null,
       "old_sha256": null,
       "path": "tests/test_readiness_budget_epoch_admission.py"
@@ -383,35 +387,35 @@
       "path": "tests/test_worker_build_inputs.py"
     }
   ],
-  "source_diff_sha256": "4c786b3ceb0acc5526d58bda2a7e78158c3be78febbae3646708d7899101f27e",
+  "source_diff_sha256": "07a159c27abfdc734459a8e8d9c9b5ad1694c10891caab0101324171c24ecae3",
   "status": "ROOT_APPROVED_CONTROLLER_ONLY_NATIVE_DERIVATION_V2",
-  "successor_build_manifest_sha256": "d69bf9bafb3a59fde6a752cf617dd0e86362dd2dacee80309f5846e9d574c8b1",
+  "successor_build_manifest_sha256": "d5add5c0a539f7be916eeaf56f67e6f53eebff71205f8b847d48870dc1c12aa4",
   "successor_native_identity": {
     "architecture": "x86_64",
     "artifacts": {
       "bootstrap": {
         "bytes": 86305192,
-        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/lambda/bootstrap/bootstrap",
+        "path": "evidence/build/artifacts/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/lambda/bootstrap/bootstrap",
         "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
       },
       "extension": {
         "bytes": 14495640,
-        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/lambda/telemetry-extension/bootstrap",
+        "path": "evidence/build/artifacts/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/lambda/telemetry-extension/bootstrap",
         "sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
       },
       "launcher": {
         "bytes": 23632,
-        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/telemetry-limit-launcher",
+        "path": "evidence/build/artifacts/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/telemetry-limit-launcher",
         "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
       },
       "telemetry_layer_path": {
         "bytes": 5843080,
-        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/telemetry-layer.zip",
+        "path": "evidence/build/artifacts/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/telemetry-layer.zip",
         "sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8"
       },
       "worker_package_path": {
         "bytes": 29796288,
-        "path": "evidence/build/artifacts/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da/worker.zip",
+        "path": "evidence/build/artifacts/f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64/worker.zip",
         "sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
       }
     },
@@ -527,11 +531,11 @@
   },
   "successor_source_byte_verification": {
     "row_count": 45990,
-    "rows_sha256": "4fdff89706f491df32a7f10c3c5213906bee312dd05332153861c0b6e43f7cbe",
-    "total_bytes": 1596823408,
+    "rows_sha256": "242b696420aa109f8b68918002d9886ff3d23ab99fc7581071df1ed57ee4adfb",
+    "total_bytes": 1596827679,
     "verified_from": "SUCCESSOR_CURRENT_CHECKOUT"
   },
-  "successor_source_freeze_sha256": "0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da",
-  "successor_verified_source_identity_sha256": "7ab5cf8caf866533a70cc6c76299253e84b38afaf8c64c568eeff0d21efeff4a",
+  "successor_source_freeze_sha256": "f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64",
+  "successor_verified_source_identity_sha256": "bafca1a6b7a7f358b1681fec86b4b84bbe6d02c993bf8430d97a1e6f4df8c363",
   "verifier_sha256": "2997df335000e01fba2c39bcc6d534ac75f371dd1327626ad69623fce86f6862"
 }
