@@ -76,7 +76,7 @@ const CHUNK_SHA256_BYTES: usize = 64;
 const TRACE_INDEX_FILE_MAX_BYTES: u64 = 16 * 1024 * 1024;
 /// Fixed helper-side handoff between the sole shared-ring consumer and the
 /// disk/index writer. Payload slots live in the same bounded telemetry arena.
-const REMOTE_DRAIN_QUEUE_CAPACITY: usize = 16_384;
+const REMOTE_DRAIN_QUEUE_CAPACITY: usize = 4_096;
 const REMOTE_ADMISSION_CLOSED: u64 = 1 << 63;
 const REMOTE_ADMISSION_COUNT_MASK: u64 = !REMOTE_ADMISSION_CLOSED;
 
@@ -315,6 +315,10 @@ struct TraceChunkBuffer {
     capacity: usize,
     len: usize,
 }
+
+// The arena allocation is exclusively owned while moved between the encoder
+// and the single bounded committer; no shared mutable aliases exist.
+unsafe impl Send for TraceChunkBuffer {}
 
 /// Fixed-capacity array whose records live in the invocation arena. T must be
 /// Copy so dropping the array never needs to walk or free arena elements.
@@ -1657,6 +1661,23 @@ impl<W: Write> Write for CappedWriter<'_, W> {
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ChunkCommitterCosts {
+    pub scope: String,
+    pub request_channel_capacity: usize,
+    pub in_flight_commit_limit: usize,
+    pub result_channel_capacity: usize,
+    pub in_flight_commit_high_water: usize,
+    pub chunk_buffer_count: usize,
+    pub chunk_buffer_capacity_bytes: usize,
+    pub committed_chunks: u64,
+    pub writer_wait_count: u64,
+    pub writer_wait_ns: u64,
+    pub writer_wait_max_ns: u64,
+    pub thread_elapsed_ns: u64,
+    pub thread_cpu_ns: Option<u64>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct CollectorCosts {
     pub clock_domain: String,
     pub accounting: String,
@@ -1668,6 +1689,8 @@ pub struct CollectorCosts {
     /// shared worker ring mapping and worker-side producer wait metrics.
     #[serde(default)]
     pub remote_drain_queue: Option<RemoteDrainQueueCosts>,
+    #[serde(default)]
+    pub chunk_committer: Option<ChunkCommitterCosts>,
     pub chunks: Vec<ChunkControlRecord>,
 }
 
@@ -1992,7 +2015,13 @@ pub struct TraceSummary {
     pub complete: bool,
     pub failure_reasons: Vec<String>,
     pub attempted_events: u64,
+    #[serde(default)]
+    pub encoded_events: u64,
     pub written_events: u64,
+    #[serde(default)]
+    pub writer_pipeline_schema_version: u8,
+    #[serde(default)]
+    pub written_events_scope: String,
     pub rejected_events: u64,
     pub open_spans: u64,
     pub producer_wait_count: u64,
@@ -3847,6 +3876,303 @@ struct UploadResult {
     sink_ns: u64,
     thread_cpu_ns: Option<u64>,
 }
+
+struct ChunkCommitRequest {
+    buffer: TraceChunkBuffer,
+    ordinal: u64,
+    bytes: u64,
+    events: u64,
+    first_sequence: u64,
+    last_sequence: u64,
+    progress: ChunkControlRecord,
+}
+
+struct ChunkCommitResult {
+    buffer: TraceChunkBuffer,
+    record: Option<ChunkRecord>,
+    progress: ChunkControlRecord,
+    error: Option<String>,
+}
+
+#[derive(Default)]
+struct ChunkCommitThreadStats {
+    committed_chunks: u64,
+    elapsed_ns: u64,
+    thread_cpu_ns: Option<u64>,
+}
+
+struct ChunkCommitter {
+    request_tx: Option<mpsc::SyncSender<ChunkCommitRequest>>,
+    result_rx: mpsc::Receiver<ChunkCommitResult>,
+    handle: Option<thread::JoinHandle<ChunkCommitThreadStats>>,
+    in_flight: bool,
+    wait_count: u64,
+    wait_ns: u64,
+    wait_max_ns: u64,
+    in_flight_high_water: usize,
+}
+
+impl ChunkCommitter {
+    fn new(directory: PathBuf, shared: Arc<Shared>) -> io::Result<Self> {
+        let (request_tx, request_rx) = mpsc::sync_channel::<ChunkCommitRequest>(0);
+        let (result_tx, result_rx) = mpsc::sync_channel::<ChunkCommitResult>(1);
+        let handle = thread::Builder::new()
+            .name("granular-trace-committer".into())
+            .stack_size(256 * 1024)
+            .spawn(move || {
+                let started = Instant::now();
+                let cpu_started = thread_cpu_ns();
+                let mut stats = ChunkCommitThreadStats::default();
+                while let Ok(request) = request_rx.recv() {
+                    let result = commit_chunk(&directory, &shared, request);
+                    if result.error.is_none() {
+                        stats.committed_chunks = stats.committed_chunks.saturating_add(1);
+                    }
+                    if result_tx.send(result).is_err() {
+                        break;
+                    }
+                }
+                stats.elapsed_ns = ns(started.elapsed());
+                stats.thread_cpu_ns = cpu_started
+                    .zip(thread_cpu_ns())
+                    .and_then(|(before, after)| after.checked_sub(before));
+                stats
+            })?;
+        Ok(Self {
+            request_tx: Some(request_tx),
+            result_rx,
+            handle: Some(handle),
+            in_flight: false,
+            wait_count: 0,
+            wait_ns: 0,
+            wait_max_ns: 0,
+            in_flight_high_water: 0,
+        })
+    }
+
+    fn submit(&mut self, request: ChunkCommitRequest) -> io::Result<()> {
+        if self.in_flight {
+            return Err(io::Error::other("chunk committer already has a pending commit"));
+        }
+        let started = Instant::now();
+        self.request_tx
+            .as_ref()
+            .ok_or_else(|| io::Error::other("chunk committer request channel is closed"))?
+            .send(request)
+            .map_err(|_| io::Error::other("chunk committer stopped before accepting commit"))?;
+        self.in_flight = true;
+        self.in_flight_high_water = 1;
+        let elapsed = ns(started.elapsed());
+        if elapsed > 0 {
+            self.wait_count = self.wait_count.saturating_add(1);
+            self.wait_ns = self.wait_ns.saturating_add(elapsed);
+            self.wait_max_ns = self.wait_max_ns.max(elapsed);
+        }
+        Ok(())
+    }
+
+    fn receive(&mut self) -> io::Result<ChunkCommitResult> {
+        if !self.in_flight {
+            return Err(io::Error::other("chunk committer has no pending commit"));
+        }
+        let started = Instant::now();
+        let result = match self.result_rx.try_recv() {
+            Ok(result) => result,
+            Err(mpsc::TryRecvError::Disconnected) => {
+                self.in_flight = false;
+                return Err(io::Error::other("chunk committer result channel disconnected"));
+            }
+            Err(mpsc::TryRecvError::Empty) => {
+                let result = self
+                    .result_rx
+                    .recv()
+                    .map_err(|_| io::Error::other("chunk committer result channel disconnected"))?;
+                let elapsed = ns(started.elapsed());
+                if elapsed > 0 {
+                    self.wait_count = self.wait_count.saturating_add(1);
+                    self.wait_ns = self.wait_ns.saturating_add(elapsed);
+                    self.wait_max_ns = self.wait_max_ns.max(elapsed);
+                }
+                result
+            }
+        };
+        self.in_flight = false;
+        Ok(result)
+    }
+
+    fn finish(&mut self) -> io::Result<ChunkCommitterCosts> {
+        if self.in_flight {
+            return Err(io::Error::other("chunk committer must drain before finish"));
+        }
+        self.request_tx.take();
+        let handle = self
+            .handle
+            .take()
+            .ok_or_else(|| io::Error::other("chunk committer already joined"))?;
+        let stats = handle
+            .join()
+            .map_err(|_| io::Error::other("chunk committer thread panicked"))?;
+        Ok(ChunkCommitterCosts {
+            scope: "single committer thread; zero-capacity rendezvous request channel; one in-flight commit credit; one result slot; two arena-owned chunk buffers; writer waits only when both buffers are occupied".into(),
+            request_channel_capacity: 0,
+            in_flight_commit_limit: 1,
+            result_channel_capacity: 1,
+            in_flight_commit_high_water: self.in_flight_high_water,
+            chunk_buffer_count: 2,
+            chunk_buffer_capacity_bytes: 0,
+            committed_chunks: stats.committed_chunks,
+            writer_wait_count: self.wait_count,
+            writer_wait_ns: self.wait_ns,
+            writer_wait_max_ns: self.wait_max_ns,
+            thread_elapsed_ns: stats.elapsed_ns,
+            thread_cpu_ns: stats.thread_cpu_ns,
+        })
+    }
+}
+
+impl Drop for ChunkCommitter {
+    fn drop(&mut self) {
+        self.request_tx.take();
+        if let Some(handle) = self.handle.take() {
+            let _ = handle.join();
+        }
+    }
+}
+
+fn commit_chunk(
+    directory: &Path,
+    shared: &Shared,
+    request: ChunkCommitRequest,
+) -> ChunkCommitResult {
+    let ChunkCommitRequest {
+        buffer,
+        ordinal,
+        bytes,
+        events,
+        first_sequence,
+        last_sequence,
+        mut progress,
+    } = request;
+    progress.writer_thread_id = thread_id();
+    let mut record = None;
+    let result = (|| -> io::Result<ChunkRecord> {
+        let path = directory.join(format!("chunk-{ordinal:08}.gtrace"));
+        let begin = Instant::now();
+        let mut file = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&path)?;
+        progress.file_create_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        file.write_all(buffer.as_slice())?;
+        progress.file_write_ns = ns(begin.elapsed());
+
+        #[cfg(test)]
+        if let Some(gate) = &shared.config.test_seal_gate {
+            if gate.ordinal == ordinal {
+                if let Some(entered) = gate.entered.lock().unwrap().take() {
+                    entered.send(()).map_err(io::Error::other)?;
+                    gate.release
+                        .lock()
+                        .unwrap()
+                        .recv_timeout(Duration::from_secs(5))
+                        .map_err(io::Error::other)?;
+                }
+            }
+        }
+
+        let begin = Instant::now();
+        file.sync_all()?;
+        progress.file_sync_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        drop(file);
+        progress.file_close_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        let sha256 = format!("{:x}", Sha256::digest(buffer.as_slice()));
+        progress.chunk_hash_ns = ns(begin.elapsed());
+        let filename = format!("chunk-{ordinal:08}.gtrace");
+        let chunk = ChunkRecord {
+            ordinal,
+            filename,
+            bytes,
+            sha256,
+            events,
+            first_sequence,
+            last_sequence,
+        };
+
+        // The durable index precedes publication of this chunk to the uploader.
+        let journal_begin = Instant::now();
+        let mut journal = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(directory.join("chunks.jsonl"))?;
+        serde_json::to_writer(&mut journal, &chunk)?;
+        journal.write_all(b"\n")?;
+        journal.sync_all()?;
+        drop(journal);
+        progress.index_encode_write_sync_ns = ns(journal_begin.elapsed());
+        let begin = Instant::now();
+        std::fs::File::open(directory)?.sync_all()?;
+        progress.directory_sync_ns = ns(begin.elapsed());
+        progress.durable_offset_ns = ns(shared.start.elapsed());
+        Ok(chunk)
+    })();
+    let error = match result {
+        Ok(chunk) => {
+            record = Some(chunk);
+            None
+        }
+        Err(error) => Some(error.to_string()),
+    };
+    ChunkCommitResult {
+        buffer,
+        record,
+        progress,
+        error,
+    }
+}
+
+fn accept_committed_chunk(
+    result: ChunkCommitResult,
+    shared: &Shared,
+    chunk_index: &mut ArenaArray<ChunkIndexEntry>,
+    control_index: &mut ArenaArray<ChunkControlRecord>,
+    upload_tx: &mut Option<mpsc::SyncSender<UploadJob>>,
+) -> io::Result<TraceChunkBuffer> {
+    let mut buffer = result.buffer;
+    if let Some(error) = result.error {
+        shared.fail("TRACE_WRITE_FAILED");
+        return Err(io::Error::other(format!("trace commit failed: {error}")));
+    }
+    let chunk = result
+        .record
+        .ok_or_else(|| io::Error::other("chunk committer returned no durable record"))?;
+    control_index.push(result.progress)?;
+    chunk_index.push(ChunkIndexEntry::from_record(&chunk)?)?;
+    if !shared.upload_cancelled.load(Ordering::Acquire) {
+        if let Some(tx) = upload_tx {
+            let job = UploadJob {
+                chunk,
+                queued_offset_ns: ns(shared.start.elapsed()),
+            };
+            match tx.try_send(job) {
+                Ok(()) => {}
+                Err(mpsc::TrySendError::Full(_)) => {
+                    shared.fail("TRACE_UPLOAD_QUEUE_FULL");
+                    shared.upload_cancelled.store(true, Ordering::Release);
+                }
+                Err(mpsc::TrySendError::Disconnected(_)) => {
+                    shared.fail("TRACE_UPLOADER_DISCONNECTED");
+                    shared.upload_cancelled.store(true, Ordering::Release);
+                }
+            }
+        }
+    }
+    buffer.reset();
+    Ok(buffer)
+}
+
 fn upload_capacity(config: &TraceConfig) -> usize {
     // Keep most of the control budget available for metadata, chunk indexes and ACKs.
     (config.control_reserve_bytes / (16 * UPLOAD_DESCRIPTOR_RESERVE)).min(128)
@@ -4069,7 +4395,13 @@ fn write_loop(
     } else {
         (None, None)
     };
+    let remote_mode = source.is_remote();
     let mut bytes = TraceChunkBuffer::new(&shared.arena, shared.config.chunk_bytes)?;
+    let mut spare_bytes = if remote_mode {
+        Some(TraceChunkBuffer::new(&shared.arena, shared.config.chunk_bytes)?)
+    } else {
+        None
+    };
     // Allocate bounded index storage once. The control budget determines the
     // capacity, and the vectors cannot grow beyond it during the query.
     let mut chunk_index = ArenaArray::<ChunkIndexEntry>::new(&shared.arena, shared.max_chunks)?;
@@ -4077,8 +4409,13 @@ fn write_loop(
         ArenaArray::<ChunkControlRecord>::new(&shared.arena, shared.max_chunks)?;
     let mut progress = ChunkControlRecord::default();
     let mut boundaries = BoundaryTable::with_capacity(&shared.arena, shared.boundary_capacity)?;
-    let mut remote_boundary_ids = if source.is_remote() {
+    let mut remote_boundary_ids = if remote_mode {
         Some(BoundaryIdTable::new(&shared.arena, MAX_BOUNDARIES)?)
+    } else {
+        None
+    };
+    let mut chunk_committer = if remote_mode {
+        Some(ChunkCommitter::new(directory.clone(), shared.clone())?)
     } else {
         None
     };
@@ -4101,18 +4438,26 @@ fn write_loop(
             return Err(error);
         }
         let seal_start = ns(shared.start.elapsed());
-        #[cfg(test)]
-        if let Some(gate) = &shared.config.test_seal_gate {
-            if gate.ordinal == chunk_index.len() as u64 {
-                if let Some(entered) = gate.entered.lock().unwrap().take() {
-                    entered.send(()).map_err(io::Error::other)?;
-                    gate.release
-                        .lock()
-                        .unwrap()
-                        .recv_timeout(Duration::from_secs(5))
-                        .map_err(io::Error::other)?;
-                }
-            }
+        if remote_mode && spare_bytes.is_none() {
+            let result = chunk_committer
+                .as_mut()
+                .ok_or_else(|| io::Error::other("remote chunk committer is missing"))?
+                .receive()
+                .map_err(|error| {
+                    shared.fail("TRACE_COMMITTER_DISCONNECTED");
+                    error
+                })?;
+            spare_bytes = Some(accept_committed_chunk(
+                result,
+                &shared,
+                &mut chunk_index,
+                &mut control_index,
+                &mut upload_tx,
+            )?);
+        }
+        if let Err(error) = ensure_capacity(chunk_index.len(), shared.max_chunks, "chunk index") {
+            shared.fail("TRACE_CHUNK_INDEX_CAP_EXCEEDED");
+            return Err(error);
         }
         let length = bytes.len as u64;
         if total_bytes
@@ -4143,7 +4488,6 @@ fn write_loop(
         total_bytes += length;
         let ordinal = chunk_index.len() as u64;
         let filename = format!("chunk-{ordinal:08}.gtrace");
-        let path = directory.join(&filename);
         if !shared.reserve_control(CHUNK_CONTROL_ENTRY_RESERVE) {
             return Err(io::Error::other("chunk index memory budget exceeded"));
         }
@@ -4152,6 +4496,48 @@ fn write_loop(
         progress.seal_start_offset_ns = seal_start;
         progress.actual_buffer_age_ns =
             seal_start.saturating_sub(progress.first_buffered_offset_ns);
+
+        if remote_mode {
+            let next_buffer = spare_bytes
+                .take()
+                .ok_or_else(|| io::Error::other("both bounded chunk buffers are occupied"))?;
+            let commit_buffer = std::mem::replace(bytes, next_buffer);
+            let request = ChunkCommitRequest {
+                buffer: commit_buffer,
+                ordinal,
+                bytes: length,
+                events: *count,
+                first_sequence: first,
+                last_sequence: last,
+                progress: std::mem::take(progress),
+            };
+            let committer = chunk_committer
+                .as_mut()
+                .ok_or_else(|| io::Error::other("remote chunk committer is missing"))?;
+            if let Err(error) = committer.submit(request) {
+                shared.fail("TRACE_COMMITTER_SUBMIT_FAILED");
+                return Err(error);
+            }
+            *count = 0;
+            return Ok(());
+        }
+
+        let path = directory.join(&filename);
+        #[cfg(test)]
+        if !remote_mode {
+            if let Some(gate) = &shared.config.test_seal_gate {
+                if gate.ordinal == ordinal {
+                    if let Some(entered) = gate.entered.lock().unwrap().take() {
+                        entered.send(()).map_err(io::Error::other)?;
+                        gate.release
+                            .lock()
+                            .unwrap()
+                            .recv_timeout(Duration::from_secs(5))
+                            .map_err(io::Error::other)?;
+                    }
+                }
+            }
+        }
         let begin = Instant::now();
         let mut file = std::fs::OpenOptions::new()
             .write(true)
@@ -4330,6 +4716,47 @@ fn write_loop(
         }
     }
     drop(flush);
+
+    // A final chunk is visible to indexes and upload only after the committer
+    // returns its successful file+journal+directory durability result.
+    let mut chunk_committer_costs = None;
+    if let Some(committer) = chunk_committer.as_mut() {
+        if committer.in_flight {
+            match committer.receive() {
+                Ok(result) => match accept_committed_chunk(
+                    result,
+                    &shared,
+                    &mut chunk_index,
+                    &mut control_index,
+                    &mut upload_tx,
+                ) {
+                    Ok(buffer) => spare_bytes = Some(buffer),
+                    Err(error) => {
+                        shared.fail("TRACE_WRITE_FAILED");
+                        writer_error.get_or_insert("trace commit failed");
+                        let _ = error;
+                    }
+                },
+                Err(error) => {
+                    shared.fail("TRACE_COMMITTER_DISCONNECTED");
+                    writer_error.get_or_insert("trace committer disconnected");
+                    let _ = error;
+                }
+            }
+        }
+        match committer.finish() {
+            Ok(mut costs) => {
+                costs.chunk_buffer_capacity_bytes = bytes.capacity
+                    + spare_bytes.as_ref().map_or(0, |buffer| buffer.capacity);
+                chunk_committer_costs = Some(costs);
+            }
+            Err(error) => {
+                shared.fail("TRACE_COMMITTER_FAILED");
+                writer_error.get_or_insert("trace committer failed");
+                let _ = error;
+            }
+        }
+    }
     // Closing the sole descriptor sender lets the uploader finish its finite queue.
     drop(upload_tx.take());
     let join_begin = Instant::now();
@@ -4476,7 +4903,10 @@ fn write_loop(
         complete: !shared.failed.load(Ordering::Acquire),
         failure_reasons: shared.reasons.lock().unwrap().to_strings()?,
         attempted_events: attempted,
+        encoded_events: consumed_events,
         written_events: durable_events,
+        writer_pipeline_schema_version: 2,
+        written_events_scope: "DURABLE_COMMITTED_CHUNK_PREFIX".into(),
         rejected_events: shared.rejected.load(Ordering::Relaxed),
         open_spans: open,
         producer_wait_count: shared.wait_count.load(Ordering::Relaxed),
@@ -4537,12 +4967,13 @@ fn write_loop(
             } else {
                 format!("worker:{}", shared.config.invocation_id)
             },
-            accounting: "NONRECURSIVE_PER_CHUNK; inclusive elapsed timers; all encoding calls accumulated; final index serialization/sync is outside this finite record".into(),
+            accounting: "NONRECURSIVE_PER_CHUNK; encoder and committer thread costs are separate; per-chunk sync includes durable file, index, and directory work; final trace-index serialization/sync is outside this finite record".into(),
             writer_thread_cpu_ns: writer_cpu_start.zip(thread_cpu_ns()).and_then(|(a, b)| b.checked_sub(a)),
             uploader_thread_cpu_ns: uploads.thread_cpu_ns,
             writer_elapsed_ns: ns(writer_begin.elapsed()),
             final_uploader_join_ns,
             remote_drain_queue: source.remote_drain_costs(),
+            chunk_committer: chunk_committer_costs,
             chunks: control_chunks,
         },
         chunks,

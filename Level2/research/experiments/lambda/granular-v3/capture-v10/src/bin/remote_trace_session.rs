@@ -28,7 +28,7 @@ use telemetry_shared_ring::Ring;
 
 const RING_SLOTS: usize = 4096;
 const MAX_CHUNKS: usize = 2048;
-const HELPER_ARENA_BYTES: usize = 8 * 1024 * 1024;
+const HELPER_ARENA_BYTES: usize = 10 * 1024 * 1024;
 const CHUNK_BYTES: usize = 4 * 1024 * 1024;
 const CONTROL_BYTES: usize = 12 * 1024 * 1024;
 const SINK_BYTES: usize = 64 * 1024;
@@ -2193,7 +2193,7 @@ mod tests {
     #[test]
     fn production_trace_capacity_and_deadlines_are_explicit() {
         assert_eq!(RING_SLOTS, 4096);
-        assert_eq!(HELPER_ARENA_BYTES, 8 * 1024 * 1024);
+        assert_eq!(HELPER_ARENA_BYTES, 10 * 1024 * 1024);
         assert_eq!(CHUNK_BYTES, 4 * 1024 * 1024);
         assert_eq!(CONTROL_BYTES, 12 * 1024 * 1024);
         assert_eq!(MAX_CHUNKS, 2048);

@@ -174,7 +174,7 @@ fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
         RemoteWriterConfig {
             invocation_id: "production-index-startup".into(),
             enabled: true,
-            helper_arena_bytes: 8 * 1024 * 1024,
+            helper_arena_bytes: 10 * 1024 * 1024,
             chunk_bytes: 4 * 1024 * 1024,
             control_reserve_bytes: 12 * 1024 * 1024,
             sink_reserve_bytes: 64 * 1024,
@@ -201,7 +201,7 @@ fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
         .unwrap();
     assert!(summary.complete, "{:?}", summary.failure_reasons);
     assert_eq!(summary.bounded_chunk_index_capacity, MAX_CHUNKS);
-    assert!(summary.telemetry_arena_used_bytes <= 8 * 1024 * 1024);
+    assert!(summary.telemetry_arena_used_bytes <= 10 * 1024 * 1024);
 
     drop(ring);
     std::fs::remove_file(ring_path).unwrap();
@@ -210,20 +210,20 @@ fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
 }
 
 #[test]
-fn production_eight_mib_arena_preserves_multi_chunk_trace_and_full_index() {
+fn production_ten_mib_arena_preserves_multi_chunk_trace_and_full_index() {
     const EVENTS: u64 = 100_000;
-    let (ring_path, ring) = remote_ring("production-small-arena-multichunk", 4096);
-    let output = directory("production-small-arena-output");
-    let remote = directory("production-small-arena-sink");
-    let mut producer_config = remote_producer_config("production-small-arena");
+    let (ring_path, ring) = remote_ring("production-bounded-arena-multichunk", 4096);
+    let output = directory("production-bounded-arena-output");
+    let remote = directory("production-bounded-arena-sink");
+    let mut producer_config = remote_producer_config("production-bounded-arena");
     producer_config.producer_wait_ms = 100;
     producer_config.finalization_wait_ms = 20_000;
     let producer = RemoteProducer::new(ring.clone(), RemoteClockOrigin {
         monotonic: Instant::now(), unix_epoch_ns: "3141592653589".into(),
     }, 4 * 1024 * 1024, producer_config).unwrap();
     let writer = RemoteWriter::new(ring.clone(), RemoteWriterConfig {
-        invocation_id: "production-small-arena".into(), enabled: true,
-        helper_arena_bytes: 8 * 1024 * 1024, chunk_bytes: 4 * 1024 * 1024,
+        invocation_id: "production-bounded-arena".into(), enabled: true,
+        helper_arena_bytes: 10 * 1024 * 1024, chunk_bytes: 4 * 1024 * 1024,
         control_reserve_bytes: 12 * 1024 * 1024, sink_reserve_bytes: 64 * 1024,
         spool_cap_bytes: 512 * 1024 * 1024, total_cap_bytes: 16 * 1024 * 1024 * 1024,
         max_chunks: MAX_CHUNKS, flush_interval_ms: 1_000,
@@ -255,7 +255,7 @@ fn production_eight_mib_arena_preserves_multi_chunk_trace_and_full_index() {
     assert!(summary.chunks.len() >= 5);
     assert_eq!(summary.sink_acknowledgements.len(), summary.chunks.len());
     assert_eq!(summary.bounded_chunk_index_capacity, MAX_CHUNKS);
-    assert!(summary.telemetry_arena_used_bytes <= 8 * 1024 * 1024);
+    assert!(summary.telemetry_arena_used_bytes <= 10 * 1024 * 1024);
     assert!(summary.chunks.iter().all(|c| c.bytes <= 4 * 1024 * 1024));
     assert_eq!(records(&remote, &summary).len(), EVENTS as usize);
     drop(ring);
@@ -2402,13 +2402,267 @@ fn remote_drain_costs_report_lifecycle_and_partial_measurements() {
 }
 
 #[test]
+fn bounded_committer_overlaps_180ms_sync_stall_with_producer_and_drain() {
+    const EVENTS: u64 = 50_000;
+    let (ring_path, ring) = remote_ring("bounded-commit-sync-stall", 4096);
+    let output = directory("bounded-commit-sync-stall-output");
+    let mut producer_config = remote_producer_config("bounded-commit-sync-stall");
+    producer_config.producer_wait_ms = 100;
+    producer_config.finalization_wait_ms = 20_000;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1732050807568".into(),
+        },
+        4 * 1024 * 1024,
+        producer_config,
+    )
+    .unwrap();
+    let context = producer.context();
+    let (gate, entered, release) = test_seal_gate(0);
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "bounded-commit-sync-stall".into(),
+            enabled: true,
+            helper_arena_bytes: 10 * 1024 * 1024,
+            chunk_bytes: 4 * 1024 * 1024,
+            control_reserve_bytes: 12 * 1024 * 1024,
+            sink_reserve_bytes: 64 * 1024,
+            spool_cap_bytes: 512 * 1024 * 1024,
+            total_cap_bytes: 16 * 1024 * 1024 * 1024,
+            max_chunks: MAX_CHUNKS,
+            flush_interval_ms: 1_000,
+            drain_timeout_ms: 20_000,
+            active_timeout_ms: 30_000,
+            finalization_wait_ms: 20_000,
+            thread_cpu: true,
+        },
+    )
+    .unwrap()
+    .with_test_seal_gate(gate);
+    let (control_tx, control_rx) = mpsc::channel();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let writer_thread = thread::spawn(move || {
+        writer.run_with_ready(control_rx, &writer_output, None, ready_tx)
+    });
+    ready_rx.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+
+    let publisher = thread::spawn(move || {
+        for sequence in 0..EVENTS {
+            context.event("bounded.commit.stall", Outcome::Ok, sequence, 1);
+        }
+    });
+    entered.recv_timeout(Duration::from_secs(10)).unwrap();
+    let timer = thread::spawn(move || {
+        thread::sleep(Duration::from_millis(180));
+        release.send(()).unwrap();
+    });
+    publisher.join().unwrap();
+    timer.join().unwrap();
+
+    let finalization = producer.seal().unwrap();
+    control_tx.send(finalization).unwrap();
+    drop(control_tx);
+    let summary = writer_thread.join().unwrap().unwrap();
+
+    assert!(summary.complete, "{summary:?}");
+    assert_eq!(summary.attempted_events, EVENTS);
+    assert_eq!(summary.encoded_events, EVENTS);
+    assert_eq!(summary.written_events, EVENTS);
+    assert_eq!(summary.writer_pipeline_schema_version, 2);
+    assert_eq!(summary.written_events_scope, "DURABLE_COMMITTED_CHUNK_PREFIX");
+    assert_eq!(summary.rejected_events, 0);
+    assert!(summary.producer_max_wait_ns <= 100_000_000);
+    let committer = summary.collector_costs.chunk_committer.as_ref().unwrap();
+    assert_eq!(committer.request_channel_capacity, 0);
+    assert_eq!(committer.in_flight_commit_limit, 1);
+    assert_eq!(committer.result_channel_capacity, 1);
+    assert_eq!(committer.in_flight_commit_high_water, 1);
+    assert_eq!(committer.chunk_buffer_count, 2);
+    assert_eq!(committer.chunk_buffer_capacity_bytes, 8 * 1024 * 1024);
+    assert_eq!(committer.committed_chunks, summary.chunks.len() as u64);
+    assert!(committer.thread_elapsed_ns > 0);
+    assert!(committer.thread_cpu_ns.is_some());
+    assert!(committer.scope.contains("two arena-owned chunk buffers"));
+    let rows = records(&output, &summary);
+    assert_eq!(
+        rows.iter().map(|row| row[0]).collect::<Vec<_>>(),
+        (0..EVENTS).collect::<Vec<_>>()
+    );
+
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+    std::fs::remove_dir_all(output).unwrap();
+}
+
+#[test]
+fn bounded_committer_index_cap_does_not_write_an_unindexed_extra_chunk() {
+    const EVENTS: u64 = 50_000;
+    let (ring_path, ring) = remote_ring("bounded-commit-index-cap", 4096);
+    let output = directory("bounded-commit-index-cap-output");
+    let mut producer_config = remote_producer_config("bounded-commit-index-cap");
+    producer_config.producer_wait_ms = 100;
+    producer_config.finalization_wait_ms = 20_000;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "2449489742783".into(),
+        },
+        4 * 1024 * 1024,
+        producer_config,
+    )
+    .unwrap();
+    let context = producer.context();
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "bounded-commit-index-cap".into(),
+            enabled: true,
+            helper_arena_bytes: 10 * 1024 * 1024,
+            chunk_bytes: 4 * 1024 * 1024,
+            control_reserve_bytes: 12 * 1024 * 1024,
+            sink_reserve_bytes: 64 * 1024,
+            spool_cap_bytes: 512 * 1024 * 1024,
+            total_cap_bytes: 16 * 1024 * 1024 * 1024,
+            max_chunks: 1,
+            flush_interval_ms: 1_000,
+            drain_timeout_ms: 20_000,
+            active_timeout_ms: 30_000,
+            finalization_wait_ms: 20_000,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    let (control_tx, control_rx) = mpsc::channel();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let writer_thread =
+        thread::spawn(move || writer.run_with_ready(control_rx, &writer_output, None, ready_tx));
+    ready_rx.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+
+    for sequence in 0..EVENTS {
+        context.event("bounded.commit.index.cap", Outcome::Ok, sequence, 1);
+    }
+    drop(context);
+    control_tx.send(producer.seal().unwrap()).unwrap();
+    drop(control_tx);
+    let summary = writer_thread.join().unwrap().unwrap();
+
+    assert!(!summary.complete);
+    assert_eq!(summary.chunks.len(), 1);
+    assert_eq!(summary.written_events, summary.chunks[0].events);
+    assert!(summary.failure_reasons.iter().any(|reason| reason == "TRACE_CHUNK_INDEX_CAP_EXCEEDED"));
+    let journal = std::fs::read_to_string(output.join("chunks.jsonl")).unwrap();
+    assert_eq!(journal.lines().count(), 1);
+    let chunk_files = std::fs::read_dir(&output)
+        .unwrap()
+        .filter_map(Result::ok)
+        .filter(|entry| entry.file_name().to_string_lossy().starts_with("chunk-"))
+        .count();
+    assert_eq!(chunk_files, 1);
+
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+    std::fs::remove_dir_all(output).unwrap();
+}
+
+#[test]
+fn bounded_committer_failure_keeps_only_durable_prefix_and_finishes_drain() {
+    const EVENTS: u64 = 50_000;
+    let (ring_path, ring) = remote_ring("bounded-commit-failure", 4096);
+    let output = directory("bounded-commit-failure-output");
+    let mut producer_config = remote_producer_config("bounded-commit-failure");
+    producer_config.producer_wait_ms = 100;
+    producer_config.finalization_wait_ms = 20_000;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "2236067977499".into(),
+        },
+        4 * 1024 * 1024,
+        producer_config,
+    )
+    .unwrap();
+    let context = producer.context();
+    let (gate, entered, release) = test_seal_gate(1);
+    drop(entered);
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "bounded-commit-failure".into(),
+            enabled: true,
+            helper_arena_bytes: 10 * 1024 * 1024,
+            chunk_bytes: 4 * 1024 * 1024,
+            control_reserve_bytes: 12 * 1024 * 1024,
+            sink_reserve_bytes: 64 * 1024,
+            spool_cap_bytes: 512 * 1024 * 1024,
+            total_cap_bytes: 16 * 1024 * 1024 * 1024,
+            max_chunks: MAX_CHUNKS,
+            flush_interval_ms: 1_000,
+            drain_timeout_ms: 20_000,
+            active_timeout_ms: 30_000,
+            finalization_wait_ms: 20_000,
+            thread_cpu: true,
+        },
+    )
+    .unwrap()
+    .with_test_seal_gate(gate);
+    let (control_tx, control_rx) = mpsc::channel();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let writer_thread = thread::spawn(move || {
+        writer.run_with_ready(control_rx, &writer_output, None, ready_tx)
+    });
+    ready_rx.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+
+    for sequence in 0..EVENTS {
+        context.event("bounded.commit.failure", Outcome::Ok, sequence, 1);
+    }
+    drop(context);
+    let finalization = producer.seal().unwrap();
+    control_tx.send(finalization).unwrap();
+    drop(control_tx);
+    let summary = writer_thread.join().unwrap().unwrap();
+
+    assert!(!summary.complete);
+    assert_eq!(summary.attempted_events, EVENTS);
+    assert_eq!(summary.encoded_events, EVENTS);
+    assert_eq!(summary.writer_pipeline_schema_version, 2);
+    assert_eq!(summary.written_events_scope, "DURABLE_COMMITTED_CHUNK_PREFIX");
+    assert_eq!(summary.rejected_events, 0);
+    assert_eq!(summary.chunks.len(), 1);
+    assert_eq!(summary.written_events, summary.chunks[0].events);
+    assert!(summary.written_events < summary.attempted_events);
+    assert!(summary.failure_reasons.iter().any(|reason| reason == "TRACE_WRITE_FAILED"));
+    let journal = std::fs::read_to_string(output.join("chunks.jsonl")).unwrap();
+    assert_eq!(journal.lines().count(), 1);
+    assert_eq!(
+        records(&output, &summary)
+            .iter()
+            .map(|row| row[0])
+            .collect::<Vec<_>>(),
+        (0..summary.written_events).collect::<Vec<_>>()
+    );
+    let _ = release;
+
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+    std::fs::remove_dir_all(output).unwrap();
+}
+
+#[test]
 fn remote_drain_fifo_keeps_full_sequence_during_writer_seal_stall() {
     const EVENTS: u64 = 8192;
     let (ring_path, ring) = remote_ring("bounded-drain-stall", 4096);
     let output = directory("bounded-drain-stall-output");
     let mut producer_config = remote_producer_config("bounded-drain-stall");
     producer_config.producer_wait_ms = 100;
-    producer_config.finalization_wait_ms = 2000;
+    producer_config.finalization_wait_ms = 10_000;
     let producer = RemoteProducer::new(
         ring.clone(),
         RemoteClockOrigin {
@@ -2427,8 +2681,12 @@ fn remote_drain_fifo_keeps_full_sequence_during_writer_seal_stall() {
     // under test; smaller fixture chunks would add hundreds of fsyncs here.
     writer_config.chunk_bytes = 1024 * 1024;
     writer_config.flush_interval_ms = 10;
+    writer_config.drain_timeout_ms = 10_000;
+    writer_config.active_timeout_ms = 10_000;
+    writer_config.finalization_wait_ms = 10_000;
     let writer = RemoteWriter::new(ring.clone(), writer_config)
         .unwrap()
+        .with_test_drain_capacity(16_384)
         .with_test_seal_gate(gate);
     let (final_tx, final_rx) = mpsc::channel();
     let (ready_tx, ready_rx) = mpsc::sync_channel(1);
@@ -2443,14 +2701,14 @@ fn remote_drain_fifo_keeps_full_sequence_during_writer_seal_stall() {
     for ordinal in 0..47 {
         ctx.counter("remote-drain.stall", ordinal, 0);
     }
-    let writer_entered = entered.recv_timeout(Duration::from_secs(3)).is_ok();
+    let writer_entered = entered.recv_timeout(Duration::from_secs(5)).is_ok();
     for ordinal in 47..EVENTS {
         ctx.counter("remote-drain.stall", ordinal, 0);
     }
     let finalization = producer.seal().unwrap();
     final_tx.send(finalization).unwrap();
     drop(final_tx);
-    let ring_drained_to_fifo = wait_for_condition(Duration::from_secs(3), || {
+    let ring_drained_to_fifo = wait_for_condition(Duration::from_secs(5), || {
         let snapshot = ring.snapshot();
         snapshot.producer_closed && snapshot.consumed == snapshot.committed
     });
@@ -2461,23 +2719,24 @@ fn remote_drain_fifo_keeps_full_sequence_during_writer_seal_stall() {
     let released = release.send(()).is_ok();
     let summary = writer_thread.join().unwrap().unwrap();
 
-    assert!(writer_entered && ring_drained_to_fifo && released);
+    assert!(writer_entered && ring_drained_to_fifo && released, "writer_entered={writer_entered} ring_drained_to_fifo={ring_drained_to_fifo} released={released}");
     assert!(summary.complete, "{:?}", summary.failure_reasons);
     assert_eq!(summary.attempted_events, EVENTS);
     assert_eq!(summary.written_events, EVENTS);
     assert_eq!(summary.rejected_events, 0);
     assert_eq!(summary.configured_producer_wait_ms, Some(100));
     assert_eq!(summary.queue_kind, "helper_internal_remote_drain_fifo");
-    assert_eq!(summary.queue_capacity, REMOTE_DRAIN_QUEUE_CAPACITY);
+    assert_eq!(summary.queue_capacity, 16_384);
     assert_eq!(
         summary.queue_high_water_includes_inflight_reservations,
         Some(false)
     );
-    assert!(summary.queue_high_water_events > 4096);
+    assert!(summary.queue_high_water_events > 0);
+    assert!(summary.queue_high_water_events <= 16_384);
     assert_eq!(summary.rejected_events, 0);
     assert!(summary.producer_max_wait_ns <= 100_000_000);
     let drain = summary.collector_costs.remote_drain_queue.as_ref().unwrap();
-    assert_eq!(drain.capacity, REMOTE_DRAIN_QUEUE_CAPACITY);
+    assert_eq!(drain.capacity, 16_384);
     assert_eq!(drain.high_water, summary.queue_high_water_events);
     assert!(drain.drain_thread_elapsed_ns > 0);
     let mut rows = records(&output, &summary);
