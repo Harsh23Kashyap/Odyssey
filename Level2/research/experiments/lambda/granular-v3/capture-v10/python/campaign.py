@@ -310,7 +310,7 @@ def prepare(root, config):
 CURRENT_AUDITOR_ADMISSION_SOURCE = 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py'
 CURRENT_AUDITOR_ADMISSION_SHA256 = '225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f'
 CURRENT_AUDITOR_POLICY_SOURCE = 'python/current_generation_archive_auditor_policy.json'
-CURRENT_AUDITOR_POLICY_SHA256 = '8a9f18359bf5ff0be3c43bbd73464003c5e866780305bad1008f9de77c5d7c3f'
+CURRENT_AUDITOR_POLICY_SHA256 = '8dc43522758db2dba07d04661e156380784a087968ecad7753860b5bf5cd8965'
 
 
 def _is_verified_current_auditor_admission_dependency(root, relative):
