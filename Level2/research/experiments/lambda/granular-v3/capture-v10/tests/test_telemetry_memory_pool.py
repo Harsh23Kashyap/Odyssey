@@ -1,3 +1,4 @@
+from unittest.mock import patch
 """R10 remote-helper accounting envelope and qualification gates."""
 import json
 from pathlib import Path
@@ -182,18 +183,27 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
             frozen_contract=ROOT/'config/telemetry-allocation-contract-v2.json'
             frozen_campaign=ROOT/'config/campaign.json'
             frozen_hashes=(digest(frozen_contract),digest(frozen_campaign))
-            require_telemetry_allocation_qualification(root,contract)
+            trusted_receipt_sha = digest(proof)
+            with patch('local_native_qualification_compatibility.PARENT_RECEIPT_SHA256', trusted_receipt_sha):
+                require_telemetry_allocation_qualification(root,contract)
+            receipt['unreviewed_claim'] = True
+            proof.write_text(json.dumps(receipt))
+            with patch('local_native_qualification_compatibility.PARENT_RECEIPT_SHA256', trusted_receipt_sha):
+                with self.assertRaisesRegex(RuntimeError, 'SCOPE_NOT_PROVEN'):
+                    require_telemetry_allocation_qualification(root,contract)
+            receipt.pop('unreviewed_claim')
+            proof.write_text(json.dumps(receipt))
             self.assertEqual((digest(frozen_contract),digest(frozen_campaign)),frozen_hashes)
 
             receipt['qualification_stage']='DEPLOYED_X86'
             proof.write_text(json.dumps(receipt))
-            with self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
+            with patch('local_native_qualification_compatibility.PARENT_RECEIPT_SHA256', digest(proof)), self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
                 require_telemetry_allocation_qualification(root,contract)
 
             receipt['qualification_stage']='LOCAL_PINNED_X86_READINESS'
             receipt['worker_package_sha256']='0'*64
             proof.write_text(json.dumps(receipt))
-            with self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
+            with patch('local_native_qualification_compatibility.PARENT_RECEIPT_SHA256', digest(proof)), self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
                 require_telemetry_allocation_qualification(root,contract)
 
             receipt['worker_package_sha256']=digest(package)
@@ -203,7 +213,7 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
                 build_path.write_text(json.dumps(build))
                 receipt['build_manifest_sha256']=digest(build_path)
                 proof.write_text(json.dumps(receipt))
-                with self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
+                with patch('local_native_qualification_compatibility.PARENT_RECEIPT_SHA256', digest(proof)), self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
                     require_telemetry_allocation_qualification(root,contract)
                 build[field]=original
             build_path.write_text(json.dumps(build))
