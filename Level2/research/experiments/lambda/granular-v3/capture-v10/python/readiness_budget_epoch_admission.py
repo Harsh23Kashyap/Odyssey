@@ -461,6 +461,22 @@ def _check_locked_context(root, context, generation, generation_index, deploymen
             raise ValueError("READINESS_EPOCH_LOCKED_TRANSITION_DOCUMENT_CHANGED")
     return context.transition
 
+def _readiness_policy_budget_view(root, config, contract, allocations, global_ceiling):
+    """Validate the active fresh-budget overlay, then project frozen readiness scope."""
+    from fresh_qualification_budget_policy import overlay_allocations as approved_fresh_overlay
+    scope = contract["scope"]
+    expected = dict(scope["other_allocations_after"])
+    expected["readiness"] = 231
+    if (type(global_ceiling) is not int or global_ceiling != 15584
+            or not isinstance(allocations, dict)
+            or any(type(value) is not int for value in allocations.values())):
+        raise ValueError("READINESS_EPOCH_SHARED_BUDGET_STATE_INVALID")
+    approved, _metadata = approved_fresh_overlay(root, config, expected, {})
+    if allocations != approved:
+        raise ValueError("READINESS_EPOCH_FRESH_BUDGET_OVERLAY_MISMATCH")
+    return {"global_attempt_ceiling": global_ceiling, "effective_allocations": expected}
+
+
 def admit_readiness_dispatch(root, config, cell, deployment, generation, generation_index,
                              readiness_context=None):
     """Run under shared_budget_lock immediately before durable DISPATCH append."""
@@ -476,9 +492,10 @@ def admit_readiness_dispatch(root, config, cell, deployment, generation, generat
         from controller import shared_budget_summary
         summary = shared_budget_summary(root, config)
         allocations = {name: block.get("allocation") for name, block in summary["blocks"].items()}
-        budget_state = {"global_attempt_ceiling": summary["attempt_ceiling"], "effective_allocations": allocations}
+        global_ceiling = summary["attempt_ceiling"]
     else:
-        budget_state = {"global_attempt_ceiling": config.get("attempt_ceiling"), "effective_allocations": allocations}
+        global_ceiling = config.get("attempt_ceiling")
+    budget_state = _readiness_policy_budget_view(root, config, contract, allocations, global_ceiling)
     deployed_identity = {key: deployment.get(key) for key in ("function_name", "version", "package_sha256")}
     result = validate_epoch(contract, approval, b"", b"", _generation_dict(generation),
                             _active_build_identity(root, generation), generation_index, deployed_identity,

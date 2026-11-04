@@ -194,6 +194,50 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         self.assertEqual(result,(prior,{"bridge":"reviewed"}))
         resolver.assert_called_once()
 
+    def test_actual_dispatch_path_validates_fresh_overlay_then_projects_readiness_view(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from fresh_qualification_budget_policy import overlay_allocations
+        import readiness_budget_epoch_policy
+
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        base=dict(CONTRACT["scope"]["other_allocations_after"],readiness=231)
+        actual,_=overlay_allocations(ROOT,config,base,{})
+        config["_shared_budget"]={name:{"allocation":value} for name,value in actual.items()}
+        cell={"cell_id":next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))}
+        deployment={"function_name":"candidate-m10240","version":"1","package_sha256":"a"*64}
+        generation=SimpleNamespace(source_freeze_sha256="b"*64,build_manifest_sha256="c"*64,
+            worker_package_sha256="d"*64,telemetry_layer_sha256="e"*64,function_prefix="candidate")
+        index={"schema_version":1}
+        context=SimpleNamespace(ledger_state=object())
+        policy_result={"new_dispatches":0}
+        with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
+             patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
+                   return_value=SimpleNamespace(counts=dict(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))), \
+             patch("readiness_budget_epoch_admission._active_build_identity",return_value={"build":"pinned"}), \
+             patch.object(readiness_budget_epoch_policy,"validate_epoch",return_value=policy_result) as validate, \
+             patch("readiness_budget_epoch_admission.ensure_prospective_allowance",return_value={"new_dispatches_before":0,"new_cell_dispatches_before":0}):
+            result=admit_readiness_dispatch(ROOT,config,cell,deployment,generation,index,context)
+        self.assertEqual(result["status"],"READINESS_EPOCH_DISPATCH_ADMITTED")
+        budget_state=validate.call_args.args[8]
+        self.assertEqual(budget_state["global_attempt_ceiling"],15584)
+        self.assertEqual(budget_state["effective_allocations"],
+                         dict(CONTRACT["scope"]["other_allocations_after"],readiness=231))
+
+        from readiness_budget_epoch_admission import _readiness_policy_budget_view
+        with self.assertRaisesRegex(ValueError,"SHARED_BUDGET_STATE_INVALID"):
+            _readiness_policy_budget_view(ROOT,config,CONTRACT,actual,True)
+        with self.assertRaisesRegex(ValueError,"SHARED_BUDGET_STATE_INVALID"):
+            _readiness_policy_budget_view(ROOT,config,CONTRACT,actual,15583)
+        config["_shared_budget"]["stress"]["allocation"] += 1
+        with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
+             patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
+                   return_value=SimpleNamespace(counts=dict(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))), \
+             patch.object(readiness_budget_epoch_policy,"validate_epoch",side_effect=AssertionError("unapproved map reached readiness policy")):
+            with self.assertRaisesRegex(ValueError,"FRESH_BUDGET_OVERLAY_MISMATCH"):
+                admit_readiness_dispatch(ROOT,config,cell,deployment,generation,index,context)
+
+
     def test_readiness_dispatch_refuses_missing_real_generation_index(self):
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as temp:
