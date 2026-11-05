@@ -1,0 +1,13 @@
+{
+  "schema": "hosted-phase-a-trigger-retirement-v1",
+  "status": "AUTOMATIC_DUPLICATE_PHASE_A_RUN_REMOVED",
+  "at_utc": "2026-11-05T04:30:58.798933+00:00",
+  "old_workflow_sha256": "78abc6510dc5732eda16d5c68ec158103fd6b06387ab653d857d01dad316e49c",
+  "new_workflow_sha256": "e83634a5cbe8be06bbc5c109ae4d50801cd10c2c14de61ec84dd5dda08564df3",
+  "reason": "Exact test ELF already passed87tests onisolatedx86AL2023 in67db569393b443d49557f85b547fb4a5; root verificationdd4a497f529b487baba8e71e95c4d782",
+  "push_trigger": false,
+  "manual_template_retained": true,
+  "short_lived_phase_a_read_secrets_required_before_push": false,
+  "provision_workflow_gate_unchanged": true,
+  "jobs_launched": 0
+}

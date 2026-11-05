@@ -1,12 +1,7 @@
-name: Bounded x86 Phase A granular-trace tests (candidate)
+name: Manual x86 Phase A comparator (local Linux pass already verified)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - codex/lambda-granular-v3-r10
-    paths:
-      - .github/workflows/edinburgh-granular-v3-phase-a-tests.yml
 
 permissions:
   contents: read
