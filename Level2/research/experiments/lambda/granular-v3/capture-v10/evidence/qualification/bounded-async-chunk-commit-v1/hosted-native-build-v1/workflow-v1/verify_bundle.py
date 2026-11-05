@@ -169,7 +169,7 @@ def extract_source_bundle(archive,dest,obj,manifest_sha):
     members=manifest.get("members",[])
     if manifest.get("path_count")!=len(members) or manifest.get("path_bytes")!=sum(r["bytes"] for r in members):
         raise BundleError("SOURCE_MANIFEST_COUNTS")
-    return _extract(archive,dest,members,"tree",512*1024*1024,{"sha256":manifest_sha})
+    return _extract(archive,dest,members,"tree",512*1024*1024,{"name":"source-manifest.json","sha256":manifest_sha})
 
 def extract_test_supplement(archive,dest,manifest):
     if manifest.get("schema")!="hosted-native-test-source-supplement-v1" or manifest.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE":

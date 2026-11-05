@@ -1,0 +1,5 @@
+{
+  "before_sha256": "dc84c573877b48b2f88a7f16759f210d3f8363d7593904b7b2d38af31d0b67de",
+  "after_sha256": "55b44dd5416ff47a4ccff32377ea0473a060373c4b5ff13aa1db2d50dbe63ecb",
+  "scope": "required embedded manifest name only; archive identity and member validation unchanged"
+}

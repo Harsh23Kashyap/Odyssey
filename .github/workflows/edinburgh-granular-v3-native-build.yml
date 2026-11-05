@@ -1,3 +1,4 @@
+# Activation 2: preserve validated embedded source-manifest name in extraction.
 name: Candidate hosted native release build or native tests
 on:
   push:

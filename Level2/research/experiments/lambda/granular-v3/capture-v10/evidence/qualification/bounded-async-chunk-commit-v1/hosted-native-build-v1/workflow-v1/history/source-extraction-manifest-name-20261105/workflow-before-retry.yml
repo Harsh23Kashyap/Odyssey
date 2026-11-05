@@ -1,0 +1,195 @@
+name: Candidate hosted native release build or native tests
+on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-native-build.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: granular-v3-native-matrix-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [build, native-tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - name: Start bounded job clock before checkout
+        working-directory: .
+        run: date +%s > "$RUNNER_TEMP/hosted-job-start"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate the selected prior run identifier
+        env:
+          TOOLCHAIN_RUN_ID: "41995213269"
+        run: python3 -c 'import os,re; assert os.environ["TOOLCHAIN_RUN_ID"]=="41995213269", "INVALID_TOOLCHAIN_RUN_ID"'
+      - name: Verify candidate cost and approved provisioning recipe before artifact or source access
+        run: |
+          set +x
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow_gate.py --mode provision --provision-review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: hosted-native-toolchain-41995213269
+          run-id: "41995213269"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/toolchain-artifact
+      - name: Verify the root-reviewed archive before safe restoration
+        env:
+          ARCHIVE: ${{ runner.temp }}/toolchain-artifact/hosted-native-toolchain.tar.gz
+          RESTORE_PARENT: ${{ runner.temp }}
+        run: |
+          set +x
+          python3 - <<'PY'
+          import hashlib, importlib.util, json, os
+          from pathlib import Path
+          root=Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1")
+          w=root/"workflow-v1"; inputs=json.loads((w/"workflow-inputs.json").read_text())
+          t=inputs["toolchain"]; want=t.get("toolchain_bundle_sha256")
+          review_path=w/t["toolchain_root_review_path"]; review_raw=review_path.read_bytes()
+          if not want or not t.get("toolchain_root_review_sha256"): raise SystemExit("FINAL_TOOLCHAIN_BUNDLE_REVIEW_PENDING")
+          if hashlib.sha256(review_raw).hexdigest()!=t["toolchain_root_review_sha256"]: raise SystemExit("TOOLCHAIN_REVIEW_SHA")
+          review=json.loads(review_raw)
+          pending_want=t.get("provisioned_manifest_sha256")
+          if review.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_BUILD_TOOLCHAIN" or review.get("toolchain_bundle_sha256")!=want or review.get("provisioned_manifest_sha256")!=pending_want:
+              raise SystemExit("TOOLCHAIN_BUNDLE_REVIEW_BINDING")
+          if not pending_want: raise SystemExit("PROVISIONED_MANIFEST_REVIEW_PENDING")
+          archive=Path(os.environ["ARCHIVE"]); h=hashlib.sha256()
+          with archive.open("rb") as f:
+              for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
+          if h.hexdigest()!=want: raise SystemExit("TOOLCHAIN_BUNDLE_SHA")
+          spec=importlib.util.spec_from_file_location("provision",root/"toolchain-provision-v1/provision_linux_toolchain.py")
+          mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+          stage=Path(os.environ["RESTORE_PARENT"])/"toolchain-restore-staging"
+          final=Path(t["install_prefix"])
+          if final.exists() or stage.exists(): raise SystemExit("TOOLCHAIN_RESTORE_DESTINATION_EXISTS")
+          mod.safe_extract(archive,stage,max_expanded=8*1024**3,max_members=200000)
+          extracted=stage/final.name
+          if not extracted.is_dir() or final.exists(): raise SystemExit("TOOLCHAIN_RESTORE_LAYOUT")
+          pending=extracted/t.get("provisioned_manifest_path","")
+          st=pending.lstat()
+          if pending.is_symlink() or not pending.is_file() or st.st_size>65536: raise SystemExit("PROVISIONED_MANIFEST_FILE")
+          raw=pending.read_bytes()
+          if hashlib.sha256(raw).hexdigest()!=pending_want: raise SystemExit("PROVISIONED_MANIFEST_SHA")
+          manifest=json.loads(raw)
+          if manifest.get("schema")!="hosted-native-build-linux-toolchain-v1" or manifest.get("status")!="PROVISIONED_AWAITING_ROOT_TOOLCHAIN_REVIEW":
+              raise SystemExit("PROVISIONED_MANIFEST_STATUS")
+          os.replace(extracted,final)
+          PY
+      - name: Verify source, cost, and final toolchain reviews before presigned reads
+        env:
+          MODE: "${{ matrix.mode }}"
+        run: |
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1
+          w="$root/workflow-v1"
+          inputs="$w/workflow-inputs.json"
+          manifest_path=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_manifest_path"])' "$inputs")
+          python3 "$w/workflow_gate.py" --mode "$MODE" --toolchain-manifest "$w/$manifest_path" --toolchain-review "$w/$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_root_review_path"])' "$inputs")" --toolchain-manifest-sha256 "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_manifest_sha256"] or "")' "$inputs")" --toolchain-review-sha256 "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_root_review_sha256"] or "")' "$inputs")" --provisioned-prefix /home/runner/work/_temp/edinburgh-granular-v3-toolchain
+      - name: Download pinned source archive using scoped presigned GET
+        env:
+          SOURCE_READ_URL: ${{ secrets.HOSTED_NATIVE_SOURCE_READ_URL }}
+        run: |
+          set +x
+          test -n "$SOURCE_READ_URL"
+          printf 'url = "%s"\n' "$SOURCE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 1800 --retry 0 --dump-header "$RUNNER_TEMP/source.headers" --output "$RUNNER_TEMP/source.tar.gz" 2>/dev/null
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/http_get_receipt.py --headers "$RUNNER_TEMP/source.headers" --expected-bytes 70794994 --output "$RUNNER_TEMP/source-response.json"
+          rm -f "$RUNNER_TEMP/source.headers"
+      - name: Download the test supplement only for native test mode
+        if: ${{ matrix.mode == 'native-tests' }}
+        env:
+          TEST_READ_URL: ${{ secrets.HOSTED_NATIVE_TEST_SUPPLEMENT_READ_URL }}
+        run: |
+          set +x
+          test -n "$TEST_READ_URL"
+          printf 'url = "%s"\n' "$TEST_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --retry 0 --dump-header "$RUNNER_TEMP/test.headers" --output "$RUNNER_TEMP/test-supplement.tar.gz" 2>/dev/null
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/http_get_receipt.py --headers "$RUNNER_TEMP/test.headers" --expected-bytes 14758 --output "$RUNNER_TEMP/test-response.json"
+          rm -f "$RUNNER_TEMP/test.headers"
+      - name: Verify and extract only the root-reviewed build inputs
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1
+          args=(--inputs "$root/workflow-inputs.json" --source-review "$root/root-build-source-input-review-v1.json" --source-audit "$root/independent-remote-member-audit-v1.json" --source-response "$RUNNER_TEMP/source-response.json" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-destination "$RUNNER_TEMP/verified-source" --receipt "$RUNNER_TEMP/input-verification.json")
+          if [ "$MODE" = native-tests ]; then args+=(--test-mode --test-manifest "$root/native-test-supplement/test-supplement-manifest.json" --test-review "$root/native-test-supplement/root-test-supplement-review-v1.json" --test-proof "$root/native-test-supplement/remote-proof-v1.json" --test-response "$RUNNER_TEMP/test-response.json" --test-archive "$RUNNER_TEMP/test-supplement.tar.gz" --test-destination "$RUNNER_TEMP/test-supplement"); fi
+          python3 "$root/verify_bundle.py" "${args[@]}"
+      - name: Install the three approved integration-test sources
+        if: ${{ matrix.mode == 'native-tests' }}
+        run: |
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1
+          python3 "$root/install_supplement.py" --source-root "$RUNNER_TEMP/verified-source" --extracted "$RUNNER_TEMP/test-supplement" --manifest "$root/native-test-supplement/test-supplement-manifest.json" --manifest-sha256 f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1 --receipt "$RUNNER_TEMP/test-supplement-install.json"
+      - name: Require the driver timeout and artifact finalization window
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set +x
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/job_window_guard.py --start-file "$RUNNER_TEMP/hosted-job-start" --mode "$MODE" --job-limit-seconds 7200 --finalization-reserve-seconds 600 --receipt "$RUNNER_TEMP/driver-window.json"
+      - name: Run the separately reviewed native driver
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1
+          out="$RUNNER_TEMP/native-output"
+          inputs="$root/workflow-inputs.json"
+          manifest_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_manifest_sha256"])' "$inputs")
+          review_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_root_review_sha256"])' "$inputs")
+          manifest_path=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_manifest_path"])' "$inputs")
+          review_path=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_root_review_path"])' "$inputs")
+          args=(--source-root "$RUNNER_TEMP/verified-source" --source-manifest "$root/source-candidate-manifest.json" --source-manifest-sha256 076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600 --source-review "$root/root-build-source-input-review-v1.json" --source-review-sha256 c9ec800afe872077bd586cebe35ef4bc7154e8e937cde339d9307b1ffb0677e4 --toolchain-manifest "$root/$manifest_path" --toolchain-manifest-sha256 "$manifest_sha" --toolchain-review "$root/$review_path" --toolchain-review-sha256 "$review_sha" --output "$out" --mode "$MODE")
+          if [ "$MODE" = native-tests ]; then args+=(--test-supplement "$root/native-test-supplement/test-supplement-manifest.json" --test-supplement-sha256 f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1 --test-supplement-review "$root/native-test-supplement/root-test-supplement-review-v1.json" --test-supplement-review-sha256 8e205c5dd014788c360b2b808f203196d8773d9a87c7179bd5cabfa07ccccac8); fi
+          driver_timeout=5100; if [ "$MODE" = native-tests ]; then driver_timeout=5400; fi
+          args+=(--max-run-seconds "$driver_timeout")
+          python3 "$root/build_native_driver_v2.py" "${args[@]}"
+      - name: Sanitize raw GET headers before artifact packaging
+        if: always()
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set +e
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1
+          if [ ! -e "$RUNNER_TEMP/source-response.json" ]; then
+            python3 "$root/http_get_receipt.py" --headers "$RUNNER_TEMP/source.headers" --expected-bytes 70794994 --output "$RUNNER_TEMP/source-response.json" >/dev/null 2>&1 || true
+          fi
+          rm -f "$RUNNER_TEMP/source.headers"
+          if [ "$MODE" = native-tests ]; then
+            if [ ! -e "$RUNNER_TEMP/test-response.json" ]; then
+              python3 "$root/http_get_receipt.py" --headers "$RUNNER_TEMP/test.headers" --expected-bytes 14758 --output "$RUNNER_TEMP/test-response.json" >/dev/null 2>&1 || true
+            fi
+            rm -f "$RUNNER_TEMP/test.headers"
+          fi
+      - name: Package native outputs and partial downloads with hashes
+        if: always()
+        run: |
+          set +e
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/package_results.py --temp-root $RUNNER_TEMP --archive $RUNNER_TEMP/hosted-native-result.tar.gz --receipt $RUNNER_TEMP/hosted-native-result-package.json --timeout-seconds 240 --start-file "$RUNNER_TEMP/hosted-job-start"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hosted-native-result-${{ github.run_id }}-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/hosted-native-result.tar.gz
+            ${{ runner.temp }}/hosted-native-result-package.json
+            ${{ runner.temp }}/input-verification.json
+            ${{ runner.temp }}/driver-window.json
+            ${{ runner.temp }}/test-supplement-install.json
+            ${{ runner.temp }}/source.tar.gz
+            ${{ runner.temp }}/source-response.json
+            ${{ runner.temp }}/test-supplement.tar.gz
+            ${{ runner.temp }}/test-response.json
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
