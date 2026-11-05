@@ -1,0 +1,48 @@
+{
+  "campaign_admission": false,
+  "downloader_sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7",
+  "execution_authorized": true,
+  "files": [
+    {
+      "bytes": 5680,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted_packaging_job.py",
+      "sha256": "c67f9c3f49431573c095d5076be1f1f5c4a130d3ff2a5d20f14397626b3ff561"
+    },
+    {
+      "bytes": 4597,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-recipe-v1.json",
+      "sha256": "41a73471cc28da08021c0b219fb8cc45ffc33f036a8a127dd04f0120e21365b7"
+    },
+    {
+      "bytes": 4331,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted_packaging_candidate.py",
+      "sha256": "614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4"
+    },
+    {
+      "bytes": 11873,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/retain_native_result.py",
+      "sha256": "87f674d3e0993adc77fa4a8f5c8c43062d562a31454d1db0906b5eedfe580bc1"
+    },
+    {
+      "bytes": 6720,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py",
+      "sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7"
+    },
+    {
+      "bytes": 6204,
+      "path": "src/bin/musl-COPYRIGHT.txt",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    }
+  ],
+  "host_minutes_cap": 20,
+  "lambda_invoked": false,
+  "output_cap_bytes": 134217728,
+  "packager_sha256": "614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4",
+  "retainer_sha256": "87f674d3e0993adc77fa4a8f5c8c43062d562a31454d1db0906b5eedfe580bc1",
+  "schema": "root-hosted-native-packaging-review-v1",
+  "scope": "PACKAGE_EXACT_VERIFIED_NATIVE_ELFS_NO_ADMISSION_DEPLOY_OR_QUERY",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "status": "ROOT_APPROVED_HOSTED_NATIVE_PACKAGING",
+  "utc": "2026-11-05T17:00:59.597542+00:00",
+  "workflow_sha256": "01e82ef837feeb467cf6840a68b9654c0ff0d3e9c4d0ab012df3d719e6d041be"
+}
