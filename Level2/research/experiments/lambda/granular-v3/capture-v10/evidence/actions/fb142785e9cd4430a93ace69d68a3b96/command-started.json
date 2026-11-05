@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport importlib.util,json,hashlib\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\")\ndef load(name,p):\n s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m\nv=load(\"actual_receipt_verifier\",b/\"hosted-native-build-v1/workflow-v1/verify_bundle_v2.py\")\nm=load(\"probe_v6_receipt\",b/\"synthetic-probe-build-runner-v6/probe_build_runner_v6.py\")\np=b/\"synthetic-probe-build-runner-v5/run-42037096778/source-verification.json\";sha=hashlib.sha256(p.read_bytes()).hexdigest()\ninputs=json.loads((b/\"hosted-native-build-v1/workflow-v1/workflow-inputs-v2.json\").read_text())\nr=m.read_source_receipt(v,p,sha,inputs)\nprint(\"REAL_5282708_BYTE_SOURCE_RECEIPT_ACCEPTED\",sha,r[\"source_extraction\"][\"member_count\"],r[\"source_extraction\"][\"raw_bytes\"])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793886736532310000,
+  "status": "STARTED"
+}

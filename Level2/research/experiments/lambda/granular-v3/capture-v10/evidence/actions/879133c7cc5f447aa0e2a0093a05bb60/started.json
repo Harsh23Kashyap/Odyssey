@@ -1,0 +1,16 @@
+{
+  "action_id": "879133c7cc5f447aa0e2a0093a05bb60",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport shutil\nbase=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10\")/\"evidence/qualification/bounded-async-chunk-commit-v1\"\nsrc=base/\"synthetic-probe-build-runner-v5\";dst=base/\"synthetic-probe-build-runner-v6\"\ndst.mkdir(parents=True,exist_ok=False)\nshutil.copyfile(src/\"probe_build_runner_v5.py\",dst/\"probe_build_runner_v6.py\")\nshutil.copyfile(src/\"test_probe_build_runner_v5.py\",dst/\"test_probe_build_runner_v6.py\")\nprint(dst)\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793886490832283000,
+  "status": "STARTED",
+  "why": "Create isolated v6 runner/test successor from frozen v5"
+}

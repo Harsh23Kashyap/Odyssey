@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport shutil\nbase=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10\")/\"evidence/qualification/bounded-async-chunk-commit-v1\"\nsrc=base/\"synthetic-probe-build-runner-v5\";dst=base/\"synthetic-probe-build-runner-v6\"\ndst.mkdir(parents=True,exist_ok=False)\nshutil.copyfile(src/\"probe_build_runner_v5.py\",dst/\"probe_build_runner_v6.py\")\nshutil.copyfile(src/\"test_probe_build_runner_v5.py\",dst/\"test_probe_build_runner_v6.py\")\nprint(dst)\n"
+  ],
+  "completed_utc_ns": 1793886490856137000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d5c230a3f157269364071fdabde19419313c693e5aa53793e9f933b538852d96"
+}

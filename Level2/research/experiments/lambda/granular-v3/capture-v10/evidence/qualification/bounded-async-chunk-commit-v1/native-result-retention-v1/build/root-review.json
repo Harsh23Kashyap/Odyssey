@@ -1,0 +1,15 @@
+{
+  "campaign_admission": false,
+  "contract_sha256": "6605de32f75989d744e6375fd22eb0cec679ee7f5207196a22b4633f6ecbac64",
+  "finalization_reserve_seconds": 120,
+  "job_timeout_seconds": 1200,
+  "lambda_invoked": false,
+  "large_source_receipt_policy": "Known input-verification.json remains in full raw ZIP on S3 and is explicitly omitted from bounded metadata cache",
+  "max_parallel": 1,
+  "runner_sha256": "87f674d3e0993adc77fa4a8f5c8c43062d562a31454d1db0906b5eedfe580bc1",
+  "schema": "native-result-retention-root-review-v1",
+  "scope": "Preserve only this exact completed native result ZIP, fully read it back and extract bounded metadata; no Lambda dispatch or benchmark admission",
+  "status": "ROOT_APPROVED_NATIVE_RESULT_RETENTION",
+  "utc": "2026-11-05T13:53:33.942389+00:00",
+  "work_timeout_seconds": 1080
+}

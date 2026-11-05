@@ -31,7 +31,7 @@ jobs:
           sparse-checkout: |
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-derivation-root-review-v1.json
       - name: Prepare only unused ephemeral runner SDK headroom
@@ -147,9 +147,9 @@ jobs:
           REVIEW_SHA: ${{ vars.PROBE_BUILD_EXECUTION_REVIEW_SHA256 }}
         run: |
           set +x
-          root=evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5
+          root=evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6
           test -n "$REVIEW_SHA"
-          python3 "$root/probe_build_runner_v5.py" --source-root "$RUNNER_TEMP/verified-source" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-response "$RUNNER_TEMP/source-response.json" --source-verification "$RUNNER_TEMP/input-verification.json" --toolchain-root "$RUNNER_TEMP/edinburgh-granular-v3-toolchain" --output "$RUNNER_TEMP/native-output" --execution-review "$root/root-execution-review-v1.json" --execution-review-sha256 "$REVIEW_SHA"
+          python3 "$root/probe_build_runner_v6.py" --source-root "$RUNNER_TEMP/verified-source" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-response "$RUNNER_TEMP/source-response.json" --source-verification "$RUNNER_TEMP/input-verification.json" --toolchain-root "$RUNNER_TEMP/edinburgh-granular-v3-toolchain" --output "$RUNNER_TEMP/native-output" --execution-review "$root/root-execution-review-v1.json" --execution-review-sha256 "$REVIEW_SHA"
       - name: Sanitize raw GET headers before artifact packaging
         if: always()
         env:

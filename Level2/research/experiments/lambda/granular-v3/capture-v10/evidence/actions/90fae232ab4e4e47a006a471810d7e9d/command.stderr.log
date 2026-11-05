@@ -1,0 +1,20 @@
+test_draft_cannot_execute (test_native_result_candidate.Tests.test_draft_cannot_execute) ... ok
+test_exact_object_namespace_and_name_refused (test_native_result_candidate.Tests.test_exact_object_namespace_and_name_refused) ... ok
+test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive (test_native_result_candidate.Tests.test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive) ... ERROR
+test_nested_terminal_and_actual_elf_hash_binding (test_native_result_candidate.Tests.test_nested_terminal_and_actual_elf_hash_binding) ... ok
+test_oversized_json_refused_before_allocation (test_native_result_candidate.Tests.test_oversized_json_refused_before_allocation) ... ok
+test_oversized_package_and_terminal_still_refused (test_native_result_candidate.Tests.test_oversized_package_and_terminal_still_refused) ... ok
+
+======================================================================
+ERROR: test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive (test_native_result_candidate.Tests.test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/test_native_result_candidate.py", line 50, in test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive
+    self.assertEqual(result["terminal_status"],"BUILT_NOT_DEPLOYED");self.assertTrue(result["elf_identities"][0]["valid_elf"]);self.assertTrue(result["terminal_artifact_bindings"][0]["matching_archived_elf"])
+                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+FAILED (errors=1)

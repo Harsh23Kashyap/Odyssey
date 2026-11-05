@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1')\nf=p/'retain_native_result.py';raw=f.read_bytes();history=p/'history/large-source-receipt-omission-v1';history.mkdir(parents=True,exist_ok=False);(history/'retain_native_result-before.py').write_bytes(raw);(history/'test_native_result_candidate-before.py').write_bytes((p/'test_native_result_candidate.py').read_bytes())\ns=raw.decode().replace(' saved={};elfs=[];ledger=hashlib.sha256();',' saved={};omitted=[];elfs=[];ledger=hashlib.sha256();',1)\nold='''   if e.filename.endswith(\".json\"):\n    if e.file_size>512*1024:raise Refusal(\"ZIP_METADATA_SIZE\")\n    saved[\"outer/\"+e.filename]=z.read(e)'''\nnew='''   if e.filename.endswith(\".json\"):\n    if e.file_size>512*1024:\n     if e.filename!=\"input-verification.json\":raise Refusal(\"ZIP_METADATA_SIZE\")\n     omitted.append({\"path\":e.filename,\"availability\":\"OMITTED_FROM_LOCAL_CACHE\",\"reason\":\"KNOWN_LARGE_SOURCE_IDENTITY_RECEIPT\",\"uncompressed_bytes\":e.file_size,\"zip_crc32\":format(e.CRC,\"08x\"),\"full_bytes_location\":\"whole retained artifact ZIP\",\"requires_whole_zip_for_reuse\":True})\n     continue\n    saved[\"outer/\"+e.filename]=z.read(e)'''\nassert s.count(old)==1;s=s.replace(old,new,1)\ns=s.replace('\"terminal_status\":(terminal or {}).get(\"status\"),','\"omitted_metadata_entries\":omitted,\"terminal_status\":(terminal or {}).get(\"status\"),',1)\nassert 'min(c[\"max_wall_seconds\"],1080)' in s and 'zip_path,c[\"artifact_bytes\"],120,deadline' in s\nf.write_text(s)\n(history/'preservation.json').write_text(json.dumps({'before_runner_sha256':hashlib.sha256(raw).hexdigest(),'after_runner_sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'scope':'only known oversized input-verification receipt omitted from bounded local cache; raw artifact retained by existing route','deadline_1080_preserved':True,'exact_download_cap_preserved':True,'cloud_calls':False},indent=2)+'\\n')\nprint('KNOWN_LARGE_SOURCE_RECEIPT_EXPLICIT_OMISSION_NO_BODY_READ')\n"
+  ],
+  "completed_utc_ns": 1793886570844924000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "37d20e35a98c1b404e5ecea2a14b43aee147f586253cde11636e49465c888316"
+}

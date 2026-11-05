@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json\nfrom pathlib import Path\ns=json.loads(Path(\"evidence/actions/815c2c32ec0c4ea3bb62077f16b66718/started.json\").read_text())[\"argv\"][-1]\ns=s.replace(\"hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\",\"synthetic-probe-build-runner-v5/run-42037096778\").replace(\"42029882842\",\"42037096778\").replace(\"f4520ea677477be6ce0ba43b4eee4e27e39f949f\",\"05cd1f93d06cfa35148ef0b1af9add6f10fca442\").replace('p=d/\"monitor-observations.jsonl\"','d.mkdir(exist_ok=True)\\np=d/\"monitor-observations.jsonl\"').replace(\"NATIVE_RUN_TERMINAL\",\"PROBE_RUN_TERMINAL\")\nexec(compile(s,\"<bounded-existing-probe-monitor>\",\"exec\"))\n"
+  ],
+  "completed_utc_ns": 1793885897017116000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d63c40cbccbdfc67f1168cb037a84cf74487b3d1c330d624f29dc3bec57f0aaf"
+}

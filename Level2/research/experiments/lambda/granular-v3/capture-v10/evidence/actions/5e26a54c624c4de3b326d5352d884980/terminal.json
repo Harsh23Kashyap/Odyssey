@@ -1,0 +1,20 @@
+{
+  "action_id": "5e26a54c624c4de3b326d5352d884980",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,subprocess\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");w=b/\"synthetic-probe-build-runner-v6\";p=b/\"synthetic-probe-build-runner-v5/run-42037096778/source-verification.json\";r=w/\"root-execution-review-v1.json\"\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nsubprocess.run([\"python3\",\"-B\",str(w/\"probe_build_runner_v6.py\"),\"--preflight-only\",\"--execution-review\",str(r),\"--execution-review-sha256\",sha(r),\"--source-verification\",str(p),\"--source-verification-sha256\",sha(p)],check=True,timeout=60)\n"
+  ],
+  "completed_utc_ns": 1793886856716198000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 117483417,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793886856597399000,
+  "status": "SUCCEEDED",
+  "why": "Exercise actual corrected probe CLI, root execution review and real5MiB receipt together before any new hosted build"
+}

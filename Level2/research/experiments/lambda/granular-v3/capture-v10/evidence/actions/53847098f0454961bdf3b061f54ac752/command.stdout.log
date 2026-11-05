@@ -1,0 +1,1 @@
+[{"mode": "build", "contract_sha256": "f33be40898b13aec26ea9d629c11c088175f3a0ce4dd69e4f9ffdfeecc68bed0", "artifact_id": 13417555770, "artifact_bytes": 111820620}, {"mode": "native-tests", "contract_sha256": "1d276c61d040d984d9ca23624d91c7f37a35d49e0d2cb645753ce88249669a51", "artifact_id": 13415803244, "artifact_bytes": 77601480}]

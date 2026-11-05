@@ -1,0 +1,27 @@
+{
+  "action_id": "c39c5362ec974dad8933d728619e3f8f",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793886015752254000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 82584875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793886015668639000,
+  "status": "SUCCEEDED",
+  "why": "Run native-result draft guards metadata fixtures actual artifact bindings and inactive hosted workflow checks without API calls"
+}

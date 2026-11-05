@@ -1,0 +1,20 @@
+{
+  "action_id": "62244dffb18b42ea9c029580bce34ca1",
+  "argv": [
+    "python3",
+    "-c",
+    "import json\nfrom pathlib import Path\ns=json.loads(Path(\"evidence/actions/815c2c32ec0c4ea3bb62077f16b66718/started.json\").read_text())[\"argv\"][-1]\ns=s.replace(\"hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\",\"synthetic-probe-build-runner-v5/run-42037096778\").replace(\"42029882842\",\"42037096778\").replace(\"f4520ea677477be6ce0ba43b4eee4e27e39f949f\",\"05cd1f93d06cfa35148ef0b1af9add6f10fca442\").replace('p=d/\"monitor-observations.jsonl\"','d.mkdir(exist_ok=True)\\np=d/\"monitor-observations.jsonl\"').replace(\"NATIVE_RUN_TERMINAL\",\"PROBE_RUN_TERMINAL\")\nexec(compile(s,\"<bounded-existing-probe-monitor>\",\"exec\"))\n"
+  ],
+  "completed_utc_ns": 1793885897017930000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 35299660667,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885861717187000,
+  "status": "SUCCEEDED",
+  "why": "Monitor the single already-launched synthetic probe job with bounded read-only observations and no redispatch"
+}

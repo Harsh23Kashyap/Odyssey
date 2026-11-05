@@ -1,0 +1,21 @@
+{
+  "action_id": "6e362e3df5024c3791d2d7a59c37a683",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/test_native_result_candidate.py');s=p.read_text()\ns=s.replace('b\"\\\\\\\\x7fELF\"','bytes.fromhex(\"7f454c46\")').replace('b\"\\\\\\\\x02\\\\\\\\x01\"','bytes.fromhex(\"0201\")')\np.write_text(s)\nprint('FIXTURE_ELF_MAGIC_USES_EXACT_BYTES')\n"
+  ],
+  "completed_utc_ns": 1793886643095173000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21710667,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793886643072579000,
+  "status": "SUCCEEDED",
+  "why": "Correct new fixture ELF magic byte spelling while retaining source receipt omission and strict metadata cap assertions"
+}

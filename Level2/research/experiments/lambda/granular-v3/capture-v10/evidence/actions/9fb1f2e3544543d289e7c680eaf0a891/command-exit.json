@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/retain_native_result.py\")\ns=p.read_text();old=p.parent/\"retain_native_result-before-finalization-reserve.py\"\nif not old.exists():old.write_bytes(p.read_bytes())\nassert \"deadline=time.monotonic()+c[\\\"max_wall_seconds\\\"];\" in s\ns=s.replace('deadline=time.monotonic()+c[\"max_wall_seconds\"];','deadline=time.monotonic()+min(c[\"max_wall_seconds\"],1080);')\ns=s.replace('zip_path,MAX_ZIP,120,deadline)','zip_path,c[\"artifact_bytes\"],120,deadline)')\np.write_text(s);print(\"Reduced retention work budget to18 minutes inside20-minute job; exact ZIP cap\")\n"
+  ],
+  "completed_utc_ns": 1793886093747328000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f932865d962ec56458ba3096f7f36e2acb16544e07d794a66a66790b9341457f"
+}

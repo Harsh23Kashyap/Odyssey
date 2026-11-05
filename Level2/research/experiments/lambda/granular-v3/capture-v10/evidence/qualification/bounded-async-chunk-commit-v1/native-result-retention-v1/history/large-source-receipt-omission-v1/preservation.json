@@ -1,0 +1,8 @@
+{
+  "before_runner_sha256": "e2318d2d5cf49c24bac0da6ccf68e57a1cbdaf67e1e7ae9c8ee298a53424cfe5",
+  "after_runner_sha256": "87f674d3e0993adc77fa4a8f5c8c43062d562a31454d1db0906b5eedfe580bc1",
+  "scope": "only known oversized input-verification receipt omitted from bounded local cache; raw artifact retained by existing route",
+  "deadline_1080_preserved": true,
+  "exact_download_cap_preserved": true,
+  "cloud_calls": false
+}

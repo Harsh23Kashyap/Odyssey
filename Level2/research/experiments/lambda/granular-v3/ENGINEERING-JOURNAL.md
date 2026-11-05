@@ -13,7 +13,7 @@ Native run 42020502956 reached Cargo after source, toolchain and disk checks, th
 
 Corrected candidate 54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a contains 24,408 members and 438,547,105 uncompressed bytes. Its 70,805,521-byte archive SHA-256 is d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026. Upload action a0f1dc42c08245a7b5faf2c2302c4ec5 completed a full identity-bound remote readback, checking every source member and all archived Cargo checksum maps. Raw proof: [upload-remote-proof-v2.json](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/upload-remote-proof-v2.json).
 
-Current native run: [42029882842](https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42029882842), pushed head f4520ea677477be6ce0ba43b4eee4e27e39f949f. The final 50 workflow tests passed (action 33a25af13f494909b662048ce1af5467), including actual full-source inspection and test supplement verification/extraction. All three supplement objects passed full S3 readback. Initial URL preparation refused a short remaining access-token lifetime; an explicit SDK login-token refresh then succeeded and both exact source URLs passed range checks before push. Native-test job 127253319325 completed successfully and its log records NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD. Its result artifact is 13415803244 (77,601,480 bytes, GitHub ZIP SHA-256 def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f). Release job 127253320002 also completed successfully; its preserved log records BUILT_NOT_DEPLOYED at 2026-11-05T13:10:08Z. The complete matrix concluded success. A bounded-RAM Mac download of the test ZIP hit its 300-second limit before full verification; that failure is preserved, and raw artifact retention is being moved to the hosted S3 route. Current next action: retain and inspect the native artifacts, finish the separately reviewed probe build preparation, then qualify the fresh helper under the unchanged whole-process limit. Resource and campaign admission limits remain unchanged. Whole-helper 40 MiB enforcement, fresh build admission, calibration, discovery, frozen modeling, confirmation, unopened reserve collection, archive replay and final reporting remain dependencies. No defensible whole-plan completion percentage or remaining-time estimate is established yet.
+Current native run: [42029882842](https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42029882842), pushed head f4520ea677477be6ce0ba43b4eee4e27e39f949f. The final 50 workflow tests passed (action 33a25af13f494909b662048ce1af5467), including actual full-source inspection and test supplement verification/extraction. All three supplement objects passed full S3 readback. Initial URL preparation refused a short remaining access-token lifetime; an explicit SDK login-token refresh then succeeded and both exact source URLs passed range checks before push. Native-test job 127253319325 completed successfully and its log records NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD. Its result artifact is 13415803244 (77,601,480 bytes, GitHub ZIP SHA-256 def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f). Release job 127253320002 also completed successfully; its preserved log records BUILT_NOT_DEPLOYED at 2026-11-05T13:10:08Z. The complete matrix concluded success. A bounded-RAM Mac download of the test ZIP hit its 300-second limit before full verification; that failure is preserved, and raw artifact retention is being moved to the hosted S3 route. Synthetic probe run 42037096778 stopped before Cargo because the controller used a generic 2 MiB parser for the real 5,282,708-byte source verification receipt. Its complete failed artifact was hash-verified in bounded RAM, stored conditionally on S3 and fully read back. The v6 typed 16 MiB reader passed that exact receipt and its source/archive/count checks; worker telemetry limits did not change. Current next action: launch the corrected probe and sequential hosted retention of both successful native result ZIPs, inspect the actual binary identities, then run the fresh helper's whole-process memory fixture. The isolated 26-file protocol source snapshot is separately closed; it does not replace the historical global freeze or establish campaign admission. Resource and campaign admission limits remain unchanged. Whole-helper 40 MiB enforcement, fresh build admission, calibration, discovery, frozen modeling, confirmation, unopened reserve collection, archive replay and final reporting remain dependencies. No defensible whole-plan completion percentage or remaining-time estimate is established yet.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Recorder investigation: offline Linux result, 2 November
@@ -130917,6 +130917,38 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 3d08851b471644a6ab0e7a2ccf4c92ba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d08851b471644a6ab0e7a2ccf4c92ba/terminal.json) |
 | ff8a5633b3d2409a8a131e44950c9863 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff8a5633b3d2409a8a131e44950c9863/terminal.json) |
 | 96e5311929b04801906357bfa15cc89a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/96e5311929b04801906357bfa15cc89a/terminal.json) |
+| 238cd49395954698880de438e9b60262 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/238cd49395954698880de438e9b60262/terminal.json) |
+| d18ca941d55e468eb1e739811dece164 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d18ca941d55e468eb1e739811dece164/terminal.json) |
+| ca6dee307ca045c786b400c3001d2bca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca6dee307ca045c786b400c3001d2bca/terminal.json) |
+| 5a3181918a0a40a1a3612de087cc56e6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5a3181918a0a40a1a3612de087cc56e6/terminal.json) |
+| 62244dffb18b42ea9c029580bce34ca1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/62244dffb18b42ea9c029580bce34ca1/terminal.json) |
+| 53847098f0454961bdf3b061f54ac752 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/53847098f0454961bdf3b061f54ac752/terminal.json) |
+| 5e583fcad6a54eee84fa9f39b55334d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e583fcad6a54eee84fa9f39b55334d1/terminal.json) |
+| c39c5362ec974dad8933d728619e3f8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c39c5362ec974dad8933d728619e3f8f/terminal.json) |
+| 9fb1f2e3544543d289e7c680eaf0a891 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fb1f2e3544543d289e7c680eaf0a891/terminal.json) |
+| 0970e4d39073419d98359589d3d83c1f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0970e4d39073419d98359589d3d83c1f/terminal.json) |
+| a357bbe9fc914f8ea8f3a2ac0f1a79fe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a357bbe9fc914f8ea8f3a2ac0f1a79fe/terminal.json) |
+| a3eb2c9d542641aeb967d97ee9a07415 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3eb2c9d542641aeb967d97ee9a07415/terminal.json) |
+| 879133c7cc5f447aa0e2a0093a05bb60 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/879133c7cc5f447aa0e2a0093a05bb60/terminal.json) |
+| 0f52674e97854d118e814cf4bfabb5d4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f52674e97854d118e814cf4bfabb5d4/terminal.json) |
+| 4c8ea23ecc5a446c97d23ad910122eea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c8ea23ecc5a446c97d23ad910122eea/terminal.json) |
+| 9d2ff1d7509a4da5a842593d01435935 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9d2ff1d7509a4da5a842593d01435935/terminal.json) |
+| d400f085e53a4fcda6f49e3c863c9192 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d400f085e53a4fcda6f49e3c863c9192/terminal.json) |
+| 5a96626ef01c4e6b8c4c254e089f98d8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5a96626ef01c4e6b8c4c254e089f98d8/terminal.json) |
+| 90fae232ab4e4e47a006a471810d7e9d | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/90fae232ab4e4e47a006a471810d7e9d/terminal.json) |
+| 51b9c94bdd4c4ca79e69405699cd1d5e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/51b9c94bdd4c4ca79e69405699cd1d5e/terminal.json) |
+| 67e6b2c990704a47a39df2d1148985ba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/67e6b2c990704a47a39df2d1148985ba/terminal.json) |
+| 6e362e3df5024c3791d2d7a59c37a683 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6e362e3df5024c3791d2d7a59c37a683/terminal.json) |
+| dd24be7d172a42e297b3666bdf73fb6a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd24be7d172a42e297b3666bdf73fb6a/terminal.json) |
+| fb142785e9cd4430a93ace69d68a3b96 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb142785e9cd4430a93ace69d68a3b96/terminal.json) |
+| 0cebe5a70a9a46d6992efcfc592d2b53 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0cebe5a70a9a46d6992efcfc592d2b53/terminal.json) |
+| dadb60cbb7094006800f9039f0eaceb9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dadb60cbb7094006800f9039f0eaceb9/terminal.json) |
+| 00bc13c6288e4c77ac9cff211b8374e4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00bc13c6288e4c77ac9cff211b8374e4/terminal.json) |
+| 5e26a54c624c4de3b326d5352d884980 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e26a54c624c4de3b326d5352d884980/terminal.json) |
+| 4252b96f0a204b939d84870684f186fc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4252b96f0a204b939d84870684f186fc/terminal.json) |
+| 3db22e947ba24b0fa6b429de474317fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3db22e947ba24b0fa6b429de474317fd/terminal.json) |
+| d9c78acd569b48b48aac12d249e54da3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d9c78acd569b48b48aac12d249e54da3/terminal.json) |
+| ba0c0a0d3b5841e7871ae817b7e6c328 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ba0c0a0d3b5841e7871ae817b7e6c328/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -405943,6 +405975,1267 @@ print("Activated local canonical probe workflow and configured exact nonsecret r
 
 
 [Machine receipt](capture-v10/evidence/actions/96e5311929b04801906357bfa15cc89a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 238cd49395954698880de438e9b60262</summary>
+
+**Why:** Stage reviewed probe-only activation and exact required overlay/source proofs, preserving completed native result logs without line normalization
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import subprocess,json
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1");a=b/".gitattributes";s=a.read_text()
+if "*.log -text" not in s:a.write_text(s.rstrip()+"\n*.log -text\n")
+paths=[b/"synthetic-probe-build-runner-v5",b/"synthetic-probe-build-runner-v4",b/"synthetic-probe-derivation-root-review-v1.json",b/"helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs",b/"helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1",b/"hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842",a]
+paths=[str(p) for p in paths if p.exists()]
+t=int(subprocess.check_output(["git","log","-1","--format=%ct"]).strip())
+for p in Path("evidence/actions").glob("*/started.json"):
+ d=json.loads(p.read_text())
+ if d.get("started_utc_ns",0)>=t*1000000000 and (p.parent/"terminal.json").exists():paths.append(str(p.parent))
+subprocess.run(["git","-c","core.autocrlf=false","add","-f","--",*paths],check=True)
+subprocess.run(["git","add","--","../ENGINEERING-JOURNAL.md","/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html","/Users/harshkashyap/Projects/Research/University of Edinburgh/.github/workflows/edinburgh-granular-v3-synthetic-probe.yml"],check=True)
+print("Staged exact reviewed probe closure, terminal native evidence and isolated source snapshot")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:33:36.014260+00:00 · **UTC completion:** 2026-11-05T13:33:36.853631+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/238cd49395954698880de438e9b60262/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d18ca941d55e468eb1e739811dece164</summary>
+
+**Why:** Commit the reviewed synthetic probe host workflow and terminal native evidence while leaving all Lambda admission gates closed
+
+**Command:**
+
+~~~sh
+git commit -m 'Prepare reviewed native synthetic probe qualification build'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:34:30.276826+00:00 · **UTC completion:** 2026-11-05T13:34:30.512927+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d18ca941d55e468eb1e739811dece164/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ca6dee307ca045c786b400c3001d2bca</summary>
+
+**Why:** Immediately before probe activation, refresh login access token once and range-test fresh exact source read URL; retain separate v6 setup receipt
+
+**Command:**
+
+~~~sh
+python -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/setup_fresh_source_v5.py")
+s=p.read_text().replace("source-read-secret-setup-v5.json","source-read-secret-setup-v6.json")
+exec(compile(s,str(p)+"[fresh-v6-receipt]","exec"))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:34:46.712061+00:00 · **UTC completion:** 2026-11-05T13:35:03.662752+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ca6dee307ca045c786b400c3001d2bca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5a3181918a0a40a1a3612de087cc56e6</summary>
+
+**Why:** Push approved probe-only workflow after fresh exact source URL checks, launching one hosted build and no Lambda invocation
+
+**Command:**
+
+~~~sh
+git push origin HEAD:refs/heads/codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:35:11.718073+00:00 · **UTC completion:** 2026-11-05T13:35:20.467508+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5a3181918a0a40a1a3612de087cc56e6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 62244dffb18b42ea9c029580bce34ca1</summary>
+
+**Why:** Monitor the single already-launched synthetic probe job with bounded read-only observations and no redispatch
+
+**Command:**
+
+~~~sh
+python3 -c 'import json
+from pathlib import Path
+s=json.loads(Path("evidence/actions/815c2c32ec0c4ea3bb62077f16b66718/started.json").read_text())["argv"][-1]
+s=s.replace("hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842","synthetic-probe-build-runner-v5/run-42037096778").replace("42029882842","42037096778").replace("f4520ea677477be6ce0ba43b4eee4e27e39f949f","05cd1f93d06cfa35148ef0b1af9add6f10fca442").replace('"'"'p=d/"monitor-observations.jsonl"'"'"','"'"'d.mkdir(exist_ok=True)\np=d/"monitor-observations.jsonl"'"'"').replace("NATIVE_RUN_TERMINAL","PROBE_RUN_TERMINAL")
+exec(compile(s,"<bounded-existing-probe-monitor>","exec"))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:37:41.717187+00:00 · **UTC completion:** 2026-11-05T13:38:17.017930+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/62244dffb18b42ea9c029580bce34ca1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 53847098f0454961bdf3b061f54ac752</summary>
+
+**Why:** Bind both completed native result artifact identities into execution-disabled retention contracts and prepare sequential scoped hosted retention workflow for root approval
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1'"'"');source=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842/artifacts-terminal.json'"'"');raw=source.read_bytes();meta=json.loads(raw);(p/'"'"'artifact-metadata-snapshot.json'"'"').write_bytes(raw)
+draft=json.loads((p/'"'"'contract-draft.json'"'"').read_bytes());rows=[]
+for mode in ('"'"'build'"'"','"'"'native-tests'"'"'):
+ a=next(r for r in meta['"'"'artifacts'"'"'] if r['"'"'name'"'"']=='"'"'hosted-native-result-42029882842-'"'"'+mode);d=p/mode;d.mkdir(exist_ok=False);c=dict(draft);c.update(run_id=a['"'"'workflow_run'"'"']['"'"'id'"'"'],artifact_id=a['"'"'id'"'"'],artifact_name=a['"'"'name'"'"'],artifact_bytes=a['"'"'size_in_bytes'"'"'],artifact_sha256=a['"'"'digest'"'"'].split('"'"':'"'"',1)[1],head_sha=a['"'"'workflow_run'"'"']['"'"'head_sha'"'"'],mode=mode,s3_key='"'"'campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-'"'"'+str(a['"'"'workflow_run'"'"']['"'"'id'"'"'])+'"'"'/artifact-'"'"'+str(a['"'"'id'"'"'])+'"'"'.zip'"'"');assert c['"'"'execution_authorized'"'"'] is False;(d/'"'"'contract.json'"'"').write_text(json.dumps(c,sort_keys=True,indent=2)+'"'"'\n'"'"');rows.append({'"'"'mode'"'"':mode,'"'"'contract_sha256'"'"':hashlib.sha256((d/'"'"'contract.json'"'"').read_bytes()).hexdigest(),'"'"'artifact_id'"'"':a['"'"'id'"'"'],'"'"'artifact_bytes'"'"':a['"'"'size_in_bytes'"'"']})
+(p/'"'"'workflow-candidate.yml'"'"').write_text("name: Reviewed native result artifact retention\non:\n  push:\n    branches:\n      - codex/lambda-granular-v3-r10\n    paths:\n      - .github/workflows/edinburgh-granular-v3-native-result-retention.yml\n  workflow_dispatch:\npermissions:\n  actions: read\n  contents: read\nconcurrency:\n  group: granular-v3-native-result-retention\n  cancel-in-progress: false\njobs:\n  retain:\n    if: ${{ github.ref == '"'"'refs/heads/codex/lambda-granular-v3-r10'"'"' }}\n    runs-on: ubuntu-24.04\n    timeout-minutes: 20\n    strategy:\n      fail-fast: false\n      max-parallel: 1\n      matrix:\n        include:\n          - mode: build\n            review_sha256: PENDING_ROOT_REVIEW\n            put_secret: NATIVE_RESULT_BUILD_PUT_URL\n            get_secret: NATIVE_RESULT_BUILD_GET_URL\n          - mode: native-tests\n            review_sha256: PENDING_ROOT_REVIEW\n            put_secret: NATIVE_RESULT_TESTS_PUT_URL\n            get_secret: NATIVE_RESULT_TESTS_GET_URL\n    defaults:\n      run:\n        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n        with:\n          persist-credentials: false\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/\n            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py\n            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/preserve_verified_zip.py\n      - name: Preserve exact reviewed native result ZIP and extract bounded metadata\n        env:\n          GH_TOKEN: ${{ github.token }}\n          NATIVE_RESULT_ARCHIVE_PUT_URL: ${{ secrets[matrix.put_secret] }}\n          NATIVE_RESULT_ARCHIVE_GET_URL: ${{ secrets[matrix.get_secret] }}\n          MODE: ${{ matrix.mode }}\n          REVIEW_SHA256: ${{ matrix.review_sha256 }}\n        run: |\n          set +x\n          root=evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1\n          python3 -B \"$root/retain_native_result.py\" --contract \"$root/$MODE/contract.json\" --review \"$root/$MODE/root-review.json\" --review-sha256 \"$REVIEW_SHA256\" --temp \"$RUNNER_TEMP/native-retention-$MODE\" --output \"$RUNNER_TEMP/native-result-metadata-$MODE\"\n      - name: Upload bounded retention and terminal metadata only\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: native-result-retention-metadata-${{ github.run_id }}-${{ matrix.mode }}\n          path: ${{ runner.temp }}/native-result-metadata-${{ matrix.mode }}/\n          if-no-files-found: warn\n          retention-days: 7\n          compression-level: 0\n")
+(p/'"'"'actual-contract-preparation.json'"'"').write_text(json.dumps({'"'"'status'"'"':'"'"'ACTUAL_IDENTITIES_BOUND_EXECUTION_PENDING_ROOT_REVIEW'"'"','"'"'metadata_sha256'"'"':hashlib.sha256(raw).hexdigest(),'"'"'parent_run_id'"'"':42029882842,'"'"'contracts'"'"':rows,'"'"'hosted_compute_forecast_max_minutes'"'"':40,'"'"'hosted_compute_forecast_usd_before_allowances_tax'"'"':0.24,'"'"'s3_requests_forecast'"'"':'"'"'two conditional PUTs and two full GETs; request and continuing storage costs recorded separately'"'"','"'"'s3_retained_bytes'"'"':sum(r['"'"'artifact_bytes'"'"'] for r in rows),'"'"'max_parallel'"'"':1,'"'"'existing_native_workflow_modified'"'"':False,'"'"'cloud_calls'"'"':False,'"'"'lambda_invoked'"'"':False},indent=2)+'"'"'\n'"'"')
+print(json.dumps(rows))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:38:40.339912+00:00 · **UTC completion:** 2026-11-05T13:38:40.373448+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/53847098f0454961bdf3b061f54ac752/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e583fcad6a54eee84fa9f39b55334d1</summary>
+
+**Why:** Verify actual native artifact contract bindings and sequential scoped retention workflow before root approval
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1'"'"');(p/'"'"'test_actual_retention_workflow.py'"'"').write_text("import importlib.util,json,subprocess,unittest,yaml\nfrom pathlib import Path\nHERE=Path(__file__).resolve().parent\ns=importlib.util.spec_from_file_location(\"retention\",HERE/\"retain_native_result.py\");m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nclass ActualRetentionWorkflowTests(unittest.TestCase):\n def test_both_drafts_bind_exact_observed_artifacts_without_execution(self):\n  meta=json.loads((HERE/\"artifact-metadata-snapshot.json\").read_bytes())\n  for mode in (\"build\",\"native-tests\"):\n   c=json.loads((HERE/mode/\"contract.json\").read_bytes());a=next(a for a in meta[\"artifacts\"] if a[\"name\"]==c[\"artifact_name\"])\n   self.assertFalse(c[\"execution_authorized\"]);self.assertEqual(c[\"artifact_id\"],a[\"id\"]);self.assertEqual(c[\"artifact_sha256\"],a[\"digest\"].split(\":\",1)[1]);self.assertEqual(c[\"artifact_bytes\"],a[\"size_in_bytes\"]);self.assertEqual(c[\"head_sha\"],a[\"workflow_run\"][\"head_sha\"])\n   permitted=dict(c);permitted[\"execution_authorized\"]=True;m.validate_contract(permitted)\n def test_scoped_sequential_workflow_and_unique_metadata_outputs(self):\n  text=(HERE/\"workflow-candidate.yml\").read_text();w=yaml.load(text,Loader=yaml.BaseLoader)\n  self.assertEqual(w[\"on\"][\"push\"],{\"branches\":[\"codex/lambda-granular-v3-r10\"],\"paths\":[\".github/workflows/edinburgh-granular-v3-native-result-retention.yml\"]})\n  self.assertEqual(w[\"permissions\"],{\"actions\":\"read\",\"contents\":\"read\"})\n  job=w[\"jobs\"][\"retain\"];self.assertEqual(job[\"if\"],\"$\"+\"{{ github.ref == '"'"'refs/heads/codex/lambda-granular-v3-r10'"'"' }}\");self.assertEqual(job[\"timeout-minutes\"],\"20\");self.assertEqual(job[\"strategy\"][\"max-parallel\"],\"1\")\n  self.assertEqual([r[\"mode\"] for r in job[\"strategy\"][\"matrix\"][\"include\"]],[\"build\",\"native-tests\"])\n  self.assertTrue(all(r[\"review_sha256\"]==\"PENDING_ROOT_REVIEW\" for r in job[\"strategy\"][\"matrix\"][\"include\"]))\n  checkout=job[\"steps\"][0];self.assertEqual(checkout[\"with\"][\"sparse-checkout-cone-mode\"],\"false\");self.assertEqual(len(checkout[\"with\"][\"sparse-checkout\"].splitlines()),3)\n  self.assertNotIn(\"AWS_ACCESS_KEY_ID\",text);self.assertNotIn(\"AWS_SECRET_ACCESS_KEY\",text)\n  upload=job[\"steps\"][-1];self.assertIn(\"$\"+\"{{ matrix.mode }}\",upload[\"with\"][\"name\"]);self.assertIn(\"native-result-metadata-\",upload[\"with\"][\"path\"]);self.assertNotIn(\"native-result.zip\",upload[\"with\"][\"path\"])\n  for step in job[\"steps\"]:\n   if \"run\" in step:self.assertEqual(subprocess.run([\"bash\",\"-n\"],input=step[\"run\"],text=True,capture_output=True).returncode,0)\n def test_reused_implementations_still_exact_pinned_bytes(self):\n  self.assertEqual(m.sha(m.TRANSPORT)[0],m.TRANSPORT_SHA);self.assertEqual(m.sha(m.DOWNLOADER)[0],m.DOWNLOADER_SHA)\nif __name__==\"__main__\":unittest.main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:40:14.603981+00:00 · **UTC completion:** 2026-11-05T13:40:14.625204+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e583fcad6a54eee84fa9f39b55334d1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c39c5362ec974dad8933d728619e3f8f</summary>
+
+**Why:** Run native-result draft guards metadata fixtures actual artifact bindings and inactive hosted workflow checks without API calls
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1 -p 'test*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:40:15.668639+00:00 · **UTC completion:** 2026-11-05T13:40:15.752254+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c39c5362ec974dad8933d728619e3f8f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9fb1f2e3544543d289e7c680eaf0a891</summary>
+
+**Why:** Reserve two minutes for retention metadata finalization and cap hosted artifact download at exact reviewed bytes before approval
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/retain_native_result.py")
+s=p.read_text();old=p.parent/"retain_native_result-before-finalization-reserve.py"
+if not old.exists():old.write_bytes(p.read_bytes())
+assert "deadline=time.monotonic()+c[\"max_wall_seconds\"];" in s
+s=s.replace('"'"'deadline=time.monotonic()+c["max_wall_seconds"];'"'"','"'"'deadline=time.monotonic()+min(c["max_wall_seconds"],1080);'"'"')
+s=s.replace('"'"'zip_path,MAX_ZIP,120,deadline)'"'"','"'"'zip_path,c["artifact_bytes"],120,deadline)'"'"')
+p.write_text(s);print("Reduced retention work budget to18 minutes inside20-minute job; exact ZIP cap")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:41:33.724758+00:00 · **UTC completion:** 2026-11-05T13:41:33.747898+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9fb1f2e3544543d289e7c680eaf0a891/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0970e4d39073419d98359589d3d83c1f</summary>
+
+**Why:** Approve exact observed native ZIP preservation contracts, pin actual runner and workflow reviews, and transition lifecycle checks to finalized identities
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json,datetime
+w=Path("evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1")
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+hashes=[]
+for mode in ("build","native-tests"):
+ p=w/mode/"contract.json";pending=p.with_name("contract-pending-before-root.json")
+ if pending.exists():raise SystemExit("PRIOR_APPROVAL_STATE")
+ pending.write_bytes(p.read_bytes());c=json.loads(p.read_text());c["execution_authorized"]=True;p.write_text(json.dumps(c,sort_keys=True,indent=2)+"\n")
+ r={"schema":"native-result-retention-root-review-v1","status":"ROOT_APPROVED_NATIVE_RESULT_RETENTION","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"contract_sha256":h(p),"runner_sha256":h(w/"retain_native_result.py"),"scope":"Preserve only this exact completed native result ZIP, fully read it back and extract bounded metadata; no Lambda dispatch or benchmark admission","work_timeout_seconds":1080,"finalization_reserve_seconds":120,"job_timeout_seconds":1200,"max_parallel":1,"lambda_invoked":False,"campaign_admission":False}
+ rp=p.with_name("root-review.json");rp.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n");hashes.append(h(rp))
+p=w/"workflow-candidate.yml";s=p.read_text();history=w/"workflow-before-root-review.yml";history.write_bytes(p.read_bytes())
+assert s.count("PENDING_ROOT_REVIEW")==2
+for val in hashes:s=s.replace("PENDING_ROOT_REVIEW",val,1)
+p.write_text(s)
+r={"schema":"native-result-retention-activation-review-v1","status":"ROOT_APPROVED_TWO_SCOPED_NATIVE_RESULT_RETENTION_JOBS","workflow_sha256":h(p),"runner_sha256":h(w/"retain_native_result.py"),"modes":["build","native-tests"],"review_sha256":hashes,"max_parallel":1,"max_job_minutes_each":20,"forecast_max_compute_minutes":40,"forecast_rate_assumption_usd_per_minute":0.006,"forecast_max_compute_usd_before_allowances_tax":0.24,"raw_archive_bytes":189422100,"actual_bill_claimed":False,"campaign_admission":False,"lambda_invoked":False}
+(w/"root-activation-review-v1.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+p=w/"test_actual_retention_workflow.py";before=p.with_name("test_actual_retention_workflow-before-root.py");before.write_bytes(p.read_bytes());s=p.read_text().replace("import importlib.util,json,","import hashlib,importlib.util,json,")
+s=s.replace("self.assertFalse(c[\"execution_authorized\"]);","self.assertTrue(c[\"execution_authorized\"]);review=json.loads((HERE/mode/\"root-review.json\").read_bytes());self.assertEqual(review[\"contract_sha256\"],hashlib.sha256((HERE/mode/\"contract.json\").read_bytes()).hexdigest());self.assertEqual(review[\"runner_sha256\"],m.sha(HERE/\"retain_native_result.py\")[0]);")
+s=s.replace('"'"'self.assertTrue(all(r["review_sha256"]=="PENDING_ROOT_REVIEW" for r in job["strategy"]["matrix"]["include"]))'"'"','"'"'self.assertTrue(all(r["review_sha256"]==hashlib.sha256((HERE/r["mode"]/"root-review.json").read_bytes()).hexdigest() for r in job["strategy"]["matrix"]["include"]))'"'"')
+p.write_text(s)
+print("Root approved exact two native artifact contracts and final workflow",h(w/"workflow-candidate.yml"))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:42:34.733589+00:00 · **UTC completion:** 2026-11-05T13:42:34.760368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0970e4d39073419d98359589d3d83c1f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a357bbe9fc914f8ea8f3a2ac0f1a79fe</summary>
+
+**Why:** Keep preapproval tests outside active discovery and verify finalized retention metadata and transport fixtures before cloud access
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import subprocess;w=Path("evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1");h=w/"history";h.mkdir(exist_ok=True);p=w/"test_actual_retention_workflow-before-root.py";p.rename(h/p.name);subprocess.run(["python3","-B","-m","unittest","discover","-s",str(w),"-p","test_*.py"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:43:00.571399+00:00 · **UTC completion:** 2026-11-05T13:43:00.679744+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a357bbe9fc914f8ea8f3a2ac0f1a79fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3eb2c9d542641aeb967d97ee9a07415</summary>
+
+**Why:** Preserve exact failed probe job evidence and inspect the actual reason before any retry; leave native successes unchanged
+
+**Command:**
+
+~~~sh
+python3 -c 'import subprocess,json,re
+from pathlib import Path
+w=Path("evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/run-42037096778")
+r=subprocess.run(["gh","run","view","42037096778","--repo","Harsh23Kashyap/Odyssey","--json","databaseId,headSha,status,conclusion,jobs,url"],capture_output=True,timeout=30,check=True);d=json.loads(r.stdout)
+(w/"terminal-run-observed.json").write_bytes(r.stdout+b"\n");j=d["jobs"][0]
+r=subprocess.run(["gh","api","repos/Harsh23Kashyap/Odyssey/actions/jobs/"+str(j["databaseId"])+"/logs"],capture_output=True,timeout=45,check=True)
+if len(r.stdout)>8*1024**2:raise SystemExit("LOG_CAP")
+(w/"failed-job.log").write_bytes(r.stdout)
+print("FAILED_JOB",j["databaseId"])
+for line in r.stdout.decode("utf8","replace").splitlines():
+ if re.search(r"REFUSED|Error:|Traceback|Exception|reason|Process completed",line):print(line[-600:])
+a=subprocess.run(["gh","api","repos/Harsh23Kashyap/Odyssey/actions/runs/42037096778/artifacts"],capture_output=True,timeout=30,check=True);(w/"artifacts-terminal.json").write_bytes(a.stdout+b"\n")
+print([(a["id"],a["size_in_bytes"],a["digest"]) for a in json.loads(a.stdout)["artifacts"]])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:44:37.249710+00:00 · **UTC completion:** 2026-11-05T13:44:43.312591+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3eb2c9d542641aeb967d97ee9a07415/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 879133c7cc5f447aa0e2a0093a05bb60</summary>
+
+**Why:** Create isolated v6 runner/test successor from frozen v5
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import shutil
+base=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")/"evidence/qualification/bounded-async-chunk-commit-v1"
+src=base/"synthetic-probe-build-runner-v5";dst=base/"synthetic-probe-build-runner-v6"
+dst.mkdir(parents=True,exist_ok=False)
+shutil.copyfile(src/"probe_build_runner_v5.py",dst/"probe_build_runner_v6.py")
+shutil.copyfile(src/"test_probe_build_runner_v5.py",dst/"test_probe_build_runner_v6.py")
+print(dst)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:48:10.832283+00:00 · **UTC completion:** 2026-11-05T13:48:10.856766+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/879133c7cc5f447aa0e2a0093a05bb60/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0f52674e97854d118e814cf4bfabb5d4</summary>
+
+**Why:** Create v6 runner with 16 MiB source receipt validation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")/"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/probe_build_runner_v6.py"
+s=p.read_text()
+s=s.replace("synthetic-probe-build-candidate-v5","synthetic-probe-hosted-build-candidate-v6")
+s=s.replace("candidate-v9.json","candidate-v10.json")
+s=s.replace("source-manifest-v9.json","source-manifest-v10.json")
+s=s.replace("probe_build_runner_v5.py","probe_build_runner_v6.py")
+s=s.replace("test_probe_build_runner_v5.py","test_probe_build_runner_v6.py")
+s=s.replace("source-manifest-v9.json","source-manifest-v10.json")
+s=s.replace("synthetic-probe-build-runner-v5","synthetic-probe-build-runner-v6")
+s=s.replace("probe_build_runner_v5","probe_build_runner_v6")
+s=s.replace("bundle_v5","bundle_v6").replace("driver_v5","driver_v6")
+s=s.replace(".probe-v5.tmp",".probe-v6.tmp")
+# Ensure candidate schema string landed cleanly (old was hosted-build-candidate-v5, not above literal)
+s=s.replace('"'"'synthetic-probe-hosted-build-candidate-v5'"'"','"'"'synthetic-probe-hosted-build-candidate-v6'"'"')
+s=s.replace('"'"'LOGCAP=16*1024**2'"'"','"'"'LOGCAP=16*1024**2\nSOURCE_RECEIPT_LIMIT=16*1024**2\nSOURCE_MEMBERS=24408\nSOURCE_BYTES=438547105'"'"')
+marker='"'"''"'"''"'"'def overlay(root):
+'"'"''"'"''"'"'
+helper='"'"''"'"''"'"'def read_source_receipt(verifier,path,expected_sha,inputs):
+ try:
+  receipt,raw=verifier.read_bounded_json(path,expected_sha,limit=SOURCE_RECEIPT_LIMIT)
+ except Exception as e:
+  raise Refusal("SOURCE_RECEIPT_READ:"+type(e).__name__+":"+str(e)[:120]) from None
+ src=inputs.get("source",{})
+ extracted=receipt.get("source_extraction",{})
+ if receipt.get("schema")!="hosted-native-build-input-verification-v1":raise Refusal("SOURCE_RECEIPT_SCHEMA")
+ if receipt.get("status")!="SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED":raise Refusal("SOURCE_RECEIPT_STATUS")
+ if receipt.get("source_manifest_sha256")!=SOURCE:raise Refusal("SOURCE_RECEIPT_MANIFEST")
+ if receipt.get("source_input_review_sha256")!=src.get("root_input_review_sha256"):raise Refusal("SOURCE_RECEIPT_REVIEW")
+ if receipt.get("independent_remote_audit_sha256")!=src.get("independent_remote_audit_sha256"):raise Refusal("SOURCE_RECEIPT_AUDIT")
+ if receipt.get("source_archive")!=src.get("source_archive"):raise Refusal("SOURCE_RECEIPT_ARCHIVE")
+ if extracted.get("member_count")!=SOURCE_MEMBERS or extracted.get("raw_bytes")!=SOURCE_BYTES:raise Refusal("SOURCE_RECEIPT_EXTRACTION_COUNTS")
+ if receipt.get("lambda_invoked") is not False or receipt.get("campaign_admission") is not False:raise Refusal("SOURCE_RECEIPT_SCOPE")
+ return receipt
+
+def validate_preflight_receipt_options(verifier,path,expected_sha,inputs):
+ if (path is None)!=(expected_sha is None):raise Refusal("SOURCE_RECEIPT_OPTION_PAIR")
+ if path is None:return None
+ return read_source_receipt(verifier,path,expected_sha,inputs)
+
+def overlay(root):
+'"'"''"'"''"'"'
+if marker not in s: raise SystemExit("overlay marker missing")
+s=s.replace(marker,helper,1)
+s=s.replace('"'"''"'"''"'"';a.add_argument("--source-verification",type=Path);a.add_argument("--toolchain-root",type=Path);'"'"''"'"''"'"','"'"''"'"''"'"';a.add_argument("--source-verification",type=Path);a.add_argument("--source-verification-sha256");a.add_argument("--toolchain-root",type=Path);'"'"''"'"''"'"')
+old='"'"''"'"''"'"'  if x.preflight_only:
+   review_bound=False
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'  if x.preflight_only:
+   verifier=mod(W/"verify_bundle_v2.py","bundle_v6_preflight")
+   preflight_source_receipt=validate_preflight_receipt_options(verifier,x.source_verification,x.source_verification_sha256,inputs)
+   review_bound=False
+'"'"''"'"''"'"'
+if old not in s: raise SystemExit("preflight marker missing")
+s=s.replace(old,new,1)
+s=s.replace('"'"''"'"''"'"'"toolchain_versions":tool_identity,"build_executed":False'"'"''"'"''"'"','"'"''"'"''"'"'"toolchain_versions":tool_identity,"source_receipt_validated":preflight_source_receipt is not None,"build_executed":False'"'"''"'"''"'"',1)
+old='"'"''"'"''"'"';a.add_argument("--source-verification",type=Path);a.add_argument("--toolchain-root",type=Path);'"'"''"'"''"'"'
+if old in s:s=s.replace(old,'"'"''"'"''"'"' ;a.add_argument("--source-verification",type=Path);a.add_argument("--source-verification-sha256");a.add_argument("--toolchain-root",type=Path);'"'"''"'"''"'"')
+old='"'"''"'"''"'"'  verifier=mod(W/"verify_bundle_v2.py","bundle_v6");source_receipt=verifier.read_bounded_json(x.source_verification,hf(x.source_verification)[0])[0]
+  if source_receipt.get("status")!="SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED" or source_receipt.get("source_manifest_sha256")!=SOURCE:raise Refusal("EXTRACTION_RECEIPT")
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'  verifier=mod(W/"verify_bundle_v2.py","bundle_v6")
+  source_receipt=read_source_receipt(verifier,x.source_verification,hf(x.source_verification)[0],inputs)
+'"'"''"'"''"'"'
+if old not in s: raise SystemExit("main receipt call marker missing")
+s=s.replace(old,new,1)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:48:55.787603+00:00 · **UTC completion:** 2026-11-05T13:48:55.811880+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0f52674e97854d118e814cf4bfabb5d4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c8ea23ecc5a446c97d23ad910122eea</summary>
+
+**Why:** Preserve retention runner and omit only known oversized source verification receipt from local metadata cache while retaining complete raw ZIP evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import hashlib,json
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1'"'"')
+f=p/'"'"'retain_native_result.py'"'"';raw=f.read_bytes();history=p/'"'"'history/large-source-receipt-omission-v1'"'"';history.mkdir(parents=True,exist_ok=False);(history/'"'"'retain_native_result-before.py'"'"').write_bytes(raw);(history/'"'"'test_native_result_candidate-before.py'"'"').write_bytes((p/'"'"'test_native_result_candidate.py'"'"').read_bytes())
+s=raw.decode().replace('"'"' saved={};elfs=[];ledger=hashlib.sha256();'"'"','"'"' saved={};omitted=[];elfs=[];ledger=hashlib.sha256();'"'"',1)
+old='"'"''"'"''"'"'   if e.filename.endswith(".json"):
+    if e.file_size>512*1024:raise Refusal("ZIP_METADATA_SIZE")
+    saved["outer/"+e.filename]=z.read(e)'"'"''"'"''"'"'
+new='"'"''"'"''"'"'   if e.filename.endswith(".json"):
+    if e.file_size>512*1024:
+     if e.filename!="input-verification.json":raise Refusal("ZIP_METADATA_SIZE")
+     omitted.append({"path":e.filename,"availability":"OMITTED_FROM_LOCAL_CACHE","reason":"KNOWN_LARGE_SOURCE_IDENTITY_RECEIPT","uncompressed_bytes":e.file_size,"zip_crc32":format(e.CRC,"08x"),"full_bytes_location":"whole retained artifact ZIP","requires_whole_zip_for_reuse":True})
+     continue
+    saved["outer/"+e.filename]=z.read(e)'"'"''"'"''"'"'
+assert s.count(old)==1;s=s.replace(old,new,1)
+s=s.replace('"'"'"terminal_status":(terminal or {}).get("status"),'"'"','"'"'"omitted_metadata_entries":omitted,"terminal_status":(terminal or {}).get("status"),'"'"',1)
+assert '"'"'min(c["max_wall_seconds"],1080)'"'"' in s and '"'"'zip_path,c["artifact_bytes"],120,deadline'"'"' in s
+f.write_text(s)
+(history/'"'"'preservation.json'"'"').write_text(json.dumps({'"'"'before_runner_sha256'"'"':hashlib.sha256(raw).hexdigest(),'"'"'after_runner_sha256'"'"':hashlib.sha256(f.read_bytes()).hexdigest(),'"'"'scope'"'"':'"'"'only known oversized input-verification receipt omitted from bounded local cache; raw artifact retained by existing route'"'"','"'"'deadline_1080_preserved'"'"':True,'"'"'exact_download_cap_preserved'"'"':True,'"'"'cloud_calls'"'"':False},indent=2)+'"'"'\n'"'"')
+print('"'"'KNOWN_LARGE_SOURCE_RECEIPT_EXPLICIT_OMISSION_NO_BODY_READ'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:49:30.818760+00:00 · **UTC completion:** 2026-11-05T13:49:30.845536+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c8ea23ecc5a446c97d23ad910122eea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9d2ff1d7509a4da5a842593d01435935</summary>
+
+**Why:** Add v6 regressions for bounded source extraction receipt
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")/"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/test_probe_build_runner_v6.py".write_text("import hashlib,importlib.util,json,tempfile,unittest\nfrom pathlib import Path\nH=Path(__file__).resolve().parent\nS=importlib.util.spec_from_file_location(\"probe_build_runner_v6\",H/\"probe_build_runner_v6.py\")\nM=importlib.util.module_from_spec(S);S.loader.exec_module(M)\nVERIFIER=M.mod(M.W/\"verify_bundle_v2.py\",\"actual_verify_bundle_v2\")\n\ndef inputs():\n return json.loads((M.W/\"workflow-inputs-v2.json\").read_text())\n\ndef valid_receipt(padding=0):\n src=inputs()[\"source\"]\n return {\n  \"schema\":\"hosted-native-build-input-verification-v1\",\n  \"status\":\"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\",\n  \"source_input_review_sha256\":src[\"root_input_review_sha256\"],\n  \"independent_remote_audit_sha256\":src[\"independent_remote_audit_sha256\"],\n  \"source_manifest_sha256\":M.SOURCE,\n  \"source_archive\":src[\"source_archive\"],\n  \"source_extraction\":{\"destination\":\"/tmp/verified-source\",\"member_count\":M.SOURCE_MEMBERS,\"raw_bytes\":M.SOURCE_BYTES,\"members\":[]},\n  \"lambda_invoked\":False,\"campaign_admission\":False,\n  \"test_padding\":\"x\"*padding,\n }\ndef write_json(path,value):\n raw=json.dumps(value,sort_keys=True,separators=(\",\",\":\")).encode();path.write_bytes(raw)\n return hashlib.sha256(raw).hexdigest(),len(raw)\n\nclass T(unittest.TestCase):\n def test_probe_only_command(self):\n  self.assertEqual(M.command(\"/cargo\"),[\"/cargo\",\"build\",\"--offline\",\"--locked\",\"--target\",\"x86_64-unknown-linux-gnu\",\"--bin\",\"remote-trace-probe\",\"-j2\"])\n def test_source_receipt_above_old_two_mib_limit_uses_actual_verifier_api(self):\n  with tempfile.TemporaryDirectory() as d:\n   p=Path(d)/\"receipt.json\";digest,size=write_json(p,valid_receipt(2*1024*1024))\n   self.assertGreater(size,2*1024*1024);self.assertLess(size,M.SOURCE_RECEIPT_LIMIT)\n   r=M.read_source_receipt(VERIFIER,p,digest,inputs())\n   self.assertEqual(r[\"status\"],\"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\")\n   self.assertEqual(r[\"source_manifest_sha256\"],M.SOURCE)\n def test_source_receipt_over_sixteen_mib_refuses_before_parse(self):\n  with tempfile.TemporaryDirectory() as d:\n   p=Path(d)/\"receipt.json\";p.write_bytes(b\"{\" + b\"x\"*(M.SOURCE_RECEIPT_LIMIT))\n   digest=hashlib.sha256(p.read_bytes()).hexdigest()\n   with self.assertRaisesRegex(M.Refusal,\"SOURCE_RECEIPT_READ:BundleError:JSON_FILE_TYPE_OR_SIZE\"):\n    M.read_source_receipt(VERIFIER,p,digest,inputs())\n def test_source_receipt_rejects_wrong_status_and_source(self):\n  for field,value,code in ((\"status\",\"SOURCE_AND_TEST_SUPPLEMENT_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\",\"SOURCE_RECEIPT_STATUS\"),(\"source_manifest_sha256\",\"0\"*64,\"SOURCE_RECEIPT_MANIFEST\")):\n   with self.subTest(field=field),tempfile.TemporaryDirectory() as d:\n    p=Path(d)/\"receipt.json\";doc=valid_receipt();doc[field]=value;digest,_=write_json(p,doc)\n    with self.assertRaisesRegex(M.Refusal,code):M.read_source_receipt(VERIFIER,p,digest,inputs())\n def test_source_receipt_rejects_archive_or_member_count_drift(self):\n  for field,mutate,code in (\n   (\"source_archive\",lambda x:x.update(sha256=\"0\"*64),\"SOURCE_RECEIPT_ARCHIVE\"),\n   (\"source_extraction\",lambda x:x.update(member_count=M.SOURCE_MEMBERS-1),\"SOURCE_RECEIPT_EXTRACTION_COUNTS\"),\n  ):\n   with self.subTest(field=field),tempfile.TemporaryDirectory() as d:\n    p=Path(d)/\"receipt.json\";doc=valid_receipt();mutate(doc[field]);digest,_=write_json(p,doc)\n    with self.assertRaisesRegex(M.Refusal,code):M.read_source_receipt(VERIFIER,p,digest,inputs())\n def test_preflight_source_receipt_pair_is_required_and_validated(self):\n  with self.assertRaisesRegex(M.Refusal,\"SOURCE_RECEIPT_OPTION_PAIR\"):\n   M.validate_preflight_receipt_options(VERIFIER,Path(\"missing\"),None,inputs())\n  self.assertIsNone(M.validate_preflight_receipt_options(VERIFIER,None,None,inputs()))\n  with tempfile.TemporaryDirectory() as d:\n   p=Path(d)/\"receipt.json\";digest,_=write_json(p,valid_receipt(2*1024*1024))\n   got=M.validate_preflight_receipt_options(VERIFIER,p,digest,inputs())\n   self.assertEqual(got[\"source_manifest_sha256\"],M.SOURCE)\nif __name__==\"__main__\":unittest.main()\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:49:43.077571+00:00 · **UTC completion:** 2026-11-05T13:49:43.111424+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path\\nPath(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10\")/\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/test_probe_build_runner_v6.py\".write_text(\"import hashlib,importlib.util,json,tempfile,unittest\\\\nfrom pathlib import Path\\\\nH=Path(__file__).resolve().parent\\\\nS=importlib.util.spec_from_file_location(\\\\\"probe_build_runner_v6\\\\\",H/\\\\\"probe_build_runner_v6.py\\\\\")\\\\nM=importlib.util.module_from_spec(S);S.loader.exec_module(M)\\\\nVERIFIER=M.mod(M.W/\\\\\"verify_bundle_v2.py\\\\\",\\\\\"actual_verify_bundle_v2\\\\\")\\\\n\\\\ndef inputs():\\\\n return json.loads((M.W/\\\\\"workflow-inputs-v2.json\\\\\").read_text())\\\\n\\\\ndef valid_receipt(padding=0):\\\\n src=inputs()[\\\\\"source\\\\\"]\\\\n return {\\\\n  \\\\\"schema\\\\\":\\\\\"hosted-native-build-input-verification-v1\\\\\",\\\\n  \\\\\"status\\\\\":\\\\\"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\\\\\",\\\\n  \\\\\"source_input_review_sha256\\\\\":src[\\\\\"root_input_review_sha256\\\\\"],\\\\n  \\\\\"independent_remote_audit_sha256\\\\\":src[\\\\\"independent_remote_audit_sha256\\\\\"],\\\\n  \\\\\"source_manifest_sha256\\\\\":M.SOURCE,\\\\n  \\\\\"source_archive\\\\\":src[\\\\\"source_archive\\\\\"],\\\\n  \\\\\"source_extraction\\\\\":{\\\\\"destination\\\\\":\\\\\"/tmp/verified-source\\\\\",\\\\\"member_count\\\\\":M.SOURCE_MEMBERS,\\\\\"raw_bytes\\\\\":M.SOURCE_BYTES,\\\\\"members\\\\\":[]},\\\\n  \\\\\"lambda_invoked\\\\\":False,\\\\\"campaign_admission\\\\\":False,\\\\n  \\\\\"test_padding\\\\\":\\\\\"x\\\\\"*padding,\\\\n }\\\\ndef write_json(path,value):\\\\n raw=json.dumps(value,sort_keys=True,separators=(\\\\\",\\\\\",\\\\\":\\\\\")).encode();path.write_bytes(raw)\\\\n return hashlib.sha256(raw).hexdigest(),len(raw)\\\\n\\\\nclass T(unittest.TestCase):\\\\n def test_probe_only_command(self):\\\\n  self.assertEqual(M.command(\\\\\"/cargo\\\\\"),[\\\\\"/cargo\\\\\",\\\\\"build\\\\\",\\\\\"--offline\\\\\",\\\\\"--locked\\\\\",\\\\\"--target\\\\\",\\\\\"x86_64-unknown-linux-gnu\\\\\",\\\\\"--bin\\\\\",\\\\\"remote-trace-probe\\\\\",\\\\\"-j2\\\\\"])\\\\n def test_source_receipt_above_old_two_mib_limit_uses_actual_verifier_api(self):\\\\n  with tempfile.TemporaryDirectory() as d:\\\\n   p=Path(d)/\\\\\"receipt.json\\\\\";digest,size=write_json(p,valid_receipt(2*1024*1024))\\\\n   self.assertGreater(size,2*1024*1024);self.assertLess(size,M.SOURCE_RECEIPT_LIMIT)\\\\n   r=M.read_source_receipt(VERIFIER,p,digest,inputs())\\\\n   self.assertEqual(r[\\\\\"status\\\\\"],\\\\\"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\\\\\")\\\\n   self.assertEqual(r[\\\\\"source_manifest_sha256\\\\\"],M.SOURCE)\\\\n def test_source_receipt_over_sixteen_mib_refuses_before_parse(self):\\\\n  with tempfile.TemporaryDirectory() as d:\\\\n   p=Path(d)/\\\\\"receipt.json\\\\\";p.write_bytes(b\\\\\"{\\\\\" + b\\\\\"x\\\\\"*(M.SOURCE_RECEIPT_LIMIT))\\\\n   digest=hashlib.sha256(p.read_bytes()).hexdigest()\\\\n   with self.assertRaisesRegex(M.Refusal,\\\\\"SOURCE_RECEIPT_READ:BundleError:JSON_FILE_TYPE_OR_SIZE\\\\\"):\\\\n    M.read_source_receipt(VERIFIER,p,digest,inputs())\\\\n def test_source_receipt_rejects_wrong_status_and_source(self):\\\\n  for field,value,code in ((\\\\\"status\\\\\",\\\\\"SOURCE_AND_TEST_SUPPLEMENT_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\\\\\",\\\\\"SOURCE_RECEIPT_STATUS\\\\\"),(\\\\\"source_manifest_sha256\\\\\",\\\\\"0\\\\\"*64,\\\\\"SOURCE_RECEIPT_MANIFEST\\\\\")):\\\\n   with self.subTest(field=field),tempfile.TemporaryDirectory() as d:\\\\n    p=Path(d)/\\\\\"receipt.json\\\\\";doc=valid_receipt();doc[field]=value;digest,_=write_json(p,doc)\\\\n    with self.assertRaisesRegex(M.Refusal,code):M.read_source_receipt(VERIFIER,p,digest,inputs())\\\\n def test_source_receipt_rejects_archive_or_member_count_drift(self):\\\\n  for field,mutate,code in (\\\\n   (\\\\\"source_archive\\\\\",lambda x:x.update(sha256=\\\\\"0\\\\\"*64),\\\\\"SOURCE_RECEIPT_ARCHIVE\\\\\"),\\\\n   (\\\\\"source_extraction\\\\\",lambda x:x.update(member_count=M.SOURCE_MEMBERS-1),\\\\\"SOURCE_RECEIPT_EXTRACTION_COUNTS\\\\\"),\\\\n  ):\\\\n   with self.subTest(field=field),tempfile.TemporaryDirectory() as d:\\\\n    p=Path(d)/\\\\\"receipt.json\\\\\";doc=valid_receipt();mutate(doc[field]);digest,_=write_json(p,doc)\\\\n    with self.assertRaisesRegex(M.Refusal,code):M.read_source_receipt(VERIFIER,p,digest,inputs())\\\\n def test_preflight_source_receipt_pair_is_required_and_validated(self):\\\\n  with self.assertRaisesRegex(M.Refusal,\\\\\"SOURCE_RECEIPT_OPTION_PAIR\\\\\"):\\\\n   M.validate_preflight_receipt_options(VERIFIER,Path(\\\\\"missing\\\\\"),None,inputs())\\\\n  self.assertIsNone(M.validate_preflight_receipt_options(VERIFIER,None,None,inputs()))\\\\n  with tempfile.TemporaryDirectory() as d:\\\\n   p=Path(d)/\\\\\"receipt.json\\\\\";digest,_=write_json(p,valid_receipt(2*1024*1024))\\\\n   got=M.validate_preflight_receipt_options(VERIFIER,p,digest,inputs())\\\\n   self.assertEqual(got[\\\\\"source_manifest_sha256\\\\\"],M.SOURCE)\\\\nif __name__==\\\\\"__main__\\\\\":unittest.main()\\\\n\")\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9d2ff1d7509a4da5a842593d01435935/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d400f085e53a4fcda6f49e3c863c9192</summary>
+
+**Why:** Verify the small failed probe artifact in bounded RAM, preserve it with conditional S3 write/full readback, and retain the actual oversized receipt for regression
+
+**Command:**
+
+~~~sh
+python -B -c 'import json
+from pathlib import Path
+s=json.loads(Path("evidence/actions/75e8fa52dbcb4151841bc466065f336d/started.json").read_text())["argv"][-1]
+s=s[:s.index("infos=z.infolist()")]
+s=s.replace("13410499747","13417939593").replace("hosted-native-result-42020502956-build","hosted-synthetic-probe-42037096778").replace("76084986","5288848").replace("901d2f5934437a19f93e82fe9cfc78f19db2f1f6e1e32e96d1c8f0f86a6ea5e5","d7925ae123802750a5176603afece50b6ee17a3aaeb654ce6504c1afee8de8ba").replace('"'"'RUN="42020502956"'"'"','"'"'RUN="42037096778"'"'"')
+s+='"'"''"'"''"'"'\nimport boto3,base64,datetime
+from botocore.config import Config
+from botocore.exceptions import ClientError
+out=Path("evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/run-42037096778")
+state=out/"failed-artifact-retention-v1.json"
+if state.exists():refuse("PRIOR_RETENTION_STATE_RECONCILE_ONLY")
+if meta.get("workflow_run",{}).get("id")!=int(RUN) or meta.get("workflow_run",{}).get("head_sha")!="05cd1f93d06cfa35148ef0b1af9add6f10fca442":refuse("ARTIFACT_RUN_BINDING")
+entry=z.getinfo("input-verification.json")
+if entry.file_size>16*1024**2:refuse("SOURCE_RECEIPT_LIMIT")
+data=z.read(entry);doc=json.loads(data)
+if doc.get("status")!="SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED" or doc.get("source_manifest_sha256")!="54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a":refuse("SOURCE_RECEIPT_BINDING")
+(out/"source-verification.json").write_bytes(data)
+row={"schema":"failed-probe-artifact-retention-v1","status":"PREPARED_NOT_UPLOADED","run_id":int(RUN),"artifact_id":EXPECTED_ID,"artifact_bytes":EXPECTED_SIZE,"artifact_sha256":EXPECTED_SHA,"source_receipt_bytes":len(data),"source_receipt_sha256":hashlib.sha256(data).hexdigest(),"bucket":"harsh-lambda-full-v1-356764711652","key":"campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-failures/run-"+RUN+"/artifact-"+str(EXPECTED_ID)+".zip","raw_zip_local_disk":False,"campaign_admission":False,"lambda_invoked":False}
+def save():state.write_text(json.dumps(row,sort_keys=True,indent=2)+"\\n")
+save()
+session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1");cfg=Config(connect_timeout=5,read_timeout=30,retries={"total_max_attempts":1})
+who=session.client("sts",config=cfg).get_caller_identity()
+if who["Account"]!="356764711652" or who["Arn"]!="arn:aws:iam::356764711652:user/harsh":refuse("CALLER_IDENTITY")
+client=session.client("s3",config=cfg)
+try:head=client.head_object(Bucket=row["bucket"],Key=row["key"],ExpectedBucketOwner="356764711652")
+except ClientError as e:
+ if e.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+ row["status"]="CONDITIONAL_PUT_STARTED";save();buf.seek(0)
+ try:put=client.put_object(Bucket=row["bucket"],Key=row["key"],ExpectedBucketOwner="356764711652",Body=buf,ContentLength=EXPECTED_SIZE,ContentType="application/zip",IfNoneMatch="*",ChecksumSHA256=base64.b64encode(bytes.fromhex(EXPECTED_SHA)).decode())
+ except Exception:
+  row["status"]="PUT_OUTCOME_UNKNOWN_RECONCILE_ONLY";save();raise RuntimeError("FAILED_ARTIFACT_PUT_UNKNOWN") from None
+ row["put_request_id"]=put["ResponseMetadata"]["RequestId"];row["status"]="PUT_ACKNOWLEDGED";save();head=client.head_object(Bucket=row["bucket"],Key=row["key"],ExpectedBucketOwner="356764711652")
+if head["ContentLength"]!=EXPECTED_SIZE:refuse("S3_LENGTH")
+args={"Bucket":row["bucket"],"Key":row["key"],"ExpectedBucketOwner":"356764711652","IfMatch":head["ETag"]}
+if head.get("VersionId"):args["VersionId"]=head["VersionId"]
+res=client.get_object(**args);hh=hashlib.sha256();nn=0
+try:
+ for chunk in iter(lambda:res["Body"].read(1048576),b""):
+  if time.monotonic()>deadline:refuse("S3_READBACK_DEADLINE")
+  nn+=len(chunk)
+  if nn>EXPECTED_SIZE:refuse("S3_OVERSIZE")
+  hh.update(chunk)
+finally:res["Body"].close()
+if (nn,hh.hexdigest())!=(EXPECTED_SIZE,EXPECTED_SHA) or res["ETag"]!=head["ETag"] or res.get("VersionId")!=head.get("VersionId"):refuse("FULL_READBACK_MISMATCH")
+row.update(status="FULL_GITHUB_ZIP_AND_S3_READBACK_VERIFIED",etag=res["ETag"],version_id=res.get("VersionId"),get_request_id=res["ResponseMetadata"]["RequestId"]);save()
+print(row["status"],"source_receipt_bytes",len(data),"source_receipt_sha256",row["source_receipt_sha256"])
+'"'"''"'"''"'"'
+exec(compile(s,"<bounded-small-failed-probe-retention>","exec"))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:49:49.898316+00:00 · **UTC completion:** 2026-11-05T13:51:44.264349+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d400f085e53a4fcda6f49e3c863c9192/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5a96626ef01c4e6b8c4c254e089f98d8</summary>
+
+**Why:** Validate known source receipt omission without reading its body while preserving actual terminal ELF bindings and existing unknown package terminal size refusals
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/test_native_result_candidate.py'"'"');s=p.read_text();anchor='"'"' def test_oversized_json_refused_before_allocation(self):'"'"'
+new='"'"''"'"''"'"' def test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive(self):
+  from unittest.mock import patch
+  elf=bytearray(120);elf[:4]=b"\\\\x7fELF";elf[4:6]=b"\\\\x02\\\\x01";elf[18:20]=(62).to_bytes(2,"little");elf[32:40]=(64).to_bytes(8,"little");elf[54:56]=(56).to_bytes(2,"little");elf[56:58]=(1).to_bytes(2,"little");elf[64:68]=(1).to_bytes(4,"little")
+  name="native-output/lambda/bootstrap/bootstrap";terminal={"status":"BUILT_NOT_DEPLOYED","artifacts":[{"role":"bootstrap","path":"/tmp/"+name,"sha256":hashlib.sha256(elf).hexdigest(),"bytes":len(elf)}]}
+  tarbuf=io.BytesIO()
+  with tarfile.open(fileobj=tarbuf,mode="w:gz") as tar:
+   for path,data in ((name,bytes(elf)),("native-output/terminal.json",json.dumps(terminal).encode())):
+    info=tarfile.TarInfo(path);info.size=len(data);info.mode=0o755 if path==name else 0o644;tar.addfile(info,io.BytesIO(data))
+  raw=tarbuf.getvalue();large=b'"'"'{"source_members":[],"padding":"'"'"'+b"x"*(2*1024**2)+b'"'"'"}'"'"'
+  with tempfile.TemporaryDirectory() as td:
+   archive=Path(td)/"native.zip"
+   with zipfile.ZipFile(archive,"w") as z:
+    z.writestr("hosted-native-result.tar.gz",raw);z.writestr("hosted-native-result-package.json",json.dumps({"status":"PACKAGED","archive":{"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)}}));z.writestr("input-verification.json",large)
+   original=zipfile.ZipFile.read
+   def guarded(z,entry,*args,**kwargs):
+    entry_name=entry.filename if isinstance(entry,zipfile.ZipInfo) else entry
+    if entry_name=="input-verification.json":raise AssertionError("large known receipt must never be read")
+    return original(z,entry,*args,**kwargs)
+   with patch.object(zipfile.ZipFile,"read",guarded):result,saved=m.inspect_native_zip(archive,time.monotonic()+5)
+   self.assertNotIn("outer/input-verification.json",saved)
+   self.assertEqual(result["omitted_metadata_entries"][0]["path"],"input-verification.json");self.assertEqual(result["omitted_metadata_entries"][0]["availability"],"OMITTED_FROM_LOCAL_CACHE");self.assertEqual(result["omitted_metadata_entries"][0]["uncompressed_bytes"],len(large))
+   self.assertEqual(result["terminal_status"],"BUILT_NOT_DEPLOYED");self.assertTrue(result["elf_identities"][0]["valid_elf"]);self.assertTrue(result["terminal_artifact_bindings"][0]["matching_archived_elf"])
+   self.assertLess(len(json.dumps(result).encode())+sum(map(len,saved.values())),m.MAX_OUTPUT)
+ def test_oversized_package_and_terminal_still_refused(self):
+  with tempfile.TemporaryDirectory() as td:
+   archive=Path(td)/"package.zip"
+   with zipfile.ZipFile(archive,"w") as z:z.writestr("hosted-native-result-package.json",b"x"*(512*1024+1))
+   with self.assertRaisesRegex(m.Refusal,"ZIP_METADATA_SIZE"):m.inspect_native_zip(archive,time.monotonic()+5)
+   tarbuf=io.BytesIO()
+   with tarfile.open(fileobj=tarbuf,mode="w:gz") as tar:
+    body=b"x"*(512*1024+1);info=tarfile.TarInfo("native-output/terminal.json");info.size=len(body);tar.addfile(info,io.BytesIO(body))
+   archive=Path(td)/"terminal.zip"
+   with zipfile.ZipFile(archive,"w") as z:z.writestr("hosted-native-result.tar.gz",tarbuf.getvalue())
+   with self.assertRaisesRegex(m.Refusal,"NATIVE_METADATA_SIZE"):m.inspect_native_zip(archive,time.monotonic()+5)
+'"'"''"'"''"'"'+anchor
+assert s.count(anchor)==1;p.write_text(s.replace(anchor,new))
+print('"'"'LARGE_KNOWN_RECEIPT_WITH_ACTUAL_ELF_AND_TERMINAL_FIXTURE_ADDED'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:50:15.265702+00:00 · **UTC completion:** 2026-11-05T13:50:15.288782+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5a96626ef01c4e6b8c4c254e089f98d8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 90fae232ab4e4e47a006a471810d7e9d</summary>
+
+**Why:** Run retention runner fixtures for bounded known source receipt omission and unchanged hard metadata caps
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1 -p test_native_result_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:50:18.299160+00:00 · **UTC completion:** 2026-11-05T13:50:18.406496+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1', '-p', 'test_native_result_candidate.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/90fae232ab4e4e47a006a471810d7e9d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 51b9c94bdd4c4ca79e69405699cd1d5e</summary>
+
+**Why:** Write v6 bounded source receipt regression suite
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10","evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/test_probe_build_runner_v6.py")
+p.write_text("import hashlib,importlib.util,json,tempfile,unittest\nfrom pathlib import Path\nH=Path(__file__).resolve().parent\nS=importlib.util.spec_from_file_location(\"probe_build_runner_v6\",H/\"probe_build_runner_v6.py\")\nM=importlib.util.module_from_spec(S);S.loader.exec_module(M)\nVERIFIER=M.mod(M.W/\"verify_bundle_v2.py\",\"actual_verify_bundle_v2\")\n\ndef inputs():\n return json.loads((M.W/\"workflow-inputs-v2.json\").read_text())\n\ndef valid_receipt(padding=0):\n src=inputs()[\"source\"]\n return {\n  \"schema\":\"hosted-native-build-input-verification-v1\",\n  \"status\":\"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\",\n  \"source_input_review_sha256\":src[\"root_input_review_sha256\"],\n  \"independent_remote_audit_sha256\":src[\"independent_remote_audit_sha256\"],\n  \"source_manifest_sha256\":M.SOURCE,\n  \"source_archive\":src[\"source_archive\"],\n  \"source_extraction\":{\"destination\":\"/tmp/verified-source\",\"member_count\":M.SOURCE_MEMBERS,\"raw_bytes\":M.SOURCE_BYTES,\"members\":[]},\n  \"lambda_invoked\":False,\"campaign_admission\":False,\n  \"test_padding\":\"x\"*padding,\n }\ndef write_json(path,value):\n raw=json.dumps(value,sort_keys=True,separators=(\",\",\":\")).encode();path.write_bytes(raw)\n return hashlib.sha256(raw).hexdigest(),len(raw)\n\nclass T(unittest.TestCase):\n def test_probe_only_command(self):\n  self.assertEqual(M.command(\"/cargo\"),[\"/cargo\",\"build\",\"--offline\",\"--locked\",\"--target\",\"x86_64-unknown-linux-gnu\",\"--bin\",\"remote-trace-probe\",\"-j2\"])\n def test_source_receipt_above_old_two_mib_limit_uses_actual_verifier_api(self):\n  with tempfile.TemporaryDirectory() as d:\n   p=Path(d)/\"receipt.json\";digest,size=write_json(p,valid_receipt(2*1024*1024))\n   self.assertGreater(size,2*1024*1024);self.assertLess(size,M.SOURCE_RECEIPT_LIMIT)\n   r=M.read_source_receipt(VERIFIER,p,digest,inputs())\n   self.assertEqual(r[\"status\"],\"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\")\n   self.assertEqual(r[\"source_manifest_sha256\"],M.SOURCE)\n def test_source_receipt_over_sixteen_mib_refuses_before_parse(self):\n  with tempfile.TemporaryDirectory() as d:\n   p=Path(d)/\"receipt.json\";p.write_bytes(b\"{\" + b\"x\"*(M.SOURCE_RECEIPT_LIMIT))\n   digest=hashlib.sha256(p.read_bytes()).hexdigest()\n   with self.assertRaisesRegex(M.Refusal,\"SOURCE_RECEIPT_READ:BundleError:JSON_FILE_TYPE_OR_SIZE\"):\n    M.read_source_receipt(VERIFIER,p,digest,inputs())\n def test_source_receipt_rejects_wrong_status_and_source(self):\n  for field,value,code in ((\"status\",\"SOURCE_AND_TEST_SUPPLEMENT_SAFE_EXTRACTED_NOT_BUILD_ADMITTED\",\"SOURCE_RECEIPT_STATUS\"),(\"source_manifest_sha256\",\"0\"*64,\"SOURCE_RECEIPT_MANIFEST\")):\n   with self.subTest(field=field),tempfile.TemporaryDirectory() as d:\n    p=Path(d)/\"receipt.json\";doc=valid_receipt();doc[field]=value;digest,_=write_json(p,doc)\n    with self.assertRaisesRegex(M.Refusal,code):M.read_source_receipt(VERIFIER,p,digest,inputs())\n def test_source_receipt_rejects_archive_or_member_count_drift(self):\n  for field,mutate,code in (\n   (\"source_archive\",lambda x:x.update(sha256=\"0\"*64),\"SOURCE_RECEIPT_ARCHIVE\"),\n   (\"source_extraction\",lambda x:x.update(member_count=M.SOURCE_MEMBERS-1),\"SOURCE_RECEIPT_EXTRACTION_COUNTS\"),\n  ):\n   with self.subTest(field=field),tempfile.TemporaryDirectory() as d:\n    p=Path(d)/\"receipt.json\";doc=valid_receipt();mutate(doc[field]);digest,_=write_json(p,doc)\n    with self.assertRaisesRegex(M.Refusal,code):M.read_source_receipt(VERIFIER,p,digest,inputs())\n def test_preflight_source_receipt_pair_is_required_and_validated(self):\n  with self.assertRaisesRegex(M.Refusal,\"SOURCE_RECEIPT_OPTION_PAIR\"):\n   M.validate_preflight_receipt_options(VERIFIER,Path(\"missing\"),None,inputs())\n  self.assertIsNone(M.validate_preflight_receipt_options(VERIFIER,None,None,inputs()))\n  with tempfile.TemporaryDirectory() as d:\n   p=Path(d)/\"receipt.json\";digest,_=write_json(p,valid_receipt(2*1024*1024))\n   got=M.validate_preflight_receipt_options(VERIFIER,p,digest,inputs())\n   self.assertEqual(got[\"source_manifest_sha256\"],M.SOURCE)\nif __name__==\"__main__\":unittest.main()\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:50:23.141240+00:00 · **UTC completion:** 2026-11-05T13:50:23.164345+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/51b9c94bdd4c4ca79e69405699cd1d5e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 67e6b2c990704a47a39df2d1148985ba</summary>
+
+**Why:** Run v6 source receipt regressions using actual verifier API
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/test_probe_build_runner_v6.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:50:30.271930+00:00 · **UTC completion:** 2026-11-05T13:50:30.360418+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/67e6b2c990704a47a39df2d1148985ba/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6e362e3df5024c3791d2d7a59c37a683</summary>
+
+**Why:** Correct new fixture ELF magic byte spelling while retaining source receipt omission and strict metadata cap assertions
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/test_native_result_candidate.py'"'"');s=p.read_text()
+s=s.replace('"'"'b"\\\\x7fELF"'"'"','"'"'bytes.fromhex("7f454c46")'"'"').replace('"'"'b"\\\\x02\\\\x01"'"'"','"'"'bytes.fromhex("0201")'"'"')
+p.write_text(s)
+print('"'"'FIXTURE_ELF_MAGIC_USES_EXACT_BYTES'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:50:43.072579+00:00 · **UTC completion:** 2026-11-05T13:50:43.095173+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6e362e3df5024c3791d2d7a59c37a683/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd24be7d172a42e297b3666bdf73fb6a</summary>
+
+**Why:** Validate all six retention runner fixtures with real ELF bytes and no large source receipt body reads
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1 -p test_native_result_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:50:44.125389+00:00 · **UTC completion:** 2026-11-05T13:50:44.205995+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd24be7d172a42e297b3666bdf73fb6a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb142785e9cd4430a93ace69d68a3b96</summary>
+
+**Why:** Test corrected receipt validation against the actual 5,282,708-byte failed-run input, not a synthetic schema fixture
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import importlib.util,json,hashlib
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1")
+def load(name,p):
+ s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+v=load("actual_receipt_verifier",b/"hosted-native-build-v1/workflow-v1/verify_bundle_v2.py")
+m=load("probe_v6_receipt",b/"synthetic-probe-build-runner-v6/probe_build_runner_v6.py")
+p=b/"synthetic-probe-build-runner-v5/run-42037096778/source-verification.json";sha=hashlib.sha256(p.read_bytes()).hexdigest()
+inputs=json.loads((b/"hosted-native-build-v1/workflow-v1/workflow-inputs-v2.json").read_text())
+r=m.read_source_receipt(v,p,sha,inputs)
+print("REAL_5282708_BYTE_SOURCE_RECEIPT_ACCEPTED",sha,r["source_extraction"]["member_count"],r["source_extraction"]["raw_bytes"])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:52:16.531187+00:00 · **UTC completion:** 2026-11-05T13:52:16.589044+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb142785e9cd4430a93ace69d68a3b96/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0cebe5a70a9a46d6992efcfc592d2b53</summary>
+
+**Why:** Finalize native-result retention reviews and freeze corrected probe receipt parser after actual-input regression; preserve the prior rejected probe generation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import json,hashlib,datetime
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1")
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+# Final retention runner review after the known-large-receipt fix.
+w=b/"native-result-retention-v1";history=w/"history";history.mkdir(exist_ok=True);old=[];new=[]
+for mode in ("build","native-tests"):
+ p=w/mode/"root-review.json";old.append(h(p));(history/("root-review-"+mode+"-before-large-receipt-fix.json")).write_bytes(p.read_bytes())
+ r=json.loads(p.read_text());r.update(runner_sha256=h(w/"retain_native_result.py"),utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),large_source_receipt_policy="Known input-verification.json remains in full raw ZIP on S3 and is explicitly omitted from bounded metadata cache")
+ p.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n");new.append(h(p))
+p=w/"workflow-candidate.yml";s=p.read_text()
+for x,y in zip(old,new):
+ assert s.count(x)==1;s=s.replace(x,y)
+p.write_text(s)
+r=json.loads((w/"root-activation-review-v1.json").read_text());r.update(workflow_sha256=h(p),runner_sha256=h(w/"retain_native_result.py"),review_sha256=new,utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+(w/"root-activation-review-v2.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+root=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh");canonical=root/".github/workflows/edinburgh-granular-v3-native-result-retention.yml"
+if canonical.exists():raise SystemExit("RETENTION_CANONICAL_ALREADY_EXISTS")
+canonical.write_bytes(p.read_bytes())
+# Freeze the probe'"'"'s receipt-only correction as a new source closure.
+oldw=b/"synthetic-probe-build-runner-v5";w=b/"synthetic-probe-build-runner-v6"
+(w/"README.md").write_text((oldw/"README.md").read_text().replace("v5","v6"))
+(w/"root-headroom-review-v1.json").write_bytes((oldw/"root-headroom-review-v1.json").read_bytes())
+(w/"hosted-probe-only-candidate.yml").write_text((oldw/"hosted-probe-only-candidate.yml").read_text().replace("synthetic-probe-build-runner-v5","synthetic-probe-build-runner-v6").replace("probe_build_runner_v5.py","probe_build_runner_v6.py"))
+names=["README.md","probe_build_runner_v6.py","test_probe_build_runner_v6.py","hosted-probe-only-candidate.yml"]
+m={"schema":"synthetic-probe-build-runner-source-manifest-v6","status":"DRAFT_SOURCE_ONLY_NOT_EXECUTABLE","files":[{"path":n,"bytes":(w/n).stat().st_size,"sha256":h(w/n)} for n in sorted(names)],"generated_files_excluded":["all __pycache__ directories","all .pyc files"]};m["source_bytes"]=sum(x["bytes"] for x in m["files"])
+mp=w/"source-manifest-v10.json";mp.write_text(json.dumps(m,sort_keys=True,indent=2)+"\n")
+c=json.loads((oldw/"candidate-v9.json").read_text());c["schema"]="synthetic-probe-hosted-build-candidate-v6";c["runner"]={"path":str(w/"probe_build_runner_v6.py"),"sha256":h(w/"probe_build_runner_v6.py")};c["source_manifest"]={"path":str(mp),"sha256":h(mp),"bytes":mp.stat().st_size,"file_count":4};c["headroom_review"]["path"]=str(w/"root-headroom-review-v1.json");c["workflow"].update(candidate_path=str(w/"hosted-probe-only-candidate.yml"),sha256=h(w/"hosted-probe-only-candidate.yml"))
+cp=w/"candidate-v10.json";cp.write_text(json.dumps(c,sort_keys=True,indent=2)+"\n")
+r=json.loads((oldw/"root-execution-review-v1.json").read_text());r.update(candidate_sha256=h(cp),workflow_sha256=h(w/"hosted-probe-only-candidate.yml"),utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),prior_failed_run=42037096778,prior_failure="Before Cargo: source receipt exceeded generic2MiB JSON limit; corrected typed16MiB parser passed actual5282708byte input",additional_hosted_job_limit=1)
+rp=w/"root-execution-review-v1.json";rp.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+(root/".github/workflows/edinburgh-granular-v3-synthetic-probe.yml").write_bytes((w/"hosted-probe-only-candidate.yml").read_bytes())
+print("RETENTION_RUNNER",h(b/"native-result-retention-v1/retain_native_result.py"),"PROBE_REVIEW",h(rp))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:53:33.918662+00:00 · **UTC completion:** 2026-11-05T13:53:33.949883+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0cebe5a70a9a46d6992efcfc592d2b53/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dadb60cbb7094006800f9039f0eaceb9</summary>
+
+**Why:** Verify corrected probe receipt acceptance and explicit16MiB refusal boundaries before retry
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:54:03.600688+00:00 · **UTC completion:** 2026-11-05T13:54:03.705024+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dadb60cbb7094006800f9039f0eaceb9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 00bc13c6288e4c77ac9cff211b8374e4</summary>
+
+**Why:** Verify finalized native retention reviews, bounded metadata omission and transport fixtures before launch
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:54:03.600866+00:00 · **UTC completion:** 2026-11-05T13:54:03.707268+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/00bc13c6288e4c77ac9cff211b8374e4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e26a54c624c4de3b326d5352d884980</summary>
+
+**Why:** Exercise actual corrected probe CLI, root execution review and real5MiB receipt together before any new hosted build
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,subprocess
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1");w=b/"synthetic-probe-build-runner-v6";p=b/"synthetic-probe-build-runner-v5/run-42037096778/source-verification.json";r=w/"root-execution-review-v1.json"
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+subprocess.run(["python3","-B",str(w/"probe_build_runner_v6.py"),"--preflight-only","--execution-review",str(r),"--execution-review-sha256",sha(r),"--source-verification",str(p),"--source-verification-sha256",sha(p)],check=True,timeout=60)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:54:16.597399+00:00 · **UTC completion:** 2026-11-05T13:54:16.716198+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e26a54c624c4de3b326d5352d884980/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4252b96f0a204b939d84870684f186fc</summary>
+
+**Why:** Prepare one bounded four-URL native archive setup with exact reviewed identities and no credential sharing or persisted URL values
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/setup_scoped_urls.py")
+if p.exists():raise SystemExit("SCRIPT_EXISTS")
+p.write_text('"'"''"'"''"'"'import base64,datetime,hashlib,importlib.util,json,subprocess,urllib.parse
+from pathlib import Path
+import boto3
+from botocore.config import Config
+from botocore.exceptions import ClientError
+HERE=Path(__file__).resolve().parent
+STATE=HERE/"scoped-url-setup-v1.json"
+if STATE.exists():raise RuntimeError("PRIOR_URL_SETUP_REQUIRES_RECONCILIATION")
+session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+credentials=session.get_credentials();fetcher=getattr(getattr(credentials,"_refresh_using",None),"__self__",None)
+if type(credentials).__name__!="RefreshableCredentials" or type(fetcher).__name__!="LoginCredentialFetcher":raise RuntimeError("UNSUPPORTED_LOGIN_PROVIDER")
+threshold=fetcher._REFRESH_THRESHOLD
+try:
+ fetcher._REFRESH_THRESHOLD=900
+ with credentials._refresh_lock:credentials._protected_refresh(is_mandatory=True)
+finally:fetcher._REFRESH_THRESHOLD=threshold
+cfg=Config(connect_timeout=5,read_timeout=15,retries={"total_max_attempts":1},signature_version="s3v4",s3={"addressing_style":"virtual"})
+who=session.client("sts",config=cfg).get_caller_identity()
+if who["Account"]!="356764711652" or who["Arn"]!="arn:aws:iam::356764711652:user/harsh":raise RuntimeError("CALLER_IDENTITY")
+client=session.client("s3",endpoint_url="https://s3.us-west-1.amazonaws.com",config=cfg)
+rows=[];values=[]
+for mode,tag in (("build","BUILD"),("native-tests","TESTS")):
+ cp=HERE/mode/"contract.json";c=json.loads(cp.read_bytes());review=json.loads((HERE/mode/"root-review.json").read_bytes())
+ if c["execution_authorized"] is not True or review["contract_sha256"]!=hashlib.sha256(cp.read_bytes()).hexdigest() or review["runner_sha256"]!=hashlib.sha256((HERE/"retain_native_result.py").read_bytes()).hexdigest():raise RuntimeError("REVIEW_BINDING")
+ if c["s3_bucket"]!="harsh-lambda-full-v1-356764711652" or not c["s3_key"].startswith("campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/"):raise RuntimeError("OBJECT_SCOPE")
+ try:client.head_object(Bucket=c["s3_bucket"],Key=c["s3_key"],ExpectedBucketOwner="356764711652")
+ except ClientError as e:
+  if e.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+ else:raise RuntimeError("EXISTING_RETENTION_OBJECT_RECONCILE_ONLY")
+ common={"Bucket":c["s3_bucket"],"Key":c["s3_key"],"ExpectedBucketOwner":"356764711652"}
+ put=client.generate_presigned_url("put_object",Params={**common,"ContentType":"application/zip","ContentLength":c["artifact_bytes"],"IfNoneMatch":"*","ChecksumSHA256":base64.b64encode(bytes.fromhex(c["artifact_sha256"])).decode()},ExpiresIn=3600)
+ get=client.generate_presigned_url("get_object",Params=common,ExpiresIn=3600)
+ for kind,url in (("PUT",put),("GET",get)):
+  parsed=urllib.parse.urlsplit(url);headers=set(urllib.parse.parse_qs(parsed.query)["X-Amz-SignedHeaders"][0].split(";"))
+  if parsed.hostname!="harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com" or urllib.parse.unquote(parsed.path)!="/"+c["s3_key"]:raise RuntimeError("SIGNED_URL_SCOPE")
+  allowed={"host","content-length","content-type","if-none-match","x-amz-checksum-sha256","x-amz-expected-bucket-owner"} if kind=="PUT" else {"host","x-amz-expected-bucket-owner"}
+  if not headers<=allowed:raise RuntimeError("UNSUPPORTED_SIGNED_HEADERS")
+  values.append(("NATIVE_RESULT_"+tag+"_"+kind+"_URL",url))
+ rows.append({k:c[k] for k in ("mode","artifact_id","artifact_bytes","artifact_sha256","s3_bucket","s3_key")})
+now=datetime.datetime.now(datetime.timezone.utc);expiry=credentials._expiry_time
+if (expiry-now).total_seconds()<600:raise RuntimeError("INSUFFICIENT_CREDENTIAL_LIFETIME")
+row={"status":"SCOPED_URLS_GENERATED_NOT_CONFIGURED","utc":now.isoformat(),"credential_expiry_utc":expiry.isoformat(),"requested_url_seconds":3600,"effective_lifetime_note":"Limited by underlying access-token expiry","objects":rows,"url_values_persisted":False,"aws_credentials_shared":False,"lambda_invoked":False}
+def save():STATE.write_text(json.dumps(row,sort_keys=True,indent=2)+chr(10))
+save()
+for name,url in values:
+ result=subprocess.run(["gh","secret","set",name,"--repo","Harsh23Kashyap/Odyssey","--app","actions"],input=url.encode(),capture_output=True,timeout=30)
+ if result.returncode:raise RuntimeError("SECRET_SETUP_FAILED")
+row["status"]="FOUR_SCOPED_NATIVE_RESULT_URLS_CONFIGURED_NOT_UPLOADED";save();print(row["status"],"credential_expiry_utc",row["credential_expiry_utc"])
+'"'"''"'"''"'"')
+print("Prepared exact reviewed-object URL setup; no SDK or secret calls executed")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:55:23.434927+00:00 · **UTC completion:** 2026-11-05T13:55:23.456808+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4252b96f0a204b939d84870684f186fc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3db22e947ba24b0fa6b429de474317fd</summary>
+
+**Why:** Correct inherited probe README version and rebind its frozen source metadata before activation; worker limits remain unchanged
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,json,datetime
+w=Path("evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6")
+h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+p=w/"README.md";s=p.read_text().replace("build v4","build v6").replace("The manual workflow","The separately reviewed workflow").replace("No build/job\nwas run.","This v6 successor has not run a build. It corrects the controller receipt\nparser for the real 5,282,708-byte source index; worker telemetry limits are unchanged.")
+p.write_text(s)
+mp=w/"source-manifest-v10.json";m=json.loads(mp.read_text())
+for row in m["files"]:
+ if row["path"]=="README.md":row.update(bytes=p.stat().st_size,sha256=h(p))
+m["source_bytes"]=sum(x["bytes"] for x in m["files"]);mp.write_text(json.dumps(m,sort_keys=True,indent=2)+"\n")
+cp=w/"candidate-v10.json";c=json.loads(cp.read_text());c["source_manifest"].update(sha256=h(mp),bytes=mp.stat().st_size);cp.write_text(json.dumps(c,sort_keys=True,indent=2)+"\n")
+rp=w/"root-execution-review-v1.json";r=json.loads(rp.read_text());r["candidate_sha256"]=h(cp);r["utc"]=datetime.datetime.now(datetime.timezone.utc).isoformat();rp.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+print("V6_DOC_AND_SOURCE_BINDINGS_FINAL",h(rp))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T13:57:33.049467+00:00 · **UTC completion:** 2026-11-05T13:57:33.077454+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3db22e947ba24b0fa6b429de474317fd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d9c78acd569b48b48aac12d249e54da3</summary>
+
+**Why:** Recheck final probe source/review closure with real receipt and configure its exact external review digest for activation
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+import hashlib,subprocess
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1");w=b/"synthetic-probe-build-runner-v6";p=b/"synthetic-probe-build-runner-v5/run-42037096778/source-verification.json";r=w/"root-execution-review-v1.json";sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+subprocess.run(["python3","-B",str(w/"probe_build_runner_v6.py"),"--preflight-only","--execution-review",str(r),"--execution-review-sha256",sha(r),"--source-verification",str(p),"--source-verification-sha256",sha(p)],check=True,timeout=60)
+subprocess.run(["gh","variable","set","PROBE_BUILD_EXECUTION_REVIEW_SHA256","--repo","Harsh23Kashyap/Odyssey","--body",sha(r)],check=True,capture_output=True,timeout=30)
+print("FINAL_PROBE_REVIEW_CONFIGURED",sha(r))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T14:02:30.601948+00:00 · **UTC completion:** 2026-11-05T14:02:32.183051+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d9c78acd569b48b48aac12d249e54da3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ba0c0a0d3b5841e7871ae817b7e6c328</summary>
+
+**Why:** Keep canonical current state accurate across successful native builds and the repaired pre-build probe receipt guard
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path
+p=Path("../ENGINEERING-JOURNAL.md");s=p.read_text();a=s.index("<!-- CURRENT ENGINEERING STATE BEGIN -->");b=s.index("<!-- CURRENT ENGINEERING STATE END -->",a);block=s[a:b]
+old="Current next action: retain and inspect the native artifacts, finish the separately reviewed probe build preparation, then qualify the fresh helper under the unchanged whole-process limit."
+new="Synthetic probe run 42037096778 stopped before Cargo because the controller used a generic 2 MiB parser for the real 5,282,708-byte source verification receipt. Its complete failed artifact was hash-verified in bounded RAM, stored conditionally on S3 and fully read back. The v6 typed 16 MiB reader passed that exact receipt and its source/archive/count checks; worker telemetry limits did not change. Current next action: launch the corrected probe and sequential hosted retention of both successful native result ZIPs, inspect the actual binary identities, then run the fresh helper'"'"'s whole-process memory fixture. The isolated 26-file protocol source snapshot is separately closed; it does not replace the historical global freeze or establish campaign admission."
+assert old in block;block=block.replace(old,new);p.write_text(s[:a]+block+s[b:])
+print("Updated source-receipt failure, full failed-artifact retention and corrected real-input validation")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T14:02:44.930872+00:00 · **UTC completion:** 2026-11-05T14:02:45.001432+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ba0c0a0d3b5841e7871ae817b7e6c328/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

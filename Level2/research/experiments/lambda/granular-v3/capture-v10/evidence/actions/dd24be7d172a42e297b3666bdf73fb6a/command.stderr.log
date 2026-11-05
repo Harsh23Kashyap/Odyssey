@@ -1,0 +1,11 @@
+test_draft_cannot_execute (test_native_result_candidate.Tests.test_draft_cannot_execute) ... ok
+test_exact_object_namespace_and_name_refused (test_native_result_candidate.Tests.test_exact_object_namespace_and_name_refused) ... ok
+test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive (test_native_result_candidate.Tests.test_large_known_source_receipt_is_omitted_without_reading_and_elf_terminal_survive) ... ok
+test_nested_terminal_and_actual_elf_hash_binding (test_native_result_candidate.Tests.test_nested_terminal_and_actual_elf_hash_binding) ... ok
+test_oversized_json_refused_before_allocation (test_native_result_candidate.Tests.test_oversized_json_refused_before_allocation) ... ok
+test_oversized_package_and_terminal_still_refused (test_native_result_candidate.Tests.test_oversized_package_and_terminal_still_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.027s
+
+OK

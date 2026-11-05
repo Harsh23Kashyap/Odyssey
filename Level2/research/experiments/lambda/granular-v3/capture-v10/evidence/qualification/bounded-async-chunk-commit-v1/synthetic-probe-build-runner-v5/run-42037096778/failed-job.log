@@ -1,0 +1,348 @@
+﻿2026-11-05T13:35:27.3446699Z Current runner version: '2.338.2'
+2026-11-05T13:35:27.3488106Z ##[group]Runner Image Provisioner
+2026-11-05T13:35:27.3489835Z Hosted Compute Agent
+2026-11-05T13:35:27.3491001Z Version: 20261028.624
+2026-11-05T13:35:27.3492421Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-05T13:35:27.3493837Z Build Date: 2026-10-28T21:51:42Z
+2026-11-05T13:35:27.3495542Z Worker ID: {eb5fae06-6d99-459b-b0e1-3e7e48dd1bde}
+2026-11-05T13:35:27.3497182Z Region: eastus
+2026-11-05T13:35:27.3498329Z Cloud: Azure
+2026-11-05T13:35:27.3499539Z ##[endgroup]
+2026-11-05T13:35:27.3501870Z ##[group]Operating System
+2026-11-05T13:35:27.3503059Z Ubuntu
+2026-11-05T13:35:27.3504178Z 24.04.5
+2026-11-05T13:35:27.3505402Z LTS
+2026-11-05T13:35:27.3506613Z ##[endgroup]
+2026-11-05T13:35:27.3507714Z ##[group]Runner Image
+2026-11-05T13:35:27.3508774Z Image: ubuntu-24.04
+2026-11-05T13:35:27.3509918Z Version: 20261101.360.1
+2026-11-05T13:35:27.3512214Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-05T13:35:27.3515395Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360
+2026-11-05T13:35:27.3517212Z ##[endgroup]
+2026-11-05T13:35:27.3519755Z ##[group]GITHUB_TOKEN Permissions
+2026-11-05T13:35:27.3523213Z Actions: read
+2026-11-05T13:35:27.3524326Z Contents: read
+2026-11-05T13:35:27.3525710Z Metadata: read
+2026-11-05T13:35:27.3526954Z ##[endgroup]
+2026-11-05T13:35:27.3530625Z Secret source: Actions
+2026-11-05T13:35:27.3532473Z Cache mode: write
+2026-11-05T13:35:27.3534430Z Prepare workflow directory
+2026-11-05T13:35:27.4129687Z Prepare all required actions
+2026-11-05T13:35:27.4202364Z Getting action download info
+2026-11-05T13:35:27.6727620Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-05T13:35:27.7813993Z Download action repository 'actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53' (SHA:018cc2cf5baa6db3ef3c5f8a56943fffe632ef53)
+2026-11-05T13:35:27.9579483Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-05T13:35:28.1901915Z Complete job name: synthetic-probe
+2026-11-05T13:35:28.2806765Z ##[group]Run date +%s > "$RUNNER_TEMP/hosted-job-start"
+2026-11-05T13:35:28.2807716Z [36;1mdate +%s > "$RUNNER_TEMP/hosted-job-start"[0m
+2026-11-05T13:35:28.2832233Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:35:28.2833119Z ##[endgroup]
+2026-11-05T13:35:28.3290863Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-05T13:35:28.3292302Z with:
+2026-11-05T13:35:28.3293151Z   persist-credentials: false
+2026-11-05T13:35:28.3294186Z   sparse-checkout-cone-mode: false
+2026-11-05T13:35:28.3305703Z   sparse-checkout: /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/
+/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/
+/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/
+/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs
+/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-derivation-root-review-v1.json
+
+2026-11-05T13:35:28.3317229Z   repository: Harsh23Kashyap/Odyssey
+2026-11-05T13:35:28.3326248Z   token: ***
+2026-11-05T13:35:28.3327146Z   ssh-strict: true
+2026-11-05T13:35:28.3328029Z   ssh-user: git
+2026-11-05T13:35:28.3328940Z   clean: true
+2026-11-05T13:35:28.3329809Z   fetch-depth: 1
+2026-11-05T13:35:28.3330675Z   fetch-tags: false
+2026-11-05T13:35:28.3331553Z   show-progress: true
+2026-11-05T13:35:28.3332371Z   lfs: false
+2026-11-05T13:35:28.3333721Z   submodules: false
+2026-11-05T13:35:28.3334685Z   set-safe-directory: true
+2026-11-05T13:35:28.3335977Z ##[endgroup]
+2026-11-05T13:35:28.7096492Z Syncing repository: Harsh23Kashyap/Odyssey
+2026-11-05T13:35:28.7473755Z ##[group]Getting Git version info
+2026-11-05T13:35:28.7477453Z Working directory is '/home/runner/work/Odyssey/Odyssey'
+2026-11-05T13:35:28.7480197Z [command]/usr/bin/git version
+2026-11-05T13:35:28.7481469Z git version 2.56.0
+2026-11-05T13:35:28.7486956Z ##[endgroup]
+2026-11-05T13:35:28.7496277Z Temporarily overriding HOME='/home/runner/work/_temp/d9f836cf-6e5e-4715-ae4a-4cbeccc84c95' before making global git config changes
+2026-11-05T13:35:28.7499413Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-05T13:35:28.7506956Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Odyssey/Odyssey
+2026-11-05T13:35:28.7602102Z Deleting the contents of '/home/runner/work/Odyssey/Odyssey'
+2026-11-05T13:35:28.7604819Z ##[group]Initializing the repository
+2026-11-05T13:35:28.7607297Z [command]/usr/bin/git init /home/runner/work/Odyssey/Odyssey
+2026-11-05T13:35:28.7776462Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-05T13:35:28.7778385Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-05T13:35:28.7780164Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-05T13:35:28.7781573Z hint: call:
+2026-11-05T13:35:28.7782313Z hint:
+2026-11-05T13:35:28.7783271Z hint: 	git config --global init.defaultBranch <name>
+2026-11-05T13:35:28.7784391Z hint:
+2026-11-05T13:35:28.7785660Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-05T13:35:28.7787502Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-05T13:35:28.7788874Z hint:
+2026-11-05T13:35:28.7789622Z hint: 	git branch -m <name>
+2026-11-05T13:35:28.7790461Z hint:
+2026-11-05T13:35:28.7791750Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-05T13:35:28.7803063Z Initialized empty Git repository in /home/runner/work/Odyssey/Odyssey/.git/
+2026-11-05T13:35:28.7827562Z [command]/usr/bin/git remote add origin https://github.com/Harsh23Kashyap/Odyssey
+2026-11-05T13:35:28.7903638Z ##[endgroup]
+2026-11-05T13:35:28.7905937Z ##[group]Disabling automatic garbage collection
+2026-11-05T13:35:28.7919506Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-05T13:35:28.7986391Z ##[endgroup]
+2026-11-05T13:35:28.7989494Z ##[group]Setting up auth
+2026-11-05T13:35:28.8001039Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-05T13:35:28.8063117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-05T13:35:28.8732745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-05T13:35:28.8785734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-05T13:35:28.9066293Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-05T13:35:28.9124631Z ##[endgroup]
+2026-11-05T13:35:28.9127119Z ##[group]Fetching the repository
+2026-11-05T13:35:28.9141132Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +05cd1f93d06cfa35148ef0b1af9add6f10fca442:refs/remotes/origin/codex/lambda-granular-v3-r10
+2026-11-05T13:35:29.3108152Z From https://github.com/Harsh23Kashyap/Odyssey
+2026-11-05T13:35:29.3110613Z  * [new ref]         05cd1f93d06cfa35148ef0b1af9add6f10fca442 -> origin/codex/lambda-granular-v3-r10
+2026-11-05T13:35:29.3116879Z ##[endgroup]
+2026-11-05T13:35:29.3119094Z ##[group]Determining the checkout info
+2026-11-05T13:35:29.3121918Z ##[endgroup]
+2026-11-05T13:35:29.3124250Z ##[group]Setting up sparse checkout
+2026-11-05T13:35:29.3146660Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-05T13:35:29.3183038Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-05T13:35:29.3218475Z .git/info/sparse-checkout
+2026-11-05T13:35:29.3235884Z ##[endgroup]
+2026-11-05T13:35:29.3247528Z ##[group]Checking out the ref
+2026-11-05T13:35:29.3250759Z [command]/usr/bin/git checkout --progress --force -B codex/lambda-granular-v3-r10 refs/remotes/origin/codex/lambda-granular-v3-r10
+2026-11-05T13:35:30.5029780Z Switched to a new branch 'codex/lambda-granular-v3-r10'
+2026-11-05T13:35:30.5037071Z branch 'codex/lambda-granular-v3-r10' set up to track 'origin/codex/lambda-granular-v3-r10'.
+2026-11-05T13:35:30.5072099Z ##[endgroup]
+2026-11-05T13:35:30.5186943Z [command]/usr/bin/git log -1 --format=%H
+2026-11-05T13:35:30.5256321Z 05cd1f93d06cfa35148ef0b1af9add6f10fca442
+2026-11-05T13:35:30.5297236Z ##[group]Removing auth
+2026-11-05T13:35:30.5316284Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-05T13:35:30.5373558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-05T13:35:30.5933780Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-05T13:35:30.5946449Z http.https://github.com/.extraheader
+2026-11-05T13:35:30.5952622Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-05T13:35:30.6002989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-05T13:35:30.6354613Z ##[endgroup]
+2026-11-05T13:35:30.6517634Z ##[group]Run python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py --receipt "$RUNNER_TEMP/hosted-sdk-headroom.json"
+2026-11-05T13:35:30.6519440Z [36;1mpython3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py --receipt "$RUNNER_TEMP/hosted-sdk-headroom.json"[0m
+2026-11-05T13:35:30.6542356Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:35:30.6542676Z ##[endgroup]
+2026-11-05T13:36:59.9969002Z HOSTED_SDK_HEADROOM_RECORDED 32100274176
+2026-11-05T13:37:00.0072407Z ##[group]Run python3 -c 'import os,re; assert os.environ["TOOLCHAIN_RUN_ID"]=="41995213269", "INVALID_TOOLCHAIN_RUN_ID"'
+2026-11-05T13:37:00.0073256Z [36;1mpython3 -c 'import os,re; assert os.environ["TOOLCHAIN_RUN_ID"]=="41995213269", "INVALID_TOOLCHAIN_RUN_ID"'[0m
+2026-11-05T13:37:00.0093302Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:00.0093577Z env:
+2026-11-05T13:37:00.0093830Z   TOOLCHAIN_RUN_ID: 41995213269
+2026-11-05T13:37:00.0094100Z ##[endgroup]
+2026-11-05T13:37:00.0372632Z ##[group]Run set +x
+2026-11-05T13:37:00.0372941Z [36;1mset +x[0m
+2026-11-05T13:37:00.0374166Z [36;1mpython3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow_gate_v2.py --mode provision --provision-review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json[0m
+2026-11-05T13:37:00.0394494Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:00.0394778Z ##[endgroup]
+2026-11-05T13:37:00.0865976Z {"campaign_admission": false, "lambda_invoked": false, "result": {"recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2", "recipe_sha256": "1d337f06c963d42e4382f0d46a0462858b985d463838be3bd69602b68b8c22cb"}, "status": "WORKFLOW_GATES_PASSED"}
+2026-11-05T13:37:00.1021700Z ##[group]Run actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+2026-11-05T13:37:00.1022404Z with:
+2026-11-05T13:37:00.1022667Z   name: hosted-native-toolchain-41995213269
+2026-11-05T13:37:00.1022981Z   run-id: 41995213269
+2026-11-05T13:37:00.1027077Z   github-token: ***
+2026-11-05T13:37:00.1027556Z   path: /home/runner/work/_temp/toolchain-artifact
+2026-11-05T13:37:00.1028105Z   merge-multiple: false
+2026-11-05T13:37:00.1028533Z   repository: Harsh23Kashyap/Odyssey
+2026-11-05T13:37:00.1029041Z ##[endgroup]
+2026-11-05T13:37:00.2805054Z Downloading single artifact
+2026-11-05T13:37:00.2825688Z (node:2176) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-05T13:37:00.2827333Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-05T13:37:00.5319728Z Preparing to download the following artifacts:
+2026-11-05T13:37:00.5322522Z - hosted-native-toolchain-41995213269 (ID: 13399244218, Size: 693642301, Expected Digest: sha256:48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80)
+2026-11-05T13:37:00.5334820Z Downloading artifact '13399244218' from 'Harsh23Kashyap/Odyssey'
+2026-11-05T13:37:00.7010810Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/e17b9a92-92ba-8f1d-ae27-2a765f895eea/workflow-job-run-2e85180e-314c-5a77-90d5-0d12d15753e8/artifacts/41746b86c8f6985cb5b40a47fd7921d4b9f01f629c79118792182913e9266961.zip
+2026-11-05T13:37:00.7026207Z Starting download of artifact to: /home/runner/work/_temp/toolchain-artifact
+2026-11-05T13:37:00.8064517Z (node:2176) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-11-05T13:37:09.3067174Z SHA256 digest of downloaded artifact is 48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80
+2026-11-05T13:37:09.3068369Z Artifact download completed successfully.
+2026-11-05T13:37:09.3069598Z Total of 1 artifact(s) downloaded
+2026-11-05T13:37:09.3106004Z Download artifact has finished successfully
+2026-11-05T13:37:09.3332590Z ##[group]Run set +x
+2026-11-05T13:37:09.3333068Z [36;1mset +x[0m
+2026-11-05T13:37:09.3333450Z [36;1mpython3 - <<'PY'[0m
+2026-11-05T13:37:09.3333954Z [36;1mimport hashlib, importlib.util, json, os[0m
+2026-11-05T13:37:09.3334531Z [36;1mfrom pathlib import Path[0m
+2026-11-05T13:37:09.3335758Z [36;1mroot=Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1")[0m
+2026-11-05T13:37:09.3336952Z [36;1mw=root/"workflow-v1"; inputs=json.loads((w/"workflow-inputs-v2.json").read_text())[0m
+2026-11-05T13:37:09.3337908Z [36;1mt=inputs["toolchain"]; want=t.get("toolchain_bundle_sha256")[0m
+2026-11-05T13:37:09.3338848Z [36;1mreview_path=w/t["toolchain_root_review_path"]; review_raw=review_path.read_bytes()[0m
+2026-11-05T13:37:09.3340121Z [36;1mif not want or not t.get("toolchain_root_review_sha256"): raise SystemExit("FINAL_TOOLCHAIN_BUNDLE_REVIEW_PENDING")[0m
+2026-11-05T13:37:09.3341673Z [36;1mif hashlib.sha256(review_raw).hexdigest()!=t["toolchain_root_review_sha256"]: raise SystemExit("TOOLCHAIN_REVIEW_SHA")[0m
+2026-11-05T13:37:09.3342738Z [36;1mreview=json.loads(review_raw)[0m
+2026-11-05T13:37:09.3343347Z [36;1mpending_want=t.get("provisioned_manifest_sha256")[0m
+2026-11-05T13:37:09.3344821Z [36;1mif review.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_BUILD_TOOLCHAIN" or review.get("toolchain_bundle_sha256")!=want or review.get("provisioned_manifest_sha256")!=pending_want:[0m
+2026-11-05T13:37:09.3346576Z [36;1m    raise SystemExit("TOOLCHAIN_BUNDLE_REVIEW_BINDING")[0m
+2026-11-05T13:37:09.3347453Z [36;1mif not pending_want: raise SystemExit("PROVISIONED_MANIFEST_REVIEW_PENDING")[0m
+2026-11-05T13:37:09.3348362Z [36;1marchive=Path(os.environ["ARCHIVE"]); h=hashlib.sha256()[0m
+2026-11-05T13:37:09.3349012Z [36;1mwith archive.open("rb") as f:[0m
+2026-11-05T13:37:09.3349629Z [36;1m    for b in iter(lambda:f.read(1024*1024),b""): h.update(b)[0m
+2026-11-05T13:37:09.3350441Z [36;1mif h.hexdigest()!=want: raise SystemExit("TOOLCHAIN_BUNDLE_SHA")[0m
+2026-11-05T13:37:09.3351891Z [36;1mspec=importlib.util.spec_from_file_location("provision",root/"toolchain-provision-v1/provision_linux_toolchain.py")[0m
+2026-11-05T13:37:09.3353203Z [36;1mmod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)[0m
+2026-11-05T13:37:09.3354197Z [36;1mstage=Path(os.environ["RESTORE_PARENT"])/"toolchain-restore-staging"[0m
+2026-11-05T13:37:09.3354953Z [36;1mfinal=Path(t["install_prefix"])[0m
+2026-11-05T13:37:09.3356166Z [36;1mif final.exists() or stage.exists(): raise SystemExit("TOOLCHAIN_RESTORE_DESTINATION_EXISTS")[0m
+2026-11-05T13:37:09.3357270Z [36;1mmod.safe_extract(archive,stage,max_expanded=8*1024**3,max_members=200000)[0m
+2026-11-05T13:37:09.3358030Z [36;1mextracted=stage/final.name[0m
+2026-11-05T13:37:09.3358835Z [36;1mif not extracted.is_dir() or final.exists(): raise SystemExit("TOOLCHAIN_RESTORE_LAYOUT")[0m
+2026-11-05T13:37:09.3359806Z [36;1mpending=extracted/t.get("provisioned_manifest_path","")[0m
+2026-11-05T13:37:09.3360484Z [36;1mst=pending.lstat()[0m
+2026-11-05T13:37:09.3361385Z [36;1mif pending.is_symlink() or not pending.is_file() or st.st_size>65536: raise SystemExit("PROVISIONED_MANIFEST_FILE")[0m
+2026-11-05T13:37:09.3362362Z [36;1mraw=pending.read_bytes()[0m
+2026-11-05T13:37:09.3363197Z [36;1mif hashlib.sha256(raw).hexdigest()!=pending_want: raise SystemExit("PROVISIONED_MANIFEST_SHA")[0m
+2026-11-05T13:37:09.3364087Z [36;1mmanifest=json.loads(raw)[0m
+2026-11-05T13:37:09.3365508Z [36;1mif manifest.get("schema")!="hosted-native-build-linux-toolchain-v1" or manifest.get("status")!="PROVISIONED_AWAITING_ROOT_TOOLCHAIN_REVIEW":[0m
+2026-11-05T13:37:09.3366833Z [36;1m    raise SystemExit("PROVISIONED_MANIFEST_STATUS")[0m
+2026-11-05T13:37:09.3367452Z [36;1mos.replace(extracted,final)[0m
+2026-11-05T13:37:09.3367929Z [36;1mPY[0m
+2026-11-05T13:37:09.3393519Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:09.3393947Z env:
+2026-11-05T13:37:09.3394805Z   ARCHIVE: /home/runner/work/_temp/toolchain-artifact/hosted-native-toolchain.tar.gz
+2026-11-05T13:37:09.3395975Z   RESTORE_PARENT: /home/runner/work/_temp
+2026-11-05T13:37:09.3396480Z ##[endgroup]
+2026-11-05T13:37:32.8436577Z ##[group]Run set +x
+2026-11-05T13:37:32.8437078Z [36;1mset +x[0m
+2026-11-05T13:37:32.8437926Z [36;1mroot=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1[0m
+2026-11-05T13:37:32.8438835Z [36;1mw="$root/workflow-v1"[0m
+2026-11-05T13:37:32.8439385Z [36;1minputs="$w/workflow-inputs-v2.json"[0m
+2026-11-05T13:37:32.8440586Z [36;1mmanifest_path=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_manifest_path"])' "$inputs")[0m
+2026-11-05T13:37:32.8445617Z [36;1mpython3 "$w/workflow_gate_v2.py" --mode "$MODE" --toolchain-manifest "$w/$manifest_path" --toolchain-review "$w/$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_root_review_path"])' "$inputs")" --toolchain-manifest-sha256 "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_manifest_sha256"] or "")' "$inputs")" --toolchain-review-sha256 "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["toolchain"]["toolchain_root_review_sha256"] or "")' "$inputs")" --provisioned-prefix /home/runner/work/_temp/edinburgh-granular-v3-toolchain[0m
+2026-11-05T13:37:32.8477440Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:32.8477943Z env:
+2026-11-05T13:37:32.8478359Z   MODE: build
+2026-11-05T13:37:32.8478744Z ##[endgroup]
+2026-11-05T13:37:33.4062092Z {"campaign_admission": false, "lambda_invoked": false, "result": {"mode": "build", "provisioned_manifest_sha256": "1fe9770fccfb430a1f04f2e7a36099648fdf3fd9869a64dcccb314d497e3fd5e", "toolchain_bundle_sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f", "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9", "toolchain_review_sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa"}, "status": "WORKFLOW_GATES_PASSED"}
+2026-11-05T13:37:33.4250503Z ##[group]Run set +x
+2026-11-05T13:37:33.4250983Z [36;1mset +x[0m
+2026-11-05T13:37:33.4251389Z [36;1mtest -n "$SOURCE_READ_URL"[0m
+2026-11-05T13:37:33.4253160Z [36;1mprintf 'url = "%s"\n' "$SOURCE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 1800 --max-filesize 70805521 --retry 0 --dump-header "$RUNNER_TEMP/source.headers" --output "$RUNNER_TEMP/source.tar.gz" 2>/dev/null[0m
+2026-11-05T13:37:33.4256726Z [36;1mpython3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/http_get_receipt.py --headers "$RUNNER_TEMP/source.headers" --expected-bytes 70805521 --output "$RUNNER_TEMP/source-response.json"[0m
+2026-11-05T13:37:33.4258706Z [36;1mrm -f "$RUNNER_TEMP/source.headers"[0m
+2026-11-05T13:37:33.4287987Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:33.4288444Z env:
+2026-11-05T13:37:33.4305977Z   SOURCE_READ_URL: ***
+2026-11-05T13:37:33.4306439Z ##[endgroup]
+2026-11-05T13:37:35.4360009Z PRESIGNED_GET_HEADERS_VERIFIED
+2026-11-05T13:37:35.4471835Z ##[group]Run set +x
+2026-11-05T13:37:35.4472334Z [36;1mset +x[0m
+2026-11-05T13:37:35.4473216Z [36;1mroot=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1[0m
+2026-11-05T13:37:35.4477151Z [36;1margs=(--inputs "$root/workflow-inputs-v2.json" --source-review "$root/source-closure-v2/root-source-input-review-v2.json" --source-audit "$root/source-closure-v2/source-audit-v2.json" --source-response "$RUNNER_TEMP/source-response.json" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-destination "$RUNNER_TEMP/verified-source" --receipt "$RUNNER_TEMP/input-verification.json")[0m
+2026-11-05T13:37:35.4483108Z [36;1mif [ "$MODE" = native-tests ]; then args+=(--test-mode --test-manifest "$root/native-test-supplement-v2/test-supplement-manifest.json" --test-review "$root/native-test-supplement-v2/root-test-supplement-review-v2.json" --test-proof "$root/native-test-supplement-v2/remote-proof-v2.json" --test-response "$RUNNER_TEMP/test-response.json" --test-archive "$RUNNER_TEMP/test-supplement.tar.gz" --test-destination "$RUNNER_TEMP/test-supplement"); fi[0m
+2026-11-05T13:37:35.4486910Z [36;1mpython3 "$root/verify_bundle_v2.py" "${args[@]}"[0m
+2026-11-05T13:37:35.4516285Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:35.4516744Z env:
+2026-11-05T13:37:35.4517089Z   MODE: build
+2026-11-05T13:37:35.4517479Z ##[endgroup]
+2026-11-05T13:37:55.4576639Z SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED
+2026-11-05T13:37:55.4703026Z ##[group]Run set +x
+2026-11-05T13:37:55.4703314Z [36;1mset +x[0m
+2026-11-05T13:37:55.4704447Z [36;1mpython3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/job_window_guard.py --start-file "$RUNNER_TEMP/hosted-job-start" --mode "$MODE" --job-limit-seconds 7200 --finalization-reserve-seconds 600 --receipt "$RUNNER_TEMP/driver-window.json"[0m
+2026-11-05T13:37:55.4724996Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:55.4725585Z env:
+2026-11-05T13:37:55.4725812Z   MODE: build
+2026-11-05T13:37:55.4726028Z ##[endgroup]
+2026-11-05T13:37:55.5086265Z DRIVER_WINDOW_AVAILABLE
+2026-11-05T13:37:55.5255549Z ##[group]Run set +x
+2026-11-05T13:37:55.5255902Z [36;1mset +x[0m
+2026-11-05T13:37:55.5256126Z [36;1mpython3 - <<'PY'[0m
+2026-11-05T13:37:55.5256444Z [36;1mimport json, os, pathlib, shutil, subprocess, time[0m
+2026-11-05T13:37:55.5257027Z [36;1mtemp=pathlib.Path(os.environ["RUNNER_TEMP"]); workspace=pathlib.Path(os.environ["GITHUB_WORKSPACE"])[0m
+2026-11-05T13:37:55.5257871Z [36;1mpaths=[workspace/".git",workspace,temp/"verified-source",temp/"edinburgh-granular-v3-toolchain",temp/"toolchain-artifact"][0m
+2026-11-05T13:37:55.5258475Z [36;1mdef command(argv):[0m
+2026-11-05T13:37:55.5258905Z [36;1m    p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)[0m
+2026-11-05T13:37:55.5259547Z [36;1m    if len(p.stdout)>8192 or len(p.stderr)>8192: raise SystemExit("DISK_RECEIPT_OUTPUT_LIMIT")[0m
+2026-11-05T13:37:55.5260412Z [36;1m    return {"argv":argv,"exit_code":p.returncode,"stdout":p.stdout.decode("utf-8",errors="replace"),"stderr":p.stderr.decode("utf-8",errors="replace")}[0m
+2026-11-05T13:37:55.5261276Z [36;1musage=shutil.disk_usage(temp)[0m
+2026-11-05T13:37:55.5262588Z [36;1mrow={"schema":"native-hosted-disk-preflight-v1","utc_ns":time.time_ns(),"bytes":{"total":usage.total,"used":usage.used,"free":usage.free},"unchanged_driver_start_floor_bytes":10*1024**3,"df":command(["df","-Pk",str(temp),str(workspace)]),"du":command(["du","-sk",*[str(p) for p in paths if p.exists()]]),"source_archive_exclusions_added":False,"lambda_invoked":False}[0m
+2026-11-05T13:37:55.5264130Z [36;1m(temp/"native-disk-preflight.json").write_text(json.dumps(row,sort_keys=True,indent=2)+"\n")[0m
+2026-11-05T13:37:55.5264689Z [36;1mprint("ACTUAL_DISK_PREFLIGHT_RECORDED",usage.free)[0m
+2026-11-05T13:37:55.5265016Z [36;1mPY[0m
+2026-11-05T13:37:55.5284821Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:55.5285394Z ##[endgroup]
+2026-11-05T13:37:55.7436260Z ACTUAL_DISK_PREFLIGHT_RECORDED 28977844224
+2026-11-05T13:37:55.7533636Z ##[group]Run set +x
+2026-11-05T13:37:55.7534150Z [36;1mset +x[0m
+2026-11-05T13:37:55.7535031Z [36;1mroot=evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5[0m
+2026-11-05T13:37:55.7536617Z [36;1mtest -n "$REVIEW_SHA"[0m
+2026-11-05T13:37:55.7539910Z [36;1mpython3 "$root/probe_build_runner_v5.py" --source-root "$RUNNER_TEMP/verified-source" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-response "$RUNNER_TEMP/source-response.json" --source-verification "$RUNNER_TEMP/input-verification.json" --toolchain-root "$RUNNER_TEMP/edinburgh-granular-v3-toolchain" --output "$RUNNER_TEMP/native-output" --execution-review "$root/root-execution-review-v1.json" --execution-review-sha256 "$REVIEW_SHA"[0m
+2026-11-05T13:37:55.7566286Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:55.7566557Z env:
+2026-11-05T13:37:55.7566907Z   REVIEW_SHA: 7643fa41f6af04e743ca275bcd988bad7092915c56cb2b81410ba803d51b8366
+2026-11-05T13:37:55.7567337Z ##[endgroup]
+2026-11-05T13:37:55.8657136Z {"build_executed": false, "build_execution_state": "BUILD_NOT_STARTED", "campaign_admission": false, "lambda_invoked": false, "reason": "BundleError:JSON_FILE_TYPE_OR_SIZE", "status": "BUILD_REFUSED_BEFORE_START"}
+2026-11-05T13:37:55.8745995Z ##[error]Process completed with exit code 2.
+2026-11-05T13:37:55.8799071Z ##[group]Run set +e
+2026-11-05T13:37:55.8799365Z [36;1mset +e[0m
+2026-11-05T13:37:55.8799838Z [36;1mroot=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1[0m
+2026-11-05T13:37:55.8800435Z [36;1mif [ ! -e "$RUNNER_TEMP/source-response.json" ]; then[0m
+2026-11-05T13:37:55.8801276Z [36;1m  python3 "$root/http_get_receipt.py" --headers "$RUNNER_TEMP/source.headers" --expected-bytes 70805521 --output "$RUNNER_TEMP/source-response.json" >/dev/null 2>&1 || true[0m
+2026-11-05T13:37:55.8802033Z [36;1mfi[0m
+2026-11-05T13:37:55.8802289Z [36;1mrm -f "$RUNNER_TEMP/source.headers"[0m
+2026-11-05T13:37:55.8802634Z [36;1mif [ "$MODE" = native-tests ]; then[0m
+2026-11-05T13:37:55.8802996Z [36;1m  if [ ! -e "$RUNNER_TEMP/test-response.json" ]; then[0m
+2026-11-05T13:37:55.8803801Z [36;1m    python3 "$root/http_get_receipt.py" --headers "$RUNNER_TEMP/test.headers" --expected-bytes 14847 --output "$RUNNER_TEMP/test-response.json" >/dev/null 2>&1 || true[0m
+2026-11-05T13:37:55.8804509Z [36;1m  fi[0m
+2026-11-05T13:37:55.8804748Z [36;1m  rm -f "$RUNNER_TEMP/test.headers"[0m
+2026-11-05T13:37:55.8805030Z [36;1mfi[0m
+2026-11-05T13:37:55.8824740Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:55.8825002Z env:
+2026-11-05T13:37:55.8825483Z   MODE: build
+2026-11-05T13:37:55.8825705Z ##[endgroup]
+2026-11-05T13:37:55.8910417Z ##[group]Run set +e
+2026-11-05T13:37:55.8910687Z [36;1mset +e[0m
+2026-11-05T13:37:55.8911949Z [36;1mpython3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/package_results.py --temp-root $RUNNER_TEMP --archive $RUNNER_TEMP/hosted-native-result.tar.gz --receipt $RUNNER_TEMP/hosted-native-result-package.json --timeout-seconds 240 --start-file "$RUNNER_TEMP/hosted-job-start"[0m
+2026-11-05T13:37:55.8932103Z shell: /usr/bin/bash -e {0}
+2026-11-05T13:37:55.8932372Z ##[endgroup]
+2026-11-05T13:37:55.9956726Z PACKAGE_FAILED_OR_PARTIAL
+2026-11-05T13:37:56.0197406Z ##[error]Process completed with exit code 1.
+2026-11-05T13:37:56.0267287Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-11-05T13:37:56.0267740Z with:
+2026-11-05T13:37:56.0267984Z   name: hosted-synthetic-probe-42037096778
+2026-11-05T13:37:56.0269402Z   path: /home/runner/work/_temp/hosted-native-result.tar.gz
+/home/runner/work/_temp/hosted-native-result-package.json
+/home/runner/work/_temp/input-verification.json
+/home/runner/work/_temp/driver-window.json
+/home/runner/work/_temp/native-disk-preflight.json
+/home/runner/work/_temp/hosted-sdk-headroom.json
+/home/runner/work/_temp/source-response.json
+
+2026-11-05T13:37:56.0270800Z   if-no-files-found: warn
+2026-11-05T13:37:56.0271066Z   retention-days: 7
+2026-11-05T13:37:56.0271294Z   compression-level: 0
+2026-11-05T13:37:56.0271526Z   overwrite: false
+2026-11-05T13:37:56.0271766Z   include-hidden-files: false
+2026-11-05T13:37:56.0272020Z ##[endgroup]
+2026-11-05T13:37:56.2320449Z (node:2240) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-05T13:37:56.2322123Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-05T13:37:56.2535168Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-05T13:37:56.2686338Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2026-11-05T13:37:56.2705789Z With the provided path, there will be 6 files uploaded
+2026-11-05T13:37:56.2726183Z Artifact name is valid!
+2026-11-05T13:37:56.2757963Z Root directory input is valid!
+2026-11-05T13:37:56.4727179Z Beginning upload of artifact content to blob storage
+2026-11-05T13:37:56.5759501Z (node:2240) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-05T13:37:56.6892587Z Uploaded bytes 5288848
+2026-11-05T13:37:56.7091401Z Finished uploading artifact content to blob storage!
+2026-11-05T13:37:56.7107828Z SHA256 digest of uploaded artifact zip is d7925ae123802750a5176603afece50b6ee17a3aaeb654ce6504c1afee8de8ba
+2026-11-05T13:37:56.7109507Z Finalizing artifact upload
+2026-11-05T13:37:57.2584491Z Artifact hosted-synthetic-probe-42037096778.zip successfully finalized. Artifact ID 13417939593
+2026-11-05T13:37:57.2587084Z Artifact hosted-synthetic-probe-42037096778 has been successfully uploaded! Final size is 5288848 bytes. Artifact ID is 13417939593
+2026-11-05T13:37:57.2592685Z Artifact download URL: https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42037096778/artifacts/13417939593
+2026-11-05T13:37:57.2837549Z Post job cleanup.
+2026-11-05T13:37:57.3870597Z [command]/usr/bin/git version
+2026-11-05T13:37:57.3935491Z git version 2.56.0
+2026-11-05T13:37:57.4012244Z Temporarily overriding HOME='/home/runner/work/_temp/38e6b2f9-daf2-4bd2-8bd1-aeb9de8728e3' before making global git config changes
+2026-11-05T13:37:57.4046304Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-05T13:37:57.4056003Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Odyssey/Odyssey
+2026-11-05T13:37:57.4083090Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-05T13:37:57.4169204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-05T13:37:57.4767512Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-05T13:37:57.4888727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-05T13:37:57.5789408Z Cleaning up orphan processes
+2026-11-05T13:37:57.6123361Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

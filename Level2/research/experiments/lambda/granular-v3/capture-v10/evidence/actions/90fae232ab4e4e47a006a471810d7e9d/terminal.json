@@ -1,0 +1,29 @@
+{
+  "action_id": "90fae232ab4e4e47a006a471810d7e9d",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1",
+    "-p",
+    "test_native_result_candidate.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793886618406496000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 106018792,
+  "error": {
+    "message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1', '-p', 'test_native_result_candidate.py', '-v']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793886618299160000,
+  "status": "FAILED",
+  "why": "Run retention runner fixtures for bounded known source receipt omission and unchanged hard metadata caps"
+}

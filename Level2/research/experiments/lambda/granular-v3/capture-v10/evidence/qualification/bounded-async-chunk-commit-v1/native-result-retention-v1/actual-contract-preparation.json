@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_IDENTITIES_BOUND_EXECUTION_PENDING_ROOT_REVIEW",
+  "metadata_sha256": "6c81d26a908f4f71a6359a4f21b0316bf2232a4a27df300adfd7cebf69857356",
+  "parent_run_id": 42029882842,
+  "contracts": [
+    {
+      "mode": "build",
+      "contract_sha256": "f33be40898b13aec26ea9d629c11c088175f3a0ce4dd69e4f9ffdfeecc68bed0",
+      "artifact_id": 13417555770,
+      "artifact_bytes": 111820620
+    },
+    {
+      "mode": "native-tests",
+      "contract_sha256": "1d276c61d040d984d9ca23624d91c7f37a35d49e0d2cb645753ce88249669a51",
+      "artifact_id": 13415803244,
+      "artifact_bytes": 77601480
+    }
+  ],
+  "hosted_compute_forecast_max_minutes": 40,
+  "hosted_compute_forecast_usd_before_allowances_tax": 0.24,
+  "s3_requests_forecast": "two conditional PUTs and two full GETs; request and continuing storage costs recorded separately",
+  "s3_retained_bytes": 189422100,
+  "max_parallel": 1,
+  "existing_native_workflow_modified": false,
+  "cloud_calls": false,
+  "lambda_invoked": false
+}

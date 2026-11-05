@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path;import subprocess;w=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1\");h=w/\"history\";h.mkdir(exist_ok=True);p=w/\"test_actual_retention_workflow-before-root.py\";p.rename(h/p.name);subprocess.run([\"python3\",\"-B\",\"-m\",\"unittest\",\"discover\",\"-s\",str(w),\"-p\",\"test_*.py\"],check=True)"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793886180572558000,
+  "status": "STARTED"
+}

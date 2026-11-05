@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/test_native_result_candidate.py');s=p.read_text()\ns=s.replace('b\"\\\\\\\\x7fELF\"','bytes.fromhex(\"7f454c46\")').replace('b\"\\\\\\\\x02\\\\\\\\x01\"','bytes.fromhex(\"0201\")')\np.write_text(s)\nprint('FIXTURE_ELF_MAGIC_USES_EXACT_BYTES')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793886643073517000,
+  "status": "STARTED"
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "9fb1f2e3544543d289e7c680eaf0a891",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/retain_native_result.py\")\ns=p.read_text();old=p.parent/\"retain_native_result-before-finalization-reserve.py\"\nif not old.exists():old.write_bytes(p.read_bytes())\nassert \"deadline=time.monotonic()+c[\\\"max_wall_seconds\\\"];\" in s\ns=s.replace('deadline=time.monotonic()+c[\"max_wall_seconds\"];','deadline=time.monotonic()+min(c[\"max_wall_seconds\"],1080);')\ns=s.replace('zip_path,MAX_ZIP,120,deadline)','zip_path,c[\"artifact_bytes\"],120,deadline)')\np.write_text(s);print(\"Reduced retention work budget to18 minutes inside20-minute job; exact ZIP cap\")\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793886093724758000,
+  "status": "STARTED",
+  "why": "Reserve two minutes for retention metadata finalization and cap hosted artifact download at exact reviewed bytes before approval"
+}

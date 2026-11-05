@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/setup_fresh_source_v5.py\")\ns=p.read_text().replace(\"source-read-secret-setup-v5.json\",\"source-read-secret-setup-v6.json\")\nexec(compile(s,str(p)+\"[fresh-v6-receipt]\",\"exec\"))\n"
+  ],
+  "completed_utc_ns": 1793885703661922000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "821c69b6f0807762e63c966b72d99f9d9ba366deb2bae06f81af4a085c1865ba"
+}

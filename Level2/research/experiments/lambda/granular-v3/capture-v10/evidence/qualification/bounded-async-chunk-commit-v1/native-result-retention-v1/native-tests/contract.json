@@ -1,0 +1,18 @@
+{
+  "artifact_bytes": 77601480,
+  "artifact_id": 13415803244,
+  "artifact_name": "hosted-native-result-42029882842-native-tests",
+  "artifact_sha256": "def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f",
+  "campaign_admission": false,
+  "execution_authorized": true,
+  "head_sha": "f4520ea677477be6ce0ba43b4eee4e27e39f949f",
+  "lambda_invoked": false,
+  "max_wall_seconds": 1200,
+  "mode": "native-tests",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "run_id": 42029882842,
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13415803244.zip",
+  "schema": "reviewed-native-result-retention-v1",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+}

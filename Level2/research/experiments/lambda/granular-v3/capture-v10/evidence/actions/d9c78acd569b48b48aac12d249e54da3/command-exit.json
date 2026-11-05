@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,subprocess\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");w=b/\"synthetic-probe-build-runner-v6\";p=b/\"synthetic-probe-build-runner-v5/run-42037096778/source-verification.json\";r=w/\"root-execution-review-v1.json\";sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nsubprocess.run([\"python3\",\"-B\",str(w/\"probe_build_runner_v6.py\"),\"--preflight-only\",\"--execution-review\",str(r),\"--execution-review-sha256\",sha(r),\"--source-verification\",str(p),\"--source-verification-sha256\",sha(p)],check=True,timeout=60)\nsubprocess.run([\"gh\",\"variable\",\"set\",\"PROBE_BUILD_EXECUTION_REVIEW_SHA256\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--body\",sha(r)],check=True,capture_output=True,timeout=30)\nprint(\"FINAL_PROBE_REVIEW_CONFIGURED\",sha(r))\n"
+  ],
+  "completed_utc_ns": 1793887352182371000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "fce649fed836d6738ab8a28a00c7e1997e229f757f14402b72ddf942c33bdd60"
+}

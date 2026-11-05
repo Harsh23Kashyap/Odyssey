@@ -1,0 +1,5 @@
+FAILED_JOB 127277956653
+2026-11-05T13:37:55.8657136Z {"build_executed": false, "build_execution_state": "BUILD_NOT_STARTED", "campaign_admission": false, "lambda_invoked": false, "reason": "BundleError:JSON_FILE_TYPE_OR_SIZE", "status": "BUILD_REFUSED_BEFORE_START"}
+2026-11-05T13:37:55.8745995Z ##[error]Process completed with exit code 2.
+2026-11-05T13:37:56.0197406Z ##[error]Process completed with exit code 1.
+[(13417939593, 5288848, 'sha256:d7925ae123802750a5176603afece50b6ee17a3aaeb654ce6504c1afee8de8ba')]

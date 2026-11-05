@@ -1,0 +1,18 @@
+{
+  "schema": "reviewed-native-result-retention-v1",
+  "execution_authorized": false,
+  "repository": "Harsh23Kashyap/Odyssey",
+  "run_id": null,
+  "artifact_id": null,
+  "artifact_name": null,
+  "artifact_bytes": null,
+  "artifact_sha256": null,
+  "head_sha": null,
+  "mode": null,
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "s3_key": null,
+  "max_wall_seconds": 1200,
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "dadb60cbb7094006800f9039f0eaceb9",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793886843600688000,
+  "status": "STARTED",
+  "why": "Verify corrected probe receipt acceptance and explicit16MiB refusal boundaries before retry"
+}

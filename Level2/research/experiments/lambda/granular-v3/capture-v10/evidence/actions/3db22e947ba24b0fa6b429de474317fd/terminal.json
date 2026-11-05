@@ -1,0 +1,20 @@
+{
+  "action_id": "3db22e947ba24b0fa6b429de474317fd",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,datetime\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6\")\nh=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\np=w/\"README.md\";s=p.read_text().replace(\"build v4\",\"build v6\").replace(\"The manual workflow\",\"The separately reviewed workflow\").replace(\"No build/job\\nwas run.\",\"This v6 successor has not run a build. It corrects the controller receipt\\nparser for the real 5,282,708-byte source index; worker telemetry limits are unchanged.\")\np.write_text(s)\nmp=w/\"source-manifest-v10.json\";m=json.loads(mp.read_text())\nfor row in m[\"files\"]:\n if row[\"path\"]==\"README.md\":row.update(bytes=p.stat().st_size,sha256=h(p))\nm[\"source_bytes\"]=sum(x[\"bytes\"] for x in m[\"files\"]);mp.write_text(json.dumps(m,sort_keys=True,indent=2)+\"\\n\")\ncp=w/\"candidate-v10.json\";c=json.loads(cp.read_text());c[\"source_manifest\"].update(sha256=h(mp),bytes=mp.stat().st_size);cp.write_text(json.dumps(c,sort_keys=True,indent=2)+\"\\n\")\nrp=w/\"root-execution-review-v1.json\";r=json.loads(rp.read_text());r[\"candidate_sha256\"]=h(cp);r[\"utc\"]=datetime.datetime.now(datetime.timezone.utc).isoformat();rp.write_text(json.dumps(r,sort_keys=True,indent=2)+\"\\n\")\nprint(\"V6_DOC_AND_SOURCE_BINDINGS_FINAL\",h(rp))\n"
+  ],
+  "completed_utc_ns": 1793887053077454000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 26781167,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793887053049467000,
+  "status": "SUCCEEDED",
+  "why": "Correct inherited probe README version and rebind its frozen source metadata before activation; worker limits remain unchanged"
+}

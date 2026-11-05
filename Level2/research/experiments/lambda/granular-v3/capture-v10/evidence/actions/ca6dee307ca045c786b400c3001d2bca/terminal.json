@@ -1,0 +1,21 @@
+{
+  "action_id": "ca6dee307ca045c786b400c3001d2bca",
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/setup_fresh_source_v5.py\")\ns=p.read_text().replace(\"source-read-secret-setup-v5.json\",\"source-read-secret-setup-v6.json\")\nexec(compile(s,str(p)+\"[fresh-v6-receipt]\",\"exec\"))\n"
+  ],
+  "completed_utc_ns": 1793885703662752000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 16949733583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885686712061000,
+  "status": "SUCCEEDED",
+  "why": "Immediately before probe activation, refresh login access token once and range-test fresh exact source read URL; retain separate v6 setup receipt"
+}

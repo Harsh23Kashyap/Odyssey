@@ -1,0 +1,64 @@
+name: Reviewed native result artifact retention
+on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-native-result-retention.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: granular-v3-native-result-retention
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - mode: build
+            review_sha256: 91e4539b60b625620e2fe7eca270bc25b5b0a2f5dfe8cbcb6ad1cb401f44240d
+            put_secret: NATIVE_RESULT_BUILD_PUT_URL
+            get_secret: NATIVE_RESULT_BUILD_GET_URL
+          - mode: native-tests
+            review_sha256: 01feb2843a2e35d4b172cbc2a1c3b95d2752cf3d00903c6d4052829e5d859c13
+            put_secret: NATIVE_RESULT_TESTS_PUT_URL
+            get_secret: NATIVE_RESULT_TESTS_GET_URL
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/preserve_verified_zip.py
+      - name: Preserve exact reviewed native result ZIP and extract bounded metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT_ARCHIVE_PUT_URL: ${{ secrets[matrix.put_secret] }}
+          NATIVE_RESULT_ARCHIVE_GET_URL: ${{ secrets[matrix.get_secret] }}
+          MODE: ${{ matrix.mode }}
+          REVIEW_SHA256: ${{ matrix.review_sha256 }}
+        run: |
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1
+          python3 -B "$root/retain_native_result.py" --contract "$root/$MODE/contract.json" --review "$root/$MODE/root-review.json" --review-sha256 "$REVIEW_SHA256" --temp "$RUNNER_TEMP/native-retention-$MODE" --output "$RUNNER_TEMP/native-result-metadata-$MODE"
+      - name: Upload bounded retention and terminal metadata only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-result-retention-metadata-${{ github.run_id }}-${{ matrix.mode }}
+          path: ${{ runner.temp }}/native-result-metadata-${{ matrix.mode }}/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

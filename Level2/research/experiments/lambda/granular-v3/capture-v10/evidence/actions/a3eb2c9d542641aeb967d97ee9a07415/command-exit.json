@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json,re\nfrom pathlib import Path\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/run-42037096778\")\nr=subprocess.run([\"gh\",\"run\",\"view\",\"42037096778\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--json\",\"databaseId,headSha,status,conclusion,jobs,url\"],capture_output=True,timeout=30,check=True);d=json.loads(r.stdout)\n(w/\"terminal-run-observed.json\").write_bytes(r.stdout+b\"\\n\");j=d[\"jobs\"][0]\nr=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/jobs/\"+str(j[\"databaseId\"])+\"/logs\"],capture_output=True,timeout=45,check=True)\nif len(r.stdout)>8*1024**2:raise SystemExit(\"LOG_CAP\")\n(w/\"failed-job.log\").write_bytes(r.stdout)\nprint(\"FAILED_JOB\",j[\"databaseId\"])\nfor line in r.stdout.decode(\"utf8\",\"replace\").splitlines():\n if re.search(r\"REFUSED|Error:|Traceback|Exception|reason|Process completed\",line):print(line[-600:])\na=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/runs/42037096778/artifacts\"],capture_output=True,timeout=30,check=True);(w/\"artifacts-terminal.json\").write_bytes(a.stdout+b\"\\n\")\nprint([(a[\"id\"],a[\"size_in_bytes\"],a[\"digest\"]) for a in json.loads(a.stdout)[\"artifacts\"]])\n"
+  ],
+  "completed_utc_ns": 1793886283311899000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1cb175447f8ada52e69d99b9228deb88cac9393fbdab787cc6b66ca678e907fb"
+}

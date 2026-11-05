@@ -1,0 +1,22 @@
+{
+  "action_id": "dd24be7d172a42e297b3666bdf73fb6a",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1",
+    "-p",
+    "test_native_result_candidate.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793886644125389000,
+  "status": "STARTED",
+  "why": "Validate all six retention runner fixtures with real ELF bytes and no large source receipt body reads"
+}

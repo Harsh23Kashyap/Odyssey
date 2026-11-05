@@ -1,0 +1,23 @@
+{
+  "actual_bill_claimed": false,
+  "campaign_admission": false,
+  "forecast_max_compute_minutes": 40,
+  "forecast_max_compute_usd_before_allowances_tax": 0.24,
+  "forecast_rate_assumption_usd_per_minute": 0.006,
+  "lambda_invoked": false,
+  "max_job_minutes_each": 20,
+  "max_parallel": 1,
+  "modes": [
+    "build",
+    "native-tests"
+  ],
+  "raw_archive_bytes": 189422100,
+  "review_sha256": [
+    "d1721fb2218319d26e50579412c6df294bb0eea8bba844b3591dea277b8456f2",
+    "9a15040b9cbf8f58a767f8985e80534ac788ad39b96a8649e237a7a371219faf"
+  ],
+  "runner_sha256": "e2318d2d5cf49c24bac0da6ccf68e57a1cbdaf67e1e7ae9c8ee298a53424cfe5",
+  "schema": "native-result-retention-activation-review-v1",
+  "status": "ROOT_APPROVED_TWO_SCOPED_NATIVE_RESULT_RETENTION_JOBS",
+  "workflow_sha256": "ffd113877d60cce77713d9c9c657ee0ab9495359bc4f573c0b1d7fcae3b4753e"
+}

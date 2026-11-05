@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 818,
+      "path": "README.md",
+      "sha256": "f14506fc89b11c2c3f8b86d76917fab56c30ebe5d526a884d7497abe2a358982"
+    },
+    {
+      "bytes": 13699,
+      "path": "hosted-probe-only-candidate.yml",
+      "sha256": "0b14d0bbf1ea00c9383dfb67536522d42ec090acd7ec2109305067c14044a6b9"
+    },
+    {
+      "bytes": 20181,
+      "path": "probe_build_runner_v6.py",
+      "sha256": "42c7343cf900cfa1b328b98feec8d1e78005c5edd2238c96f2f1666a5257c565"
+    },
+    {
+      "bytes": 3988,
+      "path": "test_probe_build_runner_v6.py",
+      "sha256": "f023c0bc469269b5d13d51e9384fe19d7e195227620221c5aa2baf7198927255"
+    }
+  ],
+  "generated_files_excluded": [
+    "all __pycache__ directories",
+    "all .pyc files"
+  ],
+  "schema": "synthetic-probe-build-runner-source-manifest-v6",
+  "source_bytes": 38686,
+  "status": "DRAFT_SOURCE_ONLY_NOT_EXECUTABLE"
+}

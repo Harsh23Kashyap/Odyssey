@@ -1,0 +1,16 @@
+{
+  "action_id": "4c8ea23ecc5a446c97d23ad910122eea",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1')\nf=p/'retain_native_result.py';raw=f.read_bytes();history=p/'history/large-source-receipt-omission-v1';history.mkdir(parents=True,exist_ok=False);(history/'retain_native_result-before.py').write_bytes(raw);(history/'test_native_result_candidate-before.py').write_bytes((p/'test_native_result_candidate.py').read_bytes())\ns=raw.decode().replace(' saved={};elfs=[];ledger=hashlib.sha256();',' saved={};omitted=[];elfs=[];ledger=hashlib.sha256();',1)\nold='''   if e.filename.endswith(\".json\"):\n    if e.file_size>512*1024:raise Refusal(\"ZIP_METADATA_SIZE\")\n    saved[\"outer/\"+e.filename]=z.read(e)'''\nnew='''   if e.filename.endswith(\".json\"):\n    if e.file_size>512*1024:\n     if e.filename!=\"input-verification.json\":raise Refusal(\"ZIP_METADATA_SIZE\")\n     omitted.append({\"path\":e.filename,\"availability\":\"OMITTED_FROM_LOCAL_CACHE\",\"reason\":\"KNOWN_LARGE_SOURCE_IDENTITY_RECEIPT\",\"uncompressed_bytes\":e.file_size,\"zip_crc32\":format(e.CRC,\"08x\"),\"full_bytes_location\":\"whole retained artifact ZIP\",\"requires_whole_zip_for_reuse\":True})\n     continue\n    saved[\"outer/\"+e.filename]=z.read(e)'''\nassert s.count(old)==1;s=s.replace(old,new,1)\ns=s.replace('\"terminal_status\":(terminal or {}).get(\"status\"),','\"omitted_metadata_entries\":omitted,\"terminal_status\":(terminal or {}).get(\"status\"),',1)\nassert 'min(c[\"max_wall_seconds\"],1080)' in s and 'zip_path,c[\"artifact_bytes\"],120,deadline' in s\nf.write_text(s)\n(history/'preservation.json').write_text(json.dumps({'before_runner_sha256':hashlib.sha256(raw).hexdigest(),'after_runner_sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'scope':'only known oversized input-verification receipt omitted from bounded local cache; raw artifact retained by existing route','deadline_1080_preserved':True,'exact_download_cap_preserved':True,'cloud_calls':False},indent=2)+'\\n')\nprint('KNOWN_LARGE_SOURCE_RECEIPT_EXPLICIT_OMISSION_NO_BODY_READ')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793886570818760000,
+  "status": "STARTED",
+  "why": "Preserve retention runner and omit only known oversized source verification receipt from local metadata cache while retaining complete raw ZIP evidence"
+}

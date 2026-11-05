@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1/test_native_result_candidate.py');s=p.read_text()\ns=s.replace('b\"\\\\\\\\x7fELF\"','bytes.fromhex(\"7f454c46\")').replace('b\"\\\\\\\\x02\\\\\\\\x01\"','bytes.fromhex(\"0201\")')\np.write_text(s)\nprint('FIXTURE_ELF_MAGIC_USES_EXACT_BYTES')\n"
+  ],
+  "completed_utc_ns": 1793886643094584000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8b1f4286b33f58476d638a0281e07c47d684b6c1b5ddd8022104b7ac55e85a49"
+}

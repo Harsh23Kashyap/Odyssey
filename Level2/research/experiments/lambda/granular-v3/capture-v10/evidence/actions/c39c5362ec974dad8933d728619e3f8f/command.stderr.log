@@ -1,0 +1,12 @@
+test_both_drafts_bind_exact_observed_artifacts_without_execution (test_actual_retention_workflow.ActualRetentionWorkflowTests.test_both_drafts_bind_exact_observed_artifacts_without_execution) ... ok
+test_reused_implementations_still_exact_pinned_bytes (test_actual_retention_workflow.ActualRetentionWorkflowTests.test_reused_implementations_still_exact_pinned_bytes) ... ok
+test_scoped_sequential_workflow_and_unique_metadata_outputs (test_actual_retention_workflow.ActualRetentionWorkflowTests.test_scoped_sequential_workflow_and_unique_metadata_outputs) ... ok
+test_draft_cannot_execute (test_native_result_candidate.Tests.test_draft_cannot_execute) ... ok
+test_exact_object_namespace_and_name_refused (test_native_result_candidate.Tests.test_exact_object_namespace_and_name_refused) ... ok
+test_nested_terminal_and_actual_elf_hash_binding (test_native_result_candidate.Tests.test_nested_terminal_and_actual_elf_hash_binding) ... ok
+test_oversized_json_refused_before_allocation (test_native_result_candidate.Tests.test_oversized_json_refused_before_allocation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK

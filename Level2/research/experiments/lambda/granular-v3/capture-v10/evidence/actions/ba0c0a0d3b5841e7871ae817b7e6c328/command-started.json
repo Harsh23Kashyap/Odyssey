@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"../ENGINEERING-JOURNAL.md\");s=p.read_text();a=s.index(\"<!-- CURRENT ENGINEERING STATE BEGIN -->\");b=s.index(\"<!-- CURRENT ENGINEERING STATE END -->\",a);block=s[a:b]\nold=\"Current next action: retain and inspect the native artifacts, finish the separately reviewed probe build preparation, then qualify the fresh helper under the unchanged whole-process limit.\"\nnew=\"Synthetic probe run 42037096778 stopped before Cargo because the controller used a generic 2 MiB parser for the real 5,282,708-byte source verification receipt. Its complete failed artifact was hash-verified in bounded RAM, stored conditionally on S3 and fully read back. The v6 typed 16 MiB reader passed that exact receipt and its source/archive/count checks; worker telemetry limits did not change. Current next action: launch the corrected probe and sequential hosted retention of both successful native result ZIPs, inspect the actual binary identities, then run the fresh helper's whole-process memory fixture. The isolated 26-file protocol source snapshot is separately closed; it does not replace the historical global freeze or establish campaign admission.\"\nassert old in block;block=block.replace(old,new);p.write_text(s[:a]+block+s[b:])\nprint(\"Updated source-receipt failure, full failed-artifact retention and corrected real-input validation\")\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793887364932099000,
+  "status": "STARTED"
+}
