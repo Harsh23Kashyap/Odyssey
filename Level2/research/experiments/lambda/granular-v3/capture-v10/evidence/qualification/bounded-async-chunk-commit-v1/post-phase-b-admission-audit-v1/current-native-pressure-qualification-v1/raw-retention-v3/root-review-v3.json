@@ -1,0 +1,15 @@
+{
+  "active_workflow_sha256": "7c8953966f90d83b207e3d166e9425dced25fc127f693c685d41938d51000b63",
+  "artifact_pins_sha256": "d936f15237bde279d375339455a38dab7579c0b8089e5217e0ac1d9611f2e59b",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "head_sha": "31e19147a9dd880414de999f218efd7578e69667",
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42105325972",
+  "lambda_invoked": false,
+  "pre_preserved_artifacts": [],
+  "regression_receipt": "599d1b42635e4bc4b16ef7b3e5b4e8d6",
+  "run_id": 42105325972,
+  "runner_sha256": "50949504fc46d5e7fc8d0948f3f49dee9e3dd5cf40042a4cbe4846c5154fada8",
+  "schema": "current-native-pressure-raw-retention-review-v3",
+  "status": "ROOT_APPROVED_CURRENT_PRESSURE_RAW_RETENTION_V3"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "TERMINAL_ARTIFACT_PINNED",
+  "run_id": 42086433347,
+  "head_sha": "b5c0d658985abd76be7feb0cc1eae3718af660b2",
+  "artifact_name": "current-native-bootstrap-42086433347",
+  "artifact_id": 13442692526,
+  "artifact_bytes": 32439403,
+  "artifact_sha256": "ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed",
+  "terminal_conclusion": "failure",
+  "metadata_action": "e4c1f69ff9c243b980838904acc9e390"
+}
