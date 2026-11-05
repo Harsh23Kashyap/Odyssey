@@ -1,0 +1,21 @@
+{
+  "artifact_bytes": 78968231,
+  "artifact_id": 13433480090,
+  "artifact_sha256": "a9d993dbe8cc5c9bf7e777c43611d5dd4dd481dce6979b4447a6e9de7ef4a124",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "execution_allowed": true,
+  "head_sha": "0825d4f7fa33ddbb184bf4c811ffd8d612796589",
+  "host_minutes_cap": 20,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-results/run-42063855841/artifact-13433480090.zip",
+  "lambda_invoked": false,
+  "max_raw_zip_bytes": 268435456,
+  "run_id": 42063855841,
+  "runner_sha256": "6e6882acdaaa29dcaf681e12387cbd088e22b912b82a319ea4540b061c3a22ba",
+  "schema": "hosted-phase-b-raw-retention-review-v1",
+  "scope": "EXACT_SINGLE_FIXTURE_ARTIFACT_RETENTION_NO_QUERY_OR_DEPLOY",
+  "selected_metadata_bytes_cap": 2097152,
+  "status": "ROOT_APPROVED_PHASE_B_RAW_RETENTION",
+  "utc": "2026-11-05T16:34:41.715196+00:00",
+  "workflow_sha256": "12db3fe818a3757a6d4e049cfcff843361750469492e5780036858d66005b122"
+}

@@ -1,0 +1,51 @@
+name: Candidate Phase B raw artifact retention
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-phase-b-raw-retention.yml]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: phase-b-raw-retention-42063855841
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  retain:
+    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-raw-retention-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/preserve_verified_zip.py
+      - name: Retain exact reviewed Phase B ZIP and selected small metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PHASE_B_RAW_ARCHIVE_PUT_URL: ${{ secrets.PHASE_B_RAW_ARCHIVE_PUT_URL }}
+          PHASE_B_RAW_ARCHIVE_GET_URL: ${{ secrets.PHASE_B_RAW_ARCHIVE_GET_URL }}
+          REVIEW_SHA256: ${{ vars.PHASE_B_RAW_RETENTION_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          set +x
+          test -n "$REVIEW_SHA256"
+          test -n "$PHASE_B_RAW_ARCHIVE_PUT_URL"
+          test -n "$PHASE_B_RAW_ARCHIVE_GET_URL"
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-raw-retention-v1
+          python3 -B "$root/retain_phase_b_zip.py" --review "$root/root-review-v1.json" --review-sha256 "$REVIEW_SHA256" --temp "$RUNNER_TEMP/phase-b-raw-retention-temp" --output "$RUNNER_TEMP/phase-b-raw-retention-output"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-b-raw-retention-metadata-${{ github.run_id }}
+          path: ${{ runner.temp }}/phase-b-raw-retention-output
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
