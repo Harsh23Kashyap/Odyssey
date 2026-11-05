@@ -1,0 +1,156 @@
+{
+  "artifact_count": 8,
+  "artifact_pins_path": "artifact-pins-v2.json",
+  "artifact_pins_sha256": "c443239acc12e71273a74317c98b98a75f505ebf8ca8836e996ccbcbeee2e01f",
+  "artifacts": [
+    {
+      "bytes": 84187548,
+      "id": 13449740235,
+      "name": "current-pressure-on-fresh1-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13449740235.zip",
+      "sha256": "5a22715c8fddaaac8021b5157d5784ab6ce30bf26bd438efdeaec474e840f914"
+    },
+    {
+      "bytes": 84189692,
+      "id": 13449531406,
+      "name": "current-pressure-failure-trace_cap-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13449531406.zip",
+      "sha256": "52f62ef8f34d025c04fc2810b8bef9605b972878217dbab893e9e34459834bb2"
+    },
+    {
+      "bytes": 84187670,
+      "id": 13449505610,
+      "name": "current-pressure-off-warm20-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13449505610.zip",
+      "sha256": "febc38f6da44dd33b3e3a9b4b94e4ce0c83d528a408ea9579af3e7e68bf690d1"
+    },
+    {
+      "bytes": 84187423,
+      "id": 13449426188,
+      "name": "current-pressure-on-warm20-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13449426188.zip",
+      "sha256": "b729f94e5bcb7d0e13820c7a218004a06b74ef6c94a84a6ad94b9fe2025beb58"
+    },
+    {
+      "bytes": 84187548,
+      "id": 13449410751,
+      "name": "current-pressure-on-fresh2-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13449410751.zip",
+      "sha256": "97cb7fae56d23660bb6615705e1a13e57f33b0888ca0472ed48c794785edfc90"
+    },
+    {
+      "bytes": 84191194,
+      "id": 13448616170,
+      "name": "current-pressure-failure-collector_sink_failure-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13448616170.zip",
+      "sha256": "48c8c9fba73ce8fc0c9ff3c7f4afec3db398aa6b407b66a8ed597359bf0406a5"
+    },
+    {
+      "bytes": 84187795,
+      "id": 13448054173,
+      "name": "current-pressure-off-fresh1-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13448054173.zip",
+      "sha256": "96dca9098eb92900c1c5970be207d8fdd42b7c86fa668a464012e5f77497930e"
+    },
+    {
+      "bytes": 84187795,
+      "id": 13447674579,
+      "name": "current-pressure-off-fresh2-42098828063",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-13447674579.zip",
+      "sha256": "a26b3fa69c6a418efb5c6a6f3409da4fbaef9c7cb09bc88e1b6a614106d0e6b2"
+    }
+  ],
+  "aws_calls_by_agent": false,
+  "campaign_admission": false,
+  "candidate_workflow_path": "workflow-candidate-v2.yml",
+  "files": [
+    {
+      "bytes": 15993,
+      "path": "retain_pressure_artifacts_v2.py",
+      "sha256": "326b3788422d71d5dfa4681c499df51468e1ee5944fb50222062dd0de3a1fd40"
+    },
+    {
+      "bytes": 3218,
+      "path": "test_retainer_v2.py",
+      "sha256": "838853f51484b230ff2adb7c189d229971acfffc6a5cd59d5e4b544ddb2d5e2f"
+    },
+    {
+      "bytes": 2829,
+      "path": "workflow-candidate-v2.yml",
+      "sha256": "95b28d1c3d1efcd7d89f8a384ec1288875e31753a2f8ad0b94fc5ca28139f327"
+    },
+    {
+      "bytes": 5649,
+      "path": "artifact-pins-v2.json",
+      "sha256": "c443239acc12e71273a74317c98b98a75f505ebf8ca8836e996ccbcbeee2e01f"
+    },
+    {
+      "bytes": 12649,
+      "path": "github-run-response.json",
+      "sha256": "4129c6c761d594502aaf9cb7f8add6ffd72118ef99e6d517da90a085f327bdb2"
+    },
+    {
+      "bytes": 5959,
+      "path": "github-artifacts-response.json",
+      "sha256": "cbda315719c80c1fc27c91c95aaa380a52a5d01456725ec21e501d45a7b59c09"
+    },
+    {
+      "bytes": 636,
+      "path": "root-review-draft-v2.json",
+      "sha256": "b5f931303b85a34a982c1f219c82f5aa5546823144dcea66c21f9c318edd22f0"
+    }
+  ],
+  "github_api_response_sha256": {
+    "artifacts": "cbda315719c80c1fc27c91c95aaa380a52a5d01456725ec21e501d45a7b59c09",
+    "run": "4129c6c761d594502aaf9cb7f8add6ffd72118ef99e6d517da90a085f327bdb2"
+  },
+  "github_zip_downloads_by_agent": false,
+  "helper_pins": {
+    "bounded_github_downloader_sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7",
+    "bounded_zip_inspector_sha256": "34c031e7f321c6785f140e67fdf2d68ea1a4f11f2e5a99ed749971d2bd0e8019",
+    "conditional_put_full_get_transport_sha256": "391197d9e8472469cc1ca7b4182a4602c0cfd5707c659468558725b6c6acdc34"
+  },
+  "lambda_invoked": false,
+  "limits": {
+    "aggregate_equals_exact_pinned_artifact_sum": true,
+    "aggregate_zip_bytes": 673506665,
+    "one_zip_at_a_time": true,
+    "overall_deadline_seconds": 1500,
+    "per_zip_bytes": 268435456,
+    "selected_metadata_per_zip": 2097152,
+    "selected_metadata_total": 16777216
+  },
+  "preservation": {
+    "aws_credentials_on_host": false,
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "conditional_put": "If-None-Match:*",
+    "existing_object_skip_required": false,
+    "independent_full_get": true,
+    "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063",
+    "owner": "356764711652",
+    "pre_preserved_artifacts": [],
+    "region": "us-west-1",
+    "url_map_expected_id_count": 8,
+    "url_maps_or_tokens_persisted": false,
+    "url_secret_names": [
+      "CURRENT_PRESSURE_RAW_V2_PUT_URLS_JSON",
+      "CURRENT_PRESSURE_RAW_V2_GET_URLS_JSON"
+    ]
+  },
+  "root_review_draft_path": "root-review-draft-v2.json",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-11-05T19:57:37Z",
+    "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+    "id": 42098828063,
+    "name": "Reviewed current native pressure matrix",
+    "run_attempt": 1,
+    "run_number": 3,
+    "status": "completed",
+    "updated_at": "2026-11-05T19:59:41Z"
+  },
+  "schema": "current-native-pressure-raw-retention-candidate-v2",
+  "scope": "Preserve eight exact raw ZIPs from terminal failed current-native pressure matrix run42098828063; no Lambda invocation, campaign admission, or input/source mutation.",
+  "status": "INACTIVE_CANDIDATE_PENDING_ROOT_REVIEW",
+  "total_artifact_bytes": 673506665
+}

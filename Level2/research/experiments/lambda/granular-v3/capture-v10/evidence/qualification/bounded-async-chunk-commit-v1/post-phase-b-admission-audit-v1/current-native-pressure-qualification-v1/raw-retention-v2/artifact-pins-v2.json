@@ -1,0 +1,159 @@
+{
+  "artifact_count": 8,
+  "artifacts": [
+    {
+      "created_at": "2026-11-05T19:58:33Z",
+      "digest": "sha256:5a22715c8fddaaac8021b5157d5784ab6ce30bf26bd438efdeaec474e840f914",
+      "expired": false,
+      "expires_at": "2026-11-12T19:58:31Z",
+      "id": 13449740235,
+      "name": "current-pressure-on-fresh1-42098828063",
+      "size_in_bytes": 84187548,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:59:34Z",
+      "digest": "sha256:52f62ef8f34d025c04fc2810b8bef9605b972878217dbab893e9e34459834bb2",
+      "expired": false,
+      "expires_at": "2026-11-12T19:59:32Z",
+      "id": 13449531406,
+      "name": "current-pressure-failure-trace_cap-42098828063",
+      "size_in_bytes": 84189692,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:58:01Z",
+      "digest": "sha256:febc38f6da44dd33b3e3a9b4b94e4ce0c83d528a408ea9579af3e7e68bf690d1",
+      "expired": false,
+      "expires_at": "2026-11-12T19:58:00Z",
+      "id": 13449505610,
+      "name": "current-pressure-off-warm20-42098828063",
+      "size_in_bytes": 84187670,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:58:03Z",
+      "digest": "sha256:b729f94e5bcb7d0e13820c7a218004a06b74ef6c94a84a6ad94b9fe2025beb58",
+      "expired": false,
+      "expires_at": "2026-11-12T19:58:01Z",
+      "id": 13449426188,
+      "name": "current-pressure-on-warm20-42098828063",
+      "size_in_bytes": 84187423,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:58:36Z",
+      "digest": "sha256:97cb7fae56d23660bb6615705e1a13e57f33b0888ca0472ed48c794785edfc90",
+      "expired": false,
+      "expires_at": "2026-11-12T19:58:34Z",
+      "id": 13449410751,
+      "name": "current-pressure-on-fresh2-42098828063",
+      "size_in_bytes": 84187548,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:59:38Z",
+      "digest": "sha256:48c8c9fba73ce8fc0c9ff3c7f4afec3db398aa6b407b66a8ed597359bf0406a5",
+      "expired": false,
+      "expires_at": "2026-11-12T19:59:35Z",
+      "id": 13448616170,
+      "name": "current-pressure-failure-collector_sink_failure-42098828063",
+      "size_in_bytes": 84191194,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:59:04Z",
+      "digest": "sha256:96dca9098eb92900c1c5970be207d8fdd42b7c86fa668a464012e5f77497930e",
+      "expired": false,
+      "expires_at": "2026-11-12T19:59:02Z",
+      "id": 13448054173,
+      "name": "current-pressure-off-fresh1-42098828063",
+      "size_in_bytes": 84187795,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    },
+    {
+      "created_at": "2026-11-05T19:59:01Z",
+      "digest": "sha256:a26b3fa69c6a418efb5c6a6f3409da4fbaef9c7cb09bc88e1b6a614106d0e6b2",
+      "expired": false,
+      "expires_at": "2026-11-12T19:58:59Z",
+      "id": 13447674579,
+      "name": "current-pressure-off-fresh2-42098828063",
+      "size_in_bytes": 84187795,
+      "workflow_run": {
+        "head_branch": "codex/lambda-granular-v3-r10",
+        "head_repository_id": 1257490428,
+        "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+        "id": 42098828063,
+        "repository_id": 1257490428
+      }
+    }
+  ],
+  "artifacts_response": {
+    "bytes": 5959,
+    "path": "github-artifacts-response.json",
+    "sha256": "cbda315719c80c1fc27c91c95aaa380a52a5d01456725ec21e501d45a7b59c09"
+  },
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-11-05T19:57:37Z",
+    "head_sha": "bb1fcc14037a81c059129bb47a1f5edcf5853730",
+    "id": 42098828063,
+    "name": "Reviewed current native pressure matrix",
+    "run_attempt": 1,
+    "run_number": 3,
+    "status": "completed",
+    "updated_at": "2026-11-05T19:59:41Z"
+  },
+  "run_response": {
+    "bytes": 12649,
+    "path": "github-run-response.json",
+    "sha256": "4129c6c761d594502aaf9cb7f8add6ffd72118ef99e6d517da90a085f327bdb2"
+  },
+  "schema": "current-native-pressure-raw-artifact-pins-v1",
+  "status": "TERMINAL_FAILED_ARTIFACTS_PINNED",
+  "total_artifact_bytes": 673506665
+}

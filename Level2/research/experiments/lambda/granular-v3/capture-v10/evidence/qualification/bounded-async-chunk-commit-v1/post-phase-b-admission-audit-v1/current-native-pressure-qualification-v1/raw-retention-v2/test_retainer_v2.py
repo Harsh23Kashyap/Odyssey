@@ -1,0 +1,70 @@
+import hashlib,importlib.util,json,os,tempfile,unittest
+from unittest.mock import patch
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("pressure_retainer",HERE/"retain_pressure_artifacts_v2.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+
+class PressureRetentionCandidateTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  cls.pins=json.loads((HERE/"artifact-pins-v2.json").read_text())
+
+ def test_every_candidate_json_file_parses(self):
+  files=sorted(HERE.glob("*.json"))
+  self.assertIn(HERE/"retention-candidate-v2.json",files)
+  self.assertIn(HERE/"root-review-draft-v2.json",files)
+  for path in files:
+   with self.subTest(path=path.name):
+    json.loads(path.read_text())
+
+ def test_second_failed_run_metadata_is_exactly_eight_pinned_artifacts(self):
+  self.assertEqual(self.pins["run"]["id"],42098828063)
+  self.assertEqual(self.pins["run"]["head_sha"],"bb1fcc14037a81c059129bb47a1f5edcf5853730")
+  self.assertEqual(self.pins["run"]["conclusion"],"failure")
+  self.assertEqual(self.pins["artifact_count"],8)
+  self.assertEqual(self.pins["total_artifact_bytes"],673506665)
+  rows=m.validate_artifacts({"artifacts":self.pins["artifacts"]},self.pins)
+  self.assertEqual(len(rows),8)
+  self.assertEqual(len({r["id"] for r in rows}),8)
+  self.assertTrue(all(r["size_in_bytes"]<=m.MAX_ZIP for r in rows))
+
+ def test_saved_raw_github_api_responses_match_pin_hashes(self):
+  m.validate_pinned_api_snapshots(HERE/"artifact-pins-v2.json",self.pins)
+  bad=json.loads(json.dumps(self.pins));bad["run_response"]["sha256"]="0"*64
+  with self.assertRaisesRegex(m.Refusal,"PINNED_API_RESPONSE_SHA"):
+   m.validate_pinned_api_snapshots(HERE/"artifact-pins-v2.json",bad)
+
+ def test_each_artifact_is_bound_to_run_digest_and_size(self):
+  a=dict(self.pins["artifacts"][0])
+  m.RUN_ID=self.pins["run"]["id"]
+  m.validate_one_artifact(a,a)
+  bad=dict(a);bad["size_in_bytes"]+=1
+  with self.assertRaisesRegex(m.Refusal,"GITHUB_ARTIFACT_IDENTITY"):m.validate_one_artifact(bad,a)
+  bad=dict(a);bad["expired"]=True
+  with self.assertRaisesRegex(m.Refusal,"GITHUB_ARTIFACT_EXPIRED_OR_RUN"):m.validate_one_artifact(bad,a)
+
+ def test_keys_are_unique_campaign_scoped_and_run_specific(self):
+  keys=[m.expected_key(a["id"]) for a in self.pins["artifacts"]]
+  self.assertEqual(len(keys),len(set(keys)))
+  self.assertTrue(all(k.startswith("campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42098828063/artifact-") for k in keys))
+
+ def test_secret_maps_require_exact_ids_and_reject_missing_extra(self):
+  ids=[int(x["id"]) for x in self.pins["artifacts"]]
+  env="CURRENT_PRESSURE_RAW_PUT_URLS_JSON"
+  values={str(i):"https://secret.invalid/"+str(i) for i in ids}
+  os.environ[env]=json.dumps(values)
+  try:
+   self.assertEqual(set(m.read_secret_map(env,ids)),set(values))
+   os.environ[env]=json.dumps({str(ids[0]):"https://secret.invalid/one"})
+   with self.assertRaisesRegex(m.Refusal,"URL_MAP_SECRET_KEYS"):m.read_secret_map(env,ids)
+  finally:os.environ.pop(env,None)
+
+ def test_transfer_helper_paths_and_hashes_are_pinned(self):
+  for p,digest in ((m.DOWNLOADER,m.DOWNLOADER_SHA),(m.TRANSPORT,m.TRANSPORT_SHA),(m.ZIP_INSPECTOR,m.ZIP_INSPECTOR_SHA)):
+   self.assertTrue(p.is_file())
+   self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),digest)
+  self.assertEqual(m.MAX_TOTAL,673506665)
+  self.assertEqual(m.MAX_SELECTED_PER_ARTIFACT,2*1024**2)
+
+if __name__=="__main__":unittest.main()
