@@ -1,0 +1,111 @@
+{
+  "aws_called": false,
+  "build_command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--bin",
+    "remote-trace-probe",
+    "-j",
+    "2"
+  ],
+  "build_executed": false,
+  "build_manifest": {
+    "path": "evidence/build/manifest.json",
+    "sha256": "612057fe9ae192393aedfefc603bc7581a864c8379c7c22f9b585e2c24dabc07"
+  },
+  "deployed": false,
+  "disk_policy": {
+    "start_free_bytes": 10737418240,
+    "stop_free_bytes": 2147483648
+  },
+  "environment": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0"
+  },
+  "execution_allowed": false,
+  "hosted_native_driver": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/build_native_driver.py",
+    "root_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/root-driver-source-review-v2.json",
+    "root_review_sha256": "cc32d97ed75a3028a6acc1c4b1149321322c5985ec56bcfa077248ae19ac0358",
+    "sha256": "41165c8f8ccea8bbd5255ee5fc04d166b65a1c8763e601bb4b6ab00707344c5f"
+  },
+  "lambda_invoked": false,
+  "linux_host": {
+    "architecture": "x86_64",
+    "os": "Linux"
+  },
+  "official_tool_pins": {
+    "channel_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/channel-rust-1.96.0.toml",
+    "channel_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+    "linux_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/official-linux-tool-pins-v1.json",
+    "linux_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
+    "rust_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/official-rust-linux-pins-v1.json",
+    "rust_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e"
+  },
+  "outputs": {
+    "expected_elf": "build-target/x86_64-unknown-linux-gnu/debug/remote-trace-probe",
+    "partial_outputs_retained": true,
+    "source_clone": "workspace",
+    "target_subdirectory": "build-target"
+  },
+  "probe_base_source_sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f",
+  "probe_overlay_source": {
+    "bytes": 7265,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs",
+    "sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a"
+  },
+  "root_probe_derivation_review": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-derivation-root-review-v1.json",
+    "sha256": "4a66538e2a840deecdb907010cfc265f42426a7ff1643a6155d54a0f68289635"
+  },
+  "root_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v1/root-build-runner-review-v1.json",
+  "runner": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v1/probe_build_runner.py",
+    "sha256": "d546465b698643e9fb4d3c36410789fc27eacef477b391ec5cc1011f0ae9d0a3"
+  },
+  "runner_source_sha256": "d546465b698643e9fb4d3c36410789fc27eacef477b391ec5cc1011f0ae9d0a3",
+  "schema": "synthetic-probe-workspace-build-candidate-v1",
+  "scope": "Build only qualification-specific synthetic remote-trace probe; no production helper/worker qualification, query, cloud, Lambda, or admission.",
+  "source_freeze": {
+    "path": "evidence/source/freeze.json",
+    "sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76"
+  },
+  "source_manifest": {
+    "file_count": 3,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v1/source-manifest.json",
+    "sha256": "bec19bbe9a1760d4529c19cbd0b613734cdc164196c14e4943bac971f0f18c64",
+    "source_bytes": 34541
+  },
+  "source_root_candidate": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/candidate-manifest.json",
+    "sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600"
+  },
+  "source_root_review": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/root-build-source-input-review-v1.json",
+    "sha256": "c9ec800afe872077bd586cebe35ef4bc7154e8e937cde339d9307b1ffb0677e4"
+  },
+  "status": "DRAFT_REQUIRES_ROOT_TOOLCHAIN_AND_EXECUTION_REVIEW",
+  "time_policy": {
+    "absolute_maximum_seconds": 7200,
+    "build_timeout_seconds": 5100,
+    "finalization_margin_seconds": 1200,
+    "total_timeout_seconds": 6300
+  },
+  "toolchain_manifest": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+    "sha256": null
+  },
+  "toolchain_review": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain/root-toolchain-review-v1.json",
+    "sha256": null
+  },
+  "unchanged_production_dependencies": {
+    "src/bin/worker_remote_trace.rs": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+    "src/worker_chunk_ipc.rs": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+  }
+}

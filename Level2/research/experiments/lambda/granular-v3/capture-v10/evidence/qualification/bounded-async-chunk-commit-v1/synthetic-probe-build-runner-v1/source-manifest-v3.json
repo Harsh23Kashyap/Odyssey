@@ -1,0 +1,30 @@
+{
+  "excluded_generated_files": [
+    "all __pycache__ directories",
+    "all .pyc files"
+  ],
+  "file_count": 3,
+  "files": [
+    {
+      "bytes": 1734,
+      "mode": 420,
+      "path": "README.md",
+      "sha256": "25b5fd6123694a92e128ed3df16d46b31f5709b15a0eaad8970efb2a0585e4d4"
+    },
+    {
+      "bytes": 25558,
+      "mode": 420,
+      "path": "probe_build_runner.py",
+      "sha256": "7ad3f0e217b4d2a07d746e9592a7d7d6a8e9fe4ac9550230f041a09c0071dd3a"
+    },
+    {
+      "bytes": 7625,
+      "mode": 420,
+      "path": "test_probe_build_runner.py",
+      "sha256": "6a65b879f2af22658a4cce8e908b3566574e44522c1e54346bf9f8e4ddfdfef6"
+    }
+  ],
+  "schema": "synthetic-probe-build-runner-source-manifest-v1",
+  "source_bytes": 34917,
+  "status": "DRAFT_SOURCE_ONLY_NOT_ROOT_REVIEWED"
+}

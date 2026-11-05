@@ -1,0 +1,21 @@
+{
+  "schema": "synthetic-probe-runner-root-repair-review-v2",
+  "status": "SOURCE_REPAIRS_AND_DIRECT_REGRESSIONS_VERIFIED_NOT_BUILT",
+  "at_utc": "2026-11-05T00:36:25.574898+00:00",
+  "files": {
+    "probe_build_runner.py": "c83a13ca063d9307330fb970495b89a899711697b4e3f86851e56977ae1ea88d",
+    "test_probe_build_runner.py": "6a65b879f2af22658a4cce8e908b3566574e44522c1e54346bf9f8e4ddfdfef6",
+    "test_probe_build_runner_review_regressions_v1.py": "71ac14e4b95d25247272504e54d8f87e24ce0bd362ae50b2a518547b6c139ee4"
+  },
+  "independent_test_action": "2df2d56e6bf944e2ad51b377f1e2c733",
+  "tests_passed": 13,
+  "resolved_findings": [
+    "bounded same-byte JSON identity and parse",
+    "staged full workspace rehash before Cargo",
+    "per-chunk deadline and disk checks preserve partial stage"
+  ],
+  "actual_toolchain_review_pending": true,
+  "actual_probe_elf_present": false,
+  "execution_allowed": false,
+  "lambda_invoked": false
+}

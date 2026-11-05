@@ -1,0 +1,21 @@
+{
+  "schema": "synthetic-probe-v4-root-checkpoint-v1",
+  "at_utc": "2026-11-05T00:34:02.979993+00:00",
+  "status": "SOURCE_REPAIRS_PRESENT_TARGETED_REGRESSIONS_PENDING",
+  "source_sha256": {
+    "probe_build_runner.py": "c83a13ca063d9307330fb970495b89a899711697b4e3f86851e56977ae1ea88d",
+    "test_probe_build_runner.py": "6a65b879f2af22658a4cce8e908b3566574e44522c1e54346bf9f8e4ddfdfef6",
+    "README.md": "25b5fd6123694a92e128ed3df16d46b31f5709b15a0eaad8970efb2a0585e4d4",
+    "source-manifest-v4.json": "e6cc38afc69cbbc87ad5f7246581015cba036160c92ee617424df51621ee16d1",
+    "candidate-v4.json": "38d416b3ec6937a8872251f8418105d2622d539129ad4dc0a8db29314f638dfc"
+  },
+  "independent_test_action": "2865fc92d8b54e39bc5e86c11131fdc0",
+  "tests_passed": 10,
+  "pending": [
+    "same-byte JSON regression",
+    "midcopy deadline regression",
+    "staged tamper prevents Cargo invocation regression"
+  ],
+  "execution_allowed": false,
+  "actual_build_performed": false
+}

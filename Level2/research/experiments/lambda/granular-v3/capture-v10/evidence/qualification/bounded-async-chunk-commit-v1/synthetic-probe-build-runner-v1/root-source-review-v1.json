@@ -1,0 +1,22 @@
+{
+  "schema": "synthetic-probe-runner-root-source-review-v1",
+  "status": "CHANGES_REQUIRED",
+  "at_utc": "2026-11-05T00:27:11.486454+00:00",
+  "reviewed_source_sha256": "eba22f8bc05eaef9f88f8bfdf9c1cb9803c7ae5c8a8ca73354a20d8179c2c275",
+  "findings": [
+    {
+      "issue": "Pinned JSON hashed and parsed through different reads",
+      "required": "Bounded same-byte hash and parse"
+    },
+    {
+      "issue": "Staging checks streamed source hash but does not rehash destination before Cargo",
+      "required": "Verify complete staged closure after overlay before compilation"
+    },
+    {
+      "issue": "Total budget detected retrospectively; staging has no deadline and disk guard is only per file",
+      "required": "Check deadline and disk on bounded copy chunks and retain typed partial failure"
+    }
+  ],
+  "build_authorized": false,
+  "lambda_invoked": false
+}
