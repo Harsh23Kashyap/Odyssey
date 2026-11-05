@@ -32,6 +32,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/
+      - name: Prepare only unused ephemeral runner SDK headroom
+        run: python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py --receipt "$RUNNER_TEMP/hosted-sdk-headroom.json"
       - name: Validate the selected prior run identifier
         env:
           TOOLCHAIN_RUN_ID: "41995213269"
@@ -138,6 +144,22 @@ jobs:
         run: |
           set +x
           python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/job_window_guard.py --start-file "$RUNNER_TEMP/hosted-job-start" --mode "$MODE" --job-limit-seconds 7200 --finalization-reserve-seconds 600 --receipt "$RUNNER_TEMP/driver-window.json"
+      - name: Record actual disk capacity immediately before native driver
+        run: |
+          set +x
+          python3 - <<'PY'
+          import json, os, pathlib, shutil, subprocess, time
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"]); workspace=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          paths=[workspace/".git",workspace,temp/"verified-source",temp/"edinburgh-granular-v3-toolchain",temp/"toolchain-artifact"]
+          def command(argv):
+              p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+              if len(p.stdout)>8192 or len(p.stderr)>8192: raise SystemExit("DISK_RECEIPT_OUTPUT_LIMIT")
+              return {"argv":argv,"exit_code":p.returncode,"stdout":p.stdout.decode("utf-8",errors="replace"),"stderr":p.stderr.decode("utf-8",errors="replace")}
+          usage=shutil.disk_usage(temp)
+          row={"schema":"native-hosted-disk-preflight-v1","utc_ns":time.time_ns(),"bytes":{"total":usage.total,"used":usage.used,"free":usage.free},"unchanged_driver_start_floor_bytes":10*1024**3,"df":command(["df","-Pk",str(temp),str(workspace)]),"du":command(["du","-sk",*[str(p) for p in paths if p.exists()]]),"source_archive_exclusions_added":False,"lambda_invoked":False}
+          (temp/"native-disk-preflight.json").write_text(json.dumps(row,sort_keys=True,indent=2)+"\n")
+          print("ACTUAL_DISK_PREFLIGHT_RECORDED",usage.free)
+          PY
       - name: Run the separately reviewed native driver
         env:
           MODE: ${{ matrix.mode }}
@@ -186,6 +208,8 @@ jobs:
             ${{ runner.temp }}/hosted-native-result-package.json
             ${{ runner.temp }}/input-verification.json
             ${{ runner.temp }}/driver-window.json
+            ${{ runner.temp }}/native-disk-preflight.json
+            ${{ runner.temp }}/hosted-sdk-headroom.json
             ${{ runner.temp }}/test-supplement-install.json
             ${{ runner.temp }}/source.tar.gz
             ${{ runner.temp }}/source-response.json

@@ -1,0 +1,17 @@
+{
+  "campaign_admission": false,
+  "candidate_sha256": "98eadd613c239f1afc19973acdcbaa3b1249c3c86664feb60a28323c511c5dd2",
+  "checkout_patterns": [
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/"
+  ],
+  "driver_start_floor_bytes": 10737418240,
+  "driver_stop_floor_bytes": 2147483648,
+  "job_count": 2,
+  "lambda_invoked": false,
+  "max_job_minutes_each": 120,
+  "schema": "inactive-native-sparse-checkout-v1",
+  "source_rust_archive_unchanged": true,
+  "source_sha256": "91bdaf01568aab15cfc0aeaf11ce1e8500816922d82981f5ca32cb31c405d5ea",
+  "status": "CANDIDATE_ONLY_NOT_ACTIVATED"
+}

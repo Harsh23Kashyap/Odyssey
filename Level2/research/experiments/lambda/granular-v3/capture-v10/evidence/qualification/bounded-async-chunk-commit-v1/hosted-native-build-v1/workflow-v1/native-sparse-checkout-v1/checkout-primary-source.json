@@ -1,0 +1,6 @@
+{
+  "url": "https://raw.githubusercontent.com/actions/checkout/11bd71901bbe5b1630ceea73d27597364c9af683/src/git-source-provider.ts",
+  "sha256": "b1bf57713d94302decc7f440a1cd7daa24f205ddf677c52debeb654a5565d1a7",
+  "bytes": 11050,
+  "evidence": "sparse with no explicit filter fetches blob:none; noncone sparse setup precedes checkout"
+}
