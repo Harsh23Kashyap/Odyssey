@@ -22,7 +22,7 @@
   "helper_arena_bytes": 10485760,
   "helper_chunk_bytes": 4194304,
   "historical_helper_sha256_excluded": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
-  "image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+  "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
   "image_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
   "input_review_schema": "phase-b-root-reviewed-input-set-v3",
   "launcher_rlimit_as_bytes": 41943040,

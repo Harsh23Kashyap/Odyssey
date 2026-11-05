@@ -1,0 +1,45 @@
+{
+  "archive": {
+    "bytes": 120753664,
+    "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar",
+    "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+  },
+  "docker_save_manifest": {
+    "bytes": 419,
+    "config_path": "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506.json",
+    "path": "manifest.json",
+    "row_count": 1,
+    "sha256": "b75dce423b831696929cfa774e820fc9bc228c567be5fbaab7dbd151504e477f"
+  },
+  "failed_run_docker_load": {
+    "artifact_identity_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42059218103/diagnostic-artifact-identity.json",
+    "artifact_sha256": "f7923e20f441ca27b86059a9b7b043f5908eea8f0acdc68fafcb18870af8f379",
+    "reported_image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "run_id": 42059218103,
+    "stdout_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42059218103/diagnostics/image-load.stdout.log",
+    "stdout_sha256": "04f75759e7c9809f8c502309a2f9c916b442eeb3f3e341f4e332a55df6342ef4"
+  },
+  "image_config": {
+    "architecture": "amd64",
+    "bytes": 4197,
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "os": "linux",
+    "rootfs_layer_count": 4,
+    "sha256": "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
+  },
+  "lambda_invoked": false,
+  "os_release": {
+    "bytes": 568,
+    "file_path": "/usr/lib/os-release",
+    "layer_path": "bc9a07f6831b5ebb3e0a0a91d0e3f05e570f74542ad3089da05c1c5ca204ddfc/layer.tar",
+    "name": "Amazon Linux 2023.12.20260914",
+    "platform_id": "platform:al2023",
+    "sha256": "60a9c72f59aeaaae5ed51d4b030b2b5ac7b632859d8bc43b461d1337059dc844",
+    "version_id": "2023"
+  },
+  "query_performed": false,
+  "schema": "phase-b-image-archive-docker-config-identity-v1",
+  "source_worker_changed": false,
+  "status": "ARCHIVE_CONFIG_HASH_MATCHES_DOCKER_LOAD_LINUX_AMD64_AL2023",
+  "supersedes_wrong_image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+}

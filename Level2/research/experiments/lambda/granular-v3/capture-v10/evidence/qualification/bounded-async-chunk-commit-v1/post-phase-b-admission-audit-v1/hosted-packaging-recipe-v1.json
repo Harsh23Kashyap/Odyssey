@@ -1,0 +1,96 @@
+{
+  "build_profiles": {
+    "bootstrap": {
+      "opt_level": 3,
+      "profile": "release"
+    },
+    "telemetry_extension": {
+      "opt_level": "z",
+      "override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+      "profile": "release"
+    }
+  },
+  "campaign_admission": false,
+  "execution_allowed": false,
+  "hosted_steps": [
+    "Download exact rawZIP to fresh hosted RUNNER_TEMP with exact111820620-byte cap and fullSHA check; no Mac download",
+    "Reuse pinned retain_native_result.inspect_native_zip to recompute whole nested compressed hash/all12memberledger and metadata; compare exact recipe pins",
+    "Extract only three exact native_archive_member_path regular entries into fresh runner temp, reject duplicate/path/link/mode/size/SHA mismatch; license from pinned source54 path",
+    "Call prepare_packages on verified stagedfiles, recipe, local rawZIP and recomputed metadata in fresh runner directory; no global manifest mutation"
+  ],
+  "nested_archive": {
+    "bytes": 35725785,
+    "sha256": "207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c"
+  },
+  "ordered_member_ledger_sha256": "15bfcb4c955b0fd3de837f58791248b6a52839b40102421100904f776ebb8f8c",
+  "proof_references": {
+    "build_metadata": {
+      "bytes": 2532,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/metadata.json",
+      "sha256": "e441c9802bd4906bf75f5e2a332dce11e075ab74196f06fb4e9a63eb91edfcac"
+    },
+    "build_retention": {
+      "bytes": 1200,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/retention.json",
+      "sha256": "3064f975a85d0d7c6a3970f477908860a5a2df6725432acb6fdc2b3eeb56c40a"
+    },
+    "build_terminal": {
+      "bytes": 5777,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/native-output/terminal.json",
+      "sha256": "aa7276d71ad90ea043d6f6265e8839fb11fe3bd994c4977fa392ec6d489434de"
+    },
+    "source": {
+      "bytes": 5113470,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json",
+      "sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+    },
+    "source_review": {
+      "bytes": 3758,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/root-source-input-review-v2.json",
+      "sha256": "747a2313fef37194ffd5f209ef950ff70390752eb861089898bcb038695e18c5"
+    },
+    "toolchain_manifest": {
+      "bytes": 3769,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+      "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+    },
+    "toolchain_review": {
+      "bytes": 2550,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-toolchain-review-v1.json",
+      "sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa"
+    }
+  },
+  "raw_archive": {
+    "artifact_id": 13417555770,
+    "bytes": 111820620,
+    "sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd"
+  },
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "staged_identities": {
+    "bootstrap": {
+      "bytes": 86187096,
+      "mode": 493,
+      "native_archive_member_path": "native-output/lambda/bootstrap/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    "license": {
+      "bytes": 6204,
+      "mode": 420,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "source_path": "src/bin/musl-COPYRIGHT.txt"
+    },
+    "static-telemetry-launcher": {
+      "bytes": 23632,
+      "mode": 493,
+      "native_archive_member_path": "native-output/telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    },
+    "telemetry-extension": {
+      "bytes": 14408488,
+      "mode": 493,
+      "native_archive_member_path": "native-output/lambda/telemetry-extension/bootstrap",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    }
+  },
+  "status": "INACTIVE_RECIPE_NOT_EXECUTED"
+}

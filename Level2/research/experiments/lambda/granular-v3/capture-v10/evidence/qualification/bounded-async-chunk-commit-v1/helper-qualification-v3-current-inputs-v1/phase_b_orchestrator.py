@@ -25,13 +25,15 @@ import phase_b_driver
 HERE = Path(__file__).resolve().parent
 POLICY = HERE / "runner-policy-v2.json"
 CANDIDATE = HERE / "candidate.json"
-EXPECTED_CANDIDATE_SHA256 = "909e430c463ad262596fea166c77a5370f1d19c41edfa99bc4df7940926a4b14"
+EXPECTED_CANDIDATE_SHA256 = "faef92e68488ca9b06938122edfa26a8da1955c71247396bd274ee1df20dee9d"
 MAX_REVIEW_BYTES = 256 * 1024
 MAX_OVERLAY_FILES = 20_000
 MAX_OVERLAY_BYTES = 2 * 1024 * 1024 * 1024
 CONTAINER_TIMEOUT_SECONDS = 300
-CONTAINER_IMAGE_ID = "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+CONTAINER_IMAGE_ID = "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
 IMAGE_SHA256 = "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+IMAGE_CONFIG_SHA256 = "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
+IMAGE_IDENTITY_PROOF_SHA256 = "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b"
 OVERLAY_SHA256 = "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
 HISTORICAL_HELPER_SHA256 = "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
 PRODUCTION_SOURCE_PATHS = (
@@ -180,6 +182,14 @@ def verify_production_sources(root: Path, source_root: Path, generation_ref: dic
             "selected_sha256": hashlib.sha256(canonical).hexdigest()}
 
 
+def validate_loaded_image_identity(output: str, expected_id: str) -> None:
+    if not isinstance(output, str) or len(output) > 4096:
+        raise Refusal("PINNED_IMAGE_INSPECT_OUTPUT")
+    fields=output.strip().split("|")
+    if fields != [expected_id, "linux", "amd64"]:
+        raise Refusal("PINNED_IMAGE_IDENTITY_MISMATCH")
+
+
 def validate_execution_review(root: Path, review_path: Path, preflight: dict,
                               candidate_path: Path, input_review_path: Path, source_manifest_sha: str,
                               source_root_rel: str, policy_path: Path = POLICY) -> dict:
@@ -216,6 +226,10 @@ def validate_execution_review(root: Path, review_path: Path, preflight: dict,
         "image_sha256": IMAGE_SHA256,
         "overlay_manifest_sha256": OVERLAY_SHA256,
         "image_id": CONTAINER_IMAGE_ID,
+        "image_config_sha256": IMAGE_CONFIG_SHA256,
+        "image_identity_proof_sha256": IMAGE_IDENTITY_PROOF_SHA256,
+        "image_os": "linux",
+        "image_architecture": "amd64",
         "healthy_rounds": 2,
         "healthy_events_per_round": 50_000,
         "fault_case": "trace_cap",
@@ -797,12 +811,12 @@ def execute(root: Path, candidate_path: Path, input_review_path: Path, execution
                                  cap_bytes=1024 * 1024)
         if load_rc != 0:
             raise Refusal("PINNED_IMAGE_LOAD_FAILED")
-        inspect = subprocess.run([docker, "image", "inspect", "--format", "{{.Id}}",
+        inspect = subprocess.run([docker, "image", "inspect", "--format", "{{.Id}}|{{.Os}}|{{.Architecture}}",
                                   CONTAINER_IMAGE_ID], capture_output=True, text=True,
                                  timeout=15, check=False)
-        if (inspect.returncode != 0 or len(inspect.stdout) > 4096
-                or inspect.stdout.strip() != CONTAINER_IMAGE_ID):
-            raise Refusal("PINNED_IMAGE_ID_MISMATCH")
+        if inspect.returncode != 0 or len(inspect.stdout) > 4096:
+            raise Refusal("PINNED_IMAGE_INSPECT_FAILED")
+        validate_loaded_image_identity(inspect.stdout, CONTAINER_IMAGE_ID)
         command = docker_run_argv(
             CONTAINER_IMAGE_ID, helper=root / preflight["new_helper"]["path"],
             launcher=root / preflight["launcher"]["path"],

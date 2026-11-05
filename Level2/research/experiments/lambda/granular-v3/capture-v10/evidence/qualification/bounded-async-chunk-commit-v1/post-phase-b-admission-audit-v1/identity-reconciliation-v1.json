@@ -1,0 +1,250 @@
+{
+  "campaign_admission": false,
+  "candidate": {
+    "members": 24408,
+    "mismatches": [],
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json",
+    "sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+  },
+  "current_build": {
+    "architecture": "x86_64",
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "build_mode": "REUSED_IDENTICAL_FROZEN_WORKER_BINARIES",
+    "build_toolchain": {
+      "build_note": "Tool archive and wheel are preserved; extracted tool hashes must match this manifest before use. Exploratory build is not a source-freeze or deployment gate.",
+      "cargo_lambda_expected_release_sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "cargo_lambda_release_url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "cargo_lambda_version": "1.9.2",
+      "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "commands": {
+        "bootstrap": [
+          "cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "bootstrap",
+          "--lambda-dir",
+          "evidence/build/artifacts/<source_freeze_sha256>/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "4"
+        ],
+        "extension": [
+          "cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "telemetry-extension",
+          "--lambda-dir",
+          "evidence/build/artifacts/<source_freeze_sha256>/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "4",
+          "--config",
+          "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+        ]
+      },
+      "docker_engine_available": false,
+      "host": "aarch64-apple-darwin",
+      "install_method": "official Cargo Lambda GitHub release tarball plus phase-local extraction of PyPI ziglang wheel",
+      "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "schema_version": 1,
+      "status": "PINNED_LOCAL_BUILD_TOOLCHAIN",
+      "target": "x86_64-unknown-linux-gnu",
+      "tools": {
+        "cargo_lambda_archive": {
+          "bytes": 12616969,
+          "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+          "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+        },
+        "cargo_lambda_executable": {
+          "bytes": 28174416,
+          "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+          "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+        },
+        "zig_executable": {
+          "bytes": 181186528,
+          "path": "tools/zig/0.14.1/ziglang/zig",
+          "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+        },
+        "zig_wheel": {
+          "bytes": 82418439,
+          "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+          "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+        }
+      },
+      "zig_version": "0.14.1",
+      "zig_wheel_name": "ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "zig_wheel_sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    },
+    "command": [
+      "cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "bootstrap",
+      "--lambda-dir",
+      "evidence/build/artifacts/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "4"
+    ],
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_command": [
+      "cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "telemetry-extension",
+      "--lambda-dir",
+      "evidence/build/artifacts/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "4",
+      "--config",
+      "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+    ],
+    "extension_deployment_status": "PENDING_DEPLOYMENT",
+    "extension_install_path": "/opt/extensions/granular-telemetry",
+    "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+    "extension_sha256": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+    "lambda_dir": "evidence/build/artifacts/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/lambda",
+    "launcher_command": [
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang/zig",
+      "cc",
+      "-target",
+      "x86_64-linux-musl",
+      "-static",
+      "-Os",
+      "-fno-stack-protector",
+      "-Wl,--build-id=none",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/telemetry_limit_launcher.c",
+      "-o",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/telemetry-limit-launcher"
+    ],
+    "launcher_license_sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "launcher_rlimit_as_bytes": 41943040,
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "launcher_source_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3",
+    "package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c",
+    "pending_approval_references": [],
+    "platform_capture_mode": "telemetry_api",
+    "previous_build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "profile_environment_policy": {
+      "policy": "CARGO_PROFILE_* and rustflags overrides are removed before pinned release builds",
+      "removed_ambient_override_names": []
+    },
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "reuse_check": "All src/, crates/, Cargo manifests and locked dependency inputs matched the previously frozen source closure; controller Python changes are represented in the new source identity.",
+    "reuse_identical_worker_requested": true,
+    "reuse_reason": "EXPLICIT_IDENTICAL_WORKER_OPT_IN",
+    "schema_version": 5,
+    "source_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+    "telemetry_layer_path": "evidence/build/artifacts/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/telemetry-layer.zip",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "verified_source_identity_sha256": "003d8daa7c7703a8172afe1ba2e5675c72bf3465db3c910b1720979ed5fa3177",
+    "worker_package_path": "evidence/build/artifacts/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/worker.zip"
+  },
+  "identities": {
+    "evidence/build/manifest.json": {
+      "bytes": 7610,
+      "sha256": "612057fe9ae192393aedfefc603bc7581a864c8379c7c22f9b585e2c24dabc07"
+    },
+    "evidence/qualification/telemetry-allocation-x86.json": {
+      "bytes": 15662,
+      "sha256": "6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348"
+    },
+    "evidence/source/freeze.json": {
+      "bytes": 15141004,
+      "sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76"
+    }
+  },
+  "reuse_input_audit": {
+    "added": [
+      "vendor/registry-vendored/cc-1.4.5/src/target/apple.rs",
+      "vendor/registry-vendored/cc-1.4.5/src/target/generated.rs",
+      "vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs",
+      "vendor/registry-vendored/cc-1.4.5/src/target/parser.rs"
+    ],
+    "changed": [
+      "crates/granular-trace/src/lib.rs",
+      "crates/granular-trace/src/tests.rs",
+      "src/bin/remote_trace_session.rs"
+    ],
+    "current_worker_input_count": 24417,
+    "prior_worker_input_count": 24413,
+    "removed": []
+  },
+  "routes": {
+    "build": "python/campaign.py build --reuse-identical-worker strictly compares current compiler inputs to prior evidence/build/manifest.json frozen inputs; copies prior binaries, not hosted54 results",
+    "compatibility": "python/local_native_qualification_compatibility.py --inspect then default verify; pinned parent6cc1 receipt/0f600 freeze/0e640 build, requires identical runtime/profile and root-reviewed controller-only derivation; not generic new-binary admission",
+    "freeze": "python/campaign.py freeze-source requires current verify-local identity; freeze_sources freezes actual current source, not candidate54 bytes by assertion",
+    "hosted_import": "No hosted-result adoption flag found in campaign.build; a reviewed versioned importer/qualification successor is needed for changed native binaries or source inputs.",
+    "verify_local": "python/campaign.py verify-local --reuse-identical-native-tests uses native_test_evidence_reuse.verify pinned OLD parent; not generic hosted-result importer"
+  },
+  "schema": "post-phase-b-admission-static-audit-v1",
+  "status": "STATIC_IDENTITY_RECONCILIATION_NOT_ADMISSION",
+  "telemetry_summary": {
+    "bootstrap_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+    "build_manifest_sha256": "0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "main_campaign_admitted": false,
+    "outcome": "PASS",
+    "qualification_stage": "LOCAL_PINNED_X86_READINESS",
+    "source_freeze_sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+    "telemetry_layer_sha256": "f9058d855509641c22fe3e85373b807c0f6520cc7addd6ef2ffe5f903b42bac8",
+    "worker_package_sha256": "20a7d986c6f94d6704402bd7a7e91727300aa224d523934917f3137cac5c6b8c"
+  }
+}

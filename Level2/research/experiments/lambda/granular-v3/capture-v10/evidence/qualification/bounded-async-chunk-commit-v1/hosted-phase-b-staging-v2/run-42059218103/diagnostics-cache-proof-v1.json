@@ -1,0 +1,14 @@
+{
+  "artifact_id": 13429674931,
+  "bytes": 1046372,
+  "github_digest": "sha256:f7923e20f441ca27b86059a9b7b043f5908eea8f0acdc68fafcb18870af8f379",
+  "github_head_sha": "b2f0db37cf00151521250c5e73ba822df53a472a",
+  "lambda_invoked": false,
+  "path": "diagnostics-artifact-13429674931.zip",
+  "run_id": 42059218103,
+  "s3_calls": 0,
+  "schema": "phase-b-diagnostic-bounded-local-cache-v1",
+  "sha256": "f7923e20f441ca27b86059a9b7b043f5908eea8f0acdc68fafcb18870af8f379",
+  "status": "GITHUB_ZIP_SHA_VERIFIED_AND_CACHED",
+  "urls_or_credentials_persisted": false
+}

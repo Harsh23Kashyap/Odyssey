@@ -126,6 +126,15 @@ class LoaderTests(unittest.TestCase):
    staged=root/"stage/python-overlay-root"
    self.assertEqual((staged/"bin/python3.12").read_bytes(),payload)
    self.assertEqual((staged/"overlay-files.sha256.json").read_bytes(),original)
+ def test_loaded_image_identity_requires_exact_id_and_platform(self):
+  orchestrator=M.import_file(M.PHASE/"phase_b_orchestrator.py","phase_b_identity_test")
+  expected="sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
+  orchestrator.validate_loaded_image_identity(expected+"|linux|amd64\n",expected)
+  for observed in ("sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa|linux|amd64\n",expected+"|linux|arm64\n",expected+"|linux|amd64|extra\n"):
+   with self.assertRaisesRegex(orchestrator.Refusal,"PINNED_IMAGE_IDENTITY_MISMATCH"):
+    orchestrator.validate_loaded_image_identity(observed,expected)
+  with self.assertRaisesRegex(orchestrator.Refusal,"PINNED_IMAGE_INSPECT_OUTPUT"):
+   orchestrator.validate_loaded_image_identity("x"*4097,expected)
  def test_loader_driver_path_matches_reviewed_orchestrator_import(self):
   expected=M.BASE/"helper-qualification-v3-runner-v1/phase_b_driver.py"
   orchestrator=(M.PHASE/"phase_b_orchestrator.py").read_text()
@@ -134,6 +143,9 @@ class LoaderTests(unittest.TestCase):
   self.assertTrue(M.DRIVER.is_file())
  def test_root_native_and_probe_receipts_bind_exact_elfs(self):
   M.verify_native_control()
+  image_identity=json.loads((H/"image-archive-identity-v2.json").read_text())
+  self.assertEqual(image_identity["image_config"],{"bytes":4197,"sha256":"5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506","image_id":"sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506","os":"linux","architecture":"amd64","rootfs_layer_count":4})
+  self.assertEqual(image_identity["failed_run_docker_load"]["reported_image_id"],image_identity["image_config"]["image_id"])
   self.assertEqual(M.NATIVE_MANIFEST_SHA,"654a841d3de2062d03e9c51e80e2f05e2d6ee611d36bbdd3dd4fe6808603a8d8")
   self.assertEqual(M.HELPER_REL.rsplit("/",1)[-1],"telemetry-extension")
   self.assertEqual(M.LAUNCHER_REL.rsplit("/",1)[-1],"telemetry-limit-launcher")

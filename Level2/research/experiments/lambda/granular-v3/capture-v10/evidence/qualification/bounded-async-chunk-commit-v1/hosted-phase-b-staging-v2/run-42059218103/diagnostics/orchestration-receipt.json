@@ -1,0 +1,35 @@
+{
+  "artifact_export": {
+    "directory_count": 13,
+    "file_count": 33,
+    "owner_gid": 1001,
+    "owner_uid": 1001,
+    "private_key_present": false,
+    "regular_bytes": 1040446,
+    "status": "HOST_EXPORT_PERMISSIONS_RESTORED"
+  },
+  "cloud_calls_performed": false,
+  "container_cleanup": {
+    "attempted": false
+  },
+  "error": "Refusal:PINNED_IMAGE_ID_MISMATCH",
+  "execution_review_sha256": "2db533f0f8314a9f0d1cc5d357d0f04bd122ead661e970af7275bd91d8c0d6e6",
+  "finished_monotonic_ns": 39870401232,
+  "lambda_invocation": false,
+  "main_admission": false,
+  "preflight_status": "PHASE_B_REVIEWED_INPUTS_VALIDATED_PREFLIGHT_ONLY",
+  "private_key_archived": false,
+  "production_source_file_count": 26,
+  "production_source_stage": {
+    "bytes": 1036799,
+    "file_count": 26,
+    "files_sha256": "9ae874d6ef7f58f1aae79619a13ea056e20f417afcea6209a62b532d80b48f4c",
+    "status": "FIXED_FROZEN_SOURCE_FILES_STAGED"
+  },
+  "production_sources_sha256": "9ae874d6ef7f58f1aae79619a13ea056e20f417afcea6209a62b532d80b48f4c",
+  "query_performed": false,
+  "run_id": "5061b85c-fa49-4f5f-a994-d442ec6c5713",
+  "schema": "phase-b-orchestration-run-v1",
+  "started_monotonic_ns": 36569069034,
+  "status": "LOCAL_PHASE_B_FIXTURE_FAILED"
+}

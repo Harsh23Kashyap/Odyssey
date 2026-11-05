@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "bytes": 3616,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/candidate.json",
+      "path": "candidate.json",
+      "sha256": "909e430c463ad262596fea166c77a5370f1d19c41edfa99bc4df7940926a4b14"
+    },
+    {
+      "bytes": 1439,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/runner-policy-v2.json",
+      "path": "runner-policy-v2.json",
+      "sha256": "9e23e6ba3a174b7b5be2a0ba4171e18be3f804369243921ab34ae54b524c0a92"
+    },
+    {
+      "bytes": 43626,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/phase_b_orchestrator.py",
+      "path": "phase_b_orchestrator.py",
+      "sha256": "d0bc5e0a52c979a517363a4915159df79c60865f33df5106dbbcae846a1ac5be"
+    },
+    {
+      "bytes": 4179,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/root-input-review-v3.json",
+      "path": "root-input-review-v3.json",
+      "sha256": "1d17eabe91781c91418e512e39868bb099a21eda882e4075dc583ec1ac597203"
+    },
+    {
+      "bytes": 184250,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/execution-review-v2.json",
+      "path": "execution-review-v2.json",
+      "sha256": "2db533f0f8314a9f0d1cc5d357d0f04bd122ead661e970af7275bd91d8c0d6e6"
+    },
+    {
+      "bytes": 42765,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/stage_phase_b_inputs.py",
+      "path": "stage_phase_b_inputs.py",
+      "sha256": "b3b462c95abaec9e23b6efcd5e7bba2ff9e184dc1f6f33378c3cefad74563e20"
+    },
+    {
+      "bytes": 8760,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/staging-plan-v2.json",
+      "path": "staging-plan-v2.json",
+      "sha256": "fc6e15420dbbf1500baee938a381198fea3369597c0da9e5d2be7eb7146f2a1c"
+    },
+    {
+      "bytes": 3091,
+      "history_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/history/image-id-correction-v1/README.md",
+      "path": "README.md",
+      "sha256": "dd59a511ed579e71046697669913ce3f68fde3b0fc419f85422957881c3b3514"
+    }
+  ],
+  "schema": "phase-b-image-id-precorrection-preservation-v1",
+  "status": "OLD_REVIEWED_BYTES_PRESERVED_BEFORE_ACTIVE_PIN_CORRECTION"
+}

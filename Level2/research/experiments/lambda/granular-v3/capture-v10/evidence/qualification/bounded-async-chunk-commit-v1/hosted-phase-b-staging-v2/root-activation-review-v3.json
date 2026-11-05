@@ -1,0 +1,73 @@
+{
+  "schema": "phase-b-hosted-activation-v3",
+  "utc": "2026-11-05T16:03:23.563803+00:00",
+  "status": "ROOT_REVIEWED_ONE_HOSTED_PROTOCOL_FIXTURE",
+  "execution_allowed": true,
+  "scope": "ONE_NATIVE_X86_AL2023_PROTOCOL_FIXTURE_NO_LAMBDA_OR_QUERY",
+  "refs": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/workflow-candidate.yml",
+      "sha256": "42e872f2899939ed120df9b495b303c2460d37aee8562de05098069f3300758a",
+      "bytes": 9938
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py",
+      "sha256": "3c493a5ea1b459d704e9ee75ce2e306722930570c75a90c13e82f1ee14e41625",
+      "bytes": 44170
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json",
+      "sha256": "faef92e68488ca9b06938122edfa26a8da1955c71247396bd274ee1df20dee9d",
+      "bytes": 3616
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json",
+      "sha256": "0b8a91a15952a3d671b499b28fffd8be632f162e3bbd33b9e0a22a19d1d00138",
+      "bytes": 4653
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json",
+      "sha256": "beca575861302ac480d59aa7d992d369a388bd17a5ab597fc2e8a593c538c700",
+      "bytes": 184500
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py",
+      "sha256": "2de64f388f28f0c61bcd502dd6552d928774e1d0a77b0302aa8bdb882377d67b",
+      "bytes": 44369
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-manifest-v1.json",
+      "sha256": "fe1b1b4daf0ddec949fbde4e11729e1067927729bc83b96aeb53ac54569fb66f",
+      "bytes": 3005
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json",
+      "sha256": "bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90",
+      "bytes": 3421
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",
+      "sha256": "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b",
+      "bytes": 2172
+    }
+  ],
+  "host_minutes_cap": 30,
+  "container_timeout_seconds": 300,
+  "helper_rlimit_as_bytes": 41943040,
+  "memory_bytes": 201326592,
+  "cpu_count": 2,
+  "pids_limit": 96,
+  "tmpfs_bytes": 100663296,
+  "producer_wait_ms": 100,
+  "healthy_rounds": 2,
+  "events_per_round": 50000,
+  "fault_cases": [
+    "trace_cap"
+  ],
+  "main_campaign_admission": false,
+  "lambda_dispatch_allowed": false,
+  "reserve_access_allowed": false,
+  "supersedes_execution_run": 42059218103,
+  "previous_fixture_executed": false,
+  "correction": "Same archive SHA36074; exact config hash and platform bind loaded image ID5f176; prior pin was metadata error; limits unchanged"
+}

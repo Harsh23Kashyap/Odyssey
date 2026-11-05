@@ -69,9 +69,12 @@ LAUNCHER_BYTES=23632
 IMAGE_SHA="36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
 IMAGE_BYTES=120753664
 IMAGE_KEY="campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar"
-IMAGE_ID="sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+IMAGE_ID="sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
 IMAGE_PROOF=BASE/"hosted-x86-phase-a-v1/remote-input-proof-v1.json"
 IMAGE_PROOF_SHA="0178b43d6d980bdfef7ecf42b998d77c10aa8443d00eff65ba06026b6cb2a1ac"
+IMAGE_IDENTITY_PROOF=HERE/"image-archive-identity-v2.json"
+IMAGE_IDENTITY_PROOF_SHA="5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b"
+IMAGE_CONFIG_SHA="5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
 OVERLAY_SHA="44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
 STAGED_BASE_REL="evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs"
 OVERLAY_MANIFEST_REL=STAGED_BASE_REL+"/python-overlay-root/overlay-files.sha256.json"
@@ -142,6 +145,9 @@ def validate_fixed_refs(root:Path,input_review_sha:str,*,require_probe:bool=True
         raise Refusal("INPUT_REVIEW_BINDING")
     helper=review.get("new_helper");launcher=review.get("launcher");probe=review.get("synthetic_probe_elf")
     image=review.get("al2023_image_archive");overlay=review.get("python_overlay_manifest")
+    image_identity=review.get("al2023_image_identity_proof")
+    if image_identity!={"path":"evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json","sha256":IMAGE_IDENTITY_PROOF_SHA,"image_id":IMAGE_ID,"os":"linux","architecture":"amd64","config_sha256":IMAGE_CONFIG_SHA}:
+        raise Refusal("IMAGE_CONFIG_PROOF_REVIEW_BINDING")
     exact=[
         (helper,HELPER_REL,NATIVE_HELPER_SHA,NATIVE_HELPER_BYTES,0o755,"HELPER"),
         (launcher,LAUNCHER_REL,LAUNCHER_SHA,LAUNCHER_BYTES,0o755,"LAUNCHER"),
@@ -268,6 +274,13 @@ def verify_native_control():
             or overlay_get.get("regular_file_bytes_verified")!=OVERLAY_FULL_GET_BYTES
             or overlay_get.get("original_manifest_sha256")!=OVERLAY_SHA):
         raise Refusal("OVERLAY_FULL_GET_PROOF_BINDING")
+    image_identity,_=read_json(IMAGE_IDENTITY_PROOF,IMAGE_IDENTITY_PROOF_SHA,64*1024)
+    if (image_identity.get("status")!="ARCHIVE_CONFIG_HASH_MATCHES_DOCKER_LOAD_LINUX_AMD64_AL2023"
+            or image_identity.get("archive")!={"path":"evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar","bytes":IMAGE_BYTES,"sha256":IMAGE_SHA}
+            or image_identity.get("image_config")!={"bytes":4197,"sha256":IMAGE_CONFIG_SHA,"image_id":IMAGE_ID,"os":"linux","architecture":"amd64","rootfs_layer_count":4}
+            or image_identity.get("os_release",{}).get("version_id")!="2023"
+            or image_identity.get("os_release",{}).get("platform_id")!="platform:al2023"):
+        raise Refusal("IMAGE_CONFIG_PROOF_BINDING")
     proof,raw=read_json(IMAGE_PROOF,IMAGE_PROOF_SHA)
     image=[x for x in proof.get("objects",[]) if x.get("sha256")==IMAGE_SHA]
     if (proof.get("status")!="BOTH_INPUT_OBJECTS_CONDITIONAL_WRITE_FULL_GET_VERIFIED" or len(image)!=1

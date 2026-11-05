@@ -11,7 +11,14 @@
   },
   "image_archive": {
     "bytes": 120753664,
-    "image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+    "identity_proof": {
+      "architecture": "amd64",
+      "config_sha256": "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+      "os": "linux",
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",
+      "sha256": "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b"
+    },
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
     "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
   },
   "lambda_invoked": false,
@@ -42,7 +49,8 @@
     "The overlay archive contains 599 files and 40 directories. Its normalized inventory is used for extraction checks; the staged overlay-files.sha256.json remains the byte-identical original 156215-byte manifest.",
     "The workflow is a noncanonical candidate and remains inactive; exact root input and execution reviews are required before a future run.",
     "No Lambda or data-query path exists in this candidate. Existing orchestrator caps remain fixed.",
-    "The full-archive SHA pins are supplemented by the recorded outer central-directory layout. Native ELFs are extracted only from the nested TAR after its exact inventory ledger verifies."
+    "The full-archive SHA pins are supplemented by the recorded outer central-directory layout. Native ELFs are extracted only from the nested TAR after its exact inventory ledger verifies.",
+    "Image id is the hash of the single config blob named by Docker manifest.json and matches the recorded docker load output; inspect additionally requires linux/amd64."
   ],
   "overlay_archive": {
     "archive_bytes": 22739791,
@@ -114,7 +122,7 @@
     "execution_allowed": false,
     "fixture_timeout_seconds": 300,
     "helper_rlimit_as_bytes": 41943040,
-    "image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
     "memory_bytes": 201326592,
     "network": "none",
     "pids": 96,

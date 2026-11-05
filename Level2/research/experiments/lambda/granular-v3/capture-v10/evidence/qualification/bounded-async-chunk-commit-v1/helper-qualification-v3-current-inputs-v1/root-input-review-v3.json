@@ -5,6 +5,14 @@
     "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/provided-al2023-linux-amd64-v1.tar",
     "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
   },
+  "al2023_image_identity_proof": {
+    "architecture": "amd64",
+    "config_sha256": "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "os": "linux",
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",
+    "sha256": "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b"
+  },
   "build_manifest": {
     "bytes": 16770,
     "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-native-inputs-v1/native-build-manifest-v1.json",
@@ -12,7 +20,7 @@
   },
   "build_manifest_sha256": "654a841d3de2062d03e9c51e80e2f05e2d6ee611d36bbdd3dd4fe6808603a8d8",
   "campaign_admission": false,
-  "candidate_sha256": "909e430c463ad262596fea166c77a5370f1d19c41edfa99bc4df7940926a4b14",
+  "candidate_sha256": "faef92e68488ca9b06938122edfa26a8da1955c71247396bd274ee1df20dee9d",
   "execution_allowed": true,
   "fixture_source": {
     "bytes": 55243,
