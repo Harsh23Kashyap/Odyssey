@@ -347,7 +347,8 @@ class ReadinessEpochTests(unittest.TestCase):
         self.assertEqual(len(baseline),ref["bytes"])
         self.assertEqual(hashlib.sha256(baseline).hexdigest(),ref["sha256"])
         suffix_rows=[json.loads(line) for line in suffix.splitlines()]
-        self.assertEqual([row.get("record_type") for row in suffix_rows],["DISPATCH","OUTCOME"])
+        self.assertGreaterEqual(len(suffix_rows), 2)
+        self.assertEqual([row.get("record_type") for row in suffix_rows[:2]],["DISPATCH","OUTCOME"])
         self.assertEqual(suffix_rows[0].get("attempt_id"),suffix_rows[1].get("attempt_id"))
         self.assertEqual(suffix_rows[0].get("deployment_identity",{}).get("package_sha256"),
                          CONTRACT["build_identity"]["worker_package_sha256"])

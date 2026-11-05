@@ -1072,6 +1072,38 @@ def current_status(root, config):
 
 def dispatch(args, root, config, directory):
     command = args.command
+    if getattr(args, 'hosted_native_evidence', None):
+        if command not in ('verify-local', 'build'):
+            raise ValueError('HOSTED_NATIVE_EVIDENCE_COMMAND_INVALID')
+        if args.reuse_identical_native_tests or args.reuse_identical_worker:
+            raise ValueError('HOSTED_ADOPTION_AND_HISTORICAL_REUSE_MUTUALLY_EXCLUSIVE')
+        if not args.hosted_native_evidence_sha256 or not args.hosted_native_review or not args.hosted_native_review_sha256:
+            raise ValueError('HOSTED_ADOPTION_EXPLICIT_PATH_AND_SHA_REQUIRED')
+        candidate_dir = root / 'python/hosted_native_adoption'
+        expected = {'hosted_adoption_execution_candidate.py': 'dfe7e0e51fae06349971442cecddcc39e467107cac0f87b987b09c3741402ed2', 'verify_local_hosted_candidate.py': '8392a252693a23d006bcf5c90dcd255e0beb74834152ad4fda79e796e2a84207', 'hosted_native_adoption_candidate.py': 'a9058d7dcc7ef38d5d15f09b4b12865f9621e202fd722cab40b850da32cdd17a', 'hosted_packaging_candidate.py': '614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4', 'adoption-pins-v1.json': '17021a860eadb119d88fa3647bf6f4a390eba5ec1b5dd69b1caa13e1c9430e27'}
+        for name, expected_sha in expected.items():
+            path = candidate_dir / name
+            if path.is_symlink() or not path.is_file() or digest(path) != expected_sha:
+                raise ValueError('HOSTED_ADOPTION_IMPLEMENTATION_CHANGED:' + name)
+        original_pins = root / 'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/adoption-pins-v1.json'
+        if original_pins.is_symlink() or not original_pins.is_file() or digest(original_pins) != expected['adoption-pins-v1.json']:
+            raise ValueError('HOSTED_ADOPTION_ORIGINAL_PINS_CHANGED')
+        def bound_ref(path, expected_sha):
+            relative = Path(path)
+            if relative.is_absolute() or '..' in relative.parts:
+                raise ValueError('HOSTED_ADOPTION_REFERENCE_PATH')
+            actual = root / relative
+            if actual.is_symlink() or not actual.is_file() or digest(actual) != expected_sha:
+                raise ValueError('HOSTED_ADOPTION_REFERENCE_SHA')
+            return {'path': str(relative), 'sha256': expected_sha, 'bytes': actual.stat().st_size}
+        contract_ref = bound_ref(args.hosted_native_evidence, args.hosted_native_evidence_sha256)
+        review_ref = bound_ref(args.hosted_native_review, args.hosted_native_review_sha256)
+        sys.path.insert(0, str(candidate_dir))
+        if command == 'verify-local':
+            from verify_local_hosted_candidate import verify_local_hosted
+            return verify_local_hosted(root, directory, contract_ref, review_ref)
+        from hosted_adoption_execution_candidate import publish_build_opt_in
+        return publish_build_opt_in(root, directory, contract_ref, review_ref)
     if command in ('model-inputs4','model-freeze4','model-report4','model-replay4','model-refit4'):
         from model_production_adapter.operations_hook import execute
         return execute(args, root, config, directory, require_gate, verify_sources)
@@ -1324,6 +1356,10 @@ def main(argv=None):
                         help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
     parser.add_argument('--reuse-identical-worker', action='store_true',
                         help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
+    parser.add_argument('--hosted-native-evidence', type=Path)
+    parser.add_argument('--hosted-native-evidence-sha256')
+    parser.add_argument('--hosted-native-review', type=Path)
+    parser.add_argument('--hosted-native-review-sha256')
     parser.add_argument('--proof', type=Path); parser.add_argument('--unseal-receipt', type=Path)
     args = parser.parse_args(raw); root = args.root.resolve(); config = configuration(root)
     if args.model_runbook and root != ROOT.resolve():raise ValueError('SCHEMA4_FRONTDOOR_CONTROLLER_ROOT_MISMATCH')

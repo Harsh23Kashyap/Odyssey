@@ -25,14 +25,14 @@ class ExecutionTests(unittest.TestCase):
   memory={"worker_fixed_heap_bytes":16777216,"worker_producer_arena_bytes":4194304,"helper_rlimit_as_bytes":41943040,"helper_rust_global_alloc_cap_bytes":32505856,"shared_ring_mapping_bytes":1052672,"ring_slots":4096,"ring_record_bytes":176,"trace_protocol_version":1,"producer_wait_ms":100}
   c={"source_manifest_sha256":m.a.SOURCE_SHA,"phase_b_full_artifact_proof":proof,"fresh_freeze":freeze,"source_manifest":source,"staged_elfs":staged,"license":lic,"launcher_source":csource,"packaging_recipe":self.ref(r,"recipe",recipe),"raw_zip_path":"raw","verified_source_identity_sha256":"c"*64,"historical_mac_toolchain_provenance":[],"bootstrap_build_profile":profile,"extension_build_profile":dict(profile,opt_level="z"),"remote_trace_memory_identity":memory}
   cr=self.ref(r,"contract",c);packages=m.pack.package_bytes(bodies);expected=[{"name":n,"bytes":len(data),"sha256":m.pack.sha(data)} for n,data in packages.items()]
-  review={"status":"ROOT_APPROVED_HOSTED_NATIVE_ADOPTION","contract_sha256":cr["sha256"],"phase_b_full_artifact_proof_sha256":proof["sha256"],"source_manifest_sha256":m.a.SOURCE_SHA,"production_memory_scope_proven":True,"expected_packages":expected}
+  review={"status":"ROOT_APPROVED_HOSTED_NATIVE_BUILD_PREPARATION","scope":"PREPARE_HOSTED_BUILD_NO_DEPLOYMENT","combined_scope_admitted":False,"deployment_allowed":False,"contract_sha256":cr["sha256"],"phase_b_full_artifact_proof_sha256":proof["sha256"],"source_manifest_sha256":m.a.SOURCE_SHA,"production_memory_scope_proven":False,"expected_packages":expected}
   return cr,self.ref(r,"review",review)
  def test_full_isolated_execution_packages_manifest_receipt(self):
   with tempfile.TemporaryDirectory() as d:
    r=Path(d)/"root";r.mkdir();cr,rr=self.fixture(r);out=Path(d)/"output"
    with patch.object(m.a,"inspect",return_value={"source":{"members":24408}}):result=m.execute(r,cr,rr,out)
-   self.assertFalse(result["published_gate"]);self.assertTrue((out/"evidence/build/manifest.json").is_file())
-   manifest=json.loads((out/"evidence/build/manifest.json").read_text());self.assertEqual(manifest["build_mode"],"ADOPTED_VERIFIED_HOSTED_NATIVE_ARTIFACTS");self.assertEqual(manifest["build_toolchain"],{"platform":"linux"});self.assertFalse((r/"evidence/build/manifest.json").exists())
+   self.assertFalse(result["published_gate"]);self.assertFalse(result["campaign_admission"]);self.assertTrue((out/"evidence/build/manifest.json").is_file())
+   manifest=json.loads((out/"evidence/build/manifest.json").read_text());self.assertEqual(manifest["build_mode"],"ADOPTED_VERIFIED_HOSTED_NATIVE_ARTIFACTS");self.assertEqual(manifest["build_toolchain"],{"platform":"linux"});self.assertFalse((r/"evidence/build/manifest.json").exists());self.assertFalse((r/"evidence/gates").exists());self.assertFalse((out/"evidence/gates").exists());self.assertFalse((out/"evidence/qualification/telemetry-allocation-x86.json").exists())
    import sys
    sys.path.insert(0,str(Path(__file__).resolve().parents[4]/"python"))
    from controller import build_artifact_path
@@ -49,6 +49,12 @@ class ExecutionTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    r=Path(d);cr,rr=self.fixture(r);c=json.loads((r/"contract").read_text());proof=self.ref(r,"partial",{"full_get_verified":False,"phase_b_complete":False});c["phase_b_full_artifact_proof"]=proof
    with self.assertRaisesRegex(m.a.Refused,"PHASE_B_INCOMPLETE"):m.phase_b_authority(r,c,{})
+ def test_deployment_or_memory_claim_review_refused(self):
+  with tempfile.TemporaryDirectory() as d:
+   r=Path(d);cr,rr=self.fixture(r);c=json.loads((r/"contract").read_text());review=json.loads((r/"review").read_text())
+   for field,value in (("scope","DEPLOY"),("production_memory_scope_proven",True),("combined_scope_admitted",True),("deployment_allowed",True)):
+    bad=dict(review);bad[field]=value
+    with self.assertRaisesRegex(m.a.Refused,"ROOT_BUILD_ONLY_REVIEW"):m.phase_b_authority(r,c,bad)
  def test_campaign_output_and_wrong_review_refused(self):
   with tempfile.TemporaryDirectory() as d:
    r=Path(d);cr,rr=self.fixture(r)
