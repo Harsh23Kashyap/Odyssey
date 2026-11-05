@@ -1,4 +1,4 @@
-name: Reviewed hosted synthetic probe build
+name: Reviewed hosted rich pressure probe build
 on:
   push:
     branches:
@@ -31,9 +31,11 @@ jobs:
           sparse-checkout: |
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-derivation-root-review-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/remote_trace_probe.rs
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/independent-derivation-review-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/root-headroom-review-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/source/warm_protocol_probe.rs
       - name: Prepare only unused ephemeral runner SDK headroom
         run: python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py --receipt "$RUNNER_TEMP/hosted-sdk-headroom.json"
       - name: Validate the selected prior run identifier
@@ -142,14 +144,14 @@ jobs:
           (temp/"native-disk-preflight.json").write_text(json.dumps(row,sort_keys=True,indent=2)+"\n")
           print("ACTUAL_DISK_PREFLIGHT_RECORDED",usage.free)
           PY
-      - name: Build the separately reviewed synthetic probe
+      - name: Build the separately reviewed rich pressure probe
         env:
           REVIEW_SHA: ${{ vars.PROBE_BUILD_EXECUTION_REVIEW_SHA256 }}
         run: |
           set +x
-          root=evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6
+          root=evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1
           test -n "$REVIEW_SHA"
-          python3 "$root/probe_build_runner_v6.py" --source-root "$RUNNER_TEMP/verified-source" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-response "$RUNNER_TEMP/source-response.json" --source-verification "$RUNNER_TEMP/input-verification.json" --toolchain-root "$RUNNER_TEMP/edinburgh-granular-v3-toolchain" --output "$RUNNER_TEMP/native-output" --execution-review "$root/root-execution-review-v1.json" --execution-review-sha256 "$REVIEW_SHA"
+          python3 "$root/probe_build_runner_v7.py" --source-root "$RUNNER_TEMP/verified-source" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-response "$RUNNER_TEMP/source-response.json" --source-verification "$RUNNER_TEMP/input-verification.json" --toolchain-root "$RUNNER_TEMP/edinburgh-granular-v3-toolchain" --output "$RUNNER_TEMP/native-output" --execution-review "$root/root-build-execution-review-v1.json" --execution-review-sha256 "$REVIEW_SHA"
       - name: Sanitize raw GET headers before artifact packaging
         if: always()
         env:
@@ -175,7 +177,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: hosted-synthetic-probe-${{ github.run_id }}
+          name: hosted-rich-pressure-probe-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/hosted-native-result.tar.gz
             ${{ runner.temp }}/hosted-native-result-package.json

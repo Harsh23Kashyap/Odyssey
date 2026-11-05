@@ -1,0 +1,31 @@
+{
+  "campaign_admission": false,
+  "derived": {
+    "bytes": 7008,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/remote_trace_probe.rs",
+    "sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7"
+  },
+  "lambda_invoked": false,
+  "original": {
+    "bytes": 7049,
+    "path": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/source/warm_protocol_probe.rs",
+    "sha256": "f9915cf63a6250342d02d94d35a2a1a8689b35c8dd565d6a44d0a2685983bad8"
+  },
+  "overlay_path": "src/bin/remote_trace_probe.rs",
+  "production_source_modified": false,
+  "replacements": [
+    {
+      "from": "../../../source/src/worker_chunk_ipc.rs",
+      "occurrences": 1,
+      "to": "../worker_chunk_ipc.rs"
+    },
+    {
+      "from": "../../../source/src/bin/worker_remote_trace.rs",
+      "occurrences": 1,
+      "to": "worker_remote_trace.rs"
+    }
+  ],
+  "schema": "rich-pressure-probe-path-only-derivation-v1",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "status": "DERIVED_NOT_BUILT_NOT_ADMITTED"
+}
