@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NOT_ACTIVATED",
+  "old_launch_v1_preserved": true,
+  "required_after_terminal": [
+    "Pin actual rich run/head/artifactID/SHA/bytes and fullS3GET proof",
+    "Record exact outer ZIP entry layout and full nestedSHA/allmemberledger, probeELF identity, smoke receipt identity",
+    "Issue root-reviewed rich-probe-archive-layout-v1.json",
+    "Update pressure binding supplemental3 to currentCargo/lock +derived4d68 richsource",
+    "Update pressure v2 verifier probeidentity only from actualbuildproof",
+    "Replace downloader probe object key/size/SHA/etag with reviewedrich artifact, noC407 fallback",
+    "Issue new review and exactscoped launchv2 workflow"
+  ],
+  "lambda_invoked": false
+}

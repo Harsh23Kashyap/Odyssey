@@ -1,0 +1,89 @@
+{
+  "artifact": {
+    "bytes": 6144046,
+    "id": 13450214103,
+    "sha256": "64fd7c4d20f808983f03d3f9f50cd3062e4d8ea0c7a681d59dd972e1e97650aa"
+  },
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "nested_archive": {
+    "bytes": 854815,
+    "expanded_bytes": 2690758,
+    "ordered_member_ledger_sha256": "34c709afeb21268f54f9651908bc9b584771b09b7616296688f4307a28091b07",
+    "path": "hosted-native-result.tar.gz",
+    "regular_members": 12,
+    "sha256": "abcc6feeb90b562eccf27d4058ed71f2c3360699e12b45a00a042dad532db784"
+  },
+  "probe": {
+    "bytes": 2664176,
+    "member": "native-output/bin/remote-trace-probe",
+    "mode": 493,
+    "sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee",
+    "source_bytes": 7008,
+    "source_sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7"
+  },
+  "review_basis": "Parent root independently verified full raw ZIP and native receipts; this layout only binds archive extraction, never campaign admission",
+  "run_id": 42102905403,
+  "smoke_receipt": {
+    "bytes": 734,
+    "path": "native-output/probe-smoke-receipt.json",
+    "sha256": "a254eee9ca2335f7ecd9feb657e06594cd2f44f62febf5d47831a49a2d982e3d"
+  },
+  "smoke_stdout": {
+    "bytes": 228,
+    "path": "native-output/probe-smoke.stdout.log",
+    "sha256": "9cd09b8bd60f69851aabff9eabd83bf8d4706312e7e312572c8d1d0c4032de31"
+  },
+  "status": "ROOT_REVIEWED_RICH_PRESSURE_PROBE_ARCHIVE",
+  "zip_entries": [
+    {
+      "bytes": 854815,
+      "compressed_bytes": 854815,
+      "crc32": "d00e5ead",
+      "mode": 33188,
+      "path": "hosted-native-result.tar.gz"
+    },
+    {
+      "bytes": 1615,
+      "compressed_bytes": 1615,
+      "crc32": "44eed0d2",
+      "mode": 33152,
+      "path": "hosted-native-result-package.json"
+    },
+    {
+      "bytes": 5282708,
+      "compressed_bytes": 5282708,
+      "crc32": "f9b92f47",
+      "mode": 33188,
+      "path": "input-verification.json"
+    },
+    {
+      "bytes": 326,
+      "compressed_bytes": 326,
+      "crc32": "7821fccf",
+      "mode": 33152,
+      "path": "driver-window.json"
+    },
+    {
+      "bytes": 1320,
+      "compressed_bytes": 1320,
+      "crc32": "9f1aaff7",
+      "mode": 33188,
+      "path": "native-disk-preflight.json"
+    },
+    {
+      "bytes": 1905,
+      "compressed_bytes": 1905,
+      "crc32": "6fc8189d",
+      "mode": 33188,
+      "path": "hosted-sdk-headroom.json"
+    },
+    {
+      "bytes": 349,
+      "compressed_bytes": 349,
+      "crc32": "65862421",
+      "mode": 33152,
+      "path": "source-response.json"
+    }
+  ]
+}

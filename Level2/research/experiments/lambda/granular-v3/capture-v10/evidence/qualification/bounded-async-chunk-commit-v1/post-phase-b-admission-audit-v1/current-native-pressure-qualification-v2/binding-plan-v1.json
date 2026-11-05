@@ -1,0 +1,257 @@
+{
+  "build_manifest": {
+    "path": "evidence/build/manifest.json",
+    "sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17"
+  },
+  "campaign_admission": false,
+  "container_image": {
+    "archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
+  },
+  "counts": {
+    "source_paths": 27,
+    "supplemental_paths": 3
+  },
+  "current_binaries": {
+    "helper": {
+      "bytes": 14408488,
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    "launcher": {
+      "bytes": 23632,
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    },
+    "probe": {
+      "bytes": 2664176,
+      "sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee"
+    },
+    "worker": {
+      "bytes": 86187096,
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    "worker_package": {
+      "bytes": 29822158,
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  },
+  "current_probe_sources": [
+    {
+      "bytes": 2473,
+      "path": "Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "bytes": 119755,
+      "path": "Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 34507,
+      "path": "python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 10285,
+      "path": "python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 49916,
+      "path": "python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "bytes": 20914,
+      "path": "python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 17402,
+      "path": "python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 68783,
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 41773,
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 61388,
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    {
+      "bytes": 93515,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    },
+    {
+      "bytes": 33507,
+      "path": "src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "bytes": 39849,
+      "path": "src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 74431,
+      "path": "src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "bytes": 55719,
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 1343,
+      "path": "src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 6780,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 10341,
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+    },
+    {
+      "bytes": 18297,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "bytes": 29191,
+      "path": "src/resources/target_process.rs",
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+    },
+    {
+      "bytes": 1176,
+      "path": "src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 521,
+      "path": "crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "bytes": 182263,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "bytes": 109,
+      "path": "crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "bytes": 36732,
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 147,
+      "path": "crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "bytes": 35967,
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    }
+  ],
+  "lambda_invoked": false,
+  "pressure_recipe": {
+    "fixture_sha256": "e949a89e4745c1e3c8cc151bdaa3b6b535be73b1a119390886a60f96dc9a9047",
+    "matrix_sha256": "fcb7f9ff0b696028d11597c1eaf0c145b26857e7440c500fc0c086e07c779048"
+  },
+  "probe_archive": {
+    "artifact_id": 13450214103,
+    "bytes": 6144046,
+    "etag": "\"4b1a9706fc21cad8c8aa399c660896a7\"",
+    "full_readback_proof": {
+      "bytes": 1219,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/run-42102905403/s3-full-readback-proof-v1.json",
+      "sha256": "b2f9d4a0c61409a64da8f313bd9e6a793e87626c726b1d6a46a8199fab1c076c"
+    },
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/rich-pressure-probe-results/run-42102905403/artifact-13450214103.zip",
+    "run_id": 42102905403,
+    "sha256": "64fd7c4d20f808983f03d3f9f50cd3062e4d8ea0c7a681d59dd972e1e97650aa",
+    "version_id": null
+  },
+  "probe_source_derivation": {
+    "base_source_path": "src/bin/remote_trace_probe.rs",
+    "base_source_sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f",
+    "build_identity_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/probe-artifact-identity.json",
+    "derived_source_bytes": 7265,
+    "derived_source_origin": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v3/probe/src/bin/remote_trace_probe.rs",
+    "derived_source_sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",
+    "event_count": 50000,
+    "root_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-derivation-root-review-v1.json",
+    "root_review_sha256": "4a66538e2a840deecdb907010cfc265f42426a7ff1643a6155d54a0f68289635"
+  },
+  "rich_probe_derivation": {
+    "actual_archive_layout": {
+      "bytes": 2561,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-archive-layout-v1.json",
+      "sha256": "2277b7861ccba180cf6a3a43d2001fa5a9f2f09e51a26d69c375277f365a2a26"
+    },
+    "actual_extractor_proof": {
+      "bytes": 1951,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-extractor-proof-v1.json",
+      "sha256": "498775398f5f144d95a210177ef95de79683e57636ab92db251c5aef47f8f25b"
+    },
+    "build_proof_pending": false,
+    "native_build_receipt": {
+      "bytes": 3258,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-rich-build-selected-v1/probe-build-receipt.json",
+      "sha256": "76952435521ab600d938c393b64451563766e15d55192786c578d86c082c419d"
+    },
+    "native_smoke_receipt": {
+      "bytes": 734,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-rich-build-selected-v1/probe-smoke-receipt.json",
+      "sha256": "a254eee9ca2335f7ecd9feb657e06594cd2f44f62febf5d47831a49a2d982e3d"
+    },
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/derivation-v1.json",
+    "sha256": "9ccff96c0b3ff759058457b4fa3475502cd5a53067704647378a89fec4a9c20b",
+    "source_sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7"
+  },
+  "schema": "current-native-pressure-binding-plan-v1",
+  "source_freeze": {
+    "sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"
+  },
+  "source_path_count": 27,
+  "status": "CURRENT_SOURCE_BOUND_RICH_PRESSURE_PROBE_BUILT_NOT_ADMITTED",
+  "supplemental_path_count": 3,
+  "supplemental_probe_files": [
+    {
+      "bytes": 2473,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413",
+      "staged_path": "Cargo.toml"
+    },
+    {
+      "bytes": 119755,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b",
+      "staged_path": "Cargo.lock"
+    },
+    {
+      "bytes": 7008,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/src/remote_trace_probe.rs",
+      "sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7",
+      "staged_path": "src/remote_trace_probe.rs"
+    }
+  ]
+}

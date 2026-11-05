@@ -1,0 +1,84 @@
+{
+  "members": [
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "native-output/build.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3258,
+      "mode": 384,
+      "path": "native-output/probe-build-receipt.json",
+      "sha256": "76952435521ab600d938c393b64451563766e15d55192786c578d86c082c419d"
+    },
+    {
+      "bytes": 169,
+      "mode": 384,
+      "path": "native-output/probe-smoke-started.json",
+      "sha256": "8402df576efdf98845df358de598954f4e9b15cdffe85707a2a745d236fab50f"
+    },
+    {
+      "bytes": 228,
+      "mode": 420,
+      "path": "native-output/probe-smoke.stdout.log",
+      "sha256": "9cd09b8bd60f69851aabff9eabd83bf8d4706312e7e312572c8d1d0c4032de31"
+    },
+    {
+      "bytes": 20740,
+      "mode": 420,
+      "path": "native-output/build.stderr.log",
+      "sha256": "1806feec5d1f212b88bd3160bd3ca8587ffc47c368869e4c50ed99c3ee78f0e4"
+    },
+    {
+      "bytes": 452,
+      "mode": 384,
+      "path": "native-output/build-started.json",
+      "sha256": "cd466148616572150f7b863f98b29a6d78b117f7a0e75e3b489b8b30bdb9c1fa"
+    },
+    {
+      "bytes": 191,
+      "mode": 384,
+      "path": "native-output/build-terminal.json",
+      "sha256": "d0befe6b25a923797335c175adca5f18c13952df59dad90aa4ea085bbe7187e3"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "native-output/probe-smoke.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 734,
+      "mode": 384,
+      "path": "native-output/probe-smoke-receipt.json",
+      "sha256": "a254eee9ca2335f7ecd9feb657e06594cd2f44f62febf5d47831a49a2d982e3d"
+    },
+    {
+      "bytes": 600,
+      "mode": 384,
+      "path": "native-output/build-start-intent.json",
+      "sha256": "0116ad0abc7d64ea40a69c9d244424870fa3e83533b672c4869f08c585c02e14"
+    },
+    {
+      "bytes": 210,
+      "mode": 384,
+      "path": "native-output/probe-smoke-start-intent.json",
+      "sha256": "9afc88cb904c27cf8d79f8d069321744d66d261fcc6482e417bf9b7547be5eaf"
+    },
+    {
+      "bytes": 2664176,
+      "mode": 493,
+      "path": "native-output/bin/remote-trace-probe",
+      "sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee"
+    }
+  ],
+  "nested_archive": {
+    "bytes": 854815,
+    "expanded_bytes": 2690758,
+    "ordered_member_ledger_sha256": "34c709afeb21268f54f9651908bc9b584771b09b7616296688f4307a28091b07",
+    "path": "hosted-native-result.tar.gz",
+    "regular_members": 12,
+    "sha256": "abcc6feeb90b562eccf27d4058ed71f2c3360699e12b45a00a042dad532db784"
+  }
+}

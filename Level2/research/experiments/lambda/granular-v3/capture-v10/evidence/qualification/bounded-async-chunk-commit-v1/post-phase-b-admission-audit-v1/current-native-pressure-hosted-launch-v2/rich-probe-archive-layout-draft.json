@@ -1,0 +1,15 @@
+{
+  "status": "AWAITING_ACTUAL_RICH_BUILD_ARTIFACT_ROOT_REVIEW",
+  "run_id": 42102905403,
+  "artifact": null,
+  "zip_entries": [],
+  "nested_archive": null,
+  "probe": {
+    "source_sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7",
+    "source_bytes": 7008,
+    "mode": 493
+  },
+  "smoke_receipt": null,
+  "campaign_admission": false,
+  "smoke_stdout": null
+}

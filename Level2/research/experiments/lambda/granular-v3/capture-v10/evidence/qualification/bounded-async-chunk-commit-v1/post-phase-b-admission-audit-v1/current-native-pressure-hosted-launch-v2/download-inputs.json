@@ -1,0 +1,48 @@
+{
+  "schema": "current-native-pressure-hosted-download-inputs-v1",
+  "objects": [
+    {
+      "secret": "PHASE_B_NATIVE_RESULT_READ_URL",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip",
+      "bytes": 111820620,
+      "etag": "\"f3fb1c28dfc71996019b4534c997ccdf\"",
+      "sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd",
+      "filename": "native-result.zip"
+    },
+    {
+      "secret": "PHASE_B_IMAGE_READ_URL",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "bytes": 120753664,
+      "etag": "\"968c98bc504de51439e04259c930e37d\"",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+      "filename": "image.tar"
+    },
+    {
+      "secret": "PHASE_B_OVERLAY_ARCHIVE_READ_URL",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "bytes": 22739791,
+      "etag": "\"9324e7139354f9d8f26cadcf6deb3081\"",
+      "sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12",
+      "filename": "overlay.tar.gz"
+    },
+    {
+      "secret": "PHASE_B_NATIVE_PACKAGE_READ_URL",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-packages/run-42070439729/artifact-13435447109.zip",
+      "bytes": 35681860,
+      "etag": "\"e0908844a81b30d6b2fa1cdd2195f817\"",
+      "sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+      "filename": "native-package.zip"
+    },
+    {
+      "secret": "PHASE_B_RICH_PROBE_READ_URL",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/rich-pressure-probe-results/run-42102905403/artifact-13450214103.zip",
+      "bytes": 6144046,
+      "etag": "\"4b1a9706fc21cad8c8aa399c660896a7\"",
+      "sha256": "64fd7c4d20f808983f03d3f9f50cd3062e4d8ea0c7a681d59dd972e1e97650aa",
+      "filename": "probe.zip"
+    }
+  ],
+  "total_bytes": 297139981,
+  "lambda_invoked": false,
+  "status": "FIVE_PINNED_CURRENT_INPUTS_WITH_VERIFIED_RICH_PROBE"
+}

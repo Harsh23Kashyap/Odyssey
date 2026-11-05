@@ -1,0 +1,80 @@
+name: Reviewed current native pressure matrix
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-current-native-pressure-rich-v2.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: granular-v3-current-native-pressure
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  pressure:
+    name: pressure-${{ matrix.scenario }}
+    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: [on-warm20, off-warm20, on-fresh1, on-fresh2, off-fresh1, off-fresh2, failure-trace_cap, failure-collector_sink_failure]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/python/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/config/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/src/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/crates/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Cargo.toml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Cargo.lock
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v3/probe/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/setup_read_secrets.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/run-42102905403/s3-full-readback-proof-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/derivation-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/independent-derivation-review-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/remote_trace_probe.rs
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/setup_read_secrets.py
+      - name: Run only reviewed local pressure scenario
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+          REVIEW_SHA: ${{ vars.CURRENT_NATIVE_PRESSURE_V2_REVIEW_SHA256 }}
+          PHASE_B_NATIVE_RESULT_READ_URL: ${{ secrets.PHASE_B_NATIVE_RESULT_READ_URL }}
+          PHASE_B_NATIVE_PACKAGE_READ_URL: ${{ secrets.PHASE_B_NATIVE_PACKAGE_READ_URL }}
+          PHASE_B_IMAGE_READ_URL: ${{ secrets.PHASE_B_IMAGE_READ_URL }}
+          PHASE_B_OVERLAY_ARCHIVE_READ_URL: ${{ secrets.PHASE_B_OVERLAY_ARCHIVE_READ_URL }}
+          PHASE_B_RICH_PROBE_READ_URL: ${{ secrets.PHASE_B_RICH_PROBE_READ_URL }}
+          CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC: ${{ vars.CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC }}
+        run: |
+          set -eu
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2
+          python3 -B "$root/run_hosted_pressure.py" --work "$RUNNER_TEMP/current-pressure-work" --output "$RUNNER_TEMP/current-pressure-results" --scenario "$SCENARIO" --review "$root/root-execution-review-v1.json" --review-sha256 "$REVIEW_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-pressure-${{ matrix.scenario }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-pressure-results/
+          retention-days: 7
+          if-no-files-found: warn
+          compression-level: 0
+
+# Reviewed host UID/GID binding repair; prior failure retained.

@@ -1,0 +1,29 @@
+{
+  "artifact_cache_proof_sha256": "8d620b015f824fce17c80e2b5a1131ab7d1f92257934b5c650121b611f714eea",
+  "artifact_id": 13450214103,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 6144046,
+  "campaign_admission": false,
+  "etag": "\"4b1a9706fc21cad8c8aa399c660896a7\"",
+  "full_get": {
+    "bytes": 6144046,
+    "sha256": "64fd7c4d20f808983f03d3f9f50cd3062e4d8ea0c7a681d59dd972e1e97650aa"
+  },
+  "get_body_elapsed_ns": 11816216167,
+  "get_elapsed_ns": 12219866500,
+  "get_headers_elapsed_ns": 403650333,
+  "get_request_id": "0BR2G9ZRFKDTZYGH",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/rich-pressure-probe-results/run-42102905403/artifact-13450214103.zip",
+  "lambda_invoked": false,
+  "put_performed": true,
+  "put_request_id": "ZSWRVG80J4X00M6Z",
+  "run_conclusion": "success",
+  "run_id": 42102905403,
+  "schema": "rich-pressure-probe-raw-full-s3-readback-v1",
+  "sha256": "64fd7c4d20f808983f03d3f9f50cd3062e4d8ea0c7a681d59dd972e1e97650aa",
+  "source_script_sha256": "e24b5cff6f53773f31af27b0691d81d87a5843742b12823c58e994d0de3093b8",
+  "source_unchanged": true,
+  "status": "FULL_REMOTE_RAW_ARTIFACT_VERIFIED",
+  "utc": "2026-11-05T20:33:44.546153+00:00",
+  "version_id": null
+}
