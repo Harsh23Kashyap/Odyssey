@@ -1,0 +1,12 @@
+{
+  "status": "ACTUAL_SOURCE_SNAPSHOT_SCAN_PASSED",
+  "result": {
+    "availability": "MEASURED",
+    "criterion": "PEM header plus newline, and exact generated test-key bytes/raw JSON-escaped form when available",
+    "found": false,
+    "quarantined_paths": [],
+    "files_scanned": 13,
+    "bytes_scanned": 191823
+  },
+  "query_executed": false
+}

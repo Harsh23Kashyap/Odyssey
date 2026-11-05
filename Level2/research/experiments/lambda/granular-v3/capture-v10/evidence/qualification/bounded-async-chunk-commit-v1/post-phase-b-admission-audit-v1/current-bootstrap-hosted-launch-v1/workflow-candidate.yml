@@ -1,3 +1,4 @@
+# Revision 3: distinguish source-code PEM literals from generated test-key material.
 # Revision 2: include all committed reviewed fixture/reference dependencies.
 name: Current native worker local qualification
 on:

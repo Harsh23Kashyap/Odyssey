@@ -17,8 +17,12 @@ def size(root):
    if p.is_file():total+=p.stat().st_size
   except FileNotFoundError:pass
  return total
-def scan_private_material(root,quarantine):
- markers=(b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----")
+def scan_private_material(root,quarantine,key_material=None):
+ markers=[x+ending for x in (b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----") for ending in (bytes([10]),bytes([13,10]))]
+ if key_material:
+  if len(key_material)>8192:raise ValueError("TEST_TLS_KEY_SIZE_CAP")
+  markers.extend([key_material,key_material.replace(bytes([10]),bytes([92,110]))])
+ tail_size=max(map(len,markers))+1
  found=[];count=0;total=0
  for p in sorted(root.rglob("*")):
   if p.is_symlink():raise ValueError("RESULT_SYMLINK")
@@ -28,11 +32,11 @@ def scan_private_material(root,quarantine):
    for b in iter(lambda:f.read(65536),b""):
     total+=len(b);joined=tail+b
     if any(marker in joined for marker in markers):hit=True
-    tail=joined[-64:]
+    tail=joined[-tail_size:]
   if hit:
    rel=p.relative_to(root);dest=quarantine/rel;dest.parent.mkdir(parents=True,exist_ok=True)
    shutil.move(str(p),str(dest));found.append(str(rel))
- return {"availability":"MEASURED","found":bool(found),"quarantined_paths":found,"files_scanned":count,"bytes_scanned":total}
+ return {"availability":"MEASURED","criterion":"PEM header plus newline, and exact generated test-key bytes/raw JSON-escaped form when available","found":bool(found),"quarantined_paths":found,"files_scanned":count,"bytes_scanned":total}
 def checked(argv,result,label,timeout=60):
  with (result/(label+".stdout.log")).open("wb") as out,(result/(label+".stderr.log")).open("wb") as err:
   r=subprocess.run(argv,stdout=out,stderr=err,timeout=timeout,check=False)
@@ -156,12 +160,13 @@ def execute(stage,source,doc,review):
   if proc is not None and proc.poll() is None:
    try:proc.wait(timeout=10)
    except subprocess.TimeoutExpired:proc.kill();proc.wait(timeout=5)
-  key_deleted=True
+  key_deleted=True;key_material=None
   if tls is not None:
    try:
+    if (tls/"key.pem").is_file() and (tls/"key.pem").stat().st_size<=8192:key_material=(tls/"key.pem").read_bytes()
     (tls/"key.pem").unlink(missing_ok=True);key_deleted=not (tls/"key.pem").exists()
    except OSError:key_deleted=False
-  scan=scan_private_material(result,stage/"quarantined-private-material")
+  scan=scan_private_material(result,stage/"quarantined-private-material",key_material)
 
   status["elapsed_seconds"]=time.monotonic()-start
   status["test_private_key_deleted"]=key_deleted

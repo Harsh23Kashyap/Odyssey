@@ -43,7 +43,7 @@ class ExecutionTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);out=root/"results";out.mkdir()
    (out/"public.txt").write_text("public certificate metadata")
-   (out/"copied-key.txt").write_bytes(b"x"*65530+b"-----BEGIN PRIVATE KEY-----"+b"test-only")
+   (out/"copied-key.txt").write_bytes(b"x"*65530+bytes([10])+b"-----BEGIN PRIVATE KEY-----"+bytes([10])+b"test-only")
    observed=m.scan_private_material(out,root/"private-quarantine")
    self.assertTrue(observed["found"]);self.assertFalse((out/"copied-key.txt").exists())
    self.assertTrue((root/"private-quarantine/copied-key.txt").is_file())
@@ -59,4 +59,18 @@ class ExecutionTests(unittest.TestCase):
   for field in ("trace_complete","resources_complete","archive_complete","final_workspace_cleanup"):
    for unavailable in (None,False,0,1):
     with self.subTest(field=field,value=unavailable),self.assertRaises(ValueError):check({**complete,field:unavailable})
+ def test_source_marker_literal_is_retained_but_known_key_copy_is_quarantined(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);out=root/"results";out.mkdir()
+   (out/"source.py").write_bytes(b'markers=(b"-----BEGIN PRIVATE KEY-----",)')
+   key=b"random-test-key-body-that-must-never-be-exported"
+   (out/"copied-material.bin").write_bytes(b"prefix"+key+b"suffix")
+   observed=m.scan_private_material(out,root/"private",key)
+   self.assertEqual(observed["quarantined_paths"],["copied-material.bin"])
+   self.assertTrue((out/"source.py").is_file())
+ def test_pem_crlf_is_quarantined(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);out=root/"results";out.mkdir()
+   (out/"key").write_bytes(b"-----BEGIN PRIVATE KEY-----"+bytes([13,10])+b"test")
+   self.assertTrue(m.scan_private_material(out,root/"private")["found"])
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,173 @@
+{
+  "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+  "campaign_admission": false,
+  "candidate_manifest_sha256": "6475c34714d90339a6e1838859c2c3872f4e68555474aa9268c4cb2f51f445d9",
+  "checks": {
+    "actual_overlay_proof": {
+      "bytes": 3863,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/overlay-local-validation-v1/overlay-local-extraction-proof-v1.json",
+      "sha256": "ab8f7f4469a077d0a665b3e7ffc4e31e925bf1e98ffe9ef01bd2c0db35c70e7a"
+    },
+    "actual_package_check_action": "30a98456b4a14f38820a244b8d90b9cb",
+    "download_tests_action": "c3c2c141a96e413c9b2a1d1a18b76611",
+    "qualification_tests_action": "402d335e93ac4365a4372da2f0f15b0e",
+    "updated_qualification_tests_action": "79ff59966732474b82b7d9ba3eedd71f"
+  },
+  "coverage": "One current native actual-bootstrap Q6 full-trace correctness fixture; does not establish all eight native categories or campaign admission.",
+  "execution_allowed": true,
+  "files": [
+    {
+      "bytes": 11954,
+      "path": "evidence/build/manifest.json",
+      "sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17"
+    },
+    {
+      "bytes": 156215,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+      "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+    },
+    {
+      "bytes": 2241,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download-inputs.json",
+      "sha256": "6cd201866d97d7cc1cfe70c026c5b9fa7158b3edcb09bb9197dbd61f5ecdfe16"
+    },
+    {
+      "bytes": 3374,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py",
+      "sha256": "690bd244fd758fa1e574ac66422fa959d48143924ed96212a75dfc258b6e89a1"
+    },
+    {
+      "bytes": 23683,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/expected-source-bundle-manifest-v1.json",
+      "sha256": "aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337"
+    },
+    {
+      "bytes": 6865,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/setup_read_secrets.py",
+      "sha256": "7ce1f62970de664fbb135e5df5d3561ac8953a7f0c9a1b72bb48aee90db3471e"
+    },
+    {
+      "bytes": 2857,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py",
+      "sha256": "db4f3bcb16a1a9169b5e304f7993ffa65c99355efc94a0b119254f4dbd9f4828"
+    },
+    {
+      "bytes": 4539,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/test_download_inputs.py",
+      "sha256": "098424f575b6a1bc29235920140574cb3eb8e47d34e1d1284bcebb3b27cd7ef3"
+    },
+    {
+      "bytes": 8612,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml",
+      "sha256": "ea850f48eb669c33088e1dedb540dfea9b4ba9f5d8ec16b1319fed5bac2dd16b"
+    },
+    {
+      "bytes": 6702,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json",
+      "sha256": "6475c34714d90339a6e1838859c2c3872f4e68555474aa9268c4cb2f51f445d9"
+    },
+    {
+      "bytes": 19843,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/current-request-v1.json",
+      "sha256": "6d9d72502ec0ca26f8a1176b409d4e9b19d689c3193197b9826ff15c5f8d6e37"
+    },
+    {
+      "bytes": 12283,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py",
+      "sha256": "bd381d1b03388c118c5e25f604d2ceeda7a2f401c5269c0e20b9c1de2b7c1453"
+    },
+    {
+      "bytes": 43747,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/full_bootstrap_container-runtime-v4.py",
+      "sha256": "a40e99ed6a2a74822d45283dab9800f917287a724380e7b78ed7407ac1a2aec6"
+    },
+    {
+      "bytes": 6506,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py",
+      "sha256": "472c02fa561449c6bd536d2e52a3dcd4e2591ea59908513aa8997b1e1d1775a5"
+    },
+    {
+      "bytes": 24013,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+      "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7"
+    },
+    {
+      "bytes": 4749,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/test_execute_fixture.py",
+      "sha256": "e8d6974a1f893a99334944892182a84e14d9656b60fd935ffa3efe3fb9ee90b1"
+    },
+    {
+      "bytes": 6364,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/test_stage_runtime_inputs.py",
+      "sha256": "f979b3b48bf2008d7c95ac94e82a0d3c6f69bf1c78f58e1d92ab582383ae5d61"
+    },
+    {
+      "bytes": 3771,
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/al2023_target_preflight.py",
+      "sha256": "9aaa9d3a8c9d2aebb0354686ecf727a9af95891e1487907932fab90f499e635c"
+    },
+    {
+      "bytes": 43424,
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py",
+      "sha256": "e2aa035a97a9616a78786cc643a5efb65801065124c775ac5fef9961ef3e8921"
+    },
+    {
+      "bytes": 27905,
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py",
+      "sha256": "1f6191087e83f62af6350bfae9282654a91419b458d945f7886d334f88ebcd8a"
+    },
+    {
+      "bytes": 2153,
+      "path": "evidence/references/Q6-SF1.json",
+      "sha256": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173"
+    },
+    {
+      "bytes": 15144192,
+      "path": "evidence/source/freeze.json",
+      "sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"
+    }
+  ],
+  "fixture_timeout_seconds": 600,
+  "host_timeout_minutes": 30,
+  "image_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "lambda_invoked": false,
+  "native_package_archive_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+  "native_result_archive_sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd",
+  "overlay_archive_sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12",
+  "previous_review_sha256": "bf1066bfe4aeda82d60427ea1eb42bc3c75b4671be05c729f0691f6b17a47982",
+  "prior_run_id": 42085879356,
+  "prior_run_query_executed": false,
+  "required_runtime_paths": [
+    "evidence/build/manifest.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download-inputs.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/expected-source-bundle-manifest-v1.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/current-request-v1.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/full_bootstrap_container-runtime-v4.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/al2023_target_preflight.py",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py",
+    "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py",
+    "evidence/references/Q6-SF1.json",
+    "evidence/source/freeze.json"
+  ],
+  "result_threshold_bytes": 134217728,
+  "result_threshold_semantics": "Observed termination threshold; any polling overshoot remains retained and invalidates success.",
+  "runner_sha256": "472c02fa561449c6bd536d2e52a3dcd4e2591ea59908513aa8997b1e1d1775a5",
+  "runner_timeout_seconds": 1200,
+  "runtime_source_verified_at_head": "d9a480ca5210ead75fa32748121376575f3be3a6",
+  "schema": "current-native-bootstrap-execution-review-v1",
+  "scope": "LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY",
+  "sf1_input_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+  "source_bundle_manifest_sha256": "aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337",
+  "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+  "status": "ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP",
+  "superseded_unactivated_review_sha256": "ae32ac6cfff572702f58f2322be35d2545ce5250bddb23450e206bdc6444025b",
+  "utc": "2026-11-05T18:39:08.784617+00:00",
+  "workflow_sha256": "ea850f48eb669c33088e1dedb540dfea9b4ba9f5d8ec16b1319fed5bac2dd16b"
+}
