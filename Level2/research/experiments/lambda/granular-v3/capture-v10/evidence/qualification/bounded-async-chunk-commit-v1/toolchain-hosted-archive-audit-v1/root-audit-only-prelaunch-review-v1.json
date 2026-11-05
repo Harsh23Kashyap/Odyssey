@@ -1,0 +1,30 @@
+{
+  "schema": "root-hosted-archive-audit-prelaunch-review-v1",
+  "utc": "2026-11-05T10:54:05.198337+00:00",
+  "status": "ROOT_APPROVED_VERIFICATION_ONLY_HOSTED_JOB",
+  "files": {
+    "evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7",
+    "evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/test_hosted_audit.py": "08dd921bdeaa0e6b1e22ceb3d5e9a0b4aa4e7d3283c8850100969bf9b94aab80",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/artifact-stream-audit-v1/stream_github_toolchain.py": "299ee962bfe649c81d381c64ec9f6df3a29811d27519217519ae94e1e8218c38",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/expected-installed-executables-v2.json": "eac816c79a24fe09078fa1a9a275a3290532dba4142a4266e8b85225f5dc3e83",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/.github/workflows/edinburgh-granular-v3-toolchain-archive-audit.yml": "264de826e4164810bde6a2038d3a4df381a340fc34451d72fbd3e7616952a4b6"
+  },
+  "test_action": "9e0cb675933043e48c056e8a154a95b3",
+  "tests_passed": 6,
+  "run_id_verified": 41995213269,
+  "artifact_id": 13399244218,
+  "artifact_bytes": 693642301,
+  "artifact_sha256": "48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80",
+  "max_jobs_this_activation": 1,
+  "job_max_minutes": 20,
+  "additional_compute_forecast_usd": 0.12,
+  "forecast_rate_assumption_usd_per_minute": 0.006,
+  "storage_output_cap_bytes": 2097152,
+  "s3_preservation_enabled": false,
+  "s3_urls_supplied": false,
+  "aws_credentials_supplied": false,
+  "lambda_dispatch": false,
+  "campaign_admission": false,
+  "scope": "Full immutable ZIP and inner toolchain verification; small metadata returned. Separate preservation remains pending."
+}

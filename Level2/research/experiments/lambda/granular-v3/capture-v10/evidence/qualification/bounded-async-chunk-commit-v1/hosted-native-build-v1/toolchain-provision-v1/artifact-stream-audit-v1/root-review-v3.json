@@ -1,0 +1,18 @@
+{
+  "status": "ROOT_REVIEWED_CONTROLLER_CACHE_16_MIB",
+  "utc": "2026-11-05T09:00:33.579368+00:00",
+  "source_sha256": "299ee962bfe649c81d381c64ec9f6df3a29811d27519217519ae94e1e8218c38",
+  "test_action": "dbb8cbdcf2964182ac3858fca525e3c4",
+  "tests_passed": 11,
+  "superseded_live_action": "5f4bc776985a4234b1a497bf1d987d11",
+  "observed_progress": {
+    "requested_bytes": 18874605,
+    "requests": 21,
+    "elapsed_seconds": 198
+  },
+  "reason": "Observed range overhead projects beyond unchanged 1800 second audit deadline",
+  "cache_bytes": 16777216,
+  "controller_only": true,
+  "lambda_telemetry_policy_changed": false,
+  "local_full_download": false
+}

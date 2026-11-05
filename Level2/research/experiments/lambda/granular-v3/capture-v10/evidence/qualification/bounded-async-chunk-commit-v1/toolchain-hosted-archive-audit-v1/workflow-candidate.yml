@@ -1,0 +1,53 @@
+name: Candidate hosted toolchain archive audit
+on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-toolchain-archive-audit.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: granular-v3-toolchain-archive-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - name: Start bounded hosted audit clock
+        working-directory: .
+        run: python3 -c 'import time; print(time.monotonic())' > "$RUNNER_TEMP/hosted-audit-start"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify fixed artifact ZIP and full toolchain closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOSTED_TOOLCHAIN_ARCHIVE_PUT_URL: ${{ secrets.HOSTED_TOOLCHAIN_ARCHIVE_PUT_URL }}
+          HOSTED_TOOLCHAIN_ARCHIVE_GET_URL: ${{ secrets.HOSTED_TOOLCHAIN_ARCHIVE_GET_URL }}
+          PRESERVE: "false"
+          PRESERVER_SHA256: ""
+        run: |
+          set +x
+          root=evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1
+          args=(--temp "$RUNNER_TEMP/toolchain-audit-temp" --output "$RUNNER_TEMP/toolchain-audit-results" --start-monotonic "$(cat "$RUNNER_TEMP/hosted-audit-start")")
+          if [ "$PRESERVE" = true ]; then
+            test -n "$PRESERVER_SHA256"
+            args+=(--preserve --preserver-sha256 "$PRESERVER_SHA256")
+          fi
+          python3 -B "$root/hosted_audit.py" "${args[@]}"
+      - name: Upload only bounded audit metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-toolchain-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/toolchain-audit-results/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

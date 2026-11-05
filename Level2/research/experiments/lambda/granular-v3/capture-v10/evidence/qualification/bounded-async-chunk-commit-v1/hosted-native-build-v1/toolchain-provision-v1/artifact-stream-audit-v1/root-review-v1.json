@@ -1,0 +1,26 @@
+{
+  "schema": "root-streaming-toolchain-audit-review-v1",
+  "utc": "2026-11-05T08:45:29.429397+00:00",
+  "status": "ROOT_REVIEWED_READ_ONLY_ARTIFACT_AUDIT",
+  "source_sha256": "af759262bd03a96e6eadd4467379146c0a2c8e872b693ee1d02009f3f072d4d6",
+  "tests_sha256": "e167da005a1fbbc31408de68ad8705d025444ea6a5c26d7ff39cd91798c597e4",
+  "fixture_test_action": "2bd8557e158b4efe800d15326b58d99a",
+  "fixture_tests_passed": 6,
+  "reviewed_before_live_launch": true,
+  "receipt_written_after_live_launch": true,
+  "review_findings": [
+    "Package JSON declared size bounded before allocation",
+    "Embedded archives compared to externally pinned official review",
+    "All installed tool identities checked",
+    "Full tar archive hash and ZIP CRC checked; member ledger hashed in archive order",
+    "No signed URLs or tokens persisted"
+  ],
+  "live_run_id": 41995213269,
+  "artifact_id": 13399244218,
+  "network_deadline_seconds": 1800,
+  "range_cache_bytes": 1048576,
+  "retained_output_cap_bytes": 2097152,
+  "full_local_download": false,
+  "toolchain_admission": false,
+  "lambda_dispatch": false
+}

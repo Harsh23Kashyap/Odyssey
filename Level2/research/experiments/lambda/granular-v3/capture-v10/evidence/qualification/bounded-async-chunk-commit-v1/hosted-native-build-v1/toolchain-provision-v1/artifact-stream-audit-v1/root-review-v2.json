@@ -1,0 +1,19 @@
+{
+  "schema": "root-streaming-toolchain-audit-review-v2",
+  "utc": "2026-11-05T08:56:15.897226+00:00",
+  "status": "ROOT_REVIEWED_BOUNDED_EXACT_RANGE_RETRIES",
+  "source_sha256": "b928e8697f0d66f3b122557274570287df94e54f08ef54476440b80bb730334e",
+  "tests_sha256": "805bac26e2ed34f5f0b06fdf3420f530a1626c307c6186026cac674e894fb92f",
+  "fixture_test_action": "7cc9827c22e54f43862a09d06370d38f",
+  "fixture_tests_passed": 10,
+  "prior_terminal_action": "709d3beff59c4ce1b27dab6b9884585f",
+  "prior_error": "HTTP_RANGE_REQUEST_FAILED",
+  "retries_per_exact_read": 2,
+  "wall_deadline_seconds": 1800,
+  "network_byte_cap": 2147483648,
+  "network_accounting": "Conservative full requested range charged for every attempt; observed returned bytes separate",
+  "local_full_download": false,
+  "retained_output_cap_bytes": 2097152,
+  "lambda_dispatch": false,
+  "toolchain_admission": false
+}
