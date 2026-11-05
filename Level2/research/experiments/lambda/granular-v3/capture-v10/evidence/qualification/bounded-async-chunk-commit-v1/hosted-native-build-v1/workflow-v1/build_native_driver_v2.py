@@ -236,7 +236,7 @@ def validate_toolchain(manifest_path,manifest_sha,review_path,review_sha,probe_f
   "rustc_verbose":probe_fn([tools["rustc"]["path"],"-vV"]),
   "rust_std_libdir":probe_fn([tools["rustc"]["path"],"--print","target-libdir","--target",TARGET]),
   "cargo_channel_package_version":cargo_metadata,
-  "cargo_lambda":probe_fn([tools["cargo_lambda"]["path"],"--version"]),
+  "cargo_lambda":probe_fn([tools["cargo_lambda"]["path"],"lambda","--version"]),
   "zig":probe_fn([tools["zig"]["path"],"version"])}
  rust_libdir=Path(observed["rust_std_libdir"])
  if not rust_libdir.is_dir() or not list(rust_libdir.glob("libstd-*.rlib")): raise DriverError("RUST_STD_TARGET_NOT_INSTALLED")

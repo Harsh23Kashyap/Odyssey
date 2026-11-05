@@ -137,6 +137,8 @@ class CandidateWorkflowTests(unittest.TestCase):
         self.assertNotIn("source.headers",upload)
         self.assertNotIn("test.headers",upload)
         self.assertIn("build_native_driver_v2.py",native)
+        self.assertIn('driver=load("build_native_driver",HERE/"build_native_driver_v2.py")',(HERE/"workflow_gate.py").read_text())
+        self.assertNotIn('driver=load("build_native_driver",HERE/"build_native_driver.py")',(HERE/"workflow_gate.py").read_text())
         self.assertIn("package_results.py",native)
         self.assertIn("provisioned_manifest_sha256",native)
         self.assertIn("PROVISIONED_AWAITING_ROOT_TOOLCHAIN_REVIEW",native)

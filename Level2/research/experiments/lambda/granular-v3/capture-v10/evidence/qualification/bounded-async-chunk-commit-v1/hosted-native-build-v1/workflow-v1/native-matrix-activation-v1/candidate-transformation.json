@@ -1,0 +1,20 @@
+{
+  "aggregate_max_job_minutes": 240,
+  "aws_credentials_on_runner": false,
+  "campaign_admission": false,
+  "candidate_sha256": "4d1d283fa7e9e1e6b2c1056ae61ab16bec55dbc0398eeb790aec6f2fbf277a7d",
+  "fixed_toolchain_run": 41995213269,
+  "job_count": 2,
+  "job_timeout_minutes": 120,
+  "lambda_dispatch_authorized": false,
+  "matrix": [
+    "build",
+    "native-tests"
+  ],
+  "max_parallel": 2,
+  "production_build_authorized": false,
+  "proposed_canonical_path": ".github/workflows/edinburgh-granular-v3-native-build.yml",
+  "schema": "inactive-native-matrix-transformation-v1",
+  "source_sha256": "9988835ec910e88a4953ca583d0cd7769c9c28ae646c4c6c7a96d4941bea11d1",
+  "status": "CANDIDATE_ONLY_NOT_ACTIVATED"
+}

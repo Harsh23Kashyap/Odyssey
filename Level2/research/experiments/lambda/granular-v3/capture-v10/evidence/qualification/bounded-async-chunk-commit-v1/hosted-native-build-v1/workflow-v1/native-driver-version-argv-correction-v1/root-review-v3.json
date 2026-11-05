@@ -1,0 +1,25 @@
+{
+  "schema": "hosted-native-driver-source-review-v3",
+  "utc": "2026-11-05T08:53:59.887674+00:00",
+  "status": "ROOT_REVIEWED_NATIVE_DRIVER_ARGV_CORRECTION",
+  "files": {
+    "build_native_driver_v2.py": "84a595419c0a9d1beaa88e052a7ecccd4a9e0c353fa28163abef658d7b3a5dab",
+    "test_build_native_driver_v2.py": "f273a699e8090d58cf14d6c2c6ec8e4fadbc9f9fdc8d2bf823235c961b185c7d",
+    "workflow_gate.py": "ee8350bef5618fd6340ef83ef39c717327359c7c83c61ee6cba62907780783d5",
+    "test_workflow_candidate.py": "90e69a768697df0ddfd8434f918ceebb5a3c3d9e18ff09511ca634e0d05ef539"
+  },
+  "changes": [
+    "Cargo Lambda version probe uses lambda subcommand",
+    "Workflow gate explicitly selects repaired v2 validator"
+  ],
+  "historical_v1_sources_unchanged": true,
+  "driver_test_action": "f426f6c6cd784ea1820671e9714109d2",
+  "driver_tests_passed": 13,
+  "workflow_candidate_test_action": "f1c125f268b24282b5c56522fc3a7586",
+  "workflow_candidate_tests_passed": 14,
+  "build_profiles_unchanged": true,
+  "admission_bounds_unchanged": true,
+  "actual_toolchain_review_pending": true,
+  "build_dispatched": false,
+  "lambda_invoked": false
+}

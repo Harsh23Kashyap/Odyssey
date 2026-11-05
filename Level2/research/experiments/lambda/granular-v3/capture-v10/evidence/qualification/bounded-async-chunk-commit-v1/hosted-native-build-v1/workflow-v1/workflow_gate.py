@@ -91,7 +91,7 @@ def build(inputs,manifest_path,review_path,manifest_sha,review_sha,provisioned_p
                      ("provisioned_manifest_sha256",t["provisioned_manifest_sha256"]),
                      ("toolchain_manifest_sha256",manifest_sha)):
         if review.get(key)!=want: raise RuntimeError("FINAL_REVIEW_HANDOFF_BINDING:"+key)
-    driver=load("build_native_driver",HERE/"build_native_driver.py")
+    driver=load("build_native_driver",HERE/"build_native_driver_v2.py")
     result=driver.validate_toolchain(manifest_path,manifest_sha,review_path,review_sha)
     return {"toolchain_manifest_sha256":result["manifest_sha256"],"toolchain_review_sha256":result["review_sha256"],
             "provisioned_manifest_sha256":t["provisioned_manifest_sha256"],"toolchain_bundle_sha256":t["toolchain_bundle_sha256"]}

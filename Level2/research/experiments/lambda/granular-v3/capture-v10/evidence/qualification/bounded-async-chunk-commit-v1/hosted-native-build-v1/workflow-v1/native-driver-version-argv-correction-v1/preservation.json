@@ -1,0 +1,16 @@
+{
+  "activation": false,
+  "historical_v1_modified": false,
+  "originals": [
+    {
+      "path": "build_native_driver_v2.py",
+      "sha256": "2ef970ac8438c707e74f1e6b829ad4db00ef68869b74ca7713371d329031ee53"
+    },
+    {
+      "path": "test_build_native_driver_v2.py",
+      "sha256": "008c1702f7914d00f3ff08081bd63b9a6fad2de162b3c84223e050b33b7a9939"
+    }
+  ],
+  "schema": "native-driver-version-argv-correction-v1",
+  "status": "V2_CORRECTED_APPROVAL_PENDING"
+}

@@ -72,7 +72,9 @@ class DriverTests(unittest.TestCase):
     if role=="rustc" and argv[1]=="--version": return versions["rustc"]
     if role=="rustc" and argv[1]=="-vV": return "rustc "+versions["rustc"]+"\\nhost: x86_64-unknown-linux-gnu"
     if role=="rustc" and argv[1]=="--print": return str(rustlib)
-    if role=="cargo_lambda": return versions["cargo_lambda"]
+    if role=="cargo_lambda":
+     self.assertEqual(argv[1:],["lambda","--version"])
+     return versions["cargo_lambda"]
     if role=="zig": return versions["zig"]
     raise AssertionError(argv)
    checked=driver.validate_toolchain(mp,msha,rpfile,sha(rpfile),probe_fn=probe)
