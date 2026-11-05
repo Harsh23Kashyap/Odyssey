@@ -1,0 +1,9 @@
+{
+  "status": "ROOT_STATUS_ONLY_TOOLCHAIN_HANDOFF_ISSUED",
+  "original_pending_sha256": "1fe9770fccfb430a1f04f2e7a36099648fdf3fd9869a64dcccb314d497e3fd5e",
+  "final_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+  "review_sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa",
+  "workflow_inputs_sha256": "e35ed137904a5c36fcffe8be2bfdc2e038a57759c184a0938d4348d53daf2a9d",
+  "audit_run": 42014621892,
+  "lambda_invoked": false
+}

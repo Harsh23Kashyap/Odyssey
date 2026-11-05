@@ -1,0 +1,90 @@
+{
+  "archive_bytes": 693641552,
+  "archive_sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f",
+  "archives": {
+    "edinburgh-granular-v3-toolchain/archives/cargo.archive": {
+      "bytes": 11154668,
+      "mode": 292,
+      "path": "edinburgh-granular-v3-toolchain/archives/cargo.archive",
+      "sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266"
+    },
+    "edinburgh-granular-v3-toolchain/archives/cargo_lambda.archive": {
+      "bytes": 14391998,
+      "mode": 292,
+      "path": "edinburgh-granular-v3-toolchain/archives/cargo_lambda.archive",
+      "sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d"
+    },
+    "edinburgh-granular-v3-toolchain/archives/rust-std.archive": {
+      "bytes": 29740704,
+      "mode": 292,
+      "path": "edinburgh-granular-v3-toolchain/archives/rust-std.archive",
+      "sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82"
+    },
+    "edinburgh-granular-v3-toolchain/archives/rustc.archive": {
+      "bytes": 80188348,
+      "mode": 292,
+      "path": "edinburgh-granular-v3-toolchain/archives/rustc.archive",
+      "sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d"
+    },
+    "edinburgh-granular-v3-toolchain/archives/zig.archive": {
+      "bytes": 49086504,
+      "mode": 292,
+      "path": "edinburgh-granular-v3-toolchain/archives/zig.archive",
+      "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c"
+    }
+  },
+  "artifact_bytes": 693642301,
+  "artifact_id": 13399244218,
+  "artifact_sha256": "48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80",
+  "auditor_sha256": "299ee962bfe649c81d381c64ec9f6df3a29811d27519217519ae94e1e8218c38",
+  "campaign_admission": false,
+  "expanded_bytes": 1789322093,
+  "expected_manifest_sha256": "eac816c79a24fe09078fa1a9a275a3290532dba4142a4266e8b85225f5dc3e83",
+  "head_sha": "065d616e4ecc68e8ec0861197de08e114d7f387d",
+  "lambda_invoked": false,
+  "local_zip_downloaded_on_hosted_runner_only": true,
+  "member_ledger_encoding": "one canonical sorted compact JSON row plus LF in tar order; row keys path bytes sha256 mode",
+  "ordered_member_ledger_sha256": "9db91a818d314aee6a84ad6f37d82b17f0c2dba206a74a91e09321cf5561f008",
+  "package": {
+    "archive_bytes": 693641552,
+    "archive_sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f",
+    "campaign_admission": false,
+    "elapsed_seconds": 91,
+    "lambda_invoked": false,
+    "package_exit_code": 0,
+    "recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+    "schema": "hosted-toolchain-provision-job-output-v1",
+    "status": "PACKAGE_READY_FOR_ROOT_REVIEW"
+  },
+  "recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+  "regular_member_count": 15037,
+  "run_id": 41995213269,
+  "schema": "hosted-toolchain-local-zip-audit-v1",
+  "status": "STREAMED_TOOLCHAIN_IDENTITIES_VERIFIED_PENDING_ROOT_REVIEW",
+  "tools": {
+    "cargo": {
+      "bytes": 42865872,
+      "mode": 493,
+      "path": "edinburgh-granular-v3-toolchain/bin/cargo",
+      "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+    },
+    "cargo_lambda": {
+      "bytes": 34800448,
+      "mode": 493,
+      "path": "edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+      "sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b"
+    },
+    "rustc": {
+      "bytes": 646032,
+      "mode": 493,
+      "path": "edinburgh-granular-v3-toolchain/bin/rustc",
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+    },
+    "zig": {
+      "bytes": 164675136,
+      "mode": 493,
+      "path": "edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+      "sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee"
+    }
+  }
+}

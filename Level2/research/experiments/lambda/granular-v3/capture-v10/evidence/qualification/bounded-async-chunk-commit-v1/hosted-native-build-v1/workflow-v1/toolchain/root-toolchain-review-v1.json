@@ -1,0 +1,52 @@
+{
+  "schema": "hosted-native-build-linux-toolchain-review-v1",
+  "status": "ROOT_APPROVED_HOSTED_NATIVE_BUILD_TOOLCHAIN",
+  "utc": "2026-11-05T10:59:08.432979+00:00",
+  "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+  "host_target": "x86_64-unknown-linux-gnu",
+  "official_pins": {
+    "channel_manifest_bytes": 857570,
+    "channel_manifest_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+    "linux_tool_pins_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
+    "rust_pins_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e"
+  },
+  "tools": {
+    "cargo": {
+      "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+      "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+      "bytes": 42865872,
+      "version": "1.96.0 (30a34c682 2026-05-25)"
+    },
+    "cargo_lambda": {
+      "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+      "sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+      "bytes": 34800448,
+      "version": "1.9.2"
+    },
+    "rustc": {
+      "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/rustc",
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+      "bytes": 646032,
+      "version": "1.96.0 (ac68faa20 2026-05-25)"
+    },
+    "zig": {
+      "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+      "sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+      "bytes": 164675136,
+      "version": "0.14.1"
+    }
+  },
+  "toolchain_bundle_sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f",
+  "provisioned_manifest_sha256": "1fe9770fccfb430a1f04f2e7a36099648fdf3fd9869a64dcccb314d497e3fd5e",
+  "verified_hosted_audit_run": 42014621892,
+  "verified_audit_sha256": "20f6df0e65b8a7f2a3ff85c7bc37fea29a09dc3ce184a51d876ddc7659ee1e0a",
+  "provision_run": 41995213269,
+  "original_artifact_id": 13399244218,
+  "original_zip_sha256": "48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80",
+  "reviewed_regular_members": 15037,
+  "reviewed_expanded_bytes": 1789322093,
+  "manifest_transition": "Only status JSON string bytes changed; all remaining source bytes preserved",
+  "scope": "Native release/test qualification builds only; no benchmark admission",
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

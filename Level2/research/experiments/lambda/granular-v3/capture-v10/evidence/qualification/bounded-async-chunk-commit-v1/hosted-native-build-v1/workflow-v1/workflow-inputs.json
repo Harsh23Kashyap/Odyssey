@@ -59,20 +59,20 @@
       "version_id": null
     }
   },
-  "status": "REVIEWED_SOURCE_INPUTS_TOOLCHAIN_REVIEW_PENDING",
+  "status": "REVIEWED_SOURCE_INPUTS_AND_TOOLCHAIN",
   "toolchain": {
     "fixed_install_prefix": ".hosted-native-toolchain",
     "install_prefix": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain",
     "provision_recipe_review_path": "toolchain-provision-v1/root-provision-recipe-approval-v1.json",
     "provision_recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
     "provisioned_manifest_path": "toolchain-manifest.json",
-    "provisioned_manifest_sha256": null,
-    "status": "ROOT_REVIEW_PENDING",
-    "toolchain_bundle_sha256": null,
+    "provisioned_manifest_sha256": "1fe9770fccfb430a1f04f2e7a36099648fdf3fd9869a64dcccb314d497e3fd5e",
+    "status": "ROOT_REVIEWED_TOOLCHAIN",
+    "toolchain_bundle_sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f",
     "toolchain_manifest_path": "toolchain/root-reviewed-toolchain-manifest-v1.json",
-    "toolchain_manifest_sha256": null,
+    "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
     "toolchain_root_review_path": "toolchain/root-toolchain-review-v1.json",
-    "toolchain_root_review_sha256": null,
+    "toolchain_root_review_sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa",
     "toolchain_tar_path": "toolchain/toolchain-bundle.tar.gz"
   },
   "workflow_policy": {

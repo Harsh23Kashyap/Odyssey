@@ -14,20 +14,45 @@ installer=module("install_supplement",HERE/"install_supplement.py")
 bundle=module("verify_bundle",HERE/"verify_bundle.py")
 
 class CandidateWorkflowTests(unittest.TestCase):
-    def test_current_provision_design_passes_but_native_build_stays_gated(self):
+    def test_reviewed_provision_design_rejects_unbound_native_build_hashes(self):
         inputs=gate.candidate()
         gate.provision(inputs,BASE/"toolchain-provision-v1/root-provision-recipe-approval-v1.json")
         with self.assertRaisesRegex(RuntimeError,"FINAL_TOOLCHAIN_REVIEW_PENDING_OR_MISMATCH"):
             gate.build(inputs,Path("/missing"),Path("/missing"),"a"*64,"b"*64,Path("/missing"))
 
-    def test_current_toolchain_final_review_is_explicitly_pending(self):
-        inputs=json.loads((HERE/"workflow-inputs.json").read_text())
+    def test_current_toolchain_final_review_binds_actual_hosted_archive(self):
+        inputs=json.loads((HERE/"workflow-inputs.json").read_bytes())
         t=inputs["toolchain"]
-        self.assertEqual(t["status"],"ROOT_REVIEW_PENDING")
-        self.assertIsNone(t["toolchain_bundle_sha256"])
-        self.assertIsNone(t["provisioned_manifest_sha256"])
-        self.assertIsNone(t["toolchain_manifest_sha256"])
-        self.assertIsNone(t["toolchain_root_review_sha256"])
+        self.assertEqual(t["status"],"ROOT_REVIEWED_TOOLCHAIN")
+        for key in ("toolchain_bundle_sha256","provisioned_manifest_sha256","toolchain_manifest_sha256","toolchain_root_review_sha256"):
+            self.assertRegex(t[key],r"^[0-9a-f]{64}$")
+        final_raw=(HERE/t["toolchain_manifest_path"]).read_bytes()
+        review_raw=(HERE/t["toolchain_root_review_path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(final_raw).hexdigest(),t["toolchain_manifest_sha256"])
+        self.assertEqual(hashlib.sha256(review_raw).hexdigest(),t["toolchain_root_review_sha256"])
+        final=json.loads(final_raw); review=json.loads(review_raw)
+        self.assertEqual(review["status"],"ROOT_APPROVED_HOSTED_NATIVE_BUILD_TOOLCHAIN")
+        for key in ("toolchain_bundle_sha256","provisioned_manifest_sha256","toolchain_manifest_sha256"):
+            self.assertEqual(review[key],t[key])
+        audit_root=BASE.parent/"toolchain-hosted-archive-audit-v1/run-42014621892"
+        audit=json.loads((audit_root/"audit.json").read_bytes())
+        pending_raw=(audit_root/"selected/edinburgh-granular-v3-toolchain/toolchain-manifest.json").read_bytes()
+        pending=json.loads(pending_raw)
+        self.assertEqual(hashlib.sha256(pending_raw).hexdigest(),t["provisioned_manifest_sha256"])
+        self.assertTrue(gate.validate_manifest_transition(pending,final))
+        self.assertEqual({k:v for k,v in pending.items() if k!="status"},{k:v for k,v in final.items() if k!="status"})
+        self.assertEqual(audit["schema"],"hosted-toolchain-local-zip-audit-v1")
+        self.assertEqual(audit["status"],"STREAMED_TOOLCHAIN_IDENTITIES_VERIFIED_PENDING_ROOT_REVIEW")
+        self.assertEqual(audit["run_id"],41995213269)
+        self.assertEqual(audit["artifact_id"],13399244218)
+        self.assertEqual(audit["head_sha"],"065d616e4ecc68e8ec0861197de08e114d7f387d")
+        self.assertEqual(audit["artifact_sha256"],"48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80")
+        self.assertEqual(audit["artifact_bytes"],693642301)
+        self.assertEqual(audit["archive_sha256"],t["toolchain_bundle_sha256"])
+        self.assertEqual(audit["archive_bytes"],693641552)
+        self.assertEqual(audit["regular_member_count"],15037)
+        self.assertEqual(audit["expanded_bytes"],1789322093)
+        self.assertFalse(audit["campaign_admission"]); self.assertFalse(audit["lambda_invoked"])
         self.assertEqual(inputs["workflow_policy"]["native_tests_timeout_seconds"],5400)
         self.assertEqual(t["provisioned_manifest_path"],"toolchain-manifest.json")
         self.assertEqual(t["toolchain_manifest_path"],"toolchain/root-reviewed-toolchain-manifest-v1.json")
