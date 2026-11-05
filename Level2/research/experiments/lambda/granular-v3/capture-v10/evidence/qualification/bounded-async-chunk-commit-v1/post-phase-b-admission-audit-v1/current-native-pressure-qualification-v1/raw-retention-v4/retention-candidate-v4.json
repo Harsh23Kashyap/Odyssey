@@ -65,24 +65,19 @@
   "candidate_workflow_path": "workflow-candidate-v4.yml",
   "files": [
     {
-      "bytes": 15982,
-      "path": "retain_pressure_artifacts_v4.py",
-      "sha256": "0d0154c10c607088b28023722be5afc49307e8e82ff59f6ffa4156d2894a7d68"
-    },
-    {
-      "bytes": 3551,
-      "path": "test_retainer_v4.py",
-      "sha256": "afcfb87948a1e9958d3080782903dd398956b91fdd2414728486344a01b80df7"
-    },
-    {
-      "bytes": 2291,
-      "path": "workflow-candidate-v4.yml",
-      "sha256": "a1e1bbeb010bd9c71199d8b6a5663c2ba4339ede6105299aa09128db5d134e93"
-    },
-    {
       "bytes": 5649,
       "path": "artifact-pins-v4.json",
       "sha256": "9002a73f943c3074c97ed34cec6e2a1ad5117eef49bb03f48c9dea7d60481dac"
+    },
+    {
+      "bytes": 427,
+      "path": "artifact-pins.json",
+      "sha256": "cd5370cdbff1e5c37808c78a264352e44c41e20e5c55b047f88cd839a3fc51e9"
+    },
+    {
+      "bytes": 5960,
+      "path": "github-artifacts-response-v4.json",
+      "sha256": "6f53b9a498affee3480ff34e64a4f71f0daf229a893e428d01d41a217cd07aa8"
     },
     {
       "bytes": 12651,
@@ -90,9 +85,14 @@
       "sha256": "3a4d2387989f77b61335861facb31e80c7423674d1c6af6330b10cbdbd14d612"
     },
     {
-      "bytes": 5960,
-      "path": "github-artifacts-response-v4.json",
-      "sha256": "6f53b9a498affee3480ff34e64a4f71f0daf229a893e428d01d41a217cd07aa8"
+      "bytes": 2291,
+      "path": "history/workflow-candidate-v4-skipped-granular-v4.yml",
+      "sha256": "a1e1bbeb010bd9c71199d8b6a5663c2ba4339ede6105299aa09128db5d134e93"
+    },
+    {
+      "bytes": 336,
+      "path": "history/workflow-candidate-v4-skipped-history.json",
+      "sha256": "a28958ffd3f8ff0ea4243da0ab64e25c5454f5e9eeda2b84d28db84b5a5836e1"
     },
     {
       "bytes": 6720,
@@ -110,14 +110,24 @@
       "sha256": "34c031e7f321c6785f140e67fdf2d68ea1a4f11f2e5a99ed749971d2bd0e8019"
     },
     {
-      "bytes": 427,
-      "path": "artifact-pins.json",
-      "sha256": "cd5370cdbff1e5c37808c78a264352e44c41e20e5c55b047f88cd839a3fc51e9"
+      "bytes": 15982,
+      "path": "retain_pressure_artifacts_v4.py",
+      "sha256": "0d0154c10c607088b28023722be5afc49307e8e82ff59f6ffa4156d2894a7d68"
     },
     {
       "bytes": 635,
       "path": "root-review-draft-v4.json",
       "sha256": "366485e2e180eaf5bd3dd4695429673adccc14e1cdfae0a43815444641e14583"
+    },
+    {
+      "bytes": 4185,
+      "path": "test_retainer_v4.py",
+      "sha256": "a1eb1ce48d885a1d6e2a38ad892e8ef63c6362ef9dcc9dbaa55b57f4d43ec31f"
+    },
+    {
+      "bytes": 2291,
+      "path": "workflow-candidate-v4.yml",
+      "sha256": "ecc2ac4f0201fcaa4e824b97cbb78dd7cd727e8b2b76ac260a3ceab2aaae7a10"
     }
   ],
   "github_api_response_sha256": {
@@ -156,6 +166,14 @@
       "CURRENT_PRESSURE_RAW_V4_PUT_URLS_JSON",
       "CURRENT_PRESSURE_RAW_V4_GET_URLS_JSON"
     ]
+  },
+  "root_review_binding": {
+    "active_workflow_sha256": "a8b0cd670b419b2b24bc136a120ec548465d344fb64eda019bc262e5e51c9f52",
+    "bytes": 844,
+    "path": "root-review-v4.json",
+    "regression_receipt": "237d9ae8e2b1451b9fe194110048cee7",
+    "sha256": "34c67d4644687c203e839fbbf13560541d0ed7026a52d839a605777c7bf08203",
+    "status": "ROOT_APPROVED_CURRENT_PRESSURE_RAW_RETENTION_V4"
   },
   "root_review_draft_path": "root-review-draft-v4.json",
   "run": {

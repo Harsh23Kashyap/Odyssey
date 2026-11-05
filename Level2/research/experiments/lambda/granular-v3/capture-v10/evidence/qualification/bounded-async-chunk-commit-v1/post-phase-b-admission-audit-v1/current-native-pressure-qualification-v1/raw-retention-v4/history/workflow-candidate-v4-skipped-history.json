@@ -1,0 +1,7 @@
+{
+  "bytes": 2291,
+  "original_path": "workflow-candidate-v4.yml",
+  "path": "workflow-candidate-v4-skipped-granular-v4.yml",
+  "reason": "Preserve pre-correction workflow candidate after root identified incorrect granular-v4 project path replacements.",
+  "sha256": "a1e1bbeb010bd9c71199d8b6a5663c2ba4339ede6105299aa09128db5d134e93"
+}

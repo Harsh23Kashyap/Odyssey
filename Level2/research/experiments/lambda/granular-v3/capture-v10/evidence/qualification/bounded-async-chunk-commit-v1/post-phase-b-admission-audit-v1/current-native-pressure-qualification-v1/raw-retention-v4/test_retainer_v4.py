@@ -18,6 +18,16 @@ class PressureRetentionCandidateTests(unittest.TestCase):
    with self.subTest(path=path.name):
     json.loads(path.read_text())
 
+ def test_workflow_targets_current_granular_v3_project_and_branch(self):
+  workflow=(HERE/"workflow-candidate-v4.yml").read_text()
+  project="Level2/research/experiments/lambda/granular-v3/capture-v10"
+  branch="refs/heads/codex/lambda-granular-v3-r10"
+  sparse="/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/"
+  self.assertIn("working-directory: "+project,workflow)
+  self.assertIn(branch,workflow)
+  self.assertIn(sparse,workflow)
+  self.assertNotIn("granular-v4",workflow)
+
  def test_terminal_run_metadata_is_exactly_eight_pinned_artifacts(self):
   self.assertEqual(self.pins["run"]["id"],42106583159)
   self.assertEqual(self.pins["run"]["head_sha"],"2c52f1ac9a2db0c36b1686417314e2be15be3bdd")

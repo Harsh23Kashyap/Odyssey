@@ -12,10 +12,10 @@ concurrency:
   cancel-in-progress: false
 defaults:
   run:
-    working-directory: Level2/research/experiments/lambda/granular-v4/capture-v10
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
 jobs:
   retain:
-    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v4-r10' }}
+    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /Level2/research/experiments/lambda/granular-v4/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/
       - name: Retain exact run 42106583159 artifact ZIPs
         env:
           GH_TOKEN: ${{ github.token }}
