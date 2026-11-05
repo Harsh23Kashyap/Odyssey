@@ -1,0 +1,28 @@
+{
+  "status": "DRAFT_NOT_EXECUTABLE",
+  "execution_authorized": false,
+  "native_verifier_pending": true,
+  "full_archive_closure_pending": true,
+  "controller_patches": {
+    "python/campaign.py": {
+      "before_sha256": "6630c07c046007f6b73e616a43c273a6df32e19699e814308f8f6384ab88856b",
+      "after_sha256": "65501b1700364b41bee2aece4352daee320474080e684100cfaffb39ea4201dd"
+    },
+    "python/current_native_qualification_transition.py": {
+      "before": null,
+      "after_sha256": "ef2dfbb276a77c695f62eeae1f4efc09eb227752429ed167f57fbfd9c9c60eed"
+    }
+  },
+  "note": "No active file changed. Final exact source/build rows and root-reviewed native qualification/full-S3 proofs required before binding REVIEW_SHA256. No automatic admission.",
+  "activation": "Dedicated root review file existence selects strict successor route; absence preserves old path. No configuration edit.",
+  "binding_design": "Pin pre-successor parent-native-authority SHA only. Authority binds existing native qualification/verifier/full-S3 closure/runtime records, exact campaign before/after bytes and normalized gate source. Only exact single AUTHORITY_SHA256 literal is normalized; no other byte excluded. Authority contains no successor freeze/build identity. Gate's actual post-pin bytes must appear exactly in successor freeze. Successor descriptor is untrusted and cannot change authority proof refs or patches. Build has only deterministic source SHA/parent SHA/authority provenance rekey; all other fields identical.",
+  "authority_status": "PENDING_ROOT_REVIEW_NO_PIN",
+  "normalized_gate_sha256": "ef2dfbb276a77c695f62eeae1f4efc09eb227752429ed167f57fbfd9c9c60eed",
+  "actual_archive_status": "ALL_EIGHT_RAW_ARCHIVES_FULL_S3_READBACK_VERIFIED",
+  "complete_verify_tests": {
+    "count": 18,
+    "action": "6a55f6f79db04fd2b4ff3805b9a387ee",
+    "loads_mocked": false,
+    "parent_pin_values_unchanged": true
+  }
+}

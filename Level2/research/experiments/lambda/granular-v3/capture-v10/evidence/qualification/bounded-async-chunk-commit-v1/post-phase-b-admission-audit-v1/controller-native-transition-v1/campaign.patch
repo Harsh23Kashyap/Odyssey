@@ -1,0 +1,13 @@
+--- a/python/campaign.py
++++ b/python/campaign.py
+@@ -788,6 +788,10 @@
+ 
+ 
+ def require_telemetry_allocation_qualification(root, allocation):
++    import current_native_qualification_transition as transition
++    if (Path(root) / transition.REVIEW_PATH).is_file():
++        transition.verify(root, allocation)
++        return
+     root = Path(root).resolve()
+     expected_receipt = allocation.get('qualification_receipt_path')
+     if expected_receipt != 'evidence/qualification/telemetry-allocation-x86.json':
