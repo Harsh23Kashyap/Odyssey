@@ -251,6 +251,7 @@
     "pids": 96,
     "tmpfs_bytes": 100663296
   },
+  "prior_preflight_failure_run": 42097560047,
   "raw_results_threshold_bytes": 536870912,
   "regression_receipt": "a9f94926ce7944d1a1dc7581731f2b73",
   "reviewed_utc": "2026-11-05T19:48:17.791867+00:00",
@@ -264,5 +265,5 @@
     "total_bytes": 67108864,
     "worker_fixed_bytes": 16777216
   },
-  "workflow_sha256": "cc4e6bbed5de3bf92c57032a8b322e62c7be48da55791bd2df8ccbd582aa112f"
+  "workflow_sha256": "6ecd8ba4900a3f33baa7fea12287b4dfea0ef49eed5c967ed41ef2f84763fd7c"
 }
