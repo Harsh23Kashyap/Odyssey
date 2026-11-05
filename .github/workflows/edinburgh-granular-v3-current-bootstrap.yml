@@ -1,0 +1,83 @@
+name: Current native worker local qualification
+on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-current-bootstrap.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: current-native-bootstrap-qualification
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Level2/research/experiments/lambda/granular-v3/capture-v10/python
+            Level2/research/experiments/lambda/granular-v3/capture-v10/config
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/references/Q6-SF1.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/selected-files.sha256.json
+      - name: Verify host and reviewed execution file
+        env:
+          REVIEW_SHA: ${{ vars.CURRENT_BOOTSTRAP_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          sudo -n true
+          test "$(sudo -n docker info --format '{{.Architecture}}')" = x86_64
+          test -n "$REVIEW_SHA"
+          printf '%s  %s\n' "$REVIEW_SHA" evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json | sha256sum -c -
+          python3 -B -c 'import json,hashlib;from pathlib import Path;r=Path.cwd();d=json.loads(Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json").read_text());assert d["status"]=="ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP" and d["execution_allowed"] is True;rows=d["files"];required=["evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/current-request-v1.json", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/full_bootstrap_container-runtime-v4.py"]+["evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download-inputs.json", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/expected-source-bundle-manifest-v1.json", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json", "evidence/source/freeze.json", "evidence/build/manifest.json", "evidence/references/Q6-SF1.json", "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py", "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py", "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/al2023_target_preflight.py"];assert len({x["path"] for x in rows})==len(rows) and set(required).issubset({x["path"] for x in rows});[(None if not Path(x["path"]).is_absolute() and ".." not in Path(x["path"]).parts and (r/x["path"]).is_file() and not (r/x["path"]).is_symlink() and (r/x["path"]).stat().st_size==x["bytes"] and hashlib.sha256((r/x["path"]).read_bytes()).hexdigest()==x["sha256"] else (_ for _ in ()).throw(ValueError("REVIEWED_SOURCE_CHANGED"))) for x in rows];print("ROOT_REVIEW_FILE_CLOSURE_VERIFIED")'
+      - name: Download and fully verify exact qualification inputs
+        env:
+          PHASE_B_NATIVE_RESULT_READ_URL: ${{ secrets.PHASE_B_NATIVE_RESULT_READ_URL }}
+          PHASE_B_NATIVE_PACKAGE_READ_URL: ${{ secrets.PHASE_B_NATIVE_PACKAGE_READ_URL }}
+          PHASE_B_IMAGE_READ_URL: ${{ secrets.PHASE_B_IMAGE_READ_URL }}
+          PHASE_B_OVERLAY_ARCHIVE_READ_URL: ${{ secrets.PHASE_B_OVERLAY_ARCHIVE_READ_URL }}
+          PHASE_B_SF1_LINEITEM_READ_URL: ${{ secrets.PHASE_B_SF1_LINEITEM_READ_URL }}
+          CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC: ${{ vars.CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC }}
+        run: |
+          set -eu
+          set +x
+          python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py --stage-root "$RUNNER_TEMP/current-bootstrap-stage-v1"
+      - name: Stage exact current frozen Python and configuration
+        run: |
+          set -eu
+          python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py --source-root "$PWD" --output "$RUNNER_TEMP/current-bootstrap-stage-v1/source-bundle"
+          test "$(sha256sum "$RUNNER_TEMP/current-bootstrap-stage-v1/source-bundle/selected-files.sha256.json" | cut -d ' ' -f 1)" = aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337
+      - name: Verify candidate before execution
+        run: |
+          set -eu
+          python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py --stage-root "$RUNNER_TEMP/current-bootstrap-stage-v1" --source-root "$PWD"
+      - name: Run reviewed local actual worker fixture
+        run: |
+          set -eu
+          sudo -n env PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=0 python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py --stage-root "$RUNNER_TEMP/current-bootstrap-stage-v1" --source-root "$PWD" --execute --root-review evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-bootstrap-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-bootstrap-stage-v1/results
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
