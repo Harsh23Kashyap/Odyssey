@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,pathlib; print(pathlib.Path(\".cargo/config.toml\").read_text()); f=json.loads(pathlib.Path(\"evidence/source/freeze.json\").read_text()); print(\"FREEZE_KEYS\",list(f)); print(\"FREEZE_HEAD\",json.dumps({k:v for k,v in f.items() if k not in (\"members\",\"files\",\"entries\")},sort_keys=True)[:2500]); forkey=next((k for k in (\"members\",\"files\",\"entries\") if isinstance(f.get(k),list)),None); print(\"MEMBER_FIELD\",forkey,\"COUNT\",len(f.get(forkey,[])) if forkey else None); print(\"SAMPLE\",json.dumps((f.get(forkey) or [])[:3],sort_keys=True)[:2500])"
+  ],
+  "completed_utc_ns": 1793879419075139000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8f9e5f86a44b4daeec6cdb37ff820cda9e66bf4858a11865b9d16bd1f69a0fd2"
+}

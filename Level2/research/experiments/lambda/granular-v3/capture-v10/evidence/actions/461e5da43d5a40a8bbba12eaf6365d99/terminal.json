@@ -1,0 +1,23 @@
+{
+  "action_id": "461e5da43d5a40a8bbba12eaf6365d99",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; s=Path(\"python/archive.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(309,380)]; [print(f\"{i+1}: {s[i]}\") for i in range(380,430)]"
+  ],
+  "completed_utc_ns": 1793879749599133000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 32405042,
+  "error": {
+    "message": "Command '['python3', '-B', '-c', 'from pathlib import Path; s=Path(\"python/archive.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(309,380)]; [print(f\"{i+1}: {s[i]}\") for i in range(380,430)]']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879749565834000,
+  "status": "FAILED",
+  "why": "inspect remaining source_paths return and source freeze schema version hooks"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "INTEGRATED_PENDING_REMOTE_ROOT_REVIEW_BINDINGS",
+  "inputs_v2_sha256": "773027f5866e187961e5d25d2c2ed637657a6e9580bf7afa1229784ac762f0e2",
+  "canonical_sha256": "f42e28f4a4ab5d25636fb12ac1de3ab1aad65eaebb2b211a35ff0abdf6b1c21c",
+  "unresolved_fields": [
+    "source archive key/etag",
+    "source audit/review SHA",
+    "supplement key/etag/review/proof SHA"
+  ],
+  "no_push": true,
+  "lambda_invoked": false
+}

@@ -1,0 +1,56 @@
+{
+  "checked_file_bytes": 392362464,
+  "checksum_entries_declared": 21302,
+  "declared_hash_or_freeze_hash_mismatches": [],
+  "declared_present_but_excluded_count": 4,
+  "declared_present_but_excluded_from_freeze": [
+    {
+      "bytes": 3159,
+      "declared_sha256": "da9411b2c4db419e0fa39f765ee53b8665b3837fb39827679a53238734a4a1c1",
+      "package": "cc-1.4.5",
+      "path": "vendor/registry-vendored/cc-1.4.5/src/target/apple.rs",
+      "sha256": "da9411b2c4db419e0fa39f765ee53b8665b3837fb39827679a53238734a4a1c1"
+    },
+    {
+      "bytes": 20068,
+      "declared_sha256": "f93008829c57e9da3f5d6ac84643c04d8438a319fe9517533604dfe47e9cb8d7",
+      "package": "cc-1.4.5",
+      "path": "vendor/registry-vendored/cc-1.4.5/src/target/generated.rs",
+      "sha256": "f93008829c57e9da3f5d6ac84643c04d8438a319fe9517533604dfe47e9cb8d7"
+    },
+    {
+      "bytes": 10980,
+      "declared_sha256": "525680a605fb57e038c3103d3efc9201c1af7b99162adf5dbc399da1d5007efe",
+      "package": "cc-1.4.5",
+      "path": "vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs",
+      "sha256": "525680a605fb57e038c3103d3efc9201c1af7b99162adf5dbc399da1d5007efe"
+    },
+    {
+      "bytes": 23079,
+      "declared_sha256": "5ea311fc57b6a6d1aecd7e5433ee5f79b403b58e40be18650fdd81cf514614cb",
+      "package": "cc-1.4.5",
+      "path": "vendor/registry-vendored/cc-1.4.5/src/target/parser.rs",
+      "sha256": "5ea311fc57b6a6d1aecd7e5433ee5f79b403b58e40be18650fdd81cf514614cb"
+    }
+  ],
+  "freeze_artifact_count": 45990,
+  "freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+  "freeze_status": "FROZEN",
+  "freeze_vendor_member_count": 21738,
+  "frozen_vendor_missing_worktree_count": 0,
+  "frozen_vendor_paths_absent_from_worktree": [],
+  "full_ledger": "entries.csv",
+  "invalid_count": 0,
+  "invalid_entries": [],
+  "ledger_bytes": 6605677,
+  "ledger_sha256": "8b32e90c1939965f557bc54fa1ebd39d5facf1f0548f0e3662054c2153a462c3",
+  "mismatch_count": 0,
+  "missing_declared_count": 0,
+  "missing_declared_paths": [],
+  "package_checksum_manifests_scanned": 440,
+  "present_undeclared_and_unfrozen_count": 0,
+  "present_undeclared_and_unfrozen_paths": [],
+  "regular_declared_files_sha256_checked": 21302,
+  "schema": "cargo-vendor-checksum-freeze-audit-v1",
+  "status": "COMPLETE"
+}

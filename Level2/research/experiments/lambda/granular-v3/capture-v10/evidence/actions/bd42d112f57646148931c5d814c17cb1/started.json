@@ -1,0 +1,21 @@
+{
+  "action_id": "bd42d112f57646148931c5d814c17cb1",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_archive.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880028691995000,
+  "status": "STARTED",
+  "why": "run focused archive source-path regression and existing archive test suite"
+}

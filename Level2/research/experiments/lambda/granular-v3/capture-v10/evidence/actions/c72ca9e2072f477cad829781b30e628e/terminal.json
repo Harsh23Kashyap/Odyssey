@@ -1,0 +1,21 @@
+{
+  "action_id": "c72ca9e2072f477cad829781b30e628e",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import hashlib,json; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");\nfor rel in (\"vendor-registry-checksum-audit-v2/summary.json\",\"vendor-registry-checksum-audit-v2/entries.csv\",\"hosted-native-build-v1/source-closure-v2/generation-proof-v2.json\",\"hosted-native-build-v1/source-closure-v2/local-full-archive-proof-v2.json\"):\n p=base/rel; raw=p.read_bytes(); print(rel,len(raw),hashlib.sha256(raw).hexdigest())"
+  ],
+  "completed_utc_ns": 1793880853144874000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 29633084,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793880853114417000,
+  "status": "SUCCEEDED",
+  "why": "cross-check source-closure-v2 pinned audit and proof identities read-only"
+}

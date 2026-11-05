@@ -1,0 +1,17 @@
+test_below_original_start_floor_refused (test_sparse_candidate.HeadroomTests.test_below_original_start_floor_refused) ... ok
+test_fixed_paths_only_no_local_deletion (test_sparse_candidate.HeadroomTests.test_fixed_paths_only_no_local_deletion) ... ok
+test_known_partial_timeout_above_floor_proceeds (test_sparse_candidate.HeadroomTests.test_known_partial_timeout_above_floor_proceeds) ... ok
+test_known_partial_timeout_below_floor_refused (test_sparse_candidate.HeadroomTests.test_known_partial_timeout_below_floor_refused) ... ok
+test_skip_when_enough (test_sparse_candidate.HeadroomTests.test_skip_when_enough) ... ok
+test_target_miss_above_original_floor_accepted (test_sparse_candidate.HeadroomTests.test_target_miss_above_original_floor_accepted) ... ok
+test_wrong_or_symlink_paths_refused (test_sparse_candidate.HeadroomTests.test_wrong_or_symlink_paths_refused) ... ok
+test_disk_receipt_commands_and_order (test_sparse_candidate.Tests.test_disk_receipt_commands_and_order) ... ok
+test_existing_steps_and_bounds_unchanged (test_sparse_candidate.Tests.test_existing_steps_and_bounds_unchanged) ... ok
+test_only_two_control_directories (test_sparse_candidate.Tests.test_only_two_control_directories) ... ok
+test_required_active_control_dependencies (test_sparse_candidate.Tests.test_required_active_control_dependencies) ... ok
+test_transform_deterministic (test_sparse_candidate.Tests.test_transform_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.042s
+
+OK

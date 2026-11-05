@@ -1,0 +1,21 @@
+{
+  "action_id": "5e6c42699f934f628125df15620d2921",
+  "argv": [
+    "python",
+    "-B",
+    "-c",
+    "import boto3,json,hashlib,base64,time,datetime\nfrom pathlib import Path\nfrom botocore.config import Config\nfrom botocore.exceptions import ClientError\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v2/baseline-snapshots-v1\"); row=json.loads((p/\"snapshot-receipt.json\").read_text())\nsession=boto3.Session(profile_name=\"edinburgh-shyam\",region_name=\"us-west-1\");cfg=Config(connect_timeout=5,read_timeout=30,retries={\"total_max_attempts\":1})\nwho=session.client(\"sts\",config=cfg).get_caller_identity()\nif who[\"Account\"]!=\"356764711652\" or who[\"Arn\"]!=\"arn:aws:iam::356764711652:user/harsh\":raise SystemExit(\"IDENTITY_MISMATCH\")\ns3=session.client(\"s3\",config=cfg);proof={\"schema\":\"baseline-manifest-remote-proof-v1\",\"campaign_id\":\"lambda-granular-v3-capture-r10\",\"status\":\"STARTED\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"objects\":[]}\nout=p/\"remote-proof-v1.json\";out.write_text(json.dumps(proof,indent=2)+\"\\n\")\nfor obj in row[\"objects\"]:\n source=Path(obj[\"snapshot\"]); key=\"campaigns/lambda-granular-v3-capture-r10/qualification/baseline-manifest-snapshots-v1/\"+obj[\"sha256\"]+\"/\"+source.name\n item={\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"key\":key,\"sha256\":obj[\"sha256\"],\"bytes\":obj[\"bytes\"],\"status\":\"PUT_PENDING\"};proof[\"objects\"].append(item);out.write_text(json.dumps(proof,indent=2)+\"\\n\")\n try:head=s3.head_object(Bucket=item[\"bucket\"],Key=key,ExpectedBucketOwner=\"356764711652\")\n except ClientError as e:\n  if e.response.get(\"ResponseMetadata\",{}).get(\"HTTPStatusCode\")!=404:raise\n  item[\"status\"]=\"CONDITIONAL_PUT_STARTED\";out.write_text(json.dumps(proof,indent=2)+\"\\n\")\n  with source.open(\"rb\") as body:s3.put_object(Bucket=item[\"bucket\"],Key=key,ExpectedBucketOwner=\"356764711652\",Body=body,ContentLength=obj[\"bytes\"],ContentType=\"application/json\",IfNoneMatch=\"*\",ChecksumSHA256=base64.b64encode(bytes.fromhex(obj[\"sha256\"])).decode())\n  head=s3.head_object(Bucket=item[\"bucket\"],Key=key,ExpectedBucketOwner=\"356764711652\")\n args={\"Bucket\":item[\"bucket\"],\"Key\":key,\"ExpectedBucketOwner\":\"356764711652\",\"IfMatch\":head[\"ETag\"]}\n if head.get(\"VersionId\"):args[\"VersionId\"]=head[\"VersionId\"]\n response=s3.get_object(**args); h=hashlib.sha256();n=0;deadline=time.monotonic()+180\n with response[\"Body\"] as body:\n  for block in iter(lambda:body.read(1048576),b\"\"):\n   if time.monotonic()>deadline:raise SystemExit(\"READBACK_DEADLINE\")\n   h.update(block);n+=len(block)\n   if n>obj[\"bytes\"]:raise SystemExit(\"READBACK_OVERSIZE\")\n if n!=obj[\"bytes\"] or h.hexdigest()!=obj[\"sha256\"] or response[\"ETag\"]!=head[\"ETag\"]:raise SystemExit(\"READBACK_MISMATCH\")\n item.update(status=\"FULL_GET_BYTES_VERIFIED\",etag=response[\"ETag\"],version_id=response.get(\"VersionId\"),get_request_id=response[\"ResponseMetadata\"][\"RequestId\"]);out.write_text(json.dumps(proof,indent=2)+\"\\n\")\nproof[\"status\"]=\"BOTH_BASELINE_MANIFEST_OBJECTS_FULL_REMOTE_READBACK_VERIFIED\";out.write_text(json.dumps(proof,indent=2)+\"\\n\");print(proof[\"status\"])\n"
+  ],
+  "completed_utc_ns": 1793879191472778000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 40682490583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793879150788955000,
+  "status": "SUCCEEDED",
+  "why": "Preserve exact historical baseline manifest bodies on campaign S3 using conditional checksum PUT and identity-bound full GET verification"
+}

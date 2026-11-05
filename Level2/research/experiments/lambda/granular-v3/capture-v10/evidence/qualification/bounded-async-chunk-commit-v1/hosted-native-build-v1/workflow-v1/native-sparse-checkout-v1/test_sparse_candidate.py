@@ -58,6 +58,17 @@ class HeadroomTests(unittest.TestCase):
  def test_below_original_start_floor_refused(self):
   values=iter([5*1024**3,9*1024**3])
   with self.assertRaisesRegex(h.Refusal,"HOSTED_HEADROOM_BELOW_10_GIB"):h.prepare(free=lambda:next(values),remove=lambda a:0,path_factory=FakePath)
+ def test_known_partial_timeout_above_floor_proceeds(self):
+  values=iter([5*1024**3,14*1024**3]);receipts=[]
+  def timeout(argv):raise h.Refusal("SDK_REMOVAL_TIMEOUT")
+  row=h.prepare(free=lambda:next(values),remove=timeout,path_factory=FakePath,persist=lambda r:receipts.append(dict(r)))
+  self.assertEqual(row["cleanup_status"],"PARTIAL_TIMEOUT");self.assertTrue(row["cleanup_performed"]);self.assertFalse(row["cleanup_complete"]);self.assertFalse(row["target_met"]);self.assertEqual(row["status"],"HEADROOM_READY")
+  self.assertTrue(any(r.get("cleanup_status")=="PARTIAL_TIMEOUT" for r in receipts))
+ def test_known_partial_timeout_below_floor_refused(self):
+  values=iter([5*1024**3,9*1024**3]);receipts=[]
+  def timeout(argv):raise h.Refusal("SDK_REMOVAL_TIMEOUT")
+  with self.assertRaisesRegex(h.Refusal,"HOSTED_HEADROOM_BELOW_10_GIB"):h.prepare(free=lambda:next(values),remove=timeout,path_factory=FakePath,persist=lambda r:receipts.append(dict(r)))
+  self.assertEqual(receipts[-1]["cleanup_status"],"PARTIAL_TIMEOUT");self.assertFalse(receipts[-1]["target_met"]);self.assertEqual(receipts[-1]["after_free_bytes"],9*1024**3)
  def test_wrong_or_symlink_paths_refused(self):
   with self.assertRaisesRegex(h.Refusal,"CLEANUP_PATH_NOT_FIXED"):h.prepare(paths=("/tmp/test",))
   with self.assertRaisesRegex(h.Refusal,"CLEANUP_PATH_NONCANONICAL"):h.prepare(path_factory=lambda n:FakePath(n,True))

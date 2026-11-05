@@ -203,5 +203,48 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'SYMLINK'): source_paths(root)
 
 
+    def test_source_paths_preserve_vendor_target_and_exclude_only_cargo_outputs(self):
+        from archive import source_path_policy, source_paths
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / 'Cargo.toml').write_text('[workspace]\nmembers = ["crates/*"]\n')
+            (root / 'target').mkdir()
+            (root / 'target/build-output.o').write_bytes(b'root output')
+            crate = root / 'crates' / 'core'
+            (crate / 'src' / 'target').mkdir(parents=True)
+            (crate / 'Cargo.toml').write_text('[package]\nname = "core"\nversion = "0.1.0"\n')
+            (crate / 'src' / 'target' / 'keep.rs').write_text('pub fn kept() {}\n')
+            (crate / 'target').mkdir()
+            (crate / 'target' / 'build-output.o').write_bytes(b'crate output')
+            (root / 'src' / 'target').mkdir(parents=True)
+            (root / 'src' / 'target' / 'keep.rs').write_text('pub fn kept() {}\n')
+            vendor = root / 'vendor' / 'registry-vendored' / 'sample-1'
+            (vendor / 'src' / 'target').mkdir(parents=True)
+            (vendor / '.cargo-checksum.json').write_text(json.dumps({'files': {'src/target/llvm.rs': 'a' * 64}}))
+            (vendor / 'src' / 'target' / 'llvm.rs').write_text('pub fn llvm() {}\n')
+            (vendor / 'target').mkdir()
+            (vendor / 'target' / 'vendor-output.fixture').write_bytes(b'vendor files are preserved')
+            (root / 'python' / '__pycache__').mkdir(parents=True)
+            (root / 'python' / '__pycache__' / 'ignored.pyc').write_bytes(b'cache')
+            paths = {path.relative_to(root).as_posix() for path in source_paths(root)}
+            self.assertIn('vendor/registry-vendored/sample-1/.cargo-checksum.json', paths)
+            self.assertIn('vendor/registry-vendored/sample-1/src/target/llvm.rs', paths)
+            self.assertIn('vendor/registry-vendored/sample-1/target/vendor-output.fixture', paths)
+            self.assertIn('src/target/keep.rs', paths)
+            self.assertIn('crates/core/src/target/keep.rs', paths)
+            self.assertNotIn('target/build-output.o', paths)
+            self.assertNotIn('crates/core/target/build-output.o', paths)
+            self.assertNotIn('python/__pycache__/ignored.pyc', paths)
+            policy = source_path_policy(root)
+            self.assertEqual(policy['schema'], 'cargo-source-path-policy-v1')
+            self.assertEqual(policy['version'], 1)
+            self.assertIn('target', policy['excluded_cargo_build_roots'])
+            self.assertIn('crates/core/target', policy['excluded_cargo_build_roots'])
+            frozen = freeze_sources(root)
+            receipt = json.loads(frozen.read_text())
+            self.assertEqual(receipt['source_path_policy'], policy)
+            self.assertEqual(verify_sources(root), digest(frozen))
+
+
 if __name__ == '__main__':
     unittest.main()

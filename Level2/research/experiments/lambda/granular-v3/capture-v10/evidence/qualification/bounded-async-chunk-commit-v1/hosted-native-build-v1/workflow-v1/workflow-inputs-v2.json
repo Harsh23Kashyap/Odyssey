@@ -1,0 +1,96 @@
+{
+  "actions": {
+    "checkout": {
+      "ref": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "release": "v4.2.2"
+    },
+    "download_artifact": {
+      "ref": "018cc2cf5baa6db3ef3c5f8a56943fffe632ef53",
+      "release": "v6.0.0"
+    },
+    "upload_artifact": {
+      "ref": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "release": "root-verified-pinned-revision"
+    }
+  },
+  "aws": {
+    "no_aws_credentials": true,
+    "permissions": [
+      "read-only presigned S3 GET URLs for the two fixed reviewed objects; no AWS access keys or session credentials"
+    ],
+    "region": "us-west-1",
+    "source_url_secret": "HOSTED_NATIVE_SOURCE_READ_URL",
+    "test_supplement_url_secret": "HOSTED_NATIVE_TEST_SUPPLEMENT_READ_URL"
+  },
+  "native_test_supplement": {
+    "archive": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 14847,
+      "etag": "\"87afb3afd2f8e5924179a98330d1cbb0\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8/native-test-supplement.tar.gz",
+      "sha256": "be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8",
+      "version_id": null
+    },
+    "manifest_path": "native-test-supplement-v2/test-supplement-manifest.json",
+    "manifest_sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111",
+    "member_count": 3,
+    "remote_proof_path": "native-test-supplement-v2/remote-proof-v2.json",
+    "remote_proof_sha256": "d24364494430dd21297879e055f16533620ef0a9e44fb2029cd6673bb9454679",
+    "review_path": "native-test-supplement-v2/root-test-supplement-review-v2.json",
+    "review_sha256": "0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f",
+    "source_bytes": 56328
+  },
+  "schema": "hosted-native-build-workflow-inputs-v2",
+  "source": {
+    "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+    "candidate_manifest_path": "source-closure-v2/candidate-manifest-v2.json",
+    "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+    "expected_members": 24408,
+    "expected_source_bytes": 438547105,
+    "historical_freeze_complete_build_closure": false,
+    "historical_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+    "independent_remote_audit_path": "source-closure-v2/source-audit-v2.json",
+    "independent_remote_audit_sha256": "2c09bc47097db9cbffeb50840465df84a01e4c80b8cb948600360b14970c0a6c",
+    "root_input_review_path": "source-closure-v2/root-source-input-review-v2.json",
+    "root_input_review_sha256": "747a2313fef37194ffd5f209ef950ff70390752eb861089898bcb038695e18c5",
+    "source_archive": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 70805521,
+      "etag": "\"970c76b48cbddae72e709de49cd34425\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026.tar.gz",
+      "sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026",
+      "version_id": null
+    }
+  },
+  "status": "REVIEWED_CORRECTED_SOURCE_INPUTS_AND_TOOLCHAIN",
+  "toolchain": {
+    "fixed_install_prefix": ".hosted-native-toolchain",
+    "install_prefix": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain",
+    "provision_recipe_review_path": "toolchain-provision-v1/root-provision-recipe-approval-v1.json",
+    "provision_recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+    "provisioned_manifest_path": "toolchain-manifest.json",
+    "provisioned_manifest_sha256": "1fe9770fccfb430a1f04f2e7a36099648fdf3fd9869a64dcccb314d497e3fd5e",
+    "status": "ROOT_REVIEWED_TOOLCHAIN",
+    "toolchain_bundle_sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f",
+    "toolchain_manifest_path": "toolchain/root-reviewed-toolchain-manifest-v1.json",
+    "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+    "toolchain_root_review_path": "toolchain/root-toolchain-review-v1.json",
+    "toolchain_root_review_sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa",
+    "toolchain_tar_path": "toolchain/toolchain-bundle.tar.gz"
+  },
+  "workflow_policy": {
+    "approval_status": "ROOT_APPROVED_PRELAUNCH_WORKFLOW",
+    "artifact_retention_days": 7,
+    "campaign_admission": false,
+    "cost_forecast_path": "cost-envelope-v3.json",
+    "cost_forecast_sha256": "71384e6cab5e539fbac0aef03385dbfbfe13fc7a99a3195dea60ce13490409d7",
+    "lambda_invoked": false,
+    "max_job_minutes": 120,
+    "native_tests_result": "NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD",
+    "native_tests_timeout_seconds": 5400,
+    "protected_branch_variable": "NATIVE_BUILD_PROTECTED_BRANCH",
+    "provisioning_job_timeout_minutes": 45,
+    "release_build_result": "BUILT_NOT_DEPLOYED",
+    "release_build_timeout_seconds": 5100
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import hashlib,json; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");\nfor rel in (\"vendor-registry-checksum-audit-v2/summary.json\",\"vendor-registry-checksum-audit-v2/entries.csv\",\"hosted-native-build-v1/source-closure-v2/generation-proof-v2.json\",\"hosted-native-build-v1/source-closure-v2/local-full-archive-proof-v2.json\"):\n p=base/rel; raw=p.read_bytes(); print(rel,len(raw),hashlib.sha256(raw).hexdigest())"
+  ],
+  "completed_utc_ns": 1793880853144168000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "20f73ec825bd15862e62c9d7b2a56522dc51289b1bcec5578c4ea1ee8d123212"
+}

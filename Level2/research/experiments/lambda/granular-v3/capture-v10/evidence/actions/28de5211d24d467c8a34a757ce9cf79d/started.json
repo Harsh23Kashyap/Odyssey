@@ -1,0 +1,16 @@
+{
+  "action_id": "28de5211d24d467c8a34a757ce9cf79d",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import hashlib,importlib.util,io,json,time\nfrom pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2');spec=importlib.util.spec_from_file_location(\"full_source_v2\",p/\"stream_source_bundle_v2.py\");g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)\nmanifest=json.loads((p/\"candidate-manifest-v2.json\").read_bytes())\nclass CappedBytesIO(io.BytesIO):\n def write(self,b):\n  if self.tell()+len(b)>128*1024**2:raise ValueError(\"COMPRESSED_RAM_CAP\")\n  return super().write(b)\nt=time.monotonic();buffer=CappedBytesIO()\ng.write_tar(Path.cwd(),manifest,buffer)\nn=buffer.tell();compressed_sha=hashlib.sha256(buffer.getbuffer()).hexdigest();buffer.seek(0)\nresult=g.verify_archive_stream(buffer,manifest)\nresult.update({\"schema\":\"source-closure-v2-local-complete-archive-proof-v1\",\"archive_sha256\":compressed_sha,\"archive_bytes\":n,\"manifest_sha256\":hashlib.sha256((p/\"candidate-manifest-v2.json\").read_bytes()).hexdigest(),\"compressed_ram_cap_bytes\":128*1024**2,\"archive_written_to_disk\":False,\"elapsed_seconds\":time.monotonic()-t,\"source_manifest_historical_baseline_incomplete\":True,\"cloud_calls\":False})\n(p/\"local-full-archive-proof-v2.json\").write_bytes(g.canon(result))\nprint(json.dumps(result,indent=2))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880155580639000,
+  "status": "STARTED",
+  "why": "Stream actual complete corrected source archive through bounded controller RAM and independently verify all 24408 members and all 440 archived Cargo checksum maps without local archive storage"
+}

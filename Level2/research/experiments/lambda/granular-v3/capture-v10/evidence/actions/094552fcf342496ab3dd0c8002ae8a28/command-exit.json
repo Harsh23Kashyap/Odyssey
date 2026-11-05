@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"python/campaign.py\"); s=p.read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(355,405)]; [print(f\"{i+1}: {s[i]}\") for i in range(490,520)]"
+  ],
+  "completed_utc_ns": 1793879794566019000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ae01b2c9e48cfbf74fe54fc252b933a4206f5efe92083f2d292f1f22a32b5eac"
+}

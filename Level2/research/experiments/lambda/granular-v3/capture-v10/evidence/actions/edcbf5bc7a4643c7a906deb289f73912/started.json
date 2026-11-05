@@ -1,0 +1,16 @@
+{
+  "action_id": "edcbf5bc7a4643c7a906deb289f73912",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1\"); p=b/\"workflow-v1/build_native_driver_v3.py\"; s=p.read_text().splitlines(); print(\"DRIVER\"); [print(f\"{i+1}: {s[i]}\") for i in range(160,min(195,len(s)))]; d=b/\"source-closure-v2\"; print(\"SOURCE_DIR_FILES\",[(x.name,x.stat().st_size) for x in d.iterdir() if x.is_file()]); proof=d/\"upload-remote-proof-v2.json\"; print(\"REMOTE_PROOF_EXISTS\",proof.exists());\nif proof.exists():\n raw=proof.read_bytes(); obj=json.loads(raw); print(\"REMOTE_PROOF_SHA\",hashlib.sha256(raw).hexdigest()); print(\"REMOTE_PROOF\",json.dumps(obj,sort_keys=True)[:5000])"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793881874179513000,
+  "status": "STARTED",
+  "why": "inspect native driver v3 source-audit and review input contract plus verified source upload proof"
+}

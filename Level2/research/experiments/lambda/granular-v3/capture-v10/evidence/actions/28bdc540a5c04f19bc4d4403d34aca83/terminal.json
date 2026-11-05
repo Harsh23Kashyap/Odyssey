@@ -1,0 +1,21 @@
+{
+  "action_id": "28bdc540a5c04f19bc4d4403d34aca83",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;s=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/build_native_driver_v2.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(350,425)]"
+  ],
+  "completed_utc_ns": 1793879005623066000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21230625,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793879005600833000,
+  "status": "SUCCEEDED",
+  "why": "inspect bounded native command log filenames before in-memory artifact extraction"
+}

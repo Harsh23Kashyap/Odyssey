@@ -1,0 +1,6 @@
+FREEZE_STATUS FROZEN ARTIFACTS 45990
+VENDOR_FROZEN 21738
+CHECKSUM_FILES 440
+VENDOR_SAMPLE [{"archived_path": "evidence/source/objects/488671a05f8f38c0ef81cbd2759b0f2dc6fb19d24ae2e33cc28e005c3062c968", "bytes": 1166, "path": "vendor/registry-vendored/adler2-2.0.1/.cargo-checksum.json", "sha256": "488671a05f8f38c0ef81cbd2759b0f2dc6fb19d24ae2e33cc28e005c3062c968"}, {"archived_path": "evidence/source/objects/08071a308400282ad18ca2de0df6d1f2dc270475f69aa483740ce311af3f63e0", "bytes": 94, "path": "vendor/registry-vendored/adler2-2.0.1/.cargo_vcs_info.json", "sha256": "08071a308400282ad18ca2de0df6d1f2dc270475f69aa483740ce311af3f63e0"}, {"archived_path": "evidence/source/objects/04fa29ec6eb6b05b706247ecac2cbc7075792dbfcea0bf52715782cf42132e94", "bytes": 2691, "path": "vendor/registry-vendored/adler2-2.0.1/CHANGELOG.md", "sha256": "04fa29ec6eb6b05b706247ecac2cbc7075792dbfcea0bf52715782cf42132e94"}]
+FREEZE_SHA cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76
+CHECKSUM_FILES_ON_DISK 440

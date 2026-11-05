@@ -1,0 +1,21 @@
+{
+  "action_id": "121cf467063a470f880e3f603bf422f6",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,hashlib; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2\");\nfor name in (\"upload_source_v2.py\",\"stream_source_bundle_v2.py\",\"test_source_closure_v2.py\"):\n p=b/name; data=p.read_bytes(); lines=data.decode().splitlines(); print(\"FILE\",name,\"bytes\",len(data),\"sha256\",hashlib.sha256(data).hexdigest(),\"lines\",len(lines)); [print(f\"{i+1}: {line}\") for i,line in enumerate(lines)]"
+  ],
+  "completed_utc_ns": 1793880653671985000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22137875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793880653648653000,
+  "status": "SUCCEEDED",
+  "why": "review source closure v2 uploader and stream generator code without invoking cloud calls"
+}

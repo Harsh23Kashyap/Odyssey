@@ -1,0 +1,120 @@
+1: #!/usr/bin/env python3
+2: """Review-gated Linux x86_64 native build driver; never deploys or invokes Lambda."""
+3: from __future__ import annotations
+4: import argparse, hashlib, importlib.util, json, os, platform, re, shutil, signal, stat, subprocess, sys, tempfile, threading, time
+5: from pathlib import Path, PurePosixPath
+6: 
+7: HERE=Path(__file__).resolve().parent
+8: SOURCE_POLICY_SHA256="3bdbb60f62288fe6ec878cabfb6dcaf85f92c68b1d9cc80063f2feab09dfb48d"
+9: _policy_path=HERE/"source_closure_v2_policy.py"
+10: if hashlib.sha256(_policy_path.read_bytes()).hexdigest()!=SOURCE_POLICY_SHA256: raise RuntimeError("SOURCE_POLICY_SHA")
+11: _policy_spec=importlib.util.spec_from_file_location("corrected_native_source_policy",_policy_path)
+12: _policy=importlib.util.module_from_spec(_policy_spec);_policy_spec.loader.exec_module(_policy)
+13: LINUX_PINS=HERE/"official-linux-tool-pins-v1.json"
+14: RUST_PINS=HERE/"official-rust-linux-pins-v1.json"
+15: RUST_CHANNEL=HERE/"channel-rust-1.96.0.toml"
+16: BASE_FREEZE="cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76"
+17: EXPECTED_COMMIT="a4c9219ddb338da339d20e98e8debee32188b5d2"
+18: EXPECTED_OVERLAYS={
+19:  "crates/granular-trace/src/lib.rs":{"sha256":"638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563","bytes":182263},
+20:  "crates/granular-trace/src/tests.rs":{"sha256":"f15df8c88981d238bda412f7b05a3d23627a4372ea6944ce503a296771b39a77","bytes":123870},
+21:  "src/bin/remote_trace_session.rs":{"sha256":"a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab","bytes":93515},
+22: }
+23: ROOT_FILES=("Cargo.toml","Cargo.lock")
+24: TEST_SUPPLEMENT_SCHEMA="hosted-native-test-source-supplement-v1"
+25: TEST_SUPPLEMENT_STATUS="ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE"
+26: TEST_REVIEW_SCHEMA="hosted-native-test-source-supplement-review-v1"
+27: TEST_FILES=("tests/execute_result_allocator_ownership.rs","tests/rust_instrumentation_fixture.rs","python/trace_reader.py")
+28: INCLUDED_ROOTS=(".cargo/","config/","crates/","src/","vendor/")
+29: EXCLUDED_DIRS={"target","__pycache__"}
+30: MAX_MANIFEST=16*1024*1024
+31: MAX_MEMBERS=50000
+32: MAX_SOURCE_BYTES=2*1024**3
+33: LOG_CAP=64*1024*1024
+34: START_FREE=10*1024**3
+35: STOP_FREE=2*1024**3
+36: BUILD_TIMEOUT=85*60
+37: NATIVE_TEST_TIMEOUT=110*60
+38: POLL_SECONDS=1
+39: CHUNK=1024*1024
+40: SOURCE_SCHEMA="hosted-native-build-source-candidate-v2"
+41: SOURCE_REVIEW_SCHEMA="hosted-native-build-source-input-review-v2"
+42: SOURCE_REVIEW_STATUS="ROOT_APPROVED_HOSTED_NATIVE_BUILD_INPUTS"
+43: TOOLCHAIN_SCHEMA="hosted-native-build-linux-toolchain-v1"
+44: TOOLCHAIN_STATUS="ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN"
+45: TOOL_REVIEW_SCHEMA="hosted-native-build-linux-toolchain-review-v1"
+46: TOOL_REVIEW_STATUS="ROOT_APPROVED_HOSTED_NATIVE_BUILD_TOOLCHAIN"
+47: TARGET="x86_64-unknown-linux-gnu"
+48: EXTENSION_OVERRIDE='profile.release.package."edinburgh-granular-v3".opt-level="z"'
+49: PROFILE_ENV_DENY=("RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS","CARGO_BUILD_RUSTFLAGS","RUSTDOCFLAGS","CARGO_ENCODED_RUSTDOCFLAGS")
+50: COMPILER_ENV_DENY={"CC","CXX","AR","CFLAGS","CPPFLAGS","CXXFLAGS","LDFLAGS","RUSTC_WRAPPER",
+51:  "RUSTC_WORKSPACE_WRAPPER","RUSTC_BOOTSTRAP","RUSTDOC","CARGO_BUILD_RUSTC","CARGO_BUILD_RUSTDOC",
+52:  "CARGO_BUILD_TARGET","CARGO_BUILD_JOBS","RUSTUP_TOOLCHAIN"}
+53: COMPILER_ENV_PREFIXES=("CC_","CXX_","AR_","CFLAGS_","CPPFLAGS_","CXXFLAGS_","LDFLAGS_")
+54: TARGET_OVERRIDE_SUFFIXES=("_RUSTFLAGS","_LINKER","_RUNNER","_AR","_RUSTC")
+55: 
+56: class DriverError(RuntimeError): pass
+57: 
+58: def canonical(obj):
+59:  return (json.dumps(obj,sort_keys=True,separators=(",",":"),ensure_ascii=False)+"\n").encode()
+60: 
+61: def sha_bytes(data):
+62:  return hashlib.sha256(data).hexdigest()
+63: 
+64: def hash_file(path,limit=None):
+65:  p=Path(path); st=p.lstat()
+66:  if not stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode): raise DriverError("NOT_REGULAR_FILE:"+str(p))
+67:  if limit is not None and st.st_size>limit: raise DriverError("FILE_SIZE_LIMIT:"+str(p))
+68:  h=hashlib.sha256(); n=0
+69:  with p.open("rb") as f:
+70:   for block in iter(lambda:f.read(CHUNK),b""): h.update(block); n+=len(block)
+136:   raise DriverError("SOURCE_MEMBER_COUNT_MISMATCH")
+137:  paths=[row.get("path") for row in members]
+138:  if paths!=sorted(set(paths)): raise DriverError("SOURCE_MEMBER_ORDER_OR_DUPLICATE")
+139:  if set(paths)!=source_pathset(root): raise DriverError("SOURCE_PATHSET_MISMATCH")
+140:  raw_bytes=0; rows=[]
+141:  for row in members:
+142:   if not isinstance(row,dict): raise DriverError("SOURCE_MEMBER_SCHEMA")
+143:   rel=row.get("path",""); p=safe_relative(root,rel)
+144:   digest,size,st=hash_file(p,MAX_SOURCE_BYTES)
+145:   if (digest,size,stat.S_IMODE(st.st_mode))!=(row.get("sha256"),row.get("bytes"),row.get("mode")):
+146:    raise DriverError("SOURCE_MEMBER_IDENTITY_MISMATCH:"+rel)
+147:   expected_kind=("cargo_checksum_verified_vendor_recovery" if rel in _policy.RECOVERED else "root_reviewed_overlay" if rel in EXPECTED_OVERLAYS else "cf_freeze")
+148:   if row.get("source_kind")!=expected_kind: raise DriverError("SOURCE_MEMBER_KIND_MISMATCH:"+rel)
+149:   if rel in EXPECTED_OVERLAYS and (digest,size)!=(EXPECTED_OVERLAYS[rel]["sha256"],EXPECTED_OVERLAYS[rel]["bytes"]):
+150:    raise DriverError("SOURCE_OVERLAY_CONTENT_MISMATCH:"+rel)
+151:   raw_bytes+=size
+152:   rows.append({"path":rel,"bytes":size,"sha256":digest,"mode":stat.S_IMODE(st.st_mode)})
+153:  historical=m.get("historical_baseline",{})
+154:  if historical.get("manifest_sha256")!="076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600" or historical.get("complete_build_closure") is not False or historical.get("member_count")!=24404:
+155:   raise DriverError("HISTORICAL_INCOMPLETE_SOURCE_BINDING")
+156:  recovery=[r for r in members if r["path"] in _policy.RECOVERED]
+157:  if tuple(r["path"] for r in recovery)!=_policy.RECOVERED or recovery!=m.get("recovered_vendor_sources") or sum(r["bytes"] for r in recovery)!=57286:
+158:   raise DriverError("VENDOR_RECOVERY_DELTA_BINDING")
+159:  try:coverage=_policy.checksum_coverage(members,lambda rel:safe_relative(root,rel).read_bytes())
+160:  except _policy.ClosureError as e:raise DriverError(str(e)) from None
+161:  if coverage!=m.get("vendor_checksum_coverage") or (coverage["package_checksum_manifests"],coverage["declared_files"])!=(440,21302):
+162:   raise DriverError("CARGO_VENDOR_CHECKSUM_COVERAGE")
+163:  if raw_bytes!=m.get("path_bytes") or raw_bytes>MAX_SOURCE_BYTES: raise DriverError("SOURCE_BYTE_COUNT_MISMATCH")
+164:  if raw_bytes!=sum(x["bytes"] for x in members): raise DriverError("SOURCE_MEMBER_SUM_MISMATCH")
+165:  if not (root/"src/bin/telemetry_limit_launcher.c").is_file() or not (root/"src/bin/musl-COPYRIGHT.txt").is_file():
+166:   raise DriverError("STATIC_LAUNCHER_SOURCE_OR_LICENSE_MISSING")
+167:  try:
+168:   import tomllib
+169:   cargo_toml=tomllib.loads((root/"Cargo.toml").read_text())
+170:  except Exception as e: raise DriverError("CARGO_TOML_INVALID") from e
+171:  if cargo_toml.get("package",{}).get("name")!="edinburgh-granular-v3": raise DriverError("CARGO_PACKAGE_NAME_MISMATCH")
+172:  release=cargo_toml.get("profile",{}).get("release",{})
+173:  if release.get("lto")!="thin" or release.get("codegen-units")!=1: raise DriverError("RELEASE_PROFILE_THIN_LTO1_MISMATCH")
+174:  package_profile=release.get("package",{}).get("edinburgh-granular-v3",{})
+175:  if package_profile.get("opt-level",release.get("opt-level",3))!=3: raise DriverError("BOOTSTRAP_OPT_LEVEL_MISMATCH")
+176:  review,rsha,_=read_json(review_path,128*1024)
+177:  if rsha!=review_sha or review.get("schema")!=SOURCE_REVIEW_SCHEMA or review.get("status")!=SOURCE_REVIEW_STATUS:
+178:   raise DriverError("SOURCE_INPUT_REVIEW_NOT_APPROVED")
+179:  expected={"candidate_manifest_sha256":msha,"base_freeze_sha256":BASE_FREEZE,"git_commit":EXPECTED_COMMIT,
+180:   "path_count":len(members),"path_bytes":raw_bytes,"overlay_reviewed_sources":expected_overlays,
+181:   "historical_manifest_sha256":historical["manifest_sha256"],"vendor_checksum_coverage":coverage,"recovered_vendor_sources":recovery}
+182:  for key,value in expected.items():
+183:   if review.get(key)!=value: raise DriverError("SOURCE_REVIEW_BINDING_MISMATCH:"+key)
+184:  root_stat=root.stat()
+185:  identity={"path":str(root),"dev":root_stat.st_dev,"inode":root_stat.st_ino,"mode":stat.S_IMODE(root_stat.st_mode),"mtime_ns":root_stat.st_mtime_ns}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1\");\nfor rel in (\"workflow-v1/source-candidate-manifest.json\",\"workflow-v1/root-build-source-input-review-v1.json\",\"root-build-source-input-review-v1.json\",\"source-closure-v2/root-upload-review-v2.json\",\"source-closure-v2/upload-remote-proof-v2.json\"):\n p=base/rel; print(\"FILE\",rel,p.exists());\n if p.exists():\n  b=p.read_bytes(); o=json.loads(b); print(\"SHA_BYTES\",hashlib.sha256(b).hexdigest(),len(b)); print(json.dumps(o if \"members\" not in o else {k:v for k,v in o.items() if k!=\"members\"},sort_keys=True)[:4500])"
+  ],
+  "completed_utc_ns": 1793881923144970000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1067bd8310c88cc05e571fa1f75c24174ff7a649c24f39fab7c44ad081b615fa"
+}

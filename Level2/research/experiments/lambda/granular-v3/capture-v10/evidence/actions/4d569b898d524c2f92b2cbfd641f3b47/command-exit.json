@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import hashlib,json,pathlib,sys; sys.path.insert(0,\"python\"); from archive import source_paths,source_path_policy; root=pathlib.Path(\".\").resolve(); paths={p.relative_to(root).as_posix() for p in source_paths(root)}; checks=[\"vendor/registry-vendored/cc-1.4.5/src/target/apple.rs\",\"vendor/registry-vendored/cc-1.4.5/src/target/generated.rs\",\"vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs\",\"vendor/registry-vendored/cc-1.4.5/src/target/parser.rs\"]; print(\"HASHES\",json.dumps({n:hashlib.sha256(pathlib.Path(n).read_bytes()).hexdigest() for n in (\"python/archive.py\",\"tests/test_archive.py\")},sort_keys=True)); print(\"TARGET_FILES_INCLUDED\",json.dumps({p:p in paths for p in checks},sort_keys=True)); print(\"POLICY\",json.dumps(source_path_policy(root),sort_keys=True)); print(\"SOURCE_PATH_COUNT\",len(paths))"
+  ],
+  "completed_utc_ns": 1793880100045767000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1cbc9243527f4c9cedf11dea5a07d1376181f090fd43b8477bd108584e264573"
+}

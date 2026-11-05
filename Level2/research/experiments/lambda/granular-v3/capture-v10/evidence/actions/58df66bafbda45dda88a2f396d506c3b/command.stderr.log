@@ -1,0 +1,73 @@
+EEFEF
+======================================================================
+ERROR: test_actual_reviewed_toolchain_metadata (test_probe_build_runner_v3.V3DraftTests.test_actual_reviewed_toolchain_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 19, in test_actual_reviewed_toolchain_metadata
+    value = MOD.verify_toolchain_metadata()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 111, in verify_toolchain_metadata
+    manifest = read_pinned_json(TOOLCHAIN, TOOLCHAIN_SHA256)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 61, in read_pinned_json
+    actual, size = digest(path, cap)
+                   ~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 42, in digest
+    before = path.lstat()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 661, in lstat
+    return os.lstat(self)
+           ~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json'
+
+======================================================================
+ERROR: test_candidate_cannot_enable_execution_or_claim_binary (test_probe_build_runner_v3.V3DraftTests.test_candidate_cannot_enable_execution_or_claim_binary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 24, in test_candidate_cannot_enable_execution_or_claim_binary
+    candidate = MOD.validate_candidate()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 141, in validate_candidate
+    raise Refusal("V3_TOOLCHAIN_CANDIDATE_BINDING")
+probe_build_runner_v3.Refusal: V3_TOOLCHAIN_CANDIDATE_BINDING
+
+======================================================================
+ERROR: test_pinned_historical_baseline_snapshots_and_remote_readback (test_probe_build_runner_v3.V3DraftTests.test_pinned_historical_baseline_snapshots_and_remote_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 13, in test_pinned_historical_baseline_snapshots_and_remote_readback
+    value = MOD.verify_baseline()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 73, in verify_baseline
+    receipt = read_pinned_json(SNAPSHOT_RECEIPT, SNAPSHOT_RECEIPT_SHA256)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 61, in read_pinned_json
+    actual, size = digest(path, cap)
+                   ~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 42, in digest
+    before = path.lstat()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 661, in lstat
+    return os.lstat(self)
+           ~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v2/baseline-snapshots-v1/snapshot-receipt.json'
+
+======================================================================
+FAIL: test_no_preflight_path_can_build (test_probe_build_runner_v3.V3DraftTests.test_no_preflight_path_can_build)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 34, in test_no_preflight_path_can_build
+    with self.assertRaisesRegex(MOD.Refusal, "BUILD_EXECUTION_DISABLED_IN_V3"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_source_closure_incomplete_fails_closed (test_probe_build_runner_v3.V3DraftTests.test_source_closure_incomplete_fails_closed)
+----------------------------------------------------------------------
+probe_build_runner_v3.Refusal: V3_TOOLCHAIN_CANDIDATE_BINDING
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 30, in test_source_closure_incomplete_fails_closed
+    with self.assertRaisesRegex(MOD.Refusal, "MISSING_ARCHIVED_COMPILER_SOURCE"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "MISSING_ARCHIVED_COMPILER_SOURCE" does not match "V3_TOOLCHAIN_CANDIDATE_BINDING"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=2, errors=3)

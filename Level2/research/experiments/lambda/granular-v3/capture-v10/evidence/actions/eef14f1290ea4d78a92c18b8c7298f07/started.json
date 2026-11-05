@@ -1,0 +1,16 @@
+{
+  "action_id": "eef14f1290ea4d78a92c18b8c7298f07",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,subprocess; repo=\"Harsh23Kashyap/Odyssey\"; run=\"42020502956\"; p=subprocess.run([\"gh\",\"run\",\"view\",run,\"--repo\",repo,\"--json\",\"databaseId,name,status,conclusion,headSha,jobs\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False); print(\"RUN_EXIT\",p.returncode,\"BYTES\",len(p.stdout));\nif p.returncode: print(\"RUN_API_FAILED\")\nelse:\n d=json.loads(p.stdout); print(\"RUN\",d[\"databaseId\"],d[\"name\"],d[\"conclusion\"],d[\"headSha\"]); [print(\"JOB\",j[\"databaseId\"],j[\"name\"],j[\"conclusion\"]) for j in d[\"jobs\"]]\nq=subprocess.run([\"gh\",\"api\",\"repos/\"+repo+\"/actions/runs/\"+run+\"/artifacts\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False); print(\"ARTIFACTS_EXIT\",q.returncode,\"BYTES\",len(q.stdout));\nif q.returncode: print(\"ARTIFACT_API_FAILED\")\nelse:\n a=json.loads(q.stdout); print(\"COUNT\",a.get(\"total_count\")); [print(json.dumps({k:x.get(k) for k in (\"id\",\"name\",\"size_in_bytes\",\"digest\",\"expired\",\"created_at\")},sort_keys=True)) for x in a.get(\"artifacts\",[])]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793878925905041000,
+  "status": "STARTED",
+  "why": "read-only run and artifact metadata for native compiler failure; no artifact body fetched"
+}

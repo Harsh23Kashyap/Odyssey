@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport importlib.util,json,hashlib\nw=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1')\ndef load(n,p):\n s=importlib.util.spec_from_file_location(n,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m\ngate=load('actual_v2_gate',w/'workflow_gate_v2.py');driver=load('actual_v3_driver',w/'build_native_driver_v3.py')\ninputs=gate.candidate();src=inputs['source'];result=driver.inspect_source(Path.cwd(),w/src['candidate_manifest_path'],src['candidate_manifest_sha256'],w/src['root_input_review_path'],src['root_input_review_sha256'])\nproof={'schema':'corrected-native-source-public-preflight-v2','status':'PUBLIC_GATE_AND_ACTUAL_DRIVER_SOURCE_INSPECTION_PASSED','source_manifest_sha256':result['manifest_sha256'],'source_review_sha256':result['review_sha256'],'source_members':result['path_count'],'source_bytes':result['path_bytes'],'vendor_checksum_coverage':result['manifest']['vendor_checksum_coverage'],'workflow_inputs_sha256':hashlib.sha256((w/'workflow-inputs-v2.json').read_bytes()).hexdigest(),'driver_sha256':hashlib.sha256((w/'build_native_driver_v3.py').read_bytes()).hexdigest(),'gate_sha256':hashlib.sha256((w/'workflow_gate_v2.py').read_bytes()).hexdigest(),'source_root_identity':result['root_identity'],'compilation_executed':False,'campaign_admission':False,'lambda_invoked':False}\n(w/'source-closure-v2/actual-source-preflight-v2.json').write_text(json.dumps(proof,indent=2,sort_keys=True)+'\\n')\nprint(json.dumps({k:v for k,v in proof.items() if k!='source_root_identity'},sort_keys=True))\n"
+  ],
+  "completed_utc_ns": 1793882254453985000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "169b55ac39dc68d429df621a928d582179e2d617f8dde3aa322c855d9e328dc9"
+}

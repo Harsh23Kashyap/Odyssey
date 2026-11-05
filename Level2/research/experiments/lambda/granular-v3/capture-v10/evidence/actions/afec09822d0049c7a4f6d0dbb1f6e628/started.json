@@ -1,0 +1,15 @@
+{
+  "action_id": "afec09822d0049c7a4f6d0dbb1f6e628",
+  "argv": [
+    "python3",
+    "-c",
+    "\nfrom pathlib import Path\nimport hashlib,json,os\nd=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2\")\np=d/\"root-test-supplement-review-v2.json\"; old=p.read_bytes()\noldsha=hashlib.sha256(old).hexdigest()\nhist=d/\"history\";hist.mkdir(exist_ok=True)\nsaved=hist/\"root-test-supplement-review-v2-initial-metadata-error.json\"\nfd=os.open(saved,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o444)\nwith os.fdopen(fd,\"wb\") as f:f.write(old);f.flush();os.fsync(f.fileno())\nobj=json.loads(old)\nobj[\"source_context_rebind_approval\"][\"sha256\"]=\"3cd757c3bdd0126e7bb574dbc2786e0f925208eac60cc6945bc1d9ea75037df3\"\nnew=(json.dumps(obj,sort_keys=True,indent=2)+\"\\n\").encode()\ntmp=p.with_suffix(\".json.tmp\")\nfd=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644)\nwith os.fdopen(fd,\"wb\") as f:f.write(new);f.flush();os.fsync(f.fileno())\nos.replace(tmp,p)\ndfd=os.open(d,os.O_RDONLY)\ntry:os.fsync(dfd)\nfinally:os.close(dfd)\nprint(json.dumps({\"preserved_old_review_sha256\":oldsha,\"final_review_sha256\":hashlib.sha256(new).hexdigest(),\"final_review_bytes\":len(new)}))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793882115328171000,
+  "status": "STARTED",
+  "why": "Correct v2 review approval-file digest after validation, preserving the superseded pre-upload draft"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('tests/test_archive.py'); s=p.read_text(); a=s.index('    def test_source_paths_preserve_vendor_target_and_exclude_only_cargo_outputs'); b=s.index(\"\\n\\nif __name__ == '__main__':\",a); part=s[a:b]; assert 'root = Path(tmp)\\n' in part; part=part.replace('root = Path(tmp)\\n','root = Path(tmp).resolve()\\n',1); p.write_text(s[:a]+part+s[b:]); print('PATCHED')"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793880056086828000,
+  "status": "STARTED"
+}

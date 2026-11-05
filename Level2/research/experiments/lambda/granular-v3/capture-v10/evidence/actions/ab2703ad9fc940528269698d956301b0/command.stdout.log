@@ -1,0 +1,35 @@
+{
+  "schema": "native-test-supplement-v2-local-rebind-proof-v1",
+  "status": "FULL_LOCAL_ARCHIVE_AND_ORIGINAL_THREE_FILES_VERIFIED",
+  "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "manifest_sha256": "cabe8dbb102e22c603ef1daca83af9cb7f8f584fbc222ee4e5688238a56c2911",
+  "manifest_bytes": 921,
+  "archive_sha256": "6a8e9ff9ed0e89fdcd83809ff6b4b307ad44c67c8d579e0ba9995c7b67fe8f4f",
+  "archive_bytes": 14827,
+  "original_archive_sha256": "562287bc556941cbc624a12276b951076dc725accf11b635c04d48c7c6b495e3",
+  "original_manifest_sha256": "f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1",
+  "members": [
+    {
+      "bytes": 6950,
+      "mode": 420,
+      "path": "tests/execute_result_allocator_ownership.rs",
+      "sha256": "7c447b36f5c5f87b4a0552084084ecf50612b08ba1dccab63d91b56a7efd5137"
+    },
+    {
+      "bytes": 35983,
+      "mode": 420,
+      "path": "tests/rust_instrumentation_fixture.rs",
+      "sha256": "797b5986d29b1b2d58f56e2a198d9cecd5c0f05ca11842a0d6216feafe948a2c"
+    },
+    {
+      "bytes": 13395,
+      "mode": 420,
+      "path": "python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    }
+  ],
+  "source_bytes": 56328,
+  "root_review_pending": true,
+  "lambda_invoked": false,
+  "cloud_calls": false
+}

@@ -1,0 +1,254 @@
+FILE python/archive.py
+271:             os.link(temporary, output)
+272:         atomic_create_json(metadata_path, metadata)
+273:         path.unlink()
+274:         return output, metadata
+275:     finally:
+276:         temporary.unlink(missing_ok=True)
+277: 
+278: 
+279: def source_paths(root, allow_pending_approvals=False):
+280:     root = Path(root).resolve()
+281:     sources = []
+282:     if (root / 'python/calibration_epoch_binding.json').exists():
+283:         from calibration_epoch_admission import source_paths as epoch_source_paths
+284:         sources.extend(epoch_source_paths(root))
+285:     for relative in ('.cargo', 'python', 'src', 'crates', 'tests', 'config', 'schemas', 'vendor'):
+286:         directory = root / relative
+287:         if directory.exists():
+288:             sources += [p for p in directory.rglob('*') if p.is_file()
+289:                         and '__pycache__' not in p.parts and 'target' not in p.relative_to(root).parts
+290:                         and not p.name.endswith('.pyc')]
+291:     sources += [root / n for n in ('Cargo.toml', 'Cargo.lock', 'requirements.txt', 'requirements-control.txt') if (root / n).exists()]
+292:     if (root / 'evidence/dependencies/index.json').exists():
+293:         sources.append(root / 'evidence/dependencies/index.json')
+294:     current_auditor_policy_path = root / 'python/current_generation_archive_auditor_policy.json'
+295:     if current_auditor_policy_path.is_file():
+296:         current_auditor_policy = json.loads(current_auditor_policy_path.read_text())
+297:         admission_ref = current_auditor_policy.get('auditor_admission')
+298:         if admission_ref is not None:
+299:             expected_admission_path = 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py'
+300:             if (not isinstance(admission_ref, dict)
+301:                     or set(admission_ref) != {'path', 'sha256'}
+302:                     or admission_ref.get('path') != expected_admission_path
+303:                     or not isinstance(admission_ref.get('sha256'), str)):
+304:                 raise ValueError('CURRENT_AUDITOR_ADMISSION_SOURCE_REFERENCE_INVALID')
+305:             admission_source = contained(root, expected_admission_path)
+306:             if not admission_source.is_file() or digest(admission_source) != admission_ref['sha256']:
+307:                 raise ValueError('CURRENT_AUDITOR_ADMISSION_SOURCE_HASH_MISMATCH')
+308:             sources.append(admission_source)
+309:     config_path = root / 'config/campaign.json'
+310:     if config_path.exists():
+311:         config = json.loads(config_path.read_text())
+312:         toolchain_path = root / 'config/build-toolchain.json'
+313:         if toolchain_path.is_file():
+314:             toolchain = json.loads(toolchain_path.read_text())
+315:             for item in toolchain.get('tools', {}).values():
+TEST tests/test_archive.py LINES 207
+1: import json
+2: from pathlib import Path
+3: import sys
+4: import tempfile
+5: import unittest
+6: sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+7: from actions import atomic_create, atomic_create_json, digest, render_journal, run_action
+8: from archive import assert_readable, contained, create_manifest, freeze_sources, verify_manifest, verify_sources
+9: 
+10: 
+11: class ArchiveTests(unittest.TestCase):
+12:     def test_immutable_idempotent_and_conflict(self):
+13:         with tempfile.TemporaryDirectory() as tmp:
+14:             path = Path(tmp)/'record'; atomic_create(path, b'first'); atomic_create(path, b'first')
+15:             with self.assertRaisesRegex(ValueError, 'IMMUTABLE_OUTPUT_CONFLICT'):
+16:                 atomic_create(path, b'changed')
+17:             self.assertEqual(path.read_bytes(), b'first')
+18: 
+19:     def test_path_escape_and_symlink_rejected(self):
+20:         with tempfile.TemporaryDirectory() as tmp:
+21:             root = Path(tmp)
+22:             with self.assertRaisesRegex(ValueError, 'PATH_ESCAPE'):
+23:                 contained(root, '../other')
+24:             (root/'real').mkdir(); (root/'alias').symlink_to(root/'real', target_is_directory=True)
+25:             with self.assertRaisesRegex(ValueError, 'SYMLINK'):
+26:                 contained(root, 'alias/file')
+27:             (root/'real/file').write_text('content')
+28:             with self.assertRaisesRegex(ValueError, 'SYMLINK'):
+29:                 create_manifest(root, [root/'alias'], root/'manifest.json')
+30:             with self.assertRaisesRegex(ValueError, 'SYMLINK'):
+31:                 assert_readable(root/'alias/file', root)
+32: 
+33:     def test_manifest_roundtrip_corruption(self):
+34:         with tempfile.TemporaryDirectory() as tmp:
+35:             root = Path(tmp); (root/'data').mkdir(); (root/'data/a').write_text('a')
+36:             path = root/'manifest.json'; create_manifest(root, [root/'data'], path)
+37:             self.assertEqual(verify_manifest(root, path)['status'], 'VERIFIED')
+38:             (root/'data/a').write_text('b')
+39:             with self.assertRaisesRegex(ValueError, 'CONTENT_MISMATCH'):
+40:                 verify_manifest(root, path)
+41: 
+42:     def test_missing_manifest_input_not_empty_success(self):
+43:         with tempfile.TemporaryDirectory() as tmp:
+44:             root = Path(tmp)
+45:             with self.assertRaises(FileNotFoundError):
+46:                 create_manifest(root, [root/'missing'], root/'index')
+47: 
+48:     def test_reserve_sealed_in_ordinary_read(self):
+49:         with tempfile.TemporaryDirectory() as tmp:
+50:             root = Path(tmp); path = root/'evidence/sealed-reserve/raw.json'
+51:             atomic_create_json(path, {'timing': 999})
+52:             with self.assertRaisesRegex(PermissionError, 'RESERVE_IS_SEALED'):
+53:                 assert_readable(path, root)
+54:             self.assertEqual(assert_readable(path, root, integrity_only=True), path.resolve())
+55: 
+56:     def test_unseal_bound_to_frozen_candidate_bytes(self):
+57:         with tempfile.TemporaryDirectory() as tmp:
+58:             root = Path(tmp); path = root/'evidence/sealed-reserve/raw.json'
+59:             atomic_create_json(path, {'timing': 999}); candidate = root/'future-model.json'; candidate.write_text('{}')
+60:             receipt = root/'unseal.json'; atomic_create_json(receipt, {'operation': 'UNSEAL_RESERVE', 'authorization': 'EXPLICIT_USER',
+61:                 'purpose': 'A future independent validation', 'created_utc_ns': 1, 'frozen_candidate_path': candidate.name,
+62:                 'frozen_candidate_sha256': digest(candidate)})
+63:             self.assertEqual(assert_readable(path, root, unseal=receipt), path.resolve())
+64:             candidate.write_text('{"changed":true}')
+65:             with self.assertRaisesRegex(PermissionError, 'INVALID_RESERVE'):
+66:                 assert_readable(path, root, unseal=receipt)
+67: 
+68:     def test_source_freeze_preserves_actual_bytes_and_detects_drift(self):
+69:         with tempfile.TemporaryDirectory() as tmp:
+70:             root = Path(tmp); (root/'python').mkdir(); file = root/'python/a.py'; file.write_text('print(1)')
+71:             freeze = freeze_sources(root); verify_sources(root)
+72:             record = json.loads(freeze.read_text())['artifacts'][0]
+73:             self.assertEqual((root/record['archived_path']).read_text(), 'print(1)')
+74:             file.write_text('print(2)')
+75:             with self.assertRaisesRegex(ValueError, 'SOURCE_CHANGED'):
+76:                 verify_sources(root)
+77: 
+78:     def test_started_and_failure_receipts_are_durable(self):
+79:         with tempfile.TemporaryDirectory() as tmp:
+80:             root = Path(tmp)
+81:             def fail(directory):
+82:                 self.assertEqual(json.loads((directory/'started.json').read_text())['status'], 'STARTED')
+83:                 raise RuntimeError('actual failure')
+84:             with self.assertRaises(RuntimeError):
+85:                 run_action(root, 'fail', ['test'], fail)
+86:             terminal = next((root/'evidence/actions').glob('*/terminal.json'))
+87:             self.assertEqual(json.loads(terminal.read_text())['status'], 'FAILED')
+88: 
+89:     def test_reserve_action_only_exposes_integrity_status(self):
+90:         with tempfile.TemporaryDirectory() as tmp:
+91:             root = Path(tmp)
+92:             receipt = run_action(root, 'reserve', ['python', 'campaign.py', 'reserve'],
+93:                 lambda _: {'state': 'CAPTURE_COMPLETE', 'mean_duration': 100, 'new_attempts': 500})
+94:             self.assertNotIn('elapsed_ns', receipt)
+95:             self.assertNotIn('completed_utc_ns', receipt)
+96:             self.assertNotIn('mean_duration', receipt['result'])
+97:             self.assertNotIn('new_attempts', receipt['result'])
+98:             self.assertEqual(receipt['result']['state'], 'CAPTURE_COMPLETE')
+99:             self.assertTrue((root / receipt['sealed_receipt']['path']).is_file())
+100: 
+101:     def test_journal_preserves_engineer_prose(self):
+102:         with tempfile.TemporaryDirectory() as tmp:
+103:             root = Path(tmp); path = root/'ENGINEERING-JOURNAL.md'; path.write_text('# Why we did this\nKeep this paragraph.\n')
+104:             run_action(root, 'inspect', ['test'], lambda _: {})
+105:             render_journal(root); render_journal(root)
+106:             self.assertIn('Keep this paragraph.', path.read_text())
+107:             self.assertEqual(path.read_text().count('<!-- ACTION-RECEIPTS:BEGIN -->'), 1)
+108: 
+109:     def test_lossless_compression_replay_and_manifest_verify(self):
+110:         from archive import compress_lossless, verify_compressed
+111:         from actions import digest
+112:         with tempfile.TemporaryDirectory() as tmp:
+113:             root = Path(tmp); path = root / 'chunk.gtrace'; raw = b'abcd' * 10000
+114:             path.write_bytes(raw); sha = digest(path)
+115:             compressed, metadata = compress_lossless(path, sha, len(raw))
+116:             self.assertFalse(path.exists()); self.assertLess(compressed.stat().st_size, len(raw))
+117:             self.assertEqual(verify_compressed(compressed, metadata)['decoded_sha256'], sha)
+118:             compressed2, _ = compress_lossless(path, sha, len(raw)); self.assertEqual(compressed, compressed2)
+119:             manifest = root / 'index.json'; create_manifest(root, [compressed], manifest)
+120:             self.assertEqual(verify_manifest(root, manifest)['status'], 'VERIFIED')
+121:             content = json.loads(manifest.read_text()); self.assertEqual(content['files'][0]['decoded']['decoded_sha256'], sha)
+122: 
+123:     def test_source_freeze_rejects_new_source_files(self):
+124:         with tempfile.TemporaryDirectory() as tmp:
+125:             root = Path(tmp); (root / 'python').mkdir(); (root / 'python/a.py').write_text('x=1')
+126:             freeze_sources(root); (root / 'python/new.py').write_text('y=2')
+127:             with self.assertRaisesRegex(ValueError, 'FILE_SET_CHANGED'):
+128:                 verify_sources(root)
+129: 
+130:     def test_input_archive_preserves_independent_bytes(self):
+131:         from input_archive import archive_inputs
+132:         from actions import digest
+133:         from unittest.mock import patch
+134:         from types import SimpleNamespace
+135:         with tempfile.TemporaryDirectory() as tmp:
+136:             root = Path(tmp); source = root / 'original.parquet'; source.write_bytes(b'parquet-fixture')
+137:             manifest = {'total_bytes': source.stat().st_size, 'files': [{'local_path': str(source), 'sha256': digest(source),
+138:                 'size_bytes': source.stat().st_size, 'scale_factor': 1, 'table': 'lineitem', 's3_key': 'sf1/lineitem.parquet'}]}
+139:             (root / 'config').mkdir(); (root / 'config/dataset-manifest.json').write_text(json.dumps(manifest))
+140:             with patch('input_archive.shutil.disk_usage', return_value=SimpleNamespace(free=100*1024**3)):
+141:                 result = archive_inputs(root, {'aws': {'bucket': 'bucket', 'input_prefix': 'inputs/frozen'}})
+142:             archived = result['artifact_paths'][1]
+143:             source.write_bytes(b'mutated source')
+144:             self.assertEqual(archived.read_bytes(), b'parquet-fixture')
+145: 
+146:     def test_remote_archive_upload_checks_server_checksum_and_reconciles(self):
+147:         from archive_upload import upload
+148:         import base64
+149:         class Missing(Exception):
+150:             response = {'Error': {'Code': '404'}}
+151:         class S3:
+152:             def __init__(self):
+153:                 self.objects = {}; self.data = {}; self.puts = 0
+154:             def head_object(self, **kwargs):
+155:                 if kwargs['Key'] not in self.objects: raise Missing()
+156:                 return self.objects[kwargs['Key']]
+157:             def put_object(self, **kwargs):
+158:                 self.puts += 1; data = kwargs['Body'].read(); self.data[kwargs['Key']] = data
+159:                 self.asserted = kwargs['IfNoneMatch'] == '*'
+160:                 self.objects[kwargs['Key']] = {'ContentLength': len(data), 'Metadata': kwargs['Metadata'],
+161:                     'ChecksumSHA256': kwargs['ChecksumSHA256'], 'VersionId': 'v1'}
+162:                 return {}
+163:             def get_object(self, **kwargs):
+164:                 import io
+165:                 return dict(self.objects[kwargs['Key']], Body=io.BytesIO(self.data[kwargs['Key']]))
+166:         with tempfile.TemporaryDirectory() as tmp:
+167:             root = Path(tmp); file = root / 'content'; file.write_bytes(b'actual bytes')
+168:             manifest = root / 'evidence/closure/index.json'; create_manifest(root, [file], manifest)
+169:             client = S3(); config = {'aws': {'bucket': 'owner-bucket', 'artifact_prefix': 'campaigns/test'}}
+170:             result = upload(root, config, client); self.assertEqual(result['unique_objects'], 2)
+171:             self.assertTrue(client.asserted); self.assertEqual(client.puts, 2)
+172:             upload(root, config, client); self.assertEqual(client.puts, 2)
+173: 
+174:     def test_source_freeze_retains_only_explicit_approval_proof_bytes(self):
+175:         from archive import source_paths
+176:         with tempfile.TemporaryDirectory() as tmp:
+177:             root=Path(tmp); approvals=root/'evidence/receipts/approvals'
+178:             a=approvals/'readiness.json'; b=approvals/'cache.json'; other=approvals/'unrelated.json'
+179:             for p in (a,b,other): atomic_create_json(p, {'owner_approved':True,'name':p.name})
+180:             config={'shared_budget_amendment':{'approval_path':str(a.relative_to(root)),'approval_sha256':digest(a)},
+181:                 'local_archive_cache':{'mode':'s3_durable_bounded','approval_path':str(b.relative_to(root)),'approval_sha256':digest(b)}}
+182:             atomic_create_json(root/'config/campaign.json',config)
+183:             listed=source_paths(root)
+184:             self.assertIn(a.resolve(),listed);self.assertIn(b.resolve(),listed);self.assertNotIn(other.resolve(),listed)
+185:             frozen=json.loads(freeze_sources(root).read_text())
+186:             for proof in (a,b):
+187:                 row=next(v for v in frozen['artifacts'] if v['path']==str(proof.relative_to(root)))
+188:                 self.assertEqual((root/row['archived_path']).read_bytes(),proof.read_bytes())
+189:             b.write_text('tampered')
+190:             with self.assertRaisesRegex(ValueError,'SOURCE_APPROVAL_HASH_MISMATCH'): source_paths(root)
+191:             b.unlink()
+192:             with self.assertRaisesRegex(ValueError,'SOURCE_APPROVAL_BYTES_MISSING'): source_paths(root)
+193: 
+194:     def test_source_paths_legacy_and_symlinked_approval(self):
+195:         from archive import source_paths
+196:         with tempfile.TemporaryDirectory() as tmp:
+197:             root=Path(tmp);atomic_create_json(root/'config/campaign.json',{})
+198:             self.assertEqual(source_paths(root),[(root/'config/campaign.json').resolve()])
+199:             real=root/'real.json';real.write_text('{}')
+200:             alias=root/'evidence/receipts/approvals/proof.json';alias.parent.mkdir(parents=True);alias.symlink_to(real)
+201:             (root/'config/campaign.json').write_text(json.dumps({'shared_budget_amendment':{
+202:                 'approval_path':str(alias.relative_to(root)),'approval_sha256':digest(real)}}))
+203:             with self.assertRaisesRegex(ValueError,'SYMLINK'): source_paths(root)
+204: 
+205: 
+206: if __name__ == '__main__':
+207:     unittest.main()

@@ -1,0 +1,16 @@
+{
+  "action_id": "f8a433c29f2b4c9083788647301f387c",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1\");\nfor rel in (\"workflow-v1/source-candidate-manifest.json\",\"workflow-v1/root-build-source-input-review-v1.json\",\"root-build-source-input-review-v1.json\",\"source-closure-v2/root-upload-review-v2.json\",\"source-closure-v2/upload-remote-proof-v2.json\"):\n p=base/rel; print(\"FILE\",rel,p.exists());\n if p.exists():\n  b=p.read_bytes(); o=json.loads(b); print(\"SHA_BYTES\",hashlib.sha256(b).hexdigest(),len(b)); print(json.dumps(o if \"members\" not in o else {k:v for k,v in o.items() if k!=\"members\"},sort_keys=True)[:4500])"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793881923101178000,
+  "status": "STARTED",
+  "why": "inspect existing native source review and audit artifacts to preserve established receipt shape"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,hashlib; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2\");\nfor name in (\"upload_source_v2.py\",\"stream_source_bundle_v2.py\",\"test_source_closure_v2.py\"):\n p=b/name; data=p.read_bytes(); lines=data.decode().splitlines(); print(\"FILE\",name,\"bytes\",len(data),\"sha256\",hashlib.sha256(data).hexdigest(),\"lines\",len(lines)); [print(f\"{i+1}: {line}\") for i,line in enumerate(lines)]"
+  ],
+  "completed_utc_ns": 1793880653671423000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "2a352811c863624b0b8227ebaa90c43c7a8d5688ebe216752208b20e32c8a81e"
+}

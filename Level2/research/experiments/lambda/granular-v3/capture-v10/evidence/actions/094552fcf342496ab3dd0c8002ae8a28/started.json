@@ -1,0 +1,16 @@
+{
+  "action_id": "094552fcf342496ab3dd0c8002ae8a28",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"python/campaign.py\"); s=p.read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(355,405)]; [print(f\"{i+1}: {s[i]}\") for i in range(490,520)]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879794542652000,
+  "status": "STARTED",
+  "why": "review source identity composition and usage before adding versioned path-policy metadata"
+}

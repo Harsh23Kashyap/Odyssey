@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,pathlib,hashlib; f=json.loads(pathlib.Path(\"evidence/source/freeze.json\").read_text()); print(\"FREEZE_STATUS\",f[\"status\"],\"ARTIFACTS\",len(f[\"artifacts\"])); print(\"VENDOR_FROZEN\",sum(a[\"path\"].startswith(\"vendor/registry-vendored/\") for a in f[\"artifacts\"])); print(\"CHECKSUM_FILES\",sum(a[\"path\"].startswith(\"vendor/registry-vendored/\") and a[\"path\"].endswith(\".cargo-checksum.json\") for a in f[\"artifacts\"])); print(\"VENDOR_SAMPLE\",json.dumps([a for a in f[\"artifacts\"] if a[\"path\"].startswith(\"vendor/registry-vendored/\")][:3],sort_keys=True)); print(\"FREEZE_SHA\",hashlib.sha256(pathlib.Path(\"evidence/source/freeze.json\").read_bytes()).hexdigest()); print(\"CHECKSUM_FILES_ON_DISK\",sum(1 for p in pathlib.Path(\"vendor/registry-vendored\").glob(\"*/.cargo-checksum.json\")))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793879436757734000,
+  "status": "STARTED"
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "2be2049a0ab6450e9fb21dc64d58c3c1",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nw=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1');g=w.parent/'source-closure-v2/stream_source_bundle_v2.py';s=g.read_text()\ns=s.replace('def verify_archive(archive,manifest):','def verify_archive_stream(stream,manifest):',1).replace(' with tarfile.open(archive,\"r|gz\") as tar:',' with tarfile.open(fileobj=stream,mode=\"r|gz\") as tar:',1)\ns=s.replace('return {\"status\":\"ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED\",\"member_count\":len(actual),\"path_bytes\":sum(r[\"bytes\"] for r in actual),\"vendor_checksum_coverage\":coverage,\"archive_sha256\":digest(archive)[0],\"archive_bytes\":digest(archive)[1],\"campaign_admission\":False,\"lambda_invoked\":False}','return {\"status\":\"ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED\",\"member_count\":len(actual),\"path_bytes\":sum(r[\"bytes\"] for r in actual),\"vendor_checksum_coverage\":coverage,\"campaign_admission\":False,\"lambda_invoked\":False}\\ndef verify_archive(archive,manifest):\\n with Path(archive).open(\"rb\") as stream:result=verify_archive_stream(stream,manifest)\\n result[\"archive_sha256\"],result[\"archive_bytes\"]=digest(archive)\\n return result',1)\ng.write_text(s)\np=w/'verify_bundle_v2.py';assert not p.exists();s=(w/'verify_bundle.py').read_text();s=s.replace('import argparse,','import argparse,',1)\n# Existing imports already provide importlib.util.\ns=s.replace('\"hosted-native-build-source-input-review-v1\"','\"hosted-native-build-source-input-review-v2\"')\ns=s.replace('\"hosted-native-build-source-candidate-v1\"','\"hosted-native-build-source-candidate-v2\"')\nold='    return _extract(archive,dest,members,\"tree\",512*1024*1024,{\"name\":\"source-manifest.json\",\"sha256\":manifest_sha})'\nnew='''    result=_extract(archive,dest,members,\"tree\",512*1024*1024,{\"name\":\"source-manifest.json\",\"sha256\":manifest_sha})\n    policy_path=Path(__file__).with_name(\"source_closure_v2_policy.py\")\n    spec=importlib.util.spec_from_file_location(\"verified_source_closure_v2_policy\",policy_path)\n    policy=importlib.util.module_from_spec(spec);spec.loader.exec_module(policy)\n    coverage=policy.checksum_coverage(members,lambda rel:(Path(dest)/rel).read_bytes())\n    if coverage!=manifest.get(\"vendor_checksum_coverage\"):raise BundleError(\"ARCHIVED_CARGO_CHECKSUM_COVERAGE\")\n    result[\"vendor_checksum_coverage\"]=coverage\n    return result'''\nassert old in s;s=s.replace(old,new,1)\np.write_text(s)\nprint('STREAM_VERIFY_ENTRYPOINT_AND_VERSIONED_V2_SOURCE_VERIFIER')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880025706398000,
+  "status": "STARTED",
+  "why": "Provide no-local-copy full archive checksum verification and versioned corrected-schema extraction with archived Cargo inventory validation"
+}

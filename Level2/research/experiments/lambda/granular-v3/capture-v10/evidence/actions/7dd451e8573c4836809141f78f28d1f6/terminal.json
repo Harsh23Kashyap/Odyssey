@@ -1,0 +1,28 @@
+{
+  "action_id": "7dd451e8573c4836809141f78f28d1f6",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793879905379701000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 64231625,
+  "error": {
+    "message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3', '-p', 'test_*.py']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879905314613000,
+  "status": "FAILED",
+  "why": "Run v3 synthetic-probe draft tests after toolchain target binding correction; no build or cloud action"
+}

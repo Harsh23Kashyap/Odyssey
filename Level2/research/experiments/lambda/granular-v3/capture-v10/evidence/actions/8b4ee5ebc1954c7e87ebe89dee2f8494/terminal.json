@@ -1,0 +1,21 @@
+{
+  "action_id": "8b4ee5ebc1954c7e87ebe89dee2f8494",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"python/archive.py\"); s=p.read_text().splitlines(); print(\"FILE\",p); [print(f\"{i+1}: {s[i]}\") for i in range(270,315)]; t=Path(\"tests/test_archive.py\"); x=t.read_text().splitlines(); print(\"TEST\",t,\"LINES\",len(x)); [print(f\"{i+1}: {x[i]}\") for i in range(min(220,len(x)))]"
+  ],
+  "completed_utc_ns": 1793879739368048000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21027417,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793879739345429000,
+  "status": "SUCCEEDED",
+  "why": "inspect archive source path logic and focused archive tests before preserving originals"
+}

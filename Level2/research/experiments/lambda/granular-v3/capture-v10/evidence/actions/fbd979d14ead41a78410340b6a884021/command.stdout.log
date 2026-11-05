@@ -1,0 +1,64 @@
+431:  source=inspect_source(args.source_root,args.source_manifest,args.source_manifest_sha256,args.source_review,args.source_review_sha256)
+432:  mode=getattr(args,"mode","build")
+433:  if mode not in ("build","native-tests"): raise DriverError("MODE_UNSUPPORTED")
+434:  supplement=None
+435:  if mode=="native-tests":
+436:   required=("test_supplement","test_supplement_sha256","test_supplement_review","test_supplement_review_sha256")
+437:   if any(not getattr(args,key,None) for key in required): raise DriverError("NATIVE_TEST_SUPPLEMENT_REQUIRED")
+438:   supplement=inspect_test_supplement(source["root"],source,args.test_supplement,args.test_supplement_sha256,args.test_supplement_review,args.test_supplement_review_sha256)
+439:  tool=validate_toolchain(args.toolchain_manifest,args.toolchain_manifest_sha256,args.toolchain_review,args.toolchain_review_sha256,probe_fn)
+440:  python_info=None
+441:  if mode=="native-tests":
+442:   base=base_env or os.environ
+443:   tool_dirs=[str(Path(tool["tools"][k]["path"]).parent) for k in ("cargo","cargo_lambda","zig")]
+444:   python_path=shutil.which("python3",path=os.pathsep.join(tool_dirs+[base.get("PATH","/usr/bin:/bin")]))
+445:   if not python_path: raise DriverError("NATIVE_TEST_PYTHON3_MISSING")
+446:   python_info=python_runtime_info(python_path)
+447:  out,out_parent=output_parent(args.output)
+448:  free_start=disk_usage_fn(out_parent).free
+449:  if free_start<START_FREE: raise DriverError("DISK_START_FREE_BELOW_10_GIB")
+450:  if out.resolve() == source["root"] or source["root"] in out.resolve().parents: raise DriverError("OUTPUT_MUST_BE_OUTSIDE_SOURCE")
+451:  out.mkdir(mode=0o700)
+452:  (out/"logs").mkdir(mode=0o700)
+453:  cargo_home=out/"cargo-home"; cargo_home.mkdir(mode=0o700)
+454:  free_now=disk_usage_fn(out_parent).free
+455:  source["manifest_path"]=str(Path(args.source_manifest).resolve())
+456:  source["review_path"]=str(Path(args.source_review).resolve())
+457:  source["review_input_sha256"]=args.source_review_sha256
+458:  run_timeout=driver_timeout(mode,max_run_seconds)
+459:  start={"schema":"hosted-native-linux-build-start-v1","status":"STARTED_NOT_DEPLOYED","mode":mode,"source_manifest_sha256":source["manifest_sha256"],
+460:   "source_review_sha256":source["review_sha256"],"source_freeze_sha256":BASE_FREEZE,"toolchain_manifest_sha256":tool["manifest_sha256"],
+461:   "toolchain_review_sha256":tool["review_sha256"],"output_directory":str(out.resolve()),"disk_free_start_bytes":free_start,
+462:   "disk_free_post_setup_bytes":free_now,"minimum_start_free_bytes":START_FREE,"stop_free_bytes":STOP_FREE,"timeout_seconds":run_timeout,
+463:   "profile_environment_removed":[k for k in (base_env or os.environ) if compiler_override_key(k) or k=="CARGO_INCREMENTAL"],
+464:   "lambda_invoked":False,"aws_called":False}
+465:  if supplement:
+466:   start["test_supplement_sha256"]=supplement["manifest_sha256"]; start["test_supplement_review_sha256"]=supplement["review_sha256"]
+467:  atomic_json(out/"started.json",start)
+468:  if free_now<START_FREE:
+469:   terminal={"schema":"hosted-native-linux-build-terminal-v1","status":"BLOCKED_DISK_START_AFTER_SETUP",
+470:    "disk_free_start_bytes":free_start,"disk_free_post_setup_bytes":free_now,"minimum_start_free_bytes":START_FREE,
+471:    "commands":[],"artifacts":[],"source_unchanged_after_build":True,"aws_called":False,"lambda_invoked":False,"deployed":False}
+472:   atomic_json(out/"terminal.json",terminal); return terminal
+473:  progress={"schema":"hosted-native-linux-build-progress-v1","status":"BUILDING","commands":[]}
+474:  atomic_json(out/"progress.json",progress)
+475:  overall=time.monotonic()+run_timeout
+476:  env=(native_test_env(base_env or os.environ,tool["tools"],out) if mode=="native-tests"
+477:       else sanitized_build_env(base_env or os.environ,tool["tools"],out))
+478:  fixture_dir=None
+479:  if mode=="native-tests":
+480:   fixture_dir=out/"test-fixture-evidence"
+481:   env["CAPTURE_FIXTURE_EVIDENCE_DIR"]=str(fixture_dir)
+482:  def disk_free(): return disk_usage_fn(out_parent).free
+483:  def runner(cmd):
+484:   left=overall-time.monotonic()
+485:   if left<=0:return {"name":cmd["name"],"argv":cmd["argv"],"exit_code":None,"stop_reason":"BUILD_TIMEOUT","duration_seconds":0}
+486:   try: result=command_runner(cmd["argv"],source["root"],env,out/"logs",cmd["name"],min(left,run_timeout),disk_free)
+487:   except Exception as error:
+488:    result={"name":cmd["name"],"argv":cmd["argv"],"exit_code":None,"stop_reason":"COMMAND_LAUNCH_OR_MONITOR_ERROR",
+489:     "failure_type":type(error).__name__,"failure":str(error)[:400]}
+490:   progress["commands"].append(result); atomic_json(out/"progress.json",progress)
+FILE workflow-inputs.json True
+{"actions": {"checkout": {"ref": "11bd71901bbe5b1630ceea73d27597364c9af683", "release": "v4.2.2"}, "download_artifact": {"ref": "018cc2cf5baa6db3ef3c5f8a56943fffe632ef53", "release": "v6.0.0"}, "upload_artifact": {"ref": "ea165f8d65b6e75b540449e92b4886f43607fa02", "release": "root-verified-pinned-revision"}}, "aws": {"no_aws_credentials": true, "permissions": ["read-only presigned S3 GET URLs for the two fixed reviewed objects; no AWS access keys or session credentials"], "region": "us-west-1", "source_url_secret": "HOSTED_NATIVE_SOURCE_READ_URL", "test_supplement_url_secret": "HOSTED_NATIVE_TEST_SUPPLEMENT_READ_URL"}, "native_test_supplement": {"archive": {"bucket": "harsh-lambda-full-v1-356764711652", "bytes": 14758, "etag": "\"b0f5a0d81b265d357dd4ae5997a2d530\"", "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v1/562287bc556941cbc624a12276b951076dc725accf11b635c04d48c7c6b495e3/native-test-supplement.tar.gz", "sha256": "562287bc556941cbc624a12276b951076dc725accf11b635c04d48c7c6b495e3", "version_id": null}, "manifest_path": "native-test-supplement/test-supplement-manifest.json", "manifest_sha256": "f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1", "member_count": 3, "remote_proof_path": "native-test-supplement/remote-proof-v1.json", "remote_proof_sha256": "59f0eb43621eaad3b2500a92363dfc15463905cef701df68e5f85146f61c22a1", "review_path": "native-test-supplement/root-test-supplement-review-v1.json", "review_sha256": "8e205c5dd014788c360b2b808f203196d8773d9a87c7179bd5cabfa07ccccac8", "source_bytes": 56328}, "schema": "hosted-native-build-workflow-inputs-v1", "source": {"base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76", "candidate_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600", "expected_members": 24404, "expected_source_bytes": 438489819, "independent_remote_audit_path": "independent-remote-member-audit-v1.json", "independent_remote_audit_sha256": "fe7f38eeda319ef629ca0f4e8b9297367bcb3e0faaea6c3dc5f3e57888f67727", "root_input_review_path": "root-build-source-input-review-v1.json", "root_input_review_sha256": "c9ec800afe872077bd586cebe35ef4bc7154e8e937cde339d9307b1ffb0677e4", "source_archive": {"bucket": "harsh-lambda-full-v1-356764711652", "bytes": 70794994, "etag": "\"6c5a85b42f8a3ab86ff1006bc2feeda5-9\"", "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76/05bf34daeb7347ffaa0ad72465f2ce45.tar.gz", "sha256": "1531e033b7cc02d29a038a71f80a958df7c51ebb650ae660f29fd7289f02350f", "version_id": null}}, "status": "REVIEWED_SOURCE_INPUTS_AND_TOOLCHAIN", "toolchain": {"fixed_install_prefix": ".hosted-native-toolchain", "install_prefix": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain", "provision_recipe_review_path": "toolchain-provision-v1/root-provision-recipe-approval-v1.json", "provision_recipe
+FILE candidate.json False
+FILE workflow-gate.json False

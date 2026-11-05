@@ -1,0 +1,28 @@
+{
+  "action_id": "88b192c3c5c045dfb9914a468f97dab6",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793879793309030000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 56865084,
+  "error": {
+    "message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3', '-p', 'test_*.py']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879793251245000,
+  "status": "FAILED",
+  "why": "Run v3 draft unit tests against the correctly rooted capture-v10 package; no build or cloud action"
+}

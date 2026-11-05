@@ -1,0 +1,15 @@
+{
+  "action_id": "18083ac8df91410c8e202362ca7c25fc",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2');(p/'test_rebind.py').write_text(\"import hashlib,importlib.util,json,unittest\\nfrom pathlib import Path\\nHERE=Path(__file__).resolve().parent\\ns=importlib.util.spec_from_file_location(\\\"supplement_rebind\\\",HERE/\\\"prepare_rebind.py\\\");m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\\nclass Tests(unittest.TestCase):\\n def test_final_archive_exact_original_sources_and_deterministic_repack(self):\\n  old,bodies=m.original();new=json.loads((HERE/\\\"test-supplement-manifest.json\\\").read_bytes())\\n  self.assertEqual(old[\\\"members\\\"],new[\\\"members\\\"]);self.assertEqual(new[\\\"candidate_manifest_sha256\\\"],m.NEW_SOURCE_SHA)\\n  self.assertEqual(new[\\\"status\\\"],\\\"ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE\\\")\\n  archive=(HERE/\\\"native-test-supplement.tar.gz\\\").read_bytes()\\n  self.assertEqual(m.pack(new,bodies),archive);m.verify(archive,new,bodies)\\n  self.assertEqual(hashlib.sha256(archive).hexdigest(),\\\"be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8\\\")\\n def test_changed_source_rejected_before_pack(self):\\n  old,bodies=m.original();name=old[\\\"members\\\"][0][\\\"path\\\"];bodies[name]=b\\\"changed\\\"\\n  with self.assertRaisesRegex(ValueError,\\\"PACK_MEMBER_CHANGED\\\"):m.pack(old,bodies)\\nif __name__==\\\"__main__\\\":unittest.main()\\n\")"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880841221281000,
+  "status": "STARTED",
+  "why": "Validate deterministic exact original source supplement rebind and changed-source refusal"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "58df66bafbda45dda88a2f396d506c3b",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879633868378000,
+  "status": "STARTED",
+  "why": "Run focused source-only tests for v3 synthetic probe draft; no build or cloud action"
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,subprocess\nfrom pathlib import Path\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\")\npaths=[b/\"hosted-native-build-v1/workflow-v1\",b/\"hosted-native-build-v1/source-closure-v2\",b/\"vendor-registry-checksum-audit-v1\",b/\"vendor-registry-checksum-audit-v2\",b/\"archive-source-path-policy-v1\"]\npaths=[str(p) for p in paths if p.exists()]\nt=int(subprocess.check_output([\"git\",\"log\",\"-1\",\"--format=%ct\"]).strip())\nfor p in Path(\"evidence/actions\").glob(\"*/started.json\"):\n d=json.loads(p.read_text())\n if d.get(\"started_utc_ns\",0)>=t*1000000000:paths.append(str(p.parent))\nsubprocess.run([\"git\",\"add\",\"-f\",\"--\",*paths],check=True)\nsubprocess.run([\"git\",\"add\",\"--\",\"python/archive.py\",\"tests/test_archive.py\",\"../ENGINEERING-JOURNAL.md\",\"../../../../../../reports/study-guide/edinburgh-study-guide.html\"],check=True)\nprint(\"Staged exact qualification scopes and\",len(paths),\"explicit evidence paths\")\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793882504823319000,
+  "status": "STARTED"
+}

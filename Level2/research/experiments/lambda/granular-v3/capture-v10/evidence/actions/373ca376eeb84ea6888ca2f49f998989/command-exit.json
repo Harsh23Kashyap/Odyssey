@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; print(\"CARGO_TOML\"); print(Path(\"Cargo.toml\").read_text()[:5000]); print(\"ARCHIVE_IMPORTS\"); print(\"\\n\".join(Path(\"python/archive.py\").read_text().splitlines()[:20]))"
+  ],
+  "completed_utc_ns": 1793879837294974000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6168604a9c7b1767fc4cf0175311a65892e99070349d02c844e41880ca974687"
+}

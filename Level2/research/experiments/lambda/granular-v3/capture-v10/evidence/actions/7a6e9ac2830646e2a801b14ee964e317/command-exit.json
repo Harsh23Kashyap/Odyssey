@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import hashlib,json,pathlib; root=pathlib.Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh\"); c=root/\"Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1\"; w=c/\"workflow-v1\"; paths=[root/\".github/workflows/edinburgh-granular-v3-native-build.yml\",w/\"workflows/native-build-candidate.yml\",w/\"workflow-inputs-v2.json\",w/\"workflow_gate_v2.py\",w/\"verify_bundle_v2.py\",w/\"build_native_driver_v3.py\",w/\"source_closure_v2_policy.py\",w/\"source-closure-v2/candidate-manifest-v2.json\",w/\"source-closure-v2/source-audit-v2.json\",w/\"source-closure-v2/root-source-input-review-v2.json\",w/\"native-test-supplement-v2/root-test-supplement-review-v2.json\"]; print(\"HASHES\");\nfor p in paths: print(p.relative_to(root),len(p.read_bytes()),hashlib.sha256(p.read_bytes()).hexdigest())\ninputs=json.loads((w/\"workflow-inputs-v2.json\").read_text()); print(\"INPUTS\",json.dumps(inputs,sort_keys=True)[:6000])\nfor rel in (\"native-test-supplement-v2/root-test-supplement-review-v2.json\",\"native-test-supplement-v2/remote-proof-v2.json\",\"source-closure-v2/source-audit-v2.json\",\"source-closure-v2/root-source-input-review-v2.json\"):\n p=w/rel; print(\"BINDING\",rel,p.exists());\n if p.exists():\n  obj=json.loads(p.read_text()); keys=(\"schema\",\"status\",\"candidate_manifest_sha256\",\"base_freeze_sha256\",\"supplement_sha256\",\"prior_manifest_sha256\",\"prior_archive_sha256\",\"archive_sha256\",\"source_manifest_sha256\",\"verified_source_members\",\"verified_source_bytes\",\"bucket\",\"key\",\"etag\",\"version_id\",\"bytes\",\"sha256\",\"compressed_bytes_read\",\"compressed_sha256\",\"campaign_admission\",\"lambda_invoked\",\"independent_remote_audit_sha256\",\"source_upload_proof_sha256\"); print(json.dumps({k:obj[k] for k in keys if k in obj},sort_keys=True))"
+  ],
+  "completed_utc_ns": 1793882563392192000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ad0ecedac9289acc1834b9b029a5ac1bd417a5021cd0e9716fecbde79699e14d"
+}

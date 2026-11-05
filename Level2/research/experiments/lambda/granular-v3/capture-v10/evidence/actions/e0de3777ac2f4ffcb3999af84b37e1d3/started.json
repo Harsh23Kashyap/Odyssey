@@ -1,0 +1,16 @@
+{
+  "action_id": "e0de3777ac2f4ffcb3999af84b37e1d3",
+  "argv": [
+    "git",
+    "commit",
+    "-m",
+    "Require fresh tested source URLs for native qualification retry"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793878587054641000,
+  "status": "STARTED",
+  "why": "Commit reviewed source URL freshness gate before generating and testing private URLs immediately prior to push"
+}

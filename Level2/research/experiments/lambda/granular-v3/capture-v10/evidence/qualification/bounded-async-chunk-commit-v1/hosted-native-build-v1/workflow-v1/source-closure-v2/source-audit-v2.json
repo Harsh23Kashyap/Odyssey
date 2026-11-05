@@ -1,0 +1,31 @@
+{
+  "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "compressed_bytes_read": 70805521,
+  "compressed_sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026",
+  "etag": "\"970c76b48cbddae72e709de49cd34425\"",
+  "get_request_id": "H72BDSPQEQKS1CFM",
+  "historical_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026.tar.gz",
+  "lambda_invoked": false,
+  "put_request_id": "X4Q363GBMS00YW2V",
+  "schema": "hosted-native-build-source-audit-v2",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "source_upload_completed_utc": "2026-11-05T12:19:59.299533+00:00",
+  "source_upload_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/upload-remote-proof-v2.json",
+  "source_upload_proof_sha256": "7683e358410ddb86f845984646631c96910661369820b554da2b99c30d9c832b",
+  "source_upload_proof_status": "FULL_REMOTE_ARCHIVE_AND_ALL_CARGO_CHECKSUM_MEMBERS_VERIFIED",
+  "status": "FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+  "vendor_checksum_coverage": {
+    "declared_file_bytes": 392362464,
+    "declared_files": 21302,
+    "ordered_checksum_ledger_sha256": "f6b2cb323250be6c5d7032cadad53ad373dee014ba887b55332a63339533a9c9",
+    "package_checksum_manifests": 440
+  },
+  "verification": "VersionId-bound when present and ETag-conditioned full GET; exact compressed SHA plus streamed verification of every member and all Cargo checksum maps",
+  "verified_source_bytes": 438547105,
+  "verified_source_members": 24408,
+  "version_id": null
+}

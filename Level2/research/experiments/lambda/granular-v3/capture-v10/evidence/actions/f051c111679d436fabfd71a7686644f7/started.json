@@ -1,0 +1,21 @@
+{
+  "action_id": "f051c111679d436fabfd71a7686644f7",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_archive.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880062755992000,
+  "status": "STARTED",
+  "why": "rerun focused archive suite after fixing regression fixture root"
+}

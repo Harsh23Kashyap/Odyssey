@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_archive.py"
+  ],
+  "completed_utc_ns": 1793882040358073000,
+  "exit_code": 0,
+  "stderr_sha256": "181a9286e7194271c150164e91a20935e6f709de9ddc47412dd1c421e1f683fa",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

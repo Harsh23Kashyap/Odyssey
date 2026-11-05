@@ -1,0 +1,7 @@
+test_changed_source_rejected_before_pack (test_rebind.Tests.test_changed_source_rejected_before_pack) ... ok
+test_final_archive_exact_original_sources_and_deterministic_repack (test_rebind.Tests.test_final_archive_exact_original_sources_and_deterministic_repack) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK

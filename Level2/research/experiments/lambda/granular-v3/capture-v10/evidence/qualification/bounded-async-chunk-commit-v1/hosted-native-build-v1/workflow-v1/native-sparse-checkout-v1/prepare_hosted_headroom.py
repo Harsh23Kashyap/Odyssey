@@ -13,6 +13,7 @@ def remove_fixed(argv):
    except ProcessLookupError:pass
    try:p.wait(timeout=2)
    except subprocess.TimeoutExpired:continue
+  if p.poll() is None:raise Refusal("SDK_REMOVAL_PROCESS_NOT_REAPED") from None
   raise Refusal("SDK_REMOVAL_TIMEOUT") from None
 def prepare(free=lambda:shutil.disk_usage("/").free,remove=remove_fixed,paths=FIXED,path_factory=pathlib.Path,persist=lambda row:None,measure=lambda:{}):
  if tuple(paths)!=FIXED:raise Refusal("CLEANUP_PATH_NOT_FIXED")
@@ -25,12 +26,18 @@ def prepare(free=lambda:shutil.disk_usage("/").free,remove=remove_fixed,paths=FI
    found.append(name)
  row={"schema":"hosted-unused-sdk-headroom-v1","before_free_bytes":before,"target_free_bytes":TARGET,"found_paths":found,"fixed_paths":list(FIXED),"cleanup_performed":False,"unchanged_driver_start_floor_bytes":10*1024**3,"unchanged_driver_stop_floor_bytes":2*1024**3}
  row["before_df_du"]=measure();row["status"]="PREPARATION_STARTED";persist(row)
+ row["cleanup_status"]="NOT_ATTEMPTED";row["cleanup_complete"]=False
  if before<TARGET and found:
-  rc=remove(["sudo","-n","rm","-rf","--",*FIXED]);row["cleanup_exit_code"]=rc;row["cleanup_performed"]=True
-  persist(row)
-  if rc:raise Refusal("SDK_REMOVAL_FAILED")
+  row["cleanup_performed"]=True
+  try:rc=remove(["sudo","-n","rm","-rf","--",*FIXED])
+  except Refusal as e:
+   if str(e)!="SDK_REMOVAL_TIMEOUT":raise
+   row["cleanup_status"]="PARTIAL_TIMEOUT";row["cleanup_exit_code"]=None;persist(row)
+  else:
+   row["cleanup_exit_code"]=rc;row["cleanup_status"]="COMPLETED" if rc==0 else "FAILED";row["cleanup_complete"]=rc==0;persist(row)
+   if rc:raise Refusal("SDK_REMOVAL_FAILED")
  row["after_free_bytes"]=free();row["after_df_du"]=measure();persist(row)
- row["target_met"]=row["after_free_bytes"]>=TARGET
+ row["target_met"]=row["after_free_bytes"]>=TARGET;persist(row)
  if row["after_free_bytes"]<10*1024**3:raise Refusal("HOSTED_HEADROOM_BELOW_10_GIB")
  row["status"]="HEADROOM_READY";persist(row)
  return row

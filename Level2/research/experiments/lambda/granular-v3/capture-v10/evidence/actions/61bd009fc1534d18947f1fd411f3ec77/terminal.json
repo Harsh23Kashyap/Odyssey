@@ -1,0 +1,27 @@
+{
+  "action_id": "61bd009fc1534d18947f1fd411f3ec77",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1",
+    "-p",
+    "test_source_pipeline_v2.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793882205994074000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 4374799625,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793882201618307000,
+  "status": "SUCCEEDED",
+  "why": "Exercise public corrected source gate and actual complete driver source inspection without compilation"
+}

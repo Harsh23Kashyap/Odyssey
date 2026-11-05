@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1\"); s=(b/\"build_native_driver_v3.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(430,min(490,len(s)))];\nfor name in (\"workflow-inputs.json\",\"candidate.json\",\"workflow-gate.json\"):\n p=b/name; print(\"FILE\",name,p.exists());\n if p.exists():\n  o=json.loads(p.read_text()); print(json.dumps(o,sort_keys=True)[:3000])"
+  ],
+  "completed_utc_ns": 1793881941409546000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1239dda1e2b1ed0e83c5297d314df31839a9eeb72ce53bc97d8cb87a865a9d93"
+}

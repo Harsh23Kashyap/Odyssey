@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"python/campaign.py\"); s=p.read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(355,405)]; [print(f\"{i+1}: {s[i]}\") for i in range(490,520)]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793879794544031000,
+  "status": "STARTED"
+}

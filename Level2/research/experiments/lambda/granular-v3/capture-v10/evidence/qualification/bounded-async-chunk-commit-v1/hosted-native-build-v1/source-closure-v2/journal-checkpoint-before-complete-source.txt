@@ -1,0 +1,22 @@
+<!-- CURRENT ENGINEERING STATE BEGIN -->
+
+Current checkpoint — 2026-11-05. The project is active and remains in native qualification. The complete granular-v3 campaign and model work are not yet complete.
+
+Verified milestones:
+- All 87 recorder tests passed on x86 Linux AL2023. That is functional recorder evidence, not whole-helper 40 MiB admission.
+- Hosted provisioning run 41995213269 completed successfully after the Cargo Lambda version-call correction.
+- Hosted archive audit 42014621892 verified all 15,037 regular files (1,789,322,093 expanded bytes), all five official archives and the four installed tool identities.
+- Hosted preservation run 42015109988 conditionally wrote the original 693,642,301-byte ZIP to the campaign S3 prefix, then independently read all bytes back. SHA-256 is 48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80. The receipt retains actual PUT/GET request IDs, ETag and unavailable version fields.
+- The root-reviewed toolchain handoff preserves the original pending manifest bytes and changes only its status string in a separately reviewed sidecar.
+
+First parallel native run 42015877730 failed before compilation: the source extractor omitted the already validated embedded manifest name from an internal descriptor. Both failed jobs and their partial input/receipt artifacts remain visible. The one-line repair now has four real public-entrypoint gzip-tar regressions, and all 47 workflow/driver tests pass. Normal packaging was not broken; its tar is absent when no native-output directory was created.
+
+The two retries in hosted run 42016856312 on commit 4e0d2a5127cd4887c6bdf53da49b2ab77da3c857 are terminal. Both passed complete source extraction and toolchain checks, then refused to compile because hosted free disk was below the unchanged 10 GiB start floor. A sparse checkout of only the required control closure and bounded cleanup of two unused preinstalled SDK directories on the ephemeral runner are being prepared; the complete Rust source still comes from the verified S3 archive. Each has a 120-minute job ceiling; release and test driver bounds remain 5,100 and 5,400 seconds, with a 600-second finalization reserve. Source/toolchain verification precedes compilation. No Lambda benchmark attempts were added by these hosted jobs, and all earlier charges remain preserved.
+
+The Mac stream audits are terminal, not running: one transport failure, a deliberately superseded slow 1 MiB read attempt, and an HTTP 403 on the 16 MiB attempt. The successful hosted audit replaced that transport route while preserving the same full-byte verification. No full toolchain archive is cached locally.
+
+Evidence: [verified archive and preservation](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/), [reviewed native toolchain](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/), [extractor repair and retry review](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/source-extraction-manifest-name-20261105/).
+
+Next dependencies: actual release/test outcomes; synthetic probe build and whole-helper 40 MiB validation; fresh freeze and campaign admission/readiness; overhead/fault/calibration and auxiliary suites; discovery; frozen models/predictions; confirmation; sealed reserve capture; archive/offline replay audit and scoped cleanup. Discovery and model fitting have not started. The reserve remains unopened. Overall completion percentage and end-to-end ETA remain unverified.
+
+<!-- CURRENT ENGINEERING STATE END -->

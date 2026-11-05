@@ -1,0 +1,50 @@
+36:     finally:
+37:         os.close(fd)
+38:     raw=b"".join(chunks); digest=hashlib.sha256(raw).hexdigest()
+39:     if digest!=expected_sha256: raise BundleError("JSON_SHA256_MISMATCH")
+40:     try: value=json.loads(raw)
+41:     except Exception as exc: raise BundleError("JSON_INVALID") from exc
+42:     if not isinstance(value,dict): raise BundleError("JSON_OBJECT_REQUIRED")
+43:     return value,raw
+44: 
+45: WORKFLOW_INPUTS_SHA256 = "773027f5866e187961e5d25d2c2ed637657a6e9580bf7afa1229784ac762f0e2"
+46: 
+47: def validate_source_authority(inputs_path,review_path,audit_path):
+48:     inputs,iraw=read_bounded_json(inputs_path,WORKFLOW_INPUTS_SHA256)
+49:     if inputs.get("schema")!="hosted-native-build-workflow-inputs-v2": raise BundleError("WORKFLOW_INPUTS_SCHEMA")
+50:     src=inputs["source"]
+51:     review,_=read_bounded_json(review_path,src["root_input_review_sha256"])
+52:     audit,_=read_bounded_json(audit_path,src["independent_remote_audit_sha256"])
+53:     archive=src["source_archive"]
+54:     checks={
+55:       "review_schema":review.get("schema")=="hosted-native-build-source-input-review-v2",
+56:       "review_status":review.get("status")=="ROOT_APPROVED_HOSTED_NATIVE_BUILD_INPUTS",
+57:       "audit_status":audit.get("status")=="FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+58:       "candidate_manifest":review.get("candidate_manifest_sha256")==src["candidate_manifest_sha256"]==audit.get("source_manifest_sha256"),
+59:       "freeze":review.get("base_freeze_sha256")==src["base_freeze_sha256"]==audit.get("base_freeze_sha256"),
+60:       "audit_link":review.get("independent_remote_audit_sha256")==src["independent_remote_audit_sha256"],
+61:       "member_count":review.get("path_count")==src["expected_members"]==audit.get("verified_source_members"),
+62:       "source_bytes":review.get("path_bytes")==src["expected_source_bytes"]==audit.get("verified_source_bytes"),
+63:       "bucket":audit.get("bucket")==archive["bucket"],"key":audit.get("key")==archive["key"],
+64:       "etag":audit.get("etag")==archive["etag"],"version":audit.get("version_id")==archive["version_id"],
+65:       "compressed_bytes":audit.get("compressed_bytes_read")==archive["bytes"],
+66:       "compressed_sha":audit.get("compressed_sha256")==archive["sha256"],
+67:       "non_admission":audit.get("campaign_admission") is False and audit.get("lambda_invoked") is False}
+68:     if not all(checks.values()): raise BundleError("SOURCE_AUTHORITY_MISMATCH:"+",".join(sorted(k for k,v in checks.items() if not v)))
+69:     return inputs
+70: 
+71: def validate_get_response(response_path,obj):
+72:     response,_=read_bounded_json(response_path,sha_file(response_path)[0],128*1024)
+73:     if response.get("ETag")!=obj["etag"]: raise BundleError("GET_ETAG_MISMATCH")
+74:     if response.get("ContentLength")!=obj["bytes"]: raise BundleError("GET_LENGTH_MISMATCH")
+75:     if response.get("VersionId")!=obj.get("version_id"): raise BundleError("GET_VERSION_MISMATCH")
+76: 
+77: def _safe_path(name):
+78:     if not isinstance(name,str) or "\\" in name: raise BundleError("ARCHIVE_PATH_UNSAFE")
+79:     p=PurePosixPath(name)
+80:     if p.is_absolute() or not p.parts or any(x in ("",".","..") for x in p.parts): raise BundleError("ARCHIVE_PATH_UNSAFE")
+81:     return p
+82: 
+83: def _check_rows(rows,prefix,raw_limit,require_sorted=True):
+84:     if not isinstance(rows,list) or len(rows)>50000: raise BundleError("ARCHIVE_ROW_COUNT")
+85:     names=[]; total=0

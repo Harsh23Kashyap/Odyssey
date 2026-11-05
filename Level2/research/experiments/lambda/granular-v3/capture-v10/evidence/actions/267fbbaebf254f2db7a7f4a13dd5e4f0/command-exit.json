@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('tests/test_archive.py'); s=p.read_text(); a=s.index('    def test_source_paths_preserve_vendor_target_and_exclude_only_cargo_outputs'); b=s.index(\"\\n\\nif __name__ == '__main__':\",a); part=s[a:b]; assert 'root = Path(tmp)\\n' in part; part=part.replace('root = Path(tmp)\\n','root = Path(tmp).resolve()\\n',1); p.write_text(s[:a]+part+s[b:]); print('PATCHED')"
+  ],
+  "completed_utc_ns": 1793880056109014000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "49b8bb799bf9d0df5ba42aa45c140c0106a63e54d35f0f00840e5434d87a142c"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/build_native_driver_v3.py\"); s=p.read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(min(70,len(s)))]; [print(f\"{i+1}: {s[i]}\") for i in range(135,min(185,len(s)))]"
+  ],
+  "completed_utc_ns": 1793881886957183000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "da809e1542ea099d35d42d1ebc7346840244093531cd55fc13340fe7029f97a8"
+}

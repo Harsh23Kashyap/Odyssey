@@ -1,0 +1,75 @@
+351: 
+352: def command_logs_complete(result):
+353:  streams=(result.get("stdout"),result.get("stderr"))
+354:  return all(isinstance(item,dict) and item.get("truncated") is False and
+355:             isinstance(item.get("bytes_seen"),int) and item.get("bytes_seen")==item.get("bytes_saved")
+356:             for item in streams)
+357: 
+358: def revalidate_tool_files(tools):
+359:  rows={}; ok=True
+360:  for role,row in tools.items():
+361:   try:
+362:    p=executable_info(row,role); digest,size,st=hash_file(p,512*1024*1024)
+363:    unchanged=digest==row["sha256"] and size==row["bytes"]
+364:    rows[role]={"path":str(p),"expected_sha256":row["sha256"],"actual_sha256":digest,
+365:     "expected_bytes":row["bytes"],"actual_bytes":size,"unchanged":unchanged}
+366:    ok=ok and unchanged
+367:   except Exception as e:
+368:    rows[role]={"path":row.get("path"),"unchanged":False,"error_type":type(e).__name__,"error":str(e)[:300]}
+369:    ok=False
+370:  return ok,rows
+371: 
+372: def _drain(pipe,path,cap,stats,key):
+373:  h=hashlib.sha256(); seen=saved=0
+374:  with Path(path).open("xb") as out:
+375:   while True:
+376:    b=pipe.read(65536)
+377:    if not b: break
+378:    h.update(b); seen+=len(b)
+379:    if saved<cap:
+380:     chunk=b[:cap-saved]; out.write(chunk); saved+=len(chunk)
+381:   out.flush(); os.fsync(out.fileno())
+382:  stats[key]={"bytes_seen":seen,"bytes_saved":saved,"truncated":seen>saved,"sha256_seen":h.hexdigest()}
+383: 
+384: def execute_command(argv,cwd,env,logs_dir,name,timeout,free_bytes_fn):
+385:  logs_dir=Path(logs_dir); stdout=logs_dir/(name+".stdout.log"); stderr=logs_dir/(name+".stderr.log")
+386:  started=time.monotonic(); deadline=started+timeout
+387:  p=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+388:  stats={}; threads=[threading.Thread(target=_drain,args=(p.stdout,stdout,LOG_CAP,stats,"stdout"),daemon=True),
+389:                     threading.Thread(target=_drain,args=(p.stderr,stderr,LOG_CAP,stats,"stderr"),daemon=True)]
+390:  for t in threads:t.start()
+391:  stop_reason=None
+392:  while p.poll() is None:
+393:   if time.monotonic()>=deadline: stop_reason="BUILD_TIMEOUT"; break
+394:   try: free=free_bytes_fn()
+395:   except Exception: free=-1
+396:   if free<0 or free<STOP_FREE: stop_reason="DISK_FREE_BELOW_STOP"; break
+397:   time.sleep(POLL_SECONDS)
+398:  if stop_reason:
+399:   try: os.killpg(p.pid,signal.SIGTERM)
+400:   except ProcessLookupError: pass
+401:   try: p.wait(timeout=5)
+402:   except subprocess.TimeoutExpired:
+403:    try: os.killpg(p.pid,signal.SIGKILL)
+404:    except ProcessLookupError: pass
+405:    p.wait(timeout=5)
+406:  else:p.wait()
+407:  for t in threads:
+408:   t.join(timeout=10)
+409:   if t.is_alive(): raise DriverError("BUILD_LOG_DRAIN_STUCK:"+name)
+410:  for pipe in (p.stdout,p.stderr):
+411:   if pipe is not None: pipe.close()
+412:  return {"name":name,"argv":list(argv),"exit_code":p.returncode,"stop_reason":stop_reason,
+413:   "duration_seconds":round(time.monotonic()-started,3),"stdout":stats.get("stdout"),"stderr":stats.get("stderr"),
+414:   "stdout_path":str(stdout),"stderr_path":str(stderr)}
+415: 
+416: def output_parent(path):
+417:  p=Path(path)
+418:  if p.exists() or p.is_symlink(): raise DriverError("OUTPUT_PATH_ALREADY_EXISTS")
+419:  parent=p.parent.resolve(strict=True)
+420:  if not parent.is_dir() or p.is_absolute() is False: raise DriverError("OUTPUT_PARENT_INVALID")
+421:  return p, parent
+422: 
+423: def driver_timeout(mode,maximum=None):
+424:  cap=NATIVE_TEST_TIMEOUT if mode=="native-tests" else BUILD_TIMEOUT if mode=="build" else None
+425:  if cap is None: raise DriverError("MODE_UNSUPPORTED")

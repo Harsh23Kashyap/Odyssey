@@ -1,0 +1,38 @@
+{
+  "old_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+  "expected_members_with_four_recovery": 24408,
+  "actual_unfiltered_members": 25754,
+  "missing": [],
+  "extra_count": 1346,
+  "extra_path_list_sha256": "9415fdcdfd89a16194b2915083e44ed5fb7b3f390b3a6ab0b6e26a2533e3346d",
+  "generated_groups": {
+    "crates/granular-trace/target/": {
+      "count": 609,
+      "first_three": [
+        "crates/granular-trace/target/.rustc_info.json",
+        "crates/granular-trace/target/CACHEDIR.TAG",
+        "crates/granular-trace/target/debug/.cargo-artifact-lock"
+      ],
+      "adjacent_cargo_toml": true
+    },
+    "crates/telemetry-fixed-heap/target/": {
+      "count": 349,
+      "first_three": [
+        "crates/telemetry-fixed-heap/target/.rustc_info.json",
+        "crates/telemetry-fixed-heap/target/CACHEDIR.TAG",
+        "crates/telemetry-fixed-heap/target/aarch64-unknown-linux-gnu/CACHEDIR.TAG"
+      ],
+      "adjacent_cargo_toml": true
+    },
+    "crates/telemetry-shared-ring/target/": {
+      "count": 388,
+      "first_three": [
+        "crates/telemetry-shared-ring/target/.rustc_info.json",
+        "crates/telemetry-shared-ring/target/CACHEDIR.TAG",
+        "crates/telemetry-shared-ring/target/aarch64-unknown-linux-gnu/CACHEDIR.TAG"
+      ],
+      "adjacent_cargo_toml": true
+    }
+  },
+  "unclassified_extra": []
+}

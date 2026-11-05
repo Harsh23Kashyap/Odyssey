@@ -1,0 +1,21 @@
+{
+  "action_id": "fbd979d14ead41a78410340b6a884021",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1\"); s=(b/\"build_native_driver_v3.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(430,min(490,len(s)))];\nfor name in (\"workflow-inputs.json\",\"candidate.json\",\"workflow-gate.json\"):\n p=b/name; print(\"FILE\",name,p.exists());\n if p.exists():\n  o=json.loads(p.read_text()); print(json.dumps(o,sort_keys=True)[:3000])"
+  ],
+  "completed_utc_ns": 1793881941410186000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 22927458,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793881941385958000,
+  "status": "SUCCEEDED",
+  "why": "inspect driver v3 CLI source manifest inputs and workflow references for candidate copy path"
+}

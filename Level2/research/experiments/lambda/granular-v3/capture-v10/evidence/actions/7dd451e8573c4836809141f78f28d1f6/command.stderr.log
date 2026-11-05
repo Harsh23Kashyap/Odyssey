@@ -1,0 +1,18 @@
+....F
+======================================================================
+FAIL: test_source_closure_incomplete_fails_closed (test_probe_build_runner_v3.V3DraftTests.test_source_closure_incomplete_fails_closed)
+----------------------------------------------------------------------
+probe_build_runner_v3.Refusal: PINNED_JSON_SIZE_OR_TYPE:candidate-manifest.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 31, in test_source_closure_incomplete_fails_closed
+    with self.assertRaisesRegex(MOD.Refusal, "MISSING_ARCHIVED_COMPILER_SOURCE"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "MISSING_ARCHIVED_COMPILER_SOURCE" does not match "PINNED_JSON_SIZE_OR_TYPE:candidate-manifest.json"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+FAILED (failures=1)

@@ -1,0 +1,21 @@
+{
+  "action_id": "c276aaf888864000bea843395f65cb72",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2\");f=p/\"upload_source_v2.py\"\nold=f.read_text()\nassert hashlib.sha256(old.encode()).hexdigest()==\"4a66b32dc05563a648f4a557f5f5d26f85d6b0d142ef38ca9a6c80ae779907f3\"\n(p/\"upload_source_v2-before-policy-state-guard.py\").write_text(old)\npolicy=p.parent/\"workflow-v1/source_closure_v2_policy.py\";ph=hashlib.sha256(policy.read_bytes()).hexdigest()\nnew=old.replace('ARCHIVE_BYTES=70805521','POLICY_SHA=\"'+ph+'\"\\nARCHIVE_BYTES=70805521',1)\nnew=new.replace('def main():\\n deadline=', 'def main():\\n if (HERE/\"upload-remote-proof-v2.json\").exists():raise RuntimeError(\"PRIOR_SOURCE_UPLOAD_STATE_REQUIRES_RECONCILIATION\")\\n policy_path=HERE.parent/\"workflow-v1/source_closure_v2_policy.py\"\\n if sha(policy_path)!=POLICY_SHA:raise RuntimeError(\"SOURCE_POLICY_PIN\")\\n deadline=',1)\nnew=new.replace('review.get(\"key\")!=KEY:', 'review.get(\"key\")!=KEY or review.get(\"policy_sha256\")!=POLICY_SHA:',1)\nassert new!=old;f.write_text(new);print(\"Policy dependency pinned and prior upload state now refuses before generation or AWS\")\n"
+  ],
+  "completed_utc_ns": 1793880912126206000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25355625,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793880912099996000,
+  "status": "SUCCEEDED",
+  "why": "Close reviewed source-uploader dependency pin and ambiguous-state reset gaps before any cloud mutation"
+}

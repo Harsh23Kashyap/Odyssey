@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "\nfrom pathlib import Path\nimport hashlib,json,stat\nd=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3\")\np=d/\"probe_build_runner_v3.py\"\ns=p.read_text().replace('\"review_sha256\": TOOLCHAIN_REVIEW_SHA256,\\n    }','\"review_sha256\": TOOLCHAIN_REVIEW_SHA256,\\n        \"host_target\": \"x86_64-unknown-linux-gnu\",\\n    }')\np.write_text(s)\nt=d/\"test_probe_build_runner_v3.py\"\nfor q in (p,t,d/\"README.md\"): q.chmod(0o644)\nrows=[]\nfor q in (d/\"README.md\",p,t):\n b=q.read_bytes(); rows.append({\"path\":q.name,\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(q.stat().st_mode)})\nmanifest={\"schema\":\"synthetic-probe-build-runner-source-manifest-v3\",\"status\":\"DRAFT_SOURCE_ONLY_NOT_EXECUTABLE\",\"files\":rows,\"file_count\":len(rows),\"source_bytes\":sum(x[\"bytes\"] for x in rows),\"generated_files_excluded\":[\"all __pycache__ directories\",\"all .pyc files\"]}\nraw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\nmp=d/\"source-manifest-v7.json\"; mp.write_bytes(raw); mp.chmod(0o644)\nc=d/\"candidate-v7.json\"; obj=json.loads(c.read_bytes())\nobj[\"source_manifest\"].update({\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"file_count\":len(rows),\"source_bytes\":sum(x[\"bytes\"] for x in rows)})\nobj[\"runner\"][\"sha256\"]=hashlib.sha256(p.read_bytes()).hexdigest(); obj[\"runner_sha256\"]=obj[\"runner\"][\"sha256\"]\ncr=(json.dumps(obj,sort_keys=True,indent=2)+\"\\n\").encode(); c.write_bytes(cr); c.chmod(0o644)\nprint(json.dumps({\"runner_sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"tests_sha256\":hashlib.sha256(t.read_bytes()).hexdigest(),\"manifest_sha256\":hashlib.sha256(raw).hexdigest(),\"candidate_sha256\":hashlib.sha256(cr).hexdigest()}))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793879897709609000,
+  "status": "STARTED"
+}

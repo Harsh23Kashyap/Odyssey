@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 162, in <module>
+    print("EDITED",hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(test.read_bytes()).hexdigest())
+                   ^^^^^^^
+NameError: name 'hashlib' is not defined. Did you forget to import 'hashlib'?

@@ -1,0 +1,21 @@
+{
+  "action_id": "e0fada5bb3f645c28704c0dbb8903c5c",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py",
+    "--prepare"
+  ],
+  "completed_utc_ns": 1793879961916402000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 6534643834,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793879955380550000,
+  "status": "SUCCEEDED",
+  "why": "Generate corrected manifest after bounded generated-output classification and verify unchanged historical source hashes plus all Cargo checksum files"
+}

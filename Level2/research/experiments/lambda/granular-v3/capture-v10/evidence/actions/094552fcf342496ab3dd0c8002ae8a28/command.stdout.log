@@ -1,0 +1,80 @@
+356:         from calibration_epoch_admission import controller_only_historical_paths
+357:         if str(relative) in controller_only_historical_paths(root):
+358:             return False
+359:     return not any(source.is_relative_to(root / name) for name in ('python', 'tests'))
+360: 
+361: 
+362: def source_identity(root, allow_pending_approvals=False):
+363:     """Bound verification to the same code/config/dependency inventory as the build freeze."""
+364:     root = Path(root).resolve()
+365:     paths = source_paths(root, allow_pending_approvals=allow_pending_approvals)
+366:     identity = {'schema_version': 3, 'artifacts': [
+367:         {'path': str(path.relative_to(root)), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+368:         for path in paths]}
+369:     if allow_pending_approvals:
+370:         campaign_path = root / 'config/campaign.json'
+371:         config = json.loads(campaign_path.read_text()) if campaign_path.is_file() else {}
+372:         pending = []
+373:         for name in ('shared_budget_amendment', 'local_archive_cache'):
+374:             reference = config.get(name)
+375:             if reference is None or name == 'local_archive_cache' and reference.get('mode') != 's3_durable_bounded':
+376:                 continue
+377:             approval = root / reference['approval_path']
+378:             if not approval.is_file():
+379:                 pending.append({'name': name, 'path': reference['approval_path'],
+380:                                 'expected_sha256': reference.get('approval_sha256'),
+381:                                 'status': 'APPROVAL_BYTES_MISSING_LOCAL_VERIFICATION_ONLY'})
+382:         if pending:
+383:             identity['pending_approval_references'] = pending
+384:     return identity
+385: 
+386: 
+387: def require_pinned_operator_mapping_sources(root, mapping=None):
+388:     """Bind C mapping IDs and current bytes to the exact frozen native sources."""
+389:     root = Path(root).resolve()
+390:     require_gate(root, 'freeze-source')
+391:     verify_sources(root)
+392:     freeze_path = root / 'evidence/source/freeze.json'
+393:     frozen = json.loads(freeze_path.read_text())
+394:     frozen_rows = {row['path']: row for row in frozen.get('artifacts', [])}
+395:     supplied = None
+396:     if mapping is not None:
+397:         identities = mapping.get('source_identities')
+398:         if not isinstance(identities, list):
+399:             raise ValueError('OPERATOR_MAPPING_SOURCE_IDENTITIES_REQUIRED')
+400:         supplied = {}
+401:         for item in identities:
+402:             if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+403:                 raise ValueError('OPERATOR_MAPPING_SOURCE_IDENTITY_INVALID')
+404:             path = Path(item['path'])
+405:             path = path if path.is_absolute() else root / path
+491:               if reuse_identical_native_tests else 'VERIFIED_LOCAL_ONLY')
+492:     extra = [reuse_path] if reuse_path else []
+493:     if reuse_identical_native_tests:
+494:         extra.extend(root / rel for rel in reuse_proof['artifact_paths'])
+495:     artifacts = list(dict.fromkeys([output, identity_path, auxiliary_schema_path, *references,
+496:                                     *fixture_assertions, *fixture_markers, *fixture_shapes,
+497:                                     *fixture_metrics, *fixture_traces, *extra]))
+498:     return {'status': status, 'artifact_paths': artifacts}
+499: 
+500: 
+501: def build(root, directory, reuse_identical_worker=False):
+502:     verified = require_verified_sources(root)
+503:     root = Path(root).resolve()
+504:     # Artifact names are keyed by the immutable source closure. Keep previous
+505:     # packages intact and let the mutable manifest point at the active build.
+506:     freeze = freeze_sources(root, allow_pending_approvals=True)
+507:     source_freeze_sha = digest(freeze)
+508:     artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
+509:     artifact_dir_abs = root / artifact_dir
+510:     lambda_dir = artifact_dir / 'lambda'
+511:     config_path = root / 'config/campaign.json'
+512:     capture_mode = platform_capture_mode(json.loads(config_path.read_text()) if config_path.exists() else {})
+513:     toolchain_path = root / 'config/build-toolchain.json'
+514:     toolchain = json.loads(toolchain_path.read_text()) if toolchain_path.is_file() else None
+515:     build_env = os.environ.copy()
+516:     overridden_profile_environment = sorted(
+517:         key for key in build_env
+518:         if (key.startswith('CARGO_PROFILE_')
+519:             or key in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_BUILD_RUSTFLAGS')
+520:             or (key.startswith('CARGO_TARGET_') and key.endswith('_RUSTFLAGS')))

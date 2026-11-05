@@ -1,0 +1,40 @@
+DRIVER
+161:  if coverage!=m.get("vendor_checksum_coverage") or (coverage["package_checksum_manifests"],coverage["declared_files"])!=(440,21302):
+162:   raise DriverError("CARGO_VENDOR_CHECKSUM_COVERAGE")
+163:  if raw_bytes!=m.get("path_bytes") or raw_bytes>MAX_SOURCE_BYTES: raise DriverError("SOURCE_BYTE_COUNT_MISMATCH")
+164:  if raw_bytes!=sum(x["bytes"] for x in members): raise DriverError("SOURCE_MEMBER_SUM_MISMATCH")
+165:  if not (root/"src/bin/telemetry_limit_launcher.c").is_file() or not (root/"src/bin/musl-COPYRIGHT.txt").is_file():
+166:   raise DriverError("STATIC_LAUNCHER_SOURCE_OR_LICENSE_MISSING")
+167:  try:
+168:   import tomllib
+169:   cargo_toml=tomllib.loads((root/"Cargo.toml").read_text())
+170:  except Exception as e: raise DriverError("CARGO_TOML_INVALID") from e
+171:  if cargo_toml.get("package",{}).get("name")!="edinburgh-granular-v3": raise DriverError("CARGO_PACKAGE_NAME_MISMATCH")
+172:  release=cargo_toml.get("profile",{}).get("release",{})
+173:  if release.get("lto")!="thin" or release.get("codegen-units")!=1: raise DriverError("RELEASE_PROFILE_THIN_LTO1_MISMATCH")
+174:  package_profile=release.get("package",{}).get("edinburgh-granular-v3",{})
+175:  if package_profile.get("opt-level",release.get("opt-level",3))!=3: raise DriverError("BOOTSTRAP_OPT_LEVEL_MISMATCH")
+176:  review,rsha,_=read_json(review_path,128*1024)
+177:  if rsha!=review_sha or review.get("schema")!=SOURCE_REVIEW_SCHEMA or review.get("status")!=SOURCE_REVIEW_STATUS:
+178:   raise DriverError("SOURCE_INPUT_REVIEW_NOT_APPROVED")
+179:  expected={"candidate_manifest_sha256":msha,"base_freeze_sha256":BASE_FREEZE,"git_commit":EXPECTED_COMMIT,
+180:   "path_count":len(members),"path_bytes":raw_bytes,"overlay_reviewed_sources":expected_overlays,
+181:   "historical_manifest_sha256":historical["manifest_sha256"],"vendor_checksum_coverage":coverage,"recovered_vendor_sources":recovery}
+182:  for key,value in expected.items():
+183:   if review.get(key)!=value: raise DriverError("SOURCE_REVIEW_BINDING_MISMATCH:"+key)
+184:  root_stat=root.stat()
+185:  identity={"path":str(root),"dev":root_stat.st_dev,"inode":root_stat.st_ino,"mode":stat.S_IMODE(root_stat.st_mode),"mtime_ns":root_stat.st_mtime_ns}
+186:  return {"root":root,"manifest":m,"manifest_sha256":msha,"review_sha256":rsha,"member_rows":rows,
+187:          "path_count":len(rows),"path_bytes":raw_bytes,"root_identity":identity}
+188: 
+189: def validate_official_pins():
+190:  lp,lsha,_=read_json(LINUX_PINS,64*1024)
+191:  rp,rsha,_=read_json(RUST_PINS,64*1024)
+192:  channel_sha,channel_bytes,_=hash_file(RUST_CHANNEL,2*1024*1024)
+193:  if lp.get("schema_version")!=1 or not lp.get("zig") or not lp.get("cargo_lambda"): raise DriverError("OFFICIAL_LINUX_PINS_INVALID")
+194:  if rp.get("target")!=TARGET or rp.get("channel_manifest_sha256")!=channel_sha: raise DriverError("OFFICIAL_RUST_PINS_INVALID")
+195:  return lp,rp,{"linux_tool_pins_sha256":lsha,"rust_pins_sha256":rsha,"channel_manifest_sha256":channel_sha,"channel_manifest_bytes":channel_bytes}
+SOURCE_DIR_FILES [('test_upload_source_v2.py', 1393), ('candidate-manifest-v2.json', 5113470), ('local-full-archive-proof-v2.json', 812), ('upload-remote-proof-v2.json', 2141), ('generation-proof-v2.json', 695), ('root-upload-review-v2.json', 2045), ('upload_source_v2.py', 5942), ('upload_source_v2-before-policy-state-guard.py', 5559), ('stream_source_bundle_v2.py', 9494), ('test_source_closure_v2.py', 5026)]
+REMOTE_PROOF_EXISTS True
+REMOTE_PROOF_SHA 7683e358410ddb86f845984646631c96910661369820b554da2b99c30d9c832b
+REMOTE_PROOF {"archive_bytes": 70805521, "archive_sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026", "bucket": "harsh-lambda-full-v1-356764711652", "caller_arn": "arn:aws:iam::356764711652:user/harsh", "campaign_admission": false, "campaign_id": "lambda-granular-v3-capture-r10", "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a", "completed_utc": "2026-11-05T12:19:59.299533+00:00", "compressed_bytes_read": 70805521, "compressed_sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026", "etag": "\"970c76b48cbddae72e709de49cd34425\"", "get_request_id": "H72BDSPQEQKS1CFM", "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026.tar.gz", "lambda_invoked": false, "local_verification": {"campaign_admission": false, "lambda_invoked": false, "member_count": 24408, "path_bytes": 438547105, "status": "ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED", "vendor_checksum_coverage": {"declared_file_bytes": 392362464, "declared_files": 21302, "ordered_checksum_ledger_sha256": "f6b2cb323250be6c5d7032cadad53ad373dee014ba887b55332a63339533a9c9", "package_checksum_manifests": 440}}, "put_request_id": "X4Q363GBMS00YW2V", "remote_verification": {"campaign_admission": false, "lambda_invoked": false, "member_count": 24408, "path_bytes": 438547105, "status": "ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED", "vendor_checksum_coverage": {"declared_file_bytes": 392362464, "declared_files": 21302, "ordered_checksum_ledger_sha256": "f6b2cb323250be6c5d7032cadad53ad373dee014ba887b55332a63339533a9c9", "package_checksum_manifests": 440}}, "schema": "corrected-source-v2-upload-proof-v1", "status": "FULL_REMOTE_ARCHIVE_AND_ALL_CARGO_CHECKSUM_MEMBERS_VERIFIED", "utc": "2026-11-05T12:18:07.625119+00:00", "version_id": null}

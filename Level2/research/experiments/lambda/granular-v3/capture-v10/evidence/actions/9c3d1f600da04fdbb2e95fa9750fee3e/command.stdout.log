@@ -1,0 +1,71 @@
+FILE workflow-v1/source_closure_v2_policy.py exists True
+SIZE_SHA 3194 3bdbb60f62288fe6ec878cabfb6dcaf85f92c68b1d9cc80063f2feab09dfb48d
+"""Path-aware native source closure and full Cargo vendor checksum inventory."""
+import hashlib,json,os,stat
+from pathlib import Path,PurePosixPath
+ROOT_FILES=("Cargo.toml","Cargo.lock")
+EXCLUDED_BUILD_OUTPUTS=("target","crates/granular-trace/target","crates/telemetry-fixed-heap/target","crates/telemetry-shared-ring/target")
+INCLUDED_ROOTS=(".cargo/","config/","crates/","src/","vendor/")
+RECOVERED=(
+"vendor/registry-vendored/cc-1.4.5/src/target/apple.rs",
+"vendor/registry-vendored/cc-1.4.5/src/target/generated.rs",
+"vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs",
+"vendor/registry-vendored/cc-1.4.5/src/target/parser.rs")
+class ClosureError(ValueError):pass
+def canon(x):return (json.dumps(x,sort_keys=True,separators=(",",":"))+"\n").encode()
+def full_source_pathset(root):
+ root=Path(root);found=set(ROOT_FILES)
+ if root.is_symlink() or not root.is_dir():raise ClosureError("SOURCE_ROOT_UNSAFE")
+ for rel in INCLUDED_ROOTS:
+  start=root/rel.rstrip("/")
+  if start.is_symlink() or not start.is_dir():raise ClosureError("SOURCE_ROOT_MISSING")
+  def fail(e):raise e
+  for current,dirs,files in os.walk(start,topdown=True,followlinks=False,onerror=fail):
+   base=Path(current)
+   kept=[]
+   for name in dirs:
+    if (base/name).relative_to(root).as_posix() in EXCLUDED_BUILD_OUTPUTS:continue
+    if (base/name).is_symlink():raise ClosureError("SOURCE_DIRECTORY_SYMLINK")
+    kept.append(name)
+   dirs[:]=kept
+   for name in files:
+    p=base/name
+    if p.is_symlink() or not stat.S_ISREG(p.lstat().st_mode):raise ClosureError("SOURCE_FILE_UNSAFE")
+    found.add(p.relative_to(root).as_posix())
+ return found
+def checksum_coverage(members,read_bytes):
+ rows={r["path"]:r for r in members}
+ if len(rows)!=len(members):raise ClosureError("DUPLICATE_MANIFEST_PATH")
+ checksums=sorted(p for p in rows if p.startswith("vendor/registry-vendored/") and p.endswith("/.cargo-checksum.json"))
+ packages=0;count=0;total=0;ledger=hashlib.sha256()
+ for name in checksums:
+  parts=PurePosixPath(name).parts
+  if len(parts)!=4:raise ClosureError("CARGO_CHECKSUM_PACKAGE_LAYOUT")
+  raw=read_bytes(name)
+  if len(raw)>4*1024**2 or hashlib.sha256(raw).hexdigest()!=rows[name]["sha256"] or len(raw)!=rows[name]["bytes"]:raise ClosureError("CARGO_CHECKSUM_MANIFEST_IDENTITY")
+  obj=json.loads(raw);files=obj.get("files")
+  if not isinstance(files,dict):raise ClosureError("CARGO_CHECKSUM_FILES")
+  packages+=1;package=name.rsplit("/",1)[0]
+  for rel,want in sorted(files.items()):
+   path=PurePosixPath(rel)
+   if not isinstance(rel,str) or "\\" in rel or path.is_absolute() or any(x in ("",".","..") for x in rel.split("/")) or not path.parts:raise ClosureError("CARGO_CHECKSUM_UNSAFE_PATH")
+   full=package+"/"+rel;row=rows.get(full)
+   if row is None:raise ClosureError("CARGO_DECLARED_FILE_MISSING:"+full)
+   if row["sha256"]!=want:raise ClosureError("CARGO_DECLARED_FILE_HASH:"+full)
+   count+=1;total+=row["bytes"]
+   ledger.update(canon({"path":full,"bytes":row["bytes"],"sha256":row["sha256"],"checksum_manifest_sha256":rows[name]["sha256"]}))
+ return {"package_checksum_manifests":packages,"declared_files":count,"declared_file_bytes":total,"ordered_checksum_ledger_sha256":ledger.hexdigest()}
+
+FILE source-closure-v2/generation-proof-v2.json exists True
+SIZE_SHA 695 cc9572f058b4fb792d31afa9aeee8552be07e24ad19d6695c52c9233e43907c9
+JSON_KEYS ['after_state_sha256', 'before_state_sha256', 'campaign_admission', 'head_after', 'head_before', 'historical_member_identities_unchanged', 'path_count', 'recovered_bytes', 'recovered_count', 'root', 'schema', 'status']
+JSON {"after_state_sha256": "37fd47a79d0aadb2db950495fe709c1ee594205f5277c9cfd30b4ea6ebce07b0", "before_state_sha256": "37fd47a79d0aadb2db950495fe709c1ee594205f5277c9cfd30b4ea6ebce07b0", "campaign_admission": false, "head_after": "b52003164ea76a4ae7dbd8439f0098a18f8683f3", "head_before": "b52003164ea76a4ae7dbd8439f0098a18f8683f3", "historical_member_identities_unchanged": true, "path_count": 24408, "recovered_bytes": 57286, "recovered_count": 4, "root": {"dev": 16777231, "inode": 112942624, "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"}, "schema": "source-closure-v2-generation-proof-v1", "status": "FULL_SOURCE_BEFORE_AFTER_IDENTICAL"}
+FILE source-closure-v2/local-full-archive-proof-v2.json exists True
+SIZE_SHA 812 b6f1dc63d5923fc6429fc67be69566e8fd42a4d45dddfb96921c0a9f8859397c
+JSON_KEYS ['archive_bytes', 'archive_sha256', 'archive_written_to_disk', 'campaign_admission', 'cloud_calls', 'compressed_ram_cap_bytes', 'elapsed_seconds', 'lambda_invoked', 'manifest_sha256', 'member_count', 'path_bytes', 'schema', 'source_manifest_historical_baseline_incomplete', 'status', 'vendor_checksum_coverage']
+JSON {"archive_bytes": 70805521, "archive_sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026", "archive_written_to_disk": false, "campaign_admission": false, "cloud_calls": false, "compressed_ram_cap_bytes": 134217728, "elapsed_seconds": 10.428784084000654, "lambda_invoked": false, "manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a", "member_count": 24408, "path_bytes": 438547105, "schema": "source-closure-v2-local-complete-archive-proof-v1", "source_manifest_historical_baseline_incomplete": true, "status": "ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED", "vendor_checksum_coverage": {"declared_file_bytes": 392362464, "declared_files": 21302, "ordered_checksum_ledger_sha256": "f6b2cb323250be6c5d7032cadad53ad373dee014ba887b55332a63339533a9c9", "package_checksum_manifests": 440}}
+FILE source-closure-v2/candidate-manifest-v2.json exists True
+SIZE_SHA 5113470 54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a
+JSON_KEYS ['base_freeze_sha256', 'classification', 'excluded_build_outputs', 'excluded_classes', 'git_commit', 'historical_baseline', 'included_root_files', 'included_roots', 'members', 'overlay_reviewed_sources', 'path_bytes', 'path_count', 'path_policy', 'recovered_vendor_sources', 'schema', 'vendor_checksum_audit', 'vendor_checksum_coverage']
+JSON {"base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76", "classification": "CANDIDATE_BUILD_CLOSURE_NOT_CAMPAIGN_FREEZE_OR_ADMISSION", "excluded_build_outputs": ["target", "crates/granular-trace/target", "crates/telemetry-fixed-heap/target", "crates/telemetry-shared-ring/target"], "excluded_classes": ["Explicit known project and managed-crate Cargo output paths only", "roots outside declared source scope", "symlinks and nonregular entries rejected"], "git_commit": "a4c9219ddb338da339d20e98e8debee32188b5d2", "historical_baseline": {"complete_build_closure": false, "defect": "Generic target path-segment exclusion omitted four checksum-declared cc vendor source files", "manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600", "member_count": 24404, "path_bytes": 438489819, "source_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76"}, "included_root_files": ["Cargo.toml", "Cargo.lock"], "included_roots": [".cargo/", "config/", "crates/", "src/", "vendor/"], "overlay_reviewed_sources": [{"bytes": 182263, "path": "crates/granular-trace/src/lib.rs", "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"}, {"bytes": 123870, "path": "crates/granular-trace/src/tests.rs", "sha256": "f15df8c88981d238bda412f7b05a3d23627a4372ea6944ce503a296771b39a77"}, {"bytes": 93515, "path": "src/bin/remote_trace_session.rs", "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"}], "path_bytes": 438547105, "path_count": 24408, "path_policy": "All regular files in managed roots, including all nested vendor target names; no generic path-segment exclusions", "recovered_vendor_sources": [{"bytes": 3159, "mode": 420, "path": "vendor/registry-vendored/cc-1.4.5/src/target/apple.rs", "sha256": "da9411b2c4db419e0fa39f765ee53b8665b3837fb39827679a53238734a4a1c1", "source_kind": "cargo_checksum_verified_vendor_recovery"}, {"bytes": 20068, "mode": 420, "path": "vendor/registry-vendored/cc-1.4.5/src/target/generated.rs", "sha256": "f93008829c57e9da3f5d6ac84643c04d8438a319fe9517533604dfe47e9cb8d7", "source_kind": "cargo_checksum_verified_vendor_recovery"}, {"bytes": 10980, "mode": 420, "path": "vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs", "sha256": "525680a605fb57e038c3103d3efc9201c1af7b99162adf5dbc399da1d5007efe", "source_kind": "cargo_checksum_verified_vendor_recovery"}, {"bytes": 23079, "mode": 420, "path": "vendor/registry-vendored/cc-1.4.5/src/target/parser.rs", "sha256": "5ea311fc57b6a6d1aecd7e5433ee5f79b403b58e40be18650fdd81cf514614cb", "source_kind": "cargo_checksum_verified_vendor_recovery"}], "schema": "hosted-native-build-source-candidate-v2", "vendor_checksum_audit": {"ledger_bytes": 6605677, "ledger_sha256": "8b32e90c1939965f557bc54fa1ebd39d5facf1f0548f0e3662054c2153a462c3", "summary_sha256": "7ec124be2f8db5a8e04ae08a23e02a6b7531b60bfbfc9d16f3c484cc667f05a4"}, "vendor_checksum_coverage": {"declared_file_bytes": 392362464, "declared_files": 21302, "ordered_checksum_ledger_sha256": "f6b2cb323250be6c5d7032cadad53ad373dee014ba887b55332a63339533a9c9", "package_checksum_manifests": 440}}
+FILE source-closure-v2/root-upload-review-v2.json exists False

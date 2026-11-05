@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "bytes": 7983,
+      "preserved": "history/package_results.b311cb85842960a68a27de3f07357b05b2bd12ddb2869814db4c90ecc7a8c54e.py",
+      "sha256": "b311cb85842960a68a27de3f07357b05b2bd12ddb2869814db4c90ecc7a8c54e",
+      "source": "package_results.py"
+    },
+    {
+      "bytes": 20930,
+      "preserved": "history/test_workflow_candidate.4e63653031d3f2eb266d21a55d59494bc82a50463ea53f1232b54f1978c43469.py",
+      "sha256": "4e63653031d3f2eb266d21a55d59494bc82a50463ea53f1232b54f1978c43469",
+      "source": "test_workflow_candidate.py"
+    }
+  ],
+  "schema": "hosted-native-package-cleanup-prechange-preservation-v1",
+  "status": "PRESERVED_BEFORE_CLEANUP_CHANGE"
+}

@@ -1,0 +1,101 @@
+310:     if config_path.exists():
+311:         config = json.loads(config_path.read_text())
+312:         toolchain_path = root / 'config/build-toolchain.json'
+313:         if toolchain_path.is_file():
+314:             toolchain = json.loads(toolchain_path.read_text())
+315:             for item in toolchain.get('tools', {}).values():
+316:                 relative = item.get('path')
+317:                 if (not isinstance(relative, str) or Path(relative).is_absolute()
+318:                         or '..' in Path(relative).parts):
+319:                     raise ValueError('BUILD_TOOLCHAIN_SOURCE_PATH_INVALID')
+320:                 artifact = contained(root, relative)
+321:                 if not artifact.is_file() or digest(artifact) != item.get('sha256'):
+322:                     raise ValueError('BUILD_TOOLCHAIN_SOURCE_CHANGED:' + relative)
+323:                 sources.append(artifact)
+324:         for name in ('shared_budget_amendment', 'local_archive_cache'):
+325:             reference = config.get(name)
+326:             if reference is None or name == 'local_archive_cache' and reference.get('mode') != 's3_durable_bounded':
+327:                 continue
+328:             relative = reference.get('approval_path')
+329:             if (not isinstance(relative, str) or Path(relative).is_absolute()
+330:                     or '..' in Path(relative).parts
+331:                     or not Path(relative).is_relative_to('evidence/receipts/approvals')):
+332:                 raise ValueError('SOURCE_APPROVAL_REFERENCE_INVALID:' + name)
+333:             approval = contained(root, relative)
+334:             if not approval.is_file():
+335:                 if allow_pending_approvals:
+336:                     continue
+337:                 raise ValueError('SOURCE_APPROVAL_BYTES_MISSING:' + name)
+338:             if digest(approval) != reference.get('approval_sha256'):
+339:                 raise ValueError('SOURCE_APPROVAL_HASH_MISMATCH:' + name)
+340:             sources.append(approval)
+341:         if config.get('campaign_id') == 'lambda-granular-v3-capture-r9':
+342:             from budget_policy import continuation_source_paths
+343:             sources.extend(continuation_source_paths(root, config))
+344:         if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+345:             reference = config.get('r10_readiness_amendment', {})
+346:             relative = reference.get('approval_path')
+347:             if (not isinstance(relative, str) or Path(relative).is_absolute()
+348:                     or '..' in Path(relative).parts
+349:                     or not Path(relative).is_relative_to('evidence/receipts/approvals')):
+350:                 raise ValueError('R10_READINESS_APPROVAL_REFERENCE_INVALID')
+351:             approval = contained(root, relative)
+352:             if not approval.is_file() or digest(approval) != reference.get('approval_sha256'):
+353:                 raise ValueError('R10_READINESS_APPROVAL_BYTES_MISSING_OR_CHANGED')
+354:             sources.append(approval)
+355:             from budget_policy import READINESS_CELL_AMENDMENT_PATH, READINESS_CELL_AMENDMENT_SHA256
+356:             cell_amendment = contained(root, READINESS_CELL_AMENDMENT_PATH)
+357:             if (not cell_amendment.is_file() or digest(cell_amendment) != READINESS_CELL_AMENDMENT_SHA256):
+358:                 raise ValueError('R10_READINESS_CELL_AMENDMENT_BYTES_MISSING_OR_CHANGED')
+359:             sources.append(cell_amendment)
+360:             decision_reference = config.get('shared_allocation_engineering_decision')
+361:             if decision_reference is not None:
+362:                 from budget_policy import _safe_engineering_decision_path
+363:                 decision, _ = _safe_engineering_decision_path(root, decision_reference)
+364:                 sources.append(decision)
+365:     from output_fixture_contract import archived_catalog_source_paths
+366:     sources.extend(archived_catalog_source_paths(root))
+367:     if (root / 'python/presend_resolution.py').is_file():
+368:         from presend_resolution import source_paths as presend_source_paths
+369:         sources.extend(presend_source_paths(root))
+370:     return sorted(set(sources))
+371: 
+372: 
+373: def freeze_sources(root, allow_pending_approvals=False):
+374:     """Copy actual bytes, not just hashes of mutable source files."""
+375:     from campaign import source_identity
+376:     root = Path(root).resolve()
+377:     rows = []
+378:     identity = source_identity(root, allow_pending_approvals=allow_pending_approvals)
+379:     for path in source_paths(root, allow_pending_approvals=allow_pending_approvals):
+380:         if path.is_symlink():
+381:             raise ValueError('SOURCE_SYMLINK_REQUIRES_EXPLICIT_CLOSURE')
+382:         sha = digest(path)
+383:         stored = root / 'evidence/source/objects' / sha
+384:         atomic_create(stored, path.read_bytes())
+385:         rows.append({'path': str(path.relative_to(root)), 'bytes': path.stat().st_size,
+386:                      'sha256': sha, 'archived_path': str(stored.relative_to(root))})
+387:     record = {'schema_version': 3, 'status': 'FROZEN', 'artifacts': rows,
+388:               'pending_approval_references': identity.get('pending_approval_references', [])}
+389:     output = root / 'evidence/source/freeze.json'
+390:     supersede_json(output, record, root / 'evidence/source/history')
+391:     return output
+392: 
+393: 
+394: def verify_sources(root):
+395:     root = Path(root).resolve()
+396:     from campaign import source_identity
+397:     source = root / 'evidence/source/freeze.json'
+398:     record = json.loads(source.read_text())
+399:     allow_pending = bool(record.get('pending_approval_references'))
+400:     identity = source_identity(root, allow_pending_approvals=allow_pending)
+401:     if identity.get('pending_approval_references', []) != record.get('pending_approval_references', []):
+402:         raise ValueError('FROZEN_APPROVAL_REFERENCE_STATE_CHANGED')
+403:     if {str(p.relative_to(root)) for p in source_paths(root, allow_pending_approvals=allow_pending)} != {r['path'] for r in record['artifacts']}:
+404:         raise ValueError('FROZEN_SOURCE_FILE_SET_CHANGED')
+405:     for row in record['artifacts']:
+406:         for key in ('path', 'archived_path'):
+407:             path = contained(root, row[key])
+408:             if path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
+409:                 raise ValueError('FROZEN_SOURCE_CHANGED: ' + row[key])
+410:     return digest(source)

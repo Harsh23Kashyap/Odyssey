@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,re\nw=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1');p=w/'workflow-inputs-v2.json'\nhistory=w/'history/source-closure-v2-pipeline-integration';(history/'workflow-inputs-v2-before-source-proof.json').write_bytes(p.read_bytes())\ninputs=json.loads(p.read_bytes());auditpath=w/'source-closure-v2/source-audit-v2.json';reviewpath=w/'source-closure-v2/root-source-input-review-v2.json';a=json.loads(auditpath.read_bytes())\ninputs['status']='CORRECTED_SOURCE_REVIEWED_SUPPLEMENT_REMOTE_REVIEW_PENDING';src=inputs['source'];src['independent_remote_audit_sha256']=hashlib.sha256(auditpath.read_bytes()).hexdigest();src['root_input_review_sha256']=hashlib.sha256(reviewpath.read_bytes()).hexdigest()\nsrc['source_archive']={k:a[ak] for k,ak in [('bucket','bucket'),('key','key'),('bytes','compressed_bytes_read'),('sha256','compressed_sha256'),('etag','etag'),('version_id','version_id')]}\nraw=(json.dumps(inputs,sort_keys=True,indent=2)+'\\n').encode();p.write_bytes(raw);sha=hashlib.sha256(raw).hexdigest()\nfor name,key in [('workflow_gate_v2.py','INPUTS_SHA256'),('verify_bundle_v2.py','WORKFLOW_INPUTS_SHA256')]:\n f=w/name;s=f.read_text();s,n=re.subn(key+r'\\s*=\\s*\"[0-9a-f]{64}\"',key+'=\"'+sha+'\"',s,count=1);assert n==1;f.write_text(s)\nprint('SOURCE_PROOF_BINDINGS',sha)\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793882200470401000,
+  "status": "STARTED"
+}

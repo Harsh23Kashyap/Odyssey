@@ -1,0 +1,22 @@
+{
+  "action_id": "2dddcf91d15e47a9be15de8b0b91edc1",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2",
+    "-p",
+    "test_source_closure_v2.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880133555577000,
+  "status": "STARTED",
+  "why": "Revalidate corrected source archive bytes and file-object APIs plus nested vendor source preservation"
+}

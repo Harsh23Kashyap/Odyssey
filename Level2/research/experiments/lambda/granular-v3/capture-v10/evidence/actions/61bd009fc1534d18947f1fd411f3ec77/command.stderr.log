@@ -1,0 +1,7 @@
+test_active_workflow_selects_corrected_entrypoints_and_bounded_matrix (test_source_pipeline_v2.CorrectedSourcePipelineTests.test_active_workflow_selects_corrected_entrypoints_and_bounded_matrix) ... ok
+test_actual_corrected_source_authority_and_driver (test_source_pipeline_v2.CorrectedSourcePipelineTests.test_actual_corrected_source_authority_and_driver) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.319s
+
+OK

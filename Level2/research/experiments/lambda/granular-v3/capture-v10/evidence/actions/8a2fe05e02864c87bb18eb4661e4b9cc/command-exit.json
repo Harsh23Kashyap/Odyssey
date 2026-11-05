@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,pathlib,hashlib; f=json.loads(pathlib.Path(\"evidence/source/freeze.json\").read_text()); print(\"FREEZE_STATUS\",f[\"status\"],\"ARTIFACTS\",len(f[\"artifacts\"])); print(\"VENDOR_FROZEN\",sum(a[\"path\"].startswith(\"vendor/registry-vendored/\") for a in f[\"artifacts\"])); print(\"CHECKSUM_FILES\",sum(a[\"path\"].startswith(\"vendor/registry-vendored/\") and a[\"path\"].endswith(\".cargo-checksum.json\") for a in f[\"artifacts\"])); print(\"VENDOR_SAMPLE\",json.dumps([a for a in f[\"artifacts\"] if a[\"path\"].startswith(\"vendor/registry-vendored/\")][:3],sort_keys=True)); print(\"FREEZE_SHA\",hashlib.sha256(pathlib.Path(\"evidence/source/freeze.json\").read_bytes()).hexdigest()); print(\"CHECKSUM_FILES_ON_DISK\",sum(1 for p in pathlib.Path(\"vendor/registry-vendored\").glob(\"*/.cargo-checksum.json\")))"
+  ],
+  "completed_utc_ns": 1793879436889633000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f585892c64d2af874e319e1e5e8815d4ab876e5ece1dc9af678e5422a98b908d"
+}

@@ -1,0 +1,11 @@
+test_actual_archived_checksum_inventory_and_extraction (test_source_closure_v2.ClosureTests.test_actual_archived_checksum_inventory_and_extraction) ... ok
+test_archived_declared_checksum_mismatch_refused (test_source_closure_v2.ClosureTests.test_archived_declared_checksum_mismatch_refused) ... ok
+test_missing_declared_vendor_file_refused (test_source_closure_v2.ClosureTests.test_missing_declared_vendor_file_refused) ... ok
+test_nested_target_preserved_known_build_outputs_excluded (test_source_closure_v2.ClosureTests.test_nested_target_preserved_known_build_outputs_excluded) ... ok
+test_original_members_exactly_unchanged_four_explicit_recoveries (test_source_closure_v2.ClosureTests.test_original_members_exactly_unchanged_four_explicit_recoveries) ... ok
+test_v3_preserves_build_commands_and_resource_bounds (test_source_closure_v2.ClosureTests.test_v3_preserves_build_commands_and_resource_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.054s
+
+OK

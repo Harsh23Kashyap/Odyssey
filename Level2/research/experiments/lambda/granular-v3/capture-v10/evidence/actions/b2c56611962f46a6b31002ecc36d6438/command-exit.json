@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/test_source_pipeline_v2.py\");s=p.read_text();assert \"root=HERE.parents[3]\" in s;p.write_text(s.replace(\"root=HERE.parents[3]\",\"root=HERE.parents[4]\"))"
+  ],
+  "completed_utc_ns": 1793882044629761000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

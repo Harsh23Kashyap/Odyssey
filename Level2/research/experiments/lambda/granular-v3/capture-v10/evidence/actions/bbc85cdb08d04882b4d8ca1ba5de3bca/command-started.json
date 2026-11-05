@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2')\nm=p/'test-supplement-manifest.json';old=m.read_bytes();(p/'test-supplement-manifest-pending-before-root-approval.json').write_bytes(old);obj=json.loads(old);obj['status']='ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE';canon=lambda x:(json.dumps(x,sort_keys=True,separators=(',',':'))+'\\n').encode();m.write_bytes(canon(obj))\nreceipt={'schema':'test-source-context-rebind-approval-v1','status':'ROOT_SOURCE_REBIND_APPROVED_FILES_UNCHANGED','authority':'Root agent explicit instruction approving source-only rebind to corrected manifest; exact same three previously approved test files and modes','candidate_manifest_sha256':obj['candidate_manifest_sha256'],'members':obj['members'],'prior_pending_manifest_sha256':hashlib.sha256(old).hexdigest(),'new_manifest_sha256':hashlib.sha256(m.read_bytes()).hexdigest(),'native_tests_executed':False,'new_engine_qualified':False,'lambda_invoked':False,'cloud_calls':False}\n(p/'root-source-context-rebind-approval.json').write_bytes(canon(receipt))\ndraft=p/'root-test-supplement-review-draft-v2.json';r=json.loads(draft.read_bytes());r['supplement_sha256']=hashlib.sha256(m.read_bytes()).hexdigest();r['source_context_rebind_approval']='root-source-context-rebind-approval.json';draft.write_bytes(canon(r))\nprint('ROOT_EXPLICIT_SOURCE_ONLY_APPROVAL_RECORDED_NO_EXECUTION_CLAIM')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793880810543139000,
+  "status": "STARTED"
+}

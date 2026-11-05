@@ -1,0 +1,20 @@
+{
+  "action_id": "8e18911bf8134537a62f318fb0de7d06",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1')\nf=p/'prepare_hosted_headroom.py';raw=f.read_bytes();(p/'prepare_hosted_headroom-before-partial-timeout.py').write_bytes(raw)\ns=raw.decode().replace('  raise Refusal(\"SDK_REMOVAL_TIMEOUT\") from None','  if p.poll() is None:raise Refusal(\"SDK_REMOVAL_PROCESS_NOT_REAPED\") from None\\n  raise Refusal(\"SDK_REMOVAL_TIMEOUT\") from None')\nold=''' if before<TARGET and found:\n  rc=remove([\"sudo\",\"-n\",\"rm\",\"-rf\",\"--\",*FIXED]);row[\"cleanup_exit_code\"]=rc;row[\"cleanup_performed\"]=True\n  persist(row)\n  if rc:raise Refusal(\"SDK_REMOVAL_FAILED\")'''\nnew=''' row[\"cleanup_status\"]=\"NOT_ATTEMPTED\";row[\"cleanup_complete\"]=False\n if before<TARGET and found:\n  row[\"cleanup_performed\"]=True\n  try:rc=remove([\"sudo\",\"-n\",\"rm\",\"-rf\",\"--\",*FIXED])\n  except Refusal as e:\n   if str(e)!=\"SDK_REMOVAL_TIMEOUT\":raise\n   row[\"cleanup_status\"]=\"PARTIAL_TIMEOUT\";row[\"cleanup_exit_code\"]=None;persist(row)\n  else:\n   row[\"cleanup_exit_code\"]=rc;row[\"cleanup_status\"]=\"COMPLETED\" if rc==0 else \"FAILED\";row[\"cleanup_complete\"]=rc==0;persist(row)\n   if rc:raise Refusal(\"SDK_REMOVAL_FAILED\")'''\nassert old in s;s=s.replace(old,new)\ns=s.replace(' row[\"target_met\"]=row[\"after_free_bytes\"]>=TARGET',' row[\"target_met\"]=row[\"after_free_bytes\"]>=TARGET;persist(row)')\nf.write_text(s)\nt=p/'test_sparse_candidate.py';s=t.read_text();anchor=' def test_wrong_or_symlink_paths_refused(self):'\nnew=''' def test_known_partial_timeout_above_floor_proceeds(self):\n  values=iter([5*1024**3,14*1024**3]);receipts=[]\n  def timeout(argv):raise h.Refusal(\"SDK_REMOVAL_TIMEOUT\")\n  row=h.prepare(free=lambda:next(values),remove=timeout,path_factory=FakePath,persist=lambda r:receipts.append(dict(r)))\n  self.assertEqual(row[\"cleanup_status\"],\"PARTIAL_TIMEOUT\");self.assertTrue(row[\"cleanup_performed\"]);self.assertFalse(row[\"cleanup_complete\"]);self.assertFalse(row[\"target_met\"]);self.assertEqual(row[\"status\"],\"HEADROOM_READY\")\n  self.assertTrue(any(r.get(\"cleanup_status\")==\"PARTIAL_TIMEOUT\" for r in receipts))\n def test_known_partial_timeout_below_floor_refused(self):\n  values=iter([5*1024**3,9*1024**3]);receipts=[]\n  def timeout(argv):raise h.Refusal(\"SDK_REMOVAL_TIMEOUT\")\n  with self.assertRaisesRegex(h.Refusal,\"HOSTED_HEADROOM_BELOW_10_GIB\"):h.prepare(free=lambda:next(values),remove=timeout,path_factory=FakePath,persist=lambda r:receipts.append(dict(r)))\n  self.assertEqual(receipts[-1][\"cleanup_status\"],\"PARTIAL_TIMEOUT\");self.assertFalse(receipts[-1][\"target_met\"]);self.assertEqual(receipts[-1][\"after_free_bytes\"],9*1024**3)\n'''+anchor\nassert s.count(anchor)==1;t.write_text(s.replace(anchor,new))\nprint('KNOWN_PARTIAL_TIMEOUT_REMEASURES_FREE_AND_RETAINS_ORIGINAL_FLOOR')\n"
+  ],
+  "completed_utc_ns": 1793878946020202000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21953041,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793878945997085000,
+  "status": "SUCCEEDED",
+  "why": "Preserve timed-out headroom helper and allow known reaped partial cleanup only when actual temporary free space meets original ten GiB floor"
+}

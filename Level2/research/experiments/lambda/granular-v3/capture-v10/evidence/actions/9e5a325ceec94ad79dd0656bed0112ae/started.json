@@ -1,0 +1,15 @@
+{
+  "action_id": "9e5a325ceec94ad79dd0656bed0112ae",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib\nw=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1')\np=w/'source_closure_v2_policy.py';s=p.read_text()\ns=s.replace('ROOT_FILES=(\"Cargo.toml\",\"Cargo.lock\")','ROOT_FILES=(\"Cargo.toml\",\"Cargo.lock\")\\nEXCLUDED_BUILD_OUTPUTS=(\"target\",\"crates/granular-trace/target\",\"crates/telemetry-fixed-heap/target\",\"crates/telemetry-shared-ring/target\")',1)\ns=s.replace('   for name in dirs:\\n    if (base/name).is_symlink():raise ClosureError(\"SOURCE_DIRECTORY_SYMLINK\")','   kept=[]\\n   for name in dirs:\\n    if (base/name).relative_to(root).as_posix() in EXCLUDED_BUILD_OUTPUTS:continue\\n    if (base/name).is_symlink():raise ClosureError(\"SOURCE_DIRECTORY_SYMLINK\")\\n    kept.append(name)\\n   dirs[:]=kept',1)\np.write_text(s)\nv=w/'build_native_driver_v3.py';s=v.read_text();start=s.index('SOURCE_POLICY_SHA256=\"');end=s.index('\"',start+len('SOURCE_POLICY_SHA256=\"'));s=s[:start]+'SOURCE_POLICY_SHA256=\"'+hashlib.sha256(p.read_bytes()).hexdigest()+s[end:];v.write_text(s)\ng=w.parent/'source-closure-v2/stream_source_bundle_v2.py';s=g.read_text().replace('\"excluded_classes\":[\"project root target output only (outside included roots)\"','\"excluded_build_outputs\":list(policy.EXCLUDED_BUILD_OUTPUTS),\"excluded_classes\":[\"Explicit known project and managed-crate Cargo output paths only\"');g.write_text(s)\nprint('EXACT_FOUR_KNOWN_BUILD_OUTPUT_PATHS_NO_GENERIC_TARGET_EXCLUSION')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879954313335000,
+  "status": "STARTED",
+  "why": "Exclude only independently classified exact managed Cargo output paths while retaining every nested vendor source directory"
+}

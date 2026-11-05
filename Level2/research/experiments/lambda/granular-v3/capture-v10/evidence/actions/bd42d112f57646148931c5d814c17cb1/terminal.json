@@ -1,0 +1,28 @@
+{
+  "action_id": "bd42d112f57646148931c5d814c17cb1",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_archive.py"
+  ],
+  "completed_utc_ns": 1793880028861680000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 168629250,
+  "error": {
+    "message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_archive.py']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880028691995000,
+  "status": "FAILED",
+  "why": "run focused archive source-path regression and existing archive test suite"
+}

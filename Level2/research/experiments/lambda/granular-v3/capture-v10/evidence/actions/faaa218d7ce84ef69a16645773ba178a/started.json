@@ -1,0 +1,15 @@
+{
+  "action_id": "faaa218d7ce84ef69a16645773ba178a",
+  "argv": [
+    "python3",
+    "-c",
+    "\nfrom pathlib import Path\nimport hashlib,json,stat\nd=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3\")\np=d/\"probe_build_runner_v3.py\"\ns=p.read_text().replace(\"read_pinned_json(SOURCE_CANDIDATE, SOURCE_CANDIDATE_SHA256)\",\"read_pinned_json(SOURCE_CANDIDATE, SOURCE_CANDIDATE_SHA256, cap=32 * 1024 * 1024)\")\np.write_text(s)\nrows=[]\nfor q in (d/\"README.md\",p,d/\"test_probe_build_runner_v3.py\"):\n b=q.read_bytes(); rows.append({\"path\":q.name,\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(q.stat().st_mode)})\nmanifest={\"schema\":\"synthetic-probe-build-runner-source-manifest-v3\",\"status\":\"DRAFT_SOURCE_ONLY_NOT_EXECUTABLE\",\"files\":rows,\"file_count\":len(rows),\"source_bytes\":sum(x[\"bytes\"] for x in rows),\"generated_files_excluded\":[\"all __pycache__ directories\",\"all .pyc files\"]}\nraw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\nmp=d/\"source-manifest-v7.json\";mp.write_bytes(raw);mp.chmod(0o644)\nc=d/\"candidate-v7.json\";o=json.loads(c.read_bytes());o[\"source_manifest\"].update({\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"file_count\":len(rows),\"source_bytes\":sum(x[\"bytes\"] for x in rows)})\no[\"runner\"][\"sha256\"]=hashlib.sha256(p.read_bytes()).hexdigest();o[\"runner_sha256\"]=o[\"runner\"][\"sha256\"]\ncr=(json.dumps(o,sort_keys=True,indent=2)+\"\\n\").encode();c.write_bytes(cr);c.chmod(0o644)\nprint(json.dumps({\"runner_sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"tests_sha256\":hashlib.sha256((d/\"test_probe_build_runner_v3.py\").read_bytes()).hexdigest(),\"manifest_sha256\":hashlib.sha256(raw).hexdigest(),\"candidate_sha256\":hashlib.sha256(cr).hexdigest()}))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879932302079000,
+  "status": "STARTED",
+  "why": "Increase only bounded source candidate metadata read cap to 32MiB and refresh v3 source manifest/candidate"
+}

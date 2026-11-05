@@ -1,0 +1,16 @@
+{
+  "action_id": "0a3ffa85b39e4b6fbeb829cbcac15f8c",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('python/archive.py')\ns=p.read_text()\nold=\"\"\"    for relative in ('.cargo', 'python', 'src', 'crates', 'tests', 'config', 'schemas', 'vendor'):\n        directory = root / relative\n        if directory.exists():\n            is_vendor = relative == 'vendor'\n            for path in directory.rglob('*'):\n                if not path.is_file():\n                    continue\n                if any(path.is_relative_to(output_root) for output_root in cargo_output_roots):\n                    continue\n                if not is_vendor and ('__pycache__' in path.relative_to(root).parts\n                                      or path.name.endswith('.pyc')):\n                    continue\n                sources.append(path)\n\"\"\"\nassert s.count(old)==1\ns=s.replace(old,'',1)\np.write_text(s)\nt=Path('tests/test_archive.py')\nx=t.read_text()\nx=x.replace(r'\\\\n', r'\\n')\nt.write_text(x)\nprint('PATCHED')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880019693828000,
+  "status": "STARTED",
+  "why": "remove duplicate source enumeration and normalize fixture TOML newline escapes"
+}

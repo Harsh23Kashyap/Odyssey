@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py", line 106, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py", line 102, in main
+    manifest,proof=build_manifest(a.root)
+                   ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py", line 50, in build_manifest
+    if paths!=expected:raise ValueError("FULL_MANAGED_SOURCE_PATHSET_DRIFT")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: FULL_MANAGED_SOURCE_PATHSET_DRIFT

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; s=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/verify_bundle_v2.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(35,85)]"
+  ],
+  "completed_utc_ns": 1793882052094757000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "3b4ba077cf858d53a0ffe9f3836870e90c2fe1c9532daedc9e7a3bbc241be280"
+}

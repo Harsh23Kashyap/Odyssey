@@ -1,0 +1,37 @@
+.EF.F
+======================================================================
+ERROR: test_candidate_cannot_enable_execution_or_claim_binary (test_probe_build_runner_v3.V3DraftTests.test_candidate_cannot_enable_execution_or_claim_binary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 25, in test_candidate_cannot_enable_execution_or_claim_binary
+    candidate = MOD.validate_candidate()
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/probe_build_runner_v3.py", line 163, in validate_candidate
+    raise Refusal("V3_TOOLCHAIN_CANDIDATE_BINDING")
+probe_build_runner_v3.Refusal: V3_TOOLCHAIN_CANDIDATE_BINDING
+
+======================================================================
+FAIL: test_no_preflight_path_can_build (test_probe_build_runner_v3.V3DraftTests.test_no_preflight_path_can_build)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 39, in test_no_preflight_path_can_build
+    self.assertIn("BUILD_EXECUTION_DISABLED_IN_V3", output.getvalue())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'BUILD_EXECUTION_DISABLED_IN_V3' not found in '{"aws_called": false, "build_executed": false, "lambda_invoked": false, "reason": "Refusal:V3_TOOLCHAIN_CANDIDATE_BINDING", "status": "REFUSED"}\n'
+
+======================================================================
+FAIL: test_source_closure_incomplete_fails_closed (test_probe_build_runner_v3.V3DraftTests.test_source_closure_incomplete_fails_closed)
+----------------------------------------------------------------------
+probe_build_runner_v3.Refusal: V3_TOOLCHAIN_CANDIDATE_BINDING
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/test_probe_build_runner_v3.py", line 31, in test_source_closure_incomplete_fails_closed
+    with self.assertRaisesRegex(MOD.Refusal, "MISSING_ARCHIVED_COMPILER_SOURCE"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "MISSING_ARCHIVED_COMPILER_SOURCE" does not match "V3_TOOLCHAIN_CANDIDATE_BINDING"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+FAILED (failures=2, errors=1)

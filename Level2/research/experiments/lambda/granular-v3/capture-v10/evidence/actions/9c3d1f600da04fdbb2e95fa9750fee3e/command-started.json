@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,hashlib,json; d=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1\");\nfor name in (\"workflow-v1/source_closure_v2_policy.py\",\"source-closure-v2/generation-proof-v2.json\",\"source-closure-v2/local-full-archive-proof-v2.json\",\"source-closure-v2/candidate-manifest-v2.json\",\"source-closure-v2/root-upload-review-v2.json\"):\n p=d/name; print(\"FILE\",name,\"exists\",p.exists());\n if p.exists():\n  raw=p.read_bytes(); print(\"SIZE_SHA\",len(raw),hashlib.sha256(raw).hexdigest());\n  if name.endswith(\".py\"): print(raw.decode());\n  else:\n   obj=json.loads(raw); print(\"JSON_KEYS\",list(obj)); print(\"JSON\",json.dumps(obj if \"candidate-manifest\" not in name else {k:v for k,v in obj.items() if k!=\"members\"},sort_keys=True)[:4000])"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793880750406643000,
+  "status": "STARTED"
+}

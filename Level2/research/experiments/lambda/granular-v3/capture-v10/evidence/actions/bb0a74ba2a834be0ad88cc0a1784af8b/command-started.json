@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,datetime\nfrom pathlib import Path\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1\")\np=w/\"source-closure-v2/root-native-retry-review-v2.json\"\np.parent.mkdir(exist_ok=True)\nif p.exists():raise SystemExit(\"REVIEW_ALREADY_EXISTS\")\nr={\"schema\":\"root-native-source-closure-retry-review-v2\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"TWO_NATIVE_JOBS_AUTHORIZED_AFTER_FINAL_GATE_AND_FRESH_URL_CHECKS\",\"prior_runs\":[42015877730,42016856312,42019296963,42020502956],\"latest_failure\":\"Actual Cargo compile failed on four omitted cc dependency sources under legitimate vendor src/target; corrected archive checked against all Cargo checksum maps and fully read back from S3\",\"corrected_candidate_manifest_sha256\":\"54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a\",\"required_before_push\":[\"Actual v2 gate and full driver source inspection pass\",\"All three test supplement objects full readback verified\",\"Final source and supplement identities bound in workflow inputs\",\"Fresh STS identity, object HEAD identities, one-byte SigV4 range checks and immediate secret setup\"],\"additional_job_limit\":2,\"job_timeout_minutes_each\":120,\"max_parallel\":2,\"disk_start_floor_bytes\":10737418240,\"disk_stop_floor_bytes\":2147483648,\"producer_wait_max_ms\":100,\"telemetry_memory_limit_bytes\":67108864,\"forecast_additional_max_minutes\":240,\"forecast_compute_usd_before_allowances_tax\":1.44,\"forecast_rate_assumption_usd_per_minute\":0.006,\"actual_bill_claimed\":False,\"all_prior_failures_retained\":True,\"lambda_attempts_added\":0,\"lambda_global_ceiling_unchanged\":15584,\"campaign_admission\":False,\"reserve_access\":False}\np.write_text(json.dumps(r,sort_keys=True,indent=2)+\"\\n\")\nprint(r[\"status\"])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793882146408522000,
+  "status": "STARTED"
+}

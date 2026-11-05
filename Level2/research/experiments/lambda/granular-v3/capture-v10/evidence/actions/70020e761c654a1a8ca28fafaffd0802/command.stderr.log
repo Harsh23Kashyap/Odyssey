@@ -1,0 +1,19 @@
+test_actual_supplement_installs_no_overwrite (test_workflow_candidate.CandidateWorkflowTests.test_actual_supplement_installs_no_overwrite) ... ok
+test_build_gate_requires_review_to_bind_original_bundle_and_pending_manifest (test_workflow_candidate.CandidateWorkflowTests.test_build_gate_requires_review_to_bind_original_bundle_and_pending_manifest) ... ok
+test_cost_candidate_binds_all_four_jobs_and_storage_scenario (test_workflow_candidate.CandidateWorkflowTests.test_cost_candidate_binds_all_four_jobs_and_storage_scenario) ... ok
+test_current_toolchain_final_review_binds_actual_hosted_archive (test_workflow_candidate.CandidateWorkflowTests.test_current_toolchain_final_review_binds_actual_hosted_archive) ... ok
+test_http_header_adapter_checks_full_get_and_identity (test_workflow_candidate.CandidateWorkflowTests.test_http_header_adapter_checks_full_get_and_identity) ... ok
+test_package_failure_timeout_and_stderr_cap_keep_bounded_diagnostics (test_workflow_candidate.CandidateWorkflowTests.test_package_failure_timeout_and_stderr_cap_keep_bounded_diagnostics) ... ok
+test_package_kills_stderr_inheriting_child_after_tar_leader_exits (test_workflow_candidate.CandidateWorkflowTests.test_package_kills_stderr_inheriting_child_after_tar_leader_exits) ... ok
+test_package_retains_elf_mode_and_excludes_rebuild_caches (test_workflow_candidate.CandidateWorkflowTests.test_package_retains_elf_mode_and_excludes_rebuild_caches) ... ok
+test_package_writes_partial_receipt_when_driver_output_missing (test_workflow_candidate.CandidateWorkflowTests.test_package_writes_partial_receipt_when_driver_output_missing) ... ok
+test_provisioned_and_final_manifest_handoff_is_status_only (test_workflow_candidate.CandidateWorkflowTests.test_provisioned_and_final_manifest_handoff_is_status_only) ... ok
+test_restored_pending_manifest_hash_and_status_are_required (test_workflow_candidate.CandidateWorkflowTests.test_restored_pending_manifest_hash_and_status_are_required) ... ok
+test_reviewed_provision_design_rejects_unbound_native_build_hashes (test_workflow_candidate.CandidateWorkflowTests.test_reviewed_provision_design_rejects_unbound_native_build_hashes) ... ok
+test_window_guard_reserves_finalization_and_lowers_test_cap (test_workflow_candidate.CandidateWorkflowTests.test_window_guard_reserves_finalization_and_lowers_test_cap) ... ok
+test_workflow_files_are_pinned_scoped_and_cwd_bound (test_workflow_candidate.CandidateWorkflowTests.test_workflow_files_are_pinned_scoped_and_cwd_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.898s
+
+OK

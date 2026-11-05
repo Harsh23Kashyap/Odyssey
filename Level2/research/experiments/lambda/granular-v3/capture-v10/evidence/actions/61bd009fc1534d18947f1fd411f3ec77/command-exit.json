@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1",
+    "-p",
+    "test_source_pipeline_v2.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793882205993359000,
+  "exit_code": 0,
+  "stderr_sha256": "5d828d852e1e076697a034c7c46406bb1de4e8aac34c8c7b196562497a3d1d99",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

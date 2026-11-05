@@ -1,0 +1,22 @@
+{
+  "action_id": "519249a9cfc945f4811c1d26cc8ad969",
+  "argv": [
+    "python3",
+    "-c",
+    "import json,subprocess\nfrom pathlib import Path\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\")\npaths=[b/\"hosted-native-build-v1/workflow-v1\",b/\"hosted-native-build-v1/source-closure-v2\",b/\"vendor-registry-checksum-audit-v1\",b/\"vendor-registry-checksum-audit-v2\",b/\"archive-source-path-policy-v1\"]\npaths=[str(p) for p in paths if p.exists()]\nt=int(subprocess.check_output([\"git\",\"log\",\"-1\",\"--format=%ct\"]).strip())\nfor p in Path(\"evidence/actions\").glob(\"*/started.json\"):\n d=json.loads(p.read_text())\n if d.get(\"started_utc_ns\",0)>=t*1000000000:paths.append(str(p.parent))\nsubprocess.run([\"git\",\"add\",\"-f\",\"--\",*paths],check=True)\nsubprocess.run([\"git\",\"add\",\"--\",\"python/archive.py\",\"tests/test_archive.py\",\"../ENGINEERING-JOURNAL.md\",\"../../../../../../reports/study-guide/edinburgh-study-guide.html\"],check=True)\nprint(\"Staged exact qualification scopes and\",len(paths),\"explicit evidence paths\")\n"
+  ],
+  "completed_utc_ns": 1793882505634153000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 810891875,
+  "error": {
+    "message": "Command '['python3', '-c', 'import json,subprocess\\nfrom pathlib import Path\\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\")\\npaths=[b/\"hosted-native-build-v1/workflow-v1\",b/\"hosted-native-build-v1/source-closure-v2\",b/\"vendor-registry-checksum-audit-v1\",b/\"vendor-registry-checksum-audit-v2\",b/\"archive-source-path-policy-v1\"]\\npaths=[str(p) for p in paths if p.exists()]\\nt=int(subprocess.check_output([\"git\",\"log\",\"-1\",\"--format=%ct\"]).strip())\\nfor p in Path(\"evidence/actions\").glob(\"*/started.json\"):\\n d=json.loads(p.read_text())\\n if d.get(\"started_utc_ns\",0)>=t*1000000000:paths.append(str(p.parent))\\nsubprocess.run([\"git\",\"add\",\"-f\",\"--\",*paths],check=True)\\nsubprocess.run([\"git\",\"add\",\"--\",\"python/archive.py\",\"tests/test_archive.py\",\"../ENGINEERING-JOURNAL.md\",\"../../../../../../reports/study-guide/edinburgh-study-guide.html\"],check=True)\\nprint(\"Staged exact qualification scopes and\",len(paths),\"explicit evidence paths\")\\n']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793882504822397000,
+  "status": "FAILED",
+  "why": "Stage corrected source closure, versioned native controls, source recovery audits, action receipts and canonical journal without unrelated campaign state"
+}

@@ -1,0 +1,62 @@
+name: Candidate hosted native toolchain provisioning
+on:
+  workflow_dispatch:
+    inputs:
+      provision_review_sha256:
+        description: SHA-256 of the root-approved recipe review
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  provision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Start bounded job clock
+        run: date +%s > "$RUNNER_TEMP/hosted-job-start"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify approved recipe and fixed output path before downloads
+        env:
+          REVIEW_SHA: ${{ inputs.provision_review_sha256 }}
+        run: |
+          set +x
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1")
+          review=root/"toolchain-provision-v1/root-provision-recipe-approval-v1.json"
+          script=root/"toolchain-provision-v1/provision_linux_toolchain.py"
+          expected="55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62"
+          raw=review.read_bytes()
+          if hashlib.sha256(raw).hexdigest()!=expected or expected!=__import__("os").environ["REVIEW_SHA"]:
+              raise SystemExit("PROVISION_REVIEW_SHA")
+          data=json.loads(raw)
+          if data.get("schema")!="hosted-native-toolchain-provision-review-v1" or data.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_TOOLCHAIN_PROVISION":
+              raise SystemExit("PROVISION_REVIEW_STATUS")
+          if data.get("recipe_sha256")!=hashlib.sha256(script.read_bytes()).hexdigest():
+              raise SystemExit("PROVISION_RECIPE_SHA")
+          if data.get("install_prefix")!="/home/runner/work/_temp/edinburgh-granular-v3-toolchain":
+              raise SystemExit("PROVISION_PREFIX")
+          if data.get("build_execution_authorized") is not False or data.get("lambda_dispatch_authorized") is not False:
+              raise SystemExit("PROVISION_SCOPE")
+          PY
+      - name: Provision the approved pinned toolchain
+        run: |
+          set +x
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py --provision --review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json --review-sha256 55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62 --install-prefix /home/runner/work/_temp/edinburgh-granular-v3-toolchain
+      - name: Retain provisioning result for separate toolchain identity review
+        if: always()
+        run: |
+          if [ -d /home/runner/work/_temp/edinburgh-granular-v3-toolchain ]; then
+            tar -C /home/runner/work/_temp -czf "$RUNNER_TEMP/hosted-native-toolchain.tar.gz" edinburgh-granular-v3-toolchain
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: hosted-native-toolchain-${{ github.run_id }}
+          path: ${{ runner.temp }}/hosted-native-toolchain.tar.gz
+          if-no-files-found: warn
+          retention-days: 7

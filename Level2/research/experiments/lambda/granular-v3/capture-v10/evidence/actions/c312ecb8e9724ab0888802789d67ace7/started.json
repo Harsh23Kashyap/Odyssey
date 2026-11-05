@@ -1,0 +1,16 @@
+{
+  "action_id": "c312ecb8e9724ab0888802789d67ace7",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; s=Path(\"python/archive.py\").read_text().splitlines(); print(\"LINES\",len(s)); [print(f\"{i+1}: {s[i]}\") for i in range(308,min(420,len(s)))]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879756043307000,
+  "status": "STARTED",
+  "why": "inspect archive source path completion and freeze schema hooks"
+}

@@ -1,0 +1,21 @@
+{
+  "action_id": "0c329684c46e4ab1bf9fc36e2ccc3602",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import shutil,hashlib,json; src=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/vendor-registry-checksum-audit-v2\"); out=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/archive-source-path-policy-v1/originals\"); out.mkdir(parents=True,exist_ok=False); rows=[]\nfor p in (Path(\"python/archive.py\"),Path(\"tests/test_archive.py\")):\n data=p.read_bytes(); dst=out/p.name; dst.write_bytes(data); rows.append({\"source\":p.as_posix(),\"copy\":dst.as_posix(),\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()})\n(out/\"preservation.json\").write_text(json.dumps({\"schema\":\"pre-edit-source-preservation-v1\",\"files\":rows},sort_keys=True,indent=2)+\"\\n\"); print(json.dumps(rows,sort_keys=True))"
+  ],
+  "completed_utc_ns": 1793879775653571000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 28815542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793879775623871000,
+  "status": "SUCCEEDED",
+  "why": "preserve canonical archive.py and archive test bytes before requested source-path policy update"
+}

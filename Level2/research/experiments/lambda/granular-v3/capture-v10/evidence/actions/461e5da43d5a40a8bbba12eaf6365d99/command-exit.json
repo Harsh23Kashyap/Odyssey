@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; s=Path(\"python/archive.py\").read_text().splitlines(); [print(f\"{i+1}: {s[i]}\") for i in range(309,380)]; [print(f\"{i+1}: {s[i]}\") for i in range(380,430)]"
+  ],
+  "completed_utc_ns": 1793879749598374000,
+  "exit_code": 1,
+  "stderr_sha256": "e9895c5a8fab398b0f850b53621375e30aa831e1c40318893f51ef099bc04934",
+  "stdout_sha256": "85b35723d42d3b6dbbccd4efc6903c780b6b21abaf240bea657af8cb615ace7b"
+}

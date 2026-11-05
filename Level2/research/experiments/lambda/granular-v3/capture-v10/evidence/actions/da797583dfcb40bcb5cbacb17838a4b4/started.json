@@ -1,0 +1,22 @@
+{
+  "action_id": "da797583dfcb40bcb5cbacb17838a4b4",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793880222366251000,
+  "status": "STARTED",
+  "why": "Confirm existing forty-seven native workflow and verifier tests remain intact alongside versioned corrected source closure"
+}

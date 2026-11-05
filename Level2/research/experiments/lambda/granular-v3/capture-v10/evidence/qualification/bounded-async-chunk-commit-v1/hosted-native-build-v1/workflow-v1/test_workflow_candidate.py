@@ -123,7 +123,7 @@ class CandidateWorkflowTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,"PINNED_JSON_SHA"):
                     gate.validate_provisioned_manifest(prefix,inputs)
 
-    def test_workflow_files_are_manual_pinned_scoped_and_cwd_bound(self):
+    def test_workflow_files_are_pinned_scoped_and_cwd_bound(self):
         files=list((HERE/"workflows").glob("*.yml"))
         self.assertEqual({p.name for p in files},{"provision-toolchain-candidate.yml","native-build-candidate.yml"})
         for path in files:
@@ -131,7 +131,8 @@ class CandidateWorkflowTests(unittest.TestCase):
             self.assertRegex(text,r"(?m)^  workflow_dispatch:$")
             self.assertNotRegex(text,r"(?m)^  (pull_request|schedule):")
             if path.name=="native-build-candidate.yml":
-                self.assertNotRegex(text,r"(?m)^  push:")
+                scope=__import__("yaml").load(text,Loader=__import__("yaml").BaseLoader)["on"]["push"]
+                self.assertEqual(scope,{"branches":["codex/lambda-granular-v3-r10"],"paths":[".github/workflows/edinburgh-granular-v3-native-build.yml"]})
             for ref in re.findall(r"uses:\s+[^\n]*@([^\s]+)",text):
                 self.assertRegex(ref,r"^[0-9a-f]{40}$")
             self.assertNotIn("AWS_ACCESS_KEY_ID",text)
@@ -161,9 +162,9 @@ class CandidateWorkflowTests(unittest.TestCase):
         upload=native.rsplit("      - uses: actions/upload-artifact@",1)[-1]
         self.assertNotIn("source.headers",upload)
         self.assertNotIn("test.headers",upload)
-        self.assertIn("build_native_driver_v2.py",native)
-        self.assertIn('driver=load("build_native_driver",HERE/"build_native_driver_v2.py")',(HERE/"workflow_gate.py").read_text())
-        self.assertNotIn('driver=load("build_native_driver",HERE/"build_native_driver.py")',(HERE/"workflow_gate.py").read_text())
+        self.assertIn("build_native_driver_v3.py",native)
+        self.assertIn('driver=load("build_native_driver",HERE/"build_native_driver_v3.py")',(HERE/"workflow_gate_v2.py").read_text())
+        self.assertNotIn('driver=load("build_native_driver",HERE/"build_native_driver.py")',(HERE/"workflow_gate_v2.py").read_text())
         self.assertIn("package_results.py",native)
         self.assertIn("provisioned_manifest_sha256",native)
         self.assertIn("PROVISIONED_AWAITING_ROOT_TOOLCHAIN_REVIEW",native)

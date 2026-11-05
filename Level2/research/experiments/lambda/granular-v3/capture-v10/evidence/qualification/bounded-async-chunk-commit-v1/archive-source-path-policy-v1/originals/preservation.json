@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "bytes": 23793,
+      "copy": "evidence/qualification/bounded-async-chunk-commit-v1/archive-source-path-policy-v1/originals/archive.py",
+      "sha256": "b594a89383251a6ecf5dbf0b424b5d4dc4910e85ca43abce328fce3c30fece36",
+      "source": "python/archive.py"
+    },
+    {
+      "bytes": 12718,
+      "copy": "evidence/qualification/bounded-async-chunk-commit-v1/archive-source-path-policy-v1/originals/test_archive.py",
+      "sha256": "143123dd814230502ce86e6756312bc6c5f30be99e345dc45cf6cf1dc7ddd698",
+      "source": "tests/test_archive.py"
+    }
+  ],
+  "schema": "pre-edit-source-preservation-v1"
+}

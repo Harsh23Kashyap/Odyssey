@@ -1,0 +1,16 @@
+{
+  "action_id": "373ca376eeb84ea6888ca2f49f998989",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; print(\"CARGO_TOML\"); print(Path(\"Cargo.toml\").read_text()[:5000]); print(\"ARCHIVE_IMPORTS\"); print(\"\\n\".join(Path(\"python/archive.py\").read_text().splitlines()[:20]))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879837272884000,
+  "status": "STARTED",
+  "why": "inspect declared Cargo workspace member patterns and archive imports for path policy implementation"
+}

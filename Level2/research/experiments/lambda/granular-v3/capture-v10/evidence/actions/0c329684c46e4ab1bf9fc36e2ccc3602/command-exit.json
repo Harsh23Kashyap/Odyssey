@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import shutil,hashlib,json; src=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/vendor-registry-checksum-audit-v2\"); out=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/archive-source-path-policy-v1/originals\"); out.mkdir(parents=True,exist_ok=False); rows=[]\nfor p in (Path(\"python/archive.py\"),Path(\"tests/test_archive.py\")):\n data=p.read_bytes(); dst=out/p.name; dst.write_bytes(data); rows.append({\"source\":p.as_posix(),\"copy\":dst.as_posix(),\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()})\n(out/\"preservation.json\").write_text(json.dumps({\"schema\":\"pre-edit-source-preservation-v1\",\"files\":rows},sort_keys=True,indent=2)+\"\\n\"); print(json.dumps(rows,sort_keys=True))"
+  ],
+  "completed_utc_ns": 1793879775652944000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "99462e0c8fbba3f47ca5ced930918172bc1a6014d40fb8623fe3120efd0b3731"
+}

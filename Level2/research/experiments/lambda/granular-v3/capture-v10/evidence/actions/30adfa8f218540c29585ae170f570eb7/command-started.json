@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nw=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1');p=w/'test_source_pipeline_v2.py';s=p.read_text().replace('import hashlib,importlib.util,json,unittest','import hashlib,importlib.util,json,tempfile,unittest',1)\nanchor=' def test_active_workflow_selects_corrected_entrypoints_and_bounded_matrix(self):'\nnew=''' def test_actual_v2_supplement_public_verification_and_install_no_overwrite(self):\n  bundle=module(\"corrected_supplement_verifier\",HERE/\"verify_bundle_v2.py\")\n  installer=module(\"corrected_supplement_installer\",HERE/\"install_supplement.py\")\n  inputs=json.loads((HERE/\"workflow-inputs-v2.json\").read_bytes());supp=inputs[\"native_test_supplement\"]\n  with tempfile.TemporaryDirectory() as td:\n   root=Path(td);response=root/\"response.json\"\n   response.write_text(json.dumps({\"ETag\":supp[\"archive\"][\"etag\"],\"ContentLength\":supp[\"archive\"][\"bytes\"],\"VersionId\":supp[\"archive\"][\"version_id\"]}))\n   extracted=root/\"extracted\"\n   bundle.validate_supplement(inputs,HERE/supp[\"manifest_path\"],HERE/supp[\"review_path\"],HERE/supp[\"remote_proof_path\"],HERE/\"native-test-supplement-v2/native-test-supplement.tar.gz\",response,extracted)\n   source=root/\"source\";source.mkdir()\n   result=installer.install(source,extracted,HERE/supp[\"manifest_path\"],supp[\"manifest_sha256\"],root/\"install.json\")\n   self.assertEqual(len(result[\"members\"]),3)\n   for row in result[\"members\"]:self.assertEqual(hashlib.sha256((source/row[\"path\"]).read_bytes()).hexdigest(),row[\"sha256\"])\n   with self.assertRaises(FileExistsError):installer.install(source,extracted,HERE/supp[\"manifest_path\"],supp[\"manifest_sha256\"],root/\"second-install.json\")\n'''+anchor\nassert s.count(anchor)==1;p.write_text(s.replace(anchor,new))\nprint('PUBLIC_V2_SUPPLEMENT_VERIFIER_AND_INSTALL_NO_OVERWRITE_TEST_READY')\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793882369790988000,
+  "status": "STARTED"
+}

@@ -1,0 +1,48 @@
+{
+  "account": "356764711652",
+  "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+  "campaign_admission": false,
+  "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "created_utc": "2026-11-05T12:39:07.826828+00:00",
+  "expected_bucket_owner": "356764711652",
+  "full_get_required": true,
+  "if_none_match": "*",
+  "lambda_invoked": false,
+  "local_rebind_proof_sha256": "da4fa2537c3c0d298037f9c06353a4ecf1dbeccda0cd7f14af5225211fbbce31",
+  "manifest_sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111",
+  "native_tests_executed": false,
+  "objects": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 14847,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8/native-test-supplement.tar.gz",
+      "name": "native-test-supplement.tar.gz",
+      "preflight": "ABSENT",
+      "preflight_request_id": "NA11Y13JZS5WVJ6F",
+      "sha256": "be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8"
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 941,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111/test-supplement-manifest.json",
+      "name": "test-supplement-manifest.json",
+      "preflight": "ABSENT",
+      "preflight_request_id": "NA176KDW94WEG90E",
+      "sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111"
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 2169,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f/root-test-supplement-review-v2.json",
+      "name": "root-test-supplement-review-v2.json",
+      "preflight": "ABSENT",
+      "preflight_request_id": "DGVDP6K1ZR2H7FWW",
+      "sha256": "0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f"
+    }
+  ],
+  "region": "us-west-1",
+  "review_sha256": "0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f",
+  "schema": "native-test-supplement-v2-upload-intent-v1",
+  "sdk_total_attempts": 1,
+  "status": "PREPARED_CONDITIONAL_UPLOADS_NOT_STARTED"
+}

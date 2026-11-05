@@ -1,0 +1,16 @@
+{
+  "action_id": "7e57b07032af4e38813d25983241f9a2",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,pathlib; print(pathlib.Path(\".cargo/config.toml\").read_text()); f=json.loads(pathlib.Path(\"evidence/source/freeze.json\").read_text()); print(\"FREEZE_KEYS\",list(f)); print(\"FREEZE_HEAD\",json.dumps({k:v for k,v in f.items() if k not in (\"members\",\"files\",\"entries\")},sort_keys=True)[:2500]); forkey=next((k for k in (\"members\",\"files\",\"entries\") if isinstance(f.get(k),list)),None); print(\"MEMBER_FIELD\",forkey,\"COUNT\",len(f.get(forkey,[])) if forkey else None); print(\"SAMPLE\",json.dumps((f.get(forkey) or [])[:3],sort_keys=True)[:2500])"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793879418985544000,
+  "status": "STARTED",
+  "why": "inspect current cargo config and frozen source inventory schema for bounded vendor checksum audit"
+}

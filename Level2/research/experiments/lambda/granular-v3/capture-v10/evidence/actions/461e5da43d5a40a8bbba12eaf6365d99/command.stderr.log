@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from pathlib import Path; s=Path("python/archive.py").read_text().splitlines(); [print(f"{i+1}: {s[i]}") for i in range(309,380)]; [print(f"{i+1}: {s[i]}") for i in range(380,430)]
+                                                                                                                                                        ~^^^
+IndexError: list index out of range

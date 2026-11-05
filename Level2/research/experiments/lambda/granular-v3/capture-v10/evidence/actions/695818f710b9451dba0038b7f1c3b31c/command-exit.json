@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json\nfrom pathlib import Path\np=json.loads(Path(\"evidence/actions/8b5ea3d2d13e4abb9105c9eb508f3c2f/started.json\").read_text())\ns=p[\"argv\"][-1].replace('w/\"workflow-inputs.json\"','w/\"workflow-inputs-v2.json\"').replace('source-read-secret-setup-v3.json','source-read-secret-setup-v4.json')\ns=s.replace('session=boto3.Session','out=w/\"native-sparse-checkout-v1/source-read-secret-setup-v4.json\"\\nif out.exists():raise SystemExit(\"PRIOR_SECRET_SETUP_REQUIRES_RECONCILIATION\")\\nsession=boto3.Session')\ns=s.replace('if h[\"ContentLength\"]!=obj[\"bytes\"] or h[\"ETag\"]!=obj[\"etag\"]:', 'if h[\"ContentLength\"]!=obj[\"bytes\"] or h[\"ETag\"]!=obj[\"etag\"] or h.get(\"VersionId\")!=obj.get(\"version_id\"):')\ndest=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/setup_fresh_source_v4.py\")\nif dest.exists():raise SystemExit(\"ALREADY_EXISTS\")\ndest.write_text(s)\nprint(\"Prepared bounded two-object fresh-secret setup; not executed\")\n"
+  ],
+  "completed_utc_ns": 1793882020888791000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "4704ca4bde0af66cbd275a7bb787559508e56f87c2354d8595f70a801feaa6c1"
+}

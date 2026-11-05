@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport ctypes,hashlib,json,os,datetime\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v2/baseline-snapshots-v1\");p.mkdir(parents=True,exist_ok=False)\npairs=[(Path(\"evidence/source/freeze.json\"),\"cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76\",\"freeze.json\"),(Path(\"evidence/build/manifest.json\"),\"612057fe9ae192393aedfefc603bc7581a864c8379c7c22f9b585e2c24dabc07\",\"build-manifest.json\")]\ndef digest(f):\n h=hashlib.sha256()\n with f.open(\"rb\") as stream:\n  for b in iter(lambda:stream.read(1048576),b\"\"):h.update(b)\n return h.hexdigest()\nlib=ctypes.CDLL(\"/usr/lib/libSystem.B.dylib\",use_errno=True);fn=lib.clonefile;fn.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_int];fn.restype=ctypes.c_int\nrows=[]\nfor source,want,name in pairs:\n st=source.stat()\n if st.st_size>32*1024**2 or digest(source)!=want:raise SystemExit(\"BASELINE_SOURCE_IDENTITY_MISMATCH\")\n dest=p/(want+\"-\"+name)\n if fn(os.fsencode(source),os.fsencode(dest),0):raise SystemExit(\"BASELINE_CLONE_FAILED\")\n if dest.stat().st_ino==st.st_ino or digest(dest)!=want or digest(source)!=want:raise SystemExit(\"BASELINE_SNAPSHOT_IDENTITY_FAILED\")\n dest.chmod(0o444);rows.append({\"source\":str(source),\"snapshot\":str(dest),\"sha256\":want,\"bytes\":st.st_size,\"separate_inode\":True,\"read_coverage\":\"ALL_BYTES_HASHED\",\"meaning\":\"Historical baseline manifest bytes, not proof of new production binary\"})\nr={\"schema\":\"granular-r10-baseline-manifest-byte-snapshots-v1\",\"campaign_id\":\"lambda-granular-v3-capture-r10\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"status\":\"EXACT_BASELINE_MANIFEST_BYTES_PRESERVED_WITH_COPY_ON_WRITE\",\"objects\":rows,\"new_native_build_claimed\":False,\"lambda_invoked\":False}\n(p/\"snapshot-receipt.json\").write_text(json.dumps(r,indent=2)+\"\\n\");print(r[\"status\"])\n"
+  ],
+  "completed_utc_ns": 1793879097614055000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "2bcb964ad4be621da5891e631131ced92b8b4f86484d249e58a293f78770313e"
+}

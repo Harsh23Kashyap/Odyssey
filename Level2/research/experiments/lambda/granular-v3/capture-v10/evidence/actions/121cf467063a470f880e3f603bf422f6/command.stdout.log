@@ -1,0 +1,259 @@
+FILE upload_source_v2.py bytes 5559 sha256 4a66b32dc05563a648f4a557f5f5d26f85d6b0d142ef38ca9a6c80ae779907f3 lines 73
+1: #!/usr/bin/env python3
+2: """Upload one reviewed corrected source archive from bounded RAM and verify all remote bytes."""
+3: import base64,datetime,hashlib,importlib.util,io,json,time
+4: from pathlib import Path
+5: import boto3
+6: from botocore.config import Config
+7: from botocore.exceptions import ClientError
+8: HERE=Path(__file__).resolve().parent
+9: MANIFEST_SHA="54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+10: GENERATOR_SHA="fa0baf150046f7f8e009ac6a46e4c2cecd7f7897450fa2c5b58551d92d92481d"
+11: ARCHIVE_SHA="d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026"
+12: ARCHIVE_BYTES=70805521
+13: BUCKET="harsh-lambda-full-v1-356764711652"
+14: OWNER="356764711652"
+15: KEY="campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/"+MANIFEST_SHA+"/"+ARCHIVE_SHA+".tar.gz"
+16: class CappedBuffer(io.BytesIO):
+17:  def write(self,b):
+18:   if self.tell()+len(b)>128*1024**2:raise RuntimeError("SOURCE_ARCHIVE_RAM_CAP")
+19:   return super().write(b)
+20: def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+21: def save(row):
+22:  (HERE/"upload-remote-proof-v2.json").write_text(json.dumps(row,sort_keys=True,indent=2)+"\n")
+23: def main():
+24:  deadline=time.monotonic()+900
+25:  generator=HERE/"stream_source_bundle_v2.py"; manifest_path=HERE/"candidate-manifest-v2.json"; review_path=HERE/"root-upload-review-v2.json"
+26:  if sha(generator)!=GENERATOR_SHA or sha(manifest_path)!=MANIFEST_SHA:raise RuntimeError("SOURCE_CODE_OR_MANIFEST_PIN")
+27:  review=json.loads(review_path.read_text())
+28:  if review.get("status")!="ROOT_APPROVED_BOUNDED_RAM_SOURCE_V2_UPLOAD" or review.get("uploader_sha256")!=sha(Path(__file__)) or review.get("candidate_manifest_sha256")!=MANIFEST_SHA or review.get("archive_sha256")!=ARCHIVE_SHA or review.get("key")!=KEY:raise RuntimeError("ROOT_UPLOAD_REVIEW_BINDING")
+29:  spec=importlib.util.spec_from_file_location("reviewed_source_v2",generator);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+30:  m=json.loads(manifest_path.read_bytes()); buf=CappedBuffer(); mod.write_tar(Path.cwd(),m,buf)
+31:  if buf.tell()!=ARCHIVE_BYTES or hashlib.sha256(buf.getbuffer()).hexdigest()!=ARCHIVE_SHA:raise RuntimeError("GENERATED_ARCHIVE_IDENTITY")
+32:  buf.seek(0); local=mod.verify_archive_stream(buf,m)
+33:  if local["member_count"]!=24408 or local["status"]!="ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED":raise RuntimeError("LOCAL_COMPLETE_SOURCE_PROOF")
+34:  session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+35:  config=Config(connect_timeout=5,read_timeout=30,retries={"total_max_attempts":1})
+36:  caller=session.client("sts",config=config).get_caller_identity()
+37:  if caller["Account"]!=OWNER or caller["Arn"]!="arn:aws:iam::356764711652:user/harsh":raise RuntimeError("CALLER_IDENTITY")
+38:  client=session.client("s3",config=config)
+39:  row={"schema":"corrected-source-v2-upload-proof-v1","campaign_id":"lambda-granular-v3-capture-r10","status":"PREPARED_NO_UPLOAD","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"bucket":BUCKET,"key":KEY,"candidate_manifest_sha256":MANIFEST_SHA,"archive_sha256":ARCHIVE_SHA,"archive_bytes":ARCHIVE_BYTES,"caller_arn":caller["Arn"],"local_verification":local,"lambda_invoked":False,"campaign_admission":False}
+40:  save(row)
+41:  try:head=client.head_object(Bucket=BUCKET,Key=KEY,ExpectedBucketOwner=OWNER)
+42:  except ClientError as e:
+43:   if e.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+44:   if time.monotonic()>deadline:raise RuntimeError("UPLOAD_DEADLINE")
+45:   row["status"]="CONDITIONAL_PUT_STARTED";save(row);buf.seek(0)
+46:   try:
+47:    put=client.put_object(Bucket=BUCKET,Key=KEY,ExpectedBucketOwner=OWNER,Body=buf,ContentLength=ARCHIVE_BYTES,ContentType="application/gzip",IfNoneMatch="*",ChecksumSHA256=base64.b64encode(bytes.fromhex(ARCHIVE_SHA)).decode(),Metadata={"campaign-id":"lambda-granular-v3-capture-r10","source-manifest-sha256":MANIFEST_SHA})
+48:   except Exception:
+49:    row["status"]="PUT_OUTCOME_UNKNOWN_RECONCILE_KEY_ONLY";save(row);raise RuntimeError("SOURCE_PUT_UNKNOWN") from None
+50:   row["put_request_id"]=put["ResponseMetadata"]["RequestId"];row["status"]="PUT_ACKNOWLEDGED";save(row)
+51:   head=client.head_object(Bucket=BUCKET,Key=KEY,ExpectedBucketOwner=OWNER)
+52:  if head["ContentLength"]!=ARCHIVE_BYTES:raise RuntimeError("REMOTE_LENGTH")
+53:  args={"Bucket":BUCKET,"Key":KEY,"ExpectedBucketOwner":OWNER,"IfMatch":head["ETag"]}
+54:  if head.get("VersionId"):args["VersionId"]=head["VersionId"]
+55:  if time.monotonic()>deadline:raise RuntimeError("GET_DEADLINE")
+56:  response=client.get_object(**args);h=hashlib.sha256();count=0
+57:  class HashReader:
+58:   def read(self,n=-1):
+59:    nonlocal count
+60:    if time.monotonic()>deadline:raise RuntimeError("READBACK_DEADLINE")
+61:    if n<0:n=1048576
+62:    data=response["Body"].read(n);h.update(data);count+=len(data)
+63:    if count>ARCHIVE_BYTES:raise RuntimeError("READBACK_OVERSIZE")
+64:    return data
+65:  reader=HashReader()
+66:  try:
+67:   remote=mod.verify_archive_stream(reader,m)
+68:   while reader.read(1048576):pass
+69:  finally:response["Body"].close()
+70:  if count!=ARCHIVE_BYTES or h.hexdigest()!=ARCHIVE_SHA or response["ETag"]!=head["ETag"] or response.get("VersionId")!=head.get("VersionId"):raise RuntimeError("REMOTE_FULL_IDENTITY")
+71:  row.update(status="FULL_REMOTE_ARCHIVE_AND_ALL_CARGO_CHECKSUM_MEMBERS_VERIFIED",remote_verification=remote,compressed_bytes_read=count,compressed_sha256=h.hexdigest(),etag=response["ETag"],version_id=response.get("VersionId"),get_request_id=response["ResponseMetadata"]["RequestId"],completed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+72:  save(row);print(row["status"])
+73: if __name__=="__main__":main()
+FILE stream_source_bundle_v2.py bytes 9494 sha256 fa0baf150046f7f8e009ac6a46e4c2cecd7f7897450fa2c5b58551d92d92481d lines 117
+1: #!/usr/bin/env python3
+2: """Local-only corrected source closure. No AWS or deployment entrypoints."""
+3: import argparse,hashlib,importlib.util,io,json,os,stat,subprocess,tarfile
+4: from pathlib import Path
+5: HERE=Path(__file__).resolve().parent;BASE=HERE.parent
+6: WORKFLOW=BASE/"workflow-v1"
+7: OLD_MANIFEST=WORKFLOW/"source-candidate-manifest.json"
+8: OLD_SHA="076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600"
+9: AUDIT=BASE.parent/"vendor-registry-checksum-audit-v2/summary.json"
+10: AUDIT_SHA="7ec124be2f8db5a8e04ae08a23e02a6b7531b60bfbfc9d16f3c484cc667f05a4"
+11: OLD_UPLOADER=BASE/"stream_source_bundle.py"
+12: OLD_UPLOADER_SHA="ff5903395f179cf91f074ba5eb57333cdc3662544a52f8252c59a3e9d2e8d73a"
+13: def load(name,path):
+14:  spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+15: policy=load("source_closure_policy_v2",WORKFLOW/"source_closure_v2_policy.py")
+16: canon=policy.canon
+17: def digest(path):
+18:  h=hashlib.sha256();n=0
+19:  with Path(path).open("rb") as f:
+20:   for b in iter(lambda:f.read(1024**2),b""):h.update(b);n+=len(b)
+21:  return h.hexdigest(),n
+22: def safe_file(root,rel):
+23:  p=Path(root)
+24:  for part in Path(rel).parts:
+25:   p=p/part
+26:   if p.is_symlink():raise ValueError("SOURCE_SYMLINK")
+27:  if not stat.S_ISREG(p.lstat().st_mode):raise ValueError("SOURCE_NOT_REGULAR")
+28:  return p
+29: def state(root,paths):
+30:  rows=[]
+31:  for name in sorted(paths):
+32:   p=safe_file(root,name);a=p.stat();h,n=digest(p);b=p.stat()
+33:   identity=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,stat.S_IMODE(s.st_mode))
+34:   if identity(a)!=identity(b) or n!=b.st_size:raise ValueError("SOURCE_CHANGED_DURING_HASH")
+35:   rows.append({"path":name,"sha256":h,"bytes":n,"mode":stat.S_IMODE(b.st_mode),"dev":b.st_dev,"inode":b.st_ino,"mtime_ns":b.st_mtime_ns})
+36:  return rows
+37: def build_manifest(root,old_path=OLD_MANIFEST,audit_path=AUDIT):
+38:  root=Path(root).resolve(strict=True);root_st=root.stat()
+39:  raw=old_path.read_bytes();audit_raw=audit_path.read_bytes()
+40:  if hashlib.sha256(raw).hexdigest()!=OLD_SHA or hashlib.sha256(audit_raw).hexdigest()!=AUDIT_SHA:raise ValueError("HISTORICAL_INPUT_PIN")
+41:  old=json.loads(raw);audit=json.loads(audit_raw)
+42:  if audit["status"]!="COMPLETE" or any(audit[k] for k in ("invalid_count","mismatch_count","missing_declared_count")):raise ValueError("VENDOR_AUDIT_NOT_COMPLETE")
+43:  if audit["package_checksum_manifests_scanned"]!=440 or audit["regular_declared_files_sha256_checked"]!=21302:raise ValueError("VENDOR_AUDIT_COUNTS")
+44:  ledger=audit_path.parent/audit["full_ledger"]
+45:  if digest(ledger)!=(audit["ledger_sha256"],audit["ledger_bytes"]):raise ValueError("VENDOR_AUDIT_LEDGER_PIN")
+46:  delta={r["path"]:r for r in audit["declared_present_but_excluded_from_freeze"]}
+47:  if set(delta)!=set(policy.RECOVERED) or audit["declared_present_but_excluded_count"]!=4:raise ValueError("RECOVERY_DELTA_NOT_EXACT_FOUR")
+48:  expected={r["path"] for r in old["members"]}|set(delta)
+49:  paths=policy.full_source_pathset(root)
+50:  if paths!=expected:raise ValueError("FULL_MANAGED_SOURCE_PATHSET_DRIFT")
+51:  head_before=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
+52:  before=state(root,paths);actual={r["path"]:r for r in before};members=[]
+53:  for row in old["members"]:
+54:   now=actual[row["path"]]
+55:   if any(now[k]!=row[k] for k in ("sha256","bytes","mode")):raise ValueError("HISTORICAL_MEMBER_DRIFT:"+row["path"])
+56:   members.append(dict(row))
+57:  for name,row in sorted(delta.items()):
+58:   now=actual[name]
+59:   if (now["sha256"],now["bytes"])!=(row["declared_sha256"],row["bytes"]):raise ValueError("RECOVERED_VENDOR_IDENTITY")
+60:   members.append({k:now[k] for k in ("path","sha256","bytes","mode")}|{"source_kind":"cargo_checksum_verified_vendor_recovery"})
+61:  members.sort(key=lambda r:r["path"])
+62:  coverage=policy.checksum_coverage(members,lambda name:safe_file(root,name).read_bytes())
+63:  if (coverage["package_checksum_manifests"],coverage["declared_files"],coverage["declared_file_bytes"])!=(440,21302,audit["checked_file_bytes"]):raise ValueError("FULL_CARGO_COVERAGE_MISMATCH")
+64:  after_paths=policy.full_source_pathset(root);after=state(root,after_paths)
+65:  head_after=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
+66:  if paths!=after_paths or before!=after or head_before!=head_after:raise ValueError("SOURCE_CHANGED_DURING_GENERATION")
+67:  result={k:v for k,v in old.items() if k not in ("schema","members","path_count","path_bytes","excluded_classes")}
+68:  result.update({"schema":"hosted-native-build-source-candidate-v2","members":members,"path_count":len(members),"path_bytes":sum(r["bytes"] for r in members),"excluded_build_outputs":list(policy.EXCLUDED_BUILD_OUTPUTS),"excluded_classes":["Explicit known project and managed-crate Cargo output paths only","roots outside declared source scope","symlinks and nonregular entries rejected"],"historical_baseline":{"manifest_sha256":OLD_SHA,"member_count":old["path_count"],"path_bytes":old["path_bytes"],"source_freeze_sha256":old["base_freeze_sha256"],"complete_build_closure":False,"defect":"Generic target path-segment exclusion omitted four checksum-declared cc vendor source files"},"recovered_vendor_sources":[r for r in members if r["path"] in delta],"vendor_checksum_coverage":coverage,"vendor_checksum_audit":{"summary_sha256":AUDIT_SHA,"ledger_sha256":audit["ledger_sha256"],"ledger_bytes":audit["ledger_bytes"]},"path_policy":"All regular files in managed roots, including all nested vendor target names; no generic path-segment exclusions"})
+69:  if (result["path_count"],result["path_bytes"])!=(24408,438547105):raise ValueError("CORRECTED_CLOSURE_TOTALS")
+70:  proof={"schema":"source-closure-v2-generation-proof-v1","status":"FULL_SOURCE_BEFORE_AFTER_IDENTICAL","root":{"path":str(root),"dev":root_st.st_dev,"inode":root_st.st_ino},"head_before":head_before,"head_after":head_after,"before_state_sha256":hashlib.sha256(canon(before)).hexdigest(),"after_state_sha256":hashlib.sha256(canon(after)).hexdigest(),"path_count":len(paths),"historical_member_identities_unchanged":True,"recovered_count":4,"recovered_bytes":57286,"campaign_admission":False}
+71:  return result,proof
+72: def write_tar(root,manifest,sink):
+73:  if digest(OLD_UPLOADER)[0]!=OLD_UPLOADER_SHA:raise ValueError("PINNED_TAR_WRITER_CHANGED")
+74:  return load("historical_tar_writer",OLD_UPLOADER).write_tar(Path(root),manifest,sink)
+75: def verify_archive_stream(stream,manifest):
+76:  """Verify a readable gzip file object without extracting files or seeking."""
+77:  expected=manifest["members"];actual=[];saved={}
+78:  with tarfile.open(fileobj=stream,mode="r|gz") as tar:
+79:   first=tar.next()
+80:   if first is None or first.name!="source-manifest.json" or not first.isreg() or first.size>8*1024**2:raise ValueError("EMBEDDED_MANIFEST_HEADER")
+81:   raw=tar.extractfile(first).read(first.size+1)
+82:   if raw!=canon(manifest):raise ValueError("EMBEDDED_MANIFEST_IDENTITY")
+83:   for row in expected:
+84:    member=tar.next()
+85:    if member is None or member.name!="tree/"+row["path"] or not member.isreg() or member.size!=row["bytes"] or stat.S_IMODE(member.mode)!=row["mode"]:raise ValueError("ARCHIVE_MEMBER_IDENTITY")
+86:    h=hashlib.sha256();n=0;body=tar.extractfile(member);keep=row["path"].endswith("/.cargo-checksum.json");small=bytearray()
+87:    if keep and member.size>4*1024**2:raise ValueError("ARCHIVED_CHECKSUM_SIZE")
+88:    for block in iter(lambda:body.read(1024**2),b""):
+89:     h.update(block);n+=len(block)
+90:     if keep:small.extend(block)
+91:    if (h.hexdigest(),n)!=(row["sha256"],row["bytes"]):raise ValueError("ARCHIVE_MEMBER_HASH")
+92:    actual.append(dict(row))
+93:    if keep:saved[row["path"]]=bytes(small)
+94:   if tar.next() is not None:raise ValueError("ARCHIVE_EXTRA_MEMBER")
+95:   tail=tar.fileobj.read(10241)
+96:   if len(tail)>10240 or any(tail):raise ValueError("ARCHIVE_PADDING")
+97:  coverage=policy.checksum_coverage(actual,lambda name:saved[name])
+98:  if coverage!=manifest["vendor_checksum_coverage"]:raise ValueError("ARCHIVED_CARGO_CHECKSUM_COVERAGE")
+99:  return {"status":"ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED","member_count":len(actual),"path_bytes":sum(r["bytes"] for r in actual),"vendor_checksum_coverage":coverage,"campaign_admission":False,"lambda_invoked":False}
+100: def verify_archive_bytes(data,manifest):
+101:  """Verify bounded caller-owned compressed bytes, including all archived Cargo maps."""
+102:  if len(data)>128*1024**2:raise ValueError("COMPRESSED_ARCHIVE_BYTES_LIMIT")
+103:  result=verify_archive_stream(io.BytesIO(data),manifest)
+104:  result["archive_sha256"]=hashlib.sha256(data).hexdigest();result["archive_bytes"]=len(data)
+105:  return result
+106: def verify_archive(archive,manifest):
+107:  with Path(archive).open("rb") as stream:result=verify_archive_stream(stream,manifest)
+108:  result["archive_sha256"],result["archive_bytes"]=digest(archive)
+109:  return result
+110: def main():
+111:  p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument("--prepare",action="store_true");g.add_argument("--verify-archive",type=Path);p.add_argument("--root",type=Path,default=Path.cwd());p.add_argument("--manifest",type=Path,default=HERE/"candidate-manifest-v2.json");a=p.parse_args()
+112:  if a.prepare:
+113:   manifest,proof=build_manifest(a.root)
+114:   if a.manifest.exists():raise ValueError("MANIFEST_OUTPUT_EXISTS")
+115:   a.manifest.write_bytes(canon(manifest));(a.manifest.parent/"generation-proof-v2.json").write_bytes(canon(proof));print(hashlib.sha256(canon(manifest)).hexdigest(),manifest["path_count"],manifest["path_bytes"])
+116:  else:print(json.dumps(verify_archive(a.verify_archive,json.loads(a.manifest.read_bytes())),sort_keys=True))
+117: if __name__=="__main__":main()
+FILE test_source_closure_v2.py bytes 5026 sha256 a469587e31296ad7e4225d7c95b00f34f638033d074ffee67b3ed92f10f33333 lines 66
+1: import hashlib,importlib.util,io,json,stat,tarfile,tempfile,unittest
+2: from pathlib import Path
+3: HERE=Path(__file__).resolve().parent;W=HERE.parent/"workflow-v1"
+4: def load(name,path):
+5:  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+6: g=load("closure_generator",HERE/"stream_source_bundle_v2.py");p=g.policy
+7: v=load("closure_verifier",W/"verify_bundle_v2.py")
+8: d3=load("closure_driver",W/"build_native_driver_v3.py");d2=load("prior_driver",W/"build_native_driver_v2.py")
+9: def row(name,data,mode=0o644):return {"path":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"mode":mode}
+10: class ClosureTests(unittest.TestCase):
+11:  def test_nested_target_preserved_known_build_outputs_excluded(self):
+12:   with tempfile.TemporaryDirectory() as td:
+13:    root=Path(td)
+14:    for name in p.ROOT_FILES:(root/name).write_bytes(b"")
+15:    for name in p.INCLUDED_ROOTS:(root/name).mkdir(parents=True)
+16:    wanted=["vendor/registry-vendored/pkg/src/target/llvm.rs","vendor/pkg/__pycache__/shipped.pyc","src/target/valid.rs"]
+17:    for name in wanted:
+18:     q=root/name;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b"source")
+19:    for name in p.EXCLUDED_BUILD_OUTPUTS:
+20:     q=root/name/"debug/generated";q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b"object")
+21:    paths=p.full_source_pathset(root)
+22:    for name in wanted:self.assertIn(name,paths)
+23:    self.assertFalse(any(name.endswith("debug/generated") for name in paths))
+24:  def fixture(self,root,bad_declared_hash=False):
+25:   name="vendor/registry-vendored/pkg-1/src/target/llvm.rs";payload=b"required-source"
+26:   checksum_name="vendor/registry-vendored/pkg-1/.cargo-checksum.json"
+27:   checksum=p.canon({"files":{"src/target/llvm.rs":"0"*64 if bad_declared_hash else hashlib.sha256(payload).hexdigest()},"package":None})
+28:   data={name:payload,checksum_name:checksum};rows=sorted([row(n,b) for n,b in data.items()],key=lambda r:r["path"])
+29:   coverage=p.checksum_coverage(rows,lambda n:data[n]) if not bad_declared_hash else {"invalid":"fixture"}
+30:   manifest={"schema":"hosted-native-build-source-candidate-v2","members":rows,"path_count":len(rows),"path_bytes":sum(r["bytes"] for r in rows),"vendor_checksum_coverage":coverage}
+31:   archive=root/"fixture.tar.gz"
+32:   with tarfile.open(archive,"w:gz") as tar:
+33:    raw=p.canon(manifest);ti=tarfile.TarInfo("source-manifest.json");ti.size=len(raw);ti.mode=0o444;tar.addfile(ti,io.BytesIO(raw))
+34:    for r in rows:
+35:     ti=tarfile.TarInfo("tree/"+r["path"]);ti.size=r["bytes"];ti.mode=r["mode"];tar.addfile(ti,io.BytesIO(data[r["path"]]))
+36:   return manifest,archive,data
+37:  def test_missing_declared_vendor_file_refused(self):
+38:   raw=p.canon({"files":{"src/target/llvm.rs":"0"*64}})
+39:   rows=[row("vendor/registry-vendored/pkg-1/.cargo-checksum.json",raw)]
+40:   with self.assertRaisesRegex(p.ClosureError,"CARGO_DECLARED_FILE_MISSING"):p.checksum_coverage(rows,lambda n:raw)
+41:  def test_actual_archived_checksum_inventory_and_extraction(self):
+42:   with tempfile.TemporaryDirectory() as td:
+43:    root=Path(td);manifest,archive,data=self.fixture(root)
+44:    result=g.verify_archive(archive,manifest)
+45:    self.assertEqual(g.verify_archive_bytes(archive.read_bytes(),manifest),result)
+46:    self.assertEqual(result["vendor_checksum_coverage"],manifest["vendor_checksum_coverage"])
+47:    raw=archive.read_bytes();obj={"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)}
+48:    extracted=v.extract_source_bundle(archive,root/"out",obj,hashlib.sha256(p.canon(manifest)).hexdigest())
+49:    self.assertEqual(extracted["vendor_checksum_coverage"]["declared_files"],1)
+50:    for name,b in data.items():self.assertEqual((root/"out"/name).read_bytes(),b)
+51:  def test_archived_declared_checksum_mismatch_refused(self):
+52:   with tempfile.TemporaryDirectory() as td:
+53:    manifest,archive,_=self.fixture(Path(td),True)
+54:    with self.assertRaisesRegex(p.ClosureError,"CARGO_DECLARED_FILE_HASH"):g.verify_archive(archive,manifest)
+55:  def test_original_members_exactly_unchanged_four_explicit_recoveries(self):
+56:   old=json.loads(g.OLD_MANIFEST.read_bytes());new=json.loads((HERE/"candidate-manifest-v2.json").read_bytes())
+57:   before={r["path"]:r for r in old["members"]};after={r["path"]:r for r in new["members"]}
+58:   self.assertEqual(set(after)-set(before),set(p.RECOVERED))
+59:   for name,r in before.items():self.assertEqual(after[name],r)
+60:   self.assertEqual((new["path_count"],new["path_bytes"]),(24408,438547105))
+61:   self.assertEqual(new["vendor_checksum_coverage"]["package_checksum_manifests"],440);self.assertEqual(new["vendor_checksum_coverage"]["declared_files"],21302)
+62:  def test_v3_preserves_build_commands_and_resource_bounds(self):
+63:   tools={k:{"path":"/tools/"+k} for k in ("cargo","rustc","cargo_lambda","zig")}
+64:   self.assertEqual(d3.build_commands(Path("/source"),Path("/out"),tools),d2.build_commands(Path("/source"),Path("/out"),tools))
+65:   for key in ("START_FREE","STOP_FREE","BUILD_TIMEOUT","NATIVE_TEST_TIMEOUT","EXTENSION_OVERRIDE","TARGET"):self.assertEqual(getattr(d3,key),getattr(d2,key))
+66: if __name__=="__main__":unittest.main()

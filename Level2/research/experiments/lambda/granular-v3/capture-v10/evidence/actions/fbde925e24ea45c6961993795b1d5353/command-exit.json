@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,re\nw=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1');p=w/'workflow-inputs-v2.json';raw=p.read_bytes();(w/'history/source-closure-v2-pipeline-integration/workflow-inputs-v2-before-final-supplement-proof.json').write_bytes(raw);inputs=json.loads(raw)\nproofpath=w/'native-test-supplement-v2/remote-proof-v2.json';proof=json.loads(proofpath.read_bytes());reviewpath=w/'native-test-supplement-v2/root-test-supplement-review-v2.json'\nassert proof['status']=='ALL_THREE_SUPPLEMENT_OBJECTS_FULL_READBACK_VERIFIED'\nsupp=inputs['native_test_supplement'];archive=next(x for x in proof['objects'] if x['name']=='native-test-supplement.tar.gz')\nassert archive['sha256']==supp['archive']['sha256'] and archive['bytes']==supp['archive']['bytes']\nsupp['archive']={k:archive[k] for k in ('bucket','key','bytes','sha256','etag','version_id')}\nsupp['review_sha256']=hashlib.sha256(reviewpath.read_bytes()).hexdigest();supp['remote_proof_sha256']=hashlib.sha256(proofpath.read_bytes()).hexdigest()\nassert supp['review_sha256']==proof['review_sha256']\ninputs['status']='REVIEWED_CORRECTED_SOURCE_INPUTS_AND_TOOLCHAIN'\nnew=(json.dumps(inputs,sort_keys=True,indent=2)+'\\n').encode();p.write_bytes(new);sha=hashlib.sha256(new).hexdigest()\nfor name,key in [('workflow_gate_v2.py','INPUTS_SHA256'),('verify_bundle_v2.py','WORKFLOW_INPUTS_SHA256')]:\n f=w/name;s=f.read_text();s,n=re.subn(key+r'\\s*=\\s*\"[0-9a-f]{64}\"',key+'=\"'+sha+'\"',s,count=1);assert n==1;f.write_text(s)\nprint('FINAL_CORRECTED_INPUTS_SHA256',sha)\n"
+  ],
+  "completed_utc_ns": 1793882430929302000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "3253559a1031efc8c79d95a66e6dbf769f8d208e8e4634f9a4140d4877fbab75"
+}

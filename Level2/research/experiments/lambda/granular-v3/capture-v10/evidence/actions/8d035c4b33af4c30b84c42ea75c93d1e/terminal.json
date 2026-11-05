@@ -1,0 +1,21 @@
+{
+  "action_id": "8d035c4b33af4c30b84c42ea75c93d1e",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/test_upload_source_v2.py')\nassert not p.exists()\np.write_text(\"import importlib.util,tempfile,unittest\\nfrom pathlib import Path\\nfrom unittest.mock import patch\\nHERE=Path(__file__).resolve().parent\\nspec=importlib.util.spec_from_file_location(\\\"source_upload\\\",HERE/\\\"upload_source_v2.py\\\")\\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\\nclass UploadGuards(unittest.TestCase):\\n def test_unknown_prior_state_is_preserved_before_any_sdk_call(self):\\n  with tempfile.TemporaryDirectory() as d:\\n   p=Path(d)/\\\"source\\\";p.mkdir(); state=p/\\\"upload-remote-proof-v2.json\\\";raw=b'{\\\"status\\\":\\\"PUT_OUTCOME_UNKNOWN_RECONCILE_KEY_ONLY\\\"}';state.write_bytes(raw)\\n   with patch.object(m,\\\"HERE\\\",p),patch.object(m.boto3,\\\"Session\\\",side_effect=AssertionError(\\\"SDK called\\\")):\\n    with self.assertRaisesRegex(RuntimeError,\\\"PRIOR_SOURCE_UPLOAD_STATE_REQUIRES_RECONCILIATION\\\"):m.main()\\n   self.assertEqual(state.read_bytes(),raw)\\n def test_changed_policy_refuses_before_generation_or_sdk(self):\\n  with tempfile.TemporaryDirectory() as d:\\n   p=Path(d)/\\\"source\\\";p.mkdir();policy=p.parent/\\\"workflow-v1\\\";policy.mkdir();(policy/\\\"source_closure_v2_policy.py\\\").write_bytes(b\\\"changed policy\\\")\\n   with patch.object(m,\\\"HERE\\\",p),patch.object(m.boto3,\\\"Session\\\",side_effect=AssertionError(\\\"SDK called\\\")):\\n    with self.assertRaisesRegex(RuntimeError,\\\"SOURCE_POLICY_PIN\\\"):m.main()\\n   self.assertFalse((p/\\\"upload-remote-proof-v2.json\\\").exists())\\nif __name__==\\\"__main__\\\":unittest.main()\\n\")"
+  ],
+  "completed_utc_ns": 1793880960184815000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 21140041,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793880960162823000,
+  "status": "SUCCEEDED",
+  "why": "Add actual-entrypoint source uploader regressions for unknown-state preservation and changed-policy refusal before any SDK call"
+}

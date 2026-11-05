@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "commit",
+    "-m",
+    "Require fresh tested source URLs for native qualification retry"
+  ],
+  "completed_utc_ns": 1793878587145704000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "cf19c83363b6aace5c7fd67f960761470858d64357ddf66ce82ddde3d3ffdb16"
+}

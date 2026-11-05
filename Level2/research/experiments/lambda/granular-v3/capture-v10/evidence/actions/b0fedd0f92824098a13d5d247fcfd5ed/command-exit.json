@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path('evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py')\ns=p.read_text().replace('import argparse,hashlib,importlib.util,json,os,stat,subprocess,tarfile','import argparse,hashlib,importlib.util,io,json,os,stat,subprocess,tarfile',1)\ns=s.replace('def verify_archive_stream(stream,manifest):','def verify_archive_stream(stream,manifest):\\n \"\"\"Verify a readable gzip file object without extracting files or seeking.\"\"\"',1)\nanchor='def verify_archive(archive,manifest):'\nnew='''def verify_archive_bytes(data,manifest):\n \"\"\"Verify bounded caller-owned compressed bytes, including all archived Cargo maps.\"\"\"\n if len(data)>128*1024**2:raise ValueError(\"COMPRESSED_ARCHIVE_BYTES_LIMIT\")\n result=verify_archive_stream(io.BytesIO(data),manifest)\n result[\"archive_sha256\"]=hashlib.sha256(data).hexdigest();result[\"archive_bytes\"]=len(data)\n return result\n'''+anchor\nassert s.count(anchor)==1;s=s.replace(anchor,new,1);p.write_text(s)\nt=p.with_name('test_source_closure_v2.py');s=t.read_text();old='   result=g.verify_archive(archive,manifest)';new=old+'\\n   self.assertEqual(g.verify_archive_bytes(archive.read_bytes(),manifest),result)';assert s.count(old)==1;t.write_text(s.replace(old,new,1))\nprint('DOCUMENTED_READABLE_FILEOBJ_AND_CAPPED_BYTES_VERIFY_API')\n"
+  ],
+  "completed_utc_ns": 1793880132255844000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "87d38441fb51642dd0ebd0588c8a356e1cc31e4b8cbe95deafa63d74f6196de4"
+}

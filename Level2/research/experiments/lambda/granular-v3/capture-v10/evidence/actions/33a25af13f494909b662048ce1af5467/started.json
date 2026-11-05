@@ -1,0 +1,22 @@
+{
+  "action_id": "33a25af13f494909b662048ce1af5467",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793882432005067000,
+  "status": "STARTED",
+  "why": "Run full existing and corrected public native source gate verifier driver and test-supplement integration suites after all remote identities are frozen"
+}

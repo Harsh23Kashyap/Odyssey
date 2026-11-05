@@ -1,0 +1,27 @@
+ARTIFACT_METADATA_VERIFIED 13410499747 hosted-native-result-42020502956-build 76084986 901d2f5934437a19f93e82fe9cfc78f19db2f1f6e1e32e96d1c8f0f86a6ea5e5
+ARTIFACT_ZIP_FULL_SHA_VERIFIED 76084986 901d2f5934437a19f93e82fe9cfc78f19db2f1f6e1e32e96d1c8f0f86a6ea5e5 BODY_STORED_IN_MEMORY_ONLY
+OUTER_MEMBERS [('hosted-native-result.tar.gz', 1848, 1848), ('hosted-native-result-package.json', 1631, 1631), ('input-verification.json', 5281601, 5281601), ('driver-window.json', 326, 326), ('native-disk-preflight.json', 1301, 1301), ('hosted-sdk-headroom.json', 1808, 1808), ('source.tar.gz', 70794994, 70794994), ('source-response.json', 351, 351)]
+RESULT_TAR_IN_MEMORY hosted-native-result.tar.gz 1848 a10d1e6bc11d35af54cd28b81d93b88d639c9dbd5e65848f35d8a55723f78412
+TAR_MEMBERS 7 DECLARED_BYTES 5193
+SELECTED native-output/logs/bootstrap.stdout.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+LOG_TEXT_BEGIN native-output/logs/bootstrap.stdout.log
+
+LOG_TEXT_END native-output/logs/bootstrap.stdout.log
+SELECTED native-output/logs/bootstrap.stderr.log 315 c21278b915ebd99aeb9f6d34ccee245d544fb4d99aef983ea14aecf5484c35fc
+LOG_TEXT_BEGIN native-output/logs/bootstrap.stderr.log
+error: failed to calculate checksum of: /home/runner/work/_temp/verified-source/vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs
+
+Caused by:
+  failed to open file `/home/runner/work/_temp/verified-source/vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs`
+
+Caused by:
+  No such file or directory (os error 2)
+
+LOG_TEXT_END native-output/logs/bootstrap.stderr.log
+SELECTED native-output/terminal.json 3130 705f28e9180a26a9395952b48563447df739a07299d2503683da683c01cdc0bd
+TERMINAL_SUMMARY {"artifacts": [], "disk_free_end_bytes": 28740534272, "disk_free_post_setup_bytes": null, "disk_free_start_bytes": null, "duration_seconds": 6.591, "failure": {"command": "bootstrap", "exit_code": 101}, "schema": "hosted-native-linux-build-terminal-v1", "source_unchanged_after_build": true, "status": "BUILD_FAILED_COMMAND"}
+COMMAND_RESULT {"argv": ["/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo", "lambda", "build", "--release", "--locked", "--offline", "--x86-64", "--features", "lambda", "--bin", "bootstrap", "--lambda-dir", "/home/runner/work/_temp/native-output/lambda", "--output-format", "binary", "-j", "2"], "duration_seconds": 1.002, "exit_code": 101, "name": "bootstrap", "stderr": {"bytes_saved": 315, "bytes_seen": 315, "sha256_seen": "c21278b915ebd99aeb9f6d34ccee245d544fb4d99aef983ea14aecf5484c35fc", "truncated": false}, "stdout": {"bytes_saved": 0, "bytes_seen": 0, "sha256_seen": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "truncated": false}, "stop_reason": null}
+SELECTED native-output/progress.json 891 347b4c5354b9f3430c6e94563dfc77314b9f89c0b2370d25d814ea62db58a64c
+PROGRESS_SUMMARY {"schema": "hosted-native-linux-build-progress-v1", "status": "BUILDING"}
+PROGRESS_COMMAND {"argv": ["/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo", "lambda", "build", "--release", "--locked", "--offline", "--x86-64", "--features", "lambda", "--bin", "bootstrap", "--lambda-dir", "/home/runner/work/_temp/native-output/lambda", "--output-format", "binary", "-j", "2"], "duration_seconds": 1.002, "exit_code": 101, "name": "bootstrap", "stderr": {"bytes_saved": 315, "bytes_seen": 315, "sha256_seen": "c21278b915ebd99aeb9f6d34ccee245d544fb4d99aef983ea14aecf5484c35fc", "truncated": false}, "stdout": {"bytes_saved": 0, "bytes_seen": 0, "sha256_seen": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "truncated": false}, "stop_reason": null}
+SELECTED native-output/started.json 857 9e5f591d5beec33b7d40af67c22f398d790f8b40a27526af907d1fbfa9217d42

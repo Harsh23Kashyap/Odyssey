@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,hashlib,importlib.util;from pathlib import Path;p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py\");s=importlib.util.spec_from_file_location(\"v2\",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);old=json.loads(m.OLD_MANIFEST.read_bytes());expected={r[\"path\"] for r in old[\"members\"]}|set(m.policy.RECOVERED);actual=m.policy.full_source_pathset(Path.cwd());extra=sorted(actual-expected);groups={};allowed=(\"crates/granular-trace/target/\",\"crates/telemetry-fixed-heap/target/\",\"crates/telemetry-shared-ring/target/\");remaining=[]\nfor n in extra:\n key=next((x for x in allowed if n.startswith(x)),None)\n if key:groups.setdefault(key,[]).append(n)\n else:remaining.append(n)\nprint(json.dumps({\"old_manifest_sha256\":hashlib.sha256(m.OLD_MANIFEST.read_bytes()).hexdigest(),\"expected_members_with_four_recovery\":len(expected),\"actual_unfiltered_members\":len(actual),\"missing\":sorted(expected-actual),\"extra_count\":len(extra),\"extra_path_list_sha256\":hashlib.sha256(m.canon(extra)).hexdigest(),\"generated_groups\":{k:{\"count\":len(v),\"first_three\":v[:3],\"adjacent_cargo_toml\":(Path(k).parent/\"Cargo.toml\").is_file()} for k,v in groups.items()},\"unclassified_extra\":remaining},indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793879921805659000,
+  "status": "STARTED"
+}

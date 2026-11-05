@@ -1,0 +1,21 @@
+{
+  "action_id": "7c41f50bfb3b402da401c588d87c4137",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,hashlib; base=pathlib.Path(\"vendor/registry-vendored/cc-1.4.5\"); cp=base/\".cargo-checksum.json\"; obj=json.loads(cp.read_text()); print(\"CHECKSUM_MANIFEST_SHA\",hashlib.sha256(cp.read_bytes()).hexdigest(),\"PACKAGE_CHECKSUM\",obj.get(\"package\")); print(\"TARGET_DECLARED\",[(k,v) for k,v in obj[\"files\"].items() if k.startswith(\"src/target/\")]); fr=json.loads(pathlib.Path(\"evidence/source/freeze.json\").read_text()); fm={x[\"path\"]:x for x in fr[\"artifacts\"]};\nfor n in (\"apple.rs\",\"generated.rs\",\"llvm.rs\",\"parser.rs\"):\n p=base/\"src/target\"/n; b=p.read_bytes(); key=p.as_posix(); print(\"TARGET_FILE\",key,len(b),hashlib.sha256(b).hexdigest(),\"IN_FREEZE\",key in fm,\"FREEZE_ROW\",fm.get(key)); print(\"SOURCE_OBJECT_EXISTS\", bool(fm.get(key) and pathlib.Path(fm[key][\"archived_path\"]).exists()))\nprint(\"PARENT_DIR\",[(x.name,x.is_file()) for x in sorted((base/\"src/target\").iterdir())])"
+  ],
+  "completed_utc_ns": 1793879524329986000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 68007791,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793879524261135000,
+  "status": "SUCCEEDED",
+  "why": "verify cc 1.4.5 checksum manifest, frozen membership and exact local target file metadata behind hosted checksum failure"
+}

@@ -1,0 +1,4 @@
+HASHES {"python/archive.py": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1", "tests/test_archive.py": "9bb9b01132b9a562b116bbb9e7948dd22a2c604df3afafdf7e26607595fd9804"}
+TARGET_FILES_INCLUDED {"vendor/registry-vendored/cc-1.4.5/src/target/apple.rs": true, "vendor/registry-vendored/cc-1.4.5/src/target/generated.rs": true, "vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs": true, "vendor/registry-vendored/cc-1.4.5/src/target/parser.rs": true}
+POLICY {"excluded_cargo_build_roots": ["crates/granular-trace/target", "crates/telemetry-fixed-heap/target", "crates/telemetry-shared-ring/target", "target"], "excluded_non_vendor_python_cache": ["__pycache__", "*.pyc"], "schema": "cargo-source-path-policy-v1", "vendor_files": "include_all_regular_files", "version": 1}
+SOURCE_PATH_COUNT 45994

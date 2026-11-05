@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/stream_source_bundle_v2.py",
+    "--prepare"
+  ],
+  "completed_utc_ns": 1793879796501796000,
+  "exit_code": 1,
+  "stderr_sha256": "8990f6ed3ca1ed296f6286aac1075e221fd8fa884c75c910c4313fb3f4299bb9",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

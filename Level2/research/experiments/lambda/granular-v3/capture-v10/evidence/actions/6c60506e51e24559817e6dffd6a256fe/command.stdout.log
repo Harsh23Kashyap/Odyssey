@@ -1,0 +1,249 @@
+FILE build_native_driver_v2.py
+420:  if not parent.is_dir() or p.is_absolute() is False: raise DriverError("OUTPUT_PARENT_INVALID")
+421:  return p, parent
+422: 
+423: def driver_timeout(mode,maximum=None):
+424:  cap=NATIVE_TEST_TIMEOUT if mode=="native-tests" else BUILD_TIMEOUT if mode=="build" else None
+425:  if cap is None: raise DriverError("MODE_UNSUPPORTED")
+426:  if maximum is None: return cap
+427:  if type(maximum) is not int or maximum<=0 or maximum>cap: raise DriverError("MAX_RUN_TIMEOUT_MUST_ONLY_LOWER_CAP")
+428:  return maximum
+429: 
+430: def build(args,platform_fn=lambda:(sys.platform,platform.machine()),disk_usage_fn=shutil.disk_usage,
+431:           probe_fn=_probe,command_runner=execute_command,base_env=None,max_run_seconds=None):
+432:  plat,machine=platform_fn()
+433:  if plat!="linux" or machine.lower() not in ("x86_64","amd64"): raise DriverError("BUILD_HOST_MUST_BE_LINUX_X86_64")
+434:  source=inspect_source(args.source_root,args.source_manifest,args.source_manifest_sha256,args.source_review,args.source_review_sha256)
+435:  mode=getattr(args,"mode","build")
+436:  if mode not in ("build","native-tests"): raise DriverError("MODE_UNSUPPORTED")
+437:  supplement=None
+438:  if mode=="native-tests":
+439:   required=("test_supplement","test_supplement_sha256","test_supplement_review","test_supplement_review_sha256")
+440:   if any(not getattr(args,key,None) for key in required): raise DriverError("NATIVE_TEST_SUPPLEMENT_REQUIRED")
+441:   supplement=inspect_test_supplement(source["root"],source,args.test_supplement,args.test_supplement_sha256,args.test_supplement_review,args.test_supplement_review_sha256)
+442:  tool=validate_toolchain(args.toolchain_manifest,args.toolchain_manifest_sha256,args.toolchain_review,args.toolchain_review_sha256,probe_fn)
+443:  python_info=None
+444:  if mode=="native-tests":
+445:   base=base_env or os.environ
+446:   tool_dirs=[str(Path(tool["tools"][k]["path"]).parent) for k in ("cargo","cargo_lambda","zig")]
+447:   python_path=shutil.which("python3",path=os.pathsep.join(tool_dirs+[base.get("PATH","/usr/bin:/bin")]))
+448:   if not python_path: raise DriverError("NATIVE_TEST_PYTHON3_MISSING")
+449:   python_info=python_runtime_info(python_path)
+450:  out,out_parent=output_parent(args.output)
+451:  free_start=disk_usage_fn(out_parent).free
+452:  if free_start<START_FREE: raise DriverError("DISK_START_FREE_BELOW_10_GIB")
+453:  if out.resolve() == source["root"] or source["root"] in out.resolve().parents: raise DriverError("OUTPUT_MUST_BE_OUTSIDE_SOURCE")
+454:  out.mkdir(mode=0o700)
+455:  (out/"logs").mkdir(mode=0o700)
+456:  cargo_home=out/"cargo-home"; cargo_home.mkdir(mode=0o700)
+457:  free_now=disk_usage_fn(out_parent).free
+458:  source["manifest_path"]=str(Path(args.source_manifest).resolve())
+459:  source["review_path"]=str(Path(args.source_review).resolve())
+460:  source["review_input_sha256"]=args.source_review_sha256
+461:  run_timeout=driver_timeout(mode,max_run_seconds)
+462:  start={"schema":"hosted-native-linux-build-start-v1","status":"STARTED_NOT_DEPLOYED","mode":mode,"source_manifest_sha256":source["manifest_sha256"],
+463:   "source_review_sha256":source["review_sha256"],"source_freeze_sha256":BASE_FREEZE,"toolchain_manifest_sha256":tool["manifest_sha256"],
+464:   "toolchain_review_sha256":tool["review_sha256"],"output_directory":str(out.resolve()),"disk_free_start_bytes":free_start,
+465:   "disk_free_post_setup_bytes":free_now,"minimum_start_free_bytes":START_FREE,"stop_free_bytes":STOP_FREE,"timeout_seconds":run_timeout,
+466:   "profile_environment_removed":[k for k in (base_env or os.environ) if compiler_override_key(k) or k=="CARGO_INCREMENTAL"],
+467:   "lambda_invoked":False,"aws_called":False}
+468:  if supplement:
+469:   start["test_supplement_sha256"]=supplement["manifest_sha256"]; start["test_supplement_review_sha256"]=supplement["review_sha256"]
+470:  atomic_json(out/"started.json",start)
+471:  if free_now<START_FREE:
+472:   terminal={"schema":"hosted-native-linux-build-terminal-v1","status":"BLOCKED_DISK_START_AFTER_SETUP",
+473:    "disk_free_start_bytes":free_start,"disk_free_post_setup_bytes":free_now,"minimum_start_free_bytes":START_FREE,
+474:    "commands":[],"artifacts":[],"source_unchanged_after_build":True,"aws_called":False,"lambda_invoked":False,"deployed":False}
+475:   atomic_json(out/"terminal.json",terminal); return terminal
+476:  progress={"schema":"hosted-native-linux-build-progress-v1","status":"BUILDING","commands":[]}
+477:  atomic_json(out/"progress.json",progress)
+478:  overall=time.monotonic()+run_timeout
+479:  env=(native_test_env(base_env or os.environ,tool["tools"],out) if mode=="native-tests"
+480:       else sanitized_build_env(base_env or os.environ,tool["tools"],out))
+481:  fixture_dir=None
+482:  if mode=="native-tests":
+483:   fixture_dir=out/"test-fixture-evidence"
+484:   env["CAPTURE_FIXTURE_EVIDENCE_DIR"]=str(fixture_dir)
+485:  def disk_free(): return disk_usage_fn(out_parent).free
+486:  def runner(cmd):
+487:   left=overall-time.monotonic()
+488:   if left<=0:return {"name":cmd["name"],"argv":cmd["argv"],"exit_code":None,"stop_reason":"BUILD_TIMEOUT","duration_seconds":0}
+489:   try: result=command_runner(cmd["argv"],source["root"],env,out/"logs",cmd["name"],min(left,run_timeout),disk_free)
+490:   except Exception as error:
+491:    result={"name":cmd["name"],"argv":cmd["argv"],"exit_code":None,"stop_reason":"COMMAND_LAUNCH_OR_MONITOR_ERROR",
+492:     "failure_type":type(error).__name__,"failure":str(error)[:400]}
+493:   progress["commands"].append(result); atomic_json(out/"progress.json",progress)
+494:   return result
+495:  terminal={"schema":"hosted-native-linux-build-terminal-v1","status":"BUILD_FAILED","source_manifest_sha256":source["manifest_sha256"],
+496:   "source_review_sha256":source["review_sha256"],"source_freeze_sha256":BASE_FREEZE,"toolchain_manifest_sha256":tool["manifest_sha256"],
+497:   "toolchain_review_sha256":tool["review_sha256"],"host_target":TARGET,"commands":[],"artifacts":[],
+498:   "source_unchanged_after_build":None,"aws_called":False,"lambda_invoked":False,"deployed":False}
+499:  try:
+500:   if mode=="native-tests":
+501:    fixture_dir.mkdir(mode=0o700)
+502:    command={"name":"native-workspace-tests","argv":native_test_command(tool["tools"]["cargo"]["path"])}
+503:    result=runner(command); terminal["commands"].append(result)
+504:    terminal["test_supplement_sha256"]=supplement["manifest_sha256"]
+505:    terminal["test_supplement_review_sha256"]=supplement["review_sha256"]
+506:    terminal["test_supplement_unchanged_after_run"]=test_supplement_unchanged(source["root"],supplement)
+507:    terminal["test_python_runtime"]=python_info
+508:    terminal["fixture_evidence_directory"]=str(fixture_dir)
+509:    terminal["artifacts"]=[]
+510:    terminal["source_unchanged_after_build"]=source_unchanged(source)
+511:    if not terminal["source_unchanged_after_build"] or not terminal["test_supplement_unchanged_after_run"]:
+512:     raise DriverError("NATIVE_TEST_INPUT_CHANGED")
+513:    if result.get("stop_reason") in ("BUILD_TIMEOUT","DISK_FREE_BELOW_STOP"):
+514:     terminal["status"]="NATIVE_TESTS_ABORTED_RESOURCE_GUARD"; terminal["failure"]=result["stop_reason"]
+515:    elif not command_logs_complete(result):
+516:     terminal["status"]="NATIVE_TESTS_FAILED"; terminal["failure"]="COMMAND_LOG_INCOMPLETE_OR_TRUNCATED"
+517:    elif result.get("exit_code")==0:
+518:     terminal["status"]="NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD"
+519:    else:
+520:     terminal["status"]="NATIVE_TESTS_FAILED"
+521:     terminal["failure"]={"command":command["name"],"exit_code":result.get("exit_code")}
+522:   else:
+523:    commands=build_commands(source["root"],out,tool["tools"])
+524:    for command in commands:
+525:     result=runner(command); terminal["commands"].append(result)
+526:     if result.get("stop_reason"):
+527:      if result["stop_reason"] in ("BUILD_TIMEOUT","DISK_FREE_BELOW_STOP"):
+528:       terminal["status"]="BUILD_ABORTED_RESOURCE_GUARD"
+529:      else:
+530:       terminal["status"]="BUILD_FAILED_COMMAND"
+531:      terminal["failure"]=result["stop_reason"]; break
+532:     if result.get("exit_code")!=0:
+533:      terminal["status"]="BUILD_FAILED_COMMAND"; terminal["failure"]={"command":command["name"],"exit_code":result.get("exit_code")}; break
+534:     if not command_logs_complete(result):
+535:      terminal["status"]="BUILD_FAILED_COMMAND"; terminal["failure"]={"command":command["name"],"reason":"COMMAND_LOG_INCOMPLETE_OR_TRUNCATED"}; break
+536:    bootstrap=out/"lambda/bootstrap/bootstrap"
+537:    extension=out/"lambda/telemetry-extension/bootstrap"
+538:    if not extension.is_file(): extension=out/"lambda/telemetry-extension/telemetry-extension"
+539:    launcher=out/"telemetry-limit-launcher"
+540:    artifacts=[]; artifact_errors=[]
+541:    for role,path,static in (("bootstrap",bootstrap,False),("telemetry-extension",extension,False),("static-telemetry-launcher",launcher,True)):
+542:     if path.is_file():
+543:      try: artifacts.append({"role":role,**elf_identity(path,static)})
+544:      except Exception as artifact_error:
+545:       h,n,_=hash_file(path,1024**3)
+546:       artifacts.append({"role":role,"path":str(path),"bytes":n,"sha256":h,"valid_elf":False})
+547:       artifact_errors.append(role+":"+type(artifact_error).__name__+":"+str(artifact_error)[:200])
+548:    terminal["artifacts"]=artifacts
+549:    terminal["artifact_validation_errors"]=artifact_errors
+550:    terminal["source_unchanged_after_build"]=source_unchanged(source)
+551:    if not terminal["source_unchanged_after_build"]: raise DriverError("SOURCE_CHANGED_DURING_NATIVE_BUILD")
+552:    if terminal["status"]=="BUILD_FAILED":
+553:     if len(artifacts)!=3 or artifact_errors: raise DriverError("NATIVE_BUILD_ARTIFACT_SET_INCOMPLETE_OR_INVALID")
+554:     terminal["status"]="BUILT_NOT_DEPLOYED"
+555:  except Exception as e:
+556:   terminal["status"]="BUILD_FAILED"
+557:   terminal["failure"]={"type":type(e).__name__,"message":str(e)[:1000]}
+558:   try: terminal["source_unchanged_after_build"]=source_unchanged(source)
+559:   except Exception as source_error: terminal["source_postcheck_error"]=type(source_error).__name__+":"+str(source_error)[:300]
+560:  finally:
+561:   tool_files_ok,tool_file_rows=revalidate_tool_files(tool["tools"])
+562:   terminal["toolchain_unchanged_after_run"]=tool_files_ok
+563:   terminal["tool_executable_rechecks"]=tool_file_rows
+564:   if not tool_files_ok and terminal.get("status") in ("BUILT_NOT_DEPLOYED","NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD"):
+565:    terminal["status"]="BUILD_FAILED_TOOLCHAIN_CHANGED"
+566:    terminal["failure"]="PINNED_TOOL_EXECUTABLE_CHANGED_DURING_RUN"
+567:   terminal["commands"]=progress["commands"]
+568:   terminal["disk_free_end_bytes"]=disk_free()
+569:   terminal["duration_seconds"]=round(time.monotonic()- (overall-run_timeout),3)
+570:   terminal["output_directory"]=str(out.resolve())
+FILE package_results.py
+85:     if archive.exists() or archive.is_symlink() or receipt.exists() or receipt.is_symlink(): raise PackageError("OUTPUT_EXISTS")
+86:     if type(timeout_seconds) is not int or timeout_seconds<1 or timeout_seconds>MAX_PACKAGE_TIMEOUT:
+87:         raise PackageError("PACKAGE_TIMEOUT_LIMIT")
+88:     start=time.monotonic(); proc_rc=None; failure=None; term_reason=None; timed_out=False
+89:     diagnostic_state={}; cap_event=threading.Event(); stderr_thread=None
+90:     if native.is_dir() and not native.is_symlink():
+91:         argv=["tar","--exclude=native-output/target","--exclude=native-output/cargo-home",
+92:               "-C",str(temp),"-czf",str(archive),"native-output"]
+93:         proc=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,start_new_session=True)
+94:         stderr_thread=threading.Thread(target=_drain_stderr,args=(proc.stderr,diagnostic_state,cap_event),daemon=True)
+95:         stderr_thread.start()
+96:         deadline=start+timeout_seconds
+97:         while True:
+98:             remaining=deadline-time.monotonic()
+99:             if remaining<=0:
+100:                 failure="PACKAGE_TIMEOUT"; timed_out=True
+101:                 proc_rc,term_reason=_terminate_group(proc); break
+102:             try:
+103:                 proc_rc=proc.wait(timeout=min(0.1,remaining)); break
+104:             except subprocess.TimeoutExpired:
+105:                 if cap_event.is_set():
+106:                     failure="PACKAGE_STDERR_LIMIT_EXCEEDED"
+107:                     proc_rc,term_reason=_terminate_group(proc); break
+108:         if proc_rc not in (0,None) and failure is None: failure="PACKAGE_COMMAND_FAILED"
+109:         stderr_thread.join(timeout=0.25)
+110:         if cap_event.is_set():
+111:             failure="PACKAGE_STDERR_LIMIT_EXCEEDED"
+112:             proc_rc,term_reason=_terminate_group(proc)
+113:             stderr_thread.join(timeout=2)
+114:         elif stderr_thread.is_alive():
+115:             if failure is None: failure="PACKAGE_STDERR_DRAIN_INCOMPLETE"
+116:             cleanup_reason=_terminate_group(proc)
+117:             proc_rc=cleanup_reason[0] if cleanup_reason[0] is not None else proc_rc
+118:             term_reason=cleanup_reason[1]
+119:             stderr_thread.join(timeout=2)
+120:         if stderr_thread.is_alive() and failure is None: failure="PACKAGE_STDERR_DRAIN_INCOMPLETE"
+121:     else:
+122:         failure="NATIVE_OUTPUT_DIRECTORY_MISSING"
+123:     archive_info=None; archive_error=None
+124:     if archive.exists() and not archive.is_symlink():
+125:         try:
+126:             digest,size=sha_file(archive); archive_info={"path":str(archive),"bytes":size,"sha256":digest}
+127:         except Exception as exc: archive_error=type(exc).__name__+":"+str(exc)[:160]
+128:     partial=[]; partial_errors=[]
+129:     for name in ("source.tar.gz","source-response.json","test-supplement.tar.gz","test-response.json"):
+130:         item=temp/name
+131:         if item.exists() and not item.is_symlink():
+132:             try:
+133:                 digest,n=sha_file(item); partial.append({"path":name,"bytes":n,"sha256":digest})
+134:             except Exception as exc: partial_errors.append({"path":name,"error":type(exc).__name__+":"+str(exc)[:160]})
+135:     job_elapsed=None
+136:     if job_start_file and Path(job_start_file).is_file():
+137:         try: job_elapsed=max(0,int(time.time())-int(Path(job_start_file).read_text().strip()))
+138:         except Exception: job_elapsed=None
+139:     terminal=native/"terminal.json"; terminal_value=None
+140:     if terminal.is_file() and not terminal.is_symlink() and terminal.stat().st_size<=2*1024*1024:
+141:         try: terminal_value=json.loads(terminal.read_bytes())
+142:         except Exception: terminal_value={"status":"TERMINAL_JSON_INVALID"}
+143:     diag={"stderr_bytes_seen":diagnostic_state.get("bytes_seen",0),
+144:           "stderr_sha256":diagnostic_state.get("sha256"),
+145:           "stderr_prefix":diagnostic_state.get("prefix",b"").decode("utf-8","replace"),
+146:           "stderr_prefix_truncated":diagnostic_state.get("bytes_seen",0)>MAX_STDERR_PREFIX,
+147:           "stderr_drain_complete":diagnostic_state.get("drain_complete",True),
+148:           "stderr_read_error":diagnostic_state.get("read_error"),
+149:           "stderr_limit_bytes":MAX_STDERR_TOTAL,"stderr_limit_exceeded":cap_event.is_set(),
+150:           "timed_out":timed_out,"timeout_seconds":timeout_seconds,
+151:           "termination":term_reason}
+152:     result={"schema":"hosted-native-result-package-v1",
+153:         "status":"PACKAGED" if failure is None and archive_info else "PACKAGE_FAILED_OR_PARTIAL",
+154:         "package_failure":failure,"package_exit_code":proc_rc,"package_archive_error":archive_error,
+155:         "package_diagnostic":diag,"partial_input_errors":partial_errors,
+156:         "elapsed_seconds":round(time.monotonic()-start,3),"workflow_job_elapsed_seconds":job_elapsed,
+157:         "archive":archive_info,"partial_input_files":partial,
+158:         "driver_terminal_status":terminal_value.get("status") if isinstance(terminal_value,dict) else None,
+159:         "included_root":"native-output","excluded_paths":["native-output/target","native-output/cargo-home"],
+160:         "source_download_retained":(temp/"source.tar.gz").is_file(),
+161:         "source_header_metadata_retained":(temp/"source-response.json").is_file(),
+162:         "test_download_retained":(temp/"test-supplement.tar.gz").is_file(),
+163:         "test_header_metadata_retained":(temp/"test-response.json").is_file(),
+164:         "raw_http_headers_included":False,"campaign_admission":False,"lambda_invoked":False}
+165:     receipt.parent.mkdir(parents=True,exist_ok=True)
+166:     fd=os.open(receipt,os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,"O_NOFOLLOW",0),0o600)
+167:     with os.fdopen(fd,"wb") as f:
+168:         f.write((json.dumps(result,sort_keys=True,indent=2)+"\n").encode()); f.flush(); os.fsync(f.fileno())
+169:     return result
+170: 
+171: def main():
+172:     p=argparse.ArgumentParser()
+173:     p.add_argument("--temp-root",type=Path,required=True); p.add_argument("--archive",type=Path,required=True)
+174:     p.add_argument("--receipt",type=Path,required=True); p.add_argument("--timeout-seconds",type=int,default=240); p.add_argument("--start-file",type=Path)
+175:     a=p.parse_args()
+176:     try: result=package(a.temp_root,a.archive,a.receipt,a.timeout_seconds,a.start_file)
+177:     except Exception as exc: raise SystemExit("package_results: "+type(exc).__name__+":"+str(exc)[:300])
+178:     print(result["status"])
+179:     if result["status"]!="PACKAGED": raise SystemExit(1)
+180: if __name__=="__main__": main()

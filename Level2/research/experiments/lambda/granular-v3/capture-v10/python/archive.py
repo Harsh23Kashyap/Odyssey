@@ -276,18 +276,75 @@ def compress_lossless(path, expected_sha256, expected_bytes):
         temporary.unlink(missing_ok=True)
 
 
+SOURCE_PATH_POLICY_SCHEMA = 'cargo-source-path-policy-v1'
+SOURCE_PATH_POLICY_VERSION = 1
+
+
+def _cargo_output_roots(root):
+    # Return only Cargo root and direct workspace crate build output directories.
+    root = Path(root).resolve()
+    output_roots = {root / 'target'}
+    manifest = root / 'Cargo.toml'
+    if manifest.is_file():
+        import tomllib
+        document = tomllib.loads(manifest.read_text())
+        members = document.get('workspace', {}).get('members', [])
+        if not isinstance(members, list) or any(not isinstance(item, str) for item in members):
+            raise ValueError('CARGO_WORKSPACE_MEMBERS_INVALID')
+        for pattern in members:
+            candidate_pattern = Path(pattern)
+            if candidate_pattern.is_absolute() or '..' in candidate_pattern.parts:
+                raise ValueError('CARGO_WORKSPACE_MEMBER_OUTSIDE_ROOT')
+            for candidate in root.glob(pattern):
+                if candidate.is_dir() and (candidate / 'Cargo.toml').is_file():
+                    resolved = candidate.resolve()
+                    if not resolved.is_relative_to(root):
+                        raise ValueError('CARGO_WORKSPACE_MEMBER_OUTSIDE_ROOT')
+                    output_roots.add(resolved / 'target')
+    crates = root / 'crates'
+    if crates.is_dir():
+        for crate_manifest in crates.glob('*/Cargo.toml'):
+            crate_root = crate_manifest.parent.resolve()
+            if crate_root.is_relative_to(root):
+                output_roots.add(crate_root / 'target')
+    return tuple(sorted(output_roots, key=lambda path: path.as_posix()))
+
+
+def source_path_policy(root):
+    root = Path(root).resolve()
+    return {
+        'schema': SOURCE_PATH_POLICY_SCHEMA,
+        'version': SOURCE_PATH_POLICY_VERSION,
+        'vendor_files': 'include_all_regular_files',
+        'excluded_cargo_build_roots': [
+            str(path.relative_to(root)) for path in _cargo_output_roots(root)
+        ],
+        'excluded_non_vendor_python_cache': ['__pycache__', '*.pyc'],
+    }
+
+
 def source_paths(root, allow_pending_approvals=False):
     root = Path(root).resolve()
     sources = []
-    if (root / 'python/calibration_epoch_binding.json').exists():
-        from calibration_epoch_admission import source_paths as epoch_source_paths
-        sources.extend(epoch_source_paths(root))
+    cargo_output_roots = _cargo_output_roots(root)
     for relative in ('.cargo', 'python', 'src', 'crates', 'tests', 'config', 'schemas', 'vendor'):
         directory = root / relative
-        if directory.exists():
-            sources += [p for p in directory.rglob('*') if p.is_file()
-                        and '__pycache__' not in p.parts and 'target' not in p.relative_to(root).parts
-                        and not p.name.endswith('.pyc')]
+        if not directory.exists():
+            continue
+        is_vendor = relative == 'vendor'
+        for path in directory.rglob('*'):
+            if not path.is_file():
+                continue
+            if any(path.is_relative_to(output_root) for output_root in cargo_output_roots):
+                continue
+            if not is_vendor and ('__pycache__' in path.relative_to(root).parts
+                                  or path.name.endswith('.pyc')):
+                continue
+            sources.append(path)
+    if (root / 'python/calibration_epoch_binding.json').exists():
+
+        from calibration_epoch_admission import source_paths as epoch_source_paths
+        sources.extend(epoch_source_paths(root))
     sources += [root / n for n in ('Cargo.toml', 'Cargo.lock', 'requirements.txt', 'requirements-control.txt') if (root / n).exists()]
     if (root / 'evidence/dependencies/index.json').exists():
         sources.append(root / 'evidence/dependencies/index.json')
@@ -385,7 +442,8 @@ def freeze_sources(root, allow_pending_approvals=False):
         rows.append({'path': str(path.relative_to(root)), 'bytes': path.stat().st_size,
                      'sha256': sha, 'archived_path': str(stored.relative_to(root))})
     record = {'schema_version': 3, 'status': 'FROZEN', 'artifacts': rows,
-              'pending_approval_references': identity.get('pending_approval_references', [])}
+              'pending_approval_references': identity.get('pending_approval_references', []),
+              'source_path_policy': source_path_policy(root)}
     output = root / 'evidence/source/freeze.json'
     supersede_json(output, record, root / 'evidence/source/history')
     return output
@@ -397,6 +455,9 @@ def verify_sources(root):
     source = root / 'evidence/source/freeze.json'
     record = json.loads(source.read_text())
     allow_pending = bool(record.get('pending_approval_references'))
+    frozen_policy = record.get('source_path_policy')
+    if frozen_policy is not None and frozen_policy != source_path_policy(root):
+        raise ValueError('FROZEN_SOURCE_PATH_POLICY_CHANGED')
     identity = source_identity(root, allow_pending_approvals=allow_pending)
     if identity.get('pending_approval_references', []) != record.get('pending_approval_references', []):
         raise ValueError('FROZEN_APPROVAL_REFERENCE_STATE_CHANGED')

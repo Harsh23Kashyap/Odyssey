@@ -1,0 +1,11 @@
+CHECKSUM_MANIFEST_SHA aedfc15720bc18aeaf48a7641049c75fe7159c9595ef11adebf4a3b06d42c1f3 PACKAGE_CHECKSUM 005ec2760ca554fae18df7a11195552ec576cd665632a881bc011d5bb2fd4d80
+TARGET_DECLARED [('src/target/apple.rs', 'da9411b2c4db419e0fa39f765ee53b8665b3837fb39827679a53238734a4a1c1'), ('src/target/generated.rs', 'f93008829c57e9da3f5d6ac84643c04d8438a319fe9517533604dfe47e9cb8d7'), ('src/target/llvm.rs', '525680a605fb57e038c3103d3efc9201c1af7b99162adf5dbc399da1d5007efe'), ('src/target/parser.rs', '5ea311fc57b6a6d1aecd7e5433ee5f79b403b58e40be18650fdd81cf514614cb')]
+TARGET_FILE vendor/registry-vendored/cc-1.4.5/src/target/apple.rs 3159 da9411b2c4db419e0fa39f765ee53b8665b3837fb39827679a53238734a4a1c1 IN_FREEZE False FREEZE_ROW None
+SOURCE_OBJECT_EXISTS False
+TARGET_FILE vendor/registry-vendored/cc-1.4.5/src/target/generated.rs 20068 f93008829c57e9da3f5d6ac84643c04d8438a319fe9517533604dfe47e9cb8d7 IN_FREEZE False FREEZE_ROW None
+SOURCE_OBJECT_EXISTS False
+TARGET_FILE vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs 10980 525680a605fb57e038c3103d3efc9201c1af7b99162adf5dbc399da1d5007efe IN_FREEZE False FREEZE_ROW None
+SOURCE_OBJECT_EXISTS False
+TARGET_FILE vendor/registry-vendored/cc-1.4.5/src/target/parser.rs 23079 5ea311fc57b6a6d1aecd7e5433ee5f79b403b58e40be18650fdd81cf514614cb IN_FREEZE False FREEZE_ROW None
+SOURCE_OBJECT_EXISTS False
+PARENT_DIR [('apple.rs', True), ('generated.rs', True), ('llvm.rs', True), ('parser.rs', True)]
