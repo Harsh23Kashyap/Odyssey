@@ -1,0 +1,26 @@
+{
+  "campaign_admission": false,
+  "combined_scope_admitted": false,
+  "contract_sha256": "90b4eaf8d0ad424c777ac42f7e662f65c54ed3417060bf0fa7be6a91fa08996f",
+  "deployment_allowed": false,
+  "expected_packages": [
+    {
+      "bytes": 29822158,
+      "name": "worker.zip",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "name": "telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    }
+  ],
+  "hosted_packaging_proof_sha256": "d85a033b17d5f1e17f53fc39f8ecea6a678f49966b32c6cf27f2c27498ff2f1b",
+  "lambda_invoked": false,
+  "phase_b_full_artifact_proof_sha256": "c3cd53eadd8ec314562def1497b4410f2247ce673040faea5ad0c23d735f34fa",
+  "production_memory_scope_proven": false,
+  "scope": "PREPARE_HOSTED_BUILD_NO_DEPLOYMENT",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "status": "ROOT_APPROVED_HOSTED_NATIVE_BUILD_PREPARATION",
+  "utc": "2026-11-05T17:37:04.915936+00:00"
+}

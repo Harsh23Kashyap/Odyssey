@@ -1,0 +1,161 @@
+{
+  "adoption_mode": "hosted-prepackaged",
+  "bootstrap_build_profile": {
+    "codegen_units": 1,
+    "lto": "thin",
+    "opt_level": 3,
+    "package": "edinburgh-granular-v3",
+    "profile": "release"
+  },
+  "combined_scope_admitted": false,
+  "deployment_allowed": false,
+  "extension_build_profile": {
+    "codegen_units": 1,
+    "lto": "thin",
+    "opt_level": "z",
+    "package": "edinburgh-granular-v3",
+    "profile": "release"
+  },
+  "fresh_freeze": {
+    "bytes": 15144192,
+    "path": "evidence/source/freeze.json",
+    "sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"
+  },
+  "historical_mac_toolchain_provenance": [
+    {
+      "bytes": 12616969,
+      "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+    },
+    {
+      "bytes": 82418439,
+      "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    },
+    {
+      "bytes": 3600,
+      "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+      "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+    },
+    {
+      "bytes": 3624,
+      "path": "evidence/dependencies/index.json",
+      "sha256": "f92d918571a5987ad8dee92bcba700c5a7dbec64adb9c1f7b14b24b1397775a5"
+    },
+    {
+      "bytes": 1349,
+      "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+      "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+    },
+    {
+      "bytes": 1356,
+      "path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+      "sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569"
+    },
+    {
+      "bytes": 1020,
+      "path": "evidence/receipts/approvals/shared-readiness-121-2026-10-19.json",
+      "sha256": "e04f9a66d42e6ef958ae1b74f37c6cf8f112668a328d94b6913ea141e581ec1d"
+    },
+    {
+      "bytes": 28174416,
+      "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+    },
+    {
+      "bytes": 181186528,
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+    }
+  ],
+  "hosted_prepackaged": {
+    "environment": {
+      "bytes": 892,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1/environment.json",
+      "sha256": "01769a39ad1af0af126e26579eaba6bd202f77b3269af673c5e158c1ec719013"
+    },
+    "outer_artifact_full_get_proof": {
+      "bytes": 826,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/package-proof-adapter-v1.json",
+      "sha256": "d85a033b17d5f1e17f53fc39f8ecea6a678f49966b32c6cf27f2c27498ff2f1b"
+    },
+    "packages": {
+      "telemetry-layer.zip": {
+        "bytes": 5855993,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1/telemetry-layer.zip",
+        "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+      },
+      "worker.zip": {
+        "bytes": 29822158,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1/worker.zip",
+        "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+      }
+    },
+    "packaging_receipt": {
+      "bytes": 2283,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1/raw-provenance-receipt.json",
+      "sha256": "bf229e8cb98424ea832a68946e0b62a8045783ef937c04e5fd51a1e80dab09c6"
+    },
+    "packaging_root_review": {
+      "bytes": 2233,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/root-hosted-packaging-review-v1.json",
+      "sha256": "8d75f06f2740c91526aebc38ca7c7751385e8f8090f231c42650dab9f6402f2e"
+    }
+  },
+  "launcher_source": {
+    "bytes": 10341,
+    "path": "src/bin/telemetry_limit_launcher.c",
+    "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+  },
+  "license": {
+    "bytes": 6204,
+    "path": "src/bin/musl-COPYRIGHT.txt",
+    "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+  },
+  "packaging_recipe": {
+    "bytes": 4597,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-recipe-v1.json",
+    "sha256": "41a73471cc28da08021c0b219fb8cc45ffc33f036a8a127dd04f0120e21365b7"
+  },
+  "phase_b_full_artifact_proof": {
+    "bytes": 1915,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-build-binding-v1.json",
+    "sha256": "c3cd53eadd8ec314562def1497b4410f2247ce673040faea5ad0c23d735f34fa"
+  },
+  "purpose": "VERIFY_LOCAL_SOURCE_AND_NATIVE_EVIDENCE_ONLY_BUILD_BINDING_TO_FOLLOW",
+  "remote_trace_memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "schema": "hosted-native-build-preparation-contract-v1",
+  "source_manifest": {
+    "bytes": 5113470,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json",
+    "sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+  },
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "staged_elfs": {
+    "bootstrap": {
+      "bytes": 86187096,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    "static-telemetry-launcher": {
+      "bytes": 23632,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/static-telemetry-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    },
+    "telemetry-extension": {
+      "bytes": 14408488,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/telemetry-extension",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    }
+  }
+}

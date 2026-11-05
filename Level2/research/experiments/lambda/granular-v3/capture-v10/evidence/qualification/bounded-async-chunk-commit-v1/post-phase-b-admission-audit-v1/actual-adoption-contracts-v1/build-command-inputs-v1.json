@@ -1,0 +1,12 @@
+{
+  "contract": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-contract-v1.json",
+    "bytes": 7097,
+    "sha256": "5ea589122b6284b86030a216a7812e29481c89b2f9cfe2253580329cabffe304"
+  },
+  "review": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-root-review-v1.json",
+    "bytes": 1057,
+    "sha256": "9047dbabe5ee8b28e5d87d90ca6d0693de45c742c040b9ab904ff66dba549f17"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "artifact_bytes": 35681860,
+  "artifact_id": 13435447109,
+  "artifact_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+  "campaign_admission": false,
+  "get": {
+    "bytes": 35681860,
+    "request_id": "PQ8BJYP7QK1RAA80",
+    "sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821"
+  },
+  "head_sha": "9aea357ce5c0067afe5a00aacfb66a1ccdcabd0c",
+  "original_proof": {
+    "bytes": 6971,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/native-package-full-artifact-proof-v1.json",
+    "sha256": "19645c542bbe0c1daaa567a4ef4816db3c69b735c3d19d7d84c73390ae7308ac"
+  },
+  "run_id": 42070439729,
+  "schema": "native-package-proof-consumer-adapter-v1",
+  "status": "PRESERVED_FULL_GET_VERIFIED"
+}
