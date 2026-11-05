@@ -1,0 +1,120 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 41645,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/candidate-v3-actual-prevalidation-v3.json",
+    "sha256": "c3e01aa22643dc47fabf6a8f7b46b4d4d77ff03b6ce8566639c23ad6f2bc6107"
+  },
+  "canonical_receipt_written": false,
+  "category_results": {
+    "actual_bootstrap_full_trace": {
+      "archive_sha256": "9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e",
+      "chunks": 9,
+      "distinct_pages": 1484,
+      "events": 178326,
+      "full_get_sha256": "9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e",
+      "status": "SEMANTICS_AND_FULL_GET_CHECKED"
+    },
+    "archive_identity": {
+      "archive_bytes": 487039237,
+      "archive_sha256": "c8ec26df0976988a4a5d879d29f738de0fbf81b6c4391c13c6e940e68de200e4",
+      "member_count": 46001,
+      "raw_member_bytes": 1612144092,
+      "remote_full_get_verified": true,
+      "rows_sha256": "5569dd94d7ab877538a0a08f3085b486e251fefe0fcab7332dc05eb972b3686e",
+      "source_bytes": 1596987946,
+      "source_member_count": 45999,
+      "source_rows_sha256": "0300dd2d5b4abc25b18e724f882ef225324508620b4f47d4dc1e0c74c4e64e1c",
+      "status": "SEMANTICS_AND_FULL_GET_ARCHIVE_CLOSURE_CHECKED"
+    },
+    "failure_teardown": {
+      "faults": [
+        "failure-collector_sink_failure",
+        "failure-trace_cap"
+      ],
+      "partial_retention_verified": true,
+      "status": "SEMANTICS_CHECKED"
+    },
+    "fresh_controls": {
+      "off": 2,
+      "on": 2,
+      "runs": 4,
+      "status": "SEMANTICS_CHECKED"
+    },
+    "producer_wait": {
+      "configured_wait_ms": 100,
+      "max_observed_wait_ms": 0.0,
+      "observations": 46,
+      "saturation_demonstrated": false,
+      "status": "SEMANTICS_CHECKED"
+    },
+    "warm_trace_off": {
+      "rounds": 20,
+      "scenario_id": "off-warm20",
+      "status": "SEMANTICS_CHECKED"
+    },
+    "warm_trace_on": {
+      "rounds": 20,
+      "scenario_id": "on-warm20",
+      "status": "SEMANTICS_CHECKED"
+    },
+    "whole_memory_scope": {
+      "accounted_bytes": 58720256,
+      "physical_rss_hard_cap": false,
+      "status": "SEMANTICS_CHECKED",
+      "total_bytes": 67108864
+    }
+  },
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "deployment_authorized": false,
+  "global_proofs": {
+    "native_package": {
+      "artifact_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+      "native_package_preserved": true
+    },
+    "phase_b": {
+      "combined_allocation_scope_admitted": false,
+      "phase_b_complete": true
+    }
+  },
+  "identity": {
+    "bootstrap_bytes": 86187096,
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+    "probe_sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee",
+    "rich_probe_build": {
+      "archive_sha256": "64fd7c4d20f808983f03d3f9f50cd3062e4d8ea0c7a681d59dd972e1e97650aa",
+      "elf_bytes": 2664176,
+      "elf_sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee",
+      "smoke_passed": true,
+      "status": "BUILD_AND_FULL_GET_CHECKED_NOT_PRESSURE_QUALIFIED"
+    },
+    "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+    "telemetry_extension_bytes": 14408488,
+    "telemetry_extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "telemetry_layer_bytes": 5855993,
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "telemetry_limit_launcher_bytes": 23632,
+    "telemetry_limit_launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "worker_package_bytes": 29822158,
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "lambda_invoked": false,
+  "pending_reasons": [],
+  "physical_rss_hard_cap": false,
+  "requested_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
+  ],
+  "schema": "current-native-admission-verification-result-v3",
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ADMISSION",
+  "validator_ref": {
+    "bytes": 89176,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/validate_candidate.py",
+    "sha256": "8c0a010d762093f10cd2f52d8b65c4f1f542401ae7e4ee23898a9b5cec2262cf"
+  }
+}
