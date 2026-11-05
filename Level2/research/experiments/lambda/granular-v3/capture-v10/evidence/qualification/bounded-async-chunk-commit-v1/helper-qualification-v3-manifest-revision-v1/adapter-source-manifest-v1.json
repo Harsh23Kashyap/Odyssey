@@ -1,0 +1,64 @@
+{
+  "candidate_sha256": "1af396d6d6b11d63566547e66cb64279981bf27ef3fc617ca94efb6220dd71b8",
+  "excluded_generated_files": [
+    "all __pycache__ directories",
+    "all .pyc files"
+  ],
+  "execution_allowed": false,
+  "external_dependencies": [
+    {
+      "bytes": 14481,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase_b_driver.py",
+      "role": "reviewed v3 preflight driver imported by versioned orchestrator",
+      "sha256": "2883d43ef373349403ed320f1214ad9b93010dba8f7c63cf9c13e7e4404e23bb"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 3357,
+      "mode": 292,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/candidate-v2.json",
+      "sha256": "1af396d6d6b11d63566547e66cb64279981bf27ef3fc617ca94efb6220dd71b8"
+    },
+    {
+      "bytes": 5926,
+      "mode": 292,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/source-manifest.json",
+      "sha256": "aa17a141bd9d65d7772768fa7a8d724c2472c9412dbd6a84d6aaef91cbffb69d"
+    },
+    {
+      "bytes": 1439,
+      "mode": 420,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/runner-policy-v2.json",
+      "sha256": "9e23e6ba3a174b7b5be2a0ba4171e18be3f804369243921ab34ae54b524c0a92"
+    },
+    {
+      "bytes": 39606,
+      "mode": 292,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/phase_b_orchestrator.py",
+      "sha256": "9a9718e8053660a702b3aa945cb01a8ed88c0a446b156cba359d4a3b87f45bc9"
+    },
+    {
+      "bytes": 4623,
+      "mode": 420,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/regenerate_manifest.py",
+      "sha256": "3e27f80a9b3cf7d08d76a0fd83f7d7fe8467f98db7d92ae3a148abce382a158b"
+    },
+    {
+      "bytes": 1443,
+      "mode": 420,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/test_manifest.py",
+      "sha256": "4188d7bc034bdc846f60a9f33c39aace4155c5faeedcf878acc2263d60f3666d"
+    },
+    {
+      "bytes": 3516,
+      "mode": 420,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-manifest-revision-v1/test_candidate_path.py",
+      "sha256": "47dcb04e0e4e6a381f5be5b7a5137f75914331e50255ab024ec815da716d36eb"
+    }
+  ],
+  "schema": "phase-b-manifest-revision-adapter-source-manifest-v1",
+  "source_manifest_generation_tests": "3 cache-exclusion tests and 2 explicit candidate/clean-clone tests are separate local evidence",
+  "source_manifest_sha256": "aa17a141bd9d65d7772768fa7a8d724c2472c9412dbd6a84d6aaef91cbffb69d",
+  "status": "DRAFT_NOT_ROOT_REVIEWED"
+}

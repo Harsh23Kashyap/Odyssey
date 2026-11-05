@@ -1,0 +1,42 @@
+{
+  "schema": "phase-b-synthetic-probe-derivation-v1",
+  "status": "SOURCE_SNAPSHOT_ONLY_NOT_BUILT",
+  "base_source": "src/bin/remote_trace_probe.rs",
+  "base_sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f",
+  "copied_sources": [
+    {
+      "path": "src/bin/remote_trace_probe.rs",
+      "bytes": 7259,
+      "sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f"
+    },
+    {
+      "path": "src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "path": "src/worker_chunk_ipc.rs",
+      "bytes": 61388,
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    }
+  ],
+  "only_probe_changes": [
+    "EVENT_COUNT 1000 to 50000",
+    "fixture label LOCAL_REMOTE_PROTOCOL_FIXTURE to PHASE_B_SYNTHETIC_MULTICHUNK_PROBE"
+  ],
+  "production_sources_modified": false,
+  "record_bytes": 176,
+  "event_count": 50000,
+  "logical_event_bytes": 8800000,
+  "chunk_buffer_count": 2,
+  "chunk_bytes": 4194304,
+  "two_buffer_capacity_bytes": 8388608,
+  "exceeds_two_buffer_capacity": true,
+  "expected_complete_capture_multichunk": true,
+  "note": "Qualification-only synthetic protocol pressure; not a production worker or benchmark. Does not claim the probe executes without rebuilding against current source.",
+  "derived_probe": {
+    "path": "probe/src/bin/remote_trace_probe.rs",
+    "bytes": 7265,
+    "sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a"
+  }
+}

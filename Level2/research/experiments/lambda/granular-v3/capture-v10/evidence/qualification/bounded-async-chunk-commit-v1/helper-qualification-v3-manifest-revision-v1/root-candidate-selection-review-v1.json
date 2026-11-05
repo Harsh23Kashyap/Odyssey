@@ -1,0 +1,22 @@
+{
+  "schema": "phase-b-clean-candidate-root-review-v1",
+  "status": "LOCAL_SOURCE_AND_REGRESSION_VERIFIED",
+  "at_utc": "2026-11-05T00:15:30.662279+00:00",
+  "independent_test_action": "734c340375ae4310b56b482651fe3433",
+  "adapter_manifest_sha256": "ff05f42ba103a8e15ed03f27de3bbeea254a2479b0f576271bba99b36d9cdd7f",
+  "verified_adapter_and_dependency_files": 8,
+  "review_scope": [
+    "explicit required candidate CLI argument",
+    "fixed candidate path and SHA refusal",
+    "candidate SHA bound in execution review",
+    "preflight receives selected candidate",
+    "clean-clone regression excludes bytecode"
+  ],
+  "execution_allowed": false,
+  "remaining": [
+    "actual reviewed Linux toolchain",
+    "fresh helper launcher and synthetic probe ELF",
+    "whole-helper Linux memory qualification",
+    "execution-specific review"
+  ]
+}

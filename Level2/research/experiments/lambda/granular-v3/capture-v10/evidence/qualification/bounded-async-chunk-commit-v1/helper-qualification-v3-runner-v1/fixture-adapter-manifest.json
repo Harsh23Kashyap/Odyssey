@@ -1,0 +1,16 @@
+{
+  "schema": "phase-b-fixture-adapter-source-v1",
+  "status": "DRAFT_SOURCE_ONLY_NOT_EXECUTABLE",
+  "base_fixture": "protocol_fixture_base.py",
+  "base_fixture_sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+  "adapted_fixture": "protocol_fixture.py",
+  "adapted_fixture_sha256": "be773c4e34eb313ec510ae3609c54b54829e79a19077135197ba8f3899312770",
+  "changes": [
+    "external TLS cert/key and setup receipt are required and hash-verified",
+    "launcher/helper PID is sampled through both healthy rounds and shutdown",
+    "uploaded trace-index bytes are validated for schema v2 durable-prefix and committer counters",
+    "healthy rounds require exactly two 50000-event captures; fault requires exactly one",
+    "TLS cert, key, and outer-guest setup receipt use the established QUALIFICATION_TLS_* contract"
+  ],
+  "production_fixture_modified": false
+}
