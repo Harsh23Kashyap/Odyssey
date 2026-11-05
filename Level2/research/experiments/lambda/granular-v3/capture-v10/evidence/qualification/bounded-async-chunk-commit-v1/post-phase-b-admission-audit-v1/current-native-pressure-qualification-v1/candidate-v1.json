@@ -1,0 +1,82 @@
+{
+  "bindings": {
+    "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+    "container_image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "matrix_recipe_source": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py",
+    "pressure_recipe_source": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py",
+    "probe_archive_bytes": 7831008,
+    "probe_archive_etag": "d2142aa44c485c405f9f0f0e1d64085e",
+    "probe_archive_key": "campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-results/run-42042236120/artifact-13424251208.zip",
+    "probe_archive_sha256": "7a1fef749600841d7f8dc803c586c8c2b0204a0963c5c9b2eb9c9efcc8e55c46",
+    "probe_sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc",
+    "probe_source_bytes": 7265,
+    "probe_source_sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",
+    "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+    "worker_package_bytes": 29822158,
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "worker_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+  },
+  "candidate_files": [
+    {
+      "bytes": 112674,
+      "mode": 420,
+      "path": "pressure_fixture.py",
+      "sha256": "e949a89e4745c1e3c8cc151bdaa3b6b535be73b1a119390886a60f96dc9a9047"
+    },
+    {
+      "bytes": 14582,
+      "mode": 420,
+      "path": "run_matrix.py",
+      "sha256": "fcb7f9ff0b696028d11597c1eaf0c145b26857e7440c500fc0c086e07c779048"
+    }
+  ],
+  "fault_parameters": {
+    "collector_sink_failure": {
+      "expected_events": 1000
+    },
+    "trace_cap": {
+      "expected_events": 50000
+    }
+  },
+  "memory_accounting": {
+    "accounted_bytes": 58720256,
+    "helper_allocator_and_ring_bytes_nested_within_helper": 32505856,
+    "helper_chunk_arenas_bytes_nested_within_helper": 10485760,
+    "helper_whole_process_rlimit_as_bytes": 41943040,
+    "physical_rss_hard_cap": false,
+    "producer_arena_bytes_nested_within_worker": 4194304,
+    "total_envelope_bytes": 67108864,
+    "unassigned_headroom_bytes": 8388608,
+    "worker_fixed_heap_bytes": 16777216
+  },
+  "output_limits": {
+    "per_scenario_raw_bytes": 536870912,
+    "samples_or_event_reduction": false
+  },
+  "probe_source_derivation": {
+    "base_source_path": "src/bin/remote_trace_probe.rs",
+    "base_source_sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f",
+    "build_identity_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/probe-artifact-identity.json",
+    "derived_source_bytes": 7265,
+    "derived_source_origin": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v3/probe/src/bin/remote_trace_probe.rs",
+    "derived_source_sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",
+    "event_count": 50000,
+    "root_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-derivation-root-review-v1.json",
+    "root_review_sha256": "4a66538e2a840deecdb907010cfc265f42426a7ff1643a6155d54a0f68289635"
+  },
+  "scenario_ids": [
+    "on-warm20",
+    "off-warm20",
+    "on-fresh1",
+    "on-fresh2",
+    "off-fresh1",
+    "off-fresh2",
+    "failure-trace_cap",
+    "failure-collector_sink_failure"
+  ],
+  "schema": "current-native-pressure-qualification-candidate-v1",
+  "scope": "LOCAL_CURRENT_NATIVE_PRESSURE_AND_WARM_FIXTURE; campaign_admission=false; lambda_invoked=false",
+  "status": "CANDIDATE_PREPARED_NOT_EXECUTED"
+}
