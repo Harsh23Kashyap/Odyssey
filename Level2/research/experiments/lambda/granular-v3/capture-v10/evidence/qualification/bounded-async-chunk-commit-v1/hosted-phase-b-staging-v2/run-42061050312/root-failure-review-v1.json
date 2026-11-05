@@ -1,0 +1,12 @@
+{
+  "schema": "phase-b-preexecution-failure-review-v1",
+  "utc": "2026-11-05T16:07:54.900469+00:00",
+  "run_id": 42061050312,
+  "status": "INPUT_DOWNLOAD_FAILED_BEFORE_STAGING",
+  "reason": "NATIVE_INPUT_DOWNLOAD_FAILED",
+  "aws_refresh_result": "LoginRefreshRequired",
+  "fixture_container_executed": false,
+  "lambda_invoked": false,
+  "campaign_admission": false,
+  "next": "Renew AWS session; refresh and range-test four same-object URLs; rerun exact reviewed head without changing resources"
+}

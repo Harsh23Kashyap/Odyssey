@@ -1,0 +1,85 @@
+{
+  "schema": "phase-b-hosted-activation-v4",
+  "utc": "2026-11-05T16:21:58.469896+00:00",
+  "status": "ROOT_REVIEWED_ONE_HOSTED_PROTOCOL_FIXTURE",
+  "execution_allowed": true,
+  "scope": "ONE_NATIVE_X86_AL2023_PROTOCOL_FIXTURE_NO_LAMBDA_OR_QUERY",
+  "refs": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/workflow-candidate.yml",
+      "sha256": "e5cc1e0b64055585d79b1c4bd2e29282e08798a4b093a0eebbc8e47970d91230",
+      "bytes": 10011
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py",
+      "sha256": "3c493a5ea1b459d704e9ee75ce2e306722930570c75a90c13e82f1ee14e41625",
+      "bytes": 44170
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json",
+      "sha256": "b9bdbfede236d14d647e8ea4a10970cd8b4702cad8255d4dc6f764fd94e1e602",
+      "bytes": 3614
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json",
+      "sha256": "743a50c4c87300ec70dbf1fb0509ae666c68dc59008dac4d1994af1090a4fc7d",
+      "bytes": 4656
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json",
+      "sha256": "c204de348cacf97c9f4e694389e06c947892b2b073a61cf9adee009542922e6b",
+      "bytes": 184500
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py",
+      "sha256": "fc87a46c7bd64a5d94c3a955d4b8ab7ad59fbd9b111d8cf998b2e6a4e5480770",
+      "bytes": 44372
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-manifest-v2.json",
+      "sha256": "82dd0d5ddb24a04095369abd4d60984604f2680ade1c5b46c5555d2141a68745",
+      "bytes": 3021
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json",
+      "sha256": "bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90",
+      "bytes": 3421
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",
+      "sha256": "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b",
+      "bytes": 2172
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v2/fixture/protocol_fixture.py",
+      "sha256": "900bb605480cc6c9a79f7e8d1101c923cb01d9c0324637f3eff2e85f18c40abb",
+      "bytes": 55577
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/test_runtime_tls_v2.py",
+      "sha256": "dec17fcba262deff053be9649ded645605f79a3b25f2736835f8b898525898b6",
+      "bytes": 1497
+    }
+  ],
+  "host_minutes_cap": 30,
+  "container_timeout_seconds": 300,
+  "helper_rlimit_as_bytes": 41943040,
+  "memory_bytes": 201326592,
+  "cpu_count": 2,
+  "pids_limit": 96,
+  "tmpfs_bytes": 100663296,
+  "producer_wait_ms": 100,
+  "healthy_rounds": 2,
+  "events_per_round": 50000,
+  "fault_cases": [
+    "trace_cap"
+  ],
+  "main_campaign_admission": false,
+  "lambda_dispatch_allowed": false,
+  "reserve_access_allowed": false,
+  "supersedes_execution_run": 42061050312,
+  "previous_fixture_executed": true,
+  "correction": "Define certificate/key destination paths in versioned fixture package; 7 closure, 1 direct TLS copy, 15 stager checks and F821 pass; production binaries and limits unchanged",
+  "supersedes_attempt": 2,
+  "previous_helper_probe_executed": false
+}

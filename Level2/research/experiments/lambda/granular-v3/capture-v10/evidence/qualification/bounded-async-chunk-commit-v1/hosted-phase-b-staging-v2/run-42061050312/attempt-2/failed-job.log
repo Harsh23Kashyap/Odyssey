@@ -1,0 +1,20 @@
+phase-b	Run the reviewed Phase B fixture	﻿2026-11-05T16:11:34.4585633Z ##[group]Run set -eu
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4586200Z ^[[36;1mset -eu^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4586628Z ^[[36;1mset +x^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4587071Z ^[[36;1mtest -n "$INPUT_REVIEW_SHA"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4587644Z ^[[36;1mtest -n "$EXECUTION_REVIEW_SHA"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4588735Z ^[[36;1mRUNS_ROOT=evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runs^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4589884Z ^[[36;1mtest ! -L "$RUNS_ROOT"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4590390Z ^[[36;1mmkdir -p "$RUNS_ROOT"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4590952Z ^[[36;1mRUN_PARENT="$RUNS_ROOT/$GITHUB_RUN_ID"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4591537Z ^[[36;1mtest ! -e "$RUN_PARENT"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4592038Z ^[[36;1mtest ! -L "$RUN_PARENT"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4592542Z ^[[36;1mmkdir -m 0770 "$RUN_PARENT"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4600064Z ^[[36;1msudo -n env PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=0 python3 -B evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py --repo-root "$GITHUB_WORKSPACE/Level2/research/experiments/lambda/granular-v3/capture-v10" --candidate evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json --input-review evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json --execution-review evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json --source-root evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/source-root --overlay-root evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/python-overlay-root --output-dir "$RUN_PARENT/orchestrator-output"^[[0m
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4637124Z shell: /usr/bin/bash -e {0}
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4637606Z env:
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4638269Z   INPUT_REVIEW_SHA: 0b8a91a15952a3d671b499b28fffd8be632f162e3bbd33b9e0a22a19d1d00138
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4639380Z   EXECUTION_REVIEW_SHA: beca575861302ac480d59aa7d992d369a388bd17a5ab597fc2e8a593c538c700
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:34.4640226Z ##[endgroup]
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:39.9626048Z {"reason": "CONTAINER_FAILED:1", "status": "REFUSED"}
+phase-b	Run the reviewed Phase B fixture	2026-11-05T16:11:39.9738335Z ##[error]Process completed with exit code 2.

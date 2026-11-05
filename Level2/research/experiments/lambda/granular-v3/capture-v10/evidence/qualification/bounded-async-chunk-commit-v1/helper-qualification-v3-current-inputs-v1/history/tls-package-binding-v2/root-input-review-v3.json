@@ -1,0 +1,88 @@
+{
+  "al2023_image_archive": {
+    "bytes": 120753664,
+    "mode": 420,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/provided-al2023-linux-amd64-v1.tar",
+    "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+  },
+  "al2023_image_identity_proof": {
+    "architecture": "amd64",
+    "config_sha256": "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "os": "linux",
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",
+    "sha256": "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b"
+  },
+  "build_manifest": {
+    "bytes": 16770,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-native-inputs-v1/native-build-manifest-v1.json",
+    "sha256": "654a841d3de2062d03e9c51e80e2f05e2d6ee611d36bbdd3dd4fe6808603a8d8"
+  },
+  "build_manifest_sha256": "654a841d3de2062d03e9c51e80e2f05e2d6ee611d36bbdd3dd4fe6808603a8d8",
+  "campaign_admission": false,
+  "candidate_sha256": "faef92e68488ca9b06938122edfa26a8da1955c71247396bd274ee1df20dee9d",
+  "execution_allowed": true,
+  "fixture_source": {
+    "bytes": 55243,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package/fixture/protocol_fixture.py",
+    "sha256": "177bebddbc74abd1a127a2f2462a946b3221cbd543ec9e472c9a90f33bb04520"
+  },
+  "lambda_invoked": false,
+  "launcher": {
+    "bytes": 23632,
+    "mode": 493,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/bin/telemetry-limit-launcher",
+    "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+  },
+  "launcher_identity": {
+    "baseline_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "mode": "EXACT_BASELINE"
+  },
+  "launcher_identity_mode": "EXACT_BASELINE",
+  "launcher_mode": 493,
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "new_helper": {
+    "bytes": 14408488,
+    "mode": 493,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/bin/telemetry-extension",
+    "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+  },
+  "new_helper_mode": 493,
+  "new_helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+  "physical_guest_preflight_not_yet_run": true,
+  "physical_staging_required_on_hosted_guest": true,
+  "python_overlay_manifest": {
+    "bytes": 156215,
+    "mode": 420,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/python-overlay-root/overlay-files.sha256.json",
+    "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+  },
+  "schema": "phase-b-root-reviewed-input-set-v3",
+  "scope": "LOCAL_PROTOCOL_ONLY_NO_QUERY_NO_CLOUD",
+  "source_generation": {
+    "bytes": 5941,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/protocol-source-generation-v1.json",
+    "sha256": "3357fb829aee1fff4630cf9e7797c54021346c6fce613c0fa7f3056efce271b7"
+  },
+  "source_generation_sha256": "3357fb829aee1fff4630cf9e7797c54021346c6fce613c0fa7f3056efce271b7",
+  "source_manifest": {
+    "bytes": 3755,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/source-snapshot-manifest-v3.json",
+    "sha256": "3eda7f4239f7369697ee196b993931f50255f5c80f8a4b9aeb775280af4f5dfe"
+  },
+  "status": "ROOT_REVIEWED_PHASE_B_INPUT_SET_V3",
+  "synthetic_probe_elf": {
+    "bytes": 11416840,
+    "mode": 493,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/bin/remote-trace-probe",
+    "sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc"
+  },
+  "synthetic_probe_elf_mode": 493,
+  "synthetic_probe_elf_sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc",
+  "synthetic_probe_source": {
+    "bytes": 7265,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs",
+    "sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a"
+  },
+  "utc": "2026-11-05T15:11:08.813378+00:00"
+}

@@ -1,0 +1,350 @@
+{
+  "artifact_id": 13431508582,
+  "bytes": 27941954,
+  "sha256": "575b6ea927112a05363108a2fc75e5fe3d932f72de05b8e3055ae7b943cf0723",
+  "cache_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42061050312/attempt-2/fixture-artifact-13431508582.zip",
+  "diagnostic_bytes_selected": 22403,
+  "members": [
+    {
+      "path": "container-cleanup.stdout.log",
+      "bytes": 45,
+      "mode": 33184
+    },
+    {
+      "path": "container.stderr.log",
+      "bytes": 0,
+      "mode": 33184
+    },
+    {
+      "path": "container-cleanup.stderr.log",
+      "bytes": 0,
+      "mode": 33184
+    },
+    {
+      "path": "container.stdout.log",
+      "bytes": 6279,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/evidence.json",
+      "bytes": 6279,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/remote-trace-probe.bin",
+      "bytes": 11416840,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/report.json",
+      "bytes": 6279,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/Cargo.lock",
+      "bytes": 119755,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/candidate/probe/src/bin/remote_trace_probe.rs",
+      "bytes": 7265,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/Cargo.toml",
+      "bytes": 2473,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/crates/granular-trace/Cargo.toml",
+      "bytes": 521,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/crates/granular-trace/src/lib.rs",
+      "bytes": 182263,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "bytes": 109,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "bytes": 147,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "bytes": 35967,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/python/actions.py",
+      "bytes": 17402,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/python/exporter_memory_fixture.py",
+      "bytes": 34507,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/python/helper_capture.py",
+      "bytes": 20914,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/python/remote_trace_protocol_fixture.py",
+      "bytes": 49916,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/remote_trace_session.rs",
+      "bytes": 93515,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/telemetry_extension.rs",
+      "bytes": 68783,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+      "bytes": 18297,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/telemetry_extension_main.rs",
+      "bytes": 1343,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/telemetry_limit_launcher.c",
+      "bytes": 10341,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/bin/telemetry_process_limit.rs",
+      "bytes": 6780,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/collector_s3.rs",
+      "bytes": 33507,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/lib.rs",
+      "bytes": 55719,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/resources.rs",
+      "bytes": 39849,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/resources/target_process.rs",
+      "bytes": 29191,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/s3.rs",
+      "bytes": 74431,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/telemetry_allocations.rs",
+      "bytes": 1176,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/source-snapshot/src/worker_chunk_ipc.rs",
+      "bytes": 61388,
+      "mode": 33184
+    },
+    {
+      "path": "healthy/telemetry-extension.bin",
+      "bytes": 14408488,
+      "mode": 33184
+    },
+    {
+      "path": "image-load.stdout.log",
+      "bytes": 89,
+      "mode": 33184
+    },
+    {
+      "path": "image-load.stderr.log",
+      "bytes": 0,
+      "mode": 33184
+    },
+    {
+      "path": "orchestration-receipt.json",
+      "bytes": 1295,
+      "mode": 33188
+    },
+    {
+      "path": "production-source/Cargo.lock",
+      "bytes": 119755,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/Cargo.toml",
+      "bytes": 2473,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/crates/granular-trace/Cargo.toml",
+      "bytes": 521,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/crates/granular-trace/src/lib.rs",
+      "bytes": 182263,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/crates/telemetry-fixed-heap/Cargo.toml",
+      "bytes": 109,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/crates/telemetry-shared-ring/Cargo.toml",
+      "bytes": 147,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/crates/telemetry-shared-ring/src/lib.rs",
+      "bytes": 35967,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/python/actions.py",
+      "bytes": 17402,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/python/exporter_memory_fixture.py",
+      "bytes": 34507,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/python/helper_capture.py",
+      "bytes": 20914,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/python/remote_trace_protocol_fixture.py",
+      "bytes": 49916,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/remote_trace_session.rs",
+      "bytes": 93515,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/telemetry_extension.rs",
+      "bytes": 68783,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/telemetry_extension_allocator.rs",
+      "bytes": 18297,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/telemetry_extension_main.rs",
+      "bytes": 1343,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/telemetry_limit_launcher.c",
+      "bytes": 10341,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/telemetry_process_limit.rs",
+      "bytes": 6780,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/collector_s3.rs",
+      "bytes": 33507,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/lib.rs",
+      "bytes": 55719,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/resources/target_process.rs",
+      "bytes": 29191,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/resources.rs",
+      "bytes": 39849,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/s3.rs",
+      "bytes": 74431,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/telemetry_allocations.rs",
+      "bytes": 1176,
+      "mode": 33184
+    },
+    {
+      "path": "production-source/src/worker_chunk_ipc.rs",
+      "bytes": 61388,
+      "mode": 33184
+    },
+    {
+      "path": "tls-private/openssl-setup.json",
+      "bytes": 284,
+      "mode": 33184
+    },
+    {
+      "path": "tls-private/server-cert.pem",
+      "bytes": 1176,
+      "mode": 33184
+    },
+    {
+      "path": "tls.stderr.log",
+      "bytes": 1853,
+      "mode": 33184
+    },
+    {
+      "path": "tls.stdout.log",
+      "bytes": 0,
+      "mode": 33184
+    }
+  ],
+  "lambda_invoked": false
+}

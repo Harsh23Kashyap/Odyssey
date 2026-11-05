@@ -1,0 +1,32 @@
+phase-b	Download four root-preserved input archives by scoped presigned URL	﻿2026-11-05T16:04:07.5385626Z ##[group]Run set -eu
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5385928Z ^[[36;1mset -eu^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5386048Z ^[[36;1mset +x^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5386174Z ^[[36;1mtest -n "$NATIVE_READ_URL"^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5386631Z ^[[36;1mtest -n "$IMAGE_READ_URL"^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5386831Z ^[[36;1mtest -n "$PROBE_READ_URL"^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5386979Z ^[[36;1mtest -n "$OVERLAY_READ_URL"^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5387414Z ^[[36;1mif ! printf 'url = "%s"\n' "$NATIVE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 111820620 --retry 0 --output "$RUNNER_TEMP/native-result.zip" 2>/dev/null; then^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5387861Z ^[[36;1m  echo NATIVE_INPUT_DOWNLOAD_FAILED^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5388072Z ^[[36;1m  exit 1^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5388243Z ^[[36;1mfi^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5388631Z ^[[36;1mif ! printf 'url = "%s"\n' "$IMAGE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 120753664 --retry 0 --output "$RUNNER_TEMP/provided-al2023.tar" 2>/dev/null; then^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5389174Z ^[[36;1m  echo IMAGE_INPUT_DOWNLOAD_FAILED^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5389333Z ^[[36;1m  exit 1^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5389448Z ^[[36;1mfi^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5389913Z ^[[36;1mif ! printf 'url = "%s"\n' "$PROBE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 7831008 --retry 0 --output "$RUNNER_TEMP/probe-artifact.zip" 2>/dev/null; then^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5390343Z ^[[36;1m  echo PROBE_INPUT_DOWNLOAD_FAILED^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5390567Z ^[[36;1m  exit 1^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5390684Z ^[[36;1mfi^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5391071Z ^[[36;1mif ! printf 'url = "%s"\n' "$OVERLAY_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 22739791 --retry 0 --output "$RUNNER_TEMP/python-overlay.tar.gz" 2>/dev/null; then^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5391596Z ^[[36;1m  echo OVERLAY_INPUT_DOWNLOAD_FAILED^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5391755Z ^[[36;1m  exit 1^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5391870Z ^[[36;1mfi^[[0m
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5407216Z shell: /usr/bin/bash -e {0}
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5407364Z env:
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5411578Z   NATIVE_READ_URL: ***
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5415615Z   IMAGE_READ_URL: ***
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5419714Z   PROBE_READ_URL: ***
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5423834Z   OVERLAY_READ_URL: ***
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.5423965Z ##[endgroup]
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.7114656Z NATIVE_INPUT_DOWNLOAD_FAILED
+phase-b	Download four root-preserved input archives by scoped presigned URL	2026-11-05T16:04:07.7125804Z ##[error]Process completed with exit code 1.

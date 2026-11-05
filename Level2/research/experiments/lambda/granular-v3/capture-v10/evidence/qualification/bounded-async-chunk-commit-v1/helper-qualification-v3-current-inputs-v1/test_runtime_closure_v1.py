@@ -7,15 +7,15 @@ spec=importlib.util.spec_from_file_location("current_phase_b_orchestrator",HERE/
 o=importlib.util.module_from_spec(spec);spec.loader.exec_module(o)
 class RuntimeClosureTests(unittest.TestCase):
  def test_actual_package_contains_nonimport_probe_and_missing_copy_refused(self):
-  manifest=json.loads((HERE/"runtime-package-manifest-v1.json").read_bytes());rows={r["path"]:r for r in manifest["files"]}
+  manifest=json.loads((HERE/"runtime-package-manifest-v2.json").read_bytes());rows={r["path"]:r for r in manifest["files"]}
   rel="probe/src/bin/remote_trace_probe.rs";self.assertIn(rel,rows)
   self.assertEqual((rows[rel]["sha256"],rows[rel]["bytes"]),("fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",7265))
   with tempfile.TemporaryDirectory() as td:
-   temp=Path(td);shutil.copytree(HERE/"runtime-package",temp/"runtime-package");shutil.copyfile(HERE/"runtime-package-manifest-v1.json",temp/"runtime-package-manifest-v1.json")
-   review={"runtime_package_manifest_sha256":hashlib.sha256((temp/"runtime-package-manifest-v1.json").read_bytes()).hexdigest()}
+   temp=Path(td);shutil.copytree(HERE/"runtime-package-v2",temp/"runtime-package-v2");shutil.copyfile(HERE/"runtime-package-manifest-v2.json",temp/"runtime-package-manifest-v2.json")
+   review={"runtime_package_manifest_sha256":hashlib.sha256((temp/"runtime-package-manifest-v2.json").read_bytes()).hexdigest()}
    with patch.object(o,"HERE",temp):
-    self.assertEqual(o.verify_runtime_package(review),temp/"runtime-package")
-    (temp/"runtime-package"/rel).unlink()
+    self.assertEqual(o.verify_runtime_package(review),temp/"runtime-package-v2")
+    (temp/"runtime-package-v2"/rel).unlink()
     with self.assertRaisesRegex(o.Refusal,"RUNTIME_PACKAGE_SOURCE_IDENTITY"):o.verify_runtime_package(review)
  def overlay(self,temp):
   root=temp/"overlay";root.mkdir();root.chmod(0o755)
