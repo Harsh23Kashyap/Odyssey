@@ -1,0 +1,43 @@
+{
+  "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+  "campaign_admission": false,
+  "cleanup_complete": true,
+  "cleanup_owned_containers": [
+    {
+      "confirmed_absent": true,
+      "exit_code": 0,
+      "name": "granular-current-bootstrap-3821745d72e24702a7cf693b2b782db3-preflight"
+    },
+    {
+      "confirmed_absent": true,
+      "exit_code": 0,
+      "name": "granular-current-bootstrap-3821745d72e24702a7cf693b2b782db3"
+    }
+  ],
+  "combined_memory_admitted": false,
+  "container_exit_code": 0,
+  "correctness_success": true,
+  "elapsed_seconds": 25.218371837,
+  "finalization_error": "CLEANUP_OR_PRIVATE_MATERIAL_CHECK_FAILED",
+  "lambda_invoked": false,
+  "physical_rss_hard_cap": false,
+  "private_material_scan": {
+    "availability": "MEASURED",
+    "bytes_scanned": 32441817,
+    "files_scanned": 77,
+    "found": true,
+    "quarantined_paths": [
+      "qualification-sources/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py",
+      "qualification-sources/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/test_execute_fixture.py"
+    ]
+  },
+  "query_launch_attempted": true,
+  "query_started": true,
+  "query_success": true,
+  "result_bytes_at_finalization": 32424785,
+  "schema": "current-native-bootstrap-execution-v1",
+  "scope": "LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY",
+  "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+  "status": "FAILED_RETAINED",
+  "test_private_key_deleted": true
+}

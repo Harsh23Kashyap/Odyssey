@@ -1,0 +1,40 @@
+{
+  "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+  "campaign_admission": false,
+  "cleanup_complete": true,
+  "cleanup_owned_containers": [
+    {
+      "confirmed_absent": true,
+      "exit_code": 0,
+      "name": "granular-current-bootstrap-8ac5cf82cb05492ea63fd96adc849f75-preflight"
+    },
+    {
+      "confirmed_absent": true,
+      "exit_code": 0,
+      "name": "granular-current-bootstrap-8ac5cf82cb05492ea63fd96adc849f75"
+    }
+  ],
+  "combined_memory_admitted": false,
+  "container_exit_code": 0,
+  "correctness_success": true,
+  "elapsed_seconds": 16.969847550999994,
+  "lambda_invoked": false,
+  "physical_rss_hard_cap": false,
+  "private_material_scan": {
+    "availability": "MEASURED",
+    "bytes_scanned": 32585001,
+    "criterion": "PEM header plus newline, and exact generated test-key bytes/raw JSON-escaped form when available",
+    "files_scanned": 78,
+    "found": false,
+    "quarantined_paths": []
+  },
+  "query_launch_attempted": true,
+  "query_started": true,
+  "query_success": true,
+  "result_bytes_at_finalization": 32585001,
+  "schema": "current-native-bootstrap-execution-v1",
+  "scope": "LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY",
+  "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+  "status": "ACTUAL_BOOTSTRAP_FULL_TRACE_FIXTURE_SUCCEEDED_NOT_ADMISSION",
+  "test_private_key_deleted": true
+}

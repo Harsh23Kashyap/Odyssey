@@ -1,0 +1,15 @@
+{
+  "schema": "current-bootstrap-raw-retention-review-v1",
+  "status": "DRAFT_READY_FOR_ROOT_REVIEW_FAILED_RAW_PRESERVATION",
+  "run_id": 42086433347,
+  "head_sha": "b5c0d658985abd76be7feb0cc1eae3718af660b2",
+  "artifact_id": 13442692526,
+  "artifact_sha256": "ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed",
+  "artifact_bytes": 32439403,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-bootstrap-results/run-42086433347/artifact-13442692526.zip",
+  "runner_sha256": "34c031e7f321c6785f140e67fdf2d68ea1a4f11f2e5a99ed749971d2bd0e8019",
+  "artifact_pins_sha256": "cd5370cdbff1e5c37808c78a264352e44c41e20e5c55b047f88cd839a3fc51e9",
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

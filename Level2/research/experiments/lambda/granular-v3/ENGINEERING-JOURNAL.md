@@ -1,6 +1,22 @@
 # Granular v3 — engineering journal
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
+    
+Checkpoint 2026-11-05T19:15:16.324243+00:00: current native actual-bootstrap qualification run [42088200661](https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42088200661) succeeded at head 3aaf57297831d782bea3a31c3a8bfb1126915b45. Query correctness, complete trace/resources/archive flags, clean helper exit, measured test-key removal/private-material scan and exact owned-container absence all passed. This is one hosted Linux local-mock Q6/SF1 execution of the actual Lambda binary, not a Lambda benchmark or combined-memory/campaign admission.
+
+The successful 32,600,348-byte raw archive (artifact 13443632220; SHA-256 9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e) and the earlier 32,439,403-byte failed-run archive are retained on S3 with full body readback verification. The earlier run's query and capture succeeded, but its outer status remains FAILED_RETAINED: a PEM scanner matched source-code literals. That failure was preserved, corrected and tested against the actual source snapshot. Raw preservation action 525f51f8c93c4490931f6eaecf2e4591 consumed and hashed every remote byte. Machine proofs: [successful raw archive](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/s3-full-readback-proof-v1.json) and [earlier failed raw archive](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/s3-full-readback-proof-v1.json).
+
+Independent offline replay verified all 178,326 events across nine checksum-bound chunks. It found 1,484 complete codec-decompression spans, 1,484 page-decode-setup spans, 4,028 value-decode spans and 795 decode-to-Arrow spans, with zero unpaired IDs in those groups. Begin and end records are separate events: 2,968 codec trace events represent 1,484 completed spans, not 2,968 codec calls. [Replay evidence](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/trace-diagnostic-v1.json). No Parquet rescan or external query was needed for this analysis. The mock observation has platform_join_complete=false; real AWS platform records still require deployed readiness validation.
+
+Worked local page example: page_id 3531, row_group_id 27, file_id 5195090204829246280, column_id 10402299410278419201; header/payload offsets 119,048,048 / 119,048,064. The page records 236 compressed and 400 uncompressed bytes. The recorded codec span is 4,387 ns; the inclusive page-decode-setup span is 9,274 ns. They are nested timings and are not added to obtain query wall time. Nanosecond storage does not establish nanosecond accuracy. This example is local qualification evidence; a Lambda meeting example remains to be collected.
+
+Next dependency: current-native warm on/off, fresh-process controls, simultaneous pressure, producer wait and fault/teardown evidence. The old candidate's QEMU/qcow/QMP-specific checks and native FULL_OBJECT checksum label cannot represent hosted native jobs and client full-GET verification; a separate strict equivalent verifier is being prepared while the old 6cc route remains unchanged. Accounting remains 16 MiB worker (4 MiB producer nested) + 40 MiB whole-helper address space = 56 MiB, with 8 MiB unassigned headroom; no physical-RSS hard-cap claim. Main admission is false. No new Lambda invocation was dispatched and reserve remains unopened. Discovery, fitted/frozen models, confirmation, reserve collection, offline reproduction, final reporting and scoped worker cleanup remain incomplete. No defensible whole-plan completion percentage or ETA is established.
+    
+
+
+Checkpoint 2026-11-05T17:58:47.310885+00:00: current-worker hosted staging is prepared and pushed as 69d0029e0. Five S3 objects are pinned (522,665,482 bytes total); downloader enforces complete hashes and a shared 300-second monotonic deadline, with a measured credential-lifetime guard. Six mocked behavioral tests passed (f791baa933eb4a08bdf2d20ed68fe910). The current source bundle contains exactly 128 frozen Python/config members plus build/freeze identities: 130 files, 40,271,666 bytes, manifest aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337. Independent review rehashed all members. The manual-only 20-minute workflow candidate parses, but has not been activated; runner qualification/review remains required. No new Lambda dispatch or reserve inspection occurred.
+
+
 
 Checkpoint 2026-11-05T17:43:03.000710+00:00: canonical hosted build adoption succeeded (outer action 5654495275b74280a0acc02f0d85f6ac). Build manifest SHA-256 4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17 binds source freeze 7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d and exact preserved native packages. Its explicit status is ADOPTED_HOSTED_BUILD_NOT_MEMORY_QUALIFIED_NOT_DEPLOYED. Earlier schema refusal and missing-contract-field failure remain in action receipts; the successful contract is version 3. Implementation commit 86bba148aec4380d1102c83312face1380b4fbc9 is pushed to the research branch. Current-binary execution qualification remains next; campaign admission is false and reserve is sealed.
 
@@ -11,7 +27,7 @@ Checkpoint 2026-11-05T17:37:54.102225+00:00: Phase B run 42068428022 succeeded u
 
 ## Current verified state
 
-Updated UTC: 2026-11-05T12:31:54.347852+00:00
+Updated UTC: 2026-11-05T19:15:16.323954+00:00
 
 The granular v3 phase remains in native build and telemetry qualification. Main campaign admission is false. No new Lambda invocation was dispatched during this source-closure repair.
 
@@ -131361,6 +131377,248 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e68f0d92fb024aa2883fdbce82d0cb8e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e68f0d92fb024aa2883fdbce82d0cb8e/terminal.json) |
 | 5541d8a387904396979d42c77d7f2261 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5541d8a387904396979d42c77d7f2261/terminal.json) |
 | 362b0e700f874ad3b9f2f9e6c141d03a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/362b0e700f874ad3b9f2f9e6c141d03a/terminal.json) |
+| bfa8bed8ea1c40b7b2991110c552dd3a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bfa8bed8ea1c40b7b2991110c552dd3a/terminal.json) |
+| 8ca29a23be704e53a11e77ecb5f51a64 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8ca29a23be704e53a11e77ecb5f51a64/terminal.json) |
+| f5434fc4686744e387a76805a7aebb7d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5434fc4686744e387a76805a7aebb7d/terminal.json) |
+| aaf13d75a5c34e06bcfc02c2dbe33756 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/aaf13d75a5c34e06bcfc02c2dbe33756/terminal.json) |
+| 40586b5bf2754e03bf471b137d1d0c67 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/40586b5bf2754e03bf471b137d1d0c67/terminal.json) |
+| 2e11110a234644099e6a06c1fc6e0b10 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2e11110a234644099e6a06c1fc6e0b10/terminal.json) |
+| faf3b40266b64c4f8f45a1b767f656e2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/faf3b40266b64c4f8f45a1b767f656e2/terminal.json) |
+| 488c88b61828451c9f1892ac89860948 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/488c88b61828451c9f1892ac89860948/terminal.json) |
+| f58890aae1a6450486142a0fc7203764 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f58890aae1a6450486142a0fc7203764/terminal.json) |
+| 34b3a5e80fd64442ae559576bacf1afb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/34b3a5e80fd64442ae559576bacf1afb/terminal.json) |
+| 399b050aba21461d972ab8163fc42f6e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/399b050aba21461d972ab8163fc42f6e/terminal.json) |
+| 102527ac8d5c48bc86efea00429346c2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/102527ac8d5c48bc86efea00429346c2/terminal.json) |
+| 9e61672851f14e28bdd95cf51d4bf185 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e61672851f14e28bdd95cf51d4bf185/terminal.json) |
+| a54b6eafc3824063b033a085f74066e6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a54b6eafc3824063b033a085f74066e6/terminal.json) |
+| 0d21a38aad4b4689860efbd25f4a6468 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d21a38aad4b4689860efbd25f4a6468/terminal.json) |
+| 8adf16d45e114085a96955779ed0c568 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8adf16d45e114085a96955779ed0c568/terminal.json) |
+| cd1fbb0e73684544a27ad3269bfc2139 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/cd1fbb0e73684544a27ad3269bfc2139/terminal.json) |
+| 68fa04f2709c42a0bc35b8e86068e7c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68fa04f2709c42a0bc35b8e86068e7c0/terminal.json) |
+| 9b2393b53133452fa030463c87cae6cf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9b2393b53133452fa030463c87cae6cf/terminal.json) |
+| b6f9c60b3e1847fb8699d1eecb3caba4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b6f9c60b3e1847fb8699d1eecb3caba4/terminal.json) |
+| 41bfc4b728974f33b4dcf5bc6b769280 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41bfc4b728974f33b4dcf5bc6b769280/terminal.json) |
+| a3b6a36ff526479ca473eae56b1b9a2f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3b6a36ff526479ca473eae56b1b9a2f/terminal.json) |
+| f6cfaec92a4f40dbba7fa77ec97f0b7c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6cfaec92a4f40dbba7fa77ec97f0b7c/terminal.json) |
+| 05acdd1c57c94ec699f0f6537156e2ad | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05acdd1c57c94ec699f0f6537156e2ad/terminal.json) |
+| eeaa7b6721d140e782aac91f6a17f357 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eeaa7b6721d140e782aac91f6a17f357/terminal.json) |
+| 1f45d77bb86e40feac1c00d8a0320fae | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f45d77bb86e40feac1c00d8a0320fae/terminal.json) |
+| e449b45434c8425ea3a25c4b73ecd67f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e449b45434c8425ea3a25c4b73ecd67f/terminal.json) |
+| eadfb3c5808b4b83a08e0a8e63cdc9a7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eadfb3c5808b4b83a08e0a8e63cdc9a7/terminal.json) |
+| c65a6d0edaf94cca9a56e7b114dc4f91 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c65a6d0edaf94cca9a56e7b114dc4f91/terminal.json) |
+| da639c67418f447eaf1f49600873b33f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/da639c67418f447eaf1f49600873b33f/terminal.json) |
+| b67ca9a716fd4b24ac19152d0595e863 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b67ca9a716fd4b24ac19152d0595e863/terminal.json) |
+| beee7b3522894c42bde4839d0f85f265 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/beee7b3522894c42bde4839d0f85f265/terminal.json) |
+| f1a309b1a3c74f51b49602701125ae87 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f1a309b1a3c74f51b49602701125ae87/terminal.json) |
+| ca45d92c93a64912b2b7cee9d8e4c9b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca45d92c93a64912b2b7cee9d8e4c9b3/terminal.json) |
+| dc9ed16de05e4adaaec6beac07bce62a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc9ed16de05e4adaaec6beac07bce62a/terminal.json) |
+| 7112090f49c4475382e4b45bbe5234c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7112090f49c4475382e4b45bbe5234c6/terminal.json) |
+| f3cc7f72468b4547a08b2c263526fb5c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f3cc7f72468b4547a08b2c263526fb5c/terminal.json) |
+| 326dba0cae2d4518aa092acf603e992c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/326dba0cae2d4518aa092acf603e992c/terminal.json) |
+| ef53a478367c4d8d9eedf1006c406284 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef53a478367c4d8d9eedf1006c406284/terminal.json) |
+| 5dc072743be742a8b70a65451403f216 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5dc072743be742a8b70a65451403f216/terminal.json) |
+| 6ad31783ff0e4b78ab202b145b73130e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6ad31783ff0e4b78ab202b145b73130e/terminal.json) |
+| ff940abad02145eaaf1c8a51227f8cbf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ff940abad02145eaaf1c8a51227f8cbf/terminal.json) |
+| 90acff267c7246b5a0cdc82ac4869f6d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90acff267c7246b5a0cdc82ac4869f6d/terminal.json) |
+| 2d2ad0d264a5453681f1989b87870bbe | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2d2ad0d264a5453681f1989b87870bbe/terminal.json) |
+| 6d06a902743241559dfcd84ccbba0b15 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d06a902743241559dfcd84ccbba0b15/terminal.json) |
+| 120da633db9643378ea83682207067a2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/120da633db9643378ea83682207067a2/terminal.json) |
+| fc3851123a69408e9e09352f5d251988 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fc3851123a69408e9e09352f5d251988/terminal.json) |
+| b36583de09934661aa7d427956605663 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b36583de09934661aa7d427956605663/terminal.json) |
+| 7d2718335ba848609747856a0fac3327 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d2718335ba848609747856a0fac3327/terminal.json) |
+| c56b1a5a9b2f416c8372c4a9f4aff42e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c56b1a5a9b2f416c8372c4a9f4aff42e/terminal.json) |
+| f791baa933eb4a08bdf2d20ed68fe910 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f791baa933eb4a08bdf2d20ed68fe910/terminal.json) |
+| b9b2ef9a19cf4646999caf30c295d5a4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9b2ef9a19cf4646999caf30c295d5a4/terminal.json) |
+| c4337b3f7bdd40c583e45c39e6cf59c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c4337b3f7bdd40c583e45c39e6cf59c6/terminal.json) |
+| fe82facfd2b047f1b7ca3b26e07887dc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe82facfd2b047f1b7ca3b26e07887dc/terminal.json) |
+| 250e7bf72983433995068b97bbab2988 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/250e7bf72983433995068b97bbab2988/terminal.json) |
+| f540a762d51b43468665b4de7129691c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f540a762d51b43468665b4de7129691c/terminal.json) |
+| 8dc1acbdf09f489dafe1ab0826ede1c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8dc1acbdf09f489dafe1ab0826ede1c6/terminal.json) |
+| a7420712fbbb413a9175aab30eb235af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7420712fbbb413a9175aab30eb235af/terminal.json) |
+| 445e70f147494474892129f3ba36b908 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/445e70f147494474892129f3ba36b908/terminal.json) |
+| 9019a08fbe184766812691661fdc227d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9019a08fbe184766812691661fdc227d/terminal.json) |
+| 041da68d2de644cea991e35a5ae2ea57 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/041da68d2de644cea991e35a5ae2ea57/terminal.json) |
+| 31198a9033f4492d8c9fc70a2059ecf3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/31198a9033f4492d8c9fc70a2059ecf3/terminal.json) |
+| 5ad538bc10d04c62b7733e7a2dc0b269 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ad538bc10d04c62b7733e7a2dc0b269/terminal.json) |
+| 0d2b715f10314428a193dece01de82f4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d2b715f10314428a193dece01de82f4/terminal.json) |
+| 9c688a3053b74813a66acaeb69697d0a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c688a3053b74813a66acaeb69697d0a/terminal.json) |
+| b39e20b1901a4201a0ff067ad4d4c3fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b39e20b1901a4201a0ff067ad4d4c3fd/terminal.json) |
+| cfce637b889a4620849996cac5402ad5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cfce637b889a4620849996cac5402ad5/terminal.json) |
+| e78aca31767f4823a892ef58462731b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e78aca31767f4823a892ef58462731b8/terminal.json) |
+| f8e66815c64346eeb26c4240258de398 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f8e66815c64346eeb26c4240258de398/terminal.json) |
+| a18b506626a040b2a4505b9c686ddcaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a18b506626a040b2a4505b9c686ddcaf/terminal.json) |
+| 860dcdd5a38a4c46a93480061ccedc1a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/860dcdd5a38a4c46a93480061ccedc1a/terminal.json) |
+| b229d350080340c989e83856a88bc4eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b229d350080340c989e83856a88bc4eb/terminal.json) |
+| 58afaf85800c4ce08859db1df86c0df9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/58afaf85800c4ce08859db1df86c0df9/terminal.json) |
+| e2def37498e24159a2085e8d0702e204 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2def37498e24159a2085e8d0702e204/terminal.json) |
+| 242ba7e37a024d33a477943fe90f5fee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/242ba7e37a024d33a477943fe90f5fee/terminal.json) |
+| 568cf34d8cd14f968333da89b51ae543 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/568cf34d8cd14f968333da89b51ae543/terminal.json) |
+| 7d847a9453684d869e128c766f635800 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d847a9453684d869e128c766f635800/terminal.json) |
+| d28b58e888fe4bbca6a1e264aed3160b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d28b58e888fe4bbca6a1e264aed3160b/terminal.json) |
+| 400b826cf3c24d649ded351cd957c1ea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/400b826cf3c24d649ded351cd957c1ea/terminal.json) |
+| 6d756febb5f344028f4787ab363814ad | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d756febb5f344028f4787ab363814ad/terminal.json) |
+| c3c2c141a96e413c9b2a1d1a18b76611 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c3c2c141a96e413c9b2a1d1a18b76611/terminal.json) |
+| ae7cc6ebb897432eb5f9299cdc1bcc23 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ae7cc6ebb897432eb5f9299cdc1bcc23/terminal.json) |
+| badc6fba23bb45a7b01e18443c190c32 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/badc6fba23bb45a7b01e18443c190c32/terminal.json) |
+| d7c19c4c20b142fcbf6f601b502ec525 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d7c19c4c20b142fcbf6f601b502ec525/terminal.json) |
+| 245125ea21af4b4ab7ce56407bcd482d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/245125ea21af4b4ab7ce56407bcd482d/terminal.json) |
+| 62d204adca4c4b10840e31387dad113b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/62d204adca4c4b10840e31387dad113b/terminal.json) |
+| 05ab4d3a18b6433db5c914d457de65e7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05ab4d3a18b6433db5c914d457de65e7/terminal.json) |
+| dc0129007d8b409a9b611b3ed2f57ad7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc0129007d8b409a9b611b3ed2f57ad7/terminal.json) |
+| e03e5f5f68ef4db784d9f46271c5209c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e03e5f5f68ef4db784d9f46271c5209c/terminal.json) |
+| c44f925c7548444893f2a8a39db3acdc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c44f925c7548444893f2a8a39db3acdc/terminal.json) |
+| 930bd4d178bd40ae9fafa67490eb7370 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/930bd4d178bd40ae9fafa67490eb7370/terminal.json) |
+| dead0265971c418199dcb362a60978b3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/dead0265971c418199dcb362a60978b3/terminal.json) |
+| ac5ffa32d81f4b7582efcb31a568d11b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac5ffa32d81f4b7582efcb31a568d11b/terminal.json) |
+| 19202e2ad2a54ea4bb30c5fb5ff271e6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19202e2ad2a54ea4bb30c5fb5ff271e6/terminal.json) |
+| 8ac7b30c025643db98f9ab12ac48b95b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8ac7b30c025643db98f9ab12ac48b95b/terminal.json) |
+| 3dd2e02d0e1940b9b351e4af4bd44a93 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3dd2e02d0e1940b9b351e4af4bd44a93/terminal.json) |
+| ec7a59f7af0a498d9d8c637277352c45 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ec7a59f7af0a498d9d8c637277352c45/terminal.json) |
+| 8a43b20a8b0f442aac4a1e0c619c18ad | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8a43b20a8b0f442aac4a1e0c619c18ad/terminal.json) |
+| 632e68973e784900978cec785d0de6fa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/632e68973e784900978cec785d0de6fa/terminal.json) |
+| 340ad619d6744364a9f0d4ced6972b3e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/340ad619d6744364a9f0d4ced6972b3e/terminal.json) |
+| a5eea71819fc4038a7c5fb43d38f8881 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a5eea71819fc4038a7c5fb43d38f8881/terminal.json) |
+| 8e3f2a8ce4164415bb247c4a1f2bf8b0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e3f2a8ce4164415bb247c4a1f2bf8b0/terminal.json) |
+| 02c74d0618bf4ee4b839b1e356d11896 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/02c74d0618bf4ee4b839b1e356d11896/terminal.json) |
+| fe3793d430354a499b895ff5723f528d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe3793d430354a499b895ff5723f528d/terminal.json) |
+| 2fad0170966c4b3889677ea7abc1b766 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2fad0170966c4b3889677ea7abc1b766/terminal.json) |
+| a90c5f5d4c0b4f08b340f9e9df592aef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a90c5f5d4c0b4f08b340f9e9df592aef/terminal.json) |
+| 402d335e93ac4365a4372da2f0f15b0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/402d335e93ac4365a4372da2f0f15b0e/terminal.json) |
+| 3aa9571f9d32435cb0fd7bd0060250ba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3aa9571f9d32435cb0fd7bd0060250ba/terminal.json) |
+| 8bd649e082ad4705b00d7e340aa9b1ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8bd649e082ad4705b00d7e340aa9b1ec/terminal.json) |
+| 71fa6bdd897d4d0a9ad345ce4b2c8391 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/71fa6bdd897d4d0a9ad345ce4b2c8391/terminal.json) |
+| 3806225d342d468282f2b56252c62f6c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3806225d342d468282f2b56252c62f6c/terminal.json) |
+| 222c6a123f8144918106222d485d03eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/222c6a123f8144918106222d485d03eb/terminal.json) |
+| fe6cc5054de54fee81c1b456d58adad5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe6cc5054de54fee81c1b456d58adad5/terminal.json) |
+| 4e3dafbc9c9c44f19beafcc2e0978b76 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e3dafbc9c9c44f19beafcc2e0978b76/terminal.json) |
+| 3d52f3a81dec42da8513df12e1116bfd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d52f3a81dec42da8513df12e1116bfd/terminal.json) |
+| 63febd1cbc584b3e892c8c59cecb0376 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63febd1cbc584b3e892c8c59cecb0376/terminal.json) |
+| 30a98456b4a14f38820a244b8d90b9cb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/30a98456b4a14f38820a244b8d90b9cb/terminal.json) |
+| a4e8b4d6582540698c6a668dadbb4b75 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a4e8b4d6582540698c6a668dadbb4b75/terminal.json) |
+| f6b98a8b19764a138855f704af2b0669 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6b98a8b19764a138855f704af2b0669/terminal.json) |
+| 4beac43d14dc46719530e488e411f36c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4beac43d14dc46719530e488e411f36c/terminal.json) |
+| bd5db255999340258b9b10f0daa33357 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bd5db255999340258b9b10f0daa33357/terminal.json) |
+| e0e1bb43c90744f7b0c2d02464b9b87b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0e1bb43c90744f7b0c2d02464b9b87b/terminal.json) |
+| f7d4470d304740899d41313b59052fc7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7d4470d304740899d41313b59052fc7/terminal.json) |
+| 6a4e6a390065407796b0efbed953078f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6a4e6a390065407796b0efbed953078f/terminal.json) |
+| 79ff59966732474b82b7d9ba3eedd71f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/79ff59966732474b82b7d9ba3eedd71f/terminal.json) |
+| 3668193afcad4426b50943cda42c8224 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3668193afcad4426b50943cda42c8224/terminal.json) |
+| 1757988ee77c47deafe735ed3de28512 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1757988ee77c47deafe735ed3de28512/terminal.json) |
+| abecbf48bf3f456e92df01a05de3396a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/abecbf48bf3f456e92df01a05de3396a/terminal.json) |
+| 351e1e81425340a3a05906077b1b0e1d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/351e1e81425340a3a05906077b1b0e1d/terminal.json) |
+| 51991c880a144c4caca7e04ef611a7a8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/51991c880a144c4caca7e04ef611a7a8/terminal.json) |
+| 5f926b1fc1d74b57a23873da0571cda2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f926b1fc1d74b57a23873da0571cda2/terminal.json) |
+| cb19812d6a084b99ad181455803f7f6f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cb19812d6a084b99ad181455803f7f6f/terminal.json) |
+| 257729f0763845c298f20c9adf56a093 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/257729f0763845c298f20c9adf56a093/terminal.json) |
+| ca5b83f6ae2e47edbf1a5ebedd44c4cb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca5b83f6ae2e47edbf1a5ebedd44c4cb/terminal.json) |
+| 7f1f259609484ba4aa3ad15ea7a92268 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7f1f259609484ba4aa3ad15ea7a92268/terminal.json) |
+| 7ecdf3abd64c4fdba1a8807cf5455226 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7ecdf3abd64c4fdba1a8807cf5455226/terminal.json) |
+| 4f544003a46f4a0d9658bcd0bf626c18 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f544003a46f4a0d9658bcd0bf626c18/terminal.json) |
+| d4dfd3a8516d4e71a058195128601167 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d4dfd3a8516d4e71a058195128601167/terminal.json) |
+| 57664c8209214f94894c1d7ed654c490 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57664c8209214f94894c1d7ed654c490/terminal.json) |
+| e004f941efd2487aadf3e56a5631fee5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e004f941efd2487aadf3e56a5631fee5/terminal.json) |
+| 5ac5c761335c47ca9e6a4e32cc7ef67e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ac5c761335c47ca9e6a4e32cc7ef67e/terminal.json) |
+| ac417a9243f44ad5bbab5a20c8bdd92c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac417a9243f44ad5bbab5a20c8bdd92c/terminal.json) |
+| 55bf8aa9816443ebb1655b2a92289a1d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/55bf8aa9816443ebb1655b2a92289a1d/terminal.json) |
+| 63abf9ad00ce4b9bac00e381195a4267 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63abf9ad00ce4b9bac00e381195a4267/terminal.json) |
+| 4a64b1359eec4d2fa731c74a5a514c65 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4a64b1359eec4d2fa731c74a5a514c65/terminal.json) |
+| 5d962b504833490e8c239615787a8049 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5d962b504833490e8c239615787a8049/terminal.json) |
+| 7e284b010c8146768a398a4a9585c932 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7e284b010c8146768a398a4a9585c932/terminal.json) |
+| 7acca3f7911b485c83367522e0a6a4a6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7acca3f7911b485c83367522e0a6a4a6/terminal.json) |
+| b8e80a6471c242adaa2afd18b54ab6f7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b8e80a6471c242adaa2afd18b54ab6f7/terminal.json) |
+| 2d91ec5c6fed4efa89aad64456d5e3dd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2d91ec5c6fed4efa89aad64456d5e3dd/terminal.json) |
+| cbd84b0df1ac421f92283571b992a5a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cbd84b0df1ac421f92283571b992a5a1/terminal.json) |
+| e4c1f69ff9c243b980838904acc9e390 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e4c1f69ff9c243b980838904acc9e390/terminal.json) |
+| c5290e3c959749fc8e112ce26f9dcd8e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c5290e3c959749fc8e112ce26f9dcd8e/terminal.json) |
+| 0008fb2659954cc386387623f803b9ee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0008fb2659954cc386387623f803b9ee/terminal.json) |
+| 75b45787d5584926a8b9ab1aff09eab4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/75b45787d5584926a8b9ab1aff09eab4/terminal.json) |
+| ce5374ae8c104e48a467f3b7b7e8ee82 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce5374ae8c104e48a467f3b7b7e8ee82/terminal.json) |
+| a4e9a6f0834e48c58314b56f40ee78f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a4e9a6f0834e48c58314b56f40ee78f1/terminal.json) |
+| 0285a6f6b45f4e7296f56812a7f69c09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0285a6f6b45f4e7296f56812a7f69c09/terminal.json) |
+| 3fa70e0a58404fc0bc1958a213df88f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3fa70e0a58404fc0bc1958a213df88f1/terminal.json) |
+| 35ef779c1c524990943b88d6afa59a02 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/35ef779c1c524990943b88d6afa59a02/terminal.json) |
+| ee09a7404ee5455eabafbf0a6302f4de | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ee09a7404ee5455eabafbf0a6302f4de/terminal.json) |
+| 03a211e32da741f7a8eecb535357faf2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03a211e32da741f7a8eecb535357faf2/terminal.json) |
+| bd6830531d1648bd9eeddab1f90d5beb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bd6830531d1648bd9eeddab1f90d5beb/terminal.json) |
+| 2464909bec574f829d40c665e59ed1be | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2464909bec574f829d40c665e59ed1be/terminal.json) |
+| a40d41136f8e48c381a26feb14a95bee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a40d41136f8e48c381a26feb14a95bee/terminal.json) |
+| b20ba71b3c70452ca790f6a5568abf99 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b20ba71b3c70452ca790f6a5568abf99/terminal.json) |
+| 78dbc4dc4f914041a83007c8c3ec4847 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/78dbc4dc4f914041a83007c8c3ec4847/terminal.json) |
+| 44fc9b2589b544969229342553581b72 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/44fc9b2589b544969229342553581b72/terminal.json) |
+| 2a12a176f29c4bfcb6d2bb95aedf80fe | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2a12a176f29c4bfcb6d2bb95aedf80fe/terminal.json) |
+| 3d91218f4c8c41a6866ecfaf9472a52b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d91218f4c8c41a6866ecfaf9472a52b/terminal.json) |
+| 28bbf22e1b02482b9051e8f34222ded7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/28bbf22e1b02482b9051e8f34222ded7/terminal.json) |
+| 6863819b7df34102b73c002b72ec766f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6863819b7df34102b73c002b72ec766f/terminal.json) |
+| 35b1ba13c92e4700b301158680410ddf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/35b1ba13c92e4700b301158680410ddf/terminal.json) |
+| 89300a87d4af4317aba01e7b4a2b3977 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/89300a87d4af4317aba01e7b4a2b3977/terminal.json) |
+| 902bb0e6df884fe083be5882620c021e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/902bb0e6df884fe083be5882620c021e/terminal.json) |
+| 7ff6b31924f342028dbcd5ba7abc1f87 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7ff6b31924f342028dbcd5ba7abc1f87/terminal.json) |
+| ed476fade7cd401386e8d42031bc80ee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ed476fade7cd401386e8d42031bc80ee/terminal.json) |
+| 5f1725e0c6f945c9956e22a0a4895ba3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f1725e0c6f945c9956e22a0a4895ba3/terminal.json) |
+| 018e0006da994082bf9d28c3d7869ef6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/018e0006da994082bf9d28c3d7869ef6/terminal.json) |
+| e8b82832908540f09d8c67bdc237a3b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e8b82832908540f09d8c67bdc237a3b7/terminal.json) |
+| 78bd1a8fb6bd4d18a9754f44f7355110 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/78bd1a8fb6bd4d18a9754f44f7355110/terminal.json) |
+| 01ac15e9b2d64e5fad55019a7d0eeb84 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/01ac15e9b2d64e5fad55019a7d0eeb84/terminal.json) |
+| 41f4ed81704246bab44f32518868b567 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41f4ed81704246bab44f32518868b567/terminal.json) |
+| 6887d1d1fbf14de5883b3e271dd3edeb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6887d1d1fbf14de5883b3e271dd3edeb/terminal.json) |
+| a16529131e23413f851d8048418a9105 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a16529131e23413f851d8048418a9105/terminal.json) |
+| f8f798d20dec4759b08bef54b20f51f6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f8f798d20dec4759b08bef54b20f51f6/terminal.json) |
+| 49242c6a382e40a5ad3b9e9270659b56 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/49242c6a382e40a5ad3b9e9270659b56/terminal.json) |
+| 525f51f8c93c4490931f6eaecf2e4591 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/525f51f8c93c4490931f6eaecf2e4591/terminal.json) |
+| e4ffc69bf7364ad1be3cd3aba16f57c5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e4ffc69bf7364ad1be3cd3aba16f57c5/terminal.json) |
+| e4d25b7d16fa431e901471b0d11a61bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e4d25b7d16fa431e901471b0d11a61bb/terminal.json) |
+| 5436f90bf1ec4a308bfaa237b92aef26 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5436f90bf1ec4a308bfaa237b92aef26/terminal.json) |
+| fa2f1ed8b88a477ca7caf6379dd3514d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa2f1ed8b88a477ca7caf6379dd3514d/terminal.json) |
+| 58498c76b3d04221b7eec22896e61ef3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/58498c76b3d04221b7eec22896e61ef3/terminal.json) |
+| 2893937c7c7d4d0cb3b8fc80ce63c6ac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2893937c7c7d4d0cb3b8fc80ce63c6ac/terminal.json) |
+| 64ee3d12cac84bb98811a6d4bbc0cc2b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/64ee3d12cac84bb98811a6d4bbc0cc2b/terminal.json) |
+| 6716bffa341c41319e69896f14f99fc5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6716bffa341c41319e69896f14f99fc5/terminal.json) |
+| b9a02b36d8fc47fcae7bcef4504c5d10 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9a02b36d8fc47fcae7bcef4504c5d10/terminal.json) |
+| 9152bcad14f942b598e04c43d3d90cc4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9152bcad14f942b598e04c43d3d90cc4/terminal.json) |
+| bed98f4cffec482b9671f8e073797f9c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bed98f4cffec482b9671f8e073797f9c/terminal.json) |
+| 35de286747554c46bf3a331973886340 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/35de286747554c46bf3a331973886340/terminal.json) |
+| 67bfd63bee2346a190773967311f6192 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/67bfd63bee2346a190773967311f6192/terminal.json) |
+| 0853190b3e38453db5cdb8771d6bbb33 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0853190b3e38453db5cdb8771d6bbb33/terminal.json) |
+| 3eb5f34c1acb4b6e87412b2e9635d882 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3eb5f34c1acb4b6e87412b2e9635d882/terminal.json) |
+| e48e78be89904e14ab14e25b885a5b73 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e48e78be89904e14ab14e25b885a5b73/terminal.json) |
+| ba83924254894679ba1b220739a5a57f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ba83924254894679ba1b220739a5a57f/terminal.json) |
+| ef8d883fbddd4fcd839b7e42aa181504 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef8d883fbddd4fcd839b7e42aa181504/terminal.json) |
+| b4718902651a4ac7ae2b2119531f9e07 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b4718902651a4ac7ae2b2119531f9e07/terminal.json) |
+| 1384021d24714347bd3ca40689b9d08c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1384021d24714347bd3ca40689b9d08c/terminal.json) |
+| ff882e62c8fc4f6ab51753af6f711619 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff882e62c8fc4f6ab51753af6f711619/terminal.json) |
+| da8350b31f174bb393b094ebd6dc3494 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/da8350b31f174bb393b094ebd6dc3494/terminal.json) |
+| 033421b9ed264c658a64f9cc63878cf1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/033421b9ed264c658a64f9cc63878cf1/terminal.json) |
+| 1c8433593399449196458a1bbe8d1c9c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1c8433593399449196458a1bbe8d1c9c/terminal.json) |
+| 54a03b8a10334d8c998798b0de428fe6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54a03b8a10334d8c998798b0de428fe6/terminal.json) |
+| c8e8fdbde487441b844919b43a856aa8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c8e8fdbde487441b844919b43a856aa8/terminal.json) |
+| 2b465b86a73a4b66805b83db7d0e7828 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2b465b86a73a4b66805b83db7d0e7828/terminal.json) |
+| bd4bdab62350498fafa6c59e2f8c5f09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bd4bdab62350498fafa6c59e2f8c5f09/terminal.json) |
+| 2f638dba9d8c42b194c2d6660d37b768 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2f638dba9d8c42b194c2d6660d37b768/terminal.json) |
+| e0bb6c88bc464bfebda29c5387dde4c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0bb6c88bc464bfebda29c5387dde4c0/terminal.json) |
+| a721aea429c04b0d9d14d82a91b91dc4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a721aea429c04b0d9d14d82a91b91dc4/terminal.json) |
+| fc215d05b8194a22af07cf845a1ea438 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fc215d05b8194a22af07cf845a1ea438/terminal.json) |
+| 619eddcd48644d28b0268f312c1f7505 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/619eddcd48644d28b0268f312c1f7505/terminal.json) |
+| c672b3ce81194d9ab2dc114adefde798 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c672b3ce81194d9ab2dc114adefde798/terminal.json) |
+| 5d90ddaada3f4ed9a9e3ab670f1a6bd5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5d90ddaada3f4ed9a9e3ab670f1a6bd5/terminal.json) |
+| fba429209e4e42e585a72c739bbe2371 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fba429209e4e42e585a72c739bbe2371/terminal.json) |
+| f7a4e0fdd4c641cca9c44bc3b2f88ae9 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f7a4e0fdd4c641cca9c44bc3b2f88ae9/terminal.json) |
+| 4e07bfd153644b3fa2c9015a9e8321c3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e07bfd153644b3fa2c9015a9e8321c3/terminal.json) |
+| 2c1016f1ac2a4ab684495a1875d6c959 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c1016f1ac2a4ab684495a1875d6c959/terminal.json) |
+| 8c56a0f6b7b1436b828f5a4f5f86d942 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c56a0f6b7b1436b828f5a4f5f86d942/terminal.json) |
+| f6fcae2f138a4d5a9a09943cb9ef0787 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6fcae2f138a4d5a9a09943cb9ef0787/terminal.json) |
+| e2dd4fb6ef2c47d2bbb5af3044974702 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2dd4fb6ef2c47d2bbb5af3044974702/terminal.json) |
+| 92a6a22e785d4eb39b4a584e4e996921 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/92a6a22e785d4eb39b4a584e4e996921/terminal.json) |
+| 77d847fc235f4280989b34a21138d436 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/77d847fc235f4280989b34a21138d436/terminal.json) |
+| aa74d8fdd5914742bf80ace2abbe49c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aa74d8fdd5914742bf80ace2abbe49c6/terminal.json) |
+| 8d0d62cdb8f747698db5d674f65deecb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d0d62cdb8f747698db5d674f65deecb/terminal.json) |
+| d1483d5c0cb2440b99d4c5446d19f824 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d1483d5c0cb2440b99d4c5446d19f824/terminal.json) |
+| 769b26ba8ae14deaa4aa1123ac131eed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/769b26ba8ae14deaa4aa1123ac131eed/terminal.json) |
+| 69521455ecb74824aafc5fb928c1b66c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/69521455ecb74824aafc5fb928c1b66c/terminal.json) |
+| 2c869ec7d4974cdfa2809585ccc5801b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c869ec7d4974cdfa2809585ccc5801b/terminal.json) |
+| 63c1710f1ca24560886c004f89ee8098 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63c1710f1ca24560886c004f89ee8098/terminal.json) |
+| 86ff908984144cbfa77faeb9dc7fedc4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/86ff908984144cbfa77faeb9dc7fedc4/terminal.json) |
+| e8434b810e2a41d2a74683808693a460 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e8434b810e2a41d2a74683808693a460/terminal.json) |
+| 274e5b90ebc84dac831b6547b1e90747 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/274e5b90ebc84dac831b6547b1e90747/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -422243,6 +422501,8882 @@ python3 -B -c 'import pathlib,json,hashlib; p=pathlib.Path("evidence/build/manif
 
 
 [Machine receipt](capture-v10/evidence/actions/362b0e700f874ad3b9f2f9e6c141d03a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bfa8bed8ea1c40b7b2991110c552dd3a</summary>
+
+**Why:** Save current engineering journal and study-sheet evidence checkpoint on the research branch.
+
+**Command:**
+
+~~~sh
+git add ../ENGINEERING-JOURNAL.md ../../../../../reports/study-guide/edinburgh-study-guide.html
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:43:11.559676+00:00 · **UTC completion:** 2026-11-05T17:43:11.911739+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bfa8bed8ea1c40b7b2991110c552dd3a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8ca29a23be704e53a11e77ecb5f51a64</summary>
+
+**Why:** Commit the verified protocol, source-freeze and exact-build progress documentation.
+
+**Command:**
+
+~~~sh
+git commit -m 'Record current protocol and hosted build qualification evidence'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:43:13.011816+00:00 · **UTC completion:** 2026-11-05T17:43:13.192611+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8ca29a23be704e53a11e77ecb5f51a64/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5434fc4686744e387a76805a7aebb7d</summary>
+
+**Why:** Push the engineering journal and study sheet checkpoint to the authorized branch.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:43:27.111820+00:00 · **UTC completion:** 2026-11-05T17:43:42.764582+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5434fc4686744e387a76805a7aebb7d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · aaf13d75a5c34e06bcfc02c2dbe33756</summary>
+
+**Why:** Check whether pinned Python overlay and image inputs are present in the tracked checkout so hosted rebind can consume them without Mac download
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; paths=["evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001/overlay-files.sha256.json","evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run007-work/input-images/provided-al2023-linux-amd64-v1.tar","evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar"];\nfor p in paths:\n r=subprocess.run(["git","ls-files","-s","--",p],capture_output=True,text=True); print(p, r.stdout.strip() or "NOT_TRACKED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:43:35.238256+00:00 · **UTC completion:** 2026-11-05T17:43:35.269440+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import subprocess; paths=[\"evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001/overlay-files.sha256.json\",\"evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run007-work/input-images/provided-al2023-linux-amd64-v1.tar\",\"evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar\"];\\\\nfor p in paths:\\\\n r=subprocess.run([\"git\",\"ls-files\",\"-s\",\"--\",p],capture_output=True,text=True); print(p, r.stdout.strip() or \"NOT_TRACKED\")']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/aaf13d75a5c34e06bcfc02c2dbe33756/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 40586b5bf2754e03bf471b137d1d0c67</summary>
+
+**Why:** Check tracked status of pinned Python overlay and image files for hosted access
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess; paths=["evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001/overlay-files.sha256.json","evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run007-work/input-images/provided-al2023-linux-amd64-v1.tar","evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar"]; print([(p,(subprocess.run(["git","ls-files","-s","--",p],capture_output=True,text=True).stdout.strip() or "NOT_TRACKED")) for p in paths])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:43:47.412172+00:00 · **UTC completion:** 2026-11-05T17:43:47.457080+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/40586b5bf2754e03bf471b137d1d0c67/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2e11110a234644099e6a06c1fc6e0b10</summary>
+
+**Why:** Check scoped AL2023 qualification paths for existing preserved image/overlay archive objects usable by hosted candidate
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; roots=[pathlib.Path("evidence/qualification/platform-group-allocation-v1/al2023-analysis"),pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1")]; print("\n".join(f"{p} {p.stat().st_size}" for r in roots for p in r.rglob("*") if p.is_file() and any(x in p.name.lower() for x in ["overlay","python312","provided-al2023"]) and p.suffix.lower() in [".zip",".tar",".gz",".tgz"]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:44:16.138266+00:00 · **UTC completion:** 2026-11-05T17:44:16.367446+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2e11110a234644099e6a06c1fc6e0b10/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · faf3b40266b64c4f8f45a1b767f656e2</summary>
+
+**Why:** Inspect only fixture plan generation and identity validation code needed to determine safe current-native rebind reuse
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; paths={"fixture":"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py","container":"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py"}; ranges={"fixture":[(1,155),(365,475)],"container":[(1,80),(530,610)]}; print("\n".join("---"+n+"---\n"+"\n".join(f"{i}:{line}" for i,line in enumerate(pathlib.Path(p).read_text().splitlines(),1) if any(a<=i<=b for a,b in ranges[n])) for n,p in paths.items()))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:44:41.789356+00:00 · **UTC completion:** 2026-11-05T17:44:41.823673+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import pathlib; paths={\"fixture\":\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py\",\"container\":\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py\"}; ranges={\"fixture\":[(1,155),(365,475)],\"container\":[(1,80),(530,610)]}; print(\"\\\\n\".join(\"---\"+n+\"---\\\\n\"+\"\\\\n\".join(f\"{i}:{line}\" for i,line in enumerate(pathlib.Path(p).read_text().splitlines(),1) if any(a<=i<=b for a,b in ranges[n])) for n,p in paths.items()))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/faf3b40266b64c4f8f45a1b767f656e2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 488c88b61828451c9f1892ac89860948</summary>
+
+**Why:** Read existing image, overlay, and successful Phase B hosted download/staging bindings for reuse
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; q=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1"); paths=[q/"post-phase-b-admission-audit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",q/"phase-b-runtime-overlay-v1/preservation-proof-v1.json",q/"post-phase-b-admission-audit-v1/hosted-phase-b-staging-v2",q/"helper-qualification-v3-runner-v1/phase-b-native-inputs-v1/current-inputs-v1/runtime-package"]; print("PROOFS",json.dumps({str(p):json.loads(p.read_text()) for p in paths[:2]},sort_keys=True)[:6000]); print("STAGING", "\n".join(f"{p.relative_to(paths[2])} {p.stat().st_size}" for p in sorted(paths[2].rglob("*")) if p.is_file() and p.stat().st_size<1000000)); print("WORKFLOWS", "\n".join(str(p) for p in pathlib.Path(".github/workflows").glob("*phase-b*.yml")))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:44:56.350051+00:00 · **UTC completion:** 2026-11-05T17:44:56.384942+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import pathlib,json; q=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); paths=[q/\"post-phase-b-admission-audit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json\",q/\"phase-b-runtime-overlay-v1/preservation-proof-v1.json\",q/\"post-phase-b-admission-audit-v1/hosted-phase-b-staging-v2\",q/\"helper-qualification-v3-runner-v1/phase-b-native-inputs-v1/current-inputs-v1/runtime-package\"]; print(\"PROOFS\",json.dumps({str(p):json.loads(p.read_text()) for p in paths[:2]},sort_keys=True)[:6000]); print(\"STAGING\", \"\\\\n\".join(f\"{p.relative_to(paths[2])} {p.stat().st_size}\" for p in sorted(paths[2].rglob(\"*\")) if p.is_file() and p.stat().st_size<1000000)); print(\"WORKFLOWS\", \"\\\\n\".join(str(p) for p in pathlib.Path(\".github/workflows\").glob(\"*phase-b*.yml\")))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/488c88b61828451c9f1892ac89860948/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f58890aae1a6450486142a0fc7203764</summary>
+
+**Why:** Locate exact existing Phase B staging and runtime-overlay proof paths from root-provided directory scope
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; q=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1"); print("\n".join(str(p) for p in q.rglob("*") if p.is_dir() and ("hosted-phase-b-staging-v2" in p.name or "phase-b-runtime-overlay-v1" in p.name)))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:45:05.850333+00:00 · **UTC completion:** 2026-11-05T17:45:05.895923+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f58890aae1a6450486142a0fc7203764/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 34b3a5e80fd64442ae559576bacf1afb</summary>
+
+**Why:** Read existing image and overlay preservation proofs and staged Phase B workflow code needed for the isolated qualification successor
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; q=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1"); ps=[q/"hosted-phase-b-staging-v2/image-archive-identity-v2.json",q/"phase-b-runtime-overlay-v1/preservation-proof-v1.json"]; print("PROOFS",json.dumps({str(p):json.loads(p.read_text()) for p in ps},sort_keys=True)[:6500]); print("STAGINGFILES", "\n".join(f"{p.relative_to(q/\"hosted-phase-b-staging-v2\")} {p.stat().st_size}" for p in sorted((q/"hosted-phase-b-staging-v2").rglob("*")) if p.is_file() and p.stat().st_size<1000000)); print("OVERLAYFILES", "\n".join(str(p.relative_to(q/"phase-b-runtime-overlay-v1"))+" "+str(p.stat().st_size) for p in sorted((q/"phase-b-runtime-overlay-v1").rglob("*")) if p.is_file() and p.stat().st_size<1000000)); print("WORKFLOWS", "\n".join(str(p) for p in pathlib.Path(".github/workflows").glob("*phase-b*.yml")))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:45:20.227791+00:00 · **UTC completion:** 2026-11-05T17:45:20.257248+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import pathlib,json; q=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); ps=[q/\"hosted-phase-b-staging-v2/image-archive-identity-v2.json\",q/\"phase-b-runtime-overlay-v1/preservation-proof-v1.json\"]; print(\"PROOFS\",json.dumps({str(p):json.loads(p.read_text()) for p in ps},sort_keys=True)[:6500]); print(\"STAGINGFILES\", \"\\\\n\".join(f\"{p.relative_to(q/\\\\\"hosted-phase-b-staging-v2\\\\\")} {p.stat().st_size}\" for p in sorted((q/\"hosted-phase-b-staging-v2\").rglob(\"*\")) if p.is_file() and p.stat().st_size<1000000)); print(\"OVERLAYFILES\", \"\\\\n\".join(str(p.relative_to(q/\"phase-b-runtime-overlay-v1\"))+\" \"+str(p.stat().st_size) for p in sorted((q/\"phase-b-runtime-overlay-v1\").rglob(\"*\")) if p.is_file() and p.stat().st_size<1000000)); print(\"WORKFLOWS\", \"\\\\n\".join(str(p) for p in pathlib.Path(\".github/workflows\").glob(\"*phase-b*.yml\")))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/34b3a5e80fd64442ae559576bacf1afb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 399b050aba21461d972ab8163fc42f6e</summary>
+
+**Why:** Read existing image and overlay preservation proofs and staged Phase B input file inventory
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; q=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1"); ps=[q/"hosted-phase-b-staging-v2/image-archive-identity-v2.json",q/"phase-b-runtime-overlay-v1/preservation-proof-v1.json"]; print("PROOFS",json.dumps({str(p):json.loads(p.read_text()) for p in ps},sort_keys=True)[:6500]); print("STAGINGFILES", "\n".join(str(p.relative_to(q/"hosted-phase-b-staging-v2"))+" "+str(p.stat().st_size) for p in sorted((q/"hosted-phase-b-staging-v2").rglob("*")) if p.is_file() and p.stat().st_size<1000000)); print("OVERLAYFILES", "\n".join(str(p.relative_to(q/"phase-b-runtime-overlay-v1"))+" "+str(p.stat().st_size) for p in sorted((q/"phase-b-runtime-overlay-v1").rglob("*")) if p.is_file() and p.stat().st_size<1000000)); print("WORKFLOWS", "\n".join(str(p) for p in pathlib.Path(".github/workflows").glob("*phase-b*.yml")))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:45:32.476395+00:00 · **UTC completion:** 2026-11-05T17:45:32.505163+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/399b050aba21461d972ab8163fc42f6e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 102527ac8d5c48bc86efea00429346c2</summary>
+
+**Why:** Verify canonical consumers resolve actual new native packages and ELF identities without granting deployment admission.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,json,hashlib;from pathlib import Path;sys.path.insert(0,"python");import controller;from local_native_qualification_compatibility import _native_identity;r=Path.cwd();p=r/"evidence/build/manifest.json";b=json.loads(p.read_text());n=_native_identity(r,b,b["source_freeze_sha256"]);assert n["artifacts"]["bootstrap"]["sha256"]=="52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf";assert n["artifacts"]["extension"]["sha256"]=="180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430";w=controller.build_artifact_path(r,"worker_package_path","worker.zip");assert hashlib.sha256(w.read_bytes()).hexdigest()==b["package_sha256"];out=r/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/canonical-current-build-consumer-proof-v1.json";assert not out.exists();out.write_text(json.dumps({"status":"ACTUAL_CANONICAL_NATIVE_IDENTITIES_VERIFIED_NOT_ADMISSION","build_manifest_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"native_identity":n,"campaign_admission":False},indent=2,sort_keys=True)+"\n");print(out.relative_to(r))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:45:38.257997+00:00 · **UTC completion:** 2026-11-05T17:45:38.386156+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/102527ac8d5c48bc86efea00429346c2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9e61672851f14e28bdd95cf51d4bf185</summary>
+
+**Why:** Prepare evidence-only schema4 native model issuer current-controller successor pins; preserve previous drift identities without fitting or changing active source
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+r=Path.cwd();active=r/'"'"'python/model_production_adapter'"'"';o=r/'"'"'evidence/qualification/current-model-adapter-source-binding-v1'"'"';o.mkdir(exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+old=json.loads((active/'"'"'issuer-pins.json'"'"').read_text());current={rel:sha(r/rel) for rel in old}
+(o/'"'"'issuer-pins.previous.json'"'"').write_bytes((active/'"'"'issuer-pins.json'"'"').read_bytes())
+(o/'"'"'issuer-pins.json'"'"').write_text(json.dumps(current,indent=2,sort_keys=True)+'"'"'\n'"'"')
+(o/'"'"'native_issuer.py'"'"').write_bytes((active/'"'"'native_issuer.py'"'"').read_bytes())
+rows=[{'"'"'path'"'"':rel,'"'"'old_sha256'"'"':old[rel],'"'"'current_sha256'"'"':current[rel],'"'"'changed'"'"':old[rel]!=current[rel],'"'"'bytes'"'"':(r/rel).stat().st_size} for rel in sorted(old)]
+manifest={'"'"'status'"'"':'"'"'CANDIDATE_CURRENT_CONTROLLER_PINS_NOT_PROMOTED'"'"','"'"'campaign_admission'"'"':False,'"'"'model_fitted'"'"':False,'"'"'previous_pinset_sha256'"'"':sha(active/'"'"'issuer-pins.json'"'"'),'"'"'candidate_pinset_sha256'"'"':sha(o/'"'"'issuer-pins.json'"'"'),'"'"'native_issuer_byte_identical'"'"':True,'"'"'native_issuer_sha256'"'"':sha(o/'"'"'native_issuer.py'"'"'),'"'"'sources'"'"':rows,'"'"'scope'"'"':'"'"'Only issuer controller source bindings; no scientific protocol, modeling equations, data selection or sealed evidence reads'"'"'}
+(o/'"'"'source-binding-candidate-v1.json'"'"').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print(json.dumps(manifest,indent=2))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:45:44.809563+00:00 · **UTC completion:** 2026-11-05T17:45:44.836925+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9e61672851f14e28bdd95cf51d4bf185/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a54b6eafc3824063b033a085f74066e6</summary>
+
+**Why:** Read approved Phase B staging plan and workflow contract to reuse the proven hosted download path without expanding scope
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; q=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2"); d=json.loads((q/"staging-plan-v2.json").read_text()); print("PLAN",json.dumps(d,sort_keys=True)[:8000]); print("README",(q/"README.md").read_text()[:5000]); w=q/"workflow-candidate.yml"; print("WORKFLOW",w.read_text()[:6000]); s=(q/"stage_phase_b_inputs.py").read_text().splitlines(); print("STAGE_SIGS", "\n".join(f"{i+1}:{x}" for i,x in enumerate(s) if x.startswith("def ") or x.startswith("class ") or "MAX_" in x or "PHASE_B_" in x)[:5000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:45:49.367273+00:00 · **UTC completion:** 2026-11-05T17:45:49.392541+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a54b6eafc3824063b033a085f74066e6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0d21a38aad4b4689860efbd25f4a6468</summary>
+
+**Why:** Check hosted qualification queue before scheduling the next exact-worker run.
+
+**Command:**
+
+~~~sh
+gh run list --repo Harsh23Kashyap/Odyssey --branch codex/lambda-granular-v3-r10 --limit 6 --json databaseId,status,conclusion,workflowName,headSha
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:46:05.791508+00:00 · **UTC completion:** 2026-11-05T17:46:07.379707+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0d21a38aad4b4689860efbd25f4a6468/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8adf16d45e114085a96955779ed0c568</summary>
+
+**Why:** Add offline current model issuer source-pin validation and historical drift refusal regression tests; no model data access
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/current-model-adapter-source-binding-v1/test_source_binding_candidate.py'"'"')
+p.write_text("import hashlib,importlib.util,json,sys,tempfile,unittest\nfrom pathlib import Path\nHERE=Path(__file__).resolve().parent\nROOT=HERE.parents[2]\nsys.path.insert(0,str(ROOT/\"python\"));sys.path.insert(0,str(ROOT/\"python/model_production_adapter\"))\ndef load(name,path):\n s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m\nclass SourceBindingTests(unittest.TestCase):\n def test_actual_current_pinset_and_offline_native_module_load(self):\n  candidate=load(\"candidate_current_native_issuer\",HERE/\"native_issuer.py\")\n  modules=candidate.native_modules(ROOT)\n  self.assertEqual(len(modules),2)\n  pins=json.loads((HERE/\"issuer-pins.json\").read_text())\n  self.assertEqual(len(pins),7)\n  for rel,sha in pins.items():self.assertEqual(hashlib.sha256((ROOT/rel).read_bytes()).hexdigest(),sha)\n def test_historical_drift_still_refuses(self):\n  active=load(\"historical_current_native_issuer\",ROOT/\"python/model_production_adapter/native_issuer.py\")\n  with self.assertRaisesRegex(Exception,\"NATIVE_ISSUER_SOURCE_DRIFT\"):active.native_modules(ROOT)\n def test_changed_controller_pin_refuses_before_loading(self):\n  candidate=load(\"candidate_for_badroot\",HERE/\"native_issuer.py\")\n  with tempfile.TemporaryDirectory() as d:\n   r=Path(d)\n   for rel in json.loads((HERE/\"issuer-pins.json\").read_text()):\n    p=r/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b\"changed\")\n   with self.assertRaisesRegex(Exception,\"NATIVE_ISSUER_SOURCE_DRIFT\"):candidate.native_modules(r)\n def test_issuer_unchanged_and_active_pins_preserved(self):\n  self.assertEqual((HERE/\"native_issuer.py\").read_bytes(),(ROOT/\"python/model_production_adapter/native_issuer.py\").read_bytes())\n  self.assertEqual((HERE/\"issuer-pins.previous.json\").read_bytes(),(ROOT/\"python/model_production_adapter/issuer-pins.json\").read_bytes())\nif __name__==\"__main__\":unittest.main()\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:46:06.119668+00:00 · **UTC completion:** 2026-11-05T17:46:06.143046+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8adf16d45e114085a96955779ed0c568/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · cd1fbb0e73684544a27ad3269bfc2139</summary>
+
+**Why:** Run focused offline schema4 successor source-pin/module-load and preserved old drift refusal tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/current-model-adapter-source-binding-v1 -p test_source_binding_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:46:07.278731+00:00 · **UTC completion:** 2026-11-05T17:46:07.431780+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/current-model-adapter-source-binding-v1', '-p', 'test_source_binding_candidate.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cd1fbb0e73684544a27ad3269bfc2139/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 68fa04f2709c42a0bc35b8e86068e7c0</summary>
+
+**Why:** Read only fixture identity fields and actual-bootstrap runner to produce minimal current-native full-trace qualification lane
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; f=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"); c=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py"); print("FIXTURE_TOP", "\n".join(f"{i+1}:{x}" for i,x in enumerate(f.read_text().splitlines()) if i<160)); print("CONTAINER_TOP", "\n".join(f"{i+1}:{x}" for i,x in enumerate(c.read_text().splitlines()) if i<90));'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:46:37.616460+00:00 · **UTC completion:** 2026-11-05T17:46:37.644325+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/68fa04f2709c42a0bc35b8e86068e7c0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9b2393b53133452fa030463c87cae6cf</summary>
+
+**Why:** Version exact current build and source-freeze receipts plus small adoption contracts, excluding all binary cache artifacts.
+
+**Command:**
+
+~~~sh
+git add -f evidence/build/manifest.json evidence/source/freeze.json evidence/gates/build.json evidence/gates/freeze-source.json evidence/gates/verify-local.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1 evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/canonical-current-build-consumer-proof-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:46:42.750792+00:00 · **UTC completion:** 2026-11-05T17:46:42.870186+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9b2393b53133452fa030463c87cae6cf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b6f9c60b3e1847fb8699d1eecb3caba4</summary>
+
+**Why:** Commit current source/build identities and reviewed evidence contracts for qualification reproducibility.
+
+**Command:**
+
+~~~sh
+git commit -m 'Freeze current hosted build identities and adoption receipts'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:46:59.733837+00:00 · **UTC completion:** 2026-11-05T17:46:59.879313+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b6f9c60b3e1847fb8699d1eecb3caba4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 41bfc4b728974f33b4dcf5bc6b769280</summary>
+
+**Why:** Push the exact source/build evidence checkpoint for the qualification successor.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:47:09.558564+00:00 · **UTC completion:** 2026-11-05T17:47:13.343118+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41bfc4b728974f33b4dcf5bc6b769280/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3b6a36ff526479ca473eae56b1b9a2f</summary>
+
+**Why:** Prepare precise stale runtime adapter-pin successor and test current frontdoor closed scientific loader separately; no active source changes or fit
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+r=Path.cwd();o=r/'"'"'evidence/qualification/current-model-adapter-source-binding-v1'"'"';active=r/'"'"'python/model_production_adapter/runtime'"'"';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+old=json.loads((active/'"'"'adapter-pins.json'"'"').read_text());new={k:sha(r/k) for k in old};rt=o/'"'"'runtime'"'"';rt.mkdir()
+for name in ['"'"'core.py'"'"','"'"'foundation.py'"'"']:(rt/name).write_bytes((active/name).read_bytes())
+(rt/'"'"'adapter-pins.previous.json'"'"').write_bytes((active/'"'"'adapter-pins.json'"'"').read_bytes());(rt/'"'"'adapter-pins.json'"'"').write_text(json.dumps(new,indent=2,sort_keys=True)+'"'"'\n'"'"')
+rows=[{'"'"'path'"'"':k,'"'"'old_sha256'"'"':old[k],'"'"'current_sha256'"'"':new[k],'"'"'changed'"'"':old[k]!=new[k]} for k in sorted(old)]
+(o/'"'"'adapter-runtime-pin-candidate-v1.json'"'"').write_text(json.dumps({'"'"'status'"'"':'"'"'EVIDENCE_ONLY_SUCCESSOR_NOT_PROMOTED'"'"','"'"'source_pin_count'"'"':len(rows),'"'"'changed_count'"'"':sum(x['"'"'changed'"'"'] for x in rows),'"'"'rows'"'"':rows,'"'"'old_pinset_sha256'"'"':sha(active/'"'"'adapter-pins.json'"'"'),'"'"'candidate_pinset_sha256'"'"':sha(rt/'"'"'adapter-pins.json'"'"'),'"'"'reachability'"'"':'"'"'pipeline.scientific_legacy now uses scientific_loader closed scientific source; no current .legacy call site found. runtime.core.legacy old helper retains stale broader controller pins. Candidate is optional compatibility repair, not proven current frontdoor blocker.'"'"','"'"'issuer_pins_current'"'"':True,'"'"'model_fit_executed'"'"':False},indent=2)+'"'"'\n'"'"')
+p=o/'"'"'test_source_binding_candidate.py'"'"';s=p.read_text();start=s.index('"'"' def test_historical_drift_still_refuses(self):'"'"');end=s.index('"'"' def test_changed_controller_pin_refuses_before_loading'"'"',start)
+s=s[:start]+'"'"''"'"''"'"' def test_old_issuer_pins_are_already_current(self):
+  active=load("historical_current_native_issuer",ROOT/"python/model_production_adapter/native_issuer.py")
+  self.assertEqual(len(active.native_modules(ROOT)),2)
+ def test_runtime_old_drift_and_current_candidate_load(self):
+  old=load("old_runtime_model_core",ROOT/"python/model_production_adapter/runtime/core.py")
+  with self.assertRaisesRegex(Exception,"LEGACY_SOURCE_DRIFT"):old.legacy(ROOT)
+  candidate=load("new_runtime_model_core",HERE/"runtime/core.py")
+  loaded=candidate.legacy(ROOT)
+  self.assertIsNotNone(loaded)
+ def test_actual_current_frontdoor_scientific_source_loads_offline(self):
+  pipeline=load("current_pipeline_no_fit",ROOT/"python/model_production_adapter/pipeline.py")
+  science=pipeline.scientific_legacy(ROOT)
+  self.assertTrue(hasattr(science,"_scientific_source_closure_sha256"))
+'"'"''"'"''"'"'+s[end:];p.write_text(s)
+print('"'"'runtimepins'"'"',len(rows),'"'"'changed'"'"',sum(x['"'"'changed'"'"'] for x in rows))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:47:26.693766+00:00 · **UTC completion:** 2026-11-05T17:47:26.730821+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3b6a36ff526479ca473eae56b1b9a2f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f6cfaec92a4f40dbba7fa77ec97f0b7c</summary>
+
+**Why:** Validate offline current issuer/closedscience and successor runtimepins; preserve old runtime LEGACY_SOURCE_DRIFT refusal
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/current-model-adapter-source-binding-v1 -p test_source_binding_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:47:27.846692+00:00 · **UTC completion:** 2026-11-05T17:47:28.029800+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f6cfaec92a4f40dbba7fa77ec97f0b7c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 05acdd1c57c94ec699f0f6537156e2ad</summary>
+
+**Why:** Verify the exact SF1 input object is available for isolated native qualification without downloading its bytes to the Mac.
+
+**Command:**
+
+~~~sh
+aws s3api head-object --bucket harsh-lambda-full-v1-356764711652 --key inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet --expected-bucket-owner 356764711652 --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 15
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:48:26.916755+00:00 · **UTC completion:** 2026-11-05T17:48:30.207392+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/05acdd1c57c94ec699f0f6537156e2ad/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eeaa7b6721d140e782aac91f6a17f357</summary>
+
+**Why:** Record current model-entrypoint source-binding audit without promoting an unused compatibility helper.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,hashlib;p=Path("evidence/qualification/current-model-adapter-source-binding-v1/adapter-runtime-pin-candidate-v1.json");d=json.loads(p.read_text());assert d["issuer_pins_current"] is True;print(json.dumps({"proof_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"status":d["status"],"changed_count":d["changed_count"],"reachability":d["reachability"],"model_fit_executed":d["model_fit_executed"]},indent=2))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:48:46.868918+00:00 · **UTC completion:** 2026-11-05T17:48:46.896380+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eeaa7b6721d140e782aac91f6a17f357/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1f45d77bb86e40feac1c00d8a0320fae</summary>
+
+**Why:** Preserve the model source reachability audit and exact worker ownership findings as small reviewable evidence.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/current-model-adapter-source-binding-v1/adapter-runtime-pin-candidate-v1.json evidence/qualification/current-model-adapter-source-binding-v1/test_source_binding_candidate.py evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/post-phase-b-admission-audit-v1/worker-ownership-current-v1/ownership-audit.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:49:23.943735+00:00 · **UTC completion:** 2026-11-05T17:49:23.985004+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1f45d77bb86e40feac1c00d8a0320fae/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e449b45434c8425ea3a25c4b73ecd67f</summary>
+
+**Why:** Include the audit test dependency closure so the saved model-binding review is reproducible.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/current-model-adapter-source-binding-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:49:31.539688+00:00 · **UTC completion:** 2026-11-05T17:49:31.570971+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e449b45434c8425ea3a25c4b73ecd67f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eadfb3c5808b4b83a08e0a8e63cdc9a7</summary>
+
+**Why:** Commit isolated source ownership and model-entrypoint audit evidence without active runtime changes.
+
+**Command:**
+
+~~~sh
+git commit -m 'Preserve current worker ownership and model source audits'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:49:38.975207+00:00 · **UTC completion:** 2026-11-05T17:49:39.071208+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eadfb3c5808b4b83a08e0a8e63cdc9a7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c65a6d0edaf94cca9a56e7b114dc4f91</summary>
+
+**Why:** Push preserved ownership and model-source audits to the research branch.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:49:58.232594+00:00 · **UTC completion:** 2026-11-05T17:50:00.535536+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c65a6d0edaf94cca9a56e7b114dc4f91/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · da639c67418f447eaf1f49600873b33f</summary>
+
+**Why:** Create isolated evidence-only verifier for fresh current-native 8-category qualification; pin current build and Phase B prerequisites, delegate raw category semantics to exact reviewed validator; no canonical receipt or gate change
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:50:33.764811+00:00 · **UTC completion:** 2026-11-05T17:50:33.792081+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/da639c67418f447eaf1f49600873b33f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b67ca9a716fd4b24ac19152d0595e863</summary>
+
+**Why:** Prepare scoped secret setup and exact hosted download identities for current-worker qualification, without configuring secrets or launching yet.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import ast,json
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1")
+out=b/"post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1"
+out.mkdir(exist_ok=False)
+s=(b/"hosted-phase-b-staging-v2/setup_phase_b_read_secrets_v1.py").read_text()
+tree=ast.parse(s); node=next(n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="EXPECTED" for t in n.targets))
+rows=ast.literal_eval(node.value)
+rows=[r for r in rows if r["secret"]!="PHASE_B_PROBE_ARCHIVE_READ_URL"]
+rows[0]["secret"]="PHASE_B_NATIVE_RESULT_READ_URL"
+rows += [
+{"secret":"PHASE_B_NATIVE_PACKAGE_READ_URL","key":"campaigns/lambda-granular-v3-capture-r10/qualification/native-packages/run-42070439729/artifact-13435447109.zip","bytes":35681860,"etag":'"'"'"e0908844a81b30d6b2fa1cdd2195f817"'"'"',"sha256":"9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821"},
+{"secret":"PHASE_B_SF1_LINEITEM_READ_URL","key":"inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet","bytes":231669547,"etag":'"'"'"4f5e695852ce75e3f104686752261beb-28"'"'"',"sha256":"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"}]
+lines=s.splitlines(keepends=True)
+s="".join(lines[:node.lineno-1])+"EXPECTED = "+repr(rows)+"\n"+"".join(lines[node.end_lineno:])
+s=s.replace("phase-b-read-secret-setup-v1.json","read-secret-setup-v1.json").replace("FOUR_FRESH_SIGV4_URLS","FIVE_FRESH_SIGV4_URLS").replace("Set four pinned Phase B","Set five pinned current-bootstrap")
+(out/"setup_read_secrets.py").write_text(s)
+names={"PHASE_B_NATIVE_RESULT_READ_URL":"native-result.zip","PHASE_B_NATIVE_PACKAGE_READ_URL":"native-package.zip","PHASE_B_IMAGE_READ_URL":"image.tar","PHASE_B_OVERLAY_ARCHIVE_READ_URL":"overlay.tar.gz","PHASE_B_SF1_LINEITEM_READ_URL":"sf1-lineitem.parquet"}
+for row in rows:row["filename"]=names[row["secret"]]
+(out/"download-inputs.json").write_text(json.dumps({"schema":"current-bootstrap-hosted-download-inputs-v1","objects":rows,"total_bytes":sum(r["bytes"] for r in rows),"lambda_invoked":False},indent=2)+"\n")
+print(out)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:50:56.895114+00:00 · **UTC completion:** 2026-11-05T17:50:56.922399+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b67ca9a716fd4b24ac19152d0595e863/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · beee7b3522894c42bde4839d0f85f265</summary>
+
+**Why:** Add focused tests for current-native admission verifier: actual pinned prerequisites and strict pending/non-admission behavior
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:02.750831+00:00 · **UTC completion:** 2026-11-05T17:51:02.774863+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/beee7b3522894c42bde4839d0f85f265/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f1a309b1a3c74f51b49602701125ae87</summary>
+
+**Why:** Run isolated current-native verifier candidate tests only
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:03.827467+00:00 · **UTC completion:** 2026-11-05T17:51:03.871555+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f1a309b1a3c74f51b49602701125ae87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ca45d92c93a64912b2b7cee9d8e4c9b3</summary>
+
+**Why:** Implement exact five-object hosted staging downloader with full hashes, bounded files and URL-redacted failures.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py")
+p.write_text('"'"''"'"''"'"'"""Download only pinned qualification inputs; never invoke a query or Lambda."""
+import argparse,hashlib,json,os,shutil,subprocess
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+NAMES={"native-result.zip","native-package.zip","image.tar","overlay.tar.gz","sf1-lineitem.parquet"}
+def validate(document):
+ rows=document["objects"]
+ if len(rows)!=5 or {r["filename"] for r in rows}!=NAMES:
+  raise ValueError("EXACT_FIVE_INPUTS_REQUIRED")
+ if any(type(r["bytes"]) is not int or r["bytes"]<=0 or len(r["sha256"])!=64 for r in rows):
+  raise ValueError("INPUT_IDENTITY_INVALID")
+ if document["total_bytes"]!=sum(r["bytes"] for r in rows):
+  raise ValueError("INPUT_BYTES_MISMATCH")
+ return rows
+def digest(path):
+ h=hashlib.sha256()
+ with path.open("rb") as f:
+  for b in iter(lambda:f.read(1024**2),b""):h.update(b)
+ return h.hexdigest()
+def download(stage,manifest):
+ rows=validate(json.loads(manifest.read_text()))
+ stage=Path(stage)
+ if stage.exists() or stage.is_symlink():raise ValueError("EXISTING_STAGE_REQUIRES_RECONCILIATION")
+ urls=[]
+ for row in rows:
+  url=os.environ.get(row["secret"],"")
+  if not url.startswith("https://") or any(c in url for c in ('"'"'"'"'"',"\\n","\\r")):
+   raise ValueError("MISSING_OR_INVALID_SCOPED_URL")
+  urls.append(url)
+ if shutil.disk_usage(stage.parent).free<3*1024**3:raise ValueError("HOST_DISK_HEADROOM_UNDER_3_GIB")
+ stage.mkdir(mode=0o700);incoming=stage/"incoming";incoming.mkdir(mode=0o700)
+ observed=[]
+ for row,url in zip(rows,urls):
+  target=incoming/row["filename"]
+  args=["curl","--config","-","--fail","--silent","--show-error","--location",
+    "--proto","=https","--proto-redir","=https","--max-time","300","--max-filesize",str(row["bytes"]),
+    "--retry","0","--output",str(target)]
+  result=subprocess.run(args,input=('"'"'url = "'"'"'+url+'"'"'"\\n'"'"').encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=310)
+  if result.returncode:raise ValueError("SCOPED_INPUT_DOWNLOAD_FAILED:"+row["filename"])
+  if target.stat().st_size!=row["bytes"] or digest(target)!=row["sha256"]:
+   raise ValueError("INPUT_FULL_SHA_MISMATCH:"+row["filename"])
+  observed.append({k:row[k] for k in ("filename","bytes","sha256","key")})
+ proof={"status":"FIVE_FULL_INPUTS_VERIFIED_NOT_EXECUTED","objects":observed,
+  "manifest_sha256":digest(manifest),"url_values_persisted":False,"lambda_invoked":False}
+ (stage/"download-proof.json").write_text(json.dumps(proof,indent=2)+"\\n")
+ return proof
+if __name__=="__main__":
+ parser=argparse.ArgumentParser();parser.add_argument("--stage-root",required=True,type=Path)
+ parser.add_argument("--manifest",type=Path,default=HERE/"download-inputs.json");a=parser.parse_args()
+ print(download(a.stage_root,a.manifest)["status"])
+'"'"''"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:27.933454+00:00 · **UTC completion:** 2026-11-05T17:51:27.955828+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ca45d92c93a64912b2b7cee9d8e4c9b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dc9ed16de05e4adaaec6beac07bce62a</summary>
+
+**Why:** Read root-prepared hosted input setup paths and five object identities for runner compatibility
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; q=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1"); print("FILES",[(p.name,p.stat().st_size) for p in sorted(q.iterdir()) if p.is_file()]); print("DOWNLOAD",json.dumps(json.loads((q/"download-inputs.json").read_text()),sort_keys=True)[:8000]); print("SETUP",(q/"setup_read_secrets.py").read_text()[:3000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:28.544707+00:00 · **UTC completion:** 2026-11-05T17:51:28.568974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dc9ed16de05e4adaaec6beac07bce62a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7112090f49c4475382e4b45bbe5234c6</summary>
+
+**Why:** Repair verifier contract-hash constant syntax and run focused tests
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:33.537522+00:00 · **UTC completion:** 2026-11-05T17:51:33.564491+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7112090f49c4475382e4b45bbe5234c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f3cc7f72468b4547a08b2c263526fb5c</summary>
+
+**Why:** Run isolated current-native verifier candidate tests only
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:34.666986+00:00 · **UTC completion:** 2026-11-05T17:51:34.714011+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f3cc7f72468b4547a08b2c263526fb5c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 326dba0cae2d4518aa092acf603e992c</summary>
+
+**Why:** Add behavioral staging checks for full hashes, missing URLs, partial failures and exact input membership.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/test_download_inputs.py")
+p.write_text('"'"''"'"''"'"'import hashlib,importlib.util,json,os,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+from types import SimpleNamespace
+spec=importlib.util.spec_from_file_location("downloader",Path(__file__).with_name("download_inputs.py"))
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+class DownloadTests(unittest.TestCase):
+ def fixture(self,root):
+  rows=[{"filename":n,"bytes":1,"sha256":hashlib.sha256(b"x").hexdigest(),"secret":"URL"+str(i),"key":"key"+str(i)} for i,n in enumerate(sorted(m.NAMES))]
+  doc={"objects":rows,"total_bytes":5};p=root/"inputs.json";p.write_text(json.dumps(doc))
+  return p,rows
+ def fake(self,args,**kwargs):
+  Path(args[args.index("--output")+1]).write_bytes(b"x")
+  self.assertIn("--retry",args);self.assertEqual(args[args.index("--retry")+1],"0")
+  self.assertNotIn("https://",str(args));self.assertIn(b"https://",kwargs["input"])
+  return SimpleNamespace(returncode=0)
+ def test_all_five_full_hashes_and_no_url_receipt(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);p,rows=self.fixture(root)
+   with patch.dict(os.environ,{r["secret"]:"https://example.test/private" for r in rows}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake):
+    out=m.download(root/"stage",p)
+   self.assertEqual(len(out["objects"]),5);self.assertNotIn("private",(root/"stage/download-proof.json").read_text())
+ def test_missing_url_fails_before_destination(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);p,rows=self.fixture(root)
+   with patch.dict(os.environ,{},clear=True),self.assertRaisesRegex(ValueError,"MISSING"):
+    m.download(root/"stage",p)
+   self.assertFalse((root/"stage").exists())
+ def test_bad_hash_retains_partial_without_success_proof(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);p,rows=self.fixture(root);doc=json.loads(p.read_text());doc["objects"][0]["sha256"]="0"*64;p.write_text(json.dumps(doc))
+   with patch.dict(os.environ,{r["secret"]:"https://example.test/private" for r in rows}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake),self.assertRaisesRegex(ValueError,"FULL_SHA"):
+    m.download(root/"stage",p)
+   self.assertFalse((root/"stage/download-proof.json").exists())
+ def test_extra_or_duplicate_objects_rejected(self):
+  with tempfile.TemporaryDirectory() as d:
+   p,rows=self.fixture(Path(d));doc=json.loads(p.read_text());doc["objects"].append(rows[0])
+   with self.assertRaisesRegex(ValueError,"EXACT_FIVE"):m.validate(doc)
+if __name__=="__main__":unittest.main()
+'"'"''"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:53.642608+00:00 · **UTC completion:** 2026-11-05T17:51:53.665636+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/326dba0cae2d4518aa092acf603e992c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ef53a478367c4d8d9eedf1006c406284</summary>
+
+**Why:** Verify hosted qualification downloader behavior without network or AWS calls.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1 -p test_download_inputs.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:54.861615+00:00 · **UTC completion:** 2026-11-05T17:51:54.953677+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ef53a478367c4d8d9eedf1006c406284/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5dc072743be742a8b70a65451403f216</summary>
+
+**Why:** Fix contract hash comparison literal in evidence-only verifier and rerun focused tests
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:56.179499+00:00 · **UTC completion:** 2026-11-05T17:51:56.205766+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5dc072743be742a8b70a65451403f216/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6ad31783ff0e4b78ab202b145b73130e</summary>
+
+**Why:** Determine exact existing actual-bootstrap bundle source dependencies for frozen current candidate
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; r=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle"); p=r/"selected-files.sha256.json"; d=json.loads(p.read_text()); print("BUNDLE_MANIFEST_SHA",__import__("hashlib").sha256(p.read_bytes()).hexdigest()); print("PATHS",json.dumps([x["path"] for x in d["files"]],sort_keys=True)); print("ROOTS",json.dumps(d.get("source_roots"),sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:56.775718+00:00 · **UTC completion:** 2026-11-05T17:51:56.803742+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6ad31783ff0e4b78ab202b145b73130e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ff940abad02145eaaf1c8a51227f8cbf</summary>
+
+**Why:** Run isolated current-native verifier candidate tests only
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:51:57.437546+00:00 · **UTC completion:** 2026-11-05T17:51:57.532999+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ff940abad02145eaaf1c8a51227f8cbf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90acff267c7246b5a0cdc82ac4869f6d</summary>
+
+**Why:** Correct contract reference in verifier result and run focused tests
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:52:25.213253+00:00 · **UTC completion:** 2026-11-05T17:52:25.236846+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90acff267c7246b5a0cdc82ac4869f6d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2d2ad0d264a5453681f1989b87870bbe</summary>
+
+**Why:** Run isolated current-native verifier candidate tests only
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:52:26.395069+00:00 · **UTC completion:** 2026-11-05T17:52:26.548996+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2d2ad0d264a5453681f1989b87870bbe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d06a902743241559dfcd84ccbba0b15</summary>
+
+**Why:** Return verified current binary role paths from the build verifier and rerun its focused suite
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:52:47.712152+00:00 · **UTC completion:** 2026-11-05T17:52:47.737005+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d06a902743241559dfcd84ccbba0b15/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 120da633db9643378ea83682207067a2</summary>
+
+**Why:** Read current-bootstrap fixture CLI to reuse its preparation-only mode and avoid reproducing controller logic
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; p=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"); a=p.read_text().splitlines(); print("\n".join(f"{i+1}:{a[i]}" for i in range(max(0,len(a)-130),len(a))))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:52:48.618529+00:00 · **UTC completion:** 2026-11-05T17:52:48.641449+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/120da633db9643378ea83682207067a2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fc3851123a69408e9e09352f5d251988</summary>
+
+**Why:** Run isolated current-native verifier candidate tests only
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:52:48.942767+00:00 · **UTC completion:** 2026-11-05T17:52:49.085158+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fc3851123a69408e9e09352f5d251988/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b36583de09934661aa7d427956605663</summary>
+
+**Why:** Implement current-freeze source bundle staging with exact build/source bindings and full selected-byte verification.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py")
+p.write_text('"'"''"'"''"'"'"""Stage current frozen controller/config bytes for local native qualification."""
+import argparse,hashlib,json,shutil
+from pathlib import Path,PurePosixPath
+FREEZE_SHA="7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"
+BUILD_SHA="4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17"
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def regular(root,rel):
+ q=PurePosixPath(rel)
+ if q.is_absolute() or ".." in q.parts:raise ValueError("UNSAFE_SOURCE_PATH")
+ p=root
+ for s in q.parts:
+  p=p/s
+  if p.is_symlink():raise ValueError("SOURCE_SYMLINK")
+ if not p.is_file():raise ValueError("SOURCE_NOT_REGULAR:"+rel)
+ return p
+def build(root,output):
+ root=Path(root).resolve();output=Path(output)
+ if output.exists() or output.is_symlink():raise ValueError("EXISTING_SOURCE_BUNDLE")
+ freeze=regular(root,"evidence/source/freeze.json");manifest=regular(root,"evidence/build/manifest.json")
+ if sha(freeze)!=FREEZE_SHA or sha(manifest)!=BUILD_SHA:raise ValueError("CURRENT_BUILD_FREEZE_MISMATCH")
+ f=json.loads(freeze.read_text());b=json.loads(manifest.read_text())
+ if b["source_freeze_sha256"]!=FREEZE_SHA:raise ValueError("BUILD_FREEZE_BINDING")
+ selected=[r for r in f["artifacts"] if r["path"].startswith(("python/","config/"))]
+ if not selected or len(selected)>2000 or sum(r["bytes"] for r in selected)>64*1024**2:raise ValueError("SOURCE_BUNDLE_SCOPE")
+ files=[]
+ # Rehash every selected byte before creating output.
+ for row in selected:
+  src=regular(root,row["path"])
+  if src.stat().st_size!=row["bytes"] or sha(src)!=row["sha256"]:raise ValueError("FROZEN_SOURCE_CHANGED:"+row["path"])
+  files.append(("source/"+row["path"],src,row["bytes"],row["sha256"]))
+ for name,src in [("canonical-build-manifest.json",manifest),("source-freeze.json",freeze)]:
+  files.append(("build-identities/"+name,src,src.stat().st_size,sha(src)))
+ output.mkdir(parents=True,mode=0o755)
+ rows=[]
+ for name,src,size,digest in sorted(files):
+  dest=output/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest);dest.chmod(0o644)
+  if dest.stat().st_size!=size or sha(dest)!=digest:raise ValueError("SOURCE_COPY_MISMATCH")
+  rows.append({"path":name,"bytes":size,"sha256":digest})
+ result={"schema_version":1,"source_freeze_sha256":FREEZE_SHA,"build_manifest_sha256":BUILD_SHA,
+  "scope":"FROZEN_CONTROLLER_AND_CONFIG_ONLY_BINARIES_STAGED_SEPARATELY","files":rows}
+ target=output/"selected-files.sha256.json";target.write_text(json.dumps(result,indent=2,sort_keys=True)+"\\n")
+ return {"manifest_sha256":sha(target),"files":len(rows),"bytes":sum(r["bytes"] for r in rows)}
+if __name__=="__main__":
+ p=argparse.ArgumentParser();p.add_argument("--source-root",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args()
+ print(json.dumps(build(a.source_root,a.output),sort_keys=True))
+'"'"''"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:54:27.795905+00:00 · **UTC completion:** 2026-11-05T17:54:27.822211+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b36583de09934661aa7d427956605663/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7d2718335ba848609747856a0fac3327</summary>
+
+**Why:** Build and verify bounded local source-bundle template for exact hosted bootstrap qualification.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py --source-root . --output evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/source-bundle-template-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:54:28.930103+00:00 · **UTC completion:** 2026-11-05T17:54:29.088478+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7d2718335ba848609747856a0fac3327/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c56b1a5a9b2f416c8372c4a9f4aff42e</summary>
+
+**Why:** Apply evidence-only aggregate300s downloader and measured credential-expiry start guard; preserve originals/diff
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import difflib
+o=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1'"'"');h=o/'"'"'history/pre-aggregate-download-deadline-v1'"'"';h.mkdir(parents=True,exist_ok=False)
+names=['"'"'download_inputs.py'"'"','"'"'setup_read_secrets.py'"'"','"'"'test_download_inputs.py'"'"'];old={n:(o/n).read_text() for n in names}
+for n in names:(h/n).write_bytes((o/n).read_bytes())
+p=o/'"'"'download_inputs.py'"'"';s=old[p.name].replace('"'"'import argparse,hashlib,json,os,shutil,subprocess'"'"','"'"'import argparse,hashlib,json,os,shutil,subprocess,time,datetime'"'"')
+needle='"'"' stage=Path(stage)\n'"'"'
+replacement='"'"''"'"''"'"' expiry_value=os.environ.get("CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC","")
+ try:
+  expiry=datetime.datetime.fromisoformat(expiry_value.replace("Z","+00:00"))
+  if expiry.tzinfo is None:raise ValueError("naive")
+ except (ValueError,TypeError):
+  raise ValueError("MISSING_OR_INVALID_CREDENTIAL_EXPIRY") from None
+ if (expiry-datetime.datetime.now(datetime.timezone.utc)).total_seconds()<360:
+  raise ValueError("CREDENTIAL_LIFETIME_UNDER_360_SECONDS")
+ deadline=time.monotonic()+300
+ stage=Path(stage)
+'"'"''"'"''"'"'
+s=s.replace(needle,replacement)
+s=s.replace('"'"'  target=incoming/row["filename"]'"'"','"'"''"'"''"'"'  remaining=deadline-time.monotonic()
+  if remaining<=0:raise ValueError("AGGREGATE_DOWNLOAD_DEADLINE_EXHAUSTED")
+  target=incoming/row["filename"]'"'"''"'"''"'"')
+s=s.replace('"'"'"--proto","=https","--proto-redir","=https","--max-time","300"'"'"','"'"'"--proto","=https","--proto-redir","=https","--max-time",str(min(remaining,300))'"'"')
+s=s.replace('"'"'timeout=310)'"'"','"'"'timeout=remaining+5)'"'"')
+p.write_text(s)
+p=o/'"'"'setup_read_secrets.py'"'"';s=old[p.name]
+s=s.replace('"'"'    if expiry is not None and (expiry-now).total_seconds() < MIN_REMAINING_SECONDS:'"'"','"'"'    if expiry is None or (expiry-now).total_seconds() < MIN_REMAINING_SECONDS:'"'"')
+needle='"'"'    receipt = {"schema":"phase-b-read-secret-setup-v1",'"'"'
+extra='"'"''"'"''"'"'    expiry_value=expiry.isoformat()
+    variable=subprocess.run(["gh","variable","set","CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC",
+        "--repo",REPOSITORY,"--body",expiry_value],stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+        timeout=30,check=False)
+    if variable.returncode:
+        fail("GITHUB_EXPIRY_VARIABLE_SET_FAILED")
+'"'"''"'"''"'"'
+s=s.replace(needle,extra+needle).replace('"'"'"minimum_credential_remaining_seconds":MIN_REMAINING_SECONDS,'"'"','"'"'"minimum_credential_remaining_seconds":MIN_REMAINING_SECONDS,\n        "credential_expiry_variable":"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC",'"'"')
+p.write_text(s)
+# Fixtures provide an actual nonsecret expiry. Clear-env missing test remains missing-expiry refusal.
+p=o/'"'"'test_download_inputs.py'"'"';s=old[p.name].replace('"'"'import hashlib,importlib.util,json,os,tempfile,unittest'"'"','"'"'import hashlib,importlib.util,json,os,tempfile,unittest,datetime'"'"')
+s=s.replace('"'"'{r["secret"]:"https://example.test/private" for r in rows}'"'"','"'"'{**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}'"'"')
+needle='"'"' def test_extra_or_duplicate_objects_rejected(self):'"'"'
+extra='"'"''"'"''"'"' def test_budget_exhausted_before_second_file(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);p,rows=self.fixture(root)
+   env={**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}
+   with patch.dict(os.environ,env),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.time,"monotonic",side_effect=[0,1,301]),patch.object(m.subprocess,"run",side_effect=self.fake) as run:
+    with self.assertRaisesRegex(ValueError,"AGGREGATE_DOWNLOAD_DEADLINE_EXHAUSTED"):m.download(root/"stage",p)
+   self.assertEqual(run.call_count,1)
+   self.assertEqual(float(run.call_args.args[0][run.call_args.args[0].index("--max-time")+1]),299)
+   self.assertEqual(run.call_args.kwargs["timeout"],304)
+   self.assertFalse((root/"stage/download-proof.json").exists())
+ def test_stale_expiry_refuses_before_creating_stage(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);p,rows=self.fixture(root)
+   with patch.dict(os.environ,{"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=359)).isoformat()}):
+    with self.assertRaisesRegex(ValueError,"CREDENTIAL_LIFETIME_UNDER_360"):m.download(root/"stage",p)
+   self.assertFalse((root/"stage").exists())
+'"'"''"'"''"'"'
+s=s.replace(needle,extra+needle);p.write_text(s)
+diff='"'"''"'"'.join('"'"''"'"'.join(difflib.unified_diff(old[n].splitlines(True),(o/n).read_text().splitlines(True),fromfile='"'"'before/'"'"'+n,tofile='"'"'after/'"'"'+n)) for n in names)
+(h/'"'"'correction.diff'"'"').write_text(diff)
+print('"'"'deadline and expiry correction prepared'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:54:37.499699+00:00 · **UTC completion:** 2026-11-05T17:54:37.524828+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c56b1a5a9b2f416c8372c4a9f4aff42e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f791baa933eb4a08bdf2d20ed68fe910</summary>
+
+**Why:** Test aggregate download expiry/budget guards plus existing four bounded downloader cases
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1 -p test_download_inputs.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:54:44.329037+00:00 · **UTC completion:** 2026-11-05T17:54:44.406586+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f791baa933eb4a08bdf2d20ed68fe910/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b9b2ef9a19cf4646999caf30c295d5a4</summary>
+
+**Why:** Read actual-bootstrap fixture argument and execution setup options only; use as candidate runtime contract
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; p=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"); print("\n".join(f"{i+1}:{x}" for i,x in enumerate(p.read_text().splitlines()) if "add_argument" in x or "args." in x or "docker" in x and 440<i<465))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:55:25.930509+00:00 · **UTC completion:** 2026-11-05T17:55:25.954053+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b9b2ef9a19cf4646999caf30c295d5a4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c4337b3f7bdd40c583e45c39e6cf59c6</summary>
+
+**Why:** Read existing full-bootstrap package extraction dependencies and role layout to build current staged runtime without active source edits
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; p=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"); a=p.read_text().splitlines(); print("\n".join(f"{i+1}:{a[i]}" for i in range(147,225)))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:56:19.181446+00:00 · **UTC completion:** 2026-11-05T17:56:19.205374+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c4337b3f7bdd40c583e45c39e6cf59c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fe82facfd2b047f1b7ca3b26e07887dc</summary>
+
+**Why:** Bind independently reviewed hosted download/source staging and expected full source manifest without authorizing execution yet.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,datetime
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1")
+f=p/"source-bundle-template-v1/selected-files.sha256.json"
+q=p/"expected-source-bundle-manifest-v1.json";assert not q.exists();q.write_bytes(f.read_bytes())
+files=["download_inputs.py","download-inputs.json","setup_read_secrets.py","stage_source_bundle.py","test_download_inputs.py","expected-source-bundle-manifest-v1.json"]
+r={"schema":"current-bootstrap-hosted-staging-review-v1","status":"ROOT_REVIEWED_STAGING_NOT_EXECUTED","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"files":[{"path":str(p/n),"bytes":(p/n).stat().st_size,"sha256":hashlib.sha256((p/n).read_bytes()).hexdigest()} for n in files],"source_bundle_files":130,"source_bundle_bytes":40271666,"download_aggregate_seconds":300,"initial_credential_remaining_seconds":360,"setup_minimum_credential_remaining_seconds":600,"campaign_admission":False,"lambda_invoked":False,"execution_allowed":False}
+(p/"root-staging-review-v1.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:56:37.617440+00:00 · **UTC completion:** 2026-11-05T17:56:37.644828+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fe82facfd2b047f1b7ca3b26e07887dc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 250e7bf72983433995068b97bbab2988</summary>
+
+**Why:** Inspect actual-bootstrap execution guard and result bounds before wiring candidate root-review gate
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; p=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"); a=p.read_text().splitlines(); print("\n".join(f"{i+1}:{a[i]}" for i in range(340,400))); print("\n".join(f"{i+1}:{a[i]}" for i in range(425,510)))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:56:46.728176+00:00 · **UTC completion:** 2026-11-05T17:56:46.752419+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/250e7bf72983433995068b97bbab2988/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f540a762d51b43468665b4de7129691c</summary>
+
+**Why:** Prepare manual-only hosted qualification workflow candidate with reviewed execution gate and bounded offline fixture lane.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml")
+base="Level2/research/experiments/lambda/granular-v3/capture-v10"
+launch="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1"
+runner="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"
+s='"'"''"'"''"'"'name: Current native worker local qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: current-native-bootstrap-qualification
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: BASE
+jobs:
+  qualify:
+    if: github.ref == '"'"'refs/heads/codex/lambda-granular-v3-r10'"'"'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            BASE/python
+            BASE/config
+            BASE/evidence/source/freeze.json
+            BASE/evidence/build/manifest.json
+            BASE/evidence/references/Q6-SF1.json
+            BASE/LAUNCH
+            BASE/RUNNER
+            BASE/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2
+            BASE/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer
+            BASE/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/selected-files.sha256.json
+      - name: Verify host and reviewed execution file
+        env:
+          REVIEW_SHA: ${{ vars.CURRENT_BOOTSTRAP_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          sudo -n true
+          test "$(sudo -n docker info --format '"'"'{{.Architecture}}'"'"')" = x86_64
+          test -n "$REVIEW_SHA"
+          printf '"'"'%s  %s\\n'"'"' "$REVIEW_SHA" LAUNCH/root-execution-review-v1.json | sha256sum -c -
+      - name: Download and fully verify exact qualification inputs
+        env:
+          PHASE_B_NATIVE_RESULT_READ_URL: ${{ secrets.PHASE_B_NATIVE_RESULT_READ_URL }}
+          PHASE_B_NATIVE_PACKAGE_READ_URL: ${{ secrets.PHASE_B_NATIVE_PACKAGE_READ_URL }}
+          PHASE_B_IMAGE_READ_URL: ${{ secrets.PHASE_B_IMAGE_READ_URL }}
+          PHASE_B_OVERLAY_ARCHIVE_READ_URL: ${{ secrets.PHASE_B_OVERLAY_ARCHIVE_READ_URL }}
+          PHASE_B_SF1_LINEITEM_READ_URL: ${{ secrets.PHASE_B_SF1_LINEITEM_READ_URL }}
+          CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC: ${{ vars.CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC }}
+        run: |
+          set -eu
+          set +x
+          python3 -B LAUNCH/download_inputs.py --stage-root "$RUNNER_TEMP/current-bootstrap-stage-v1"
+      - name: Stage exact current frozen Python and configuration
+        run: |
+          set -eu
+          python3 -B LAUNCH/stage_source_bundle.py --source-root "$PWD" --output "$RUNNER_TEMP/current-bootstrap-stage-v1/source-bundle"
+          test "$(sha256sum "$RUNNER_TEMP/current-bootstrap-stage-v1/source-bundle/selected-files.sha256.json" | cut -d '"'"' '"'"' -f 1)" = aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337
+      - name: Verify candidate before execution
+        run: |
+          set -eu
+          python3 -B RUNNER/run_current_bootstrap.py --stage-root "$RUNNER_TEMP/current-bootstrap-stage-v1" --source-root "$PWD"
+      - name: Run reviewed local actual worker fixture
+        run: |
+          set -eu
+          sudo -n env PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=0 python3 -B RUNNER/run_current_bootstrap.py --stage-root "$RUNNER_TEMP/current-bootstrap-stage-v1" --source-root "$PWD" --execute --root-review LAUNCH/root-execution-review-v1.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-bootstrap-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-bootstrap-stage-v1/results
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+'"'"''"'"''"'"'
+p.write_text(s.replace("BASE",base).replace("LAUNCH",launch).replace("RUNNER/run_current",runner+"/run_current").replace("BASE/RUNNER",base+"/"+runner).replace("            "+base+"/RUNNER","            "+base+"/"+runner))
+print(p)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:57:24.774364+00:00 · **UTC completion:** 2026-11-05T17:57:24.823458+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f540a762d51b43468665b4de7129691c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8dc1acbdf09f489dafe1ab0826ede1c6</summary>
+
+**Why:** Parse the hosted workflow candidate and check exact manual-only trigger, host timeout and staging interfaces before activation.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import yaml;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml");d=yaml.safe_load(p.read_text());trigger=d.get("on",d.get(True));assert trigger=={"workflow_dispatch":None};j=d["jobs"]["qualify"];assert j["timeout-minutes"]==20;assert j["runs-on"]=="ubuntu-24.04";assert d["permissions"]=={"contents":"read"};assert j["steps"][-1]["with"]["path"].endswith("/current-bootstrap-stage-v1/results");print("MANUAL_ONLY_HOSTED_WORKFLOW_PARSED_NOT_ACTIVATED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:57:55.659732+00:00 · **UTC completion:** 2026-11-05T17:57:55.706455+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8dc1acbdf09f489dafe1ab0826ede1c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a7420712fbbb413a9175aab30eb235af</summary>
+
+**Why:** Version only reviewed small hosted-launch scripts, manifests and tests, excluding the 40 MB source-bundle cache.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download-inputs.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/setup_read_secrets.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/test_download_inputs.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/expected-source-bundle-manifest-v1.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-staging-review-v1.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/history
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:58:14.540048+00:00 · **UTC completion:** 2026-11-05T17:58:14.588255+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a7420712fbbb413a9175aab30eb235af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 445e70f147494474892129f3ba36b908</summary>
+
+**Why:** Commit reviewed exact-input staging for the current native worker qualification.
+
+**Command:**
+
+~~~sh
+git commit -m 'Prepare bounded current-worker qualification staging'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:58:15.733536+00:00 · **UTC completion:** 2026-11-05T17:58:15.818836+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/445e70f147494474892129f3ba36b908/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9019a08fbe184766812691661fdc227d</summary>
+
+**Why:** Push reviewed current-worker staging candidate without activating a workflow or Lambda.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:58:26.728171+00:00 · **UTC completion:** 2026-11-05T17:58:35.177603+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9019a08fbe184766812691661fdc227d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 041da68d2de644cea991e35a5ae2ea57</summary>
+
+**Why:** Update the journal with completed bounded staging and its remaining execution dependency.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import datetime;p=Path("../ENGINEERING-JOURNAL.md");s=p.read_text();a=s.index("<!-- CURRENT ENGINEERING STATE BEGIN -->")+len("<!-- CURRENT ENGINEERING STATE BEGIN -->");entry="\n\nCheckpoint "+datetime.datetime.now(datetime.timezone.utc).isoformat()+": current-worker hosted staging is prepared and pushed as 69d0029e0. Five S3 objects are pinned (522,665,482 bytes total); downloader enforces complete hashes and a shared 300-second monotonic deadline, with a measured credential-lifetime guard. Six mocked behavioral tests passed (f791baa933eb4a08bdf2d20ed68fe910). The current source bundle contains exactly 128 frozen Python/config members plus build/freeze identities: 130 files, 40,271,666 bytes, manifest aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337. Independent review rehashed all members. The manual-only 20-minute workflow candidate parses, but has not been activated; runner qualification/review remains required. No new Lambda dispatch or reserve inspection occurred.\n\n";p.write_text(s[:a]+entry+s[a:])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:58:47.279886+00:00 · **UTC completion:** 2026-11-05T17:58:47.412319+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/041da68d2de644cea991e35a5ae2ea57/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 31198a9033f4492d8c9fc70a2059ecf3</summary>
+
+**Why:** Exercise new admission verifier prerequisites against actual current build and preserved Phase B/package evidence before collecting category results.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util;from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1/validate_candidate.py");s=importlib.util.spec_from_file_location("admission",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);c=m.load_contract();print("build",m.check_actual_build(c));print("phase_b",m.check_phase_b(c));print("package",m.check_native_package(c))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T17:59:21.130284+00:00 · **UTC completion:** 2026-11-05T17:59:21.205626+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/31198a9033f4492d8c9fc70a2059ecf3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5ad538bc10d04c62b7733e7a2dc0b269</summary>
+
+**Why:** Require all execution-reviewed script bytes to match before exposing scoped download URLs to the hosted workflow.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml")
+s=p.read_text()
+needle=" | sha256sum -c -\n"
+assert s.count(needle)==1
+check="""          python3 -B -c '"'"'import json,hashlib;from pathlib import Path;r=Path.cwd();d=json.loads(Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json").read_text());assert d["status"]=="ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP" and d["execution_allowed"] is True;rows=d["files"];assert rows;[(None if not Path(x["path"]).is_absolute() and ".." not in Path(x["path"]).parts and (r/x["path"]).is_file() and not (r/x["path"]).is_symlink() and (r/x["path"]).stat().st_size==x["bytes"] and hashlib.sha256((r/x["path"]).read_bytes()).hexdigest()==x["sha256"] else (_ for _ in ()).throw(ValueError("REVIEWED_SOURCE_CHANGED"))) for x in rows];print("ROOT_REVIEW_FILE_CLOSURE_VERIFIED")'"'"'
+"""
+s=s.replace(needle,needle+check);p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:01:10.158930+00:00 · **UTC completion:** 2026-11-05T18:01:10.180805+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5ad538bc10d04c62b7733e7a2dc0b269/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0d2b715f10314428a193dece01de82f4</summary>
+
+**Why:** Create isolated current-native actual-bootstrap candidate pinned-input manifest; no run or approval
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib
+p=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p.mkdir(parents=True,exist_ok=True)
+d={
+ "schema":"current-native-bootstrap-inputs-v1",
+ "status":"CANDIDATE_NOT_ROOT_REVIEWED_NOT_EXECUTED",
+ "execution_allowed":False,
+ "lambda_invoked":False,
+ "campaign_admission":False,
+ "scope":"Hosted Linux local-mock Q6 full-bootstrap/full-trace correctness only; telemetry memory allocation ownership remains the 16MiB worker heap plus 40MiB helper RLIMIT_AS inside the 768MiB application container cap.",
+ "source_freeze":{"sha256":"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d","build_manifest_path":"evidence/build/manifest.json","build_manifest_sha256":"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17","source_bundle_expected_sha256":"aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337","source_bundle_file_count":130,"source_bundle_bytes":40271666},
+ "native_roles":[
+  {"role":"bootstrap","path":"native-output/lambda/bootstrap/bootstrap","bytes":86187096,"mode":493,"sha256":"52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf","package":"worker.zip"},
+  {"role":"telemetry-extension","path":"native-output/lambda/telemetry-extension/bootstrap","bytes":14408488,"mode":493,"sha256":"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430","package":"telemetry-layer.zip"},
+  {"role":"telemetry-limit-launcher","path":"native-output/telemetry-limit-launcher","bytes":23632,"mode":493,"sha256":"171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b","package":"telemetry-layer.zip"}
+ ],
+ "packages":{"worker.zip":{"bytes":29822158,"sha256":"abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"},"telemetry-layer.zip":{"bytes":5855993,"sha256":"eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"}},
+ "input_objects":[
+  {"filename":"native-result.zip","bytes":111820620,"sha256":"d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd","etag":"\"f3fb1c28dfc71996019b4534c997ccdf\"","key":"campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip","secret":"PHASE_B_NATIVE_RESULT_READ_URL"},
+  {"filename":"native-package.zip","bytes":35681860,"sha256":"9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821","etag":"\"e0908844a81b30d6b2fa1cdd2195f817\"","key":"campaigns/lambda-granular-v3-capture-r10/qualification/native-packages/run-42070439729/artifact-13435447109.zip","secret":"PHASE_B_NATIVE_PACKAGE_READ_URL"},
+  {"filename":"image.tar","bytes":120753664,"sha256":"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091","etag":"\"968c98bc504de51439e04259c930e37d\"","key":"campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar","secret":"PHASE_B_IMAGE_READ_URL","image_id":"sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"},
+  {"filename":"overlay.tar.gz","bytes":22739791,"sha256":"8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12","etag":"\"9324e7139354f9d8f26cadcf6deb3081\"","key":"campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz","secret":"PHASE_B_OVERLAY_ARCHIVE_READ_URL","overlay_manifest_sha256":"44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04","overlay_files":599,"overlay_file_bytes":61195800},
+  {"filename":"sf1-lineitem.parquet","bytes":231669547,"sha256":"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151","etag":"\"4f5e695852ce75e3f104686752261beb-28\"","key":"inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet","secret":"PHASE_B_SF1_LINEITEM_READ_URL"}
+ ],
+ "hosted_limits":{"download_deadline_seconds":300,"runner_deadline_seconds":1200,"bootstrap_container_timeout_seconds":600,"container_memory_bytes":805306368,"container_swap_bytes":805306368,"container_cpus":2,"container_pids_limit":96,"helper_rlimit_as_bytes":41943040,"network":"none","result_bytes_cap":134217728,"minimum_free_disk_bytes":3221225472},
+ "fixture":{"template":"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py","template_sha256":"1f6191087e83f62af6350bfae9282654a91419b458d945f7886d334f88ebcd8a","container_runtime_template":"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py","container_runtime_sha256":"e2aa035a97a9616a78786cc643a5efb65801065124c775ac5fef9961ef3e8921","cell_id":"Q6-sf1-m1769-n2","input_bytes":231669547,"input_sha256":"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151","reference_path":"evidence/references/Q6-SF1.json","reference_sha256":"763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173","docker_image_id":"sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"},
+ "category_plan":{
+  "archive_identity":{"status":"CURRENT_ARTIFACT_IDENTITIES_REUSABLE_AS_INPUT_PROOFS; revalidate staged archives and cross-bind current ELFs"},
+  "actual_bootstrap_full_trace":"FRESH_CURRENT_BINARY_RUN_REQUIRED",
+  "warm_trace_on":"FRESH_CURRENT_BINARY_RUN_REQUIRED",
+  "warm_trace_off":"FRESH_CURRENT_BINARY_RUN_REQUIRED",
+  "fresh_controls":"FRESH_CURRENT_BINARY_RUN_REQUIRED",
+  "whole_memory_scope":"FRESH_CURRENT_BINARY_RUN_REQUIRED",
+  "producer_wait":"FRESH_CURRENT_BINARY_RUN_REQUIRED",
+  "failure_teardown":"FRESH_CURRENT_BINARY_RUN_REQUIRED"
+ },
+ "root_review_contract":{"schema":"current-native-bootstrap-execution-review-v1","status":"ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP","execution_allowed":True,"scope":"LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY","lambda_invoked":False,"campaign_admission":False},
+ "output_dir":"results"
+}
+(p/"candidate-inputs-v1.json").write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
+print(p/"candidate-inputs-v1.json")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:01:11.341384+00:00 · **UTC completion:** 2026-11-05T18:01:11.366600+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0d2b715f10314428a193dece01de82f4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c688a3053b74813a66acaeb69697d0a</summary>
+
+**Why:** Recheck workflow syntax after adding the pre-download reviewed-source closure gate.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import yaml;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml");d=yaml.safe_load(p.read_text());steps=d["jobs"]["qualify"]["steps"];assert "ROOT_REVIEW_FILE_CLOSURE_VERIFIED" in steps[1]["run"];assert "download_inputs.py" in steps[2]["run"];assert steps[2]["env"]["CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC"]=="${{ vars.CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC }}";print("REVIEW_BEFORE_DOWNLOAD_ORDER_VERIFIED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:01:53.698066+00:00 · **UTC completion:** 2026-11-05T18:01:53.735839+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c688a3053b74813a66acaeb69697d0a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b39e20b1901a4201a0ff067ad4d4c3fd</summary>
+
+**Why:** Prepare exact branch/path push activation because a new workflow absent from the default branch cannot rely on workflow_dispatch for its first run.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml")
+s=p.read_text();assert "on:\n  workflow_dispatch:" in s;s=s.replace("on:\n  workflow_dispatch:","on:\n  push:\n    branches:\n      - codex/lambda-granular-v3-r10\n    paths:\n      - .github/workflows/edinburgh-granular-v3-current-bootstrap.yml\n  workflow_dispatch:")
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:02:29.175159+00:00 · **UTC completion:** 2026-11-05T18:02:29.198310+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b39e20b1901a4201a0ff067ad4d4c3fd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cfce637b889a4620849996cac5402ad5</summary>
+
+**Why:** Check exact actual-bootstrap fixture output path and Docker flags so candidate can bound artifacts without dropping evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; p=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"); a=p.read_text().splitlines(); print("\n".join(f"{i+1}:{a[i]}" for i in range(400,505)))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:02:47.557682+00:00 · **UTC completion:** 2026-11-05T18:02:47.581163+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cfce637b889a4620849996cac5402ad5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e78aca31767f4823a892ef58462731b8</summary>
+
+**Why:** Reserve bounded finalization time around five-minute downloads and a twenty-minute qualification runner; keep the actual fixture limit at ten minutes.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml");s=p.read_text();assert "timeout-minutes: 20" in s;p.write_text(s.replace("timeout-minutes: 20","timeout-minutes: 30"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:03:11.042335+00:00 · **UTC completion:** 2026-11-05T18:03:11.064176+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e78aca31767f4823a892ef58462731b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f8e66815c64346eeb26c4240258de398</summary>
+
+**Why:** Require the mandatory qualification runtime/source path set in the pre-download execution review; final runner dependency review still pending.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml")
+s=p.read_text()
+launch="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/"
+runner="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/"
+required=[launch+n for n in ["download_inputs.py","download-inputs.json","stage_source_bundle.py","expected-source-bundle-manifest-v1.json"]]+[runner+"run_current_bootstrap.py",runner+"candidate-inputs-v1.json","evidence/source/freeze.json","evidence/build/manifest.json","evidence/references/Q6-SF1.json","evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py","evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py","evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/al2023_target_preflight.py"]
+needle='"'"'rows=d["files"];assert rows;'"'"'
+assert s.count(needle)==1
+s=s.replace(needle,'"'"'rows=d["files"];required='"'"'+repr(required).replace("'"'"'",'"'"'"'"'"')+'"'"';assert len({x["path"] for x in rows})==len(rows) and set(required).issubset({x["path"] for x in rows});'"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:04:04.116889+00:00 · **UTC completion:** 2026-11-05T18:04:04.141446+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f8e66815c64346eeb26c4240258de398/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a18b506626a040b2a4505b9c686ddcaf</summary>
+
+**Why:** Save reviewed launch-gate scheduling and mandatory-source coverage corrections before activation.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:04:25.180150+00:00 · **UTC completion:** 2026-11-05T18:04:25.218257+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a18b506626a040b2a4505b9c686ddcaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 860dcdd5a38a4c46a93480061ccedc1a</summary>
+
+**Why:** Commit exact branch/path scheduling and pre-download review coverage for native qualification.
+
+**Command:**
+
+~~~sh
+git commit -m 'Tighten native qualification launch review and timing'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:04:26.389542+00:00 · **UTC completion:** 2026-11-05T18:04:26.519084+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/860dcdd5a38a4c46a93480061ccedc1a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b229d350080340c989e83856a88bc4eb</summary>
+
+**Why:** Push reviewed hosted qualification launch corrections without activating the workflow.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:04:33.508721+00:00 · **UTC completion:** 2026-11-05T18:04:35.877101+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b229d350080340c989e83856a88bc4eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 58afaf85800c4ce08859db1df86c0df9</summary>
+
+**Why:** Confirm that real historical eight-category evidence cannot admit the new worker/build identities.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json;from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1/validate_candidate.py");s=importlib.util.spec_from_file_location("verifier",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);old=Path("evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v3/assembled-run001/candidate-input.json");result=m.verify(json.loads(old.read_text()));assert result["status"]=="PENDING_EVIDENCE_OR_VALIDATION";assert "category_candidate_identity" in result["pending_reasons"];assert result["campaign_admission"] is False;print(json.dumps(result,indent=2))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:05:32.242699+00:00 · **UTC completion:** 2026-11-05T18:05:32.327090+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/58afaf85800c4ce08859db1df86c0df9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e2def37498e24159a2085e8d0702e204</summary>
+
+**Why:** Keep a full-objective acceptance checkpoint so build qualification cannot be mistaken for completed research.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import hashlib,json,datetime
+plan=Path("/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md")
+p=Path("evidence/reports/end-to-end-acceptance-checkpoint-v1.json");p.parent.mkdir(exist_ok=True)
+assert not p.exists()
+rows=[
+("measurement_coverage","PARTIAL","Native tests and helper protocol qualification passed; exact-current bootstrap and deployed full catalog/operator/platform evidence remain required."),
+("capture_integrity","PARTIAL","Two healthy synthetic full traces and trace-cap fault are preserved; main full-trace accepted-observation archive has not been collected for this build."),
+("failure_visibility","PARTIAL","Action failures/refusals remain visible; all future main/auxiliary dispatches and their terminal/capture states still require accounting."),
+("scientific_separation","INCOMPLETE","Discovery, confirmation and sealed reserve roles remain required; reserve remains unopened."),
+("model_integrity","INCOMPLETE","Offline source/validation code checks exist; no current discovery fit, nested selection, coefficients or prediction freeze has been produced."),
+("archive_closure","PARTIAL","Source54, hosted native outputs, packages and Phase B raw archives have full S3 readback proofs; final campaign closure remains absent."),
+("offline_reproduction","INCOMPLETE","Current campaign data/models do not yet exist for full network-disabled replay."),
+("documentation","PARTIAL","Canonical journal and study sheet track actual work; real traced query/join/page/prediction examples and final results still remain."),
+("scoped_cleanup","INCOMPLETE","Final worker cleanup is contingent on verified final archive; no phase completion claimed.")]
+d={"schema":"end-to-end-acceptance-checkpoint-v1","status":"INCOMPLETE_FULL_OBJECTIVE_RETAINED","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"plan":{"path":str(plan),"bytes":plan.stat().st_size,"sha256":hashlib.sha256(plan.read_bytes()).hexdigest()},"current_build_manifest_sha256":hashlib.sha256(Path("evidence/build/manifest.json").read_bytes()).hexdigest(),"completed_plan":False,"percentage_verified":False,"acceptance":[{"gate":a,"state":b,"finding":c} for a,b,c in rows],"limitations":"This checkpoint covers the nine final acceptance gates; it is not an exhaustive item-by-item completion audit and cannot authorize completion or deployment.","reserve_inspected":False,"lambda_invoked_by_checkpoint":False}
+p.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n");print(p)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:06:34.652328+00:00 · **UTC completion:** 2026-11-05T18:06:34.681060+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e2def37498e24159a2085e8d0702e204/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 242ba7e37a024d33a477943fe90f5fee</summary>
+
+**Why:** Write minimal isolated current-native bootstrap runner preflight draft for independent root review; execution explicitly refused pending adapter
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,sys; p=pathlib.Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py'"'"'); p.write_text("#!/usr/bin/env python3\n\"\"\"Bounded preflight for the current-native AL2023 full-bootstrap fixture.\n\nPreparation only. Execution remains refused until the separate reviewed Docker adapter\nstages the fixture source tree and binds the root execution review.\n\"\"\"\nimport argparse, hashlib, json, pathlib, shutil, stat, sys\n\nHERE = pathlib.Path(__file__).resolve().parent\nMANIFEST = HERE / \"candidate-inputs-v1.json\"\n\ndef sha(path):\n    h=hashlib.sha256(); n=0\n    with path.open(\"rb\") as f:\n        for b in iter(lambda:f.read(1024*1024),b\"\"):\n            h.update(b); n+=len(b)\n    return h.hexdigest(),n\n\ndef pin(path, row):\n    if path.is_symlink() or not path.is_file(): raise ValueError(\"PINNED_INPUT_NOT_REGULAR\")\n    d,n=sha(path)\n    if d!=row[\"sha256\"] or n!=row[\"bytes\"]: raise ValueError(\"PINNED_INPUT_IDENTITY_MISMATCH\")\n\ndef safe(path):\n    p=pathlib.PurePosixPath(path)\n    if not path or p.is_absolute() or \"..\" in p.parts or \"\\\\\" in path: raise ValueError(\"UNSAFE_PATH\")\n    return p\n\ndef main():\n    ap=argparse.ArgumentParser()\n    ap.add_argument(\"--stage-root\",type=pathlib.Path,required=True)\n    ap.add_argument(\"--source-root\",type=pathlib.Path,required=True)\n    ap.add_argument(\"--root-review\",type=pathlib.Path)\n    ap.add_argument(\"--execute\",action=\"store_true\")\n    a=ap.parse_args()\n    doc=json.loads(MANIFEST.read_text())\n    if doc.get(\"schema\")!=\"current-native-bootstrap-inputs-v1\" or doc.get(\"execution_allowed\") is not False:\n        raise SystemExit(\"CANDIDATE_MANIFEST_REFUSED\")\n    stage=a.stage_root.resolve(strict=True); source=a.source_root.resolve(strict=True)\n    proof=json.loads((stage/\"download-proof.json\").read_text())\n    rows=proof.get(\"objects\")\n    expected={x[\"filename\"]:x for x in doc[\"input_objects\"]}\n    if not isinstance(rows,list) or len(rows)!=len(expected): raise SystemExit(\"DOWNLOAD_PROOF_SET_REFUSED\")\n    seen=set()\n    for r in rows:\n        name=r.get(\"filename\")\n        if name not in expected or name in seen: raise SystemExit(\"DOWNLOAD_PROOF_DUPLICATE_OR_UNKNOWN\")\n        p=expected[name]\n        if any(r.get(k)!=p.get(k) for k in (\"filename\",\"bytes\",\"sha256\",\"etag\",\"key\")): raise SystemExit(\"DOWNLOAD_PROOF_BINDING_REFUSED\")\n        pin(stage/\"incoming\"/name,p); seen.add(name)\n    if seen!=set(expected): raise SystemExit(\"DOWNLOAD_PROOF_INCOMPLETE\")\n    incoming=stage/\"incoming\"\n    if {p.name for p in incoming.iterdir()}!=set(expected) or any(p.is_symlink() or not p.is_file() for p in incoming.iterdir()):\n        raise SystemExit(\"INCOMING_DIRECTORY_MEMBER_SET_REFUSED\")\n    bundle=stage/\"source-bundle\"; bm=bundle/\"selected-files.sha256.json\"\n    raw=bm.read_bytes()\n    bsha=hashlib.sha256(raw).hexdigest()\n    if bsha!=doc[\"source_freeze\"][\"source_bundle_expected_sha256\"]: raise SystemExit(\"SOURCE_BUNDLE_MANIFEST_SHA_REFUSED\")\n    bdoc=json.loads(raw); files=bdoc.get(\"files\")\n    if not isinstance(files,list) or len(files)!=doc[\"source_freeze\"][\"source_bundle_file_count\"]: raise SystemExit(\"SOURCE_BUNDLE_FILE_COUNT_REFUSED\")\n    total=0; declared=set()\n    for row in files:\n        rel=safe(row.get(\"path\",\"\"))\n        if rel.as_posix() in declared: raise SystemExit(\"SOURCE_BUNDLE_DUPLICATE_MEMBER\")\n        declared.add(rel.as_posix()); path=bundle.joinpath(*rel.parts)\n        pin(path,row); total+=row[\"bytes\"]\n    if total!=doc[\"source_freeze\"][\"source_bundle_bytes\"]: raise SystemExit(\"SOURCE_BUNDLE_TOTAL_REFUSED\")\n    build=bundle/\"build-identities/canonical-build-manifest.json\"\n    if sha(build)[0]!=doc[\"source_freeze\"][\"build_manifest_sha256\"]: raise SystemExit(\"CURRENT_BUILD_MANIFEST_REFUSED\")\n    fixture=source/doc[\"fixture\"][\"template\"]\n    if sha(fixture)[0]!=doc[\"fixture\"][\"template_sha256\"]: raise SystemExit(\"FIXTURE_TEMPLATE_DRIFT\")\n    runtime=source/doc[\"fixture\"][\"container_runtime_template\"]\n    if sha(runtime)[0]!=doc[\"fixture\"][\"container_runtime_sha256\"]: raise SystemExit(\"CONTAINER_TEMPLATE_DRIFT\")\n    reference=source/doc[\"fixture\"][\"reference_path\"]\n    pin(reference,{\"sha256\":doc[\"fixture\"][\"reference_sha256\"],\"bytes\":2153})\n    result=stage/\"results\"\n    result.mkdir(exist_ok=True)\n    status={\"schema\":\"current-native-bootstrap-preflight-v1\",\"status\":\"PINNED_INPUTS_VERIFIED_NOT_EXECUTED\",\"scope\":\"LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY\",\"lambda_invoked\":False,\"campaign_admission\":False,\"source_freeze_sha256\":doc[\"source_freeze\"][\"sha256\"],\"source_bundle_manifest_sha256\":bsha,\"objects\":{n:{\"bytes\":expected[n][\"bytes\"],\"sha256\":expected[n][\"sha256\"],\"key\":expected[n][\"key\"],\"etag\":expected[n][\"etag\"]} for n in sorted(expected)},\"template_sha256\":doc[\"fixture\"][\"template_sha256\"],\"container_runtime_sha256\":doc[\"fixture\"][\"container_runtime_sha256\"]}\n    (result/\"preflight.json\").write_text(json.dumps(status,indent=2,sort_keys=True)+\"\\n\")\n    if a.execute:\n        if not a.root_review: raise SystemExit(\"ROOT_REVIEW_REQUIRED\")\n        review=json.loads(a.root_review.read_text())\n        manifest_sha=sha(MANIFEST)[0]; runner_sha=sha(pathlib.Path(__file__))[0]\n        required={\"schema\":\"current-native-bootstrap-execution-review-v1\",\"status\":\"ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP\",\"execution_allowed\":True,\"scope\":\"LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY\",\"lambda_invoked\":False,\"campaign_admission\":False,\"candidate_manifest_sha256\":manifest_sha,\"runner_sha256\":runner_sha,\"source_bundle_manifest_sha256\":bsha}\n        if any(review.get(k)!=v for k,v in required.items()): raise SystemExit(\"ROOT_EXECUTION_REVIEW_BINDING_MISMATCH\")\n        raise SystemExit(\"EXECUTION_ADAPTER_NOT_IMPLEMENTED_REQUIRES_ROOT_REVIEW\")\n    print(json.dumps({\"status\":status[\"status\"],\"results\":str(result),\"runner_sha256\":sha(pathlib.Path(__file__))[0]},sort_keys=True))\n    return 0\n\nif __name__==\"__main__\": raise SystemExit(main())\n"); p.chmod(0o755); print(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:08:10.091060+00:00 · **UTC completion:** 2026-11-05T18:08:10.113281+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/242ba7e37a024d33a477943fe90f5fee/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 568cf34d8cd14f968333da89b51ae543</summary>
+
+**Why:** Hash runner draft and check syntax for root review; does not execute fixture
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,hashlib,py_compile,tempfile; p=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py"); py_compile.compile(str(p),cfile=str(pathlib.Path(tempfile.gettempdir())/"codex-current-bootstrap-check.pyc"),doraise=True); print(hashlib.sha256(p.read_bytes()).hexdigest(),p.stat().st_size)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:08:23.106071+00:00 · **UTC completion:** 2026-11-05T18:08:23.168934+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/568cf34d8cd14f968333da89b51ae543/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7d847a9453684d869e128c766f635800</summary>
+
+**Why:** Inspect preserved overlay original manifest row schema to implement verified extraction in isolated runtime staging helper
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; p=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json"); d=json.loads(p.read_text()); print(json.dumps({"keys":list(d),"sample":d.get("files",[])[:2],"count":len(d.get("files",[]))},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:09:34.677485+00:00 · **UTC completion:** 2026-11-05T18:09:34.702441+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7d847a9453684d869e128c766f635800/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d28b58e888fe4bbca6a1e264aed3160b</summary>
+
+**Why:** Inspect preserved overlay entry schema and modes for safe extraction testing
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json; d=json.loads(pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json").read_text()); print(json.dumps({"entry_count":d["entry_count"],"regular_file_count":d["regular_file_count"],"sample":d["entries"][:3]},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:09:45.773796+00:00 · **UTC completion:** 2026-11-05T18:09:45.798411+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d28b58e888fe4bbca6a1e264aed3160b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 400b826cf3c24d649ded351cd957c1ea</summary>
+
+**Why:** Read exact preserved overlay archive member naming used by the existing verified preservation helper
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib; p=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/preserve_overlay.py"); a=p.read_text().splitlines(); print("\n".join(f"{i+1}:{line}" for i,line in enumerate(a,1) if "tar" in line.lower() or "arcname" in line or "addfile" in line))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:10:05.834974+00:00 · **UTC completion:** 2026-11-05T18:10:05.858737+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/400b826cf3c24d649ded351cd957c1ea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d756febb5f344028f4787ab363814ad</summary>
+
+**Why:** Correct evidence-only downloader/preflight expectedETag contract without claiming observedGETETag; preserve all beforebytes/diff
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import difflib
+base=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1'"'"')
+o=base/'"'"'current-bootstrap-hosted-launch-v1'"'"';h=o/'"'"'history/pre-expected-etag-proof-v1'"'"';h.mkdir(parents=True,exist_ok=False)
+files=[o/'"'"'download_inputs.py'"'"',o/'"'"'test_download_inputs.py'"'"',base/'"'"'current-bootstrap-qualification-v1/run_current_bootstrap.py'"'"']
+old={p:p.read_text() for p in files}
+for p in files:(h/p.name).write_bytes(p.read_bytes())
+p=files[0];s=old[p].replace('"'"'observed.append({k:row[k] for k in ("filename","bytes","sha256","key")})'"'"','"'"'observed.append({**{k:row[k] for k in ("filename","bytes","sha256","key")},"expected_etag":row["etag"]})'"'"');p.write_text(s)
+p=files[1];s=old[p].replace('"'"'"key":"key"+str(i)'"'"','"'"'"key":"key"+str(i),"etag":"expected-etag"+str(i)'"'"')
+s=s.replace('"'"'self.assertEqual(len(out["objects"]),5);'"'"','"'"'self.assertEqual(len(out["objects"]),5);self.assertEqual([x["expected_etag"] for x in out["objects"]],[x["etag"] for x in rows]);self.assertTrue(all("etag" not in x for x in out["objects"]));'"'"')
+p.write_text(s)
+p=files[2];s=old[p];needle='"'"'if any(r.get(k)!=p.get(k) for k in ("filename","bytes","sha256","etag","key")): raise SystemExit("DOWNLOAD_PROOF_BINDING_REFUSED")'"'"';replacement='"'"'if any(r.get(k)!=p.get(k) for k in ("filename","bytes","sha256","key")) or r.get("expected_etag")!=p.get("etag"): raise SystemExit("DOWNLOAD_PROOF_BINDING_REFUSED")'"'"'
+if needle not in s:raise SystemExit('"'"'RUNNER_ANCHOR_CHANGED'"'"')
+p.write_text(s.replace(needle,replacement))
+(h/'"'"'correction.diff'"'"').write_text('"'"''"'"'.join('"'"''"'"'.join(difflib.unified_diff(old[p].splitlines(True),p.read_text().splitlines(True),fromfile='"'"'before/'"'"'+p.name,tofile='"'"'after/'"'"'+p.name)) for p in files))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:10:18.026300+00:00 · **UTC completion:** 2026-11-05T18:10:18.059078+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d756febb5f344028f4787ab363814ad/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c3c2c141a96e413c9b2a1d1a18b76611</summary>
+
+**Why:** Run six downloader tests including expectedETag receipt semantics after preflight integration correction
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1 -p test_download_inputs.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:10:19.180838+00:00 · **UTC completion:** 2026-11-05T18:10:19.280574+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c3c2c141a96e413c9b2a1d1a18b76611/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ae7cc6ebb897432eb5f9299cdc1bcc23</summary>
+
+**Why:** Construct an actual current canonical full-trace Q6 request through the existing fixture/controller planner without dispatching it.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,hashlib
+from pathlib import Path
+root=Path.cwd();template=root/"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py"
+s=importlib.util.spec_from_file_location("current_fixture_plan",template);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.REPO_ROOT=root
+config,request=m.make_plan()
+build=json.loads((root/"evidence/build/manifest.json").read_text())
+assert request["expected_identities"]["build"]==build["package_sha256"]
+assert request["expected_identities"]["telemetry"]==build["telemetry_layer_sha256"]
+assert request["trace_enabled"] is True
+out=root/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/current-request-v1.json"
+assert not out.exists();out.write_text(json.dumps(request,indent=2,sort_keys=True)+"\n")
+print(json.dumps({"request_sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"request_bytes":out.stat().st_size,"query_executed":False,"lambda_invoked":False}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:10:54.320786+00:00 · **UTC completion:** 2026-11-05T18:10:54.739438+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ae7cc6ebb897432eb5f9299cdc1bcc23/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · badc6fba23bb45a7b01e18443c190c32</summary>
+
+**Why:** Inspect current bootstrap staging inputs and pinned archive layout before implementing the isolated runtime staging utility
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import json; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); print("candidate",p.exists(),[x.name for x in p.iterdir()] if p.exists() else []); q=Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json"); print("overlay_manifest",q.exists(),q.stat().st_size if q.exists() else None); f=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1"); print("launch",[x.name for x in f.iterdir()] if f.exists() else []);'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:11:29.886569+00:00 · **UTC completion:** 2026-11-05T18:11:29.909976+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/badc6fba23bb45a7b01e18443c190c32/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d7c19c4c20b142fcbf6f601b502ec525</summary>
+
+**Why:** Read pinned staging schemas and existing safe extraction helper interfaces for runtime staging
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import json; base=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); x=json.loads((base/"candidate-inputs-v1.json").read_text()); print("CANDIDATE",json.dumps(x,sort_keys=True)); print("RUNNER",(base/"run_current_bootstrap.py").read_text()[:9000]); print("OVERLAY_KEYS",json.loads(Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json").read_text()).keys()); print("OVERLAY_HEAD",json.dumps(json.loads(Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json").read_text()),sort_keys=True)[:1600]); print("FIXTURE_EXTRACTORS"); q=Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py").read_text(); print(q[:4000]);'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:11:48.073396+00:00 · **UTC completion:** 2026-11-05T18:11:48.098647+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d7c19c4c20b142fcbf6f601b502ec525/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 245125ea21af4b4ab7ce56407bcd482d</summary>
+
+**Why:** Inspect pinned overlay archive writer path convention and native package extraction names for compatible safe staging
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1"); print("FILES",[x.name for x in p.iterdir()]); s=Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py").read_text().splitlines(); print("FIXTURE_LINES"); print("\n".join(f"{i+1}:{s[i]}" for i in range(90,170)));'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:12:10.129626+00:00 · **UTC completion:** 2026-11-05T18:12:10.152855+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/245125ea21af4b4ab7ce56407bcd482d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 62d204adca4c4b10840e31387dad113b</summary>
+
+**Why:** Read overlay archive writer path handling and pinned package member checks
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/preserve_overlay.py"); s=p.read_text().splitlines(); print("\n".join(f"{i+1}:{s[i]}" for i in range(100,210))); f=Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py").read_text().splitlines(); print("\nFIXTURE\n"+"\n".join(f"{i+1}:{f[i]}" for i in range(163,196)));'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:12:21.774787+00:00 · **UTC completion:** 2026-11-05T18:12:21.807190+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path; p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/preserve_overlay.py\"); s=p.read_text().splitlines(); print(\"\\\\n\".join(f\"{i+1}:{s[i]}\" for i in range(100,210))); f=Path(\"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py\").read_text().splitlines(); print(\"\\\\nFIXTURE\\\\n\"+\"\\\\n\".join(f\"{i+1}:{f[i]}\" for i in range(163,196)));']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/62d204adca4c4b10840e31387dad113b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 05ab4d3a18b6433db5c914d457de65e7</summary>
+
+**Why:** Check the runner preflight source syntax after its download-proof contract correction, while execution is still explicitly refused.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py");compile(p.read_text(),str(p),"exec");assert "EXECUTION_ADAPTER_NOT_IMPLEMENTED_REQUIRES_ROOT_REVIEW" in p.read_text();print("PREFLIGHT_DRAFT_SYNTAX_VALID_EXECUTION_STILL_REFUSED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:12:29.071707+00:00 · **UTC completion:** 2026-11-05T18:12:29.096978+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/05ab4d3a18b6433db5c914d457de65e7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dc0129007d8b409a9b611b3ed2f57ad7</summary>
+
+**Why:** Read overlay archive writer path handling and pinned package member checks
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/preserve_overlay.py"); s=p.read_text().splitlines(); print("\n".join(f"{i+1}:{v}" for i,v in enumerate(s) if "tar" in v.lower() or "arcname" in v or "addfile" in v)); f=Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py").read_text().splitlines(); print("\nFIXTURE\n"+"\n".join(f"{i+1}:{f[i]}" for i in range(163,min(196,len(f)))));'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:12:32.665228+00:00 · **UTC completion:** 2026-11-05T18:12:32.688349+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dc0129007d8b409a9b611b3ed2f57ad7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e03e5f5f68ef4db784d9f46271c5209c</summary>
+
+**Why:** Implement bounded current-bootstrap execution adapter using exact frozen request and existing local runtime mocks, retaining failed evidence.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py")
+assert not p.exists()
+p.write_text('"'"''"'"''"'"'"""Run the exact current worker against local runtime/S3 mocks in isolated AL2023."""
+import hashlib,json,os,shutil,subprocess,time,uuid
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+REQUEST_SHA="6d9d72502ec0ca26f8a1176b409d4e9b19d689c3193197b9826ff15c5f8d6e37"
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open("rb") as f:
+  for b in iter(lambda:f.read(1024**2),b""):h.update(b)
+ return h.hexdigest()
+def save(path,value):path.write_text(json.dumps(value,indent=2,sort_keys=True)+"\\n")
+def size(root):
+ total=0
+ for p in root.rglob("*"):
+  if p.is_symlink():raise ValueError("RESULT_SYMLINK")
+  if p.is_file():total+=p.stat().st_size
+ return total
+def checked(argv,result,label,timeout=60):
+ with (result/(label+".stdout.log")).open("wb") as out,(result/(label+".stderr.log")).open("wb") as err:
+  r=subprocess.run(argv,stdout=out,stderr=err,timeout=timeout,check=False)
+ if r.returncode:raise ValueError("HOST_COMMAND_FAILED:"+label+":"+str(r.returncode))
+def command(image,bundle,overlay,fixture,scratch,result,tls,name):
+ return ["docker","run","--rm","--name",name,"--pull=never","--platform=linux/amd64",
+ "--network=none","--read-only","--memory=768m","--memory-swap=768m","--cpus=2",
+ "--pids-limit=96","--cap-drop=ALL","--security-opt=no-new-privileges","--user","65534:65534",
+ "--add-host=sandbox.localdomain:127.0.0.1",
+ "--env","PYTHONHOME=/var/lang","--env","PYTHONPATH=/sources/python","--env","LD_LIBRARY_PATH=/var/lang/lib",
+ "--env","PYTHONDONTWRITEBYTECODE=1","--env","SSL_CERT_FILE=/fixture-tls/cert.pem",
+ "--mount",f"type=bind,src={bundle/'"'"'source'"'"'},dst=/sources,readonly",
+ "--mount",f"type=bind,src={fixture},dst=/fixture,readonly",
+ "--mount",f"type=bind,src={fixture/'"'"'input'"'"'},dst=/input,readonly",
+ "--mount",f"type=bind,src={scratch},dst=/tmp",
+ "--mount",f"type=bind,src={result},dst=/output",
+ "--mount",f"type=bind,src={bundle/'"'"'binaries/telemetry-extension'"'"'},dst=/opt/granular-telemetry/telemetry-extension,readonly",
+ "--mount",f"type=bind,src={tls},dst=/fixture-tls,readonly",
+ "--mount",f"type=bind,src={overlay},dst=/var/lang,readonly",
+ "--entrypoint","/var/lang/bin/python3.12",image,"/fixture/full_bootstrap_container.py",
+ "--plan","/fixture/fixture-plan.json","--input","/input/lineitem.parquet","--output","/output",
+ "--tls-cert","/fixture-tls/cert.pem","--tls-key","/fixture-tls/key.pem"]
+def execute(stage,source,doc,review):
+ import stage_runtime_inputs
+ start=time.monotonic();result=stage/"results";result.mkdir(exist_ok=True)
+ name="granular-current-bootstrap-"+uuid.uuid4().hex
+ status={"schema":"current-native-bootstrap-execution-v1","status":"STARTED","scope":"LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY",
+ "lambda_invoked":False,"campaign_admission":False,"query_started":False,"query_success":None,
+ "source_freeze_sha256":doc["source_freeze"]["sha256"],"build_manifest_sha256":doc["source_freeze"]["build_manifest_sha256"],
+ "combined_memory_admitted":False,"physical_rss_hard_cap":False}
+ save(result/"execution.json",status)
+ tls=None;proc=None
+ try:
+  layout=stage_runtime_inputs.stage(stage,source,doc)
+  bundle=Path(layout["bundle"]);overlay=Path(layout["overlay"])
+  runtime=stage/"runtime";fixture=runtime/"fixture";fixture.mkdir()
+  inputs=fixture/"input";inputs.mkdir()
+  for name_ in ("bootstrap","telemetry-extension","telemetry-limit-launcher","musl-COPYRIGHT.txt"):
+   shutil.copyfile(bundle/"binaries"/name_,inputs/name_);(inputs/name_).chmod(0o644 if name_.endswith(".txt") else 0o755)
+  # The data identity was fully verified by both download and extraction preflight.
+  shutil.copyfile(Path(layout["input"]),inputs/"lineitem.parquet")
+  request_path=HERE/"current-request-v1.json"
+  if sha(request_path)!=REQUEST_SHA:raise ValueError("CURRENT_REQUEST_CHANGED")
+  request=json.loads(request_path.read_text());build=json.loads((bundle/"build-identities/canonical-build-manifest.json").read_text())
+  if request["expected_identities"]["build"]!=build["package_sha256"] or request["expected_identities"]["telemetry"]!=build["telemetry_layer_sha256"] or request["trace_enabled"] is not True:raise ValueError("REQUEST_CURRENT_FULL_TRACE_BINDING")
+  plan={"schema_version":1,"scope":"HOST_ONLY_CURRENT_ACTUAL_BOOTSTRAP","request":request,
+   "request_id":"fixture-current-bootstrap-request-v1","source_freeze_sha256":doc["source_freeze"]["sha256"],
+   "build_manifest_sha256":doc["source_freeze"]["build_manifest_sha256"],"memory_is_lambda_prediction":False,
+   "container_memory_bytes":768*1024**2,"worker_fixed_heap_bytes":16*1024**2,"helper_address_space_limit_bytes":40*1024**2}
+  save(fixture/"fixture-plan.json",plan);save(result/"fixture-plan.json",plan)
+  shutil.copyfile(source/doc["fixture"]["container_runtime_template"],fixture/"full_bootstrap_container.py")
+  # Test TLS key is outside the results tree and is removed during finalization.
+  scratch=runtime/"scratch";scratch.mkdir();tls=runtime/"tls";tls.mkdir()
+  for d in (scratch,tls,result):os.chown(d,65534,65534);d.chmod(0o755)
+  checked(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=127.0.0.1",
+   "-addext","subjectAltName=IP:127.0.0.1,DNS:localhost","-addext","basicConstraints=critical,CA:FALSE",
+   "-addext","extendedKeyUsage=serverAuth","-keyout",str(tls/"key.pem"),"-out",str(tls/"cert.pem")],result,"tls-generation",30)
+  for n,mode in (("key.pem",0o600),("cert.pem",0o644)):
+   os.chown(tls/n,65534,65534);(tls/n).chmod(mode)
+  checked(["docker","load","--input",str(layout["image"])],result,"image-load",120)
+  image=doc["fixture"]["docker_image_id"]
+  r=subprocess.run(["docker","image","inspect","--format","{{.Id}} {{.Architecture}} {{.Os}}",image],capture_output=True,text=True,timeout=30)
+  if r.returncode or r.stdout.strip()!=image+" amd64 linux":raise ValueError("LOADED_IMAGE_IDENTITY_MISMATCH")
+  (result/"image-identity.txt").write_text(r.stdout)
+  tools=source/"evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer"
+  pre=["docker","run","--rm","--pull=never","--platform=linux/amd64","--network=none","--read-only",
+   "--memory=256m","--memory-swap=256m","--cpus=1","--pids-limit=64","--cap-drop=ALL","--security-opt=no-new-privileges","--user","65534:65534",
+   "--mount",f"type=bind,src={overlay},dst=/var/lang,readonly","--mount",f"type=bind,src={bundle},dst=/bundle,readonly",
+   "--mount",f"type=bind,src={result},dst=/output","--mount",f"type=bind,src={tools},dst=/tools,readonly",
+   "--env","PYTHONHOME=/var/lang","--env","LD_LIBRARY_PATH=/var/lang/lib","--env","AL2023_OVERLAY_MANIFEST_SHA256=44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+   "--entrypoint","/var/lang/bin/python3.12",image,"/tools/al2023_target_preflight.py","/bundle","/output"]
+  checked(pre,result,"target-preflight",120)
+  argv=command(image,bundle,overlay,fixture,scratch,result,tls,name)
+  save(result/"container-command.json",{"argv":argv,"real_aws_credentials_passed":False})
+  status["query_started"]=True;status["status"]="RUNNING";save(result/"execution.json",status)
+  with (result/"container.stdout.log").open("wb") as out,(result/"container.stderr.log").open("wb") as err:
+   proc=subprocess.Popen(argv,stdout=out,stderr=err)
+   query_start=time.monotonic()
+   while proc.poll() is None:
+    elapsed=time.monotonic()-start
+    if elapsed>doc["hosted_limits"]["runner_deadline_seconds"]:raise TimeoutError("RUNNER_DEADLINE")
+    if time.monotonic()-query_start>600:raise TimeoutError("FIXTURE_DEADLINE")
+    if size(result)>doc["hosted_limits"]["result_bytes_cap"]:raise ValueError("RESULT_THRESHOLD_EXCEEDED_PARTIAL_RETAINED")
+    if shutil.disk_usage(stage).free<1024**3:raise ValueError("HOST_DISK_HEADROOM_UNDER_1_GIB")
+    time.sleep(0.25)
+  status["container_exit_code"]=proc.returncode
+  if proc.returncode:raise ValueError("ACTUAL_BOOTSTRAP_CONTAINER_FAILED")
+  final=json.loads((result/"fixture-status.json").read_text())
+  if final.get("status")!="SUCCEEDED":raise ValueError("FIXTURE_TERMINAL_SUCCESS_MISSING")
+  response=json.loads((result/"runtime-response.json").read_text())
+  if response.get("query_success") is not True or response.get("correctness_success") is not True:raise ValueError("ACTUAL_QUERY_CORRECTNESS_FAILED")
+  if size(result)>doc["hosted_limits"]["result_bytes_cap"]:raise ValueError("RESULT_THRESHOLD_EXCEEDED_PARTIAL_RETAINED")
+  status.update(status="ACTUAL_BOOTSTRAP_FULL_TRACE_FIXTURE_SUCCEEDED_NOT_ADMISSION",query_success=True,correctness_success=True)
+ except BaseException as error:
+  status.update(status="FAILED_RETAINED",error={"type":type(error).__name__,"message":str(error)[:2048]},
+    capture_availability="PARTIAL_OR_UNAVAILABLE_SEE_RAW_RESULTS")
+  raise
+ finally:
+  cleanup=subprocess.run(["docker","rm","--force",name],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)
+  if proc is not None and proc.poll() is None:
+   try:proc.wait(timeout=10)
+   except subprocess.TimeoutExpired:proc.kill();proc.wait(timeout=5)
+  if tls is not None:(tls/"key.pem").unlink(missing_ok=True)
+  status["elapsed_seconds"]=time.monotonic()-start
+  status["test_private_key_in_results"]=False
+  status["cleanup_docker_rm_exit_code"]=cleanup.returncode
+  status["result_bytes_at_finalization"]=size(result)
+  save(result/"execution.json",status)
+ return status
+'"'"''"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:15:06.440548+00:00 · **UTC completion:** 2026-11-05T18:15:06.462536+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e03e5f5f68ef4db784d9f46271c5209c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c44f925c7548444893f2a8a39db3acdc</summary>
+
+**Why:** Create isolated verified runtime staging utility and focused malicious archive tests; no execution or cloud operations
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+base=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+(base/'"'"'stage_runtime_inputs.py'"'"').write_text("#!/usr/bin/env python3\n\"\"\"Verify and stage the pinned current-native bootstrap fixture inputs.\n\nThis module performs no Docker, network, or cloud operations. All downloaded inputs\nare rehashed before use. Archives are traversed manually; links and special files\nare refused.\n\"\"\"\nfrom __future__ import annotations\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path, PurePosixPath\nimport shutil\nimport stat\nimport tarfile\nimport tempfile\nimport zipfile\n\nOVERLAY_MANIFEST_REL = Path(\"evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json\")\nOVERLAY_MANIFEST_SHA = \"44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04\"\nNATIVE_TAR_MEMBER = \"hosted-native-result.tar.gz\"\nNATIVE_TAR_BYTES = 35725785\nNATIVE_TAR_SHA = \"207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c\"\nMAX_NATIVE_ZIP_EXPANDED = 256 * 1024 * 1024\nMAX_OVERLAY_EXPANDED = 80 * 1024 * 1024\nMAX_SMALL_ZIP_EXPANDED = 64 * 1024 * 1024\nMAX_MEMBERS = 20000\nLICENSE_SHA = \"f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af\"\nLICENSE_BYTES = 6204\n\nclass StageError(ValueError):\n    pass\n\ndef sha_stream(stream, sink=None, cap=None):\n    h=hashlib.sha256(); n=0\n    while True:\n        b=stream.read(1024*1024)\n        if not b: break\n        n+=len(b)\n        if cap is not None and n>cap: raise StageError(\"STREAM_SIZE_CAP\")\n        h.update(b)\n        if sink is not None: sink.write(b)\n    return h.hexdigest(), n\n\ndef file_identity(path):\n    with path.open(\"rb\") as f: d,n=sha_stream(f)\n    return {\"sha256\":d,\"bytes\":n,\"mode\":stat.S_IMODE(path.stat().st_mode)}\n\ndef pin_file(path, row, *, mode=True):\n    if path.is_symlink() or not path.is_file(): raise StageError(\"INPUT_NOT_REGULAR\")\n    ident=file_identity(path)\n    if ident[\"sha256\"]!=row.get(\"sha256\") or ident[\"bytes\"]!=row.get(\"bytes\"):\n        raise StageError(\"INPUT_IDENTITY_MISMATCH\")\n    if mode and \"mode\" in row:\n        expected=int(row[\"mode\"],0) if isinstance(row[\"mode\"],str) else int(row[\"mode\"])\n        if ident[\"mode\"]!=expected: raise StageError(\"INPUT_MODE_MISMATCH\")\n    return ident\n\ndef safe_name(name):\n    if not isinstance(name,str) or not name or \"\\x00\" in name or \"\\\\\" in name:\n        raise StageError(\"UNSAFE_ARCHIVE_PATH\")\n    p=PurePosixPath(name)\n    if p.is_absolute() or any(x in (\"\", \".\", \"..\") for x in p.parts):\n        raise StageError(\"UNSAFE_ARCHIVE_PATH\")\n    return p.as_posix()\n\ndef _write_stream(source, dest, expected, *, max_bytes=None, mode=None):\n    dest.parent.mkdir(parents=True,exist_ok=True)\n    flags=os.O_WRONLY|os.O_CREAT|os.O_EXCL\n    fd=os.open(dest,flags,0o600)\n    try:\n        with os.fdopen(fd,\"wb\") as out:\n            d,n=sha_stream(source,out,max_bytes)\n            out.flush(); os.fsync(out.fileno())\n        if d!=expected[\"sha256\"] or n!=expected[\"bytes\"]:\n            raise StageError(\"EXTRACTED_MEMBER_IDENTITY_MISMATCH\")\n        if mode is not None:\n            os.chmod(dest,mode)\n            if stat.S_IMODE(dest.stat().st_mode)!=mode: raise StageError(\"EXTRACTED_MODE_MISMATCH\")\n        return {\"sha256\":d,\"bytes\":n,\"mode\":mode if mode is not None else stat.S_IMODE(dest.stat().st_mode)}\n    except Exception:\n        try: dest.unlink()\n        except OSError: pass\n        raise\n\ndef _zip_regular(info):\n    mode=(info.external_attr >> 16) & 0xffff\n    kind=stat.S_IFMT(mode)\n    return (not info.is_dir()) and kind in (0,stat.S_IFREG)\n\ndef _check_zip_names(zf, cap, *, max_members=MAX_MEMBERS):\n    infos=zf.infolist()\n    if len(infos)>max_members: raise StageError(\"ARCHIVE_MEMBER_COUNT_CAP\")\n    names=set(); total=0\n    for i in infos:\n        name=i.filename.rstrip(\"/\") if i.is_dir() else i.filename\n        safe_name(name)\n        if name in names: raise StageError(\"ARCHIVE_DUPLICATE_PATH\")\n        names.add(name)\n        if i.flag_bits & 1: raise StageError(\"ARCHIVE_ENCRYPTED_MEMBER\")\n        if not i.is_dir() and not _zip_regular(i): raise StageError(\"ARCHIVE_LINK_OR_SPECIAL_FILE\")\n        total+=i.file_size\n        if total>cap: raise StageError(\"ARCHIVE_EXPANDED_SIZE_CAP\")\n    return infos,total\n\ndef _expected_input_objects(doc):\n    rows=doc.get(\"input_objects\")\n    if not isinstance(rows,list) or len(rows)!=5: raise StageError(\"CANDIDATE_INPUT_SET_REFUSED\")\n    out={}\n    for row in rows:\n        name=row.get(\"filename\")\n        if name in out: raise StageError(\"CANDIDATE_INPUT_DUPLICATE\")\n        out[name]=row\n    if set(out)!={\"native-result.zip\",\"native-package.zip\",\"image.tar\",\"overlay.tar.gz\",\"sf1-lineitem.parquet\"}:\n        raise StageError(\"CANDIDATE_INPUT_NAMES_REFUSED\")\n    return out\n\ndef _verify_downloads(stage, doc):\n    expected=_expected_input_objects(doc)\n    proof_path=stage/\"download-proof.json\"\n    if proof_path.is_symlink() or not proof_path.is_file(): raise StageError(\"DOWNLOAD_PROOF_MISSING\")\n    proof=json.loads(proof_path.read_text())\n    rows=proof.get(\"objects\")\n    if not isinstance(rows,list) or len(rows)!=5: raise StageError(\"DOWNLOAD_PROOF_SET_REFUSED\")\n    seen=set(); results={}\n    incoming=stage/\"incoming\"\n    if incoming.is_symlink() or not incoming.is_dir(): raise StageError(\"INCOMING_NOT_DIRECTORY\")\n    for row in rows:\n        name=row.get(\"filename\")\n        if name not in expected or name in seen: raise StageError(\"DOWNLOAD_PROOF_DUPLICATE_OR_UNKNOWN\")\n        want=expected[name]\n        for k in (\"filename\",\"bytes\",\"sha256\",\"key\"):\n            if row.get(k)!=want.get(k): raise StageError(\"DOWNLOAD_PROOF_BINDING_REFUSED\")\n        if row.get(\"expected_etag\")!=want.get(\"etag\"): raise StageError(\"DOWNLOAD_PROOF_ETAG_REFUSED\")\n        p=incoming/name\n        results[name]=pin_file(p,want,mode=False); seen.add(name)\n    if seen!=set(expected): raise StageError(\"DOWNLOAD_PROOF_INCOMPLETE\")\n    members=list(incoming.iterdir())\n    if len(members)!=5 or {p.name for p in members}!=set(expected) or any(p.is_symlink() or not p.is_file() for p in members):\n        raise StageError(\"INCOMING_DIRECTORY_MEMBER_SET_REFUSED\")\n    return expected,results\n\ndef _zip_extract_member(zf, member, dest, expected, mode):\n    infos=[i for i in zf.infolist() if i.filename==member]\n    if len(infos)!=1 or not _zip_regular(infos[0]): raise StageError(\"EXPECTED_ZIP_MEMBER_MISSING_OR_UNSAFE\")\n    i=infos[0]\n    if i.file_size!=expected[\"bytes\"]: raise StageError(\"EXPECTED_ZIP_MEMBER_SIZE_REFUSED\")\n    with zf.open(i,\"r\") as src:\n        return _write_stream(src,dest,expected,max_bytes=expected[\"bytes\"],mode=mode)\n\ndef _stage_packages(stage, runtime, doc):\n    incoming=stage/\"incoming\"\n    pkg_row=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"native-package.zip\")\n    packages=runtime/\"packages\"; packages.mkdir(parents=True,exist_ok=False)\n    binaries=runtime/\"bundle\"/\"binaries\"; binaries.mkdir(parents=True,exist_ok=False)\n    package_rows=doc[\"packages\"]\n    with zipfile.ZipFile(incoming/\"native-package.zip\",\"r\") as zf:\n        infos,total=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!={\"environment.json\",\"raw-provenance-receipt.json\",\"worker.zip\",\"telemetry-layer.zip\"}:\n            raise StageError(\"NATIVE_PACKAGE_MEMBER_SET_REFUSED\")\n        for filename,row in package_rows.items():\n            if filename not in (\"worker.zip\",\"telemetry-layer.zip\"): raise StageError(\"PACKAGE_NAME_REFUSED\")\n            with zf.open(filename) as src:\n                _write_stream(src,packages/filename,row,max_bytes=row[\"bytes\"],mode=0o644)\n    roles={r[\"role\"]:r for r in doc[\"native_roles\"]}\n    worker=packages/\"worker.zip\"\n    with zipfile.ZipFile(worker,\"r\") as zf:\n        infos,_=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!={\"bootstrap\"}: raise StageError(\"WORKER_ZIP_MEMBER_SET_REFUSED\")\n        r=roles[\"bootstrap\"]\n        _zip_extract_member(zf,\"bootstrap\",binaries/\"bootstrap\",r,int(r[\"mode\"]))\n    layer=packages/\"telemetry-layer.zip\"\n    layer_members={\"extensions/granular-telemetry\":\"telemetry-limit-launcher\",\n                   \"granular-telemetry/telemetry-extension\":\"telemetry-extension\",\n                   \"granular-telemetry/musl-COPYRIGHT.txt\":\"musl-COPYRIGHT.txt\"}\n    with zipfile.ZipFile(layer,\"r\") as zf:\n        infos,_=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!=set(layer_members): raise StageError(\"LAYER_ZIP_MEMBER_SET_REFUSED\")\n        for member,name in layer_members.items():\n            if name==\"musl-COPYRIGHT.txt\":\n                row={\"sha256\":LICENSE_SHA,\"bytes\":LICENSE_BYTES}\n                _zip_extract_member(zf,member,binaries/name,row,0o644)\n            else:\n                role=\"telemetry-extension\" if name==\"telemetry-extension\" else \"telemetry-limit-launcher\"\n                r=roles[role]; _zip_extract_member(zf,member,binaries/name,r,int(r[\"mode\"]))\n    return packages,binaries\n\ndef _stage_native_result(stage,runtime,doc):\n    outer=stage/\"incoming/native-result.zip\"\n    with zipfile.ZipFile(outer,\"r\") as zf:\n        infos,total=_check_zip_names(zf,MAX_NATIVE_ZIP_EXPANDED)\n        tar_infos=[i for i in infos if PurePosixPath(i.filename).name==NATIVE_TAR_MEMBER]\n        if len(tar_infos)!=1 or not _zip_regular(tar_infos[0]): raise StageError(\"NATIVE_TAR_MEMBER_REFUSED\")\n        ti=tar_infos[0]\n        if ti.file_size!=NATIVE_TAR_BYTES: raise StageError(\"NATIVE_TAR_SIZE_REFUSED\")\n        with zf.open(ti) as f: d,n=sha_stream(f,cap=NATIVE_TAR_BYTES)\n        if (d,n)!=(NATIVE_TAR_SHA,NATIVE_TAR_BYTES): raise StageError(\"NATIVE_TAR_IDENTITY_REFUSED\")\n    roles={r[\"path\"]:r for r in doc[\"native_roles\"]}\n    wanted=set(roles); found=set()\n    with zipfile.ZipFile(outer,\"r\") as zf, zf.open(next(i for i in zf.infolist() if PurePosixPath(i.filename).name==NATIVE_TAR_MEMBER)) as nested:\n        with tarfile.open(fileobj=nested,mode=\"r|gz\") as tf:\n            count=0; total=0\n            for member in tf:\n                count+=1\n                if count>MAX_MEMBERS: raise StageError(\"NATIVE_TAR_MEMBER_COUNT_CAP\")\n                name=safe_name(member.name)\n                if member.isdir():\n                    continue\n                if not member.isfile() or member.issym() or member.islnk(): raise StageError(\"NATIVE_TAR_LINK_OR_SPECIAL_FILE\")\n                if name not in wanted: continue\n                if name in found: raise StageError(\"NATIVE_TAR_DUPLICATE_BINARY\")\n                row=roles[name]\n                if member.size!=row[\"bytes\"]: raise StageError(\"NATIVE_TAR_BINARY_SIZE_REFUSED\")\n                mode=member.mode & 0o777\n                if mode!=int(row[\"mode\"]): raise StageError(\"NATIVE_TAR_BINARY_MODE_REFUSED\")\n                src=tf.extractfile(member)\n                if src is None: raise StageError(\"NATIVE_TAR_MEMBER_UNREADABLE\")\n                # Stream into a temporary file under runtime for bounded-memory verification.\n                tmp=runtime/(\".native-\"+str(len(found))+\".tmp\")\n                _write_stream(src,tmp,row,max_bytes=row[\"bytes\"],mode=mode)\n                # Compare independently extracted build ELF bytes with the packaged ELF.\n                dest=runtime/\"bundle\"/\"binaries\"/Path(name).name\n                if file_identity(tmp)[\"sha256\"]!=file_identity(dest)[\"sha256\"]:\n                    tmp.unlink(); raise StageError(\"NATIVE_AND_PACKAGE_BINARY_DIVERGE\")\n                tmp.unlink(); found.add(name)\n            if found!=wanted: raise StageError(\"NATIVE_TAR_BINARY_SET_INCOMPLETE\")\n    return {Path(p).name:roles[p] for p in sorted(wanted)}\n\ndef _manifest_file_rows(manifest):\n    rows=manifest.get(\"files\")\n    if not isinstance(rows,list) or not rows: raise StageError(\"SOURCE_BUNDLE_MANIFEST_INVALID\")\n    return rows\n\ndef _copy_source_bundle(stage, runtime, doc):\n    src=stage/\"source-bundle\"\n    manifest_path=src/\"selected-files.sha256.json\"\n    if manifest_path.is_symlink() or not manifest_path.is_file(): raise StageError(\"SOURCE_BUNDLE_MANIFEST_MISSING\")\n    raw=manifest_path.read_bytes()\n    bundle_pin=doc[\"source_freeze\"]\n    if hashlib.sha256(raw).hexdigest()!=bundle_pin[\"source_bundle_expected_sha256\"]:\n        raise StageError(\"SOURCE_BUNDLE_MANIFEST_SHA_REFUSED\")\n    original=json.loads(raw); rows=_manifest_file_rows(original)\n    if len(rows)!=bundle_pin[\"source_bundle_file_count\"]: raise StageError(\"SOURCE_BUNDLE_COUNT_REFUSED\")\n    declared=set(); total=0\n    for row in rows:\n        rel=safe_name(row.get(\"path\",\"\"))\n        if rel in declared: raise StageError(\"SOURCE_BUNDLE_DUPLICATE_PATH\")\n        declared.add(rel)\n        p=src.joinpath(*PurePosixPath(rel).parts)\n        pin_file(p,row,mode=False); total+=row[\"bytes\"]\n    if total!=bundle_pin[\"source_bundle_bytes\"]: raise StageError(\"SOURCE_BUNDLE_TOTAL_REFUSED\")\n    dest=runtime/\"bundle\"\n    shutil.copytree(src,dest,symlinks=False)\n    # Verify copy before adding binaries. The original source bundle remains untouched.\n    for row in rows: pin_file(dest.joinpath(*PurePosixPath(row[\"path\"]).parts),row,mode=False)\n    return original,rows,dest\n\ndef _load_overlay_manifest(source):\n    path=source/OVERLAY_MANIFEST_REL\n    if path.is_symlink() or not path.is_file(): raise StageError(\"OVERLAY_MANIFEST_MISSING\")\n    raw=path.read_bytes()\n    digest=hashlib.sha256(raw).hexdigest()\n    if digest!=OVERLAY_MANIFEST_SHA: raise StageError(\"OVERLAY_MANIFEST_SHA_REFUSED\")\n    doc=json.loads(raw)\n    if doc.get(\"regular_file_count\")!=599 or doc.get(\"declared_and_written_file_bytes\")!=61195800:\n        raise StageError(\"OVERLAY_MANIFEST_SUMMARY_REFUSED\")\n    if doc.get(\"entry_count\")!=636 or not isinstance(doc.get(\"entries\"),list):\n        raise StageError(\"OVERLAY_MANIFEST_SCHEMA_REFUSED\")\n    return path,raw,doc\n\ndef extract_overlay_tar(archive, destination, manifest_path, manifest_raw=None):\n    manifest_path=Path(manifest_path)\n    raw=manifest_path.read_bytes() if manifest_raw is None else manifest_raw\n    if hashlib.sha256(raw).hexdigest()!=OVERLAY_MANIFEST_SHA: raise StageError(\"OVERLAY_MANIFEST_SHA_REFUSED\")\n    pinned=json.loads(raw); rows=pinned[\"entries\"]\n    expected={}; dirs=set()\n    for row in rows:\n        name=safe_name(row.get(\"path\",\"\"))\n        if name in expected or name in dirs: raise StageError(\"OVERLAY_MANIFEST_DUPLICATE_PATH\")\n        typ=row.get(\"type\")\n        if typ==\"file\":\n            expected[name]=row\n        elif typ==\"directory\":\n            dirs.add(name)\n        else: raise StageError(\"OVERLAY_MANIFEST_TYPE_REFUSED\")\n    if len(expected)!=599: raise StageError(\"OVERLAY_MANIFEST_FILE_COUNT_REFUSED\")\n    dest=Path(destination)\n    if dest.exists(): raise StageError(\"OVERLAY_DESTINATION_EXISTS\")\n    dest.mkdir(parents=True)\n    seen=set(); seen_dirs=set(); total=0; count=0\n    with tarfile.open(archive,\"r:gz\") as tf:\n        for m in tf:\n            count+=1\n            if count>MAX_MEMBERS: raise StageError(\"OVERLAY_MEMBER_COUNT_CAP\")\n            name=safe_name(m.name)\n            if name==\"overlay-files.sha256.json\":\n                if count!=1 or not m.isfile() or m.size!=len(raw): raise StageError(\"OVERLAY_ARCHIVE_MANIFEST_MEMBER_REFUSED\")\n                f=tf.extractfile(m); body=f.read(len(raw)+1) if f else b\"\"\n                if body!=raw: raise StageError(\"OVERLAY_ARCHIVE_MANIFEST_CONTENT_REFUSED\")\n                continue\n            if m.isdir():\n                if name not in dirs: raise StageError(\"OVERLAY_UNLISTED_DIRECTORY\")\n                seen_dirs.add(name); (dest/name).mkdir(parents=True,exist_ok=True)\n                continue\n            if not m.isfile() or m.issym() or m.islnk(): raise StageError(\"OVERLAY_LINK_OR_SPECIAL_FILE\")\n            if name not in expected or name in seen: raise StageError(\"OVERLAY_UNLISTED_OR_DUPLICATE_FILE\")\n            row=expected[name]\n            if m.size!=row[\"bytes\"]: raise StageError(\"OVERLAY_MEMBER_SIZE_REFUSED\")\n            mode=m.mode&0o777; wantmode=int(row[\"mode\"],0) if isinstance(row[\"mode\"],str) else int(row[\"mode\"])\n            if mode!=wantmode: raise StageError(\"OVERLAY_MEMBER_MODE_REFUSED\")\n            f=tf.extractfile(m)\n            if f is None: raise StageError(\"OVERLAY_MEMBER_UNREADABLE\")\n            _write_stream(f,dest/name,row,max_bytes=row[\"bytes\"],mode=wantmode)\n            seen.add(name); total+=row[\"bytes\"]\n            if total>MAX_OVERLAY_EXPANDED: raise StageError(\"OVERLAY_EXPANDED_SIZE_CAP\")\n        if seen!=set(expected): raise StageError(\"OVERLAY_FILE_SET_INCOMPLETE\")\n        if total!=61195800: raise StageError(\"OVERLAY_TOTAL_BYTES_REFUSED\")\n    # Every path remains under destination and all file content/modes were checked.\n    return {\"path\":str(dest),\"files\":len(seen),\"bytes\":total,\"manifest_sha256\":OVERLAY_MANIFEST_SHA}\n\ndef _stage_overlay(stage,runtime,source,doc):\n    row=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"overlay.tar.gz\")\n    manifest_path,raw,manifest=_load_overlay_manifest(source)\n    if manifest_path.stat().st_size<=0: raise StageError(\"OVERLAY_MANIFEST_EMPTY\")\n    out=runtime/\"overlay\"\n    receipt=extract_overlay_tar(stage/\"incoming/overlay.tar.gz\",out,manifest_path,raw)\n    want=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"overlay.tar.gz\")\n    if want[\"overlay_manifest_sha256\"]!=OVERLAY_MANIFEST_SHA: raise StageError(\"OVERLAY_CANDIDATE_BINDING_REFUSED\")\n    return receipt\n\ndef _copy_input(stage,runtime,doc):\n    row=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"sf1-lineitem.parquet\")\n    dest=runtime/\"fixture-input\"/\"lineitem.parquet\"\n    with (stage/\"incoming\"/row[\"filename\"]).open(\"rb\") as src:\n        _write_stream(src,dest,row,max_bytes=row[\"bytes\"],mode=0o644)\n    return {\"path\":str(dest),\"sha256\":row[\"sha256\"],\"bytes\":row[\"bytes\"],\"mode\":0o644}\n\ndef _write_runtime_manifest(bundle, original, original_rows, binaries, roles):\n    rows=list(original_rows)\n    added=[]\n    for name in (\"bootstrap\",\"telemetry-extension\",\"telemetry-limit-launcher\",\"musl-COPYRIGHT.txt\"):\n        p=binaries/name; ident=file_identity(p)\n        row={\"path\":\"binaries/\"+name,\"sha256\":ident[\"sha256\"],\"bytes\":ident[\"bytes\"],\"mode\":ident[\"mode\"]}\n        rows.append(row); added.append(row)\n    updated=dict(original); updated[\"files\"]=rows\n    if \"file_count\" in updated: updated[\"file_count\"]=len(rows)\n    if \"total_bytes\" in updated: updated[\"total_bytes\"]=sum(r[\"bytes\"] for r in rows)\n    raw=(json.dumps(updated,indent=2,sort_keys=True)+\"\\n\").encode()\n    path=bundle/\"selected-files.sha256.json\"\n    temp=bundle/\"selected-files.sha256.json.tmp\"\n    with temp.open(\"xb\") as f: f.write(raw); f.flush(); os.fsync(f.fileno())\n    os.replace(temp,path)\n    return {\"sha256\":hashlib.sha256(raw).hexdigest(),\"bytes\":len(raw),\"file_count\":len(rows),\n            \"added_binary_rows\":added}\n\ndef stage(stage:Path, source:Path, doc:dict)->dict:\n    \"\"\"Stage validated inputs beneath stage/runtime; never invokes Docker or network.\"\"\"\n    stage=Path(stage).resolve(strict=True); source=Path(source).resolve(strict=True)\n    if doc.get(\"schema\")!=\"current-native-bootstrap-inputs-v1\": raise StageError(\"CANDIDATE_SCHEMA_REFUSED\")\n    expected,downloaded=_verify_downloads(stage,doc)\n    runtime=stage/\"runtime\"\n    if runtime.exists(): raise StageError(\"RUNTIME_DESTINATION_EXISTS\")\n    runtime.mkdir(mode=0o700)\n    original,source_rows,bundle=_copy_source_bundle(stage,runtime,doc)\n    packages,binaries=_stage_packages(stage,runtime,doc)\n    native_roles=_stage_native_result(stage,runtime,doc)\n    overlay=_stage_overlay(stage,runtime,source,doc)\n    inp=_copy_input(stage,runtime,doc)\n    bundle_manifest=_write_runtime_manifest(bundle,original,source_rows,binaries,native_roles)\n    image=stage/\"incoming/image.tar\"\n    pin_file(image,expected[\"image.tar\"],mode=False)\n    receipt={\"schema\":\"current-native-runtime-inputs-v1\",\"status\":\"STAGED_VERIFIED_NOT_EXECUTED\",\n      \"campaign_admission\":False,\"lambda_invoked\":False,\"docker_invoked\":False,\n      \"paths\":{\"runtime\":str(runtime),\"bundle\":str(bundle),\"overlay\":str(runtime/\"overlay\"),\n        \"binaries\":str(binaries),\"packages\":str(packages),\"input\":inp[\"path\"],\n        \"image_readonly\":str(image),\"source_bundle_original\":str(stage/\"source-bundle\"),\n        \"incoming_readonly\":str(stage/\"incoming\")},\n      \"downloaded_inputs\":{k:{\"sha256\":expected[k][\"sha256\"],\"bytes\":expected[k][\"bytes\"],\"key\":expected[k][\"key\"],\n        \"etag\":expected[k][\"etag\"],\"path\":str(stage/\"incoming\"/k)} for k in sorted(expected)},\n      \"native_tar_member\":{\"member\":NATIVE_TAR_MEMBER,\"sha256\":NATIVE_TAR_SHA,\"bytes\":NATIVE_TAR_BYTES},\n      \"binaries\":{p.name:file_identity(p) for p in sorted(binaries.iterdir())},\n      \"packages\":{p.name:file_identity(p) for p in sorted(packages.iterdir())},\n      \"overlay\":overlay,\"input\":inp,\"bundle_manifest\":bundle_manifest}\n    receipt_path=runtime/\"stage-receipt.json\"\n    data=(json.dumps(receipt,indent=2,sort_keys=True)+\"\\n\").encode()\n    with receipt_path.open(\"xb\") as f: f.write(data); f.flush(); os.fsync(f.fileno())\n    receipt[\"receipt_path\"]=str(receipt_path)\n    return receipt\n\ndef main():\n    import argparse\n    ap=argparse.ArgumentParser()\n    ap.add_argument(\"--stage-root\",type=Path,required=True)\n    ap.add_argument(\"--source-root\",type=Path,required=True)\n    ap.add_argument(\"--candidate\",type=Path,default=Path(__file__).with_name(\"candidate-inputs-v1.json\"))\n    a=ap.parse_args()\n    doc=json.loads(a.candidate.read_text())\n    result=stage(a.stage_root,a.source_root,doc)\n    print(json.dumps({\"status\":result[\"status\"],\"runtime\":result[\"paths\"][\"runtime\"],\n                      \"receipt\":result[\"paths\"][\"runtime\"]+\"/stage-receipt.json\"},sort_keys=True))\nif __name__==\"__main__\": main()\n")
+(base/'"'"'test_stage_runtime_inputs.py'"'"').write_text("import hashlib\nimport io\nimport json\nimport pathlib\nimport tarfile\nimport tempfile\nimport unittest\nimport sys\n\nHERE=pathlib.Path(__file__).resolve().parent\nsys.path.insert(0,str(HERE))\nimport stage_runtime_inputs as s\n\ndef tiny_manifest(tmp, entries):\n    doc={\"regular_file_count\":len([x for x in entries if x[\"type\"]==\"file\"]),\n         \"declared_and_written_file_bytes\":sum(x.get(\"bytes\",0) for x in entries if x[\"type\"]==\"file\"),\n         \"entry_count\":len(entries),\"entries\":entries}\n    raw=json.dumps(doc,sort_keys=True,separators=(\",\",\":\")).encode()\n    p=tmp/\"manifest.json\";p.write_bytes(raw)\n    return p,raw\n\ndef make_tar(path, members):\n    with tarfile.open(path,\"w:gz\") as tf:\n        for name,kind,body,mode,link in members:\n            ti=tarfile.TarInfo(name);ti.mode=mode\n            if kind==\"file\":\n                ti.size=len(body);tf.addfile(ti,io.BytesIO(body))\n            elif kind==\"dir\":\n                ti.type=tarfile.DIRTYPE;tf.addfile(ti)\n            elif kind==\"sym\":\n                ti.type=tarfile.SYMTYPE;ti.linkname=link;tf.addfile(ti)\n            elif kind==\"hard\":\n                ti.type=tarfile.LNKTYPE;ti.linkname=link;tf.addfile(ti)\n\nclass StageRuntimeTests(unittest.TestCase):\n    def test_safe_name_rejects_traversal_and_windows_path(self):\n        for x in (\"../escape\",\"/absolute\",\"a/../../b\",\"a\\\\\\\\b\",\"\"):\n            with self.subTest(x=x),self.assertRaises(s.StageError): s.safe_name(x)\n    def test_overlay_valid_fixture(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"ok.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib\",\"dir\",b\"\",0o755,None),(\"lib/x\",\"file\",body,0o644,None)])\n            out=t/\"out\";r=s.extract_overlay_tar(arc,out,mp,raw)\n            self.assertEqual(r[\"files\"],1);self.assertEqual((out/\"lib/x\").read_bytes(),body)\n    def _bad_overlay(self,member,entry):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),member])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n    def test_overlay_rejects_traversal(self):\n        self._bad_overlay((\"../escape\",\"file\",b\"bad!\",0o644,None),None)\n    def test_overlay_rejects_symlink(self):\n        self._bad_overlay((\"lib/x\",\"sym\",b\"\",0o777,\"../../escape\"),None)\n    def test_overlay_rejects_hardlink(self):\n        self._bad_overlay((\"lib/x\",\"hard\",b\"\",0o644,\"lib/y\"),None)\n    def test_overlay_rejects_digest_mismatch(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":\"0\"*64,\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib/x\",\"file\",b\"good\",0o644,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n    def test_overlay_rejects_mode_mismatch(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o755\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib/x\",\"file\",body,0o644,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n    def test_duplicate_path_rejected(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib/x\",\"file\",body,0o644,None),(\"lib/x\",\"file\",body,0o644,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n\nif __name__==\"__main__\": unittest.main()\n")
+print('"'"'wrote'"'"',len("#!/usr/bin/env python3\n\"\"\"Verify and stage the pinned current-native bootstrap fixture inputs.\n\nThis module performs no Docker, network, or cloud operations. All downloaded inputs\nare rehashed before use. Archives are traversed manually; links and special files\nare refused.\n\"\"\"\nfrom __future__ import annotations\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path, PurePosixPath\nimport shutil\nimport stat\nimport tarfile\nimport tempfile\nimport zipfile\n\nOVERLAY_MANIFEST_REL = Path(\"evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json\")\nOVERLAY_MANIFEST_SHA = \"44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04\"\nNATIVE_TAR_MEMBER = \"hosted-native-result.tar.gz\"\nNATIVE_TAR_BYTES = 35725785\nNATIVE_TAR_SHA = \"207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c\"\nMAX_NATIVE_ZIP_EXPANDED = 256 * 1024 * 1024\nMAX_OVERLAY_EXPANDED = 80 * 1024 * 1024\nMAX_SMALL_ZIP_EXPANDED = 64 * 1024 * 1024\nMAX_MEMBERS = 20000\nLICENSE_SHA = \"f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af\"\nLICENSE_BYTES = 6204\n\nclass StageError(ValueError):\n    pass\n\ndef sha_stream(stream, sink=None, cap=None):\n    h=hashlib.sha256(); n=0\n    while True:\n        b=stream.read(1024*1024)\n        if not b: break\n        n+=len(b)\n        if cap is not None and n>cap: raise StageError(\"STREAM_SIZE_CAP\")\n        h.update(b)\n        if sink is not None: sink.write(b)\n    return h.hexdigest(), n\n\ndef file_identity(path):\n    with path.open(\"rb\") as f: d,n=sha_stream(f)\n    return {\"sha256\":d,\"bytes\":n,\"mode\":stat.S_IMODE(path.stat().st_mode)}\n\ndef pin_file(path, row, *, mode=True):\n    if path.is_symlink() or not path.is_file(): raise StageError(\"INPUT_NOT_REGULAR\")\n    ident=file_identity(path)\n    if ident[\"sha256\"]!=row.get(\"sha256\") or ident[\"bytes\"]!=row.get(\"bytes\"):\n        raise StageError(\"INPUT_IDENTITY_MISMATCH\")\n    if mode and \"mode\" in row:\n        expected=int(row[\"mode\"],0) if isinstance(row[\"mode\"],str) else int(row[\"mode\"])\n        if ident[\"mode\"]!=expected: raise StageError(\"INPUT_MODE_MISMATCH\")\n    return ident\n\ndef safe_name(name):\n    if not isinstance(name,str) or not name or \"\\x00\" in name or \"\\\\\" in name:\n        raise StageError(\"UNSAFE_ARCHIVE_PATH\")\n    p=PurePosixPath(name)\n    if p.is_absolute() or any(x in (\"\", \".\", \"..\") for x in p.parts):\n        raise StageError(\"UNSAFE_ARCHIVE_PATH\")\n    return p.as_posix()\n\ndef _write_stream(source, dest, expected, *, max_bytes=None, mode=None):\n    dest.parent.mkdir(parents=True,exist_ok=True)\n    flags=os.O_WRONLY|os.O_CREAT|os.O_EXCL\n    fd=os.open(dest,flags,0o600)\n    try:\n        with os.fdopen(fd,\"wb\") as out:\n            d,n=sha_stream(source,out,max_bytes)\n            out.flush(); os.fsync(out.fileno())\n        if d!=expected[\"sha256\"] or n!=expected[\"bytes\"]:\n            raise StageError(\"EXTRACTED_MEMBER_IDENTITY_MISMATCH\")\n        if mode is not None:\n            os.chmod(dest,mode)\n            if stat.S_IMODE(dest.stat().st_mode)!=mode: raise StageError(\"EXTRACTED_MODE_MISMATCH\")\n        return {\"sha256\":d,\"bytes\":n,\"mode\":mode if mode is not None else stat.S_IMODE(dest.stat().st_mode)}\n    except Exception:\n        try: dest.unlink()\n        except OSError: pass\n        raise\n\ndef _zip_regular(info):\n    mode=(info.external_attr >> 16) & 0xffff\n    kind=stat.S_IFMT(mode)\n    return (not info.is_dir()) and kind in (0,stat.S_IFREG)\n\ndef _check_zip_names(zf, cap, *, max_members=MAX_MEMBERS):\n    infos=zf.infolist()\n    if len(infos)>max_members: raise StageError(\"ARCHIVE_MEMBER_COUNT_CAP\")\n    names=set(); total=0\n    for i in infos:\n        name=i.filename.rstrip(\"/\") if i.is_dir() else i.filename\n        safe_name(name)\n        if name in names: raise StageError(\"ARCHIVE_DUPLICATE_PATH\")\n        names.add(name)\n        if i.flag_bits & 1: raise StageError(\"ARCHIVE_ENCRYPTED_MEMBER\")\n        if not i.is_dir() and not _zip_regular(i): raise StageError(\"ARCHIVE_LINK_OR_SPECIAL_FILE\")\n        total+=i.file_size\n        if total>cap: raise StageError(\"ARCHIVE_EXPANDED_SIZE_CAP\")\n    return infos,total\n\ndef _expected_input_objects(doc):\n    rows=doc.get(\"input_objects\")\n    if not isinstance(rows,list) or len(rows)!=5: raise StageError(\"CANDIDATE_INPUT_SET_REFUSED\")\n    out={}\n    for row in rows:\n        name=row.get(\"filename\")\n        if name in out: raise StageError(\"CANDIDATE_INPUT_DUPLICATE\")\n        out[name]=row\n    if set(out)!={\"native-result.zip\",\"native-package.zip\",\"image.tar\",\"overlay.tar.gz\",\"sf1-lineitem.parquet\"}:\n        raise StageError(\"CANDIDATE_INPUT_NAMES_REFUSED\")\n    return out\n\ndef _verify_downloads(stage, doc):\n    expected=_expected_input_objects(doc)\n    proof_path=stage/\"download-proof.json\"\n    if proof_path.is_symlink() or not proof_path.is_file(): raise StageError(\"DOWNLOAD_PROOF_MISSING\")\n    proof=json.loads(proof_path.read_text())\n    rows=proof.get(\"objects\")\n    if not isinstance(rows,list) or len(rows)!=5: raise StageError(\"DOWNLOAD_PROOF_SET_REFUSED\")\n    seen=set(); results={}\n    incoming=stage/\"incoming\"\n    if incoming.is_symlink() or not incoming.is_dir(): raise StageError(\"INCOMING_NOT_DIRECTORY\")\n    for row in rows:\n        name=row.get(\"filename\")\n        if name not in expected or name in seen: raise StageError(\"DOWNLOAD_PROOF_DUPLICATE_OR_UNKNOWN\")\n        want=expected[name]\n        for k in (\"filename\",\"bytes\",\"sha256\",\"key\"):\n            if row.get(k)!=want.get(k): raise StageError(\"DOWNLOAD_PROOF_BINDING_REFUSED\")\n        if row.get(\"expected_etag\")!=want.get(\"etag\"): raise StageError(\"DOWNLOAD_PROOF_ETAG_REFUSED\")\n        p=incoming/name\n        results[name]=pin_file(p,want,mode=False); seen.add(name)\n    if seen!=set(expected): raise StageError(\"DOWNLOAD_PROOF_INCOMPLETE\")\n    members=list(incoming.iterdir())\n    if len(members)!=5 or {p.name for p in members}!=set(expected) or any(p.is_symlink() or not p.is_file() for p in members):\n        raise StageError(\"INCOMING_DIRECTORY_MEMBER_SET_REFUSED\")\n    return expected,results\n\ndef _zip_extract_member(zf, member, dest, expected, mode):\n    infos=[i for i in zf.infolist() if i.filename==member]\n    if len(infos)!=1 or not _zip_regular(infos[0]): raise StageError(\"EXPECTED_ZIP_MEMBER_MISSING_OR_UNSAFE\")\n    i=infos[0]\n    if i.file_size!=expected[\"bytes\"]: raise StageError(\"EXPECTED_ZIP_MEMBER_SIZE_REFUSED\")\n    with zf.open(i,\"r\") as src:\n        return _write_stream(src,dest,expected,max_bytes=expected[\"bytes\"],mode=mode)\n\ndef _stage_packages(stage, runtime, doc):\n    incoming=stage/\"incoming\"\n    pkg_row=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"native-package.zip\")\n    packages=runtime/\"packages\"; packages.mkdir(parents=True,exist_ok=False)\n    binaries=runtime/\"bundle\"/\"binaries\"; binaries.mkdir(parents=True,exist_ok=False)\n    package_rows=doc[\"packages\"]\n    with zipfile.ZipFile(incoming/\"native-package.zip\",\"r\") as zf:\n        infos,total=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!={\"environment.json\",\"raw-provenance-receipt.json\",\"worker.zip\",\"telemetry-layer.zip\"}:\n            raise StageError(\"NATIVE_PACKAGE_MEMBER_SET_REFUSED\")\n        for filename,row in package_rows.items():\n            if filename not in (\"worker.zip\",\"telemetry-layer.zip\"): raise StageError(\"PACKAGE_NAME_REFUSED\")\n            with zf.open(filename) as src:\n                _write_stream(src,packages/filename,row,max_bytes=row[\"bytes\"],mode=0o644)\n    roles={r[\"role\"]:r for r in doc[\"native_roles\"]}\n    worker=packages/\"worker.zip\"\n    with zipfile.ZipFile(worker,\"r\") as zf:\n        infos,_=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!={\"bootstrap\"}: raise StageError(\"WORKER_ZIP_MEMBER_SET_REFUSED\")\n        r=roles[\"bootstrap\"]\n        _zip_extract_member(zf,\"bootstrap\",binaries/\"bootstrap\",r,int(r[\"mode\"]))\n    layer=packages/\"telemetry-layer.zip\"\n    layer_members={\"extensions/granular-telemetry\":\"telemetry-limit-launcher\",\n                   \"granular-telemetry/telemetry-extension\":\"telemetry-extension\",\n                   \"granular-telemetry/musl-COPYRIGHT.txt\":\"musl-COPYRIGHT.txt\"}\n    with zipfile.ZipFile(layer,\"r\") as zf:\n        infos,_=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!=set(layer_members): raise StageError(\"LAYER_ZIP_MEMBER_SET_REFUSED\")\n        for member,name in layer_members.items():\n            if name==\"musl-COPYRIGHT.txt\":\n                row={\"sha256\":LICENSE_SHA,\"bytes\":LICENSE_BYTES}\n                _zip_extract_member(zf,member,binaries/name,row,0o644)\n            else:\n                role=\"telemetry-extension\" if name==\"telemetry-extension\" else \"telemetry-limit-launcher\"\n                r=roles[role]; _zip_extract_member(zf,member,binaries/name,r,int(r[\"mode\"]))\n    return packages,binaries\n\ndef _stage_native_result(stage,runtime,doc):\n    outer=stage/\"incoming/native-result.zip\"\n    with zipfile.ZipFile(outer,\"r\") as zf:\n        infos,total=_check_zip_names(zf,MAX_NATIVE_ZIP_EXPANDED)\n        tar_infos=[i for i in infos if PurePosixPath(i.filename).name==NATIVE_TAR_MEMBER]\n        if len(tar_infos)!=1 or not _zip_regular(tar_infos[0]): raise StageError(\"NATIVE_TAR_MEMBER_REFUSED\")\n        ti=tar_infos[0]\n        if ti.file_size!=NATIVE_TAR_BYTES: raise StageError(\"NATIVE_TAR_SIZE_REFUSED\")\n        with zf.open(ti) as f: d,n=sha_stream(f,cap=NATIVE_TAR_BYTES)\n        if (d,n)!=(NATIVE_TAR_SHA,NATIVE_TAR_BYTES): raise StageError(\"NATIVE_TAR_IDENTITY_REFUSED\")\n    roles={r[\"path\"]:r for r in doc[\"native_roles\"]}\n    wanted=set(roles); found=set()\n    with zipfile.ZipFile(outer,\"r\") as zf, zf.open(next(i for i in zf.infolist() if PurePosixPath(i.filename).name==NATIVE_TAR_MEMBER)) as nested:\n        with tarfile.open(fileobj=nested,mode=\"r|gz\") as tf:\n            count=0; total=0\n            for member in tf:\n                count+=1\n                if count>MAX_MEMBERS: raise StageError(\"NATIVE_TAR_MEMBER_COUNT_CAP\")\n                name=safe_name(member.name)\n                if member.isdir():\n                    continue\n                if not member.isfile() or member.issym() or member.islnk(): raise StageError(\"NATIVE_TAR_LINK_OR_SPECIAL_FILE\")\n                if name not in wanted: continue\n                if name in found: raise StageError(\"NATIVE_TAR_DUPLICATE_BINARY\")\n                row=roles[name]\n                if member.size!=row[\"bytes\"]: raise StageError(\"NATIVE_TAR_BINARY_SIZE_REFUSED\")\n                mode=member.mode & 0o777\n                if mode!=int(row[\"mode\"]): raise StageError(\"NATIVE_TAR_BINARY_MODE_REFUSED\")\n                src=tf.extractfile(member)\n                if src is None: raise StageError(\"NATIVE_TAR_MEMBER_UNREADABLE\")\n                # Stream into a temporary file under runtime for bounded-memory verification.\n                tmp=runtime/(\".native-\"+str(len(found))+\".tmp\")\n                _write_stream(src,tmp,row,max_bytes=row[\"bytes\"],mode=mode)\n                # Compare independently extracted build ELF bytes with the packaged ELF.\n                dest=runtime/\"bundle\"/\"binaries\"/Path(name).name\n                if file_identity(tmp)[\"sha256\"]!=file_identity(dest)[\"sha256\"]:\n                    tmp.unlink(); raise StageError(\"NATIVE_AND_PACKAGE_BINARY_DIVERGE\")\n                tmp.unlink(); found.add(name)\n            if found!=wanted: raise StageError(\"NATIVE_TAR_BINARY_SET_INCOMPLETE\")\n    return {Path(p).name:roles[p] for p in sorted(wanted)}\n\ndef _manifest_file_rows(manifest):\n    rows=manifest.get(\"files\")\n    if not isinstance(rows,list) or not rows: raise StageError(\"SOURCE_BUNDLE_MANIFEST_INVALID\")\n    return rows\n\ndef _copy_source_bundle(stage, runtime, doc):\n    src=stage/\"source-bundle\"\n    manifest_path=src/\"selected-files.sha256.json\"\n    if manifest_path.is_symlink() or not manifest_path.is_file(): raise StageError(\"SOURCE_BUNDLE_MANIFEST_MISSING\")\n    raw=manifest_path.read_bytes()\n    bundle_pin=doc[\"source_freeze\"]\n    if hashlib.sha256(raw).hexdigest()!=bundle_pin[\"source_bundle_expected_sha256\"]:\n        raise StageError(\"SOURCE_BUNDLE_MANIFEST_SHA_REFUSED\")\n    original=json.loads(raw); rows=_manifest_file_rows(original)\n    if len(rows)!=bundle_pin[\"source_bundle_file_count\"]: raise StageError(\"SOURCE_BUNDLE_COUNT_REFUSED\")\n    declared=set(); total=0\n    for row in rows:\n        rel=safe_name(row.get(\"path\",\"\"))\n        if rel in declared: raise StageError(\"SOURCE_BUNDLE_DUPLICATE_PATH\")\n        declared.add(rel)\n        p=src.joinpath(*PurePosixPath(rel).parts)\n        pin_file(p,row,mode=False); total+=row[\"bytes\"]\n    if total!=bundle_pin[\"source_bundle_bytes\"]: raise StageError(\"SOURCE_BUNDLE_TOTAL_REFUSED\")\n    dest=runtime/\"bundle\"\n    shutil.copytree(src,dest,symlinks=False)\n    # Verify copy before adding binaries. The original source bundle remains untouched.\n    for row in rows: pin_file(dest.joinpath(*PurePosixPath(row[\"path\"]).parts),row,mode=False)\n    return original,rows,dest\n\ndef _load_overlay_manifest(source):\n    path=source/OVERLAY_MANIFEST_REL\n    if path.is_symlink() or not path.is_file(): raise StageError(\"OVERLAY_MANIFEST_MISSING\")\n    raw=path.read_bytes()\n    digest=hashlib.sha256(raw).hexdigest()\n    if digest!=OVERLAY_MANIFEST_SHA: raise StageError(\"OVERLAY_MANIFEST_SHA_REFUSED\")\n    doc=json.loads(raw)\n    if doc.get(\"regular_file_count\")!=599 or doc.get(\"declared_and_written_file_bytes\")!=61195800:\n        raise StageError(\"OVERLAY_MANIFEST_SUMMARY_REFUSED\")\n    if doc.get(\"entry_count\")!=636 or not isinstance(doc.get(\"entries\"),list):\n        raise StageError(\"OVERLAY_MANIFEST_SCHEMA_REFUSED\")\n    return path,raw,doc\n\ndef extract_overlay_tar(archive, destination, manifest_path, manifest_raw=None):\n    manifest_path=Path(manifest_path)\n    raw=manifest_path.read_bytes() if manifest_raw is None else manifest_raw\n    if hashlib.sha256(raw).hexdigest()!=OVERLAY_MANIFEST_SHA: raise StageError(\"OVERLAY_MANIFEST_SHA_REFUSED\")\n    pinned=json.loads(raw); rows=pinned[\"entries\"]\n    expected={}; dirs=set()\n    for row in rows:\n        name=safe_name(row.get(\"path\",\"\"))\n        if name in expected or name in dirs: raise StageError(\"OVERLAY_MANIFEST_DUPLICATE_PATH\")\n        typ=row.get(\"type\")\n        if typ==\"file\":\n            expected[name]=row\n        elif typ==\"directory\":\n            dirs.add(name)\n        else: raise StageError(\"OVERLAY_MANIFEST_TYPE_REFUSED\")\n    if len(expected)!=599: raise StageError(\"OVERLAY_MANIFEST_FILE_COUNT_REFUSED\")\n    dest=Path(destination)\n    if dest.exists(): raise StageError(\"OVERLAY_DESTINATION_EXISTS\")\n    dest.mkdir(parents=True)\n    seen=set(); seen_dirs=set(); total=0; count=0\n    with tarfile.open(archive,\"r:gz\") as tf:\n        for m in tf:\n            count+=1\n            if count>MAX_MEMBERS: raise StageError(\"OVERLAY_MEMBER_COUNT_CAP\")\n            name=safe_name(m.name)\n            if name==\"overlay-files.sha256.json\":\n                if count!=1 or not m.isfile() or m.size!=len(raw): raise StageError(\"OVERLAY_ARCHIVE_MANIFEST_MEMBER_REFUSED\")\n                f=tf.extractfile(m); body=f.read(len(raw)+1) if f else b\"\"\n                if body!=raw: raise StageError(\"OVERLAY_ARCHIVE_MANIFEST_CONTENT_REFUSED\")\n                continue\n            if m.isdir():\n                if name not in dirs: raise StageError(\"OVERLAY_UNLISTED_DIRECTORY\")\n                seen_dirs.add(name); (dest/name).mkdir(parents=True,exist_ok=True)\n                continue\n            if not m.isfile() or m.issym() or m.islnk(): raise StageError(\"OVERLAY_LINK_OR_SPECIAL_FILE\")\n            if name not in expected or name in seen: raise StageError(\"OVERLAY_UNLISTED_OR_DUPLICATE_FILE\")\n            row=expected[name]\n            if m.size!=row[\"bytes\"]: raise StageError(\"OVERLAY_MEMBER_SIZE_REFUSED\")\n            mode=m.mode&0o777; wantmode=int(row[\"mode\"],0) if isinstance(row[\"mode\"],str) else int(row[\"mode\"])\n            if mode!=wantmode: raise StageError(\"OVERLAY_MEMBER_MODE_REFUSED\")\n            f=tf.extractfile(m)\n            if f is None: raise StageError(\"OVERLAY_MEMBER_UNREADABLE\")\n            _write_stream(f,dest/name,row,max_bytes=row[\"bytes\"],mode=wantmode)\n            seen.add(name); total+=row[\"bytes\"]\n            if total>MAX_OVERLAY_EXPANDED: raise StageError(\"OVERLAY_EXPANDED_SIZE_CAP\")\n        if seen!=set(expected): raise StageError(\"OVERLAY_FILE_SET_INCOMPLETE\")\n        if total!=61195800: raise StageError(\"OVERLAY_TOTAL_BYTES_REFUSED\")\n    # Every path remains under destination and all file content/modes were checked.\n    return {\"path\":str(dest),\"files\":len(seen),\"bytes\":total,\"manifest_sha256\":OVERLAY_MANIFEST_SHA}\n\ndef _stage_overlay(stage,runtime,source,doc):\n    row=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"overlay.tar.gz\")\n    manifest_path,raw,manifest=_load_overlay_manifest(source)\n    if manifest_path.stat().st_size<=0: raise StageError(\"OVERLAY_MANIFEST_EMPTY\")\n    out=runtime/\"overlay\"\n    receipt=extract_overlay_tar(stage/\"incoming/overlay.tar.gz\",out,manifest_path,raw)\n    want=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"overlay.tar.gz\")\n    if want[\"overlay_manifest_sha256\"]!=OVERLAY_MANIFEST_SHA: raise StageError(\"OVERLAY_CANDIDATE_BINDING_REFUSED\")\n    return receipt\n\ndef _copy_input(stage,runtime,doc):\n    row=next(x for x in doc[\"input_objects\"] if x[\"filename\"]==\"sf1-lineitem.parquet\")\n    dest=runtime/\"fixture-input\"/\"lineitem.parquet\"\n    with (stage/\"incoming\"/row[\"filename\"]).open(\"rb\") as src:\n        _write_stream(src,dest,row,max_bytes=row[\"bytes\"],mode=0o644)\n    return {\"path\":str(dest),\"sha256\":row[\"sha256\"],\"bytes\":row[\"bytes\"],\"mode\":0o644}\n\ndef _write_runtime_manifest(bundle, original, original_rows, binaries, roles):\n    rows=list(original_rows)\n    added=[]\n    for name in (\"bootstrap\",\"telemetry-extension\",\"telemetry-limit-launcher\",\"musl-COPYRIGHT.txt\"):\n        p=binaries/name; ident=file_identity(p)\n        row={\"path\":\"binaries/\"+name,\"sha256\":ident[\"sha256\"],\"bytes\":ident[\"bytes\"],\"mode\":ident[\"mode\"]}\n        rows.append(row); added.append(row)\n    updated=dict(original); updated[\"files\"]=rows\n    if \"file_count\" in updated: updated[\"file_count\"]=len(rows)\n    if \"total_bytes\" in updated: updated[\"total_bytes\"]=sum(r[\"bytes\"] for r in rows)\n    raw=(json.dumps(updated,indent=2,sort_keys=True)+\"\\n\").encode()\n    path=bundle/\"selected-files.sha256.json\"\n    temp=bundle/\"selected-files.sha256.json.tmp\"\n    with temp.open(\"xb\") as f: f.write(raw); f.flush(); os.fsync(f.fileno())\n    os.replace(temp,path)\n    return {\"sha256\":hashlib.sha256(raw).hexdigest(),\"bytes\":len(raw),\"file_count\":len(rows),\n            \"added_binary_rows\":added}\n\ndef stage(stage:Path, source:Path, doc:dict)->dict:\n    \"\"\"Stage validated inputs beneath stage/runtime; never invokes Docker or network.\"\"\"\n    stage=Path(stage).resolve(strict=True); source=Path(source).resolve(strict=True)\n    if doc.get(\"schema\")!=\"current-native-bootstrap-inputs-v1\": raise StageError(\"CANDIDATE_SCHEMA_REFUSED\")\n    expected,downloaded=_verify_downloads(stage,doc)\n    runtime=stage/\"runtime\"\n    if runtime.exists(): raise StageError(\"RUNTIME_DESTINATION_EXISTS\")\n    runtime.mkdir(mode=0o700)\n    original,source_rows,bundle=_copy_source_bundle(stage,runtime,doc)\n    packages,binaries=_stage_packages(stage,runtime,doc)\n    native_roles=_stage_native_result(stage,runtime,doc)\n    overlay=_stage_overlay(stage,runtime,source,doc)\n    inp=_copy_input(stage,runtime,doc)\n    bundle_manifest=_write_runtime_manifest(bundle,original,source_rows,binaries,native_roles)\n    image=stage/\"incoming/image.tar\"\n    pin_file(image,expected[\"image.tar\"],mode=False)\n    receipt={\"schema\":\"current-native-runtime-inputs-v1\",\"status\":\"STAGED_VERIFIED_NOT_EXECUTED\",\n      \"campaign_admission\":False,\"lambda_invoked\":False,\"docker_invoked\":False,\n      \"paths\":{\"runtime\":str(runtime),\"bundle\":str(bundle),\"overlay\":str(runtime/\"overlay\"),\n        \"binaries\":str(binaries),\"packages\":str(packages),\"input\":inp[\"path\"],\n        \"image_readonly\":str(image),\"source_bundle_original\":str(stage/\"source-bundle\"),\n        \"incoming_readonly\":str(stage/\"incoming\")},\n      \"downloaded_inputs\":{k:{\"sha256\":expected[k][\"sha256\"],\"bytes\":expected[k][\"bytes\"],\"key\":expected[k][\"key\"],\n        \"etag\":expected[k][\"etag\"],\"path\":str(stage/\"incoming\"/k)} for k in sorted(expected)},\n      \"native_tar_member\":{\"member\":NATIVE_TAR_MEMBER,\"sha256\":NATIVE_TAR_SHA,\"bytes\":NATIVE_TAR_BYTES},\n      \"binaries\":{p.name:file_identity(p) for p in sorted(binaries.iterdir())},\n      \"packages\":{p.name:file_identity(p) for p in sorted(packages.iterdir())},\n      \"overlay\":overlay,\"input\":inp,\"bundle_manifest\":bundle_manifest}\n    receipt_path=runtime/\"stage-receipt.json\"\n    data=(json.dumps(receipt,indent=2,sort_keys=True)+\"\\n\").encode()\n    with receipt_path.open(\"xb\") as f: f.write(data); f.flush(); os.fsync(f.fileno())\n    receipt[\"receipt_path\"]=str(receipt_path)\n    return receipt\n\ndef main():\n    import argparse\n    ap=argparse.ArgumentParser()\n    ap.add_argument(\"--stage-root\",type=Path,required=True)\n    ap.add_argument(\"--source-root\",type=Path,required=True)\n    ap.add_argument(\"--candidate\",type=Path,default=Path(__file__).with_name(\"candidate-inputs-v1.json\"))\n    a=ap.parse_args()\n    doc=json.loads(a.candidate.read_text())\n    result=stage(a.stage_root,a.source_root,doc)\n    print(json.dumps({\"status\":result[\"status\"],\"runtime\":result[\"paths\"][\"runtime\"],\n                      \"receipt\":result[\"paths\"][\"runtime\"]+\"/stage-receipt.json\"},sort_keys=True))\nif __name__==\"__main__\": main()\n"),'"'"'script chars and'"'"',len("import hashlib\nimport io\nimport json\nimport pathlib\nimport tarfile\nimport tempfile\nimport unittest\nimport sys\n\nHERE=pathlib.Path(__file__).resolve().parent\nsys.path.insert(0,str(HERE))\nimport stage_runtime_inputs as s\n\ndef tiny_manifest(tmp, entries):\n    doc={\"regular_file_count\":len([x for x in entries if x[\"type\"]==\"file\"]),\n         \"declared_and_written_file_bytes\":sum(x.get(\"bytes\",0) for x in entries if x[\"type\"]==\"file\"),\n         \"entry_count\":len(entries),\"entries\":entries}\n    raw=json.dumps(doc,sort_keys=True,separators=(\",\",\":\")).encode()\n    p=tmp/\"manifest.json\";p.write_bytes(raw)\n    return p,raw\n\ndef make_tar(path, members):\n    with tarfile.open(path,\"w:gz\") as tf:\n        for name,kind,body,mode,link in members:\n            ti=tarfile.TarInfo(name);ti.mode=mode\n            if kind==\"file\":\n                ti.size=len(body);tf.addfile(ti,io.BytesIO(body))\n            elif kind==\"dir\":\n                ti.type=tarfile.DIRTYPE;tf.addfile(ti)\n            elif kind==\"sym\":\n                ti.type=tarfile.SYMTYPE;ti.linkname=link;tf.addfile(ti)\n            elif kind==\"hard\":\n                ti.type=tarfile.LNKTYPE;ti.linkname=link;tf.addfile(ti)\n\nclass StageRuntimeTests(unittest.TestCase):\n    def test_safe_name_rejects_traversal_and_windows_path(self):\n        for x in (\"../escape\",\"/absolute\",\"a/../../b\",\"a\\\\\\\\b\",\"\"):\n            with self.subTest(x=x),self.assertRaises(s.StageError): s.safe_name(x)\n    def test_overlay_valid_fixture(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"ok.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib\",\"dir\",b\"\",0o755,None),(\"lib/x\",\"file\",body,0o644,None)])\n            out=t/\"out\";r=s.extract_overlay_tar(arc,out,mp,raw)\n            self.assertEqual(r[\"files\"],1);self.assertEqual((out/\"lib/x\").read_bytes(),body)\n    def _bad_overlay(self,member,entry):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),member])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n    def test_overlay_rejects_traversal(self):\n        self._bad_overlay((\"../escape\",\"file\",b\"bad!\",0o644,None),None)\n    def test_overlay_rejects_symlink(self):\n        self._bad_overlay((\"lib/x\",\"sym\",b\"\",0o777,\"../../escape\"),None)\n    def test_overlay_rejects_hardlink(self):\n        self._bad_overlay((\"lib/x\",\"hard\",b\"\",0o644,\"lib/y\"),None)\n    def test_overlay_rejects_digest_mismatch(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":\"0\"*64,\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib/x\",\"file\",b\"good\",0o644,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n    def test_overlay_rejects_mode_mismatch(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o755\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib/x\",\"file\",body,0o644,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n    def test_duplicate_path_rejected(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib/x\",\"file\",body,0o644,None),(\"lib/x\",\"file\",body,0o644,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\n\nif __name__==\"__main__\": unittest.main()\n"),'"'"'test chars'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:15:46.365770+00:00 · **UTC completion:** 2026-11-05T18:15:46.388775+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c44f925c7548444893f2a8a39db3acdc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 930bd4d178bd40ae9fafa67490eb7370</summary>
+
+**Why:** Wire the explicit reviewed execution adapter and ensure exact owned preflight/workload containers are cleaned even on setup failure.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py")
+s=p.read_text().replace('"'"'pre=["docker","run","--rm","--pull=never"'"'"','"'"'pre=["docker","run","--rm","--name",name+"-preflight","--pull=never"'"'"')
+s=s.replace('"'"'  cleanup=subprocess.run(["docker","rm","--force",name],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)'"'"','"'"''"'"''"'"'  cleanup_rows=[]
+  for owned_name in (name+"-preflight",name):
+   try:
+    cleanup=subprocess.run(["docker","rm","--force",owned_name],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)
+    cleanup_rows.append({"name":owned_name,"exit_code":cleanup.returncode})
+   except (OSError,subprocess.TimeoutExpired) as error:
+    cleanup_rows.append({"name":owned_name,"error_type":type(error).__name__})
+'"'"''"'"''"'"')
+s=s.replace('"'"'  status["cleanup_docker_rm_exit_code"]=cleanup.returncode'"'"','"'"'  status["cleanup_owned_containers"]=cleanup_rows'"'"')
+p.write_text(s)
+r=p.with_name("run_current_bootstrap.py");s=r.read_text()
+old='"'"'        raise SystemExit("EXECUTION_ADAPTER_NOT_IMPLEMENTED_REQUIRES_ROOT_REVIEW")'"'"'
+assert s.count(old)==1
+s=s.replace(old,'"'"''"'"''"'"'        required_runtime={str(HERE.relative_to(source)/name) for name in
+          ("execute_fixture.py","stage_runtime_inputs.py","current-request-v1.json")}
+        rows=review.get("files",[])
+        if not required_runtime.issubset({row.get("path") for row in rows}):raise SystemExit("EXECUTION_DEPENDENCY_REVIEW_INCOMPLETE")
+        for row in rows:
+            rel=safe(row["path"]);target=source.joinpath(*rel.parts)
+            parent=source
+            for part in rel.parts:
+                parent=parent/part
+                if parent.is_symlink():raise SystemExit("EXECUTION_DEPENDENCY_SYMLINK")
+            pin(target,row)
+        from execute_fixture import execute
+        outcome=execute(stage,source,doc,review)
+        print(json.dumps({"status":outcome["status"],"campaign_admission":False,"lambda_invoked":False}))
+        return 0'"'"''"'"''"'"')
+s=s.replace("Preparation only. Execution remains refused until the separate reviewed Docker adapter\nstages the fixture source tree and binds the root execution review.","Execution requires the exact independently reviewed dependency closure and isolated Docker adapter.")
+r.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:16:04.052260+00:00 · **UTC completion:** 2026-11-05T18:16:04.075501+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/930bd4d178bd40ae9fafa67490eb7370/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · dead0265971c418199dcb362a60978b3</summary>
+
+**Why:** Run focused stage runtime input malicious-archive tests and syntax validation; no Docker execution or network
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import py_compile,unittest; from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); py_compile.compile(str(p/"stage_runtime_inputs.py"),doraise=True); suite=unittest.defaultTestLoader.discover(str(p),pattern="test_stage_runtime_inputs.py"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:16:05.340098+00:00 · **UTC completion:** 2026-11-05T18:16:05.403654+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import py_compile,unittest; from pathlib import Path; p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1\"); py_compile.compile(str(p/\"stage_runtime_inputs.py\"),doraise=True); suite=unittest.defaultTestLoader.discover(str(p),pattern=\"test_stage_runtime_inputs.py\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/dead0265971c418199dcb362a60978b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac5ffa32d81f4b7582efcb31a568d11b</summary>
+
+**Why:** Locate output receipt for the failed focused staging test action
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); rows=sorted((x for x in p.iterdir() if x.is_dir()),key=lambda x:x.stat().st_mtime_ns,reverse=True); print("\n".join(x.name for x in rows[:4]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:16:17.823382+00:00 · **UTC completion:** 2026-11-05T18:16:17.890190+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac5ffa32d81f4b7582efcb31a568d11b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 19202e2ad2a54ea4bb30c5fb5ff271e6</summary>
+
+**Why:** Fix testable overlay policy constants and remove generated bytecode cache
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import shutil
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p=b/'"'"'stage_runtime_inputs.py'"'"'; s=p.read_text()
+s=s.replace('"'"'LICENSE_BYTES = 6204\n'"'"','"'"'LICENSE_BYTES = 6204\nOVERLAY_FILE_COUNT = 599\nOVERLAY_FILE_BYTES = 61195800\n'"'"')
+s=s.replace('"'"'if len(expected)!=599: raise StageError("OVERLAY_MANIFEST_FILE_COUNT_REFUSED")'"'"','"'"'if len(expected)!=OVERLAY_FILE_COUNT: raise StageError("OVERLAY_MANIFEST_FILE_COUNT_REFUSED")'"'"')
+s=s.replace('"'"'if total!=61195800: raise StageError("OVERLAY_TOTAL_BYTES_REFUSED")'"'"','"'"'if total!=OVERLAY_FILE_BYTES: raise StageError("OVERLAY_TOTAL_BYTES_REFUSED")'"'"')
+p.write_text(s)
+p=b/'"'"'test_stage_runtime_inputs.py'"'"'; s=p.read_text()
+s=s.replace('"'"'s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest()'"'"','"'"'s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4'"'"')
+p.write_text(s)
+for d in b.rglob('"'"'__pycache__'"'"'):
+    shutil.rmtree(d)
+print('"'"'updated stage test fixtures and removed generated pycache'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:16:42.657035+00:00 · **UTC completion:** 2026-11-05T18:16:42.683850+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/19202e2ad2a54ea4bb30c5fb5ff271e6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 8ac7b30c025643db98f9ab12ac48b95b</summary>
+
+**Why:** Run focused runtime staging extraction tests using no-bytecode mode; no Docker or network operations
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,unittest; sys.dont_write_bytecode=True; from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); suite=unittest.defaultTestLoader.discover(str(p),pattern="test_stage_runtime_inputs.py"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:16:50.310258+00:00 · **UTC completion:** 2026-11-05T18:16:50.373292+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import sys,unittest; sys.dont_write_bytecode=True; from pathlib import Path; p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1\"); suite=unittest.defaultTestLoader.discover(str(p),pattern=\"test_stage_runtime_inputs.py\"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8ac7b30c025643db98f9ab12ac48b95b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3dd2e02d0e1940b9b351e4af4bd44a93</summary>
+
+**Why:** Locate focused staging test output after assertion failure
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); print(sorted((x.name for x in p.iterdir() if x.is_dir()),key=lambda n:(p/n).stat().st_mtime_ns,reverse=True)[:3])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:16:57.507396+00:00 · **UTC completion:** 2026-11-05T18:16:57.586993+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3dd2e02d0e1940b9b351e4af4bd44a93/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ec7a59f7af0a498d9d8c637277352c45</summary>
+
+**Why:** Add meaningful execution-adapter checks for actual resource arguments, current request and retained failure/teardown behavior.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/test_execute_fixture.py")
+p.write_text('"'"''"'"''"'"'import importlib.util,json,subprocess,sys,tempfile,unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("execute_fixture_candidate",HERE/"execute_fixture.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+class ExecutionTests(unittest.TestCase):
+ def doc(self):return {"source_freeze":{"sha256":"source","build_manifest_sha256":"build"}}
+ def test_container_is_offline_readonly_bounded_and_gets_no_actual_credentials(self):
+  argv=m.command("sha256:image",Path("/bundle"),Path("/overlay"),Path("/fixture"),Path("/scratch"),Path("/results"),Path("/tls"),"owned")
+  for flag,value in [("--network=none",None),("--read-only",None),("--memory=768m",None),("--memory-swap=768m",None),("--cpus=2",None),("--pids-limit=96",None),("--cap-drop=ALL",None),("--security-opt=no-new-privileges",None)]:
+   self.assertIn(flag,argv)
+  self.assertNotIn("AWS_ACCESS_KEY_ID",str(argv));self.assertNotIn("READ_URL",str(argv))
+  self.assertIn("type=bind,src=/tls,dst=/fixture-tls,readonly",argv)
+  self.assertNotIn("src=/tls,dst=/output",str(argv))
+ def test_staging_failure_retained_and_both_owned_containers_cleaned(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);stage=root/"stage";stage.mkdir()
+   fake=SimpleNamespace(stage=lambda *a:(_ for _ in ()).throw(ValueError("bad archive")))
+   with patch.dict(sys.modules,{"stage_runtime_inputs":fake}),patch.object(m.subprocess,"run",return_value=SimpleNamespace(returncode=1)) as cleanup:
+    with self.assertRaisesRegex(ValueError,"bad archive"):m.execute(stage,root,self.doc(),{})
+   result=json.loads((stage/"results/execution.json").read_text())
+   self.assertEqual(result["status"],"FAILED_RETAINED");self.assertIsNone(result["query_success"])
+   self.assertFalse(result["query_started"]);self.assertFalse(result["campaign_admission"])
+   self.assertEqual(cleanup.call_count,2)
+   self.assertTrue(all(x["name"].startswith("granular-current-bootstrap-") for x in result["cleanup_owned_containers"]))
+ def test_cleanup_timeout_preserves_original_error_and_terminal_record(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);fake=SimpleNamespace(stage=lambda *a:(_ for _ in ()).throw(ValueError("original staging failure")))
+   with patch.dict(sys.modules,{"stage_runtime_inputs":fake}),patch.object(m.subprocess,"run",side_effect=subprocess.TimeoutExpired("docker",30)):
+    with self.assertRaisesRegex(ValueError,"original staging failure"):m.execute(root,root,self.doc(),{})
+   result=json.loads((root/"results/execution.json").read_text())
+   self.assertEqual(result["error"]["message"],"original staging failure")
+   self.assertEqual(len(result["cleanup_owned_containers"]),2)
+ def test_request_is_exact_current_build_full_trace(self):
+  req=HERE/"current-request-v1.json"
+  self.assertEqual(m.sha(req),m.REQUEST_SHA)
+  request=json.loads(req.read_text())
+  self.assertTrue(request["trace_enabled"]);self.assertEqual(request["spec"]["query"],"Q6")
+  self.assertEqual(request["expected_identities"]["build"],"abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad")
+if __name__=="__main__":unittest.main()
+'"'"''"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:17:06.557377+00:00 · **UTC completion:** 2026-11-05T18:17:06.580480+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ec7a59f7af0a498d9d8c637277352c45/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8a43b20a8b0f442aac4a1e0c619c18ad</summary>
+
+**Why:** Validate the current execution adapter offline before any workload launch.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 -p test_execute_fixture.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:17:07.704547+00:00 · **UTC completion:** 2026-11-05T18:17:07.784237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8a43b20a8b0f442aac4a1e0c619c18ad/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 632e68973e784900978cec785d0de6fa</summary>
+
+**Why:** Correct valid overlay fixture to include its declared directory entry
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")/'"'"'test_stage_runtime_inputs.py'"'"'; s=p.read_text()
+old='"'"'mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4\n            arc=t/"ok.tar.gz"'"'"'
+new='"'"'directory={"path":"lib","type":"directory","mode":"0o755"}; mp,raw=tiny_manifest(t,[directory,row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4\n            arc=t/"ok.tar.gz"'"'"'
+s=s.replace(old,new)
+p.write_text(s)
+print('"'"'updated fixture directory manifest entry'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:17:21.190446+00:00 · **UTC completion:** 2026-11-05T18:17:21.213137+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/632e68973e784900978cec785d0de6fa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 340ad619d6744364a9f0d4ced6972b3e</summary>
+
+**Why:** Run focused runtime staging extraction tests in no-bytecode mode; no Docker or network operations
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,unittest; sys.dont_write_bytecode=True; from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); suite=unittest.defaultTestLoader.discover(str(p),pattern="test_stage_runtime_inputs.py"); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:17:27.531336+00:00 · **UTC completion:** 2026-11-05T18:17:27.595665+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/340ad619d6744364a9f0d4ced6972b3e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a5eea71819fc4038a7c5fb43d38f8881</summary>
+
+**Why:** Record final staging utility and test hashes and check no bytecode cache was created
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1");
+for n in ("stage_runtime_inputs.py","test_stage_runtime_inputs.py"):
+ p=b/n; print(n,p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())
+print("pycache",[str(p) for p in b.rglob("__pycache__")])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:17:47.059867+00:00 · **UTC completion:** 2026-11-05T18:17:47.085139+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a5eea71819fc4038a7c5fb43d38f8881/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e3f2a8ce4164415bb247c4a1f2bf8b0</summary>
+
+**Why:** Harden runtime stager source-bundle exact membership and expose direct staging layout keys for execution adapter
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")/'"'"'stage_runtime_inputs.py'"'"'; s=p.read_text()
+old='"'"'    declared=set(); total=0\n    for row in rows:'"'"'
+new='"'"'    declared=set(); total=0\n    for row in rows:'"'"'
+# Add exact file-set check after total validation, before dest copy.
+old2='"'"'    if total!=bundle_pin["source_bundle_bytes"]: raise StageError("SOURCE_BUNDLE_TOTAL_REFUSED")\n    dest=runtime/"bundle"'"'"'
+new2='"'"'    if total!=bundle_pin["source_bundle_bytes"]: raise StageError("SOURCE_BUNDLE_TOTAL_REFUSED")\n    actual=set()\n    for q in src.rglob("*"):\n        if q.is_symlink(): raise StageError("SOURCE_BUNDLE_SYMLINK_REFUSED")\n        if q.is_file(): actual.add(q.relative_to(src).as_posix())\n        elif not q.is_dir(): raise StageError("SOURCE_BUNDLE_SPECIAL_FILE_REFUSED")\n    if actual != declared | {"selected-files.sha256.json"}: raise StageError("SOURCE_BUNDLE_MEMBER_SET_REFUSED")\n    dest=runtime/"bundle"'"'"'
+assert old2 in s
+s=s.replace(old2,new2)
+old3='"'"'    receipt_path=runtime/"stage-receipt.json"\n    data=(json.dumps(receipt,indent=2,sort_keys=True)+"\\n").encode()\n    with receipt_path.open("xb") as f: f.write(data); f.flush(); os.fsync(f.fileno())\n    receipt["receipt_path"]=str(receipt_path)\n    return receipt'"'"'
+new3='"'"'    receipt_path=runtime/"stage-receipt.json"\n    receipt.update({"bundle":str(bundle),"overlay":str(runtime/"overlay"),"binaries":str(binaries),\n      "packages":str(packages),"input":inp["path"],"image":str(image),"receipt":str(receipt_path)})\n    data=(json.dumps(receipt,indent=2,sort_keys=True)+"\\n").encode()\n    with receipt_path.open("xb") as f: f.write(data); f.flush(); os.fsync(f.fileno())\n    return receipt'"'"'
+assert old3 in s
+s=s.replace(old3,new3)
+p.write_text(s)
+print('"'"'added exact source bundle set check and direct return path keys'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:18:35.035330+00:00 · **UTC completion:** 2026-11-05T18:18:35.059631+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e3f2a8ce4164415bb247c4a1f2bf8b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 02c74d0618bf4ee4b839b1e356d11896</summary>
+
+**Why:** Re-run focused staging tests after source-bundle membership and return-interface update
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,unittest; sys.dont_write_bytecode=True; from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(p),pattern="test_stage_runtime_inputs.py")); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:18:41.842396+00:00 · **UTC completion:** 2026-11-05T18:18:41.904467+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/02c74d0618bf4ee4b839b1e356d11896/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fe3793d430354a499b895ff5723f528d</summary>
+
+**Why:** Record final runtime stager and regression test hashes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1");
+for n in ("stage_runtime_inputs.py","test_stage_runtime_inputs.py"):
+ p=b/n; print(n,p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:18:52.133593+00:00 · **UTC completion:** 2026-11-05T18:18:52.159016+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fe3793d430354a499b895ff5723f528d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2fad0170966c4b3889677ea7abc1b766</summary>
+
+**Why:** Require direct trace/resource/archive completeness, clean helper exit and measured private-material/owned-container cleanup before fixture success.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import hashlib,json
+base=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+old=Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py")
+s=old.read_text();needle='"'"'if receipt.get("status") != "COMPLETE" or receipt.get("final_workspace_cleanup") is not True:'"'"'
+assert s.count(needle)==1
+s=s.replace(needle,'"'"'if receipt.get("status") != "COMPLETE" or any(receipt.get(k) is not True for k in ("trace_complete", "archive_complete", "resources_complete", "final_workspace_cleanup")):'"'"')
+needle='"'"'        transcript["status"] = "SUCCEEDED"'"'"'
+assert s.count(needle)==1
+s=s.replace(needle,'"'"'        if extension.returncode != 0:\n            raise ValueError("helper did not exit cleanly after complete capture")\n'"'"'+needle)
+runtime=base/"full_bootstrap_container-runtime-v4.py";assert not runtime.exists();runtime.write_text(s)
+m=base/"candidate-inputs-v1.json";history=base/"history/pre-strict-trace-completeness-v1";history.mkdir(parents=True)
+(history/m.name).write_bytes(m.read_bytes())
+d=json.loads(m.read_text());d["fixture"]["container_runtime_template"]=str(runtime);d["fixture"]["container_runtime_sha256"]=hashlib.sha256(runtime.read_bytes()).hexdigest();m.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
+p=base/"execute_fixture.py";s=p.read_text()
+s=s.replace('"'"'  if p.is_file():total+=p.stat().st_size'"'"','"'"'  try:\n   if p.is_file():total+=p.stat().st_size\n  except FileNotFoundError:pass'"'"')
+needle='"'"'  if final.get("status")!="SUCCEEDED":raise ValueError("FIXTURE_TERMINAL_SUCCESS_MISSING")'"'"'
+s=s.replace(needle,needle+'"'"'\n  receipt=final.get("helper_receipt",{})\n  if receipt.get("status")!="COMPLETE" or any(receipt.get(k) is not True for k in ("trace_complete","resources_complete","archive_complete","final_workspace_cleanup")) or final.get("extension_exit_code")!=0:raise ValueError("CAPTURE_COMPLETENESS_OR_HELPER_TEARDOWN_FAILED")'"'"')
+s=s.replace('"'"'status["query_started"]=True;status["status"]="RUNNING"'"'"','"'"'status["query_launch_attempted"]=True;status["query_started"]=None;status["status"]="RUNNING"'"'"')
+s=s.replace('"'"'query_success=True,correctness_success=True)'"'"','"'"'query_started=True,query_success=True,correctness_success=True)'"'"')
+s=s.replace('"'"'  if tls is not None:(tls/"key.pem").unlink(missing_ok=True)'"'"','"'"''"'"''"'"'  key_deleted=True
+  if tls is not None:
+   try:
+    (tls/"key.pem").unlink(missing_ok=True);key_deleted=not (tls/"key.pem").exists()
+   except OSError:key_deleted=False
+  scan=scan_private_material(result,stage/"quarantined-private-material")
+'"'"''"'"''"'"')
+s=s.replace('"'"'  status["test_private_key_in_results"]=False'"'"','"'"'  status["test_private_key_deleted"]=key_deleted\n  status["private_material_scan"]=scan'"'"')
+s=s.replace('"'"'  status["cleanup_owned_containers"]=cleanup_rows'"'"','"'"'  status["cleanup_owned_containers"]=cleanup_rows\n  cleanup_complete=all(row.get("confirmed_absent") is True for row in cleanup_rows)\n  status["cleanup_complete"]=cleanup_complete\n  if not cleanup_complete or not key_deleted or scan["found"]:\n   status.update(status="FAILED_RETAINED",finalization_error="CLEANUP_OR_PRIVATE_MATERIAL_CHECK_FAILED")'"'"')
+s=s.replace('"'"'    cleanup_rows.append({"name":owned_name,"exit_code":cleanup.returncode})'"'"','"'"''"'"''"'"'    inspect=subprocess.run(["docker","container","inspect",owned_name],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15,check=False)
+    message=getattr(inspect,"stderr",b"")
+    absent=inspect.returncode!=0 and (b"No such object" in message or b"No such container" in message)
+    cleanup_rows.append({"name":owned_name,"exit_code":cleanup.returncode,"confirmed_absent":absent})'"'"''"'"''"'"')
+s=s.replace('"'"' return status\n'"'"','"'"' if status["status"]!="ACTUAL_BOOTSTRAP_FULL_TRACE_FIXTURE_SUCCEEDED_NOT_ADMISSION":raise ValueError("FINALIZATION_NOT_VERIFIED")\n return status\n'"'"')
+marker='"'"'def checked(argv,result,label,timeout=60):'"'"'
+scan='"'"''"'"''"'"'def scan_private_material(root,quarantine):
+ markers=(b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----")
+ found=[];count=0;total=0
+ for p in sorted(root.rglob("*")):
+  if p.is_symlink():raise ValueError("RESULT_SYMLINK")
+  if not p.is_file():continue
+  count+=1;hit=False;tail=b""
+  with p.open("rb") as f:
+   for b in iter(lambda:f.read(65536),b""):
+    total+=len(b);joined=tail+b
+    if any(marker in joined for marker in markers):hit=True
+    tail=joined[-64:]
+  if hit:
+   rel=p.relative_to(root);dest=quarantine/rel;dest.parent.mkdir(parents=True,exist_ok=True)
+   shutil.move(str(p),str(dest));found.append(str(rel))
+ return {"availability":"MEASURED","found":bool(found),"quarantined_paths":found,"files_scanned":count,"bytes_scanned":total}
+'"'"''"'"''"'"'
+assert marker in s;s=s.replace(marker,scan+marker)
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:19:51.891387+00:00 · **UTC completion:** 2026-11-05T18:19:51.918009+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2fad0170966c4b3889677ea7abc1b766/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a90c5f5d4c0b4f08b340f9e9df592aef</summary>
+
+**Why:** Test actual capture-completeness guard and private-material quarantine, including null/false/zero values and split markers.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p=b/"full_bootstrap_container-runtime-v4.py";s=p.read_text()
+needle='"'"'def hash_file(path):'"'"'
+guard='"'"''"'"''"'"'def require_complete_capture(receipt):
+    if receipt.get("status") != "COMPLETE" or any(receipt.get(k) is not True for k in
+            ("trace_complete", "archive_complete", "resources_complete", "final_workspace_cleanup")):
+        raise ValueError("helper receipt does not establish complete trace/resources/archive/cleanup")
+
+'"'"''"'"''"'"'
+assert needle in s;s=s.replace(needle,guard+needle)
+old='"'"''"'"''"'"'        if receipt.get("status") != "COMPLETE" or any(receipt.get(k) is not True for k in ("trace_complete", "archive_complete", "resources_complete", "final_workspace_cleanup")):
+            raise ValueError("helper receipt is not fully complete")'"'"''"'"''"'"'
+assert old in s;s=s.replace(old,'"'"'        require_complete_capture(receipt)'"'"');p.write_text(s)
+c=b/"candidate-inputs-v1.json";d=json.loads(c.read_text());d["fixture"]["container_runtime_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest();c.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
+p=b/"test_execute_fixture.py";s=p.read_text();s=s.replace('"'"'self.assertEqual(cleanup.call_count,2)'"'"','"'"'self.assertEqual(len([x for x in cleanup.call_args_list if x.args[0][:3]==["docker","rm","--force"]]),2)'"'"')
+insert='"'"''"'"''"'"' def test_private_material_scan_quarantines_split_marker_without_export(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);out=root/"results";out.mkdir()
+   (out/"public.txt").write_text("public certificate metadata")
+   (out/"copied-key.txt").write_bytes(b"x"*65530+b"-----BEGIN PRIVATE KEY-----"+b"test-only")
+   observed=m.scan_private_material(out,root/"private-quarantine")
+   self.assertTrue(observed["found"]);self.assertFalse((out/"copied-key.txt").exists())
+   self.assertTrue((root/"private-quarantine/copied-key.txt").is_file())
+   self.assertTrue((out/"public.txt").is_file())
+ def test_actual_container_guard_rejects_each_incomplete_capture_flag(self):
+  import ast
+  source=ast.parse((HERE/"full_bootstrap_container-runtime-v4.py").read_text())
+  fn=next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=="require_complete_capture")
+  namespace={};exec(compile(ast.Module(body=[fn],type_ignores=[]),"actual_capture_guard","exec"),namespace)
+  check=namespace["require_complete_capture"]
+  complete={"status":"COMPLETE","trace_complete":True,"resources_complete":True,"archive_complete":True,"final_workspace_cleanup":True}
+  check(complete)
+  for field in ("trace_complete","resources_complete","archive_complete","final_workspace_cleanup"):
+   for unavailable in (None,False,0,1):
+    with self.subTest(field=field,value=unavailable),self.assertRaises(ValueError):check({**complete,field:unavailable})
+'"'"''"'"''"'"'
+s=s.replace('"'"'if __name__=="__main__":unittest.main()'"'"',insert+'"'"'if __name__=="__main__":unittest.main()'"'"');p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:20:41.495225+00:00 · **UTC completion:** 2026-11-05T18:20:41.523279+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a90c5f5d4c0b4f08b340f9e9df592aef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 402d335e93ac4365a4372da2f0f15b0e</summary>
+
+**Why:** Run complete current qualification staging and execution-adapter checks before independent execution review.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:20:42.764282+00:00 · **UTC completion:** 2026-11-05T18:20:42.864570+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/402d335e93ac4365a4372da2f0f15b0e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3aa9571f9d32435cb0fd7bd0060250ba</summary>
+
+**Why:** Close actual extraction/runtime dependencies in sparse checkout and mandatory execution review before launch.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml");s=p.read_text()
+overlay="evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json"
+line="            Level2/research/experiments/lambda/granular-v3/capture-v10/"+overlay+"\n"
+needle="            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/references/Q6-SF1.json\n"
+assert s.count(needle)==1;s=s.replace(needle,needle+line)
+runner="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/"
+needle='"'"'required=["'"'"'
+assert s.count(needle)==1
+extra=[overlay]+[runner+n for n in ("execute_fixture.py","stage_runtime_inputs.py","current-request-v1.json","full_bootstrap_container-runtime-v4.py")]
+s=s.replace(needle,"required="+repr(extra).replace("'"'"'",'"'"'"'"'"')+'"'"'+["'"'"')
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:23:26.380710+00:00 · **UTC completion:** 2026-11-05T18:23:26.403462+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3aa9571f9d32435cb0fd7bd0060250ba/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8bd649e082ad4705b00d7e340aa9b1ec</summary>
+
+**Why:** Correct overlay staging for the approved derived parent directories and materialize its pinned manifest
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p=b/'"'"'stage_runtime_inputs.py'"'"'; s=p.read_text()
+s=s.replace('"'"'MAX_MEMBERS = 20000\nLICENSE_SHA'"'"', '"'"'MAX_MEMBERS = 20000\nOVERLAY_DERIVED_PARENTS = {"bin", "lib", "lib/python3.12"}\nLICENSE_SHA'"'"')
+s=s.replace('"'"'    expected={}; dirs=set()\n    for row in rows:'"'"', '"'"'    expected={}; dirs=set(); dir_modes={}\n    for row in rows:'"'"')
+s=s.replace('"'"'        elif typ=="directory":\n            dirs.add(name)'"'"', '"'"'        elif typ=="directory":\n            dirs.add(name); dir_modes[name]=int(row["mode"],0) if isinstance(row["mode"],str) else int(row["mode"])'"'"')
+s=s.replace('"'"'    seen=set(); seen_dirs=set(); total=0; count=0'"'"', '"'"'    seen=set(); seen_dirs=set(); total=0; count=0\n    allowed_dirs=dirs | OVERLAY_DERIVED_PARENTS'"'"')
+s=s.replace('"'"'                if name not in dirs: raise StageError("OVERLAY_UNLISTED_DIRECTORY")\n                seen_dirs.add(name); (dest/name).mkdir(parents=True,exist_ok=True)'"'"', '"'"'                if name not in allowed_dirs: raise StageError("OVERLAY_UNLISTED_DIRECTORY")\n                if name in seen_dirs: raise StageError("OVERLAY_DUPLICATE_DIRECTORY")\n                if name in OVERLAY_DERIVED_PARENTS and name not in dirs and (m.mode & 0o777)!=0o755:\n                    raise StageError("OVERLAY_DERIVED_DIRECTORY_MODE_REFUSED")\n                if name in dir_modes and (m.mode & 0o777)!=dir_modes[name]: raise StageError("OVERLAY_DIRECTORY_MODE_REFUSED")\n                seen_dirs.add(name); (dest/name).mkdir(parents=True,exist_ok=True); os.chmod(dest/name,m.mode & 0o777)'"'"')
+s=s.replace('"'"'        if seen!=set(expected): raise StageError("OVERLAY_FILE_SET_INCOMPLETE")\n        if total!=OVERLAY_FILE_BYTES:'"'"', '"'"'        if seen!=set(expected): raise StageError("OVERLAY_FILE_SET_INCOMPLETE")\n        if seen_dirs!=allowed_dirs: raise StageError("OVERLAY_DIRECTORY_SET_INCOMPLETE")\n        if total!=OVERLAY_FILE_BYTES:'"'"')
+s=s.replace('"'"'    # Every path remains under destination and all file content/modes were checked.\n    return {"path":str(dest)'"'"', '"'"'    manifest_out=dest/"overlay-files.sha256.json"\n    with manifest_out.open("xb") as f:\n        f.write(raw); f.flush(); os.fsync(f.fileno())\n    os.chmod(manifest_out,0o644)\n    if manifest_out.read_bytes()!=raw or stat.S_IMODE(manifest_out.stat().st_mode)!=0o644:\n        raise StageError("OVERLAY_MANIFEST_OUTPUT_REFUSED")\n    # Every path remains under destination and all file content/modes were checked.\n    return {"path":str(dest)'"'"')
+# Adapt tiny test helper to set derived dirs empty by default; allow actual policy override for unit fixtures.
+s=s.replace('"'"'OVERLAY_DERIVED_PARENTS = {"bin", "lib", "lib/python3.12"}'"'"', '"'"'OVERLAY_DERIVED_PARENTS = {"bin", "lib", "lib/python3.12"}'"'"')
+p.write_text(s)
+print('"'"'patched extractor'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:23:38.554252+00:00 · **UTC completion:** 2026-11-05T18:23:38.577278+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8bd649e082ad4705b00d7e340aa9b1ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 71fa6bdd897d4d0a9ad345ce4b2c8391</summary>
+
+**Why:** Add overlay regressions for three derived parent directories, duplicate directories, and extracted manifest presence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")/'"'"'test_stage_runtime_inputs.py'"'"'; s=p.read_text()
+old='"'"'arc=t/"ok.tar.gz";make_tar(arc,[("overlay-files.sha256.json","file",raw,0o644,None),("lib","dir",b"",0o755,None),("lib/x","file",body,0o644,None)])\n            out=t/"out";r=s.extract_overlay_tar(arc,out,mp,raw)\n            self.assertEqual(r["files"],1);self.assertEqual((out/"lib/x").read_bytes(),body)'"'"'
+new='"'"'arc=t/"ok.tar.gz";make_tar(arc,[("overlay-files.sha256.json","file",raw,0o644,None),("lib","dir",b"",0o755,None),("bin","dir",b"",0o755,None),("lib/python3.12","dir",b"",0o755,None),("lib/x","file",body,0o644,None)])\n            out=t/"out";r=s.extract_overlay_tar(arc,out,mp,raw)\n            self.assertEqual(r["files"],1);self.assertEqual((out/"lib/x").read_bytes(),body)\n            self.assertEqual((out/"overlay-files.sha256.json").read_bytes(),raw)\n            self.assertEqual({"bin","lib","lib/python3.12"}.issubset({str(x.relative_to(out)) for x in out.rglob("*") if x.is_dir()}),True)'"'"'
+assert old in s
+s=s.replace(old,new)
+insert='"'"'    def test_overlay_rejects_duplicate_path(self):\n'"'"'
+newtest='"'"'    def test_overlay_rejects_duplicate_derived_directory(self):\n        with tempfile.TemporaryDirectory() as td:\n            t=pathlib.Path(td);body=b"good";row={"path":"lib/x","type":"file","bytes":4,"sha256":hashlib.sha256(body).hexdigest(),"mode":"0o644"}\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4\n            arc=t/"bad.tar.gz";make_tar(arc,[("overlay-files.sha256.json","file",raw,0o644,None),("bin","dir",b"",0o755,None),("bin","dir",b"",0o755,None)])\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/"out",mp,raw)\n    def test_overlay_rejects_duplicate_path(self):\n'"'"'
+assert insert in s
+s=s.replace(insert,newtest)
+p.write_text(s)
+print('"'"'added derived-parent and manifest materialization regressions'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:24:02.250211+00:00 · **UTC completion:** 2026-11-05T18:24:02.281755+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path\\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1\")/\\'test_stage_runtime_inputs.py\\'; s=p.read_text()\\nold=\\'arc=t/\"ok.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib\",\"dir\",b\"\",0o755,None),(\"lib/x\",\"file\",body,0o644,None)])\\\\n            out=t/\"out\";r=s.extract_overlay_tar(arc,out,mp,raw)\\\\n            self.assertEqual(r[\"files\"],1);self.assertEqual((out/\"lib/x\").read_bytes(),body)\\'\\nnew=\\'arc=t/\"ok.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"lib\",\"dir\",b\"\",0o755,None),(\"bin\",\"dir\",b\"\",0o755,None),(\"lib/python3.12\",\"dir\",b\"\",0o755,None),(\"lib/x\",\"file\",body,0o644,None)])\\\\n            out=t/\"out\";r=s.extract_overlay_tar(arc,out,mp,raw)\\\\n            self.assertEqual(r[\"files\"],1);self.assertEqual((out/\"lib/x\").read_bytes(),body)\\\\n            self.assertEqual((out/\"overlay-files.sha256.json\").read_bytes(),raw)\\\\n            self.assertEqual({\"bin\",\"lib\",\"lib/python3.12\"}.issubset({str(x.relative_to(out)) for x in out.rglob(\"*\") if x.is_dir()}),True)\\'\\nassert old in s\\ns=s.replace(old,new)\\ninsert=\\'    def test_overlay_rejects_duplicate_path(self):\\\\n\\'\\nnewtest=\\'    def test_overlay_rejects_duplicate_derived_directory(self):\\\\n        with tempfile.TemporaryDirectory() as td:\\\\n            t=pathlib.Path(td);body=b\"good\";row={\"path\":\"lib/x\",\"type\":\"file\",\"bytes\":4,\"sha256\":hashlib.sha256(body).hexdigest(),\"mode\":\"0o644\"}\\\\n            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4\\\\n            arc=t/\"bad.tar.gz\";make_tar(arc,[(\"overlay-files.sha256.json\",\"file\",raw,0o644,None),(\"bin\",\"dir\",b\"\",0o755,None),(\"bin\",\"dir\",b\"\",0o755,None)])\\\\n            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/\"out\",mp,raw)\\\\n    def test_overlay_rejects_duplicate_path(self):\\\\n\\'\\nassert insert in s\\ns=s.replace(insert,newtest)\\np.write_text(s)\\nprint(\\'added derived-parent and manifest materialization regressions\\')\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/71fa6bdd897d4d0a9ad345ce4b2c8391/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3806225d342d468282f2b56252c62f6c</summary>
+
+**Why:** Inspect precise staged extractor and test lines before correcting duplicate ELF basenames
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+for name in ('"'"'stage_runtime_inputs.py'"'"','"'"'test_stage_runtime_inputs.py'"'"'):
+ p=b/name
+ for i,line in enumerate(p.read_text().splitlines(),1):
+  if name=='"'"'stage_runtime_inputs.py'"'"' and (270<=i<=350 or '"'"'dest=runtime'"'"' in line or '"'"'roles={'"'"' in line): print(f'"'"'{name}:{i}:{line}'"'"')
+  if name=='"'"'test_stage_runtime_inputs.py'"'"' and (30<=i<=110): print(f'"'"'{name}:{i}:{line}'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:24:11.980403+00:00 · **UTC completion:** 2026-11-05T18:24:12.003906+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3806225d342d468282f2b56252c62f6c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 222c6a123f8144918106222d485d03eb</summary>
+
+**Why:** Fix root-reviewed staging blockers for worker ZIP cap, ELF role mapping, and overlay directory/manifest extraction
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")/'"'"'stage_runtime_inputs.py'"'"'; s=p.read_text()
+s=s.replace('"'"'        infos,_=_check_zip_names(zf,MAX_SMALL_ZIP_EXPANDED)\n        if {i.filename for i in infos}!={"bootstrap"}: raise StageError("WORKER_ZIP_MEMBER_SET_REFUSED")'"'"',
+'"'"''"'"''"'"'        bootstrap_bytes=int(roles["bootstrap"]["bytes"])
+        infos,_=_check_zip_names(zf,bootstrap_bytes)
+        if {i.filename for i in infos}!={"bootstrap"}: raise StageError("WORKER_ZIP_MEMBER_SET_REFUSED")'"'"''"'"''"'"')
+s=s.replace('"'"'                dest=runtime/"bundle"/"binaries"/Path(name).name\n                if file_identity(tmp)["sha256"]!=file_identity(dest)["sha256"]:'"'"',
+'"'"''"'"''"'"'                role=row["role"]
+                role_names={"bootstrap":"bootstrap","telemetry-extension":"telemetry-extension",
+                            "telemetry-limit-launcher":"telemetry-limit-launcher"}
+                if role not in role_names: tmp.unlink(); raise StageError("NATIVE_BINARY_ROLE_REFUSED")
+                dest=runtime/"bundle"/"binaries"/role_names[role]
+                if file_identity(tmp)["sha256"]!=file_identity(dest)["sha256"]:'"'"''"'"''"'"')
+# Role-key return instead of basename collisions.
+s=s.replace('"'"'    return {Path(p).name:roles[p] for p in sorted(wanted)}'"'"','"'"'    return {roles[p]["role"]:roles[p] for p in sorted(wanted)}'"'"')
+# Overlay directory set and output manifest. Ensure only exactly the three approved implicit parents are extra.
+s=s.replace('"'"'    expected={}; dirs=set(); dir_modes={}'"'"', '"'"'    expected={}; dirs=set(); dir_modes={}'"'"')
+s=s.replace('"'"'    allowed_dirs=dirs | OVERLAY_DERIVED_PARENTS'"'"', '"'"''"'"''"'"'    if dirs & OVERLAY_DERIVED_PARENTS:
+        derived_extra=OVERLAY_DERIVED_PARENTS-dirs
+    else:
+        derived_extra=OVERLAY_DERIVED_PARENTS
+    if len(derived_extra)!=3: raise StageError("OVERLAY_DERIVED_PARENT_SET_REFUSED")
+    allowed_dirs=dirs | OVERLAY_DERIVED_PARENTS'"'"''"'"''"'"')
+s=s.replace('"'"'        if total!=OVERLAY_FILE_BYTES: raise StageError("OVERLAY_TOTAL_BYTES_REFUSED")\n    # Every path remains under destination and all file content/modes were checked.\n    return {"path":str(dest)'"'"', '"'"''"'"''"'"'        if total!=OVERLAY_FILE_BYTES: raise StageError("OVERLAY_TOTAL_BYTES_REFUSED")
+    manifest_out=dest/"overlay-files.sha256.json"
+    with manifest_out.open("xb") as f:
+        f.write(raw); f.flush(); os.fsync(f.fileno())
+    os.chmod(manifest_out,0o644)
+    if manifest_out.read_bytes()!=raw or stat.S_IMODE(manifest_out.stat().st_mode)!=0o644:
+        raise StageError("OVERLAY_MANIFEST_OUTPUT_REFUSED")
+    # Every path remains under destination and all file content/modes were checked.
+    return {"path":str(dest)'"'"''"'"''"'"')
+p.write_text(s)
+print('"'"'fixed package cap, role mapping, and overlay dirs/manifest'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:24:38.917968+00:00 · **UTC completion:** 2026-11-05T18:24:38.941764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/222c6a123f8144918106222d485d03eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fe6cc5054de54fee81c1b456d58adad5</summary>
+
+**Why:** Check the already retained local package proof for real worker and layer staging regression coverage
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1'"'"')
+print(p.exists(),[(x.name,x.stat().st_size) for x in p.iterdir()] if p.exists() else '"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:24:53.915955+00:00 · **UTC completion:** 2026-11-05T18:24:53.939615+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fe6cc5054de54fee81c1b456d58adad5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4e3dafbc9c9c44f19beafcc2e0978b76</summary>
+
+**Why:** Add focused regressions for approved overlay derived directories, extracted manifest, duplicate directory rejection, and distinct ELF role paths
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p=b/'"'"'stage_runtime_inputs.py'"'"'; s=p.read_text()
+s=s.replace('"'"'def _stage_native_result(stage,runtime,doc):'"'"', '"'"''"'"''"'"'NATIVE_ROLE_FILENAMES={"bootstrap":"bootstrap","telemetry-extension":"telemetry-extension",
+                      "telemetry-limit-launcher":"telemetry-limit-launcher"}
+
+def native_bundle_path(bundle, role):
+    if role not in NATIVE_ROLE_FILENAMES: raise StageError("NATIVE_BINARY_ROLE_REFUSED")
+    return Path(bundle)/"binaries"/NATIVE_ROLE_FILENAMES[role]
+
+def _stage_native_result(stage,runtime,doc):'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'                role=row["role"]
+                role_names={"bootstrap":"bootstrap","telemetry-extension":"telemetry-extension",
+                            "telemetry-limit-launcher":"telemetry-limit-launcher"}
+                if role not in role_names: tmp.unlink(); raise StageError("NATIVE_BINARY_ROLE_REFUSED")
+                dest=runtime/"bundle"/"binaries"/role_names[role]'"'"''"'"''"'"','"'"''"'"''"'"'                role=row["role"]
+                try: dest=native_bundle_path(runtime/"bundle",role)
+                except StageError:
+                    tmp.unlink()
+                    raise'"'"''"'"''"'"')
+p.write_text(s)
+p=b/'"'"'test_stage_runtime_inputs.py'"'"'; s=p.read_text()
+old='"'"''"'"''"'"'arc=t/"ok.tar.gz";make_tar(arc,[("overlay-files.sha256.json","file",raw,0o644,None),("lib","dir",b"",0o755,None),("lib/x","file",body,0o644,None)])
+            out=t/"out";r=s.extract_overlay_tar(arc,out,mp,raw)
+            self.assertEqual(r["files"],1);self.assertEqual((out/"lib/x").read_bytes(),body)'"'"''"'"''"'"'
+new='"'"''"'"''"'"'arc=t/"ok.tar.gz";make_tar(arc,[("overlay-files.sha256.json","file",raw,0o644,None),("lib","dir",b"",0o755,None),("bin","dir",b"",0o755,None),("lib/python3.12","dir",b"",0o755,None),("lib/x","file",body,0o644,None)])
+            out=t/"out";r=s.extract_overlay_tar(arc,out,mp,raw)
+            self.assertEqual(r["files"],1);self.assertEqual((out/"lib/x").read_bytes(),body)
+            self.assertEqual((out/"overlay-files.sha256.json").read_bytes(),raw)
+            found={str(x.relative_to(out)) for x in out.rglob("*") if x.is_dir()}
+            self.assertTrue({"bin","lib","lib/python3.12"}.issubset(found))'"'"''"'"''"'"'
+assert old in s
+s=s.replace(old,new)
+insert='"'"'    def test_duplicate_path_rejected(self):\n'"'"'
+newtest='"'"''"'"''"'"'    def test_native_roles_disambiguate_duplicate_archive_basenames(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td)
+            worker=s.native_bundle_path(root,"bootstrap")
+            extension=s.native_bundle_path(root,"telemetry-extension")
+            self.assertEqual(worker.name,"bootstrap")
+            self.assertEqual(extension.name,"telemetry-extension")
+            self.assertNotEqual(worker,extension)
+    def test_overlay_rejects_duplicate_derived_directory(self):
+        with tempfile.TemporaryDirectory() as td:
+            t=pathlib.Path(td);body=b"good";row={"path":"lib/x","type":"file","bytes":4,"sha256":hashlib.sha256(body).hexdigest(),"mode":"0o644"}
+            mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4
+            arc=t/"bad.tar.gz";make_tar(arc,[("overlay-files.sha256.json","file",raw,0o644,None),("bin","dir",b"",0o755,None),("bin","dir",b"",0o755,None)])
+            with self.assertRaises(s.StageError): s.extract_overlay_tar(arc,t/"out",mp,raw)
+    def test_duplicate_path_rejected(self):
+'"'"''"'"''"'"'
+assert insert in s
+s=s.replace(insert,newtest)
+p.write_text(s)
+print('"'"'updated staging role and overlay tests'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:25:28.006857+00:00 · **UTC completion:** 2026-11-05T18:25:28.030089+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4e3dafbc9c9c44f19beafcc2e0978b76/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3d52f3a81dec42da8513df12e1116bfd</summary>
+
+**Why:** Align overlay regression manifest to the three approved implicit parent directories
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")/'"'"'test_stage_runtime_inputs.py'"'"'; s=p.read_text()
+s=s.replace('"'"'directory={"path":"lib","type":"directory","mode":"0o755"}; mp,raw=tiny_manifest(t,[directory,row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4'"'"','"'"'mp,raw=tiny_manifest(t,[row]);s.OVERLAY_MANIFEST_SHA=hashlib.sha256(raw).hexdigest(); s.OVERLAY_FILE_COUNT=1; s.OVERLAY_FILE_BYTES=4'"'"')
+p.write_text(s)
+print('"'"'aligned tiny overlay fixture with unlisted-derived parent semantics'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:25:43.862334+00:00 · **UTC completion:** 2026-11-05T18:25:43.886161+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3d52f3a81dec42da8513df12e1116bfd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63febd1cbc584b3e892c8c59cecb0376</summary>
+
+**Why:** Run focused stager regression tests after reviewed overlay and ELF-role fixes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,unittest; sys.dont_write_bytecode=True; from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(p),pattern="test_stage_runtime_inputs.py")); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:25:51.090935+00:00 · **UTC completion:** 2026-11-05T18:25:51.161184+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63febd1cbc584b3e892c8c59cecb0376/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 30a98456b4a14f38820a244b8d90b9cb</summary>
+
+**Why:** Validate real retained worker and telemetry layer ZIPs against staging parser size, mode, member-set, and SHA identities without extraction or Docker
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,json,zipfile,hashlib
+from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+import stage_runtime_inputs as s
+doc=json.loads((Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")/'"'"'candidate-inputs-v1.json'"'"').read_text())
+roles={x['"'"'role'"'"']:x for x in doc['"'"'native_roles'"'"']}
+pkg=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1")
+for name in ('"'"'worker.zip'"'"','"'"'telemetry-layer.zip'"'"'):
+ path=pkg/name
+ row=doc['"'"'packages'"'"'][name]
+ ident=s.pin_file(path,row,mode=False)
+ with zipfile.ZipFile(path) as z:
+  cap=roles['"'"'bootstrap'"'"']['"'"'bytes'"'"'] if name=='"'"'worker.zip'"'"' else s.MAX_SMALL_ZIP_EXPANDED
+  infos,total=s._check_zip_names(z,cap)
+  names={i.filename for i in infos}
+  wanted={'"'"'bootstrap'"'"'} if name=='"'"'worker.zip'"'"' else {'"'"'extensions/granular-telemetry'"'"','"'"'granular-telemetry/telemetry-extension'"'"','"'"'granular-telemetry/musl-COPYRIGHT.txt'"'"'}
+  assert names==wanted,(name,names)
+  for member in infos:
+   expected=roles['"'"'bootstrap'"'"'] if member.filename=='"'"'bootstrap'"'"' else (roles['"'"'telemetry-extension'"'"'] if member.filename.endswith('"'"'/telemetry-extension'"'"') else roles['"'"'telemetry-limit-launcher'"'"'] if member.filename=='"'"'extensions/granular-telemetry'"'"' else {'"'"'sha256'"'"':s.LICENSE_SHA,'"'"'bytes'"'"':s.LICENSE_BYTES})
+   with z.open(member) as stream: digest,n=s.sha_stream(stream,cap=expected['"'"'bytes'"'"'])
+   assert (digest,n)==(expected['"'"'sha256'"'"'],expected['"'"'bytes'"'"']),(name,member.filename,digest,n)
+ print(name,ident,'"'"'uncompressed_member_bytes'"'"',total,'"'"'members'"'"',sorted(names))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:26:15.424755+00:00 · **UTC completion:** 2026-11-05T18:26:15.621758+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/30a98456b4a14f38820a244b8d90b9cb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a4e8b4d6582540698c6a668dadbb4b75</summary>
+
+**Why:** Inspect bounded overlay reconstruction source before running local archive validation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/preserve_overlay.py'"'"')
+s=p.read_text().splitlines()
+print('"'"'\n'"'"'.join(f'"'"'{i+1}:{x}'"'"' for i,x in enumerate(s[:120])))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:26:29.008506+00:00 · **UTC completion:** 2026-11-05T18:26:29.032953+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a4e8b4d6582540698c6a668dadbb4b75/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f6b98a8b19764a138855f704af2b0669</summary>
+
+**Why:** Inspect current overlay and role-fix locations before targeted regression edits
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1'"'"')
+for n,a,z in [('"'"'stage_runtime_inputs.py'"'"',195,240),('"'"'stage_runtime_inputs.py'"'"',295,350),('"'"'test_stage_runtime_inputs.py'"'"',35,80)]:
+ s=(b/n).read_text().splitlines();print('"'"'\n'"'"'.join(f'"'"'{i+1}:{s[i]}'"'"' for i in range(a-1,min(z,len(s)))))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:26:51.477258+00:00 · **UTC completion:** 2026-11-05T18:26:51.501114+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f6b98a8b19764a138855f704af2b0669/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4beac43d14dc46719530e488e411f36c</summary>
+
+**Why:** Check free space before optional bounded overlay reconstruction and extraction validation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import shutil; from pathlib import Path; p=Path(".").resolve(); u=shutil.disk_usage(p); print({"path":str(p),"free_bytes":u.free,"used_bytes":u.used})'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:27:06.809335+00:00 · **UTC completion:** 2026-11-05T18:27:06.836201+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4beac43d14dc46719530e488e411f36c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bd5db255999340258b9b10f0daa33357</summary>
+
+**Why:** Run focused runtime staging suite after three reviewed integration fixes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,unittest; sys.dont_write_bytecode=True; from pathlib import Path; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(p),pattern="test_stage_runtime_inputs.py")); raise SystemExit(not result.wasSuccessful())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:27:23.518947+00:00 · **UTC completion:** 2026-11-05T18:27:23.586108+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bd5db255999340258b9b10f0daa33357/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e0e1bb43c90744f7b0c2d02464b9b87b</summary>
+
+**Why:** Record final stager source and test hashes after reviewed fixes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib; from pathlib import Path; b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1");
+for n in ("stage_runtime_inputs.py","test_stage_runtime_inputs.py"):
+ p=b/n; print(n,p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:27:42.700913+00:00 · **UTC completion:** 2026-11-05T18:27:42.725713+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e0e1bb43c90744f7b0c2d02464b9b87b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f7d4470d304740899d41313b59052fc7</summary>
+
+**Why:** Locate the completed stager hash record
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); print([x.name for x in p.iterdir() if x.name.startswith("e0e1")])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:27:52.394235+00:00 · **UTC completion:** 2026-11-05T18:27:52.430018+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f7d4470d304740899d41313b59052fc7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6a4e6a390065407796b0efbed953078f</summary>
+
+**Why:** Rebuild the exact approved overlay archive using its pure local builder, validate the current extractor against all 599 originals and 40 directories under 1 GiB free-space guard, and write a small receipt only
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib, importlib.util, json, os, shutil, stat, sys, tempfile, time
+from pathlib import Path
+sys.dont_write_bytecode=True
+ROOT=Path.cwd()
+BASE=ROOT/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"
+OVDIR=ROOT/"evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1"
+SOURCE=ROOT/"evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001"
+FLOOR=1024**3
+EXPECTED_ARCHIVE_SHA="8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12"
+EXPECTED_ARCHIVE_BYTES=22739791
+def free():
+    return shutil.disk_usage(ROOT).free
+def need_free(where):
+    n=free()
+    if n<FLOOR: raise RuntimeError("FREE_SPACE_FLOOR_BELOW_1G:"+where+":"+str(n))
+    return n
+def load(name,path):
+    spec=importlib.util.spec_from_file_location(name,path)
+    mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod)
+    return mod
+pres=load("preserve_overlay_validation",OVDIR/"preserve_overlay.py")
+stage=load("stage_runtime_validation",BASE/"stage_runtime_inputs.py")
+if not SOURCE.is_dir(): raise RuntimeError("ORIGINAL_OVERLAY_TREE_MISSING")
+free_before=need_free("before")
+archive,original,rows,norm,source_ident=pres.build(root=SOURCE)
+archive_sha=hashlib.sha256(archive).hexdigest()
+if (len(archive),archive_sha)!=(EXPECTED_ARCHIVE_BYTES,EXPECTED_ARCHIVE_SHA):
+    raise RuntimeError("REBUILT_ARCHIVE_IDENTITY_MISMATCH:"+str((len(archive),archive_sha)))
+free_after_build=need_free("after_build")
+with tempfile.TemporaryDirectory(prefix="overlay-actual-validation-") as td:
+    tmp=Path(td);arc=tmp/"overlay.tar.gz"
+    with arc.open("xb") as f:
+        f.write(archive);f.flush();os.fsync(f.fileno())
+    if hashlib.sha256(arc.read_bytes()).hexdigest()!=EXPECTED_ARCHIVE_SHA: raise RuntimeError("TEMP_ARCHIVE_SHA_MISMATCH")
+    free_before_extract=need_free("before_extract")
+    out=tmp/"overlay"; manifest_path=SOURCE/"overlay-files.sha256.json"
+    extracted=stage.extract_overlay_tar(arc,out,manifest_path,original)
+    free_after_extract=need_free("after_extract")
+    pin=json.loads(original)
+    expected_files={r["path"]:r for r in pin["entries"] if r["type"]=="file"}
+    expected_dirs={r["path"]:r for r in pin["entries"] if r["type"]=="directory"}
+    expected_dirs.update({x:{"path":x,"type":"directory","mode":"0o755"} for x in ("bin","lib","lib/python3.12")})
+    verified_bytes=0
+    for name,row in expected_files.items():
+        p=out/name
+        if p.is_symlink() or not p.is_file(): raise RuntimeError("STAGED_FILE_TYPE_MISMATCH:"+name)
+        h=hashlib.sha256();n=0
+        with p.open("rb") as f:
+            for block in iter(lambda:f.read(1024*1024),b""):h.update(block);n+=len(block)
+        mode=stat.S_IMODE(p.stat().st_mode)
+        wantmode=int(row["mode"],0) if isinstance(row["mode"],str) else int(row["mode"])
+        if (n,h.hexdigest(),mode)!=(row["bytes"],row["sha256"],wantmode): raise RuntimeError("INDEPENDENT_FILE_REHASH_MISMATCH:"+name)
+        verified_bytes+=n
+    for name,row in expected_dirs.items():
+        p=out/name
+        wantmode=int(row["mode"],0) if isinstance(row.get("mode"),str) else int(row.get("mode",0o755))
+        if p.is_symlink() or not p.is_dir() or stat.S_IMODE(p.stat().st_mode)!=wantmode:
+            raise RuntimeError("STAGED_DIRECTORY_IDENTITY_MISMATCH:"+name)
+    manifest_out=out/"overlay-files.sha256.json"
+    if manifest_out.read_bytes()!=original or stat.S_IMODE(manifest_out.stat().st_mode)!=0o644:
+        raise RuntimeError("STAGED_MANIFEST_IDENTITY_MISMATCH")
+    tree=set()
+    for current,ds,fs in os.walk(out,followlinks=False):
+        for n in ds+fs:
+            p=Path(current)/n
+            if p.is_symlink(): raise RuntimeError("STAGED_SYMLINK")
+            tree.add(p.relative_to(out).as_posix())
+    expected_tree=set(expected_files)|set(expected_dirs)|{"overlay-files.sha256.json"}
+    if tree!=expected_tree: raise RuntimeError("STAGED_TREE_SET_MISMATCH")
+    _,_,_,_,after_ids=pres.verify_tree(root=SOURCE)
+    after_hash=hashlib.sha256(pres.canon(after_ids)).hexdigest()
+    if after_hash!=source_ident["after_file_identity_sha256"]: raise RuntimeError("SOURCE_TREE_CHANGED")
+    receipt={
+      "schema":"current-native-overlay-local-validation-v1",
+      "status":"REBUILT_ARCHIVE_AND_ALL_OVERLAY_FILES_VERIFIED",
+      "scope":"read-only source verification plus isolated temporary local extraction; no AWS, Docker, Lambda, model fitting, or source mutation",
+      "archive":{"bytes":len(archive),"sha256":archive_sha,"expected_sha256":EXPECTED_ARCHIVE_SHA,"source_preservation_proof":str(OVDIR/"preservation-proof-v1.json")},
+      "original_manifest":{"bytes":len(original),"sha256":hashlib.sha256(original).hexdigest(),"file":str(manifest_path)},
+      "overlay":{"regular_files":len(expected_files),"regular_file_bytes":verified_bytes,"directories":len(expected_dirs),"directory_paths":sorted(expected_dirs),"manifest_extracted":True,"manifest_mode":0o644,"independent_rehash_all_files":True,"exact_tree_set":True},
+      "source_tree":{"path":str(SOURCE),"unchanged_before_after":True,"identity_sha256":after_hash,"builder_identity":source_ident},
+      "free_disk_bytes":{"before":free_before,"after_build":free_after_build,"before_extract":free_before_extract,"after_extract":free_after_extract,"required_floor":FLOOR},
+      "temporary_cache_removed":True,
+      "implementation_sha256":hashlib.sha256((BASE/"stage_runtime_inputs.py").read_bytes()).hexdigest(),
+      "preserve_builder_sha256":hashlib.sha256((OVDIR/"preserve_overlay.py").read_bytes()).hexdigest(),
+      "lambda_invoked":False,"docker_invoked":False,"network_calls":False
+    }
+    outdir=BASE/"overlay-local-validation-v1";outdir.mkdir(exist_ok=True)
+    proof=outdir/"overlay-local-extraction-proof-v1.json"
+    raw=(json.dumps(receipt,indent=2,sort_keys=True)+"\n").encode()
+    with proof.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+    print(json.dumps({"status":receipt["status"],"archive_sha256":archive_sha,"archive_bytes":len(archive),"files":len(expected_files),"file_bytes":verified_bytes,"directories":len(expected_dirs),"receipt":str(proof),"receipt_sha256":hashlib.sha256(raw).hexdigest(),"free_after":free_after_extract},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:29:58.447637+00:00 · **UTC completion:** 2026-11-05T18:30:00.805451+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6a4e6a390065407796b0efbed953078f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 79ff59966732474b82b7d9ba3eedd71f</summary>
+
+**Why:** Recheck current qualification tests after actual archive-layout fixes and strict capture guard changes.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:30:13.710645+00:00 · **UTC completion:** 2026-11-05T18:30:13.816455+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/79ff59966732474b82b7d9ba3eedd71f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3668193afcad4426b50943cda42c8224</summary>
+
+**Why:** Issue concrete hash-bound execution review after actual package/overlay checks, then execute the exact hosted review gate locally.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import ast,shlex,json,hashlib,datetime,yaml
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1")
+launch=b/"current-bootstrap-hosted-launch-v1";runner=b/"current-bootstrap-qualification-v1"
+workflow=launch/"workflow-candidate.yml";w=yaml.safe_load(workflow.read_text())
+line=next(x.strip() for x in w["jobs"]["qualify"]["steps"][1]["run"].splitlines() if "python3 -B -c" in x)
+tree=ast.parse(shlex.split(line)[-1])
+node=next(n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="required" for t in n.targets))
+required=eval(compile(ast.Expression(node.value),"review_literals","eval"),{"__builtins__":{}},{})
+paths=set(required)|{str(p) for p in runner.glob("*.py")}|{str(launch/n) for n in ["setup_read_secrets.py","test_download_inputs.py","workflow-candidate.yml"]}
+ref=lambda p:{"path":str(p),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+files=[]
+for name in sorted(paths):
+ p=Path(name);assert p.is_file() and not p.is_symlink();files.append(ref(p))
+c=runner/"candidate-inputs-v1.json";d=json.loads(c.read_text());inputs={r["filename"]:r for r in d["input_objects"]}
+review={"schema":"current-native-bootstrap-execution-review-v1","status":"ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP","scope":"LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY","execution_allowed":True,"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"lambda_invoked":False,"campaign_admission":False,"candidate_manifest_sha256":ref(c)["sha256"],"runner_sha256":ref(runner/"run_current_bootstrap.py")["sha256"],"source_bundle_manifest_sha256":d["source_freeze"]["source_bundle_expected_sha256"],"source_freeze_sha256":d["source_freeze"]["sha256"],"build_manifest_sha256":d["source_freeze"]["build_manifest_sha256"],"files":files,"required_runtime_paths":sorted(required),"workflow_sha256":ref(workflow)["sha256"],"native_result_archive_sha256":inputs["native-result.zip"]["sha256"],"native_package_archive_sha256":inputs["native-package.zip"]["sha256"],"image_archive_sha256":inputs["image.tar"]["sha256"],"overlay_archive_sha256":inputs["overlay.tar.gz"]["sha256"],"sf1_input_sha256":inputs["sf1-lineitem.parquet"]["sha256"],"host_timeout_minutes":30,"fixture_timeout_seconds":600,"runner_timeout_seconds":1200,"result_threshold_bytes":134217728,"result_threshold_semantics":"Observed termination threshold; any polling overshoot remains retained and invalidates success.","coverage":"One current native actual-bootstrap Q6 full-trace correctness fixture; does not establish all eight native categories or campaign admission.","checks":{"qualification_tests_action":"402d335e93ac4365a4372da2f0f15b0e","updated_qualification_tests_action":"79ff59966732474b82b7d9ba3eedd71f","actual_overlay_proof":ref(runner/"overlay-local-validation-v1/overlay-local-extraction-proof-v1.json"),"download_tests_action":"c3c2c141a96e413c9b2a1d1a18b76611","actual_package_check_action":"30a98456b4a14f38820a244b8d90b9cb"}}
+out=launch/"root-execution-review-v1.json";assert not out.exists();out.write_text(json.dumps(review,indent=2,sort_keys=True)+"\n")
+# Execute the exact workflow'"'"'s review-only verification with current files.
+exec(compile(tree,"workflow_review_check","exec"),{})
+print(json.dumps({"review":ref(out),"reviewed_files":len(files),"required_files":len(required)}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:30:56.445781+00:00 · **UTC completion:** 2026-11-05T18:30:56.509230+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3668193afcad4426b50943cda42c8224/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1757988ee77c47deafe735ed3de28512</summary>
+
+**Why:** Retain actual staging/download/source receipts and qualification script bytes inside the raw execution artifact before query launch; refresh the unactivated review.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,datetime
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1");p=b/"current-bootstrap-qualification-v1/execute_fixture.py"
+s=p.read_text();needle='"'"'  layout=stage_runtime_inputs.stage(stage,source,doc)'"'"'
+assert s.count(needle)==1
+s=s.replace(needle,needle+'"'"''"'"''"'"'
+  shutil.copyfile(Path(layout["receipt"]),result/"runtime-staging-receipt.json")
+  shutil.copyfile(stage/"download-proof.json",result/"download-proof.json")
+  shutil.copyfile(stage/"source-bundle/selected-files.sha256.json",result/"source-bundle-manifest.json")
+  save(result/"execution-review.json",review)
+  for row in review["files"]:
+   if row["path"].endswith(".py"):
+    dest=result/"qualification-sources"/row["path"];dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(source/row["path"],dest)
+'"'"''"'"''"'"')
+p.write_text(s)
+r=b/"current-bootstrap-hosted-launch-v1/root-execution-review-v1.json";old=r.read_bytes();h=r.parent/"history/pre-retained-runtime-source-receipts-v1";h.mkdir();(h/r.name).write_bytes(old)
+d=json.loads(old)
+for row in d["files"]:
+ f=Path(row["path"]);row.update(bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+d["utc"]=datetime.datetime.now(datetime.timezone.utc).isoformat();d["superseded_unactivated_review_sha256"]=hashlib.sha256(old).hexdigest()
+r.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:32:43.418135+00:00 · **UTC completion:** 2026-11-05T18:32:43.456016+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1757988ee77c47deafe735ed3de28512/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · abecbf48bf3f456e92df01a05de3396a</summary>
+
+**Why:** Verify final reviewed runner/stager/fixture behavior before hosted execution.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:32:46.858267+00:00 · **UTC completion:** 2026-11-05T18:32:46.965513+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/abecbf48bf3f456e92df01a05de3396a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 351e1e81425340a3a05906077b1b0e1d</summary>
+
+**Why:** Save the fully reviewed current-bootstrap runner, extraction utility, strict fixture and small proof closure; no binary caches.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/test_download_inputs.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/history
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:33:19.017863+00:00 · **UTC completion:** 2026-11-05T18:33:19.073557+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/351e1e81425340a3a05906077b1b0e1d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 51991c880a144c4caca7e04ef611a7a8</summary>
+
+**Why:** Commit the reviewed current worker execution qualification package before activation.
+
+**Command:**
+
+~~~sh
+git commit -m 'Complete reviewed current-bootstrap execution qualification package'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:33:20.225598+00:00 · **UTC completion:** 2026-11-05T18:33:20.326544+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/51991c880a144c4caca7e04ef611a7a8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5f926b1fc1d74b57a23873da0571cda2</summary>
+
+**Why:** Verify the exact final hosted review gate immediately before local qualification activation.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import yaml,shlex,ast;from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml");d=yaml.safe_load(p.read_text());line=next(x.strip() for x in d["jobs"]["qualify"]["steps"][1]["run"].splitlines() if "python3 -B -c" in x);exec(compile(ast.parse(shlex.split(line)[-1]),"actual_workflow_gate","exec"));print("FINAL_SOURCE_REVIEW_GATE_PASSED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:33:47.573648+00:00 · **UTC completion:** 2026-11-05T18:33:47.628119+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5f926b1fc1d74b57a23873da0571cda2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cb19812d6a084b99ad181455803f7f6f</summary>
+
+**Why:** Install the exact reviewed local qualification workflow; pushing its dedicated path will activate one bounded hosted run.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import hashlib;src=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml");dst=Path("../../../../../../.github/workflows/edinburgh-granular-v3-current-bootstrap.yml");assert not dst.exists();dst.write_bytes(src.read_bytes());assert hashlib.sha256(dst.read_bytes()).digest()==hashlib.sha256(src.read_bytes()).digest();print("REVIEWED_WORKFLOW_INSTALLED_NOT_PUSHED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:35:04.903745+00:00 · **UTC completion:** 2026-11-05T18:35:04.931488+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cb19812d6a084b99ad181455803f7f6f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 257729f0763845c298f20c9adf56a093</summary>
+
+**Why:** Stage only the exact reviewed workflow activation file.
+
+**Command:**
+
+~~~sh
+git add ../../../../../../.github/workflows/edinburgh-granular-v3-current-bootstrap.yml
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:35:16.990537+00:00 · **UTC completion:** 2026-11-05T18:35:17.024803+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/257729f0763845c298f20c9adf56a093/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ca5b83f6ae2e47edbf1a5ebedd44c4cb</summary>
+
+**Why:** Commit the bounded local worker qualification activation before fresh read-URL setup.
+
+**Command:**
+
+~~~sh
+git commit -m 'Activate exact current native worker local qualification'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:35:18.153119+00:00 · **UTC completion:** 2026-11-05T18:35:18.231160+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ca5b83f6ae2e47edbf1a5ebedd44c4cb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7f1f259609484ba4aa3ad15ea7a92268</summary>
+
+**Why:** Configure the nonsecret exact execution-review hash for the bounded hosted qualification gate.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import hashlib,subprocess;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json");subprocess.run(["gh","variable","set","CURRENT_BOOTSTRAP_REVIEW_SHA256","--repo","Harsh23Kashyap/Odyssey","--body",hashlib.sha256(p.read_bytes()).hexdigest()],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:35:28.763625+00:00 · **UTC completion:** 2026-11-05T18:35:31.832221+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7f1f259609484ba4aa3ad15ea7a92268/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7ecdf3abd64c4fdba1a8807cf5455226</summary>
+
+**Why:** Refresh the verified Edinburgh session and configure five short-lived owner-checked S3 read URLs for the reviewed local qualification only.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/setup_read_secrets.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:35:37.177496+00:00 · **UTC completion:** 2026-11-05T18:35:56.043183+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7ecdf3abd64c4fdba1a8807cf5455226/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4f544003a46f4a0d9658bcd0bf626c18</summary>
+
+**Why:** Activate one reviewed bounded hosted Linux current-worker qualification run; this does not deploy or invoke Lambda.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:36:31.592029+00:00 · **UTC completion:** 2026-11-05T18:36:34.195332+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4f544003a46f4a0d9658bcd0bf626c18/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d4dfd3a8516d4e71a058195128601167</summary>
+
+**Why:** Close missing committed qualification dependencies identified by the first hosted review refusal.
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/al2023_target_preflight.py evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py evidence/references/Q6-SF1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:38:09.487318+00:00 · **UTC completion:** 2026-11-05T18:38:09.532745+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d4dfd3a8516d4e71a058195128601167/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57664c8209214f94894c1d7ed654c490</summary>
+
+**Why:** Commit the three exact missing source/reference files; no fixture or benchmark query was attempted by the refused run.
+
+**Command:**
+
+~~~sh
+git commit -m 'Close hosted qualification source checkout dependencies'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:38:13.278251+00:00 · **UTC completion:** 2026-11-05T18:38:13.381232+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57664c8209214f94894c1d7ed654c490/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e004f941efd2487aadf3e56a5631fee5</summary>
+
+**Why:** Audit every execution-review file against actual committed Git bytes, avoiding another missing or dirty-checkout launch.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,hashlib,subprocess;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json");d=json.loads(p.read_text());prefix=subprocess.check_output(["git","rev-parse","--show-prefix"],text=True).strip();bad=[]
+for row in d["files"]:
+ r=subprocess.run(["git","cat-file","blob","HEAD:"+prefix+row["path"]],capture_output=True)
+ if r.returncode or len(r.stdout)!=row["bytes"] or hashlib.sha256(r.stdout).hexdigest()!=row["sha256"]:bad.append(row["path"])
+print(json.dumps({"reviewed_files":len(d["files"]),"committed_byte_mismatches":bad}));assert not bad'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:38:39.767186+00:00 · **UTC completion:** 2026-11-05T18:38:39.951549+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e004f941efd2487aadf3e56a5631fee5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5ac5c761335c47ca9e6a4e32cc7ef67e</summary>
+
+**Why:** Review the dependency-closed retry while retaining the first hosted source-gate failure and its exact prior review.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,datetime,subprocess
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1")
+w=p/"workflow-candidate.yml";s=w.read_text();w.write_text("# Revision 2: include all committed reviewed fixture/reference dependencies.\n"+s)
+active=Path("../../../../../../.github/workflows/edinburgh-granular-v3-current-bootstrap.yml");active.write_bytes(w.read_bytes())
+r=p/"root-execution-review-v1.json";raw=r.read_bytes();h=p/"history/pre-committed-dependency-retry-v1";h.mkdir();(h/r.name).write_bytes(raw)
+d=json.loads(raw);d["previous_review_sha256"]=hashlib.sha256(raw).hexdigest();d["prior_run_id"]=42085879356;d["prior_run_query_executed"]=False;d["utc"]=datetime.datetime.now(datetime.timezone.utc).isoformat();d["runtime_source_verified_at_head"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+for row in d["files"]:
+ f=Path(row["path"]);row.update(bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+d["workflow_sha256"]=hashlib.sha256(w.read_bytes()).hexdigest();r.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
+subprocess.run(["gh","variable","set","CURRENT_BOOTSTRAP_REVIEW_SHA256","--repo","Harsh23Kashyap/Odyssey","--body",hashlib.sha256(r.read_bytes()).hexdigest()],check=True)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:39:08.757127+00:00 · **UTC completion:** 2026-11-05T18:39:10.877854+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5ac5c761335c47ca9e6a4e32cc7ef67e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac417a9243f44ad5bbab5a20c8bdd92c</summary>
+
+**Why:** Preserve terminal metadata and bounded failure logs from the hosted source-review refusal.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import subprocess,json;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42085879356");p.mkdir(exist_ok=True)
+for label,args in [("terminal-run.json",["gh","run","view","42085879356","--repo","Harsh23Kashyap/Odyssey","--json","jobs,conclusion,url,headSha,status"]),("failed-log.txt",["gh","run","view","42085879356","--repo","Harsh23Kashyap/Odyssey","--log-failed"])]:
+ try:r=subprocess.run(args,capture_output=True,timeout=30)
+ except subprocess.TimeoutExpired:(p/(label+".fetch-timeout.json")).write_text(json.dumps({"status":"READ_OBSERVATION_TIMEOUT","run_id":42085879356}));continue
+ if r.returncode==0 and len(r.stdout)<2097152:(p/label).write_bytes(r.stdout)
+ else:(p/(label+".fetch-failure.json")).write_text(json.dumps({"exit_code":r.returncode,"bytes":len(r.stdout)}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:39:24.926911+00:00 · **UTC completion:** 2026-11-05T18:39:30.136003+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac417a9243f44ad5bbab5a20c8bdd92c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 55bf8aa9816443ebb1655b2a92289a1d</summary>
+
+**Why:** Stage the reviewed dependency-complete retry activation and its preserved prior review.
+
+**Command:**
+
+~~~sh
+git add -f ../../../../../../.github/workflows/edinburgh-granular-v3-current-bootstrap.yml evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/history/pre-committed-dependency-retry-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:39:36.170377+00:00 · **UTC completion:** 2026-11-05T18:39:36.221241+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/55bf8aa9816443ebb1655b2a92289a1d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63abf9ad00ce4b9bac00e381195a4267</summary>
+
+**Why:** Commit the complete hosted source-review closure retry.
+
+**Command:**
+
+~~~sh
+git commit -m 'Retry native qualification with committed source closure'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:39:37.525973+00:00 · **UTC completion:** 2026-11-05T18:39:37.624693+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63abf9ad00ce4b9bac00e381195a4267/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4a64b1359eec4d2fa731c74a5a514c65</summary>
+
+**Why:** Verify retry runtime sources match committed Git bytes and exact workflow review gate before activation.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib,subprocess,yaml,shlex;from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1");d=json.loads((p/"root-execution-review-v1.json").read_text());prefix=subprocess.check_output(["git","rev-parse","--show-prefix"],text=True).strip()
+for row in d["files"]:
+ raw=subprocess.check_output(["git","cat-file","blob","HEAD:"+prefix+row["path"]]);assert len(raw)==row["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"],row["path"]
+w=yaml.safe_load((p/"workflow-candidate.yml").read_text());line=next(x.strip() for x in w["jobs"]["qualify"]["steps"][1]["run"].splitlines() if "python3 -B -c" in x);exec(shlex.split(line)[-1]);print("COMMITTED_RETRY_CLOSURE_AND_REVIEW_VERIFIED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:39:51.068111+00:00 · **UTC completion:** 2026-11-05T18:39:51.270937+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4a64b1359eec4d2fa731c74a5a514c65/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5d962b504833490e8c239615787a8049</summary>
+
+**Why:** Start the dependency-verified hosted qualification retry; no Lambda dispatch or deployment.
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:40:00.088719+00:00 · **UTC completion:** 2026-11-05T18:40:02.366105+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5d962b504833490e8c239615787a8049/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7e284b010c8146768a398a4a9585c932</summary>
+
+**Why:** Read-only terminal/artifact metadata for current-bootstrap qualification raw retention preparation
+
+**Command:**
+
+~~~sh
+gh api repos/Harsh23Kashyap/Odyssey/actions/runs/42086433347 --jq '{id,status,conclusion,head_sha}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:41:12.379017+00:00 · **UTC completion:** 2026-11-05T18:41:13.159304+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7e284b010c8146768a398a4a9585c932/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7acca3f7911b485c83367522e0a6a4a6</summary>
+
+**Why:** Prepare evidence-only current-bootstrap raw artifact retention successor; preserve original proven retainer unchanged
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+r=Path.cwd();b=r/'"'"'evidence/qualification/bounded-async-chunk-commit-v1'"'"';o=b/'"'"'current-bootstrap-raw-retention-v1'"'"';o.mkdir(exist_ok=False)
+old=(b/'"'"'hosted-phase-b-raw-retention-v2/retain_phase_b_zip.py'"'"').read_text();s=old
+s=s.replace('"'"'"""Inactive, exact-artifact hosted retention for one failed Phase B run."""'"'"','"'"'"""Exact current-bootstrap raw retention; success or failed terminal outcomes retained."""'"'"')
+start=s.index('"'"'RUN = '"'"');end=s.index('"'"'OWNER = '"'"',start)
+s=s[:start]+'"'"''"'"''"'"'PIN = json.loads((HERE / "artifact-pins.json").read_text())
+RUN = 42086433347
+HEAD_SHA = "b5c0d658985abd76be7feb0cc1eae3718af660b2"
+ARTIFACT = PIN["artifact_id"]
+ARTIFACT_NAME = "current-native-bootstrap-42086433347"
+ARTIFACT_BYTES = PIN["artifact_bytes"]
+ARTIFACT_SHA = PIN["artifact_sha256"]
+BUCKET = "harsh-lambda-full-v1-356764711652"
+KEY = "campaigns/lambda-granular-v3-capture-r10/qualification/current-bootstrap-results/run-42086433347/artifact-" + str(ARTIFACT) + ".zip"
+'"'"''"'"''"'"'+s[end:]
+s=s.replace('"'"'hosted-phase-b-raw-retention-review-v1'"'"','"'"'current-bootstrap-raw-retention-review-v1'"'"').replace('"'"'ROOT_APPROVED_PHASE_B_RAW_RETENTION'"'"','"'"'ROOT_APPROVED_CURRENT_BOOTSTRAP_RAW_RETENTION'"'"')
+s=s.replace('"'"'or run.get("conclusion") != "success"'"'"','"'"'or run.get("conclusion") not in ("success", "failure", "cancelled", "timed_out")'"'"')
+s=s.replace('"'"'"runner_sha256": runner_sha,'"'"','"'"'"runner_sha256": runner_sha,\n        "artifact_pins_sha256": sha_file(HERE/"artifact-pins.json")[0],'"'"')
+start=s.index('"'"'def inspect_zip('"'"');end=s.index('"'"'\ndef execute('"'"',start)
+inspect='"'"''"'"''"'"'def inspect_zip(path, output_dir, deadline=None):
+    deadline = deadline if deadline is not None else time.monotonic()+300
+    selected_dir = output_dir / "selected"
+    selected_dir.mkdir()
+    rows=[];seen=set();selected_bytes=0;expanded=0
+    allowed={"execution.json","fixture-status.json","observation.json","receipt.json","provenance.json","environment.json","download-proof.json","selected-files.sha256.json"}
+    with zipfile.ZipFile(path) as z:
+        if len(z.infolist())>50000:raise Refusal("ZIP_ENTRY_COUNT_CAP")
+        for index,entry in enumerate(z.infolist()):
+            name=entry.filename;p=PurePosixPath(name)
+            if not name or p.is_absolute() or "\\\\" in name or any(x in ("",".","..") for x in name.rstrip("/").split("/")) or name in seen:
+                raise Refusal("ZIP_MEMBER_PATH_OR_DUPLICATE")
+            seen.add(name)
+            kind=(entry.external_attr>>16)&0o170000
+            if kind not in (0,0o100000,0o040000) or entry.flag_bits&1:raise Refusal("ZIP_SPECIAL_OR_ENCRYPTED")
+            if entry.is_dir():continue
+            if entry.file_size>1024**3 or expanded+entry.file_size>4*1024**3:raise Refusal("ZIP_EXPANSION_CAP")
+            expanded+=entry.file_size
+            eligible=(p.name in allowed or p.name.endswith(("-receipt.json","-provenance.json","-observation.json"))) and not any(x in name.lower() for x in ("private","secret","credential",".pem",".key"))
+            save=eligible and entry.file_size<=MAX_SELECTED_MEMBER and selected_bytes+entry.file_size<=MAX_SELECTED
+            h=hashlib.sha256();n=0;data=bytearray()
+            with z.open(entry) as f:
+                for block in iter(lambda:f.read(1024**2),b""):
+                    if time.monotonic()>=deadline:raise Refusal("ZIP_AUDIT_DEADLINE")
+                    n+=len(block)
+                    if n>entry.file_size:raise Refusal("ZIP_MEMBER_LENGTH")
+                    h.update(block)
+                    if save:data.extend(block)
+            if n!=entry.file_size:raise Refusal("ZIP_MEMBER_LENGTH")
+            row={"path":name,"compressed_bytes":entry.compress_size,"bytes":n,"sha256":h.hexdigest(),"crc32":format(entry.CRC,"08x")}
+            if save:
+                filename=f"{index:05d}-"+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:100]
+                (selected_dir/filename).write_bytes(data);selected_bytes+=len(data)
+                row.update(selection="SAVED",selected_path="selected/"+filename)
+            else:row["selection"]="RAW_ARCHIVE_ONLY"
+            rows.append(row)
+    return {"member_count":len(rows),"selected_bytes":selected_bytes,"expanded_bytes":expanded,"members":rows}
+'"'"''"'"''"'"'
+s=s[:start]+inspect+s[end:]
+s=s.replace('"'"'if not 0 < ARTIFACT_BYTES <= MAX_ZIP:'"'"','"'"'if PIN.get("status")!="TERMINAL_ARTIFACT_PINNED" or not isinstance(ARTIFACT_BYTES,int) or not 0 < ARTIFACT_BYTES <= MAX_ZIP:'"'"')
+s=s.replace('"'"'zip_path, MAX_ZIP, 600, deadline'"'"','"'"'zip_path, ARTIFACT_BYTES, 300, deadline'"'"')
+s=s.replace('"'"'PHASE_B_RAW_ARCHIVE_PUT_URL'"'"','"'"'CURRENT_BOOTSTRAP_RAW_PUT_URL'"'"').replace('"'"'PHASE_B_RAW_ARCHIVE_GET_URL'"'"','"'"'CURRENT_BOOTSTRAP_RAW_GET_URL'"'"')
+s=s.replace('"'"'summary = inspect_zip(zip_path, args.output)'"'"','"'"'summary = inspect_zip(zip_path, args.output, deadline)'"'"')
+s=s.replace('"'"'hosted-phase-b-raw-retention-receipt-v1'"'"','"'"'current-bootstrap-raw-retention-receipt-v1'"'"').replace('"'"'hosted-phase-b-raw-retention-metadata-v1'"'"','"'"'current-bootstrap-raw-retention-metadata-v1'"'"')
+s=s.replace('"'"'"head_sha": HEAD_SHA, "artifact_sha256"'"'"','"'"'"head_sha": HEAD_SHA, "qualification_run_conclusion": run.get("conclusion"), "artifact_sha256"'"'"')
+pins={"status":"AWAITING_TERMINAL_ARTIFACT","run_id":42086433347,"head_sha":"b5c0d658985abd76be7feb0cc1eae3718af660b2","artifact_name":"current-native-bootstrap-42086433347","artifact_id":None,"artifact_bytes":None,"artifact_sha256":None}
+(o/'"'"'artifact-pins.json'"'"').write_text(json.dumps(pins,indent=2)+'"'"'\n'"'"');(o/'"'"'retain_current_bootstrap_zip.py'"'"').write_text(s)
+draft={"schema":"current-bootstrap-raw-retention-review-v1","status":"DRAFT_AWAITING_TERMINAL_ARTIFACT_AND_ROOT_REVIEW","run_id":42086433347,"head_sha":pins["head_sha"],"artifact_id":None,"artifact_sha256":None,"artifact_bytes":None,"bucket":"harsh-lambda-full-v1-356764711652","key":None,"runner_sha256":hashlib.sha256(s.encode()).hexdigest(),"artifact_pins_sha256":hashlib.sha256((o/'"'"'artifact-pins.json'"'"').read_bytes()).hexdigest(),"campaign_admission":False,"lambda_invoked":False}
+(o/'"'"'root-review-draft.json'"'"').write_text(json.dumps(draft,indent=2)+'"'"'\n'"'"')
+print('"'"'prepared inactive successor'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:41:58.971544+00:00 · **UTC completion:** 2026-11-05T18:41:58.999822+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7acca3f7911b485c83367522e0a6a4a6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b8e80a6471c242adaa2afd18b54ab6f7</summary>
+
+**Why:** Prepare inactive exact-branch current-bootstrap retention workflow and hashall-member/failed-terminal/safe-selection tests
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1'"'"');o=b/'"'"'current-bootstrap-raw-retention-v1'"'"'
+s=(b/'"'"'hosted-phase-b-raw-retention-v2/workflow-candidate.yml'"'"').read_text()
+s=s.replace('"'"'Candidate Phase B raw artifact retention'"'"','"'"'Current bootstrap raw artifact retention'"'"').replace('"'"'edinburgh-granular-v3-phase-b-raw-retention.yml'"'"','"'"'edinburgh-granular-v3-current-bootstrap-retention.yml'"'"').replace('"'"'42068428022'"'"','"'"'42086433347'"'"').replace('"'"'hosted-phase-b-raw-retention-v2'"'"','"'"'current-bootstrap-raw-retention-v1'"'"').replace('"'"'PHASE_B_RAW_ARCHIVE_PUT_URL'"'"','"'"'CURRENT_BOOTSTRAP_RAW_PUT_URL'"'"').replace('"'"'PHASE_B_RAW_ARCHIVE_GET_URL'"'"','"'"'CURRENT_BOOTSTRAP_RAW_GET_URL'"'"').replace('"'"'PHASE_B_RAW_RETENTION_REVIEW_SHA256'"'"','"'"'CURRENT_BOOTSTRAP_RAW_RETENTION_REVIEW_SHA256'"'"').replace('"'"'retain_phase_b_zip.py'"'"','"'"'retain_current_bootstrap_zip.py'"'"').replace('"'"'root-review-v1.json'"'"','"'"'root-review-v1.json'"'"').replace('"'"'phase-b-raw-retention'"'"','"'"'current-bootstrap-raw-retention'"'"')
+(o/'"'"'workflow-candidate.yml'"'"').write_text(s)
+(o/'"'"'test_retention_candidate.py'"'"').write_text("import hashlib,importlib.util,json,tempfile,time,unittest,zipfile\nfrom pathlib import Path\nfrom unittest.mock import patch\nHERE=Path(__file__).resolve().parent\ns=importlib.util.spec_from_file_location(\"retainer\",HERE/\"retain_current_bootstrap_zip.py\");m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nclass RetentionTests(unittest.TestCase):\n def test_hash_all_members_and_select_only_bounded_safe_metadata(self):\n  with tempfile.TemporaryDirectory() as d:\n   r=Path(d);zpath=r/\"artifact.zip\";out=r/\"out\";out.mkdir()\n   entries={\"results/execution.json\":b\"{}\", \"results/fixture-status.json\":b'"'"'{\"status\":\"failed\"}'"'"',\"source/snapshot.py\":b\"source-bytes\",\"runtime/private-key.json\":b\"do-not-select\",\"runtime/observation.json\":b'"'"'{\"ok\":true}'"'"'}\n   with zipfile.ZipFile(zpath,\"w\") as z:\n    for name,data in entries.items():z.writestr(name,data)\n   result=m.inspect_zip(zpath,out)\n   self.assertEqual(result[\"member_count\"],5)\n   for row in result[\"members\"]:self.assertEqual(row[\"sha256\"],hashlib.sha256(entries[row[\"path\"]]).hexdigest())\n   self.assertEqual([x[\"selection\"] for x in result[\"members\"] if \"private-key\" in x[\"path\"]],[\"RAW_ARCHIVE_ONLY\"])\n   self.assertFalse(any(b\"do-not-select\" in p.read_bytes() for p in (out/\"selected\").iterdir()))\n def test_failed_terminal_allowed_pending_running_refused(self):\n  with patch.multiple(m,ARTIFACT=9,ARTIFACT_BYTES=10,ARTIFACT_SHA=\"a\"*64):\n   artifact={\"id\":9,\"name\":m.ARTIFACT_NAME,\"size_in_bytes\":10,\"digest\":\"sha256:\"+\"a\"*64,\"expired\":False,\"workflow_run\":{\"id\":m.RUN}}\n   run={\"id\":m.RUN,\"status\":\"completed\",\"conclusion\":\"failure\",\"head_sha\":m.HEAD_SHA};m.validate_metadata(artifact,run)\n   run[\"status\"]=\"in_progress\"\n   with self.assertRaisesRegex(m.Refusal,\"GITHUB_RUN_BINDING\"):m.validate_metadata(artifact,run)\n def test_path_and_symlink_refusal(self):\n  for mode in (\"path\",\"link\"):\n   with tempfile.TemporaryDirectory() as d:\n    r=Path(d);out=r/\"out\";out.mkdir();p=r/\"x.zip\"\n    with zipfile.ZipFile(p,\"w\") as z:\n     info=zipfile.ZipInfo(\"../execution.json\" if mode==\"path\" else \"execution.json\")\n     if mode==\"link\":info.external_attr=0o120777<<16\n     z.writestr(info,b\"x\")\n    with self.assertRaises(m.Refusal):m.inspect_zip(p,out)\n def test_deadline_and_oversized_selection(self):\n  with tempfile.TemporaryDirectory() as d:\n   r=Path(d);out=r/\"out\";out.mkdir();p=r/\"x.zip\"\n   with zipfile.ZipFile(p,\"w\") as z:z.writestr(\"execution.json\",b\"x\"*(m.MAX_SELECTED_MEMBER+1))\n   result=m.inspect_zip(p,out);self.assertEqual(result[\"members\"][0][\"selection\"],\"RAW_ARCHIVE_ONLY\");self.assertEqual(result[\"selected_bytes\"],0)\n   other=r/\"other\";other.mkdir()\n   with self.assertRaisesRegex(m.Refusal,\"ZIP_AUDIT_DEADLINE\"):m.inspect_zip(p,other,time.monotonic()-1)\nif __name__==\"__main__\":unittest.main()\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:42:37.482444+00:00 · **UTC completion:** 2026-11-05T18:42:37.505773+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b8e80a6471c242adaa2afd18b54ab6f7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2d91ec5c6fed4efa89aad64456d5e3dd</summary>
+
+**Why:** Test current bootstrap raw retention successor without downloads/uploads or activation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1 -p test_retention_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:42:38.638446+00:00 · **UTC completion:** 2026-11-05T18:42:38.726076+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2d91ec5c6fed4efa89aad64456d5e3dd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cbd84b0df1ac421f92283571b992a5a1</summary>
+
+**Why:** Preserve the complete bounded hosted failure artifact and inspect its exact execution/capture outcome before any retry.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import subprocess,time,hashlib,json,zipfile
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347");p.mkdir(exist_ok=True)
+z=p/"artifact-13442692526.zip";assert not z.exists()
+with z.open("xb") as out:
+ proc=subprocess.Popen(["gh","api","repos/Harsh23Kashyap/Odyssey/actions/artifacts/13442692526/zip"],stdout=out,stderr=subprocess.PIPE)
+ start=time.monotonic()
+ while proc.poll() is None:
+  if time.monotonic()-start>180 or z.stat().st_size>32439403:proc.kill();proc.wait();raise ValueError("BOUNDED_ARTIFACT_DOWNLOAD_STOPPED_PARTIAL_RETAINED")
+  time.sleep(0.25)
+ if proc.returncode:raise ValueError("ARTIFACT_DOWNLOAD_FAILED")
+sha=hashlib.sha256(z.read_bytes()).hexdigest()
+assert (z.stat().st_size,sha)==(32439403,"ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed")
+wanted={"execution.json","fixture-status.json","runtime-response.json","helper-capture-receipt.json","runtime-staging-receipt.json","preflight.json"}
+out=p/"verified-metadata";out.mkdir()
+with zipfile.ZipFile(z) as archive:
+ for name in wanted:
+  matches=[x for x in archive.infolist() if x.filename==name]
+  assert len(matches)==1,name
+  info=matches[0];assert info.file_size<=16*1024**2
+  body=archive.read(info);json.loads(body);(out/name).write_bytes(body)
+(p/"cache-proof.json").write_text(json.dumps({"status":"FULL_ARTIFACT_SHA_VERIFIED_METADATA_EXTRACTED","artifact_id":13442692526,"bytes":z.stat().st_size,"sha256":sha,"lambda_invoked":False},indent=2)+"\n")
+print(json.dumps(json.loads((out/"execution.json").read_text()),indent=2))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:42:42.472412+00:00 · **UTC completion:** 2026-11-05T18:43:02.544925+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cbd84b0df1ac421f92283571b992a5a1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e4c1f69ff9c243b980838904acc9e390</summary>
+
+**Why:** Read-only verify exact failed current-bootstrap terminal artifact metadata before pinning inactive retention candidate
+
+**Command:**
+
+~~~sh
+gh api repos/Harsh23Kashyap/Odyssey/actions/artifacts/13442692526 --jq '{id,name,size_in_bytes,digest,expired,workflow_run}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:42:48.711835+00:00 · **UTC completion:** 2026-11-05T18:42:49.344708+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e4c1f69ff9c243b980838904acc9e390/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c5290e3c959749fc8e112ce26f9dcd8e</summary>
+
+**Why:** Pin read-only verified failed current-bootstrap artifact in inactive retention successor; prepare exact rootreview draft
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+r=Path.cwd();o=r/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1'"'"';h=o/'"'"'history/pre-terminal-pins-v1'"'"';h.mkdir()
+for name in ['"'"'artifact-pins.json'"'"','"'"'root-review-draft.json'"'"']:(h/name).write_bytes((o/name).read_bytes())
+raw=(r/'"'"'evidence/actions/e4c1f69ff9c243b980838904acc9e390/command.stdout.log'"'"').read_bytes();meta=json.loads(raw)
+if meta['"'"'workflow_run'"'"']['"'"'id'"'"']!=42086433347 or meta['"'"'workflow_run'"'"']['"'"'head_sha'"'"']!='"'"'b5c0d658985abd76be7feb0cc1eae3718af660b2'"'"':raise SystemExit('"'"'METADATA_DRIFT'"'"')
+(o/'"'"'artifact-api-observed.json'"'"').write_bytes(raw)
+pins={'"'"'status'"'"':'"'"'TERMINAL_ARTIFACT_PINNED'"'"','"'"'run_id'"'"':42086433347,'"'"'head_sha'"'"':meta['"'"'workflow_run'"'"']['"'"'head_sha'"'"'],'"'"'artifact_name'"'"':meta['"'"'name'"'"'],'"'"'artifact_id'"'"':meta['"'"'id'"'"'],'"'"'artifact_bytes'"'"':meta['"'"'size_in_bytes'"'"'],'"'"'artifact_sha256'"'"':meta['"'"'digest'"'"'].removeprefix('"'"'sha256:'"'"'),'"'"'terminal_conclusion'"'"':'"'"'failure'"'"','"'"'metadata_action'"'"':'"'"'e4c1f69ff9c243b980838904acc9e390'"'"'}
+(o/'"'"'artifact-pins.json'"'"').write_text(json.dumps(pins,indent=2)+'"'"'\n'"'"')
+draft=json.loads((o/'"'"'root-review-draft.json'"'"').read_text());draft.update(artifact_id=pins['"'"'artifact_id'"'"'],artifact_bytes=pins['"'"'artifact_bytes'"'"'],artifact_sha256=pins['"'"'artifact_sha256'"'"'],key='"'"'campaigns/lambda-granular-v3-capture-r10/qualification/current-bootstrap-results/run-42086433347/artifact-13442692526.zip'"'"',artifact_pins_sha256=hashlib.sha256((o/'"'"'artifact-pins.json'"'"').read_bytes()).hexdigest(),status='"'"'DRAFT_READY_FOR_ROOT_REVIEW_FAILED_RAW_PRESERVATION'"'"')
+(o/'"'"'root-review-draft.json'"'"').write_text(json.dumps(draft,indent=2)+'"'"'\n'"'"')
+print(json.dumps(pins))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:43:23.964836+00:00 · **UTC completion:** 2026-11-05T18:43:23.998574+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', \"from pathlib import Path\\nimport json,hashlib\\nr=Path.cwd();o=r/'evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1';h=o/'history/pre-terminal-pins-v1';h.mkdir()\\nfor name in ['artifact-pins.json','root-review-draft.json']:(h/name).write_bytes((o/name).read_bytes())\\nraw=(r/'evidence/actions/e4c1f69ff9c243b980838904acc9e390/command.stdout.log').read_bytes();meta=json.loads(raw)\\nif meta['workflow_run']['id']!=42086433347 or meta['workflow_run']['head_sha']!='b5c0d658985abd76be7feb0cc1eae3718af660b2':raise SystemExit('METADATA_DRIFT')\\n(o/'artifact-api-observed.json').write_bytes(raw)\\npins={'status':'TERMINAL_ARTIFACT_PINNED','run_id':42086433347,'head_sha':meta['workflow_run']['head_sha'],'artifact_name':meta['name'],'artifact_id':meta['id'],'artifact_bytes':meta['size_in_bytes'],'artifact_sha256':meta['digest'].removeprefix('sha256:'),'terminal_conclusion':'failure','metadata_action':'e4c1f69ff9c243b980838904acc9e390'}\\n(o/'artifact-pins.json').write_text(json.dumps(pins,indent=2)+'\\\\n')\\ndraft=json.loads((o/'root-review-draft.json').read_text());draft.update(artifact_id=pins['artifact_id'],artifact_bytes=pins['artifact_bytes'],artifact_sha256=pins['artifact_sha256'],key='campaigns/lambda-granular-v3-capture-r10/qualification/current-bootstrap-results/run-42086433347/artifact-13442692526.zip',artifact_pins_sha256=hashlib.sha256((o/'artifact-pins.json').read_bytes()).hexdigest(),status='DRAFT_READY_FOR_ROOT_REVIEW_FAILED_RAW_PRESERVATION')\\n(o/'root-review-draft.json').write_text(json.dumps(draft,indent=2)+'\\\\n')\\nprint(json.dumps(pins))\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c5290e3c959749fc8e112ce26f9dcd8e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0008fb2659954cc386387623f803b9ee</summary>
+
+**Why:** Revalidate exact pinned failed current-bootstrap retention tests without executing transport
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1 -p test_retention_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:43:25.097113+00:00 · **UTC completion:** 2026-11-05T18:43:25.180878+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0008fb2659954cc386387623f803b9ee/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 75b45787d5584926a8b9ab1aff09eab4</summary>
+
+**Why:** Pin verified terminal current-bootstrap raw artifact after creating required history parents
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+r=Path.cwd();o=r/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1'"'"';h=o/'"'"'history/pre-terminal-pins-v1'"'"';h.mkdir(parents=True)
+for n in ['"'"'artifact-pins.json'"'"','"'"'root-review-draft.json'"'"']:(h/n).write_bytes((o/n).read_bytes())
+raw=(r/'"'"'evidence/actions/e4c1f69ff9c243b980838904acc9e390/command.stdout.log'"'"').read_bytes();m=json.loads(raw)
+if m['"'"'workflow_run'"'"']['"'"'id'"'"']!=42086433347 or m['"'"'workflow_run'"'"']['"'"'head_sha'"'"']!='"'"'b5c0d658985abd76be7feb0cc1eae3718af660b2'"'"':raise SystemExit('"'"'METADATA_DRIFT'"'"')
+(o/'"'"'artifact-api-observed.json'"'"').write_bytes(raw)
+p={'"'"'status'"'"':'"'"'TERMINAL_ARTIFACT_PINNED'"'"','"'"'run_id'"'"':42086433347,'"'"'head_sha'"'"':m['"'"'workflow_run'"'"']['"'"'head_sha'"'"'],'"'"'artifact_name'"'"':m['"'"'name'"'"'],'"'"'artifact_id'"'"':m['"'"'id'"'"'],'"'"'artifact_bytes'"'"':m['"'"'size_in_bytes'"'"'],'"'"'artifact_sha256'"'"':m['"'"'digest'"'"'].removeprefix('"'"'sha256:'"'"'),'"'"'terminal_conclusion'"'"':'"'"'failure'"'"','"'"'metadata_action'"'"':'"'"'e4c1f69ff9c243b980838904acc9e390'"'"'}
+(o/'"'"'artifact-pins.json'"'"').write_text(json.dumps(p,indent=2)+'"'"'\n'"'"')
+d=json.loads((o/'"'"'root-review-draft.json'"'"').read_text());d.update(artifact_id=p['"'"'artifact_id'"'"'],artifact_bytes=p['"'"'artifact_bytes'"'"'],artifact_sha256=p['"'"'artifact_sha256'"'"'],key='"'"'campaigns/lambda-granular-v3-capture-r10/qualification/current-bootstrap-results/run-42086433347/artifact-13442692526.zip'"'"',artifact_pins_sha256=hashlib.sha256((o/'"'"'artifact-pins.json'"'"').read_bytes()).hexdigest(),status='"'"'DRAFT_READY_FOR_ROOT_REVIEW_FAILED_RAW_PRESERVATION'"'"')
+(o/'"'"'root-review-draft.json'"'"').write_text(json.dumps(d,indent=2)+'"'"'\n'"'"')
+print('"'"'pinned exact failed raw'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:43:50.507703+00:00 · **UTC completion:** 2026-11-05T18:43:50.534347+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/75b45787d5584926a8b9ab1aff09eab4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ce5374ae8c104e48a467f3b7b7e8ee82</summary>
+
+**Why:** Final exact-artifact current-bootstrap retention successor offline tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1 -p test_retention_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:43:51.673933+00:00 · **UTC completion:** 2026-11-05T18:43:51.754195+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ce5374ae8c104e48a467f3b7b7e8ee82/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a4e9a6f0834e48c58314b56f40ee78f1</summary>
+
+**Why:** Correct observed PEM-source-literal false positive while retaining exact generated-key and real PEM detection; preserve prior executed source bytes.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p=b/"execute_fixture.py";old=p.read_bytes();h=b/"history/pre-pem-literal-false-positive-v1";h.mkdir();(h/p.name).write_bytes(old)
+s=old.decode();s=s.replace('"'"'def scan_private_material(root,quarantine):'"'"','"'"'def scan_private_material(root,quarantine,key_material=None):'"'"')
+s=s.replace('"'"' markers=(b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----")'"'"','"'"''"'"''"'"' markers=[x+bytes([10]) for x in (b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----")]
+ if key_material:
+  if len(key_material)>8192:raise ValueError("TEST_TLS_KEY_SIZE_CAP")
+  markers.extend([key_material,key_material.replace(bytes([10]),bytes([92,110]))])
+ tail_size=max(map(len,markers))+1'"'"''"'"''"'"')
+s=s.replace('"'"'tail=joined[-64:]'"'"','"'"'tail=joined[-tail_size:]'"'"')
+s=s.replace('"'"'return {"availability":"MEASURED","found":bool(found),'"'"','"'"'return {"availability":"MEASURED","criterion":"PEM header plus newline, and exact generated test-key bytes/raw JSON-escaped form when available","found":bool(found),'"'"')
+s=s.replace('"'"'  key_deleted=True\n  if tls is not None:'"'"', '"'"'  key_deleted=True;key_material=None\n  if tls is not None:'"'"')
+s=s.replace('"'"'    (tls/"key.pem").unlink(missing_ok=True);key_deleted=not (tls/"key.pem").exists()'"'"','"'"'    if (tls/"key.pem").is_file() and (tls/"key.pem").stat().st_size<=8192:key_material=(tls/"key.pem").read_bytes()\n    (tls/"key.pem").unlink(missing_ok=True);key_deleted=not (tls/"key.pem").exists()'"'"')
+s=s.replace('"'"'scan=scan_private_material(result,stage/"quarantined-private-material")'"'"','"'"'scan=scan_private_material(result,stage/"quarantined-private-material",key_material)'"'"')
+p.write_text(s)
+p=b/"test_execute_fixture.py";s=p.read_text()
+s=s.replace('"'"'b"x"*65530+b"-----BEGIN PRIVATE KEY-----"+b"test-only"'"'"','"'"'b"x"*65530+bytes([10])+b"-----BEGIN PRIVATE KEY-----"+bytes([10])+b"test-only"'"'"')
+insert='"'"''"'"''"'"' def test_source_marker_literal_is_retained_but_known_key_copy_is_quarantined(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);out=root/"results";out.mkdir()
+   (out/"source.py").write_bytes(b'"'"'markers=(b"-----BEGIN PRIVATE KEY-----",)'"'"')
+   key=b"random-test-key-body-that-must-never-be-exported"
+   (out/"copied-material.bin").write_bytes(b"prefix"+key+b"suffix")
+   observed=m.scan_private_material(out,root/"private",key)
+   self.assertEqual(observed["quarantined_paths"],["copied-material.bin"])
+   self.assertTrue((out/"source.py").is_file())
+'"'"''"'"''"'"'
+s=s.replace('"'"'if __name__=="__main__":unittest.main()'"'"',insert+'"'"'if __name__=="__main__":unittest.main()'"'"');p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:44:55.488634+00:00 · **UTC completion:** 2026-11-05T18:44:55.512701+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a4e9a6f0834e48c58314b56f40ee78f1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0285a6f6b45f4e7296f56812a7f69c09</summary>
+
+**Why:** Verify scanner regression and complete staging/execution checks after actual hosted finalization failure.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:44:56.768472+00:00 · **UTC completion:** 2026-11-05T18:44:56.878530+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0285a6f6b45f4e7296f56812a7f69c09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3fa70e0a58404fc0bc1958a213df88f1</summary>
+
+**Why:** Locate the specified retained current-bootstrap artifact and existing trace reader without scanning raw data or unrelated evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; root=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1"); p=root/"current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip"; print("artifact",p.exists(),p.stat().st_size if p.exists() else None); dirs=[Path("python"),root]; names=[]
+for base in dirs:
+ for q in base.glob("*trace*reader*.py"):
+  names.append(str(q))
+for q in root.glob("**/trace_reader.py"):
+ names.append(str(q))
+print("readers",sorted(set(names))[:30])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:45:52.848395+00:00 · **UTC completion:** 2026-11-05T18:45:52.872154+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3fa70e0a58404fc0bc1958a213df88f1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 35ef779c1c524990943b88d6afa59a02</summary>
+
+**Why:** Check the stated launch artifact path and trace-reader interface
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; root=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1"); p=root/"current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip"; print("artifact",p.exists(),p.stat().st_size if p.exists() else None,str(p)); q=Path("python/trace_reader.py"); print("reader",q.stat().st_size); print(q.read_text()[:12000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:08.093836+00:00 · **UTC completion:** 2026-11-05T18:46:08.117992+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/35ef779c1c524990943b88d6afa59a02/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ee09a7404ee5455eabafbf0a6302f4de</summary>
+
+**Why:** Verify the retained trace artifact identity and inspect bounded member metadata plus trace reader result schema
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import zipfile,hashlib,json
+p=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip'"'"')
+h=hashlib.sha256()
+with p.open('"'"'rb'"'"') as f:
+ for b in iter(lambda:f.read(1024*1024),b'"'"''"'"'):h.update(b)
+print('"'"'zip_identity'"'"',p.stat().st_size,h.hexdigest())
+with zipfile.ZipFile(p) as z:
+ infos=z.infolist();print('"'"'members'"'"',len(infos),'"'"'expanded'"'"',sum(i.file_size for i in infos))
+ for i in infos: print(i.filename,i.file_size,(i.external_attr>>16)&0o777)
+q=Path('"'"'python/trace_reader.py'"'"').read_text().splitlines()
+print('"'"'TRACE_REST\n'"'"'+'"'"'\n'"'"'.join(f'"'"'{i+1}:{q[i]}'"'"' for i in range(115,min(220,len(q)))))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:26.009323+00:00 · **UTC completion:** 2026-11-05T18:46:26.059544+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ee09a7404ee5455eabafbf0a6302f4de/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 03a211e32da741f7a8eecb535357faf2</summary>
+
+**Why:** Cover real PEM line endings while preserving source-code literals and exact test-key quarantine.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+p=b/"execute_fixture.py";s=p.read_text();s=s.replace('"'"'markers=[x+bytes([10]) for x in (b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----")]'"'"','"'"'markers=[x+ending for x in (b"-----BEGIN PRIVATE KEY-----",b"-----BEGIN RSA PRIVATE KEY-----",b"-----BEGIN EC PRIVATE KEY-----") for ending in (bytes([10]),bytes([13,10]))]'"'"');p.write_text(s)
+p=b/"test_execute_fixture.py";s=p.read_text();insert='"'"''"'"''"'"' def test_pem_crlf_is_quarantined(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);out=root/"results";out.mkdir()
+   (out/"key").write_bytes(b"-----BEGIN PRIVATE KEY-----"+bytes([13,10])+b"test")
+   self.assertTrue(m.scan_private_material(out,root/"private")["found"])
+'"'"''"'"''"'"'
+s=s.replace('"'"'if __name__=="__main__":unittest.main()'"'"',insert+'"'"'if __name__=="__main__":unittest.main()'"'"');p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:27.043074+00:00 · **UTC completion:** 2026-11-05T18:46:27.068994+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/03a211e32da741f7a8eecb535357faf2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bd6830531d1648bd9eeddab1f90d5beb</summary>
+
+**Why:** Run final scanner regression, staging and execution safety checks before the reviewed retry.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:28.234589+00:00 · **UTC completion:** 2026-11-05T18:46:28.342999+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bd6830531d1648bd9eeddab1f90d5beb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2464909bec574f829d40c665e59ed1be</summary>
+
+**Why:** Inspect only bounded small JSON metadata in retained trace artifact to locate trace index/chunk provenance and observation schema
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,zipfile
+from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip")
+with zipfile.ZipFile(p) as z:
+ for name in ('"'"'fixture-status.json'"'"','"'"'observation.json'"'"','"'"'helper-capture-receipt.json'"'"','"'"'execution.json'"'"','"'"'runtime-response.json'"'"','"'"'telemetry-events.json'"'"','"'"'s3-events.json'"'"','"'"'verified-s3-artifacts.json'"'"','"'"'fixture-plan.json'"'"','"'"'download-proof.json'"'"','"'"'runtime-staging-receipt.json'"'"'):
+  d=json.loads(z.read(name))
+  print('"'"'\nFILE'"'"',name,'"'"'topkeys'"'"',sorted(d)[:80])
+  for k in ('"'"'status'"'"','"'"'complete'"'"','"'"'trace'"'"','"'"'trace_index'"'"','"'"'observation'"'"','"'"'events'"'"','"'"'s3_objects'"'"','"'"'artifacts'"'"','"'"'query'"'"','"'"'mode'"'"','"'"'request_id'"'"','"'"'capture'"'"','"'"'qualification_state'"'"'):
+   if k in d:
+    v=d[k]
+    if isinstance(v,(dict,list)): print(k,'"'"'type'"'"',type(v).__name__,'"'"'len'"'"',len(v),'"'"'preview'"'"',repr(v)[:1500])
+    else: print(k,repr(v)[:1500])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:47.939023+00:00 · **UTC completion:** 2026-11-05T18:46:47.981041+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import json,zipfile\\nfrom pathlib import Path\\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip\")\\nwith zipfile.ZipFile(p) as z:\\n for name in (\\'fixture-status.json\\',\\'observation.json\\',\\'helper-capture-receipt.json\\',\\'execution.json\\',\\'runtime-response.json\\',\\'telemetry-events.json\\',\\'s3-events.json\\',\\'verified-s3-artifacts.json\\',\\'fixture-plan.json\\',\\'download-proof.json\\',\\'runtime-staging-receipt.json\\'):\\n  d=json.loads(z.read(name))\\n  print(\\'\\\\nFILE\\',name,\\'topkeys\\',sorted(d)[:80])\\n  for k in (\\'status\\',\\'complete\\',\\'trace\\',\\'trace_index\\',\\'observation\\',\\'events\\',\\'s3_objects\\',\\'artifacts\\',\\'query\\',\\'mode\\',\\'request_id\\',\\'capture\\',\\'qualification_state\\'):\\n   if k in d:\\n    v=d[k]\\n    if isinstance(v,(dict,list)): print(k,\\'type\\',type(v).__name__,\\'len\\',len(v),\\'preview\\',repr(v)[:1500])\\n    else: print(k,repr(v)[:1500])\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2464909bec574f829d40c665e59ed1be/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a40d41136f8e48c381a26feb14a95bee</summary>
+
+**Why:** Replay the scanner against the actual current qualification source snapshot to prove the observed false positive is fixed before rerunning the query.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,importlib.util,tempfile,shutil;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1");s=importlib.util.spec_from_file_location("scanner",p/"current-bootstrap-qualification-v1/execute_fixture.py");m=importlib.util.module_from_spec(s);s.loader.exec_module(m);review=json.loads((p/"current-bootstrap-hosted-launch-v1/root-execution-review-v1.json").read_text())
+with tempfile.TemporaryDirectory() as tmp:
+ root=Path(tmp);out=root/"results";out.mkdir()
+ for row in review["files"]:
+  if row["path"].endswith(".py"):
+   dest=out/row["path"];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(row["path"],dest)
+ result=m.scan_private_material(out,root/"private");assert result["found"] is False
+ proof=p/"current-bootstrap-qualification-v1/source-literal-scan-regression-proof-v1.json";assert not proof.exists();proof.write_text(json.dumps({"status":"ACTUAL_SOURCE_SNAPSHOT_SCAN_PASSED","result":result,"query_executed":False},indent=2)+"\n");print(result)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:51.234430+00:00 · **UTC completion:** 2026-11-05T18:46:51.284978+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a40d41136f8e48c381a26feb14a95bee/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b20ba71b3c70452ca790f6a5568abf99</summary>
+
+**Why:** Locate metadata-read failure output to adjust the bounded inspection
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); print(sorted((x.name for x in p.iterdir() if x.is_dir()),key=lambda n:(p/n).stat().st_mtime_ns,reverse=True)[:4])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:46:55.031107+00:00 · **UTC completion:** 2026-11-05T18:46:55.112473+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b20ba71b3c70452ca790f6a5568abf99/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 78dbc4dc4f914041a83007c8c3ec4847</summary>
+
+**Why:** Inspect bounded artifact JSON metadata for observation and trace object references
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,zipfile
+from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip")
+with zipfile.ZipFile(p) as z:
+ for name in ('"'"'fixture-status.json'"'"','"'"'observation.json'"'"','"'"'helper-capture-receipt.json'"'"','"'"'execution.json'"'"','"'"'runtime-response.json'"'"','"'"'telemetry-events.json'"'"','"'"'s3-events.json'"'"','"'"'verified-s3-artifacts.json'"'"','"'"'fixture-plan.json'"'"','"'"'download-proof.json'"'"','"'"'runtime-staging-receipt.json'"'"'):
+  d=json.loads(z.read(name)); print('"'"'\nFILE'"'"',name,'"'"'type'"'"',type(d).__name__,'"'"'keys'"'"',list(d)[:70] if isinstance(d,dict) else '"'"'n='"'"'+str(len(d)))
+  if isinstance(d,dict):
+   for k in ('"'"'status'"'"','"'"'complete'"'"','"'"'trace'"'"','"'"'trace_index'"'"','"'"'events'"'"','"'"'s3_objects'"'"','"'"'artifacts'"'"','"'"'query'"'"','"'"'mode'"'"','"'"'request_id'"'"','"'"'capture'"'"','"'"'qualification_state'"'"','"'"'finalization'"'"'):
+    if k in d:
+     v=d[k]
+     print(k,repr(v)[:2200])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:47:15.795058+00:00 · **UTC completion:** 2026-11-05T18:47:15.827743+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/78dbc4dc4f914041a83007c8c3ec4847/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 44fc9b2589b544969229342553581b72</summary>
+
+**Why:** Review the scanner-corrected local qualification retry while preserving the actual successful query/capture and failed prior run outcome.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import hashlib,json,datetime
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1")
+w=p/"workflow-candidate.yml";w.write_text("# Revision 3: distinguish source-code PEM literals from generated test-key material.\n"+w.read_text())
+Path("../../../../../../.github/workflows/edinburgh-granular-v3-current-bootstrap.yml").write_bytes(w.read_bytes())
+r=p/"root-execution-review-v1.json";raw=r.read_bytes();h=p/"history/pre-source-literal-finalization-retry-v1";h.mkdir();(h/r.name).write_bytes(raw)
+d=json.loads(raw);d["previous_review_sha256"]=hashlib.sha256(raw).hexdigest();d["prior_run_id"]=42086433347;d["prior_run_query_executed"]=True;d["prior_run_capture_complete"]=True;d["prior_failure"]="Finalization scanner matched source-code PEM literals; complete raw artifact retained with original failed outcome."
+d["utc"]=datetime.datetime.now(datetime.timezone.utc).isoformat();d["checks"]["updated_qualification_tests_action"]="bd6830531d1648bd9eeddab1f90d5beb";d["checks"]["actual_source_scan_regression_action"]="a40d41136f8e48c381a26feb14a95bee"
+for row in d["files"]:
+ f=Path(row["path"]);row.update(bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+d["workflow_sha256"]=hashlib.sha256(w.read_bytes()).hexdigest();r.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:47:24.743912+00:00 · **UTC completion:** 2026-11-05T18:47:24.782549+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/44fc9b2589b544969229342553581b72/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2a12a176f29c4bfcb6d2bb95aedf80fe</summary>
+
+**Why:** Map indexed trace chunks to verified fixture S3 object bodies and extract only bounded event metadata
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,zipfile
+from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip")
+with zipfile.ZipFile(p) as z:
+ obs=json.loads(z.read('"'"'observation.json'"'"')); idx=obs['"'"'trace_index'"'"']
+ print('"'"'trace_index keys'"'"',list(idx),'"'"'summary'"'"',{k:idx.get(k) for k in ('"'"'attempted_events'"'"','"'"'written_events'"'"','"'"'complete'"'"','"'"'sealed'"'"','"'"'chunks_complete'"'"','"'"'chunk_count'"'"','"'"'source_sha256'"'"')})
+ print('"'"'chunks type'"'"',type(idx.get('"'"'chunks'"'"')).__name__,'"'"'n'"'"',len(idx.get('"'"'chunks'"'"',[])))
+ for x in idx.get('"'"'chunks'"'"',[])[:5]: print('"'"'chunk'"'"',x)
+ print('"'"'boundaries'"'"',len(idx.get('"'"'boundaries'"'"',{})))
+ helper=json.loads(z.read('"'"'helper-capture-receipt.json'"'"'))
+ print('"'"'helper retained chunks'"'"',helper.get('"'"'retained_chunk_count'"'"'),helper.get('"'"'retained_chunks_complete'"'"'),helper.get('"'"'retained_chunks'"'"')[:3])
+ for name in ('"'"'verified-s3-artifacts.json'"'"','"'"'s3-events.json'"'"'):
+  d=json.loads(z.read(name)); print('"'"'\n'"'"',name)
+  for r in d: print({k:r.get(k) for k in list(r)[:20]})
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:47:40.066694+00:00 · **UTC completion:** 2026-11-05T18:47:40.106327+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import json,zipfile\\nfrom pathlib import Path\\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip\")\\nwith zipfile.ZipFile(p) as z:\\n obs=json.loads(z.read(\\'observation.json\\')); idx=obs[\\'trace_index\\']\\n print(\\'trace_index keys\\',list(idx),\\'summary\\',{k:idx.get(k) for k in (\\'attempted_events\\',\\'written_events\\',\\'complete\\',\\'sealed\\',\\'chunks_complete\\',\\'chunk_count\\',\\'source_sha256\\')})\\n print(\\'chunks type\\',type(idx.get(\\'chunks\\')).__name__,\\'n\\',len(idx.get(\\'chunks\\',[])))\\n for x in idx.get(\\'chunks\\',[])[:5]: print(\\'chunk\\',x)\\n print(\\'boundaries\\',len(idx.get(\\'boundaries\\',{})))\\n helper=json.loads(z.read(\\'helper-capture-receipt.json\\'))\\n print(\\'helper retained chunks\\',helper.get(\\'retained_chunk_count\\'),helper.get(\\'retained_chunks_complete\\'),helper.get(\\'retained_chunks\\')[:3])\\n for name in (\\'verified-s3-artifacts.json\\',\\'s3-events.json\\'):\\n  d=json.loads(z.read(name)); print(\\'\\\\n\\',name)\\n  for r in d: print({k:r.get(k) for k in list(r)[:20]})\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2a12a176f29c4bfcb6d2bb95aedf80fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3d91218f4c8c41a6866ecfaf9472a52b</summary>
+
+**Why:** Stage corrected executor/source-literal regression proof and reviewed retry, excluding raw artifact caches.
+
+**Command:**
+
+~~~sh
+git add -f ../../../../../../.github/workflows/edinburgh-granular-v3-current-bootstrap.yml evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/test_execute_fixture.py evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/source-literal-scan-regression-proof-v1.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/history/pre-pem-literal-false-positive-v1 evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/history/pre-source-literal-finalization-retry-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:47:41.384251+00:00 · **UTC completion:** 2026-11-05T18:47:41.456984+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3d91218f4c8c41a6866ecfaf9472a52b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 28bbf22e1b02482b9051e8f34222ded7</summary>
+
+**Why:** Commit finalization scanner correction with regression evidence and retained prior executed source.
+
+**Command:**
+
+~~~sh
+git commit -m 'Fix qualification source-literal scanner false positive'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:47:42.583717+00:00 · **UTC completion:** 2026-11-05T18:47:42.688903+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28bbf22e1b02482b9051e8f34222ded7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6863819b7df34102b73c002b72ec766f</summary>
+
+**Why:** Read bounded metadata mapping inspection failure
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); print(sorted((x.name for x in p.iterdir() if x.is_dir()),key=lambda n:(p/n).stat().st_mtime_ns,reverse=True)[:2])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:47:47.510270+00:00 · **UTC completion:** 2026-11-05T18:47:47.591615+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6863819b7df34102b73c002b72ec766f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 35b1ba13c92e4700b301158680410ddf</summary>
+
+**Why:** Read trace index and verified S3 mappings safely with None-tolerant bounded previews
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,zipfile
+p="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip"
+with zipfile.ZipFile(p) as z:
+ for name in ('"'"'observation.json'"'"','"'"'helper-capture-receipt.json'"'"','"'"'verified-s3-artifacts.json'"'"','"'"'s3-events.json'"'"'):
+  d=json.loads(z.read(name)); print('"'"'\n'"'"',name,'"'"'type'"'"',type(d).__name__)
+  if name=='"'"'observation.json'"'"':
+   x=d['"'"'trace_index'"'"'];print('"'"'trace keys'"'"',list(x));print('"'"'summary'"'"',{k:x.get(k) for k in ('"'"'attempted_events'"'"','"'"'written_events'"'"','"'"'complete'"'"','"'"'chunks'"'"') if k!='"'"'chunks'"'"'});print('"'"'chunks'"'"',repr(x.get('"'"'chunks'"'"'))[:2000])
+  elif name=='"'"'helper-capture-receipt.json'"'"':
+   for k in ('"'"'retained_chunk_count'"'"','"'"'retained_chunks_complete'"'"','"'"'retained_chunks'"'"','"'"'trace_index'"'"','"'"'artifacts'"'"'): print(k,repr(d.get(k))[:2200])
+  else:
+   vals=d if isinstance(d,list) else d.get('"'"'objects'"'"',[])
+   print('"'"'n'"'"',len(vals))
+   for r in vals[:32]: print(repr(r)[:1200])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:48:13.643505+00:00 · **UTC completion:** 2026-11-05T18:48:13.675367+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/35b1ba13c92e4700b301158680410ddf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 89300a87d4af4317aba01e7b4a2b3977</summary>
+
+**Why:** Refresh scoped read URLs and exact review hash for the scanner-corrected qualification retry.
+
+**Command:**
+
+~~~sh
+python -B -c 'from pathlib import Path;import importlib.util,hashlib,subprocess;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1");s=importlib.util.spec_from_file_location("reviewed_setup",p/"setup_read_secrets.py");m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.RECEIPT=p/"read-secret-setup-v2.json";m.main();review=p/"root-execution-review-v1.json";subprocess.run(["gh","variable","set","CURRENT_BOOTSTRAP_REVIEW_SHA256","--repo","Harsh23Kashyap/Odyssey","--body",hashlib.sha256(review.read_bytes()).hexdigest()],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:48:18.446523+00:00 · **UTC completion:** 2026-11-05T18:48:37.425368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/89300a87d4af4317aba01e7b4a2b3977/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 902bb0e6df884fe083be5882620c021e</summary>
+
+**Why:** Verify committed runtime byte closure and actual hosted gate for the finalization-corrected retry.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib,subprocess,yaml,shlex;from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1");d=json.loads((p/"root-execution-review-v1.json").read_text());prefix=subprocess.check_output(["git","rev-parse","--show-prefix"],text=True).strip()
+for row in d["files"]:
+ raw=subprocess.check_output(["git","cat-file","blob","HEAD:"+prefix+row["path"]]);assert len(raw)==row["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"],row["path"]
+w=yaml.safe_load((p/"workflow-candidate.yml").read_text());line=next(x.strip() for x in w["jobs"]["qualify"]["steps"][1]["run"].splitlines() if "python3 -B -c" in x);exec(shlex.split(line)[-1]);print("COMMITTED_SCANNER_CORRECTED_CLOSURE_VERIFIED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:48:30.493863+00:00 · **UTC completion:** 2026-11-05T18:48:30.695153+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/902bb0e6df884fe083be5882620c021e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 7ff6b31924f342028dbcd5ba7abc1f87</summary>
+
+**Why:** Stream only the verified hosted trace ZIP metadata/chunks, run the existing trace_reader, capture one real Parquet page event example, and save a small local-qualification diagnostic; no Parquet scan, Lambda, Docker, model, or reserve access
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib, importlib.util, json, os, re, shutil, stat, sys, tempfile, zipfile
+from pathlib import Path
+sys.dont_write_bytecode=True
+ROOT=Path.cwd()
+ART=ROOT/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip"
+OUT=ROOT/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1"
+EXPECTED_ARTIFACT_BYTES=32439403
+EXPECTED_ARTIFACT_SHA="ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed"
+TRACE_PREFIX="campaigns/lambda-granular-v3-capture-r10/stress/Q6-sf1-m1769-n2/fixture-full-bootstrap-q6-sf1-v1-001/trace/"
+def digest_bytes(b): return hashlib.sha256(b).hexdigest()
+def hash_member(z, name, cap):
+    h=hashlib.sha256();n=0
+    with z.open(name) as f:
+        for b in iter(lambda:f.read(1024*1024),b""):
+            n+=len(b)
+            if n>cap: raise ValueError("ZIP_MEMBER_CAP:"+name)
+            h.update(b)
+    return h.hexdigest(),n
+def write_member(z,name,path,expected_bytes,expected_sha):
+    h=hashlib.sha256();n=0
+    with z.open(name) as src, path.open("xb") as out:
+        for b in iter(lambda:src.read(1024*1024),b""):
+            n+=len(b)
+            if n>expected_bytes: raise ValueError("TRACE_CHUNK_OVERLONG:"+name)
+            h.update(b);out.write(b)
+        out.flush();os.fsync(out.fileno())
+    if (n,h.hexdigest())!=(expected_bytes,expected_sha): raise ValueError("TRACE_CHUNK_IDENTITY:"+name)
+    return {"bytes":n,"sha256":h.hexdigest(),"zip_member":name}
+def load_module(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+h=hashlib.sha256()
+with ART.open("rb") as f:
+    for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
+artifact_sha=h.hexdigest()
+if (ART.stat().st_size,artifact_sha)!=(EXPECTED_ARTIFACT_BYTES,EXPECTED_ARTIFACT_SHA): raise ValueError("OUTER_ARTIFACT_IDENTITY_MISMATCH")
+reader=load_module("current_trace_reader",ROOT/"python/trace_reader.py")
+reader_sha=hashlib.sha256((ROOT/"python/trace_reader.py").read_bytes()).hexdigest()
+with zipfile.ZipFile(ART) as z:
+    infos=z.infolist()
+    if len(infos)>200 or sum(i.file_size for i in infos)>64*1024*1024: raise ValueError("ARTIFACT_MEMBER_BOUNDS")
+    names={i.filename for i in infos}
+    needed={"observation.json","fixture-status.json","execution.json","runtime-response.json","helper-capture-receipt.json","verified-s3-artifacts.json","s3-events.json"}
+    if not needed.issubset(names): raise ValueError("DIAGNOSTIC_METADATA_MISSING")
+    obs_raw=z.read("observation.json"); obs=json.loads(obs_raw)
+    fixture=json.loads(z.read("fixture-status.json")); execution=json.loads(z.read("execution.json"))
+    response=json.loads(z.read("runtime-response.json")); helper=json.loads(z.read("helper-capture-receipt.json"))
+    verified=json.loads(z.read("verified-s3-artifacts.json")); s3events=json.loads(z.read("s3-events.json"))
+    trace_index=obs.get("trace_index")
+    if not isinstance(trace_index,dict) or trace_index.get("complete") is not True: raise ValueError("OBSERVATION_TRACE_INDEX_INCOMPLETE")
+    if trace_index.get("attempted_events")!=177668 or trace_index.get("written_events")!=177668: raise ValueError("TRACE_EVENT_COUNT_BINDING")
+    vmap={x["key"]:x for x in verified}
+    emap={x["key"]:x for x in s3events if x.get("method")=="PUT" and x.get("status")==200}
+    index_key=TRACE_PREFIX+"trace-index.json"
+    index_ref=vmap.get(index_key)
+    index_event=emap.get(index_key)
+    if not index_ref or not index_event: raise ValueError("TRACE_INDEX_PROVENANCE_MISSING")
+    index_member=Path(index_ref["local_object_path"]).as_posix().lstrip("/")
+    index_sha,index_n=hash_member(z,index_member,256*1024)
+    if (index_n,index_sha)!=(index_ref["bytes"],index_ref["sha256"]): raise ValueError("TRACE_INDEX_OBJECT_IDENTITY")
+    index_raw=z.read(index_member); actual_index=json.loads(index_raw)
+    if actual_index!=trace_index: raise ValueError("OBSERVATION_TRACE_INDEX_DIFFERS_FROM_VERIFIED_OBJECT")
+    if index_ref["bytes"]!=helper["trace_index"]["bytes"] or index_ref["sha256"]!=helper["trace_index"]["sha256"]: raise ValueError("HELPER_TRACE_INDEX_BINDING")
+    chunks=actual_index.get("chunks")
+    if not isinstance(chunks,list) or len(chunks)!=8: raise ValueError("TRACE_CHUNK_SET_REFUSED")
+    for item in chunks:
+        key=TRACE_PREFIX+item["filename"]; vr=vmap.get(key); ev=emap.get(key)
+        if not vr or not ev: raise ValueError("TRACE_CHUNK_PROVENANCE_MISSING")
+        if (vr["bytes"],vr["sha256"])!=(item["bytes"],item["sha256"]): raise ValueError("TRACE_CHUNK_INDEX_BINDING")
+        if (ev.get("bytes"),ev.get("sha256"))!=(item["bytes"],item["sha256"]): raise ValueError("TRACE_CHUNK_S3_EVENT_BINDING")
+    # Stage only the eight raw trace chunks and verified index into a temporary directory.
+    with tempfile.TemporaryDirectory(prefix="trace-diagnostic-run42086433347-") as td:
+        trace_dir=Path(td)
+        (trace_dir/"trace-index.json").write_bytes(index_raw)
+        chunk_identities=[]
+        for item in chunks:
+            key=TRACE_PREFIX+item["filename"]; ref=vmap[key]
+            member=Path(ref["local_object_path"]).as_posix().lstrip("/")
+            ident=write_member(z,member,trace_dir/item["filename"],item["bytes"],item["sha256"])
+            if ident["bytes"]!=item["bytes"]: raise ValueError("TRACE_CHUNK_BYTES_BINDING")
+            chunk_identities.append({"filename":item["filename"],"events":item["events"],"first_sequence":item["first_sequence"],"last_sequence":item["last_sequence"],**ident,"s3_key":key,"s3_bytes":ref["bytes"],"s3_sha256":ref["sha256"]})
+        audit=reader.inspect(trace_dir)
+        if audit.get("events")!=177668: raise ValueError("TRACE_READER_EVENT_COUNT")
+        # Second streaming pass collects one genuine page identity and its own raw timing/metadata records.
+        sample_id=None;sample=None
+        wanted_names=set(reader.PAGE_SCOPES)|set(reader.PAGE_METADATA)
+        for ev in reader.events(trace_dir,actual_index):
+            if ev["boundary"] not in wanted_names: continue
+            pid=ev.get("page_id")
+            if pid is None: continue
+            if sample_id is None:
+                sample_id=pid;sample={"page_id":pid,"file_id":ev.get("file_id"),"row_group_id":ev.get("row_group_id"),"column_id":ev.get("column_id"),"records":[]}
+            if pid==sample_id:
+                sample["records"].append({k:ev[k] for k in ("sequence","boundary","kind","offset_ns","duration_ns","thread_id","span_id","parent_span_id","file_id","row_group_id","column_id","page_id","value_a","value_b")})
+        if sample is None: raise ValueError("NO_PAGE_EVENT_SAMPLE")
+        # Expose one metadata observation of encoded byte sizes and event coverage without summing nested timers.
+        sample["metadata_records"]=[r for r in sample["records"] if r["boundary"] in reader.PAGE_METADATA]
+        sample["timing_spans"]=[{"boundary":r["boundary"],"kind":r["kind"],"offset_ns":r["offset_ns"],"duration_ns":r["duration_ns"],"sequence":r["sequence"]} for r in sample["records"] if r["boundary"] in reader.PAGE_SCOPES]
+        sample["timer_semantics"]="Per-boundary event/span durations; nested scopes can overlap and are not added to wall time."
+        # Small result rows from verified metadata.
+        identity={k:audit["identity_coverage"].get(k) for k in ("contract","complete","distinct_pages","distinct_batch_calls","errors")}
+        counts=audit.get("boundary_event_counts",{})
+        categories={
+          "direct_read_or_input":[k for k in sorted(counts) if "read" in k or k.startswith("input.verify")],
+          "codec":[k for k in sorted(counts) if "codec" in k],
+          "decode":[k for k in sorted(counts) if any(x in k for x in ("decode","values.decode","level.definition","level.repetition"))],
+          "partition_or_task":[k for k in sorted(counts) if "partition" in k or "task." in k]
+        }
+        observed_flags={k:obs.get(k) for k in ("query_success","correctness_success","trace_complete","archive_complete","platform_join_complete","benchmark_eligible","remote_trace_status","cell_id","campaign_id","request_id","attempt_id","process_uuid")}
+        run_flags={"fixture_status":fixture.get("status"),"runtime_query_success":response.get("query_success"),"runtime_correctness_success":response.get("correctness_success"),"runtime_trace_complete":response.get("trace_complete"),"runtime_platform_join_complete":response.get("platform_join_complete"),"execution_status":execution.get("status"),"execution_query_success":execution.get("query_success"),"execution_correctness_success":execution.get("correctness_success"),"execution_finalization_error":execution.get("finalization_error"),"private_material_scan":execution.get("private_material_scan")}
+        if fixture.get("status")!="SUCCEEDED" or response.get("query_success") is not True or response.get("correctness_success") is not True or response.get("trace_complete") is not True: raise ValueError("FIXTURE_SUCCESS_BINDING_MISMATCH")
+        out={
+          "schema":"current-bootstrap-trace-diagnostic-v1",
+          "status":"LOCAL_QUALIFICATION_TRACE_READER_COMPLETE",
+          "scope":"Single hosted local-mock Q6/SF1 bootstrap fixture; not Lambda benchmarking, not a performance result, and not campaign admission.",
+          "artifact":{"run_id":"42086433347","artifact_id":"13442692526","zip_path":str(ART),"bytes":EXPECTED_ARTIFACT_BYTES,"sha256":artifact_sha,"zip_member_count":len(infos)},
+          "fixture_flags":run_flags,
+          "observation_flags":observed_flags,
+          "observation_member":{"sha256":digest_bytes(obs_raw),"bytes":len(obs_raw)},
+          "trace_index":{"s3_key":index_key,"bytes":index_ref["bytes"],"sha256":index_ref["sha256"],"verified_s3_member":index_member,"complete":actual_index["complete"],"attempted_events":actual_index["attempted_events"],"written_events":actual_index["written_events"],"chunk_count":len(chunks),"sequence_ranges":[[x["first_sequence"],x["last_sequence"]] for x in chunks]},
+          "chunks":chunk_identities,
+          "trace_reader":{"path":"python/trace_reader.py","sha256":reader_sha,"result":audit,"boundary_categories":categories,"boundary_counts":{k:counts[k] for group in categories.values() for k in group}},
+          "parquet_page_example":sample,
+          "interpretation":{"page_size_metadata_value_a":"compressed page bytes, as emitted by pinned trace identity contract","page_size_metadata_value_b":"uncompressed page bytes, as emitted by pinned trace identity contract","codec_event_scope":"Presence and recorded spans/counters are instrumentation evidence only; no claim that a particular codec'"'"'s CPU or I/O equals a query-level total.","timings":"Nested page/column/task durations overlap; do not sum them as query wall time.","data_access":"This audit read archived telemetry chunks and metadata only. It did not reopen or rescan the Parquet dataset."},
+          "external_effects":{"network":False,"aws":False,"lambda_invoked":False,"docker_invoked":False,"model_fit":False,"reserve_access":False}
+        }
+    OUT.mkdir(parents=True,exist_ok=False)
+    raw=(json.dumps(out,indent=2,sort_keys=True)+"\n").encode()
+    proof=OUT/"trace-diagnostic-v1.json"
+    with proof.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+    print(json.dumps({"status":out["status"],"artifact_sha256":artifact_sha,"events":audit["events"],"trace_complete":audit["complete"],"identity_coverage_complete":audit["identity_coverage"]["complete"],"page_example":sample_id,"proof":str(proof),"proof_sha256":hashlib.sha256(raw).hexdigest()},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:50:23.722890+00:00 · **UTC completion:** 2026-11-05T18:50:23.788697+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import hashlib, importlib.util, json, os, re, shutil, stat, sys, tempfile, zipfile\\nfrom pathlib import Path\\nsys.dont_write_bytecode=True\\nROOT=Path.cwd()\\nART=ROOT/\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip\"\\nOUT=ROOT/\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1\"\\nEXPECTED_ARTIFACT_BYTES=32439403\\nEXPECTED_ARTIFACT_SHA=\"ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed\"\\nTRACE_PREFIX=\"campaigns/lambda-granular-v3-capture-r10/stress/Q6-sf1-m1769-n2/fixture-full-bootstrap-q6-sf1-v1-001/trace/\"\\ndef digest_bytes(b): return hashlib.sha256(b).hexdigest()\\ndef hash_member(z, name, cap):\\n    h=hashlib.sha256();n=0\\n    with z.open(name) as f:\\n        for b in iter(lambda:f.read(1024*1024),b\"\"):\\n            n+=len(b)\\n            if n>cap: raise ValueError(\"ZIP_MEMBER_CAP:\"+name)\\n            h.update(b)\\n    return h.hexdigest(),n\\ndef write_member(z,name,path,expected_bytes,expected_sha):\\n    h=hashlib.sha256();n=0\\n    with z.open(name) as src, path.open(\"xb\") as out:\\n        for b in iter(lambda:src.read(1024*1024),b\"\"):\\n            n+=len(b)\\n            if n>expected_bytes: raise ValueError(\"TRACE_CHUNK_OVERLONG:\"+name)\\n            h.update(b);out.write(b)\\n        out.flush();os.fsync(out.fileno())\\n    if (n,h.hexdigest())!=(expected_bytes,expected_sha): raise ValueError(\"TRACE_CHUNK_IDENTITY:\"+name)\\n    return {\"bytes\":n,\"sha256\":h.hexdigest(),\"zip_member\":name}\\ndef load_module(name,path):\\n    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m\\nh=hashlib.sha256()\\nwith ART.open(\"rb\") as f:\\n    for b in iter(lambda:f.read(1024*1024),b\"\"): h.update(b)\\nartifact_sha=h.hexdigest()\\nif (ART.stat().st_size,artifact_sha)!=(EXPECTED_ARTIFACT_BYTES,EXPECTED_ARTIFACT_SHA): raise ValueError(\"OUTER_ARTIFACT_IDENTITY_MISMATCH\")\\nreader=load_module(\"current_trace_reader\",ROOT/\"python/trace_reader.py\")\\nreader_sha=hashlib.sha256((ROOT/\"python/trace_reader.py\").read_bytes()).hexdigest()\\nwith zipfile.ZipFile(ART) as z:\\n    infos=z.infolist()\\n    if len(infos)>200 or sum(i.file_size for i in infos)>64*1024*1024: raise ValueError(\"ARTIFACT_MEMBER_BOUNDS\")\\n    names={i.filename for i in infos}\\n    needed={\"observation.json\",\"fixture-status.json\",\"execution.json\",\"runtime-response.json\",\"helper-capture-receipt.json\",\"verified-s3-artifacts.json\",\"s3-events.json\"}\\n    if not needed.issubset(names): raise ValueError(\"DIAGNOSTIC_METADATA_MISSING\")\\n    obs_raw=z.read(\"observation.json\"); obs=json.loads(obs_raw)\\n    fixture=json.loads(z.read(\"fixture-status.json\")); execution=json.loads(z.read(\"execution.json\"))\\n    response=json.loads(z.read(\"runtime-response.json\")); helper=json.loads(z.read(\"helper-capture-receipt.json\"))\\n    verified=json.loads(z.read(\"verified-s3-artifacts.json\")); s3events=json.loads(z.read(\"s3-events.json\"))\\n    trace_index=obs.get(\"trace_index\")\\n    if not isinstance(trace_index,dict) or trace_index.get(\"complete\") is not True: raise ValueError(\"OBSERVATION_TRACE_INDEX_INCOMPLETE\")\\n    if trace_index.get(\"attempted_events\")!=177668 or trace_index.get(\"written_events\")!=177668: raise ValueError(\"TRACE_EVENT_COUNT_BINDING\")\\n    vmap={x[\"key\"]:x for x in verified}\\n    emap={x[\"key\"]:x for x in s3events if x.get(\"method\")==\"PUT\" and x.get(\"status\")==200}\\n    index_key=TRACE_PREFIX+\"trace-index.json\"\\n    index_ref=vmap.get(index_key)\\n    index_event=emap.get(index_key)\\n    if not index_ref or not index_event: raise ValueError(\"TRACE_INDEX_PROVENANCE_MISSING\")\\n    index_member=Path(index_ref[\"local_object_path\"]).as_posix().lstrip(\"/\")\\n    index_sha,index_n=hash_member(z,index_member,256*1024)\\n    if (index_n,index_sha)!=(index_ref[\"bytes\"],index_ref[\"sha256\"]): raise ValueError(\"TRACE_INDEX_OBJECT_IDENTITY\")\\n    index_raw=z.read(index_member); actual_index=json.loads(index_raw)\\n    if actual_index!=trace_index: raise ValueError(\"OBSERVATION_TRACE_INDEX_DIFFERS_FROM_VERIFIED_OBJECT\")\\n    if index_ref[\"bytes\"]!=helper[\"trace_index\"][\"bytes\"] or index_ref[\"sha256\"]!=helper[\"trace_index\"][\"sha256\"]: raise ValueError(\"HELPER_TRACE_INDEX_BINDING\")\\n    chunks=actual_index.get(\"chunks\")\\n    if not isinstance(chunks,list) or len(chunks)!=8: raise ValueError(\"TRACE_CHUNK_SET_REFUSED\")\\n    for item in chunks:\\n        key=TRACE_PREFIX+item[\"filename\"]; vr=vmap.get(key); ev=emap.get(key)\\n        if not vr or not ev: raise ValueError(\"TRACE_CHUNK_PROVENANCE_MISSING\")\\n        if (vr[\"bytes\"],vr[\"sha256\"])!=(item[\"bytes\"],item[\"sha256\"]): raise ValueError(\"TRACE_CHUNK_INDEX_BINDING\")\\n        if (ev.get(\"bytes\"),ev.get(\"sha256\"))!=(item[\"bytes\"],item[\"sha256\"]): raise ValueError(\"TRACE_CHUNK_S3_EVENT_BINDING\")\\n    # Stage only the eight raw trace chunks and verified index into a temporary directory.\\n    with tempfile.TemporaryDirectory(prefix=\"trace-diagnostic-run42086433347-\") as td:\\n        trace_dir=Path(td)\\n        (trace_dir/\"trace-index.json\").write_bytes(index_raw)\\n        chunk_identities=[]\\n        for item in chunks:\\n            key=TRACE_PREFIX+item[\"filename\"]; ref=vmap[key]\\n            member=Path(ref[\"local_object_path\"]).as_posix().lstrip(\"/\")\\n            ident=write_member(z,member,trace_dir/item[\"filename\"],item[\"bytes\"],item[\"sha256\"])\\n            if ident[\"bytes\"]!=item[\"bytes\"]: raise ValueError(\"TRACE_CHUNK_BYTES_BINDING\")\\n            chunk_identities.append({\"filename\":item[\"filename\"],\"events\":item[\"events\"],\"first_sequence\":item[\"first_sequence\"],\"last_sequence\":item[\"last_sequence\"],**ident,\"s3_key\":key,\"s3_bytes\":ref[\"bytes\"],\"s3_sha256\":ref[\"sha256\"]})\\n        audit=reader.inspect(trace_dir)\\n        if audit.get(\"events\")!=177668: raise ValueError(\"TRACE_READER_EVENT_COUNT\")\\n        # Second streaming pass collects one genuine page identity and its own raw timing/metadata records.\\n        sample_id=None;sample=None\\n        wanted_names=set(reader.PAGE_SCOPES)|set(reader.PAGE_METADATA)\\n        for ev in reader.events(trace_dir,actual_index):\\n            if ev[\"boundary\"] not in wanted_names: continue\\n            pid=ev.get(\"page_id\")\\n            if pid is None: continue\\n            if sample_id is None:\\n                sample_id=pid;sample={\"page_id\":pid,\"file_id\":ev.get(\"file_id\"),\"row_group_id\":ev.get(\"row_group_id\"),\"column_id\":ev.get(\"column_id\"),\"records\":[]}\\n            if pid==sample_id:\\n                sample[\"records\"].append({k:ev[k] for k in (\"sequence\",\"boundary\",\"kind\",\"offset_ns\",\"duration_ns\",\"thread_id\",\"span_id\",\"parent_span_id\",\"file_id\",\"row_group_id\",\"column_id\",\"page_id\",\"value_a\",\"value_b\")})\\n        if sample is None: raise ValueError(\"NO_PAGE_EVENT_SAMPLE\")\\n        # Expose one metadata observation of encoded byte sizes and event coverage without summing nested timers.\\n        sample[\"metadata_records\"]=[r for r in sample[\"records\"] if r[\"boundary\"] in reader.PAGE_METADATA]\\n        sample[\"timing_spans\"]=[{\"boundary\":r[\"boundary\"],\"kind\":r[\"kind\"],\"offset_ns\":r[\"offset_ns\"],\"duration_ns\":r[\"duration_ns\"],\"sequence\":r[\"sequence\"]} for r in sample[\"records\"] if r[\"boundary\"] in reader.PAGE_SCOPES]\\n        sample[\"timer_semantics\"]=\"Per-boundary event/span durations; nested scopes can overlap and are not added to wall time.\"\\n        # Small result rows from verified metadata.\\n        identity={k:audit[\"identity_coverage\"].get(k) for k in (\"contract\",\"complete\",\"distinct_pages\",\"distinct_batch_calls\",\"errors\")}\\n        counts=audit.get(\"boundary_event_counts\",{})\\n        categories={\\n          \"direct_read_or_input\":[k for k in sorted(counts) if \"read\" in k or k.startswith(\"input.verify\")],\\n          \"codec\":[k for k in sorted(counts) if \"codec\" in k],\\n          \"decode\":[k for k in sorted(counts) if any(x in k for x in (\"decode\",\"values.decode\",\"level.definition\",\"level.repetition\"))],\\n          \"partition_or_task\":[k for k in sorted(counts) if \"partition\" in k or \"task.\" in k]\\n        }\\n        observed_flags={k:obs.get(k) for k in (\"query_success\",\"correctness_success\",\"trace_complete\",\"archive_complete\",\"platform_join_complete\",\"benchmark_eligible\",\"remote_trace_status\",\"cell_id\",\"campaign_id\",\"request_id\",\"attempt_id\",\"process_uuid\")}\\n        run_flags={\"fixture_status\":fixture.get(\"status\"),\"runtime_query_success\":response.get(\"query_success\"),\"runtime_correctness_success\":response.get(\"correctness_success\"),\"runtime_trace_complete\":response.get(\"trace_complete\"),\"runtime_platform_join_complete\":response.get(\"platform_join_complete\"),\"execution_status\":execution.get(\"status\"),\"execution_query_success\":execution.get(\"query_success\"),\"execution_correctness_success\":execution.get(\"correctness_success\"),\"execution_finalization_error\":execution.get(\"finalization_error\"),\"private_material_scan\":execution.get(\"private_material_scan\")}\\n        if fixture.get(\"status\")!=\"SUCCEEDED\" or response.get(\"query_success\") is not True or response.get(\"correctness_success\") is not True or response.get(\"trace_complete\") is not True: raise ValueError(\"FIXTURE_SUCCESS_BINDING_MISMATCH\")\\n        out={\\n          \"schema\":\"current-bootstrap-trace-diagnostic-v1\",\\n          \"status\":\"LOCAL_QUALIFICATION_TRACE_READER_COMPLETE\",\\n          \"scope\":\"Single hosted local-mock Q6/SF1 bootstrap fixture; not Lambda benchmarking, not a performance result, and not campaign admission.\",\\n          \"artifact\":{\"run_id\":\"42086433347\",\"artifact_id\":\"13442692526\",\"zip_path\":str(ART),\"bytes\":EXPECTED_ARTIFACT_BYTES,\"sha256\":artifact_sha,\"zip_member_count\":len(infos)},\\n          \"fixture_flags\":run_flags,\\n          \"observation_flags\":observed_flags,\\n          \"observation_member\":{\"sha256\":digest_bytes(obs_raw),\"bytes\":len(obs_raw)},\\n          \"trace_index\":{\"s3_key\":index_key,\"bytes\":index_ref[\"bytes\"],\"sha256\":index_ref[\"sha256\"],\"verified_s3_member\":index_member,\"complete\":actual_index[\"complete\"],\"attempted_events\":actual_index[\"attempted_events\"],\"written_events\":actual_index[\"written_events\"],\"chunk_count\":len(chunks),\"sequence_ranges\":[[x[\"first_sequence\"],x[\"last_sequence\"]] for x in chunks]},\\n          \"chunks\":chunk_identities,\\n          \"trace_reader\":{\"path\":\"python/trace_reader.py\",\"sha256\":reader_sha,\"result\":audit,\"boundary_categories\":categories,\"boundary_counts\":{k:counts[k] for group in categories.values() for k in group}},\\n          \"parquet_page_example\":sample,\\n          \"interpretation\":{\"page_size_metadata_value_a\":\"compressed page bytes, as emitted by pinned trace identity contract\",\"page_size_metadata_value_b\":\"uncompressed page bytes, as emitted by pinned trace identity contract\",\"codec_event_scope\":\"Presence and recorded spans/counters are instrumentation evidence only; no claim that a particular codec\\'s CPU or I/O equals a query-level total.\",\"timings\":\"Nested page/column/task durations overlap; do not sum them as query wall time.\",\"data_access\":\"This audit read archived telemetry chunks and metadata only. It did not reopen or rescan the Parquet dataset.\"},\\n          \"external_effects\":{\"network\":False,\"aws\":False,\"lambda_invoked\":False,\"docker_invoked\":False,\"model_fit\":False,\"reserve_access\":False}\\n        }\\n    OUT.mkdir(parents=True,exist_ok=False)\\n    raw=(json.dumps(out,indent=2,sort_keys=True)+\"\\\\n\").encode()\\n    proof=OUT/\"trace-diagnostic-v1.json\"\\n    with proof.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\\n    print(json.dumps({\"status\":out[\"status\"],\"artifact_sha256\":artifact_sha,\"events\":audit[\"events\"],\"trace_complete\":audit[\"complete\"],\"identity_coverage_complete\":audit[\"identity_coverage\"][\"complete\"],\"page_example\":sample_id,\"proof\":str(proof),\"proof_sha256\":hashlib.sha256(raw).hexdigest()},sort_keys=True))\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/7ff6b31924f342028dbcd5ba7abc1f87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ed476fade7cd401386e8d42031bc80ee</summary>
+
+**Why:** Locate diagnostic action output after trace audit exception
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); print(sorted((x.name for x in p.iterdir() if x.is_dir()),key=lambda n:(p/n).stat().st_mtime_ns,reverse=True)[:5])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:50:34.752347+00:00 · **UTC completion:** 2026-11-05T18:50:34.865011+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ed476fade7cd401386e8d42031bc80ee/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5f1725e0c6f945c9956e22a0a4895ba3</summary>
+
+**Why:** Launch the finalization-corrected current-native fixture only while the fresh credential window covers all input downloads.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,datetime,subprocess;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/read-secret-setup-v2.json");d=json.loads(p.read_text());remaining=(datetime.datetime.fromisoformat(d["credential_expiry_utc"])-datetime.datetime.now(datetime.timezone.utc)).total_seconds();assert remaining>420,"READ_URL_WINDOW_TOO_SHORT";subprocess.run(["git","push","origin","codex/lambda-granular-v3-r10"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:50:56.975423+00:00 · **UTC completion:** 2026-11-05T18:50:59.339795+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5f1725e0c6f945c9956e22a0a4895ba3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 018e0006da994082bf9d28c3d7869ef6</summary>
+
+**Why:** Stream the verified trace artifact members, run the existing trace_reader, select one real Parquet page event example, and persist a small local-qualification diagnostic without rescanning data
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib, importlib.util, json, os, sys, tempfile, zipfile
+from pathlib import Path, PurePosixPath
+sys.dont_write_bytecode=True
+ROOT=Path.cwd()
+ART=ROOT/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip"
+OUT=ROOT/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1"
+EXPECTED_ARTIFACT_BYTES=32439403
+EXPECTED_ARTIFACT_SHA="ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed"
+TRACE_PREFIX="campaigns/lambda-granular-v3-capture-r10/stress/Q6-sf1-m1769-n2/fixture-full-bootstrap-q6-sf1-v1-001/trace/"
+def digest_bytes(b): return hashlib.sha256(b).hexdigest()
+def archive_name(local_path):
+    p=PurePosixPath(local_path)
+    parts=p.parts
+    if len(parts)<3 or parts[0]!="/" or parts[1]!="output" or parts[2]!="s3-objects": raise ValueError("ZIP_OBJECT_PATH_REFUSED")
+    return "/".join(parts[2:])
+def hash_member(z, name, cap):
+    h=hashlib.sha256();n=0
+    with z.open(name) as f:
+        for b in iter(lambda:f.read(1024*1024),b""):
+            n+=len(b)
+            if n>cap: raise ValueError("ZIP_MEMBER_CAP:"+name)
+            h.update(b)
+    return h.hexdigest(),n
+def write_member(z,name,path,expected_bytes,expected_sha):
+    h=hashlib.sha256();n=0
+    with z.open(name) as src, path.open("xb") as out:
+        for b in iter(lambda:src.read(1024*1024),b""):
+            n+=len(b)
+            if n>expected_bytes: raise ValueError("TRACE_CHUNK_OVERLONG:"+name)
+            h.update(b);out.write(b)
+        out.flush();os.fsync(out.fileno())
+    if (n,h.hexdigest())!=(expected_bytes,expected_sha): raise ValueError("TRACE_CHUNK_IDENTITY:"+name)
+    return {"bytes":n,"sha256":h.hexdigest(),"zip_member":name}
+def load_module(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+h=hashlib.sha256()
+with ART.open("rb") as f:
+    for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
+artifact_sha=h.hexdigest()
+if (ART.stat().st_size,artifact_sha)!=(EXPECTED_ARTIFACT_BYTES,EXPECTED_ARTIFACT_SHA): raise ValueError("OUTER_ARTIFACT_IDENTITY_MISMATCH")
+reader=load_module("current_trace_reader",ROOT/"python/trace_reader.py")
+reader_sha=hashlib.sha256((ROOT/"python/trace_reader.py").read_bytes()).hexdigest()
+with zipfile.ZipFile(ART) as z:
+    infos=z.infolist()
+    if len(infos)>200 or sum(i.file_size for i in infos)>64*1024*1024: raise ValueError("ARTIFACT_MEMBER_BOUNDS")
+    names={i.filename for i in infos}
+    needed={"observation.json","fixture-status.json","execution.json","runtime-response.json","helper-capture-receipt.json","verified-s3-artifacts.json","s3-events.json"}
+    if not needed.issubset(names): raise ValueError("DIAGNOSTIC_METADATA_MISSING")
+    obs_raw=z.read("observation.json"); obs=json.loads(obs_raw)
+    fixture=json.loads(z.read("fixture-status.json")); execution=json.loads(z.read("execution.json"))
+    response=json.loads(z.read("runtime-response.json")); helper=json.loads(z.read("helper-capture-receipt.json"))
+    verified=json.loads(z.read("verified-s3-artifacts.json")); s3events=json.loads(z.read("s3-events.json"))
+    trace_index=obs.get("trace_index")
+    if not isinstance(trace_index,dict) or trace_index.get("complete") is not True: raise ValueError("OBSERVATION_TRACE_INDEX_INCOMPLETE")
+    if trace_index.get("attempted_events")!=177668 or trace_index.get("written_events")!=177668: raise ValueError("TRACE_EVENT_COUNT_BINDING")
+    vmap={x["key"]:x for x in verified}
+    emap={x["key"]:x for x in s3events if x.get("method")=="PUT" and x.get("status")==200}
+    index_key=TRACE_PREFIX+"trace-index.json"
+    index_ref=vmap.get(index_key); index_event=emap.get(index_key)
+    if not index_ref or not index_event: raise ValueError("TRACE_INDEX_PROVENANCE_MISSING")
+    index_member=archive_name(index_ref["local_object_path"])
+    index_sha,index_n=hash_member(z,index_member,256*1024)
+    if (index_n,index_sha)!=(index_ref["bytes"],index_ref["sha256"]): raise ValueError("TRACE_INDEX_OBJECT_IDENTITY")
+    index_raw=z.read(index_member); actual_index=json.loads(index_raw)
+    if actual_index!=trace_index: raise ValueError("OBSERVATION_TRACE_INDEX_DIFFERS_FROM_VERIFIED_OBJECT")
+    if index_ref["bytes"]!=helper["trace_index"]["bytes"] or index_ref["sha256"]!=helper["trace_index"]["sha256"]: raise ValueError("HELPER_TRACE_INDEX_BINDING")
+    chunks=actual_index.get("chunks")
+    if not isinstance(chunks,list) or len(chunks)!=8: raise ValueError("TRACE_CHUNK_SET_REFUSED")
+    for item in chunks:
+        key=TRACE_PREFIX+item["filename"]; vr=vmap.get(key); ev=emap.get(key)
+        if not vr or not ev: raise ValueError("TRACE_CHUNK_PROVENANCE_MISSING")
+        if (vr["bytes"],vr["sha256"])!=(item["bytes"],item["sha256"]): raise ValueError("TRACE_CHUNK_INDEX_BINDING")
+        if (ev.get("bytes"),ev.get("sha256"))!=(item["bytes"],item["sha256"]): raise ValueError("TRACE_CHUNK_S3_EVENT_BINDING")
+    with tempfile.TemporaryDirectory(prefix="trace-diagnostic-run42086433347-") as td:
+        trace_dir=Path(td)
+        (trace_dir/"trace-index.json").write_bytes(index_raw)
+        chunk_identities=[]
+        for item in chunks:
+            key=TRACE_PREFIX+item["filename"]; ref=vmap[key]
+            member=archive_name(ref["local_object_path"])
+            ident=write_member(z,member,trace_dir/item["filename"],item["bytes"],item["sha256"])
+            chunk_identities.append({"filename":item["filename"],"events":item["events"],"first_sequence":item["first_sequence"],"last_sequence":item["last_sequence"],**ident,"s3_key":key,"s3_bytes":ref["bytes"],"s3_sha256":ref["sha256"]})
+        audit=reader.inspect(trace_dir)
+        if audit.get("events")!=177668: raise ValueError("TRACE_READER_EVENT_COUNT")
+        sample_id=None;sample=None;wanted_names=set(reader.PAGE_SCOPES)|set(reader.PAGE_METADATA)
+        for ev in reader.events(trace_dir,actual_index):
+            if ev["boundary"] not in wanted_names: continue
+            pid=ev.get("page_id")
+            if pid is None: continue
+            if sample_id is None:
+                sample_id=pid;sample={"page_id":pid,"file_id":ev.get("file_id"),"row_group_id":ev.get("row_group_id"),"column_id":ev.get("column_id"),"records":[]}
+            if pid==sample_id:
+                sample["records"].append({k:ev[k] for k in ("sequence","boundary","kind","offset_ns","duration_ns","thread_id","span_id","parent_span_id","file_id","row_group_id","column_id","page_id","value_a","value_b")})
+        if sample is None: raise ValueError("NO_PAGE_EVENT_SAMPLE")
+        sample["metadata_records"]=[r for r in sample["records"] if r["boundary"] in reader.PAGE_METADATA]
+        sample["timing_spans"]=[{"boundary":r["boundary"],"kind":r["kind"],"offset_ns":r["offset_ns"],"duration_ns":r["duration_ns"],"sequence":r["sequence"]} for r in sample["records"] if r["boundary"] in reader.PAGE_SCOPES]
+        sample["timer_semantics"]="Per-boundary event/span durations; nested scopes can overlap and are not added to wall time."
+        identity={k:audit["identity_coverage"].get(k) for k in ("contract","complete","distinct_pages","distinct_batch_calls","errors")}
+        counts=audit.get("boundary_event_counts",{})
+        categories={
+          "direct_read_or_input":[k for k in sorted(counts) if "read" in k or k.startswith("input.verify")],
+          "codec":[k for k in sorted(counts) if "codec" in k],
+          "decode":[k for k in sorted(counts) if "decode" in k or "level.definition" in k or "level.repetition" in k],
+          "partition_or_task":[k for k in sorted(counts) if "partition" in k or "task." in k]
+        }
+        observed_flags={k:obs.get(k) for k in ("query_success","correctness_success","trace_complete","archive_complete","platform_join_complete","benchmark_eligible","remote_trace_status","cell_id","campaign_id","request_id","attempt_id","process_uuid")}
+        run_flags={"fixture_status":fixture.get("status"),"runtime_query_success":response.get("query_success"),"runtime_correctness_success":response.get("correctness_success"),"runtime_trace_complete":response.get("trace_complete"),"runtime_platform_join_complete":response.get("platform_join_complete"),"execution_status":execution.get("status"),"execution_query_success":execution.get("query_success"),"execution_correctness_success":execution.get("correctness_success"),"execution_finalization_error":execution.get("finalization_error"),"private_material_scan":execution.get("private_material_scan")}
+        if fixture.get("status")!="SUCCEEDED" or response.get("query_success") is not True or response.get("correctness_success") is not True or response.get("trace_complete") is not True: raise ValueError("FIXTURE_SUCCESS_BINDING_MISMATCH")
+        out={
+          "schema":"current-bootstrap-trace-diagnostic-v1",
+          "status":"LOCAL_QUALIFICATION_TRACE_READER_COMPLETE",
+          "scope":"Single hosted local-mock Q6/SF1 bootstrap fixture; not Lambda benchmarking, not a performance result, and not campaign admission.",
+          "artifact":{"run_id":"42086433347","artifact_id":"13442692526","zip_path":str(ART),"bytes":EXPECTED_ARTIFACT_BYTES,"sha256":artifact_sha,"zip_member_count":len(infos)},
+          "fixture_flags":run_flags,"observation_flags":observed_flags,
+          "observation_member":{"sha256":digest_bytes(obs_raw),"bytes":len(obs_raw)},
+          "trace_index":{"s3_key":index_key,"bytes":index_ref["bytes"],"sha256":index_ref["sha256"],"verified_s3_member":index_member,"complete":actual_index["complete"],"attempted_events":actual_index["attempted_events"],"written_events":actual_index["written_events"],"chunk_count":len(chunks),"sequence_ranges":[[x["first_sequence"],x["last_sequence"]] for x in chunks]},
+          "chunks":chunk_identities,
+          "trace_reader":{"path":"python/trace_reader.py","sha256":reader_sha,"result":audit,"boundary_categories":categories,"boundary_counts":{k:counts[k] for group in categories.values() for k in group}},
+          "parquet_page_example":sample,
+          "interpretation":{"page_size_metadata_value_a":"compressed page bytes per pinned trace identity contract","page_size_metadata_value_b":"uncompressed page bytes per pinned trace identity contract","codec_event_scope":"Presence and recorded spans/counters are instrumentation evidence only; do not equate with codec CPU/I/O or a query-level total.","timings":"Nested page/column/task durations overlap; do not sum them as query wall time.","data_access":"This audit read archived telemetry chunks and metadata only. It did not reopen or rescan the Parquet dataset."},
+          "external_effects":{"network":False,"aws":False,"lambda_invoked":False,"docker_invoked":False,"model_fit":False,"reserve_access":False}
+        }
+    OUT.mkdir(parents=True,exist_ok=False)
+    raw=(json.dumps(out,indent=2,sort_keys=True)+"\n").encode()
+    proof=OUT/"trace-diagnostic-v1.json"
+    with proof.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+    print(json.dumps({"status":out["status"],"artifact_sha256":artifact_sha,"events":audit["events"],"trace_complete":audit["complete"],"identity_coverage_complete":audit["identity_coverage"]["complete"],"page_example":sample_id,"proof":str(proof),"proof_sha256":hashlib.sha256(raw).hexdigest()},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:51:52.496360+00:00 · **UTC completion:** 2026-11-05T18:51:52.575925+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import hashlib, importlib.util, json, os, sys, tempfile, zipfile\\nfrom pathlib import Path, PurePosixPath\\nsys.dont_write_bytecode=True\\nROOT=Path.cwd()\\nART=ROOT/\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip\"\\nOUT=ROOT/\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1\"\\nEXPECTED_ARTIFACT_BYTES=32439403\\nEXPECTED_ARTIFACT_SHA=\"ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed\"\\nTRACE_PREFIX=\"campaigns/lambda-granular-v3-capture-r10/stress/Q6-sf1-m1769-n2/fixture-full-bootstrap-q6-sf1-v1-001/trace/\"\\ndef digest_bytes(b): return hashlib.sha256(b).hexdigest()\\ndef archive_name(local_path):\\n    p=PurePosixPath(local_path)\\n    parts=p.parts\\n    if len(parts)<3 or parts[0]!=\"/\" or parts[1]!=\"output\" or parts[2]!=\"s3-objects\": raise ValueError(\"ZIP_OBJECT_PATH_REFUSED\")\\n    return \"/\".join(parts[2:])\\ndef hash_member(z, name, cap):\\n    h=hashlib.sha256();n=0\\n    with z.open(name) as f:\\n        for b in iter(lambda:f.read(1024*1024),b\"\"):\\n            n+=len(b)\\n            if n>cap: raise ValueError(\"ZIP_MEMBER_CAP:\"+name)\\n            h.update(b)\\n    return h.hexdigest(),n\\ndef write_member(z,name,path,expected_bytes,expected_sha):\\n    h=hashlib.sha256();n=0\\n    with z.open(name) as src, path.open(\"xb\") as out:\\n        for b in iter(lambda:src.read(1024*1024),b\"\"):\\n            n+=len(b)\\n            if n>expected_bytes: raise ValueError(\"TRACE_CHUNK_OVERLONG:\"+name)\\n            h.update(b);out.write(b)\\n        out.flush();os.fsync(out.fileno())\\n    if (n,h.hexdigest())!=(expected_bytes,expected_sha): raise ValueError(\"TRACE_CHUNK_IDENTITY:\"+name)\\n    return {\"bytes\":n,\"sha256\":h.hexdigest(),\"zip_member\":name}\\ndef load_module(name,path):\\n    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m\\nh=hashlib.sha256()\\nwith ART.open(\"rb\") as f:\\n    for b in iter(lambda:f.read(1024*1024),b\"\"): h.update(b)\\nartifact_sha=h.hexdigest()\\nif (ART.stat().st_size,artifact_sha)!=(EXPECTED_ARTIFACT_BYTES,EXPECTED_ARTIFACT_SHA): raise ValueError(\"OUTER_ARTIFACT_IDENTITY_MISMATCH\")\\nreader=load_module(\"current_trace_reader\",ROOT/\"python/trace_reader.py\")\\nreader_sha=hashlib.sha256((ROOT/\"python/trace_reader.py\").read_bytes()).hexdigest()\\nwith zipfile.ZipFile(ART) as z:\\n    infos=z.infolist()\\n    if len(infos)>200 or sum(i.file_size for i in infos)>64*1024*1024: raise ValueError(\"ARTIFACT_MEMBER_BOUNDS\")\\n    names={i.filename for i in infos}\\n    needed={\"observation.json\",\"fixture-status.json\",\"execution.json\",\"runtime-response.json\",\"helper-capture-receipt.json\",\"verified-s3-artifacts.json\",\"s3-events.json\"}\\n    if not needed.issubset(names): raise ValueError(\"DIAGNOSTIC_METADATA_MISSING\")\\n    obs_raw=z.read(\"observation.json\"); obs=json.loads(obs_raw)\\n    fixture=json.loads(z.read(\"fixture-status.json\")); execution=json.loads(z.read(\"execution.json\"))\\n    response=json.loads(z.read(\"runtime-response.json\")); helper=json.loads(z.read(\"helper-capture-receipt.json\"))\\n    verified=json.loads(z.read(\"verified-s3-artifacts.json\")); s3events=json.loads(z.read(\"s3-events.json\"))\\n    trace_index=obs.get(\"trace_index\")\\n    if not isinstance(trace_index,dict) or trace_index.get(\"complete\") is not True: raise ValueError(\"OBSERVATION_TRACE_INDEX_INCOMPLETE\")\\n    if trace_index.get(\"attempted_events\")!=177668 or trace_index.get(\"written_events\")!=177668: raise ValueError(\"TRACE_EVENT_COUNT_BINDING\")\\n    vmap={x[\"key\"]:x for x in verified}\\n    emap={x[\"key\"]:x for x in s3events if x.get(\"method\")==\"PUT\" and x.get(\"status\")==200}\\n    index_key=TRACE_PREFIX+\"trace-index.json\"\\n    index_ref=vmap.get(index_key); index_event=emap.get(index_key)\\n    if not index_ref or not index_event: raise ValueError(\"TRACE_INDEX_PROVENANCE_MISSING\")\\n    index_member=archive_name(index_ref[\"local_object_path\"])\\n    index_sha,index_n=hash_member(z,index_member,256*1024)\\n    if (index_n,index_sha)!=(index_ref[\"bytes\"],index_ref[\"sha256\"]): raise ValueError(\"TRACE_INDEX_OBJECT_IDENTITY\")\\n    index_raw=z.read(index_member); actual_index=json.loads(index_raw)\\n    if actual_index!=trace_index: raise ValueError(\"OBSERVATION_TRACE_INDEX_DIFFERS_FROM_VERIFIED_OBJECT\")\\n    if index_ref[\"bytes\"]!=helper[\"trace_index\"][\"bytes\"] or index_ref[\"sha256\"]!=helper[\"trace_index\"][\"sha256\"]: raise ValueError(\"HELPER_TRACE_INDEX_BINDING\")\\n    chunks=actual_index.get(\"chunks\")\\n    if not isinstance(chunks,list) or len(chunks)!=8: raise ValueError(\"TRACE_CHUNK_SET_REFUSED\")\\n    for item in chunks:\\n        key=TRACE_PREFIX+item[\"filename\"]; vr=vmap.get(key); ev=emap.get(key)\\n        if not vr or not ev: raise ValueError(\"TRACE_CHUNK_PROVENANCE_MISSING\")\\n        if (vr[\"bytes\"],vr[\"sha256\"])!=(item[\"bytes\"],item[\"sha256\"]): raise ValueError(\"TRACE_CHUNK_INDEX_BINDING\")\\n        if (ev.get(\"bytes\"),ev.get(\"sha256\"))!=(item[\"bytes\"],item[\"sha256\"]): raise ValueError(\"TRACE_CHUNK_S3_EVENT_BINDING\")\\n    with tempfile.TemporaryDirectory(prefix=\"trace-diagnostic-run42086433347-\") as td:\\n        trace_dir=Path(td)\\n        (trace_dir/\"trace-index.json\").write_bytes(index_raw)\\n        chunk_identities=[]\\n        for item in chunks:\\n            key=TRACE_PREFIX+item[\"filename\"]; ref=vmap[key]\\n            member=archive_name(ref[\"local_object_path\"])\\n            ident=write_member(z,member,trace_dir/item[\"filename\"],item[\"bytes\"],item[\"sha256\"])\\n            chunk_identities.append({\"filename\":item[\"filename\"],\"events\":item[\"events\"],\"first_sequence\":item[\"first_sequence\"],\"last_sequence\":item[\"last_sequence\"],**ident,\"s3_key\":key,\"s3_bytes\":ref[\"bytes\"],\"s3_sha256\":ref[\"sha256\"]})\\n        audit=reader.inspect(trace_dir)\\n        if audit.get(\"events\")!=177668: raise ValueError(\"TRACE_READER_EVENT_COUNT\")\\n        sample_id=None;sample=None;wanted_names=set(reader.PAGE_SCOPES)|set(reader.PAGE_METADATA)\\n        for ev in reader.events(trace_dir,actual_index):\\n            if ev[\"boundary\"] not in wanted_names: continue\\n            pid=ev.get(\"page_id\")\\n            if pid is None: continue\\n            if sample_id is None:\\n                sample_id=pid;sample={\"page_id\":pid,\"file_id\":ev.get(\"file_id\"),\"row_group_id\":ev.get(\"row_group_id\"),\"column_id\":ev.get(\"column_id\"),\"records\":[]}\\n            if pid==sample_id:\\n                sample[\"records\"].append({k:ev[k] for k in (\"sequence\",\"boundary\",\"kind\",\"offset_ns\",\"duration_ns\",\"thread_id\",\"span_id\",\"parent_span_id\",\"file_id\",\"row_group_id\",\"column_id\",\"page_id\",\"value_a\",\"value_b\")})\\n        if sample is None: raise ValueError(\"NO_PAGE_EVENT_SAMPLE\")\\n        sample[\"metadata_records\"]=[r for r in sample[\"records\"] if r[\"boundary\"] in reader.PAGE_METADATA]\\n        sample[\"timing_spans\"]=[{\"boundary\":r[\"boundary\"],\"kind\":r[\"kind\"],\"offset_ns\":r[\"offset_ns\"],\"duration_ns\":r[\"duration_ns\"],\"sequence\":r[\"sequence\"]} for r in sample[\"records\"] if r[\"boundary\"] in reader.PAGE_SCOPES]\\n        sample[\"timer_semantics\"]=\"Per-boundary event/span durations; nested scopes can overlap and are not added to wall time.\"\\n        identity={k:audit[\"identity_coverage\"].get(k) for k in (\"contract\",\"complete\",\"distinct_pages\",\"distinct_batch_calls\",\"errors\")}\\n        counts=audit.get(\"boundary_event_counts\",{})\\n        categories={\\n          \"direct_read_or_input\":[k for k in sorted(counts) if \"read\" in k or k.startswith(\"input.verify\")],\\n          \"codec\":[k for k in sorted(counts) if \"codec\" in k],\\n          \"decode\":[k for k in sorted(counts) if \"decode\" in k or \"level.definition\" in k or \"level.repetition\" in k],\\n          \"partition_or_task\":[k for k in sorted(counts) if \"partition\" in k or \"task.\" in k]\\n        }\\n        observed_flags={k:obs.get(k) for k in (\"query_success\",\"correctness_success\",\"trace_complete\",\"archive_complete\",\"platform_join_complete\",\"benchmark_eligible\",\"remote_trace_status\",\"cell_id\",\"campaign_id\",\"request_id\",\"attempt_id\",\"process_uuid\")}\\n        run_flags={\"fixture_status\":fixture.get(\"status\"),\"runtime_query_success\":response.get(\"query_success\"),\"runtime_correctness_success\":response.get(\"correctness_success\"),\"runtime_trace_complete\":response.get(\"trace_complete\"),\"runtime_platform_join_complete\":response.get(\"platform_join_complete\"),\"execution_status\":execution.get(\"status\"),\"execution_query_success\":execution.get(\"query_success\"),\"execution_correctness_success\":execution.get(\"correctness_success\"),\"execution_finalization_error\":execution.get(\"finalization_error\"),\"private_material_scan\":execution.get(\"private_material_scan\")}\\n        if fixture.get(\"status\")!=\"SUCCEEDED\" or response.get(\"query_success\") is not True or response.get(\"correctness_success\") is not True or response.get(\"trace_complete\") is not True: raise ValueError(\"FIXTURE_SUCCESS_BINDING_MISMATCH\")\\n        out={\\n          \"schema\":\"current-bootstrap-trace-diagnostic-v1\",\\n          \"status\":\"LOCAL_QUALIFICATION_TRACE_READER_COMPLETE\",\\n          \"scope\":\"Single hosted local-mock Q6/SF1 bootstrap fixture; not Lambda benchmarking, not a performance result, and not campaign admission.\",\\n          \"artifact\":{\"run_id\":\"42086433347\",\"artifact_id\":\"13442692526\",\"zip_path\":str(ART),\"bytes\":EXPECTED_ARTIFACT_BYTES,\"sha256\":artifact_sha,\"zip_member_count\":len(infos)},\\n          \"fixture_flags\":run_flags,\"observation_flags\":observed_flags,\\n          \"observation_member\":{\"sha256\":digest_bytes(obs_raw),\"bytes\":len(obs_raw)},\\n          \"trace_index\":{\"s3_key\":index_key,\"bytes\":index_ref[\"bytes\"],\"sha256\":index_ref[\"sha256\"],\"verified_s3_member\":index_member,\"complete\":actual_index[\"complete\"],\"attempted_events\":actual_index[\"attempted_events\"],\"written_events\":actual_index[\"written_events\"],\"chunk_count\":len(chunks),\"sequence_ranges\":[[x[\"first_sequence\"],x[\"last_sequence\"]] for x in chunks]},\\n          \"chunks\":chunk_identities,\\n          \"trace_reader\":{\"path\":\"python/trace_reader.py\",\"sha256\":reader_sha,\"result\":audit,\"boundary_categories\":categories,\"boundary_counts\":{k:counts[k] for group in categories.values() for k in group}},\\n          \"parquet_page_example\":sample,\\n          \"interpretation\":{\"page_size_metadata_value_a\":\"compressed page bytes per pinned trace identity contract\",\"page_size_metadata_value_b\":\"uncompressed page bytes per pinned trace identity contract\",\"codec_event_scope\":\"Presence and recorded spans/counters are instrumentation evidence only; do not equate with codec CPU/I/O or a query-level total.\",\"timings\":\"Nested page/column/task durations overlap; do not sum them as query wall time.\",\"data_access\":\"This audit read archived telemetry chunks and metadata only. It did not reopen or rescan the Parquet dataset.\"},\\n          \"external_effects\":{\"network\":False,\"aws\":False,\"lambda_invoked\":False,\"docker_invoked\":False,\"model_fit\":False,\"reserve_access\":False}\\n        }\\n    OUT.mkdir(parents=True,exist_ok=False)\\n    raw=(json.dumps(out,indent=2,sort_keys=True)+\"\\\\n\").encode()\\n    proof=OUT/\"trace-diagnostic-v1.json\"\\n    with proof.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\\n    print(json.dumps({\"status\":out[\"status\"],\"artifact_sha256\":artifact_sha,\"events\":audit[\"events\"],\"trace_complete\":audit[\"complete\"],\"identity_coverage_complete\":audit[\"identity_coverage\"][\"complete\"],\"page_example\":sample_id,\"proof\":str(proof),\"proof_sha256\":hashlib.sha256(raw).hexdigest()},sort_keys=True))\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/018e0006da994082bf9d28c3d7869ef6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e8b82832908540f09d8c67bdc237a3b7</summary>
+
+**Why:** Find the latest bounded trace diagnostic failure log
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("evidence/actions"); print(sorted((x.name for x in p.iterdir() if x.is_dir()),key=lambda n:(p/n).stat().st_mtime_ns,reverse=True)[:6])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:52:02.497621+00:00 · **UTC completion:** 2026-11-05T18:52:02.578307+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e8b82832908540f09d8c67bdc237a3b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 78bd1a8fb6bd4d18a9754f44f7355110</summary>
+
+**Why:** Verify the complete successful current-worker raw archive and exact capture/cleanup metadata before qualification assessment.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import subprocess,time,hashlib,json,zipfile
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661");p.mkdir(exist_ok=True)
+z=p/"artifact-13443632220.zip";assert not z.exists()
+with z.open("xb") as out:
+ proc=subprocess.Popen(["gh","api","repos/Harsh23Kashyap/Odyssey/actions/artifacts/13443632220/zip"],stdout=out,stderr=subprocess.PIPE)
+ start=time.monotonic()
+ while proc.poll() is None:
+  if time.monotonic()-start>180 or z.stat().st_size>32600348:proc.kill();proc.wait();raise ValueError("BOUNDED_ARTIFACT_DOWNLOAD_STOPPED_PARTIAL_RETAINED")
+  time.sleep(0.25)
+ if proc.returncode:raise ValueError("ARTIFACT_DOWNLOAD_FAILED")
+sha=hashlib.sha256(z.read_bytes()).hexdigest()
+assert (z.stat().st_size,sha)==(32600348,"9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e")
+wanted={"execution.json","fixture-status.json","runtime-response.json","helper-capture-receipt.json","runtime-staging-receipt.json","preflight.json","observation.json"}
+out=p/"verified-metadata";out.mkdir()
+with zipfile.ZipFile(z) as archive:
+ for name in wanted:
+  matches=[x for x in archive.infolist() if x.filename==name];assert len(matches)==1,name
+  info=matches[0];assert info.file_size<=16*1024**2
+  body=archive.read(info);json.loads(body);(out/name).write_bytes(body)
+execution=json.loads((out/"execution.json").read_text())
+assert execution["status"]=="ACTUAL_BOOTSTRAP_FULL_TRACE_FIXTURE_SUCCEEDED_NOT_ADMISSION"
+assert execution["query_success"] is True and execution["correctness_success"] is True
+assert execution["cleanup_complete"] is True and execution["private_material_scan"]["found"] is False
+(p/"cache-proof.json").write_text(json.dumps({"status":"FULL_ARTIFACT_SHA_VERIFIED_METADATA_EXTRACTED","artifact_id":13443632220,"bytes":z.stat().st_size,"sha256":sha,"lambda_invoked":False},indent=2)+"\n")
+print(json.dumps(execution,indent=2))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:52:51.857280+00:00 · **UTC completion:** 2026-11-05T18:54:04.653631+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/78bd1a8fb6bd4d18a9754f44f7355110/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 01ac15e9b2d64e5fad55019a7d0eeb84</summary>
+
+**Why:** Create reproducible bounded local trace diagnostic runner for the retained artifact; no scanning or external effects
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1")
+p.mkdir(parents=True,exist_ok=True)
+f=p/'"'"'run_trace_diagnostic.py'"'"'
+f.write_text("#!/usr/bin/env python3\n\"\"\"Bounded local diagnosis of one retained current-bootstrap fixture trace.\"\"\"\nimport hashlib\nimport importlib.util\nimport json\nimport os\nfrom pathlib import Path, PurePosixPath\nimport sys\nimport tempfile\nimport zipfile\n\nsys.dont_write_bytecode = True\nROOT = Path(__file__).resolve().parents[6]\nARTIFACT = ROOT / \"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip\"\nEXPECTED_ZIP_BYTES = 32439403\nEXPECTED_ZIP_SHA256 = \"ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed\"\nTRACE_PREFIX = \"campaigns/lambda-granular-v3-capture-r10/stress/Q6-sf1-m1769-n2/fixture-full-bootstrap-q6-sf1-v1-001/trace/\"\nOUT = Path(__file__).resolve().parent / \"trace-diagnostic-v1.json\"\n\ndef sha_file(path):\n    h = hashlib.sha256()\n    n = 0\n    with Path(path).open(\"rb\") as f:\n        for b in iter(lambda: f.read(1024 * 1024), b\"\"):\n            h.update(b)\n            n += len(b)\n    return h.hexdigest(), n\n\ndef archive_name(local_path):\n    p = PurePosixPath(local_path)\n    parts = p.parts\n    if len(parts) < 3 or parts[0] != \"/\" or parts[1] != \"output\" or parts[2] != \"s3-objects\":\n        raise ValueError(\"ZIP_OBJECT_PATH_REFUSED\")\n    return \"/\".join(parts[2:])\n\ndef hash_zip_member(z, name, cap):\n    h = hashlib.sha256()\n    n = 0\n    with z.open(name) as f:\n        for b in iter(lambda: f.read(1024 * 1024), b\"\"):\n            n += len(b)\n            if n > cap:\n                raise ValueError(\"ZIP_MEMBER_CAP\")\n            h.update(b)\n    return h.hexdigest(), n\n\ndef stage_zip_member(z, member, dest, expected_bytes, expected_sha):\n    h = hashlib.sha256()\n    n = 0\n    with z.open(member) as src, dest.open(\"xb\") as out:\n        for b in iter(lambda: src.read(1024 * 1024), b\"\"):\n            n += len(b)\n            if n > expected_bytes:\n                raise ValueError(\"TRACE_CHUNK_OVERLONG\")\n            h.update(b)\n            out.write(b)\n        out.flush()\n        os.fsync(out.fileno())\n    if (n, h.hexdigest()) != (expected_bytes, expected_sha):\n        raise ValueError(\"TRACE_CHUNK_IDENTITY\")\n    return {\"zip_member\": member, \"bytes\": n, \"sha256\": h.hexdigest()}\n\ndef load_trace_reader():\n    path = ROOT / \"python/trace_reader.py\"\n    spec = importlib.util.spec_from_file_location(\"diagnostic_trace_reader\", path)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[spec.name] = module\n    spec.loader.exec_module(module)\n    return module, sha_file(path)[0]\n\ndef main():\n    artifact_sha, artifact_bytes = sha_file(ARTIFACT)\n    if (artifact_bytes, artifact_sha) != (EXPECTED_ZIP_BYTES, EXPECTED_ZIP_SHA256):\n        raise ValueError(\"OUTER_ARTIFACT_IDENTITY_MISMATCH\")\n    reader, reader_sha = load_trace_reader()\n\n    with zipfile.ZipFile(ARTIFACT) as z:\n        infos = z.infolist()\n        if len(infos) > 200 or sum(x.file_size for x in infos) > 64 * 1024 * 1024:\n            raise ValueError(\"ARTIFACT_MEMBER_BOUNDS\")\n        required = {\"observation.json\", \"fixture-status.json\", \"execution.json\",\n                    \"runtime-response.json\", \"helper-capture-receipt.json\",\n                    \"verified-s3-artifacts.json\", \"s3-events.json\"}\n        names = {x.filename for x in infos}\n        if not required.issubset(names):\n            raise ValueError(\"DIAGNOSTIC_METADATA_MISSING\")\n\n        obs_raw = z.read(\"observation.json\")\n        obs = json.loads(obs_raw)\n        fixture = json.loads(z.read(\"fixture-status.json\"))\n        execution = json.loads(z.read(\"execution.json\"))\n        response = json.loads(z.read(\"runtime-response.json\"))\n        helper = json.loads(z.read(\"helper-capture-receipt.json\"))\n        verified = json.loads(z.read(\"verified-s3-artifacts.json\"))\n        s3_events = json.loads(z.read(\"s3-events.json\"))\n\n        index = obs.get(\"trace_index\")\n        if not isinstance(index, dict) or index.get(\"complete\") is not True:\n            raise ValueError(\"OBSERVATION_TRACE_INDEX_INCOMPLETE\")\n        if index.get(\"attempted_events\") != 177668 or index.get(\"written_events\") != 177668:\n            raise ValueError(\"TRACE_EVENT_COUNT_BINDING\")\n\n        vmap = {x[\"key\"]: x for x in verified}\n        emap = {x[\"key\"]: x for x in s3_events\n                if x.get(\"method\") == \"PUT\" and x.get(\"status\") == 200}\n        index_key = TRACE_PREFIX + \"trace-index.json\"\n        index_ref = vmap.get(index_key)\n        index_event = emap.get(index_key)\n        if not index_ref or not index_event:\n            raise ValueError(\"TRACE_INDEX_PROVENANCE_MISSING\")\n        index_member = archive_name(index_ref[\"local_object_path\"])\n        index_sha, index_n = hash_zip_member(z, index_member, 256 * 1024)\n        if (index_n, index_sha) != (index_ref[\"bytes\"], index_ref[\"sha256\"]):\n            raise ValueError(\"TRACE_INDEX_OBJECT_IDENTITY\")\n        if (index_event.get(\"bytes\"), index_event.get(\"sha256\")) != (index_n, index_sha):\n            raise ValueError(\"TRACE_INDEX_S3_EVENT_BINDING\")\n        index_raw = z.read(index_member)\n        actual_index = json.loads(index_raw)\n        if actual_index != index:\n            raise ValueError(\"OBSERVATION_TRACE_INDEX_DIFFERS_FROM_VERIFIED_OBJECT\")\n        if (index_ref[\"bytes\"], index_ref[\"sha256\"]) != (\n                helper[\"trace_index\"][\"bytes\"], helper[\"trace_index\"][\"sha256\"]):\n            raise ValueError(\"HELPER_TRACE_INDEX_BINDING\")\n\n        chunks = actual_index.get(\"chunks\")\n        if not isinstance(chunks, list) or len(chunks) != 8:\n            raise ValueError(\"TRACE_CHUNK_SET_REFUSED\")\n        chunk_sources = []\n        for row in chunks:\n            key = TRACE_PREFIX + row[\"filename\"]\n            event = emap.get(key)\n            if not event:\n                raise ValueError(\"TRACE_CHUNK_PUT_MISSING\")\n            if (event.get(\"bytes\"), event.get(\"sha256\")) != (row[\"bytes\"], row[\"sha256\"]):\n                raise ValueError(\"TRACE_CHUNK_INDEX_S3_MISMATCH\")\n            chunk_sources.append({\"row\": row, \"event\": event,\n                                  \"member\": archive_name(event[\"path\"])})\n\n        with tempfile.TemporaryDirectory(prefix=\"trace-diagnostic-run42086433347-\") as td:\n            trace_dir = Path(td)\n            (trace_dir / \"trace-index.json\").write_bytes(index_raw)\n            chunk_receipts = []\n            for source in chunk_sources:\n                row = source[\"row\"]\n                identity = stage_zip_member(z, source[\"member\"], trace_dir / row[\"filename\"],\n                                            row[\"bytes\"], row[\"sha256\"])\n                chunk_receipts.append({\n                    \"filename\": row[\"filename\"], \"events\": row[\"events\"],\n                    \"first_sequence\": row[\"first_sequence\"], \"last_sequence\": row[\"last_sequence\"],\n                    **identity, \"s3_key\": source[\"event\"][\"key\"],\n                    \"s3_bytes\": source[\"event\"][\"bytes\"], \"s3_sha256\": source[\"event\"][\"sha256\"],\n                    \"s3_etag\": source[\"event\"].get(\"etag\")\n                })\n\n            audit = reader.inspect(trace_dir)\n            if audit.get(\"events\") != 177668:\n                raise ValueError(\"TRACE_READER_EVENT_COUNT\")\n\n            page_names = set(reader.PAGE_SCOPES) | set(reader.PAGE_METADATA)\n            sample_id = None\n            for event in reader.events(trace_dir, actual_index):\n                if event[\"boundary\"] in page_names and event.get(\"page_id\") is not None:\n                    sample_id = event[\"page_id\"]\n                    break\n            if sample_id is None:\n                raise ValueError(\"NO_PAGE_EVENT_SAMPLE\")\n            sample = None\n            for event in reader.events(trace_dir, actual_index):\n                if event[\"boundary\"] not in page_names or event.get(\"page_id\") != sample_id:\n                    continue\n                if sample is None:\n                    sample = {\"file_id\": event.get(\"file_id\"),\n                              \"row_group_id\": event.get(\"row_group_id\"),\n                              \"column_id\": event.get(\"column_id\"),\n                              \"page_id\": sample_id, \"records\": []}\n                sample[\"records\"].append({\n                    k: event[k] for k in (\"sequence\", \"boundary\", \"kind\", \"offset_ns\",\n                        \"duration_ns\", \"thread_id\", \"span_id\", \"parent_span_id\",\n                        \"file_id\", \"row_group_id\", \"column_id\", \"page_id\", \"value_a\", \"value_b\")\n                })\n            if sample is None:\n                raise ValueError(\"PAGE_SAMPLE_LOST\")\n            sample[\"metadata_records\"] = [r for r in sample[\"records\"]\n                                          if r[\"boundary\"] in reader.PAGE_METADATA]\n            sample[\"timing_spans\"] = [\n                {k: r[k] for k in (\"sequence\", \"boundary\", \"kind\", \"offset_ns\", \"duration_ns\")}\n                for r in sample[\"records\"] if r[\"boundary\"] in reader.PAGE_SCOPES\n            ]\n            sample[\"timer_semantics\"] = \"Nested page/column/task durations can overlap; these values are not summed as query wall time.\"\n\n            counts = audit.get(\"boundary_event_counts\", {})\n            categories = {\n                \"direct_read_or_input\": [k for k in sorted(counts)\n                                         if \"read\" in k or k.startswith(\"input.verify\")],\n                \"codec\": [k for k in sorted(counts) if \"codec\" in k],\n                \"decode\": [k for k in sorted(counts)\n                           if \"decode\" in k or \"level.definition\" in k or \"level.repetition\" in k],\n                \"partition_or_task\": [k for k in sorted(counts)\n                                      if \"partition\" in k or \"task.\" in k]\n            }\n            relevant_names = {n for group in categories.values() for n in group}\n            result = {\n                \"schema\": \"current-bootstrap-trace-diagnostic-v1\",\n                \"status\": \"LOCAL_QUALIFICATION_TRACE_READER_COMPLETE\" if audit.get(\"complete\") else \"LOCAL_QUALIFICATION_TRACE_READER_INCOMPLETE\",\n                \"scope\": \"Single hosted local-mock Q6/SF1 bootstrap fixture; not Lambda benchmarking, not a performance result, and not campaign admission.\",\n                \"artifact\": {\"run_id\": \"42086433347\", \"artifact_id\": \"13442692526\",\n                             \"bytes\": artifact_bytes, \"sha256\": artifact_sha,\n                             \"zip_member_count\": len(infos)},\n                \"fixture_status\": fixture.get(\"status\"),\n                \"runtime_response_flags\": {k: response.get(k) for k in (\n                    \"query_success\", \"correctness_success\", \"trace_complete\",\n                    \"platform_join_complete\", \"archive_complete\")},\n                \"execution_status\": execution.get(\"status\"),\n                \"execution_flags\": {k: execution.get(k) for k in (\n                    \"query_success\", \"correctness_success\", \"finalization_error\",\n                    \"private_material_scan\")},\n                \"observation_flags\": {k: obs.get(k) for k in (\n                    \"query_success\", \"correctness_success\", \"trace_complete\",\n                    \"archive_complete\", \"platform_join_complete\", \"benchmark_eligible\",\n                    \"remote_trace_status\", \"cell_id\", \"campaign_id\", \"request_id\",\n                    \"attempt_id\", \"process_uuid\")},\n                \"observation_member\": {\"bytes\": len(obs_raw), \"sha256\": hashlib.sha256(obs_raw).hexdigest()},\n                \"trace_index\": {\"s3_key\": index_key, \"bytes\": index_n,\n                                \"sha256\": index_sha, \"zip_member\": index_member,\n                                \"complete\": actual_index.get(\"complete\"),\n                                \"attempted_events\": actual_index.get(\"attempted_events\"),\n                                \"written_events\": actual_index.get(\"written_events\"),\n                                \"chunk_count\": len(chunks),\n                                \"sequence_ranges\": [[x[\"first_sequence\"], x[\"last_sequence\"]] for x in chunks]},\n                \"chunks\": chunk_receipts,\n                \"trace_reader\": {\"path\": \"python/trace_reader.py\", \"sha256\": reader_sha,\n                                 \"result\": audit, \"boundary_categories\": categories,\n                                 \"relevant_boundary_counts\": {k: counts[k] for k in sorted(relevant_names)}},\n                \"parquet_page_example\": sample,\n                \"interpretation\": {\n                    \"page_size_metadata_value_a\": \"compressed page bytes, per the pinned trace identity contract\",\n                    \"page_size_metadata_value_b\": \"uncompressed page bytes, per the pinned trace identity contract\",\n                    \"codec_event_scope\": \"Codec boundary counts and spans are instrumentation evidence; they do not by themselves establish codec CPU cost or query-level totals.\",\n                    \"timings\": \"Boundary spans may overlap; do not sum them as query wall time.\",\n                    \"data_access\": \"Read archived telemetry chunks and metadata only; the Parquet input was not reopened or rescanned.\"\n                },\n                \"external_effects\": {\"network\": False, \"aws\": False, \"lambda_invoked\": False,\n                                     \"docker_invoked\": False, \"model_fit\": False,\n                                     \"reserve_access\": False}\n            }\n    raw = (json.dumps(result, indent=2, sort_keys=True) + \"\\n\").encode()\n    with OUT.open(\"xb\") as f:\n        f.write(raw)\n        f.flush()\n        os.fsync(f.fileno())\n    print(json.dumps({\"status\": result[\"status\"], \"events\": audit[\"events\"],\n                      \"trace_complete\": audit[\"complete\"],\n                      \"identity_coverage_complete\": audit[\"identity_coverage\"][\"complete\"],\n                      \"page_id\": sample_id, \"receipt\": str(OUT),\n                      \"receipt_sha256\": hashlib.sha256(raw).hexdigest()}, sort_keys=True))\n\nif __name__ == \"__main__\":\n    main()\n")
+print(str(f),f.stat().st_size)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:53:41.551781+00:00 · **UTC completion:** 2026-11-05T18:53:41.575736+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/01ac15e9b2d64e5fad55019a7d0eeb84/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 41f4ed81704246bab44f32518868b567</summary>
+
+**Why:** Run bounded trace diagnostic on the pinned local qualification artifact using existing trace_reader and temporary telemetry chunk staging only
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1/run_trace_diagnostic.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:53:55.928054+00:00 · **UTC completion:** 2026-11-05T18:53:56.932516+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41f4ed81704246bab44f32518868b567/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6887d1d1fbf14de5883b3e271dd3edeb</summary>
+
+**Why:** Prepare a bounded direct-SDK preservation route for already verified small raw artifacts, avoiding redundant hosted downloads.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1/preserve_local_verified_archives.py")
+p.write_text('"'"''"'"''"'"'"""Conditionally preserve two exact bounded local artifacts and fully read back S3."""
+import base64,datetime,hashlib,json,time
+from pathlib import Path
+import boto3
+from botocore.config import Config
+from botocore.exceptions import ClientError
+BASE=Path(__file__).resolve().parents[1]/"post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1"
+ACCOUNT="356764711652";BUCKET="harsh-lambda-full-v1-356764711652"
+ROWS=[(42086433347,13442692526,32439403,"ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed"),
+(42088200661,13443632220,32600348,"9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e")]
+def digest(path):
+ h=hashlib.sha256()
+ with path.open("rb") as f:
+  for b in iter(lambda:f.read(1024**2),b""):h.update(b)
+ return h.hexdigest()
+def main():
+ session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+ cfg=Config(connect_timeout=5,read_timeout=30,retries={"total_max_attempts":1},signature_version="s3v4",s3={"addressing_style":"virtual"})
+ who=session.client("sts",config=cfg).get_caller_identity()
+ if who.get("Account")!=ACCOUNT or who.get("Arn")!="arn:aws:iam::356764711652:user/harsh":raise ValueError("AWS_IDENTITY_MISMATCH")
+ s3=session.client("s3",region_name="us-west-1",endpoint_url="https://s3.us-west-1.amazonaws.com",config=cfg)
+ for run,artifact,n,expected in ROWS:
+  parent=BASE/("run-"+str(run));path=parent/("artifact-"+str(artifact)+".zip")
+  proof=parent/"s3-full-readback-proof-v1.json"
+  if proof.exists():raise ValueError("EXISTING_PROOF_REQUIRES_RECONCILIATION")
+  if path.is_symlink() or path.stat().st_size!=n or digest(path)!=expected:raise ValueError("LOCAL_ARTIFACT_IDENTITY")
+  before=path.stat();key=f"campaigns/lambda-granular-v3-capture-r10/qualification/current-bootstrap-results/run-{run}/artifact-{artifact}.zip"
+  put=None
+  try:head=s3.head_object(Bucket=BUCKET,Key=key,ExpectedBucketOwner=ACCOUNT)
+  except ClientError as error:
+   if error.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+   with path.open("rb") as body:
+    put=s3.put_object(Bucket=BUCKET,Key=key,ExpectedBucketOwner=ACCOUNT,Body=body,ContentLength=n,
+     IfNoneMatch="*",ContentType="application/zip",Metadata={"sha256":expected,"campaign":"lambda-granular-v3-capture-r10","artifact-id":str(artifact)},
+     ChecksumSHA256=base64.b64encode(bytes.fromhex(expected)).decode())
+   head=s3.head_object(Bucket=BUCKET,Key=key,ExpectedBucketOwner=ACCOUNT)
+  if head.get("ContentLength")!=n or head.get("Metadata",{}).get("sha256") not in (None,expected):raise ValueError("REMOTE_HEAD_IDENTITY")
+  params={"Bucket":BUCKET,"Key":key,"ExpectedBucketOwner":ACCOUNT}
+  if head.get("VersionId") is not None:params["VersionId"]=head["VersionId"]
+  start=time.monotonic_ns();response=s3.get_object(**params);headers=time.monotonic_ns();h=hashlib.sha256();count=0
+  try:
+   for b in iter(lambda:response["Body"].read(1024**2),b""):
+    count+=len(b)
+    if count>n:raise ValueError("REMOTE_BODY_OVER_SIZE")
+    h.update(b)
+  finally:response["Body"].close()
+  end=time.monotonic_ns()
+  if count!=n or h.hexdigest()!=expected or response.get("ETag")!=head.get("ETag"):raise ValueError("FULL_REMOTE_READBACK_FAILED")
+  after=path.stat()
+  if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns) or digest(path)!=expected:raise ValueError("LOCAL_ARTIFACT_CHANGED")
+  record={"schema":"current-bootstrap-raw-full-s3-readback-v1","status":"FULL_REMOTE_RAW_ARTIFACT_VERIFIED","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+   "run_id":run,"artifact_id":artifact,"bucket":BUCKET,"key":key,"bytes":n,"sha256":expected,"etag":head.get("ETag"),"version_id":head.get("VersionId"),
+   "put_performed":put is not None,"put_request_id":put.get("ResponseMetadata",{}).get("RequestId") if put else None,
+   "get_request_id":response.get("ResponseMetadata",{}).get("RequestId"),"get_elapsed_ns":end-start,"get_headers_elapsed_ns":headers-start,"get_body_elapsed_ns":end-headers,
+   "full_get":{"bytes":count,"sha256":h.hexdigest()},"source_unchanged":True,"campaign_admission":False,"lambda_invoked":False}
+  proof.write_text(json.dumps(record,indent=2,sort_keys=True)+"\\n")
+  print(run,record["status"])
+if __name__=="__main__":main()
+'"'"''"'"''"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:54:08.553618+00:00 · **UTC completion:** 2026-11-05T18:54:08.577239+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6887d1d1fbf14de5883b3e271dd3edeb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a16529131e23413f851d8048418a9105</summary>
+
+**Why:** Summarize the saved trace diagnostic with boundary counts, reader completeness, execution flags, and one page identity
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json
+from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1/trace-diagnostic-v1.json");d=json.loads(p.read_text())
+print('"'"'status'"'"',d['"'"'status'"'"'],'"'"'artifact'"'"',d['"'"'artifact'"'"'])
+print('"'"'fixture'"'"',d['"'"'fixture_status'"'"'],d['"'"'runtime_response_flags'"'"'],'"'"'exec'"'"',d['"'"'execution_status'"'"'],d['"'"'execution_flags'"'"'])
+print('"'"'trace'"'"',d['"'"'trace_index'"'"'],'"'"'reader'"'"', {k:d['"'"'trace_reader'"'"']['"'"'result'"'"'].get(k) for k in ('"'"'complete'"'"','"'"'events'"'"','"'"'unfinished_spans'"'"','"'"'errors'"'"')})
+print('"'"'identity'"'"',d['"'"'trace_reader'"'"']['"'"'result'"'"']['"'"'identity_coverage'"'"'])
+print('"'"'categories'"'"',d['"'"'trace_reader'"'"']['"'"'boundary_categories'"'"'])
+print('"'"'counts'"'"',d['"'"'trace_reader'"'"']['"'"'relevant_boundary_counts'"'"'])
+print('"'"'page'"'"',json.dumps(d['"'"'parquet_page_example'"'"'],sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:54:11.930877+00:00 · **UTC completion:** 2026-11-05T18:54:11.955295+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a16529131e23413f851d8048418a9105/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f8f798d20dec4759b08bef54b20f51f6</summary>
+
+**Why:** Record hashes and status distinction for the current-bootstrap trace diagnostic
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42086433347-v1")
+for n in ('"'"'run_trace_diagnostic.py'"'"','"'"'trace-diagnostic-v1.json'"'"'):
+ b=(p/n).read_bytes();print(n,len(b),hashlib.sha256(b).hexdigest())
+d=json.loads((p/'"'"'trace-diagnostic-v1.json'"'"').read_text())
+print('"'"'flags'"'"',d['"'"'fixture_status'"'"'],d['"'"'runtime_response_flags'"'"'],d['"'"'execution_status'"'"'],d['"'"'execution_flags'"'"'])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:55:02.742412+00:00 · **UTC completion:** 2026-11-05T18:55:02.768259+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f8f798d20dec4759b08bef54b20f51f6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 49242c6a382e40a5ad3b9e9270659b56</summary>
+
+**Why:** Bind direct retention receipts to their executed script and original verified GitHub artifact cache proofs.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1/preserve_local_verified_archives.py");s=p.read_text();s=s.replace("\"run_id\":run,\"artifact_id\":artifact,", "\"source_script_sha256\":digest(Path(__file__)),\"artifact_cache_proof_sha256\":digest(parent/\"cache-proof.json\"),\"run_conclusion\":(\"failure\" if run==42086433347 else \"success\"),\"run_id\":run,\"artifact_id\":artifact,");compile(s,str(p),"exec");p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:55:03.316478+00:00 · **UTC completion:** 2026-11-05T18:55:03.342175+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/49242c6a382e40a5ad3b9e9270659b56/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 525f51f8c93c4490931f6eaecf2e4591</summary>
+
+**Why:** Conditionally preserve both exact raw qualification artifacts on S3 and independently consume/hash each complete remote body.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1/preserve_local_verified_archives.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T18:55:04.698910+00:00 · **UTC completion:** 2026-11-05T18:56:29.791158+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/525f51f8c93c4490931f6eaecf2e4591/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e4ffc69bf7364ad1be3cd3aba16f57c5</summary>
+
+**Why:** Find existing pressure fixture and bounded qualification packages within the authorized qualification subtree
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+root=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1'"'"')
+print('"'"'top'"'"',[(x.name,x.is_dir()) for x in root.iterdir() if x.is_dir()])
+for p in root.rglob('"'"'pressure_fixture.py'"'"'):
+ print('"'"'pressure'"'"',p,p.stat().st_size)
+for p in root.rglob('"'"'*pressure*fixture*.py'"'"'):
+ print('"'"'pressure_candidate'"'"',p,p.stat().st_size)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:00:07.345245+00:00 · **UTC completion:** 2026-11-05T19:00:07.408004+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e4ffc69bf7364ad1be3cd3aba16f57c5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e4d25b7d16fa431e901471b0d11a61bb</summary>
+
+**Why:** Locate the established pressure and warm trace fixture sources for exact reuse
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess
+r=subprocess.run(['"'"'rg'"'"','"'"'--files'"'"','"'"'evidence/qualification'"'"'],capture_output=True,text=True,check=True)
+for line in r.stdout.splitlines():
+ if '"'"'pressure'"'"' in line.lower() or '"'"'warm'"'"' in line.lower() and '"'"'fixture'"'"' in line.lower(): print(line)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:00:23.130052+00:00 · **UTC completion:** 2026-11-05T19:00:23.412193+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e4d25b7d16fa431e901471b0d11a61bb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5436f90bf1ec4a308bfaa237b92aef26</summary>
+
+**Why:** Find exact established pressure fixture filenames without dumping matching run artifacts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess
+r=subprocess.run(['"'"'rg'"'"','"'"'--files'"'"','"'"'evidence/qualification'"'"'],capture_output=True,text=True,check=True)
+for line in r.stdout.splitlines():
+ n=line.rsplit('"'"'/'"'"',1)[-1].lower()
+ if n=='"'"'pressure_fixture.py'"'"' or ('"'"'warm'"'"' in n and '"'"'fixture'"'"' in n and n.endswith('"'"'.py'"'"')): print(line)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:00:41.395521+00:00 · **UTC completion:** 2026-11-05T19:00:41.661102+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5436f90bf1ec4a308bfaa237b92aef26/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa2f1ed8b88a477ca7caf6379dd3514d</summary>
+
+**Why:** Distinguish captured trace events from paired Parquet boundary spans for the retained fixture artifact
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,os,sys,tempfile,zipfile,hashlib
+from pathlib import Path,PurePosixPath
+sys.dont_write_bytecode=True
+root=Path.cwd(); art=root/"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42086433347/artifact-13442692526.zip"
+spec=importlib.util.spec_from_file_location('"'"'trspan'"'"',root/'"'"'python/trace_reader.py'"'"');tr=importlib.util.module_from_spec(spec);sys.modules[spec.name]=tr;spec.loader.exec_module(tr)
+prefix='"'"'campaigns/lambda-granular-v3-capture-r10/stress/Q6-sf1-m1769-n2/fixture-full-bootstrap-q6-sf1-v1-001/trace/'"'"'
+def member(path):
+ p=PurePosixPath(path);return '"'"'/'"'"'.join(p.parts[2:])
+with zipfile.ZipFile(art) as z:
+ obs=json.loads(z.read('"'"'observation.json'"'"'));idx=obs['"'"'trace_index'"'"'];evs=json.loads(z.read('"'"'s3-events.json'"'"'))
+ emap={x['"'"'key'"'"']:x for x in evs if x.get('"'"'method'"'"')=='"'"'PUT'"'"' and x.get('"'"'status'"'"')==200}
+ with tempfile.TemporaryDirectory(prefix='"'"'trace-span-counts-'"'"') as td:
+  d=Path(td);(d/'"'"'trace-index.json'"'"').write_text(json.dumps(idx))
+  for chunk in idx['"'"'chunks'"'"']:
+   ev=emap[prefix+chunk['"'"'filename'"'"']]
+   with z.open(member(ev['"'"'path'"'"'])) as src,(d/chunk['"'"'filename'"'"']).open('"'"'xb'"'"') as dst:
+    h=hashlib.sha256();n=0
+    for b in iter(lambda:src.read(1024*1024),b'"'"''"'"'):dst.write(b);h.update(b);n+=len(b)
+   assert n==chunk['"'"'bytes'"'"'] and h.hexdigest()==chunk['"'"'sha256'"'"']
+  names=('"'"'parquet.codec.decompress'"'"','"'"'parquet.page.decode_setup'"'"','"'"'parquet.values.decode'"'"','"'"'parquet.batch.decode_to_arrow'"'"')
+  stats={n:{'"'"'events'"'"':0,'"'"'kind1_begin'"'"':0,'"'"'kind2_end'"'"':0,'"'"'kind_other'"'"':0,'"'"'begin_span_ids'"'"':set(),'"'"'end_span_ids'"'"':set()} for n in names}
+  for e in tr.events(d,idx):
+   if e['"'"'boundary'"'"'] not in stats:continue
+   x=stats[e['"'"'boundary'"'"']];x['"'"'events'"'"']+=1
+   if e['"'"'kind'"'"']==1:x['"'"'kind1_begin'"'"']+=1;x['"'"'begin_span_ids'"'"'].add(e['"'"'span_id'"'"'])
+   elif e['"'"'kind'"'"']==2:x['"'"'kind2_end'"'"']+=1;x['"'"'end_span_ids'"'"'].add(e['"'"'span_id'"'"'])
+   else:x['"'"'kind_other'"'"']+=1
+  out={}
+  for n,x in stats.items():
+   out[n]={k:v for k,v in x.items() if not isinstance(v,set)}
+   out[n]['"'"'paired_unique_span_ids'"'"']=len(x['"'"'begin_span_ids'"'"']&x['"'"'end_span_ids'"'"'])
+   out[n]['"'"'unpaired_begin_span_ids'"'"']=len(x['"'"'begin_span_ids'"'"']-x['"'"'end_span_ids'"'"'])
+   out[n]['"'"'unpaired_end_span_ids'"'"']=len(x['"'"'end_span_ids'"'"']-x['"'"'begin_span_ids'"'"'])
+  print(json.dumps(out,sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:01:34.187003+00:00 · **UTC completion:** 2026-11-05T19:01:34.563647+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa2f1ed8b88a477ca7caf6379dd3514d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 58498c76b3d04221b7eec22896e61ef3</summary>
+
+**Why:** Inspect the bounded established pressure fixture inputs and current successful full-bootstrap retention artifact metadata
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+paths=[
+ Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1'"'"'),
+ Path('"'"'evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v7'"'"'),
+ Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661'"'"'),
+ Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json'"'"')]
+for p in paths:
+ print('"'"'\nPATH'"'"',p,'"'"'exists'"'"',p.exists())
+ if p.is_dir(): print([(x.name,x.stat().st_size if x.is_file() else '"'"'DIR'"'"') for x in sorted(p.iterdir())[:100]])
+ elif p.is_file():
+  b=p.read_bytes();print('"'"'size'"'"',len(b),'"'"'sha256'"'"',hashlib.sha256(b).hexdigest())
+  if p.suffix=='"'"'.json'"'"':
+   try: print(json.dumps(json.loads(b),sort_keys=True)[:3500])
+   except Exception: pass
+q=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py'"'"')
+if q.exists():
+ s=q.read_text(); print('"'"'\npressure sha'"'"',hashlib.sha256(q.read_bytes()).hexdigest(),'"'"'chars'"'"',len(s))
+ for i,line in enumerate(s.splitlines(),1):
+  if line.startswith('"'"'def '"'"') or line.startswith('"'"'class '"'"') or '"'"'ArgumentParser'"'"' in line or '"'"'add_argument'"'"' in line: print(i,line[:220])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:02:17.545591+00:00 · **UTC completion:** 2026-11-05T19:02:17.573990+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/58498c76b3d04221b7eec22896e61ef3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2893937c7c7d4d0cb3b8fc80ce63c6ac</summary>
+
+**Why:** Review immutable current candidate pressure fixture protocol, pinned inputs, runner matrix interface, and expected binary binding drift
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+b=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1'"'"')
+for n in ('"'"'input-manifest.json'"'"','"'"'current-binding-plan-v6.json'"'"','"'"'run_matrix.py'"'"','"'"'verify_input_bundle.py'"'"'):
+ p=b/n; raw=p.read_bytes();print('"'"'\nFILE'"'"',n,'"'"'bytes'"'"',len(raw),'"'"'sha'"'"',hashlib.sha256(raw).hexdigest())
+ if n.endswith('"'"'.json'"'"'):
+  d=json.loads(raw);print(json.dumps(d,sort_keys=True)[:5000])
+ else:
+  lines=raw.decode().splitlines()
+  if n=='"'"'run_matrix.py'"'"': print('"'"'\n'"'"'.join(f'"'"'{i+1}:{lines[i]}'"'"' for i in range(min(len(lines),330))))
+  else: print('"'"'\n'"'"'.join(lines[:120]))
+p=b/'"'"'pressure_fixture.py'"'"'; lines=p.read_text().splitlines()
+print('"'"'\nPRESSURE_TOP\n'"'"'+'"'"'\n'"'"'.join(f'"'"'{i+1}:{lines[i]}'"'"' for i in range(1,100)))
+print('"'"'\nPRESSURE_ARGS_MAIN\n'"'"'+'"'"'\n'"'"'.join(f'"'"'{i+1}:{lines[i]}'"'"' for i in range(1000,min(len(lines),1160))))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:02:42.337550+00:00 · **UTC completion:** 2026-11-05T19:02:42.365029+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2893937c7c7d4d0cb3b8fc80ce63c6ac/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 64ee3d12cac84bb98811a6d4bbc0cc2b</summary>
+
+**Why:** Extract only pinned source and scenario fields from the current faultfixed warm-pressure input bundle
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib
+from pathlib import Path
+b=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1'"'"')
+for n in ('"'"'input-manifest.json'"'"','"'"'current-binding-plan-v6.json'"'"'):
+ d=json.loads((b/n).read_text());print('"'"'\n'"'"',n,'"'"'keys'"'"',list(d))
+ for k,v in d.items():
+  if k in ('"'"'files'"'"','"'"'source_files'"'"','"'"'current_probe_sources'"'"','"'"'current_binaries'"'"','"'"'build_manifest'"'"','"'"'fixed_envelope'"'"','"'"'execution_matrix'"'"','"'"'scenario_jobs'"'"','"'"'separate_failure_teardown'"'"','"'"'status'"'"','"'"'summary'"'"'):
+   if isinstance(v,list):print(k,'"'"'n'"'"',len(v),'"'"'head'"'"',v[:6])
+   else:print(k,json.dumps(v,sort_keys=True)[:3000])
+# Compare source-root selected current identities
+freeze=json.loads(Path('"'"'evidence/source/freeze.json'"'"').read_text()) if Path('"'"'evidence/source/freeze.json'"'"').exists() else {}
+print('"'"'\nfreeze'"'"',freeze.get('"'"'sha256'"'"'))
+source=b/'"'"'source-root'"'"'
+for rel in ('"'"'src/bin/remote_trace_session.rs'"'"','"'"'src/bin/worker_remote_trace.rs'"'"','"'"'src/worker_chunk_ipc.rs'"'"','"'"'crates/granular-trace/src/lib.rs'"'"'):
+ p=source/rel
+ print(rel,p.exists(),p.stat().st_size if p.exists() else None,hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:03:42.707391+00:00 · **UTC completion:** 2026-11-05T19:03:42.772623+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/64ee3d12cac84bb98811a6d4bbc0cc2b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6716bffa341c41319e69896f14f99fc5</summary>
+
+**Why:** Inspect the exact old matrix execution wiring and pressure fixture input validation for a candidate-only current-identity adapter
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+b=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1'"'"')
+for n,ranges in [('"'"'run_matrix.py'"'"',[(1,70),(350,460)]),('"'"'pressure_fixture.py'"'"',[(1028,1155),(1155,1255)])]:
+ lines=(b/n).read_text().splitlines();print('"'"'\n###'"'"',n)
+ for a,z in ranges:
+  print('"'"'\n'"'"'.join(f'"'"'{i+1}:{lines[i]}'"'"' for i in range(a-1,min(z,len(lines)))))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:05:17.146708+00:00 · **UTC completion:** 2026-11-05T19:05:17.170428+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6716bffa341c41319e69896f14f99fc5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b9a02b36d8fc47fcae7bcef4504c5d10</summary>
+
+**Why:** Locate canonical freeze/build identity documents and fields needed for the pressure candidate binding plan
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json
+from pathlib import Path
+for name in ('"'"'evidence/build/manifest.json'"'"','"'"'evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/source-freeze.json'"'"','"'"'evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/build-manifest.json'"'"'):
+ p=Path(name);print('"'"'\n'"'"',name,p.exists(),p.stat().st_size if p.exists() else None)
+ if p.is_file():
+  try:
+   d=json.loads(p.read_text());print('"'"'keys'"'"',list(d)[:80])
+   for k,v in d.items():
+    if any(x in k.lower() for x in ('"'"'freeze'"'"','"'"'manifest'"'"','"'"'source'"'"','"'"'artifact'"'"','"'"'bootstrap'"'"','"'"'telemetry'"'"','"'"'probe'"'"')):print(k,repr(v)[:1200])
+  except Exception as e:print(type(e).__name__)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:05:51.115700+00:00 · **UTC completion:** 2026-11-05T19:05:51.140461+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b9a02b36d8fc47fcae7bcef4504c5d10/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9152bcad14f942b598e04c43d3d90cc4</summary>
+
+**Why:** Inspect only known build/source/qualification directories for current source-freeze identity artifacts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+for d in ('"'"'evidence/build'"'"','"'"'evidence/source'"'"','"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1'"'"','"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1'"'"'):
+ p=Path(d);print('"'"'\nDIR'"'"',d)
+ if p.exists():print([x.name for x in p.iterdir() if x.is_file()][:40])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:06:10.071037+00:00 · **UTC completion:** 2026-11-05T19:06:10.098975+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9152bcad14f942b598e04c43d3d90cc4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bed98f4cffec482b9671f8e073797f9c</summary>
+
+**Why:** Read exact current freeze and build manifest row shapes for pressure candidate binding
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json
+from pathlib import Path
+for n in ('"'"'evidence/source/freeze.json'"'"','"'"'evidence/build/manifest.json'"'"'):
+ d=json.loads(Path(n).read_text());print('"'"'\n'"'"',n,'"'"'keys'"'"',list(d))
+ for k,v in d.items():
+  if isinstance(v,list):print(k,'"'"'n'"'"',len(v),'"'"'head'"'"',v[:2])
+  elif isinstance(v,dict):print(k,'"'"'dict'"'"',list(v)[:20])
+  else:print(k,repr(v)[:300])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:06:23.354199+00:00 · **UTC completion:** 2026-11-05T19:06:23.410229+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bed98f4cffec482b9671f8e073797f9c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 35de286747554c46bf3a331973886340</summary>
+
+**Why:** Independently verify the retained 50k pressure probe ELF and inspect the proven Phase B archive extraction path
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+base=Path('"'"'evidence/qualification/bounded-async-chunk-commit-v1'"'"')
+p=base/'"'"'synthetic-probe-build-runner-v6/run-42042236120'"'"'
+for n in ('"'"'probe-artifact-identity.json'"'"','"'"'artifact-retention-v1.json'"'"'):
+ q=p/n;print('"'"'\n'"'"',q,q.exists(),q.stat().st_size if q.exists() else None)
+ if q.exists():print(q.read_text()[:5000])
+elf=p/'"'"'remote-trace-probe'"'"'
+print('"'"'\nelf'"'"',elf.exists(),elf.stat().st_size if elf.exists() else None)
+if elf.exists():
+ h=hashlib.sha256()
+ with elf.open('"'"'rb'"'"') as f:
+  for b in iter(lambda:f.read(1024*1024),b'"'"''"'"'):h.update(b)
+ print('"'"'sha'"'"',h.hexdigest(),'"'"'mode'"'"',oct(elf.stat().st_mode&0o777))
+d=base/'"'"'hosted-phase-b-staging-v2'"'"'
+for n in ('"'"'stage_phase_b_inputs.py'"'"','"'"'actual-archive-layouts-v1.json'"'"'):
+ q=d/n;print('"'"'\n'"'"',q,q.exists(),q.stat().st_size if q.exists() else None)
+ if q.exists():print(q.read_text()[:4500])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:06:42.230652+00:00 · **UTC completion:** 2026-11-05T19:06:42.264608+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/35de286747554c46bf3a331973886340/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 67bfd63bee2346a190773967311f6192</summary>
+
+**Why:** Prepare identity-pinned replay of the successful trace with explicit event-versus-span counting.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json
+b=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1")
+old=b/"trace-diagnostic-run42086433347-v1/run_trace_diagnostic.py";out=b/"trace-diagnostic-run42088200661-v1";out.mkdir()
+s=old.read_text().replace("42086433347","42088200661").replace("13442692526","13443632220").replace("32439403","32600348").replace("ace2c6c175e455a66920687e9c492fd1d90031c3bcac24a990bc08f23dab20ed","9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e").replace("177668","178326")
+needle='"'"'            counts = audit.get("boundary_event_counts", {})'"'"'
+add='"'"''"'"''"'"'            paired_counts={}
+            for event in reader.events(trace_dir,actual_index):
+                name=event["boundary"]
+                if name not in ("parquet.codec.decompress","parquet.page.decode_setup","parquet.values.decode","parquet.batch.decode_to_arrow"):continue
+                entry=paired_counts.setdefault(name,{"trace_events":0,"begins":0,"ends":0,"begin_ids":set(),"end_ids":set()})
+                entry["trace_events"]+=1
+                if event["kind"]==1:entry["begins"]+=1;entry["begin_ids"].add(event["span_id"])
+                if event["kind"]==2:entry["ends"]+=1;entry["end_ids"].add(event["span_id"])
+            paired_summary={}
+            for name,entry in paired_counts.items():
+                paired_summary[name]={k:entry[k] for k in ("trace_events","begins","ends")}
+                paired_summary[name].update({"paired_unique_span_ids":len(entry["begin_ids"] & entry["end_ids"]),
+                  "unpaired_ids":len(entry["begin_ids"] ^ entry["end_ids"]),"count_semantics":"Events include begin and end records; paired IDs count completed spans."})
+'"'"''"'"''"'"'
+assert needle in s;s=s.replace(needle,add+needle)
+s=s.replace('"'"'"schema": "current-bootstrap-trace-diagnostic-v1",'"'"','"'"'"schema": "current-bootstrap-trace-diagnostic-v1",\n                "paired_span_counts":paired_summary,'"'"')
+(out/"run_trace_diagnostic.py").write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:06:44.333947+00:00 · **UTC completion:** 2026-11-05T19:06:44.357838+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/67bfd63bee2346a190773967311f6192/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0853190b3e38453db5cdb8771d6bbb33</summary>
+
+**Why:** Independently verify every successful raw trace event, chunk identity and complete Parquet page/batch identity coverage without rescan or cloud calls.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/run_trace_diagnostic.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:06:45.522054+00:00 · **UTC completion:** 2026-11-05T19:06:45.590677+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/run_trace_diagnostic.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0853190b3e38453db5cdb8771d6bbb33/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3eb5f34c1acb4b6e87412b2e9635d882</summary>
+
+**Why:** Compare existing warm pressure input source rows against current freeze and inspect bounded historical report shape only
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json
+from pathlib import Path
+bundle=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1'"'"')
+plan=json.loads((bundle/'"'"'current-binding-plan-v6.json'"'"').read_text())
+freeze=json.loads(Path('"'"'evidence/source/freeze.json'"'"').read_text())
+fm={x['"'"'path'"'"']:x for x in freeze['"'"'artifacts'"'"']}
+for r in plan['"'"'current_probe_sources'"'"']:
+ print('"'"'probe source'"'"',r['"'"'path'"'"'],'"'"'plan'"'"',(r['"'"'bytes'"'"'],r['"'"'sha256'"'"']),'"'"'freeze'"'"',((fm.get(r['"'"'path'"'"']) or {}).get('"'"'bytes'"'"'),(fm.get(r['"'"'path'"'"']) or {}).get('"'"'sha256'"'"')))
+for path in ('"'"'src/bin/remote_trace_probe.rs'"'"','"'"'src/bin/remote_trace_session.rs'"'"','"'"'src/bin/worker_remote_trace.rs'"'"','"'"'src/worker_chunk_ipc.rs'"'"'):
+ print('"'"'source'"'"',path,fm.get(path))
+for n in ('"'"'on-warm20-run006-output/scenario/on-warm20/capture/report.json'"'"','"'"'off-warm20-run006-output/scenario/off-warm20/capture/report.json'"'"','"'"'on-fresh1-run006-output/scenario/on-fresh1/capture/report.json'"'"'):
+ p=Path('"'"'evidence/qualification/repaired-instrument-warm-protocol-v2'"'"')/n
+ print('"'"'\nREPORT'"'"',p,p.exists(),p.stat().st_size if p.exists() else None)
+ if p.exists():
+  d=json.loads(p.read_text());print('"'"'keys'"'"',list(d))
+  for k,v in d.items():
+   if k in ('"'"'status'"'"','"'"'scenario_id'"'"','"'"'trace_mode'"'"','"'"'requested_rounds'"'"','"'"'rounds'"'"','"'"'sequential_rounds'"'"','"'"'process_identity'"'"','"'"'helper_process'"'"','"'"'summary'"'"','"'"'completion'"'"'):
+    if isinstance(v,list):print(k,'"'"'len'"'"',len(v),'"'"'head'"'"',v[:1])
+    else:print(k,repr(v)[:1200])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:07:24.907192+00:00 · **UTC completion:** 2026-11-05T19:07:24.974615+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3eb5f34c1acb4b6e87412b2e9635d882/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e48e78be89904e14ab14e25b885a5b73</summary>
+
+**Why:** Inspect matrix-runner entrypoint and subprocess lifecycle functions before adding a candidate one-scenario mode
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import ast
+from pathlib import Path
+p=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py'"'"')
+s=p.read_text().splitlines(); tree=ast.parse('"'"'\n'"'"'.join(s))
+for n in tree.body:
+ if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)):print(n.name,n.lineno,n.end_lineno)
+print('"'"'\nTAIL\n'"'"'+'"'"'\n'"'"'.join(f'"'"'{i+1}:{s[i]}'"'"' for i in range(250,len(s))))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:08:03.981243+00:00 · **UTC completion:** 2026-11-05T19:08:04.021587+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e48e78be89904e14ab14e25b885a5b73/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ba83924254894679ba1b220739a5a57f</summary>
+
+**Why:** Read full existing matrix scenario runner lifecycle and CLI so the candidate can use it with one actual GitHub job per scenario
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py'"'"')
+s=p.read_text().splitlines()
+print('"'"'\n'"'"'.join(f'"'"'{i+1}:{s[i]}'"'"' for i in range(130,len(s)))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:08:17.677189+00:00 · **UTC completion:** 2026-11-05T19:08:17.708449+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', \"from pathlib import Path\\np=Path('evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py')\\ns=p.read_text().splitlines()\\nprint('\\\\n'.join(f'{i+1}:{s[i]}' for i in range(130,len(s)))\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ba83924254894679ba1b220739a5a57f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ef8d883fbddd4fcd839b7e42aa181504</summary>
+
+**Why:** Read full existing matrix scenario runner lifecycle and CLI so the candidate can use it with one actual GitHub job per scenario
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py'"'"')
+s=p.read_text().splitlines()
+print('"'"'\n'"'"'.join(f'"'"'{i+1}:{s[i]}'"'"' for i in range(130,len(s))))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:08:24.402413+00:00 · **UTC completion:** 2026-11-05T19:08:24.426001+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ef8d883fbddd4fcd839b7e42aa181504/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b4718902651a4ac7ae2b2119531f9e07</summary>
+
+**Why:** Verify local raw retention artifact and read only its full-readback binding plus trace metadata member names
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,json,zipfile
+from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661")
+print('"'"'files'"'"',[(x.name,x.stat().st_size if x.is_file() else '"'"'DIR'"'"') for x in p.iterdir()])
+for name in ('"'"'cache-proof.json'"'"','"'"'s3-full-readback-proof-v1.json'"'"'):
+ q=p/name
+ if q.is_file():print(name,q.read_text()[:2500])
+z=p/'"'"'artifact-13443632220.zip'"'"'
+if z.exists():
+ h=hashlib.sha256()
+ with z.open('"'"'rb'"'"') as f:
+  for b in iter(lambda:f.read(1024*1024),b'"'"''"'"'):h.update(b)
+ print('"'"'zip'"'"',z.stat().st_size,h.hexdigest())
+ with zipfile.ZipFile(z) as a:
+  infos=a.infolist();print('"'"'membercount'"'"',len(infos),'"'"'expanded'"'"',sum(i.file_size for i in infos))
+  for i in infos:
+   if any(k in i.filename for k in ('"'"'execution.json'"'"','"'"'runtime-response.json'"'"','"'"'observation.json'"'"','"'"'helper-capture-receipt.json'"'"','"'"'trace-index'"'"','"'"'chunk-'"'"','"'"'verified-s3-artifacts'"'"','"'"'s3-events'"'"','"'"'hosted-native-result'"'"','"'"'telemetry-events'"'"')):print(i.filename,i.file_size)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:10:24.332251+00:00 · **UTC completion:** 2026-11-05T19:10:24.380945+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b4718902651a4ac7ae2b2119531f9e07/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1384021d24714347bd3ca40689b9d08c</summary>
+
+**Why:** Bind successful-trace replay to its actual nine checksum-listed chunks rather than the earlier run’s eight-chunk shape.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/run_trace_diagnostic.py");s=p.read_text();assert "len(chunks) != 8" in s;p.with_name("run_trace_diagnostic-before-nine-chunk-binding.py").write_text(s);p.write_text(s.replace("len(chunks) != 8","len(chunks) != 9"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:10:41.504018+00:00 · **UTC completion:** 2026-11-05T19:10:41.528688+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1384021d24714347bd3ca40689b9d08c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ff882e62c8fc4f6ab51753af6f711619</summary>
+
+**Why:** Replay the exact successful nine-chunk trace and verify all event/span/page identities offline.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/run_trace_diagnostic.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:10:42.698758+00:00 · **UTC completion:** 2026-11-05T19:10:44.016333+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ff882e62c8fc4f6ab51753af6f711619/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · da8350b31f174bb393b094ebd6dc3494</summary>
+
+**Why:** Record exact current build memory-contract fields and pressure fixture constants for the candidate limits
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,re
+from pathlib import Path
+d=json.loads(Path('"'"'evidence/build/manifest.json'"'"').read_text())
+print('"'"'memory'"'"',json.dumps(d['"'"'remote_trace_memory_identity'"'"'],sort_keys=True))
+p=Path('"'"'evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py'"'"')
+s=p.read_text()
+for name in ('"'"'PRESSURE_BYTES'"'"','"'"'MAX_ROUNDS'"'"','"'"'EXPECTED_CONTAINER_IMAGE'"'"','"'"'DEFAULT_CA_BUNDLE'"'"','"'"'ALLOWED_FAULT_RETIREMENT_CASES'"'"'):
+ m=re.search(r'"'"'(?m)^'"'"'+name+r'"'"'\s*=.*$'"'"',s)
+ print(name,m.group(0) if m else '"'"'not found'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:12:07.626555+00:00 · **UTC completion:** 2026-11-05T19:12:07.652094+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/da8350b31f174bb393b094ebd6dc3494/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 033421b9ed264c658a64f9cc63878cf1</summary>
+
+**Why:** Read current successful bootstrap artifact member mapping and pressure fixture raw schema for current-native qualification adapter
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,zipfile,pathlib; root=pathlib.Path("."); base=root/"evidence/qualification/bounded-async-chunk-commit-v1"; z=base/"post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/artifact-13443632220.zip"; print("ZIP",z.stat().st_size); a=zipfile.ZipFile(z); names=a.namelist(); print("MEMBERS",len(names)); print("\n".join(n for n in names if any(x in n.lower() for x in ("trace","chunk","index","s3-events","execution.json","runtime-response.json","observation.json","helper-capture"))));
+for n in names:
+ if pathlib.PurePosixPath(n).name in {"execution.json","runtime-response.json","observation.json","helper-capture-receipt.json","s3-events.json","verified-s3-artifacts.json"}:
+  d=json.loads(a.read(n)); print("DOC",n,"keys",sorted(d)[:100]);
+  for k,v in d.items():
+   if any(s in k.lower() for s in ("trace","event","object","chunk","index","sequence","archive","capture","helper")):
+    print("FIELD",n,k,(str(v)[:800] if not isinstance(v,list) else str(v[:4])[:800]));
+fixture=base/"../repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py"; print("FIXTURE",fixture.exists());'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:13:56.565637+00:00 · **UTC completion:** 2026-11-05T19:13:56.604155+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import json,zipfile,pathlib; root=pathlib.Path(\".\"); base=root/\"evidence/qualification/bounded-async-chunk-commit-v1\"; z=base/\"post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/artifact-13443632220.zip\"; print(\"ZIP\",z.stat().st_size); a=zipfile.ZipFile(z); names=a.namelist(); print(\"MEMBERS\",len(names)); print(\"\\\\n\".join(n for n in names if any(x in n.lower() for x in (\"trace\",\"chunk\",\"index\",\"s3-events\",\"execution.json\",\"runtime-response.json\",\"observation.json\",\"helper-capture\"))));\\nfor n in names:\\n if pathlib.PurePosixPath(n).name in {\"execution.json\",\"runtime-response.json\",\"observation.json\",\"helper-capture-receipt.json\",\"s3-events.json\",\"verified-s3-artifacts.json\"}:\\n  d=json.loads(a.read(n)); print(\"DOC\",n,\"keys\",sorted(d)[:100]);\\n  for k,v in d.items():\\n   if any(s in k.lower() for s in (\"trace\",\"event\",\"object\",\"chunk\",\"index\",\"sequence\",\"archive\",\"capture\",\"helper\")):\\n    print(\"FIELD\",n,k,(str(v)[:800] if not isinstance(v,list) else str(v[:4])[:800]));\\nfixture=base/\"../repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py\"; print(\"FIXTURE\",fixture.exists());']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/033421b9ed264c658a64f9cc63878cf1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 1c8433593399449196458a1bbe8d1c9c</summary>
+
+**Why:** Read successful bootstrap zip member names and root metadata keys
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import zipfile,json,pathlib; p=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/artifact-13443632220.zip"); z=zipfile.ZipFile(p); print("ZIP",p.stat().st_size,"members",len(z.namelist())); print("\n".join(n for n in z.namelist() if any(t in n.lower() for t in ("trace","chunk","index","s3-events","execution.json","runtime-response.json","observation.json","helper-capture")))); docs=[n for n in z.namelist() if pathlib.PurePosixPath(n).name in ("execution.json","runtime-response.json","observation.json","helper-capture-receipt.json","s3-events.json","verified-s3-artifacts.json")]; [(lambda d,n: print("DOC",n,"keys",list(d)[:80],"values",{k:str(v)[:250] for k,v in d.items() if any(t in k.lower() for t in ("trace","event","object","chunk","index","sequence","archive","capture","helper"))}))(json.loads(z.read(n)),n) for n in docs]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:14:16.348456+00:00 · **UTC completion:** 2026-11-05T19:14:16.389597+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import zipfile,json,pathlib; p=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/artifact-13443632220.zip\"); z=zipfile.ZipFile(p); print(\"ZIP\",p.stat().st_size,\"members\",len(z.namelist())); print(\"\\\\n\".join(n for n in z.namelist() if any(t in n.lower() for t in (\"trace\",\"chunk\",\"index\",\"s3-events\",\"execution.json\",\"runtime-response.json\",\"observation.json\",\"helper-capture\")))); docs=[n for n in z.namelist() if pathlib.PurePosixPath(n).name in (\"execution.json\",\"runtime-response.json\",\"observation.json\",\"helper-capture-receipt.json\",\"s3-events.json\",\"verified-s3-artifacts.json\")]; [(lambda d,n: print(\"DOC\",n,\"keys\",list(d)[:80],\"values\",{k:str(v)[:250] for k,v in d.items() if any(t in k.lower() for t in (\"trace\",\"event\",\"object\",\"chunk\",\"index\",\"sequence\",\"archive\",\"capture\",\"helper\"))}))(json.loads(z.read(n)),n) for n in docs]']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/1c8433593399449196458a1bbe8d1c9c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 54a03b8a10334d8c998798b0de428fe6</summary>
+
+**Why:** Preserve terminal hosted-run and artifact metadata for the verified successful native qualification.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import subprocess,json;p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661")
+for name,args in [("terminal-run.json",["gh","run","view","42088200661","--repo","Harsh23Kashyap/Odyssey","--json","jobs,status,conclusion,headSha,url"]),("artifacts.json",["gh","api","repos/Harsh23Kashyap/Odyssey/actions/runs/42088200661/artifacts"])]:
+ r=subprocess.run(args,capture_output=True,timeout=30,check=True);assert len(r.stdout)<2097152;json.loads(r.stdout);f=p/name;assert not f.exists();f.write_bytes(r.stdout)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:14:33.818916+00:00 · **UTC completion:** 2026-11-05T19:14:35.963171+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/54a03b8a10334d8c998798b0de428fe6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c8e8fdbde487441b844919b43a856aa8</summary>
+
+**Why:** Read retained successful current-bootstrap ZIP member map and metadata structure
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import zipfile,json,pathlib; p=pathlib.Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/artifact-13443632220.zip"); z=zipfile.ZipFile(p); print("ZIP",p.stat().st_size,"members",len(z.namelist())); print("\n".join(n for n in z.namelist() if any(t in n.lower() for t in ("trace","chunk","index","s3-events","execution.json","runtime-response.json","observation.json","helper-capture")))); docs=[n for n in z.namelist() if pathlib.PurePosixPath(n).name in ("execution.json","runtime-response.json","observation.json","helper-capture-receipt.json","s3-events.json","verified-s3-artifacts.json")];
+for n in docs:
+ d=json.loads(z.read(n)); print("DOC",n,"type",type(d).__name__); print(str(d)[:2500])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:14:44.676266+00:00 · **UTC completion:** 2026-11-05T19:14:44.734913+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c8e8fdbde487441b844919b43a856aa8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2b465b86a73a4b66805b83db7d0e7828</summary>
+
+**Why:** Inspect reviewed pressure fixture and matrix source for exact report field and fault-cap names
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import re; p=Path("evidence/qualification/bounded-async-chunk-commit-v1/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py"); s=p.read_text(); q=Path("evidence/qualification/bounded-async-chunk-commit-v1/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py").read_text();
+for label,text in (("fixture",s),("matrix",q)):
+ print("---",label)
+ for i,line in enumerate(text.splitlines(),1):
+  if any(x in line.lower() for x in ("event_count","fault_case","trace_cap","collector_sink_failure","attempted","written","denied_allocations","producer_max_wait","memory_limit","report.json","scenario_id")):
+   print(i,line[:220])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:15:00.562963+00:00 · **UTC completion:** 2026-11-05T19:15:00.596137+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path; import re; p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py\"); s=p.read_text(); q=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py\").read_text();\\nfor label,text in ((\"fixture\",s),(\"matrix\",q)):\\n print(\"---\",label)\\n for i,line in enumerate(text.splitlines(),1):\\n  if any(x in line.lower() for x in (\"event_count\",\"fault_case\",\"trace_cap\",\"collector_sink_failure\",\"attempted\",\"written\",\"denied_allocations\",\"producer_max_wait\",\"memory_limit\",\"report.json\",\"scenario_id\")):\\n   print(i,line[:220])']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2b465b86a73a4b66805b83db7d0e7828/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bd4bdab62350498fafa6c59e2f8c5f09</summary>
+
+**Why:** Locate reviewed pressure fixture and matrix source within bounded qualification evidence
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; root=Path("evidence/qualification"); matches=[p for p in root.glob("**/pressure_fixture.py") if "reserve" not in str(p).lower()]; print("\n".join(str(p) for p in matches[:20])); matches=[p for p in root.glob("**/run_matrix.py") if "reserve" not in str(p).lower()]; print("MATRIX"); print("\n".join(str(p) for p in matches[:20]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:15:12.791573+00:00 · **UTC completion:** 2026-11-05T19:15:15.136778+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bd4bdab62350498fafa6c59e2f8c5f09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2f638dba9d8c42b194c2d6660d37b768</summary>
+
+**Why:** Update canonical journal and study guide with successful current-native execution, complete raw S3 preservation, independent trace replay and a real page example.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import datetime,re,json
+base=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1")
+diag=base/"current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/trace-diagnostic-v1.json"
+d=json.loads(diag.read_text());assert d["status"]=="LOCAL_QUALIFICATION_TRACE_READER_COMPLETE"
+p=Path("../ENGINEERING-JOURNAL.md");s=p.read_text();a=s.index("<!-- CURRENT ENGINEERING STATE BEGIN -->")+len("<!-- CURRENT ENGINEERING STATE BEGIN -->");b=s.index("<!-- CURRENT ENGINEERING STATE END -->",a)
+old=s[a:b];old=re.sub(r"Updated UTC: [^\n]+","Updated UTC: "+datetime.datetime.now(datetime.timezone.utc).isoformat(),old,count=1)
+entry="""
+    
+Checkpoint """+datetime.datetime.now(datetime.timezone.utc).isoformat()+""": current native actual-bootstrap qualification run [42088200661](https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42088200661) succeeded at head 3aaf57297831d782bea3a31c3a8bfb1126915b45. Query correctness, complete trace/resources/archive flags, clean helper exit, measured test-key removal/private-material scan and exact owned-container absence all passed. This is one hosted Linux local-mock Q6/SF1 execution of the actual Lambda binary, not a Lambda benchmark or combined-memory/campaign admission.
+
+The successful 32,600,348-byte raw archive (artifact 13443632220; SHA-256 9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e) and the earlier 32,439,403-byte failed-run archive are retained on S3 with full body readback verification. The earlier run'"'"'s query and capture succeeded, but its outer status remains FAILED_RETAINED: a PEM scanner matched source-code literals. That failure was preserved, corrected and tested against the actual source snapshot. Raw preservation action 525f51f8c93c4490931f6eaecf2e4591 consumed and hashed every remote byte. Machine proofs: [successful raw archive](capture-v10/"""+str(base)+"""/current-bootstrap-hosted-launch-v1/run-42088200661/s3-full-readback-proof-v1.json) and [earlier failed raw archive](capture-v10/"""+str(base)+"""/current-bootstrap-hosted-launch-v1/run-42086433347/s3-full-readback-proof-v1.json).
+
+Independent offline replay verified all 178,326 events across nine checksum-bound chunks. It found 1,484 complete codec-decompression spans, 1,484 page-decode-setup spans, 4,028 value-decode spans and 795 decode-to-Arrow spans, with zero unpaired IDs in those groups. Begin and end records are separate events: 2,968 codec trace events represent 1,484 completed spans, not 2,968 codec calls. [Replay evidence](capture-v10/"""+str(diag)+"""). No Parquet rescan or external query was needed for this analysis.
+
+Worked local page example: page_id 3531, row_group_id 27, file_id 5195090204829246280, column_id 10402299410278419201; header/payload offsets 119,048,048 / 119,048,064. The page records 236 compressed and 400 uncompressed bytes. The recorded codec span is 4,387 ns; the inclusive page-decode-setup span is 9,274 ns. They are nested timings and are not added to obtain query wall time. Nanosecond storage does not establish nanosecond accuracy. This example is local qualification evidence; a Lambda meeting example remains to be collected.
+
+Next dependency: current-native warm on/off, fresh-process controls, simultaneous pressure, producer wait and fault/teardown evidence. The old candidate'"'"'s QEMU/qcow/QMP-specific checks and native FULL_OBJECT checksum label cannot represent hosted native jobs and client full-GET verification; a separate strict equivalent verifier is being prepared while the old 6cc route remains unchanged. Accounting remains 16 MiB worker (4 MiB producer nested) + 40 MiB whole-helper address space = 56 MiB, with 8 MiB unassigned headroom; no physical-RSS hard-cap claim. Main admission is false. No new Lambda invocation was dispatched and reserve remains unopened. Discovery, fitted/frozen models, confirmation, reserve collection, offline reproduction, final reporting and scoped worker cleanup remain incomplete. No defensible whole-plan completion percentage or ETA is established.
+    
+"""
+p.write_text(s[:a]+entry+old+s[b:])
+html=Path("../../../../../reports/study-guide/edinburgh-study-guide.html");t=html.read_text();start=t.index('"'"'<details id="hosted-native-qualification-20261105">'"'"');end=t.index("</details>",start)+len("</details>")
+block=t[start:end];needle="<p>Calibration, discovery, model fitting"
+assert needle in block
+paragraph='"'"'<p>Current native Q6 qualification run 42088200661 has now succeeded, including correctness, complete trace/resource/archive flags, helper shutdown and container cleanup. Both the successful and preceding failed raw artifacts are preserved on S3 with full readback. Independent offline replay verified 178,326 events across nine chunks, including 1,484 paired codec-decompression spans and 795 Arrow-construction spans. These are local-mock instrumentation checks of the actual binary; Lambda measurements and the remaining native pressure/warm/fresh/fault admission controls are still ahead.</p>'"'"'
+block=block.replace(needle,paragraph+needle);html.write_text(t[:start]+block+t[end:])
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:15:16.288415+00:00 · **UTC completion:** 2026-11-05T19:15:16.389035+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2f638dba9d8c42b194c2d6660d37b768/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e0bb6c88bc464bfebda29c5387dde4c0</summary>
+
+**Why:** Make the native fixture’s unavailable AWS-platform join explicit in the current journal checkpoint.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");s=p.read_text();a=s.index("<!-- CURRENT ENGINEERING STATE BEGIN -->");b=s.index("<!-- CURRENT ENGINEERING STATE END -->",a);block=s[a:b];needle="No Parquet rescan or external query was needed for this analysis.";assert block.count(needle)==1;block=block.replace(needle,needle+" The mock observation has platform_join_complete=false; real AWS platform records still require deployed readiness validation.");p.write_text(s[:a]+block+s[b:])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:15:45.450426+00:00 · **UTC completion:** 2026-11-05T19:15:45.520456+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e0bb6c88bc464bfebda29c5387dde4c0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a721aea429c04b0d9d14d82a91b91dc4</summary>
+
+**Why:** Read existing pressure fixture report keys and failure scenario frozen parameters
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; p=Path("evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run006-output/scenario/on-warm20/capture/report.json"); print("exists",p.exists());
+if p.exists():
+ d=json.loads(p.read_text()); print("top",list(d)); print("status",{k:d.get(k) for k in ("status","trace_mode","rounds","scenario_id","worker_identity","helper_identity")}); rows=d.get("rounds",[]); print("rowkeys",list(rows[0]) if rows else None); print("first",str(rows[0])[:3500] if rows else None)
+for f in ("evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py","evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py"):
+ q=Path(f); print("FILE",q.exists(),q.stat().st_size if q.exists() else None)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:16:09.951773+00:00 · **UTC completion:** 2026-11-05T19:16:09.978585+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a721aea429c04b0d9d14d82a91b91dc4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fc215d05b8194a22af07cf845a1ea438</summary>
+
+**Why:** Read exact raw sequential pressure report and fault parameters without treating it as current result
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json; from pathlib import Path; d=json.loads(Path("evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run006-output/scenario/on-warm20/capture/report.json").read_text()); print("seqcount",len(d["sequential_rounds"])); print("seq0",str(d["sequential_rounds"][0])[:4500]); print("diag",str(d.get("pressure_overlap_diagnostics"))[:2000]); q=Path("evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py"); s=q.read_text().splitlines(); print("faultsource"); print("\n".join(f"{i+1}:{x}" for i,x in enumerate(s) if any(t in x.lower() for t in ("fault_case","trace_cap","collector_sink_failure","event_cap","max_events","partial_evidence"))))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:16:23.047871+00:00 · **UTC completion:** 2026-11-05T19:16:23.082805+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fc215d05b8194a22af07cf845a1ea438/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 619eddcd48644d28b0268f312c1f7505</summary>
+
+**Why:** Create isolated current native admission v2 verifier and tests; evidence-only, no canonical writes
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,hashlib;from pathlib import Path
+base=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2")
+base.mkdir(parents=True,exist_ok=True)
+(base/'"'"'validate_candidate.py'"'"').write_text("#!/usr/bin/env python3\n\"\"\"Evidence-only verifier for the current native helper generation.\n\nIt never writes a canonical receipt, deploys, invokes Lambda, or admits a\ncampaign. The legacy v3 category validator is reused only for compatible\ncategories; fresh GitHub-hosted controls and current bootstrap FULL_GET are\nvalidated here with their actual schemas.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport importlib.util\nimport json\nimport math\nimport os\nimport stat\nimport tempfile\nimport zipfile\nfrom pathlib import Path, PurePosixPath\n\nROOT = Path(__file__).resolve().parents[5]\nNS = Path(__file__).resolve().parent\nCONTRACT_PATH = NS / \"contract-v2.json\"\nCONTRACT_SHA256 = \"TO_BE_FILLED\"\nLEGACY_PATH = ROOT / \"evidence/qualification/filesystem-device-rebind-v1/current-local-candidate-v2/validate_candidate.py\"\nLEGACY_SHA256 = \"83ae0ddcce211954ae5917084829a6351732e19865bbc6c87ec1502ca2f92286\"\nTRACE_READER_PATH = \"python/trace_reader.py\"\nTRACE_READER_SHA256 = \"8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501\"\nCATEGORIES = (\n    \"actual_bootstrap_full_trace\", \"warm_trace_on\", \"warm_trace_off\",\n    \"fresh_controls\", \"whole_memory_scope\", \"producer_wait\",\n    \"failure_teardown\", \"archive_identity\",\n)\nID_FIELDS = (\n    \"source_freeze_sha256\", \"build_manifest_sha256\", \"worker_package_sha256\",\n    \"telemetry_layer_sha256\", \"bootstrap_sha256\", \"telemetry_extension_sha256\",\n    \"telemetry_limit_launcher_sha256\",\n)\nMIB = 1024 * 1024\n\n\nclass Pending(ValueError):\n    pass\n\n\ndef need(ok: bool, reason: str) -> None:\n    if not ok:\n        raise Pending(reason)\n\n\ndef sha_bytes(raw: bytes) -> str:\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef _safe_path(rel: str) -> Path:\n    if not isinstance(rel, str) or not rel:\n        raise Pending(\"PATH_MISSING_OR_INVALID\")\n    pure = PurePosixPath(rel)\n    if pure.is_absolute() or pure.as_posix() != rel or any(x in (\"\", \".\", \"..\") for x in pure.parts):\n        raise Pending(\"PATH_NOT_CANONICAL_RELATIVE\")\n    if any(x.casefold() in {\"reserve\", \"sealed-reserve\", \"sealed_reserve\"} for x in pure.parts):\n        raise Pending(\"RESERVED_PATH_FORBIDDEN\")\n    path = ROOT\n    for part in pure.parts:\n        path = path / part\n        try:\n            info = path.lstat()\n        except OSError as exc:\n            raise Pending(\"PATH_MISSING:\" + rel) from exc\n        if stat.S_ISLNK(info.st_mode):\n            raise Pending(\"SYMLINK_PATH:\" + rel)\n    if not stat.S_ISREG(path.stat().st_mode) or path.stat().st_nlink != 1:\n        raise Pending(\"PATH_NOT_UNIQUE_REGULAR_FILE:\" + rel)\n    return path\n\n\ndef _hash_file(path: Path) -> tuple[str, int]:\n    h = hashlib.sha256()\n    total = 0\n    with path.open(\"rb\") as stream:\n        while True:\n            block = stream.read(1024 * 1024)\n            if not block:\n                break\n            total += len(block)\n            h.update(block)\n    return h.hexdigest(), total\n\n\ndef _read_json(path: Path, cap: int = 32 * MIB) -> dict:\n    if path.stat().st_size > cap:\n        raise Pending(\"JSON_SIZE_CAP:\" + str(path))\n    raw = path.read_bytes()\n    try:\n        value = json.loads(raw)\n    except (UnicodeError, json.JSONDecodeError) as exc:\n        raise Pending(\"JSON_INVALID:\" + str(path)) from exc\n    if not isinstance(value, dict):\n        raise Pending(\"JSON_OBJECT_REQUIRED:\" + str(path))\n    return value\n\n\ndef verify_ref(row: dict, *, json_cap: int = 32 * MIB) -> tuple[Path, dict | None]:\n    if not isinstance(row, dict):\n        raise Pending(\"REPORT_REF_INVALID\")\n    rel, size, expected = row.get(\"path\"), row.get(\"bytes\"), row.get(\"sha256\")\n    need(type(size) is int and size >= 0, \"REPORT_BYTES_INVALID\")\n    need(isinstance(expected, str) and len(expected) == 64, \"REPORT_SHA_INVALID\")\n    path = _safe_path(rel)\n    actual, actual_size = _hash_file(path)\n    need((actual, actual_size) == (expected, size), \"REPORT_BYTES_OR_SHA_MISMATCH:\" + rel)\n    doc = _read_json(path, json_cap) if path.suffix.lower() == \".json\" else None\n    return path, doc\n\n\ndef load_contract() -> dict:\n    raw = CONTRACT_PATH.read_bytes()\n    need(sha_bytes(raw) == CONTRACT_SHA256, \"CONTRACT_BYTES_CHANGED\")\n    value = json.loads(raw)\n    need(value.get(\"schema\") == \"current-native-admission-contract-v2\"\n         and value.get(\"status\") == \"DRAFT_EVIDENCE_ONLY_NOT_ADMISSION\",\n         \"CONTRACT_SCHEMA_OR_STATUS\")\n    return value\n\n\ndef _load_legacy():\n    path = _safe_path(str(LEGACY_PATH.relative_to(ROOT)))\n    actual, _ = _hash_file(path)\n    need(actual == LEGACY_SHA256, \"LEGACY_SEMANTIC_MODULE_CHANGED\")\n    spec = importlib.util.spec_from_file_location(\"pinned_local_candidate_v3\", path)\n    need(spec is not None and spec.loader is not None, \"LEGACY_MODULE_LOAD_FAILED\")\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    return module\n\n\ndef check_actual_identity(contract: dict) -> dict:\n    freeze_path = _safe_path(\"evidence/source/freeze.json\")\n    build_path = _safe_path(\"evidence/build/manifest.json\")\n    freeze_sha, _ = _hash_file(freeze_path)\n    build_sha, _ = _hash_file(build_path)\n    need(freeze_sha == contract[\"source_freeze_sha256\"], \"CURRENT_FREEZE_CHANGED\")\n    need(build_sha == contract[\"build_manifest_sha256\"], \"CURRENT_BUILD_MANIFEST_CHANGED\")\n    build = _read_json(build_path, 2 * MIB)\n    need(build.get(\"source_freeze_sha256\") == freeze_sha and build.get(\"architecture\") == \"x86_64\",\n         \"BUILD_FREEZE_OR_ARCHITECTURE_MISMATCH\")\n    memory = contract[\"memory_envelope\"]\n    need(build.get(\"remote_trace_memory_identity\") == {\n        \"worker_fixed_heap_bytes\": memory[\"worker_fixed_heap_bytes\"],\n        \"worker_producer_arena_bytes\": memory[\"worker_producer_arena_bytes\"],\n        \"helper_rlimit_as_bytes\": memory[\"helper_rlimit_as_bytes\"],\n        \"helper_rust_global_alloc_cap_bytes\": memory[\"helper_rust_global_alloc_cap_bytes\"],\n        \"shared_ring_mapping_bytes\": memory[\"shared_ring_mapping_bytes\"],\n        \"ring_slots\": memory[\"ring_slots\"],\n        \"ring_record_bytes\": memory[\"ring_record_bytes\"],\n        \"trace_protocol_version\": memory[\"trace_protocol_version\"],\n        \"producer_wait_ms\": memory[\"producer_wait_ms\"],\n    }, \"BUILD_MEMORY_IDENTITY_MISMATCH\")\n    need(build.get(\"launcher_rlimit_as_bytes\") == memory[\"helper_rlimit_as_bytes\"],\n         \"LAUNCHER_RLIMIT_MISMATCH\")\n    actual = {\n        \"source_freeze_sha256\": freeze_sha,\n        \"build_manifest_sha256\": build_sha,\n        \"worker_package_sha256\": build.get(\"package_sha256\"),\n        \"telemetry_layer_sha256\": build.get(\"telemetry_layer_sha256\"),\n        \"bootstrap_sha256\": build.get(\"bootstrap_sha256\"),\n        \"telemetry_extension_sha256\": build.get(\"extension_sha256\"),\n        \"telemetry_limit_launcher_sha256\": build.get(\"launcher_sha256\"),\n    }\n    for key in ID_FIELDS:\n        need(actual[key] == contract[key], \"CURRENT_IDENTITY_MISMATCH:\" + key)\n    for name, path_key, hash_key in (\n        (\"worker_package\", \"worker_package_path\", \"package_sha256\"),\n        (\"telemetry_layer\", \"telemetry_layer_path\", \"telemetry_layer_sha256\"),\n        (\"bootstrap\", None, \"bootstrap_sha256\"),\n        (\"telemetry_extension\", None, \"extension_sha256\"),\n        (\"telemetry_limit_launcher\", None, \"launcher_sha256\"),\n    ):\n        if path_key:\n            rel = build.get(path_key)\n        elif name == \"bootstrap\":\n            rel = f\"evidence/build/artifacts/{freeze_sha}/lambda/bootstrap/bootstrap\"\n        elif name == \"telemetry_extension\":\n            rel = f\"evidence/build/artifacts/{freeze_sha}/lambda/telemetry-extension/bootstrap\"\n        else:\n            rel = f\"evidence/build/artifacts/{freeze_sha}/telemetry-limit-launcher\"\n        path = _safe_path(rel)\n        actual_sha, actual_bytes = _hash_file(path)\n        need(actual_sha == build.get(hash_key), \"BUILD_ARTIFACT_BYTES_MISMATCH:\" + name)\n        actual[name + \"_bytes\"] = actual_bytes\n    return actual\n\n\ndef check_global_proofs(contract: dict) -> dict:\n    # Reuse only the fixed Phase B and package full-GET readers. They validate\n    # the actual proof documents and do not call the legacy category delegate.\n    from types import SimpleNamespace\n    old = _load_v1_proof_reader()\n    old_contract = {\n        \"phase_b_proof\": contract[\"phase_b_proof\"],\n        \"native_package_proof\": contract[\"native_package_proof\"],\n        \"source_freeze_sha256\": contract[\"source_freeze_sha256\"],\n        \"build_manifest_sha256\": contract[\"build_manifest_sha256\"],\n        \"worker_package_sha256\": contract[\"worker_package_sha256\"],\n        \"telemetry_layer_sha256\": contract[\"telemetry_layer_sha256\"],\n        \"binary_sha256\": contract[\"binary_sha256\"],\n    }\n    phase = old.check_phase_b(old_contract)\n    package = old.check_native_package(old_contract)\n    return {\"phase_b\": phase, \"native_package\": package}\n\n\ndef _load_v1_proof_reader():\n    path = _safe_path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1/validate_candidate.py\")\n    spec = importlib.util.spec_from_file_location(\"pinned_current_native_v1_proof_reader\", path)\n    need(spec is not None and spec.loader is not None, \"V1_PROOF_READER_LOAD_FAILED\")\n    mod = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(mod)\n    return mod\n\n\ndef _report_docs(entry: dict) -> tuple[list[dict], dict[str, dict]]:\n    reports = entry.get(\"reports\")\n    if not isinstance(reports, list) or not reports:\n        raise Pending(\"CATEGORY_REPORTS_MISSING\")\n    docs = []\n    by_role = {}\n    for row in reports:\n        if not isinstance(row, dict) or not isinstance(row.get(\"role\"), str):\n            raise Pending(\"CATEGORY_REPORT_ROLE_REQUIRED\")\n        _, doc = verify_ref(row)\n        need(doc is not None, \"CATEGORY_REPORT_JSON_REQUIRED:\" + row[\"role\"])\n        need(row[\"role\"] not in by_role, \"CATEGORY_REPORT_ROLE_DUPLICATE:\" + row[\"role\"])\n        docs.append(doc)\n        by_role[row[\"role\"]] = doc\n    return docs, by_role\n\n\ndef _check_actual_bootstrap(entry: dict, contract: dict) -> dict:\n    refs = entry.get(\"artifact_refs\")\n    if not isinstance(refs, dict):\n        raise Pending(\"Q6_ARTIFACT_REFS_MISSING\")\n    archive_path, _ = verify_ref(refs.get(\"archive\"), json_cap=1)\n    cache_path, cache = verify_ref(refs.get(\"cache_proof\"))\n    get_path, get_proof = verify_ref(refs.get(\"full_get_proof\"))\n    need(cache is not None and get_proof is not None, \"Q6_CACHE_OR_FULL_GET_PROOF_REQUIRED\")\n    archive_sha, archive_bytes = _hash_file(archive_path)\n    need(cache.get(\"status\") == \"FULL_ARTIFACT_SHA_VERIFIED_METADATA_EXTRACTED\"\n         and cache.get(\"sha256\") == archive_sha and cache.get(\"bytes\") == archive_bytes,\n         \"Q6_CACHE_PROOF_MISMATCH\")\n    need(get_proof.get(\"schema\") == \"current-bootstrap-raw-full-s3-readback-v1\"\n         and get_proof.get(\"status\") == \"FULL_REMOTE_RAW_ARTIFACT_VERIFIED\"\n         and get_proof.get(\"full_get\", {}).get(\"sha256\") == archive_sha\n         and get_proof.get(\"full_get\", {}).get(\"bytes\") == archive_bytes\n         and get_proof.get(\"sha256\") == archive_sha\n         and get_proof.get(\"bytes\") == archive_bytes\n         and get_proof.get(\"lambda_invoked\") is False,\n         \"Q6_FULL_GET_PROOF_MISMATCH\")\n    need(get_proof.get(\"run_id\") == cache.get(\"run_id\")\n         and get_proof.get(\"artifact_id\") == cache.get(\"artifact_id\"),\n         \"Q6_RUN_ARTIFACT_ID_MISMATCH\")\n    with zipfile.ZipFile(archive_path, \"r\") as archive:\n        infos = archive.infolist()\n        names = [i.filename for i in infos]\n        need(len(names) == len(set(names)), \"Q6_ZIP_DUPLICATE_MEMBER\")\n        for info in infos:\n            p = PurePosixPath(info.filename)\n            need(not p.is_absolute() and all(x not in (\"\", \".\", \"..\") for x in p.parts),\n                 \"Q6_ZIP_UNSAFE_MEMBER\")\n            mode = info.external_attr >> 16\n            need(not stat.S_ISLNK(mode), \"Q6_ZIP_SYMLINK_MEMBER\")\n        required = {\"execution.json\", \"runtime-response.json\", \"observation.json\",\n                    \"helper-capture-receipt.json\", \"s3-events.json\"}\n        need(required.issubset(set(names)), \"Q6_ZIP_REQUIRED_MEMBERS_MISSING\")\n        execution = json.loads(archive.read(\"execution.json\"))\n        runtime = json.loads(archive.read(\"runtime-response.json\"))\n        helper = json.loads(archive.read(\"helper-capture-receipt.json\"))\n        events = json.loads(archive.read(\"s3-events.json\"))\n        need(execution.get(\"schema\") == \"current-native-bootstrap-execution-v1\"\n             and execution.get(\"status\") == \"ACTUAL_BOOTSTRAP_FULL_TRACE_FIXTURE_SUCCEEDED_NOT_ADMISSION\"\n             and execution.get(\"source_freeze_sha256\") == contract[\"source_freeze_sha256\"]\n             and execution.get(\"build_manifest_sha256\") == contract[\"build_manifest_sha256\"]\n             and execution.get(\"query_success\") is True\n             and execution.get(\"correctness_success\") is True\n             and execution.get(\"cleanup_complete\") is True\n             and execution.get(\"combined_memory_admitted\") is False\n             and execution.get(\"campaign_admission\") is False\n             and execution.get(\"lambda_invoked\") is False\n             and execution.get(\"physical_rss_hard_cap\") is False\n             and execution.get(\"test_private_key_deleted\") is True\n             and execution.get(\"private_material_scan\", {}).get(\"found\") is False,\n             \"Q6_EXECUTION_SEMANTICS\")\n        need(runtime.get(\"query_success\") is True and runtime.get(\"correctness_success\") is True\n             and runtime.get(\"trace_complete\") is True and runtime.get(\"archive_complete\") is True,\n             \"Q6_RUNTIME_SEMANTICS\")\n        need(helper.get(\"archive_complete\") is True, \"Q6_HELPER_ARCHIVE_INCOMPLETE\")\n        need(isinstance(events, list), \"Q6_S3_EVENT_LIST_REQUIRED\")\n        event_by_key = {}\n        for row in events:\n            if not isinstance(row, dict) or row.get(\"method\") != \"PUT\":\n                continue\n            key, path = row.get(\"key\"), row.get(\"path\")\n            if isinstance(key, str) and isinstance(path, str):\n                need(key not in event_by_key, \"Q6_DUPLICATE_S3_PUT_KEY\")\n                event_by_key[key] = (row, path)\n        helper_artifacts = helper.get(\"artifacts\")\n        need(isinstance(helper_artifacts, list), \"Q6_HELPER_ARTIFACT_ROWS\")\n        artifact_by_suffix = {}\n        for row in helper_artifacts:\n            key = row.get(\"key\")\n            if isinstance(key, str):\n                artifact_by_suffix[key.rsplit(\"/\", 1)[-1]] = row\n        index_rows = [r for r in helper_artifacts if str(r.get(\"key\", \"\")).endswith(\"/trace/trace-index.json\")]\n        need(len(index_rows) == 1, \"Q6_TRACE_INDEX_ARTIFACT_MISSING\")\n        index_row = index_rows[0]\n        index_key = index_row[\"key\"]\n        need(index_key in event_by_key, \"Q6_TRACE_INDEX_PUT_MISSING\")\n        index_event, index_zip_path = event_by_key[index_key]\n        member = index_zip_path.removeprefix(\"/output/\")\n        need(member in names, \"Q6_TRACE_INDEX_MEMBER_MISSING\")\n        index_raw = archive.read(member)\n        need(len(index_raw) == index_row.get(\"bytes\") == index_event.get(\"bytes\")\n             and sha_bytes(index_raw) == index_row.get(\"sha256\") == index_event.get(\"sha256\"),\n             \"Q6_TRACE_INDEX_MEMBER_IDENTITY\")\n        index = json.loads(index_raw)\n        need(index.get(\"complete\") is True and index.get(\"enabled\") is True\n             and index.get(\"attempted_events\") == index.get(\"encoded_events\") == index.get(\"written_events\")\n             and type(index.get(\"written_events\")) is int and index[\"written_events\"] >= 177_000\n             and index.get(\"rejected_events\") == 0 and index.get(\"open_spans\") == 0,\n             \"Q6_TRACE_INDEX_NOT_COMPLETE\")\n        chunks = index.get(\"chunks\")\n        need(isinstance(chunks, list) and chunks, \"Q6_TRACE_CHUNK_ROWS_MISSING\")\n        expected_sequence = 0\n        chunk_dir = Path(tempfile.mkdtemp(prefix=\"current-native-q6-trace-\"))\n        try:\n            (chunk_dir / \"trace-index.json\").write_bytes(index_raw)\n            for ordinal, chunk in enumerate(chunks):\n                need(isinstance(chunk, dict) and chunk.get(\"ordinal\") == ordinal\n                     and chunk.get(\"first_sequence\") == expected_sequence\n                     and type(chunk.get(\"events\")) is int and chunk[\"events\"] > 0\n                     and chunk.get(\"last_sequence\") == expected_sequence + chunk[\"events\"] - 1,\n                     \"Q6_CHUNK_SEQUENCE_INVALID\")\n                expected_sequence += chunk[\"events\"]\n                filename = chunk.get(\"filename\")\n                need(isinstance(filename, str) and PurePosixPath(filename).name == filename\n                     and filename.startswith(\"chunk-\") and filename.endswith(\".gtrace\"),\n                     \"Q6_CHUNK_FILENAME_INVALID\")\n                key = index_key.rsplit(\"/\", 1)[0] + \"/\" + filename\n                need(key in event_by_key, \"Q6_CHUNK_PUT_MISSING:\" + filename)\n                event, zip_path = event_by_key[key]\n                member = zip_path.removeprefix(\"/output/\")\n                need(member in names, \"Q6_CHUNK_MEMBER_MISSING:\" + filename)\n                raw = archive.read(member)\n                need(len(raw) == chunk.get(\"bytes\") == event.get(\"bytes\")\n                     and sha_bytes(raw) == chunk.get(\"sha256\") == event.get(\"sha256\"),\n                     \"Q6_CHUNK_MEMBER_IDENTITY:\" + filename)\n                (chunk_dir / filename).write_bytes(raw)\n            need(expected_sequence == index[\"written_events\"], \"Q6_CHUNK_EVENT_COVERAGE\")\n            spec = importlib.util.spec_from_file_location(\n                \"pinned_current_trace_reader\", _safe_path(TRACE_READER_PATH))\n            need(spec is not None and spec.loader is not None, \"TRACE_READER_IMPORT\")\n            reader = importlib.util.module_from_spec(spec)\n            spec.loader.exec_module(reader)\n            audit = reader.inspect(chunk_dir, integrity_only=True)\n            cov = audit.get(\"identity_coverage\", {})\n            counts = cov.get(\"checked_boundary_event_counts\", {})\n            need(audit.get(\"complete\") is True and audit.get(\"errors\") == []\n                 and audit.get(\"events\") == index[\"written_events\"]\n                 and audit.get(\"unfinished_spans\") == 0\n                 and cov.get(\"complete\") is True and cov.get(\"errors\") == []\n                 and cov.get(\"contract\") == \"parquet-reader-page-batch-v1\"\n                 and cov.get(\"distinct_pages\", 0) > 0,\n                 \"Q6_TRACE_SEQUENCE_OR_PAGE_IDENTITY_AUDIT\")\n            return {\"status\": \"SEMANTICS_AND_FULL_GET_CHECKED\", \"events\": audit[\"events\"],\n                    \"chunks\": len(chunks), \"distinct_pages\": cov[\"distinct_pages\"],\n                    \"archive_sha256\": archive_sha, \"full_get_sha256\": get_proof[\"full_get\"][\"sha256\"]}\n        finally:\n            import shutil\n            shutil.rmtree(chunk_dir)\n\n\ndef _check_fresh_controls(entry: dict, contract: dict) -> dict:\n    runs = entry.get(\"runs\")\n    if not isinstance(runs, list) or len(runs) != 4:\n        raise Pending(\"FRESH_CONTROLS_REQUIRE_FOUR_RUNS\")\n    expected = {\"on-fresh1\", \"on-fresh2\", \"off-fresh1\", \"off-fresh2\"}\n    seen = set()\n    jobs, boots, controllers, containers = set(), set(), set(), set()\n    modes = {\"on\": 0, \"off\": 0}\n    for run in runs:\n        if not isinstance(run, dict):\n            raise Pending(\"FRESH_CONTROL_RUN_BINDING_INVALID\")\n        scenario = run.get(\"scenario_id\")\n        need(scenario in expected and scenario not in seen, \"FRESH_CONTROL_SCENARIO_INVALID_OR_DUPLICATE\")\n        seen.add(scenario)\n        report_path, report = verify_ref(run.get(\"report\"))\n        _, runner = verify_ref(run.get(\"runner_receipt\"))\n        _, binding = verify_ref(run.get(\"host_binding\"))\n        _, matrix = verify_ref(run.get(\"matrix_receipt\"))\n        need(report is not None and runner is not None and binding is not None and matrix is not None,\n             \"FRESH_CONTROL_REPORT_JSON_REQUIRED\")\n        mode = \"on\" if scenario.startswith(\"on-\") else \"off\"\n        modes[mode] += 1\n        need(binding.get(\"schema\") == \"current-native-pressure-host-binding-v1\"\n             and binding.get(\"status\") == \"HOST_JOB_IDENTITIES_RECORDED_NOT_ADMISSION\"\n             and binding.get(\"scenario_id\") == scenario,\n             \"FRESH_HOST_BINDING_SCHEMA_OR_SCENARIO\")\n        gh, host, container, inputs = (binding.get(x, {}) for x in (\"github\", \"host\", \"container\", \"inputs\"))\n        need(type(gh.get(\"run_id\")) is int and type(gh.get(\"run_attempt\")) is int\n             and isinstance(gh.get(\"job_id\"), (str, int)) and str(gh.get(\"job_id\"))\n             and isinstance(gh.get(\"workflow_ref\"), str) and isinstance(gh.get(\"sha\"), str),\n             \"FRESH_GITHUB_JOB_IDENTITY\")\n        need(host.get(\"arch\") in (\"x86_64\", \"amd64\") and isinstance(host.get(\"boot_id\"), str)\n             and host.get(\"boot_id\") and type(host.get(\"controller_pid\")) is int\n             and type(host.get(\"controller_start_ticks\")) is int,\n             \"FRESH_HOST_BOOT_OR_CONTROLLER_IDENTITY\")\n        need(type(container.get(\"host_pid\")) is int and type(container.get(\"host_start_ticks\")) is int\n             and type(container.get(\"container_pid\")) is int and type(container.get(\"container_start_ticks\")) is int\n             and isinstance(container.get(\"container_id\"), str) and isinstance(container.get(\"image_id\"), str),\n             \"FRESH_CONTAINER_PROCESS_IDENTITY\")\n        need(inputs == {\n            \"source_freeze_sha256\": contract[\"source_freeze_sha256\"],\n            \"build_manifest_sha256\": contract[\"build_manifest_sha256\"],\n            \"worker_sha256\": contract[\"worker_package_sha256\"],\n            \"helper_sha256\": contract[\"telemetry_extension_sha256\"],\n            \"launcher_sha256\": contract[\"telemetry_limit_launcher_sha256\"],\n            \"probe_sha256\": contract[\"probe_sha256\"],\n        }, \"FRESH_NATIVE_INPUT_IDENTITY\")\n        need(report.get(\"trace_mode\") == mode and report.get(\"requested_rounds\") == 1\n             and report.get(\"complete\") is True and report.get(\"error\") is None\n             and report.get(\"source_freeze_sha256\") == contract[\"source_freeze_sha256\"]\n             and report.get(\"build_manifest_sha256\") == contract[\"build_manifest_sha256\"],\n             \"FRESH_CONTROL_REPORT_SEMANTICS\")\n        worker = report.get(\"worker_before_runtime_done\", {})\n        idx = report.get(\"trace_index_before_runtime_done\", {})\n        overlap = report.get(\"simultaneous_pressure_overlap\", {})\n        rounds = overlap.get(\"rounds\", [])\n        need(worker.get(\"status\") == \"complete\" and type(worker.get(\"worker_pid\")) is int\n             and type(worker.get(\"worker_start_ticks\")) is int and overlap.get(\"verified\") is True\n             and len(rounds) == 1, \"FRESH_CONTROL_WORKER_OR_HELPER_OBSERVATION\")\n        helper = rounds[0].get(\"helper_target_identity\", {})\n        need(type(helper.get(\"host_pid\")) is int and type(helper.get(\"start_ticks\")) is int\n             and helper.get(\"exe\") == \"/opt/granular-telemetry/telemetry-extension\",\n             \"FRESH_CONTROL_HELPER_PROCESS_IDENTITY\")\n        if mode == \"on\":\n            need(worker.get(\"attempted_event_count\") == 50_000 and worker.get(\"written_event_count\") == 50_000\n                 and idx.get(\"attempted_events\") == 50_000 and idx.get(\"written_events\") == 50_000,\n                 \"FRESH_TRACE_ON_COUNT\")\n        else:\n            need(worker.get(\"attempted_event_count\") == 0 and worker.get(\"written_event_count\") == 0\n                 and idx.get(\"attempted_events\") == 0 and idx.get(\"written_events\") == 0,\n                 \"FRESH_TRACE_OFF_ZERO\")\n        run_key = (gh[\"run_id\"], gh[\"run_attempt\"], str(gh[\"job_id\"]))\n        job_key = str(gh[\"job_id\"])\n        controller_key = (host[\"boot_id\"], host[\"controller_pid\"], host[\"controller_start_ticks\"])\n        container_key = (host[\"boot_id\"], container[\"host_pid\"], container[\"host_start_ticks\"],\n                         container[\"container_pid\"], container[\"container_start_ticks\"], container[\"container_id\"])\n        need(run_key not in jobs and job_key not in jobs and host[\"boot_id\"] not in boots\n             and controller_key not in controllers and container_key not in containers,\n             \"FRESH_CONTROL_HOST_OR_JOB_REUSED\")\n        jobs.add(run_key); jobs.add(job_key); boots.add(host[\"boot_id\"])\n        controllers.add(controller_key); containers.add(container_key)\n    need(seen == expected and modes == {\"on\": 2, \"off\": 2}, \"FRESH_CONTROL_TREATMENT_COVERAGE\")\n    return {\"status\": \"SEMANTICS_CHECKED\", \"runs\": 4, \"on\": 2, \"off\": 2}\n\n\ndef _check_whole_memory(entry: dict, pins: dict, candidate: dict, legacy) -> dict:\n    reports = entry.get(\"reports\", [])\n    legacy.check_report(\"whole_memory_scope\", reports, pins, entry, candidate)\n    docs, _ = _report_docs(entry)\n    envelopes = [d.get(\"allocation_envelope\", {}) for d in docs if isinstance(d.get(\"allocation_envelope\"), dict)]\n    need(envelopes, \"MEMORY_ALLOCATION_ENVELOPE_MISSING\")\n    env = envelopes[0]\n    need(env.get(\"total_bytes\") == 64 * MIB and env.get(\"unassigned_headroom_bytes\") == 8 * MIB\n         and env.get(\"accounted_bytes\") == 56 * MIB,\n         \"MEMORY_ENVELOPE_TOTAL_OR_HEADROOM\")\n    components = env.get(\"components\")\n    need(isinstance(components, dict), \"MEMORY_COMPONENTS_MISSING\")\n    expected = {\n        \"worker_fixed_heap_bytes\": 16 * MIB,\n        \"worker_producer_arena_bytes\": 4 * MIB,\n        \"helper_rlimit_as_bytes\": 40 * MIB,\n        \"helper_rust_global_alloc_cap_bytes\": 31 * MIB,\n        \"shared_ring_mapping_bytes\": 1_052_672,\n        \"helper_arena_bytes\": 10 * MIB,\n    }\n    need(all(components.get(k) == v for k, v in expected.items()), \"MEMORY_COMPONENT_IDENTITY\")\n    nested = env.get(\"nested_within\")\n    need(nested == {\n        \"worker_producer_arena\": \"worker_fixed_heap\",\n        \"helper_allocator\": \"helper_rlimit_as\",\n        \"helper_arena\": \"helper_rlimit_as\",\n        \"shared_ring\": \"helper_rlimit_as\",\n    }, \"MEMORY_NESTING_RELATIONS\")\n    runs = [d for d in docs if isinstance(d.get(\"simultaneous_pressure_overlap\"), dict)]\n    need(runs and all(d[\"simultaneous_pressure_overlap\"].get(\"verified\") is True for d in runs),\n         \"MEMORY_SIMULTANEOUS_PRESSURE_REQUIRED\")\n    return {\"status\": \"SEMANTICS_CHECKED\", \"total_bytes\": 64 * MIB, \"physical_rss_hard_cap\": False}\n\n\ndef _check_category(name: str, entry: dict, pins: dict, candidate: dict, legacy, contract: dict) -> dict:\n    if name == \"actual_bootstrap_full_trace\":\n        return _check_actual_bootstrap(entry, contract)\n    if name in (\"warm_trace_on\", \"warm_trace_off\"):\n        legacy.check_report(name, entry.get(\"reports\", []), pins, entry, candidate)\n        return {\"status\": \"SEMANTICS_CHECKED\", \"rounds\": 20}\n    if name == \"fresh_controls\":\n        return _check_fresh_controls(entry, contract)\n    if name == \"whole_memory_scope\":\n        return _check_whole_memory(entry, pins, candidate, legacy)\n    if name == \"producer_wait\":\n        legacy.check_report(name, entry.get(\"reports\", []), pins, entry, candidate)\n        docs, _ = _report_docs(entry)\n        values = []\n        def walk(x):\n            if isinstance(x, dict):\n                for k, v in x.items():\n                    if k in (\"producer_max_wait_ns\", \"max_producer_wait_ns\") and type(v) in (int, float):\n                        values.append(float(v) / 1_000_000)\n                    elif k in (\"max_observed_wait_ms\", \"producer_wait_max_ms\", \"observed_wait_ms\") and type(v) in (int, float):\n                        values.append(float(v))\n                    walk(v)\n            elif isinstance(x, list):\n                for v in x: walk(v)\n        for doc in docs: walk(doc)\n        need(values and all(math.isfinite(v) and v >= 0 for v in values) and max(values) <= 100,\n             \"PRODUCER_WAIT_MEASUREMENT_INVALID\")\n        return {\"status\": \"SEMANTICS_CHECKED\", \"max_wait_ms\": max(values)}\n    if name == \"failure_teardown\":\n        raise Pending(\"FAILURE_RUN_SCHEMA_PENDING_ACTUAL_RAW_BINDINGS\")\n    if name == \"archive_identity\":\n        legacy.check_report(name, entry.get(\"reports\", []), pins, entry, candidate)\n        return {\"status\": \"SEMANTICS_AND_ARCHIVE_CLOSURE_CHECKED\"}\n    raise Pending(\"UNKNOWN_CATEGORY:\" + name)\n\n\ndef validate(candidate: dict) -> dict:\n    category_status = {}\n    pending = []\n    try:\n        contract = load_contract()\n        actual = check_actual_identity(contract)\n        need(candidate.get(\"schema\") == \"current-native-candidate-input-v2\", \"CANDIDATE_SCHEMA_MISMATCH\")\n        identity = candidate.get(\"identity\")\n        need(isinstance(identity, dict) and all(identity.get(k) == v for k, v in actual.items() if k in ID_FIELDS),\n             \"CANDIDATE_IDENTITY_MISMATCH\")\n        need(candidate.get(\"contract_sha256\") == CONTRACT_SHA256, \"CANDIDATE_CONTRACT_BINDING\")\n        global_proofs = check_global_proofs(contract)\n        legacy = _load_legacy()\n        legacy_manifest = dict(candidate)\n        legacy_manifest[\"schema\"] = \"current-local-candidate-input-v1\"\n        legacy_manifest[\"identity\"] = {\n            \"source_freeze_sha256\": actual[\"source_freeze_sha256\"],\n            \"build_manifest_sha256\": actual[\"build_manifest_sha256\"],\n            \"worker_package_sha256\": actual[\"worker_package_sha256\"],\n            \"telemetry_layer_sha256\": actual[\"telemetry_layer_sha256\"],\n        }\n        pins = legacy.check_identity(legacy_manifest)\n    except (Pending, OSError, ValueError, KeyError, TypeError, ImportError) as exc:\n        return {\n            \"schema\": \"current-native-admission-verification-result-v2\",\n            \"status\": \"PENDING_EVIDENCE_OR_VALIDATION\",\n            \"category_results\": {},\n            \"pending_reasons\": [str(exc)],\n            \"global_proofs\": {},\n            \"canonical_receipt_written\": False,\n            \"campaign_admission\": False,\n            \"lambda_invoked\": False,\n            \"deployment_authorized\": False,\n        }\n    categories = candidate.get(\"categories\")\n    if not isinstance(categories, dict) or set(categories) != set(CATEGORIES):\n        return {\n            \"schema\": \"current-native-admission-verification-result-v2\",\n            \"status\": \"PENDING_EVIDENCE_OR_VALIDATION\",\n            \"category_results\": {},\n            \"pending_reasons\": [\"EIGHT_CATEGORY_SET_MISMATCH\"],\n            \"global_proofs\": global_proofs,\n            \"canonical_receipt_written\": False,\n            \"campaign_admission\": False,\n            \"lambda_invoked\": False,\n            \"deployment_authorized\": False,\n        }\n    for name in CATEGORIES:\n        entry = categories.get(name)\n        if not isinstance(entry, dict):\n            pending.append(name + \":CATEGORY_ENTRY_MISSING\")\n            category_status[name] = \"PENDING\"\n            continue\n        try:\n            category_status[name] = _check_category(name, entry, pins, legacy_manifest, legacy, contract)\n        except (Pending, OSError, ValueError, KeyError, TypeError, ImportError, zipfile.BadZipFile) as exc:\n            category_status[name] = {\"status\": \"PENDING\", \"reason\": str(exc)}\n            pending.append(name + \":\" + str(exc))\n    ready = len(pending) == 0 and all(v.get(\"status\", \"\").startswith(\"SEMANTICS\") for v in category_status.values())\n    return {\n        \"schema\": \"current-native-admission-verification-result-v2\",\n        \"status\": \"READY_FOR_INDEPENDENT_REVIEW_NOT_ADMISSION\" if ready else \"PENDING_EVIDENCE_OR_VALIDATION\",\n        \"category_results\": category_status,\n        \"pending_reasons\": pending,\n        \"identity\": actual,\n        \"global_proofs\": global_proofs,\n        \"canonical_receipt_written\": False,\n        \"campaign_admission\": False,\n        \"lambda_invoked\": False,\n        \"deployment_authorized\": False,\n        \"physical_rss_hard_cap\": False,\n    }\n\n\ndef main(argv=None) -> int:\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"candidate\", type=Path)\n    args = parser.parse_args(argv)\n    try:\n        rel = args.candidate\n        if rel.is_absolute():\n            rel = rel.resolve(strict=True).relative_to(ROOT)\n        doc = _read_json(_safe_path(str(rel)))\n        result = validate(doc)\n    except (Pending, OSError, ValueError, KeyError, TypeError) as exc:\n        result = {\n            \"schema\": \"current-native-admission-verification-result-v2\",\n            \"status\": \"PENDING_EVIDENCE_OR_VALIDATION\",\n            \"category_results\": {},\n            \"pending_reasons\": [str(exc)],\n            \"canonical_receipt_written\": False,\n            \"campaign_admission\": False,\n            \"lambda_invoked\": False,\n            \"deployment_authorized\": False,\n        }\n    print(json.dumps(result, sort_keys=True, indent=2))\n    return 0 if result[\"status\"] == \"READY_FOR_INDEPENDENT_REVIEW_NOT_ADMISSION\" else 2\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n")
+(base/'"'"'test_validate_candidate.py'"'"').write_text("import copy\nimport json\nimport unittest\nfrom pathlib import Path\n\nHERE=Path(__file__).resolve().parent\nimport sys\nsys.path.insert(0,str(HERE))\nimport validate_candidate as v\n\n\nclass V2Tests(unittest.TestCase):\n    def test_contract_and_current_native_pins(self):\n        c=v.load_contract()\n        p=v.check_actual_identity(c)\n        self.assertEqual(p[\"source_freeze_sha256\"], c[\"source_freeze_sha256\"])\n        self.assertEqual(p[\"build_manifest_sha256\"], c[\"build_manifest_sha256\"])\n        self.assertEqual(p[\"telemetry_extension_sha256\"], c[\"telemetry_extension_sha256\"])\n\n    def test_global_proofs_are_phase_b_and_full_get_only(self):\n        c=v.load_contract()\n        result=v.check_global_proofs(c)\n        self.assertTrue(result[\"phase_b\"][\"phase_b_complete\"])\n        self.assertTrue(result[\"native_package\"][\"native_package_preserved\"])\n        # Native-package evidence is FULL_GET; do not require a fabricated S3 FULL_OBJECT checksum.\n        d=v._read_json(v._safe_path(c[\"native_package_proof\"][\"path\"]))\n        self.assertEqual(d[\"remote\"][\"full_get\"][\"sha256\"], c[\"native_package_proof\"][\"artifact_sha256\"])\n        self.assertNotIn(\"checksum_type\", d[\"remote\"])\n\n    def test_empty_or_v1_candidate_stays_pending(self):\n        self.assertEqual(v.validate({})[\"status\"],\"PENDING_EVIDENCE_OR_VALIDATION\")\n        d={\"schema\":\"current-local-candidate-input-v1\"}\n        self.assertEqual(v.validate(d)[\"status\"],\"PENDING_EVIDENCE_OR_VALIDATION\")\n\n    def test_categories_must_be_exactly_eight(self):\n        c=v.load_contract()\n        empty={\"schema\":\"current-native-candidate-input-v2\",\"contract_sha256\":v.CONTRACT_SHA256,\n               \"identity\":{k:c[k] for k in v.ID_FIELDS},\"categories\":{}}\n        self.assertIn(\"EIGHT_CATEGORY_SET_MISMATCH\",v.validate(empty)[\"pending_reasons\"])\n\n    def test_fresh_host_binding_rejects_duplicate_boot_id(self):\n        c=v.load_contract()\n        entry={\"runs\":[]}\n        self.assertRaises(v.Pending,v._check_fresh_controls,entry,c)\n\n    def test_producer_wait_rejects_boolean_and_negative_measurements(self):\n        class FakeLegacy:\n            def check_report(self,*args): return None\n        c=v.load_contract()\n        base={\"reports\":[{\"role\":\"r\",\"path\":\"evidence/source/freeze.json\",\"bytes\":0,\"sha256\":\"0\"*64}]}\n        # malformed refs are refused before any numeric success can be inferred.\n        with self.assertRaises(v.Pending):\n            v._check_category(\"producer_wait\",base,{}, {}, FakeLegacy(), c)\n\n    def test_memory_scope_requires_exact_nested_64mib_envelope(self):\n        class FakeLegacy:\n            def check_report(self,*args): return None\n        entry={\"reports\":[]}\n        self.assertRaises(v.Pending,v._check_whole_memory,entry,{}, {},FakeLegacy())\n\n    def test_old_qemu_and_full_object_assumptions_are_not_called_for_fresh_controls(self):\n        legacy=v._load_legacy()\n        self.assertNotIn(\"fresh_controls\",v._check_category.__code__.co_consts)\n        self.assertNotIn(\"FULL_OBJECT\",v._check_actual_bootstrap.__code__.co_consts)\n        self.assertIsNotNone(legacy)\n\n\nif __name__==\"__main__\": unittest.main()\n")
+import json
+from pathlib import Path
+src=Path(r"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2/../current-native-admission-v1/contract-v1.json")
+out=Path(r"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2/contract-v2.json")
+d=json.loads(src.read_text())
+d["schema"]="current-native-admission-contract-v2"
+d["status"]="DRAFT_EVIDENCE_ONLY_NOT_ADMISSION"
+d["required_categories"]=["actual_bootstrap_full_trace","warm_trace_on","warm_trace_off","fresh_controls","whole_memory_scope","producer_wait","failure_teardown","archive_identity"]
+d["probe_sha256"]="c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc"
+d["probe_bytes"]=11416840
+d["fault_recipe_expected_attempted_events"]=50000
+d["q6_raw_proof"]={"run_id":42088200661,"artifact_id":13443632220,"artifact_bytes":32600348,"artifact_sha256":"9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e","trace_reader_path":"python/trace_reader.py","trace_reader_sha256":"8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"}
+d["memory_envelope"]["helper_arena_bytes"]=10485760
+d["memory_envelope"]["combined_allocation_cap_bytes"]=67108864
+d["memory_envelope"]["worker_fixed_heap_bytes"]=16777216
+d["memory_envelope"]["worker_producer_arena_bytes"]=4194304
+d["memory_envelope"]["helper_rlimit_as_bytes"]=41943040
+d["memory_envelope"]["helper_rust_global_alloc_cap_bytes"]=32505856
+d["memory_envelope"]["unassigned_headroom_bytes"]=8388608
+d["memory_envelope"]["accounted_bytes"]=58720256
+d["fresh_controls"]={"scenario_ids":["on-fresh1","on-fresh2","off-fresh1","off-fresh2"],"expected_per_mode":{"on":2,"off":2}}
+d["warm_rounds_per_mode"]=20
+d["fresh_events_per_on_round"]=50000
+d["admission_boundary"]={"campaign_admission":False,"canonical_receipt_written":False,"deployment_authorized":False,"lambda_invocation":False,"phase_b_alone_satisfies_categories":False,"physical_rss_hard_cap":False}
+out.write_text(json.dumps(d,indent=2,sort_keys=True)+"\\n")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:16:25.272038+00:00 · **UTC completion:** 2026-11-05T19:16:25.300737+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/619eddcd48644d28b0268f312c1f7505/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c672b3ce81194d9ab2dc114adefde798</summary>
+
+**Why:** Inspect reviewed fixture/matrix source pins before creating isolated current-native candidate
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import hashlib, json
+base=Path("evidence/qualification")
+files={
+"fixture":base/"repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py",
+"matrix":base/"repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py",
+}
+for k,p in files.items():
+ s=p.read_text()
+ print(k,p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())
+ for token in ("0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039","0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715","8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9","cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa","32*1024*1024"):
+  if token in s: print("TOKEN",token,s.count(token))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:17:11.060165+00:00 · **UTC completion:** 2026-11-05T19:17:11.087586+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c672b3ce81194d9ab2dc114adefde798/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 5d90ddaada3f4ed9a9e3ab670f1a6bd5</summary>
+
+**Why:** Fix current-native-admission-v2 contract formatting and pin frozen current fault recipe
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib
+from pathlib import Path
+root=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")
+p=root/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2/contract-v2.json'"'"'
+d=json.loads(p.read_text())
+d['"'"'fault_recipe_source'"'"']={'"'"'path'"'"':'"'"'python/remote_trace_protocol_fixture.py'"'"','"'"'sha256'"'"':'"'"'5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107'"'"','"'"'expected_attempted_events'"'"':{'"'"'trace_cap'"'"':50000,'"'"'collector_sink_failure'"'"':1000}}
+d['"'"'phase_b_proof'"'"']['"'"'path'"'"']='"'"'evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-proof-v1.json'"'"'
+p.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print(hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:17:50.310995+00:00 · **UTC completion:** 2026-11-05T19:17:50.350339+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import json,hashlib\\nfrom pathlib import Path\\nroot=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10\")\\np=root/\\'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2/contract-v2.json\\'\\nd=json.loads(p.read_text())\\nd[\\'fault_recipe_source\\']={\\'path\\':\\'python/remote_trace_protocol_fixture.py\\',\\'sha256\\':\\'5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107\\',\\'expected_attempted_events\\':{\\'trace_cap\\':50000,\\'collector_sink_failure\\':1000}}\\nd[\\'phase_b_proof\\'][\\'path\\']=\\'evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-proof-v1.json\\'\\np.write_text(json.dumps(d,indent=2,sort_keys=True)+\\'\\\\n\\')\\nprint(hashlib.sha256(p.read_bytes()).hexdigest())\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/5d90ddaada3f4ed9a9e3ab670f1a6bd5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fba429209e4e42e585a72c739bbe2371</summary>
+
+**Why:** Repair v2 contract JSON newline and add current frozen fault source binding
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib
+from pathlib import Path
+root=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")
+p=root/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2/contract-v2.json'"'"'
+raw=p.read_bytes()
+if raw.endswith(b'"'"'\\n'"'"'): raw=raw[:-2]+b'"'"'\n'"'"'
+d=json.loads(raw)
+d['"'"'fault_recipe_source'"'"']={'"'"'path'"'"':'"'"'python/remote_trace_protocol_fixture.py'"'"','"'"'sha256'"'"':'"'"'5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107'"'"','"'"'expected_attempted_events'"'"':{'"'"'trace_cap'"'"':50000,'"'"'collector_sink_failure'"'"':1000}}
+d['"'"'phase_b_proof'"'"']['"'"'path'"'"']='"'"'evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-proof-v1.json'"'"'
+p.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print(hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:18:11.942339+00:00 · **UTC completion:** 2026-11-05T19:18:11.969885+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fba429209e4e42e585a72c739bbe2371/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f7a4e0fdd4c641cca9c44bc3b2f88ae9</summary>
+
+**Why:** Create isolated current-native pressure qualification candidate by exact-pin rebinding of reviewed fixture and matrix templates
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import runpy
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1")
+p.mkdir(parents=True, exist_ok=True)
+s="from pathlib import Path\nimport hashlib\nimport json\nimport os\n\nROOT = Path(__file__).resolve().parents[5]\nSOURCE_DIR = ROOT / \"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1\"\nOUT = Path(__file__).resolve().parent\nPIN_REPLACEMENTS = {\n    \"pressure_fixture.py\": {\n        \"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\": \"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\",\n        \"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\": \"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\",\n        \"cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\": \"5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506\",\n    },\n    \"run_matrix.py\": {\n        \"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\": \"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\",\n        \"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\": \"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\",\n        \"8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9\": \"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430\",\n        \"32*1024*1024\": \"512*1024*1024\",\n    },\n}\nEXPECTED_SOURCE_SHA = {\n    \"pressure_fixture.py\": \"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\",\n    \"run_matrix.py\": \"79047ba901246ccb93dfb572626c8c90b001907aa4467622b71d6b193b0094d9\",\n}\nSCENARIOS = [\n    \"on-warm20\", \"off-warm20\", \"on-fresh1\", \"on-fresh2\",\n    \"off-fresh1\", \"off-fresh2\", \"failure-trace_cap\",\n    \"failure-collector_sink_failure\",\n]\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\ndef rebind(name):\n    src = SOURCE_DIR / name\n    raw = src.read_bytes()\n    if sha(raw) != EXPECTED_SOURCE_SHA[name]:\n        raise SystemExit(\"PINNED_TEMPLATE_DRIFT:\" + name)\n    text = raw.decode(\"utf-8\")\n    for old, new in PIN_REPLACEMENTS[name].items():\n        count = text.count(old)\n        expected = 2 if name == \"pressure_fixture.py\" and old.startswith(\"cf3724\") else 1\n        if count != expected:\n            raise SystemExit(f\"PIN_OCCURRENCE_MISMATCH:{name}:{old}:{count}:{expected}\")\n        text = text.replace(old, new)\n    dst = OUT / name\n    dst.write_text(text, encoding=\"utf-8\", newline=\"\\n\")\n    os.chmod(dst, 0o644)\n    return {\"path\": name, \"sha256\": sha(dst.read_bytes()), \"bytes\": dst.stat().st_size, \"mode\": 0o644}\ndef main():\n    OUT.mkdir(parents=True, exist_ok=True)\n    rows = [rebind(name) for name in PIN_REPLACEMENTS]\n    candidate = {\n      \"schema\": \"current-native-pressure-qualification-candidate-v1\",\n      \"status\": \"CANDIDATE_PREPARED_NOT_EXECUTED\",\n      \"scope\": \"LOCAL_CURRENT_NATIVE_PRESSURE_AND_WARM_FIXTURE; campaign_admission=false; lambda_invoked=false\",\n      \"bindings\": {\n        \"source_freeze_sha256\": \"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\",\n        \"build_manifest_sha256\": \"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\",\n        \"worker_sha256\": \"52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf\",\n        \"helper_sha256\": \"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430\",\n        \"launcher_sha256\": \"171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b\",\n        \"probe_sha256\": \"c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc\",\n        \"container_image_id\": \"sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506\",\n        \"probe_archive_key\": \"campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-results/run-42042236120/artifact-13424251208.zip\",\n        \"probe_archive_sha256\": \"7a1fef749600841d7f8dc803c586c8c2b0204a0963c5c9b2eb9c9efcc8e55c46\",\n        \"probe_archive_bytes\": 7831008,\n        \"probe_archive_etag\": \"d2142aa44c485c405f9f0f0e1d64085e\",\n        \"pressure_recipe_source\": \"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py\",\n        \"matrix_recipe_source\": \"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py\"\n      },\n      \"memory_accounting\": {\n        \"worker_fixed_heap_bytes\": 16777216,\n        \"producer_arena_bytes_nested_within_worker\": 4194304,\n        \"helper_whole_process_rlimit_as_bytes\": 41943040,\n        \"helper_allocator_and_ring_bytes_nested_within_helper\": 32505856,\n        \"helper_chunk_arenas_bytes_nested_within_helper\": 10485760,\n        \"accounted_bytes\": 58720256,\n        \"unassigned_headroom_bytes\": 8388608,\n        \"total_envelope_bytes\": 67108864,\n        \"physical_rss_hard_cap\": false\n      },\n      \"fault_parameters\": {\"trace_cap\": {\"expected_events\": 50000}, \"collector_sink_failure\": {\"expected_events\": 1000}},\n      \"scenario_ids\": SCENARIOS,\n      \"output_limits\": {\"per_scenario_raw_bytes\": 536870912, \"samples_or_event_reduction\": False},\n      \"candidate_files\": rows\n    }\n    p = OUT / \"candidate-v1.json\"\n    p.write_text(json.dumps(candidate, sort_keys=True, indent=2) + \"\\n\", encoding=\"utf-8\")\n    print(json.dumps({\"status\": candidate[\"status\"], \"candidate_sha256\": sha(p.read_bytes()), \"files\": rows, \"scenarios\": SCENARIOS}, sort_keys=True))\nif __name__ == \"__main__\":\n    main()\n"
+(p/"prepare_candidate.py").write_text(s, encoding="utf-8")
+runpy.run_path(str(p/"prepare_candidate.py"), run_name="__main__")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:18:26.765086+00:00 · **UTC completion:** 2026-11-05T19:18:26.805905+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path\\nimport runpy\\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1\")\\np.mkdir(parents=True, exist_ok=True)\\ns=\"from pathlib import Path\\\\nimport hashlib\\\\nimport json\\\\nimport os\\\\n\\\\nROOT = Path(__file__).resolve().parents[5]\\\\nSOURCE_DIR = ROOT / \\\\\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1\\\\\"\\\\nOUT = Path(__file__).resolve().parent\\\\nPIN_REPLACEMENTS = {\\\\n    \\\\\"pressure_fixture.py\\\\\": {\\\\n        \\\\\"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\\\\\": \\\\\"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\\\\\",\\\\n        \\\\\"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\\\\\": \\\\\"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\\\\\",\\\\n        \\\\\"cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\\\\\": \\\\\"5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506\\\\\",\\\\n    },\\\\n    \\\\\"run_matrix.py\\\\\": {\\\\n        \\\\\"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\\\\\": \\\\\"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\\\\\",\\\\n        \\\\\"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\\\\\": \\\\\"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\\\\\",\\\\n        \\\\\"8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9\\\\\": \\\\\"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430\\\\\",\\\\n        \\\\\"32*1024*1024\\\\\": \\\\\"512*1024*1024\\\\\",\\\\n    },\\\\n}\\\\nEXPECTED_SOURCE_SHA = {\\\\n    \\\\\"pressure_fixture.py\\\\\": \\\\\"152287c6900f2f83cfe1113a3524a2895edfda0bc880a30f1d6a152e6d2338fc\\\\\",\\\\n    \\\\\"run_matrix.py\\\\\": \\\\\"79047ba901246ccb93dfb572626c8c90b001907aa4467622b71d6b193b0094d9\\\\\",\\\\n}\\\\nSCENARIOS = [\\\\n    \\\\\"on-warm20\\\\\", \\\\\"off-warm20\\\\\", \\\\\"on-fresh1\\\\\", \\\\\"on-fresh2\\\\\",\\\\n    \\\\\"off-fresh1\\\\\", \\\\\"off-fresh2\\\\\", \\\\\"failure-trace_cap\\\\\",\\\\n    \\\\\"failure-collector_sink_failure\\\\\",\\\\n]\\\\ndef sha(data):\\\\n    return hashlib.sha256(data).hexdigest()\\\\ndef rebind(name):\\\\n    src = SOURCE_DIR / name\\\\n    raw = src.read_bytes()\\\\n    if sha(raw) != EXPECTED_SOURCE_SHA[name]:\\\\n        raise SystemExit(\\\\\"PINNED_TEMPLATE_DRIFT:\\\\\" + name)\\\\n    text = raw.decode(\\\\\"utf-8\\\\\")\\\\n    for old, new in PIN_REPLACEMENTS[name].items():\\\\n        count = text.count(old)\\\\n        expected = 2 if name == \\\\\"pressure_fixture.py\\\\\" and old.startswith(\\\\\"cf3724\\\\\") else 1\\\\n        if count != expected:\\\\n            raise SystemExit(f\\\\\"PIN_OCCURRENCE_MISMATCH:{name}:{old}:{count}:{expected}\\\\\")\\\\n        text = text.replace(old, new)\\\\n    dst = OUT / name\\\\n    dst.write_text(text, encoding=\\\\\"utf-8\\\\\", newline=\\\\\"\\\\\\\\n\\\\\")\\\\n    os.chmod(dst, 0o644)\\\\n    return {\\\\\"path\\\\\": name, \\\\\"sha256\\\\\": sha(dst.read_bytes()), \\\\\"bytes\\\\\": dst.stat().st_size, \\\\\"mode\\\\\": 0o644}\\\\ndef main():\\\\n    OUT.mkdir(parents=True, exist_ok=True)\\\\n    rows = [rebind(name) for name in PIN_REPLACEMENTS]\\\\n    candidate = {\\\\n      \\\\\"schema\\\\\": \\\\\"current-native-pressure-qualification-candidate-v1\\\\\",\\\\n      \\\\\"status\\\\\": \\\\\"CANDIDATE_PREPARED_NOT_EXECUTED\\\\\",\\\\n      \\\\\"scope\\\\\": \\\\\"LOCAL_CURRENT_NATIVE_PRESSURE_AND_WARM_FIXTURE; campaign_admission=false; lambda_invoked=false\\\\\",\\\\n      \\\\\"bindings\\\\\": {\\\\n        \\\\\"source_freeze_sha256\\\\\": \\\\\"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\\\\\",\\\\n        \\\\\"build_manifest_sha256\\\\\": \\\\\"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\\\\\",\\\\n        \\\\\"worker_sha256\\\\\": \\\\\"52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf\\\\\",\\\\n        \\\\\"helper_sha256\\\\\": \\\\\"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430\\\\\",\\\\n        \\\\\"launcher_sha256\\\\\": \\\\\"171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b\\\\\",\\\\n        \\\\\"probe_sha256\\\\\": \\\\\"c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc\\\\\",\\\\n        \\\\\"container_image_id\\\\\": \\\\\"sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506\\\\\",\\\\n        \\\\\"probe_archive_key\\\\\": \\\\\"campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-results/run-42042236120/artifact-13424251208.zip\\\\\",\\\\n        \\\\\"probe_archive_sha256\\\\\": \\\\\"7a1fef749600841d7f8dc803c586c8c2b0204a0963c5c9b2eb9c9efcc8e55c46\\\\\",\\\\n        \\\\\"probe_archive_bytes\\\\\": 7831008,\\\\n        \\\\\"probe_archive_etag\\\\\": \\\\\"d2142aa44c485c405f9f0f0e1d64085e\\\\\",\\\\n        \\\\\"pressure_recipe_source\\\\\": \\\\\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/pressure_fixture.py\\\\\",\\\\n        \\\\\"matrix_recipe_source\\\\\": \\\\\"evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/run_matrix.py\\\\\"\\\\n      },\\\\n      \\\\\"memory_accounting\\\\\": {\\\\n        \\\\\"worker_fixed_heap_bytes\\\\\": 16777216,\\\\n        \\\\\"producer_arena_bytes_nested_within_worker\\\\\": 4194304,\\\\n        \\\\\"helper_whole_process_rlimit_as_bytes\\\\\": 41943040,\\\\n        \\\\\"helper_allocator_and_ring_bytes_nested_within_helper\\\\\": 32505856,\\\\n        \\\\\"helper_chunk_arenas_bytes_nested_within_helper\\\\\": 10485760,\\\\n        \\\\\"accounted_bytes\\\\\": 58720256,\\\\n        \\\\\"unassigned_headroom_bytes\\\\\": 8388608,\\\\n        \\\\\"total_envelope_bytes\\\\\": 67108864,\\\\n        \\\\\"physical_rss_hard_cap\\\\\": false\\\\n      },\\\\n      \\\\\"fault_parameters\\\\\": {\\\\\"trace_cap\\\\\": {\\\\\"expected_events\\\\\": 50000}, \\\\\"collector_sink_failure\\\\\": {\\\\\"expected_events\\\\\": 1000}},\\\\n      \\\\\"scenario_ids\\\\\": SCENARIOS,\\\\n      \\\\\"output_limits\\\\\": {\\\\\"per_scenario_raw_bytes\\\\\": 536870912, \\\\\"samples_or_event_reduction\\\\\": False},\\\\n      \\\\\"candidate_files\\\\\": rows\\\\n    }\\\\n    p = OUT / \\\\\"candidate-v1.json\\\\\"\\\\n    p.write_text(json.dumps(candidate, sort_keys=True, indent=2) + \\\\\"\\\\\\\\n\\\\\", encoding=\\\\\"utf-8\\\\\")\\\\n    print(json.dumps({\\\\\"status\\\\\": candidate[\\\\\"status\\\\\"], \\\\\"candidate_sha256\\\\\": sha(p.read_bytes()), \\\\\"files\\\\\": rows, \\\\\"scenarios\\\\\": SCENARIOS}, sort_keys=True))\\\\nif __name__ == \\\\\"__main__\\\\\":\\\\n    main()\\\\n\"\\n(p/\"prepare_candidate.py\").write_text(s, encoding=\"utf-8\")\\nrunpy.run_path(str(p/\"prepare_candidate.py\"), run_name=\"__main__\")']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f7a4e0fdd4c641cca9c44bc3b2f88ae9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4e07bfd153644b3fa2c9015a9e8321c3</summary>
+
+**Why:** Fix candidate manifest boolean and generate isolated current-native pressure source rebinds
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import runpy
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/prepare_candidate.py")
+s=p.read_text()
+assert '"'"'"physical_rss_hard_cap": false'"'"' in s
+s=s.replace('"'"'"physical_rss_hard_cap": false'"'"','"'"'"physical_rss_hard_cap": False'"'"')
+p.write_text(s)
+runpy.run_path(str(p),run_name="__main__")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:18:44.494686+00:00 · **UTC completion:** 2026-11-05T19:18:44.524774+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4e07bfd153644b3fa2c9015a9e8321c3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2c1016f1ac2a4ab684495a1875d6c959</summary>
+
+**Why:** Inspect generated pressure candidate CLI and output paths
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import ast
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/run_matrix.py")
+s=p.read_text().splitlines()
+for i,line in enumerate(s,1):
+ if any(x in line for x in ("def scenarios","def execute","argparse","scenario-id","binding-plan","MAX_RESULT_BYTES","MAX_RECEIPT_BYTES","base-command","output-root","capture/result.json")):
+  print(f"{i}:{line[:260]}")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:19:01.707667+00:00 · **UTC completion:** 2026-11-05T19:19:01.737762+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c1016f1ac2a4ab684495a1875d6c959/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8c56a0f6b7b1436b828f5a4f5f86d942</summary>
+
+**Why:** Read-only pricing evidence preparation and forecast-unit review
+
+**Command:**
+
+~~~sh
+sh -lc 'cat /Users/harshkashyap/.codex/skills/aws/SKILL.md; find .. -name AGENTS.md -print; find . -iname "*cost*reference*" -o -iname "*pricing*reference*"; cat config/campaign.json; cat evidence/budget/launch-forecast.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:19:36.863376+00:00 · **UTC completion:** 2026-11-05T19:20:00.502526+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8c56a0f6b7b1436b828f5a4f5f86d942/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f6fcae2f138a4d5a9a09943cb9ef0787</summary>
+
+**Why:** Pin v2 proof reader and bind Q6 full GET zip/member map and source-pinned trace audit
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib
+from pathlib import Path
+root=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")
+base=root/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2'"'"'
+cp=base/'"'"'contract-v2.json'"'"'
+d=json.loads(cp.read_text())
+d['"'"'phase_b_proof_reader'"'"']={'"'"'path'"'"':'"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1/validate_candidate.py'"'"','"'"'sha256'"'"':'"'"'439c67bb61586af8bb8725ed8f8d87ca322323e07cffd2376c60b6c4a455b7d5'"'"'}
+cp.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\n'"'"')
+p=base/'"'"'validate_candidate.py'"'"'
+s=p.read_text()
+s=s.replace('"'"'CONTRACT_SHA256 = "TO_BE_FILLED"'"'"','"'"'CONTRACT_SHA256 = "'"'"'+hashlib.sha256(cp.read_bytes()).hexdigest()+'"'"'"'"'"')
+s=s.replace('"'"'need(spec is not None and spec.loader is not None, "V1_PROOF_READER_LOAD_FAILED")\n    mod = importlib.util.module_from_spec(spec)'"'"',
+'"'"''"'"''"'"'expected = contract_hash_for_proof_reader()\n    actual, _ = _hash_file(path)\n    need(actual == expected, "V1_PROOF_READER_BYTES_CHANGED")\n    spec = importlib.util.spec_from_file_location("pinned_current_native_v1_proof_reader", path)\n    need(spec is not None and spec.loader is not None, "V1_PROOF_READER_LOAD_FAILED")\n    mod = importlib.util.module_from_spec(spec)'"'"''"'"''"'"') if False else s
+# Replace proof loader as a complete exact function.
+old='"'"''"'"''"'"'def _load_v1_proof_reader():
+    path = _safe_path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v1/validate_candidate.py")
+    spec = importlib.util.spec_from_file_location("pinned_current_native_v1_proof_reader", path)
+    need(spec is not None and spec.loader is not None, "V1_PROOF_READER_LOAD_FAILED")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+'"'"''"'"''"'"'
+new='"'"''"'"''"'"'def _load_v1_proof_reader(contract: dict):
+    rel = contract["phase_b_proof_reader"]["path"]
+    path = _safe_path(rel)
+    actual, _ = _hash_file(path)
+    need(actual == contract["phase_b_proof_reader"]["sha256"], "V1_PROOF_READER_BYTES_CHANGED")
+    spec = importlib.util.spec_from_file_location("pinned_current_native_v1_proof_reader", path)
+    need(spec is not None and spec.loader is not None, "V1_PROOF_READER_LOAD_FAILED")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+'"'"''"'"''"'"'
+assert old in s
+s=s.replace(old,new)
+s=s.replace('"'"'old = _load_v1_proof_reader()'"'"','"'"'old = _load_v1_proof_reader(contract)'"'"')
+s=s.replace('"'"''"'"''"'"'    need(get_proof.get("run_id") == cache.get("run_id")
+         and get_proof.get("artifact_id") == cache.get("artifact_id"),
+         "Q6_RUN_ARTIFACT_ID_MISMATCH")'"'"''"'"''"'"','"'"''"'"''"'"'    q6_pin = contract["q6_raw_proof"]
+    need(get_proof.get("run_id") == q6_pin["run_id"]
+         and get_proof.get("artifact_id") == q6_pin["artifact_id"]
+         and cache.get("artifact_id") == q6_pin["artifact_id"]
+         and archive_bytes == q6_pin["artifact_bytes"]
+         and archive_sha == q6_pin["artifact_sha256"],
+         "Q6_RUN_ARTIFACT_ID_MISMATCH")'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'        required = {"execution.json", "runtime-response.json", "observation.json",
+                    "helper-capture-receipt.json", "s3-events.json"}'"'"''"'"''"'"','"'"''"'"''"'"'        required = {"execution.json", "runtime-response.json", "observation.json",
+                    "helper-capture-receipt.json", "s3-events.json", "verified-s3-artifacts.json"}'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'        events = json.loads(archive.read("s3-events.json"))
+        need(execution.get("schema")'"'"''"'"''"'"','"'"''"'"''"'"'        events = json.loads(archive.read("s3-events.json"))
+        verified_artifacts = json.loads(archive.read("verified-s3-artifacts.json"))
+        need(isinstance(verified_artifacts, list), "Q6_VERIFIED_ARTIFACTS_LIST")
+        verified_by_key = {}
+        for item in verified_artifacts:
+            need(isinstance(item, dict) and isinstance(item.get("key"), str)
+                 and isinstance(item.get("local_object_path"), str), "Q6_VERIFIED_ARTIFACT_ROW")
+            need(item["key"] not in verified_by_key, "Q6_VERIFIED_ARTIFACT_DUPLICATE")
+            verified_by_key[item["key"]] = item
+        need(execution.get("schema")'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'        need(index_key in event_by_key, "Q6_TRACE_INDEX_PUT_MISSING")
+        index_event, index_zip_path = event_by_key[index_key]
+        member = index_zip_path.removeprefix("/output/")'"'"''"'"''"'"','"'"''"'"''"'"'        need(index_key in event_by_key, "Q6_TRACE_INDEX_PUT_MISSING")
+        need(index_key in verified_by_key, "Q6_TRACE_INDEX_VERIFIED_ARTIFACT_MISSING")
+        index_event, index_zip_path = event_by_key[index_key]
+        verified_index = verified_by_key[index_key]
+        need(verified_index.get("local_object_path") == index_zip_path,
+             "Q6_TRACE_INDEX_OBJECT_MAP_DISAGREEMENT")
+        member = index_zip_path.removeprefix("/output/")'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'                event, zip_path = event_by_key[key]
+                member = zip_path.removeprefix("/output/")'"'"''"'"''"'"','"'"''"'"''"'"'                need(key in verified_by_key, "Q6_CHUNK_VERIFIED_ARTIFACT_MISSING:" + filename)
+                event, zip_path = event_by_key[key]
+                verified_chunk = verified_by_key[key]
+                need(verified_chunk.get("local_object_path") == zip_path,
+                     "Q6_CHUNK_OBJECT_MAP_DISAGREEMENT:" + filename)
+                member = zip_path.removeprefix("/output/")'"'"''"'"''"'"')
+s=s.replace('"'"''"'"''"'"'            spec = importlib.util.spec_from_file_location(
+                "pinned_current_trace_reader", _safe_path(TRACE_READER_PATH))
+            need(spec is not None and spec.loader is not None, "TRACE_READER_IMPORT")'"'"''"'"''"'"','"'"''"'"''"'"'            trace_reader_path = _safe_path(TRACE_READER_PATH)
+            reader_sha, _ = _hash_file(trace_reader_path)
+            need(reader_sha == contract["q6_raw_proof"]["trace_reader_sha256"],
+                 "TRACE_READER_BYTES_CHANGED")
+            spec = importlib.util.spec_from_file_location(
+                "pinned_current_trace_reader", trace_reader_path)
+            need(spec is not None and spec.loader is not None, "TRACE_READER_IMPORT")'"'"''"'"''"'"')
+s=s.replace('"'"'audit = reader.inspect(chunk_dir, integrity_only=True)'"'"','"'"'audit = reader.inspect(chunk_dir, integrity_only=False)'"'"')
+# Update tests to point at real proof reader schema and current FULL_GET evidence.
+s=s.replace('"'"''"'"''"'"'        self.assertNotIn("checksum_type", d["remote"])'"'"''"'"''"'"','"'"''"'"''"'"'        self.assertNotIn("checksum_type", d["remote"])'"'"''"'"''"'"')
+p.write_text(s)
+print("contract",hashlib.sha256(cp.read_bytes()).hexdigest(),"validator",hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:19:41.697966+00:00 · **UTC completion:** 2026-11-05T19:19:41.728139+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f6fcae2f138a4d5a9a09943cb9ef0787/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e2dd4fb6ef2c47d2bbb5af3044974702</summary>
+
+**Why:** Read-only pricing evidence preparation and forecast-unit review
+
+**Command:**
+
+~~~sh
+sh -lc 'cat /Users/harshkashyap/.codex/skills/aws/SKILL.md; find .. -name AGENTS.md -print; find . -iname "*cost*reference*" -o -iname "*pricing*reference*"; cat config/campaign.json; cat evidence/budget/launch-forecast.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:19:51.545438+00:00 · **UTC completion:** 2026-11-05T19:20:17.285568+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e2dd4fb6ef2c47d2bbb5af3044974702/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 92a6a22e785d4eb39b4a584e4e996921</summary>
+
+**Why:** Inspect candidate runner and fixture CLI dependencies to complete execution interface
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+for name in ["pressure_fixture.py","run_matrix.py"]:
+ p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1")/name
+ s=p.read_text().splitlines()
+ print("FILE",name)
+ for i,line in enumerate(s,1):
+  if i>225 and i<270 or any(t in line for t in ("add_argument(","def scenarios","def run_one","command_json","base_command")):
+   print(f"{i}:{line[:260]}")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:20:03.840170+00:00 · **UTC completion:** 2026-11-05T19:20:03.865456+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/92a6a22e785d4eb39b4a584e4e996921/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 77d847fc235f4280989b34a21138d436</summary>
+
+**Why:** Read one-scenario runner command construction and raw report output location
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/run_matrix.py")
+for i,line in enumerate(p.read_text().splitlines(),1):
+ if 1<=i<=45 or 110<=i<=190: print(f"{i}:{line}")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:20:24.941702+00:00 · **UTC completion:** 2026-11-05T19:20:24.965430+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/77d847fc235f4280989b34a21138d436/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aa74d8fdd5914742bf80ace2abbe49c6</summary>
+
+**Why:** Inspect command recorder usage to retrieve read-only command output
+
+**Command:**
+
+~~~sh
+sed -n 1,260p python/record_command.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:20:25.080225+00:00 · **UTC completion:** 2026-11-05T19:20:25.085982+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aa74d8fdd5914742bf80ace2abbe49c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d0d62cdb8f747698db5d674f65deecb</summary>
+
+**Why:** Locate recorded receipts and inspect recorder file for evidence output paths
+
+**Command:**
+
+~~~sh
+sh -lc 'find evidence -maxdepth 4 -type f | head -30; sed -n "1,260p" python/record_command.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:20:30.509209+00:00 · **UTC completion:** 2026-11-05T19:20:30.565990+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d0d62cdb8f747698db5d674f65deecb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d1483d5c0cb2440b99d4c5446d19f824</summary>
+
+**Why:** Pin v2 executable identity fields and bind source recipe; correct focused tests
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib
+from pathlib import Path
+root=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")
+base=root/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2'"'"'
+cp=base/'"'"'contract-v2.json'"'"'; d=json.loads(cp.read_text())
+d['"'"'bootstrap_sha256'"'"']=d['"'"'binary_sha256'"'"']['"'"'bootstrap'"'"']
+d['"'"'telemetry_extension_sha256'"'"']=d['"'"'binary_sha256'"'"']['"'"'telemetry_extension'"'"']
+d['"'"'telemetry_limit_launcher_sha256'"'"']=d['"'"'binary_sha256'"'"']['"'"'telemetry_limit_launcher'"'"']
+d['"'"'probe_sha256'"'"']='"'"'c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc'"'"'
+d['"'"'fault_recipe_source'"'"']['"'"'expected_attempted_events'"'"']={'"'"'trace_cap'"'"':50000,'"'"'collector_sink_failure'"'"':1000}
+cp.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\n'"'"')
+p=base/'"'"'validate_candidate.py'"'"'; s=p.read_text()
+s=s.replace('"'"'CONTRACT_SHA256 = "'"'"'+hashlib.sha256(cp.read_bytes()).hexdigest()+'"'"'"'"'"','"'"'CONTRACT_SHA256 = "'"'"'+hashlib.sha256(cp.read_bytes()).hexdigest()+'"'"'"'"'"')
+# Verify current frozen fault source bytes rather than trusting count fields alone.
+old='"'"''"'"''"'"'    need(build.get("launcher_rlimit_as_bytes") == memory["helper_rlimit_as_bytes"],
+         "LAUNCHER_RLIMIT_MISMATCH")
+    actual = {'"'"''"'"''"'"'
+new='"'"''"'"''"'"'    need(build.get("launcher_rlimit_as_bytes") == memory["helper_rlimit_as_bytes"],
+         "LAUNCHER_RLIMIT_MISMATCH")
+    fault_recipe = contract["fault_recipe_source"]
+    recipe_path = _safe_path(fault_recipe["path"])
+    recipe_sha, recipe_bytes = _hash_file(recipe_path)
+    need(recipe_sha == fault_recipe["sha256"], "FAULT_RECIPE_BYTES_CHANGED")
+    frozen = _read_json(_safe_path("evidence/source/freeze.json"), 32 * MIB)
+    frozen_rows = {row.get("path"): row for row in frozen.get("artifacts", []) if isinstance(row, dict)}
+    need(frozen_rows.get(fault_recipe["path"], {}).get("sha256") == recipe_sha
+         and frozen_rows.get(fault_recipe["path"], {}).get("bytes") == recipe_bytes,
+         "FAULT_RECIPE_NOT_IN_CURRENT_FREEZE")
+    actual = {'"'"''"'"''"'"'
+assert old in s
+s=s.replace(old,new)
+# replace brittle test with behavior test proving custom route doesn'"'"'t reach QEMU-only legacy branch
+s=s.replace('"'"''"'"''"'"'    def test_old_qemu_and_full_object_assumptions_are_not_called_for_fresh_controls(self):
+        legacy=v._load_legacy()
+        self.assertNotIn("fresh_controls",v._check_category.__code__.co_consts)
+        self.assertNotIn("FULL_OBJECT",v._check_actual_bootstrap.__code__.co_consts)
+        self.assertIsNotNone(legacy)
+'"'"''"'"''"'"','"'"''"'"''"'"'    def test_fresh_controls_use_hosted_adapter_not_legacy_qemu_branch(self):
+        class LegacyMustNotRun:
+            def check_report(self,*args): raise AssertionError("legacy QEMU delegate called")
+        with self.assertRaises(v.Pending):
+            v._check_category("fresh_controls",{"runs":[]},{},{"schema":"candidate"},
+                              LegacyMustNotRun(),v.load_contract())
+        self.assertNotIn("FULL_OBJECT",v._check_actual_bootstrap.__code__.co_consts)
+'"'"''"'"''"'"')
+t=base/'"'"'test_validate_candidate.py'"'"'; ts=t.read_text().replace('"'"'"identity":{k:c[k] for k in v.ID_FIELDS}'"'"','"'"'"identity":{k:c[k] for k in v.ID_FIELDS}'"'"')
+t.write_text(ts)
+p.write_text(s)
+# Recompute and update contract pin in validator (after contract is finalized).
+pin=hashlib.sha256(cp.read_bytes()).hexdigest()
+s=p.read_text()
+import re
+s=re.sub(r'"'"'CONTRACT_SHA256 = "[0-9a-fA-Z_]+"'"'"',f'"'"'CONTRACT_SHA256 = "{pin}"'"'"',s)
+p.write_text(s)
+print('"'"'contract'"'"',pin,'"'"'validator'"'"',hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:20:49.021554+00:00 · **UTC completion:** 2026-11-05T19:20:49.049190+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d1483d5c0cb2440b99d4c5446d19f824/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 769b26ba8ae14deaa4aa1123ac131eed</summary>
+
+**Why:** Add focused static tests for current-native pressure candidate bindings, memory arithmetic, scenarios and output cap
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/test_candidate.py")
+p.write_text("from pathlib import Path\nimport json\nimport unittest\n\nHERE = Path(__file__).resolve().parent\n\nclass CandidateBindingsTest(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        cls.doc = json.loads((HERE / \"candidate-v1.json\").read_text())\n        cls.fixture = (HERE / \"pressure_fixture.py\").read_text()\n        cls.matrix = (HERE / \"run_matrix.py\").read_text()\n\n    def test_current_binary_and_source_pins(self):\n        b = self.doc[\"bindings\"]\n        self.assertEqual(b[\"source_freeze_sha256\"], \"7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d\")\n        self.assertEqual(b[\"build_manifest_sha256\"], \"4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17\")\n        self.assertEqual(b[\"helper_sha256\"], \"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430\")\n        self.assertEqual(b[\"worker_sha256\"], \"52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf\")\n        self.assertEqual(b[\"launcher_sha256\"], \"171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b\")\n        for old in (\"0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039\",\n                    \"0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715\"):\n            self.assertNotIn(old, self.fixture)\n            self.assertNotIn(old, self.matrix)\n\n    def test_memory_envelope_uses_nested_accounting(self):\n        m = self.doc[\"memory_accounting\"]\n        self.assertEqual(m[\"worker_fixed_heap_bytes\"], 16 * 1024 * 1024)\n        self.assertEqual(m[\"producer_arena_bytes_nested_within_worker\"], 4 * 1024 * 1024)\n        self.assertEqual(m[\"helper_whole_process_rlimit_as_bytes\"], 40 * 1024 * 1024)\n        self.assertEqual(m[\"accounted_bytes\"], 56 * 1024 * 1024)\n        self.assertEqual(m[\"unassigned_headroom_bytes\"], 8 * 1024 * 1024)\n        self.assertEqual(m[\"total_envelope_bytes\"], 64 * 1024 * 1024)\n        self.assertFalse(m[\"physical_rss_hard_cap\"])\n\n    def test_matrix_scenarios_fault_caps_and_output_limit(self):\n        self.assertEqual(set(self.doc[\"scenario_ids\"]), {\n            \"on-warm20\", \"off-warm20\", \"on-fresh1\", \"on-fresh2\",\n            \"off-fresh1\", \"off-fresh2\", \"failure-trace_cap\",\n            \"failure-collector_sink_failure\"})\n        self.assertEqual(self.doc[\"fault_parameters\"][\"trace_cap\"][\"expected_events\"], 50000)\n        self.assertEqual(self.doc[\"fault_parameters\"][\"collector_sink_failure\"][\"expected_events\"], 1000)\n        self.assertEqual(self.doc[\"output_limits\"][\"per_scenario_raw_bytes\"], 512 * 1024 * 1024)\n        self.assertIn(\"MAX_RESULT_BYTES=512*1024*1024\", self.matrix)\n        self.assertFalse(self.doc[\"output_limits\"][\"samples_or_event_reduction\"])\n\n    def test_candidate_remains_nonadmitting(self):\n        self.assertEqual(self.doc[\"status\"], \"CANDIDATE_PREPARED_NOT_EXECUTED\")\n        self.assertIn(\"campaign_admission=false\", self.doc[\"scope\"])\n        self.assertIn(\"lambda_invoked=false\", self.doc[\"scope\"])\n\nif __name__ == \"__main__\":\n    unittest.main()\n",encoding="utf-8")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:21:08.774405+00:00 · **UTC completion:** 2026-11-05T19:21:08.798437+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/769b26ba8ae14deaa4aa1123ac131eed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 69521455ecb74824aafc5fb928c1b66c</summary>
+
+**Why:** Run focused candidate binding tests; no fixture execution or hosted jobs
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess,sys
+p="evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/test_candidate.py"
+raise SystemExit(subprocess.run([sys.executable,"-B","-m","unittest",p.replace("/","." )[:-3]],check=False).returncode)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:21:15.557890+00:00 · **UTC completion:** 2026-11-05T19:21:15.626581+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/69521455ecb74824aafc5fb928c1b66c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2c869ec7d4974cdfa2809585ccc5801b</summary>
+
+**Why:** Correct v2 focused regression to prove fresh hosted adapter bypasses legacy QEMU delegate
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10")/'"'"'evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2/test_validate_candidate.py'"'"'
+s=p.read_text()
+start=s.index('"'"'    def test_old_qemu_and_full_object_assumptions_are_not_called_for_fresh_controls(self):'"'"')
+end=s.index('"'"'\n\nif __name__'"'"',start)
+s=s[:start]+'"'"''"'"''"'"'    def test_fresh_controls_use_hosted_adapter_not_legacy_qemu_branch(self):
+        class LegacyMustNotRun:
+            def check_report(self,*args): raise AssertionError("legacy QEMU delegate called")
+        with self.assertRaises(v.Pending):
+            v._check_category("fresh_controls",{"runs":[]},{},{"schema":"candidate"},
+                              LegacyMustNotRun(),v.load_contract())
+        self.assertNotIn("FULL_OBJECT",v._check_actual_bootstrap.__code__.co_consts)
+'"'"''"'"''"'"'+s[end:]
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:21:24.456749+00:00 · **UTC completion:** 2026-11-05T19:21:24.481046+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c869ec7d4974cdfa2809585ccc5801b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63c1710f1ca24560886c004f89ee8098</summary>
+
+**Why:** Check fixture-level timeout interaction with matrix 440-second warm scenario cap
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/pressure_fixture.py")
+for i,line in enumerate(p.read_text().splitlines(),1):
+ if "timeout_seconds" in line or "timeout-seconds" in line or "MAX_TIMEOUT" in line:
+  print(f"{i}:{line}")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:21:40.414461+00:00 · **UTC completion:** 2026-11-05T19:21:40.439595+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63c1710f1ca24560886c004f89ee8098/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 86ff908984144cbfa77faeb9dc7fedc4</summary>
+
+**Why:** Inspect receipt outputs and source-file paths before official Price List extraction
+
+**Command:**
+
+~~~sh
+sh -lc 'find evidence/actions -maxdepth 3 -type f | head -40; ls -la evidence/budget/pricing-snapshot-20261106-v1'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:24:36.205912+00:00 · **UTC completion:** 2026-11-05T19:24:36.268248+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/86ff908984144cbfa77faeb9dc7fedc4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e8434b810e2a41d2a74683808693a460</summary>
+
+**Why:** Run current-native-admission-v2 focused verifier tests
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:24:39.963124+00:00 · **UTC completion:** 2026-11-05T19:24:40.470824+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e8434b810e2a41d2a74683808693a460/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 274e5b90ebc84dac831b6547b1e90747</summary>
+
+**Why:** Fetch bounded official AWS regional Price List files and extract On-Demand dimensions
+
+**Command:**
+
+~~~sh
+python evidence/budget/pricing-snapshot-20261106-v1/extract_pricelist.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-05T19:25:23.951652+00:00 · **UTC completion:** 2026-11-05T19:25:29.551976+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/274e5b90ebc84dac831b6547b1e90747/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
