@@ -1,0 +1,111 @@
+{
+  "archive_bodies_saved": false,
+  "extraction_performed": false,
+  "limits": {
+    "per_archive_seconds": 180,
+    "read_buffer_bytes": 8388608,
+    "selected_member_cap_bytes": 536870912
+  },
+  "observations": [
+    {
+      "archive_bytes": 80188348,
+      "archive_bytes_match": true,
+      "archive_member_count": 70,
+      "archive_sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+      "archive_sha256_matches": true,
+      "bytes": 646032,
+      "elapsed_seconds": 71.814,
+      "expected_archive_bytes": null,
+      "expected_archive_sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+      "expected_member_metadata": {
+        "name": "rustc-1.96.0-x86_64-unknown-linux-gnu/rustc/bin/rustc",
+        "size": 646032,
+        "type": "file"
+      },
+      "member_path": "rustc-1.96.0-x86_64-unknown-linux-gnu/rustc/bin/rustc",
+      "mode": 493,
+      "mode_octal": "0755",
+      "role": "rustc",
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+      "status": "IDENTITY_MATCH",
+      "type": "regular",
+      "url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    {
+      "archive_bytes": 11154668,
+      "archive_bytes_match": true,
+      "archive_member_count": 68,
+      "archive_sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266",
+      "archive_sha256_matches": true,
+      "bytes": 42865872,
+      "elapsed_seconds": 6.947,
+      "expected_archive_bytes": null,
+      "expected_archive_sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266",
+      "expected_member_metadata": {
+        "name": "cargo-1.96.0-x86_64-unknown-linux-gnu/cargo/bin/cargo",
+        "size": 42865872,
+        "type": "file"
+      },
+      "member_path": "cargo-1.96.0-x86_64-unknown-linux-gnu/cargo/bin/cargo",
+      "mode": 493,
+      "mode_octal": "0755",
+      "role": "cargo",
+      "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+      "status": "IDENTITY_MATCH",
+      "type": "regular",
+      "url": "https://static.rust-lang.org/dist/2026-05-28/cargo-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    {
+      "archive_bytes": 49086504,
+      "archive_bytes_match": true,
+      "archive_member_count": 15628,
+      "archive_sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+      "archive_sha256_matches": true,
+      "bytes": 164675136,
+      "elapsed_seconds": 37.771,
+      "expected_archive_bytes": 49086504,
+      "expected_archive_sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+      "expected_member_metadata": {
+        "name": "zig-x86_64-linux-0.14.1/zig",
+        "size": 164675136,
+        "type": "file"
+      },
+      "member_path": "zig-x86_64-linux-0.14.1/zig",
+      "mode": 493,
+      "mode_octal": "0755",
+      "role": "zig",
+      "sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+      "status": "IDENTITY_MATCH",
+      "type": "regular",
+      "url": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz"
+    },
+    {
+      "archive_bytes": 14391998,
+      "archive_bytes_match": true,
+      "archive_member_count": 1,
+      "archive_sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+      "archive_sha256_matches": true,
+      "bytes": 34800448,
+      "elapsed_seconds": 6.563,
+      "expected_archive_bytes": 14391998,
+      "expected_archive_sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+      "expected_member_metadata": {
+        "name": "cargo-lambda",
+        "size": 34800448,
+        "type": "file"
+      },
+      "member_path": "cargo-lambda",
+      "mode": 493,
+      "mode_octal": "0755",
+      "role": "cargo_lambda",
+      "sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+      "status": "IDENTITY_MATCH",
+      "type": "regular",
+      "url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.x86_64-unknown-linux-musl.tar.gz"
+    }
+  ],
+  "schema": "pinned-linux-tool-executable-member-identities-v1",
+  "started_utc": "2026-11-04T23:19:43Z",
+  "status": "ALL_TOOL_MEMBER_IDENTITIES_VERIFIED",
+  "tools_executed": false
+}

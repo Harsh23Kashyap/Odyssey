@@ -1,0 +1,27 @@
+{
+  "schema": "toolchain-provision-root-review-v1",
+  "utc": "2026-11-04T23:08:45.360673+00:00",
+  "status": "CHANGES_REQUIRED_NOT_APPROVED_FOR_EXECUTION",
+  "source_sha256": "093333bd4f2232066a0060c831a5b6156209a1010d0574ba59e15678b7801063",
+  "independent_nine_test_action": "a8ddba5d5cfe4829bc0c83b40701dd24",
+  "findings": [
+    {
+      "issue": "Installer timeout kills only parent despite owned new process session",
+      "required": "Bounded process-group termination with descendant regression"
+    },
+    {
+      "issue": "Installer raw output is captured but discarded; failure output prefixes are not retained",
+      "required": "Persist bounded stdout/stderr bytes plus hashes and typed terminal state"
+    },
+    {
+      "issue": "Version probes use unbounded PIPE capture until process completion",
+      "required": "Use bounded retained-output subprocess runner"
+    },
+    {
+      "issue": "Extraction checks disk and deadline only between members",
+      "required": "Check during chunked copy of large member"
+    }
+  ],
+  "official_archive_layout_verified": false,
+  "provisioning_executed": false
+}

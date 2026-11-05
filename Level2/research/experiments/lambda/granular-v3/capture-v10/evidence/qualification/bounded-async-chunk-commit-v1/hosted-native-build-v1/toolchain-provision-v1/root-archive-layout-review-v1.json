@@ -1,0 +1,64 @@
+{
+  "schema": "official-tool-archive-layout-root-review-v1",
+  "utc": "2026-11-04T23:12:42.444266+00:00",
+  "status": "ALL_FIVE_PINNED_ARCHIVE_BYTES_AND_REGULAR_LAYOUTS_VERIFIED",
+  "stream_action": "209c8e982a194f70a85685ecd73a5e11",
+  "layout_evidence_sha256": "a95f98ab2527e2bd3e489d52a1036df096f8138f4047a7b168315ff85e89cf8a",
+  "compressed_bytes": 184562222,
+  "declared_expanded_bytes": 958009394,
+  "archives": [
+    {
+      "name": "rustc",
+      "sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+      "bytes": 80188348,
+      "member_count": 70,
+      "types": {
+        "directory": 17,
+        "file": 53
+      }
+    },
+    {
+      "name": "cargo",
+      "sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266",
+      "bytes": 11154668,
+      "member_count": 68,
+      "types": {
+        "directory": 12,
+        "file": 56
+      }
+    },
+    {
+      "name": "rust-std",
+      "sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+      "bytes": 29740704,
+      "member_count": 81,
+      "types": {
+        "directory": 7,
+        "file": 74
+      }
+    },
+    {
+      "name": "zig",
+      "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+      "bytes": 49086504,
+      "member_count": 15628,
+      "types": {
+        "directory": 955,
+        "file": 14673
+      }
+    },
+    {
+      "name": "cargo_lambda",
+      "sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+      "bytes": 14391998,
+      "member_count": 1,
+      "types": {
+        "file": 1
+      }
+    }
+  ],
+  "archive_bodies_saved": false,
+  "extraction_or_installation_performed": false,
+  "provisioner_execution_approved": false,
+  "campaign_admission": false
+}
