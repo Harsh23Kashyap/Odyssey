@@ -1,0 +1,81 @@
+{
+  "artifact_bytes": 111820620,
+  "artifact_id": 13417555770,
+  "artifact_sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd",
+  "campaign_admission": false,
+  "elf_identities": [
+    {
+      "bytes": 23632,
+      "elf_class": "ELF64",
+      "endianness": "little",
+      "has_pt_interp": false,
+      "machine": "EM_X86_64",
+      "mode": 493,
+      "path": "native-output/telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+      "valid_elf": true
+    },
+    {
+      "bytes": 86187096,
+      "elf_class": "ELF64",
+      "endianness": "little",
+      "has_pt_interp": true,
+      "machine": "EM_X86_64",
+      "mode": 493,
+      "path": "native-output/lambda/bootstrap/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+      "valid_elf": true
+    },
+    {
+      "bytes": 14408488,
+      "elf_class": "ELF64",
+      "endianness": "little",
+      "has_pt_interp": true,
+      "machine": "EM_X86_64",
+      "mode": 493,
+      "path": "native-output/lambda/telemetry-extension/bootstrap",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+      "valid_elf": true
+    }
+  ],
+  "expanded_member_bytes": 100666643,
+  "head_sha": "f4520ea677477be6ce0ba43b4eee4e27e39f949f",
+  "lambda_invoked": false,
+  "nested_archive": {
+    "bytes": 35725785,
+    "sha256": "207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c"
+  },
+  "omitted_metadata_entries": [
+    {
+      "availability": "OMITTED_FROM_LOCAL_CACHE",
+      "full_bytes_location": "whole retained artifact ZIP",
+      "path": "input-verification.json",
+      "reason": "KNOWN_LARGE_SOURCE_IDENTITY_RECEIPT",
+      "requires_whole_zip_for_reuse": true,
+      "uncompressed_bytes": 5282708,
+      "zip_crc32": "f9b92f47"
+    }
+  ],
+  "ordered_member_ledger_sha256": "15bfcb4c955b0fd3de837f58791248b6a52839b40102421100904f776ebb8f8c",
+  "package_status": "PACKAGED",
+  "regular_members_hashed": 12,
+  "run_id": 42029882842,
+  "schema": "native-result-archive-metadata-v1",
+  "status": "METADATA_EXTRACTED_NOT_QUALIFICATION_ADMISSION",
+  "terminal_artifact_bindings": [
+    {
+      "matching_archived_elf": true,
+      "role": "bootstrap"
+    },
+    {
+      "matching_archived_elf": true,
+      "role": "telemetry-extension"
+    },
+    {
+      "matching_archived_elf": true,
+      "role": "static-telemetry-launcher"
+    }
+  ],
+  "terminal_availability": "CAPTURED",
+  "terminal_status": "BUILT_NOT_DEPLOYED"
+}

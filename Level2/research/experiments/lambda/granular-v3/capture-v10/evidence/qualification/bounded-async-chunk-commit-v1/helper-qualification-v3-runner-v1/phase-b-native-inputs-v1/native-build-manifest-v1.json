@@ -1,0 +1,343 @@
+{
+  "campaign_admission": false,
+  "execution_allowed": false,
+  "hosted_staging": {
+    "helper_stage_path": "bin/telemetry-extension",
+    "launcher_stage_path": "bin/telemetry-limit-launcher",
+    "local_elf_files_present": false,
+    "probe_stage_path": "bin/remote-trace-probe",
+    "required": true,
+    "verify_sha256_bytes_mode_on_hosted_guest": true
+  },
+  "lambda_invoked": false,
+  "native_build_run": {
+    "head_sha": "f4520ea677477be6ce0ba43b4eee4e27e39f949f",
+    "host_target": "x86_64-unknown-linux-gnu",
+    "run_id": 42029882842,
+    "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+    "source_review_sha256": "747a2313fef37194ffd5f209ef950ff70390752eb861089898bcb038695e18c5",
+    "source_unchanged_after_build": true,
+    "status": "BUILT_NOT_DEPLOYED",
+    "terminal_commands": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "bootstrap",
+          "--lambda-dir",
+          "/home/runner/work/_temp/native-output/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "2"
+        ],
+        "duration_seconds": 1106.32,
+        "exit_code": 0,
+        "name": "bootstrap"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+          "lambda",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "--x86-64",
+          "--features",
+          "lambda",
+          "--bin",
+          "telemetry-extension",
+          "--lambda-dir",
+          "/home/runner/work/_temp/native-output/lambda",
+          "--output-format",
+          "binary",
+          "-j",
+          "2",
+          "--config",
+          "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+        ],
+        "duration_seconds": 104.029,
+        "exit_code": 0,
+        "name": "telemetry-extension"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+          "cc",
+          "-target",
+          "x86_64-linux-musl",
+          "-static",
+          "-Os",
+          "-fno-stack-protector",
+          "-Wl,--build-id=none",
+          "/home/runner/work/_temp/verified-source/src/bin/telemetry_limit_launcher.c",
+          "-o",
+          "/home/runner/work/_temp/native-output/telemetry-limit-launcher"
+        ],
+        "duration_seconds": 22.009,
+        "exit_code": 0,
+        "name": "static-telemetry-launcher"
+      }
+    ],
+    "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+    "toolchain_review_sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa",
+    "toolchain_unchanged_after_run": true
+  },
+  "native_elf_identities": [
+    {
+      "bytes": 23632,
+      "elf_class": "ELF64",
+      "endianness": "little",
+      "has_pt_interp": false,
+      "local_elf_available": false,
+      "machine": "EM_X86_64",
+      "mode": 493,
+      "mode_octal": "0755",
+      "native_archive_member_path": "native-output/telemetry-limit-launcher",
+      "phase_b_stage_path": "bin/telemetry-limit-launcher",
+      "role": "static-telemetry-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+      "stage_required": true,
+      "staging_status": "REQUIRES_HOSTED_GUEST_RETRIEVAL_AND_REHASH",
+      "valid_elf": true
+    },
+    {
+      "bytes": 86187096,
+      "elf_class": "ELF64",
+      "endianness": "little",
+      "has_pt_interp": true,
+      "local_elf_available": false,
+      "machine": "EM_X86_64",
+      "mode": 493,
+      "mode_octal": "0755",
+      "native_archive_member_path": "native-output/lambda/bootstrap/bootstrap",
+      "phase_b_stage_path": null,
+      "role": "bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+      "stage_required": false,
+      "staging_status": "NOT_REQUIRED_FOR_PROTOCOL_FIXTURE",
+      "valid_elf": true
+    },
+    {
+      "bytes": 14408488,
+      "elf_class": "ELF64",
+      "endianness": "little",
+      "has_pt_interp": true,
+      "local_elf_available": false,
+      "machine": "EM_X86_64",
+      "mode": 493,
+      "mode_octal": "0755",
+      "native_archive_member_path": "native-output/lambda/telemetry-extension/bootstrap",
+      "phase_b_stage_path": "bin/telemetry-extension",
+      "role": "telemetry-extension",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+      "stage_required": true,
+      "staging_status": "REQUIRES_HOSTED_GUEST_RETRIEVAL_AND_REHASH",
+      "valid_elf": true
+    }
+  ],
+  "native_test_evidence": {
+    "artifact_bytes": 77601480,
+    "artifact_id": 13415803244,
+    "artifact_sha256": "def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f",
+    "head_sha": "f4520ea677477be6ce0ba43b4eee4e27e39f949f",
+    "retention_metadata_artifact": {
+      "digest": "sha256:d697f36a8db7620283b707c1d25418d57e6ccf59275873f18c50c3aab3ced492",
+      "id": 13421952309,
+      "name": "native-result-retention-metadata-42042236351-native-tests",
+      "size_in_bytes": 16675
+    },
+    "retention_status": "PRESERVED_FULL_GET_VERIFIED",
+    "run_id": 42029882842,
+    "s3_bucket": "harsh-lambda-full-v1-356764711652",
+    "s3_full_get_bytes": 77601480,
+    "s3_full_get_sha256": "def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f",
+    "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13415803244.zip",
+    "s3_put_etag": "\"138776faa5f64f0ef1e1ba4166745b83\"",
+    "s3_put_version_id": null,
+    "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+    "terminal_status": "NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD",
+    "test_supplement_review_sha256": "0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f",
+    "test_supplement_sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111",
+    "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+  },
+  "phase_b_executed": false,
+  "protocol_fixture_source_snapshot": {
+    "closure_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/source-closure-proof-v1.json",
+    "closure_proof_sha256": "7267d4bd3171a2c8f936d67f73b85d9a0ee1384b87eeb9460a21f848fbe9d49f",
+    "distinct_from_full_native_build_source_closure": true,
+    "file_count": 26,
+    "generation_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/protocol-source-generation-v1.json",
+    "generation_sha256": "3357fb829aee1fff4630cf9e7797c54021346c6fce613c0fa7f3056efce271b7",
+    "manifest_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/source-snapshot-manifest-v3.json",
+    "manifest_sha256": "3eda7f4239f7369697ee196b993931f50255f5c80f8a4b9aeb775280af4f5dfe",
+    "schema": "phase-b-protocol-fixture-source-generation-v1",
+    "source_bytes": 1036799,
+    "status": "FROZEN"
+  },
+  "qualification_scope": "LOCAL_PHASE_B_PROTOCOL_FIXTURE_NATIVE_INPUTS_ONLY",
+  "retained_build_artifact": {
+    "bytes": 111820620,
+    "expanded_member_bytes": 100666643,
+    "github_artifact_id": 13417555770,
+    "github_artifact_name": "hosted-native-result-42029882842-build",
+    "head_sha": "f4520ea677477be6ce0ba43b4eee4e27e39f949f",
+    "metadata_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/metadata.json",
+    "metadata_sha256": "e441c9802bd4906bf75f5e2a332dce11e075ab74196f06fb4e9a63eb91edfcac",
+    "nested_result_archive": {
+      "bytes": 35725785,
+      "sha256": "207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c"
+    },
+    "ordered_member_ledger_sha256": "15bfcb4c955b0fd3de837f58791248b6a52839b40102421100904f776ebb8f8c",
+    "regular_members_hashed": 12,
+    "retention_receipt_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/retention.json",
+    "retention_receipt_sha256": "3064f975a85d0d7c6a3970f477908860a5a2df6725432acb6fdc2b3eeb56c40a",
+    "run_id": 42029882842,
+    "s3_retention": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "full_get_bytes": 111820620,
+      "full_get_sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd",
+      "get_etag": "\"f3fb1c28dfc71996019b4534c997ccdf\"",
+      "get_request_id": "DNKXT6CF08PTKJ35",
+      "get_version_id": null,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip",
+      "put_etag": "\"f3fb1c28dfc71996019b4534c997ccdf\"",
+      "put_request_id": "Y8GCMTFNNWBH3YBB",
+      "put_version_id": null,
+      "status": "PRESERVED_FULL_GET_VERIFIED"
+    },
+    "sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd",
+    "terminal_artifact_bindings": [
+      {
+        "matching_archived_elf": true,
+        "role": "bootstrap"
+      },
+      {
+        "matching_archived_elf": true,
+        "role": "telemetry-extension"
+      },
+      {
+        "matching_archived_elf": true,
+        "role": "static-telemetry-launcher"
+      }
+    ],
+    "terminal_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/native-output/terminal.json",
+    "terminal_sha256": "aa7276d71ad90ea043d6f6265e8839fb11fe3bd994c4977fa392ec6d489434de",
+    "terminal_status": "BUILT_NOT_DEPLOYED"
+  },
+  "retention_metadata_build_artifact": {
+    "digest": "sha256:2668c649eb7e01b31a867fc6f69b991d919dd55a942ef0b4af8f823460131c75",
+    "id": 13423355666,
+    "name": "native-result-retention-metadata-42042236351-build",
+    "size_in_bytes": 20189
+  },
+  "schema": "phase-b-native-build-manifest-v1",
+  "source_closure": {
+    "all_cargo_checksum_members_verified": true,
+    "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+    "campaign_admission": false,
+    "candidate_manifest_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json",
+    "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+    "candidate_path_bytes": 438547105,
+    "candidate_path_count": 24408,
+    "cargo_checksum_manifests": 440,
+    "historical_global_freeze_complete_build_closure": false,
+    "historical_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+    "root_source_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/root-source-input-review-v2.json",
+    "root_source_review_sha256": "747a2313fef37194ffd5f209ef950ff70390752eb861089898bcb038695e18c5",
+    "source_archive_bucket": "harsh-lambda-full-v1-356764711652",
+    "source_archive_bytes": 70805521,
+    "source_archive_etag": "\"970c76b48cbddae72e709de49cd34425\"",
+    "source_archive_full_get_status": "FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+    "source_archive_key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026.tar.gz",
+    "source_archive_sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026",
+    "source_archive_version_id": null,
+    "source_audit_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/source-audit-v2.json",
+    "source_audit_sha256": "2c09bc47097db9cbffeb50840465df84a01e4c80b8cb948600360b14970c0a6c",
+    "source_audit_status": "FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+    "source_generation_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/generation-proof-v2.json",
+    "source_generation_proof_sha256": "cc9572f058b4fb792d31afa9aeee8552be07e24ad19d6695c52c9233e43907c9",
+    "source_generation_proof_status": "FULL_SOURCE_BEFORE_AFTER_IDENTICAL",
+    "source_member_full_get_bytes": 438547105,
+    "source_member_full_get_count": 24408,
+    "source_remote_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/upload-remote-proof-v2.json",
+    "source_remote_proof_sha256": "7683e358410ddb86f845984646631c96910661369820b554da2b99c30d9c832b",
+    "source_remote_proof_status": "FULL_REMOTE_ARCHIVE_AND_ALL_CARGO_CHECKSUM_MEMBERS_VERIFIED"
+  },
+  "status": "NATIVE_BUILD_IDENTITIES_VERIFIED_PROBE_PENDING_ROOT_REVIEW_REQUIRED",
+  "synthetic_probe": {
+    "bytes": null,
+    "local_elf_available": false,
+    "mode": null,
+    "required_phase_b_stage_path": "bin/remote-trace-probe",
+    "sha256": null,
+    "status": "WAITING_FOR_INDEPENDENT_PRESERVATION"
+  },
+  "toolchain": {
+    "host_target": "x86_64-unknown-linux-gnu",
+    "observed_versions": {
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "cargo_lambda": "cargo-lambda 1.9.2 (67129fc 2026-08-21Z)",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "zig": "0.14.1"
+    },
+    "official_pins": {
+      "channel_manifest_bytes": 857570,
+      "channel_manifest_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+      "linux_tool_pins_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
+      "rust_pins_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e"
+    },
+    "provision_recipe_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json",
+    "provision_recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+    "provisioned_manifest_local_bytes_available": false,
+    "provisioned_manifest_path_recorded_in_workflow_inputs": true,
+    "root_reviewed_manifest_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+    "root_reviewed_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+    "root_toolchain_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-toolchain-review-v1.json",
+    "root_toolchain_review_sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa",
+    "status": "ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN",
+    "tool_identities": {
+      "cargo": {
+        "actual_bytes": 42865872,
+        "actual_sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+        "expected_bytes": 42865872,
+        "expected_sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+        "unchanged": true
+      },
+      "cargo_lambda": {
+        "actual_bytes": 34800448,
+        "actual_sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+        "expected_bytes": 34800448,
+        "expected_sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+        "unchanged": true
+      },
+      "rustc": {
+        "actual_bytes": 646032,
+        "actual_sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+        "expected_bytes": 646032,
+        "expected_sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/rustc",
+        "unchanged": true
+      },
+      "zig": {
+        "actual_bytes": 164675136,
+        "actual_sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+        "expected_bytes": 164675136,
+        "expected_sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+        "unchanged": true
+      }
+    }
+  }
+}

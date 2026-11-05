@@ -1,0 +1,26 @@
+{
+  "status": "BOTH_INPUT_OBJECTS_CONDITIONAL_WRITE_FULL_GET_VERIFIED",
+  "objects": [
+    {
+      "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1/phase-a-bundle.tar.gz",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/248440b6bb19452827bd8a84334ecc288bde94fb5b4b8f50f92a8006f6e2d24b/phase-a-bundle.tar.gz",
+      "bytes": 1562020,
+      "sha256": "248440b6bb19452827bd8a84334ecc288bde94fb5b4b8f50f92a8006f6e2d24b",
+      "etag": "\"54ba3480de6a7a60e9c61287af3e8a7f\"",
+      "version_id": null,
+      "get_request_id": "GGBP32YY0F1DHWMD"
+    },
+    {
+      "local_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run009-work/input-images/provided-al2023-linux-amd64-v1.tar",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "bytes": 120753664,
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+      "etag": "\"968c98bc504de51439e04259c930e37d\"",
+      "version_id": null,
+      "get_request_id": "RQXTBQJ0SA1GS35B"
+    }
+  ],
+  "lambda_invoked": false
+}

@@ -1,0 +1,125 @@
+name: Candidate Phase B local AL2023 fixture
+on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-phase-b.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase-b-local-fixture-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  phase-b:
+    if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/normalized-files-v1.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/preservation-proof-v1.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/probe-artifact-identity.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/artifact-retention-v1.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/artifacts-terminal.json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json
+            Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1/remote-input-proof-v1.json
+      - name: Verify native Linux host, sudo, and Docker availability
+        run: |
+          set -eu
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          sudo -n true
+          test "$(sudo -n docker info --format '{{.Architecture}}')" = x86_64
+      - name: Refuse before downloads unless root review bindings match
+        env:
+          INPUT_REVIEW_SHA: ${{ vars.PHASE_B_INPUT_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          set +x
+          test -n "$INPUT_REVIEW_SHA"
+          python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py --repo-root "$GITHUB_WORKSPACE/Level2/research/experiments/lambda/granular-v3/capture-v10" --input-review-sha256 "$INPUT_REVIEW_SHA" --check-review-only
+      - name: Download four root-preserved input archives by scoped presigned URL
+        env:
+          NATIVE_READ_URL: ${{ secrets.PHASE_B_NATIVE_ZIP_READ_URL }}
+          IMAGE_READ_URL: ${{ secrets.PHASE_B_IMAGE_READ_URL }}
+          PROBE_READ_URL: ${{ secrets.PHASE_B_PROBE_ARCHIVE_READ_URL }}
+          OVERLAY_READ_URL: ${{ secrets.PHASE_B_OVERLAY_ARCHIVE_READ_URL }}
+        run: |
+          set -eu
+          set +x
+          test -n "$NATIVE_READ_URL"
+          test -n "$IMAGE_READ_URL"
+          test -n "$PROBE_READ_URL"
+          test -n "$OVERLAY_READ_URL"
+          if ! printf 'url = "%s"\n' "$NATIVE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 111820620 --retry 0 --output "$RUNNER_TEMP/native-result.zip" 2>/dev/null; then
+            echo NATIVE_INPUT_DOWNLOAD_FAILED
+            exit 1
+          fi
+          if ! printf 'url = "%s"\n' "$IMAGE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 120753664 --retry 0 --output "$RUNNER_TEMP/provided-al2023.tar" 2>/dev/null; then
+            echo IMAGE_INPUT_DOWNLOAD_FAILED
+            exit 1
+          fi
+          if ! printf 'url = "%s"\n' "$PROBE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 7831008 --retry 0 --output "$RUNNER_TEMP/probe-artifact.zip" 2>/dev/null; then
+            echo PROBE_INPUT_DOWNLOAD_FAILED
+            exit 1
+          fi
+          if ! printf 'url = "%s"\n' "$OVERLAY_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 300 --max-filesize 22739791 --retry 0 --output "$RUNNER_TEMP/python-overlay.tar.gz" 2>/dev/null; then
+            echo OVERLAY_INPUT_DOWNLOAD_FAILED
+            exit 1
+          fi
+      - name: Stage reviewed binaries, image, and overlay, then validate Phase B inputs
+        env:
+          INPUT_REVIEW_SHA: ${{ vars.PHASE_B_INPUT_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          set +x
+          python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py --repo-root "$GITHUB_WORKSPACE/Level2/research/experiments/lambda/granular-v3/capture-v10" --input-review-sha256 "$INPUT_REVIEW_SHA" --native-zip "$RUNNER_TEMP/native-result.zip" --image-archive "$RUNNER_TEMP/provided-al2023.tar" --probe-archive "$RUNNER_TEMP/probe-artifact.zip" --overlay-archive "$RUNNER_TEMP/python-overlay.tar.gz"
+      - name: Verify reviewed execution bindings without running Docker
+        env:
+          INPUT_REVIEW_SHA: ${{ vars.PHASE_B_INPUT_REVIEW_SHA256 }}
+          EXECUTION_REVIEW_SHA: ${{ vars.PHASE_B_EXECUTION_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          set +x
+          test -n "$INPUT_REVIEW_SHA"
+          test -n "$EXECUTION_REVIEW_SHA"
+          printf '%s  %s\n' "$EXECUTION_REVIEW_SHA" evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json | sha256sum -c -
+          python3 -B evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py --repo-root "$GITHUB_WORKSPACE/Level2/research/experiments/lambda/granular-v3/capture-v10" --candidate evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json --input-review evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json --execution-review evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json --source-root evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/source-root --overlay-root evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/python-overlay-root --output-dir evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runs/$GITHUB_RUN_ID/orchestrator-output --preflight-only
+      - name: Run the reviewed Phase B fixture
+        env:
+          INPUT_REVIEW_SHA: ${{ vars.PHASE_B_INPUT_REVIEW_SHA256 }}
+          EXECUTION_REVIEW_SHA: ${{ vars.PHASE_B_EXECUTION_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          set +x
+          test -n "$INPUT_REVIEW_SHA"
+          test -n "$EXECUTION_REVIEW_SHA"
+          RUNS_ROOT=evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runs
+          test ! -L "$RUNS_ROOT"
+          mkdir -p "$RUNS_ROOT"
+          RUN_PARENT="$RUNS_ROOT/$GITHUB_RUN_ID"
+          test ! -e "$RUN_PARENT"
+          test ! -L "$RUN_PARENT"
+          mkdir -m 0770 "$RUN_PARENT"
+          sudo -n env PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=0 python3 -B evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py --repo-root "$GITHUB_WORKSPACE/Level2/research/experiments/lambda/granular-v3/capture-v10" --candidate evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json --input-review evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json --execution-review evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json --source-root evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/source-root --overlay-root evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/staged-inputs/python-overlay-root --output-dir "$RUN_PARENT/orchestrator-output"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-b-local-fixture-${{ github.run_id }}
+          path: Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runs/${{ github.run_id }}/orchestrator-output
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

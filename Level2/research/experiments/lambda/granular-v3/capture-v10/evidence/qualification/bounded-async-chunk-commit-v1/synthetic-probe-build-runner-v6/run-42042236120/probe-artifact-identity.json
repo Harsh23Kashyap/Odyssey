@@ -1,0 +1,21 @@
+{
+  "archived_elf_path": "native-output/bin/remote-trace-probe",
+  "artifact_id": 13424251208,
+  "artifact_sha256": "7a1fef749600841d7f8dc803c586c8c2b0204a0963c5c9b2eb9c9efcc8e55c46",
+  "campaign_admission": false,
+  "elf": {
+    "bytes": 11416840,
+    "mode": 493,
+    "path": "/home/runner/work/_temp/native-output/bin/remote-trace-probe",
+    "sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc"
+  },
+  "lambda_invoked": false,
+  "local_cache_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/remote-trace-probe",
+  "s3_retention_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/artifact-retention-v1.json",
+  "source_after_build": {
+    "derived_source_unchanged_after_build": true,
+    "member_count": 24408,
+    "only_expected_overlay": "src/bin/remote_trace_probe.rs"
+  },
+  "status": "FULL_ARTIFACT_S3_AND_PROBE_ELF_BINDINGS_VERIFIED_NOT_MEMORY_QUALIFIED"
+}

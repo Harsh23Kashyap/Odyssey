@@ -1,0 +1,63 @@
+{
+  "archive": {
+    "bytes": 1488150,
+    "path": "/home/runner/work/_temp/hosted-native-result.tar.gz",
+    "sha256": "bfc7667f062a0810cc93b74d7659028a447de6fb8219bdbd8e8ced4234403bf9"
+  },
+  "campaign_admission": false,
+  "driver_terminal_status": "NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD",
+  "elapsed_seconds": 0.36,
+  "excluded_paths": [
+    "native-output/target",
+    "native-output/cargo-home"
+  ],
+  "included_root": "native-output",
+  "lambda_invoked": false,
+  "package_archive_error": null,
+  "package_diagnostic": {
+    "stderr_bytes_seen": 0,
+    "stderr_drain_complete": true,
+    "stderr_limit_bytes": 8388608,
+    "stderr_limit_exceeded": false,
+    "stderr_prefix": "",
+    "stderr_prefix_truncated": false,
+    "stderr_read_error": null,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "termination": null,
+    "timed_out": false,
+    "timeout_seconds": 240
+  },
+  "package_exit_code": 0,
+  "package_failure": null,
+  "partial_input_errors": [],
+  "partial_input_files": [
+    {
+      "bytes": 70805521,
+      "path": "source.tar.gz",
+      "sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026"
+    },
+    {
+      "bytes": 349,
+      "path": "source-response.json",
+      "sha256": "d6398c2ddb8db59f02f608d84284d2753501e48fcef6c8bc9990328ede2aa90c"
+    },
+    {
+      "bytes": 14847,
+      "path": "test-supplement.tar.gz",
+      "sha256": "be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8"
+    },
+    {
+      "bytes": 346,
+      "path": "test-response.json",
+      "sha256": "9cfb733334c343beb603e1069db062bacabc085d59b3256b2e716a40a771ca9d"
+    }
+  ],
+  "raw_http_headers_included": false,
+  "schema": "hosted-native-result-package-v1",
+  "source_download_retained": true,
+  "source_header_metadata_retained": true,
+  "status": "PACKAGED",
+  "test_download_retained": true,
+  "test_header_metadata_retained": true,
+  "workflow_job_elapsed_seconds": 601
+}

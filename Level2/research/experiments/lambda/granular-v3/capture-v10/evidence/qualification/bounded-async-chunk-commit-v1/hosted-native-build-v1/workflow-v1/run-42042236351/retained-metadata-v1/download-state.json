@@ -1,0 +1,324 @@
+{
+  "artifacts": [
+    {
+      "actual_sha256": "2668c649eb7e01b31a867fc6f69b991d919dd55a942ef0b4af8f823460131c75",
+      "actual_zip_bytes": 20189,
+      "expected_sha256": "2668c649eb7e01b31a867fc6f69b991d919dd55a942ef0b4af8f823460131c75",
+      "expected_zip_bytes": 20189,
+      "id": 13423355666,
+      "json_members_retained": [
+        {
+          "bytes": 2532,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/metadata.json",
+          "member": "metadata.json",
+          "sha256": "e441c9802bd4906bf75f5e2a332dce11e075ab74196f06fb4e9a63eb91edfcac"
+        },
+        {
+          "bytes": 1200,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/retention.json",
+          "member": "retention.json",
+          "sha256": "3064f975a85d0d7c6a3970f477908860a5a2df6725432acb6fdc2b3eeb56c40a"
+        },
+        {
+          "bytes": 2741,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/native-output/progress.json",
+          "member": "selected/native-output/progress.json",
+          "sha256": "65b5faea9eb7ae341b9700a99c4f1cc0c7721c383c529542b5b819f38e4ea800"
+        },
+        {
+          "bytes": 857,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/native-output/started.json",
+          "member": "selected/native-output/started.json",
+          "sha256": "eed28e136062c58bbc70c828cd709e1a0df8b3d7b02ecc55cc0256e86ef27097"
+        },
+        {
+          "bytes": 5777,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/native-output/terminal.json",
+          "member": "selected/native-output/terminal.json",
+          "sha256": "aa7276d71ad90ea043d6f6265e8839fb11fe3bd994c4977fa392ec6d489434de"
+        },
+        {
+          "bytes": 326,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/outer/driver-window.json",
+          "member": "selected/outer/driver-window.json",
+          "sha256": "7179bd1c80a649941e4dbb7e68fb39091244d244886e3b3f586d6983cda87fcc"
+        },
+        {
+          "bytes": 1634,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/outer/hosted-native-result-package.json",
+          "member": "selected/outer/hosted-native-result-package.json",
+          "sha256": "8b221c3cab35a29400e36c917fa96d378cb42ce3dd9b427a35bb06afbb0d20d9"
+        },
+        {
+          "bytes": 1869,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/outer/hosted-sdk-headroom.json",
+          "member": "selected/outer/hosted-sdk-headroom.json",
+          "sha256": "6505b92ef0c860dee66f04248f174f1dd99ed366cda3afc8f93fe140f6b8d7d3"
+        },
+        {
+          "bytes": 1302,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/outer/native-disk-preflight.json",
+          "member": "selected/outer/native-disk-preflight.json",
+          "sha256": "0dc4e227943dfe825f2eb22501c949337c6dca4e29f34a6518e23ce03fbd4907"
+        },
+        {
+          "bytes": 349,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666-json/selected/outer/source-response.json",
+          "member": "selected/outer/source-response.json",
+          "sha256": "332ac0fcc8c2eda0bd823c8c02073c6a3fbbb4b7f0eeb62c8b0af7acf7817aca"
+        }
+      ],
+      "members": [
+        {
+          "bytes": 2532,
+          "directory": false,
+          "mode": 33188,
+          "name": "metadata.json"
+        },
+        {
+          "bytes": 1200,
+          "directory": false,
+          "mode": 33152,
+          "name": "retention.json"
+        },
+        {
+          "bytes": 2741,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/native-output/progress.json"
+        },
+        {
+          "bytes": 857,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/native-output/started.json"
+        },
+        {
+          "bytes": 5777,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/native-output/terminal.json"
+        },
+        {
+          "bytes": 326,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/driver-window.json"
+        },
+        {
+          "bytes": 1634,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/hosted-native-result-package.json"
+        },
+        {
+          "bytes": 1869,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/hosted-sdk-headroom.json"
+        },
+        {
+          "bytes": 1302,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/native-disk-preflight.json"
+        },
+        {
+          "bytes": 349,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/source-response.json"
+        }
+      ],
+      "name": "native-result-retention-metadata-42042236351-build",
+      "status": "JSON_METADATA_EXTRACTED",
+      "zip_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13423355666.zip"
+    },
+    {
+      "actual_sha256": "d697f36a8db7620283b707c1d25418d57e6ccf59275873f18c50c3aab3ced492",
+      "actual_zip_bytes": 16675,
+      "expected_sha256": "d697f36a8db7620283b707c1d25418d57e6ccf59275873f18c50c3aab3ced492",
+      "expected_zip_bytes": 16675,
+      "id": 13421952309,
+      "json_members_retained": [
+        {
+          "bytes": 1265,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/metadata.json",
+          "member": "metadata.json",
+          "sha256": "1d45d2f04b1e2be7271227b2d074738943aa7a0709ce3b2e37519651920fcf42"
+        },
+        {
+          "bytes": 1212,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/retention.json",
+          "member": "retention.json",
+          "sha256": "bad378991cf9672dea99c68cd4faffb0dedb8a00cb109d74486e2d8d6ca432df"
+        },
+        {
+          "bytes": 814,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/native-output/progress.json",
+          "member": "selected/native-output/progress.json",
+          "sha256": "a70400ff4513007d430d41a3997776b7eb588e97ea380f4adc81a44efb643fa2"
+        },
+        {
+          "bytes": 1055,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/native-output/started.json",
+          "member": "selected/native-output/started.json",
+          "sha256": "bca3ddf89b31b67d384737c5e7a435a17fbc9d738538ef5cc3c1e7e6ba98ae72"
+        },
+        {
+          "bytes": 3451,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/native-output/terminal.json",
+          "member": "selected/native-output/terminal.json",
+          "sha256": "29c8be6349a56a9b5560c1b9c286cde48196ff2e14f0f5512bbbc2b3dac76300"
+        },
+        {
+          "bytes": 333,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/driver-window.json",
+          "member": "selected/outer/driver-window.json",
+          "sha256": "1f5058c135a5f49d8ea695adbfb3bf96203a082b379940e17fc06fe3b67b0e9c"
+        },
+        {
+          "bytes": 1958,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/hosted-native-result-package.json",
+          "member": "selected/outer/hosted-native-result-package.json",
+          "sha256": "f5b6ae10f8eb100c317c59097981a2d073299cccad0ee4f30803412297c87296"
+        },
+        {
+          "bytes": 1869,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/hosted-sdk-headroom.json",
+          "member": "selected/outer/hosted-sdk-headroom.json",
+          "sha256": "0cb263680d0dd183f5496807d99b9d01660a16a49540097fe19502ca6ea7dfd9"
+        },
+        {
+          "bytes": 1302,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/native-disk-preflight.json",
+          "member": "selected/outer/native-disk-preflight.json",
+          "sha256": "2d90336a9667414ab7bffd5c1d783aa785d60a45f0d5e16f343d85dc0cd8f26c"
+        },
+        {
+          "bytes": 349,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/source-response.json",
+          "member": "selected/outer/source-response.json",
+          "sha256": "d6398c2ddb8db59f02f608d84284d2753501e48fcef6c8bc9990328ede2aa90c"
+        },
+        {
+          "bytes": 346,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/test-response.json",
+          "member": "selected/outer/test-response.json",
+          "sha256": "9cfb733334c343beb603e1069db062bacabc085d59b3256b2e716a40a771ca9d"
+        },
+        {
+          "bytes": 783,
+          "json_value_type": "object",
+          "local_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309-json/selected/outer/test-supplement-install.json",
+          "member": "selected/outer/test-supplement-install.json",
+          "sha256": "0f889c52cfcfd69a5e744239744889ddb884360b951862c4795a3b33dacbb0a6"
+        }
+      ],
+      "members": [
+        {
+          "bytes": 1265,
+          "directory": false,
+          "mode": 33188,
+          "name": "metadata.json"
+        },
+        {
+          "bytes": 1212,
+          "directory": false,
+          "mode": 33152,
+          "name": "retention.json"
+        },
+        {
+          "bytes": 814,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/native-output/progress.json"
+        },
+        {
+          "bytes": 1055,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/native-output/started.json"
+        },
+        {
+          "bytes": 3451,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/native-output/terminal.json"
+        },
+        {
+          "bytes": 333,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/driver-window.json"
+        },
+        {
+          "bytes": 1958,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/hosted-native-result-package.json"
+        },
+        {
+          "bytes": 1869,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/hosted-sdk-headroom.json"
+        },
+        {
+          "bytes": 1302,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/native-disk-preflight.json"
+        },
+        {
+          "bytes": 349,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/source-response.json"
+        },
+        {
+          "bytes": 346,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/test-response.json"
+        },
+        {
+          "bytes": 783,
+          "directory": false,
+          "mode": 33188,
+          "name": "selected/outer/test-supplement-install.json"
+        }
+      ],
+      "name": "native-result-retention-metadata-42042236351-native-tests",
+      "status": "JSON_METADATA_EXTRACTED",
+      "zip_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/run-42042236351/retained-metadata-v1/13421952309.zip"
+    }
+  ],
+  "completed_utc": "2026-11-05T14:16:53.529302+00:00",
+  "head_sha": "9e0112d5dff0a0a75e1916479362a69e2411e5e3",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "run_id": 42042236351,
+  "schema": "github-metadata-artifact-download-state-v1",
+  "status": "BOTH_METADATA_ARTIFACTS_DIGEST_VERIFIED_AND_SAFE_JSON_RETAINED"
+}

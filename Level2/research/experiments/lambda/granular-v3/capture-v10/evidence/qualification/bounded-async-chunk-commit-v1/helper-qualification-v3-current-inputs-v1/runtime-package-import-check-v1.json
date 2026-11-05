@@ -1,0 +1,21 @@
+{
+  "imported_modules": [
+    "helper_process_observer",
+    "validation",
+    "evidence_copy",
+    "actions",
+    "helper_capture",
+    "telemetry_memory_fixture",
+    "exporter_memory_fixture",
+    "protocol_fixture",
+    "phase_b_driver",
+    "phase_b_orchestrator"
+  ],
+  "manifest_sha256": "0a417c21136cf597aa8133d4dbcb709c9f821d9cf7ccb744a5c5a61bc52fd529",
+  "network_accessed": false,
+  "pycache_written": false,
+  "schema": "phase-b-runtime-package-import-check-v1",
+  "status": "PASS_IMPORT_ONLY_NO_SUBPROCESS_NO_NETWORK",
+  "subprocesses_launched": false,
+  "temporary_package_only": true
+}

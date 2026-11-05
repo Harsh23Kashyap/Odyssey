@@ -1,0 +1,37 @@
+{
+  "bytes": {
+    "free": 28978384896,
+    "total": 76887154688,
+    "used": 47891992576
+  },
+  "df": {
+    "argv": [
+      "df",
+      "-Pk",
+      "/home/runner/work/_temp",
+      "/home/runner/work/Odyssey/Odyssey"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/root         75085112 46769524  28299204      63% /\n/dev/root         75085112 46769524  28299204      63% /\n"
+  },
+  "du": {
+    "argv": [
+      "du",
+      "-sk",
+      "/home/runner/work/Odyssey/Odyssey/.git",
+      "/home/runner/work/Odyssey/Odyssey",
+      "/home/runner/work/_temp/verified-source",
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain",
+      "/home/runner/work/_temp/toolchain-artifact"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "11552\t/home/runner/work/Odyssey/Odyssey/.git\n14960\t/home/runner/work/Odyssey/Odyssey\n504744\t/home/runner/work/_temp/verified-source\n1792452\t/home/runner/work/_temp/edinburgh-granular-v3-toolchain\n677400\t/home/runner/work/_temp/toolchain-artifact\n"
+  },
+  "lambda_invoked": false,
+  "schema": "native-hosted-disk-preflight-v1",
+  "source_archive_exclusions_added": false,
+  "unchanged_driver_start_floor_bytes": 10737418240,
+  "utc_ns": 1793882965448850322
+}

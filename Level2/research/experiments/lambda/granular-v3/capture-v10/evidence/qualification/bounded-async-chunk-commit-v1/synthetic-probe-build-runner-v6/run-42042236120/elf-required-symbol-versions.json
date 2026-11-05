@@ -1,0 +1,39 @@
+{
+  "elf_sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc",
+  "libraries": [
+    {
+      "library": "libgcc_s.so.1",
+      "required_versions": [
+        "GCC_3.0",
+        "GCC_3.3",
+        "GCC_4.2.0"
+      ]
+    },
+    {
+      "library": "libc.so.6",
+      "required_versions": [
+        "GLIBC_2.2.5",
+        "GLIBC_2.3",
+        "GLIBC_2.3.4",
+        "GLIBC_2.14",
+        "GLIBC_2.16",
+        "GLIBC_2.17",
+        "GLIBC_2.18",
+        "GLIBC_2.28",
+        "GLIBC_2.30",
+        "GLIBC_2.32",
+        "GLIBC_2.33",
+        "GLIBC_2.34"
+      ]
+    },
+    {
+      "library": "ld-linux-x86-64.so.2",
+      "required_versions": [
+        "GLIBC_2.3"
+      ]
+    }
+  ],
+  "runtime_execution": false,
+  "schema": "probe-elf-required-symbol-versions-v1",
+  "status": "ELF_VERSION_NEEDS_PARSED_NOT_RUNTIME_QUALIFICATION"
+}

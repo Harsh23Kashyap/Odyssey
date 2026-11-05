@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--bin",
+    "remote-trace-probe",
+    "-j2"
+  ],
+  "machine": {
+    "machine": "x86_64",
+    "node": "runnervm48cm3",
+    "release": "7.0.0-1017-azure",
+    "system": "Linux"
+  },
+  "pid": 2243,
+  "status": "BUILD_PROCESS_STARTED",
+  "utc_ns": 1793887871584143113
+}

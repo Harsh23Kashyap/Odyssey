@@ -1,0 +1,34 @@
+{
+  "artifact_bytes": 77601480,
+  "artifact_id": 13415803244,
+  "artifact_sha256": "def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f",
+  "campaign_admission": false,
+  "elf_identities": [],
+  "expanded_member_bytes": 15087008,
+  "head_sha": "f4520ea677477be6ce0ba43b4eee4e27e39f949f",
+  "lambda_invoked": false,
+  "nested_archive": {
+    "bytes": 1488150,
+    "sha256": "bfc7667f062a0810cc93b74d7659028a447de6fb8219bdbd8e8ced4234403bf9"
+  },
+  "omitted_metadata_entries": [
+    {
+      "availability": "OMITTED_FROM_LOCAL_CACHE",
+      "full_bytes_location": "whole retained artifact ZIP",
+      "path": "input-verification.json",
+      "reason": "KNOWN_LARGE_SOURCE_IDENTITY_RECEIPT",
+      "requires_whole_zip_for_reuse": true,
+      "uncompressed_bytes": 5284484,
+      "zip_crc32": "72885a3b"
+    }
+  ],
+  "ordered_member_ledger_sha256": "fc6a255275cbaf490f1ba3d76c3d18736e90f026613c4317b2588f82e92d844e",
+  "package_status": "PACKAGED",
+  "regular_members_hashed": 101,
+  "run_id": 42029882842,
+  "schema": "native-result-archive-metadata-v1",
+  "status": "METADATA_EXTRACTED_NOT_QUALIFICATION_ADMISSION",
+  "terminal_artifact_bindings": [],
+  "terminal_availability": "CAPTURED",
+  "terminal_status": "NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD"
+}

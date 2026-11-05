@@ -1,0 +1,12 @@
+{
+  "available_seconds": 7041,
+  "campaign_admission": false,
+  "driver_timeout_cap_seconds": 5400,
+  "elapsed_seconds": 159,
+  "finalization_reserve_seconds": 600,
+  "job_limit_seconds": 7200,
+  "lambda_invoked": false,
+  "mode": "native-tests",
+  "schema": "hosted-native-driver-window-v1",
+  "status": "DRIVER_WINDOW_AVAILABLE"
+}

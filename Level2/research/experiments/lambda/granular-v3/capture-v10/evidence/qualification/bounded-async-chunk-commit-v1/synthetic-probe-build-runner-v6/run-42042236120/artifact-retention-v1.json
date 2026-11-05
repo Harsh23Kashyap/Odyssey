@@ -1,0 +1,19 @@
+{
+  "artifact_bytes": 7831008,
+  "artifact_id": 13424251208,
+  "artifact_sha256": "7a1fef749600841d7f8dc803c586c8c2b0204a0963c5c9b2eb9c9efcc8e55c46",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "etag": "\"d2142aa44c485c405f9f0f0e1d64085e\"",
+  "get_request_id": "XKPPJ64GAA9BWB8X",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-results/run-42042236120/artifact-13424251208.zip",
+  "lambda_invoked": false,
+  "put_request_id": "TAD6J3SP7BM10AKR",
+  "raw_zip_local_disk": false,
+  "run_id": 42042236120,
+  "schema": "successful-probe-artifact-retention-v1",
+  "source_receipt_bytes": 5282708,
+  "source_receipt_sha256": "a13bacc3706ff4f7abf36b74b6dc93d8dec973b639da8d14e956ab2efe411f7b",
+  "status": "FULL_GITHUB_ZIP_AND_S3_READBACK_VERIFIED",
+  "version_id": null
+}

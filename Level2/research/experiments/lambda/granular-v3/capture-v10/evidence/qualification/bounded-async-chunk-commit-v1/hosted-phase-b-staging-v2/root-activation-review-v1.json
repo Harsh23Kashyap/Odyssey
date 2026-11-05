@@ -1,0 +1,60 @@
+{
+  "schema": "phase-b-hosted-activation-v1",
+  "utc": "2026-11-05T15:34:46.350767+00:00",
+  "status": "ROOT_REVIEWED_ONE_HOSTED_PROTOCOL_FIXTURE",
+  "execution_allowed": true,
+  "scope": "ONE_NATIVE_X86_AL2023_PROTOCOL_FIXTURE_NO_LAMBDA_OR_QUERY",
+  "refs": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/workflow-candidate.yml",
+      "sha256": "a2e961e61443a87c09e5dc826ea810fd287455db63ece1dc235e5da1aaac6164",
+      "bytes": 9799
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py",
+      "sha256": "98556ef8a3b371745bd4b05e50cd6617ecde668486a2692f2dcc8c226d4df97f",
+      "bytes": 35158
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json",
+      "sha256": "909e430c463ad262596fea166c77a5370f1d19c41edfa99bc4df7940926a4b14",
+      "bytes": 3616
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json",
+      "sha256": "1d17eabe91781c91418e512e39868bb099a21eda882e4075dc583ec1ac597203",
+      "bytes": 4179
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json",
+      "sha256": "2db533f0f8314a9f0d1cc5d357d0f04bd122ead661e970af7275bd91d8c0d6e6",
+      "bytes": 184250
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py",
+      "sha256": "d0bc5e0a52c979a517363a4915159df79c60865f33df5106dbbcae846a1ac5be",
+      "bytes": 43626
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-manifest-v1.json",
+      "sha256": "fe1b1b4daf0ddec949fbde4e11729e1067927729bc83b96aeb53ac54569fb66f",
+      "bytes": 3005
+    }
+  ],
+  "host_minutes_cap": 30,
+  "container_timeout_seconds": 300,
+  "helper_rlimit_as_bytes": 41943040,
+  "memory_bytes": 201326592,
+  "cpu_count": 2,
+  "pids_limit": 96,
+  "tmpfs_bytes": 100663296,
+  "producer_wait_ms": 100,
+  "healthy_rounds": 2,
+  "events_per_round": 50000,
+  "fault_cases": [
+    "trace_cap"
+  ],
+  "main_campaign_admission": false,
+  "lambda_dispatch_allowed": false,
+  "reserve_access_allowed": false
+}

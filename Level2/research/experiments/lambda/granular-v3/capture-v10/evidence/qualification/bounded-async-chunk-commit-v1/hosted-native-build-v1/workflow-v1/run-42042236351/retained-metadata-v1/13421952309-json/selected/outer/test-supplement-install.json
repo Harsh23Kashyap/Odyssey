@@ -1,0 +1,24 @@
+{
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "manifest_sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111",
+  "members": [
+    {
+      "bytes": 6950,
+      "path": "tests/execute_result_allocator_ownership.rs",
+      "sha256": "7c447b36f5c5f87b4a0552084084ecf50612b08ba1dccab63d91b56a7efd5137"
+    },
+    {
+      "bytes": 35983,
+      "path": "tests/rust_instrumentation_fixture.rs",
+      "sha256": "797b5986d29b1b2d58f56e2a198d9cecd5c0f05ca11842a0d6216feafe948a2c"
+    },
+    {
+      "bytes": 13395,
+      "path": "python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    }
+  ],
+  "schema": "hosted-native-test-supplement-install-v1",
+  "status": "TEST_BYTES_INSTALLED_NOT_EXECUTED"
+}

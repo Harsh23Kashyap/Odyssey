@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:2668c649eb7e01b31a867fc6f69b991d919dd55a942ef0b4af8f823460131c75",
+      "id": 13423355666,
+      "name": "native-result-retention-metadata-42042236351-build",
+      "size_in_bytes": 20189
+    },
+    {
+      "digest": "sha256:d697f36a8db7620283b707c1d25418d57e6ccf59275873f18c50c3aab3ced492",
+      "id": 13421952309,
+      "name": "native-result-retention-metadata-42042236351-native-tests",
+      "size_in_bytes": 16675
+    }
+  ],
+  "head_sha": "9e0112d5dff0a0a75e1916479362a69e2411e5e3",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "run_conclusion": "success",
+  "run_id": 42042236351,
+  "run_status": "completed",
+  "schema": "github-retained-run-artifact-index-v1"
+}
