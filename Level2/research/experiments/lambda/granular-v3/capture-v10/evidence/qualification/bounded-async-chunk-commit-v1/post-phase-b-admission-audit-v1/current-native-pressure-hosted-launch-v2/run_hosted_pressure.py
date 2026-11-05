@@ -4,6 +4,9 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parent
 IMAGE="sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506"
+CA_BUNDLE="/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
+CA_SHA="9c927a9eefb9117fce0228bc5e4c859e9342ef9e6be8fd44246273c54ce69abb"
+CA_BYTES=218374
 PROBE_SHA="23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee"
 def need(ok,code):
  if not ok:raise ValueError(code)
@@ -16,6 +19,14 @@ def load(p):
  s=importlib.util.spec_from_file_location(p.stem,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 def run_command(argv,timeout,**kw):
  return subprocess.run(argv,check=True,timeout=timeout,stdout=subprocess.PIPE,stderr=subprocess.PIPE,**kw)
+def ca_preflight_command(image):
+ # Validate the actual regular target, rather than test -f following a symlink.
+ script='test -f "$1"; test ! -L "$1"; test "$(wc -c < "$1")" = "$2"; sha256sum "$1"'
+ return ["sudo","-n","docker","run","--rm","--network=none","--read-only","--entrypoint","/bin/sh",image,"-euc",script,"ca-preflight",CA_BUNDLE,str(CA_BYTES)]
+def verify_ca_bundle(image):
+ ca_output=run_command(ca_preflight_command(image),20).stdout.decode().split()
+ need(ca_output and ca_output[0]==CA_SHA,"PINNED_REGULAR_CA_BUNDLE_SHA")
+ return {"status":"PINNED_REGULAR_CA_BUNDLE_VERIFIED","path":CA_BUNDLE,"bytes":CA_BYTES,"sha256":CA_SHA,"symlink":False,"image_id":image}
 def stage_probe(archive,destination,stage_helper):
  extractor=load(HERE/"rich_probe_archive.py")
  layout=json.loads((HERE/"rich-probe-archive-layout-v1.json").read_text())
@@ -25,7 +36,7 @@ def stage_probe(archive,destination,stage_helper):
 def docker_base(stage,source,result_parent,qualification,binding,tls,container_name,supplemental=None):
  return ["sudo","-n","docker","run","--name",container_name,"--init","--network=none","--read-only","--memory=768m","--memory-swap=768m","--cpus=2","--pids-limit=96",
  "--tmpfs","/tmp:rw,nosuid,nodev,size=96m,mode=1777","--cap-drop=ALL","--security-opt=no-new-privileges","--user",str(os.getuid())+":"+str(os.getgid()),"--workdir","/tmp","--add-host","sandbox.localdomain:127.0.0.1",
- "--entrypoint","/var/lang/bin/python3.12","--env","QUALIFICATION_DEFAULT_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt","--env","PYTHONDONTWRITEBYTECODE=1","--env","PYTHONPATH=/source/python","--env","QUALIFICATION_CONTAINER_IMAGE="+IMAGE,
+ "--entrypoint","/var/lang/bin/python3.12","--env","QUALIFICATION_DEFAULT_CA_BUNDLE="+CA_BUNDLE,"--env","PYTHONDONTWRITEBYTECODE=1","--env","PYTHONPATH=/source/python","--env","QUALIFICATION_CONTAINER_IMAGE="+IMAGE,
  "--env","QUALIFICATION_TLS_CERTIFICATE=/tls/cert.pem","--env","QUALIFICATION_TLS_PRIVATE_KEY=/tls/key.pem","--env","QUALIFICATION_TLS_SETUP_RECEIPT=/tls/setup.json",
  "--volume",str(stage)+":/stage:ro","--volume",str(source)+":/source:ro","--volume",str(qualification)+":/qualification:ro","--volume",str(tls)+":/tls:ro",
  "--volume",str(stage/"runtime/bundle/binaries")+":/opt/granular-telemetry:ro",
@@ -94,7 +105,7 @@ def execute(root,work,output,scenario,review_path,review_sha):
  run_command(["sudo","-n","docker","load","--input",str(stage/"incoming/image.tar")],120)
  image=json.loads(run_command(["sudo","-n","docker","image","inspect",IMAGE],30).stdout)[0]
  need(image["Id"]==IMAGE and image["Architecture"]=="amd64","DOCKER_IMAGE_IDENTITY")
- run_command(["sudo","-n","docker","run","--rm","--network=none","--read-only","--entrypoint","/bin/test",IMAGE,"-f","/etc/pki/tls/certs/ca-bundle.crt"],20)
+ (output/"ca-bundle-preflight.json").write_text(json.dumps(verify_ca_bundle(IMAGE),indent=2)+"\n")
  observed_binaries={role:sha(runtime/"bundle/binaries"/name) for role,name in (("worker","bootstrap"),("helper","telemetry-extension"),("launcher","telemetry-limit-launcher"),("probe","remote-trace-probe"))}
  need(observed_binaries=={"worker":"52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf","helper":"180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430","launcher":"171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b","probe":PROBE_SHA},"STAGED_BINARY_IDENTITIES")
  observed_worker_package=sha(runtime/"packages/worker.zip")

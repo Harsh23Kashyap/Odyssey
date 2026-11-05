@@ -78,3 +78,5 @@ jobs:
           compression-level: 0
 
 # Reviewed host UID/GID binding repair; prior failure retained.
+
+# Canonical regular CA path verified from pinned image bytes.

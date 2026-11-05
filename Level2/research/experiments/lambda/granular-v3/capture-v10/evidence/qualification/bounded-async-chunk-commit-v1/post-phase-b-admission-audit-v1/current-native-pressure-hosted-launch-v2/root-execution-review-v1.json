@@ -4,6 +4,7 @@
     "sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee"
   },
   "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+  "ca_path_repair_regression_receipt": "302c23937512466fa448773e652e4c09",
   "campaign_admission": false,
   "execution_allowed": true,
   "files": [
@@ -108,9 +109,9 @@
       "sha256": "43ab19da0d19f008375784567880b3fceb6eaa0c564ab99658edf95201edb00d"
     },
     {
-      "bytes": 16770,
+      "bytes": 17519,
       "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run_hosted_pressure.py",
-      "sha256": "3263b30afd6f75ce2440293eec2dfcb523811bca7fc69f0c71649477e88f1cdd"
+      "sha256": "19f6676477c0ac6c717554d0810c635099f9bcc1156d6a1263bf3285aa6fca6d"
     },
     {
       "bytes": 579,
@@ -266,6 +267,11 @@
       "bytes": 61388,
       "path": "src/worker_chunk_ipc.rs",
       "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    {
+      "bytes": 947,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-ca-bundle-image-proof-v1.json",
+      "sha256": "10e8cbedb7046ae3c7f803592177d29807ae73138075e7c62d3f6a7ae470fc84"
     }
   ],
   "fresh_read_setup_receipt": "8802adf283fb4401b985d34acdeecdc4",
@@ -280,6 +286,8 @@
     "pids": 96,
     "tmpfs_bytes": 100663296
   },
+  "pinned_image_ca_inspection_receipt": "7b2e938eebb548f7bc2f7c5c1c3fe530",
+  "prior_ca_failure_run": 42105325972,
   "raw_results_threshold_bytes": 536870912,
   "regression_receipt": "e51e635d7d954fa3a3655f1797187fc9",
   "reviewed_utc": "2026-11-05T20:38:01.074354+00:00",
@@ -293,5 +301,5 @@
     "total_bytes": 67108864,
     "worker_fixed_bytes": 16777216
   },
-  "workflow_sha256": "b0d071b6538a01c7caa88cb88ccb33c18e4603fbcb4e1fb720982e9b0c5b9b5e"
+  "workflow_sha256": "c740fd17a3c5deb02668580de8b8cc285770603a6c9899461d949bf427eff274"
 }

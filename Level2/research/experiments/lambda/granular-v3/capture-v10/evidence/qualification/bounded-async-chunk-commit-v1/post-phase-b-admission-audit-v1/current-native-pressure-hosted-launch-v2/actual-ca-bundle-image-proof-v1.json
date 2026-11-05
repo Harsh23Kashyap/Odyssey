@@ -1,0 +1,26 @@
+{
+  "status": "PINNED_IMAGE_CA_PATHS_INSPECTED_NO_RUNTIME_OR_NETWORK",
+  "image_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+  "paths": [
+    {
+      "layer": "bc9a07f6831b5ebb3e0a0a91d0e3f05e570f74542ad3089da05c1c5ca204ddfc/layer.tar",
+      "path": "etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem",
+      "bytes": 218374,
+      "mode": 292,
+      "regular": true,
+      "symlink": false,
+      "linkname": "",
+      "sha256": "9c927a9eefb9117fce0228bc5e4c859e9342ef9e6be8fd44246273c54ce69abb"
+    },
+    {
+      "layer": "bc9a07f6831b5ebb3e0a0a91d0e3f05e570f74542ad3089da05c1c5ca204ddfc/layer.tar",
+      "path": "etc/pki/tls/certs/ca-bundle.crt",
+      "bytes": 0,
+      "mode": 511,
+      "regular": false,
+      "symlink": true,
+      "linkname": "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
+    }
+  ]
+}
