@@ -1,0 +1,95 @@
+{
+  "archive_bytes": 7010205,
+  "archive_sha256": "f2bc8241bca28b9a309b8f1fdfe756ba9d84463043bd45049e77c93a312d9b2d",
+  "member_count": 12,
+  "members": [
+    {
+      "archive_member": "manifest.json",
+      "bytes": 4127,
+      "mode": 420,
+      "sha256": "dd43182f884710ca8dfef1f9beb6f6873516734b90b22984f589363094323a95",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/RESTORE.md",
+      "bytes": 1601,
+      "mode": 420,
+      "sha256": "3a00fdf035bccb0fedec7ba329284de9487725053185c99118f03d3086549342",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/build-reconstruction-receipt-v3.json",
+      "bytes": 8671,
+      "mode": 420,
+      "sha256": "02e8ff0d52ab36e869d9eb61c99ea0b00936c8d778ee03c4274eeddd276a69f8",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/build_retention_package.py",
+      "bytes": 11356,
+      "mode": 420,
+      "sha256": "f0b92982c0345c23b45fac3ae63e7a2b674412dc4d35c013c26f1fffcf8fae50",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/build_vm_block_archive_v3.py",
+      "bytes": 15127,
+      "mode": 420,
+      "sha256": "a9c51228f44d5ffca509f7e7b76575d47d21ee0f43bede4529b260fe589fed02",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/decoder-v3.py",
+      "bytes": 5191,
+      "mode": 384,
+      "sha256": "ecc08379000435e78eee53ba08ecf193e14fd186c748b5392d5a63d880136a00",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/preserve_metadata.py",
+      "bytes": 4519,
+      "mode": 420,
+      "sha256": "005297fee85797ec4116c9123dcf1f32eff466d4f495931368f70ee9741b01fb",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/preserve_vm_archive.py",
+      "bytes": 6156,
+      "mode": 420,
+      "sha256": "6402d3fe19ca47e6e86246815d820675791ba4fb4ca40e1f2000de879310f256",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/s3-full-readback-reconstruction-v1.json",
+      "bytes": 10726,
+      "mode": 420,
+      "sha256": "c27e828dc6e5c62b8f53e7fbddfbebffdcbf5672181dc27129c270aafc6556c6",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/source-inventory-v1.json",
+      "bytes": 13772818,
+      "mode": 420,
+      "sha256": "a6cdcd4e90ff527e85cf0d20e38725a0d78c90a5cd478ee3bedc054fd2d58e66",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/test_block_archive_v2.py",
+      "bytes": 5842,
+      "mode": 420,
+      "sha256": "6be5b4b7c86a58cd1451c081db80775aea5c2e859c304d0c4cc120d8f002fc33",
+      "type": "file"
+    },
+    {
+      "archive_member": "payload/test_retention_package.py",
+      "bytes": 5266,
+      "mode": 420,
+      "sha256": "9e45fa167115dc3346102f82376c23b8d564eb27759f5b1fec6b4fcaec38351c",
+      "type": "file"
+    }
+  ],
+  "raw_member_bytes": 13851400,
+  "rows_sha256": "48b0e5432fb29e31f603ae7e6aa1f4f5f5422796cc8011e9d827ee6862bce1f8",
+  "schema": "vm-cache-block-metadata-code-retention-local-audit-v1",
+  "status": "ALL_PACKAGE_MEMBERS_VERIFIED"
+}

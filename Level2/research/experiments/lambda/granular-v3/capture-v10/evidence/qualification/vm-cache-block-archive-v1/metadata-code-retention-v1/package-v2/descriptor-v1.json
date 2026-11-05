@@ -1,0 +1,26 @@
+{
+  "archive": {
+    "bytes": 7010205,
+    "path": "evidence/qualification/vm-cache-block-archive-v1/metadata-code-retention-v1/package-v2/metadata-code-retention-v1.tar.gz",
+    "sha256": "f2bc8241bca28b9a309b8f1fdfe756ba9d84463043bd45049e77c93a312d9b2d"
+  },
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "local_member_audit": {
+    "bytes": 2997,
+    "path": "evidence/qualification/vm-cache-block-archive-v1/metadata-code-retention-v1/package-v2/local-member-audit-v1.json",
+    "sha256": "911c3336ac4a35f550aa24dc89c24ecbed56b65f98e0449cbe34af17aaadec95"
+  },
+  "manifest": {
+    "bytes": 4127,
+    "path": "evidence/qualification/vm-cache-block-archive-v1/metadata-code-retention-v1/package-v2/manifest-v1.json",
+    "sha256": "dd43182f884710ca8dfef1f9beb6f6873516734b90b22984f589363094323a95"
+  },
+  "member_count": 12,
+  "raw_member_bytes": 13851400,
+  "remote_proof_sha256": "c27e828dc6e5c62b8f53e7fbddfbebffdcbf5672181dc27129c270aafc6556c6",
+  "rows_sha256": "48b0e5432fb29e31f603ae7e6aa1f4f5f5422796cc8011e9d827ee6862bce1f8",
+  "schema": "vm-cache-block-metadata-code-retention-descriptor-v1",
+  "source_eviction_performed": false,
+  "status": "LOCAL_METADATA_CODE_RETENTION_PACKAGE_READY"
+}
