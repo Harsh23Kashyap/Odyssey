@@ -1,0 +1,16 @@
+{
+  "action_id": "e91237a0d01a44c594a2cc3c1c91354e",
+  "argv": [
+    "git",
+    "commit",
+    "-m",
+    "Repair complete vendored source closure for native qualification"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793882623089301000,
+  "status": "STARTED",
+  "why": "Commit corrected complete vendored source closure and versioned native build controls after 50 passing checks; preserve historical incomplete archive and all failed receipts"
+}

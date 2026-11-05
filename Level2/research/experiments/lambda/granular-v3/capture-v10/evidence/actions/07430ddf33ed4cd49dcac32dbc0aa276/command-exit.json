@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1\")\ns=(w/\"setup_fresh_source_v4.py\").read_text().replace(\"source-read-secret-setup-v4.json\",\"source-read-secret-setup-v5.json\")\nneedle='who=session.client(\"sts\",config=cfg).get_caller_identity()'\nreplace='''credentials=session.get_credentials()\nfetcher=getattr(getattr(credentials,\"_refresh_using\",None),\"__self__\",None)\nif type(credentials).__name__!=\"RefreshableCredentials\" or type(fetcher).__name__!=\"LoginCredentialFetcher\":raise SystemExit(\"UNSUPPORTED_LOGIN_REFRESH_PROVIDER\")\noriginal_threshold=fetcher._REFRESH_THRESHOLD\ntry:\n fetcher._REFRESH_THRESHOLD=900\n with credentials._refresh_lock:credentials._protected_refresh(is_mandatory=True)\nfinally:fetcher._REFRESH_THRESHOLD=original_threshold\nwho=session.client(\"sts\",config=cfg).get_caller_identity()'''\nassert needle in s;s=s.replace(needle,replace)\np=w/\"setup_fresh_source_v5.py\"\nif p.exists():raise SystemExit(\"ALREADY_EXISTS\")\np.write_text(s);print(\"Prepared pinned SDK login refresh before signing; no credentials logged\")\n"
+  ],
+  "completed_utc_ns": 1793882691712163000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "faa60f68e15ce2512d48168832ed2639b57d13007a758893d593fd8c997c38d1"
+}

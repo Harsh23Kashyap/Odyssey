@@ -1,0 +1,359 @@
+FILE verify_bundle_v2.py SHA cdc984d8a0e94685019b20660b91d7718fbf767ab9259058d403ada5884689c5
+1: #!/usr/bin/env python3
+2: """Offline provenance checks and safe extraction for the hosted native build candidate."""
+3: from __future__ import annotations
+4: import argparse, hashlib, importlib.util, json, os, stat, tarfile
+5: from pathlib import Path, PurePosixPath
+6: 
+7: class BundleError(RuntimeError):
+8:     pass
+9: 
+10: def sha_file(path):
+11:     h=hashlib.sha256(); size=0
+12:     with Path(path).open("rb") as f:
+13:         for block in iter(lambda:f.read(1024*1024),b""):
+14:             h.update(block); size+=len(block)
+15:     return h.hexdigest(),size
+16: 
+17: def read_bounded_json(path,expected_sha256,limit=2*1024*1024):
+18:     p=Path(path); before=p.lstat()
+19:     if not stat.S_ISREG(before.st_mode) or stat.S_ISLNK(before.st_mode) or before.st_size>limit:
+20:         raise BundleError("JSON_FILE_TYPE_OR_SIZE")
+21:     fd=os.open(p,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0))
+22:     try:
+23:         opened=os.fstat(fd)
+24:         ident=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns)
+25:         if ident(before)!=ident(opened): raise BundleError("JSON_CHANGED_BEFORE_READ")
+26:         chunks=[]; total=0
+27:         while True:
+28:             b=os.read(fd,min(1024*1024,limit-total+1))
+29:             if not b: break
+30:             total+=len(b)
+31:             if total>limit: raise BundleError("JSON_SIZE_LIMIT")
+32:             chunks.append(b)
+33:         after_fd=os.fstat(fd); after_path=p.lstat()
+34:         if ident(opened)!=ident(after_fd) or ident(opened)!=ident(after_path) or total!=opened.st_size:
+35:             raise BundleError("JSON_CHANGED_DURING_READ")
+36:     finally:
+37:         os.close(fd)
+38:     raw=b"".join(chunks); digest=hashlib.sha256(raw).hexdigest()
+39:     if digest!=expected_sha256: raise BundleError("JSON_SHA256_MISMATCH")
+40:     try: value=json.loads(raw)
+41:     except Exception as exc: raise BundleError("JSON_INVALID") from exc
+42:     if not isinstance(value,dict): raise BundleError("JSON_OBJECT_REQUIRED")
+43:     return value,raw
+44: 
+45: WORKFLOW_INPUTS_SHA256="2db8606ff32e520f7dae1df7fb48f0013dbec564ada8633b2d25208346578cd3"
+46: 
+47: def validate_source_authority(inputs_path,review_path,audit_path):
+48:     inputs,iraw=read_bounded_json(inputs_path,WORKFLOW_INPUTS_SHA256)
+49:     if inputs.get("schema")!="hosted-native-build-workflow-inputs-v2": raise BundleError("WORKFLOW_INPUTS_SCHEMA")
+50:     src=inputs["source"]
+51:     review,_=read_bounded_json(review_path,src["root_input_review_sha256"])
+52:     audit,_=read_bounded_json(audit_path,src["independent_remote_audit_sha256"])
+53:     archive=src["source_archive"]
+54:     checks={
+55:       "review_schema":review.get("schema")=="hosted-native-build-source-input-review-v2",
+56:       "review_status":review.get("status")=="ROOT_APPROVED_HOSTED_NATIVE_BUILD_INPUTS",
+57:       "audit_status":audit.get("status")=="FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+58:       "candidate_manifest":review.get("candidate_manifest_sha256")==src["candidate_manifest_sha256"]==audit.get("source_manifest_sha256"),
+59:       "freeze":review.get("base_freeze_sha256")==src["base_freeze_sha256"]==audit.get("base_freeze_sha256"),
+60:       "audit_link":review.get("independent_remote_audit_sha256")==src["independent_remote_audit_sha256"],
+61:       "member_count":review.get("path_count")==src["expected_members"]==audit.get("verified_source_members"),
+62:       "source_bytes":review.get("path_bytes")==src["expected_source_bytes"]==audit.get("verified_source_bytes"),
+63:       "bucket":audit.get("bucket")==archive["bucket"],"key":audit.get("key")==archive["key"],
+64:       "etag":audit.get("etag")==archive["etag"],"version":audit.get("version_id")==archive["version_id"],
+65:       "compressed_bytes":audit.get("compressed_bytes_read")==archive["bytes"],
+66:       "compressed_sha":audit.get("compressed_sha256")==archive["sha256"],
+67:       "non_admission":audit.get("campaign_admission") is False and audit.get("lambda_invoked") is False}
+68:     if not all(checks.values()): raise BundleError("SOURCE_AUTHORITY_MISMATCH:"+",".join(sorted(k for k,v in checks.items() if not v)))
+69:     return inputs
+70: 
+71: def validate_get_response(response_path,obj):
+72:     response,_=read_bounded_json(response_path,sha_file(response_path)[0],128*1024)
+73:     if response.get("ETag")!=obj["etag"]: raise BundleError("GET_ETAG_MISMATCH")
+74:     if response.get("ContentLength")!=obj["bytes"]: raise BundleError("GET_LENGTH_MISMATCH")
+75:     if response.get("VersionId")!=obj.get("version_id"): raise BundleError("GET_VERSION_MISMATCH")
+76: 
+77: def _safe_path(name):
+78:     if not isinstance(name,str) or "\\" in name: raise BundleError("ARCHIVE_PATH_UNSAFE")
+79:     p=PurePosixPath(name)
+80:     if p.is_absolute() or not p.parts or any(x in ("",".","..") for x in p.parts): raise BundleError("ARCHIVE_PATH_UNSAFE")
+81:     return p
+82: 
+83: def _check_rows(rows,prefix,raw_limit,require_sorted=True):
+84:     if not isinstance(rows,list) or len(rows)>50000: raise BundleError("ARCHIVE_ROW_COUNT")
+85:     names=[]; total=0
+86:     for row in rows:
+87:         if not isinstance(row,dict): raise BundleError("ARCHIVE_ROW_SCHEMA")
+88:         rel=row.get("path"); _safe_path(rel)
+89:         n=row.get("bytes"); mode=row.get("mode"); sha=row.get("sha256")
+90:         if type(n) is not int or n<0 or type(mode) is not int or mode & ~0o777: raise BundleError("ARCHIVE_ROW_METADATA")
+91:         if not isinstance(sha,str) or len(sha)!=64 or any(c not in "0123456789abcdef" for c in sha): raise BundleError("ARCHIVE_ROW_SHA")
+92:         total+=n
+93:         if total>raw_limit: raise BundleError("ARCHIVE_RAW_LIMIT")
+94:         names.append((prefix+"/" if prefix else "")+rel)
+95:     if len(names)!=len(set(names)) or (require_sorted and names!=sorted(names)): raise BundleError("ARCHIVE_ROW_ORDER_OR_DUPLICATE")
+96:     return total,names
+97: 
+98: def _write_member(source,target,n,sha,mode):
+99:     fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,"O_NOFOLLOW",0),mode)
+100:     h=hashlib.sha256(); done=0
+101:     try:
+102:         os.fchmod(fd,mode)
+103:         while done<n:
+104:             b=source.read(min(1024*1024,n-done))
+105:             if not b: raise BundleError("ARCHIVE_MEMBER_TRUNCATED")
+106:             h.update(b); view=memoryview(b)
+107:             while view:
+108:                 used=os.write(fd,view)
+109:                 if used<=0: raise BundleError("ARCHIVE_WRITE_FAILED")
+110:                 view=view[used:]
+111:             done+=len(b)
+112:         if source.read(1): raise BundleError("ARCHIVE_MEMBER_OVERSIZE")
+113:         os.fsync(fd)
+114:     finally: os.close(fd)
+115:     if h.hexdigest()!=sha: raise BundleError("ARCHIVE_MEMBER_SHA_MISMATCH")
+116:     return done
+117: 
+118: def _extract(archive,dest,rows,prefix,raw_limit,embedded_manifest=None,require_sorted=True):
+119:     dest=Path(dest)
+120:     if dest.exists() or dest.is_symlink(): raise BundleError("DESTINATION_EXISTS")
+121:     dest.mkdir(mode=0o700)
+122:     total,names=_check_rows(rows,prefix,raw_limit,require_sorted=require_sorted); verified=[]
+123:     with tarfile.open(archive,mode="r|gz") as tar:
+124:         if embedded_manifest is not None:
+125:             m=tar.next()
+126:             if m is None or m.name!=embedded_manifest["name"] or not m.isreg() or m.size>8*1024*1024:
+127:                 raise BundleError("EMBEDDED_MANIFEST_NOT_FIRST_REGULAR")
+128:             f=tar.extractfile(m); raw=f.read(m.size+1) if f else b""
+129:             if len(raw)!=m.size or hashlib.sha256(raw).hexdigest()!=embedded_manifest["sha256"]:
+130:                 raise BundleError("EMBEDDED_MANIFEST_SHA")
+131:             verified.append({"path":m.name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+132:         for name,row in zip(names,rows):
+133:             member=tar.next()
+134:             if member is None or member.name!=name or not member.isreg() or member.issym() or member.islnk():
+135:                 raise BundleError("ARCHIVE_MEMBER_SET_OR_TYPE")
+136:             if member.size!=row["bytes"] or stat.S_IMODE(member.mode)!=row["mode"]:
+137:                 raise BundleError("ARCHIVE_MEMBER_METADATA")
+138:             parts=PurePosixPath(row["path"]).parts; parent=dest
+139:             for part in parts[:-1]:
+140:                 parent=parent/part
+141:                 if parent.exists() or parent.is_symlink():
+142:                     if parent.is_symlink() or not parent.is_dir(): raise BundleError("EXTRACTION_PARENT_UNSAFE")
+143:                 else: parent.mkdir(mode=0o755)
+144:             target=parent/parts[-1]; body=tar.extractfile(member)
+145:             if body is None: raise BundleError("ARCHIVE_MEMBER_BODY_MISSING")
+146:             _write_member(body,target,row["bytes"],row["sha256"],row["mode"])
+147:             verified.append({"path":row["path"],"bytes":row["bytes"],"sha256":row["sha256"]})
+148:         if tar.next() is not None: raise BundleError("ARCHIVE_EXTRA_MEMBER")
+149:         # Consume gzip to EOF so CRC/trailer failures surface.
+150:         trailing=0
+151:         while True:
+152:             block=tar.fileobj.read(1024*1024)
+153:             if not block: break
+154:             trailing+=len(block)
+155:             if trailing>10240 or any(block): raise BundleError("ARCHIVE_NONZERO_OR_EXCESS_PADDING")
+156:     return {"destination":str(dest),"member_count":len(rows),"raw_bytes":total,"members":verified}
+157: 
+158: def extract_source_bundle(archive,dest,obj,manifest_sha):
+159:     digest,size=sha_file(archive)
+160:     if (digest,size)!=(obj["sha256"],obj["bytes"]): raise BundleError("SOURCE_ARCHIVE_IDENTITY")
+161:     with tarfile.open(archive,mode="r:gz") as tar:
+162:         first=tar.next()
+163:         if first is None or first.name!="source-manifest.json" or not first.isreg() or first.size>8*1024*1024:
+164:             raise BundleError("SOURCE_MANIFEST_HEADER")
+165:         f=tar.extractfile(first); raw=f.read(first.size+1) if f else b""
+166:     if hashlib.sha256(raw).hexdigest()!=manifest_sha: raise BundleError("SOURCE_MANIFEST_BINDING")
+167:     manifest=json.loads(raw)
+168:     if manifest.get("schema")!="hosted-native-build-source-candidate-v2": raise BundleError("SOURCE_MANIFEST_SCHEMA")
+169:     members=manifest.get("members",[])
+170:     if manifest.get("path_count")!=len(members) or manifest.get("path_bytes")!=sum(r["bytes"] for r in members):
+171:         raise BundleError("SOURCE_MANIFEST_COUNTS")
+172:     result=_extract(archive,dest,members,"tree",512*1024*1024,{"name":"source-manifest.json","sha256":manifest_sha})
+173:     policy_path=Path(__file__).with_name("source_closure_v2_policy.py")
+174:     spec=importlib.util.spec_from_file_location("verified_source_closure_v2_policy",policy_path)
+175:     policy=importlib.util.module_from_spec(spec);spec.loader.exec_module(policy)
+176:     coverage=policy.checksum_coverage(members,lambda rel:(Path(dest)/rel).read_bytes())
+177:     if coverage!=manifest.get("vendor_checksum_coverage"):raise BundleError("ARCHIVED_CARGO_CHECKSUM_COVERAGE")
+178:     result["vendor_checksum_coverage"]=coverage
+179:     return result
+180: 
+181: def extract_test_supplement(archive,dest,manifest):
+182:     if manifest.get("schema")!="hosted-native-test-source-supplement-v1" or manifest.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE":
+183:         raise BundleError("TEST_SUPPLEMENT_NOT_APPROVED")
+184:     rows=manifest.get("members",[])
+185:     fixed=("tests/execute_result_allocator_ownership.rs","tests/rust_instrumentation_fixture.rs","python/trace_reader.py")
+186:     if tuple(r.get("path") for r in rows)!=fixed or manifest.get("member_count")!=3 or manifest.get("source_bytes")!=sum(r["bytes"] for r in rows):
+187:         raise BundleError("TEST_SUPPLEMENT_FILESET")
+188:     return _extract(archive,dest,rows,"tree",1024*1024,{"name":"test-supplement-manifest.json","sha256":manifest["_embedded_manifest_sha256"]},require_sorted=False)
+189: 
+190: def validate_supplement(inputs,manifest_path,review_path,proof_path,archive,get_response,dest):
+191:     s=inputs["native_test_supplement"]
+192:     manifest,manifest_raw=read_bounded_json(manifest_path,s["manifest_sha256"])
+193:     review,_=read_bounded_json(review_path,s["review_sha256"],128*1024)
+194:     proof,_=read_bounded_json(proof_path,s["remote_proof_sha256"])
+195:     if proof.get("status")!="ALL_THREE_SUPPLEMENT_OBJECTS_FULL_READBACK_VERIFIED": raise BundleError("TEST_REMOTE_PROOF_STATUS")
+196:     obj=next((x for x in proof.get("objects",[]) if x.get("name")=="native-test-supplement.tar.gz"),None)
+197:     identity_keys=("bucket","key","bytes","sha256","etag","version_id")
+198:     if not isinstance(obj,dict) or {k:obj.get(k) for k in identity_keys}!={k:s["archive"].get(k) for k in identity_keys}: raise BundleError("TEST_REMOTE_OBJECT_BINDING")
+199:     if review.get("schema")!="hosted-native-test-source-supplement-review-v1" or review.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE" or review.get("supplement_sha256")!=s["manifest_sha256"] or review.get("candidate_manifest_sha256")!=inputs["source"]["candidate_manifest_sha256"] or review.get("members")!=manifest.get("members") or review.get("member_count")!=manifest.get("member_count") or review.get("source_bytes")!=manifest.get("source_bytes"):
+200:         raise BundleError("TEST_REVIEW_BINDING")
+201:     if manifest.get("candidate_manifest_sha256")!=inputs["source"]["candidate_manifest_sha256"]:
+202:         raise BundleError("TEST_MANIFEST_SOURCE_BINDING")
+203:     if manifest.get("base_freeze_sha256")!=inputs["source"]["base_freeze_sha256"] or manifest.get("member_count")!=s["member_count"] or manifest.get("source_bytes")!=s["source_bytes"]:
+204:         raise BundleError("TEST_MANIFEST_COUNTS_OR_BASE")
+205:     validate_get_response(get_response,s["archive"])
+206:     digest,size=sha_file(archive)
+207:     if (digest,size)!=(s["archive"]["sha256"],s["archive"]["bytes"]): raise BundleError("TEST_ARCHIVE_IDENTITY")
+208:     # Carry the exact reviewed embedded-manifest bytes into extraction without reopening an unpinned path.
+209:     manifest["_embedded_manifest_sha256"]=hashlib.sha256(manifest_raw).hexdigest()
+210:     return extract_test_supplement(archive,dest,manifest)
+211: 
+212: def main():
+213:     ap=argparse.ArgumentParser(description=__doc__)
+214:     ap.add_argument("--inputs",type=Path,required=True); ap.add_argument("--source-review",type=Path,required=True)
+215:     ap.add_argument("--source-audit",type=Path,required=True); ap.add_argument("--source-response",type=Path,required=True)
+216:     ap.add_argument("--source-archive",type=Path,required=True); ap.add_argument("--source-destination",type=Path,required=True)
+217:     ap.add_argument("--test-mode",action="store_true"); ap.add_argument("--test-manifest",type=Path)
+218:     ap.add_argument("--test-review",type=Path); ap.add_argument("--test-proof",type=Path)
+219:     ap.add_argument("--test-response",type=Path); ap.add_argument("--test-archive",type=Path); ap.add_argument("--test-destination",type=Path)
+220:     ap.add_argument("--receipt",type=Path,required=True); args=ap.parse_args()
+221:     inputs=validate_source_authority(args.inputs,args.source_review,args.source_audit)
+222:     src=inputs["source"]; obj=src["source_archive"]
+223:     validate_get_response(args.source_response,obj)
+224:     extracted=extract_source_bundle(args.source_archive,args.source_destination,obj,src["candidate_manifest_sha256"])
+225:     result={"schema":"hosted-native-build-input-verification-v1","status":"SOURCE_ARCHIVE_SAFE_EXTRACTED_NOT_BUILD_ADMITTED",
+226:       "source_input_review_sha256":src["root_input_review_sha256"],"independent_remote_audit_sha256":src["independent_remote_audit_sha256"],
+227:       "source_manifest_sha256":src["candidate_manifest_sha256"],"source_archive":obj,"source_extraction":extracted,
+228:       "lambda_invoked":False,"campaign_admission":False}
+229:     if args.test_mode:
+230:         supp=inputs["native_test_supplement"]
+231:         extra=validate_supplement(inputs,args.test_manifest,args.test_review,args.test_proof,args.test_archive,args.test_response,args.test_destination)
+232:         result["test_supplement"]={"manifest_sha256":supp["manifest_sha256"],"review_sha256":supp["review_sha256"],
+233:            "remote_proof_sha256":supp["remote_proof_sha256"],"archive":supp["archive"],"extraction":extra}
+234:         result["status"]="SOURCE_AND_TEST_SUPPLEMENT_SAFE_EXTRACTED_NOT_BUILD_ADMITTED"
+235:     p=Path(args.receipt); p.parent.mkdir(parents=True,exist_ok=True)
+FILE http_get_receipt.py SHA 1542ac4db82895afe88502bb5cc10479b545c68f610135c2d4b4d79ee49b6808
+1: #!/usr/bin/env python3
+2: """Write allowlisted full-GET header metadata; never persist redirect URL headers."""
+3: import argparse, hashlib, json, os, re, stat
+4: from pathlib import Path
+5: 
+6: MAX_HEADER_BYTES=65536
+7: SAFE_ETAG=re.compile(r'"?[A-Za-z0-9._:-]{1,256}"?')
+8: SAFE_VERSION=re.compile(r"[A-Za-z0-9_+=/-]{1,512}")
+9: 
+10: class HeaderError(RuntimeError): pass
+11: 
+12: def _read_raw(path):
+13:     p=Path(path)
+14:     try: before=p.lstat()
+15:     except FileNotFoundError: raise HeaderError("HEADER_FILE_MISSING")
+16:     if not stat.S_ISREG(before.st_mode) or stat.S_ISLNK(before.st_mode) or before.st_size>MAX_HEADER_BYTES:
+17:         raise HeaderError("HEADER_FILE_TYPE_OR_SIZE")
+18:     fd=os.open(p,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0))
+19:     try:
+20:         opened=os.fstat(fd)
+21:         ident=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns)
+22:         if ident(before)!=ident(opened): raise HeaderError("HEADER_CHANGED_BEFORE_READ")
+23:         chunks=[]; size=0
+24:         while True:
+25:             b=os.read(fd,min(8192,MAX_HEADER_BYTES-size+1))
+26:             if not b: break
+27:             size+=len(b)
+28:             if size>MAX_HEADER_BYTES: raise HeaderError("HEADER_FILE_TYPE_OR_SIZE")
+29:             chunks.append(b)
+30:         after=os.fstat(fd); path_after=p.lstat()
+31:         if ident(opened)!=ident(after) or ident(opened)!=ident(path_after) or size!=opened.st_size:
+32:             raise HeaderError("HEADER_CHANGED_DURING_READ")
+33:     finally: os.close(fd)
+34:     raw=b"".join(chunks)
+35:     return raw,hashlib.sha256(raw).hexdigest(),len(raw)
+36: 
+37: def _blocks(raw):
+38:     responses=[]
+39:     for block in re.split(br"\r?\n\r?\n",raw):
+40:         if not block: continue
+41:         lines=block.splitlines()
+42:         if not lines: continue
+43:         match=re.fullmatch(rb"HTTP/\d(?:\.\d)?\s+(\d{3})(?:\s+.*)?",lines[0])
+44:         if not match: raise HeaderError("HTTP_STATUS_LINE")
+45:         headers={}
+46:         for line in lines[1:]:
+47:             if not line: continue
+48:             if line[:1] in (b" ",b"\t") or b":" not in line: raise HeaderError("HTTP_HEADER_SYNTAX")
+49:             key,value=line.split(b":",1)
+50:             try: name=key.decode("ascii","strict").lower()
+51:             except Exception as exc: raise HeaderError("HTTP_HEADER_SYNTAX") from exc
+52:             if name in headers: raise HeaderError("HTTP_DUPLICATE_HEADER")
+53:             headers[name]=value.strip().decode("latin1")
+54:         responses.append((int(match.group(1)),headers))
+55:     if not responses: raise HeaderError("HTTP_RESPONSE_MISSING")
+56:     return responses
+57: 
+58: def _allowlisted(statuses,headers):
+59:     safe={"schema":"hosted-native-http-header-summary-v1","HTTPStatus":statuses[-1],
+60:           "http_statuses":statuses,"VersionId":None}
+61:     etag=headers.get("etag")
+62:     if etag and SAFE_ETAG.fullmatch(etag): safe["ETag"]=etag
+63:     length=headers.get("content-length")
+64:     if length and re.fullmatch(r"[0-9]{1,20}",length):
+65:         try: safe["ContentLength"]=int(length)
+66:         except ValueError: pass
+67:     version=headers.get("x-amz-version-id")
+68:     if version=="null": version=None
+69:     if version and SAFE_VERSION.fullmatch(version): safe["VersionId"]=version
+70:     return safe
+71: 
+72: def parse_headers(path, expected_bytes):
+73:     raw,raw_sha,raw_size=_read_raw(path)
+74:     responses=_blocks(raw)
+75:     status,headers=responses[-1]
+76:     safe=_allowlisted([x[0] for x in responses],headers)
+77:     if status!=200: raise HeaderError("HTTP_FULL_GET_STATUS")
+78:     if safe.get("ContentLength")!=expected_bytes or "ETag" not in safe:
+79:         raise HeaderError("HTTP_RESPONSE_IDENTITY")
+80:     safe.update({"status":"FULL_GET_HEADER_IDENTITY_VERIFIED","raw_header_bytes":raw_size,"raw_header_sha256":raw_sha})
+81:     return safe
+82: 
+83: def summary_headers(path,expected_bytes):
+84:     try: return parse_headers(path,expected_bytes)
+85:     except Exception as exc:
+86:         result={"schema":"hosted-native-http-header-summary-v1","status":"HEADER_VALIDATION_FAILED",
+87:                 "error":type(exc).__name__+":"+str(exc)[:160]}
+88:         try:
+89:             raw,raw_sha,raw_size=_read_raw(path)
+90:             result["raw_header_bytes"]=raw_size
+91:             result["raw_header_sha256"]=raw_sha
+92:             try:
+93:                 responses=_blocks(raw)
+94:                 safe=_allowlisted([x[0] for x in responses],responses[-1][1])
+95:                 result.update(safe)
+96:             except Exception as parse_exc:
+97:                 result["parse_error"]=type(parse_exc).__name__+":"+str(parse_exc)[:160]
+98:         except Exception as read_exc:
+99:             result["raw_header_bytes"]=None
+100:             result["raw_header_sha256"]=None
+101:             result["read_error"]=type(read_exc).__name__+":"+str(read_exc)[:160]
+102:         return result
+103: 
+104: def write_receipt(output,result):
+105:     path=Path(output)
+106:     fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,"O_NOFOLLOW",0),0o600)
+107:     with os.fdopen(fd,"wb") as f:
+108:         f.write((json.dumps(result,sort_keys=True)+"\n").encode()); f.flush(); os.fsync(f.fileno())
+109: 
+110: def main():
+111:     parser=argparse.ArgumentParser()
+112:     parser.add_argument("--headers",type=Path,required=True)
+113:     parser.add_argument("--expected-bytes",type=int,required=True)
+114:     parser.add_argument("--output",type=Path,required=True)
+115:     args=parser.parse_args()
+116:     result=summary_headers(args.headers,args.expected_bytes)
+117:     write_receipt(args.output,result)
+118:     if result["status"]!="FULL_GET_HEADER_IDENTITY_VERIFIED":
+119:         raise SystemExit("http_get_receipt: "+result.get("error","HEADER_VALIDATION_FAILED"))
+120:     print("PRESIGNED_GET_HEADERS_VERIFIED")
+FILE native-test-supplement-v2/remote-proof-v2.json SHA d24364494430dd21297879e055f16533620ef0a9e44fb2029cd6673bb9454679
+{"caller_arn": "arn:aws:iam::356764711652:user/harsh", "campaign_admission": false, "campaign_id": "lambda-granular-v3-capture-r10", "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a", "lambda_invoked": false, "local_rebind_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2/local-rebind-proof-v2.json", "local_rebind_proof_sha256": "da4fa2537c3c0d298037f9c06353a4ecf1dbeccda0cd7f14af5225211fbbce31", "manifest_sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111", "native_tests_executed": false, "objects": [{"bucket": "harsh-lambda-full-v1-356764711652", "bytes": 14847, "checksum_sha256": null, "etag": "\"87afb3afd2f8e5924179a98330d1cbb0\"", "get_request_id": "FJ4T1FSQ6PTJE3JT", "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8/native-test-supplement.tar.gz", "name": "native-test-supplement.tar.gz", "preflight": "ABSENT", "preflight_request_id": "NA11Y13JZS5WVJ6F", "put_request_id": "DGVF6GDNTDHTQFG1", "sha256": "be68b6964bca9711ff8a988aad1220dd8c7acf3a57ac2dec55792d8f289701e8", "status": "FULL_GET_BYTES_VERIFIED", "version_id": null}, {"bucket": "harsh-lambda-full-v1-356764711652", "bytes": 941, "checksum_sha256": null, "etag": "\"f84c08ab34ece3f2961ca7a9ccd08a3a\"", "get_request_id": "Q85QY3VFV5C1MCHW", "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111/test-supplement-manifest.json", "name": "test-supplement-manifest.json", "preflight": "ABSENT", "preflight_request_id": "NA176KDW94WEG90E", "put_request_id": "E5443MK1CCG2669V", "sha256": "047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111", "status": "FULL_GET_BYTES_VERIFIED", "version_id": null}, {"bucket": "harsh-lambda-full-v1-356764711652", "bytes": 2169, "checksum_sha256": null, "etag": "\"e326bd2a8951ac81cd191ff21c40a085\"", "get_request_id": "YEXF475X1RY7H5Y4", "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f/root-test-supplement-review-v2.json", "name": "root-test-supplement-review-v2.json", "preflight": "ABSENT", "preflight_request_id": "DGVDP6K1ZR2H7FWW", "put_request_id": "T2ET45KTZV5DRE4Q", "sha256": "0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f", "status": "FULL_GET_BYTES_VERIFIED", "version_id": null}], "review_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2/root-test-supplement-review-v2.json", "review_sha256": "0d740b4c49ddc3216061802d6837895a0344691b2c35bb3c862cace9f7629e3f", "schema": "native-test-supplement-v2-remote-proof-v1", "status": "ALL_THREE_SUPPLEMENT_OBJECTS_FULL_READBACK_VERIFIED", "utc": "2026-11-05T12:39:14.247709+00:00"}

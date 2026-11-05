@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/successor-hardening-v1/test_successor_hardening.py\");s=p.read_text();p.write_text(s.replace(\"repo=W.parents[9] if False else Path.cwd().parents[5]\",\"repo=Path.cwd().parents[5]\"))"
+  ],
+  "completed_utc_ns": 1793883048533256000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

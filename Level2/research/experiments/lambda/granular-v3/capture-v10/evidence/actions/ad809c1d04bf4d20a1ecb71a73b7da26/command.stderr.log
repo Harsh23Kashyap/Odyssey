@@ -1,0 +1,12 @@
+test_all_three_actual_proof_rows_pass (test_successor_hardening.HardeningTests.test_all_three_actual_proof_rows_pass) ... ok
+test_branch_guard_denies_other_refs_and_mismatched_variable (test_successor_hardening.HardeningTests.test_branch_guard_denies_other_refs_and_mismatched_variable) ... ok
+test_exact_transfer_caps_and_unmodified_active_controls (test_successor_hardening.HardeningTests.test_exact_transfer_caps_and_unmodified_active_controls) ... ok
+test_manifest_row_hash_refused_even_with_rebound_proof_pin (test_successor_hardening.HardeningTests.test_manifest_row_hash_refused_even_with_rebound_proof_pin) ... ok
+test_missing_or_duplicate_proof_object_refused (test_successor_hardening.HardeningTests.test_missing_or_duplicate_proof_object_refused) ... ok
+test_policy_sha_refused_before_execution (test_successor_hardening.HardeningTests.test_policy_sha_refused_before_execution) ... ok
+test_review_row_size_refused_even_with_rebound_proof_pin (test_successor_hardening.HardeningTests.test_review_row_size_refused_even_with_rebound_proof_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.022s
+
+OK

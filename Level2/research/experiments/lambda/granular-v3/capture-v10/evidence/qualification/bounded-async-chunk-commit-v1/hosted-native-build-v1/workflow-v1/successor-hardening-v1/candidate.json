@@ -1,0 +1,11 @@
+{
+  "schema": "native-successor-hardening-v1",
+  "status": "INACTIVE_CANDIDATE_ONLY",
+  "active_workflow_sha256": "f42e28f4a4ab5d25636fb12ac1de3ab1aad65eaebb2b211a35ff0abdf6b1c21c",
+  "active_verifier_sha256": "cdc984d8a0e94685019b20660b91d7718fbf767ab9259058d403ada5884689c5",
+  "candidate_workflow_sha256": "6106998bde5c3d9ffc61871d96b7ea85b6041dd4802514374cbc9038f93ef155",
+  "candidate_verifier_sha256": "f87ec593f84e7b8bd6dedfda10b692f61aea7abe1f395a10791273dc5b102014",
+  "active_run_unchanged": 42029882842,
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "78e51531f241403b8e9c533b857e30bf",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/setup_fresh_source_v5.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793882702444552000,
+  "status": "STARTED",
+  "why": "Refresh the login-provider access token once, verify exact object identities and fresh SigV4 ranges, and configure short-lived read-only native source secrets immediately before push"
+}

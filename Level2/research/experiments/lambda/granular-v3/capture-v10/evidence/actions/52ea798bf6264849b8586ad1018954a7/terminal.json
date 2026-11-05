@@ -1,0 +1,21 @@
+{
+  "action_id": "52ea798bf6264849b8586ad1018954a7",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; w=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1\");\nfor name,a,b in ((\"verify_bundle_v2.py\",0,235),(\"http_get_receipt.py\",0,120),(\"native-test-supplement-v2/remote-proof-v2.json\",0,1)):\n p=w/name; s=p.read_text().splitlines(); print(\"FILE\",name,\"SHA\",hashlib.sha256(p.read_bytes()).hexdigest());\n if name.endswith(\"remote-proof-v2.json\"):\n  obj=json.loads(p.read_text()); print(json.dumps(obj,sort_keys=True)[:6000]);\n else: [print(f\"{i+1}: {s[i]}\") for i in range(a,min(b,len(s)))]"
+  ],
+  "completed_utc_ns": 1793882668653790000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25610125,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793882668627095000,
+  "status": "SUCCEEDED",
+  "why": "review v2 source/test bundle authority, HTTP receipt binding, and current supplement remote proof bytes"
+}

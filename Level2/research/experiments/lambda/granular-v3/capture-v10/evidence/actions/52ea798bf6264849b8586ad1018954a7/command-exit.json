@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; w=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1\");\nfor name,a,b in ((\"verify_bundle_v2.py\",0,235),(\"http_get_receipt.py\",0,120),(\"native-test-supplement-v2/remote-proof-v2.json\",0,1)):\n p=w/name; s=p.read_text().splitlines(); print(\"FILE\",name,\"SHA\",hashlib.sha256(p.read_bytes()).hexdigest());\n if name.endswith(\"remote-proof-v2.json\"):\n  obj=json.loads(p.read_text()); print(json.dumps(obj,sort_keys=True)[:6000]);\n else: [print(f\"{i+1}: {s[i]}\") for i in range(a,min(b,len(s)))]"
+  ],
+  "completed_utc_ns": 1793882668653134000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f9daa5e34fbb12ed2ac2ff46f41ce96efb7818147b019589828335343ac72477"
+}

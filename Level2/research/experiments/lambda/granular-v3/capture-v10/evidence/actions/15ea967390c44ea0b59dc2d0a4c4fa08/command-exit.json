@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/successor-hardening-v1",
+    "-p",
+    "test_successor_hardening.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793883049750547000,
+  "exit_code": 0,
+  "stderr_sha256": "db902a45c265378c224f591fb8c04471d23be3346a409b0516ba94b90b0e84a7",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

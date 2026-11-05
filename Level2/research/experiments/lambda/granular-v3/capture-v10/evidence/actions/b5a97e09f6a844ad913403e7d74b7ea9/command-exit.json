@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/setup_fresh_source_v4.py"
+  ],
+  "completed_utc_ns": 1793882643926025000,
+  "exit_code": 1,
+  "stderr_sha256": "5235aa31c829ab612f69bf270d1786271813bde90e13e1d883e87c222486e6e7",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

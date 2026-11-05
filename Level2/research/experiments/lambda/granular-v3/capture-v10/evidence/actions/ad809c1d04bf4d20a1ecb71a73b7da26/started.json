@@ -1,0 +1,22 @@
+{
+  "action_id": "ad809c1d04bf4d20a1ecb71a73b7da26",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/successor-hardening-v1",
+    "-p",
+    "test_successor_hardening.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793883024958545000,
+  "status": "STARTED",
+  "why": "Validate inactive successor hardening actual proof acceptance and adversarial refusal fixtures with active controls byte-preserved"
+}

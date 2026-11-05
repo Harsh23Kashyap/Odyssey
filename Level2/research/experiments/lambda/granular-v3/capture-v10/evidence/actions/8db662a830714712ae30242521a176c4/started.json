@@ -1,0 +1,15 @@
+{
+  "action_id": "8db662a830714712ae30242521a176c4",
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json,datetime\nfrom pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\");p.mkdir(exist_ok=True)\nr=subprocess.run([\"gh\",\"run\",\"view\",\"42029882842\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--json\",\"databaseId,headSha,status,conclusion,jobs,url,createdAt,updatedAt\"],capture_output=True,timeout=30,check=True)\nd=json.loads(r.stdout);assert d[\"headSha\"]==\"f4520ea677477be6ce0ba43b4eee4e27e39f949f\"\n(p/\"launch-observed.json\").write_bytes(r.stdout+b\"\\n\")\nprint(d[\"databaseId\"],d[\"status\"],[(j[\"name\"],j[\"status\"]) for j in d[\"jobs\"]])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793882770848469000,
+  "status": "STARTED",
+  "why": "Record exact launched native matrix run and immutable pushed head; observation only, no duplicate dispatch"
+}
