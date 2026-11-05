@@ -70,9 +70,9 @@
       "sha256": "326b3788422d71d5dfa4681c499df51468e1ee5944fb50222062dd0de3a1fd40"
     },
     {
-      "bytes": 3218,
+      "bytes": 3511,
       "path": "test_retainer_v2.py",
-      "sha256": "838853f51484b230ff2adb7c189d229971acfffc6a5cd59d5e4b544ddb2d5e2f"
+      "sha256": "7200fb239ba802e5c58e3cb058ba67d1362ef421003035ace8202707bac547bb"
     },
     {
       "bytes": 2829,
@@ -95,9 +95,9 @@
       "sha256": "cbda315719c80c1fc27c91c95aaa380a52a5d01456725ec21e501d45a7b59c09"
     },
     {
-      "bytes": 636,
+      "bytes": 635,
       "path": "root-review-draft-v2.json",
-      "sha256": "b5f931303b85a34a982c1f219c82f5aa5546823144dcea66c21f9c318edd22f0"
+      "sha256": "4dd39b26acda50f7b4466037eb544532aadc1490ec5e8f643a9e8a75f0777c9e"
     }
   ],
   "github_api_response_sha256": {
@@ -136,6 +136,12 @@
       "CURRENT_PRESSURE_RAW_V2_PUT_URLS_JSON",
       "CURRENT_PRESSURE_RAW_V2_GET_URLS_JSON"
     ]
+  },
+  "preserved_invalid_review_history": {
+    "bytes": 636,
+    "path": "history/root-review-draft-v2-invalid-json.bytes",
+    "reason": "Original draft ended with literal backslash-n; repaired active draft ends with JSON newline.",
+    "sha256": "b5f931303b85a34a982c1f219c82f5aa5546823144dcea66c21f9c318edd22f0"
   },
   "root_review_draft_path": "root-review-draft-v2.json",
   "run": {
