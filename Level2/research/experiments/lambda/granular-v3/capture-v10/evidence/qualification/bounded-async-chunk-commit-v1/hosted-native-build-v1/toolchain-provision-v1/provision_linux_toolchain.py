@@ -348,7 +348,7 @@ def provision(prefix,review_path,review_sha):
         logs_dir=prefix/"logs"
         probes={"cargo":run_version(toolpaths["cargo"],["--version"],logs_dir,"cargo-version"),
                 "rustc":run_version(toolpaths["rustc"],["--version"],logs_dir,"rustc-version"),
-                "cargo_lambda":run_version(toolpaths["cargo_lambda"],["--version"],logs_dir,"cargo-lambda-version"),
+                "cargo_lambda":run_version(toolpaths["cargo_lambda"],["lambda","--version"],logs_dir,"cargo-lambda-version"),
                 "zig":run_version(toolpaths["zig"],["version"],logs_dir,"zig-version")}
         tools={}
         for role,path in toolpaths.items():

@@ -92,7 +92,9 @@ class ProvisionTests(unittest.TestCase):
             if path.name=="rustc" and args==["--version"]: return rp["components"]["rustc"]["version"]
             if path.name=="rustc" and args==["-vV"]: return "rustc 1.96.0\\nhost: "+target
             if path.name=="rustc" and args[:3]==["--print","target-libdir","--target"]: return str(prefix/"lib/rustlib"/target/"lib")
-            if path.name=="cargo-lambda": return "cargo-lambda 1.9.2"
+            if path.name=="cargo-lambda":
+                self.assertEqual(args,["lambda","--version"])
+                return "cargo-lambda 1.9.2"
             if path.name=="zig": return "0.14.1"
             raise AssertionError((path,args))
         with tempfile.TemporaryDirectory() as d:

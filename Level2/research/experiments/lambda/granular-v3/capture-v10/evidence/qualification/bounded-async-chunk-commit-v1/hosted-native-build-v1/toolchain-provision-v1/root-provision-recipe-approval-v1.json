@@ -1,8 +1,8 @@
 {
   "schema": "hosted-native-toolchain-provision-review-v1",
   "status": "ROOT_APPROVED_HOSTED_NATIVE_TOOLCHAIN_PROVISION",
-  "utc": "2026-11-04T23:20:56.164264+00:00",
-  "recipe_sha256": "343efefa1f7327ab8147271c38b5b65038c3c3c7622fd1f659173251a01ee981",
+  "utc": "2026-11-05T08:28:55.469079+00:00",
+  "recipe_sha256": "1d337f06c963d42e4382f0d46a0462858b985d463838be3bd69602b68b8c22cb",
   "official_pins": {
     "linux_tool_pins_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
     "rust_pins_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e",
@@ -39,12 +39,22 @@
   "host_target": "x86_64-unknown-linux-gnu",
   "rust_target": "x86_64-unknown-linux-gnu",
   "install_prefix": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain",
-  "independent_test_action": "6feb89bd60be424c9e77d4e1c7f69fba",
+  "independent_test_action": "ff985bb068ff41ac91d6deaa8005ded1",
   "tests_passed": 12,
   "actual_archive_layout_review_sha256": "2d0d5ee726a4ee3aed64d0c7bc2a181f5500d9ae95191294410ad646efe007b8",
   "scope": "Isolated Linux x86 tool provisioning only; output remains pending final exact toolchain identity review",
   "linux_provisioning_executed": false,
   "build_execution_authorized": false,
   "lambda_dispatch_authorized": false,
-  "campaign_admission": false
+  "campaign_admission": false,
+  "supersedes_review_sha256": "55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62",
+  "correction": {
+    "failed_hosted_run": 41993002664,
+    "cause": "Direct cargo plugin binary requires lambda subcommand before --version",
+    "argv": [
+      "lambda",
+      "--version"
+    ],
+    "upstream_source_sha256": "62effcb8d20f38baa67b574d3197a843cf5d4c3850b53eb09d1023a7a7c81904"
+  }
 }

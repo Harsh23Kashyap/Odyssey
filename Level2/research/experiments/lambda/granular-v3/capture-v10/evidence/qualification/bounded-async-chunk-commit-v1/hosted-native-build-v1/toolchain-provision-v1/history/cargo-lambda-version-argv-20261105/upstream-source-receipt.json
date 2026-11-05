@@ -1,0 +1,6 @@
+{
+  "bytes": 11209,
+  "reason": "Root parser disables version flag; Lambda subcommand declares it",
+  "sha256": "62effcb8d20f38baa67b574d3197a843cf5d4c3850b53eb09d1023a7a7c81904",
+  "url": "https://raw.githubusercontent.com/cargo-lambda/cargo-lambda/v1.9.2/crates/cargo-lambda-cli/src/main.rs"
+}

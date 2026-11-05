@@ -1,0 +1,23 @@
+{
+  "approvals_updated": false,
+  "lambda_invoked": false,
+  "originals": [
+    {
+      "path": "toolchain-provision-v1/provision_linux_toolchain.py",
+      "sha256": "343efefa1f7327ab8147271c38b5b65038c3c3c7622fd1f659173251a01ee981"
+    },
+    {
+      "path": "toolchain-provision-v1/test_provision_linux_toolchain.py",
+      "sha256": "c416341f10b5aba0c8556760523a68b535190de03898e2a9e1f91d8f4f9619a4"
+    },
+    {
+      "path": "toolchain-provision-v1/root-provision-recipe-approval-v1.json",
+      "sha256": "55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62"
+    },
+    {
+      "path": "workflow-v1/workflow-inputs.json",
+      "sha256": "46c17dcfb60238837a9c7a41e6f2a35b70401c554b88f13aeb0dfbf14b5d564f"
+    }
+  ],
+  "schema": "cargo-lambda-version-argv-repair-history-v1"
+}

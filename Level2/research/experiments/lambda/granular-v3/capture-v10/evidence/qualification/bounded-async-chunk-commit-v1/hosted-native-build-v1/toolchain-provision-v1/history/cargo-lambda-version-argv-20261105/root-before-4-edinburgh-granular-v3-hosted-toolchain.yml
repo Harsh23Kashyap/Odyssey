@@ -1,0 +1,90 @@
+name: Candidate hosted native toolchain provisioning
+on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-hosted-toolchain.yml
+  workflow_dispatch:
+    inputs:
+      provision_review_sha256:
+        description: SHA-256 of the root-approved recipe review
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: hosted-native-toolchain-provision
+  cancel-in-progress: false
+jobs:
+  provision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Start bounded job clock
+        run: date +%s > "$RUNNER_TEMP/hosted-job-start"
+      - name: Verify approved recipe and fixed output path before downloads
+        env:
+          REVIEW_SHA: "${{ github.event_name == 'workflow_dispatch' && inputs.provision_review_sha256 || '55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62' }}"
+        run: |
+          set +x
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root=Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1")
+          review=root/"toolchain-provision-v1/root-provision-recipe-approval-v1.json"
+          script=root/"toolchain-provision-v1/provision_linux_toolchain.py"
+          expected="55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62"
+          raw=review.read_bytes()
+          if hashlib.sha256(raw).hexdigest()!=expected or expected!=os.environ["REVIEW_SHA"]: raise SystemExit("PROVISION_REVIEW_SHA")
+          data=json.loads(raw)
+          if data.get("schema")!="hosted-native-toolchain-provision-review-v1" or data.get("status")!="ROOT_APPROVED_HOSTED_NATIVE_TOOLCHAIN_PROVISION": raise SystemExit("PROVISION_REVIEW_STATUS")
+          if data.get("recipe_sha256")!=hashlib.sha256(script.read_bytes()).hexdigest(): raise SystemExit("PROVISION_RECIPE_SHA")
+          if data.get("install_prefix")!="/home/runner/work/_temp/edinburgh-granular-v3-toolchain": raise SystemExit("PROVISION_PREFIX")
+          if data.get("build_execution_authorized") is not False or data.get("lambda_dispatch_authorized") is not False: raise SystemExit("PROVISION_SCOPE")
+          PY
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow_gate.py --mode provision --provision-review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json
+      - name: Provision the approved pinned toolchain
+        run: |
+          set +x
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py --provision --review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json --review-sha256 55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62 --install-prefix /home/runner/work/_temp/edinburgh-granular-v3-toolchain
+      - name: Preserve provisioning output with bounded packaging and hashes
+        if: always()
+        run: |
+          set +e
+          tar_rc=127
+          if [ -d /home/runner/work/_temp/edinburgh-granular-v3-toolchain ]; then
+            timeout --signal=TERM --kill-after=5s 240s tar -C /home/runner/work/_temp -czf "$RUNNER_TEMP/hosted-native-toolchain.tar.gz" edinburgh-granular-v3-toolchain
+            tar_rc=$?
+          fi
+          python3 - "$RUNNER_TEMP/hosted-native-toolchain.tar.gz" "$RUNNER_TEMP/hosted-job-start" "$RUNNER_TEMP/hosted-toolchain-package.json" "$tar_rc" <<'PY'
+          import hashlib, json, sys, time
+          from pathlib import Path
+          archive,start,out=map(Path,sys.argv[1:4]); rc=int(sys.argv[4]); t0=int(start.read_text().strip())
+          exists=archive.is_file()
+          digest=None; size=None
+          if exists:
+              h=hashlib.sha256(); size=0
+              with archive.open("rb") as f:
+                  for block in iter(lambda:f.read(1024*1024),b""): h.update(block); size+=len(block)
+              digest=h.hexdigest()
+          row={"schema":"hosted-toolchain-provision-job-output-v1","status":"PACKAGE_READY_FOR_ROOT_REVIEW" if rc==0 and exists else "PACKAGE_FAILED_OR_PARTIAL","package_exit_code":rc,"elapsed_seconds":int(time.time())-t0,"archive_bytes":size,"archive_sha256":digest,"recipe_review_sha256":"55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62","lambda_invoked":False,"campaign_admission":False}
+          out.write_text(json.dumps(row,sort_keys=True,indent=2)+"\n")
+          PY
+          test "$tar_rc" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hosted-native-toolchain-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/hosted-native-toolchain.tar.gz
+            ${{ runner.temp }}/hosted-toolchain-package.json
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

@@ -31,7 +31,7 @@ jobs:
         run: date +%s > "$RUNNER_TEMP/hosted-job-start"
       - name: Verify approved recipe and fixed output path before downloads
         env:
-          REVIEW_SHA: "${{ github.event_name == 'workflow_dispatch' && inputs.provision_review_sha256 || '55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62' }}"
+          REVIEW_SHA: "${{ github.event_name == 'workflow_dispatch' && inputs.provision_review_sha256 || '93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2' }}"
         run: |
           set +x
           python3 - <<'PY'
@@ -40,7 +40,7 @@ jobs:
           root=Path("evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1")
           review=root/"toolchain-provision-v1/root-provision-recipe-approval-v1.json"
           script=root/"toolchain-provision-v1/provision_linux_toolchain.py"
-          expected="55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62"
+          expected="93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2"
           raw=review.read_bytes()
           if hashlib.sha256(raw).hexdigest()!=expected or expected!=os.environ["REVIEW_SHA"]: raise SystemExit("PROVISION_REVIEW_SHA")
           data=json.loads(raw)
@@ -53,7 +53,7 @@ jobs:
       - name: Provision the approved pinned toolchain
         run: |
           set +x
-          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py --provision --review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json --review-sha256 55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62 --install-prefix /home/runner/work/_temp/edinburgh-granular-v3-toolchain
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py --provision --review evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/root-provision-recipe-approval-v1.json --review-sha256 93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2 --install-prefix /home/runner/work/_temp/edinburgh-granular-v3-toolchain
       - name: Preserve provisioning output with bounded packaging and hashes
         if: always()
         run: |
@@ -74,7 +74,7 @@ jobs:
               with archive.open("rb") as f:
                   for block in iter(lambda:f.read(1024*1024),b""): h.update(block); size+=len(block)
               digest=h.hexdigest()
-          row={"schema":"hosted-toolchain-provision-job-output-v1","status":"PACKAGE_READY_FOR_ROOT_REVIEW" if rc==0 and exists else "PACKAGE_FAILED_OR_PARTIAL","package_exit_code":rc,"elapsed_seconds":int(time.time())-t0,"archive_bytes":size,"archive_sha256":digest,"recipe_review_sha256":"55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62","lambda_invoked":False,"campaign_admission":False}
+          row={"schema":"hosted-toolchain-provision-job-output-v1","status":"PACKAGE_READY_FOR_ROOT_REVIEW" if rc==0 and exists else "PACKAGE_FAILED_OR_PARTIAL","package_exit_code":rc,"elapsed_seconds":int(time.time())-t0,"archive_bytes":size,"archive_sha256":digest,"recipe_review_sha256":"93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2","lambda_invoked":False,"campaign_admission":False}
           out.write_text(json.dumps(row,sort_keys=True,indent=2)+"\n")
           PY
           test "$tar_rc" -eq 0

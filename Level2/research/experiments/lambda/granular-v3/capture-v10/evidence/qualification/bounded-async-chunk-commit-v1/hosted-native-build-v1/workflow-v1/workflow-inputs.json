@@ -64,7 +64,7 @@
     "fixed_install_prefix": ".hosted-native-toolchain",
     "install_prefix": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain",
     "provision_recipe_review_path": "toolchain-provision-v1/root-provision-recipe-approval-v1.json",
-    "provision_recipe_review_sha256": "55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62",
+    "provision_recipe_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
     "provisioned_manifest_path": "toolchain-manifest.json",
     "provisioned_manifest_sha256": null,
     "status": "ROOT_REVIEW_PENDING",

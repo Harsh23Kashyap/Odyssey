@@ -117,7 +117,7 @@ class CandidateWorkflowTests(unittest.TestCase):
         self.assertIn("branches:\n      - codex/lambda-granular-v3-r10",provision)
         self.assertIn(".github/workflows/edinburgh-granular-v3-hosted-toolchain.yml",provision)
         self.assertIn("github.event_name == 'workflow_dispatch'",provision)
-        self.assertIn("55c4910512bce35e6369783f78159efab368135a8e6c1cd764f73988c393ad62",provision)
+        self.assertIn("93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",provision)
         self.assertNotIn("branches:\n      - main",provision)
         self.assertIn("working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10",provision)
         self.assertIn("timeout-minutes: 45",provision)

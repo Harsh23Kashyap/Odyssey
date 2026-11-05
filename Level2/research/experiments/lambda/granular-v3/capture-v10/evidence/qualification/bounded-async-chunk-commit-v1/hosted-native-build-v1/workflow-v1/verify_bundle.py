@@ -42,7 +42,7 @@ def read_bounded_json(path,expected_sha256,limit=2*1024*1024):
     if not isinstance(value,dict): raise BundleError("JSON_OBJECT_REQUIRED")
     return value,raw
 
-WORKFLOW_INPUTS_SHA256 = "46c17dcfb60238837a9c7a41e6f2a35b70401c554b88f13aeb0dfbf14b5d564f"
+WORKFLOW_INPUTS_SHA256 = "006ef96521bac8a047b9882369ae7d85639190eec4dee2dae7f118dafe6d7a93"
 
 def validate_source_authority(inputs_path,review_path,audit_path):
     inputs,iraw=read_bounded_json(inputs_path,WORKFLOW_INPUTS_SHA256)
