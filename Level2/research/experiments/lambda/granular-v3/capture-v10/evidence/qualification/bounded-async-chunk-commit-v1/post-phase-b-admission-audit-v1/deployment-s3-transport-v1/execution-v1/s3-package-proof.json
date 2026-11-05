@@ -1,0 +1,9 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 29822158,
+  "etag": "\"acdf2e61b1c28ff8c92f5e5920cefe50\"",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/deployment-s3-transport-v1/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d/f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f/abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad/worker.zip",
+  "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+  "status": "EXACT_PACKAGE_FULL_S3_GET_VERIFIED",
+  "version_id": null
+}

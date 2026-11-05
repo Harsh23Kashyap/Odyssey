@@ -1,0 +1,27 @@
+{
+  "canonical_generation_index_written": false,
+  "functions": [
+    {
+      "code_sha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+      "function_name": "harsh-lambda-granular-v3-r10-g34dd29747ac0-f834bf5b-m1769",
+      "version": "1"
+    },
+    {
+      "code_sha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+      "function_name": "harsh-lambda-granular-v3-r10-g34dd29747ac0-f834bf5b-m3072",
+      "version": "1"
+    },
+    {
+      "code_sha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+      "function_name": "harsh-lambda-granular-v3-r10-g34dd29747ac0-f834bf5b-m6144",
+      "version": "1"
+    },
+    {
+      "code_sha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+      "function_name": "harsh-lambda-granular-v3-r10-g34dd29747ac0-f834bf5b-m10240",
+      "version": "1"
+    }
+  ],
+  "lambda_invoked": false,
+  "status": "EXACT_FUNCTIONS_CREATED_OR_RECONCILED_CANONICAL_DEPLOY_PENDING"
+}
