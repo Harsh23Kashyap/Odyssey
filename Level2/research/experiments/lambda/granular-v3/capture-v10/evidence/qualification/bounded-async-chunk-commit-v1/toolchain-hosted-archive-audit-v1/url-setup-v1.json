@@ -1,0 +1,17 @@
+{
+  "schema": "hosted-toolchain-one-object-url-setup-v1",
+  "utc": "2026-11-05T10:51:59.378781+00:00",
+  "status": "CONDITIONAL_CHECKSUM_PUT_AND_READ_URLS_CONFIGURED",
+  "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/github-actions/run-41995213269/artifact-13399244218.zip",
+  "artifact_sha256": "48d7f488b55b59709255329a9c4a59bfbeee2c0a338ea6d3e644775c0fafad80",
+  "artifact_bytes": 693642301,
+  "conditional_put": "IfNoneMatch *",
+  "checksum": "SHA256 exact full ZIP",
+  "expected_bucket_owner": "356764711652",
+  "requested_expiry_seconds": 3600,
+  "url_values_persisted": false,
+  "aws_credentials_shared": false,
+  "workflow_dispatched": false
+}

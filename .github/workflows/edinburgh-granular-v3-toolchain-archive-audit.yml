@@ -29,8 +29,10 @@ jobs:
       - name: Verify fixed artifact ZIP and full toolchain closure
         env:
           GH_TOKEN: ${{ github.token }}
-          PRESERVE: "false"
-          PRESERVER_SHA256: ""
+          HOSTED_TOOLCHAIN_ARCHIVE_PUT_URL: ${{ secrets.HOSTED_TOOLCHAIN_ARCHIVE_PUT_URL }}
+          HOSTED_TOOLCHAIN_ARCHIVE_GET_URL: ${{ secrets.HOSTED_TOOLCHAIN_ARCHIVE_GET_URL }}
+          PRESERVE: "true"
+          PRESERVER_SHA256: "391197d9e8472469cc1ca7b4182a4602c0cfd5707c659468558725b6c6acdc34"
         run: |
           set +x
           root=evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1
