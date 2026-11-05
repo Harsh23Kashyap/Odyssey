@@ -1,0 +1,10 @@
+{
+  "basis": "User-authorized worker deployment. Inline CreateFunction transport failed; first exactname reconciled absent by3af9f8d0a5114152bb76cf78de6494f4. Name uniqueness prevents duplicatefunctions; preserve durable intents and reconcile any ambiguous transport. Same frozen ZIP, native/config/layer/tags/memorymatrix; conditional expected-owner S3 fullGET before create. No gate bypass, source edits, updates, deletes or benchmark invocations.",
+  "create_exact_functions_authorized": true,
+  "lambda_invocation_authorized": false,
+  "offline_plan_action": "f62ff67abaf24b5ea50c2c7053af4e6c",
+  "plan_sha256": "e34f058e673c26094f5089a46ab283d689c0938f76df1815251eb0be99f90933",
+  "script_sha256": "b45936fc701e55d2d98ea8ba9e04b9d117397081f13330c3ee024212f244a046",
+  "status": "ROOT_APPROVED_S3_CREATE_TRANSPORT_ONLY",
+  "tests_action": "b943a4bff63447d4835b810feac981c3"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "NINE_IDENTICAL_COPIES_REMOVED_ONE_FULL_COPY_RETAINED",
+  "retained": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar",
+  "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "free_after": 52667101184,
+  "floor_unchanged": 51539607552
+}
