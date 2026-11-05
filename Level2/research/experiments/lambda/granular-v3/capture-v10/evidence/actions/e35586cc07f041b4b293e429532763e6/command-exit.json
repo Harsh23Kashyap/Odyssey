@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4/test_probe_build_runner_v4.py"
+  ],
+  "completed_utc_ns": 1793884155533583000,
+  "exit_code": 1,
+  "stderr_sha256": "552a33ec65c2cd495bf49d21ea80dd8061d06ee41127ed8da6cbf04941234948",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,os\nroot=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10\")\nsrcs=[\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/probe_build_runner_v5.py\",\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/test_probe_build_runner_v5.py\"]\nd=root/\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/prior-before-headroom-fix-v1\"\nd.mkdir(parents=True,exist_ok=False)\nrows=[]\nfor rel in srcs:\n p=root/rel;raw=p.read_bytes(); dest=d/p.name\n with dest.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n rows.append({\"source_path\":rel,\"snapshot_path\":str(dest.relative_to(root)),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\nfd=os.open(d,os.O_RDONLY)\ntry:os.fsync(fd)\nfinally:os.close(fd)\ndoc={\"schema\":\"probe-runner-prior-headroom-fix-snapshot-v1\",\"status\":\"PRESERVED_PRIOR_BYTES\",\"files\":rows}\nraw=(json.dumps(doc,sort_keys=True,indent=2)+\"\\n\").encode()\n(d/\"snapshot-manifest.json\").write_bytes(raw)\nprint(json.dumps(doc,sort_keys=True))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793885394445233000,
+  "status": "STARTED"
+}

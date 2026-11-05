@@ -1,0 +1,20 @@
+{
+  "action_id": "815c2c32ec0c4ea3bb62077f16b66718",
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json,datetime,time,os\nfrom pathlib import Path\nd=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\")\np=d/\"monitor-observations.jsonl\"\nif p.exists():raise SystemExit(\"PRIOR_MONITOR_STATE_NO_DUPLICATE\")\ndeadline=time.monotonic()+7200;count=0\nwhile time.monotonic()<deadline:\n row={\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"monitor_pid\":os.getpid(),\"run_id\":42029882842}\n try:\n  r=subprocess.run([\"gh\",\"run\",\"view\",\"42029882842\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--json\",\"databaseId,headSha,status,conclusion,jobs,url,updatedAt\"],capture_output=True,timeout=30,check=True)\n  data=json.loads(r.stdout)\n  if data[\"headSha\"]!=\"f4520ea677477be6ce0ba43b4eee4e27e39f949f\":raise RuntimeError(\"RUN_HEAD_MISMATCH\")\n  row.update(status=data[\"status\"],conclusion=data[\"conclusion\"],jobs=[{\"name\":j[\"name\"],\"status\":j[\"status\"],\"conclusion\":j[\"conclusion\"],\"current_steps\":[s[\"name\"] for s in j[\"steps\"] if s[\"status\"]==\"in_progress\"]} for j in data[\"jobs\"]])\n except Exception as e:row.update(status=\"OBSERVATION_FAILED\",error_type=type(e).__name__)\n with p.open(\"a\") as f:f.write(json.dumps(row,sort_keys=True)+\"\\n\");f.flush();os.fsync(f.fileno())\n count+=1\n if row[\"status\"]==\"completed\":\n  (d/\"terminal-run-observed.json\").write_text(json.dumps(data,sort_keys=True,indent=2)+\"\\n\")\n  print(\"NATIVE_RUN_TERMINAL\",row[\"conclusion\"],\"observations\",count);break\n time.sleep(min(30,max(0,deadline-time.monotonic())))\nelse:print(\"OBSERVATION_DEADLINE_WITHOUT_REDISPATCH\",count);raise SystemExit(2)\n"
+  ],
+  "completed_utc_ns": 1793884229596342000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 950998142500,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793883278635011000,
+  "status": "SUCCEEDED",
+  "why": "Monitor the single already-dispatched native matrix with bounded read-only GitHub observations; never retry or redispatch on observation failures"
+}

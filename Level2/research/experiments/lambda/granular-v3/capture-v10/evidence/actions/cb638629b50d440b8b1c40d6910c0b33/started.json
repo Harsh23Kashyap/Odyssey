@@ -1,0 +1,15 @@
+{
+  "action_id": "cb638629b50d440b8b1c40d6910c0b33",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4/test_probe_build_runner_v4.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793884386795829000,
+  "status": "STARTED",
+  "why": "Run v4 probe package tests after window guard binding"
+}

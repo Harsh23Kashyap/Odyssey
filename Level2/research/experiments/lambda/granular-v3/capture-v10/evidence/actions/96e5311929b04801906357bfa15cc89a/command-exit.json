@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,subprocess\nr=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh\")\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5\")\np=r/\".github/workflows/edinburgh-granular-v3-synthetic-probe.yml\"\nif p.exists():raise SystemExit(\"CANONICAL_ALREADY_EXISTS\")\np.write_bytes((w/\"hosted-probe-only-candidate.yml\").read_bytes())\nreview=w/\"root-execution-review-v1.json\";sha=hashlib.sha256(review.read_bytes()).hexdigest()\nsubprocess.run([\"gh\",\"variable\",\"set\",\"PROBE_BUILD_EXECUTION_REVIEW_SHA256\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--body\",sha],check=True,capture_output=True,timeout=30)\nprint(\"Activated local canonical probe workflow and configured exact nonsecret review digest\",sha)\n"
+  ],
+  "completed_utc_ns": 1793885530201621000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "88018c62f86ac7dc3968050883d573c055e18e214078ccdad2031fbc989d13ac"
+}

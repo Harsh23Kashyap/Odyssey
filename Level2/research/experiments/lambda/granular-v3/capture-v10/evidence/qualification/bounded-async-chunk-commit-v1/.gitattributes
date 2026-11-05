@@ -1,1 +1,2 @@
 vendor-registry-checksum-audit-v*/entries.csv -text
+*.log -text

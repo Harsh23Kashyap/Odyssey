@@ -1,0 +1,21 @@
+{
+  "action_id": "a1ce25a25cd74c4bbf7146ca3a8cb7e3",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,hashlib; root=pathlib.Path(\".\"); freeze=json.loads((root/\"evidence/source/freeze.json\").read_text()); want={\"python/exporter_memory_fixture.py\",\"python/remote_trace_protocol_fixture.py\",\"python/helper_capture.py\",\"python/actions.py\"}; out=[]\nfor r in freeze[\"artifacts\"]:\n if r.get(\"path\") in want:\n  p=root/r[\"archived_path\"]; h=hashlib.sha256(); n=0\n  try:\n   with p.open(\"rb\") as f:\n    while b:=f.read(1024*1024): h.update(b); n+=len(b)\n   out.append({\"path\":r[\"path\"],\"archived_path\":r[\"archived_path\"],\"expected_bytes\":r[\"bytes\"],\"actual_bytes\":n,\"expected_sha256\":r[\"sha256\"],\"actual_sha256\":h.hexdigest(),\"match\":n==r[\"bytes\"] and h.hexdigest()==r[\"sha256\"]})\n  except OSError as e: out.append({\"path\":r[\"path\"],\"archived_path\":r[\"archived_path\"],\"error\":type(e).__name__})\nprint(json.dumps(out,indent=2))"
+  ],
+  "completed_utc_ns": 1793884175780285000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 63714709,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793884175715235000,
+  "status": "SUCCEEDED",
+  "why": "read-only verify frozen CAS bytes for four Phase B paths omitted from source archive manifest"
+}

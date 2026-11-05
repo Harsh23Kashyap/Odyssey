@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json\nfrom pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842/artifacts-terminal.json\")\nif p.exists():d=json.loads(p.read_text())\nelse:\n r=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/runs/42029882842/artifacts\"],capture_output=True,timeout=30,check=True)\n if len(r.stdout)>1024**2:raise SystemExit(\"METADATA_SIZE\")\n d=json.loads(r.stdout);p.write_bytes(r.stdout+b\"\\n\")\nprint([(a[\"id\"],a[\"name\"],a[\"size_in_bytes\"],a.get(\"digest\")) for a in d[\"artifacts\"]])\n"
+  ],
+  "completed_utc_ns": 1793885210286599000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "485442a4d1dea84a6ba713737e0bdba5b6a97507459ae7a2603dacaeb1733436"
+}

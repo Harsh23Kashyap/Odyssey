@@ -1,0 +1,21 @@
+{
+  "action_id": "f41d36e4c54b4441889025d4f5d7279c",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); dirs=[base/\"hosted-x86-phase-a-v1\",base/\"local-phase-a-run001\",base/\"synthetic-probe-build-runner-v3\",base/\"helper-qualification-v3-runner-v1\",base/\"helper-qualification-v2-runner-v1\",base/\"hosted-native-build-v1\"]; keys=(\"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\",\"cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\",\"RepoDigests\",\"manifest.json\",\"docker save\",\"OCI\");\nfor d in dirs:\n print(\"DIR\",d.as_posix(),\"exists\",d.exists());\n if not d.exists():continue\n for p in d.rglob(\"*\"):\n  if p.is_file() and (p.suffix.lower() in (\".json\",\".md\",\".txt\",\".log\",\".tar\",\".oci\",\".jsonl\") or p.name in (\"manifest.json\",\"index.json\")):\n   if p.stat().st_size>2*1024**2: continue\n   if p.suffix.lower() in (\".tar\",\".oci\"):\n    print(\"ARCHIVE\",p.as_posix(),p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest()); continue\n   try: t=p.read_text(errors=\"replace\")\n   except Exception: continue\n   hits=[k for k in keys if k in t]\n   if hits: print(\"HIT\",p.as_posix(),hits,\"bytes\",p.stat().st_size,\"sha\",hashlib.sha256(p.read_bytes()).hexdigest())"
+  ],
+  "completed_utc_ns": 1793883485789014000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 57463500,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793883485730494000,
+  "status": "SUCCEEDED",
+  "why": "locate existing phase-A OCI image archive and provenance receipts without network calls"
+}

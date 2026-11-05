@@ -1,0 +1,15 @@
+{
+  "action_id": "ff8a5633b3d2409a8a131e44950c9863",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,subprocess\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5\")\np=w/\"root-execution-review-v1.json\";h=hashlib.sha256(p.read_bytes()).hexdigest()\nsubprocess.run([\"python3\",\"-B\",str(w/\"probe_build_runner_v5.py\"),\"--preflight-only\",\"--execution-review\",str(p),\"--execution-review-sha256\",h],check=True,timeout=60)\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793885511472997000,
+  "status": "STARTED",
+  "why": "Exercise actual public probe authority and root execution-review binding after final metadata freeze, without building on the Mac"
+}

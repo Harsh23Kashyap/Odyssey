@@ -1,0 +1,16 @@
+{
+  "action_id": "ca8188d220e9452eb394a529eff70e1a",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,ast; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); s=(b/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\").read_text(); tree=ast.parse(s); vals={n.targets[0].id:ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in {\"PRODUCTION_SOURCE_PATHS\",\"OPTIONAL_PRODUCTION_SOURCE_PATHS\"}}; rows=json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json\").read_text())[\"members\"]; by={r[\"path\"]:r for r in rows}; required=list(vals[\"PRODUCTION_SOURCE_PATHS\"]); opt=list(vals[\"OPTIONAL_PRODUCTION_SOURCE_PATHS\"]); out=[{\"path\":p,\"present\":p in by,\"sha256\":by.get(p,{}).get(\"sha256\"),\"bytes\":by.get(p,{}).get(\"bytes\")} for p in required+opt]; print(json.dumps({\"fixed_count\":len(required),\"optional_count\":len(opt),\"covered_fixed\":sum(x[\"present\"] for x in out[:len(required)]),\"covered_total\":sum(x[\"present\"] for x in out),\"missing\":[x[\"path\"] for x in out if not x[\"present\"]],\"rows\":out},indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793884109430852000,
+  "status": "STARTED",
+  "why": "read-only cross-check Phase B production paths against archived source members using AST-parsed constants"
+}

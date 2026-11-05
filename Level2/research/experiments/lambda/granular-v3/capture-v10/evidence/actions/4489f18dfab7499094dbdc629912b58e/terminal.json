@@ -1,0 +1,22 @@
+{
+  "action_id": "4489f18dfab7499094dbdc629912b58e",
+  "argv": [
+    "python3",
+    "-c",
+    "import json\nfrom pathlib import Path\ns=json.loads(Path(\"evidence/actions/75e8fa52dbcb4151841bc466065f336d/started.json\").read_text())[\"argv\"][-1]\ns=s.replace(\"13410499747\",\"13415803244\").replace(\"42020502956-build\",\"42029882842-native-tests\").replace(\"76084986\",\"77601480\").replace(\"901d2f5934437a19f93e82fe9cfc78f19db2f1f6e1e32e96d1c8f0f86a6ea5e5\",\"def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f\").replace('RUN=\"42020502956\"','RUN=\"42029882842\"')\ns=s.replace('print(redacted(text[-min(len(text),18000):]))','print(\"\\\\n\".join(x for x in redacted(text).splitlines() if \"test result:\" in x or \"running \" in x or \"error:\" in x)[-18000:])')\ns+='''\\nfrom pathlib import Path,PurePosixPath\nout=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842/native-tests-selected\")\nif out.exists():refuse(\"PRIOR_SELECTED_RESULT_EXISTS\")\nout.mkdir()\nrows=[]\nfor name,data in selected.items():\n path=PurePosixPath(name)\n if path.is_absolute() or any(x in (\"..\",\".\",\"\") for x in path.parts):refuse(\"SELECTED_PATH_UNSAFE\")\n dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)\n rows.append({\"path\":name,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()})\n(out/\"selection-proof.json\").write_text(json.dumps({\"status\":\"FULL_ZIP_HASH_VERIFIED_SELECTED_BYTES_RETAINED\",\"artifact_id\":EXPECTED_ID,\"artifact_name\":EXPECTED_NAME,\"artifact_bytes\":EXPECTED_SIZE,\"artifact_sha256\":EXPECTED_SHA,\"nested_tar_sha256\":tarsha,\"members\":rows,\"raw_zip_local_disk\":False,\"campaign_admission\":False,\"lambda_invoked\":False},sort_keys=True,indent=2)+\"\\\\n\")\n'''\nexec(compile(s,\"<bounded-native-test-artifact-read>\",\"exec\"))\n"
+  ],
+  "completed_utc_ns": 1793884027695228000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 344372342042,
+  "error": {
+    "message": "Command '['python3', '-c', 'import json\\nfrom pathlib import Path\\ns=json.loads(Path(\"evidence/actions/75e8fa52dbcb4151841bc466065f336d/started.json\").read_text())[\"argv\"][-1]\\ns=s.replace(\"13410499747\",\"13415803244\").replace(\"42020502956-build\",\"42029882842-native-tests\").replace(\"76084986\",\"77601480\").replace(\"901d2f5934437a19f93e82fe9cfc78f19db2f1f6e1e32e96d1c8f0f86a6ea5e5\",\"def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f\").replace(\\'RUN=\"42020502956\"\\',\\'RUN=\"42029882842\"\\')\\ns=s.replace(\\'print(redacted(text[-min(len(text),18000):]))\\',\\'print(\"\\\\\\\\n\".join(x for x in redacted(text).splitlines() if \"test result:\" in x or \"running \" in x or \"error:\" in x)[-18000:])\\')\\ns+=\\'\\'\\'\\\\nfrom pathlib import Path,PurePosixPath\\nout=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842/native-tests-selected\")\\nif out.exists():refuse(\"PRIOR_SELECTED_RESULT_EXISTS\")\\nout.mkdir()\\nrows=[]\\nfor name,data in selected.items():\\n path=PurePosixPath(name)\\n if path.is_absolute() or any(x in (\"..\",\".\",\"\") for x in path.parts):refuse(\"SELECTED_PATH_UNSAFE\")\\n dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)\\n rows.append({\"path\":name,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()})\\n(out/\"selection-proof.json\").write_text(json.dumps({\"status\":\"FULL_ZIP_HASH_VERIFIED_SELECTED_BYTES_RETAINED\",\"artifact_id\":EXPECTED_ID,\"artifact_name\":EXPECTED_NAME,\"artifact_bytes\":EXPECTED_SIZE,\"artifact_sha256\":EXPECTED_SHA,\"nested_tar_sha256\":tarsha,\"members\":rows,\"raw_zip_local_disk\":False,\"campaign_admission\":False,\"lambda_invoked\":False},sort_keys=True,indent=2)+\"\\\\\\\\n\")\\n\\'\\'\\'\\nexec(compile(s,\"<bounded-native-test-artifact-read>\",\"exec\"))\\n']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793883683325715000,
+  "status": "FAILED",
+  "why": "Verify complete successful native-test artifact ZIP in bounded RAM and retain exact selected terminal and command logs; raw ZIP remains off local disk"
+}

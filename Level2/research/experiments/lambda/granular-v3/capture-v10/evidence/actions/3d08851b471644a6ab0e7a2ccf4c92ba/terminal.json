@@ -1,0 +1,20 @@
+{
+  "action_id": "3d08851b471644a6ab0e7a2ccf4c92ba",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,datetime\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");w=b/\"synthetic-probe-build-runner-v5\";old=b/\"synthetic-probe-build-runner-v4\"\ndef h(p):return hashlib.sha256(p.read_bytes()).hexdigest()\nnames=[\"README.md\",\"probe_build_runner_v5.py\",\"test_probe_build_runner_v5.py\",\"hosted-probe-only-candidate.yml\"]\nm={\"schema\":\"synthetic-probe-build-runner-source-manifest-v5\",\"status\":\"DRAFT_SOURCE_ONLY_NOT_EXECUTABLE\",\"files\":[{\"path\":n,\"bytes\":(w/n).stat().st_size,\"sha256\":h(w/n)} for n in sorted(names)],\"generated_files_excluded\":[\"all __pycache__ directories\",\"all .pyc files\"]}\nm[\"source_bytes\"]=sum(x[\"bytes\"] for x in m[\"files\"])\nmp=w/\"source-manifest-v9.json\"\nif mp.exists():raise SystemExit(\"MANIFEST_ALREADY_EXISTS\")\nmp.write_text(json.dumps(m,sort_keys=True,indent=2)+\"\\n\")\nc=json.loads((old/\"candidate-v8.json\").read_text());c[\"schema\"]=\"synthetic-probe-hosted-build-candidate-v5\"\nc[\"runner\"]={\"path\":str(w/\"probe_build_runner_v5.py\"),\"sha256\":h(w/\"probe_build_runner_v5.py\")}\nc[\"source_manifest\"]={\"path\":str(mp),\"sha256\":h(mp),\"bytes\":mp.stat().st_size,\"file_count\":4}\nc[\"headroom_review\"]={\"path\":str(w/\"root-headroom-review-v1.json\"),\"sha256\":h(w/\"root-headroom-review-v1.json\")}\nc[\"workflow\"]={\"candidate_path\":str(w/\"hosted-probe-only-candidate.yml\"),\"canonical_path\":\".github/workflows/edinburgh-granular-v3-synthetic-probe.yml\",\"sha256\":h(w/\"hosted-probe-only-candidate.yml\")}\ncp=w/\"candidate-v9.json\";cp.write_text(json.dumps(c,sort_keys=True,indent=2)+\"\\n\")\nr={\"schema\":\"synthetic-probe-hosted-build-execution-review-v1\",\"status\":\"ROOT_APPROVED_SYNTHETIC_PROBE_HOSTED_BUILD\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"candidate_sha256\":h(cp),\"source_candidate_sha256\":c[\"source\"][\"candidate_manifest_sha256\"],\"source_review_sha256\":c[\"source\"][\"root_review_sha256\"],\"toolchain_manifest_sha256\":c[\"toolchain\"][\"manifest_sha256\"],\"probe_derivation_review_sha256\":c[\"probe_derivation\"][\"root_review_sha256\"],\"workflow_sha256\":h(w/\"hosted-probe-only-candidate.yml\"),\"headroom_helper_sha256\":\"7998d20c3af2f5a7341b8783bad8be434f4560b35e482ec1fe4e909a29f810df\",\"headroom_root_review_sha256\":h(w/\"root-headroom-review-v1.json\"),\"allow_hosted_sdk_cleanup\":True,\"headroom_cleanup_paths\":[\"/usr/local/lib/android\",\"/usr/share/dotnet\"],\"build_timeout_seconds\":5100,\"disk_stop_free_bytes\":2*1024**3,\"max_jobs\":2,\"hosted_job_limit\":1,\"hosted_job_timeout_minutes\":120,\"forecast_max_compute_minutes\":120,\"forecast_rate_assumption_usd_per_minute\":0.006,\"forecast_max_compute_usd_before_allowances_tax\":0.72,\"artifact_retention_days\":7,\"actual_bill_claimed\":False,\"campaign_admission\":False,\"lambda_invoked\":False,\"scope\":\"Build the declared synthetic probe on one ephemeral x86 Linux host from full reviewed source, with only the reviewed probe overlay; no Lambda dispatch or benchmark admission\"}\nrp=w/\"root-execution-review-v1.json\";rp.write_text(json.dumps(r,sort_keys=True,indent=2)+\"\\n\")\nprint(\"candidate\",h(cp),\"manifest\",h(mp),\"execution_review\",h(rp))\n"
+  ],
+  "completed_utc_ns": 1793885498635564000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25180500,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885498609384000,
+  "status": "SUCCEEDED",
+  "why": "Freeze exact corrected probe runner/workflow source and approve one bounded hosted probe-only build after native matrix success; retain no-campaign gates"
+}

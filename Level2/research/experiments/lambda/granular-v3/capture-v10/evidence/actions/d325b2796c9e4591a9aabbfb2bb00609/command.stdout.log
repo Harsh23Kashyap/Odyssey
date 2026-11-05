@@ -1,0 +1,264 @@
+README
+# Phase B helper qualification runner v3
+
+This versioned namespace preserves the earlier preflight-only candidate and adds an AL2023 Docker orchestration candidate. The v3 fixture starts the separately reviewed static launcher; the launcher execs the helper mounted at /opt/granular-telemetry/telemetry-extension. The observer now fails if the helper exits before a required marker, and validates typed monotonic process samples plus unique markers tied to fresh samples.
+
+The runner requires both a v3 input-set review and a separate execution review. It verifies the helper, launcher, 50,000-event probe, pinned image, exact overlay tree, and fixture-required production source bytes against the reviewed freeze before creating outputs; it stages only those fixed files into a private read-only mount and never mounts unrelated capture evidence. A rebuilt launcher can differ from the baseline SHA only under an explicit source-identical rebuild attestation in the root input review. The v3 candidate remains a draft and no historical helper hash can qualify as the new generation.
+
+The outer orchestration process must run on the dedicated Linux qualification guest with root privileges because it assigns the result/TLS mount to UID 65534 and restores export ownership afterward. On that guest only, invoke the future reviewed command with sudo -n; do not use local macOS sudo. Export permissions are restored to SUDO_UID/SUDO_GID, and the test private key is removed before export. The Docker invocation is fixed to linux/amd64, no network, read-only root, 192 MiB memory and swap, two CPUs, 96 PIDs, 96 MiB tmpfs, capability drop, no-new-privileges, and UID/GID 65534. The worker ring (4096 records × 176 bytes), 100 ms producer wait, 10 MiB helper arena, 4 MiB chunks, and 40 MiB launcher RLIMIT_AS are pinned by the candidate. TLS is generated in the outer AL2023 guest; its test key is readable only by the unprivileged container identity and is removed after the run. Container logs are capped, timeouts kill the process group, and every container is removed in a finally path.
+
+All artifacts are diagnostic local fixture evidence only. No DataFusion query, cloud API call, Lambda invocation, or main admission is performed. The reviewed v2 draft remains preserved at its original path and its frozen file set is tar-verified. This v3 supersedes that candidate by SHA-256 and requires the root input review to declare each helper, launcher, and synthetic probe mode exactly as observed, with the other-execute bit set so UID 65534 can execute it. The mode is returned in preflight output and pinned again in the execution review. The current v3 namespace is a draft and does not contain a root input review, an execution review, a new helper ELF, or a reviewed overlay tree. Run phase_b_orchestrator.py --help to inspect the eventual interface; actual execution is unavailable until the missing artifacts are reviewed and bound.
+
+PREFLIGHT
+2: from __future__ import annotations
+3: 
+4: import argparse
+5: import hashlib
+6: import json
+7: import os
+8: from pathlib import Path
+9: import platform
+10: import re
+11: import shutil
+12: import stat
+13: import subprocess
+14: import tempfile
+15: import threading
+16: import time
+17: import uuid
+18: 
+19: import phase_b_driver
+20: 
+21: HERE = Path(__file__).resolve().parent
+22: POLICY = HERE / "runner-policy-v2.json"
+23: MAX_REVIEW_BYTES = 256 * 1024
+24: MAX_OVERLAY_FILES = 20_000
+25: MAX_OVERLAY_BYTES = 2 * 1024 * 1024 * 1024
+26: CONTAINER_TIMEOUT_SECONDS = 300
+27: CONTAINER_IMAGE_ID = "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+28: IMAGE_SHA256 = "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+29: OVERLAY_SHA256 = "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+30: HISTORICAL_HELPER_SHA256 = "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+31: PRODUCTION_SOURCE_PATHS = (
+32:     "Cargo.toml", "Cargo.lock", "python/exporter_memory_fixture.py",
+33:     "python/remote_trace_protocol_fixture.py", "python/helper_capture.py",
+34:     "python/actions.py", "src/bin/telemetry_extension.rs",
+35:     "src/bin/worker_remote_trace.rs", "src/worker_chunk_ipc.rs",
+36:     "src/bin/remote_trace_session.rs", "src/collector_s3.rs", "src/resources.rs",
+37:     "src/s3.rs", "src/lib.rs", "src/bin/telemetry_extension_main.rs",
+38:     "src/bin/telemetry_process_limit.rs", "src/bin/telemetry_limit_launcher.c",
+39:     "src/bin/telemetry_extension_allocator.rs", "src/resources/target_process.rs",
+40:     "src/telemetry_allocations.rs", "crates/granular-trace/Cargo.toml",
+41:     "crates/granular-trace/src/lib.rs", "crates/telemetry-fixed-heap/Cargo.toml",
+42:     "crates/telemetry-fixed-heap/src/lib.rs", "crates/telemetry-shared-ring/Cargo.toml",
+43:     "crates/telemetry-shared-ring/src/lib.rs",
+44: )
+45: OPTIONAL_PRODUCTION_SOURCE_PATHS = ("src/bin/remote_query_probe.rs",)
+46: 
+47: 
+48: class Refusal(RuntimeError):
+49:     pass
+50: 
+51: 
+52: def sha_file(path: Path) -> str:
+53:     h = hashlib.sha256()
+54:     with Path(path).open("rb") as stream:
+55:         while block := stream.read(1024 * 1024):
+56:             h.update(block)
+57:     return h.hexdigest()
+58: 
+59: 
+60: def read_json(path: Path, cap: int = MAX_REVIEW_BYTES) -> tuple[dict, bytes]:
+61:     path = Path(path)
+62:     if path.is_symlink() or not path.is_file():
+63:         raise Refusal("REVIEW_NOT_REGULAR")
+64:     before = path.stat()
+65:     if not 0 < before.st_size <= cap:
+66:         raise Refusal("REVIEW_SIZE")
+67:     raw = path.read_bytes()
+68:     after = path.stat()
+69:     if len(raw) != before.st_size or (before.st_dev, before.st_ino, before.st_size,
+70:             before.st_mtime_ns) != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
+71:         raise Refusal("REVIEW_CHANGED_DURING_READ")
+72:     try:
+73:         value = json.loads(raw)
+74:     except (UnicodeDecodeError, json.JSONDecodeError) as error:
+75:         raise Refusal("REVIEW_JSON") from error
+76:     if not isinstance(value, dict):
+77:         raise Refusal("REVIEW_OBJECT_REQUIRED")
+78:     return value, raw
+79: 
+80: 
+81: def safe_relative(root: Path, value: object, *, must_be_dir: bool = False) -> Path:
+82:     if not isinstance(value, str) or not value or Path(value).is_absolute():
+83:         raise Refusal("PATH_MUST_BE_RELATIVE")
+84:     root = Path(root).resolve(strict=True)
+85:     if value == "." and must_be_dir:
+86:         return root
+87:     parts = Path(value).parts
+88:     if any(part in ("", ".", "..") or part.lower() in ("reserve", "sealed-reserve")
+89:            for part in parts):
+90:         raise Refusal("PATH_COMPONENT_REJECTED")
+91:     cursor = root
+92:     for part in parts:
+93:         cursor = cursor / part
+94:         info = cursor.lstat()
+95:         if stat.S_ISLNK(info.st_mode):
+96:             raise Refusal("PATH_SYMLINK")
+97:     if must_be_dir and not cursor.is_dir():
+98:         raise Refusal("DIRECTORY_REQUIRED")
+99:     if not must_be_dir and not cursor.is_file():
+100:         raise Refusal("FILE_REQUIRED")
+101:     try:
+102:         cursor.resolve(strict=True).relative_to(root)
+103:     except ValueError as error:
+104:         raise Refusal("PATH_ESCAPES_ROOT") from error
+105:     return cursor.resolve(strict=True)
+106: 
+107: 
+108: def new_output_path(root: Path, value: str) -> Path:
+109:     if not isinstance(value, str) or Path(value).is_absolute():
+110:         raise Refusal("OUTPUT_PATH_RELATIVE_REQUIRED")
+111:     path = Path(value)
+112:     if any(part in ("", ".", "..") or part.lower() in ("reserve", "sealed-reserve")
+113:            for part in path.parts):
+114:         raise Refusal("OUTPUT_PATH_COMPONENT_REJECTED")
+115:     parent_rel = Path(*path.parts[:-1]).as_posix() if len(path.parts) > 1 else "."
+116:     parent = safe_relative(root, parent_rel, must_be_dir=True)
+117:     target = parent / path.name
+118:     if target.exists() or target.is_symlink():
+119:         raise Refusal("OUTPUT_PATH_ALREADY_EXISTS")
+120:     return target
+121: 
+122: 
+123: def verify_production_sources(root: Path, source_root: Path, generation_ref: dict) -> dict:
+124:     generation_path = safe_relative(root, generation_ref.get("path"), must_be_dir=False)
+125:     generation, _ = read_json(generation_path, 32 * 1024 * 1024)
+126:     if generation.get("status") != "FROZEN" or type(generation.get("artifacts")) is not list:
+127:         raise Refusal("SOURCE_GENERATION_NOT_FROZEN")
+128:     artifacts = generation["artifacts"]
+129:     if not artifacts or len(artifacts) > 100_000:
+130:         raise Refusal("SOURCE_GENERATION_ARTIFACT_COUNT")
+131:     by_path = {}
+132:     for row in artifacts:
+133:         if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+134:             raise Refusal("SOURCE_GENERATION_ROW")
+135:         if row["path"] in by_path:
+136:             raise Refusal("SOURCE_GENERATION_DUPLICATE_PATH")
+137:         by_path[row["path"]] = row
+138:     selected = list(PRODUCTION_SOURCE_PATHS)
+139:     selected.extend(path for path in OPTIONAL_PRODUCTION_SOURCE_PATHS if path in by_path)
+140:     checked = []
+141:     for rel in selected:
+142:         row = by_path.get(rel)
+143:         if (not isinstance(row, dict) or type(row.get("bytes")) is not int
+144:                 or row["bytes"] < 0 or not isinstance(row.get("sha256"), str)
+145:                 or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])):
+146:             raise Refusal(f"FROZEN_SOURCE_ROW_MISSING_OR_INVALID:{rel}")
+147:         path = safe_relative(source_root, rel, must_be_dir=False)
+148:         info = path.stat()
+149:         digest = sha_file(path)
+150:         if info.st_size != row["bytes"] or digest != row["sha256"]:
+151:             raise Refusal(f"FROZEN_SOURCE_BYTES_MISMATCH:{rel}")
+152:         checked.append({"path": rel, "bytes": info.st_size, "sha256": digest,
+153:                         "mode": stat.S_IMODE(info.st_mode)})
+154:     canonical = json.dumps(checked, sort_keys=True, separators=(",", ":")).encode()
+155:     return {"count": len(checked), "files": checked,
+156:             "selected_sha256": hashlib.sha256(canonical).hexdigest()}
+157: 
+158: 
+159: def validate_execution_review(root: Path, review_path: Path, preflight: dict,
+160:                               input_review_path: Path, source_manifest_sha: str,
+161:                               source_root_rel: str, policy_path: Path = POLICY) -> dict:
+162:     review_path = Path(review_path)
+163:     if review_path.is_absolute():
+164:         try:
+165:             review_rel = review_path.resolve(strict=True).relative_to(
+166:                 Path(root).resolve(strict=True)).as_posix()
+167:         except ValueError as error:
+168:             raise Refusal("EXECUTION_REVIEW_OUTSIDE_ROOT") from error
+169:     else:
+170:         review_rel = review_path.as_posix()
+171:     review_path = safe_relative(root, review_rel, must_be_dir=False)
+172:     review, raw = read_json(review_path)
+173:     policy_sha = sha_file(policy_path)
+174:     expected = {
+175:         "schema": "phase-b-execution-review-v2",
+176:         "status": "ROOT_REVIEWED_PHASE_B_EXECUTION_V2",
+177:         "execution_allowed": True,
+178:         "scope": "AL2023_LOCAL_PROTOCOL_ONLY_NO_QUERY_NO_CLOUD",
+179:         "input_review_sha256": sha_file(input_review_path),
+180:         "candidate_sha256": sha_file(phase_b_driver.CANDIDATE),
+181:         "source_manifest_sha256": source_manifest_sha,
+182:         "source_generation_sha256": preflight["source_generation"]["sha256"],
+183:         "production_source_root": source_root_rel,
+184:         "runner_sha256": sha_file(Path(__file__)),
+185:         "runner_policy_sha256": policy_sha,
+186:         "helper_sha256": preflight["new_helper"]["sha256"],
+187:         "helper_mode": preflight["new_helper"]["mode"],
+188:         "launcher_sha256": preflight["launcher"]["sha256"],
+189:         "launcher_mode": preflight["launcher"]["mode"],
+190:         "probe_sha256": preflight["synthetic_probe_elf"]["sha256"],
+191:         "probe_mode": preflight["synthetic_probe_elf"]["mode"],
+192:         "image_sha256": IMAGE_SHA256,
+193:         "overlay_manifest_sha256": OVERLAY_SHA256,
+194:         "image_id": CONTAINER_IMAGE_ID,
+195:         "healthy_rounds": 2,
+196:         "healthy_events_per_round": 50_000,
+197:         "fault_case": "trace_cap",
+198:         "fault_rounds": 1,
+199:     }
+200:     for key, wanted in expected.items():
+201:         if review.get(key) != wanted:
+202:             raise Refusal(f"EXECUTION_REVIEW_BINDING:{key}")
+203:     resources = review.get("container_resources")
+204:     if resources != {"memory_bytes": 192 * 1024 * 1024,
+205:                      "memory_swap_bytes": 192 * 1024 * 1024,
+206:                      "cpus": 2, "pids": 96, "tmpfs_bytes": 96 * 1024 * 1024,
+207:                      "user": "65534:65534", "network": "none",
+208:                      "read_only_root": True, "cap_drop_all": True,
+209:                      "no_new_privileges": True}:
+210:         raise Refusal("EXECUTION_REVIEW_RESOURCE_CONTRACT")
+211:     if review.get("main_admission") is not False or review.get("lambda_invocation") is not False:
+212:         raise Refusal("EXECUTION_REVIEW_SCOPE_FLAG")
+213:     review["review_sha256"] = hashlib.sha256(raw).hexdigest()
+214:     return review
+215: 
+216: 
+217: def stage_verified_source_tree(source_root: Path, source_files: list[dict],
+218:                                destination: Path) -> dict:
+219:     source_root = Path(source_root).resolve(strict=True)
+220:     destination = Path(destination)
+CLI
+769: def main(argv=None) -> int:
+770:     parser = argparse.ArgumentParser(description=__doc__)
+771:     parser.add_argument("--repo-root", type=Path, required=True,
+772:                         help="capture-v10 root; fixed candidate and review refs are beneath it")
+773:     parser.add_argument("--input-review", type=Path, required=True)
+774:     parser.add_argument("--execution-review", type=Path, required=True)
+775:     parser.add_argument("--source-root", required=True,
+776:                         help="capture-root-relative frozen production source tree")
+777:     parser.add_argument("--overlay-root", required=True,
+778:                         help="capture-root-relative pinned Python overlay root")
+779:     parser.add_argument("--output-dir", required=True,
+780:                         help="new empty capture-root-relative evidence directory")
+781:     parser.add_argument("--preflight-only", action="store_true",
+782:                         help="validate approved input set but do not create files or run Docker")
+783:     args = parser.parse_args(argv)
+784:     try:
+785:         if args.preflight_only:
+786:             result = phase_b_driver.validate_reviewed_inputs(
+787:                 args.repo_root, phase_b_driver.CANDIDATE, args.input_review)
+788:             print(json.dumps(result, sort_keys=True))
+789:             return 0
+790:         result = execute(args.repo_root, args.input_review, args.execution_review,
+791:                          args.output_dir, args.source_root, args.overlay_root)
+792:         print(json.dumps(result, sort_keys=True))
+793:         return 0
+794:     except (OSError, Refusal, phase_b_driver.Refusal) as error:
+795:         print(json.dumps({"status": "REFUSED", "reason": str(error)}, sort_keys=True))
+796:         return 2
+797: 
+798: 
+799: if __name__ == "__main__":
+800:     raise SystemExit(main())

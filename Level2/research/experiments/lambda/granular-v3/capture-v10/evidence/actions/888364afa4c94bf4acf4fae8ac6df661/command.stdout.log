@@ -1,0 +1,356 @@
+FILE phase_b_orchestrator.py
+LINES 800
+180:         "candidate_sha256": sha_file(phase_b_driver.CANDIDATE),
+190:         "probe_sha256": preflight["synthetic_probe_elf"]["sha256"],
+191:         "probe_mode": preflight["synthetic_probe_elf"]["mode"],
+573: def validate_fixture_reports(healthy: dict, fault: dict) -> dict:
+637: def execute(root: Path, input_review_path: Path, execution_review_path: Path,
+643:         root, phase_b_driver.CANDIDATE, input_review_path)
+724:             probe=root / preflight["synthetic_probe_elf"]["path"],
+787:                 args.repo_root, phase_b_driver.CANDIDATE, args.input_review)
+FILE phase_b_driver.py
+LINES 289
+"""Preflight-only gate for future Phase B helper qualification; performs no execution."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import stat
+
+HERE = Path(__file__).resolve().parent
+CANDIDATE = HERE / "candidate.json"
+ROOT_REVIEW = HERE / "root-input-review-v3.json"
+MAX_JSON = 1024 * 1024
+HISTORICAL_HELPER_SHA256 = "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9"
+EXPECTED_LAUNCHER_SHA256 = "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+EXPECTED_IMAGE_SHA256 = "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+EXPECTED_OVERLAY_SHA256 = "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+SUPERSEDED_CANDIDATE_SHA256 = "410a43b12ece6c8127ac44105e8fcaec53afe53307df1755e42d5506db4e5a7d"
+
+
+class Refusal(RuntimeError):
+    pass
+
+
+def _sha_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        while True:
+            chunk = stream.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _json_file(path: Path, limit: int = MAX_JSON) -> tuple[dict, bytes]:
+    if path.is_symlink() or not path.is_file():
+        raise Refusal(f"INPUT_NOT_REGULAR:{path.name}")
+    size = path.stat().st_size
+    if not 0 < size <= limit:
+        raise Refusal(f"INPUT_JSON_SIZE:{path.name}")
+    raw = path.read_bytes()
+    if len(raw) != size:
+        raise Refusal(f"INPUT_CHANGED_WHILE_READ:{path.name}")
+    try:
+        value = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise Refusal(f"INPUT_JSON_INVALID:{path.name}") from error
+    if not isinstance(value, dict):
+        raise Refusal(f"INPUT_JSON_OBJECT_REQUIRED:{path.name}")
+    return value, raw
+
+
+def _safe_regular(root: Path, rel: str) -> Path:
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute():
+        raise Refusal("ARTIFACT_PATH_NOT_RELATIVE")
+    parts = Path(rel).parts
+    if any(part in ("", ".", "..") or part.lower() in ("reserve", "sealed-reserve")
+           for part in parts):
+        raise Refusal("ARTIFACT_PATH_COMPONENT_REJECTED")
+    cursor = root
+    for part in parts:
+        cursor = cursor / part
+        try:
+            info = cursor.lstat()
+        except FileNotFoundError as error:
+            raise Refusal(f"ARTIFACT_MISSING:{rel}") from error
+        if stat.S_ISLNK(info.st_mode):
+            raise Refusal(f"ARTIFACT_SYMLINK:{rel}")
+    if not stat.S_ISREG(cursor.stat().st_mode):
+        raise Refusal(f"ARTIFACT_NOT_REGULAR:{rel}")
+    try:
+        cursor.resolve(strict=True).relative_to(root.resolve(strict=True))
+    except ValueError as error:
+        raise Refusal(f"ARTIFACT_OUTSIDE_ROOT:{rel}") from error
+    return cursor
+
+
+def _check_ref(root: Path, ref: object, name: str, *, elf: bool = False) -> dict:
+    if not isinstance(ref, dict):
+        raise Refusal(f"REVIEW_REF_MISSING:{name}")
+    path = _safe_regular(root, ref.get("path"))
+    expected = ref.get("sha256")
+    if not isinstance(expected, str) or len(expected) != 64:
+        raise Refusal(f"REVIEW_SHA_MISSING:{name}")
+    actual = _sha_file(path)
+    if actual != expected:
+        raise Refusal(f"REVIEW_SHA_MISMATCH:{name}")
+    info = path.stat()
+    size = info.st_size
+    actual_mode = stat.S_IMODE(info.st_mode)
+    if type(ref.get("bytes")) is not int or ref["bytes"] != size:
+        raise Refusal(f"REVIEW_BYTES_MISMATCH:{name}")
+    if elf:
+        declared_mode = ref.get("mode")
+        if type(declared_mode) is not int or declared_mode != actual_mode:
+            raise Refusal(f"REVIEW_MODE_MISMATCH:{name}")
+        if not actual_mode & stat.S_IXOTH:
+            raise Refusal(f"REVIEW_EXECUTABLE_MODE_REQUIRED:{name}")
+        with path.open("rb") as stream:
+            header = stream.read(64)
+        if (len(header) != 64 or header[:4] != b"\x7fELF"
+                or header[4] != 2 or header[5] != 1 or header[6] != 1):
+            raise Refusal(f"REVIEW_ELF64_LITTLE_ENDIAN_REQUIRED:{name}")
+        machine = int.from_bytes(header[18:20], "little")
+        if machine != 62:
+            raise Refusal(f"REVIEW_ELF_X86_64_REQUIRED:{name}")
+    return {"path": ref["path"], "bytes": size, "mode": actual_mode, "sha256": actual}
+
+
+def validate_reviewed_inputs(root: Path = HERE, candidate_path: Path = CANDIDATE,
+                             review_path: Path = ROOT_REVIEW) -> dict:
+    root = Path(root).resolve(strict=True)
+    def bounded_input(value: Path, name: str) -> Path:
+        path = Path(value)
+        if not path.is_absolute():
+            path = Path.cwd() / path
+        parent = path.parent.resolve(strict=True)
+        try:
+            rel_parent = parent.relative_to(root)
+        except ValueError as error:
+            raise Refusal(f"INPUT_OUTSIDE_ROOT:{name}") from error
+        rel = rel_parent / path.name
+        return _safe_regular(root, rel.as_posix())
+    candidate_file = bounded_input(Path(candidate_path), "candidate")
+    review_file = bounded_input(Path(review_path), "root_review")
+    candidate_doc, candidate_raw = _json_file(candidate_file)
+    review_doc, _ = _json_file(review_file)
+    if candidate_doc.get("schema") != "phase-b-whole-helper-qualification-candidate-v3":
+        raise Refusal("CANDIDATE_SCHEMA")
+    if candidate_doc.get("status") != "DRAFT_V3_WAITING_FOR_ROOT_REVIEWED_INPUT_AND_EXECUTION":
+        raise Refusal("CANDIDATE_STATUS")
+    if candidate_doc.get("supersedes_candidate_sha256") != SUPERSEDED_CANDIDATE_SHA256:
+        raise Refusal("CANDIDATE_SUPERSESSION_BINDING")
+    if candidate_doc.get("binary_mode_policy") != "DECLARED_MODE_AND_OTHER_EXECUTE_FOR_UID_65534":
+        raise Refusal("CANDIDATE_BINARY_MODE_POLICY")
+    if candidate_doc.get("execution_allowed") is not False:
+        raise Refusal("CANDIDATE_MUST_REMAIN_DRAFT")
+    if candidate_doc.get("historical_helper_sha256_excluded") != HISTORICAL_HELPER_SHA256:
+        raise Refusal("CANDIDATE_HISTORICAL_HELPER_EXCLUSION")
+    if candidate_doc.get("launcher_sha256") != EXPECTED_LAUNCHER_SHA256:
+        raise Refusal("CANDIDATE_LAUNCHER_PIN")
+    if candidate_doc.get("al2023_image_archive_sha256") != EXPECTED_IMAGE_SHA256:
+        raise Refusal("CANDIDATE_IMAGE_PIN")
+    if candidate_doc.get("python_overlay_manifest_sha256") != EXPECTED_OVERLAY_SHA256:
+        raise Refusal("CANDIDATE_OVERLAY_PIN")
+    if (candidate_doc.get("healthy_capture_rounds") != 2
+            or candidate_doc.get("healthy_event_count_per_round") != 50_000
+            or candidate_doc.get("launcher_rlimit_as_bytes") != 40 * 1024 * 1024
+            or candidate_doc.get("helper_arena_bytes") != 10 * 1024 * 1024
+            or candidate_doc.get("helper_chunk_bytes") != 4 * 1024 * 1024
+            or candidate_doc.get("worker_ring_slots") != 4096
+            or candidate_doc.get("worker_record_bytes") != 176
+            or candidate_doc.get("producer_wait_ms") != 100):
+        raise Refusal("CANDIDATE_RESOURCE_OR_PROTOCOL_CONTRACT")
+    if review_doc.get("schema") != "phase-b-root-reviewed-input-set-v3":
+        raise Refusal("ROOT_REVIEW_SCHEMA")
+    if review_doc.get("status") != "ROOT_REVIEWED_PHASE_B_INPUT_SET_V3":
+        raise Refusal("ROOT_REVIEW_STATUS")
+    if review_doc.get("execution_allowed") is not True:
+        raise Refusal("ROOT_REVIEW_EXECUTION_FLAG")
+    if review_doc.get("scope") != "LOCAL_PROTOCOL_ONLY_NO_QUERY_NO_CLOUD":
+        raise Refusal("ROOT_REVIEW_SCOPE")
+    if review_doc.get("candidate_sha256") != hashlib.sha256(candidate_raw).hexdigest():
+        raise Refusal("ROOT_REVIEW_CANDIDATE_BINDING")
+    source_manifest = _check_ref(root, review_doc.get("source_manifest"), "source_manifest")
+    if source_manifest["sha256"] != candidate_doc.get("source_manifest_sha256"):
+        raise Refusal("CANDIDATE_SOURCE_MANIFEST_BINDING")
+    manifest_path = _safe_regular(root, source_manifest["path"])
+    source_doc, _ = _json_file(ma
+FILE candidate.json
+LINES 51
+{
+  "al2023_image_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "al2023_image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+  "binary_mode_policy": "DECLARED_MODE_AND_OTHER_EXECUTE_FOR_UID_65534",
+  "build_manifest_sha256": null,
+  "candidate_version": 3,
+  "driver_mode": "ROOT_REVIEWED_INPUT_AND_EXECUTION_PLAN_REQUIRED",
+  "execution_allowed": false,
+  "execution_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/execution-review-v2.json",
+  "fault_capture_case": "trace_cap",
+  "fixture_source_sha256": "177bebddbc74abd1a127a2f2462a946b3221cbd543ec9e472c9a90f33bb04520",
+  "healthy_capture_rounds": 2,
+  "healthy_event_count_per_round": 50000,
+  "helper_arena_bytes": 10485760,
+  "helper_chunk_bytes": 4194304,
+  "historical_helper_sha256_excluded": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+  "historical_probe_sha256_excluded": "bc8592c75285a64c6096298cf1ef7a9d783b97c7ab55ee03962a90cb883af6e0",
+  "launcher_identity_policy": [
+    "EXACT_BASELINE",
+    "ROOT_REVIEWED_SOURCE_IDENTICAL_REBUILD"
+  ],
+  "launcher_rlimit_as_bytes": 41943040,
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "new_helper_sha256": null,
+  "observer_schema_version": 2,
+  "producer_wait_ms": 100,
+  "python_overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+  "requirements": {
+    "committer_costs_and_bounds": true,
+    "fault_durable_prefix_and_raw_retention": true,
+    "healthy_multichunk": true,
+    "healthy_two_round_same_process": true,
+    "helper_proc_limits_and_vmp_peak": true,
+    "tls_uploads_and_finalization": true,
+    "trace_index_schema_v2_durable_prefix": true
+  },
+  "root_review_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/root-input-review-v3.json",
+  "schema": "phase-b-whole-helper-qualification-candidate-v3",
+  "scope": "AL2023 local fixture orchestration for 2x50k healthy same-process rounds plus 1 trace-cap fault; no query, cloud, Lambda, or main admission",
+  "source_generation_sha256": null,
+  "source_manifest_bytes": 7362,
+  "source_manifest_file_count": 26,
+  "source_manifest_sha256": "f100c2482d01a10d5d132f110bbab715a38c31e86816b8042bc32de38441dff2",
+  "status": "DRAFT_V3_WAITING_FOR_ROOT_REVIEWED_INPUT_AND_EXECUTION",
+  "supersedes_candidate_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v2-runner-v1/candidate.json",
+  "supersedes_candidate_sha256": "410a43b12ece6c8127ac44105e8fcaec53afe53307df1755e42d5506db4e5a7d",
+  "synthetic_probe_elf_sha256": null,
+  "synthetic_probe_source_sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",
+  "worker_record_bytes": 176,
+  "worker_ring_slots": 4096
+}
+
+FILE synthetic-probe-build-plan.json
+LINES 48
+{
+  "schema": "phase-b-synthetic-probe-build-plan-v1",
+  "status": "DRAFT_NOT_BUILT_AWAITING_CURRENT_SOURCE_GENERATION_AND_ROOT_REVIEW",
+  "scope": "build only the qualification-specific synthetic remote trace probe; do not build or run a DataFusion query",
+  "source_generation_sha256": null,
+  "build_manifest_sha256": null,
+  "workspace_build_manifest": "Cargo.toml and Cargo.lock from the exact reviewed current source generation",
+  "overlay_path": "src/bin/remote_trace_probe.rs",
+  "overlay_sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",
+  "base_probe_source_sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f",
+  "copied_dependency_sources": [
+    {
+      "path": "src/bin/remote_trace_probe.rs",
+      "bytes": 7259,
+      "sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f"
+    },
+    {
+      "path": "src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "path": "src/worker_chunk_ipc.rs",
+      "bytes": 61388,
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    }
+  ],
+  "production_tree_modified": false,
+  "target": "x86_64-unknown-linux-gnu",
+  "intended_command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--bin",
+    "remote-trace-probe"
+  ],
+  "environment": [
+    "CARGO_INCREMENTAL=0",
+    "CARGO_PROFILE_DEV_DEBUG=0"
+  ],
+  "target_directory": "new unique bounded private target directory under the reviewed Linux qualification work directory",
+  "expected_output": "target/x86_64-unknown-linux-gnu/debug/remote-trace-probe",
+  "execution_allowed": false,
+  "note": "No build was performed. The build may compile workspace dependencies; an external disk-guarded runner and reviewed future helper identity are required before any build or capture."
+}
+
+FILE runner-policy-v2.json
+LINES 37
+{
+  "binary_mode_policy": "DECLARED_MODE_AND_OTHER_EXECUTE_FOR_UID_65534",
+  "container": {
+    "cap_drop_all": true,
+    "cpus": 2,
+    "memory_bytes": 201326592,
+    "memory_swap_bytes": 201326592,
+    "network": "none",
+    "no_new_privileges": true,
+    "pids": 96,
+    "read_only_root": true,
+    "tmpfs_bytes": 100663296,
+    "user": "65534:65534"
+  },
+  "execution_allowed": false,
+  "execution_performed": false,
+  "execution_review_schema": "phase-b-execution-review-v2",
+  "fault_case": "trace_cap",
+  "fault_rounds": 1,
+  "healthy_events_per_round": 50000,
+  "healthy_rounds": 2,
+  "helper_arena_bytes": 10485760,
+  "helper_chunk_bytes": 4194304,
+  "historical_helper_sha256_excluded": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+  "image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+  "image_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "input_review_schema": "phase-b-root-reviewed-input-set-v3",
+  "launcher_rlimit_as_bytes": 41943040,
+  "overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+  "producer_wait_ms": 100,
+  "schema": "phase-b-orchestrator-policy-v2",
+  "scope": "LOCAL_AL2023_PROTOCOL_FIXTURE_ONLY_NO_QUERY_NO_CLOUD",
+  "status": "DRAFT_ROOT_REVIEW_REQUIRED",
+  "supersedes_policy": "phase-b-orchestrator-policy-v1",
+  "worker_record_bytes": 176,
+  "worker_ring_slots": 4096
+}
+
+FILE root-orchestrator-review-v1.json
+LINES 26
+{
+  "schema": "phase-b-orchestrator-root-review-v1",
+  "utc": "2026-11-04T23:09:44.999177+00:00",
+  "source_sha256": "de2c1e30b904ac2c142722c8b5ae1cc601ef10903206eca281e57c8fcf9791b3",
+  "status": "CHANGES_REQUIRED_NOT_AUTHORIZED_TO_EXECUTE",
+  "findings": [
+    {
+      "issue": "Container uid65534 cannot read host-owned0700 TLSdirectory/0600key or write ordinary host outputdir",
+      "required": "Explicit tested fixture-only ownership or permissions compatible with reviewed nonroot container"
+    },
+    {
+      "issue": "Container cleanup only attempted on timeout; named container can survive other failures",
+      "required": "Exact-name bounded cleanup on all terminal paths with recorded result"
+    },
+    {
+      "issue": "Command rawlogs lack byte cap",
+      "required": "Bound retained logs and preserve explicit truncation/failure evidence"
+    },
+    {
+      "issue": "Overlay validation does not reject extra files or bind rows to pinned manifest",
+      "required": "Exact pinned manifest-to-tree identity before mounting executable Python overlay"
+    }
+  ],
+  "lambda_invoked": false,
+  "campaign_admission": false
+}
+

@@ -1,0 +1,495 @@
+FILE phase_b_driver.py
+111: def validate_reviewed_inputs(root: Path = HERE, candidate_path: Path = CANDIDATE,
+112:                              review_path: Path = ROOT_REVIEW) -> dict:
+113:     root = Path(root).resolve(strict=True)
+114:     def bounded_input(value: Path, name: str) -> Path:
+115:         path = Path(value)
+116:         if not path.is_absolute():
+117:             path = Path.cwd() / path
+118:         parent = path.parent.resolve(strict=True)
+119:         try:
+120:             rel_parent = parent.relative_to(root)
+121:         except ValueError as error:
+122:             raise Refusal(f"INPUT_OUTSIDE_ROOT:{name}") from error
+123:         rel = rel_parent / path.name
+124:         return _safe_regular(root, rel.as_posix())
+125:     candidate_file = bounded_input(Path(candidate_path), "candidate")
+126:     review_file = bounded_input(Path(review_path), "root_review")
+127:     candidate_doc, candidate_raw = _json_file(candidate_file)
+128:     review_doc, _ = _json_file(review_file)
+129:     if candidate_doc.get("schema") != "phase-b-whole-helper-qualification-candidate-v3":
+130:         raise Refusal("CANDIDATE_SCHEMA")
+131:     if candidate_doc.get("status") != "DRAFT_V3_WAITING_FOR_ROOT_REVIEWED_INPUT_AND_EXECUTION":
+132:         raise Refusal("CANDIDATE_STATUS")
+133:     if candidate_doc.get("supersedes_candidate_sha256") != SUPERSEDED_CANDIDATE_SHA256:
+134:         raise Refusal("CANDIDATE_SUPERSESSION_BINDING")
+135:     if candidate_doc.get("binary_mode_policy") != "DECLARED_MODE_AND_OTHER_EXECUTE_FOR_UID_65534":
+136:         raise Refusal("CANDIDATE_BINARY_MODE_POLICY")
+137:     if candidate_doc.get("execution_allowed") is not False:
+138:         raise Refusal("CANDIDATE_MUST_REMAIN_DRAFT")
+139:     if candidate_doc.get("historical_helper_sha256_excluded") != HISTORICAL_HELPER_SHA256:
+140:         raise Refusal("CANDIDATE_HISTORICAL_HELPER_EXCLUSION")
+141:     if candidate_doc.get("launcher_sha256") != EXPECTED_LAUNCHER_SHA256:
+142:         raise Refusal("CANDIDATE_LAUNCHER_PIN")
+143:     if candidate_doc.get("al2023_image_archive_sha256") != EXPECTED_IMAGE_SHA256:
+144:         raise Refusal("CANDIDATE_IMAGE_PIN")
+145:     if candidate_doc.get("python_overlay_manifest_sha256") != EXPECTED_OVERLAY_SHA256:
+146:         raise Refusal("CANDIDATE_OVERLAY_PIN")
+147:     if (candidate_doc.get("healthy_capture_rounds") != 2
+148:             or candidate_doc.get("healthy_event_count_per_round") != 50_000
+149:             or candidate_doc.get("launcher_rlimit_as_bytes") != 40 * 1024 * 1024
+150:             or candidate_doc.get("helper_arena_bytes") != 10 * 1024 * 1024
+151:             or candidate_doc.get("helper_chunk_bytes") != 4 * 1024 * 1024
+152:             or candidate_doc.get("worker_ring_slots") != 4096
+153:             or candidate_doc.get("worker_record_bytes") != 176
+154:             or candidate_doc.get("producer_wait_ms") != 100):
+155:         raise Refusal("CANDIDATE_RESOURCE_OR_PROTOCOL_CONTRACT")
+156:     if review_doc.get("schema") != "phase-b-root-reviewed-input-set-v3":
+157:         raise Refusal("ROOT_REVIEW_SCHEMA")
+158:     if review_doc.get("status") != "ROOT_REVIEWED_PHASE_B_INPUT_SET_V3":
+159:         raise Refusal("ROOT_REVIEW_STATUS")
+160:     if review_doc.get("execution_allowed") is not True:
+161:         raise Refusal("ROOT_REVIEW_EXECUTION_FLAG")
+162:     if review_doc.get("scope") != "LOCAL_PROTOCOL_ONLY_NO_QUERY_NO_CLOUD":
+163:         raise Refusal("ROOT_REVIEW_SCOPE")
+164:     if review_doc.get("candidate_sha256") != hashlib.sha256(candidate_raw).hexdigest():
+165:         raise Refusal("ROOT_REVIEW_CANDIDATE_BINDING")
+166:     source_manifest = _check_ref(root, review_doc.get("source_manifest"), "source_manifest")
+167:     if source_manifest["sha256"] != candidate_doc.get("source_manifest_sha256"):
+168:         raise Refusal("CANDIDATE_SOURCE_MANIFEST_BINDING")
+169:     manifest_path = _safe_regular(root, source_manifest["path"])
+170:     source_doc, _ = _json_file(manifest_path, 4 * 1024 * 1024)
+171:     if (source_doc.get("schema") != "phase-b-source-snapshot-manifest-v3"
+172:             or source_doc.get("status") != "SOURCE_SNAPSHOT_HASHES_VERIFIED_V3"):
+173:         raise Refusal("SOURCE_MANIFEST_STATUS")
+174:     rows = source_doc.get("files")
+175:     if type(rows) is not list or not rows or len(rows) > 128:
+176:         raise Refusal("SOURCE_MANIFEST_ROWS")
+177:     seen_paths = set()
+178:     for row in rows:
+179:         if not isinstance(row, dict) or row.get("path") in seen_paths:
+180:             raise Refusal("SOURCE_MANIFEST_ROW")
+181:         seen_paths.add(row.get("path"))
+182:         source_path = _safe_regular(root, row.get("path"))
+183:         if (type(row.get("bytes")) is not int or row["bytes"] != source_path.stat().st_size
+184:                 or not isinstance(row.get("sha256"), str)
+185:                 or _sha_file(source_path) != row["sha256"]):
+186:             raise Refusal("SOURCE_MANIFEST_FILE_MISMATCH")
+187:     source_generation = _check_ref(root, review_doc.get("source_generation"), "source_generation")
+188:     build_manifest = _check_ref(root, review_doc.get("build_manifest"), "build_manifest")
+189:     helper = _check_ref(root, review_doc.get("new_helper"), "new_helper", elf=True)
+190:     if helper["sha256"] == HISTORICAL_HELPER_SHA256:
+191:         raise Refusal("HISTORICAL_HELPER_CANNOT_QUALIFY_NEW_GENERATION")
+192:     launcher = _check_ref(root, review_doc.get("launcher"), "launcher", elf=True)
+193:     identity = review_doc.get("launcher_identity")
+194:     if not isinstance(identity, dict):
+195:         raise Refusal("LAUNCHER_IDENTITY_REVIEW_REQUIRED")
+196:     mode = identity.get("mode")
+197:     if mode == "EXACT_BASELINE":
+198:         if identity.get("baseline_sha256") != EXPECTED_LAUNCHER_SHA256:
+199:             raise Refusal("LAUNCHER_BASELINE_IDENTITY")
+200:         if launcher["sha256"] != EXPECTED_LAUNCHER_SHA256:
+201:             raise Refusal("LAUNCHER_IDENTITY_MISMATCH")
+202:     elif mode == "ROOT_REVIEWED_SOURCE_IDENTICAL_REBUILD":
+203:         if identity.get("baseline_sha256") != EXPECTED_LAUNCHER_SHA256:
+204:             raise Refusal("LAUNCHER_BASELINE_IDENTITY")
+205:         attestation = _check_ref(root, identity.get("build_attestation"),
+206:                                  "launcher_build_attestation")
+207:         attestation_doc, _ = _json_file(_safe_regular(root, attestation["path"]), 128 * 1024)
+208:         if (attestation_doc.get("schema") != "phase-b-source-identical-launcher-build-v1"
+209:                 or attestation_doc.get("status") != "ROOT_REVIEWED_SOURCE_IDENTICAL_LAUNCHER_BUILD"
+210:                 or attestation_doc.get("launcher_sha256") != launcher["sha256"]
+211:                 or attestation_doc.get("source_generation_sha256") != source_generation["sha256"]
+212:                 or attestation_doc.get("build_manifest_sha256") != build_manifest["sha256"]):
+213:             raise Refusal("LAUNCHER_REBUILD_ATTESTATION_BINDING")
+214:         source_path = attestation_doc.get("launcher_source_path")
+215:         source_sha = attestation_doc.get("launcher_source_sha256")
+216:         if source_path != "src/bin/telemetry_limit_launcher.c":
+217:             raise Refusal("LAUNCHER_SOURCE_PATH_NOT_CANONICAL")
+218:         if not isinstance(source_path, str) or not isinstance(source_sha, str):
+219:             raise Refusal("LAUNCHER_SOURCE_IDENTICAL_PROOF")
+220:         source_file = _safe_regular(root, source_path)
+221:         if (_sha_file(source_file) != source_sha
+222:                 or not isinstance(attestation_doc.get("build_receipt_sha256"), str)
+223:                 or len(attestation_doc["build_receipt_sha256"]) != 64):
+224:             raise Refusal("LAUNCHER_SOURCE_IDENTICAL_PROOF")
+225:     else:
+226:         raise Refusal("LAUNCHER_IDENTITY_MODE")
+227:     probe_source = _check_ref(root, review_doc.get("synthetic_probe_source"), "synthetic_probe_source")
+228:     if probe_source["sha256"] != candidate_doc.get("synthetic_probe_source_sha256"):
+229:         raise Refusal("SYNTHETIC_PROBE_SOURCE_BINDING")
+230:     probe_elf = _check_ref(root, review_doc.get("synthetic_probe_elf"), "synthetic_probe_elf", elf=True)
+231:     image = _check_ref(root, review_doc.get("al2023_image_archive"), "al2023_image_archive")
+232:     if image["sha256"] != EXPECTED_IMAGE_SHA256:
+233:         raise Refusal("AL2023_IMAGE_BINDING")
+234:     overlay = _check_ref(root, review_doc.get("python_overlay_manifest"), "python_overlay_manifest")
+235:     if overlay["sha256"] != EXPECTED_OVERLAY_SHA256:
+236:         raise Refusal("PYTHON_OVERLAY_BINDING")
+237:     fixture = _check_ref(root, review_doc.get("fixture_source"), "fixture_source")
+238:     if fixture["sha256"] != candidate_doc.get("fixture_source_sha256"):
+239:         raise Refusal("FIXTURE_SOURCE_BINDING")
+240:     fields = {
+241:         "source_generation_sha256": source_generation["sha256"],
+242:         "build_manifest_sha256": build_manifest["sha256"],
+243:         "new_helper_sha256": helper["sha256"],
+244:         "new_helper_mode": helper["mode"],
+245:         "synthetic_probe_elf_sha256": probe_elf["sha256"],
+246:         "synthetic_probe_elf_mode": probe_elf["mode"],
+247:         "launcher_sha256": launcher["sha256"],
+248:         "launcher_mode": launcher["mode"],
+249:         "launcher_identity_mode": mode,
+250:     }
+251:     for field, expected in fields.items():
+252:         if review_doc.get(field) != expected:
+253:             raise Refusal(f"ROOT_REVIEW_FIELD_MISMATCH:{field}")
+254:     return {
+255:         "status": "PHASE_B_REVIEWED_INPUTS_VALIDATED_PREFLIGHT_ONLY",
+256:         "execution_performed": False,
+257:         "query_performed": False,
+258:         "cloud_calls_performed": False,
+259:         "source_generation": source_generation,
+260:         "build_manifest": build_manifest,
+261:         "new_helper": helper,
+262:         "launcher": launcher,
+263:         "launcher_identity_mode": mode,
+264:         "synthetic_probe_source": probe_source,
+265:         "synthetic_probe_elf": probe_elf,
+266:         "source_manifest": source_manifest,
+267:         "fixture_source": fixture,
+268:         "al2023_image_archive": image,
+269:         "python_overlay_manifest": overlay,
+270:     }
+FILE phase_b_orchestrator.py
+150:         if info.st_size != row["bytes"] or digest != row["sha256"]:
+151:             raise Refusal(f"FROZEN_SOURCE_BYTES_MISMATCH:{rel}")
+152:         checked.append({"path": rel, "bytes": info.st_size, "sha256": digest,
+153:                         "mode": stat.S_IMODE(info.st_mode)})
+154:     canonical = json.dumps(checked, sort_keys=True, separators=(",", ":")).encode()
+155:     return {"count": len(checked), "files": checked,
+156:             "selected_sha256": hashlib.sha256(canonical).hexdigest()}
+157: 
+158: 
+159: def validate_execution_review(root: Path, review_path: Path, preflight: dict,
+160:                               input_review_path: Path, source_manifest_sha: str,
+161:                               source_root_rel: str, policy_path: Path = POLICY) -> dict:
+162:     review_path = Path(review_path)
+163:     if review_path.is_absolute():
+164:         try:
+165:             review_rel = review_path.resolve(strict=True).relative_to(
+166:                 Path(root).resolve(strict=True)).as_posix()
+167:         except ValueError as error:
+168:             raise Refusal("EXECUTION_REVIEW_OUTSIDE_ROOT") from error
+169:     else:
+170:         review_rel = review_path.as_posix()
+171:     review_path = safe_relative(root, review_rel, must_be_dir=False)
+172:     review, raw = read_json(review_path)
+173:     policy_sha = sha_file(policy_path)
+174:     expected = {
+175:         "schema": "phase-b-execution-review-v2",
+176:         "status": "ROOT_REVIEWED_PHASE_B_EXECUTION_V2",
+177:         "execution_allowed": True,
+178:         "scope": "AL2023_LOCAL_PROTOCOL_ONLY_NO_QUERY_NO_CLOUD",
+179:         "input_review_sha256": sha_file(input_review_path),
+180:         "candidate_sha256": sha_file(phase_b_driver.CANDIDATE),
+181:         "source_manifest_sha256": source_manifest_sha,
+182:         "source_generation_sha256": preflight["source_generation"]["sha256"],
+183:         "production_source_root": source_root_rel,
+184:         "runner_sha256": sha_file(Path(__file__)),
+185:         "runner_policy_sha256": policy_sha,
+186:         "helper_sha256": preflight["new_helper"]["sha256"],
+187:         "helper_mode": preflight["new_helper"]["mode"],
+188:         "launcher_sha256": preflight["launcher"]["sha256"],
+189:         "launcher_mode": preflight["launcher"]["mode"],
+190:         "probe_sha256": preflight["synthetic_probe_elf"]["sha256"],
+191:         "probe_mode": preflight["synthetic_probe_elf"]["mode"],
+192:         "image_sha256": IMAGE_SHA256,
+193:         "overlay_manifest_sha256": OVERLAY_SHA256,
+194:         "image_id": CONTAINER_IMAGE_ID,
+195:         "healthy_rounds": 2,
+196:         "healthy_events_per_round": 50_000,
+197:         "fault_case": "trace_cap",
+198:         "fault_rounds": 1,
+199:     }
+200:     for key, wanted in expected.items():
+201:         if review.get(key) != wanted:
+202:             raise Refusal(f"EXECUTION_REVIEW_BINDING:{key}")
+203:     resources = review.get("container_resources")
+204:     if resources != {"memory_bytes": 192 * 1024 * 1024,
+205:                      "memory_swap_bytes": 192 * 1024 * 1024,
+206:                      "cpus": 2, "pids": 96, "tmpfs_bytes": 96 * 1024 * 1024,
+207:                      "user": "65534:65534", "network": "none",
+208:                      "read_only_root": True, "cap_drop_all": True,
+209:                      "no_new_privileges": True}:
+210:         raise Refusal("EXECUTION_REVIEW_RESOURCE_CONTRACT")
+211:     if review.get("main_admission") is not False or review.get("lambda_invocation") is not False:
+212:         raise Refusal("EXECUTION_REVIEW_SCOPE_FLAG")
+213:     review["review_sha256"] = hashlib.sha256(raw).hexdigest()
+214:     return review
+215: 
+216: 
+217: def stage_verified_source_tree(source_root: Path, source_files: list[dict],
+218:                                destination: Path) -> dict:
+219:     source_root = Path(source_root).resolve(strict=True)
+220:     destination = Path(destination)
+573: def validate_fixture_reports(healthy: dict, fault: dict) -> dict:
+574:     if (healthy.get("complete") is not True or healthy.get("fault_case") is not None
+575:             or type(healthy.get("sequential_rounds")) is not list
+576:             or len(healthy["sequential_rounds"]) != 2):
+577:         raise Refusal("HEALTHY_FIXTURE_REPORT_CONTRACT")
+578:     if (healthy.get("worker_identity_same_across_rounds") is not True
+579:             or healthy.get("helper_pid_same_across_rounds") is not True
+580:             or healthy.get("sampler_clock_domains_distinct") is not True):
+581:         raise Refusal("HEALTHY_SAME_PROCESS_CONTRACT")
+582:     for row in healthy["sequential_rounds"]:
+583:         index = row.get("uploaded_trace_index_validation")
+584:         if (not isinstance(index, dict)
+585:                 or index.get("status") != "PHASE_B_TRACE_INDEX_VALIDATED"
+586:                 or index.get("attempted_events") != 50_000
+587:                 or index.get("encoded_events") != 50_000
+588:                 or index.get("durable_events") != 50_000
+589:                 or index.get("rejected_events") != 0
+590:                 or type(index.get("committed_chunks")) is not int
+591:                 or index["committed_chunks"] < 3):
+592:             raise Refusal("HEALTHY_TRACE_INDEX_CONTRACT")
+593:     helper = healthy.get("helper_process_validation")
+594:     if (not isinstance(helper, dict)
+595:             or helper.get("status") != "PHASE_B_HELPER_MEMORY_OBSERVATION_VALIDATED"
+596:             or helper.get("rlimit_as_bytes") != 40 * 1024 * 1024
+597:             or type(helper.get("max_vm_peak_bytes")) is not int
+598:             or not 0 < helper["max_vm_peak_bytes"] <= 40 * 1024 * 1024):
+599:         raise Refusal("HEALTHY_HELPER_MEMORY_CONTRACT")
+600:     if (fault.get("complete") is not True or fault.get("fault_case") != "trace_cap"
+601:             or type(fault.get("sequential_rounds")) is not list
+602:             or len(fault["sequential_rounds"]) != 1):
+603:         raise Refusal("FAULT_FIXTURE_COMPLETION_CONTRACT")
+604:     round_row = fault["sequential_rounds"][0]
+605:     index = round_row.get("uploaded_trace_index_validation")
+606:     receipt = round_row.get("late_receipt")
+607:     retention = round_row.get("retention_integrity")
+608:     if (not isinstance(index, dict)
+609:             or index.get("status") != "PHASE_B_TRACE_INDEX_VALIDATED"
+610:             or index.get("attempted_events") != 50_000
+611:             or type(index.get("encoded_events")) is not int
+612:             or type(index.get("durable_events")) is not int
+613:             or not 0 < index["durable_events"] < index["encoded_events"] <= 50_000
+614:             or type(index.get("committed_chunks")) is not int
+615:             or index["committed_chunks"] <= 0):
+616:         raise Refusal("FAULT_DURABLE_PREFIX_CONTRACT")
+617:     if (not isinstance(receipt, dict) or receipt.get("status") != "INCOMPLETE"
+618:             or receipt.get("trace_complete") is not False
+619:             or receipt.get("resources_complete") is not True
+620:             or receipt.get("archive_complete") is not True
+621:             or receipt.get("final_workspace_cleanup") is not False):
+622:         raise Refusal("FAULT_RECEIPT_CONTRACT")
+623:     if (not isinstance(retention, dict)
+624:             or not isinstance(retention.get("audit"), dict)
+625:             or retention["audit"].get("complete") is not True
+626:             or round_row.get("partial_workspace_retained") is not True):
+627:         raise Refusal("FAULT_RETENTION_CONTRACT")
+628:     return {"status": "PHASE_B_HEALTHY_AND_FAULT_REPORTS_VALIDATED",
+629:             "healthy_rounds": 2, "fault_case": "trace_cap",
+630:             "healthy_committed_chunks": [
+631:                 row["uploaded_trace_index_validation"]["committed_chunks"]
+632:                 for row in healthy["sequential_rounds"]],
+633:             "fault_durable_events": index["durable_events"],
+634:             "fault_encoded_events": index["encoded_events"]}
+635: 
+636: 
+637: def execute(root: Path, input_review_path: Path, execution_review_path: Path,
+637: def execute(root: Path, input_review_path: Path, execution_review_path: Path,
+638:             output_rel: str, source_root_rel: str, overlay_root_rel: str,
+639:             *, command_runner=_run) -> dict:
+640:     require_privileged_outer_guest()
+641:     root = Path(root).resolve(strict=True)
+642:     preflight = phase_b_driver.validate_reviewed_inputs(
+643:         root, phase_b_driver.CANDIDATE, input_review_path)
+644:     source_manifest = preflight["source_manifest"]
+645:     source_root = safe_relative(root, source_root_rel, must_be_dir=True)
+646:     review = validate_execution_review(root, execution_review_path, preflight,
+647:                                        input_review_path, source_manifest["sha256"],
+648:                                        source_root_rel)
+649:     production_sources = verify_production_sources(
+650:         root, source_root, preflight["source_generation"])
+651:     overlay = verify_overlay(root, overlay_root_rel, review.get("overlay_members"))
+652:     output = new_output_path(root, output_rel)
+653:     if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):
+654:         raise Refusal("OUTER_GUEST_MUST_BE_LINUX_X86_64")
+655:     docker = shutil.which("docker")
+656:     if not docker:
+657:         raise Refusal("DOCKER_NOT_FOUND")
+658:     info = subprocess.run([docker, "info", "--format", "{{.Architecture}}"],
+659:                           capture_output=True, text=True, timeout=15, check=False)
+660:     if (info.returncode != 0 or len(info.stdout) > 4096
+661:             or info.stdout.strip() not in ("x86_64", "amd64")):
+662:         raise Refusal("DOCKER_SERVER_MUST_BE_X86_64")
+663:     run_id = str(uuid.uuid4())
+664:     name = "phase-b-" + run_id
+665:     output.mkdir(mode=0o770)
+666:     os.chown(output, 65534, 65534)
+667:     os.chmod(output, 0o770)
+668:     receipt = {"schema": "phase-b-orchestration-run-v1", "run_id": run_id,
+669:                "status": "STARTED", "preflight_status": preflight["status"],
+670:                "execution_review_sha256": review["review_sha256"],
+671:                "production_sources_sha256": production_sources["selected_sha256"],
+672:                "production_source_file_count": production_sources["count"],
+673:                "query_performed": False, "cloud_calls_performed": False,
+674:                "main_admission": False, "lambda_invocation": False,
+675:                "container_cleanup": {"attempted": False},
+676:                "started_monotonic_ns": time.monotonic_ns()}
+677:     receipt_path = output / "orchestration-receipt.json"
+678:     _write_json(receipt_path, receipt)
+679:     staged_source_root = output / "production-source"
+680:     source_stage = stage_verified_source_tree(source_root, production_sources["files"],
+681:                                                staged_source_root)
+682:     receipt["production_source_stage"] = {
+683:         key: value for key, value in source_stage.items() if key != "files"}
+684:     _write_json(receipt_path, receipt)
+685:     tls = output / "tls-private"
+686:     tls.mkdir(mode=0o700)
+687:     key = tls / "server-key.pem"
+688:     cert = tls / "server-cert.pem"
+689:     setup = tls / "openssl-setup.json"
+690:     run_rc = None
+691:     cleanup = {"attempted": False}
+692:     try:
+693:         openssl_rc = command_runner(
+694:             ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+695:              "-subj", "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1,DNS:localhost",
+696:              "-addext", "basicConstraints=critical,CA:FALSE", "-addext",
+697:              "extendedKeyUsage=serverAuth", "-keyout", str(key), "-out", str(cert)],
+698:             timeout=30, stdout_path=output / "tls.stdout.log",
+699:             stderr_path=output / "tls.stderr.log", cap_bytes=1024 * 1024)
+700:         if openssl_rc != 0 or not cert.is_file() or not key.is_file():
+701:             raise Refusal("TLS_ASSET_CREATION_FAILED")
+702:         cert_hash, key_hash = sha_file(cert), sha_file(key)
+703:         _write_json(setup, {"status": "OUTER_GUEST_OPENSSL_TLS_ASSETS_READY",
+704:                             "public_certificate_sha256": cert_hash,
+705:                             "test_private_key_sha256": key_hash,
+706:                             "private_key_archived": False})
+707:         set_fixture_permissions(output, tls, cert, key, setup)
+708:         image_archive = root / preflight["al2023_image_archive"]["path"]
+709:         load_rc = command_runner([docker, "load", "--input", str(image_archive)], timeout=60,
+710:                                  stdout_path=output / "image-load.stdout.log",
+711:                                  stderr_path=output / "image-load.stderr.log",
+712:                                  cap_bytes=1024 * 1024)
+713:         if load_rc != 0:
+714:             raise Refusal("PINNED_IMAGE_LOAD_FAILED")
+715:         inspect = subprocess.run([docker, "image", "inspect", "--format", "{{.Id}}",
+716:                                   CONTAINER_IMAGE_ID], capture_output=True, text=True,
+717:                                  timeout=15, check=False)
+718:         if (inspect.returncode != 0 or len(inspect.stdout) > 4096
+719:                 or inspect.stdout.strip() != CONTAINER_IMAGE_ID):
+720:             raise Refusal("PINNED_IMAGE_ID_MISMATCH")
+721:         command = docker_run_argv(
+722:             CONTAINER_IMAGE_ID, helper=root / preflight["new_helper"]["path"],
+723:             launcher=root / preflight["launcher"]["path"],
+724:             probe=root / preflight["synthetic_probe_elf"]["path"],
+725:             package=HERE, source_root=staged_source_root, overlay=overlay,
+726:             tls_dir=tls, output=output, name=name)
+727:         run_rc, cleanup = _run_container_with_cleanup(docker, name, command, output, command_runner)
+728:         receipt["container_cleanup"] = cleanup
+729:         if run_rc == 124:
+730:             raise Refusal("CONTAINER_TIMEOUT")
+731:         if run_rc == 125:
+732:             raise Refusal("CONTAINER_LOG_CAP_OR_RUNNER_ERROR")
+733:         if run_rc != 0:
+734:             raise Refusal(f"CONTAINER_FAILED:{run_rc}")
+735:         if cleanup["exit_code"] != 0:
+736:             raise Refusal("CONTAINER_CLEANUP_FAILED")
+737:         healthy, _ = read_json(output / "healthy/report.json", 8 * 1024 * 1024)
+738:         fault, _ = read_json(output / "trace-cap/report.json", 8 * 1024 * 1024)
+739:         report_validation = validate_fixture_reports(healthy, fault)
+740:         receipt.update({"status": "LOCAL_PHASE_B_FIXTURE_SUCCEEDED_NOT_ADMISSION",
+741:                         "container_exit_code": run_rc,
+742:                         "report_validation": report_validation,
+743:                         "healthy_report_sha256": sha_file(output / "healthy/report.json"),
+744:                         "fault_report_sha256": sha_file(output / "trace-cap/report.json")})
+745:         return receipt
+746:     except Exception as error:
+747:         receipt.update({"status": "LOCAL_PHASE_B_FIXTURE_FAILED",
+748:                         "error": f"{type(error).__name__}:{error}",
+749:                         "container_cleanup": cleanup})
+750:         raise
+751:     finally:
+752:         key.unlink(missing_ok=True)
+753:         receipt["private_key_archived"] = False
+754:         receipt["finished_monotonic_ns"] = time.monotonic_ns()
+755:         receipt["artifact_export"] = {"status": "PENDING"}
+756:         _write_json(receipt_path, receipt)
+757:         if not cleanup.get("attempted") or cleanup.get("succeeded"):
+758:             try:
+759:                 receipt["artifact_export"] = restore_export_permissions(output)
+760:             except Exception as export_error:
+761:                 receipt["artifact_export"] = {
+762:                     "status": "FAILED",
+763:                     "error": f"{type(export_error).__name__}:{export_error}"}
+764:                 _write_json(receipt_path, receipt)
+765:                 raise
+766:             _write_json(receipt_path, receipt)
+767: 
+768: 
+769: def main(argv=None) -> int:
+770:     parser = argparse.ArgumentParser(description=__doc__)
+771:     parser.add_argument("--repo-root", type=Path, required=True,
+772:                         help="capture-v10 root; fixed candidate and review refs are beneath it")
+773:     parser.add_argument("--input-review", type=Path, required=True)
+774:     parser.add_argument("--execution-review", type=Path, required=True)
+775:     parser.add_argument("--source-root", required=True,
+776:                         help="capture-root-relative frozen production source tree")
+777:     parser.add_argument("--overlay-root", required=True,
+778:                         help="capture-root-relative pinned Python overlay root")
+779:     parser.add_argument("--output-dir", required=True,
+780:                         help="new empty capture-root-relative evidence directory")
+781:     parser.add_argument("--preflight-only", action="store_true",
+782:                         help="validate approved input set but do not create files or run Docker")
+783:     args = parser.parse_args(argv)
+784:     try:
+785:         if args.preflight_only:
+786:             result = phase_b_driver.validate_reviewed_inputs(
+787:                 args.repo_root, phase_b_driver.CANDIDATE, args.input_review)
+788:             print(json.dumps(result, sort_keys=True))
+789:             return 0
+790:         result = execute(args.repo_root, args.input_review, args.execution_review,
+791:                          args.output_dir, args.source_root, args.overlay_root)
+792:         print(json.dumps(result, sort_keys=True))
+793:         return 0
+794:     except (OSError, Refusal, phase_b_driver.Refusal) as error:
+795:         print(json.dumps({"status": "REFUSED", "reason": str(error)}, sort_keys=True))
+FILE runner-policy-v2.json
+1: {
+2:   "binary_mode_policy": "DECLARED_MODE_AND_OTHER_EXECUTE_FOR_UID_65534",
+3:   "container": {
+4:     "cap_drop_all": true,
+5:     "cpus": 2,
+6:     "memory_bytes": 201326592,
+7:     "memory_swap_bytes": 201326592,
+8:     "network": "none",
+9:     "no_new_privileges": true,
+10:     "pids": 96,
+11:     "read_only_root": true,
+12:     "tmpfs_bytes": 100663296,
+13:     "user": "65534:65534"
+14:   },
+15:   "execution_allowed": false,
+16:   "execution_performed": false,
+17:   "execution_review_schema": "phase-b-execution-review-v2",
+18:   "fault_case": "trace_cap",
+19:   "fault_rounds": 1,
+20:   "healthy_events_per_round": 50000,
+21:   "healthy_rounds": 2,
+22:   "helper_arena_bytes": 10485760,
+23:   "helper_chunk_bytes": 4194304,
+24:   "historical_helper_sha256_excluded": "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9",
+25:   "image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+26:   "image_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+27:   "input_review_schema": "phase-b-root-reviewed-input-set-v3",
+28:   "launcher_rlimit_as_bytes": 41943040,
+29:   "overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+30:   "producer_wait_ms": 100,
+31:   "schema": "phase-b-orchestrator-policy-v2",
+32:   "scope": "LOCAL_AL2023_PROTOCOL_FIXTURE_ONLY_NO_QUERY_NO_CLOUD",
+33:   "status": "DRAFT_ROOT_REVIEW_REQUIRED",
+34:   "supersedes_policy": "phase-b-orchestrator-policy-v1",
+35:   "worker_record_bytes": 176,
+36:   "worker_ring_slots": 4096
+37: }

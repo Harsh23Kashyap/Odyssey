@@ -1,0 +1,15 @@
+{
+  "action_id": "d3d32723d6b440c5bb63657fae4cbd1c",
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json,hashlib,re\nfrom pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\")\nd=json.loads((p/\"terminal-run-observed.json\").read_text());j=next(j for j in d[\"jobs\"] if j[\"name\"]==\"native (build)\")\nassert j[\"conclusion\"]==\"success\"\nr=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/jobs/\"+str(j[\"databaseId\"])+\"/logs\"],capture_output=True,timeout=45,check=True)\nif len(r.stdout)>8*1024**2:raise SystemExit(\"LOG_CAP\")\n(p/\"native-build-job.log\").write_bytes(r.stdout)\nprint(\"build job\",j[\"databaseId\"],\"log bytes\",len(r.stdout),\"sha256\",hashlib.sha256(r.stdout).hexdigest())\nfor line in r.stdout.decode(\"utf8\",\"replace\").splitlines():\n if \"BUILT_NOT_DEPLOYED\" in line:print(line[-300:])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793884488067400000,
+  "status": "STARTED",
+  "why": "Preserve actual successful native release job log from exact completed matrix; binary identities still require artifact readback"
+}

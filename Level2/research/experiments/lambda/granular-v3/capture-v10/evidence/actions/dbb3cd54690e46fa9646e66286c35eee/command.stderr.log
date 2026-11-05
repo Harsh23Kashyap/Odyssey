@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    config=Config(connect_timeout=5,read_timeout=30,retries={"total_max_attempts":1}); session=boto3.Session(profile_name="edinburgh-shyam",region_name=region); persist(); sts=session.client("sts",config=config); who=sts.get_caller_identity(); state["caller_arn"]=who.get("Arn"); persist()
+                                                                                                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/boto3/session.py", line 337, in client
+    return self._session.create_client(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        service_name, **create_client_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/session.py", line 986, in create_client
+    credentials = self.get_credentials()
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/session.py", line 522, in get_credentials
+    ).load_credentials()
+      ~~~~~~~~~~~~~~~~^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/credentials.py", line 2239, in load_credentials
+    creds = provider.load()
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/credentials.py", line 2750, in load
+    raise MissingDependencyException(
+    ...<5 lines>...
+    )
+botocore.exceptions.MissingDependencyException: Missing Dependency: Using the login credential provider requires an additional dependency. You will need to pip install "botocore[crt]" before proceeding.

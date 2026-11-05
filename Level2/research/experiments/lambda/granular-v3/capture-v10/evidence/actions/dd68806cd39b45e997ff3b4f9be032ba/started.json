@@ -1,0 +1,15 @@
+{
+  "action_id": "dd68806cd39b45e997ff3b4f9be032ba",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"../ENGINEERING-JOURNAL.md\");s=p.read_text();a=s.index(\"<!-- CURRENT ENGINEERING STATE BEGIN -->\");b=s.index(\"<!-- CURRENT ENGINEERING STATE END -->\",a)\nblock=s[a:b];old=\"Current next action: observe the two bounded native jobs and prepare whole-helper qualification from their actual artifacts.\"\nnew=\"Native-test job 127253319325 completed successfully and its log records NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD. Its result artifact is 13415803244 (77,601,480 bytes, GitHub ZIP SHA-256 def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f). The release-build sibling remains running. Current next action: retain and inspect the native artifacts, finish the separately reviewed probe build preparation, then qualify the fresh helper under the unchanged whole-process limit.\"\nassert old in block;block=block.replace(old,new);p.write_text(s[:a]+block+s[b:]);print(\"Recorded observed native-test success; release and helper qualification remain pending\")\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793883817720052000,
+  "status": "STARTED",
+  "why": "Record actual successful native-test job and immutable artifact identity without promoting it to release or memory admission"
+}

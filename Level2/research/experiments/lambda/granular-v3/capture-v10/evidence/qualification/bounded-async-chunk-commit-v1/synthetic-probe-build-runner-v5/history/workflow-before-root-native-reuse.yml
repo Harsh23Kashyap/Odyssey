@@ -1,0 +1,86 @@
+name: Candidate hosted synthetic probe build only
+on:
+  workflow_dispatch:
+    inputs:
+      execution_review_sha256:
+        description: SHA-256 of the separately root-approved execution review
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: granular-v3-synthetic-probe-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  synthetic-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - name: Start bounded job clock
+        working-directory: .
+        run: date +%s > "$RUNNER_TEMP/hosted-job-start"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: test "$(uname -m)" = x86_64
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: hosted-native-toolchain-41995213269
+          run-id: "41995213269"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/toolchain-artifact
+      - name: Restore reviewed toolchain
+        env:
+          ARCHIVE: ${{ runner.temp }}/toolchain-artifact/hosted-native-toolchain.tar.gz
+          TOOLCHAIN_ROOT: ${{ runner.temp }}/edinburgh-granular-v3-toolchain
+        run: |
+          set +x
+          python3 - <<'PY'
+          import hashlib,importlib.util,json,os
+          from pathlib import Path
+          b=Path("evidence/qualification/bounded-async-chunk-commit-v1");p=b/"hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py"
+          f=Path(os.environ["ARCHIVE"]);h=hashlib.sha256()
+          with f.open("rb") as i:
+              for x in iter(lambda:i.read(1048576),b""):h.update(x)
+          if h.hexdigest()!="384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f":raise SystemExit("TOOLCHAIN_ARCHIVE_SHA")
+          s=importlib.util.spec_from_file_location("restore",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+          t=Path(os.environ["RUNNER_TEMP"])/"toolchain-stage";d=Path(os.environ["TOOLCHAIN_ROOT"])
+          if t.exists() or d.exists():raise SystemExit("TOOLCHAIN_DEST_EXISTS")
+          m.safe_extract(f,t,max_expanded=8*1024**3,max_members=200000,minimum_free=2*1024**3)
+          root=t/"edinburgh-granular-v3-toolchain";raw=(root/"toolchain-manifest.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest()!="1fe9770fccfb430a1f04f2e7a36099648fdf3fd9869a64dcccb314d497e3fd5e":raise SystemExit("PROVISIONED_MANIFEST_SHA")
+          os.replace(root,d)
+          PY
+      - name: Fetch fresh source URL and verify archive bytes
+        env:
+          SOURCE_READ_URL: ${{ secrets.HOSTED_NATIVE_SOURCE_READ_URL }}
+        run: |
+          set +x
+          test -n "$SOURCE_READ_URL"
+          printf 'url = "%s"\n' "$SOURCE_READ_URL" | curl --config - --fail --silent --show-error --location --max-time 1800 --retry 0 --dump-header "$RUNNER_TEMP/source.headers" --output "$RUNNER_TEMP/source.tar.gz" 2>/dev/null
+          root=evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1
+          python3 "$root/http_get_receipt.py" --headers "$RUNNER_TEMP/source.headers" --expected-bytes 70805521 --output "$RUNNER_TEMP/source-response.json"
+          rm -f "$RUNNER_TEMP/source.headers"
+          python3 "$root/verify_bundle_v2.py" --inputs "$root/workflow-inputs-v2.json" --source-review "$root/source-closure-v2/root-source-input-review-v2.json" --source-audit "$root/source-closure-v2/source-audit-v2.json" --source-response "$RUNNER_TEMP/source-response.json" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-destination "$RUNNER_TEMP/verified-source" --receipt "$RUNNER_TEMP/source-verification.json"
+      - name: Require enough job time for the bounded build and artifact finalization
+        run: |
+          set +x
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/job_window_guard.py --start-file "$RUNNER_TEMP/hosted-job-start" --mode build --job-limit-seconds 7200 --finalization-reserve-seconds 600 --receipt "$RUNNER_TEMP/probe-job-window.json"
+      - name: Build only reviewed synthetic probe
+        env:
+          REVIEW_SHA: ${{ inputs.execution_review_sha256 }}
+        run: |
+          set +x
+          python3 evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4/probe_build_runner_v4.py --source-root "$RUNNER_TEMP/verified-source" --source-archive "$RUNNER_TEMP/source.tar.gz" --source-response "$RUNNER_TEMP/source-response.json" --source-verification "$RUNNER_TEMP/source-verification.json" --toolchain-root "$RUNNER_TEMP/edinburgh-granular-v3-toolchain" --output "$RUNNER_TEMP/synthetic-probe-output" --execution-review evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4/root-execution-review-v1.json --execution-review-sha256 "$REVIEW_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hosted-synthetic-probe-${{ github.run_id }}
+          path: ${{ runner.temp }}/synthetic-probe-output
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

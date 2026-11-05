@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1\"); p=b/\"README.md\"; print(\"README\"); print(p.read_text()); s=(b/\"phase_b_orchestrator.py\").read_text().splitlines(); print(\"PREFLIGHT\"); [print(f\"{i+1}: {s[i]}\") for i in range(1,220)]; print(\"CLI\"); [print(f\"{i+1}: {s[i]}\") for i in range(768,800)]"
+  ],
+  "completed_utc_ns": 1793883360020863000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "0086013742231c60ff2d3840e2ff30f2d8236aa52fdcdada0421e5fcaf1a4187"
+}

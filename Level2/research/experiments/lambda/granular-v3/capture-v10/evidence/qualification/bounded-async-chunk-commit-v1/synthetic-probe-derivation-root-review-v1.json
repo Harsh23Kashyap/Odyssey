@@ -1,0 +1,21 @@
+{
+  "schema": "phase-b-synthetic-probe-derivation-root-review-v1",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "utc": "2026-11-04T23:59:16.728863+00:00",
+  "status": "EXACT_TWO_CHANGE_DERIVATION_AND_DEPENDENCY_BYTES_VERIFIED_NOT_BUILT",
+  "base_probe_sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f",
+  "synthetic_probe_sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a",
+  "changes": [
+    "healthy event count1000 to50000",
+    "distinct synthetic qualification metadata label"
+  ],
+  "unchanged_production_dependencies": {
+    "src/bin/worker_remote_trace.rs": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+    "src/worker_chunk_ipc.rs": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+  },
+  "required_build_scope": "Actual complete reviewed workspace and lock with only this probe source overlay in separate clone",
+  "production_tree_modified": false,
+  "probe_built": false,
+  "probe_executed": false,
+  "campaign_admission": false
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "commit",
+    "-m",
+    "Record corrected-source native run and access refresh recovery"
+  ],
+  "completed_utc_ns": 1793883079376431000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "11c5724da71c161b36b3232ffcdd92eafa934ef3200af96bebec70921f78695e"
+}

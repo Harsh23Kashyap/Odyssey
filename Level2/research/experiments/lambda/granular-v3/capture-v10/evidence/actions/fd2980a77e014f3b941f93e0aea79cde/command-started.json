@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json; roots=[pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1\"),pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001\")]; out=[]\nfor r in roots:\n rows=[]\n if r.exists():\n  for p in r.rglob(\"*\"):\n   if p.is_file() and (\"al2023\" in p.name.lower() or \"image\" in p.name.lower() or p.suffix.lower() in {\".tar\",\".oci\"}):\n    try: st=p.stat(); rows.append({\"path\":str(p),\"bytes\":st.st_size,\"symlink\":p.is_symlink()})\n    except OSError: pass\n out.append({\"root\":str(r),\"files\":rows})\nprint(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793883622167954000,
+  "status": "STARTED"
+}

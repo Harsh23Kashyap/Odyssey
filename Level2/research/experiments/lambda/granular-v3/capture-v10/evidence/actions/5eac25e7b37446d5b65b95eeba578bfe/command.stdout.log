@@ -1,0 +1,2 @@
+aws_cli_found True
+{"exit_code": 0, "account": "356764711652", "arn": "arn:aws:iam::356764711652:user/harsh", "error_type": null}

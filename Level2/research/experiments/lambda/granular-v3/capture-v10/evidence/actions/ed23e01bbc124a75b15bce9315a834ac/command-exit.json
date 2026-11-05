@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); p=b/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\"; L=p.read_text().splitlines();\nfor a,z in ((120,160),(238,276)):\n print(f\"ORCHESTRATOR {a}-{z}\"); print(\"\\n\".join(f\"{i+1}: {L[i]}\" for i in range(a-1,min(z,len(L)))))\nfor p in [b/\"hosted-native-build-v1/source-closure-v2\",b/\"hosted-native-build-v1/workflow-v1/source-closure-v2\",b/\"hosted-native-build-v1/workflow-v1/native-build\",b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\"]:\n print(\"DIR\",p,\"EXISTS\",p.exists());\n if p.exists(): print(\"CHILDREN\",[(x.name,\"dir\" if x.is_dir() else x.stat().st_size) for x in list(p.iterdir())[:30]])\nfor p in b.rglob(\"*generation*.json\"):\n if p.is_file() and not p.is_symlink():\n  try:\n   o=json.loads(p.read_text())\n   if isinstance(o,dict) and (\"status\" in o or \"artifacts\" in o): print(\"GEN\",p,json.dumps({k:o.get(k) for k in (\"schema\",\"status\",\"artifacts\") if k!=\"artifacts\"},sort_keys=True),\"artifact_count\",len(o.get(\"artifacts\",[])))\n  except Exception: pass"
+  ],
+  "completed_utc_ns": 1793884035240965000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "c2f3a371451ce704822d171b32590845c4e7f1a61cf81f3cefaea06073b7d044"
+}

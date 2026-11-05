@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,datetime\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");w=b/\"synthetic-probe-build-runner-v5\";h=b/\"hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py\"\nr={\"schema\":\"probe-ephemeral-headroom-root-review-v1\",\"status\":\"ROOT_APPROVED_PROBE_EPHEMERAL_HEADROOM_PREPARATION\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"helper_path\":str(h),\"helper_sha256\":hashlib.sha256(h.read_bytes()).hexdigest(),\"cleanup_paths\":[\"/usr/local/lib/android\",\"/usr/share/dotnet\"],\"cleanup_timeout_seconds\":120,\"minimum_start_free_bytes\":10*1024**3,\"stop_free_bytes\":2*1024**3,\"scope\":\"Fresh hosted Linux VM only; only these unused SDK directories; retain timeout evidence and refuse below unchanged build disk floor\",\"prior_successful_native_run\":42029882842,\"campaign_admission\":False,\"lambda_invoked\":False}\np=w/\"root-headroom-review-v1.json\"\nif p.exists():raise SystemExit(\"REVIEW_EXISTS\")\np.write_text(json.dumps(r,sort_keys=True,indent=2)+\"\\n\");print(\"HEADROOM_REVIEW_SHA\",hashlib.sha256(p.read_bytes()).hexdigest())\n"
+  ],
+  "completed_utc_ns": 1793885350452685000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "2b75093ad5ad668108084b78335b3d2277e4b2f79aa6285986783c2bd4167150"
+}

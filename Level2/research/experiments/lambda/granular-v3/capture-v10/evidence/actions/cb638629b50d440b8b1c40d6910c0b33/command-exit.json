@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4/test_probe_build_runner_v4.py"
+  ],
+  "completed_utc_ns": 1793884386848957000,
+  "exit_code": 0,
+  "stderr_sha256": "baf49b59538192f3e136ca0404cac516ecb8dd2fe5ba1416604056f3080fa49c",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

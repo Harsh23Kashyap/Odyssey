@@ -1,0 +1,41 @@
+FILE evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/upload_source_v2.py lines 77
+11: ARCHIVE_SHA="d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026"
+12: POLICY_SHA="3bdbb60f62288fe6ec878cabfb6dcaf85f92c68b1d9cc80063f2feab09dfb48d"
+13: ARCHIVE_BYTES=70805521
+14: BUCKET="harsh-lambda-full-v1-356764711652"
+15: OWNER="356764711652"
+16: KEY="campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/"+MANIFEST_SHA+"/"+ARCHIVE_SHA+".tar.gz"
+17: class CappedBuffer(io.BytesIO):
+18:  def write(self,b):
+19:   if self.tell()+len(b)>128*1024**2:raise RuntimeError("SOURCE_ARCHIVE_RAM_CAP")
+35:  if buf.tell()!=ARCHIVE_BYTES or hashlib.sha256(buf.getbuffer()).hexdigest()!=ARCHIVE_SHA:raise RuntimeError("GENERATED_ARCHIVE_IDENTITY")
+36:  buf.seek(0); local=mod.verify_archive_stream(buf,m)
+37:  if local["member_count"]!=24408 or local["status"]!="ALL_ARCHIVE_MEMBERS_AND_CARGO_CHECKSUM_MAPS_VERIFIED":raise RuntimeError("LOCAL_COMPLETE_SOURCE_PROOF")
+38:  session=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1")
+39:  config=Config(connect_timeout=5,read_timeout=30,retries={"total_max_attempts":1})
+40:  caller=session.client("sts",config=config).get_caller_identity()
+41:  if caller["Account"]!=OWNER or caller["Arn"]!="arn:aws:iam::356764711652:user/harsh":raise RuntimeError("CALLER_IDENTITY")
+42:  client=session.client("s3",config=config)
+43:  row={"schema":"corrected-source-v2-upload-proof-v1","campaign_id":"lambda-granular-v3-capture-r10","status":"PREPARED_NO_UPLOAD","utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"bucket":BUCKET,"key":KEY,"candidate_manifest_sha256":MANIFEST_SHA,"archive_sha256":ARCHIVE_SHA,"archive_bytes":ARCHIVE_BYTES,"caller_arn":caller["Arn"],"local_verification":local,"lambda_invoked":False,"campaign_admission":False}
+44:  save(row)
+45:  try:head=client.head_object(Bucket=BUCKET,Key=KEY,ExpectedBucketOwner=OWNER)
+46:  except ClientError as e:
+47:   if e.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+48:   if time.monotonic()>deadline:raise RuntimeError("UPLOAD_DEADLINE")
+49:   row["status"]="CONDITIONAL_PUT_STARTED";save(row);buf.seek(0)
+50:   try:
+51:    put=client.put_object(Bucket=BUCKET,Key=KEY,ExpectedBucketOwner=OWNER,Body=buf,ContentLength=ARCHIVE_BYTES,ContentType="application/gzip",IfNoneMatch="*",ChecksumSHA256=base64.b64encode(bytes.fromhex(ARCHIVE_SHA)).decode(),Metadata={"campaign-id":"lambda-granular-v3-capture-r10","source-manifest-sha256":MANIFEST_SHA})
+52:   except Exception:
+53:    row["status"]="PUT_OUTCOME_UNKNOWN_RECONCILE_KEY_ONLY";save(row);raise RuntimeError("SOURCE_PUT_UNKNOWN") from None
+54:   row["put_request_id"]=put["ResponseMetadata"]["RequestId"];row["status"]="PUT_ACKNOWLEDGED";save(row)
+55:   head=client.head_object(Bucket=BUCKET,Key=KEY,ExpectedBucketOwner=OWNER)
+56:  if head["ContentLength"]!=ARCHIVE_BYTES:raise RuntimeError("REMOTE_LENGTH")
+57:  args={"Bucket":BUCKET,"Key":KEY,"ExpectedBucketOwner":OWNER,"IfMatch":head["ETag"]}
+58:  if head.get("VersionId"):args["VersionId"]=head["VersionId"]
+59:  if time.monotonic()>deadline:raise RuntimeError("GET_DEADLINE")
+60:  response=client.get_object(**args);h=hashlib.sha256();count=0
+61:  class HashReader:
+62:   def read(self,n=-1):
+63:    nonlocal count
+64:    if time.monotonic()>deadline:raise RuntimeError("READBACK_DEADLINE")
+65:    if n<0:n=1048576

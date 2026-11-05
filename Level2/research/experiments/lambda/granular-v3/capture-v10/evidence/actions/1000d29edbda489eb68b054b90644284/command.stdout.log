@@ -1,0 +1,28 @@
+exists True bytes 15141004
+status FROZEN artifact_count 45990
+[
+  {
+    "archived_path": "evidence/source/objects/6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+    "bytes": 17402,
+    "path": "python/actions.py",
+    "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+  },
+  {
+    "archived_path": "evidence/source/objects/689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+    "bytes": 34507,
+    "path": "python/exporter_memory_fixture.py",
+    "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+  },
+  {
+    "archived_path": "evidence/source/objects/31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+    "bytes": 20914,
+    "path": "python/helper_capture.py",
+    "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+  },
+  {
+    "archived_path": "evidence/source/objects/5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+    "bytes": 49916,
+    "path": "python/remote_trace_protocol_fixture.py",
+    "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+  }
+]

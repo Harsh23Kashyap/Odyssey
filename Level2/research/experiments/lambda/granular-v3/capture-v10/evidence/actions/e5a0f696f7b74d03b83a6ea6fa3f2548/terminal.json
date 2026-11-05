@@ -1,0 +1,20 @@
+{
+  "action_id": "e5a0f696f7b74d03b83a6ea6fa3f2548",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport yaml,subprocess,hashlib\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/hosted-probe-only-candidate.yml\")\nd=yaml.safe_load(p.read_text());j=d[\"jobs\"][\"synthetic-probe\"]\nassert j[\"timeout-minutes\"]==120 and \"refs/heads/codex/lambda-granular-v3-r10\" in j[\"if\"]\nn=0\nfor step in j[\"steps\"]:\n if \"run\" in step:\n  r=subprocess.run([\"bash\",\"-n\"],input=step[\"run\"].encode(),capture_output=True,timeout=5)\n  if r.returncode:raise RuntimeError(\"SHELL_SYNTAX:\"+step.get(\"name\",\"run\")+\":\"+r.stderr.decode())\n  n+=1\ncheckout=next(x for x in j[\"steps\"] if str(x.get(\"uses\",\"\")).startswith(\"actions/checkout@\"))\nassert checkout[\"with\"][\"sparse-checkout-cone-mode\"] is False\nassert \"synthetic-probe-build-runner-v5/\" in checkout[\"with\"][\"sparse-checkout\"]\nupload=next(x for x in j[\"steps\"] if str(x.get(\"uses\",\"\")).startswith(\"actions/upload-artifact@\"))\nassert \"source.tar.gz\" not in upload[\"with\"][\"path\"] and \"target\" not in upload[\"with\"][\"path\"]\nassert upload[\"with\"][\"name\"]==\"hosted-synthetic-probe-${{ github.run_id }}\"\nprint(\"PROBE_WORKFLOW_SYNTAX_AND_RESOURCE_CHECKS_PASSED\",n,hashlib.sha256(p.read_bytes()).hexdigest())\n"
+  ],
+  "completed_utc_ns": 1793885162495691000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 72910375,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885162421930000,
+  "status": "SUCCEEDED",
+  "why": "Check every probe workflow shell block and exact sparse, timeout, ref and artifact boundaries before root activation"
+}

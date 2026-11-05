@@ -1,0 +1,16 @@
+{
+  "action_id": "8dafbec4620845c7ae689fdeb00e2620",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,re; roots=[pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\")/x for x in (\"hosted-x86-phase-a-v1\",\"local-phase-a-run001\",\"synthetic-probe-build-runner-v3\",\"helper-qualification-v3-runner-v1\",\"helper-qualification-v2-runner-v1\",\"hosted-native-build-v1\")]; pats=(\"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\",\"cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\",\"RepoDigests\",\"manifest.json\",\"oci\"); out=[]; files=0\nfor root in roots:\n if not root.exists(): continue\n for p in root.rglob(\"*\"):\n  if not p.is_file() or p.is_symlink() or p.suffix.lower() not in {\".json\",\".md\",\".txt\",\".log\"}: continue\n  try:\n   st=p.stat()\n   if st.st_size>2_000_000: continue\n   b=p.read_bytes(); files+=1; s=b.decode(\"utf-8\",\"replace\")\n   hits=[x for x in pats if x.lower() in s.lower()]\n   if hits: out.append({\"path\":str(p),\"bytes\":st.st_size,\"hits\":hits,\"excerpt\":\"\\n\".join(line[:400] for line in s.splitlines() if any(x.lower() in line.lower() for x in pats))[:2500]})\n  except OSError as e: out.append({\"path\":str(p),\"error\":type(e).__name__})\nprint(json.dumps({\"roots_scanned\":[str(r) for r in roots],\"files_read\":files,\"matches\":out},indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793883587570527000,
+  "status": "STARTED",
+  "why": "bounded read-only locate pinned Phase A AL2023 archive and OCI provenance for Phase B acceptance checklist"
+}

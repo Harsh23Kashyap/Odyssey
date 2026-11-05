@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1\"); ranges={\"phase_b_driver.py\":((111,270),),\"phase_b_orchestrator.py\":((150,220),(573,637),(637,795)),\"runner-policy-v2.json\":((1,50),)};\nfor name,parts in ranges.items():\n p=b/name; lines=p.read_text().splitlines(); print(\"FILE\",name);\n for a,z in parts:\n  [print(f\"{i+1}: {lines[i]}\") for i in range(a-1,min(z,len(lines)))]"
+  ],
+  "completed_utc_ns": 1793883305066125000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ab7c3930869bdb5b21ec2ef3f8dcd1a706cd6a3d9899fe54b9fbb665cdec8a87"
+}

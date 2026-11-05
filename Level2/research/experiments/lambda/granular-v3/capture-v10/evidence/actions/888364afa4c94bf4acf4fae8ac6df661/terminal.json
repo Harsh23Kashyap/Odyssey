@@ -1,0 +1,21 @@
+{
+  "action_id": "888364afa4c94bf4acf4fae8ac6df661",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1\"); files={\"phase_b_orchestrator.py\":b/\"phase_b_orchestrator.py\",\"phase_b_driver.py\":b/\"phase_b_driver.py\",\"candidate.json\":b/\"candidate.json\",\"synthetic-probe-build-plan.json\":b/\"synthetic-probe-build-plan.json\",\"runner-policy-v2.json\":b/\"runner-policy-v2.json\",\"root-orchestrator-review-v1.json\":b/\"root-orchestrator-review-v1.json\"};\nfor name,p in files.items():\n print(\"FILE\",name); lines=p.read_text().splitlines(); print(\"LINES\",len(lines));\n if name==\"phase_b_orchestrator.py\":\n  for i,line in enumerate(lines):\n   if any(k in line for k in (\"def preflight\", \"def validate_fixture_reports\", \"def execute(\", \"def build_execution_review\", \"def run_probe\", \"def run_fixture\", \"synthetic_probe_elf\", \"phase_b_driver.CANDIDATE\")):\n    print(f\"{i+1}: {line}\")\n else: print(p.read_text()[:8000])"
+  ],
+  "completed_utc_ns": 1793883256606907000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23372167,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793883256582575000,
+  "status": "SUCCEEDED",
+  "why": "extract Phase B acceptance functions and approved candidate limits for post-native checklist"
+}

@@ -1,0 +1,16 @@
+{
+  "action_id": "d325b2796c9e4591a9aabbfb2bb00609",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1\"); p=b/\"README.md\"; print(\"README\"); print(p.read_text()); s=(b/\"phase_b_orchestrator.py\").read_text().splitlines(); print(\"PREFLIGHT\"); [print(f\"{i+1}: {s[i]}\") for i in range(1,220)]; print(\"CLI\"); [print(f\"{i+1}: {s[i]}\") for i in range(768,800)]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793883359999567000,
+  "status": "STARTED",
+  "why": "review Phase B runner README and orchestration preflight/CLI output paths for immediate post-build workflow"
+}

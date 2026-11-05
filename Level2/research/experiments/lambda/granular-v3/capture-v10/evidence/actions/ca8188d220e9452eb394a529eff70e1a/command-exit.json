@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,ast; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); s=(b/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\").read_text(); tree=ast.parse(s); vals={n.targets[0].id:ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in {\"PRODUCTION_SOURCE_PATHS\",\"OPTIONAL_PRODUCTION_SOURCE_PATHS\"}}; rows=json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json\").read_text())[\"members\"]; by={r[\"path\"]:r for r in rows}; required=list(vals[\"PRODUCTION_SOURCE_PATHS\"]); opt=list(vals[\"OPTIONAL_PRODUCTION_SOURCE_PATHS\"]); out=[{\"path\":p,\"present\":p in by,\"sha256\":by.get(p,{}).get(\"sha256\"),\"bytes\":by.get(p,{}).get(\"bytes\")} for p in required+opt]; print(json.dumps({\"fixed_count\":len(required),\"optional_count\":len(opt),\"covered_fixed\":sum(x[\"present\"] for x in out[:len(required)]),\"covered_total\":sum(x[\"present\"] for x in out),\"missing\":[x[\"path\"] for x in out if not x[\"present\"]],\"rows\":out},indent=2))"
+  ],
+  "completed_utc_ns": 1793884109478772000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5182931be467b61b9eb7687de6739ef61d8ab7098b3c51246bb8299da9e6fe1c"
+}

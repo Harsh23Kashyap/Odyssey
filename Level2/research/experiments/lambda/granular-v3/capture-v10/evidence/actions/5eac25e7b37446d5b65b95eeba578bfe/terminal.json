@@ -1,0 +1,21 @@
+{
+  "action_id": "5eac25e7b37446d5b65b95eeba578bfe",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import shutil,subprocess,json; aws=shutil.which(\"aws\"); print(\"aws_cli_found\",bool(aws));\nif aws:\n p=subprocess.run([aws,\"sts\",\"get-caller-identity\",\"--profile\",\"edinburgh-shyam\",\"--region\",\"us-west-1\",\"--output\",\"json\"],capture_output=True,text=True,timeout=30)\n try: o=json.loads(p.stdout)\n except Exception: o={}\n print(json.dumps({\"exit_code\":p.returncode,\"account\":o.get(\"Account\"),\"arn\":o.get(\"Arn\"),\"error_type\":\"AWS_CLI_FAILURE\" if p.returncode else None}))"
+  ],
+  "completed_utc_ns": 1793884524288205000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 5628900292,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793884518658532000,
+  "status": "SUCCEEDED",
+  "why": "read-only check whether the configured AWS CLI can resolve the approved login profile for the authorized source-preservation task"
+}

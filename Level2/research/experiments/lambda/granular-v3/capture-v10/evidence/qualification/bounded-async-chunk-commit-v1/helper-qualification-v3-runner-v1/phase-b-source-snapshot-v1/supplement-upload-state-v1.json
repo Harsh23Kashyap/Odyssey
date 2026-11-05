@@ -1,0 +1,11 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "expected_owner": "356764711652",
+  "lambda_invoked": false,
+  "manifest_sha256": "3eda7f4239f7369697ee196b993931f50255f5c80f8a4b9aeb775280af4f5dfe",
+  "objects": [],
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/phase-b-source-snapshot-v1/3eda7f4239f7369697ee196b993931f50255f5c80f8a4b9aeb775280af4f5dfe/python",
+  "schema": "phase-b-source-supplement-upload-state-v1",
+  "status": "STARTED"
+}

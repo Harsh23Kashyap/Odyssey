@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,hashlib; root=pathlib.Path(\".\"); freeze=json.loads((root/\"evidence/source/freeze.json\").read_text()); want={\"python/exporter_memory_fixture.py\",\"python/remote_trace_protocol_fixture.py\",\"python/helper_capture.py\",\"python/actions.py\"}; out=[]\nfor r in freeze[\"artifacts\"]:\n if r.get(\"path\") in want:\n  p=root/r[\"archived_path\"]; h=hashlib.sha256(); n=0\n  try:\n   with p.open(\"rb\") as f:\n    while b:=f.read(1024*1024): h.update(b); n+=len(b)\n   out.append({\"path\":r[\"path\"],\"archived_path\":r[\"archived_path\"],\"expected_bytes\":r[\"bytes\"],\"actual_bytes\":n,\"expected_sha256\":r[\"sha256\"],\"actual_sha256\":h.hexdigest(),\"match\":n==r[\"bytes\"] and h.hexdigest()==r[\"sha256\"]})\n  except OSError as e: out.append({\"path\":r[\"path\"],\"archived_path\":r[\"archived_path\"],\"error\":type(e).__name__})\nprint(json.dumps(out,indent=2))"
+  ],
+  "completed_utc_ns": 1793884175779593000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "c708ca00d5101feccc63545418b8c5485d1eb2f63e570eed9275396b7d7a56e6"
+}

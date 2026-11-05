@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path; import shutil; s=Path('Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4'); d=Path('evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v4'); d.mkdir(parents=True,exist_ok=False); [shutil.copy2(s/n,d/n) for n in ('probe_build_runner_v4.py','hosted-probe-only-candidate.yml','README.md','test_probe_build_runner_v4.py','source-manifest-v8.json','candidate-v8.json')]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884206738452000,
+  "status": "STARTED"
+}

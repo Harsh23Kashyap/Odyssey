@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,collections; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); o=b/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\"; s=o.read_text().splitlines();\nfor i,l in enumerate(s):\n if l.startswith(\"PRODUCTION_SOURCE_PATHS\") or l.startswith(\"OPTIONAL_PRODUCTION_SOURCE_PATHS\"):\n  j=i+1\n  while j<len(s) and s[j].strip().endswith(\",\"): j+=1\n  print(\"SOURCE_CONSTANT\",i+1,\"\\n\"+\"\\n\".join(f\"{k+1}: {s[k]}\" for k in range(i,min(j+2,len(s)))))\nm=json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json\").read_text()); rows=m.get(\"members\",[]); print(\"MEMBERS\",len(rows),\"kinds\",dict(collections.Counter(r.get(\"source_kind\") for r in rows))); print(\"ROOT_FILES\",[r[\"path\"] for r in rows if r[\"path\"] in {\"Cargo.toml\",\"Cargo.lock\",\".cargo/config.toml\",\"src/bin/telemetry_limit_launcher.c\",\"src/bin/remote_trace_probe.rs\",\"src/bin/worker_remote_trace.rs\",\"src/worker_chunk_ipc.rs\"}]); print(\"NONFREEZE\",[r for r in rows if r.get(\"source_kind\")!=\"cf_freeze\"][:65]); g=json.loads((b/\"hosted-native-build-v1/source-closure-v2/generation-proof-v2.json\").read_text()); print(\"GEN_PROOF\",json.dumps(g,indent=2)); a=json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/source-audit-v2.json\").read_text()); print(\"SOURCE_AUDIT\",json.dumps(a,indent=2)[:5000])"
+  ],
+  "completed_utc_ns": 1793884057762031000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "db5dc9498dfbe91d7f892df96661bf63b49f03ae7ff8e710ed9c86a457fbdad1"
+}

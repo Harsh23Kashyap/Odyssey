@@ -1,0 +1,72 @@
+SOURCE_CONSTANT 31 
+31: PRODUCTION_SOURCE_PATHS = (
+32:     "Cargo.toml", "Cargo.lock", "python/exporter_memory_fixture.py",
+33:     "python/remote_trace_protocol_fixture.py", "python/helper_capture.py",
+34:     "python/actions.py", "src/bin/telemetry_extension.rs",
+35:     "src/bin/worker_remote_trace.rs", "src/worker_chunk_ipc.rs",
+36:     "src/bin/remote_trace_session.rs", "src/collector_s3.rs", "src/resources.rs",
+37:     "src/s3.rs", "src/lib.rs", "src/bin/telemetry_extension_main.rs",
+38:     "src/bin/telemetry_process_limit.rs", "src/bin/telemetry_limit_launcher.c",
+39:     "src/bin/telemetry_extension_allocator.rs", "src/resources/target_process.rs",
+40:     "src/telemetry_allocations.rs", "crates/granular-trace/Cargo.toml",
+41:     "crates/granular-trace/src/lib.rs", "crates/telemetry-fixed-heap/Cargo.toml",
+42:     "crates/telemetry-fixed-heap/src/lib.rs", "crates/telemetry-shared-ring/Cargo.toml",
+43:     "crates/telemetry-shared-ring/src/lib.rs",
+44: )
+45: OPTIONAL_PRODUCTION_SOURCE_PATHS = ("src/bin/remote_query_probe.rs",)
+SOURCE_CONSTANT 45 
+45: OPTIONAL_PRODUCTION_SOURCE_PATHS = ("src/bin/remote_query_probe.rs",)
+46: 
+47: 
+MEMBERS 24408 kinds {'cf_freeze': 24401, 'root_reviewed_overlay': 3, 'cargo_checksum_verified_vendor_recovery': 4}
+ROOT_FILES ['.cargo/config.toml', 'Cargo.lock', 'Cargo.toml', 'src/bin/remote_trace_probe.rs', 'src/bin/telemetry_limit_launcher.c', 'src/bin/worker_remote_trace.rs', 'src/worker_chunk_ipc.rs']
+NONFREEZE [{'bytes': 182263, 'mode': 420, 'path': 'crates/granular-trace/src/lib.rs', 'sha256': '638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563', 'source_kind': 'root_reviewed_overlay'}, {'bytes': 123870, 'mode': 420, 'path': 'crates/granular-trace/src/tests.rs', 'sha256': 'f15df8c88981d238bda412f7b05a3d23627a4372ea6944ce503a296771b39a77', 'source_kind': 'root_reviewed_overlay'}, {'bytes': 93515, 'mode': 420, 'path': 'src/bin/remote_trace_session.rs', 'sha256': 'a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab', 'source_kind': 'root_reviewed_overlay'}, {'bytes': 3159, 'mode': 420, 'path': 'vendor/registry-vendored/cc-1.4.5/src/target/apple.rs', 'sha256': 'da9411b2c4db419e0fa39f765ee53b8665b3837fb39827679a53238734a4a1c1', 'source_kind': 'cargo_checksum_verified_vendor_recovery'}, {'bytes': 20068, 'mode': 420, 'path': 'vendor/registry-vendored/cc-1.4.5/src/target/generated.rs', 'sha256': 'f93008829c57e9da3f5d6ac84643c04d8438a319fe9517533604dfe47e9cb8d7', 'source_kind': 'cargo_checksum_verified_vendor_recovery'}, {'bytes': 10980, 'mode': 420, 'path': 'vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs', 'sha256': '525680a605fb57e038c3103d3efc9201c1af7b99162adf5dbc399da1d5007efe', 'source_kind': 'cargo_checksum_verified_vendor_recovery'}, {'bytes': 23079, 'mode': 420, 'path': 'vendor/registry-vendored/cc-1.4.5/src/target/parser.rs', 'sha256': '5ea311fc57b6a6d1aecd7e5433ee5f79b403b58e40be18650fdd81cf514614cb', 'source_kind': 'cargo_checksum_verified_vendor_recovery'}]
+GEN_PROOF {
+  "after_state_sha256": "37fd47a79d0aadb2db950495fe709c1ee594205f5277c9cfd30b4ea6ebce07b0",
+  "before_state_sha256": "37fd47a79d0aadb2db950495fe709c1ee594205f5277c9cfd30b4ea6ebce07b0",
+  "campaign_admission": false,
+  "head_after": "b52003164ea76a4ae7dbd8439f0098a18f8683f3",
+  "head_before": "b52003164ea76a4ae7dbd8439f0098a18f8683f3",
+  "historical_member_identities_unchanged": true,
+  "path_count": 24408,
+  "recovered_bytes": 57286,
+  "recovered_count": 4,
+  "root": {
+    "dev": 16777231,
+    "inode": 112942624,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+  },
+  "schema": "source-closure-v2-generation-proof-v1",
+  "status": "FULL_SOURCE_BEFORE_AFTER_IDENTICAL"
+}
+SOURCE_AUDIT {
+  "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "candidate_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "compressed_bytes_read": 70805521,
+  "compressed_sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026",
+  "etag": "\"970c76b48cbddae72e709de49cd34425\"",
+  "get_request_id": "H72BDSPQEQKS1CFM",
+  "historical_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026.tar.gz",
+  "lambda_invoked": false,
+  "put_request_id": "X4Q363GBMS00YW2V",
+  "schema": "hosted-native-build-source-audit-v2",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "source_upload_completed_utc": "2026-11-05T12:19:59.299533+00:00",
+  "source_upload_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/upload-remote-proof-v2.json",
+  "source_upload_proof_sha256": "7683e358410ddb86f845984646631c96910661369820b554da2b99c30d9c832b",
+  "source_upload_proof_status": "FULL_REMOTE_ARCHIVE_AND_ALL_CARGO_CHECKSUM_MEMBERS_VERIFIED",
+  "status": "FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+  "vendor_checksum_coverage": {
+    "declared_file_bytes": 392362464,
+    "declared_files": 21302,
+    "ordered_checksum_ledger_sha256": "f6b2cb323250be6c5d7032cadad53ad373dee014ba887b55332a63339533a9c9",
+    "package_checksum_manifests": 440
+  },
+  "verification": "VersionId-bound when present and ETag-conditioned full GET; exact compressed SHA plus streamed verification of every member and all Cargo checksum maps",
+  "verified_source_bytes": 438547105,
+  "verified_source_members": 24408,
+  "version_id": null
+}

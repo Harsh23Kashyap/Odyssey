@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path\np=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10\")/\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/test_probe_build_runner_v5.py\"\ns=p.read_text()\ns=s.replace('''  class D:\n   def sanitized_build_env(self,base,tools,out):return {\"PATH\":\"/pinned\",\"CARGO_PROFILE_DEV_DEBUG\":\"9\",\"CARGO_INCREMENTAL\":\"1\",\"CFLAGS\":\"bad\"}\n  env=M.build_env(D(),{\"tools\":{}},Path(\"/tmp/out\"))\n''','''  class D:\n   def sanitized_build_env(self,base,tools,out):\n    self.seen=(base,tools,out)\n    return {\"PATH\":\"/pinned\"}\n  driver=D();env=M.build_env(driver,{\"tools\":{\"cargo\":{\"path\":\"/pinned/cargo\"}}},Path(\"/tmp/out\"))\n  self.assertEqual(driver.seen[0],__import__(\"os\").environ)\n''')\ns=s.replace(''' def test_postbuild_source_check_requires_full_expected_count(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);info=info_for(root)\n   with self.assertRaisesRegex(M.Refusal,\"POST_BUILD_SOURCE_ROW_COUNT\"):\n    M.source_after_build(Driver(),info)\n''',''' def test_postbuild_source_check_requires_full_expected_count(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);info=info_for(root)\n   with self.assertRaisesRegex(M.Refusal,\"POST_BUILD_SOURCE_ROW_COUNT\"):\n    M.source_after_build(Driver(),info)\n def test_postbuild_source_check_rejects_mode_change(self):\n  with tempfile.TemporaryDirectory() as d:\n   root=Path(d);info=info_for(root);target=root/\"src/main.rs\";target.chmod(0o600)\n   with self.assertRaisesRegex(M.Refusal,\"POST_BUILD_SOURCE_CHANGED\"):\n    M.source_after_build(Driver(),info,expected_member_count=2)\n''')\np.write_text(s)\n"
+  ],
+  "completed_utc_ns": 1793885182390022000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

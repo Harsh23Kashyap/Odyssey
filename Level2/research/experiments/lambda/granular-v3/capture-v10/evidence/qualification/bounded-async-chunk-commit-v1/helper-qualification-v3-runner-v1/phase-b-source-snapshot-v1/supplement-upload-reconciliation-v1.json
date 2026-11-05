@@ -1,0 +1,11 @@
+{
+  "failed_action_id": "dbb3cd54690e46fa9646e66286c35eee",
+  "failed_stderr_sha256": "6ee5b03dc6407f5b69a7b7524703a1db49695001c6b9903156f10c01e0e4dcd2",
+  "lambda_invoked": false,
+  "original_state_path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1/supplement-upload-state-v1.json",
+  "original_state_sha256": "c2c5c008d691d2bb0cdca72e1e134d3d5a1f0422b9365d5e930dda5965e83929",
+  "reason": "MissingDependencyException while constructing STS client; client construction failed before any AWS request",
+  "s3_calls_performed": false,
+  "schema": "phase-b-source-supplement-upload-reconciliation-v1",
+  "status": "FAILED_PRE_DISPATCH_NO_AWS_CALLS"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"../ENGINEERING-JOURNAL.md\");s=p.read_text();a=s.index(\"<!-- CURRENT ENGINEERING STATE BEGIN -->\");b=s.index(\"<!-- CURRENT ENGINEERING STATE END -->\",a)\nblock=s[a:b];old=\"Current next action: observe the two bounded native jobs and prepare whole-helper qualification from their actual artifacts.\"\nnew=\"Native-test job 127253319325 completed successfully and its log records NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD. Its result artifact is 13415803244 (77,601,480 bytes, GitHub ZIP SHA-256 def480364822bdb3eb3d8e038ac0fea5d1bf3dc792f1553628bfa743d414bb8f). The release-build sibling remains running. Current next action: retain and inspect the native artifacts, finish the separately reviewed probe build preparation, then qualify the fresh helper under the unchanged whole-process limit.\"\nassert old in block;block=block.replace(old,new);p.write_text(s[:a]+block+s[b:]);print(\"Recorded observed native-test success; release and helper qualification remain pending\")\n"
+  ],
+  "completed_utc_ns": 1793883817782793000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9e1c6affddd99749f32c196164612b793257075555ae4fe31e543b0a861aba36"
+}

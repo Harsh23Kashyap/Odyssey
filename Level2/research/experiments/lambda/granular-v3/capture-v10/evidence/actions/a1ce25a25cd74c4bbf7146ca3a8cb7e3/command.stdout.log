@@ -1,0 +1,38 @@
+[
+  {
+    "path": "python/actions.py",
+    "archived_path": "evidence/source/objects/6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+    "expected_bytes": 17402,
+    "actual_bytes": 17402,
+    "expected_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+    "actual_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+    "match": true
+  },
+  {
+    "path": "python/exporter_memory_fixture.py",
+    "archived_path": "evidence/source/objects/689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+    "expected_bytes": 34507,
+    "actual_bytes": 34507,
+    "expected_sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+    "actual_sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+    "match": true
+  },
+  {
+    "path": "python/helper_capture.py",
+    "archived_path": "evidence/source/objects/31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+    "expected_bytes": 20914,
+    "actual_bytes": 20914,
+    "expected_sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+    "actual_sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+    "match": true
+  },
+  {
+    "path": "python/remote_trace_protocol_fixture.py",
+    "archived_path": "evidence/source/objects/5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+    "expected_bytes": 49916,
+    "actual_bytes": 49916,
+    "expected_sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+    "actual_sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+    "match": true
+  }
+]

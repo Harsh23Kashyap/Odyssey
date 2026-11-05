@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/bounded-async-chunk-commit-v1/native-result-retention-v1",
+    "-p",
+    "test_native_result_candidate.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1793883625610804000,
+  "exit_code": 0,
+  "stderr_sha256": "5699bfbac0500d3536c4c98878bfd869572835debf2b9aae2a8a65855d536d97",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

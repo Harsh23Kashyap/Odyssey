@@ -1,0 +1,91 @@
+ORCHESTRATOR 120-160
+120:     return target
+121: 
+122: 
+123: def verify_production_sources(root: Path, source_root: Path, generation_ref: dict) -> dict:
+124:     generation_path = safe_relative(root, generation_ref.get("path"), must_be_dir=False)
+125:     generation, _ = read_json(generation_path, 32 * 1024 * 1024)
+126:     if generation.get("status") != "FROZEN" or type(generation.get("artifacts")) is not list:
+127:         raise Refusal("SOURCE_GENERATION_NOT_FROZEN")
+128:     artifacts = generation["artifacts"]
+129:     if not artifacts or len(artifacts) > 100_000:
+130:         raise Refusal("SOURCE_GENERATION_ARTIFACT_COUNT")
+131:     by_path = {}
+132:     for row in artifacts:
+133:         if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+134:             raise Refusal("SOURCE_GENERATION_ROW")
+135:         if row["path"] in by_path:
+136:             raise Refusal("SOURCE_GENERATION_DUPLICATE_PATH")
+137:         by_path[row["path"]] = row
+138:     selected = list(PRODUCTION_SOURCE_PATHS)
+139:     selected.extend(path for path in OPTIONAL_PRODUCTION_SOURCE_PATHS if path in by_path)
+140:     checked = []
+141:     for rel in selected:
+142:         row = by_path.get(rel)
+143:         if (not isinstance(row, dict) or type(row.get("bytes")) is not int
+144:                 or row["bytes"] < 0 or not isinstance(row.get("sha256"), str)
+145:                 or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])):
+146:             raise Refusal(f"FROZEN_SOURCE_ROW_MISSING_OR_INVALID:{rel}")
+147:         path = safe_relative(source_root, rel, must_be_dir=False)
+148:         info = path.stat()
+149:         digest = sha_file(path)
+150:         if info.st_size != row["bytes"] or digest != row["sha256"]:
+151:             raise Refusal(f"FROZEN_SOURCE_BYTES_MISMATCH:{rel}")
+152:         checked.append({"path": rel, "bytes": info.st_size, "sha256": digest,
+153:                         "mode": stat.S_IMODE(info.st_mode)})
+154:     canonical = json.dumps(checked, sort_keys=True, separators=(",", ":")).encode()
+155:     return {"count": len(checked), "files": checked,
+156:             "selected_sha256": hashlib.sha256(canonical).hexdigest()}
+157: 
+158: 
+159: def validate_execution_review(root: Path, review_path: Path, preflight: dict,
+160:                               input_review_path: Path, source_manifest_sha: str,
+ORCHESTRATOR 238-276
+238:         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+239:         cursor = destination
+240:         for part in Path(rel).parts[:-1]:
+241:             cursor = cursor / part
+242:             if cursor.is_symlink() or not cursor.is_dir():
+243:                 raise Refusal(f"SOURCE_STAGE_PARENT_UNSAFE:{rel}")
+244:         digest = hashlib.sha256()
+245:         copied = 0
+246:         with source.open("rb") as inp, target.open("xb") as out:
+247:             while block := inp.read(1024 * 1024):
+248:                 out.write(block)
+249:                 digest.update(block)
+250:                 copied += len(block)
+251:                 if copied > row["bytes"]:
+252:                     raise Refusal(f"SOURCE_STAGE_GREW_DURING_COPY:{rel}")
+253:         if copied != row["bytes"] or digest.hexdigest() != row["sha256"]:
+254:             raise Refusal(f"SOURCE_STAGE_COPY_MISMATCH:{rel}")
+255:         target.chmod(row["mode"])
+256:         total += copied
+257:         staged.append({"path": rel, "bytes": copied, "sha256": digest.hexdigest(),
+258:                        "mode": row["mode"]})
+259:     for current, dirs, files in os.walk(destination, topdown=False, followlinks=False):
+260:         current_path = Path(current)
+261:         for name in dirs:
+262:             item = current_path / name
+263:             if item.is_symlink() or not item.is_dir():
+264:                 raise Refusal("SOURCE_STAGE_SYMLINK_OR_NONDIR")
+265:             item.chmod(0o555)
+266:         current_path.chmod(0o555)
+267:     for row in staged:
+268:         copied_path = destination / row["path"]
+269:         if sha_file(copied_path) != row["sha256"]:
+270:             raise Refusal(f"SOURCE_STAGE_READBACK_MISMATCH:{row['path']}")
+271:     raw = json.dumps(staged, sort_keys=True, separators=(",", ":")).encode()
+272:     return {"status": "FIXED_FROZEN_SOURCE_FILES_STAGED",
+273:             "file_count": len(staged), "bytes": total,
+274:             "files_sha256": hashlib.sha256(raw).hexdigest(), "files": staged}
+275: 
+276: 
+DIR evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2 EXISTS True
+CHILDREN [('test_upload_source_v2.py', 1393), ('candidate-manifest-v2.json', 5113470), ('local-full-archive-proof-v2.json', 812), ('upload-remote-proof-v2.json', 2141), ('generation-proof-v2.json', 695), ('journal-checkpoint-before-complete-source.txt', 3653), ('root-upload-review-v2.json', 2045), ('upload_source_v2.py', 5942), ('upload_source_v2-before-policy-state-guard.py', 5559), ('stream_source_bundle_v2.py', 9494), ('test_source_closure_v2.py', 5026)]
+DIR evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2 EXISTS True
+CHILDREN [('actual-source-preflight-v2.json', 1252), ('candidate-manifest-v2.json', 5113470), ('source-audit-v2.json', 2059), ('run-42029882842', 'dir'), ('root-source-input-review-v2.json', 3758), ('root-native-retry-review-v2.json', 1521)]
+DIR evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-build EXISTS False
+DIR evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842 EXISTS True
+CHILDREN [('driver-step-observed.json', 12364), ('native-tests-completed.json', 5575), ('monitor-observations.jsonl', 8653), ('native-tests-job.log', 36910), ('launch-observed.json', 8297), ('artifacts-after-native-tests.json', 776)]
+GEN evidence/qualification/bounded-async-chunk-commit-v1/controller-generation-failure-scope-review-v1.json {"schema": "controller-recorder-failure-generation-scope-source-review-v1", "status": "SOURCE_REVIEW_ONLY_NOT_RESUMPTION_ADMISSION"} artifact_count 0
+GEN evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/generation-proof-v2.json {"schema": "source-closure-v2-generation-proof-v1", "status": "FULL_SOURCE_BEFORE_AFTER_IDENTICAL"} artifact_count 0

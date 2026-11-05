@@ -1,0 +1,16 @@
+{
+  "action_id": "ed23e01bbc124a75b15bce9315a834ac",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); p=b/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\"; L=p.read_text().splitlines();\nfor a,z in ((120,160),(238,276)):\n print(f\"ORCHESTRATOR {a}-{z}\"); print(\"\\n\".join(f\"{i+1}: {L[i]}\" for i in range(a-1,min(z,len(L)))))\nfor p in [b/\"hosted-native-build-v1/source-closure-v2\",b/\"hosted-native-build-v1/workflow-v1/source-closure-v2\",b/\"hosted-native-build-v1/workflow-v1/native-build\",b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\"]:\n print(\"DIR\",p,\"EXISTS\",p.exists());\n if p.exists(): print(\"CHILDREN\",[(x.name,\"dir\" if x.is_dir() else x.stat().st_size) for x in list(p.iterdir())[:30]])\nfor p in b.rglob(\"*generation*.json\"):\n if p.is_file() and not p.is_symlink():\n  try:\n   o=json.loads(p.read_text())\n   if isinstance(o,dict) and (\"status\" in o or \"artifacts\" in o): print(\"GEN\",p,json.dumps({k:o.get(k) for k in (\"schema\",\"status\",\"artifacts\") if k!=\"artifacts\"},sort_keys=True),\"artifact_count\",len(o.get(\"artifacts\",[])))\n  except Exception: pass"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793884035199803000,
+  "status": "STARTED",
+  "why": "bounded read-only inspect Phase B source-generation validator/stager and current source closure refs"
+}

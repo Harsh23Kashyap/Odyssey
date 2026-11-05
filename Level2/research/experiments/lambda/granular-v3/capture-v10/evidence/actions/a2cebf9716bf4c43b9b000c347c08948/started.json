@@ -1,0 +1,15 @@
+{
+  "action_id": "a2cebf9716bf4c43b9b000c347c08948",
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json,hashlib,re\nfrom pathlib import Path\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\")\nr=subprocess.run([\"gh\",\"run\",\"view\",\"42029882842\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--json\",\"databaseId,headSha,status,conclusion,jobs,url\"],capture_output=True,timeout=30,check=True)\nd=json.loads(r.stdout);assert d[\"headSha\"]==\"f4520ea677477be6ce0ba43b4eee4e27e39f949f\"\nj=next(j for j in d[\"jobs\"] if j[\"name\"]==\"native (native-tests)\")\nassert j[\"status\"]==\"completed\" and j[\"conclusion\"]==\"success\"\n(p/\"native-tests-completed.json\").write_text(json.dumps(j,sort_keys=True,indent=2)+\"\\n\")\nlogs=subprocess.run([\"gh\",\"run\",\"view\",\"42029882842\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--job\",str(j[\"databaseId\"]),\"--log\"],capture_output=True,timeout=45)\nif logs.returncode:raise SystemExit(\"COMPLETED_JOB_LOG_NOT_AVAILABLE\")\nif len(logs.stdout)>8*1024**2:raise SystemExit(\"LOG_LIMIT\")\n(p/\"native-tests-job.log\").write_bytes(logs.stdout)\na=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/runs/42029882842/artifacts\"],capture_output=True,timeout=30,check=True)\n(p/\"artifacts-after-native-tests.json\").write_bytes(a.stdout+b\"\\n\")\nprint(\"NATIVE_TEST_JOB_SUCCESS\",j[\"databaseId\"],\"log_bytes\",len(logs.stdout),\"sha256\",hashlib.sha256(logs.stdout).hexdigest())\nfor line in logs.stdout.decode(\"utf8\",\"replace\").splitlines():\n if re.search(r\"test result:|NATIVE_TESTS_PASSED|running [0-9]+ tests\",line):print(line[-400:])\nprint([(x[\"id\"],x[\"name\"],x[\"size_in_bytes\"]) for x in json.loads(a.stdout)[\"artifacts\"]])\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793883514785233000,
+  "status": "STARTED",
+  "why": "Collect successful completed native-test job logs and artifact identities from exact running matrix; do not equate job success with release/helper qualification"
+}

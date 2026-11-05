@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json; b=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); base=b/\"helper-qualification-v3-runner-v1\"; o=base/\"phase_b_orchestrator.py\"; lines=o.read_text().splitlines(); scope=\"\"; req=[]\nfor i,l in enumerate(lines):\n if l.startswith(\"PRODUCTION_SOURCE_PATHS = (\") or l.startswith(\"OPTIONAL_PRODUCTION_SOURCE_PATHS = (\"):\n  scope=l.split()[0]; j=i+1\n  while j<len(lines) and lines[j].strip() != \")\":\n   t=lines[j].strip().strip(\",\").strip(\"\\\"\");\n   if t: req.append((scope,t))\n   j+=1\nmanifest=json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json\").read_text()); by={x[\"path\"]:x for x in manifest[\"members\"]}; rows=[]\nfor kind,p in req: rows.append({\"kind\":kind,\"path\":p,\"present\":p in by,\"bytes\":by.get(p,{}).get(\"bytes\"),\"sha256\":by.get(p,{}).get(\"sha256\")})\nprint(json.dumps({\"required_count\":len(req),\"covered_count\":sum(x[\"present\"] for x in rows),\"all_covered\":all(x[\"present\"] for x in rows),\"required\":rows,\"generation_contract\":{\"generation_json_path\":\"review.source_generation.path\",\"generation_schema\":None,\"required_status\":\"FROZEN\",\"required_top_level_artifacts\":\"nonempty list of unique path rows with bytes int >=0 and sha256 hex64\",\"stage_behavior\":\"only fixed+optional production paths are copied and rehashed into read-only staged source root\"}},indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884088754345000,
+  "status": "STARTED"
+}

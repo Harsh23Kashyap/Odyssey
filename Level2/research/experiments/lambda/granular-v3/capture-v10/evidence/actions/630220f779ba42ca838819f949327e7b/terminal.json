@@ -1,0 +1,20 @@
+{
+  "action_id": "630220f779ba42ca838819f949327e7b",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,datetime\nb=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\");w=b/\"synthetic-probe-build-runner-v5\";h=b/\"hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py\"\nr={\"schema\":\"probe-ephemeral-headroom-root-review-v1\",\"status\":\"ROOT_APPROVED_PROBE_EPHEMERAL_HEADROOM_PREPARATION\",\"utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"helper_path\":str(h),\"helper_sha256\":hashlib.sha256(h.read_bytes()).hexdigest(),\"cleanup_paths\":[\"/usr/local/lib/android\",\"/usr/share/dotnet\"],\"cleanup_timeout_seconds\":120,\"minimum_start_free_bytes\":10*1024**3,\"stop_free_bytes\":2*1024**3,\"scope\":\"Fresh hosted Linux VM only; only these unused SDK directories; retain timeout evidence and refuse below unchanged build disk floor\",\"prior_successful_native_run\":42029882842,\"campaign_admission\":False,\"lambda_invoked\":False}\np=w/\"root-headroom-review-v1.json\"\nif p.exists():raise SystemExit(\"REVIEW_EXISTS\")\np.write_text(json.dumps(r,sort_keys=True,indent=2)+\"\\n\");print(\"HEADROOM_REVIEW_SHA\",hashlib.sha256(p.read_bytes()).hexdigest())\n"
+  ],
+  "completed_utc_ns": 1793885350453234000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23697792,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885350428374000,
+  "status": "SUCCEEDED",
+  "why": "Approve exact already-successful ephemeral runner preparation for one probe job; avoid misinterpreting historical review fields"
+}

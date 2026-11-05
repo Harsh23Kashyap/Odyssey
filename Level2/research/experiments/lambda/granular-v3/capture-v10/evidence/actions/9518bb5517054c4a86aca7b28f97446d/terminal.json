@@ -1,0 +1,21 @@
+{
+  "action_id": "9518bb5517054c4a86aca7b28f97446d",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,re; base=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); paths=[base/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\",base/\"helper-qualification-v3-runner-v1/phase_b_driver.py\",base/\"hosted-native-build-v1/source-closure-v2/candidate-manifest-v2.json\",base/\"hosted-native-build-v1/source-closure-v2/source-audit-v2.json\",base/\"hosted-native-build-v1/source-closure-v2/root-source-input-review-v2.json\"]\nfor p in paths:\n print(\"FILE\",p,\"EXISTS\",p.exists())\n if not p.exists(): continue\n s=p.read_text(errors=\"replace\")\n if p.suffix==\".py\":\n  lines=s.splitlines(); needles=(\"def _stage_source_root\",\"def verify_production_sources\",\"status\",\"artifacts\",\"manifest\")\n  keep=set()\n  for i,l in enumerate(lines):\n   if any(n in l for n in needles): keep.update(range(max(0,i-2),min(len(lines),i+13)))\n  print(\"\\n\".join(f\"{i+1}: {lines[i]}\" for i in sorted(keep)))\n else:\n  try:\n   o=json.loads(s)\n   if p.name==\"candidate-manifest-v2.json\":\n    print(json.dumps({k:o.get(k) for k in (\"schema\",\"status\",\"base_freeze_sha256\",\"source_manifest_sha256\",\"source_path_count\",\"source_bytes\",\"path_count\",\"path_bytes\",\"members\") if k!=\"members\"},indent=2)); print(\"member_count\",len(o.get(\"members\",[]))); print(\"member_examples\",json.dumps(o.get(\"members\",[])[:12],indent=2))\n   else: print(json.dumps({k:v for k,v in o.items() if k not in (\"members\",\"verified_source_members\")},indent=2))\n  except Exception: print(s[:1500])"
+  ],
+  "completed_utc_ns": 1793884014022091000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 39086583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793884013982092000,
+  "status": "SUCCEEDED",
+  "why": "read-only check Phase B source staging requirements against existing 54-member archived source closure"
+}

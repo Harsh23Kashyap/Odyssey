@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import shutil,subprocess,json; aws=shutil.which(\"aws\"); print(\"aws_cli_found\",bool(aws));\nif aws:\n p=subprocess.run([aws,\"sts\",\"get-caller-identity\",\"--profile\",\"edinburgh-shyam\",\"--region\",\"us-west-1\",\"--output\",\"json\"],capture_output=True,text=True,timeout=30)\n try: o=json.loads(p.stdout)\n except Exception: o={}\n print(json.dumps({\"exit_code\":p.returncode,\"account\":o.get(\"Account\"),\"arn\":o.get(\"Arn\"),\"error_type\":\"AWS_CLI_FAILURE\" if p.returncode else None}))"
+  ],
+  "completed_utc_ns": 1793884524287435000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "7fa1a9eb17e7766fc5c2c951aee64f619d3329fb1f9adcde4f960a45129ebbd4"
+}

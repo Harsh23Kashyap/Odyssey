@@ -1,0 +1,20 @@
+{
+  "action_id": "62f7070225504ecb825b559dd1bbcf42",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5/test_probe_build_runner_v5.py"
+  ],
+  "completed_utc_ns": 1793885190340144000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 61557125,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885190277589000,
+  "status": "SUCCEEDED",
+  "why": "Run focused v5 synthetic probe runner tests after mode check"
+}

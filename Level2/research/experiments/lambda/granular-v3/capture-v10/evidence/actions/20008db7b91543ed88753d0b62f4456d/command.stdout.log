@@ -1,0 +1,14 @@
+FILE helper-qualification-v3-runner-v1/candidate.json exists True
+sha 8b921189616e1c68ffeb6897515b2ceae6106c377bd87ca4f68d41f22bb6af01 bytes 2874 status DRAFT_V3_WAITING_FOR_ROOT_REVIEWED_INPUT_AND_EXECUTION schema phase-b-whole-helper-qualification-candidate-v3 execution_allowed False findings None
+FILE helper-qualification-v3-runner-v1/root-orchestrator-review-v1.json exists True
+sha d9109e8e244a4ecc493555e2b9e2af6e7659950ad088e841a044244d17f05998 bytes 1141 status CHANGES_REQUIRED_NOT_AUTHORIZED_TO_EXECUTE schema phase-b-orchestrator-root-review-v1 execution_allowed None findings [{'issue': 'Container uid65534 cannot read host-owned0700 TLSdirectory/0600key or write ordinary host outputdir', 'required': 'Explicit tested fixture-only ownership or permissions compatible with reviewed nonroot container'}, {'issue': 'Container cleanup only attempted on timeout; named container can survive other failures', 'required': 'Exact-name bounded cleanup on all terminal paths with recorded result'}, {'issue': 'Command rawlogs lack byte cap', 'required': 'Bound retained logs and preserve explicit truncation/failure evidence'}, {'issue': 'Overlay validation does not reject extra files or bind rows to pinned manifest', 'required': 'Exact pinned manifest-to-tree identity before mounting executable Python overlay'}]
+FILE helper-qualification-v3-runner-v1/root-independent-local-validation-v1.json exists True
+sha 6e9b30932bfd5fd024c9d2017d43a1e2615089a75aa5314bc11806b602953e02 bytes 950 status ALL_FROZEN_SOURCE_BYTES_AND_51_LOCAL_REGRESSIONS_VERIFIED_NOT_LINUX_QUALIFIED schema phase-b-v3-independent-local-validation-v1 execution_allowed None findings None
+FILE helper-qualification-v3-runner-v1/runner-policy-v2.json exists True
+sha 9e23e6ba3a174b7b5be2a0ba4171e18be3f804369243921ab34ae54b524c0a92 bytes 1439 status DRAFT_ROOT_REVIEW_REQUIRED schema phase-b-orchestrator-policy-v2 execution_allowed False findings None
+FILE helper-qualification-v3-runner-v1/synthetic-probe-build-plan.json exists True
+sha 1fc63d0e7aa7a03c8626d97b5679b82523da6c265149a4eee64c81dfbfabe98b bytes 1961 status DRAFT_NOT_BUILT_AWAITING_CURRENT_SOURCE_GENERATION_AND_ROOT_REVIEW schema phase-b-synthetic-probe-build-plan-v1 execution_allowed False findings None
+FILE helper-qualification-v3-runner-v1/root-input-review-v3.json exists False
+FILE helper-qualification-v3-runner-v1/execution-review-v2.json exists False
+FILE helper-qualification-v3-manifest-revision-v1/root-candidate-selection-review-v1.json exists True
+sha aacc5e25677ec68d11013dbb972dd15935b259892b1ce48dd6ec129c449cf270 bytes 844 status LOCAL_SOURCE_AND_REGRESSION_VERIFIED schema phase-b-clean-candidate-root-review-v1 execution_allowed False findings None

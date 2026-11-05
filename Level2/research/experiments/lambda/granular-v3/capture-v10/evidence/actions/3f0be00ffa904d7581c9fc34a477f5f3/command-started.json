@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,ast,hashlib,stat; root=pathlib.Path(\".\"); base=root/\"evidence/qualification/bounded-async-chunk-commit-v1\"; s=(base/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\").read_text(); t=ast.parse(s); req=next(ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id==\"PRODUCTION_SOURCE_PATHS\"); rows=[]\nfor rel in req:\n p=root/rel; h=hashlib.sha256(); size=0\n with p.open(\"rb\") as f:\n  while b:=f.read(1048576): h.update(b); size+=len(b)\n rows.append({\"path\":rel,\"bytes\":size,\"sha256\":h.hexdigest(),\"mode\":stat.S_IMODE(p.stat().st_mode)})\ndoc={\"schema\":\"phase-b-source-snapshot-manifest-v3\",\"status\":\"SOURCE_SNAPSHOT_HASHES_VERIFIED_V3\",\"files\":rows}; raw=json.dumps(doc,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=False).encode(); out=base/\"helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1\"; print(json.dumps({\"manifest_sha256\":hashlib.sha256(raw).hexdigest(),\"manifest_bytes\":len(raw),\"path_count\":len(rows),\"regular_bytes\":sum(x[\"bytes\"] for x in rows),\"output_dir_exists\":out.exists(),\"output_children\":[p.name for p in list(out.iterdir())[:20]] if out.exists() else [],\"manifest\":doc},indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884398619504000,
+  "status": "STARTED"
+}

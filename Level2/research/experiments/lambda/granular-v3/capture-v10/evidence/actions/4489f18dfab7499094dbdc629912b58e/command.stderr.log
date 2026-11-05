@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 18, in <module>
+    exec(compile(s,"<bounded-native-test-artifact-read>","exec"))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<bounded-native-test-artifact-read>", line 73, in <module>
+  File "<bounded-native-test-artifact-read>", line 52, in download_zip
+  File "<bounded-native-test-artifact-read>", line 12, in refuse
+RuntimeError: ARTIFACT_DOWNLOAD_DEADLINE

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\np=Path(\"../ENGINEERING-JOURNAL.md\");s=p.read_text();a=s.index(\"<!-- CURRENT ENGINEERING STATE BEGIN -->\");b=s.index(\"<!-- CURRENT ENGINEERING STATE END -->\",a)\nblock=s[a:b];block=block.replace(\"The release-build sibling remains running.\",\"Release job 127253320002 also completed successfully; its preserved log records BUILT_NOT_DEPLOYED at 2026-11-05T13:10:08Z. The complete matrix concluded success. A bounded-RAM Mac download of the test ZIP hit its 300-second limit before full verification; that failure is preserved, and raw artifact retention is being moved to the hosted S3 route.\")\np.write_text(s[:a]+block+s[b:])\np=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html\");s=p.read_text()\nold=\"The versioned native workflow is being connected to this corrected source. Native compilation and whole-helper memory qualification remain pending; benchmark admission is false.\"\nnew=\"The corrected source passed all 50 workflow checks. Native matrix 42029882842 then passed both workspace tests and the release build; its logs explicitly record NATIVE_TESTS_PASSED_NOT_RELEASE_BUILD and BUILT_NOT_DEPLOYED. Binary archive retention, the separate synthetic probe and whole-helper memory qualification remain pending; benchmark admission is false.\"\nassert old in s;s=s.replace(old,new);p.write_text(s);print(\"Current journal and study sheet now record actual native matrix success\")\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884566457081000,
+  "status": "STARTED"
+}

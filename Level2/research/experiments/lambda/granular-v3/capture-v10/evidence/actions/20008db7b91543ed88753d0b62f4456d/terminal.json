@@ -1,0 +1,21 @@
+{
+  "action_id": "20008db7b91543ed88753d0b62f4456d",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); files=[\"helper-qualification-v3-runner-v1/candidate.json\",\"helper-qualification-v3-runner-v1/root-orchestrator-review-v1.json\",\"helper-qualification-v3-runner-v1/root-independent-local-validation-v1.json\",\"helper-qualification-v3-runner-v1/runner-policy-v2.json\",\"helper-qualification-v3-runner-v1/synthetic-probe-build-plan.json\",\"helper-qualification-v3-runner-v1/root-input-review-v3.json\",\"helper-qualification-v3-runner-v1/execution-review-v2.json\",\"helper-qualification-v3-manifest-revision-v1/root-candidate-selection-review-v1.json\"];\nfor rel in files:\n p=base/rel; print(\"FILE\",rel,\"exists\",p.exists());\n if p.exists():\n  raw=p.read_bytes(); obj=json.loads(raw); print(\"sha\",hashlib.sha256(raw).hexdigest(),\"bytes\",len(raw),\"status\",obj.get(\"status\"),\"schema\",obj.get(\"schema\"),\"execution_allowed\",obj.get(\"execution_allowed\"),\"findings\",obj.get(\"findings\"))"
+  ],
+  "completed_utc_ns": 1793883329265541000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25899875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793883329238477000,
+  "status": "SUCCEEDED",
+  "why": "check current Phase B candidate selection and review states for post-build blocking prerequisites"
+}

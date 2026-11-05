@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import shutil,subprocess,json; aws=shutil.which(\"aws\"); print(\"aws_cli_found\",bool(aws));\nif aws:\n p=subprocess.run([aws,\"sts\",\"get-caller-identity\",\"--profile\",\"edinburgh-shyam\",\"--region\",\"us-west-1\",\"--output\",\"json\"],capture_output=True,text=True,timeout=30)\n try: o=json.loads(p.stdout)\n except Exception: o={}\n print(json.dumps({\"exit_code\":p.returncode,\"account\":o.get(\"Account\"),\"arn\":o.get(\"Arn\"),\"error_type\":\"AWS_CLI_FAILURE\" if p.returncode else None}))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884518659436000,
+  "status": "STARTED"
+}

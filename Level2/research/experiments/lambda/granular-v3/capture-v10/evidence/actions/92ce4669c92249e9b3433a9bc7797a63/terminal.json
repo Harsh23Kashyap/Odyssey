@@ -1,0 +1,20 @@
+{
+  "action_id": "92ce4669c92249e9b3433a9bc7797a63",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport subprocess,json,hashlib,re\np=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842\")\nj=json.loads((p/\"native-tests-completed.json\").read_text())\nr=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/jobs/\"+str(j[\"databaseId\"])+\"/logs\"],capture_output=True,timeout=45)\nif r.returncode:raise SystemExit(\"DIRECT_JOB_LOG_API_UNAVAILABLE\")\nif len(r.stdout)>8*1024**2:raise SystemExit(\"JOB_LOG_SIZE_CAP\")\n(p/\"native-tests-job.log\").write_bytes(r.stdout)\na=subprocess.run([\"gh\",\"api\",\"repos/Harsh23Kashyap/Odyssey/actions/runs/42029882842/artifacts\"],capture_output=True,timeout=30,check=True)\n(p/\"artifacts-after-native-tests.json\").write_bytes(a.stdout+b\"\\n\")\nprint(\"job log bytes\",len(r.stdout),\"sha256\",hashlib.sha256(r.stdout).hexdigest())\nfor line in r.stdout.decode(\"utf8\",\"replace\").splitlines():\n if re.search(r\"test result:|NATIVE_TESTS_PASSED|running [0-9]+ tests\",line):print(line[-400:])\nprint(\"artifacts\",[(x[\"id\"],x[\"name\"],x[\"size_in_bytes\"],x.get(\"digest\")) for x in json.loads(a.stdout)[\"artifacts\"]])\n"
+  ],
+  "completed_utc_ns": 1793883575254305000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 6692268625,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793883568560836000,
+  "status": "SUCCEEDED",
+  "why": "Retrieve completed native-test job logs directly while release sibling remains running; CLI parent-run log retrieval was unavailable"
+}

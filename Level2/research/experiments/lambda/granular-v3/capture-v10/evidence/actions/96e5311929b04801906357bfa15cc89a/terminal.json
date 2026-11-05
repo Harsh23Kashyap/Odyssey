@@ -1,0 +1,20 @@
+{
+  "action_id": "96e5311929b04801906357bfa15cc89a",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,subprocess\nr=Path(\"/Users/harshkashyap/Projects/Research/University of Edinburgh\")\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5\")\np=r/\".github/workflows/edinburgh-granular-v3-synthetic-probe.yml\"\nif p.exists():raise SystemExit(\"CANONICAL_ALREADY_EXISTS\")\np.write_bytes((w/\"hosted-probe-only-candidate.yml\").read_bytes())\nreview=w/\"root-execution-review-v1.json\";sha=hashlib.sha256(review.read_bytes()).hexdigest()\nsubprocess.run([\"gh\",\"variable\",\"set\",\"PROBE_BUILD_EXECUTION_REVIEW_SHA256\",\"--repo\",\"Harsh23Kashyap/Odyssey\",\"--body\",sha],check=True,capture_output=True,timeout=30)\nprint(\"Activated local canonical probe workflow and configured exact nonsecret review digest\",sha)\n"
+  ],
+  "completed_utc_ns": 1793885530202407000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1742794625,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793885528458441000,
+  "status": "SUCCEEDED",
+  "why": "Prepare reviewed probe workflow activation and exact external review-hash variable; no job is dispatched until the later fresh-source push"
+}

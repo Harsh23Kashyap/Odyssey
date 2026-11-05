@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json; roots=[pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1\"),pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001\")]; out=[]\nfor r in roots:\n rows=[]\n if r.exists():\n  for p in r.rglob(\"*\"):\n   if p.is_file() and (\"al2023\" in p.name.lower() or \"image\" in p.name.lower() or p.suffix.lower() in {\".tar\",\".oci\"}):\n    try: st=p.stat(); rows.append({\"path\":str(p),\"bytes\":st.st_size,\"symlink\":p.is_symlink()})\n    except OSError: pass\n out.append({\"root\":str(r),\"files\":rows})\nprint(json.dumps(out,indent=2))"
+  ],
+  "completed_utc_ns": 1793883622191143000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "45e255f0f0aa787a4a54bacd1dc48468aa3c82b6e8b78b5eaa6d2275503ed636"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1\"); files={\"phase_b_orchestrator.py\":b/\"phase_b_orchestrator.py\",\"phase_b_driver.py\":b/\"phase_b_driver.py\",\"candidate.json\":b/\"candidate.json\",\"synthetic-probe-build-plan.json\":b/\"synthetic-probe-build-plan.json\",\"runner-policy-v2.json\":b/\"runner-policy-v2.json\",\"root-orchestrator-review-v1.json\":b/\"root-orchestrator-review-v1.json\"};\nfor name,p in files.items():\n print(\"FILE\",name); lines=p.read_text().splitlines(); print(\"LINES\",len(lines));\n if name==\"phase_b_orchestrator.py\":\n  for i,line in enumerate(lines):\n   if any(k in line for k in (\"def preflight\", \"def validate_fixture_reports\", \"def execute(\", \"def build_execution_review\", \"def run_probe\", \"def run_fixture\", \"synthetic_probe_elf\", \"phase_b_driver.CANDIDATE\")):\n    print(f\"{i+1}: {line}\")\n else: print(p.read_text()[:8000])"
+  ],
+  "completed_utc_ns": 1793883256606099000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "281de000cd4697f58844644c4b24a18468b8f36ad533618aee2af6c8ad273df5"
+}

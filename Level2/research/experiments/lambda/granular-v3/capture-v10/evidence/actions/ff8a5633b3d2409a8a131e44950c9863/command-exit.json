@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nimport hashlib,subprocess\nw=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v5\")\np=w/\"root-execution-review-v1.json\";h=hashlib.sha256(p.read_bytes()).hexdigest()\nsubprocess.run([\"python3\",\"-B\",str(w/\"probe_build_runner_v5.py\"),\"--preflight-only\",\"--execution-review\",str(p),\"--execution-review-sha256\",h],check=True,timeout=60)\n"
+  ],
+  "completed_utc_ns": 1793885511548903000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "7783c419ff55734db49334a1a2f630c93023dfa21adb3f546ca467ed3bb7dfd2"
+}

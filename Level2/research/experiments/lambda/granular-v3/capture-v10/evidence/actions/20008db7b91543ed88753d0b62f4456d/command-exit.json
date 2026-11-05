@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,hashlib; base=Path(\"evidence/qualification/bounded-async-chunk-commit-v1\"); files=[\"helper-qualification-v3-runner-v1/candidate.json\",\"helper-qualification-v3-runner-v1/root-orchestrator-review-v1.json\",\"helper-qualification-v3-runner-v1/root-independent-local-validation-v1.json\",\"helper-qualification-v3-runner-v1/runner-policy-v2.json\",\"helper-qualification-v3-runner-v1/synthetic-probe-build-plan.json\",\"helper-qualification-v3-runner-v1/root-input-review-v3.json\",\"helper-qualification-v3-runner-v1/execution-review-v2.json\",\"helper-qualification-v3-manifest-revision-v1/root-candidate-selection-review-v1.json\"];\nfor rel in files:\n p=base/rel; print(\"FILE\",rel,\"exists\",p.exists());\n if p.exists():\n  raw=p.read_bytes(); obj=json.loads(raw); print(\"sha\",hashlib.sha256(raw).hexdigest(),\"bytes\",len(raw),\"status\",obj.get(\"status\"),\"schema\",obj.get(\"schema\"),\"execution_allowed\",obj.get(\"execution_allowed\"),\"findings\",obj.get(\"findings\"))"
+  ],
+  "completed_utc_ns": 1793883329264932000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "af938c52f930f38158afa0801243e413c52c591670910941a36fc22737eb2037"
+}

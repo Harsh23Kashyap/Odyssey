@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib; p=pathlib.Path(\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/source-closure-v2/upload_source_v2.py\"); s=p.read_text().splitlines(); print(\"FILE\",p,\"lines\",len(s)); needles=(\"BUCKET\",\"PREFIX\",\"allowlist\",\"IfNoneMatch\",\"ChecksumSHA256\",\"ExpectedBucketOwner\",\"Session(\",\"get_object\",\"put_object\",\"head_object\",\"full GET\",\"get_full\"); show=set()\nfor i,l in enumerate(s):\n if any(n.lower() in l.lower() for n in needles): show.update(range(max(0,i-3),min(len(s),i+6)))\nprint(\"\\n\".join(f\"{i+1}: {s[i]}\" for i in sorted(show)))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884306049173000,
+  "status": "STARTED"
+}

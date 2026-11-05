@@ -1,0 +1,5061 @@
+{
+  "required_count": 721,
+  "covered_count": 1,
+  "all_covered": false,
+  "required": [
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "Cargo.toml\", \"Cargo.lock\", \"python/exporter_memory_fixture.py",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "python/remote_trace_protocol_fixture.py\", \"python/helper_capture.py",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "python/actions.py\", \"src/bin/telemetry_extension.rs",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "src/bin/worker_remote_trace.rs\", \"src/worker_chunk_ipc.rs",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "src/bin/remote_trace_session.rs\", \"src/collector_s3.rs\", \"src/resources.rs",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "src/s3.rs\", \"src/lib.rs\", \"src/bin/telemetry_extension_main.rs",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "src/bin/telemetry_process_limit.rs\", \"src/bin/telemetry_limit_launcher.c",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "src/bin/telemetry_extension_allocator.rs\", \"src/resources/target_process.rs",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "src/telemetry_allocations.rs\", \"crates/granular-trace/Cargo.toml",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "crates/granular-trace/src/lib.rs\", \"crates/telemetry-fixed-heap/Cargo.toml",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "crates/telemetry-fixed-heap/src/lib.rs\", \"crates/telemetry-shared-ring/Cargo.toml",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "PRODUCTION_SOURCE_PATHS",
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "present": true,
+      "bytes": 35967,
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "class Refusal(RuntimeError):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "pass",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def sha_file(path: Path) -> str:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "h = hashlib.sha256()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "with Path(path).open(\"rb\") as stream:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "while block := stream.read(1024 * 1024):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "h.update(block)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return h.hexdigest()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def read_json(path: Path, cap: int = MAX_REVIEW_BYTES) -> tuple[dict, bytes]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "path = Path(path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if path.is_symlink() or not path.is_file():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"REVIEW_NOT_REGULAR\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "before = path.stat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not 0 < before.st_size <= cap:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"REVIEW_SIZE\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raw = path.read_bytes()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "after = path.stat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if len(raw) != before.st_size or (before.st_dev, before.st_ino, before.st_size",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "before.st_mtime_ns) != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"REVIEW_CHANGED_DURING_READ\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "value = json.loads(raw)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except (UnicodeDecodeError, json.JSONDecodeError) as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"REVIEW_JSON\") from error",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not isinstance(value, dict):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"REVIEW_OBJECT_REQUIRED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return value, raw",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def safe_relative(root: Path, value: object, *, must_be_dir: bool = False) -> Path:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not isinstance(value, str) or not value or Path(value).is_absolute():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"PATH_MUST_BE_RELATIVE\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "root = Path(root).resolve(strict=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if value == \".\" and must_be_dir:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return root",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parts = Path(value).parts",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if any(part in (\"\", \".\", \"..\") or part.lower() in (\"reserve\", \"sealed-reserve\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for part in parts):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"PATH_COMPONENT_REJECTED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cursor = root",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for part in parts:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cursor = cursor / part",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = cursor.lstat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if stat.S_ISLNK(info.st_mode):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"PATH_SYMLINK\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if must_be_dir and not cursor.is_dir():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"DIRECTORY_REQUIRED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not must_be_dir and not cursor.is_file():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"FILE_REQUIRED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cursor.resolve(strict=True).relative_to(root)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except ValueError as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"PATH_ESCAPES_ROOT\") from error",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return cursor.resolve(strict=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def new_output_path(root: Path, value: str) -> Path:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not isinstance(value, str) or Path(value).is_absolute():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OUTPUT_PATH_RELATIVE_REQUIRED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "path = Path(value)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if any(part in (\"\", \".\", \"..\") or part.lower() in (\"reserve\", \"sealed-reserve\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for part in path.parts):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OUTPUT_PATH_COMPONENT_REJECTED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parent_rel = Path(*path.parts[:-1]).as_posix() if len(path.parts) > 1 else \".",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parent = safe_relative(root, parent_rel, must_be_dir=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "target = parent / path.name",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if target.exists() or target.is_symlink():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OUTPUT_PATH_ALREADY_EXISTS\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return target",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def verify_production_sources(root: Path, source_root: Path, generation_ref: dict) -> dict:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "generation_path = safe_relative(root, generation_ref.get(\"path\"), must_be_dir=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "generation, _ = read_json(generation_path, 32 * 1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if generation.get(\"status\") != \"FROZEN\" or type(generation.get(\"artifacts\")) is not list:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_GENERATION_NOT_FROZEN\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "artifacts = generation[\"artifacts\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not artifacts or len(artifacts) > 100_000:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_GENERATION_ARTIFACT_COUNT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "by_path = {}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for row in artifacts:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not isinstance(row, dict) or not isinstance(row.get(\"path\"), str):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_GENERATION_ROW\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if row[\"path\"] in by_path:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_GENERATION_DUPLICATE_PATH\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "by_path[row[\"path\"]] = row",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "selected = list(PRODUCTION_SOURCE_PATHS)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "selected.extend(path for path in OPTIONAL_PRODUCTION_SOURCE_PATHS if path in by_path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "checked = []",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for rel in selected:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "row = by_path.get(rel)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (not isinstance(row, dict) or type(row.get(\"bytes\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or row[\"bytes\"] < 0 or not isinstance(row.get(\"sha256\"), str)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or not re.fullmatch(r\"[0-9a-f]{64}\", row[\"sha256\"])):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"FROZEN_SOURCE_ROW_MISSING_OR_INVALID:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "path = safe_relative(source_root, rel, must_be_dir=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = path.stat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "digest = sha_file(path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if info.st_size != row[\"bytes\"] or digest != row[\"sha256\"]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"FROZEN_SOURCE_BYTES_MISMATCH:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "checked.append({\"path\": rel, \"bytes\": info.st_size, \"sha256\": digest",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "mode\": stat.S_IMODE(info.st_mode)})",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "canonical = json.dumps(checked, sort_keys=True, separators=(\",\", \":\")).encode()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return {\"count\": len(checked), \"files\": checked",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "selected_sha256\": hashlib.sha256(canonical).hexdigest()}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def validate_execution_review(root: Path, review_path: Path, preflight: dict",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "input_review_path: Path, source_manifest_sha: str",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_root_rel: str, policy_path: Path = POLICY) -> dict:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review_path = Path(review_path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if review_path.is_absolute():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review_rel = review_path.resolve(strict=True).relative_to(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "Path(root).resolve(strict=True)).as_posix()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except ValueError as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXECUTION_REVIEW_OUTSIDE_ROOT\") from error",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "else:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review_rel = review_path.as_posix()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review_path = safe_relative(root, review_rel, must_be_dir=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review, raw = read_json(review_path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "policy_sha = sha_file(policy_path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "expected = {",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "schema\": \"phase-b-execution-review-v2",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "status\": \"ROOT_REVIEWED_PHASE_B_EXECUTION_V2",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "execution_allowed\": True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "scope\": \"AL2023_LOCAL_PROTOCOL_ONLY_NO_QUERY_NO_CLOUD",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "input_review_sha256\": sha_file(input_review_path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "candidate_sha256\": sha_file(phase_b_driver.CANDIDATE)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_manifest_sha256\": source_manifest_sha",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_generation_sha256\": preflight[\"source_generation\"][\"sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "production_source_root\": source_root_rel",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "runner_sha256\": sha_file(Path(__file__))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "runner_policy_sha256\": policy_sha",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "helper_sha256\": preflight[\"new_helper\"][\"sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "helper_mode\": preflight[\"new_helper\"][\"mode\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "launcher_sha256\": preflight[\"launcher\"][\"sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "launcher_mode\": preflight[\"launcher\"][\"mode\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "probe_sha256\": preflight[\"synthetic_probe_elf\"][\"sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "probe_mode\": preflight[\"synthetic_probe_elf\"][\"mode\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "image_sha256\": IMAGE_SHA256",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "overlay_manifest_sha256\": OVERLAY_SHA256",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "image_id\": CONTAINER_IMAGE_ID",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "healthy_rounds\": 2",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "healthy_events_per_round\": 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "fault_case\": \"trace_cap",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "fault_rounds\": 1",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for key, wanted in expected.items():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if review.get(key) != wanted:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"EXECUTION_REVIEW_BINDING:{key}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "resources = review.get(\"container_resources\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if resources != {\"memory_bytes\": 192 * 1024 * 1024",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "memory_swap_bytes\": 192 * 1024 * 1024",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cpus\": 2, \"pids\": 96, \"tmpfs_bytes\": 96 * 1024 * 1024",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "user\": \"65534:65534\", \"network\": \"none",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "read_only_root\": True, \"cap_drop_all\": True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "no_new_privileges\": True}:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXECUTION_REVIEW_RESOURCE_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if review.get(\"main_admission\") is not False or review.get(\"lambda_invocation\") is not False:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXECUTION_REVIEW_SCOPE_FLAG\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review[\"review_sha256\"] = hashlib.sha256(raw).hexdigest()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return review",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def stage_verified_source_tree(source_root: Path, source_files: list[dict]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "destination: Path) -> dict:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_root = Path(source_root).resolve(strict=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "destination = Path(destination)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if destination.exists() or destination.is_symlink():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_STAGE_DESTINATION_EXISTS\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "destination.mkdir(mode=0o700, parents=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "total = 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "staged = []",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for row in source_files:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "rel = row.get(\"path\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source = safe_relative(source_root, rel, must_be_dir=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (type(row.get(\"bytes\")) is not int or type(row.get(\"mode\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or not isinstance(row.get(\"sha256\"), str)):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_STAGE_ROW\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_info = source.stat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (source_info.st_size != row[\"bytes\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or stat.S_IMODE(source_info.st_mode) != row[\"mode\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or sha_file(source) != row[\"sha256\"]):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"SOURCE_STAGE_INPUT_CHANGED:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "target = destination / rel",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cursor = destination",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for part in Path(rel).parts[:-1]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cursor = cursor / part",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if cursor.is_symlink() or not cursor.is_dir():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"SOURCE_STAGE_PARENT_UNSAFE:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "digest = hashlib.sha256()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "copied = 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "with source.open(\"rb\") as inp, target.open(\"xb\") as out:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "while block := inp.read(1024 * 1024):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "out.write(block)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "digest.update(block)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "copied += len(block)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if copied > row[\"bytes\"]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"SOURCE_STAGE_GREW_DURING_COPY:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if copied != row[\"bytes\"] or digest.hexdigest() != row[\"sha256\"]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"SOURCE_STAGE_COPY_MISMATCH:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "target.chmod(row[\"mode\"])",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "total += copied",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "staged.append({\"path\": rel, \"bytes\": copied, \"sha256\": digest.hexdigest()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "mode\": row[\"mode\"]})",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for current, dirs, files in os.walk(destination, topdown=False, followlinks=False):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "current_path = Path(current)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for name in dirs:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "item = current_path / name",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if item.is_symlink() or not item.is_dir():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SOURCE_STAGE_SYMLINK_OR_NONDIR\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "item.chmod(0o555)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "current_path.chmod(0o555)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for row in staged:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "copied_path = destination / row[\"path\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if sha_file(copied_path) != row[\"sha256\"]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"SOURCE_STAGE_READBACK_MISMATCH:{row['path']}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raw = json.dumps(staged, sort_keys=True, separators=(\",\", \":\")).encode()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return {\"status\": \"FIXED_FROZEN_SOURCE_FILES_STAGED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "file_count\": len(staged), \"bytes\": total",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "files_sha256\": hashlib.sha256(raw).hexdigest(), \"files\": staged}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def _member_rows(rows: object) -> dict[str, dict]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if type(rows) is not list or not rows or len(rows) > MAX_OVERLAY_FILES:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_MEMBER_LIST\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "normalized = {}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "total = 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for row in rows:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not isinstance(row, dict):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_MEMBER_ROW\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "rel = row.get(\"path\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "size, digest, mode = row.get(\"bytes\"), row.get(\"sha256\"), row.get(\"mode\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not isinstance(rel, str) or rel in normalized:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_MEMBER_DUPLICATE\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (type(size) is not int or size < 0 or type(mode) is not int or mode < 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or not isinstance(digest, str) or not re.fullmatch(r\"[0-9a-f]{64}\", digest)):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_MEMBER_METADATA\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "normalized[rel] = {\"path\": rel, \"bytes\": size, \"sha256\": digest, \"mode\": mode}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "total += size",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if total > MAX_OVERLAY_BYTES:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_TOTAL_SIZE_CAP\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return normalized",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def verify_overlay(root: Path, overlay_root_rel: object, members: object) -> Path:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "overlay_root = safe_relative(root, overlay_root_rel, must_be_dir=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reviewed = _member_rows(members)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "manifest = overlay_root / \"overlay-files.sha256.json",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if manifest.is_symlink() or not manifest.is_file() or sha_file(manifest) != OVERLAY_SHA256:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_MANIFEST_MISMATCH\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "manifest_doc, _ = read_json(manifest, 8 * 1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "manifest_rows = _member_rows(manifest_doc.get(\"files\"))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if reviewed != manifest_rows:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_REVIEW_MANIFEST_ROWS_MISMATCH\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "actual = {}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for current, dirs, files in os.walk(overlay_root, followlinks=False):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "current_path = Path(current)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for dirname in list(dirs):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "child = current_path / dirname",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = child.lstat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if stat.S_ISLNK(info.st_mode):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_DIRECTORY_SYMLINK\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for filename in files:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "child = current_path / filename",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = child.lstat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_NONREGULAR_MEMBER\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "rel = child.relative_to(overlay_root).as_posix()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if rel == manifest.name:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "continue",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if rel.lower().split(\"/\")[-1] in (\"reserve\", \"sealed-reserve\"):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_RESERVED_COMPONENT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if rel in actual:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_DUPLICATE_PATH\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "actual[rel] = child",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if len(actual) > MAX_OVERLAY_FILES:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_FILE_COUNT_CAP\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if set(actual) != set(reviewed):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OVERLAY_EXTRA_OR_MISSING_FILE\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for rel, path in actual.items():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "row = reviewed[rel]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = path.stat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (info.st_size != row[\"bytes\"] or stat.S_IMODE(info.st_mode) != row[\"mode\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or sha_file(path) != row[\"sha256\"]):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"OVERLAY_MEMBER_MISMATCH:{rel}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return overlay_root",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def docker_run_argv(image_id: str, *, helper: Path, launcher: Path, probe: Path",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "package: Path, source_root: Path, overlay: Path",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "tls_dir: Path, output: Path, name: str) -> list[str]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "script = (\"set -eu; p=/var/lang/bin/python3.12; ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "$p /qualification/phase-b/fixture/protocol_fixture.py ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--binary /opt/granular-telemetry/telemetry-extension ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--launcher-binary /qualification/telemetry-limit-launcher ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--probe-binary /qualification/remote-trace-probe ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--source-root /qualification/source-root --output /output/healthy --rounds 2; ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "$p /qualification/phase-b/fixture/protocol_fixture.py ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--binary /opt/granular-telemetry/telemetry-extension ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--launcher-binary /qualification/telemetry-limit-launcher ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--probe-binary /qualification/remote-trace-probe ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--source-root /qualification/source-root --output /output/trace-cap ",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--rounds 1 --fault-case trace_cap\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return [",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "docker\", \"run\", \"--name\", name, \"--pull=never\", \"--platform=linux/amd64",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--network=none\", \"--read-only\", \"--memory=192m\", \"--memory-swap=192m",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--cpus=2\", \"--pids-limit=96\", \"--cap-drop=ALL",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--security-opt=no-new-privileges\", \"--user=65534:65534",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--add-host=sandbox.localdomain:127.0.0.1",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--tmpfs\", \"/tmp:rw,nosuid,nodev,size=96m",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={overlay},dst=/var/lang,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={helper},dst=/opt/granular-telemetry/telemetry-extension,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={launcher},dst=/qualification/telemetry-limit-launcher,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={probe},dst=/qualification/remote-trace-probe,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={package},dst=/qualification/phase-b,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={source_root},dst=/qualification/source-root,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={tls_dir},dst=/fixture-tls,readonly",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--mount\", f\"type=bind,src={output},dst=/output",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--env\", \"QUALIFICATION_TLS_CERTIFICATE=/fixture-tls/server-cert.pem",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--env\", \"QUALIFICATION_TLS_PRIVATE_KEY=/fixture-tls/server-key.pem",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--env\", \"QUALIFICATION_TLS_SETUP_RECEIPT=/fixture-tls/openssl-setup.json",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--env\", \"PYTHONHOME=/var/lang\", \"--env\", \"LD_LIBRARY_PATH=/var/lang/lib",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--env\", \"PYTHONPATH=/qualification/phase-b/fixture:/qualification/phase-b",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "--entrypoint\", \"/bin/sh\", image_id, \"-euc\", script",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def _write_json(path: Path, value: dict) -> None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "temporary = path.with_suffix(path.suffix + \".tmp\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "temporary.write_text(json.dumps(value, sort_keys=True, indent=2) + \"\\n\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.replace(temporary, path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def require_privileged_outer_guest() -> None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if os.geteuid() != 0:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OUTER_GUEST_ROOT_REQUIRED_USE_SUDO_N\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def export_owner() -> tuple[int, int]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if os.geteuid() != 0:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OUTER_GUEST_ROOT_REQUIRED_USE_SUDO_N\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "sudo_uid, sudo_gid = os.environ.get(\"SUDO_UID\"), os.environ.get(\"SUDO_GID\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if sudo_uid is not None or sudo_gid is not None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "uid, gid = int(sudo_uid), int(sudo_gid)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except (TypeError, ValueError) as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SUDO_EXPORT_IDENTITY_INVALID\") from error",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if uid < 0 or gid < 0:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"SUDO_EXPORT_IDENTITY_INVALID\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return uid, gid",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return os.getuid(), os.getgid()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def restore_export_permissions(root: Path, *, max_files: int = 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "max_total_bytes: int = 4 * 1024 * 1024 * 1024) -> dict:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "uid, gid = export_owner()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "root = Path(root)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if root.is_symlink():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXPORT_ROOT_UNSAFE\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "root = root.resolve(strict=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not root.is_dir():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXPORT_ROOT_UNSAFE\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "files = []",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "directories = []",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "total = 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for current, dirs, names in os.walk(root, followlinks=False):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "current_path = Path(current)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for dirname in list(dirs):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "item = current_path / dirname",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = item.lstat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not stat.S_ISDIR(info.st_mode):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXPORT_DIRECTORY_NOT_REGULAR\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "directories.append(item)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for name in names:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "item = current_path / name",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = item.lstat()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not stat.S_ISREG(info.st_mode):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXPORT_MEMBER_NOT_REGULAR\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if item.name == \"server-key.pem\":",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"TLS_PRIVATE_KEY_REMAINS\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "total += info.st_size",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if total > max_total_bytes:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXPORT_TOTAL_BYTES_CAP\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "files.append(item)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if len(files) > max_files:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"EXPORT_FILE_COUNT_CAP\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for item in sorted(directories, key=lambda path: len(path.parts), reverse=True):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(item, uid, gid)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(item, 0o750)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for item in files:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(item, uid, gid)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(item, 0o640)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(root, uid, gid)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(root, 0o750)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return {\"status\": \"HOST_EXPORT_PERMISSIONS_RESTORED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "owner_uid\": uid, \"owner_gid\": gid, \"file_count\": len(files)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "directory_count\": len(directories), \"regular_bytes\": total",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "private_key_present\": False}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def set_fixture_permissions(output: Path, tls: Path, cert: Path, key: Path",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "setup: Path) -> None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "# The fixture runs as the dedicated unprivileged container UID 65534.",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(output, 65534, 65534)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(output, 0o770)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(tls, 65534, 65534)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(tls, 0o700)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(key, 65534, 65534)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(key, 0o600)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(cert, 65534, 65534)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(cert, 0o644)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(setup, 65534, 65534)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(setup, 0o644)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def _terminate_group(process: subprocess.Popen, grace_seconds: float = 0.5) -> None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "# The leader can exit before descendants that inherited the capture pipes.",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "# Always address the owned process group, even when the Popen leader is done.",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.killpg(process.pid, 15)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except ProcessLookupError:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if process.poll() is None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "process.wait()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "deadline = time.monotonic() + grace_seconds",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "while time.monotonic() < deadline:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.killpg(process.pid, 0)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except ProcessLookupError:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "break",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "time.sleep(0.025)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "else:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.killpg(process.pid, 9)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except ProcessLookupError:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "pass",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if process.poll() is None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "process.wait(timeout=5)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def _run(command: list[str], *, timeout: int, stdout_path: Path",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stderr_path: Path, env: dict | None = None, cap_bytes: int = 32 * 1024 * 1024) -> int:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "start_new_session=True, env=env)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "counts = {\"stdout\": 0, \"stderr\": 0}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "exceeded = threading.Event()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def drain(pipe, path, key):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "with path.open(\"xb\") as stream:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "while True:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "block = pipe.read(64 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not block:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "remaining = max(0, cap_bytes - counts[key])",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if remaining:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stream.write(block[:remaining])",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "counts[key] += min(remaining, len(block))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if len(block) > remaining:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "exceeded.set()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "readers = [",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "threading.Thread(target=drain, args=(process.stdout, stdout_path, \"stdout\"), daemon=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "threading.Thread(target=drain, args=(process.stderr, stderr_path, \"stderr\"), daemon=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for reader in readers:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reader.start()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "deadline = time.monotonic() + timeout",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reason = None",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "while process.poll() is None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if exceeded.is_set():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reason = 125",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_terminate_group(process)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "break",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if time.monotonic() >= deadline:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reason = 124",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_terminate_group(process)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "break",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "time.sleep(0.05)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "process.wait()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for reader in readers:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reader.join(timeout=0.25)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if any(reader.is_alive() for reader in readers):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reason = reason or 125",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_terminate_group(process)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for reader in readers:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reader.join(timeout=5)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if any(reader.is_alive() for reader in readers) or exceeded.is_set():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "reason = reason or 125",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "process.stdout.close()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "process.stderr.close()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if reason is not None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return reason",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return process.returncode",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def _run_container_with_cleanup(docker: str, name: str, argv: list[str], output: Path",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "command_runner=_run) -> tuple[int, dict]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_rc = None",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_error = None",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cleanup_rc = None",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_rc = command_runner(argv, timeout=CONTAINER_TIMEOUT_SECONDS",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stdout_path=output / \"container.stdout.log",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stderr_path=output / \"container.stderr.log\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except Exception as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_error = f\"{type(error).__name__}:{error}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "finally:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cleanup_rc = command_runner(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "[docker, \"rm\", \"-f\", name], timeout=15",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stdout_path=output / \"container-cleanup.stdout.log",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stderr_path=output / \"container-cleanup.stderr.log\", cap_bytes=1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except Exception as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if run_error is None:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_error = f\"CLEANUP:{type(error).__name__}:{error}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cleanup = {\"attempted\": True, \"exit_code\": cleanup_rc",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_error\": run_error, \"succeeded\": cleanup_rc == 0}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return (run_rc if run_rc is not None else 125), cleanup",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def validate_fixture_reports(healthy: dict, fault: dict) -> dict:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (healthy.get(\"complete\") is not True or healthy.get(\"fault_case\") is not None",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(healthy.get(\"sequential_rounds\")) is not list",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or len(healthy[\"sequential_rounds\"]) != 2):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"HEALTHY_FIXTURE_REPORT_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (healthy.get(\"worker_identity_same_across_rounds\") is not True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or healthy.get(\"helper_pid_same_across_rounds\") is not True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or healthy.get(\"sampler_clock_domains_distinct\") is not True):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"HEALTHY_SAME_PROCESS_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for row in healthy[\"sequential_rounds\"]:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "index = row.get(\"uploaded_trace_index_validation\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (not isinstance(index, dict)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"status\") != \"PHASE_B_TRACE_INDEX_VALIDATED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"attempted_events\") != 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"encoded_events\") != 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"durable_events\") != 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"rejected_events\") != 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(index.get(\"committed_chunks\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index[\"committed_chunks\"] < 3):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"HEALTHY_TRACE_INDEX_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "helper = healthy.get(\"helper_process_validation\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (not isinstance(helper, dict)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or helper.get(\"status\") != \"PHASE_B_HELPER_MEMORY_OBSERVATION_VALIDATED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or helper.get(\"rlimit_as_bytes\") != 40 * 1024 * 1024",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(helper.get(\"max_vm_peak_bytes\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or not 0 < helper[\"max_vm_peak_bytes\"] <= 40 * 1024 * 1024):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"HEALTHY_HELPER_MEMORY_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (fault.get(\"complete\") is not True or fault.get(\"fault_case\") != \"trace_cap",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(fault.get(\"sequential_rounds\")) is not list",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or len(fault[\"sequential_rounds\"]) != 1):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"FAULT_FIXTURE_COMPLETION_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "round_row = fault[\"sequential_rounds\"][0]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "index = round_row.get(\"uploaded_trace_index_validation\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt = round_row.get(\"late_receipt\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "retention = round_row.get(\"retention_integrity\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (not isinstance(index, dict)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"status\") != \"PHASE_B_TRACE_INDEX_VALIDATED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index.get(\"attempted_events\") != 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(index.get(\"encoded_events\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(index.get(\"durable_events\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or not 0 < index[\"durable_events\"] < index[\"encoded_events\"] <= 50_000",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or type(index.get(\"committed_chunks\")) is not int",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or index[\"committed_chunks\"] <= 0):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"FAULT_DURABLE_PREFIX_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (not isinstance(receipt, dict) or receipt.get(\"status\") != \"INCOMPLETE",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or receipt.get(\"trace_complete\") is not False",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or receipt.get(\"resources_complete\") is not True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or receipt.get(\"archive_complete\") is not True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or receipt.get(\"final_workspace_cleanup\") is not False):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"FAULT_RECEIPT_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (not isinstance(retention, dict)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or not isinstance(retention.get(\"audit\"), dict)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or retention[\"audit\"].get(\"complete\") is not True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or round_row.get(\"partial_workspace_retained\") is not True):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"FAULT_RETENTION_CONTRACT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return {\"status\": \"PHASE_B_HEALTHY_AND_FAULT_REPORTS_VALIDATED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "healthy_rounds\": 2, \"fault_case\": \"trace_cap",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "healthy_committed_chunks\": [",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "row[\"uploaded_trace_index_validation\"][\"committed_chunks\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "for row in healthy[\"sequential_rounds\"]]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "fault_durable_events\": index[\"durable_events\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "fault_encoded_events\": index[\"encoded_events\"]}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def execute(root: Path, input_review_path: Path, execution_review_path: Path",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "output_rel: str, source_root_rel: str, overlay_root_rel: str",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "*, command_runner=_run) -> dict:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "require_privileged_outer_guest()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "root = Path(root).resolve(strict=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "preflight = phase_b_driver.validate_reviewed_inputs(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "root, phase_b_driver.CANDIDATE, input_review_path)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_manifest = preflight[\"source_manifest\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_root = safe_relative(root, source_root_rel, must_be_dir=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "review = validate_execution_review(root, execution_review_path, preflight",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "input_review_path, source_manifest[\"sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_root_rel)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "production_sources = verify_production_sources(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "root, source_root, preflight[\"source_generation\"])",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "overlay = verify_overlay(root, overlay_root_rel, review.get(\"overlay_members\"))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "output = new_output_path(root, output_rel)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if platform.system() != \"Linux\" or platform.machine() not in (\"x86_64\", \"amd64\"):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"OUTER_GUEST_MUST_BE_LINUX_X86_64\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "docker = shutil.which(\"docker\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not docker:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"DOCKER_NOT_FOUND\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "info = subprocess.run([docker, \"info\", \"--format\", \"{{.Architecture}}\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "capture_output=True, text=True, timeout=15, check=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (info.returncode != 0 or len(info.stdout) > 4096",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or info.stdout.strip() not in (\"x86_64\", \"amd64\")):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"DOCKER_SERVER_MUST_BE_X86_64\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_id = str(uuid.uuid4())",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "name = \"phase-b-\" + run_id",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "output.mkdir(mode=0o770)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chown(output, 65534, 65534)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "os.chmod(output, 0o770)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt = {\"schema\": \"phase-b-orchestration-run-v1\", \"run_id\": run_id",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "status\": \"STARTED\", \"preflight_status\": preflight[\"status\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "execution_review_sha256\": review[\"review_sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "production_sources_sha256\": production_sources[\"selected_sha256\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "production_source_file_count\": production_sources[\"count\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "query_performed\": False, \"cloud_calls_performed\": False",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "main_admission\": False, \"lambda_invocation\": False",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "container_cleanup\": {\"attempted\": False}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "started_monotonic_ns\": time.monotonic_ns()}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt_path = output / \"orchestration-receipt.json",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_write_json(receipt_path, receipt)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "staged_source_root = output / \"production-source",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "source_stage = stage_verified_source_tree(source_root, production_sources[\"files\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "staged_source_root)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"production_source_stage\"] = {",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "key: value for key, value in source_stage.items() if key != \"files\"}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_write_json(receipt_path, receipt)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "tls = output / \"tls-private",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "tls.mkdir(mode=0o700)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "key = tls / \"server-key.pem",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cert = tls / \"server-cert.pem",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "setup = tls / \"openssl-setup.json",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_rc = None",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cleanup = {\"attempted\": False}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "openssl_rc = command_runner(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "[\"openssl\", \"req\", \"-x509\", \"-newkey\", \"rsa:2048\", \"-nodes\", \"-days\", \"1",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "-subj\", \"/CN=127.0.0.1\", \"-addext\", \"subjectAltName=IP:127.0.0.1,DNS:localhost",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "-addext\", \"basicConstraints=critical,CA:FALSE\", \"-addext",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "extendedKeyUsage=serverAuth\", \"-keyout\", str(key), \"-out\", str(cert)]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "timeout=30, stdout_path=output / \"tls.stdout.log",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stderr_path=output / \"tls.stderr.log\", cap_bytes=1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if openssl_rc != 0 or not cert.is_file() or not key.is_file():",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"TLS_ASSET_CREATION_FAILED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cert_hash, key_hash = sha_file(cert), sha_file(key)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_write_json(setup, {\"status\": \"OUTER_GUEST_OPENSSL_TLS_ASSETS_READY",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "public_certificate_sha256\": cert_hash",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "test_private_key_sha256\": key_hash",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "private_key_archived\": False})",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "set_fixture_permissions(output, tls, cert, key, setup)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "image_archive = root / preflight[\"al2023_image_archive\"][\"path\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "load_rc = command_runner([docker, \"load\", \"--input\", str(image_archive)], timeout=60",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stdout_path=output / \"image-load.stdout.log",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "stderr_path=output / \"image-load.stderr.log",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "cap_bytes=1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if load_rc != 0:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"PINNED_IMAGE_LOAD_FAILED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "inspect = subprocess.run([docker, \"image\", \"inspect\", \"--format\", \"{{.Id}}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "CONTAINER_IMAGE_ID], capture_output=True, text=True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "timeout=15, check=False)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if (inspect.returncode != 0 or len(inspect.stdout) > 4096",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "or inspect.stdout.strip() != CONTAINER_IMAGE_ID):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"PINNED_IMAGE_ID_MISMATCH\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "command = docker_run_argv(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "CONTAINER_IMAGE_ID, helper=root / preflight[\"new_helper\"][\"path\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "launcher=root / preflight[\"launcher\"][\"path\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "probe=root / preflight[\"synthetic_probe_elf\"][\"path\"]",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "package=HERE, source_root=staged_source_root, overlay=overlay",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "tls_dir=tls, output=output, name=name)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "run_rc, cleanup = _run_container_with_cleanup(docker, name, command, output, command_runner)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"container_cleanup\"] = cleanup",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if run_rc == 124:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"CONTAINER_TIMEOUT\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if run_rc == 125:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"CONTAINER_LOG_CAP_OR_RUNNER_ERROR\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if run_rc != 0:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(f\"CONTAINER_FAILED:{run_rc}\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if cleanup[\"exit_code\"] != 0:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise Refusal(\"CONTAINER_CLEANUP_FAILED\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "healthy, _ = read_json(output / \"healthy/report.json\", 8 * 1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "fault, _ = read_json(output / \"trace-cap/report.json\", 8 * 1024 * 1024)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "report_validation = validate_fixture_reports(healthy, fault)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt.update({\"status\": \"LOCAL_PHASE_B_FIXTURE_SUCCEEDED_NOT_ADMISSION",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "container_exit_code\": run_rc",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "report_validation\": report_validation",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "healthy_report_sha256\": sha_file(output / \"healthy/report.json\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "fault_report_sha256\": sha_file(output / \"trace-cap/report.json\")})",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return receipt",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except Exception as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt.update({\"status\": \"LOCAL_PHASE_B_FIXTURE_FAILED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "error\": f\"{type(error).__name__}:{error}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "container_cleanup\": cleanup})",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "finally:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "key.unlink(missing_ok=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"private_key_archived\"] = False",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"finished_monotonic_ns\"] = time.monotonic_ns()",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"artifact_export\"] = {\"status\": \"PENDING\"}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_write_json(receipt_path, receipt)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if not cleanup.get(\"attempted\") or cleanup.get(\"succeeded\"):",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"artifact_export\"] = restore_export_permissions(output)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except Exception as export_error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "receipt[\"artifact_export\"] = {",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "status\": \"FAILED",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "error\": f\"{type(export_error).__name__}:{export_error}\"}",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_write_json(receipt_path, receipt)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "_write_json(receipt_path, receipt)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "def main(argv=None) -> int:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser = argparse.ArgumentParser(description=__doc__)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--repo-root\", type=Path, required=True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "help=\"capture-v10 root; fixed candidate and review refs are beneath it\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--input-review\", type=Path, required=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--execution-review\", type=Path, required=True)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--source-root\", required=True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "help=\"capture-root-relative frozen production source tree\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--overlay-root\", required=True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "help=\"capture-root-relative pinned Python overlay root\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--output-dir\", required=True",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "help=\"new empty capture-root-relative evidence directory\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "parser.add_argument(\"--preflight-only\", action=\"store_true",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "help=\"validate approved input set but do not create files or run Docker\")",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "args = parser.parse_args(argv)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "try:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if args.preflight_only:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "result = phase_b_driver.validate_reviewed_inputs(",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "args.repo_root, phase_b_driver.CANDIDATE, args.input_review)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "print(json.dumps(result, sort_keys=True))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "result = execute(args.repo_root, args.input_review, args.execution_review",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "args.output_dir, args.source_root, args.overlay_root)",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "print(json.dumps(result, sort_keys=True))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return 0",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "except (OSError, Refusal, phase_b_driver.Refusal) as error:",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "print(json.dumps({\"status\": \"REFUSED\", \"reason\": str(error)}, sort_keys=True))",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "return 2",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "if __name__ == \"__main__\":",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "kind": "OPTIONAL_PRODUCTION_SOURCE_PATHS",
+      "path": "raise SystemExit(main())",
+      "present": false,
+      "bytes": null,
+      "sha256": null
+    }
+  ],
+  "generation_contract": {
+    "generation_json_path": "review.source_generation.path",
+    "generation_schema": null,
+    "required_status": "FROZEN",
+    "required_top_level_artifacts": "nonempty list of unique path rows with bytes int >=0 and sha256 hex64",
+    "stage_behavior": "only fixed+optional production paths are copied and rehashed into read-only staged source root"
+  }
+}

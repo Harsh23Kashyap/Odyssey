@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,ast,hashlib,stat; root=pathlib.Path(\".\"); b=root/\"evidence/qualification/bounded-async-chunk-commit-v1\"; orch=(b/\"helper-qualification-v3-runner-v1/phase_b_orchestrator.py\").read_text(); tree=ast.parse(orch); const={n.targets[0].id:ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in {\"PRODUCTION_SOURCE_PATHS\",\"OPTIONAL_PRODUCTION_SOURCE_PATHS\"}}; req=list(const[\"PRODUCTION_SOURCE_PATHS\"]); manifest=json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json\").read_text()); native={x[\"path\"]:x for x in manifest[\"members\"]}; freeze=json.loads((root/\"evidence/source/freeze.json\").read_text()); cf={x[\"path\"]:x for x in freeze[\"artifacts\"]}; out=[]\nfor rel in req:\n p=root/rel; n=native.get(rel); f=cf.get(rel); ref=n or f; row={\"path\":rel,\"ref_kind\":\"native_archive\" if n else (\"frozen_CAS\" if f else \"missing_reference\"),\"current_exists\":p.exists(),\"current_symlink\":p.is_symlink()}\n if ref:\n  row.update({\"ref_bytes\":ref[\"bytes\"],\"ref_sha256\":ref[\"sha256\"]})\n if p.exists() and p.is_file() and not p.is_symlink():\n  h=hashlib.sha256(); size=0\n  with p.open(\"rb\") as stream:\n   while block:=stream.read(1024*1024): h.update(block); size+=len(block)\n  row.update({\"current_bytes\":size,\"current_sha256\":h.hexdigest(),\"current_mode\":stat.S_IMODE(p.stat().st_mode),\"match\":bool(ref and size==ref[\"bytes\"] and h.hexdigest()==ref[\"sha256\"])})\n else: row[\"match\"]=False\n out.append(row)\nprint(json.dumps({\"native_manifest_sha256\":\"54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a\",\"native_source_proof_status\":json.loads((b/\"hosted-native-build-v1/workflow-v1/source-closure-v2/source-audit-v2.json\").read_text()).get(\"status\"),\"required\":len(req),\"matched\":sum(x[\"match\"] for x in out),\"all_match\":all(x[\"match\"] for x in out),\"rows\":out},indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884281514548000,
+  "status": "STARTED"
+}

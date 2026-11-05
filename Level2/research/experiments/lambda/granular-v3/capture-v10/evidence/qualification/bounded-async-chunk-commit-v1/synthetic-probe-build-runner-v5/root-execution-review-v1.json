@@ -1,0 +1,31 @@
+{
+  "actual_bill_claimed": false,
+  "allow_hosted_sdk_cleanup": true,
+  "artifact_retention_days": 7,
+  "build_timeout_seconds": 5100,
+  "campaign_admission": false,
+  "candidate_sha256": "94a0312b2bf5c24bbc8447cf7001d41c862f4972514799d590082b637f7e5d21",
+  "disk_stop_free_bytes": 2147483648,
+  "forecast_max_compute_minutes": 120,
+  "forecast_max_compute_usd_before_allowances_tax": 0.72,
+  "forecast_rate_assumption_usd_per_minute": 0.006,
+  "headroom_cleanup_paths": [
+    "/usr/local/lib/android",
+    "/usr/share/dotnet"
+  ],
+  "headroom_helper_sha256": "7998d20c3af2f5a7341b8783bad8be434f4560b35e482ec1fe4e909a29f810df",
+  "headroom_root_review_sha256": "5f2687aeb3bbd8ea2980aea5d4997e66fea51b8672fded4456b8ed546e3940eb",
+  "hosted_job_limit": 1,
+  "hosted_job_timeout_minutes": 120,
+  "lambda_invoked": false,
+  "max_jobs": 2,
+  "probe_derivation_review_sha256": "4a66538e2a840deecdb907010cfc265f42426a7ff1643a6155d54a0f68289635",
+  "schema": "synthetic-probe-hosted-build-execution-review-v1",
+  "scope": "Build the declared synthetic probe on one ephemeral x86 Linux host from full reviewed source, with only the reviewed probe overlay; no Lambda dispatch or benchmark admission",
+  "source_candidate_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "source_review_sha256": "747a2313fef37194ffd5f209ef950ff70390752eb861089898bcb038695e18c5",
+  "status": "ROOT_APPROVED_SYNTHETIC_PROBE_HOSTED_BUILD",
+  "toolchain_manifest_sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+  "utc": "2026-11-05T13:31:38.632181+00:00",
+  "workflow_sha256": "69e58a2b88599f5bef5fe37b6fd79919ccb29cbf75c32c657161b8e35bd5111f"
+}

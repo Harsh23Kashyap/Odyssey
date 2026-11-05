@@ -1,0 +1,21 @@
+{
+  "action_id": "de00cfa96db642168dd461adceb5b3a4",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,hashlib,stat; root=pathlib.Path(\".\"); out=root/\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-source-snapshot-v1\"; mp=out/\"source-snapshot-manifest-v3.json\"; gp=out/\"protocol-source-generation-v1.json\"; cp=out/\"source-closure-proof-v1.json\"; sp=out/\"supplement-upload-state-v2.json\"; man=json.loads(mp.read_text()); gen=json.loads(gp.read_text()); closure=json.loads(cp.read_text()); state=json.loads(sp.read_text()); sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); rows=man[\"files\"]; expected={r[\"path\"]:r for r in rows}; actual={}; sr=out/\"source-root\"\nfor cur,dirs,files in __import__(\"os\").walk(sr,followlinks=False):\n for d in dirs:\n  p=pathlib.Path(cur)/d\n  if p.is_symlink(): raise RuntimeError(\"SOURCE_ROOT_SYMLINK\")\n for n in files:\n  p=pathlib.Path(cur)/n\n  if p.is_symlink() or not p.is_file(): raise RuntimeError(\"SOURCE_ROOT_NONREGULAR\")\n  rel=p.relative_to(sr).as_posix(); h=hashlib.sha256(); size=0\n  with p.open(\"rb\") as f:\n   while b:=f.read(1048576): h.update(b); size+=len(b)\n  actual[rel]={\"bytes\":size,\"sha256\":h.hexdigest(),\"mode\":stat.S_IMODE(p.stat().st_mode)}\nexpected_norm={k:{\"bytes\":v[\"bytes\"],\"sha256\":v[\"sha256\"],\"mode\":v[\"mode\"]} for k,v in expected.items()}; gen_norm={r[\"path\"]:{\"bytes\":r[\"bytes\"],\"sha256\":r[\"sha256\"],\"mode\":r[\"mode\"]} for r in gen[\"artifacts\"]}; checks={\"manifest_schema\":man.get(\"schema\"),\"manifest_status\":man.get(\"status\"),\"generation_schema\":gen.get(\"schema\"),\"generation_status\":gen.get(\"status\"),\"manifest_sha256\":sha(mp),\"manifest_sha_matches_generation\":gen.get(\"source_snapshot_manifest_sha256\")==sha(mp),\"generation_closure_ref_matches\":gen.get(\"closure_proof_sha256\")==sha(cp),\"closure_status\":closure.get(\"status\"),\"all_4_supplements_full_get\":len(state.get(\"objects\",[]))==4 and all(x.get(\"status\")==\"FULL_GET_VERIFIED\" and x.get(\"remote_bytes\")==x.get(\"bytes\") and x.get(\"remote_sha256\")==x.get(\"sha256\") for x in state.get(\"objects\",[])),\"all_26_source_tree_rows_match_manifest\":actual==expected_norm,\"generation_rows_match_manifest\":gen_norm==expected_norm,\"source_tree_file_count\":len(actual),\"source_tree_bytes\":sum(x[\"bytes\"] for x in actual.values()),\"no_admission_flags\":gen.get(\"campaign_admission\") is False and gen.get(\"execution_allowed\") is False and gen.get(\"lambda_invoked\") is False,\"current_global_freeze_sha_matches_generation\":sha(root/\"evidence/source/freeze.json\")==gen.get(\"historical_freeze_sha256\"),\"original_failed_attempt_reconciled\":json.loads((out/\"supplement-upload-reconciliation-v1.json\").read_text()).get(\"status\")==\"FAILED_PRE_DISPATCH_NO_AWS_CALLS\"}; print(json.dumps({\"checks\":checks,\"generation_sha256\":sha(gp),\"closure_proof_sha256\":sha(cp),\"manifest_sha256\":sha(mp),\"state_sha256\":sha(sp),\"source_root_path\":sr.relative_to(root).as_posix(),\"failed_v1_state_preserved_sha256\":sha(out/\"supplement-upload-state-v1.json\")},indent=2))"
+  ],
+  "completed_utc_ns": 1793884890958251000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 34802166,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793884890922574000,
+  "status": "SUCCEEDED",
+  "why": "read-only verify isolated Phase B source snapshot, generation, closure proof, remote GET receipts, and unchanged global freeze"
+}

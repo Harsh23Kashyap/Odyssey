@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json; p=pathlib.Path(\"evidence/source/freeze.json\"); print(\"exists\",p.exists(),\"bytes\",p.stat().st_size if p.exists() else None)\nif p.exists():\n o=json.loads(p.read_text()); print(\"status\",o.get(\"status\"),\"artifact_count\",len(o.get(\"artifacts\",[]))); want={\"python/exporter_memory_fixture.py\",\"python/remote_trace_protocol_fixture.py\",\"python/helper_capture.py\",\"python/actions.py\"}; print(json.dumps([r for r in o.get(\"artifacts\",[]) if isinstance(r,dict) and r.get(\"path\") in want],indent=2))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793884145742853000,
+  "status": "STARTED"
+}

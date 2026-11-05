@@ -1,0 +1,286 @@
+{
+  "roots_scanned": [
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1",
+    "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001",
+    "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3",
+    "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1",
+    "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v2-runner-v1",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1"
+  ],
+  "files_read": 176,
+  "matches": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1/secret-setup-receipt-v1.json",
+      "bytes": 765,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+      ],
+      "excerpt": "      \"object_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-x86-phase-a-v1/remote-input-proof-v1.json",
+      "bytes": 1369,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+      ],
+      "excerpt": "      \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar\",\n      \"sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001/run-manifest-v2.json",
+      "bytes": 5948,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "manifest.json"
+      ],
+      "excerpt": "      \"sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\"\n      \"path\": \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001/tools/test-elf-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001/run-manifest.json",
+      "bytes": 5824,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "manifest.json"
+      ],
+      "excerpt": "      \"sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\"\n      \"path\": \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001/tools/test-elf-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001/tools/test-elf-manifest.json",
+      "bytes": 2289,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "    \"archive_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\",\n    \"image_id\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-run001/output/terminal.json",
+      "bytes": 2196,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "  \"docker_image_inspection\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa amd64 linux\",\n  \"image_archive_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v3/candidate-v7.json",
+      "bytes": 4300,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "        \"path\": \"evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v2/baseline-snapshots-v1/612057fe9ae192393aedfefc603bc7581a864c8379c7c22f9b585e2c24dabc07-build-manifest.json\",\n    \"candidate_path\": \"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/candidate-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/source-manifest.json",
+      "bytes": 7362,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"path\": \"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/fixture-adapter-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/runner-policy-v2.json",
+      "bytes": 1439,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "  \"image_id\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\",\n  \"image_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/candidate.json",
+      "bytes": 2874,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "  \"al2023_image_archive_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\",\n  \"al2023_image_id\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/runner-policy-v1.json",
+      "bytes": 1309,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "  \"image_id\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\",\n  \"image_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v2-runner-v1/source-manifest.json",
+      "bytes": 7073,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"path\": \"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v2-runner-v1/fixture-adapter-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v2-runner-v1/candidate.json",
+      "bytes": 2564,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "  \"al2023_image_archive_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\",\n  \"al2023_image_id\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v2-runner-v1/runner-policy-v1.json",
+      "bytes": 1309,
+      "hits": [
+        "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+        "cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa"
+      ],
+      "excerpt": "  \"image_id\": \"sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa\",\n  \"image_sha256\": \"36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/namespace-correction-v1.json",
+      "bytes": 527,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"candidate-manifest.json\": \"076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600\""
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-preservation-v1/manifest.json",
+      "bytes": 7114,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"path\": \"native-test-supplement/test-supplement-manifest.json\",\n      \"path\": \"source-candidate-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/README.md",
+      "bytes": 2683,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "The candidate keeps verified archive bytes in `<prefix>/archives/`, extraction trees in `<prefix>/stage/`, installed executables in `<prefix>/bin/`, and writes `<prefix>/toolchain-manifest.json`. Its status is `PROVISIONED_AWAITING_ROOT_TOOLCHAIN_REVIEW`. A separate final review must bind the resulting manifest hash and all four executable rows before changing the manifest to the driver\u2019s accepted"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/native-test-supplement-v1/remote-proof-v1.json",
+      "bytes": 1960,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"name\": \"test-supplement-manifest.json\",\n      \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v1/f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1/test-supplement-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/control-snapshot-v1/manifest.json",
+      "bytes": 3342,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"path\": \"candidate-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/root-verifier-review-v1.json",
+      "bytes": 1407,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"name\": \"test-supplement-manifest.json\",\n    \"Verify and consume actual test-supplement-manifest.json embedded first member\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow-inputs.json",
+      "bytes": 4795,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow-inputs-v2.json",
+      "bytes": 5174,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement-v2/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2/remote-proof-v2.json",
+      "bytes": 3573,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111/test-supplement-manifest.json\",\n      \"name\": \"test-supplement-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement-v2/upload-intent-v2.json",
+      "bytes": 2628,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111/test-supplement-manifest.json\",\n      \"name\": \"test-supplement-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-test-supplement/remote-proof-v1.json",
+      "bytes": 1960,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "      \"name\": \"test-supplement-manifest.json\",\n      \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v1/f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1/test-supplement-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/pre-provision-approval-v1/workflow-inputs.json",
+      "bytes": 4555,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/source-extraction-manifest-name-20261105/root-retry-review-v1.json",
+      "bytes": 1256,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "  \"fix\": \"Pass already validated source-manifest.json name to internal extractor; all hash/type/count/mode checks retained\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/final-toolchain-handoff-20261105/workflow-inputs.json",
+      "bytes": 4554,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/source-closure-v2-pipeline-integration/workflow-inputs-v1.json",
+      "bytes": 4795,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/source-closure-v2-pipeline-integration/workflow-inputs-v2-before-final-supplement-proof.json",
+      "bytes": 4767,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement-v2/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/history/source-closure-v2-pipeline-integration/workflow-inputs-v2-before-source-proof.json",
+      "bytes": 4359,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement-v2/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/run-42029882842/native-tests-job.log",
+      "bytes": 36910,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "2026-11-05T12:48:09.5814463Z \u001b[36;1mif [ \"$MODE\" = native-tests ]; then args+=(--test-mode --test-manifest \"$root/native-test-supplement-v2/test-supplement-manifest.json\" --test-review \"$root/native-test-supplement-v2/root-test-supplement-review-v2.json\" --test-proof \"$root/native-test-supplement-v2/remote-proof-v2.json\" --test-response \"$RUNNER_TEMP/test-response.json\" --test-archive \"$RUNNER_TEM\n2026-11-05T12:48:30.1297893Z \u001b[36;1mpython3 \"$root/install_supplement.py\" --source-root \"$RUNNER_TEMP/verified-source\" --extracted \"$RUNNER_TEMP/test-supplement\" --manifest \"$root/native-test-supplement-v2/test-supplement-manifest.json\" --manifest-sha256 047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111 --receipt \"$RUNNER_TEMP/test-supplement-install.json\"\u001b[0m\n2026-11-05T12:48:30.4545198Z \u001b[36;1mif [ \"$MODE\" = native-tests ]; then args+=(--test-supplement \"$root/native-test-supplement-v2/test-supplement-manifest.json\" --test-supplement-sha256 047f22d0cde7054073f1075a1a74ee35fe78762e1f688f46f539df25c9bcc111 --test-supplement-review \"$root/native-test-supplement-v2/root-test-supplement-review-v2.json\" --test-supplement-review-sha256 \"$(python3 -c 'import "
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/history/cargo-lambda-version-argv-20261105/workflow-v1/workflow-inputs.json",
+      "bytes": 4554,
+      "hits": [
+        "manifest.json"
+      ],
+      "excerpt": "    \"manifest_path\": \"native-test-supplement/test-supplement-manifest.json\",\n    \"provisioned_manifest_path\": \"toolchain-manifest.json\","
+    }
+  ]
+}

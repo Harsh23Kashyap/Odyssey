@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path; b=Path(\"evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1\"); ranges={\"phase_b_driver.py\":((111,270),),\"phase_b_orchestrator.py\":((150,220),(573,637),(637,795)),\"runner-policy-v2.json\":((1,50),)};\nfor name,parts in ranges.items():\n p=b/name; lines=p.read_text().splitlines(); print(\"FILE\",name);\n for a,z in parts:\n  [print(f\"{i+1}: {lines[i]}\") for i in range(a-1,min(z,len(lines)))]"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793883305045113000,
+  "status": "STARTED"
+}

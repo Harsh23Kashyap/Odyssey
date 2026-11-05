@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "push",
+    "origin",
+    "HEAD:refs/heads/codex/lambda-granular-v3-r10"
+  ],
+  "completed_utc_ns": 1793883096647367000,
+  "exit_code": 0,
+  "stderr_sha256": "8c83f0080eea7b5b1ba04698ffe680f9b9674370652870e8aca5e9a92171994b",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

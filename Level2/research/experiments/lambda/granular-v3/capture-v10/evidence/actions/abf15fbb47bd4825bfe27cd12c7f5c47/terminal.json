@@ -1,0 +1,20 @@
+{
+  "action_id": "abf15fbb47bd4825bfe27cd12c7f5c47",
+  "argv": [
+    "python3",
+    "-c",
+    "exec(__import__('base64').b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBzaHV0aWwKc3JjPVBhdGgoJy9Vc2Vycy9oYXJzaGthc2h5YXAvUHJvamVjdHMvUmVzZWFyY2gvVW5pdmVyc2l0eSBvZiBFZGluYnVyZ2gvTGV2ZWwyL3Jlc2VhcmNoL2V4cGVyaW1lbnRzL2xhbWJkYS9ncmFudWxhci12My9jYXB0dXJlLXYxMC9ldmlkZW5jZS9xdWFsaWZpY2F0aW9uL2JvdW5kZWQtYXN5bmMtY2h1bmstY29tbWl0LXYxL3N5bnRoZXRpYy1wcm9iZS1idWlsZC1ydW5uZXItdjQnKQpkc3Q9UGF0aCgnL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL2V2aWRlbmNlL3F1YWxpZmljYXRpb24vYm91bmRlZC1hc3luYy1jaHVuay1jb21taXQtdjEvc3ludGhldGljLXByb2JlLWJ1aWxkLXJ1bm5lci12NScpCmRzdC5ta2RpcihwYXJlbnRzPVRydWUsZXhpc3Rfb2s9RmFsc2UpCmZvciBuIGluICgncHJvYmVfYnVpbGRfcnVubmVyX3Y0LnB5JywnaG9zdGVkLXByb2JlLW9ubHktY2FuZGlkYXRlLnltbCcsJ1JFQURNRS5tZCcsJ3Rlc3RfcHJvYmVfYnVpbGRfcnVubmVyX3Y0LnB5Jyk6CiBzaHV0aWwuY29weTIoc3JjL24sZHN0L24pCnByaW50KCdQUkVTRVJWRURfVjRfQ09QSUVEX1RPX1Y1JykK'))"
+  ],
+  "completed_utc_ns": 1793884511924140000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 26663166,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793884511896468000,
+  "status": "SUCCEEDED",
+  "why": "Preserve reviewed v4 draft into v5 before applying root review fixes"
+}

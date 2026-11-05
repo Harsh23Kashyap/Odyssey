@@ -1,0 +1,18 @@
+{
+  "campaign_admission": false,
+  "cleanup_paths": [
+    "/usr/local/lib/android",
+    "/usr/share/dotnet"
+  ],
+  "cleanup_timeout_seconds": 120,
+  "helper_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py",
+  "helper_sha256": "7998d20c3af2f5a7341b8783bad8be434f4560b35e482ec1fe4e909a29f810df",
+  "lambda_invoked": false,
+  "minimum_start_free_bytes": 10737418240,
+  "prior_successful_native_run": 42029882842,
+  "schema": "probe-ephemeral-headroom-root-review-v1",
+  "scope": "Fresh hosted Linux VM only; only these unused SDK directories; retain timeout evidence and refuse below unchanged build disk floor",
+  "status": "ROOT_APPROVED_PROBE_EPHEMERAL_HEADROOM_PREPARATION",
+  "stop_free_bytes": 2147483648,
+  "utc": "2026-11-05T13:29:10.450205+00:00"
+}
