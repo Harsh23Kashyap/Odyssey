@@ -1,0 +1,17 @@
+{
+  "after_sha256": "433b3c76b668fac615ac0edcf39b9fd29b648d8da14bba7e0a574270520d9267",
+  "before_sha256": "e83634a5cbe8be06bbc5c109ae4d50801cd10c2c14de61ec84dd5dda08564df3",
+  "checks": {
+    "embedded_driver_unchanged_by_reverse_patch": true,
+    "job_env_excludes_runner_context": true,
+    "manual_only": true,
+    "step_env_uses_runner_context": true,
+    "upload_path_independent_of_step_env": true
+  },
+  "lambda_invoked": false,
+  "reserve_accessed": false,
+  "schema": "phase-a-workflow-context-repair-v1",
+  "status": "SURGICAL_REPAIR_VERIFIED",
+  "utc": "2026-11-05T08:23:10.659950+00:00",
+  "workflow": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.github/workflows/edinburgh-granular-v3-phase-a-tests.yml"
+}

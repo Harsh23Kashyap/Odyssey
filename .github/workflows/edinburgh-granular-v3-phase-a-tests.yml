@@ -18,10 +18,11 @@ jobs:
     env:
       EDINBURGH_R10_PHASE_A_BUNDLE_20261104: ${{ secrets.EDINBURGH_R10_PHASE_A_BUNDLE_20261104 }}
       EDINBURGH_R10_PHASE_A_IMAGE_20261104: ${{ secrets.EDINBURGH_R10_PHASE_A_IMAGE_20261104 }}
-      PHASE_A_OUT: ${{ runner.temp }}/phase-a-results
     steps:
       - name: Run pinned Phase A driver without checkout
         shell: bash
+        env:
+          PHASE_A_OUT: ${{ runner.temp }}/phase-a-results
         run: |
           set +x
           mkdir -p "$PHASE_A_OUT"
