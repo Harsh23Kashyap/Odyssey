@@ -1,0 +1,107 @@
+{
+  "conclusion": "failure",
+  "headSha": "1022eb7efe0351ebc9b60d920c0a5e8828fa5cf1",
+  "jobs": [
+    {
+      "completedAt": "2026-11-05T15:37:55Z",
+      "conclusion": "failure",
+      "databaseId": 127347592373,
+      "name": "phase-b",
+      "startedAt": "2026-11-05T15:37:43Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-05T15:37:45Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-05T15:37:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:47Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 2,
+          "startedAt": "2026-11-05T15:37:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:47Z",
+          "conclusion": "success",
+          "name": "Verify native Linux host, sudo, and Docker availability",
+          "number": 3,
+          "startedAt": "2026-11-05T15:37:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:47Z",
+          "conclusion": "success",
+          "name": "Refuse before downloads unless root review bindings match",
+          "number": 4,
+          "startedAt": "2026-11-05T15:37:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "success",
+          "name": "Download four root-preserved input archives by scoped presigned URL",
+          "number": 5,
+          "startedAt": "2026-11-05T15:37:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "failure",
+          "name": "Stage reviewed binaries, image, and overlay, then validate Phase B inputs",
+          "number": 6,
+          "startedAt": "2026-11-05T15:37:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "skipped",
+          "name": "Verify reviewed execution bindings without running Docker",
+          "number": 7,
+          "startedAt": "2026-11-05T15:37:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "skipped",
+          "name": "Run the reviewed Phase B fixture",
+          "number": 8,
+          "startedAt": "2026-11-05T15:37:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-05T15:37:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 18,
+          "startedAt": "2026-11-05T15:37:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-05T15:37:52Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-05T15:37:52Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42056888359/job/127347592373"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42056888359"
+}

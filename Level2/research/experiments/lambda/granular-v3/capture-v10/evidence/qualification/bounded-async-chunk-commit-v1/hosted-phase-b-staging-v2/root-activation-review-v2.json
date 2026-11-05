@@ -1,0 +1,68 @@
+{
+  "schema": "phase-b-hosted-activation-v2",
+  "utc": "2026-11-05T15:50:35.380801+00:00",
+  "status": "ROOT_REVIEWED_ONE_HOSTED_PROTOCOL_FIXTURE",
+  "execution_allowed": true,
+  "scope": "ONE_NATIVE_X86_AL2023_PROTOCOL_FIXTURE_NO_LAMBDA_OR_QUERY",
+  "refs": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/workflow-candidate.yml",
+      "sha256": "200360b004f08f16c78755202ce04e033381cd1f5f41b4c627aafc9855469ef8",
+      "bytes": 9872
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py",
+      "sha256": "b3b462c95abaec9e23b6efcd5e7bba2ff9e184dc1f6f33378c3cefad74563e20",
+      "bytes": 42765
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json",
+      "sha256": "909e430c463ad262596fea166c77a5370f1d19c41edfa99bc4df7940926a4b14",
+      "bytes": 3616
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json",
+      "sha256": "1d17eabe91781c91418e512e39868bb099a21eda882e4075dc583ec1ac597203",
+      "bytes": 4179
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json",
+      "sha256": "2db533f0f8314a9f0d1cc5d357d0f04bd122ead661e970af7275bd91d8c0d6e6",
+      "bytes": 184250
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py",
+      "sha256": "d0bc5e0a52c979a517363a4915159df79c60865f33df5106dbbcae846a1ac5be",
+      "bytes": 43626
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-manifest-v1.json",
+      "sha256": "fe1b1b4daf0ddec949fbde4e11729e1067927729bc83b96aeb53ac54569fb66f",
+      "bytes": 3005
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json",
+      "sha256": "bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90",
+      "bytes": 3421
+    }
+  ],
+  "host_minutes_cap": 30,
+  "container_timeout_seconds": 300,
+  "helper_rlimit_as_bytes": 41943040,
+  "memory_bytes": 201326592,
+  "cpu_count": 2,
+  "pids_limit": 96,
+  "tmpfs_bytes": 100663296,
+  "producer_wait_ms": 100,
+  "healthy_rounds": 2,
+  "events_per_round": 50000,
+  "fault_cases": [
+    "trace_cap"
+  ],
+  "main_campaign_admission": false,
+  "lambda_dispatch_allowed": false,
+  "reserve_access_allowed": false,
+  "supersedes_execution_run": 42056888359,
+  "previous_fixture_executed": false,
+  "correction": "Exact eight-entry native ZIP contains hash-pinned nested tar with twelve regular members; validate full ledger before staging targets"
+}

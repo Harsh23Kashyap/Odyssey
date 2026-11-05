@@ -12,20 +12,55 @@ def elf64_x86():
  b=bytearray(64);b[:4]=bytes([127])+b"ELF";b[4]=2;b[5]=1;b[6]=1;b[18:20]=(62).to_bytes(2,"little")
  return bytes(b)
 
+def native_fixture(root,extra_outer=False):
+ helper=elf64_x86()+b"H";launcher=elf64_x86()+b"L"
+ rows=[(M.HELPER_MEMBER,helper,0o755),(M.LAUNCHER_MEMBER,launcher,0o755)]
+ rows.extend((f"native-output/aux/{i}.bin",bytes([i])*3,0o644) for i in range(10))
+ tar_path=root/"nested.tar.gz";ledger=hashlib.sha256();expanded=0
+ with tarfile.open(tar_path,"w:gz") as tf:
+  for name,data,mode in rows:
+   info=tarfile.TarInfo(name);info.size=len(data);info.mode=mode;tf.addfile(info,io.BytesIO(data))
+   row={"path":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"mode":mode}
+   ledger.update((json.dumps(row,sort_keys=True,separators=(",",":"))+"\n").encode());expanded+=len(data)
+ tar_bytes=tar_path.read_bytes();tar_sha=hashlib.sha256(tar_bytes).hexdigest()
+ package=json.dumps({"status":"PACKAGED","lambda_invoked":False,"archive":{"sha256":tar_sha,"bytes":len(tar_bytes)}},sort_keys=True).encode()
+ contents=[("hosted-native-result-package.json",package,0o644),("input-verification.json",b"receipt",0o644),
+  ("hosted-native-result.tar.gz",tar_bytes,0o644),("driver-window.json",b"{}",0o644),
+  ("native-disk-preflight.json",b"{}",0o644),("hosted-sdk-headroom.json",b"{}",0o644),
+  ("source.tar.gz",b"source",0o644),("source-response.json",b"{}",0o644)]
+ if extra_outer:contents.append(("unexpected.bin",b"x",0o644))
+ zip_path=root/"native.zip"
+ with zipfile.ZipFile(zip_path,"w",compression=zipfile.ZIP_STORED) as z:
+  for name,data,mode in contents:
+   info=zipfile.ZipInfo(name);info.create_system=3;info.external_attr=(stat.S_IFREG|mode)<<16;z.writestr(info,data)
+ with zipfile.ZipFile(zip_path) as z:
+  native_entries=[{"path":i.filename,"bytes":i.file_size,"compressed_bytes":i.compress_size,"mode":(i.external_attr>>16)&0xffff,"crc32":format(i.CRC,"08x")} for i in z.infolist() if i.filename!="unexpected.bin"]
+ probe_names=("hosted-native-result.tar.gz","hosted-native-result-package.json","input-verification.json","driver-window.json","native-disk-preflight.json","hosted-sdk-headroom.json","source-response.json")
+ layout={"scope":"ZIP_CENTRAL_DIRECTORY_ONLY_FULL_ARCHIVES_PREVIOUSLY_HASH_VERIFIED","archives":[
+  {"role":"native","key":"test-native-key","entries":native_entries},
+  {"role":"probe","key":"test-probe-key","entries":[{"path":n,"bytes":0,"compressed_bytes":0,"mode":stat.S_IFREG|0o644,"crc32":"00000000"} for n in probe_names]}]}
+ layout_raw=json.dumps(layout,sort_keys=True).encode();layout_path=root/"layout.json";layout_path.write_bytes(layout_raw)
+ return zip_path,layout_path,layout_raw,helper,launcher,tar_sha,len(tar_bytes),len(rows),expanded,ledger.hexdigest()
+
 class LoaderTests(unittest.TestCase):
- def test_safe_zip_extracts_only_reviewed_helper_and_launcher(self):
+ def test_native_outer_zip_nested_tar_extracts_only_reviewed_elfs(self):
   with tempfile.TemporaryDirectory() as d:
-   root=Path(d);zfpath=root/"native.zip";helper=b"helper";launcher=b"launcher"
-   with zipfile.ZipFile(zfpath,"w") as z:
-    for name,data in [(M.HELPER_MEMBER,helper),(M.LAUNCHER_MEMBER,launcher)]:
-     info=zipfile.ZipInfo(name);info.create_system=3;info.external_attr=(stat.S_IFREG|0o755)<<16;z.writestr(info,data)
-    for i in range(10):
-     info=zipfile.ZipInfo(f"native-output/logs/{i}.txt");info.create_system=3;info.external_attr=(stat.S_IFREG|0o644)<<16;z.writestr(info,b"log")
-   hr=ref(M.HELPER_REL,helper);lr=ref(M.LAUNCHER_REL,launcher)
-   with zipfile.ZipFile(zfpath,"r") as zf:M.extract_reviewed_native_members(zf,root,hr,lr)
+   root=Path(d);archive,layout,layout_raw,helper,launcher,tar_sha,tar_bytes,count,expanded,ledger=native_fixture(root)
+   with mock.patch.multiple(M,NATIVE_ARCHIVE_LAYOUT=layout,NATIVE_ARCHIVE_LAYOUT_SHA=hashlib.sha256(layout_raw).hexdigest(),NATIVE_ZIP_KEY="test-native-key",PROBE_ARCHIVE_KEY="test-probe-key",NATIVE_TAR_SHA=tar_sha,NATIVE_TAR_BYTES=tar_bytes,NATIVE_TAR_FILE_COUNT=count,NATIVE_TAR_EXPANDED_BYTES=expanded,NATIVE_TAR_LEDGER_SHA=ledger):
+    with zipfile.ZipFile(archive) as zf:
+     got=M.extract_reviewed_native_members(zf,root,ref(M.HELPER_REL,helper),ref(M.LAUNCHER_REL,launcher))
+   self.assertEqual(got["regular_members"],12)
    self.assertEqual((root/M.HELPER_REL).read_bytes(),helper)
    self.assertEqual((root/M.LAUNCHER_REL).read_bytes(),launcher)
    self.assertEqual(stat.S_IMODE((root/M.HELPER_REL).stat().st_mode),0o755)
+ def test_native_outer_zip_rejects_unpinned_extra_member(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);archive,layout,layout_raw,helper,launcher,tar_sha,tar_bytes,count,expanded,ledger=native_fixture(root,extra_outer=True)
+   with mock.patch.multiple(M,NATIVE_ARCHIVE_LAYOUT=layout,NATIVE_ARCHIVE_LAYOUT_SHA=hashlib.sha256(layout_raw).hexdigest(),NATIVE_ZIP_KEY="test-native-key",PROBE_ARCHIVE_KEY="test-probe-key",NATIVE_TAR_SHA=tar_sha,NATIVE_TAR_BYTES=tar_bytes,NATIVE_TAR_FILE_COUNT=count,NATIVE_TAR_EXPANDED_BYTES=expanded,NATIVE_TAR_LEDGER_SHA=ledger):
+    with zipfile.ZipFile(archive) as zf:
+     with self.assertRaisesRegex(M.Refusal,"ZIP_LAYOUT_ENTRY_COUNT:native"):
+      M.extract_reviewed_native_members(zf,root,ref(M.HELPER_REL,helper),ref(M.LAUNCHER_REL,launcher))
+   self.assertFalse((root/M.HELPER_REL).exists())
  def test_zip_path_traversal_refuses(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/"evil.zip"
@@ -52,10 +87,19 @@ class LoaderTests(unittest.TestCase):
    with tarfile.open(tar_path,"w:gz") as tf:
     info=tarfile.TarInfo(M.PROBE_MEMBER);info.size=len(elf);info.mode=0o755;tf.addfile(info,io.BytesIO(elf))
     extra=tarfile.TarInfo("native-output/log.txt");extra.size=3;extra.mode=0o644;tf.addfile(extra,io.BytesIO(b"log"))
-   with zipfile.ZipFile(archive,"w") as z:
-    info=zipfile.ZipInfo("hosted-native-result.tar.gz");info.create_system=3;info.external_attr=(stat.S_IFREG|0o644)<<16;z.writestr(info,tar_path.read_bytes())
+   probe_names=("hosted-native-result.tar.gz","hosted-native-result-package.json","input-verification.json","driver-window.json","native-disk-preflight.json","hosted-sdk-headroom.json","source-response.json")
+   payload={"hosted-native-result.tar.gz":tar_path.read_bytes(),"hosted-native-result-package.json":b"{}","input-verification.json":b"receipt","driver-window.json":b"{}","native-disk-preflight.json":b"{}","hosted-sdk-headroom.json":b"{}","source-response.json":b"{}"}
+   with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_STORED) as z:
+    for name in probe_names:
+     info=zipfile.ZipInfo(name);info.create_system=3;info.external_attr=(stat.S_IFREG|0o644)<<16;z.writestr(info,payload[name])
+   with zipfile.ZipFile(archive) as z:
+    probe_entries=[{"path":i.filename,"bytes":i.file_size,"compressed_bytes":i.compress_size,"mode":(i.external_attr>>16)&0xffff,"crc32":format(i.CRC,"08x")} for i in z.infolist()]
+   native_names=("hosted-native-result-package.json","input-verification.json","hosted-native-result.tar.gz","driver-window.json","native-disk-preflight.json","hosted-sdk-headroom.json","source.tar.gz","source-response.json")
+   native_entries=[{"path":name,"bytes":1,"compressed_bytes":1,"mode":stat.S_IFREG|0o644,"crc32":"00000000"} for name in native_names]
+   layout={"scope":"ZIP_CENTRAL_DIRECTORY_ONLY_FULL_ARCHIVES_PREVIOUSLY_HASH_VERIFIED","archives":[{"role":"native","key":"test-native-key","entries":native_entries},{"role":"probe","key":"test-probe-key","entries":probe_entries}]}
+   layout_raw=json.dumps(layout,sort_keys=True).encode();layout_path=root/"layout.json";layout_path.write_bytes(layout_raw)
    expected=ref(M.PROBE_REL,elf)
-   with mock.patch.object(M,"PROBE_ARTIFACT_SHA",hashlib.sha256(archive.read_bytes()).hexdigest()),mock.patch.object(M,"PROBE_ARTIFACT_BYTES",archive.stat().st_size):
+   with mock.patch.multiple(M,NATIVE_ARCHIVE_LAYOUT=layout_path,NATIVE_ARCHIVE_LAYOUT_SHA=hashlib.sha256(layout_raw).hexdigest(),NATIVE_ZIP_KEY="test-native-key",PROBE_ARCHIVE_KEY="test-probe-key",PROBE_ARTIFACT_SHA=hashlib.sha256(archive.read_bytes()).hexdigest(),PROBE_ARTIFACT_BYTES=archive.stat().st_size):
     got=M.extract_probe_archive(archive,root,expected)
    self.assertEqual(got,(expected["sha256"],len(elf),0o755))
    self.assertEqual((root/M.PROBE_REL).read_bytes(),elf)

@@ -1,0 +1,14 @@
+{
+  "schema": "phase-b-preexecution-failure-review-v1",
+  "utc": "2026-11-05T15:42:16.161971+00:00",
+  "run_id": 42056888359,
+  "head_sha": "1022eb7efe0351ebc9b60d920c0a5e8828fa5cf1",
+  "status": "STAGING_REFUSED_BEFORE_DOCKER",
+  "reason": "NATIVE_ZIP_FILE_COUNT",
+  "cause": "Loader interpreted inner tar member count as outer ZIP count and attempted direct ZIP ELF extraction",
+  "all_four_input_downloads_succeeded": true,
+  "whole_helper_fixture_executed": false,
+  "lambda_invoked": false,
+  "campaign_admission": false,
+  "next": "Bind actual outer ZIP layout and existing hash-verified nested tar; preserve all resource limits"
+}

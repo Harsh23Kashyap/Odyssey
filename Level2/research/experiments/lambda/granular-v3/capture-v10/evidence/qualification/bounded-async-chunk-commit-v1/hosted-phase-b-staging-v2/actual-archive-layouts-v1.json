@@ -1,0 +1,126 @@
+{
+  "scope": "ZIP_CENTRAL_DIRECTORY_ONLY_FULL_ARCHIVES_PREVIOUSLY_HASH_VERIFIED",
+  "archives": [
+    {
+      "role": "native",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip",
+      "range_bytes": 65536,
+      "etag": "\"f3fb1c28dfc71996019b4534c997ccdf\"",
+      "entries": [
+        {
+          "path": "hosted-native-result-package.json",
+          "bytes": 1634,
+          "compressed_bytes": 1634,
+          "mode": 33152,
+          "crc32": "f2caff18"
+        },
+        {
+          "path": "input-verification.json",
+          "bytes": 5282708,
+          "compressed_bytes": 5282708,
+          "mode": 33188,
+          "crc32": "f9b92f47"
+        },
+        {
+          "path": "hosted-native-result.tar.gz",
+          "bytes": 35725785,
+          "compressed_bytes": 35725785,
+          "mode": 33188,
+          "crc32": "e84f3ef9"
+        },
+        {
+          "path": "driver-window.json",
+          "bytes": 326,
+          "compressed_bytes": 326,
+          "mode": 33152,
+          "crc32": "55464650"
+        },
+        {
+          "path": "native-disk-preflight.json",
+          "bytes": 1302,
+          "compressed_bytes": 1302,
+          "mode": 33188,
+          "crc32": "eda037cd"
+        },
+        {
+          "path": "hosted-sdk-headroom.json",
+          "bytes": 1869,
+          "compressed_bytes": 1869,
+          "mode": 33188,
+          "crc32": "e65bb7c4"
+        },
+        {
+          "path": "source.tar.gz",
+          "bytes": 70805521,
+          "compressed_bytes": 70805521,
+          "mode": 33188,
+          "crc32": "de34ff18"
+        },
+        {
+          "path": "source-response.json",
+          "bytes": 349,
+          "compressed_bytes": 349,
+          "mode": 33152,
+          "crc32": "9bfaa997"
+        }
+      ]
+    },
+    {
+      "role": "probe",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-results/run-42042236120/artifact-13424251208.zip",
+      "range_bytes": 65536,
+      "etag": "\"d2142aa44c485c405f9f0f0e1d64085e\"",
+      "entries": [
+        {
+          "path": "hosted-native-result.tar.gz",
+          "bytes": 2541830,
+          "compressed_bytes": 2541830,
+          "mode": 33188,
+          "crc32": "f890f284"
+        },
+        {
+          "path": "hosted-native-result-package.json",
+          "bytes": 1616,
+          "compressed_bytes": 1616,
+          "mode": 33152,
+          "crc32": "1d179278"
+        },
+        {
+          "path": "input-verification.json",
+          "bytes": 5282708,
+          "compressed_bytes": 5282708,
+          "mode": 33188,
+          "crc32": "f9b92f47"
+        },
+        {
+          "path": "driver-window.json",
+          "bytes": 326,
+          "compressed_bytes": 326,
+          "mode": 33152,
+          "crc32": "6b4f79f1"
+        },
+        {
+          "path": "native-disk-preflight.json",
+          "bytes": 1302,
+          "compressed_bytes": 1302,
+          "mode": 33188,
+          "crc32": "1625f08c"
+        },
+        {
+          "path": "hosted-sdk-headroom.json",
+          "bytes": 1869,
+          "compressed_bytes": 1869,
+          "mode": 33188,
+          "crc32": "ac2df9cd"
+        },
+        {
+          "path": "source-response.json",
+          "bytes": 349,
+          "compressed_bytes": 349,
+          "mode": 33152,
+          "crc32": "8557350a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	﻿2026-11-05T15:37:52.2796346Z ##[group]Run set -eu
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2796623Z ^[[36;1mset -eu^[[0m
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2796812Z ^[[36;1mset +x^[[0m
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2798123Z ^[[36;1mpython3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py --repo-root "$GITHUB_WORKSPACE/Level2/research/experiments/lambda/granular-v3/capture-v10" --input-review-sha256 "$INPUT_REVIEW_SHA" --native-zip "$RUNNER_TEMP/native-result.zip" --image-archive "$RUNNER_TEMP/provided-al2023.tar" --probe-archive "$RUNNER_TEMP/probe-artifact.zip" --overlay-archive "$RUNNER_TEMP/python-overlay.tar.gz"^[[0m
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2816416Z shell: /usr/bin/bash -e {0}
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2816655Z env:
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2816945Z   INPUT_REVIEW_SHA: 1d17eabe91781c91418e512e39868bb099a21eda882e4075dc583ec1ac597203
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.2817293Z ##[endgroup]
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.4465335Z {"cloud_calls_performed": false, "execution_performed": false, "query_performed": false, "reason": "Refusal:NATIVE_ZIP_FILE_COUNT", "status": "REFUSED"}
+phase-b	Stage reviewed binaries, image, and overlay, then validate Phase B inputs	2026-11-05T15:37:52.4537711Z ##[error]Process completed with exit code 2.

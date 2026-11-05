@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage reviewed Phase B inputs, then run only the existing local fixture orchestrator."""
 from __future__ import annotations
-import argparse, hashlib, importlib.util, json, os, shutil, stat, sys, tempfile, tarfile, zipfile
+import argparse, hashlib, importlib.util, io, json, os, shutil, stat, sys, tempfile, tarfile, zipfile
 from pathlib import Path, PurePosixPath
 
 HERE=Path(__file__).resolve().parent
@@ -54,6 +54,13 @@ NATIVE_RETENTION_SHA="3064f975a85d0d7c6a3970f477908860a5a2df6725432acb6fdc2b3eeb
 NATIVE_TERMINAL_SHA="aa7276d71ad90ea043d6f6265e8839fb11fe3bd994c4977fa392ec6d489434de"
 NATIVE_ZIP_SHA="d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd"
 NATIVE_ZIP_BYTES=111820620
+NATIVE_TAR_SHA="207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c"
+NATIVE_TAR_BYTES=35725785
+NATIVE_TAR_FILE_COUNT=12
+NATIVE_TAR_EXPANDED_BYTES=100666643
+NATIVE_TAR_LEDGER_SHA="15bfcb4c955b0fd3de837f58791248b6a52839b40102421100904f776ebb8f8c"
+NATIVE_ARCHIVE_LAYOUT=HERE/"actual-archive-layouts-v1.json"
+NATIVE_ARCHIVE_LAYOUT_SHA="bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90"
 NATIVE_ZIP_KEY="campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip"
 NATIVE_HELPER_SHA="180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
 NATIVE_HELPER_BYTES=14408488
@@ -161,10 +168,22 @@ def validate_fixed_refs(root:Path,input_review_sha:str,*,require_probe:bool=True
     return review,candidate
 
 def verify_native_control():
+    read_archive_layout()
     meta_path=NATIVE_META_DIR/"metadata.json";ret_path=NATIVE_META_DIR/"retention.json";term_path=NATIVE_META_DIR/"selected/native-output/terminal.json"
     meta,_=read_json(meta_path,NATIVE_METADATA_SHA);ret,_=read_json(ret_path,NATIVE_RETENTION_SHA);term,_=read_json(term_path,NATIVE_TERMINAL_SHA)
     if (meta.get("status"),meta.get("artifact_sha256"),meta.get("artifact_bytes"),meta.get("run_id"),meta.get("artifact_id"))!=("METADATA_EXTRACTED_NOT_QUALIFICATION_ADMISSION",NATIVE_ZIP_SHA,NATIVE_ZIP_BYTES,42029882842,13417555770):
         raise Refusal("NATIVE_METADATA_BINDING")
+    omitted=meta.get("omitted_metadata_entries")
+    nested=meta.get("nested_archive",{})
+    if (meta.get("regular_members_hashed"),meta.get("expanded_member_bytes"),meta.get("ordered_member_ledger_sha256"))!=(NATIVE_TAR_FILE_COUNT,NATIVE_TAR_EXPANDED_BYTES,NATIVE_TAR_LEDGER_SHA):
+        raise Refusal("NATIVE_NESTED_TAR_METADATA")
+    if (nested.get("sha256"),nested.get("bytes"))!=(NATIVE_TAR_SHA,NATIVE_TAR_BYTES):
+        raise Refusal("NATIVE_NESTED_TAR_IDENTITY")
+    if (not isinstance(omitted,list) or len(omitted)!=1
+            or omitted[0].get("path")!="input-verification.json"
+            or omitted[0].get("uncompressed_bytes")!=5282708
+            or omitted[0].get("zip_crc32")!="f9b92f47"):
+        raise Refusal("NATIVE_OUTER_OMITTED_METADATA")
     if (ret.get("status"),ret.get("s3_key"),ret.get("artifact_sha256"),ret.get("artifact_bytes"))!=("PRESERVED_FULL_GET_VERIFIED",NATIVE_ZIP_KEY,NATIVE_ZIP_SHA,NATIVE_ZIP_BYTES):
         raise Refusal("NATIVE_RETENTION_BINDING")
     if ret.get("s3_bucket")!="harsh-lambda-full-v1-356764711652" or ret.get("source_manifest_sha256")!="54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a":
@@ -303,23 +322,127 @@ def _write_stream(src,dest,expected_sha,expected_bytes,expected_mode):
         tmp.unlink(missing_ok=True);raise
     if digest_file(dest)!=(expected_sha,expected_bytes,expected_mode):raise Refusal("STAGE_READBACK")
 
-def extract_reviewed_native_members(zf:zipfile.ZipFile,root:Path,helper_ref:dict,launcher_ref:dict,expected_file_count=12):
+def read_archive_layout():
+    doc,_=read_json(NATIVE_ARCHIVE_LAYOUT,NATIVE_ARCHIVE_LAYOUT_SHA,64*1024)
+    if doc.get("scope")!="ZIP_CENTRAL_DIRECTORY_ONLY_FULL_ARCHIVES_PREVIOUSLY_HASH_VERIFIED":
+        raise Refusal("ARCHIVE_LAYOUT_SCOPE")
+    roles={row.get("role"):row for row in doc.get("archives",[]) if isinstance(row,dict)}
+    native=roles.get("native");probe=roles.get("probe")
+    expected_native={"hosted-native-result-package.json","input-verification.json","hosted-native-result.tar.gz",
+                     "driver-window.json","native-disk-preflight.json","hosted-sdk-headroom.json",
+                     "source.tar.gz","source-response.json"}
+    expected_probe={"hosted-native-result.tar.gz","hosted-native-result-package.json","input-verification.json",
+                    "driver-window.json","native-disk-preflight.json","hosted-sdk-headroom.json","source-response.json"}
+    for role,row,key,names in (("native",native,NATIVE_ZIP_KEY,expected_native),
+                               ("probe",probe,PROBE_ARCHIVE_KEY,expected_probe)):
+        entries=row.get("entries") if isinstance(row,dict) else None
+        if (row is None or row.get("key")!=key or not isinstance(entries,list)
+                or {x.get("path") for x in entries if isinstance(x,dict)}!=names or len(entries)!=len(names)):
+            raise Refusal("ARCHIVE_LAYOUT_BINDING:"+role)
+    return roles
+
+def validate_zip_layout(zf:zipfile.ZipFile,entries,role):
+    infos=zf.infolist()
+    if len(infos)!=len(entries):raise Refusal("ZIP_LAYOUT_ENTRY_COUNT:"+role)
+    safe_zip_names(zf)
+    for info,row in zip(infos,entries):
+        if not isinstance(row,dict):raise Refusal("ZIP_LAYOUT_ROW:"+role)
+        actual_mode=(info.external_attr>>16)&0xffff
+        if info.filename!=row.get("path"):
+            raise Refusal("ZIP_LAYOUT_NAME:"+role)
+        if (info.file_size,info.compress_size,actual_mode,format(info.CRC,"08x"))!=(
+                row.get("bytes"),row.get("compressed_bytes"),row.get("mode"),row.get("crc32")):
+            raise Refusal("ZIP_LAYOUT_METADATA:"+role)
+        if info.flag_bits&1:raise Refusal("ZIP_LAYOUT_ENCRYPTED:"+role)
+    return {info.filename:info for info in infos}
+
+def _read_native_tar(tar_path:Path,root:Path,helper_ref:dict,launcher_ref:dict):
     targets={HELPER_MEMBER:(helper_ref,HELPER_REL),LAUNCHER_MEMBER:(launcher_ref,LAUNCHER_REL)}
-    files=safe_zip_names(zf)
-    if len(files)!=expected_file_count:raise Refusal("NATIVE_ZIP_FILE_COUNT")
-    found={name:(info,mode) for info,name,mode in files}
-    for member,(ref,relative) in targets.items():
-        pair=found.get(member)
-        if pair is None:raise Refusal("NATIVE_ZIP_MEMBER_MISSING")
-        info,mode=pair
-        if (info.file_size,mode)!=(ref["bytes"],ref["mode"]):raise Refusal("NATIVE_ZIP_MEMBER_METADATA")
+    selected={};seen=set();ledger=hashlib.sha256();regular=0;expanded=0;members=0
+    with tarfile.open(tar_path,"r:gz") as tf:
+        for member in tf:
+            members+=1
+            if members>4096:raise Refusal("NATIVE_TAR_MEMBER_CAP")
+            name=member.name[:-1] if member.isdir() and member.name.endswith("/") else member.name
+            if not isinstance(name,str) or not name or "\\" in name or name.startswith("/"):
+                raise Refusal("NATIVE_TAR_PATH")
+            parts=name.split("/")
+            if any(part in ("",".","..") for part in parts) or parts[0]!="native-output":
+                raise Refusal("NATIVE_TAR_PATH")
+            if name in seen:raise Refusal("NATIVE_TAR_DUPLICATE")
+            seen.add(name)
+            if member.isdir():
+                continue
+            if not member.isfile():raise Refusal("NATIVE_TAR_NONREGULAR")
+            regular+=1;expanded+=member.size
+            if regular>NATIVE_TAR_FILE_COUNT or expanded>NATIVE_TAR_EXPANDED_BYTES:
+                raise Refusal("NATIVE_TAR_EXPANSION")
+            stream=tf.extractfile(member)
+            if stream is None:raise Refusal("NATIVE_TAR_UNREADABLE")
+            h=hashlib.sha256();n=0;capture=bytearray() if name in targets else None
+            with stream:
+                for block in iter(lambda:stream.read(CHUNK),b""):
+                    n+=len(block)
+                    if n>member.size:raise Refusal("NATIVE_TAR_MEMBER_OVERFLOW")
+                    h.update(block)
+                    if capture is not None:capture.extend(block)
+            if n!=member.size:raise Refusal("NATIVE_TAR_MEMBER_LENGTH")
+            digest=h.hexdigest()
+            row={"path":name,"bytes":n,"sha256":digest,"mode":member.mode}
+            ledger.update((json.dumps(row,sort_keys=True,separators=(",",":"))+"\n").encode())
+            if name in targets:
+                ref,_=targets[name]
+                if (n,digest,member.mode)!=(ref["bytes"],ref["sha256"],ref["mode"]):
+                    raise Refusal("NATIVE_TAR_TARGET_IDENTITY")
+                selected[name]=bytes(capture)
+    if (regular,expanded,ledger.hexdigest())!=(NATIVE_TAR_FILE_COUNT,NATIVE_TAR_EXPANDED_BYTES,NATIVE_TAR_LEDGER_SHA):
+        raise Refusal("NATIVE_TAR_INTEGRITY")
+    if set(selected)!=set(targets):raise Refusal("NATIVE_TAR_TARGET_MISSING")
+    staged={}
+    for name,(ref,relative) in targets.items():
         dest=ensure_parent(root,relative)
-        with zf.open(info,"r") as src:_write_stream(src,dest,ref["sha256"],ref["bytes"],ref["mode"])
+        with io.BytesIO(selected[name]) as stream:
+            _write_stream(stream,dest,ref["sha256"],ref["bytes"],ref["mode"])
+        check_elf_x86_64(dest)
+        staged[name]=digest_file(dest)
+    return {"status":"NATIVE_ELFS_STAGED_FROM_VERIFIED_NESTED_TAR","tar_sha256":NATIVE_TAR_SHA,
+            "tar_bytes":NATIVE_TAR_BYTES,"regular_members":regular,"expanded_member_bytes":expanded,
+            "ordered_member_ledger_sha256":ledger.hexdigest(),"staged":staged}
+
+def extract_reviewed_native_members(zf:zipfile.ZipFile,root:Path,helper_ref:dict,launcher_ref:dict):
+    roles=read_archive_layout();entries=roles["native"]["entries"]
+    found=validate_zip_layout(zf,entries,"native")
+    package_info=found.get("hosted-native-result-package.json")
+    tar_info=found.get("hosted-native-result.tar.gz")
+    if package_info is None or tar_info is None:raise Refusal("NATIVE_ZIP_REQUIRED_MEMBER")
+    with zf.open(package_info,"r") as stream:
+        raw=stream.read(64*1024+1)
+    if len(raw)>64*1024:raise Refusal("NATIVE_PACKAGE_RECEIPT_SIZE")
+    try:package=json.loads(raw)
+    except Exception as exc:raise Refusal("NATIVE_PACKAGE_RECEIPT_JSON") from exc
+    nested=package.get("archive",{}) if isinstance(package,dict) else {}
+    if (package.get("status")!="PACKAGED" or package.get("lambda_invoked") is not False
+            or nested.get("sha256")!=NATIVE_TAR_SHA or nested.get("bytes")!=NATIVE_TAR_BYTES
+            or tar_info.file_size!=NATIVE_TAR_BYTES):
+        raise Refusal("NATIVE_PACKAGE_RECEIPT_BINDING")
+    with tempfile.TemporaryDirectory(prefix="phaseb-native-tar-") as temp:
+        tar_path=Path(temp)/"hosted-native-result.tar.gz"
+        h=hashlib.sha256();n=0
+        with zf.open(tar_info,"r") as source,tar_path.open("xb") as target:
+            for block in iter(lambda:source.read(CHUNK),b""):
+                n+=len(block)
+                if n>NATIVE_TAR_BYTES:raise Refusal("NATIVE_TAR_COPY_OVERFLOW")
+                h.update(block);target.write(block)
+            target.flush();os.fsync(target.fileno())
+        if (n,h.hexdigest())!=(NATIVE_TAR_BYTES,NATIVE_TAR_SHA):
+            raise Refusal("NATIVE_TAR_ARCHIVE_IDENTITY")
+        result=_read_native_tar(tar_path,root,helper_ref,launcher_ref)
+    return result
 
 def extract_native_zip(zip_path:Path,root:Path,helper_ref:dict,launcher_ref:dict):
     if digest_file(zip_path)[:2]!=(NATIVE_ZIP_SHA,NATIVE_ZIP_BYTES):raise Refusal("NATIVE_ZIP_IDENTITY")
     with zipfile.ZipFile(zip_path,"r") as zf:
-        extract_reviewed_native_members(zf,root,helper_ref,launcher_ref)
+        return extract_reviewed_native_members(zf,root,helper_ref,launcher_ref)
 
 def copy_input(src:Path,root:Path,ref:dict):
     actual=digest_file(src)
@@ -509,6 +632,8 @@ def extract_probe_archive(archive_path:Path,root:Path,probe_ref:dict):
     if digest_file(archive_path)[:2]!=(PROBE_ARTIFACT_SHA,PROBE_ARTIFACT_BYTES):
         raise Refusal("PROBE_ARCHIVE_IDENTITY")
     with zipfile.ZipFile(archive_path,"r") as zf:
+        roles=read_archive_layout()
+        found=validate_zip_layout(zf,roles["probe"]["entries"],"probe")
         files=safe_zip_names(zf)
         if len(files)>128 or sum(info.file_size for info,_,_ in files)>64*1024*1024:
             raise Refusal("PROBE_ZIP_EXPANSION_CAP")

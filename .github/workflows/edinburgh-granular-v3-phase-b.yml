@@ -1,3 +1,4 @@
+# Revision 2: verify actual nested native archive layout before staging.
 name: Candidate Phase B local AL2023 fixture
 on:
   push:

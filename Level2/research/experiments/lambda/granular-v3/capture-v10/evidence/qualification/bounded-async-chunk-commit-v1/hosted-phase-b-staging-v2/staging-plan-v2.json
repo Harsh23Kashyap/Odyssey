@@ -21,6 +21,17 @@
   },
   "native_zip": {
     "bytes": 111820620,
+    "outer_central_directory_layout": {
+      "nested_archive_bytes": 35725785,
+      "nested_archive_path": "hosted-native-result.tar.gz",
+      "nested_archive_sha256": "207ad1cf7531dd4e10d760c1f1925b92500ca583f6ebf3a4dd9c261047b99a7c",
+      "nested_expanded_bytes": 100666643,
+      "nested_ordered_member_ledger_sha256": "15bfcb4c955b0fd3de837f58791248b6a52839b40102421100904f776ebb8f8c",
+      "nested_regular_member_count": 12,
+      "outer_entry_count": 8,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json",
+      "sha256": "bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90"
+    },
     "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip",
     "sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd"
   },
@@ -30,7 +41,8 @@
     "The loader copies the reviewed 26-file frozen source snapshot into the ephemeral hosted checkout root and stages the source tree and exact Python overlay separately.",
     "The overlay archive contains 599 files and 40 directories. Its normalized inventory is used for extraction checks; the staged overlay-files.sha256.json remains the byte-identical original 156215-byte manifest.",
     "The workflow is a noncanonical candidate and remains inactive; exact root input and execution reviews are required before a future run.",
-    "No Lambda or data-query path exists in this candidate. Existing orchestrator caps remain fixed."
+    "No Lambda or data-query path exists in this candidate. Existing orchestrator caps remain fixed.",
+    "The full-archive SHA pins are supplemented by the recorded outer central-directory layout. Native ELFs are extracted only from the nested TAR after its exact inventory ledger verifies."
   ],
   "overlay_archive": {
     "archive_bytes": 22739791,
@@ -72,6 +84,11 @@
     "github_artifact_list_sha256": "ba35ced08bfc4b6d95cd540d1f3abe2cde6924cda9bd2cce1bbb7c0ebdeaf1a7",
     "identity_sha256": "e7c1ac3809021a49ef479604c18e48de71d55fde8968d6b1f83d759fd8d06e89",
     "key": "campaigns/lambda-granular-v3-capture-r10/qualification/synthetic-probe-results/run-42042236120/artifact-13424251208.zip",
+    "outer_central_directory_layout": {
+      "outer_entry_count": 7,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json",
+      "sha256": "bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90"
+    },
     "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/probe-artifact-identity.json",
     "retention_path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/artifact-retention-v1.json",
     "retention_sha256": "0fe2929941cd6e941a529d9bdfde160abcc1d56a1dd1a058e9ef7172412e6823"
