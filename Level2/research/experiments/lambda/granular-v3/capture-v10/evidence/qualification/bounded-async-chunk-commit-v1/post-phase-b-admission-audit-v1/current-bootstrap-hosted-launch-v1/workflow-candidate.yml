@@ -1,3 +1,4 @@
+# Revision 2: include all committed reviewed fixture/reference dependencies.
 name: Current native worker local qualification
 on:
   push:

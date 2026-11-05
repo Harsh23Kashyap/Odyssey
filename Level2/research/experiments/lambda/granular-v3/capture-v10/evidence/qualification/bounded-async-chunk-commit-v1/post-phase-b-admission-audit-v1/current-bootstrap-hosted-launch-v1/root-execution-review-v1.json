@@ -57,9 +57,9 @@
       "sha256": "098424f575b6a1bc29235920140574cb3eb8e47d34e1d1284bcebb3b27cd7ef3"
     },
     {
-      "bytes": 8535,
+      "bytes": 8612,
       "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml",
-      "sha256": "3e7c2b255dd8acab1f4483bb4e598ed7f7e47bf5f1b9138aa2c2c7197a080134"
+      "sha256": "ea850f48eb669c33088e1dedb540dfea9b4ba9f5d8ec16b1319fed5bac2dd16b"
     },
     {
       "bytes": 6702,
@@ -134,6 +134,9 @@
   "native_package_archive_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
   "native_result_archive_sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd",
   "overlay_archive_sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12",
+  "previous_review_sha256": "bf1066bfe4aeda82d60427ea1eb42bc3c75b4671be05c729f0691f6b17a47982",
+  "prior_run_id": 42085879356,
+  "prior_run_query_executed": false,
   "required_runtime_paths": [
     "evidence/build/manifest.json",
     "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
@@ -157,6 +160,7 @@
   "result_threshold_semantics": "Observed termination threshold; any polling overshoot remains retained and invalidates success.",
   "runner_sha256": "472c02fa561449c6bd536d2e52a3dcd4e2591ea59908513aa8997b1e1d1775a5",
   "runner_timeout_seconds": 1200,
+  "runtime_source_verified_at_head": "d9a480ca5210ead75fa32748121376575f3be3a6",
   "schema": "current-native-bootstrap-execution-review-v1",
   "scope": "LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY",
   "sf1_input_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
@@ -164,6 +168,6 @@
   "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
   "status": "ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP",
   "superseded_unactivated_review_sha256": "ae32ac6cfff572702f58f2322be35d2545ce5250bddb23450e206bdc6444025b",
-  "utc": "2026-11-05T18:32:43.451679+00:00",
-  "workflow_sha256": "3e7c2b255dd8acab1f4483bb4e598ed7f7e47bf5f1b9138aa2c2c7197a080134"
+  "utc": "2026-11-05T18:39:08.784617+00:00",
+  "workflow_sha256": "ea850f48eb669c33088e1dedb540dfea9b4ba9f5d8ec16b1319fed5bac2dd16b"
 }
