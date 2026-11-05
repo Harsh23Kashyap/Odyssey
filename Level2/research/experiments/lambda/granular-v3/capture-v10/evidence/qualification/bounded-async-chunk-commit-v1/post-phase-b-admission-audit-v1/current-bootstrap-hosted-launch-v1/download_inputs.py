@@ -50,7 +50,7 @@ def download(stage,manifest):
   if result.returncode:raise ValueError("SCOPED_INPUT_DOWNLOAD_FAILED:"+row["filename"])
   if target.stat().st_size!=row["bytes"] or digest(target)!=row["sha256"]:
    raise ValueError("INPUT_FULL_SHA_MISMATCH:"+row["filename"])
-  observed.append({k:row[k] for k in ("filename","bytes","sha256","key")})
+  observed.append({**{k:row[k] for k in ("filename","bytes","sha256","key")},"expected_etag":row["etag"]})
  proof={"status":"FIVE_FULL_INPUTS_VERIFIED_NOT_EXECUTED","objects":observed,
   "manifest_sha256":digest(manifest),"url_values_persisted":False,"lambda_invoked":False}
  (stage/"download-proof.json").write_text(json.dumps(proof,indent=2)+"\n")

@@ -1,0 +1,144 @@
+{
+  "campaign_admission": false,
+  "category_plan": {
+    "actual_bootstrap_full_trace": "FRESH_CURRENT_BINARY_RUN_REQUIRED",
+    "archive_identity": {
+      "status": "CURRENT_ARTIFACT_IDENTITIES_REUSABLE_AS_INPUT_PROOFS; revalidate staged archives and cross-bind current ELFs"
+    },
+    "failure_teardown": "FRESH_CURRENT_BINARY_RUN_REQUIRED",
+    "fresh_controls": "FRESH_CURRENT_BINARY_RUN_REQUIRED",
+    "producer_wait": "FRESH_CURRENT_BINARY_RUN_REQUIRED",
+    "warm_trace_off": "FRESH_CURRENT_BINARY_RUN_REQUIRED",
+    "warm_trace_on": "FRESH_CURRENT_BINARY_RUN_REQUIRED",
+    "whole_memory_scope": "FRESH_CURRENT_BINARY_RUN_REQUIRED"
+  },
+  "execution_allowed": false,
+  "fixture": {
+    "cell_id": "Q6-sf1-m1769-n2",
+    "container_runtime_sha256": "a40e99ed6a2a74822d45283dab9800f917287a724380e7b78ed7407ac1a2aec6",
+    "container_runtime_template": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/full_bootstrap_container-runtime-v4.py",
+    "docker_image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "input_bytes": 231669547,
+    "input_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+    "reference_path": "evidence/references/Q6-SF1.json",
+    "reference_sha256": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173",
+    "template": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py",
+    "template_sha256": "1f6191087e83f62af6350bfae9282654a91419b458d945f7886d334f88ebcd8a"
+  },
+  "hosted_limits": {
+    "bootstrap_container_timeout_seconds": 600,
+    "container_cpus": 2,
+    "container_memory_bytes": 805306368,
+    "container_pids_limit": 96,
+    "container_swap_bytes": 805306368,
+    "download_deadline_seconds": 300,
+    "helper_rlimit_as_bytes": 41943040,
+    "minimum_free_disk_bytes": 3221225472,
+    "network": "none",
+    "result_bytes_cap": 134217728,
+    "runner_deadline_seconds": 1200
+  },
+  "input_objects": [
+    {
+      "bytes": 111820620,
+      "etag": "\"f3fb1c28dfc71996019b4534c997ccdf\"",
+      "filename": "native-result.zip",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-results/run-42029882842/artifact-13417555770.zip",
+      "secret": "PHASE_B_NATIVE_RESULT_READ_URL",
+      "sha256": "d4ca8ba0c46015091c524c84b89859d85eae32ffc6013d47b5ae98fa8f18f5bd"
+    },
+    {
+      "bytes": 35681860,
+      "etag": "\"e0908844a81b30d6b2fa1cdd2195f817\"",
+      "filename": "native-package.zip",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-packages/run-42070439729/artifact-13435447109.zip",
+      "secret": "PHASE_B_NATIVE_PACKAGE_READ_URL",
+      "sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821"
+    },
+    {
+      "bytes": 120753664,
+      "etag": "\"968c98bc504de51439e04259c930e37d\"",
+      "filename": "image.tar",
+      "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "secret": "PHASE_B_IMAGE_READ_URL",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+    },
+    {
+      "bytes": 22739791,
+      "etag": "\"9324e7139354f9d8f26cadcf6deb3081\"",
+      "filename": "overlay.tar.gz",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "overlay_file_bytes": 61195800,
+      "overlay_files": 599,
+      "overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+      "secret": "PHASE_B_OVERLAY_ARCHIVE_READ_URL",
+      "sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12"
+    },
+    {
+      "bytes": 231669547,
+      "etag": "\"4f5e695852ce75e3f104686752261beb-28\"",
+      "filename": "sf1-lineitem.parquet",
+      "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+      "secret": "PHASE_B_SF1_LINEITEM_READ_URL",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"
+    }
+  ],
+  "lambda_invoked": false,
+  "native_roles": [
+    {
+      "bytes": 86187096,
+      "mode": 493,
+      "package": "worker.zip",
+      "path": "native-output/lambda/bootstrap/bootstrap",
+      "role": "bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    {
+      "bytes": 14408488,
+      "mode": 493,
+      "package": "telemetry-layer.zip",
+      "path": "native-output/lambda/telemetry-extension/bootstrap",
+      "role": "telemetry-extension",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    {
+      "bytes": 23632,
+      "mode": 493,
+      "package": "telemetry-layer.zip",
+      "path": "native-output/telemetry-limit-launcher",
+      "role": "telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  ],
+  "output_dir": "results",
+  "packages": {
+    "telemetry-layer.zip": {
+      "bytes": 5855993,
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "worker.zip": {
+      "bytes": 29822158,
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  },
+  "root_review_contract": {
+    "campaign_admission": false,
+    "execution_allowed": true,
+    "lambda_invoked": false,
+    "schema": "current-native-bootstrap-execution-review-v1",
+    "scope": "LOCAL_ACTUAL_BOOTSTRAP_FULL_TRACE_ONLY",
+    "status": "ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP"
+  },
+  "schema": "current-native-bootstrap-inputs-v1",
+  "scope": "Hosted Linux local-mock Q6 full-bootstrap/full-trace correctness only; telemetry memory allocation ownership remains the 16MiB worker heap plus 40MiB helper RLIMIT_AS inside the 768MiB application container cap.",
+  "source_freeze": {
+    "build_manifest_path": "evidence/build/manifest.json",
+    "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+    "sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+    "source_bundle_bytes": 40271666,
+    "source_bundle_expected_sha256": "aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337",
+    "source_bundle_file_count": 130
+  },
+  "status": "CANDIDATE_NOT_ROOT_REVIEWED_NOT_EXECUTED"
+}

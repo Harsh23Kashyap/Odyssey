@@ -6,7 +6,7 @@ spec=importlib.util.spec_from_file_location("downloader",Path(__file__).with_nam
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class DownloadTests(unittest.TestCase):
  def fixture(self,root):
-  rows=[{"filename":n,"bytes":1,"sha256":hashlib.sha256(b"x").hexdigest(),"secret":"URL"+str(i),"key":"key"+str(i)} for i,n in enumerate(sorted(m.NAMES))]
+  rows=[{"filename":n,"bytes":1,"sha256":hashlib.sha256(b"x").hexdigest(),"secret":"URL"+str(i),"key":"key"+str(i),"etag":"expected-etag"+str(i)} for i,n in enumerate(sorted(m.NAMES))]
   doc={"objects":rows,"total_bytes":5};p=root/"inputs.json";p.write_text(json.dumps(doc))
   return p,rows
  def fake(self,args,**kwargs):
@@ -19,7 +19,7 @@ class DownloadTests(unittest.TestCase):
    root=Path(d);p,rows=self.fixture(root)
    with patch.dict(os.environ,{**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake):
     out=m.download(root/"stage",p)
-   self.assertEqual(len(out["objects"]),5);self.assertNotIn("private",(root/"stage/download-proof.json").read_text())
+   self.assertEqual(len(out["objects"]),5);self.assertEqual([x["expected_etag"] for x in out["objects"]],[x["etag"] for x in rows]);self.assertTrue(all("etag" not in x for x in out["objects"]));self.assertNotIn("private",(root/"stage/download-proof.json").read_text())
  def test_missing_url_fails_before_destination(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);p,rows=self.fixture(root)

@@ -1,0 +1,42 @@
+--- before/download_inputs.py
++++ after/download_inputs.py
+@@ -50,7 +50,7 @@
+   if result.returncode:raise ValueError("SCOPED_INPUT_DOWNLOAD_FAILED:"+row["filename"])
+   if target.stat().st_size!=row["bytes"] or digest(target)!=row["sha256"]:
+    raise ValueError("INPUT_FULL_SHA_MISMATCH:"+row["filename"])
+-  observed.append({k:row[k] for k in ("filename","bytes","sha256","key")})
++  observed.append({**{k:row[k] for k in ("filename","bytes","sha256","key")},"expected_etag":row["etag"]})
+  proof={"status":"FIVE_FULL_INPUTS_VERIFIED_NOT_EXECUTED","objects":observed,
+   "manifest_sha256":digest(manifest),"url_values_persisted":False,"lambda_invoked":False}
+  (stage/"download-proof.json").write_text(json.dumps(proof,indent=2)+"\n")
+--- before/test_download_inputs.py
++++ after/test_download_inputs.py
+@@ -6,7 +6,7 @@
+ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ class DownloadTests(unittest.TestCase):
+  def fixture(self,root):
+-  rows=[{"filename":n,"bytes":1,"sha256":hashlib.sha256(b"x").hexdigest(),"secret":"URL"+str(i),"key":"key"+str(i)} for i,n in enumerate(sorted(m.NAMES))]
++  rows=[{"filename":n,"bytes":1,"sha256":hashlib.sha256(b"x").hexdigest(),"secret":"URL"+str(i),"key":"key"+str(i),"etag":"expected-etag"+str(i)} for i,n in enumerate(sorted(m.NAMES))]
+   doc={"objects":rows,"total_bytes":5};p=root/"inputs.json";p.write_text(json.dumps(doc))
+   return p,rows
+  def fake(self,args,**kwargs):
+@@ -19,7 +19,7 @@
+    root=Path(d);p,rows=self.fixture(root)
+    with patch.dict(os.environ,{**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake):
+     out=m.download(root/"stage",p)
+-   self.assertEqual(len(out["objects"]),5);self.assertNotIn("private",(root/"stage/download-proof.json").read_text())
++   self.assertEqual(len(out["objects"]),5);self.assertEqual([x["expected_etag"] for x in out["objects"]],[x["etag"] for x in rows]);self.assertTrue(all("etag" not in x for x in out["objects"]));self.assertNotIn("private",(root/"stage/download-proof.json").read_text())
+  def test_missing_url_fails_before_destination(self):
+   with tempfile.TemporaryDirectory() as d:
+    root=Path(d);p,rows=self.fixture(root)
+--- before/run_current_bootstrap.py
++++ after/run_current_bootstrap.py
+@@ -46,7 +46,7 @@
+         name=r.get("filename")
+         if name not in expected or name in seen: raise SystemExit("DOWNLOAD_PROOF_DUPLICATE_OR_UNKNOWN")
+         p=expected[name]
+-        if any(r.get(k)!=p.get(k) for k in ("filename","bytes","sha256","etag","key")): raise SystemExit("DOWNLOAD_PROOF_BINDING_REFUSED")
++        if any(r.get(k)!=p.get(k) for k in ("filename","bytes","sha256","key")) or r.get("expected_etag")!=p.get("etag"): raise SystemExit("DOWNLOAD_PROOF_BINDING_REFUSED")
+         pin(stage/"incoming"/name,p); seen.add(name)
+     if seen!=set(expected): raise SystemExit("DOWNLOAD_PROOF_INCOMPLETE")
+     incoming=stage/"incoming"
