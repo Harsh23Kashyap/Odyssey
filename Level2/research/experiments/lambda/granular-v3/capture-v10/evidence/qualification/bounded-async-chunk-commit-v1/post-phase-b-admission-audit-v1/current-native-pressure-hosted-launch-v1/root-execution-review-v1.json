@@ -100,9 +100,9 @@
       "sha256": "0ee33c0585ed892e8be4a5e3081ae803ca7ad45ac5e5489c3a6748aa52e2e5a3"
     },
     {
-      "bytes": 15802,
+      "bytes": 16394,
       "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v1/run_hosted_pressure.py",
-      "sha256": "4f24f123be42e23d9432478712390287b9f1b7a9dec339c45d4aada91fd3b92d"
+      "sha256": "0ca977f68feaa6ac83babca62e7772fe25eb8ef6e99e966d92097589286bf7ee"
     },
     {
       "bytes": 638,
@@ -251,6 +251,8 @@
     "pids": 96,
     "tmpfs_bytes": 100663296
   },
+  "permission_repair_regression_receipt": "45820ae70526453780da22c1bd9128db",
+  "prior_permission_failure_run": 42097882970,
   "prior_preflight_failure_run": 42097560047,
   "raw_results_threshold_bytes": 536870912,
   "regression_receipt": "a9f94926ce7944d1a1dc7581731f2b73",
@@ -265,5 +267,5 @@
     "total_bytes": 67108864,
     "worker_fixed_bytes": 16777216
   },
-  "workflow_sha256": "6ecd8ba4900a3f33baa7fea12287b4dfea0ef49eed5c967ed41ef2f84763fd7c"
+  "workflow_sha256": "5c7253c5a9b7b696bdccd763f0d76800fb08f3ae06ed34df39e1af86d3f6a6d5"
 }

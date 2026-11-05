@@ -10,6 +10,20 @@ class HostedPressureTests(unittest.TestCase):
    self.assertIn(x,argv)
   self.assertIn("--name",argv);self.assertNotIn("--rm",argv);self.assertIn("/results:/results:rw",argv)
   self.assertEqual(argv[argv.index("--timeout-seconds")+1],"120")
+ def test_container_identity_matches_host_ownership_without_permission_weakening(self):
+  import os,stat
+  with patch.object(m.os,"getuid",return_value=1001),patch.object(m.os,"getgid",return_value=1001):
+   argv=m.docker_base(Path("/stage"),Path("/source"),Path("/results"),Path("/recipe"),Path("binding-plan-v1.json"),Path("/tls"),"container")
+  self.assertEqual(argv[argv.index("--user")+1],"1001:1001")
+  self.assertEqual(argv[argv.index("--workdir")+1],"/tmp")
+  with tempfile.TemporaryDirectory() as d:
+   stage=Path(d)/"stage";stage.mkdir(mode=0o700);key=stage/"key.pem";key.write_bytes(b"test-key");key.chmod(0o600)
+   argv=m.docker_base(stage,stage,stage,stage,Path("binding-plan-v1.json"),stage,"container")
+   self.assertEqual(argv[argv.index("--user")+1],str(stage.stat().st_uid)+":"+str(stage.stat().st_gid))
+   self.assertEqual(stat.S_IMODE(stage.stat().st_mode),0o700);self.assertEqual(stat.S_IMODE(key.stat().st_mode),0o600)
+  src=(HERE/"run_hosted_pressure.py").read_text()
+  self.assertIn("CONTAINER_HOST_UID_GID_BINDING",src)
+  self.assertIn('"observed_uid":ids["Uid"]',src);self.assertIn('"observed_gid":ids["Gid"]',src)
  def test_input_set_uses_probe_not_query_data_and_exact_total(self):
   doc=json.loads((HERE/"download-inputs.json").read_text())
   self.assertEqual(len(doc["objects"]),5);self.assertEqual(doc["total_bytes"],sum(x["bytes"] for x in doc["objects"]))

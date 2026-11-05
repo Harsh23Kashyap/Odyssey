@@ -25,7 +25,7 @@ def stage_probe(archive,destination,stage_helper):
  return result
 def docker_base(stage,source,result_parent,qualification,binding,tls,container_name,supplemental=None):
  return ["sudo","-n","docker","run","--name",container_name,"--init","--network=none","--read-only","--memory=768m","--memory-swap=768m","--cpus=2","--pids-limit=96",
- "--tmpfs","/tmp:rw,nosuid,nodev,size=96m,mode=1777","--cap-drop=ALL","--security-opt=no-new-privileges","--add-host","sandbox.localdomain:127.0.0.1",
+ "--tmpfs","/tmp:rw,nosuid,nodev,size=96m,mode=1777","--cap-drop=ALL","--security-opt=no-new-privileges","--user",str(os.getuid())+":"+str(os.getgid()),"--workdir","/tmp","--add-host","sandbox.localdomain:127.0.0.1",
  "--entrypoint","/var/lang/bin/python3.12","--env","QUALIFICATION_DEFAULT_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt","--env","PYTHONDONTWRITEBYTECODE=1","--env","PYTHONPATH=/source/python","--env","QUALIFICATION_CONTAINER_IMAGE="+IMAGE,
  "--env","QUALIFICATION_TLS_CERTIFICATE=/tls/cert.pem","--env","QUALIFICATION_TLS_PRIVATE_KEY=/tls/key.pem","--env","QUALIFICATION_TLS_SETUP_RECEIPT=/tls/setup.json",
  "--volume",str(stage)+":/stage:ro","--volume",str(source)+":/source:ro","--volume",str(qualification)+":/qualification:ro","--volume",str(tls)+":/tls:ro",
@@ -134,13 +134,16 @@ def execute(root,work,output,scenario,review_path,review_sha):
      hoststat=matrix._read_proc_stat(Path("/proc")/str(pid)/"stat",pid)
      raw=run_command(["sudo","-n","docker","exec",container_name,"/bin/cat","/proc/1/stat"],5).stdout.decode()
      inside=matrix._parse_proc_stat(raw,1)
+     identity_status=run_command(["sudo","-n","docker","exec",container_name,"/bin/cat","/proc/1/status"],5).stdout.decode()
+     ids={line.split(":",1)[0]:[int(x) for x in line.split(":",1)[1].split()] for line in identity_status.splitlines() if line.startswith(("Uid:","Gid:"))}
+     need(ids.get("Uid")==[os.getuid()]*4 and ids.get("Gid")==[os.getgid()]*4,"CONTAINER_HOST_UID_GID_BINDING")
      cgraw=run_command(["sudo","-n","docker","exec",container_name,"/bin/cat","/sys/fs/cgroup/memory.max","/sys/fs/cgroup/memory.swap.max","/sys/fs/cgroup/pids.max","/sys/fs/cgroup/cpu.max"],5).stdout.decode().splitlines()
      need(len(cgraw)==4,"CGROUP_V2_OBSERVATION")
      cgroup=dict(zip(("memory.max","memory.swap.max","pids.max","cpu.max"),cgraw))
      cpu=cgroup["cpu.max"].split()
      need(cgroup["memory.max"]=="805306368" and cgroup["memory.swap.max"]=="0" and cgroup["pids.max"]=="96" and len(cpu)==2 and cpu[0]!="max" and int(cpu[0])==2*int(cpu[1]),"CGROUP_HOSTING_ALLOWANCE")
      captured.update({"host_pid":pid,"host_start_ticks":hoststat["starttime"],"container_pid":1,
-       "container_start_ticks":inside["starttime"],"container_id":info["Id"],"image_id":info["Image"],"hosting_allowance":{"memory":info["HostConfig"]["Memory"],"memory_swap":info["HostConfig"]["MemorySwap"],"nano_cpus":info["HostConfig"]["NanoCpus"],"pids_limit":info["HostConfig"]["PidsLimit"],"tmpfs":info["HostConfig"].get("Tmpfs")},"observed_cgroup_v2":cgroup})
+       "container_start_ticks":inside["starttime"],"container_id":info["Id"],"image_id":info["Image"],"configured_user":info["Config"].get("User"),"observed_uid":ids["Uid"],"observed_gid":ids["Gid"],"hosting_allowance":{"memory":info["HostConfig"]["Memory"],"memory_swap":info["HostConfig"]["MemorySwap"],"nano_cpus":info["HostConfig"]["NanoCpus"],"pids_limit":info["HostConfig"]["PidsLimit"],"tmpfs":info["HostConfig"].get("Tmpfs")},"observed_cgroup_v2":cgroup})
     total=sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
     if total>512*1024**2:
      watch_errors.append("RAW_RESULT_512_MIB_THRESHOLD")
@@ -165,7 +168,7 @@ def execute(root,work,output,scenario,review_path,review_sha):
       "job_id":os.environ["GITHUB_JOB"]+":"+scenario,"job_name":os.environ["GITHUB_JOB"],"matrix_scenario":scenario,
       "workflow_ref":os.environ["GITHUB_WORKFLOW_REF"],"sha":os.environ["GITHUB_SHA"]},
     "host":{"os":platform.system(),"arch":platform.machine(),"boot_id":Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
-      "controller_pid":os.getpid(),"controller_start_ticks":hoststat["starttime"]},"container":captured,
+      "controller_pid":os.getpid(),"controller_start_ticks":hoststat["starttime"],"uid":os.getuid(),"gid":os.getgid()},"container":captured,
     "inputs":{"source_freeze_sha256":stager.FREEZE_SHA,"build_manifest_sha256":stager.BUILD_SHA,
       "worker_sha256":observed_binaries["worker"],"worker_package_sha256":observed_worker_package,"helper_sha256":observed_binaries["helper"],
       "launcher_sha256":observed_binaries["launcher"],"probe_sha256":observed_binaries["probe"]},
