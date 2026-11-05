@@ -1,0 +1,1355 @@
+{
+  "artifact_bytes": 78968231,
+  "artifact_id": 13433480090,
+  "artifact_name": "phase-b-local-fixture-42063855841",
+  "artifact_sha256": "a9d993dbe8cc5c9bf7e777c43611d5dd4dd481dce6979b4447a6e9de7ef4a124",
+  "campaign_admission": false,
+  "head_sha": "0825d4f7fa33ddbb184bf4c811ffd8d612796589",
+  "lambda_invoked": false,
+  "member_count": 181,
+  "members": [
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "container-cleanup.stderr.log",
+      "selected_path": "selected/00000-container-cleanup.stderr.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 45,
+      "compressed_bytes": 45,
+      "crc32": "e9457290",
+      "path": "container-cleanup.stdout.log",
+      "selected_path": "selected/00001-container-cleanup.stdout.log",
+      "selection": "SAVED",
+      "sha256": "1b3c751c1bef7aacaa67b7e69dcee794ba7fa898ac6228d16a273f61adfe69c5"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "container.stderr.log",
+      "selected_path": "selected/00002-container.stderr.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 293465,
+      "compressed_bytes": 293465,
+      "crc32": "46cfe170",
+      "path": "container.stdout.log",
+      "selected_path": "selected/00003-container.stdout.log",
+      "selection": "SAVED",
+      "sha256": "bcb514ab1b564c7199c534ce34a24fcc574ec914db8d874a2903927641b9a751"
+    },
+    {
+      "bytes": 103,
+      "compressed_bytes": 103,
+      "crc32": "f16edef3",
+      "path": "healthy/certificate-generation.stderr.log",
+      "selected_path": "selected/00004-certificate-generation.stderr.log",
+      "selection": "SAVED",
+      "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55"
+    },
+    {
+      "bytes": 269138,
+      "compressed_bytes": 269138,
+      "crc32": "33d54866",
+      "path": "healthy/evidence.json",
+      "selected_path": "selected/00005-evidence.json",
+      "selection": "SAVED",
+      "sha256": "fc0fbcbaf5f7d0cf5f41bbc5b74ef28dd15fa7098d1a2c15ad4893e29ea480a2"
+    },
+    {
+      "bytes": 1851,
+      "compressed_bytes": 1851,
+      "crc32": "1ddab363",
+      "path": "healthy/extension.stderr.log",
+      "selected_path": "selected/00006-extension.stderr.log",
+      "selection": "SAVED",
+      "sha256": "bd85d29a0ec840fac6e9ab847c7cafb6a97c2fd248051307ea455ad6112093ff"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "healthy/extension.stdout.log",
+      "selected_path": "selected/00007-extension.stdout.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "healthy/probe.stderr.log",
+      "selected_path": "selected/00008-probe.stderr.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16881,
+      "compressed_bytes": 16881,
+      "crc32": "71e41bd4",
+      "path": "healthy/probe.stdout.log",
+      "selected_path": "selected/00009-probe.stdout.log",
+      "selection": "SAVED",
+      "sha256": "0bd4fe7e2a13aed18747e8b5026320205ae1568c8b69c9b3ebfd4b1583ab1532"
+    },
+    {
+      "bytes": 1176,
+      "compressed_bytes": 1176,
+      "crc32": "5cc9a99a",
+      "path": "healthy/public-certificate.pem",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 11416840,
+      "compressed_bytes": 11416840,
+      "crc32": "b22686da",
+      "path": "healthy/remote-trace-probe.bin",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 269138,
+      "compressed_bytes": 269138,
+      "crc32": "33d54866",
+      "path": "healthy/report.json",
+      "selected_path": "selected/00012-report.json",
+      "selection": "SAVED",
+      "sha256": "fc0fbcbaf5f7d0cf5f41bbc5b74ef28dd15fa7098d1a2c15ad4893e29ea480a2"
+    },
+    {
+      "bytes": 119755,
+      "compressed_bytes": 119755,
+      "crc32": "56cac5f0",
+      "path": "healthy/source-snapshot/Cargo.lock",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2473,
+      "compressed_bytes": 2473,
+      "crc32": "0394fcba",
+      "path": "healthy/source-snapshot/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 7265,
+      "compressed_bytes": 7265,
+      "crc32": "78d4e2f5",
+      "path": "healthy/source-snapshot/candidate/probe/src/bin/remote_trace_probe.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 521,
+      "compressed_bytes": 521,
+      "crc32": "4e3c10ae",
+      "path": "healthy/source-snapshot/crates/granular-trace/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 182263,
+      "compressed_bytes": 182263,
+      "crc32": "96f9623a",
+      "path": "healthy/source-snapshot/crates/granular-trace/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 109,
+      "compressed_bytes": 109,
+      "crc32": "1f2db4c6",
+      "path": "healthy/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 36732,
+      "compressed_bytes": 36732,
+      "crc32": "a9c65c29",
+      "path": "healthy/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 147,
+      "compressed_bytes": 147,
+      "crc32": "d286f11c",
+      "path": "healthy/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 35967,
+      "compressed_bytes": 35967,
+      "crc32": "b15a3815",
+      "path": "healthy/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 17402,
+      "compressed_bytes": 17402,
+      "crc32": "6ce01dd6",
+      "path": "healthy/source-snapshot/python/actions.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 34507,
+      "compressed_bytes": 34507,
+      "crc32": "40535159",
+      "path": "healthy/source-snapshot/python/exporter_memory_fixture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 20914,
+      "compressed_bytes": 20914,
+      "crc32": "3d34a22d",
+      "path": "healthy/source-snapshot/python/helper_capture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 49916,
+      "compressed_bytes": 49916,
+      "crc32": "eb73df31",
+      "path": "healthy/source-snapshot/python/remote_trace_protocol_fixture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 93515,
+      "compressed_bytes": 93515,
+      "crc32": "8fd8a2bd",
+      "path": "healthy/source-snapshot/src/bin/remote_trace_session.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 68783,
+      "compressed_bytes": 68783,
+      "crc32": "683b4262",
+      "path": "healthy/source-snapshot/src/bin/telemetry_extension.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 18297,
+      "compressed_bytes": 18297,
+      "crc32": "769dee2f",
+      "path": "healthy/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1343,
+      "compressed_bytes": 1343,
+      "crc32": "1e43e454",
+      "path": "healthy/source-snapshot/src/bin/telemetry_extension_main.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 10341,
+      "compressed_bytes": 10341,
+      "crc32": "5a148d1f",
+      "path": "healthy/source-snapshot/src/bin/telemetry_limit_launcher.c",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 6780,
+      "compressed_bytes": 6780,
+      "crc32": "9e514f2f",
+      "path": "healthy/source-snapshot/src/bin/telemetry_process_limit.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 41773,
+      "compressed_bytes": 41773,
+      "crc32": "26274bab",
+      "path": "healthy/source-snapshot/src/bin/worker_remote_trace.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 33507,
+      "compressed_bytes": 33507,
+      "crc32": "163fe6a3",
+      "path": "healthy/source-snapshot/src/collector_s3.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 55719,
+      "compressed_bytes": 55719,
+      "crc32": "11563808",
+      "path": "healthy/source-snapshot/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 29191,
+      "compressed_bytes": 29191,
+      "crc32": "cbd76536",
+      "path": "healthy/source-snapshot/src/resources/target_process.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 39849,
+      "compressed_bytes": 39849,
+      "crc32": "c62e5408",
+      "path": "healthy/source-snapshot/src/resources.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 74431,
+      "compressed_bytes": 74431,
+      "crc32": "801b74b8",
+      "path": "healthy/source-snapshot/src/s3.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1176,
+      "compressed_bytes": 1176,
+      "crc32": "a77f7fe8",
+      "path": "healthy/source-snapshot/src/telemetry_allocations.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 61388,
+      "compressed_bytes": 61388,
+      "crc32": "403c3d82",
+      "path": "healthy/source-snapshot/src/worker_chunk_ipc.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 6163,
+      "compressed_bytes": 6163,
+      "crc32": "e03aefda",
+      "path": "healthy/surviving-workspace/correlations/fixture-remote-attempt-1-r2.extension-artifact-acks.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 5992,
+      "compressed_bytes": 5992,
+      "crc32": "14bfe3de",
+      "path": "healthy/surviving-workspace/correlations/fixture-remote-attempt-1.extension-artifact-acks.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8292,
+      "compressed_bytes": 8292,
+      "crc32": "a55a98fe",
+      "path": "healthy/surviving-workspace/correlations/fixture-remote-request-1-r2.helper-capture.json",
+      "selected_path": "selected/00042-fixture-remote-request-1-r2.helper-capture.json",
+      "selection": "SAVED",
+      "sha256": "5241cc7f5736f6fcd6d06c32faf279ddb27eff17dfaf1c9738cf0e199bd9ce40"
+    },
+    {
+      "bytes": 91,
+      "compressed_bytes": 91,
+      "crc32": "394b0977",
+      "path": "healthy/surviving-workspace/correlations/fixture-remote-request-1-r2.json",
+      "selected_path": "selected/00043-fixture-remote-request-1-r2.json",
+      "selection": "SAVED",
+      "sha256": "f0545a7290ab67c5fd151bf9e827c394fd0493dc7b6f2d6b79fa7db6998e19c8"
+    },
+    {
+      "bytes": 8086,
+      "compressed_bytes": 8086,
+      "crc32": "e2babc9a",
+      "path": "healthy/surviving-workspace/correlations/fixture-remote-request-1.helper-capture.json",
+      "selected_path": "selected/00044-fixture-remote-request-1.helper-capture.json",
+      "selection": "SAVED",
+      "sha256": "850750356a82626559167fa19aa88a5b12822309f507e5c594c65d802f9cf0e3"
+    },
+    {
+      "bytes": 83,
+      "compressed_bytes": 83,
+      "crc32": "cb0421bf",
+      "path": "healthy/surviving-workspace/correlations/fixture-remote-request-1.json",
+      "selected_path": "selected/00045-fixture-remote-request-1.json",
+      "selection": "SAVED",
+      "sha256": "e13f777481c6a4f7299bb666a17a108246b1160cc922378e760fa32eafa0b725"
+    },
+    {
+      "bytes": 14408488,
+      "compressed_bytes": 14408488,
+      "crc32": "db799f5a",
+      "path": "healthy/telemetry-extension.bin",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 735,
+      "compressed_bytes": 735,
+      "crc32": "811f21ea",
+      "path": "healthy/uploaded-objects/object-0001.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4194264,
+      "compressed_bytes": 4194264,
+      "crc32": "075ff808",
+      "path": "healthy/uploaded-objects/object-0002.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 946,
+      "compressed_bytes": 946,
+      "crc32": "018c2f58",
+      "path": "healthy/uploaded-objects/object-0003.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4194264,
+      "compressed_bytes": 4194264,
+      "crc32": "5ae958c1",
+      "path": "healthy/uploaded-objects/object-0004.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 411496,
+      "compressed_bytes": 411496,
+      "crc32": "8584f073",
+      "path": "healthy/uploaded-objects/object-0005.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8373,
+      "compressed_bytes": 8373,
+      "crc32": "0499a041",
+      "path": "healthy/uploaded-objects/object-0006.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 597,
+      "compressed_bytes": 597,
+      "crc32": "b8e348a1",
+      "path": "healthy/uploaded-objects/object-0007.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2307,
+      "compressed_bytes": 2307,
+      "crc32": "4c79d44f",
+      "path": "healthy/uploaded-objects/object-0008.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 3967,
+      "compressed_bytes": 3967,
+      "crc32": "dbaf4179",
+      "path": "healthy/uploaded-objects/object-0009.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2253,
+      "compressed_bytes": 2253,
+      "crc32": "01fc950a",
+      "path": "healthy/uploaded-objects/object-0010.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4080,
+      "compressed_bytes": 4080,
+      "crc32": "510e10cf",
+      "path": "healthy/uploaded-objects/object-0011.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 739,
+      "compressed_bytes": 739,
+      "crc32": "ce13a8bb",
+      "path": "healthy/uploaded-objects/object-0012.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 160,
+      "compressed_bytes": 160,
+      "crc32": "da489e23",
+      "path": "healthy/uploaded-objects/object-0013.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 529,
+      "compressed_bytes": 529,
+      "crc32": "269c5d6c",
+      "path": "healthy/uploaded-objects/object-0014.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 68021,
+      "compressed_bytes": 68021,
+      "crc32": "f298abbd",
+      "path": "healthy/uploaded-objects/object-0015.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8086,
+      "compressed_bytes": 8086,
+      "crc32": "e2babc9a",
+      "path": "healthy/uploaded-objects/object-0016.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4194264,
+      "compressed_bytes": 4194264,
+      "crc32": "f8e0d93c",
+      "path": "healthy/uploaded-objects/object-0017.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 957,
+      "compressed_bytes": 957,
+      "crc32": "9ee0c0c3",
+      "path": "healthy/uploaded-objects/object-0018.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4194264,
+      "compressed_bytes": 4194264,
+      "crc32": "d47bb836",
+      "path": "healthy/uploaded-objects/object-0019.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 411496,
+      "compressed_bytes": 411496,
+      "crc32": "c31e46d8",
+      "path": "healthy/uploaded-objects/object-0020.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8410,
+      "compressed_bytes": 8410,
+      "crc32": "f588a94a",
+      "path": "healthy/uploaded-objects/object-0021.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 597,
+      "compressed_bytes": 597,
+      "crc32": "df4ba918",
+      "path": "healthy/uploaded-objects/object-0022.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2349,
+      "compressed_bytes": 2349,
+      "crc32": "35a383f1",
+      "path": "healthy/uploaded-objects/object-0023.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1085,
+      "compressed_bytes": 1085,
+      "crc32": "3a73fb71",
+      "path": "healthy/uploaded-objects/object-0024.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 3969,
+      "compressed_bytes": 3969,
+      "crc32": "8f0ecfb8",
+      "path": "healthy/uploaded-objects/object-0025.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2301,
+      "compressed_bytes": 2301,
+      "crc32": "a44840dc",
+      "path": "healthy/uploaded-objects/object-0026.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4190,
+      "compressed_bytes": 4190,
+      "crc32": "1bd1305b",
+      "path": "healthy/uploaded-objects/object-0027.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 166,
+      "compressed_bytes": 166,
+      "crc32": "e36d5f3d",
+      "path": "healthy/uploaded-objects/object-0028.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 535,
+      "compressed_bytes": 535,
+      "crc32": "295cc384",
+      "path": "healthy/uploaded-objects/object-0029.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 68178,
+      "compressed_bytes": 68178,
+      "crc32": "02dfd829",
+      "path": "healthy/uploaded-objects/object-0030.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8292,
+      "compressed_bytes": 8292,
+      "crc32": "a55a98fe",
+      "path": "healthy/uploaded-objects/object-0031.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1175,
+      "compressed_bytes": 1175,
+      "crc32": "4bf86504",
+      "path": "healthy/uploaded-objects/object-0032.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1173,
+      "compressed_bytes": 1173,
+      "crc32": "8a6285dc",
+      "path": "healthy/uploaded-objects/object-0033.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "image-load.stderr.log",
+      "selected_path": "selected/00080-image-load.stderr.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 89,
+      "compressed_bytes": 89,
+      "crc32": "4f506dbc",
+      "path": "image-load.stdout.log",
+      "selected_path": "selected/00081-image-load.stdout.log",
+      "selection": "SAVED",
+      "sha256": "04f75759e7c9809f8c502309a2f9c916b442eeb3f3e341f4e332a55df6342ef4"
+    },
+    {
+      "bytes": 1296,
+      "compressed_bytes": 1296,
+      "crc32": "58f11355",
+      "path": "orchestration-receipt.json",
+      "selected_path": "selected/00082-orchestration-receipt.json",
+      "selection": "SAVED",
+      "sha256": "76db665c640e626a159f472fff1075561aa932d8955d6263363e67ea63d896e9"
+    },
+    {
+      "bytes": 119755,
+      "compressed_bytes": 119755,
+      "crc32": "56cac5f0",
+      "path": "production-source/Cargo.lock",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2473,
+      "compressed_bytes": 2473,
+      "crc32": "0394fcba",
+      "path": "production-source/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 521,
+      "compressed_bytes": 521,
+      "crc32": "4e3c10ae",
+      "path": "production-source/crates/granular-trace/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 182263,
+      "compressed_bytes": 182263,
+      "crc32": "96f9623a",
+      "path": "production-source/crates/granular-trace/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 109,
+      "compressed_bytes": 109,
+      "crc32": "1f2db4c6",
+      "path": "production-source/crates/telemetry-fixed-heap/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 36732,
+      "compressed_bytes": 36732,
+      "crc32": "a9c65c29",
+      "path": "production-source/crates/telemetry-fixed-heap/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 147,
+      "compressed_bytes": 147,
+      "crc32": "d286f11c",
+      "path": "production-source/crates/telemetry-shared-ring/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 35967,
+      "compressed_bytes": 35967,
+      "crc32": "b15a3815",
+      "path": "production-source/crates/telemetry-shared-ring/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 17402,
+      "compressed_bytes": 17402,
+      "crc32": "6ce01dd6",
+      "path": "production-source/python/actions.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 34507,
+      "compressed_bytes": 34507,
+      "crc32": "40535159",
+      "path": "production-source/python/exporter_memory_fixture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 20914,
+      "compressed_bytes": 20914,
+      "crc32": "3d34a22d",
+      "path": "production-source/python/helper_capture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 49916,
+      "compressed_bytes": 49916,
+      "crc32": "eb73df31",
+      "path": "production-source/python/remote_trace_protocol_fixture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 93515,
+      "compressed_bytes": 93515,
+      "crc32": "8fd8a2bd",
+      "path": "production-source/src/bin/remote_trace_session.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 68783,
+      "compressed_bytes": 68783,
+      "crc32": "683b4262",
+      "path": "production-source/src/bin/telemetry_extension.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 18297,
+      "compressed_bytes": 18297,
+      "crc32": "769dee2f",
+      "path": "production-source/src/bin/telemetry_extension_allocator.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1343,
+      "compressed_bytes": 1343,
+      "crc32": "1e43e454",
+      "path": "production-source/src/bin/telemetry_extension_main.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 10341,
+      "compressed_bytes": 10341,
+      "crc32": "5a148d1f",
+      "path": "production-source/src/bin/telemetry_limit_launcher.c",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 6780,
+      "compressed_bytes": 6780,
+      "crc32": "9e514f2f",
+      "path": "production-source/src/bin/telemetry_process_limit.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 41773,
+      "compressed_bytes": 41773,
+      "crc32": "26274bab",
+      "path": "production-source/src/bin/worker_remote_trace.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 33507,
+      "compressed_bytes": 33507,
+      "crc32": "163fe6a3",
+      "path": "production-source/src/collector_s3.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 55719,
+      "compressed_bytes": 55719,
+      "crc32": "11563808",
+      "path": "production-source/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 29191,
+      "compressed_bytes": 29191,
+      "crc32": "cbd76536",
+      "path": "production-source/src/resources/target_process.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 39849,
+      "compressed_bytes": 39849,
+      "crc32": "c62e5408",
+      "path": "production-source/src/resources.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 74431,
+      "compressed_bytes": 74431,
+      "crc32": "801b74b8",
+      "path": "production-source/src/s3.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1176,
+      "compressed_bytes": 1176,
+      "crc32": "a77f7fe8",
+      "path": "production-source/src/telemetry_allocations.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 61388,
+      "compressed_bytes": 61388,
+      "crc32": "403c3d82",
+      "path": "production-source/src/worker_chunk_ipc.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 284,
+      "compressed_bytes": 284,
+      "crc32": "b555259a",
+      "path": "tls-private/openssl-setup.json",
+      "selected_path": "selected/00109-openssl-setup.json",
+      "selection": "SAVED",
+      "sha256": "b1b1d5e1ec62c7c21bf468f973e7f8f52cb576d22af5bc75b1c54f90700eee07"
+    },
+    {
+      "bytes": 1176,
+      "compressed_bytes": 1176,
+      "crc32": "5cc9a99a",
+      "path": "tls-private/server-cert.pem",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1709,
+      "compressed_bytes": 1709,
+      "crc32": "33dab1c9",
+      "path": "tls.stderr.log",
+      "selected_path": "selected/00111-tls.stderr.log",
+      "selection": "SAVED",
+      "sha256": "b9a41c3bb1bb0bfee02ef3c66c2008d4c5b1c9c45a87b165e16e8f97ae1a40f9"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "tls.stdout.log",
+      "selected_path": "selected/00112-tls.stdout.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 103,
+      "compressed_bytes": 103,
+      "crc32": "f16edef3",
+      "path": "trace-cap/certificate-generation.stderr.log",
+      "selected_path": "selected/00113-certificate-generation.stderr.log",
+      "selection": "SAVED",
+      "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55"
+    },
+    {
+      "bytes": 24327,
+      "compressed_bytes": 24327,
+      "crc32": "2a079aed",
+      "path": "trace-cap/evidence.json",
+      "selected_path": "selected/00114-evidence.json",
+      "selection": "SAVED",
+      "sha256": "1ff569d9652635a7b1b807ce5768eb8788155611d6f26261a3be14e95790a484"
+    },
+    {
+      "bytes": 1809,
+      "compressed_bytes": 1809,
+      "crc32": "b9186e84",
+      "path": "trace-cap/extension.stderr.log",
+      "selected_path": "selected/00115-extension.stderr.log",
+      "selection": "SAVED",
+      "sha256": "9c314192f944f2f5945ebc00ec3122f966fddf64f621cb9b9a33611d69bfa58a"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "trace-cap/extension.stdout.log",
+      "selected_path": "selected/00116-extension.stdout.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 800,
+      "compressed_bytes": 800,
+      "crc32": "2dd3e989",
+      "path": "trace-cap/fault-retention-audit/retained-chunks.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 5152,
+      "compressed_bytes": 5152,
+      "crc32": "3315bbb8",
+      "path": "trace-cap/fault-retention-audit/trace-index.json",
+      "selected_path": "selected/00118-trace-index.json",
+      "selection": "SAVED",
+      "sha256": "bdf59a2a98680b1697fdccbb5c1372c38d1c5623e780337f6df07113ca7372a8"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "trace-cap/probe.stderr.log",
+      "selected_path": "selected/00119-probe.stderr.log",
+      "selection": "SAVED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6526,
+      "compressed_bytes": 6526,
+      "crc32": "7d0d0539",
+      "path": "trace-cap/probe.stdout.log",
+      "selected_path": "selected/00120-probe.stdout.log",
+      "selection": "SAVED",
+      "sha256": "f8a492ecb6e77c2dba615705cdade80e308cb9746f9182c6c76598e3d4d440be"
+    },
+    {
+      "bytes": 1176,
+      "compressed_bytes": 1176,
+      "crc32": "5cc9a99a",
+      "path": "trace-cap/public-certificate.pem",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 11416840,
+      "compressed_bytes": 11416840,
+      "crc32": "b22686da",
+      "path": "trace-cap/remote-trace-probe.bin",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 24327,
+      "compressed_bytes": 24327,
+      "crc32": "2a079aed",
+      "path": "trace-cap/report.json",
+      "selected_path": "selected/00123-report.json",
+      "selection": "SAVED",
+      "sha256": "1ff569d9652635a7b1b807ce5768eb8788155611d6f26261a3be14e95790a484"
+    },
+    {
+      "bytes": 119755,
+      "compressed_bytes": 119755,
+      "crc32": "56cac5f0",
+      "path": "trace-cap/source-snapshot/Cargo.lock",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 2473,
+      "compressed_bytes": 2473,
+      "crc32": "0394fcba",
+      "path": "trace-cap/source-snapshot/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 7265,
+      "compressed_bytes": 7265,
+      "crc32": "78d4e2f5",
+      "path": "trace-cap/source-snapshot/candidate/probe/src/bin/remote_trace_probe.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 521,
+      "compressed_bytes": 521,
+      "crc32": "4e3c10ae",
+      "path": "trace-cap/source-snapshot/crates/granular-trace/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 182263,
+      "compressed_bytes": 182263,
+      "crc32": "96f9623a",
+      "path": "trace-cap/source-snapshot/crates/granular-trace/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 109,
+      "compressed_bytes": 109,
+      "crc32": "1f2db4c6",
+      "path": "trace-cap/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 36732,
+      "compressed_bytes": 36732,
+      "crc32": "a9c65c29",
+      "path": "trace-cap/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 147,
+      "compressed_bytes": 147,
+      "crc32": "d286f11c",
+      "path": "trace-cap/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 35967,
+      "compressed_bytes": 35967,
+      "crc32": "b15a3815",
+      "path": "trace-cap/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 17402,
+      "compressed_bytes": 17402,
+      "crc32": "6ce01dd6",
+      "path": "trace-cap/source-snapshot/python/actions.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 34507,
+      "compressed_bytes": 34507,
+      "crc32": "40535159",
+      "path": "trace-cap/source-snapshot/python/exporter_memory_fixture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 20914,
+      "compressed_bytes": 20914,
+      "crc32": "3d34a22d",
+      "path": "trace-cap/source-snapshot/python/helper_capture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 49916,
+      "compressed_bytes": 49916,
+      "crc32": "eb73df31",
+      "path": "trace-cap/source-snapshot/python/remote_trace_protocol_fixture.py",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 93515,
+      "compressed_bytes": 93515,
+      "crc32": "8fd8a2bd",
+      "path": "trace-cap/source-snapshot/src/bin/remote_trace_session.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 68783,
+      "compressed_bytes": 68783,
+      "crc32": "683b4262",
+      "path": "trace-cap/source-snapshot/src/bin/telemetry_extension.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 18297,
+      "compressed_bytes": 18297,
+      "crc32": "769dee2f",
+      "path": "trace-cap/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1343,
+      "compressed_bytes": 1343,
+      "crc32": "1e43e454",
+      "path": "trace-cap/source-snapshot/src/bin/telemetry_extension_main.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 10341,
+      "compressed_bytes": 10341,
+      "crc32": "5a148d1f",
+      "path": "trace-cap/source-snapshot/src/bin/telemetry_limit_launcher.c",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 6780,
+      "compressed_bytes": 6780,
+      "crc32": "9e514f2f",
+      "path": "trace-cap/source-snapshot/src/bin/telemetry_process_limit.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 41773,
+      "compressed_bytes": 41773,
+      "crc32": "26274bab",
+      "path": "trace-cap/source-snapshot/src/bin/worker_remote_trace.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 33507,
+      "compressed_bytes": 33507,
+      "crc32": "163fe6a3",
+      "path": "trace-cap/source-snapshot/src/collector_s3.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 55719,
+      "compressed_bytes": 55719,
+      "crc32": "11563808",
+      "path": "trace-cap/source-snapshot/src/lib.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 29191,
+      "compressed_bytes": 29191,
+      "crc32": "cbd76536",
+      "path": "trace-cap/source-snapshot/src/resources/target_process.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 39849,
+      "compressed_bytes": 39849,
+      "crc32": "c62e5408",
+      "path": "trace-cap/source-snapshot/src/resources.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 74431,
+      "compressed_bytes": 74431,
+      "crc32": "801b74b8",
+      "path": "trace-cap/source-snapshot/src/s3.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1176,
+      "compressed_bytes": 1176,
+      "crc32": "a77f7fe8",
+      "path": "trace-cap/source-snapshot/src/telemetry_allocations.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 61388,
+      "compressed_bytes": 61388,
+      "crc32": "403c3d82",
+      "path": "trace-cap/source-snapshot/src/worker_chunk_ipc.rs",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/capture.lock",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 197,
+      "compressed_bytes": 197,
+      "crc32": "09bf2425",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/chunks.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1321,
+      "compressed_bytes": 1321,
+      "crc32": "a545ef39",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/collector-s3.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 955,
+      "compressed_bytes": 955,
+      "crc32": "5dd0c61f",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/finalization.json",
+      "selected_path": "selected/00154-finalization.json",
+      "selection": "SAVED",
+      "sha256": "6b26f03ca4ee4734644562c1c938ff3a3e4cb9a334f5723c2085414b78fd8aac"
+    },
+    {
+      "bytes": 4428,
+      "compressed_bytes": 4428,
+      "crc32": "655ca24f",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/helper-trace-artifacts.json",
+      "selected_path": "selected/00155-helper-trace-artifacts.json",
+      "selection": "SAVED",
+      "sha256": "53c3a687bb3c1e5bb727786a5f8a7b64c0eef37e7d4c0cb580fe0b6a56648051"
+    },
+    {
+      "bytes": 800,
+      "compressed_bytes": 800,
+      "crc32": "2dd3e989",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/retained-chunks.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1052672,
+      "compressed_bytes": 1052672,
+      "crc32": "029dfedd",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/ring.bin",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 51021,
+      "compressed_bytes": 51021,
+      "crc32": "b883742a",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/target-process.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 5152,
+      "compressed_bytes": 5152,
+      "crc32": "3315bbb8",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/trace-index.json",
+      "selected_path": "selected/00159-trace-index.json",
+      "selection": "SAVED",
+      "sha256": "bdf59a2a98680b1697fdccbb5c1372c38d1c5623e780337f6df07113ca7372a8"
+    },
+    {
+      "bytes": 825,
+      "compressed_bytes": 825,
+      "crc32": "ce57b447",
+      "path": "trace-cap/surviving-workspace/attempt-1/trace/uploads.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 6564,
+      "compressed_bytes": 6564,
+      "crc32": "7b0d85af",
+      "path": "trace-cap/surviving-workspace/correlations/fixture-remote-attempt-1-fault-trace-cap.extension-artifact-acks.jsonl",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8865,
+      "compressed_bytes": 8865,
+      "crc32": "040abbf5",
+      "path": "trace-cap/surviving-workspace/correlations/fixture-remote-request-1-fault-trace-cap.helper-capture.json",
+      "selected_path": "selected/00162-fixture-remote-request-1-fault-trace-cap.helper-capture.json",
+      "selection": "SAVED",
+      "sha256": "80560a3ab37fe8928a6bfd97bd0f9f2b39df506abe77692e1971ad2f8ea61b62"
+    },
+    {
+      "bytes": 107,
+      "compressed_bytes": 107,
+      "crc32": "45da7158",
+      "path": "trace-cap/surviving-workspace/correlations/fixture-remote-request-1-fault-trace-cap.json",
+      "selected_path": "selected/00163-fixture-remote-request-1-fault-trace-cap.json",
+      "selection": "SAVED",
+      "sha256": "a8464a2b74d62157f21622f8cd3ec15db4f115b688fac0e75a7789968fcf6747"
+    },
+    {
+      "bytes": 14408488,
+      "compressed_bytes": 14408488,
+      "crc32": "db799f5a",
+      "path": "trace-cap/telemetry-extension.bin",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 735,
+      "compressed_bytes": 735,
+      "crc32": "f5c2ffac",
+      "path": "trace-cap/uploaded-objects/object-0001.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4194264,
+      "compressed_bytes": 4194264,
+      "crc32": "aa824c59",
+      "path": "trace-cap/uploaded-objects/object-0002.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 955,
+      "compressed_bytes": 955,
+      "crc32": "5dd0c61f",
+      "path": "trace-cap/uploaded-objects/object-0003.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 5152,
+      "compressed_bytes": 5152,
+      "crc32": "3315bbb8",
+      "path": "trace-cap/uploaded-objects/object-0004.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 197,
+      "compressed_bytes": 197,
+      "crc32": "09bf2425",
+      "path": "trace-cap/uploaded-objects/object-0005.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 825,
+      "compressed_bytes": 825,
+      "crc32": "ce57b447",
+      "path": "trace-cap/uploaded-objects/object-0006.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1321,
+      "compressed_bytes": 1321,
+      "crc32": "a545ef39",
+      "path": "trace-cap/uploaded-objects/object-0007.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 800,
+      "compressed_bytes": 800,
+      "crc32": "2dd3e989",
+      "path": "trace-cap/uploaded-objects/object-0008.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 4428,
+      "compressed_bytes": 4428,
+      "crc32": "655ca24f",
+      "path": "trace-cap/uploaded-objects/object-0009.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 192,
+      "compressed_bytes": 192,
+      "crc32": "fae77449",
+      "path": "trace-cap/uploaded-objects/object-0010.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 561,
+      "compressed_bytes": 561,
+      "crc32": "0cd50259",
+      "path": "trace-cap/uploaded-objects/object-0011.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 51021,
+      "compressed_bytes": 51021,
+      "crc32": "b883742a",
+      "path": "trace-cap/uploaded-objects/object-0012.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1049,
+      "compressed_bytes": 1049,
+      "crc32": "03c49ea7",
+      "path": "trace-cap/uploaded-objects/object-0013.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 8865,
+      "compressed_bytes": 8865,
+      "crc32": "040abbf5",
+      "path": "trace-cap/uploaded-objects/object-0014.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1133,
+      "compressed_bytes": 1133,
+      "crc32": "ddc39886",
+      "path": "trace-cap/uploaded-objects/object-0015.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    },
+    {
+      "bytes": 1131,
+      "compressed_bytes": 1131,
+      "crc32": "62ddbeaf",
+      "path": "trace-cap/uploaded-objects/object-0016.body",
+      "selection": "EXCLUDED_NON_TEXT"
+    }
+  ],
+  "run_id": 42063855841,
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "s3_etag": "\"4907b51a7cd794ee4f419fd8aeb71bf9\"",
+  "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-results/run-42063855841/artifact-13433480090.zip",
+  "s3_version_id": null,
+  "schema": "hosted-phase-b-raw-retention-metadata-v1",
+  "selected_bytes": 952302,
+  "status": "RAW_ZIP_PRESERVED_AND_FULL_GET_VERIFIED"
+}

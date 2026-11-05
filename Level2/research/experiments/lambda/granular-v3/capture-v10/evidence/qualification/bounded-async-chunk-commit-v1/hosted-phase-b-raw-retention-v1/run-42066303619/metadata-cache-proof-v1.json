@@ -1,0 +1,10 @@
+{
+  "status": "METADATA_ZIP_AND_FULL_S3_ARCHIVE_PROOF_VERIFIED",
+  "artifact_id": 13434541961,
+  "metadata_zip_bytes": 1000391,
+  "metadata_zip_sha256": "1fb970be95dc3843854174bd02307df4084af9776f65b060801efd45bf44ed71",
+  "raw_archive_bytes_verified": 78968231,
+  "raw_archive_sha256_verified": "a9d993dbe8cc5c9bf7e777c43611d5dd4dd481dce6979b4447a6e9de7ef4a124",
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

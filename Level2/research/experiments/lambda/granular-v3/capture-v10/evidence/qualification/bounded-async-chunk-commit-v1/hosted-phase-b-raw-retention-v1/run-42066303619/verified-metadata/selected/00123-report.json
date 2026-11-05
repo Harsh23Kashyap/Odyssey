@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "scope": "LOCAL_NATIVE_REMOTE_TRACE_PROTOCOL_ONLY",
+  "qualification_state": "UNQUALIFIED_FOR_COMBINED_64_MIB",
+  "requested_rounds": 1,
+  "fault_case": "trace_cap",
+  "sequential_rounds": [],
+  "used_real_aws_credentials": false,
+  "s3_endpoint_scope": "mock TLS S3 server on container loopback; fixture placeholder credentials only",
+  "extension_command": [
+    "/opt/granular-telemetry/telemetry-extension"
+  ],
+  "probe_command": [
+    "/output/trace-cap/remote-trace-probe.bin",
+    "fixture-remote-attempt-1-fault-trace-cap",
+    "fixture-remote-request-1-fault-trace-cap",
+    "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap",
+    "--rounds",
+    "1",
+    "--fault-case",
+    "trace_cap"
+  ],
+  "source_snapshots": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 2473,
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 119755,
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "path": "python/exporter_memory_fixture.py",
+      "bytes": 34507,
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "path": "python/remote_trace_protocol_fixture.py",
+      "bytes": 49916,
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "path": "python/helper_capture.py",
+      "bytes": 20914,
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "path": "python/actions.py",
+      "bytes": 17402,
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "path": "src/bin/telemetry_extension.rs",
+      "bytes": 68783,
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "path": "src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "path": "src/worker_chunk_ipc.rs",
+      "bytes": 61388,
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    {
+      "path": "src/bin/remote_trace_session.rs",
+      "bytes": 93515,
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    },
+    {
+      "path": "src/collector_s3.rs",
+      "bytes": 33507,
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "path": "src/resources.rs",
+      "bytes": 39849,
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "path": "src/s3.rs",
+      "bytes": 74431,
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 55719,
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "path": "src/bin/telemetry_extension_main.rs",
+      "bytes": 1343,
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "path": "src/bin/telemetry_process_limit.rs",
+      "bytes": 6780,
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "bytes": 10341,
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+    },
+    {
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "bytes": 18297,
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "path": "src/resources/target_process.rs",
+      "bytes": 29191,
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+    },
+    {
+      "path": "src/telemetry_allocations.rs",
+      "bytes": 1176,
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "path": "crates/granular-trace/Cargo.toml",
+      "bytes": 521,
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "path": "crates/granular-trace/src/lib.rs",
+      "bytes": 182263,
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/Cargo.toml",
+      "bytes": 109,
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "path": "crates/telemetry-shared-ring/Cargo.toml",
+      "bytes": 147,
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "bytes": 35967,
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "path": "candidate/probe/src/bin/remote_trace_probe.rs",
+      "bytes": 7265,
+      "sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a"
+    }
+  ],
+  "fixture_sha256": "900bb605480cc6c9a79f7e8d1101c923cb01d9c0324637f3eff2e85f18c40abb",
+  "fixture_source_generation": "PHASE_B_ASYNC_COMMITTER_CANDIDATE_ONLY",
+  "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+  "probe_sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc",
+  "binary_snapshots": {
+    "telemetry_extension": {
+      "source": "/opt/granular-telemetry/telemetry-extension",
+      "copy": "/output/trace-cap/telemetry-extension.bin",
+      "bytes": 14408488,
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    "remote_trace_probe": {
+      "source": "/qualification/remote-trace-probe",
+      "copy": "/output/trace-cap/remote-trace-probe.bin",
+      "bytes": 11416840,
+      "sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc"
+    }
+  },
+  "tls_setup": {
+    "mode": "PREGENERATED_IN_SEALED_OUTER_GUEST",
+    "setup_receipt_path": "/fixture-tls/openssl-setup.json",
+    "setup_receipt_sha256": "b1b1d5e1ec62c7c21bf468f973e7f8f52cb576d22af5bc75b1c54f90700eee07",
+    "public_certificate_sha256": "e6456b073bb45760e98ce5e1d99003363524d377fd6ff08da50797df3fc9ecc2",
+    "test_private_key_sha256": "c7a5c9d1aa14e2a6317b7a7b298e9174723059f60156000f883c4ef9c04598e4",
+    "private_key_archived": false
+  },
+  "helper_process_identity": {
+    "launcher_exec_pid": 75,
+    "launcher_binary_path": "/qualification/telemetry-limit-launcher",
+    "helper_binary_path": "/opt/granular-telemetry/telemetry-extension",
+    "start_ticks": 4614,
+    "launches_helper_via_exec": true
+  },
+  "probe_exit_code": 0,
+  "probe_command_finished_utc": "2026-11-05T16:23:32Z",
+  "complete": false,
+  "error": "ProcessObservationError: HELPER_SAMPLE_STATUS",
+  "runtime_events": [
+    "register",
+    "subscribe",
+    "invoke",
+    "shutdown"
+  ],
+  "telemetry_batches": [
+    {
+      "status": 200,
+      "body": "OK",
+      "sha256": "4701de1404b478f0d743535e2c0922efa7cfa2377f6f381181c778ca994cfed4"
+    }
+  ],
+  "s3_events": [
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/platform-status/9d1d53bb-2b32-4f79-8c60-9a1cb0deab50/28dcc082-248d-4f8c-8c17-5978a83469bf.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 735,
+      "sha256": "2ce90a58d5aff0ddc339ad61510fd4b5ab3e60484198c3c4e8b3bb3fe8a80de8",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0001.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/chunk-00000000.gtrace",
+      "host": "127.0.0.1:43459",
+      "bytes": 4194264,
+      "sha256": "283d7de2face55bb95d9f7e83b6981ce411f0717c4dc46d879fa10a746e3ae72",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0002.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/finalization.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 955,
+      "sha256": "6b26f03ca4ee4734644562c1c938ff3a3e4cb9a334f5723c2085414b78fd8aac",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0003.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/trace-index.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 5152,
+      "sha256": "bdf59a2a98680b1697fdccbb5c1372c38d1c5623e780337f6df07113ca7372a8",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0004.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/chunks.jsonl",
+      "host": "127.0.0.1:43459",
+      "bytes": 197,
+      "sha256": "38bc01411f3dff9568e4a59f9c6b133525b5c229e70119f8fe2fca4cb9261d56",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0005.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/uploads.jsonl",
+      "host": "127.0.0.1:43459",
+      "bytes": 825,
+      "sha256": "49dae1c8bfc8c7d12f4fa501ddf001cfb62eb387ba2630c7b2722907f4583998",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0006.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/collector-s3.jsonl",
+      "host": "127.0.0.1:43459",
+      "bytes": 1321,
+      "sha256": "3f21379add02baebb40575492feac536058da67833d215357b2ea90d46c658e0",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0007.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/retained-chunks.jsonl",
+      "host": "127.0.0.1:43459",
+      "bytes": 800,
+      "sha256": "9e16f80596f6cca8561fefcb50962c1e7ea8fd2fd33ada4510c910de41781dbe",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0008.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/helper-trace-artifacts.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 4428,
+      "sha256": "53c3a687bb3c1e5bb727786a5f8a7b64c0eef37e7d4c0cb580fe0b6a56648051",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0009.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/platform-raw/9d1d53bb-2b32-4f79-8c60-9a1cb0deab50/75c8079e-7039-4067-ace6-186ca1b40f4b.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 192,
+      "sha256": "4701de1404b478f0d743535e2c0922efa7cfa2377f6f381181c778ca994cfed4",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0010.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/platform/75c8079e-7039-4067-ace6-186ca1b40f4b-fixture-remote-request-1-fault-trace-cap.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 561,
+      "sha256": "6d8d3bb52447f1912b39b02cf18fc8b19037a9eacc1eb2f6d9fd74ae7b8f2b3c",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0011.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/target-process.jsonl",
+      "host": "127.0.0.1:43459",
+      "bytes": 51021,
+      "sha256": "ad6f7a3d1383e680c46314bb623dd501d96d5f020bf5ccd2d9ba73b4836530d8",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0012.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/platform-status/9d1d53bb-2b32-4f79-8c60-9a1cb0deab50/c5af2013-a0be-48c5-8997-d79337d5ecec.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 1049,
+      "sha256": "dcd11c0d5ed721de87a67e67c58323197b5f169d412b2ba3b9ec3fe8b6c3a716",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0013.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/helper-capture-receipt.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 8865,
+      "sha256": "80560a3ab37fe8928a6bfd97bd0f9f2b39df506abe77692e1971ad2f8ea61b62",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0014.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/platform-status/9d1d53bb-2b32-4f79-8c60-9a1cb0deab50/220e8755-54ad-4160-81a8-32e9df8f8884.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 1133,
+      "sha256": "d02d3fc686c0cdf69ee31b0e403586f6fda6f8ab74999ceb5c1a4e04a1312b00",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0015.body"
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "bucket": "fixture-bucket",
+      "key": "campaigns/fixture-campaign/platform-status/9d1d53bb-2b32-4f79-8c60-9a1cb0deab50/c0e87097-6216-4046-b33d-e43796c68de7.json",
+      "host": "127.0.0.1:43459",
+      "bytes": 1131,
+      "sha256": "97c555d3adee7e0cac70fbc3bf0ed0355734c591005fb9129bc0f3acbdc3fb27",
+      "body_path": "/output/trace-cap/uploaded-objects/object-0016.body"
+    }
+  ],
+  "probe_stdout_lines": [
+    "WORKER_FINISHED {\"archive_complete\":true,\"artifact_prefix\":\"campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap\",\"attempt_id\":\"fixture-remote-attempt-1-fault-trace-cap\",\"attempted_event_count\":50000,\"event_count\":50000,\"expected_incomplete\":true,\"expected_incomplete_observed\":true,\"failure\":\"{\\\"collector_s3_complete\\\":true,\\\"manifest_complete\\\":false,\\\"trace_index\\\":[\\\"TRACE_STORAGE_CAP_EXCEEDED\\\",\\\"TRACE_WRITE_FAILED\\\",\\\"REMOTE_PRODUCER_INCOMPLETE\\\",\\\"TRACE_WRITER_FAILED\\\",\\\"EVENT_COUNT_MISMATCH\\\"],\\\"upload_status\\\":{\\\"acknowledged_chunk_count\\\":1,\\\"artifact_count\\\":6,\\\"availability\\\":\\\"MEASURED\\\",\\\"complete\\\":true,\\\"expected_artifact_count\\\":5,\\\"indexed_chunk_count\\\":1,\\\"missing_keys\\\":[],\\\"retained_chunk_status\\\":{\\\"accounted_ordinals\\\":[0],\\\"availability\\\":\\\"MEASURED\\\",\\\"complete\\\":true}}}\",\"fault_case\":\"trace_cap\",\"heap\":{\"capacity_bytes\":16777216,\"charged_peak_bytes\":4214176,\"denied_allocations\":0,\"requested_peak_bytes\":4212864},\"helper_manifest\":{\"archive_complete\":true,\"artifact_prefix\":\"campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap\",\"attempt_id\":\"fixture-remote-attempt-1-fault-trace-cap\",\"aws_request_id\":\"fixture-remote-request-1-fault-trace-cap\",\"collector_s3_status\":{\"availability\":\"MEASURED\",\"bytes\":1321,\"complete\":true,\"get_attempts\":0,\"head_attempts\":0,\"journal_cap_bytes\":16777216,\"maximum_events_per_chunk\":64,\"memory_accounting\":\"fixed capture within recorder sink/control reservation; event payloads are not trace events\",\"put_attempts\":1,\"records\":1,\"scratch_bytes\":46640},\"fault_case\":\"trace_cap\",\"producer_finalization_available\":true,\"retained_chunk_count\":1,\"retained_chunks_complete\":true,\"schema_version\":1,\"trace_complete\":false},\"index\":{\"attempted_events\":50000,\"boundaries\":{\"7333847425838012914\":\"fault.trace_cap.synthetic\"},\"bounded_chunk_index_capacity\":2048,\"bounded_metadata_registry_capacity\":4096,\"chunks\":[{\"bytes\":4194264,\"events\":23831,\"filename\":\"chunk-00000000.gtrace\",\"first_sequence\":0,\"last_sequence\":23830,\"ordinal\":0,\"sha256\":\"283d7de2face55bb95d9f7e83b6981ce411f0717c4dc46d879fa10a746e3ae72\"}],\"clock_origin_unix_ns\":\"1793895811736169297\",\"collector_costs\":{\"accounting\":\"NONRECURSIVE_PER_CHUNK; encoder and committer thread costs are separate; per-chunk sync includes durable file, index, and directory work; final trace-index serialization/sync is outside this finite record\",\"chunk_committer\":{\"chunk_buffer_capacity_bytes\":8388608,\"chunk_buffer_count\":2,\"committed_chunks\":1,\"in_flight_commit_high_water\":1,\"in_flight_commit_limit\":1,\"request_channel_capacity\":0,\"result_channel_capacity\":1,\"scope\":\"single committer thread; zero-capacity rendezvous request channel; one in-flight commit credit; one result slot; two arena-owned chunk buffers; writer waits only when both buffers are occupied\",\"thread_cpu_ns\":5433533,\"thread_elapsed_ns\":124262000,\"writer_wait_count\":1,\"writer_wait_max_ns\":4668,\"writer_wait_ns\":4668},\"chunks\":[{\"actual_buffer_age_ns\":58676438,\"chunk_hash_ns\":4457191,\"directory_sync_ns\":9307,\"durable_offset_ns\":75175912,\"event_encoding_calls\":23831,\"event_encoding_ns\":1055517,\"file_close_ns\":1813,\"file_create_ns\":29636,\"file_sync_ns\":1633,\"file_write_ns\":5806680,\"first_buffered_offset_ns\":3472647,\"index_encode_write_sync_ns\":2633945,\"max_event_encoding_ns\":67356,\"max_observed_event_queue_age_available\":false,\"max_observed_event_queue_age_ns\":0,\"ordinal\":0,\"seal_start_offset_ns\":62149085,\"writer_thread_id\":90}],\"clock_domain\":\"helper:fixture-remote-attempt-1-fault-trace-cap\",\"final_uploader_join_ns\":59794302,\"remote_drain_queue\":{\"capacity\":4096,\"drain_thread_cpu_ns\":37518968,\"drain_thread_elapsed_ns\":124382139,\"full_wait_count\":0,\"full_wait_max_ns\":0,\"full_wait_ns\":0,\"high_water\":1392,\"partial\":false,\"scope\":\"helper_internal_raw_wire_fifo; excludes shared_ring_mapping_bytes\",\"status\":\"COMPLETE\"},\"uploader_thread_cpu_ns\":1121264,\"writer_elapsed_ns\":184316543,\"writer_thread_cpu_ns\":42719556},\"complete\":false,\"configured_memory_budget_bytes\":10485760,\"configured_producer_wait_ms\":100,\"control_reserved_bytes\":68224,\"enabled\":true,\"encoded_events\":47662,\"event_clock_origin_available\":true,\"failure_reasons\":[\"TRACE_STORAGE_CAP_EXCEEDED\",\"TRACE_WRITE_FAILED\",\"REMOTE_PRODUCER_INCOMPLETE\",\"TRACE_WRITER_FAILED\",\"EVENT_COUNT_MISMATCH\"],\"invocation_id\":\"fixture-remote-attempt-1-fault-trace-cap\",\"local_spool_high_water_bytes\":4194264,\"local_spool_remaining_bytes\":0,\"metadata\":{\"qualification/local_remote_metadata\":{\"event_count\":50000,\"fixture\":\"PHASE_B_SYNTHETIC_MULTICHUNK_PROBE\",\"payload\":\"bounded representative metadata retained by worker recorder\"}},\"open_spans\":0,\"producer_max_wait_ns\":0,\"producer_wait_count\":0,\"producer_wait_ns\":0,\"queue_capacity\":4096,\"queue_high_water_events\":1392,\"queue_high_water_includes_inflight_reservations\":false,\"queue_kind\":\"helper_internal_remote_drain_fifo\",\"record_bytes\":176,\"rejected_events\":0,\"remote_producer_arena_bytes\":4194304,\"schema_version\":3,\"shared_ring_mapping_bytes\":1052672,\"sink_acknowledgements\":[\"{\\\"bucket\\\":\\\"fixture-bucket\\\",\\\"bytes\\\":4194264,\\\"key\\\":\\\"campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/chunk-00000000.gtrace\\\",\\\"reconciled_existing\\\":false,\\\"sha256\\\":\\\"283d7de2face55bb95d9f7e83b6981ce411f0717c4dc46d879fa10a746e3ae72\\\",\\\"version_id\\\":\\\"fixture-v1\\\"}\"],\"sink_duration_ns\":64072896,\"sink_uploads\":[{\"ack_durable_offset_ns\":183314273,\"ack_journal_duration_ns\":135795,\"delete_duration_ns\":756287,\"delete_end_offset_ns\":184070811,\"error\":null,\"ordinal\":0,\"outcome\":\"ACKNOWLEDGED_AND_DELETED\",\"persist_duration_ns\":64072896,\"persist_end_offset_ns\":183178158,\"queued_offset_ns\":118912732,\"start_offset_ns\":118941806,\"uploader_thread_id\":89}],\"telemetry_arena_capacity_bytes\":10485760,\"telemetry_arena_used_bytes\":10141800,\"telemetry_pool\":null,\"upload_descriptor_reservation_bytes\":66560,\"upload_queue_capacity\":128,\"writer_pipeline_schema_version\":2,\"written_events\":23831,\"written_events_scope\":\"DURABLE_COMMITTED_CHUNK_PREFIX\"},\"request_id\":\"fixture-remote-request-1-fault-trace-cap\",\"round\":1,\"rounds\":1,\"trace_complete\":false,\"trace_status\":\"incomplete\",\"upload_status\":{\"acknowledged_chunk_count\":1,\"artifact_count\":6,\"availability\":\"MEASURED\",\"complete\":true,\"expected_artifact_count\":5,\"indexed_chunk_count\":1,\"missing_keys\":[],\"retained_chunk_status\":{\"accounted_ordinals\":[0],\"availability\":\"MEASURED\",\"complete\":true}},\"worker_pid\":84,\"worker_start_ticks\":4617,\"written_event_count\":23831}\n",
+    "WORKER_WAITING_FOR_RUNTIME_DONE\n"
+  ],
+  "probe_stdout_reader_finished": true,
+  "surviving_workspace": [
+    {
+      "path": "attempt-1/trace/helper-trace-artifacts.json",
+      "bytes": 4428,
+      "sha256": "53c3a687bb3c1e5bb727786a5f8a7b64c0eef37e7d4c0cb580fe0b6a56648051"
+    },
+    {
+      "path": "attempt-1/trace/retained-chunks.jsonl",
+      "bytes": 800,
+      "sha256": "9e16f80596f6cca8561fefcb50962c1e7ea8fd2fd33ada4510c910de41781dbe"
+    },
+    {
+      "path": "attempt-1/trace/trace-index.json",
+      "bytes": 5152,
+      "sha256": "bdf59a2a98680b1697fdccbb5c1372c38d1c5623e780337f6df07113ca7372a8"
+    },
+    {
+      "path": "attempt-1/trace/collector-s3.jsonl",
+      "bytes": 1321,
+      "sha256": "3f21379add02baebb40575492feac536058da67833d215357b2ea90d46c658e0"
+    },
+    {
+      "path": "attempt-1/trace/finalization.json",
+      "bytes": 955,
+      "sha256": "6b26f03ca4ee4734644562c1c938ff3a3e4cb9a334f5723c2085414b78fd8aac"
+    },
+    {
+      "path": "attempt-1/trace/uploads.jsonl",
+      "bytes": 825,
+      "sha256": "49dae1c8bfc8c7d12f4fa501ddf001cfb62eb387ba2630c7b2722907f4583998"
+    },
+    {
+      "path": "attempt-1/trace/chunks.jsonl",
+      "bytes": 197,
+      "sha256": "38bc01411f3dff9568e4a59f9c6b133525b5c229e70119f8fe2fca4cb9261d56"
+    },
+    {
+      "path": "attempt-1/trace/capture.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-1/trace/target-process.jsonl",
+      "bytes": 51021,
+      "sha256": "ad6f7a3d1383e680c46314bb623dd501d96d5f020bf5ccd2d9ba73b4836530d8"
+    },
+    {
+      "path": "attempt-1/trace/ring.bin",
+      "bytes": 1052672,
+      "sha256": "5a32708c00e2260e3def5fb8dab17da8b4536b6f5ec6a94d22f08c5a841f2ca8"
+    },
+    {
+      "path": "correlations/fixture-remote-request-1-fault-trace-cap.helper-capture.json",
+      "bytes": 8865,
+      "sha256": "80560a3ab37fe8928a6bfd97bd0f9f2b39df506abe77692e1971ad2f8ea61b62"
+    },
+    {
+      "path": "correlations/fixture-remote-attempt-1-fault-trace-cap.extension-artifact-acks.jsonl",
+      "bytes": 6564,
+      "sha256": "ec5ac14cc0b8b4d5b4c090451077ba4dc83e2eb9c77003d5e1573c55505bfdf7"
+    },
+    {
+      "path": "correlations/fixture-remote-request-1-fault-trace-cap.json",
+      "bytes": 107,
+      "sha256": "a8464a2b74d62157f21622f8cd3ec15db4f115b688fac0e75a7789968fcf6747"
+    }
+  ],
+  "surviving_workspace_bytes": 1132907,
+  "extension_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "extension_stderr_sha256": "9c314192f944f2f5945ebc00ec3122f966fddf64f621cb9b9a33611d69bfa58a",
+  "probe_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probe_stdout_sha256": "f8a492ecb6e77c2dba615705cdade80e308cb9746f9182c6c76598e3d4d440be",
+  "probe_stdout_bytes": 6526,
+  "extension_stdout_bytes": 0,
+  "extension_stderr_bytes": 1809,
+  "probe_stderr_bytes": 0,
+  "finished_utc": "2026-11-05T16:23:33Z"
+}

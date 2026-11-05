@@ -1,0 +1,95 @@
+{
+  "schema": "phase-b-hosted-activation-v5",
+  "utc": "2026-11-05T16:48:15.926079+00:00",
+  "status": "ROOT_REVIEWED_ONE_HOSTED_PROTOCOL_FIXTURE",
+  "execution_allowed": true,
+  "scope": "ONE_NATIVE_X86_AL2023_PROTOCOL_FIXTURE_NO_LAMBDA_OR_QUERY",
+  "refs": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/workflow-candidate.yml",
+      "bytes": 10082,
+      "sha256": "ec120d317c9c9cc5e84ed3fd5aa5b07bf5216af186410852a6e7090dddd9efa8"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/stage_phase_b_inputs.py",
+      "bytes": 44170,
+      "sha256": "3c493a5ea1b459d704e9ee75ce2e306722930570c75a90c13e82f1ee14e41625"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/candidate.json",
+      "bytes": 3621,
+      "sha256": "3b7d7244c3148001ddb1850951b874c36082142fa2a5cc7eacf1f518f766bf29"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/root-input-review-v3.json",
+      "bytes": 4656,
+      "sha256": "9b24ef674effbf906a158cec5728563541d2a5dac11283776ccfce6334d1399b"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/execution-review-v2.json",
+      "bytes": 184500,
+      "sha256": "6b13c7ced903030c285b424c6afdf4886aa5049f03a817c9dd03dd4b4d09d198"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/phase_b_orchestrator.py",
+      "bytes": 44372,
+      "sha256": "654814bbb5d568b5069011b597583ee8074d6c65321aa13ceea64778943cb42b"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-manifest-v3.json",
+      "bytes": 3163,
+      "sha256": "52b740be037f9c4510e0b4f59185a9b1235b4d9b92792b4d96c8e9d4c6131ce1"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/actual-archive-layouts-v1.json",
+      "bytes": 3421,
+      "sha256": "bac1ae5deefce347017ec79c94b0565b34e625b691ec08d221ca255f9e316e90"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/image-archive-identity-v2.json",
+      "bytes": 2172,
+      "sha256": "5a497a84743c05db76dad00c0bc41798b45f87f03f6270b3a983d12a3aace43b"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v3/fixture/protocol_fixture.py",
+      "bytes": 56334,
+      "sha256": "3d1901f8084ce4921b6780991989f9a4c06af1d86adb9c7285bb2f42aae2ae6b"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/test_runtime_tls_v3.py",
+      "bytes": 1497,
+      "sha256": "07e2491fafa03ef3b87aef91eb69939e3ddfac773d92e582b118519ef609aaa1"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v3/helper_process_observer.py",
+      "bytes": 24322,
+      "sha256": "9370aff08a734a68a7a4e723c8ae031a298140909e0f7177f13ea79f53734c4e"
+    },
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/test_helper_observer_v3.py",
+      "bytes": 13958,
+      "sha256": "a344cde9cd900bcbc884ddc5586cf1299996a1536632caa8cd90a94b53899eff"
+    }
+  ],
+  "host_minutes_cap": 30,
+  "container_timeout_seconds": 300,
+  "helper_rlimit_as_bytes": 41943040,
+  "memory_bytes": 201326592,
+  "cpu_count": 2,
+  "pids_limit": 96,
+  "tmpfs_bytes": 100663296,
+  "producer_wait_ms": 100,
+  "healthy_rounds": 2,
+  "events_per_round": 50000,
+  "fault_cases": [
+    "trace_cap"
+  ],
+  "main_campaign_admission": false,
+  "lambda_dispatch_allowed": false,
+  "reserve_access_allowed": false,
+  "supersedes_execution_run": 42063855841,
+  "previous_fixture_executed": true,
+  "correction": "Announce expected shutdown after all measured finalization markers; require same PID/start identity and verified zero parent exit; preserve all observer/round evidence beforevalidation; 14 observer+7closure+1TLS+15stager+F821 pass; source54 and telemetry limits unchanged",
+  "supersedes_attempt": 2,
+  "previous_helper_probe_executed": true
+}

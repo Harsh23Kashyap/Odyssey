@@ -1,0 +1,6 @@
+{
+  "private_key_archived": false,
+  "public_certificate_sha256": "e6456b073bb45760e98ce5e1d99003363524d377fd6ff08da50797df3fc9ecc2",
+  "status": "OUTER_GUEST_OPENSSL_TLS_ASSETS_READY",
+  "test_private_key_sha256": "c7a5c9d1aa14e2a6317b7a7b298e9174723059f60156000f883c4ef9c04598e4"
+}

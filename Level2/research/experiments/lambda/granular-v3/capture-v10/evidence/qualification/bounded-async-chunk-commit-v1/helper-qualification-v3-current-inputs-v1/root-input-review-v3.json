@@ -20,12 +20,12 @@
   },
   "build_manifest_sha256": "654a841d3de2062d03e9c51e80e2f05e2d6ee611d36bbdd3dd4fe6808603a8d8",
   "campaign_admission": false,
-  "candidate_sha256": "b9bdbfede236d14d647e8ea4a10970cd8b4702cad8255d4dc6f764fd94e1e602",
+  "candidate_sha256": "3b7d7244c3148001ddb1850951b874c36082142fa2a5cc7eacf1f518f766bf29",
   "execution_allowed": true,
   "fixture_source": {
-    "bytes": 55577,
-    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v2/fixture/protocol_fixture.py",
-    "sha256": "900bb605480cc6c9a79f7e8d1101c923cb01d9c0324637f3eff2e85f18c40abb"
+    "bytes": 56334,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-current-inputs-v1/runtime-package-v3/fixture/protocol_fixture.py",
+    "sha256": "3d1901f8084ce4921b6780991989f9a4c06af1d86adb9c7285bb2f42aae2ae6b"
   },
   "lambda_invoked": false,
   "launcher": {
@@ -84,5 +84,5 @@
     "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/probe/src/bin/remote_trace_probe.rs",
     "sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a"
   },
-  "utc": "2026-11-05T16:20:24.981349+00:00"
+  "utc": "2026-11-05T16:48:15.922818+00:00"
 }

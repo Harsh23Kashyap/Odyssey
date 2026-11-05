@@ -25,7 +25,7 @@ import phase_b_driver
 HERE = Path(__file__).resolve().parent
 POLICY = HERE / "runner-policy-v2.json"
 CANDIDATE = HERE / "candidate.json"
-EXPECTED_CANDIDATE_SHA256 = "b9bdbfede236d14d647e8ea4a10970cd8b4702cad8255d4dc6f764fd94e1e602"
+EXPECTED_CANDIDATE_SHA256 = "3b7d7244c3148001ddb1850951b874c36082142fa2a5cc7eacf1f518f766bf29"
 MAX_REVIEW_BYTES = 256 * 1024
 MAX_OVERLAY_FILES = 20_000
 MAX_OVERLAY_BYTES = 2 * 1024 * 1024 * 1024
@@ -253,8 +253,8 @@ def validate_execution_review(root: Path, review_path: Path, preflight: dict,
 
 
 def verify_runtime_package(review: dict) -> Path:
-    package = HERE / "runtime-package-v2"
-    manifest_path = HERE / "runtime-package-manifest-v2.json"
+    package = HERE / "runtime-package-v3"
+    manifest_path = HERE / "runtime-package-manifest-v3.json"
     if sha_file(manifest_path) != review.get("runtime_package_manifest_sha256"):
         raise Refusal("RUNTIME_PACKAGE_MANIFEST_BINDING")
     manifest, _ = read_json(manifest_path, 1024 * 1024)

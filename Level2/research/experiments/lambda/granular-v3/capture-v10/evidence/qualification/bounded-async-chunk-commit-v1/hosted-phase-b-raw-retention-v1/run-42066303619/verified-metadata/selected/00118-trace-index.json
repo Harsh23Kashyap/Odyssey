@@ -1,0 +1,142 @@
+{
+  "schema_version": 3,
+  "invocation_id": "fixture-remote-attempt-1-fault-trace-cap",
+  "enabled": true,
+  "complete": false,
+  "failure_reasons": [
+    "TRACE_STORAGE_CAP_EXCEEDED",
+    "TRACE_WRITE_FAILED",
+    "REMOTE_PRODUCER_INCOMPLETE",
+    "TRACE_WRITER_FAILED",
+    "EVENT_COUNT_MISMATCH"
+  ],
+  "attempted_events": 50000,
+  "encoded_events": 47662,
+  "written_events": 23831,
+  "writer_pipeline_schema_version": 2,
+  "written_events_scope": "DURABLE_COMMITTED_CHUNK_PREFIX",
+  "rejected_events": 0,
+  "open_spans": 0,
+  "producer_wait_count": 0,
+  "producer_wait_ns": 0,
+  "producer_max_wait_ns": 0,
+  "clock_origin_unix_ns": "1793895811736169297",
+  "event_clock_origin_available": true,
+  "record_bytes": 176,
+  "configured_memory_budget_bytes": 10485760,
+  "telemetry_pool": null,
+  "telemetry_arena_capacity_bytes": 10485760,
+  "telemetry_arena_used_bytes": 10141800,
+  "remote_producer_arena_bytes": 4194304,
+  "shared_ring_mapping_bytes": 1052672,
+  "configured_producer_wait_ms": 100,
+  "queue_capacity": 4096,
+  "queue_kind": "helper_internal_remote_drain_fifo",
+  "bounded_chunk_index_capacity": 2048,
+  "bounded_metadata_registry_capacity": 4096,
+  "queue_high_water_events": 1392,
+  "queue_high_water_includes_inflight_reservations": false,
+  "local_spool_high_water_bytes": 4194264,
+  "sink_duration_ns": 64072896,
+  "sink_acknowledgements": [
+    "{\"bucket\":\"fixture-bucket\",\"bytes\":4194264,\"key\":\"campaigns/fixture-campaign/faults/trace_cap/fixture-remote-attempt-1-fault-trace-cap/trace/chunk-00000000.gtrace\",\"reconciled_existing\":false,\"sha256\":\"283d7de2face55bb95d9f7e83b6981ce411f0717c4dc46d879fa10a746e3ae72\",\"version_id\":\"fixture-v1\"}"
+  ],
+  "sink_uploads": [
+    {
+      "ordinal": 0,
+      "queued_offset_ns": 118912732,
+      "start_offset_ns": 118941806,
+      "persist_end_offset_ns": 183178158,
+      "persist_duration_ns": 64072896,
+      "ack_durable_offset_ns": 183314273,
+      "ack_journal_duration_ns": 135795,
+      "delete_end_offset_ns": 184070811,
+      "delete_duration_ns": 756287,
+      "uploader_thread_id": 89,
+      "outcome": "ACKNOWLEDGED_AND_DELETED",
+      "error": null
+    }
+  ],
+  "upload_queue_capacity": 128,
+  "upload_descriptor_reservation_bytes": 66560,
+  "control_reserved_bytes": 68224,
+  "local_spool_remaining_bytes": 0,
+  "collector_costs": {
+    "clock_domain": "helper:fixture-remote-attempt-1-fault-trace-cap",
+    "accounting": "NONRECURSIVE_PER_CHUNK; encoder and committer thread costs are separate; per-chunk sync includes durable file, index, and directory work; final trace-index serialization/sync is outside this finite record",
+    "writer_thread_cpu_ns": 42719556,
+    "uploader_thread_cpu_ns": 1121264,
+    "writer_elapsed_ns": 184316543,
+    "final_uploader_join_ns": 59794302,
+    "remote_drain_queue": {
+      "status": "COMPLETE",
+      "partial": false,
+      "scope": "helper_internal_raw_wire_fifo; excludes shared_ring_mapping_bytes",
+      "capacity": 4096,
+      "high_water": 1392,
+      "full_wait_count": 0,
+      "full_wait_ns": 0,
+      "full_wait_max_ns": 0,
+      "drain_thread_elapsed_ns": 124382139,
+      "drain_thread_cpu_ns": 37518968
+    },
+    "chunk_committer": {
+      "scope": "single committer thread; zero-capacity rendezvous request channel; one in-flight commit credit; one result slot; two arena-owned chunk buffers; writer waits only when both buffers are occupied",
+      "request_channel_capacity": 0,
+      "in_flight_commit_limit": 1,
+      "result_channel_capacity": 1,
+      "in_flight_commit_high_water": 1,
+      "chunk_buffer_count": 2,
+      "chunk_buffer_capacity_bytes": 8388608,
+      "committed_chunks": 1,
+      "writer_wait_count": 1,
+      "writer_wait_ns": 4668,
+      "writer_wait_max_ns": 4668,
+      "thread_elapsed_ns": 124262000,
+      "thread_cpu_ns": 5433533
+    },
+    "chunks": [
+      {
+        "ordinal": 0,
+        "writer_thread_id": 90,
+        "first_buffered_offset_ns": 3472647,
+        "seal_start_offset_ns": 62149085,
+        "durable_offset_ns": 75175912,
+        "actual_buffer_age_ns": 58676438,
+        "event_encoding_calls": 23831,
+        "event_encoding_ns": 1055517,
+        "max_event_encoding_ns": 67356,
+        "max_observed_event_queue_age_ns": 0,
+        "max_observed_event_queue_age_available": false,
+        "file_create_ns": 29636,
+        "file_write_ns": 5806680,
+        "file_sync_ns": 1633,
+        "file_close_ns": 1813,
+        "chunk_hash_ns": 4457191,
+        "index_encode_write_sync_ns": 2633945,
+        "directory_sync_ns": 9307
+      }
+    ]
+  },
+  "chunks": [
+    {
+      "ordinal": 0,
+      "filename": "chunk-00000000.gtrace",
+      "bytes": 4194264,
+      "sha256": "283d7de2face55bb95d9f7e83b6981ce411f0717c4dc46d879fa10a746e3ae72",
+      "events": 23831,
+      "first_sequence": 0,
+      "last_sequence": 23830
+    }
+  ],
+  "boundaries": {
+    "7333847425838012914": "fault.trace_cap.synthetic"
+  },
+  "metadata": {
+    "qualification/local_remote_metadata": {
+      "event_count": 50000,
+      "fixture": "PHASE_B_SYNTHETIC_MULTICHUNK_PROBE",
+      "payload": "bounded representative metadata retained by worker recorder"
+    }
+  }
+}

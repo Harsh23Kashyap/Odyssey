@@ -1,0 +1,5 @@
+{
+  "campaign_sha256": "476355348d6d3f7175373d4723e5dff2fe0fba674536c7e6859234548bb3eacc",
+  "activation_allowed": false,
+  "scope": "opt-in parser/dispatch boundary only; no default path changes; final qualification/manifest promotion not implemented"
+}

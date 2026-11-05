@@ -1,0 +1,58 @@
+{
+  "artifact_id": 13433480090,
+  "artifact_sha256_claimed_metadata_only": "a9d993dbe8cc5c9bf7e777c43611d5dd4dd481dce6979b4447a6e9de7ef4a124",
+  "artifact_size_bytes": 78968231,
+  "central_directory_member_count": 181,
+  "full_archive_downloaded": false,
+  "full_archive_sha256_verified": false,
+  "max_range_bytes": 8388608,
+  "max_request_bytes": 65536,
+  "range_bytes_received": 1176999,
+  "range_request_count": 18,
+  "schema": "github-artifact-range-zip-partial-diagnostics-v1",
+  "selected_members": [
+    {
+      "bytes": 0,
+      "crc_verified_by_zipfile": true,
+      "member": "container.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zip_crc32": "00000000"
+    },
+    {
+      "bytes": 293465,
+      "crc_verified_by_zipfile": true,
+      "member": "container.stdout.log",
+      "sha256": "bcb514ab1b564c7199c534ce34a24fcc574ec914db8d874a2903927641b9a751",
+      "zip_crc32": "46cfe170"
+    },
+    {
+      "bytes": 269138,
+      "crc_verified_by_zipfile": true,
+      "member": "healthy/evidence.json",
+      "sha256": "fc0fbcbaf5f7d0cf5f41bbc5b74ef28dd15fa7098d1a2c15ad4893e29ea480a2",
+      "zip_crc32": "33d54866"
+    },
+    {
+      "bytes": 269138,
+      "crc_verified_by_zipfile": true,
+      "member": "healthy/report.json",
+      "sha256": "fc0fbcbaf5f7d0cf5f41bbc5b74ef28dd15fa7098d1a2c15ad4893e29ea480a2",
+      "zip_crc32": "33d54866"
+    },
+    {
+      "bytes": 24327,
+      "crc_verified_by_zipfile": true,
+      "member": "trace-cap/evidence.json",
+      "sha256": "1ff569d9652635a7b1b807ce5768eb8788155611d6f26261a3be14e95790a484",
+      "zip_crc32": "2a079aed"
+    },
+    {
+      "bytes": 24327,
+      "crc_verified_by_zipfile": true,
+      "member": "trace-cap/report.json",
+      "sha256": "1ff569d9652635a7b1b807ce5768eb8788155611d6f26261a3be14e95790a484",
+      "zip_crc32": "2a079aed"
+    }
+  ],
+  "status": "PARTIAL_RANGE_DIAGNOSTICS_NOT_FULL_ARCHIVE_VERIFIED"
+}

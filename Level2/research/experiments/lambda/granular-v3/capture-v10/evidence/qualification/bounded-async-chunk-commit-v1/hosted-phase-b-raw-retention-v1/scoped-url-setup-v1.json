@@ -1,0 +1,16 @@
+{
+  "status": "BOTH_SCOPED_URLS_CONFIGURED_NOT_UPLOADED",
+  "utc": "2026-11-05T16:35:20.589171+00:00",
+  "credential_expiry_utc": "2026-11-05T16:50:18+00:00",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-results/run-42063855841/artifact-13433480090.zip",
+  "artifact_bytes": 78968231,
+  "artifact_sha256": "a9d993dbe8cc5c9bf7e777c43611d5dd4dd481dce6979b4447a6e9de7ef4a124",
+  "configured_secret_names": [
+    "PHASE_B_RAW_ARCHIVE_PUT_URL",
+    "PHASE_B_RAW_ARCHIVE_GET_URL"
+  ],
+  "url_values_persisted": false,
+  "aws_credentials_shared": false,
+  "lambda_invoked": false
+}

@@ -1,0 +1,9 @@
+# Static schema5 consumer review
+
+Candidate only; no publication. rg inspected build_toolchain/build_mode consumers under python/.
+campaign.build old reuse requires exact old build_toolchain equality and old mode; hosted adoption must remain a separate explicit route.
+local_native_qualification_compatibility._native_identity/_verify_reuse_provenance compares toolchain identity and REUSED_IDENTICAL_FROZEN_WORKER_BINARIES; it must reject adopted hosted builds. Do not broaden.
+controller and archive_auditor_session bind previous/current build manifest SHA for generation transitions; new actual manifest SHA requires a newly reviewed transition, not changing old proof.
+Schema5 extension can carry build_toolchain = exact Linux manifest and hosted_toolchain_manifest_ref, plus historical_mac_toolchain_provenance separately. Packaging/source/memory/profile fields remain present. This does not make old controller-only compatibility applicable.
+Candidate now writes a complete isolated canonical subtree evidence/build/artifacts/<fresh-freeze-SHA>/ with worker/layer ZIPs, lambda/bootstrap/bootstrap, lambda/telemetry-extension/bootstrap and static launcher. Manifest uses exact relative worker_package_path, telemetry_layer_path and lambda_dir. Launcher source/license paths and SHA/size are checked against actual fresh freeze. Actual controller.build_artifact_path and compatibility._native_identity consume synthetic candidate outputs successfully; this does not claim compatibility.verify accepts hosted adoption. Current platform spelling is telemetry_api.
+Before active promotion: root review final actual Phase B proof/ELFs and contract, run full campaign integration suite, verify final command/output-path provenance. Active publication remains prohibited here. No known canonical artifact or launcher provenance fields remain missing from candidate.

@@ -1,0 +1,99 @@
+{
+  "execution_authorized": false,
+  "files": [
+    {
+      "bytes": 2874,
+      "mode": 420,
+      "path": "candidate.json",
+      "sha256": "8b921189616e1c68ffeb6897515b2ceae6106c377bd87ca4f68d41f22bb6af01"
+    },
+    {
+      "bytes": 2967,
+      "mode": 420,
+      "path": "evidence_copy.py",
+      "sha256": "25adf9f346a2676e208aa2d5b1ede83f569b6e689ca0e109f570a4af113b9251"
+    },
+    {
+      "bytes": 17402,
+      "mode": 420,
+      "path": "fixture/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 34507,
+      "mode": 420,
+      "path": "fixture/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 20914,
+      "mode": 420,
+      "path": "fixture/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 56334,
+      "mode": 420,
+      "path": "fixture/protocol_fixture.py",
+      "sha256": "3d1901f8084ce4921b6780991989f9a4c06af1d86adb9c7285bb2f42aae2ae6b"
+    },
+    {
+      "bytes": 49916,
+      "mode": 420,
+      "path": "fixture/protocol_fixture_base.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "bytes": 10285,
+      "mode": 420,
+      "path": "fixture/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 24322,
+      "mode": 420,
+      "path": "helper_process_observer.py",
+      "sha256": "9370aff08a734a68a7a4e723c8ae031a298140909e0f7177f13ea79f53734c4e"
+    },
+    {
+      "bytes": 14481,
+      "mode": 420,
+      "path": "phase_b_driver.py",
+      "sha256": "2883d43ef373349403ed320f1214ad9b93010dba8f7c63cf9c13e7e4404e23bb"
+    },
+    {
+      "bytes": 38290,
+      "mode": 420,
+      "path": "phase_b_orchestrator.py",
+      "sha256": "fbd82f2fb5e6aaf5bbb874f036e87ce5881fcdabc686fda7dfdfbc7b86093d72"
+    },
+    {
+      "bytes": 7265,
+      "mode": 420,
+      "path": "probe/src/bin/remote_trace_probe.rs",
+      "sha256": "fdf62ef60cad6203bd81afcd98337fe94e67653a8bdc71f782ca4e14cf35701a"
+    },
+    {
+      "bytes": 1439,
+      "mode": 420,
+      "path": "runner-policy-v2.json",
+      "sha256": "9e23e6ba3a174b7b5be2a0ba4171e18be3f804369243921ab34ae54b524c0a92"
+    },
+    {
+      "bytes": 7362,
+      "mode": 420,
+      "path": "source-manifest.json",
+      "sha256": "f100c2482d01a10d5d132f110bbab715a38c31e86816b8042bc32de38441dff2"
+    },
+    {
+      "bytes": 6316,
+      "mode": 420,
+      "path": "validation.py",
+      "sha256": "9572295f12999b4017031e5d2b92b342f03dd260ae25346e8102fa737ec854fb"
+    }
+  ],
+  "runtime_package": "runtime-package-v3",
+  "schema": "phase-b-runtime-package-manifest-v3",
+  "source_scope": "Versioned successor to v2: expected-shutdown endpoint; rechecks zombie status race; FileNotFound during missing-status race requires parent exit code zero. Reports measured observer evidence before validation. Protocol, worker source, image and resource limits unchanged.",
+  "status": "PREPARED_UNAPPROVED_NOT_EXECUTED"
+}

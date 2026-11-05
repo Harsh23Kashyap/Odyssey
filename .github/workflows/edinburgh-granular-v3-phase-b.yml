@@ -1,3 +1,4 @@
+# Revision 5: expected shutdown remains observed and identity-checked.
 # Revision 4: bind tested runtime-package-v2 TLS destination correction.
 # Revision 3: bind actual verified AL2023 Docker config identity.
 # Revision 2: verify actual nested native archive layout before staging.

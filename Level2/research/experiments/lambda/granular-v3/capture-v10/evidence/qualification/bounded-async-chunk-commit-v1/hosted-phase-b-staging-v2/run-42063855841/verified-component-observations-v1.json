@@ -1,0 +1,49 @@
+{
+  "schema": "phase-b-joined-component-observations-v1",
+  "status": "VERIFIED_COMPONENT_OBSERVATIONS_NOT_FULL_QUALIFICATION",
+  "source_run": 42063855841,
+  "full_raw_artifact_bytes": 78968231,
+  "full_raw_artifact_sha256": "a9d993dbe8cc5c9bf7e777c43611d5dd4dd481dce6979b4447a6e9de7ef4a124",
+  "selected_bindings": [
+    {
+      "path": "healthy/report.json",
+      "bytes": 269138,
+      "sha256": "fc0fbcbaf5f7d0cf5f41bbc5b74ef28dd15fa7098d1a2c15ad4893e29ea480a2"
+    },
+    {
+      "path": "trace-cap/report.json",
+      "bytes": 24327,
+      "sha256": "1ff569d9652635a7b1b807ce5768eb8788155611d6f26261a3be14e95790a484"
+    },
+    {
+      "path": "container.stdout.log",
+      "bytes": 293465,
+      "sha256": "bcb514ab1b564c7199c534ce34a24fcc574ec914db8d874a2903927641b9a751"
+    }
+  ],
+  "healthy_rounds": [
+    {
+      "round": 1,
+      "attempted_events": 50000,
+      "events": 50000,
+      "chunks": 3,
+      "trace_complete": true
+    },
+    {
+      "round": 2,
+      "attempted_events": 50000,
+      "events": 50000,
+      "chunks": 3,
+      "trace_complete": true
+    }
+  ],
+  "helper_process_sample_count": 321,
+  "max_observed_vm_peak_bytes": 38133760,
+  "all_observed_address_space_soft_hard_limits_bytes": 41943040,
+  "helper_pid_same_across_rounds": true,
+  "sampler_clock_domains_distinct": true,
+  "fault_error": "ProcessObservationError: HELPER_SAMPLE_STATUS",
+  "fault_complete": false,
+  "campaign_admission": false,
+  "lambda_invoked": false
+}
