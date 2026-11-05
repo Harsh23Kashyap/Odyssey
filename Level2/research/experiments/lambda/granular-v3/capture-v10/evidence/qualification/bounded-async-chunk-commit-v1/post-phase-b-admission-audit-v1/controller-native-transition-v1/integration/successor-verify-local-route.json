@@ -1,0 +1,19 @@
+{
+  "status": "DRAFT_EXACT_CONTROLLER_ROUTE_NOT_EXECUTED",
+  "native_contract": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-contract.json",
+    "sha256": "5b71f6dc93c3842ff8f0b761f86ac31b2b790cdae6c48b26fc119aa195ada461"
+  },
+  "native_review_sha256": "b85041b9342d76d5bd3e9384c91fa52d2a169903cf94ac726a0d1f8352b45121",
+  "native_bytes_rebound": false,
+  "fresh_checks": [
+    "Exact live source delta vs immutable parent authority before invocation",
+    "Current source_identity written by existing verify_local_hosted",
+    "Actual unittest discover -s tests -v",
+    "Auxiliary compatibility and20references",
+    "Before/after source identity equality",
+    "Current successful ActionReceipt-backed verify-local gate"
+  ],
+  "fresh_freeze_dependency": "verified_native_prerequisites never loads fresh_freeze; execute/build does. This route invokes verify-local only.",
+  "parent_reference_policy": "evidence/source/objects/<exactSHA> only, never canonical mutable freeze/build"
+}

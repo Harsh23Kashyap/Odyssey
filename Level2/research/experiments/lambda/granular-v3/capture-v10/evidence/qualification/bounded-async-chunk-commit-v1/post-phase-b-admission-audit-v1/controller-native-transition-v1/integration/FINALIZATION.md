@@ -1,0 +1,7 @@
+prepare_finalization_drafts.py is dry-run only, emitting stdout for the outer record_command action. It reruns the actual supplied v3 verifier and requires structural equality with the recorded READY result; all eight categories must be semantically complete. No authority pin, canonical receipt, gate, or active file is written.
+
+Required references: exact verifier, candidate, result, all-eight raw full-S3 closure, current ownership review, current source/control archive proof and remote auditor. Source/control and auditor refs are retained as proof identities; their semantic correctness is established by the actual v3 rerun, not invented by this template.
+
+The receipt draft says DRAFT_NOT_APPROVED and preserves six requested scope labels plus explicit bounded ownership limitations. Root must independently judge those limitations before issuing ROOT_REVIEWED_NATIVE_V3_QUALIFIED; the template itself grants no coverage.
+
+Parent authority is also DRAFT_NOT_APPROVED and deliberately contains no successor freeze/build identity. Final immutable native receipt ref is unresolved until root issues and hashes it. Parent freeze/build references are exact content-addressed object paths, not canonical aliases. The helper checks existing CAS equality and emits exclusive-preservation instructions but creates no CAS in dry-run. Root's recorder-backed publisher preserves exact bytes before mutation. Final authority status/ref hashes and gate literal must be issued only after root review, not by global string replacement.
