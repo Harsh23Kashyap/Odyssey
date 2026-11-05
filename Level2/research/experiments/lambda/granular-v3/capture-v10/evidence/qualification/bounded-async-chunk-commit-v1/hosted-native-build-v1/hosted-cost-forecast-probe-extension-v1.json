@@ -1,0 +1,33 @@
+{
+  "schema": "hosted-qualification-cost-extension-v1",
+  "status": "PLANNING_SCENARIO_NOT_LAUNCH_APPROVAL",
+  "at_utc": "2026-11-05T00:28:09.731802+00:00",
+  "base_forecast_path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/hosted-cost-forecast-v3.json",
+  "base_forecast_sha256": "494970597df112fd4ebe4a8297d9368c389f8d8def35fc1b99be44e74aa177fc",
+  "scenario_jobs_minutes": {
+    "phase_a_recorder_tests": 10,
+    "toolchain_provision": 45,
+    "release_build": 120,
+    "native_workspace_tests": 120,
+    "synthetic_probe_build": 120
+  },
+  "scenario_total_minutes": 415,
+  "linux_two_core_usd_per_minute": 0.006,
+  "compute_usd_before_allowances_tax": 2.49,
+  "artifact_storage_scenario_gib": 32,
+  "artifact_retention_days": 7,
+  "artifact_storage_usd_before_allowances_tax": 1.866667,
+  "combined_usd_before_allowances_tax": 4.356667,
+  "pricing_sources": [
+    "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+  ],
+  "assumptions": [
+    "Same previously verified Linux two-core rate and storage scenario; not an account bill",
+    "Adds one bounded probe build job; no automatic reruns",
+    "Whole-helper execution job and S3 costs require separate forecast before launch"
+  ],
+  "actual_jobs_launched": 0,
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

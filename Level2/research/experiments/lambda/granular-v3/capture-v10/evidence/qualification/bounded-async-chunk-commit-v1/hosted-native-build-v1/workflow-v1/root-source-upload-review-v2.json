@@ -1,0 +1,47 @@
+{
+  "schema": "hosted-native-source-bundle-root-review-v1",
+  "status": "APPROVED_SOURCE_ARCHIVE_UPLOAD",
+  "approval_authority": "root engineering review under existing user S3 archive authorization",
+  "candidate_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+  "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+  "git_commit": "a4c9219ddb338da339d20e98e8debee32188b5d2",
+  "overlay_reviewed_sources": [
+    {
+      "bytes": 182263,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "bytes": 123870,
+      "path": "crates/granular-trace/src/tests.rs",
+      "sha256": "f15df8c88981d238bda412f7b05a3d23627a4372ea6944ce503a296771b39a77"
+    },
+    {
+      "bytes": 93515,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    }
+  ],
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1",
+  "account": "356764711652",
+  "profile_name": "edinburgh-shyam",
+  "region": "us-west-1",
+  "boto3_version": "1.43.103",
+  "botocore_version": "1.43.103",
+  "packager_sha256": "ff5903395f179cf91f074ba5eb57333cdc3662544a52f8252c59a3e9d2e8d73a",
+  "test_sha256": "098838f473f5dfe821021f0a976aec3d4551fbd73067413b218c0abb90c6c5dc",
+  "local_tests_action": "d3d480a818f749a2b3ade11e666f3787",
+  "tests_passed": 8,
+  "scope": "ARCHIVE_CANDIDATE_BUILD_SOURCE_ONLY_NOT_CAMPAIGN_FREEZE_OR_BUILD_ADMISSION",
+  "reviewed_checks": [
+    "all review identity pins precede return",
+    "exact named profile/account/region/bucket/prefix and bounded SDK retry configuration",
+    "source file-set and every source byte rechecked before and during streaming",
+    "durable upload key/id/part state with parent fsync; prior-state refusal",
+    "conditional multipart complete and full archive SHA; remote full readback still required",
+    "single-iterator bounded verifier and actual fresh-host CLI regression"
+  ],
+  "lambda_invoked": false,
+  "main_campaign_admitted": false
+}

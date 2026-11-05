@@ -1,0 +1,19 @@
+{
+  "schema": "root-workflow-source-review-v2",
+  "at_utc": "2026-11-05T00:14:42.455018+00:00",
+  "status": "CHANGES_REQUIRED",
+  "independent_test_action": "3e1267f156154387b698d58217c2842e",
+  "tests_passed": 42,
+  "source_sha256": {
+    "package_results.py": "b311cb85842960a68a27de3f07357b05b2bd12ddb2869814db4c90ecc7a8c54e",
+    "http_get_receipt.py": "1542ac4db82895afe88502bb5cc10479b545c68f610135c2d4b4d79ee49b6808",
+    "workflow-inputs.json": "c08c5ac73664315a7caf2db0ade26125a674e9887a1e3f3790b5a25d3bf39815"
+  },
+  "finding": {
+    "file": "package_results.py",
+    "issue": "Leader exit can leave owned descendants holding stderr; drain timeout reports failure without terminating descendants. Termination helper returns when leader exits and does not ensure remaining group dies.",
+    "required": "Bound owned process-group cleanup independently of leader lifetime and regression with inherited stderr plus TERM-ignoring descendant. Check stderr cap after process exit before success."
+  },
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

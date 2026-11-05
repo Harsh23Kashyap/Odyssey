@@ -1,0 +1,39 @@
+{
+  "schema": "hosted-provision-design-root-review-v2",
+  "status": "PROVISION_ONLY_DESIGN_REVIEWED_PENDING_ACTIVATION",
+  "at_utc": "2026-11-05T00:30:08.549848+00:00",
+  "files": {
+    "provision_yaml": {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflows/provision-toolchain-candidate.yml",
+      "sha256": "57d1f88ccf318e54a2ea428d8ebe83ff2ad89a36f5f5e3e5e33e44a1fe6d812d"
+    },
+    "gate": {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow_gate.py",
+      "sha256": "06379d6bbba6a4ef9ce409d181fe1904ddd397a76649f5af98a99a22ec99692b"
+    },
+    "inputs": {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflow-inputs.json",
+      "sha256": "c08c5ac73664315a7caf2db0ade26125a674e9887a1e3f3790b5a25d3bf39815"
+    },
+    "cost": {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/cost-envelope-v2.json",
+      "sha256": "820ba53eef48404e84be14310b40d75e4212f5df1079bd49325acc5a337a0dac"
+    },
+    "provisioner": {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py",
+      "sha256": "343efefa1f7327ab8147271c38b5b65038c3c3c7622fd1f659173251a01ee981"
+    }
+  },
+  "independent_provisioner_test_action": "fc1762cab401425aad6ba8565cadffee",
+  "independent_workflow_suite_action": "f8c9948c6ed84a9995224109968f18d6",
+  "review_findings": [],
+  "remaining_activation": [
+    "versioned workflow and cost approval states with rebound hash constants",
+    "publish at exact scoped canonical workflow path using workflow-capable credentials",
+    "recreate earlier Phase A read secrets before any push containing that workflow"
+  ],
+  "actual_toolchain_installed": false,
+  "native_build_authorized": false,
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

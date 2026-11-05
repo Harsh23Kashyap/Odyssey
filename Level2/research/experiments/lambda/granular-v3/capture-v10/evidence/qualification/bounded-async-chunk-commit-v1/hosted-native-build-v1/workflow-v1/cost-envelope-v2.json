@@ -1,0 +1,24 @@
+{
+  "actual_artifact_bytes": "NOT_MEASURED",
+  "actual_jobs_launched": 0,
+  "artifact_retention_days": 7,
+  "artifact_storage_scenario_gib": 32,
+  "artifact_storage_usd_before_allowances_tax": 1.866667,
+  "automatic_reruns": false,
+  "campaign_admission": false,
+  "combined_usd_before_allowances_tax": 3.636667,
+  "compute_usd_before_allowances_tax": 1.77,
+  "forecast_path": "../hosted-cost-forecast-v3.json",
+  "forecast_sha256": "494970597df112fd4ebe4a8297d9368c389f8d8def35fc1b99be44e74aa177fc",
+  "job_scenario_minutes": {
+    "native_workspace_test_job": 120,
+    "phase_a_recorder_tests": 10,
+    "release_build_job": 120,
+    "toolchain_provision_job": 45
+  },
+  "lambda_invoked": false,
+  "remaining_account_allowance": "NOT_INSPECTED",
+  "scenario_max_minutes": 295,
+  "schema": "hosted-native-build-workflow-cost-envelope-v2",
+  "status": "PROVISIONAL_REVIEW_REQUIRED"
+}

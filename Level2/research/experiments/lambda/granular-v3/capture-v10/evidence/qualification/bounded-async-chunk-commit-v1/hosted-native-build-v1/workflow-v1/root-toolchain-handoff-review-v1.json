@@ -1,0 +1,16 @@
+{
+  "schema": "hosted-toolchain-review-handoff-root-review-v1",
+  "utc": "2026-11-04T23:44:49.637023+00:00",
+  "status": "EXPLICIT_REVIEWED_MANIFEST_HANDOFF_REQUIRED_BEFORE_NATIVE_LAUNCH",
+  "source_sha256": {
+    "provisioner": "343efefa1f7327ab8147271c38b5b65038c3c3c7622fd1f659173251a01ee981",
+    "native_workflow": "608d50f5437c95f6c8892c24640115bfa13fffafc639dfd227546d5b0c60e070",
+    "driver": "41165c8f8ccea8bbd5255ee5fc04d166b65a1c8763e601bb4b6ab00707344c5f"
+  },
+  "finding": "Immutable provisioning artifact contains pending manifest status; build driver requires separately reviewed manifest status/hash. Restoring original artifact alone does not install the later reviewed manifest.",
+  "required_handoff": "Bind original bundle and pending manifest SHA, preserve original bytes, install a separately root-approved manifest sidecar with declared exact transformations, then verify all actual tool identities; or consume a distinct approved bundle.",
+  "raw_provision_status": "PROVISIONED_AWAITING_ROOT_TOOLCHAIN_REVIEW",
+  "required_build_status": "ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN",
+  "workflow_executed": false,
+  "campaign_admission": false
+}

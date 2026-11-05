@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ALL_THREE_SUPPLEMENT_OBJECTS_FULL_READBACK_VERIFIED",
+  "objects": [
+    {
+      "name": "native-test-supplement.tar.gz",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v1/562287bc556941cbc624a12276b951076dc725accf11b635c04d48c7c6b495e3/native-test-supplement.tar.gz",
+      "bytes": 14758,
+      "sha256": "562287bc556941cbc624a12276b951076dc725accf11b635c04d48c7c6b495e3",
+      "etag": "\"b0f5a0d81b265d357dd4ae5997a2d530\"",
+      "version_id": null,
+      "get_request_id": "TVNSSTES8R2GTJ7N"
+    },
+    {
+      "name": "test-supplement-manifest.json",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v1/f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1/test-supplement-manifest.json",
+      "bytes": 941,
+      "sha256": "f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1",
+      "etag": "\"5bd03f6e6464e08d557d82427554302d\"",
+      "version_id": null,
+      "get_request_id": "W42911HP3B12KFQF"
+    },
+    {
+      "name": "root-test-supplement-review-v1.json",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/native-test-supplement-v1/8e205c5dd014788c360b2b808f203196d8773d9a87c7179bd5cabfa07ccccac8/root-test-supplement-review-v1.json",
+      "bytes": 1292,
+      "sha256": "8e205c5dd014788c360b2b808f203196d8773d9a87c7179bd5cabfa07ccccac8",
+      "etag": "\"663be4b54205c7b124ff1a5d66862bec\"",
+      "version_id": null,
+      "get_request_id": "SZ0AZAH3WRK7EBQK"
+    }
+  ],
+  "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+  "native_tests_executed": false,
+  "lambda_invoked": false
+}

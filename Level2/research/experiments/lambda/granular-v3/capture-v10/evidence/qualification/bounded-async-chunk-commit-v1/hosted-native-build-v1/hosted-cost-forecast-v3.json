@@ -1,0 +1,52 @@
+{
+  "schema": "hosted-linux-qualification-cost-forecast-v3",
+  "checked_utc": "2026-11-04T23:32:07.017233+00:00",
+  "status": "PROVISIONAL_PRELAUNCH_FORECAST_NOT_ACTUAL_USAGE_OR_BILL",
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+      "observed": "Linux 2-core x64 actions_linux USD0.006/minute; each job rounded up to whole minute"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "observed": "Private-repository usage charged to repository owner; included compute may offset charges; artifact storage separate and hourly"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions?ref=devopscube.com",
+      "observed": "Shared artifact storage USD0.25 per binaryGB-month beyond allowance; hourly accrual; separate cache allowance"
+    }
+  ],
+  "runner": "ubuntu-24.04 standard Linux x64 2-core",
+  "usd_per_minute": 0.006,
+  "job_scenario_minutes": {
+    "phase_a_recorder_tests": 10,
+    "separate_tool_provision_job": 45,
+    "release_build_job": 120,
+    "native_workspace_test_job": 120
+  },
+  "scenario_max_minutes": 295,
+  "scenario_max_compute_usd_before_allowances_tax": 1.77,
+  "actual_jobs_launched": 0,
+  "actual_compute_minutes": 0,
+  "remaining_account_allowance": "NOT_INSPECTED",
+  "artifact_retention_days": 7,
+  "artifact_storage_usd": "Scenario32GiB for7days: USD1.866667 before allowances/tax; actual bytes pending",
+  "s3_transfer_requests_storage": "Separate existing campaign accounting; not included in USD1.50",
+  "helper_qualification_job": "Not included; final orchestration resource/time limit and storage forecast required before its launch",
+  "retry_policy": "No automatic workflow reruns; every actual run retained in usage ledger",
+  "campaign_attempt_budget_affected": false,
+  "campaign_admission": false,
+  "artifact_storage_forecast": {
+    "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions?ref=devopscube.com",
+    "rate_usd_per_binary_gb_month": 0.25,
+    "measurement_unit_bytes": 1073741824,
+    "scenario_total_retained_gib": 32,
+    "retention_days": 7,
+    "billing_month_days_assumed": 30,
+    "scenario_gib_hours": 5376,
+    "scenario_usd_before_allowances_tax": 1.866667,
+    "classification": "Conservative planning scenario, not actual usage and not a new enforced archive size cap",
+    "assumptions": "One initial run of each of four planned jobs; no automatic retries; temporary compiler-target caches should be excluded from final shared evidence when not referenced; actual package sizes recorded and forecast refreshed before material increase"
+  },
+  "scenario_compute_plus_artifact_storage_usd_before_allowances_tax": 3.636667
+}

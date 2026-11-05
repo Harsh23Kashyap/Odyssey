@@ -1,0 +1,20 @@
+{
+  "actual_jobs_launched": 0,
+  "artifact_retention_days": 7,
+  "artifact_storage_cost": "NOT_ESTIMATED",
+  "automatic_reruns": false,
+  "basis_forecast_sha256": "9c9ae51eeae3a46795dbbadf9c4327421989f83b2f9fd3e87279a1de932f84e7",
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "scenario_max_compute_usd_before_allowances_tax": 1.77,
+  "scenario_max_minutes": 295,
+  "scenario_minutes": {
+    "native_workspace_test_job": 120,
+    "phase_a_recorder_tests": 10,
+    "release_build_job": 120,
+    "toolchain_provision_job": 45
+  },
+  "schema": "hosted-native-build-workflow-cost-envelope-v1",
+  "status": "PROVISIONAL_REVIEW_REQUIRED",
+  "usd_per_linux_2core_minute": 0.006
+}

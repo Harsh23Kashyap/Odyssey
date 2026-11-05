@@ -1,0 +1,38 @@
+{
+  "schema": "hosted-workflow-source-verifier-root-review-v1",
+  "utc": "2026-11-04T23:14:11.659198+00:00",
+  "status": "CHANGES_REQUIRED_BEFORE_WORKFLOW_EXECUTION",
+  "source_sha256": "84c5323d5c5c19d81e906d5119d8d3cfc7240452126db9c8dcd5b174f860768a",
+  "actual_supplement_archive_sha256": "562287bc556941cbc624a12276b951076dc725accf11b635c04d48c7c6b495e3",
+  "actual_supplement_members": [
+    {
+      "name": "test-supplement-manifest.json",
+      "bytes": 941,
+      "type": "file"
+    },
+    {
+      "name": "tree/tests/execute_result_allocator_ownership.rs",
+      "bytes": 6950,
+      "type": "file"
+    },
+    {
+      "name": "tree/tests/rust_instrumentation_fixture.rs",
+      "bytes": 35983,
+      "type": "file"
+    },
+    {
+      "name": "tree/python/trace_reader.py",
+      "bytes": 13395,
+      "type": "file"
+    }
+  ],
+  "required_checks": [
+    "Accept bounded standard zero TAR padding while rejecting nonzero trailing payload and invalid gzip trailer",
+    "Verify and consume actual test-supplement-manifest.json embedded first member",
+    "Preserve exact approved supplement declared order or explicitly map archive members; reject duplicates without imposing incompatible sort",
+    "Verify full compressed supplement bytes and SHA before extraction",
+    "Bind workflow-inputs to independent reviewed fixed digest"
+  ],
+  "workflow_executed": false,
+  "campaign_admission": false
+}

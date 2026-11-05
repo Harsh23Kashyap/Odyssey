@@ -1,0 +1,12 @@
+{
+  "schema": "hosted-provision-canonical-staging-v1",
+  "at_utc": "2026-11-05T00:31:19.983970+00:00",
+  "source": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/workflows/provision-toolchain-candidate.yml",
+  "destination": ".github/workflows/edinburgh-granular-v3-hosted-toolchain.yml",
+  "sha256": "57d1f88ccf318e54a2ea428d8ebe83ff2ad89a36f5f5e3e5e33e44a1fe6d812d",
+  "status": "LOCAL_CANONICAL_PATH_STAGED_NOT_COMMITTED_OR_PUBLISHED",
+  "workflow_scope_verified": false,
+  "short_lived_phase_a_secrets_recreated": false,
+  "job_launched": false,
+  "lambda_invoked": false
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "hosted-provision-prelaunch-approval-v1",
+  "status": "ROOT_APPROVED_PROVISION_ONLY_ACTIVATION",
+  "at_utc": "2026-11-05T00:30:48.952827+00:00",
+  "workflow_inputs_sha256": "46c17dcfb60238837a9c7a41e6f2a35b70401c554b88f13aeb0dfbf14b5d564f",
+  "cost_envelope_sha256": "71384e6cab5e539fbac0aef03385dbfbfe13fc7a99a3195dea60ce13490409d7",
+  "design_review": "root-provision-design-review-v2.json",
+  "scope": "provision reviewed toolchain only; actual toolchain review required before native builds",
+  "native_build_authorized": false,
+  "lambda_dispatch_authorized": false,
+  "campaign_admission": false,
+  "jobs_launched": 0
+}

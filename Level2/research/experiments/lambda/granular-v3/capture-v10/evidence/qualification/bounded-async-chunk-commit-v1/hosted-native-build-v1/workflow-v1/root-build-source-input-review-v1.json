@@ -1,0 +1,32 @@
+{
+  "schema": "hosted-native-build-source-input-review-v1",
+  "status": "ROOT_APPROVED_HOSTED_NATIVE_BUILD_INPUTS",
+  "utc": "2026-11-04T22:58:18.240261+00:00",
+  "candidate_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+  "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+  "git_commit": "a4c9219ddb338da339d20e98e8debee32188b5d2",
+  "path_count": 24404,
+  "path_bytes": 438489819,
+  "overlay_reviewed_sources": [
+    {
+      "bytes": 182263,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "bytes": 123870,
+      "path": "crates/granular-trace/src/tests.rs",
+      "sha256": "f15df8c88981d238bda412f7b05a3d23627a4372ea6944ce503a296771b39a77"
+    },
+    {
+      "bytes": 93515,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    }
+  ],
+  "independent_remote_audit_sha256": "fe7f38eeda319ef629ca0f4e8b9297367bcb3e0faaea6c3dc5f3e57888f67727",
+  "source_review_action": "faf7fd0399174b79b6bff5b74fae6045",
+  "scope": "CANDIDATE_RUST_BUILD_SOURCE_ONLY",
+  "campaign_admission": false,
+  "lambda_dispatch_authorized": false
+}

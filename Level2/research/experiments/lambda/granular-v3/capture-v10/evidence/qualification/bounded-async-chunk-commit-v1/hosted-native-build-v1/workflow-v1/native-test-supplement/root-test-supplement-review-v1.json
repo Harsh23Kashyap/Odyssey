@@ -1,0 +1,31 @@
+{
+  "schema": "hosted-native-test-source-supplement-review-v1",
+  "status": "ROOT_APPROVED_HOSTED_NATIVE_TEST_SOURCE",
+  "supplement_sha256": "f7cd683edf597b09aa203de150f9d4c1ffd13d2d82c96e060674fa49b7120ae1",
+  "candidate_manifest_sha256": "076218b532785bf4dcb033db095e51e384f7acade094dc39db5e774977f8a600",
+  "members": [
+    {
+      "path": "tests/execute_result_allocator_ownership.rs",
+      "bytes": 6950,
+      "sha256": "7c447b36f5c5f87b4a0552084084ecf50612b08ba1dccab63d91b56a7efd5137",
+      "mode": 420
+    },
+    {
+      "path": "tests/rust_instrumentation_fixture.rs",
+      "bytes": 35983,
+      "sha256": "797b5986d29b1b2d58f56e2a198d9cecd5c0f05ca11842a0d6216feafe948a2c",
+      "mode": 420
+    },
+    {
+      "path": "python/trace_reader.py",
+      "bytes": 13395,
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+      "mode": 420
+    }
+  ],
+  "member_count": 3,
+  "source_bytes": 56328,
+  "base_freeze_sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76",
+  "review": "All three actual files match historical CF frozen bytes; Rust integration test invokes Python trace_reader, whose imports are stdlib only. Preserve all unit/integration tests and retain generated fixture outputs.",
+  "campaign_admission": false
+}

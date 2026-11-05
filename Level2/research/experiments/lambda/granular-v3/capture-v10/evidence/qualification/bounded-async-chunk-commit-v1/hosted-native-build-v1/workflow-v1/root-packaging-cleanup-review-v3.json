@@ -1,0 +1,19 @@
+{
+  "schema": "hosted-packaging-root-review-v3",
+  "status": "LOCAL_REPAIR_VERIFIED",
+  "at_utc": "2026-11-05T00:19:47.387076+00:00",
+  "source_sha256": {
+    "package_results.py": "03bda1eade873dd87ec2162609923d3aa49b22fbc1508d3aa75a5aa244ddc6ba",
+    "test_workflow_candidate.py": "1331c16e0c80835b7ae318dbe390021c5ac710554d518026c0b4d03a986e56ee"
+  },
+  "independent_suite_action": "f8c9948c6ed84a9995224109968f18d6",
+  "tests_passed": 43,
+  "findings_resolved": [
+    "owned-group termination after leader exits",
+    "TERM-ignoring child escalation",
+    "stderr cap recheck after successful quick exit"
+  ],
+  "review_scope": "packaging cleanup source and direct regressions; not complete workflow admission",
+  "campaign_admission": false,
+  "hosted_launch_authorized": false
+}

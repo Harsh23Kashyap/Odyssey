@@ -1,0 +1,15 @@
+{
+  "schema": "hosted-provision-workflow-root-review-v1",
+  "utc": "2026-11-04T23:27:56.727468+00:00",
+  "status": "CHANGES_REQUIRED_BEFORE_PUSH_OR_EXECUTION",
+  "workflow_sha256": "64da7321af9b59f8578d1410a531c7432bde9a2e49fbce153f51a1164f905b98",
+  "findings": [
+    "Run-step source paths must resolve from capture-v10 after repository checkout, not repo root",
+    "Use independently verified upload-artifact action revision",
+    "Emit tar byte length SHA and status metadata alongside retained tar",
+    "Bound packaging time and prevent concurrent duplicate provisioning jobs"
+  ],
+  "aws_credentials_needed": false,
+  "workflow_executed": false,
+  "campaign_admission": false
+}

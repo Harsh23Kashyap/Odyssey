@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "OFFICIAL_LINUX_TOOL_ARCHIVE_PINS_NOT_DOWNLOADED_OR_EXECUTED",
+  "rust_version": "1.96.0",
+  "zig": {
+    "version": "0.14.1",
+    "url": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz",
+    "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+    "bytes": 49086504,
+    "index_sha256": "62bca3c9a500c49bd28471464b40ab3484f716b136e76fff62505bb059000e46",
+    "source": "https://ziglang.org/download/index.json"
+  },
+  "cargo_lambda": {
+    "version": "1.9.2",
+    "url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+    "bytes": 14391998,
+    "source": "https://github.com/cargo-lambda/cargo-lambda/releases/tag/v1.9.2"
+  },
+  "release_profile_policy": "Preserve Cargo.toml release profile and helper opt-level z override; strip inherited profile/rustflag overrides",
+  "lambda_invoked": false
+}
