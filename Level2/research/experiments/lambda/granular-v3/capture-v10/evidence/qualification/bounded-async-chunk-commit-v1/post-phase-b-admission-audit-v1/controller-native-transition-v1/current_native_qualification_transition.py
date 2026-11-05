@@ -41,6 +41,8 @@ def bind_authority(root):
  authority=load(root,{"path":AUTHORITY_PATH,"bytes":(root/AUTHORITY_PATH).stat().st_size,"sha256":AUTHORITY_SHA256})
  need(authority["status"]=="ROOT_APPROVED_NATIVE_V3_CONTROLLER_AUTHORITY","AUTHORITY_NOT_APPROVED")
  need(not ({"successor_freeze","successor_build","successor_freeze_sha256","successor_build_sha256"} & set(authority)),"CYCLIC_AUTHORITY_FORBIDDEN")
+ for key in ("parent_freeze","parent_build"):
+  row=authority[key];need(row["path"]=="evidence/source/objects/"+row["sha256"],"IMMUTABLE_PARENT_REFERENCE_REQUIRED:"+key)
  gate=root/"python/current_native_qualification_transition.py"
  need(normalized_gate_sha256(gate.read_bytes())==authority["normalized_gate_sha256"],"GATE_SOURCE_DRIFT")
  return authority

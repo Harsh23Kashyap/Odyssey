@@ -30,7 +30,7 @@ class Test(unittest.TestCase):
   with self.assertRaisesRegex(m.TransitionError,"PATCH_DRIFT"):m.verify_source_transition(a,b,p)
  def authority_fixture(self,root,cyclic=False,drift=False):
   source=b'AUTHORITY_SHA256=None\nVALUE=1\n'
-  authority={"status":"ROOT_APPROVED_NATIVE_V3_CONTROLLER_AUTHORITY","normalized_gate_sha256":m.normalized_gate_sha256(source)}
+  authority={"status":"ROOT_APPROVED_NATIVE_V3_CONTROLLER_AUTHORITY","normalized_gate_sha256":m.normalized_gate_sha256(source),"parent_freeze":{"path":"evidence/source/objects/"+("a"*64),"sha256":"a"*64},"parent_build":{"path":"evidence/source/objects/"+("b"*64),"sha256":"b"*64}}
   if cyclic:authority["successor_freeze"]={"sha256":"forbidden"}
   raw=json.dumps(authority).encode();pin=hashlib.sha256(raw).hexdigest()
   p=root/m.AUTHORITY_PATH;p.parent.mkdir(parents=True);p.write_bytes(raw)
@@ -44,6 +44,11 @@ class Test(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t).resolve();pin=self.authority_fixture(root,cyclic=True)
    with patch.object(m,"AUTHORITY_SHA256",pin),self.assertRaisesRegex(m.TransitionError,"CYCLIC"):m.bind_authority(root)
+ def test_mutable_parent_reference_refused(self):
+  with tempfile.TemporaryDirectory() as t:
+   root=Path(t).resolve();pin=self.authority_fixture(root)
+   p=root/m.AUTHORITY_PATH;d=json.loads(p.read_text());d["parent_freeze"]["path"]="evidence/source/freeze.json";raw=json.dumps(d).encode();p.write_bytes(raw);pin=hashlib.sha256(raw).hexdigest()
+   with patch.object(m,"AUTHORITY_SHA256",pin),self.assertRaisesRegex(m.TransitionError,"IMMUTABLE_PARENT"):m.bind_authority(root)
  def test_nonliteral_gate_change_refused(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t).resolve();pin=self.authority_fixture(root,drift=True)
@@ -60,7 +65,10 @@ class FullVerify(unittest.TestCase):
   def raw(path,data):
    p=root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
    return {"path":path,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
-  def doc(path,data):return raw(path,(json.dumps(data,sort_keys=True)+"\n").encode())
+  def doc(path,data):
+   data=(json.dumps(data,sort_keys=True)+"\n").encode()
+   if path.startswith("parent/"):path="evidence/source/objects/"+hashlib.sha256(data).hexdigest()
+   return raw(path,data)
   def freeze(files):return {"artifacts":[dict(row) for row in files]}
   cargo=raw("Cargo.lock",b"locked");oldcampaign={"path":"python/campaign.py","bytes":3,"sha256":hashlib.sha256(b"old").hexdigest()}
   campaign=raw("python/campaign.py",b"new")

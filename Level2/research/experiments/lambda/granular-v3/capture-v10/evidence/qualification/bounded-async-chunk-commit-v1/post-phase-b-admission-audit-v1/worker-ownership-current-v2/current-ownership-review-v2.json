@@ -1,0 +1,246 @@
+{
+  "schema": "current-worker-ownership-static-review-v2",
+  "status": "BOUNDED_CURRENT_SOURCE_REVIEW_NOT_ADMISSION",
+  "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+  "native_source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+  "worker_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+  "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+  "source_rows": [
+    {
+      "path": "src/bin/bootstrap.rs",
+      "bytes": 76366,
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/worker_chunk_ipc.rs",
+      "bytes": 61388,
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/telemetry_allocations.rs",
+      "bytes": 1176,
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 55719,
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/s3.rs",
+      "bytes": 74431,
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/collector_s3.rs",
+      "bytes": 33507,
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/bin/remote_trace_session.rs",
+      "bytes": 93515,
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "bytes": 10341,
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "bytes": 35967,
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "crates/granular-trace/src/lib.rs",
+      "bytes": 182263,
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "bytes": 5098,
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    },
+    {
+      "path": "src/bin/telemetry_extension.rs",
+      "bytes": 68783,
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e",
+      "matches_current_freeze": true,
+      "matches_native54_candidate": true
+    }
+  ],
+  "accounting": {
+    "worker_fixed_heap": 16777216,
+    "worker_producer_nested": 4194304,
+    "helper_whole_rlimit_as": 41943040,
+    "helper_rust_heap_nested": 32505856,
+    "shared_ring_nested_in_helper": 1052672,
+    "accounting_envelope": 58720256,
+    "unassigned_headroom": 8388608,
+    "combined_cap": 67108864,
+    "rss_hard_cap": false,
+    "ring_double_charged": false
+  },
+  "reachable_worker_paths": [
+    {
+      "callchain": "bootstrap::main -> WORKER_ALLOCATOR.initialize -> Worker::invoke -> with_scope(RemoteTrace::begin_with_fault) -> RemoteProducer::new",
+      "locations": [
+        "src/bin/bootstrap.rs:39",
+        "src/bin/bootstrap.rs:1084",
+        "src/bin/bootstrap.rs:747",
+        "src/bin/worker_remote_trace.rs:202",
+        "crates/granular-trace/src/lib.rs:3139"
+      ],
+      "finding": "Production global allocator installed; producer construction/control Strings/Arc/arena backing allocated within worker telemetry scope. Constructor creates no producer thread."
+    },
+    {
+      "callchain": "query/S3 instrumented future -> TraceContext.event/span -> emit_admitted -> bounded boundary table -> stack176-byte encoding -> publish_remote",
+      "locations": [
+        "crates/granular-trace/src/lib.rs:2610",
+        "crates/granular-trace/src/lib.rs:2654",
+        "crates/granular-trace/src/lib.rs:2689"
+      ],
+      "finding": "Remote event fast path uses preallocated arena tables, fixed stack encoding and bounded ring. It does not start a worker exporter thread or queue. Query poll is deliberately not globally telemetry-scoped."
+    },
+    {
+      "callchain": "S3 AttemptTrace hooks -> metadata_ref; input_response_metadata/error/record helpers -> telemetry_scope; JoinSet.spawn construction -> telemetry_scope",
+      "locations": [
+        "src/s3.rs:32",
+        "src/s3.rs:280",
+        "src/s3.rs:355",
+        "src/s3.rs:518",
+        "src/s3.rs:543",
+        "crates/granular-trace/src/lib.rs:2389"
+      ],
+      "finding": "Telemetry record/materialization and spawned-task storage are scoped at construction; callbacks metadata_ref enter their own scope on executing threads. Input SDK/network polls are application I/O, not telemetry export. No reliance on inheriting TLS scope into task execution."
+    },
+    {
+      "callchain": "Worker::invoke terminal synchronous region -> RemoteTrace.finish/seal -> sidecar encoding/IPC -> helper-owned export",
+      "locations": [
+        "src/bin/bootstrap.rs:907",
+        "src/bin/worker_remote_trace.rs:242",
+        "src/bin/bootstrap.rs:349",
+        "src/bin/bootstrap.rs:386"
+      ],
+      "finding": "Terminal assembly and worker telemetry artifact serialization/hash/control request covered by synchronous scopes. RemoteTrace itself relies on production caller scope; it is not an independently globally bounded library."
+    },
+    {
+      "callchain": "handler completion -> synchronous completion scope -> bounded JSON/file -> upload_telemetry_artifact -> worker_chunk_ipc::upload_artifact",
+      "locations": [
+        "src/bin/bootstrap.rs:1168",
+        "src/bin/bootstrap.rs:349"
+      ],
+      "finding": "Completion/observer export uses helper IPC rather than a worker telemetry-export AWS SDK client."
+    },
+    {
+      "callchain": "src/lib.rs planning/physical-plan/metrics/digest observations -> with_scope/AllocationScope",
+      "locations": [
+        "src/lib.rs:127",
+        "src/lib.rs:426",
+        "src/lib.rs:550",
+        "src/lib.rs:870",
+        "src/lib.rs:874",
+        "src/lib.rs:942",
+        "src/lib.rs:1019"
+      ],
+      "finding": "Observed telemetry snapshot and error/result materialization use explicit scopes; DataFusion query execution remains application work."
+    }
+  ],
+  "allocator_guarantees": {
+    "locations": [
+      "crates/telemetry-fixed-heap/src/lib.rs:726",
+      "crates/telemetry-fixed-heap/src/lib.rs:753",
+      "crates/telemetry-fixed-heap/src/lib.rs:812",
+      "crates/telemetry-fixed-heap/src/lib.rs:846"
+    ],
+    "finding": "AllocationScope is threadlocal and non-Send; ScopedFuture guard is per poll. Scoped alloc/zeroed/realloc return null on unavailable/exhausted heap, never System fallback. Owned fixed-heap pointers remain charged until deallocation even after scope exit. Unscoped application allocations intentionally use System.",
+    "runtime_exhaustion_evidence": "Native rich probe smoke and all8 pressure reports record observed=true, denied_allocations=1, capacity16777216, IN_SCOPE_NULL_NO_SYSTEM_FALLBACK_SOURCE_BOUND. Synthetic allocator exercise, not proof that arbitrary worker native malloc is scoped."
+  },
+  "six_requested_scopes": [
+    {
+      "scope": "worker telemetry allocations",
+      "boundary": "Worker16MiB Rust fixed heap; scoped construction/materialization + nonallocating remote fast path",
+      "coverage": "BOUNDED_SOURCE_PATH_REVIEW_AND_CURRENT_RUNTIME_PRESSURE"
+    },
+    {
+      "scope": "AWS SDK allocations used by telemetry export",
+      "boundary": "Telemetry-export AWS SDK executes in helper whole40MiB RLIMIT_AS; worker input SDK belongs to application workload",
+      "coverage": "WHOLE_HELPER_PROCESS_BOUNDARY_PLUS_RUNTIME"
+    },
+    {
+      "scope": "TLS allocations used by telemetry export",
+      "boundary": "Helper40MiB includes exporter TLS/native dependency mappings; regular pinned truststore used",
+      "coverage": "WHOLE_HELPER_PROCESS_BOUNDARY_PLUS_RUNTIME"
+    },
+    {
+      "scope": "telemetry exporter runtime allocations",
+      "boundary": "Helper40MiB includes exporter threads/stacks/runtime; Rust31MiB nested not additive",
+      "coverage": "WHOLE_HELPER_PROCESS_BOUNDARY_PLUS_RUNTIME"
+    },
+    {
+      "scope": "native allocation paths and process memory observations",
+      "boundary": "Helper native malloc/mmap/thread mappings bounded by inherited pre-exec RLIMIT_AS; /proc VmSize/RSS separately observed",
+      "coverage": "HELPER_NATIVE_BOUNDARY_PROVEN_MECHANISM_WORKER_NATIVE_LIMITATION_EXPLICIT"
+    },
+    {
+      "scope": "cross-process shared trace ring mapping",
+      "boundary": "Shared1052672-byte mmap is helper-owned/nested40MiB; worker maps same shared object, not another producer4MiB or ring budget",
+      "coverage": "CURRENT_RING_IDENTITY_AND_SHARED_MAPPING_ACCOUNTING"
+    }
+  ],
+  "helper_process_evidence": {
+    "locations": [
+      "src/bin/telemetry_limit_launcher.c:133",
+      "src/bin/telemetry_limit_launcher.c:137",
+      "src/bin/telemetry_extension.rs:1578"
+    ],
+    "finding": "Static launcher applies/readbacks RLIMIT_AS before execve; cap covers SDK/TLS/native Rust/helper runtime/mappings regardless allocator APIs. Current pressure reports effective/hard41943040; maxobservedVmSize39124992B. This is not a physical RSS cap."
+  },
+  "gaps_and_limits": [
+    "This is a bounded static review of named production entrypoints and allocation/export call paths, not a formal whole-program proof or audit of every vendored/native library.",
+    "No concrete newly reachable worker telemetry allocation outside the reviewed scope/nonallocating paths was identified. Worker arbitrary native malloc/mmap is NOT intercepted by Rust ScopedGlobalAlloc; only explicitly helper-owned exporter/native paths have whole-process enforcement.",
+    "Library tests using System allocator cannot establish production fixed-heap enforcement; runtime pressure/exhaustion/ownership proof must remain separately bound.",
+    "Config historical current_coverage/status strings remain unqualified until separately reviewed canonical receipt; this review does not rewrite configuration or issue admission.",
+    "Collector sink failure overlap is explicitly inapplicable; pressure20healthy cases and tracecap provide actual overlap observations, not sinkfailure."
+  ],
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "source_mutated": false
+}

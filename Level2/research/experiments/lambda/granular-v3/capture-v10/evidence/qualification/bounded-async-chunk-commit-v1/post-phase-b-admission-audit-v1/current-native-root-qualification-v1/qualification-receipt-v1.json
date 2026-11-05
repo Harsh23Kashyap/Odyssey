@@ -1,0 +1,231 @@
+{
+  "architecture": "x86_64",
+  "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+  "campaign_admission": false,
+  "cap_semantics": "A bounded accounting envelope: worker 16 MiB fixed heap plus helper 40 MiB RLIMIT_AS envelope, leaving 8 MiB unassigned headroom within 64 MiB. The 4 MiB producer arena is nested in the worker heap; the 31 MiB Rust allocator cap and 1,052,672-byte shared ring mapping are nested in the helper RLIMIT_AS. This does not claim a physical RSS cap.",
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "covered_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
+  ],
+  "deployment_authorized": false,
+  "full_archive_closure": {
+    "bytes": 5293,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json",
+    "sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b"
+  },
+  "full_archive_closure_sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b",
+  "lambda_invoked": false,
+  "memory_accounting": {
+    "accounting_envelope": 58720256,
+    "combined_cap": 67108864,
+    "helper_rust_heap_nested": 32505856,
+    "helper_whole_rlimit_as": 41943040,
+    "ring_double_charged": false,
+    "rss_hard_cap": false,
+    "shared_ring_nested_in_helper": 1052672,
+    "unassigned_headroom": 8388608,
+    "worker_fixed_heap": 16777216,
+    "worker_producer_nested": 4194304
+  },
+  "native_v3_candidate": {
+    "bytes": 41645,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/candidate-v3-actual-prevalidation-v3.json",
+    "sha256": "c3e01aa22643dc47fabf6a8f7b46b4d4d77ff03b6ce8566639c23ad6f2bc6107"
+  },
+  "native_v3_verifier": {
+    "bytes": 89176,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/validate_candidate.py",
+    "sha256": "8c0a010d762093f10cd2f52d8b65c4f1f542401ae7e4ee23898a9b5cec2262cf"
+  },
+  "native_v3_verifier_result": {
+    "bytes": 4813,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+    "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+  },
+  "ownership_limitations": [
+    "This is a bounded static review of named production entrypoints and allocation/export call paths, not a formal whole-program proof or audit of every vendored/native library.",
+    "No concrete newly reachable worker telemetry allocation outside the reviewed scope/nonallocating paths was identified. Worker arbitrary native malloc/mmap is NOT intercepted by Rust ScopedGlobalAlloc; only explicitly helper-owned exporter/native paths have whole-process enforcement.",
+    "Library tests using System allocator cannot establish production fixed-heap enforcement; runtime pressure/exhaustion/ownership proof must remain separately bound.",
+    "Config historical current_coverage/status strings remain unqualified until separately reviewed canonical receipt; this review does not rewrite configuration or issue admission.",
+    "Collector sink failure overlap is explicitly inapplicable; pressure20healthy cases and tracecap provide actual overlap observations, not sinkfailure."
+  ],
+  "ownership_review": {
+    "bytes": 11864,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/worker-ownership-current-v2/current-ownership-review-v2.json",
+    "sha256": "971f81b1d5b3e1dadc69b3ce63422233c86443e8788e5b0e54888e5a183f8fd1"
+  },
+  "parent_build_identities": {
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "build_toolchain": {
+      "archive_records": {
+        "cargo": {
+          "bytes": 11154668,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo.archive",
+          "sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/cargo-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "cargo_lambda": {
+          "bytes": 14391998,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo_lambda.archive",
+          "sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+          "url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.x86_64-unknown-linux-musl.tar.gz"
+        },
+        "rust-std": {
+          "bytes": 29740704,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rust-std.archive",
+          "sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/rust-std-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "bytes": 80188348,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rustc.archive",
+          "sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "zig": {
+          "bytes": 49086504,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/zig.archive",
+          "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+          "url": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz"
+        }
+      },
+      "host_target": "x86_64-unknown-linux-gnu",
+      "observed_versions": {
+        "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+        "cargo_lambda": "cargo-lambda 1.9.2 (67129fc 2026-08-21Z)",
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+        "zig": "0.14.1"
+      },
+      "official_pins": {
+        "channel_manifest_bytes": 857570,
+        "channel_manifest_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+        "linux_tool_pins_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
+        "rust_pins_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e"
+      },
+      "provision_recipe_sha256": "1d337f06c963d42e4382f0d46a0462858b985d463838be3bd69602b68b8c22cb",
+      "provision_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+      "provision_scope": "candidate hosted compiler toolchain; no build or deployment",
+      "rust_std_archive_sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+      "rust_std_libdir": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib",
+      "rust_target": "x86_64-unknown-linux-gnu",
+      "rustc_verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+      "schema": "hosted-native-build-linux-toolchain-v1",
+      "status": "ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN",
+      "tools": {
+        "cargo": {
+          "bytes": 42865872,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+          "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+          "version": "1.96.0 (30a34c682 2026-05-25)"
+        },
+        "cargo_lambda": {
+          "bytes": 34800448,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+          "sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+          "version": "1.9.2"
+        },
+        "rustc": {
+          "bytes": 646032,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/rustc",
+          "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+          "version": "1.96.0 (ac68faa20 2026-05-25)"
+        },
+        "zig": {
+          "bytes": 164675136,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+          "sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+          "version": "0.14.1"
+        }
+      }
+    },
+    "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+  },
+  "physical_rss_hard_cap": false,
+  "producer_wait_evidence": {
+    "configured_wait_ms": 100,
+    "max_observed_wait_ms": 0.0,
+    "observations": 46,
+    "saturation_demonstrated": false,
+    "status": "SEMANTICS_CHECKED"
+  },
+  "qualification_scope": "LOCAL_PINNED_X86_PROTOCOL_AND_ALLOCATION_NOT_LAMBDA",
+  "remaining_gates": [
+    "successor controller verification and source/build publication",
+    "fresh deployment/readiness/stress",
+    "matched tracing overhead and deployed fault controls",
+    "transfer and auxiliary calibration before discovery"
+  ],
+  "remote_auditor": {
+    "bytes": 8216,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-upload-v1/preserve.py",
+    "sha256": "6bc4221a1e26704c9d06663ed27b26bd5f67d9df48941fe10de847135339bf94"
+  },
+  "remote_trace_memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "reviewed_utc": "2026-11-05T21:58:58.944829+00:00",
+  "root_decision": "Current local native evidence and bounded production ownership review support the declared six allocation scopes. This does not authorize Lambda deployment or main campaign dispatch.",
+  "runtime_artifacts": {
+    "helper": {
+      "bytes": 14408488,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/telemetry-extension",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    "launcher": {
+      "bytes": 23632,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/static-telemetry-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    },
+    "telemetry_layer": {
+      "bytes": 5855993,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "worker": {
+      "bytes": 86187096,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    "worker_package": {
+      "bytes": 29822158,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  },
+  "schema": "current-native-v3-root-qualification-receipt-v1",
+  "source_control_archive_proof": {
+    "bytes": 1439,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+    "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba"
+  },
+  "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+  "status": "ROOT_REVIEWED_NATIVE_V3_QUALIFIED",
+  "verifier_result_sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+}

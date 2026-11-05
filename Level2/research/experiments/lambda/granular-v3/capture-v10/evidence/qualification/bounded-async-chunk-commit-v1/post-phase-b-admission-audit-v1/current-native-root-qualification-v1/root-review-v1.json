@@ -1,0 +1,31 @@
+{
+  "active_source_changed": false,
+  "actual_validation_action": "8e08a2a866a644ea8b2b291c8cd41947",
+  "campaign_admission": false,
+  "controller_authority": {
+    "bytes": 3525,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+    "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+  },
+  "deployment_authorized": false,
+  "derivation_action": "b694db43632d4f4ab950fa0c1ae32ca9",
+  "lambda_invoked": false,
+  "native_qualification": {
+    "bytes": 13066,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+    "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+  },
+  "old_canonical_6cc_receipt_unchanged": true,
+  "preserved_failure": "actual-validation-result-v1.json retains hardlink metadata refusal; source-only checker corrected without changing archive bytes",
+  "producer_saturation_demonstrated": false,
+  "reviewed_limitations": [
+    "This is a bounded static review of named production entrypoints and allocation/export call paths, not a formal whole-program proof or audit of every vendored/native library.",
+    "No concrete newly reachable worker telemetry allocation outside the reviewed scope/nonallocating paths was identified. Worker arbitrary native malloc/mmap is NOT intercepted by Rust ScopedGlobalAlloc; only explicitly helper-owned exporter/native paths have whole-process enforcement.",
+    "Library tests using System allocator cannot establish production fixed-heap enforcement; runtime pressure/exhaustion/ownership proof must remain separately bound.",
+    "Config historical current_coverage/status strings remain unqualified until separately reviewed canonical receipt; this review does not rewrite configuration or issue admission.",
+    "Collector sink failure overlap is explicitly inapplicable; pressure20healthy cases and tracecap provide actual overlap observations, not sinkfailure."
+  ],
+  "source_archive_action": "b152e59c919e4273abb59087ff3d9235",
+  "status": "ROOT_REVIEWED_LOCAL_NATIVE_QUALIFICATION_AND_CONTROLLER_AUTHORITY_ISSUED",
+  "utc": "2026-11-05T21:58:58.944829+00:00"
+}
