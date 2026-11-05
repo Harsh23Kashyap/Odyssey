@@ -1,0 +1,294 @@
+{
+  "status": "EVIDENCE_ONLY_SUCCESSOR_NOT_PROMOTED",
+  "source_pin_count": 47,
+  "changed_count": 4,
+  "rows": [
+    {
+      "path": "evidence/qualification/model-pipeline-gap-review-v1/candidate/models.py",
+      "old_sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+      "current_sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+      "changed": false
+    },
+    {
+      "path": "python/actions.py",
+      "old_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "current_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "changed": false
+    },
+    {
+      "path": "python/application_timing.py",
+      "old_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "current_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "changed": false
+    },
+    {
+      "path": "python/archive.py",
+      "old_sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1",
+      "current_sha256": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1",
+      "changed": true
+    },
+    {
+      "path": "python/archive_auditor_session.py",
+      "old_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "current_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "changed": false
+    },
+    {
+      "path": "python/archive_upload.py",
+      "old_sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80",
+      "current_sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80",
+      "changed": false
+    },
+    {
+      "path": "python/audit_native_query.py",
+      "old_sha256": "a89aa87e9f4b31acf05ec700767f52351171eed542f3c91c02939085448022a8",
+      "current_sha256": "a89aa87e9f4b31acf05ec700767f52351171eed542f3c91c02939085448022a8",
+      "changed": false
+    },
+    {
+      "path": "python/auxiliary_schema.py",
+      "old_sha256": "9a4a961028100b8f9cb99214ccd33bf474ab326841a7a0fb5046e1aab873b280",
+      "current_sha256": "9a4a961028100b8f9cb99214ccd33bf474ab326841a7a0fb5046e1aab873b280",
+      "changed": false
+    },
+    {
+      "path": "python/budget_policy.py",
+      "old_sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+      "current_sha256": "6130423f649d79c34faeb071c686effa243c2a70e44f54bd508871b138198f26",
+      "changed": true
+    },
+    {
+      "path": "python/campaign.py",
+      "old_sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+      "current_sha256": "6630c07c046007f6b73e616a43c273a6df32e19699e814308f8f6384ab88856b",
+      "changed": true
+    },
+    {
+      "path": "python/controller.py",
+      "old_sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+      "current_sha256": "e1b410f6be262f71fc29dce3cd92ede5518073b5db40a58cce9cb8fa2c87b6b3",
+      "changed": true
+    },
+    {
+      "path": "python/dependency_closure.py",
+      "old_sha256": "62f671ecdcb5259ee39975fa5a3c74c1b7299c283efb140318422be66998052e",
+      "current_sha256": "62f671ecdcb5259ee39975fa5a3c74c1b7299c283efb140318422be66998052e",
+      "changed": false
+    },
+    {
+      "path": "python/deployment_generation.py",
+      "old_sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+      "current_sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+      "changed": false
+    },
+    {
+      "path": "python/exporter_memory_fixture.py",
+      "old_sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+      "current_sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+      "changed": false
+    },
+    {
+      "path": "python/forecast.py",
+      "old_sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016",
+      "current_sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016",
+      "changed": false
+    },
+    {
+      "path": "python/helper_capture.py",
+      "old_sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+      "current_sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+      "changed": false
+    },
+    {
+      "path": "python/historical.py",
+      "old_sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa",
+      "current_sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa",
+      "changed": false
+    },
+    {
+      "path": "python/historical_transfer.py",
+      "old_sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+      "current_sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+      "changed": false
+    },
+    {
+      "path": "python/historical_v2_inference.py",
+      "old_sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "current_sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "changed": false
+    },
+    {
+      "path": "python/import_approved_receipts.py",
+      "old_sha256": "10181c26fe58f16714de1456a99c7b9304cc418b1c14034b75b80519ecdfe002",
+      "current_sha256": "10181c26fe58f16714de1456a99c7b9304cc418b1c14034b75b80519ecdfe002",
+      "changed": false
+    },
+    {
+      "path": "python/input_archive.py",
+      "old_sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383",
+      "current_sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383",
+      "changed": false
+    },
+    {
+      "path": "python/merge_vendor_closures.py",
+      "old_sha256": "b1a4b16b3d72a8106c8408b0849157beb3d10e3202bef5954864bd96e947bedc",
+      "current_sha256": "b1a4b16b3d72a8106c8408b0849157beb3d10e3202bef5954864bd96e947bedc",
+      "changed": false
+    },
+    {
+      "path": "python/models.py",
+      "old_sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83",
+      "current_sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83",
+      "changed": false
+    },
+    {
+      "path": "python/native_foundation_runner.py",
+      "old_sha256": "6996023c47c1f102bb051f88cf77adcbf7cb2b88773866147fdddb990f9223bb",
+      "current_sha256": "6996023c47c1f102bb051f88cf77adcbf7cb2b88773866147fdddb990f9223bb",
+      "changed": false
+    },
+    {
+      "path": "python/native_remote_trace_runner.py",
+      "old_sha256": "cf5a78cd3e82f26559f70973caa0411a304d642f9af692328ba66599d3908e28",
+      "current_sha256": "cf5a78cd3e82f26559f70973caa0411a304d642f9af692328ba66599d3908e28",
+      "changed": false
+    },
+    {
+      "path": "python/offline_replay.py",
+      "old_sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4",
+      "current_sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4",
+      "changed": false
+    },
+    {
+      "path": "python/operations.py",
+      "old_sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+      "current_sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+      "changed": false
+    },
+    {
+      "path": "python/plan_diff.py",
+      "old_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "current_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "changed": false
+    },
+    {
+      "path": "python/platform_logs.py",
+      "old_sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d",
+      "current_sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d",
+      "changed": false
+    },
+    {
+      "path": "python/presend_resolution.py",
+      "old_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "current_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "changed": false
+    },
+    {
+      "path": "python/pricing.py",
+      "old_sha256": "3b02ed53068e073a128e6e8866a59845d9287b6cc1b19b7b5bf52da884467da9",
+      "current_sha256": "3b02ed53068e073a128e6e8866a59845d9287b6cc1b19b7b5bf52da884467da9",
+      "changed": false
+    },
+    {
+      "path": "python/qualification.py",
+      "old_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+      "current_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+      "changed": false
+    },
+    {
+      "path": "python/record_command.py",
+      "old_sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31",
+      "current_sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31",
+      "changed": false
+    },
+    {
+      "path": "python/references.py",
+      "old_sha256": "a077ff3a47d38cfc5080d9394fcbba69a648a2d18583fc384230014b62a06df8",
+      "current_sha256": "a077ff3a47d38cfc5080d9394fcbba69a648a2d18583fc384230014b62a06df8",
+      "changed": false
+    },
+    {
+      "path": "python/remote_archive.py",
+      "old_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "current_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "changed": false
+    },
+    {
+      "path": "python/remote_trace_protocol_fixture.py",
+      "old_sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+      "current_sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+      "changed": false
+    },
+    {
+      "path": "python/reporting.py",
+      "old_sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+      "current_sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+      "changed": false
+    },
+    {
+      "path": "python/runtime_response_fixture.py",
+      "old_sha256": "396eca501e6e6172c73da841641e7351e942b3148e1cff723f8baf3be06c8462",
+      "current_sha256": "396eca501e6e6172c73da841641e7351e942b3148e1cff723f8baf3be06c8462",
+      "changed": false
+    },
+    {
+      "path": "python/rust_debug.py",
+      "old_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "current_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "changed": false
+    },
+    {
+      "path": "python/scenario_evidence.py",
+      "old_sha256": "8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc",
+      "current_sha256": "8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc",
+      "changed": false
+    },
+    {
+      "path": "python/shared_ring_fixture.py",
+      "old_sha256": "e86d7dbb93950be56cb9da9ce5aa90c310a792385988cb2d8a9836dbf73c8bc3",
+      "current_sha256": "e86d7dbb93950be56cb9da9ce5aa90c310a792385988cb2d8a9836dbf73c8bc3",
+      "changed": false
+    },
+    {
+      "path": "python/target_process_fixture.py",
+      "old_sha256": "db30f193585d1f8f54d43592c02ff46d9061656d5a23dcf9a6b073cb72403c6c",
+      "current_sha256": "db30f193585d1f8f54d43592c02ff46d9061656d5a23dcf9a6b073cb72403c6c",
+      "changed": false
+    },
+    {
+      "path": "python/telemetry_memory_fixture.py",
+      "old_sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66",
+      "current_sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66",
+      "changed": false
+    },
+    {
+      "path": "python/trace_reader.py",
+      "old_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+      "current_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+      "changed": false
+    },
+    {
+      "path": "python/vendor_secondary_lock.py",
+      "old_sha256": "949ee1f8b532b060f21fa6be1659e833d2c1eeb2275eea7cea120a6ae1913213",
+      "current_sha256": "949ee1f8b532b060f21fa6be1659e833d2c1eeb2275eea7cea120a6ae1913213",
+      "changed": false
+    },
+    {
+      "path": "python/verify_vendor.py",
+      "old_sha256": "4ab14d6fd4b6d894ff879e64edc94ae66e372d8de11eb7dc1f293f1f3a3464bc",
+      "current_sha256": "4ab14d6fd4b6d894ff879e64edc94ae66e372d8de11eb7dc1f293f1f3a3464bc",
+      "changed": false
+    },
+    {
+      "path": "python/workloads.py",
+      "old_sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+      "current_sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+      "changed": false
+    }
+  ],
+  "old_pinset_sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873",
+  "candidate_pinset_sha256": "ba22e4a7475c9c705e33782adf1b2895bb96962b51dea29a60d6069b3f673ca9",
+  "reachability": "pipeline.scientific_legacy now uses scientific_loader closed scientific source; no current .legacy call site found. runtime.core.legacy old helper retains stale broader controller pins. Candidate is optional compatibility repair, not proven current frontdoor blocker.",
+  "issuer_pins_current": true,
+  "model_fit_executed": false
+}

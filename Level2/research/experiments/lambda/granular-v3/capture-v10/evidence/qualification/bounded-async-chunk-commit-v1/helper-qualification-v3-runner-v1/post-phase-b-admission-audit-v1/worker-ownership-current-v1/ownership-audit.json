@@ -1,0 +1,93 @@
+{
+  "contract": {
+    "accounting_envelope_bytes": 58720256,
+    "combined_cap_bytes": 67108864,
+    "helper_global_alloc_cap_bytes": 32505856,
+    "helper_rlimit_as_bytes": 41943040,
+    "path": "config/telemetry-allocation-contract-v2.json",
+    "physical_rss_claim": false,
+    "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+    "unassigned_headroom_bytes": 8388608,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "current_native_manifest": {
+    "execution_allowed": false,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/helper-qualification-v3-runner-v1/phase-b-native-inputs-v1/native-build-manifest-v1.json",
+    "phase_b_executed": false,
+    "sha256": "654a841d3de2062d03e9c51e80e2f05e2d6ee611d36bbdd3dd4fe6808603a8d8",
+    "status": "NATIVE_BUILD_IDENTITIES_VERIFIED_PROBE_PENDING_ROOT_REVIEW_REQUIRED"
+  },
+  "current_source54": {
+    "audit_status": "FULL_REMOTE_ARCHIVE_AND_ALL_SOURCE_MEMBER_BYTES_VERIFIED",
+    "bootstrap_sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+    "fixed_heap_sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+    "input_verification_sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+    "manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+    "member_bytes": 438547105,
+    "member_count": 24408,
+    "remote_trace_session_sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab",
+    "trace_lib_sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+  },
+  "existing_actual_bootstrap_fixture": {
+    "cell": "Q6-sf1-m1769-n2",
+    "command": "python3.12 /fixture/full_bootstrap_container.py --plan /fixture/fixture-plan.json --input /input/lineitem.parquet --output /output --tls-cert /fixture-tls/cert.pem --tls-key /fixture-tls/key.pem",
+    "docker_worker_memory_bytes": 805306368,
+    "fixture_plan_sha256": "6feee677e34c44d7a534a28923b192947cacbf3c326b52900fe070b5cdfd33b6",
+    "helper_rlimit_as_bytes": 41943040,
+    "input_bytes": 231669547,
+    "input_sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+    "limitation": "Full SF1 Parquet, not tiny; old fixture, binaries, image and overlay are pinned to old generation; no 520MiB worker/180MiB helper controls were found.",
+    "network": "none",
+    "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2",
+    "reference_bytes": 2153,
+    "reference_sha256": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173",
+    "runner": "actual-bootstrap-al2023-run003-preparer/al2023_guest_runner.py; takes fixture, bundle, overlay manifest hashes; uses pinned image cf372407...",
+    "status": "NOT_RUN"
+  },
+  "finding": "No concrete current reachable worker telemetry allocation escape from its fixed-heap scope was found in the inspected production paths. No fresh current-binary actual-bootstrap/full-trace or whole-memory-scope outputs exist.",
+  "gaps": [
+    "Stage current source54 helper/bootstrap/launcher into separate fixture package and rehash; do not rewrite historical artifacts.",
+    "Rebind approved image and overlay identities.",
+    "Prepare reviewed tiny deterministic input or explicitly accept full SF1 input.",
+    "Add/review explicit worker 520MiB and helper 180MiB controls; aggregate 768MiB Docker and helper RLIMIT 40MiB are different controls.",
+    "Rerun whole-memory-scope and actual-bootstrap/full-trace controls only after root execution review; local correctness is not Lambda admission."
+  ],
+  "ownership_evidence": {
+    "fixed_heap": "ScopedGlobalAlloc routes in-scope allocations to fixed heap and returns null on scoped exhaustion, with no System fallback; current policy tests are at telemetry-fixed-heap/src/lib.rs:1017-1056.",
+    "helper": "Two 4MiB chunk buffers plus 720896-byte ring consume 9109504 of 10485760-byte arena, leaving 1376256 for metadata/indexes; whole helper process RLIMIT_AS is 40MiB.",
+    "input_verification": "Telemetry Value records and diagnostics are constructed under scope; S3 input I/O is application work, not telemetry-export scope.",
+    "s3_telemetry": {
+      "evidence": "input_response_metadata defined at line 355 and used by S3 request task at line 551; reviewed callback construction and metadata formatting enter telemetry allocation scope. S3 input request/response work itself remains application work.",
+      "path": "src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    "worker_bootstrap": "RemoteTrace begin is entered inside telemetry_allocations::with_scope near bootstrap.rs:747; terminal/finish path scopes near 907-918.",
+    "worker_trace": "Metadata methods enter scopes; event encoding uses stack record plus fixed ring near granular-trace/src/lib.rs:2675-2715."
+  },
+  "qualification_gate_pass": false,
+  "read_only_actions": [
+    "4a45965937f643aa94feee6faae5b3e0",
+    "f0139bb19ca34315b5fd53352c2fdd5e",
+    "ac2b77ee28f64012913cb51b1f337852",
+    "7edcd76615d64ba98553872d80178a74",
+    "555465f5d3af44a698836a75a3e3ddb8"
+  ],
+  "schema": "current-worker-ownership-audit-v1",
+  "stale_parent": {
+    "categories": [
+      "actual_bootstrap_full_trace",
+      "archive_identity",
+      "failure_teardown",
+      "fresh_controls",
+      "producer_wait",
+      "warm_trace_off",
+      "warm_trace_on",
+      "whole_memory_scope"
+    ],
+    "limitation": "PASS is bound to prior 0f600b source and old binary identities; local candidate v3 was READY_FOR_INDEPENDENT_REVIEW_NOT_ISSUED and has no canonical receipt.",
+    "receipt": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348"
+  },
+  "status": "STATIC_OWNERSHIP_REVIEW_COMPLETE_CURRENT_BINARY_CONTROLS_REQUIRED"
+}

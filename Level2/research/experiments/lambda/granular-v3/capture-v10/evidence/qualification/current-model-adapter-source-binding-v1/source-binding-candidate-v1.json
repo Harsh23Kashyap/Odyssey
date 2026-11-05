@@ -1,0 +1,61 @@
+{
+  "campaign_admission": false,
+  "candidate_pinset_sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+  "model_fitted": false,
+  "native_issuer_byte_identical": true,
+  "native_issuer_sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+  "previous_pinset_sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+  "scope": "Only issuer controller source bindings; no scientific protocol, modeling equations, data selection or sealed evidence reads",
+  "sources": [
+    {
+      "bytes": 17402,
+      "changed": false,
+      "current_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "old_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "path": "python/actions.py"
+    },
+    {
+      "bytes": 17578,
+      "changed": false,
+      "current_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "old_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "path": "python/application_timing.py"
+    },
+    {
+      "bytes": 93199,
+      "changed": false,
+      "current_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "old_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "path": "python/archive_auditor_session.py"
+    },
+    {
+      "bytes": 10030,
+      "changed": false,
+      "current_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "old_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "path": "python/plan_diff.py"
+    },
+    {
+      "bytes": 10405,
+      "changed": false,
+      "current_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "old_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "path": "python/presend_resolution.py"
+    },
+    {
+      "bytes": 43141,
+      "changed": false,
+      "current_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+      "old_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+      "path": "python/qualification.py"
+    },
+    {
+      "bytes": 9060,
+      "changed": false,
+      "current_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "old_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "path": "python/rust_debug.py"
+    }
+  ],
+  "status": "CANDIDATE_CURRENT_CONTROLLER_PINS_NOT_PROMOTED"
+}
