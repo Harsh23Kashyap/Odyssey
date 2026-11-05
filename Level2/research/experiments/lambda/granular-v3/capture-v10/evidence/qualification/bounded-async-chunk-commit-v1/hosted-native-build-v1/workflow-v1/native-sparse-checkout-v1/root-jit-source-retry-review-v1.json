@@ -1,0 +1,20 @@
+{
+  "schema": "root-native-jit-source-retry-review-v1",
+  "utc": "2026-11-05T11:36:09.090429+00:00",
+  "status": "TWO_NATIVE_RETRIES_AUTHORIZED_AFTER_FRESH_SOURCE_RANGE_CHECKS",
+  "prior_run": 42019296963,
+  "prior_outcome": "Scoped disk preparation passed; source archive HTTP GET failed with curl22 before compilation",
+  "failure_cause": "HTTP error observed; old presigned URL or underlying credential lifetime suspected, not proven by captured service body",
+  "source_archive_unchanged": true,
+  "required_before_push": "Fresh STS identity, source/test HEAD identity, freshly generated SigV4 GET URLs, successful exact 1-byte range GET with matching ETag/length; then configure private secrets",
+  "additional_job_limit": 2,
+  "job_timeout_minutes_each": 120,
+  "max_parallel": 2,
+  "forecast_additional_max_minutes": 240,
+  "forecast_compute_usd_before_allowances_tax": 1.44,
+  "rate_assumption_usd_per_minute": 0.006,
+  "all_prior_failures_retained": true,
+  "lambda_attempts_added": 0,
+  "lambda_global_ceiling_unchanged": 15584,
+  "campaign_admission": false
+}
