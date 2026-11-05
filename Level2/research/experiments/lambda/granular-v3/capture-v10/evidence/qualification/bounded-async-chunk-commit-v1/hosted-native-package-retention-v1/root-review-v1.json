@@ -1,0 +1,21 @@
+{
+  "artifact_bytes": 35681860,
+  "artifact_id": 13435447109,
+  "artifact_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "execution_allowed": true,
+  "head_sha": "9aea357ce5c0067afe5a00aacfb66a1ccdcabd0c",
+  "host_minutes_cap": 20,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-packages/run-42070439729/artifact-13435447109.zip",
+  "lambda_invoked": false,
+  "max_raw_zip_bytes": 268435456,
+  "run_id": 42070439729,
+  "runner_sha256": "628d9f46bc1c5262965d2bbd749f6cd9e34293ee4b716cb0e205b732eca9fb9f",
+  "schema": "hosted-native-package-retention-review-v1",
+  "scope": "EXACT_VERIFIED_NATIVE_PACKAGE_BUNDLE_RETENTION_NO_DEPLOY_OR_QUERY",
+  "selected_metadata_bytes_cap": 2097152,
+  "status": "ROOT_APPROVED_NATIVE_PACKAGE_RETENTION",
+  "utc": "2026-11-05T17:08:56.478437+00:00",
+  "workflow_sha256": "9ceef55db47a5a095bb3049ddf66fbdf0f086fcf96968268a660e3c46eab47b4"
+}
