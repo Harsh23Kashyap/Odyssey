@@ -1,0 +1,16 @@
+{
+  "artifact_bytes": 57135876,
+  "artifact_id": 13448330637,
+  "artifact_sha256": "d253a05a8da490bb935ec691fc18c1a4c6a628a32768ab73f54c6c0d9b9bc77b",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "full_get": {
+    "bytes": 57135876,
+    "sha256": "d253a05a8da490bb935ec691fc18c1a4c6a628a32768ab73f54c6c0d9b9bc77b"
+  },
+  "lambda_invoked": false,
+  "original_proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v1/run-42097882970/s3-full-readback-proof-v1.json",
+  "original_proof_sha256": "2c9380536ad16fdc36fb27c5f9cd59385a844374363980e5c369b9dc94313a5a",
+  "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448330637.zip",
+  "status": "PRESERVED_FULL_GET_VERIFIED"
+}

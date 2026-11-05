@@ -1,0 +1,166 @@
+{
+  "artifact_count": 8,
+  "artifact_pins_path": "artifact-pins-v1.json",
+  "artifact_pins_sha256": "011c5e6624f2048961e108280877528c26c9864a0f8ab52e1a4497d44d389392",
+  "artifacts": [
+    {
+      "bytes": 57135900,
+      "id": 13449185325,
+      "name": "current-pressure-on-fresh2-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13449185325.zip",
+      "sha256": "b25c9b5daabc0a514431871c6d465454028e608283c4edd4dd5f6c8d7345c89b"
+    },
+    {
+      "bytes": 57135918,
+      "id": 13449005119,
+      "name": "current-pressure-off-fresh1-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13449005119.zip",
+      "sha256": "f61e27689ae531119a38074d1e5d7a86a7f9b6427654e5ec0729ef4c74a36b5e"
+    },
+    {
+      "bytes": 57135919,
+      "id": 13448760162,
+      "name": "current-pressure-off-fresh2-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448760162.zip",
+      "sha256": "8295f9e57f43c4ba5d47da0d1883d7816120aec16dcfd45ba1b42429ba0c889a"
+    },
+    {
+      "bytes": 57136331,
+      "id": 13448655264,
+      "name": "current-pressure-failure-collector_sink_failure-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448655264.zip",
+      "sha256": "ff672e3bd611585265e155eb6def8c5e0116dfbfbe80e02b76a7f5acc244bb19"
+    },
+    {
+      "bytes": 57135857,
+      "id": 13448545137,
+      "name": "current-pressure-on-warm20-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448545137.zip",
+      "sha256": "3baf9011d04af1174c258933c691100c33d85728e1c3a616ee04bcfbcf57e877"
+    },
+    {
+      "bytes": 57135876,
+      "id": 13448330637,
+      "name": "current-pressure-off-warm20-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448330637.zip",
+      "sha256": "d253a05a8da490bb935ec691fc18c1a4c6a628a32768ab73f54c6c0d9b9bc77b"
+    },
+    {
+      "bytes": 57136086,
+      "id": 13448277321,
+      "name": "current-pressure-failure-trace_cap-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448277321.zip",
+      "sha256": "c5b0c64fd99282db774d74be2e317fc1f61525eb9e14b32588d561a4f3edece2"
+    },
+    {
+      "bytes": 57135900,
+      "id": 13447828221,
+      "name": "current-pressure-on-fresh1-42097882970",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13447828221.zip",
+      "sha256": "29450fad79b9e5c604dab7b58fc7c2aecfad9a34be448ca2c4d2e33fbffe021f"
+    }
+  ],
+  "aws_calls_by_agent": false,
+  "bounds": {
+    "aggregate_zip_bytes": 536870912,
+    "one_zip_at_a_time": true,
+    "per_zip_bytes": 268435456,
+    "selected_metadata_per_zip": 2097152,
+    "selected_metadata_total": 16777216,
+    "wall_seconds": 1500
+  },
+  "campaign_admission": false,
+  "candidate_workflow_path": "workflow-candidate-v1.yml",
+  "files": [
+    {
+      "bytes": 15897,
+      "path": "retain_pressure_artifacts.py",
+      "sha256": "04fbf6310880272339963631e72c60cc1b94a6cb533f9fa825cdc7329e5644b0"
+    },
+    {
+      "bytes": 5136,
+      "path": "test_retainer.py",
+      "sha256": "bcf05af9bce2eef638bf5d5e14078630e49bb5cbbc306ce2fe024a6a0656886e"
+    },
+    {
+      "bytes": 3204,
+      "path": "workflow-candidate-v1.yml",
+      "sha256": "de3f656cd0982ae4f8cabd25915e8994ce523ae84682217a14fa807e32a2dbf4"
+    },
+    {
+      "bytes": 5649,
+      "path": "artifact-pins-v1.json",
+      "sha256": "011c5e6624f2048961e108280877528c26c9864a0f8ab52e1a4497d44d389392"
+    },
+    {
+      "bytes": 12665,
+      "path": "github-run-response.json",
+      "sha256": "f22eef8554b6891f3d3880da7eeba55b884c88f0b01cc47b53077b5e3d538340"
+    },
+    {
+      "bytes": 5959,
+      "path": "github-artifacts-response.json",
+      "sha256": "0ad42b021bbc7773f53c09a3cfe89503d024cbb8f7eb4c84f88dc6fd0fd39858"
+    },
+    {
+      "bytes": 1584,
+      "path": "root-review-draft-v1.json",
+      "sha256": "64c877fdaa18eb486f631f9119f04021966a679b5f9541f6ab580ab5fbf3ad12"
+    }
+  ],
+  "github_api_response_sha256": {
+    "artifacts": "0ad42b021bbc7773f53c09a3cfe89503d024cbb8f7eb4c84f88dc6fd0fd39858",
+    "run": "f22eef8554b6891f3d3880da7eeba55b884c88f0b01cc47b53077b5e3d538340"
+  },
+  "github_zip_downloads_by_agent": false,
+  "helpers": {
+    "S3_transport_sha256": "391197d9e8472469cc1ca7b4182a4602c0cfd5707c659468558725b6c6acdc34",
+    "ZIP_inspector_sha256": "34c031e7f321c6785f140e67fdf2d68ea1a4f11f2e5a99ed749971d2bd0e8019",
+    "github_downloader_sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7"
+  },
+  "lambda_invoked": false,
+  "pre_preserved_artifact": {
+    "artifact_bytes": 57135876,
+    "artifact_id": 13448330637,
+    "artifact_sha256": "d253a05a8da490bb935ec691fc18c1a4c6a628a32768ab73f54c6c0d9b9bc77b",
+    "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/local-pressure-raw-retention-v1/pre-preserved-artifact-13448330637.json",
+    "proof_sha256": "d69f32b6d6812a9276ff6246e95263cf5c4df26d825ef48276afc2bd335e77ff",
+    "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448330637.zip",
+    "status": "PRESERVED_FULL_GET_VERIFIED"
+  },
+  "pre_preserved_original_proof": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v1/run-42097882970/s3-full-readback-proof-v1.json",
+    "sha256": "2c9380536ad16fdc36fb27c5f9cd59385a844374363980e5c369b9dc94313a5a"
+  },
+  "preservation": {
+    "already_preserved_id_skipped_after_root_proof": 13448330637,
+    "aws_credentials_on_host": false,
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "conditional_put": "If-None-Match:*",
+    "full_get_after_put": true,
+    "owner": "356764711652",
+    "raw_objects_not_cached_on_mac": true,
+    "region": "us-west-1",
+    "unused_preserved_id_url_is_never_sent": 13448330637,
+    "url_map_expected_id_count": 8,
+    "url_map_secrets": [
+      "CURRENT_PRESSURE_RAW_PUT_URLS_JSON",
+      "CURRENT_PRESSURE_RAW_GET_URLS_JSON"
+    ]
+  },
+  "review_draft_path": "root-review-draft-v1.json",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-11-05T19:51:31Z",
+    "head_sha": "27a447d6805ec32a5b1d512206fcb231720206a2",
+    "id": 42097882970,
+    "name": "Reviewed current native pressure matrix",
+    "run_attempt": 1,
+    "run_number": 2,
+    "status": "completed",
+    "updated_at": "2026-11-05T19:53:30Z"
+  },
+  "schema": "current-native-pressure-raw-retention-candidate-v1",
+  "status": "INACTIVE_CANDIDATE_PENDING_ROOT_REVIEW",
+  "total_artifact_bytes": 457087787
+}

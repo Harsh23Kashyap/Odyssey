@@ -1,0 +1,29 @@
+{
+  "active_workflow_sha256": "c6cf4f0ff7c3d87cbde8988d16ffa11aa4a82a92040a0c704dd8d6ef57a00fdb",
+  "artifact_pins_sha256": "011c5e6624f2048961e108280877528c26c9864a0f8ab52e1a4497d44d389392",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "head_sha": "27a447d6805ec32a5b1d512206fcb231720206a2",
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970",
+  "lambda_invoked": false,
+  "pre_preserved_artifacts": [
+    {
+      "artifact_bytes": 57135876,
+      "artifact_id": 13448330637,
+      "artifact_sha256": "d253a05a8da490bb935ec691fc18c1a4c6a628a32768ab73f54c6c0d9b9bc77b",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/local-pressure-raw-retention-v1/pre-preserved-artifact-13448330637.json",
+      "proof_sha256": "d69f32b6d6812a9276ff6246e95263cf5c4df26d825ef48276afc2bd335e77ff",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42097882970/artifact-13448330637.zip",
+      "status": "PRESERVED_FULL_GET_VERIFIED"
+    }
+  ],
+  "pre_preserved_original_proof": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v1/run-42097882970/s3-full-readback-proof-v1.json",
+    "sha256": "2c9380536ad16fdc36fb27c5f9cd59385a844374363980e5c369b9dc94313a5a"
+  },
+  "regression_receipt": "947e7bb187814be28f713e72b4e21463",
+  "run_id": 42097882970,
+  "runner_sha256": "04fbf6310880272339963631e72c60cc1b94a6cb533f9fa825cdc7329e5644b0",
+  "schema": "current-native-pressure-raw-retention-review-v1",
+  "status": "ROOT_APPROVED_CURRENT_PRESSURE_RAW_RETENTION"
+}

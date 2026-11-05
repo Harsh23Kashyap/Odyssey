@@ -1,0 +1,54 @@
+name: Retain failed current pressure matrix raw artifacts (candidate only)
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-pressure-raw-retention.yml]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: current-pressure-raw-retention-42097882970
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  retain:
+    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/current-bootstrap-raw-retention-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/local-pressure-raw-retention-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v1/run-42097882970/s3-full-readback-proof-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/preserve_verified_zip.py
+      - name: Retain exact failed pressure artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_PRESSURE_RAW_PUT_URLS_JSON: ${{ secrets.CURRENT_PRESSURE_RAW_PUT_URLS_JSON }}
+          CURRENT_PRESSURE_RAW_GET_URLS_JSON: ${{ secrets.CURRENT_PRESSURE_RAW_GET_URLS_JSON }}
+          REVIEW_SHA256: ${{ vars.CURRENT_PRESSURE_RAW_RETENTION_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          set +x
+          test -n "$REVIEW_SHA256"
+          test -n "$CURRENT_PRESSURE_RAW_PUT_URLS_JSON"
+          test -n "$CURRENT_PRESSURE_RAW_GET_URLS_JSON"
+          root=evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v1
+          python3 -B "$root/retain_pressure_artifacts.py" --review "$root/root-review-v1.json" --review-sha256 "$REVIEW_SHA256" --temp "$RUNNER_TEMP/current-pressure-raw-retention-temp" --output "$RUNNER_TEMP/current-pressure-raw-retention-output"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-pressure-raw-retention-metadata-42097882970-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-pressure-raw-retention-output
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
