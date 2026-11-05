@@ -1,0 +1,11 @@
+{
+  "schema": "historical-join-root-review-v1",
+  "status": "FULL_LEDGER_AND_SELECTED_METRICS_VERIFIED",
+  "at_utc": "2026-11-05T00:20:22.942037+00:00",
+  "source_sha256": "95ca824fae9639c00841e7342864a107ef3d08969470d14e85894c2975f016cd",
+  "source_bytes": 109173460,
+  "worked_example_sha256": "ba65fec4b36d5cb192034bae825fb7ef869a17444000a09db04f49e707667c33",
+  "cohort": "CONDITIONING",
+  "not_current_campaign": true,
+  "direct_decompression_claim": false
+}

@@ -1,0 +1,2413 @@
+{
+  "evidence_scope": "historical-v2 only",
+  "example_kind": "raw dispatch-observation join; not normalized operator-metrics import",
+  "identities": {
+    "artifact_full_verified_in_original_record": true,
+    "artifact_key": "observations/lambda-model-v2/discovery/Q3-sf1-m3072-n2/b7818653-12d2-465f-b06d-fb3a1187060f.json",
+    "artifact_sha256": "acf9655e52af748082b3aeae50107207d96143335b879d50e54fb30d713285a0",
+    "frozen_model_sha256": "f1782b4ecbee6bfc72010e93ee0163745f95ca66e1346bc87e966901ed7c4645",
+    "input_identity": "a0e569a456c349651525619a99c50a7684fbd14169223391fdf69d85ba87dc4a",
+    "input_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "plan_sha256": "67ac581fdc65079efeff1c697a53a0b29f50ad442299ae74f11b168a5404d644",
+    "process_uuid": "fb78e82b-161e-49de-90bb-a0449101feb0",
+    "request_id": "9da2b37b-b9f9-43ec-a45a-322e6dbc8d45",
+    "sql_sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd"
+  },
+  "join_key": {
+    "attempt_id": "b7818653-12d2-465f-b06d-fb3a1187060f",
+    "cell_id": "Q3-sf1-m3072-n2"
+  },
+  "query_and_variant": {
+    "block_id": "discovery",
+    "campaign_id": "lambda-model-v2",
+    "cohort": "CONDITIONING",
+    "mode": "query",
+    "query": "Q3",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  "raw_observation_timers": {
+    "metric_value_unit": "nanoseconds for duration metrics; epoch nanoseconds for start/end timestamps",
+    "native_build_probe_repartition_fields": {
+      "build_time": "present on HashJoinExec operator rows",
+      "probe_time": "absent from this record",
+      "repartition_time": "present on RepartitionExec operator rows",
+      "semantics": "DataFusion operator metrics, not separate OS-native instrumentation"
+    },
+    "operator_metric_container": "payload.operator_metrics",
+    "operators": [
+      {
+        "node_id": 0,
+        "parent_id": null,
+        "raw_operator_name": "SortPreservingMergeExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.030665841 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079030665841,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.225183734 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079225183734,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "22.061\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 22061,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 1,
+        "parent_id": 0,
+        "raw_operator_name": "SortExec(TopK)",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.030599098 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079030599098,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.224311009 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079224311009,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "972.69\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 972690,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.030662288 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079030662288,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.224317246 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079224317246,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "972.255\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 972255,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 2,
+        "parent_id": 1,
+        "raw_operator_name": "ProjectionExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022942966 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022942966,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.224315581 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079224315581,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.465\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1465,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.030645684 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079030645684,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.224322861 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079224322861,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.863\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1863,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 3,
+        "parent_id": 2,
+        "raw_operator_name": "AggregateExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022931684 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022931684,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.225116186 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079225116186,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.29236ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1292360,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.030616266 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079030616266,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.225117709 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079225117709,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.305918ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1305918,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 4,
+        "parent_id": 3,
+        "raw_operator_name": "CoalesceBatchesExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022930368 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022930368,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.224088977 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079224088977,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "34.254\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 34254,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.030615041 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079030615041,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.224087561 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079224087561,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "30.832\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 30832,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 5,
+        "parent_id": 4,
+        "raw_operator_name": "RepartitionExec",
+        "timers": [
+          {
+            "display": "190.976872ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "fetch_time",
+            "raw_value": 190976872,
+            "unit": "ns"
+          },
+          {
+            "display": "199.107\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "repartition_time",
+            "raw_value": 199107,
+            "unit": "ns"
+          },
+          {
+            "display": "2.416\u00b5s",
+            "labels": [
+              {
+                "name": "outputPartition",
+                "value": "0"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "send_time",
+            "raw_value": 2416,
+            "unit": "ns"
+          },
+          {
+            "display": "17.9\u00b5s",
+            "labels": [
+              {
+                "name": "outputPartition",
+                "value": "1"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "send_time",
+            "raw_value": 17900,
+            "unit": "ns"
+          },
+          {
+            "display": "190.328866ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "fetch_time",
+            "raw_value": 190328866,
+            "unit": "ns"
+          },
+          {
+            "display": "177.193\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "repartition_time",
+            "raw_value": 177193,
+            "unit": "ns"
+          },
+          {
+            "display": "2.658\u00b5s",
+            "labels": [
+              {
+                "name": "outputPartition",
+                "value": "0"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "send_time",
+            "raw_value": 2658,
+            "unit": "ns"
+          },
+          {
+            "display": "622ns",
+            "labels": [
+              {
+                "name": "outputPartition",
+                "value": "1"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "send_time",
+            "raw_value": 622,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 6,
+        "parent_id": 5,
+        "raw_operator_name": "AggregateExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022860083 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022860083,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.222757450 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079222757450,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "4.900568ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 4900568,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022919351 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022919351,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.221989673 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079221989673,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.347035ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1347035,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 7,
+        "parent_id": 6,
+        "raw_operator_name": "CoalesceBatchesExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022858996 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022858996,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.222355006 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079222355006,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.259342ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1259342,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022918623 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022918623,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.221759660 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079221759660,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.016074ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1016074,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 8,
+        "parent_id": 7,
+        "raw_operator_name": "HashJoinExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022797946 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022797946,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.088360098 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079088360098,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "18.840347ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 18840347,
+            "unit": "ns"
+          },
+          {
+            "display": "12.48818ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "join_time",
+            "raw_value": 12488180,
+            "unit": "ns"
+          },
+          {
+            "display": "6.325396ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_time",
+            "raw_value": 6325396,
+            "unit": "ns"
+          },
+          {
+            "display": "18",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_input_batches",
+            "raw_value": 18,
+            "unit": "ns"
+          },
+          {
+            "display": "147126",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_input_rows",
+            "raw_value": 147126,
+            "unit": "ns"
+          },
+          {
+            "display": "6810520",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_mem_used",
+            "raw_value": 6810520,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022889808 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022889808,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.221978676 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079221978676,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "12.210843ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 12210843,
+            "unit": "ns"
+          },
+          {
+            "display": "12.171221ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "join_time",
+            "raw_value": 12171221,
+            "unit": "ns"
+          },
+          {
+            "display": "39.622\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_time",
+            "raw_value": 39622,
+            "unit": "ns"
+          },
+          {
+            "display": "0",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_input_batches",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "0",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_input_rows",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "0",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_mem_used",
+            "raw_value": 0,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 9,
+        "parent_id": 8,
+        "raw_operator_name": "CoalescePartitionsExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022802278 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022802278,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.082235600 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079082235600,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "21.97\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 21970,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 10,
+        "parent_id": 9,
+        "raw_operator_name": "CoalesceBatchesExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022913097 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022913097,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.082210851 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079082210851,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "158.86\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 158860,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023084650 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023084650,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.079275637 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079079275637,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "126.509\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 126509,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 11,
+        "parent_id": 10,
+        "raw_operator_name": "HashJoinExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022856645 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022856645,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.042258250 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079042258250,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "6.916878ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 6916878,
+            "unit": "ns"
+          },
+          {
+            "display": "6.898808ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "join_time",
+            "raw_value": 6898808,
+            "unit": "ns"
+          },
+          {
+            "display": "9.241\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_time",
+            "raw_value": 9241,
+            "unit": "ns"
+          },
+          {
+            "display": "4",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_input_batches",
+            "raw_value": 4,
+            "unit": "ns"
+          },
+          {
+            "display": "30142",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_input_rows",
+            "raw_value": 30142,
+            "unit": "ns"
+          },
+          {
+            "display": "1355304",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "build_mem_used",
+            "raw_value": 1355304,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023061003 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023061003,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.079290737 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079079290737,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "7.248305ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 7248305,
+            "unit": "ns"
+          },
+          {
+            "display": "6.478024ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "join_time",
+            "raw_value": 6478024,
+            "unit": "ns"
+          },
+          {
+            "display": "770.281\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_time",
+            "raw_value": 770281,
+            "unit": "ns"
+          },
+          {
+            "display": "0",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_input_batches",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "0",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_input_rows",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "0",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "build_mem_used",
+            "raw_value": 0,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 12,
+        "parent_id": 11,
+        "raw_operator_name": "CoalescePartitionsExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022863319 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022863319,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.041515857 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079041515857,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "6.401\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 6401,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 13,
+        "parent_id": 12,
+        "raw_operator_name": "CoalesceBatchesExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022934031 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022934031,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.039772064 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079039772064,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.151299ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1151299,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023119421 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023119421,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.041494724 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079041494724,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "21.64\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 21640,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 14,
+        "parent_id": 13,
+        "raw_operator_name": "FilterExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022920101 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022920101,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.038619719 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079038619719,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "4.736314ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 4736314,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023107111 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023107111,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.041481440 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079041481440,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "5.633665ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 5633665,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 15,
+        "parent_id": 14,
+        "raw_operator_name": "DataSourceExec",
+        "timers": [
+          {
+            "display": "6.820289ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_opening",
+            "raw_value": 6820289,
+            "unit": "ns"
+          },
+          {
+            "display": "3.885918ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_scanning_until_data",
+            "raw_value": 3885918,
+            "unit": "ns"
+          },
+          {
+            "display": "8.859131ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_scanning_total",
+            "raw_value": 8859131,
+            "unit": "ns"
+          },
+          {
+            "display": "9.30926ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_processing",
+            "raw_value": 9309260,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022930962 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022930962,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.038619091 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079038619091,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "26.596\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 26596,
+            "unit": "ns"
+          },
+          {
+            "display": "29.082\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 29082,
+            "unit": "ns"
+          },
+          {
+            "display": "24.367\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 24367,
+            "unit": "ns"
+          },
+          {
+            "display": "77.908\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 77908,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "8.317911ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_opening",
+            "raw_value": 8317911,
+            "unit": "ns"
+          },
+          {
+            "display": "2.193185ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_scanning_until_data",
+            "raw_value": 2193185,
+            "unit": "ns"
+          },
+          {
+            "display": "10.036551ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_scanning_total",
+            "raw_value": 10036551,
+            "unit": "ns"
+          },
+          {
+            "display": "11.880459ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_processing",
+            "raw_value": 11880459,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023116586 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023116586,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.041481062 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079041481062,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "14.696\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 14696,
+            "unit": "ns"
+          },
+          {
+            "display": "47.049\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 47049,
+            "unit": "ns"
+          },
+          {
+            "display": "30.093\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 30093,
+            "unit": "ns"
+          },
+          {
+            "display": "44.009\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 44009,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/customer.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 0,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 16,
+        "parent_id": 11,
+        "raw_operator_name": "CoalesceBatchesExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022899746 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022899746,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.082200300 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079082200300,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.022345ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1022345,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023083564 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023083564,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.079273135 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079079273135,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "1.32522ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 1325220,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 17,
+        "parent_id": 16,
+        "raw_operator_name": "FilterExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022874729 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022874729,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.082199997 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079082199997,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2.552337ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 2552337,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023066939 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023066939,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.079272816 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079079272816,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2.041088ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 2041088,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 18,
+        "parent_id": 17,
+        "raw_operator_name": "DataSourceExec",
+        "timers": [
+          {
+            "display": "1.143482ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_opening",
+            "raw_value": 1143482,
+            "unit": "ns"
+          },
+          {
+            "display": "2.975037ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_scanning_until_data",
+            "raw_value": 2975037,
+            "unit": "ns"
+          },
+          {
+            "display": "38.423529ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_scanning_total",
+            "raw_value": 38423529,
+            "unit": "ns"
+          },
+          {
+            "display": "21.95175ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_processing",
+            "raw_value": 21951750,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022896478 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022896478,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.082199452 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079082199452,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "272.577\u00b5s",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_opening",
+            "raw_value": 272577,
+            "unit": "ns"
+          },
+          {
+            "display": "3.67882ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_scanning_until_data",
+            "raw_value": 3678820,
+            "unit": "ns"
+          },
+          {
+            "display": "36.686922ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_scanning_total",
+            "raw_value": 36686922,
+            "unit": "ns"
+          },
+          {
+            "display": "24.449253ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_processing",
+            "raw_value": 24449253,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.023080979 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079023080979,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.079272087 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079079272087,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "26.082\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 26082,
+            "unit": "ns"
+          },
+          {
+            "display": "50.606\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 50606,
+            "unit": "ns"
+          },
+          {
+            "display": "42.138\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 42138,
+            "unit": "ns"
+          },
+          {
+            "display": "46.609\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 46609,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "26.572\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 26572,
+            "unit": "ns"
+          },
+          {
+            "display": "180.66\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 180660,
+            "unit": "ns"
+          },
+          {
+            "display": "101.506\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 101506,
+            "unit": "ns"
+          },
+          {
+            "display": "102.044\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 102044,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/orders.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 0,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 19,
+        "parent_id": 8,
+        "raw_operator_name": "CoalesceBatchesExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022857403 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022857403,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.221332579 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079221332579,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "3.925032ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 3925032,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022917591 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022917591,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.220548046 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079220548046,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "3.896475ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 3896475,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 20,
+        "parent_id": 19,
+        "raw_operator_name": "FilterExec",
+        "timers": [
+          {
+            "display": "2026-10-07 18:01:19.022828346 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022828346,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.221288152 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079221288152,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "9.641074ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 9641074,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022893491 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022893491,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.220450566 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079220450566,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "9.94446ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 9944460,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "node_id": 21,
+        "parent_id": 20,
+        "raw_operator_name": "DataSourceExec",
+        "timers": [
+          {
+            "display": "465.012\u00b5s",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_opening",
+            "raw_value": 465012,
+            "unit": "ns"
+          },
+          {
+            "display": "2.582332ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_scanning_until_data",
+            "raw_value": 2582332,
+            "unit": "ns"
+          },
+          {
+            "display": "132.129832ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_scanning_total",
+            "raw_value": 132129832,
+            "unit": "ns"
+          },
+          {
+            "display": "76.926644ms",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "time_elapsed_processing",
+            "raw_value": 76926644,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022854500 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022854500,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.221287755 UTC",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079221287755,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [],
+            "partition": 0,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "1.06555ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_opening",
+            "raw_value": 1065550,
+            "unit": "ns"
+          },
+          {
+            "display": "2.74112ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_scanning_until_data",
+            "raw_value": 2741120,
+            "unit": "ns"
+          },
+          {
+            "display": "130.164889ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_scanning_total",
+            "raw_value": 130164889,
+            "unit": "ns"
+          },
+          {
+            "display": "93.087349ms",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "time_elapsed_processing",
+            "raw_value": 93087349,
+            "unit": "ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.022915417 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "start_timestamp",
+            "raw_value": 1791396079022915417,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "2026-10-07 18:01:19.220450025 UTC",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "end_timestamp",
+            "raw_value": 1791396079220450025,
+            "unit": "epoch_ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [],
+            "partition": 1,
+            "raw_metric_name": "elapsed_compute",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "17.419\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 17419,
+            "unit": "ns"
+          },
+          {
+            "display": "151.759\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 151759,
+            "unit": "ns"
+          },
+          {
+            "display": "134.389\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 134389,
+            "unit": "ns"
+          },
+          {
+            "display": "55.902\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 55902,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 0,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "21.371\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 21371,
+            "unit": "ns"
+          },
+          {
+            "display": "541.863\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 541863,
+            "unit": "ns"
+          },
+          {
+            "display": "268.098\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 268098,
+            "unit": "ns"
+          },
+          {
+            "display": "73.709\u00b5s",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 73709,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "row_pushdown_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "statistics_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "bloom_filter_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "page_index_eval_time",
+            "raw_value": 0,
+            "unit": "ns"
+          },
+          {
+            "display": "NOT RECORDED",
+            "labels": [
+              {
+                "name": "filename",
+                "value": "tmp/harsh-lambda-model-v2-fc9c55b7-a9d1-4002-a86b-465c2281b793/lineitem.parquet"
+              }
+            ],
+            "partition": 1,
+            "raw_metric_name": "metadata_load_time",
+            "raw_value": 0,
+            "unit": "ns"
+          }
+        ]
+      }
+    ]
+  },
+  "resource": {
+    "actual_memory_mb": 3072,
+    "architecture": [
+      "x86_64"
+    ],
+    "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-model-v2-m3072:1",
+    "function_code_sha256_base64": "xldbVLrNKEl6keHblDPdvUn2823Q5DneixVaEeexAWg=",
+    "function_name": "harsh-lambda-model-v2-m3072",
+    "memory_mb": 3072,
+    "runtime": "provided.al2023"
+  },
+  "schema": "historical-v2-raw-ledger-worked-example-v1",
+  "semantics_and_limits": {
+    "decode_ns": null,
+    "decode_status": "NOT_INSTRUMENTED",
+    "direct_decompression_claim": false,
+    "feature_joins": 2,
+    "feature_repartitions": 1,
+    "normalized_operator_metrics_import": {
+      "checked_paths": [
+        {
+          "exists": false,
+          "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/historical-import/v2/operator-metrics.jsonl"
+        },
+        {
+          "exists": false,
+          "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/evidence/historical/v2/operator-metrics.jsonl"
+        }
+      ],
+      "expected_bytes": 764802755,
+      "expected_path": "evidence/historical-import/v2/operator-metrics.jsonl",
+      "expected_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+      "status": "MISSING_LOCALLY; no normalized stream example claimed"
+    },
+    "operator_timer_values_must_not_be_summed": true,
+    "operator_timers_may_overlap": true
+  },
+  "source_provenance": {
+    "dispatch_record": {
+      "line_number": 25,
+      "line_sha256": "afb47cfd4b088a635c57d14cdbb156021d4b834975348d8f6a129c0f6f11278e"
+    },
+    "export_manifest_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/historical-import/EXPORT-MANIFEST.json",
+    "export_manifest_sha256": "07926f85c5196a78980d3c585f531388a2d3f0010ef57faa6a92c4d742dbe722",
+    "import_index_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/historical-import/v2/index.json",
+    "import_index_sha256": "6e5d90420d18fd37f8add3fe2f6455250078190d3b5698082acd42aeb7477336",
+    "observation_record": {
+      "line_number": 26,
+      "line_sha256": "6e0584abffcbfa9e9d17d65d13b1d767527a41b7b1eb051324857b039e0d8ccc"
+    },
+    "raw_source_bytes": 109173460,
+    "raw_source_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/evidence/raw/discovery.jsonl",
+    "raw_source_record_type": "JSONL; no archive-member identity",
+    "raw_source_sha256": "95ca824fae9639c00841e7342864a107ef3d08969470d14e85894c2975f016cd",
+    "source_index_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/historical/v2/index.json",
+    "source_index_sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344",
+    "transform_code_path": "../evidence/historical-import/analysis/v2-raw-worked-example-v1/derive_example.py",
+    "transform_code_sha256": "4ab90d5dab96d180450574f860a61a12c541f81e4cc7495341b933c28d47297e"
+  },
+  "wall_and_cpu": {
+    "controller_round_trip_ns": 4555733792,
+    "handler_total_ns": 4295788017,
+    "lambda_billed_duration_ms": 4300.0,
+    "lambda_platform_duration_ms": 4299.64,
+    "os_cpu_time": "not recorded in selected source record"
+  }
+}
