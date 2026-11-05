@@ -1,0 +1,114 @@
+--- before/download_inputs.py
++++ after/download_inputs.py
+@@ -1,5 +1,5 @@
+ """Download only pinned qualification inputs; never invoke a query or Lambda."""
+-import argparse,hashlib,json,os,shutil,subprocess
++import argparse,hashlib,json,os,shutil,subprocess,time,datetime
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent
+ NAMES={"native-result.zip","native-package.zip","image.tar","overlay.tar.gz","sf1-lineitem.parquet"}
+@@ -19,6 +19,15 @@
+  return h.hexdigest()
+ def download(stage,manifest):
+  rows=validate(json.loads(manifest.read_text()))
++ expiry_value=os.environ.get("CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC","")
++ try:
++  expiry=datetime.datetime.fromisoformat(expiry_value.replace("Z","+00:00"))
++  if expiry.tzinfo is None:raise ValueError("naive")
++ except (ValueError,TypeError):
++  raise ValueError("MISSING_OR_INVALID_CREDENTIAL_EXPIRY") from None
++ if (expiry-datetime.datetime.now(datetime.timezone.utc)).total_seconds()<360:
++  raise ValueError("CREDENTIAL_LIFETIME_UNDER_360_SECONDS")
++ deadline=time.monotonic()+300
+  stage=Path(stage)
+  if stage.exists() or stage.is_symlink():raise ValueError("EXISTING_STAGE_REQUIRES_RECONCILIATION")
+  urls=[]
+@@ -31,11 +40,13 @@
+  stage.mkdir(mode=0o700);incoming=stage/"incoming";incoming.mkdir(mode=0o700)
+  observed=[]
+  for row,url in zip(rows,urls):
++  remaining=deadline-time.monotonic()
++  if remaining<=0:raise ValueError("AGGREGATE_DOWNLOAD_DEADLINE_EXHAUSTED")
+   target=incoming/row["filename"]
+   args=["curl","--config","-","--fail","--silent","--show-error","--location",
+-    "--proto","=https","--proto-redir","=https","--max-time","300","--max-filesize",str(row["bytes"]),
++    "--proto","=https","--proto-redir","=https","--max-time",str(min(remaining,300)),"--max-filesize",str(row["bytes"]),
+     "--retry","0","--output",str(target)]
+-  result=subprocess.run(args,input=('url = "'+url+'"\n').encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=310)
++  result=subprocess.run(args,input=('url = "'+url+'"\n').encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=remaining+5)
+   if result.returncode:raise ValueError("SCOPED_INPUT_DOWNLOAD_FAILED:"+row["filename"])
+   if target.stat().st_size!=row["bytes"] or digest(target)!=row["sha256"]:
+    raise ValueError("INPUT_FULL_SHA_MISMATCH:"+row["filename"])
+--- before/setup_read_secrets.py
++++ after/setup_read_secrets.py
+@@ -74,18 +74,25 @@
+         rows.append({k:obj[k] for k in ("secret","key","bytes","etag","sha256")} | {"range_status":206,"range_bytes":1})
+     expiry = getattr(credentials, "_expiry_time", None)
+     now = datetime.datetime.now(datetime.timezone.utc)
+-    if expiry is not None and (expiry-now).total_seconds() < MIN_REMAINING_SECONDS:
++    if expiry is None or (expiry-now).total_seconds() < MIN_REMAINING_SECONDS:
+         fail("CREDENTIAL_LIFETIME_UNDER_TEN_MINUTES")
+     for name,value in pending:
+         result = subprocess.run(["gh","secret","set",name,"--repo",REPOSITORY,"--app","actions"],
+             input=value.encode("utf-8"),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)
+         if result.returncode:
+             fail("GITHUB_SECRET_SET_FAILED")
++    expiry_value=expiry.isoformat()
++    variable=subprocess.run(["gh","variable","set","CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC",
++        "--repo",REPOSITORY,"--body",expiry_value],stdout=subprocess.PIPE,stderr=subprocess.PIPE,
++        timeout=30,check=False)
++    if variable.returncode:
++        fail("GITHUB_EXPIRY_VARIABLE_SET_FAILED")
+     receipt = {"schema":"phase-b-read-secret-setup-v1",
+         "status":"FIVE_FRESH_SIGV4_URLS_RANGE_TESTED_AND_CONFIGURED",
+         "created_utc":now.isoformat(),"credential_expiry_utc":expiry.isoformat() if expiry else None,
+         "credential_expiry_measurement":"MEASURED" if expiry else "UNAVAILABLE",
+         "requested_url_seconds":URL_SECONDS,"minimum_credential_remaining_seconds":MIN_REMAINING_SECONDS,
++        "credential_expiry_variable":"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC",
+         "objects":rows,"url_values_persisted":False,"aws_credentials_shared":False,
+         "lambda_invoked":False,"execution_performed":False}
+     RECEIPT.write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+--- before/test_download_inputs.py
++++ after/test_download_inputs.py
+@@ -1,4 +1,4 @@
+-import hashlib,importlib.util,json,os,tempfile,unittest
++import hashlib,importlib.util,json,os,tempfile,unittest,datetime
+ from pathlib import Path
+ from unittest.mock import patch
+ from types import SimpleNamespace
+@@ -17,7 +17,7 @@
+  def test_all_five_full_hashes_and_no_url_receipt(self):
+   with tempfile.TemporaryDirectory() as d:
+    root=Path(d);p,rows=self.fixture(root)
+-   with patch.dict(os.environ,{r["secret"]:"https://example.test/private" for r in rows}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake):
++   with patch.dict(os.environ,{**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake):
+     out=m.download(root/"stage",p)
+    self.assertEqual(len(out["objects"]),5);self.assertNotIn("private",(root/"stage/download-proof.json").read_text())
+  def test_missing_url_fails_before_destination(self):
+@@ -29,9 +29,25 @@
+  def test_bad_hash_retains_partial_without_success_proof(self):
+   with tempfile.TemporaryDirectory() as d:
+    root=Path(d);p,rows=self.fixture(root);doc=json.loads(p.read_text());doc["objects"][0]["sha256"]="0"*64;p.write_text(json.dumps(doc))
+-   with patch.dict(os.environ,{r["secret"]:"https://example.test/private" for r in rows}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake),self.assertRaisesRegex(ValueError,"FULL_SHA"):
++   with patch.dict(os.environ,{**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.subprocess,"run",side_effect=self.fake),self.assertRaisesRegex(ValueError,"FULL_SHA"):
+     m.download(root/"stage",p)
+    self.assertFalse((root/"stage/download-proof.json").exists())
++ def test_budget_exhausted_before_second_file(self):
++  with tempfile.TemporaryDirectory() as d:
++   root=Path(d);p,rows=self.fixture(root)
++   env={**{r["secret"]:"https://example.test/private" for r in rows},"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=1)).isoformat()}
++   with patch.dict(os.environ,env),patch.object(m.shutil,"disk_usage",return_value=SimpleNamespace(free=4*1024**3)),patch.object(m.time,"monotonic",side_effect=[0,1,301]),patch.object(m.subprocess,"run",side_effect=self.fake) as run:
++    with self.assertRaisesRegex(ValueError,"AGGREGATE_DOWNLOAD_DEADLINE_EXHAUSTED"):m.download(root/"stage",p)
++   self.assertEqual(run.call_count,1)
++   self.assertEqual(float(run.call_args.args[0][run.call_args.args[0].index("--max-time")+1]),299)
++   self.assertEqual(run.call_args.kwargs["timeout"],304)
++   self.assertFalse((root/"stage/download-proof.json").exists())
++ def test_stale_expiry_refuses_before_creating_stage(self):
++  with tempfile.TemporaryDirectory() as d:
++   root=Path(d);p,rows=self.fixture(root)
++   with patch.dict(os.environ,{"CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC":(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=359)).isoformat()}):
++    with self.assertRaisesRegex(ValueError,"CREDENTIAL_LIFETIME_UNDER_360"):m.download(root/"stage",p)
++   self.assertFalse((root/"stage").exists())
+  def test_extra_or_duplicate_objects_rejected(self):
+   with tempfile.TemporaryDirectory() as d:
+    p,rows=self.fixture(Path(d));doc=json.loads(p.read_text());doc["objects"].append(rows[0])

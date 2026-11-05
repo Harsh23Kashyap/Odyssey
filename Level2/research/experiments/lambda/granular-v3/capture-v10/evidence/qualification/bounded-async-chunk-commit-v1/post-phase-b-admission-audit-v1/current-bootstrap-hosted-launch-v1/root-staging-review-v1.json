@@ -1,0 +1,45 @@
+{
+  "campaign_admission": false,
+  "download_aggregate_seconds": 300,
+  "execution_allowed": false,
+  "files": [
+    {
+      "bytes": 3342,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py",
+      "sha256": "03639a5fc05032337cf209cb67f6bfd6d12530ecd843681fafcadfe7087a841a"
+    },
+    {
+      "bytes": 2241,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download-inputs.json",
+      "sha256": "6cd201866d97d7cc1cfe70c026c5b9fa7158b3edcb09bb9197dbd61f5ecdfe16"
+    },
+    {
+      "bytes": 6865,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/setup_read_secrets.py",
+      "sha256": "7ce1f62970de664fbb135e5df5d3561ac8953a7f0c9a1b72bb48aee90db3471e"
+    },
+    {
+      "bytes": 2857,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py",
+      "sha256": "db4f3bcb16a1a9169b5e304f7993ffa65c99355efc94a0b119254f4dbd9f4828"
+    },
+    {
+      "bytes": 4358,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/test_download_inputs.py",
+      "sha256": "f4f37252af88dc618d216a98a40279307795cfbd372a04b727d8fab0a75a9d07"
+    },
+    {
+      "bytes": 23683,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/expected-source-bundle-manifest-v1.json",
+      "sha256": "aa6e18d8dfd7805d8723c04d1085bae6ac77d9b60d79fe2aaa070dea47243337"
+    }
+  ],
+  "initial_credential_remaining_seconds": 360,
+  "lambda_invoked": false,
+  "schema": "current-bootstrap-hosted-staging-review-v1",
+  "setup_minimum_credential_remaining_seconds": 600,
+  "source_bundle_bytes": 40271666,
+  "source_bundle_files": 130,
+  "status": "ROOT_REVIEWED_STAGING_NOT_EXECUTED",
+  "utc": "2026-11-05T17:56:37.641120+00:00"
+}
