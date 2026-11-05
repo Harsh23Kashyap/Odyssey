@@ -1,0 +1,22 @@
+{
+  "archive": {
+    "bytes": 12947723,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/control-packet-v5.tar.gz",
+    "sha256": "e1b1e49eb0d30d0988796840a31e448b7c42c5a944ced72e05c68af6f6e745d0"
+  },
+  "authority_members_pending_upload_review": 3,
+  "local_member_audit": {
+    "bytes": 21166,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/local-member-audit-v5.json",
+    "sha256": "879785138f88f970fa6cce75d61f5d3add3257d42f57bc278b94d3aba117424c"
+  },
+  "manifest": {
+    "bytes": 17139,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/manifest-v5.json",
+    "sha256": "af022e7a603f6d23c185a03f9a34df0fab65c5fb54ec7304f0c1a71ecec57aab"
+  },
+  "member_count": 73,
+  "raw_bytes": 91684976,
+  "schema": "current-native-control-packet-descriptor-v5",
+  "status": "FROZEN_LOCAL_PACKET_PENDING_ROOT_REVIEW"
+}

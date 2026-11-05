@@ -1,0 +1,455 @@
+{
+  "archive_bytes": 12947723,
+  "archive_sha256": "e1b1e49eb0d30d0988796840a31e448b7c42c5a944ced72e05c68af6f6e745d0",
+  "manifest_sha256": "af022e7a603f6d23c185a03f9a34df0fab65c5fb54ec7304f0c1a71ecec57aab",
+  "member_count": 74,
+  "members": [
+    {
+      "bytes": 17139,
+      "mode": 420,
+      "path": "manifest-v5.json",
+      "sha256": "af022e7a603f6d23c185a03f9a34df0fab65c5fb54ec7304f0c1a71ecec57aab"
+    },
+    {
+      "bytes": 1617,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/archive-descriptor-v1.json",
+      "sha256": "82f23913e2eea7c1c995b69e45f749014d29cd21d70d8fe26aa14fe039b5a10e"
+    },
+    {
+      "bytes": 43921632,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/manifest-v1.json",
+      "sha256": "729f24f5ed63bb46efee844053fe8dcf5a62db66927844d3f9cdb6d706506169"
+    },
+    {
+      "bytes": 21960927,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/local-member-audit-v1.json",
+      "sha256": "5f2eee88ad2aebf920ae3185f67f6f96ebe00d87a84c8208cb3a9b59252bf904"
+    },
+    {
+      "bytes": 1439,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+      "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba"
+    },
+    {
+      "bytes": 13438,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/build_current_archive.py",
+      "sha256": "825c7b249f9a2e2194f70538b48b300b26b4dca0a75966443469feb0ae33b984"
+    },
+    {
+      "bytes": 3344,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/test_build_current_archive.py",
+      "sha256": "5e769ff70939fae8aa42397b675b322e4040b395e346f31cc6277c53f4db1481"
+    },
+    {
+      "bytes": 8216,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-upload-v1/preserve.py",
+      "sha256": "6bc4221a1e26704c9d06663ed27b26bd5f67d9df48941fe10de847135339bf94"
+    },
+    {
+      "bytes": 3729,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-upload-v1/test_preserve.py",
+      "sha256": "f87dd6067992b2542511104013ed53b0bd83556f122699ba5c2722b72a8c3e48"
+    },
+    {
+      "bytes": 8349,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/binding-plan-v2.json",
+      "sha256": "5e8734fc83c9d1fc6872b2e488546b816bf07bd527ea6d1cbfd68c8fef1acbe7"
+    },
+    {
+      "bytes": 1366,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/candidate-v3.json",
+      "sha256": "c0622137fd7241e63a33054b4070dbd4455d2a0b8d1174d468b1fe9f51204f1f"
+    },
+    {
+      "bytes": 4435,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v1.json",
+      "sha256": "607fe3fa20b6e3114190d9fd3810fce12ac78e0dc9dee67b93587c53209aac54"
+    },
+    {
+      "bytes": 4813,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+      "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+    },
+    {
+      "bytes": 11479,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/contract-v3.json",
+      "sha256": "2398c298615a9d3052c4d607a790ddea4834a9ecb10ad9d1e1527498f8e4516d"
+    },
+    {
+      "bytes": 89176,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/validate_candidate.py",
+      "sha256": "8c0a010d762093f10cd2f52d8b65c4f1f542401ae7e4ee23898a9b5cec2262cf"
+    },
+    {
+      "bytes": 21688,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/test_validate_candidate.py",
+      "sha256": "91251d3dec136c8a874e9605085f670b01f952ab51ece0ca7032741db24fa5fd"
+    },
+    {
+      "bytes": 11864,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/worker-ownership-current-v2/current-ownership-review-v2.json",
+      "sha256": "971f81b1d5b3e1dadc69b3ce63422233c86443e8788e5b0e54888e5a183f8fd1"
+    },
+    {
+      "bytes": 7446,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/current_native_qualification_transition.py",
+      "sha256": "303a571caf3394af9952b1217b005934dd140205dde82cf3b30be2c0c1b34eee"
+    },
+    {
+      "bytes": 10222,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/test_transition.py",
+      "sha256": "48732d9776883830b59a822a15f2beac46b4d2a16aa2910188566117a6ef0f1b"
+    },
+    {
+      "bytes": 1911,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/transition-plan.json",
+      "sha256": "c40149e7c7a91632e4fa7d8e72b3068b3a39b77ddb88d6a794606ec49fbfd577"
+    },
+    {
+      "bytes": 1529,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/FINALIZATION.md",
+      "sha256": "fcbd5301701102eb274e1d1954fe93a90b9230eaa4c5b82b45dfa0e6e8be9849"
+    },
+    {
+      "bytes": 1701,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/REKEY-ROUTE.md",
+      "sha256": "7c323b4593d7fc625655df9ae7a7edbde834edc551efe6c231b77cd484088809"
+    },
+    {
+      "bytes": 2763,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/RUNBOOK.md",
+      "sha256": "e0d00cb8af766e0e89da3d41175a367e590d1673395fae0e01d2c03adbb9f500"
+    },
+    {
+      "bytes": 4672,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/controller_rekey.py",
+      "sha256": "8568f16b1741f5c005dbfc6e9339d3ef3ba963bf03a326404c79179e6c111fed"
+    },
+    {
+      "bytes": 4478,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/dry_run.py",
+      "sha256": "eadcf279658de0e94275b5c56ff431c397d4de14ba964fe330be1fe23ce00d7d"
+    },
+    {
+      "bytes": 7379,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/prepare_finalization_drafts.py",
+      "sha256": "80cc212239f7917f11dce085f5717be264af047cb0df5bd52bf889d5a6ab6238"
+    },
+    {
+      "bytes": 7166,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/publish_transition.py",
+      "sha256": "7312cad0e0b417b7d8536254b47da789cf09d80902ee1ac8af0560e5dee63c11"
+    },
+    {
+      "bytes": 1082,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/successor-verify-local-route.json",
+      "sha256": "e789fc7238255141e92e15bbe390046f16c928768ca91c38bd47300a580044fd"
+    },
+    {
+      "bytes": 1894,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/test_controller_rekey.py",
+      "sha256": "b2af041cd4f4c31d621aaefa03fce3f5746d8142ee1831ed7c789c1ab5ddb04c"
+    },
+    {
+      "bytes": 2309,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/test_finalization_drafts.py",
+      "sha256": "93c5173d022393fb0c9010efe7d1db50cb747a890f4732d409b1ed0b2f40ee70"
+    },
+    {
+      "bytes": 2470,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/test_publish_transition.py",
+      "sha256": "de2144bae9d57d5d6ebd243ba2b7b98d5854f09aec61430c921f4cffcf8dc717"
+    },
+    {
+      "bytes": 3042,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/verify_successor_local.py",
+      "sha256": "2e8f6937849d359fd182f080e0fe51ef746821d81133a46c7b145c7cf5f6fa56"
+    },
+    {
+      "bytes": 13066,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+      "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+    },
+    {
+      "bytes": 3525,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+      "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+    },
+    {
+      "bytes": 2307,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/root-review-v1.json",
+      "sha256": "dce245dad87122a8aa496d8175c5540c68f23cf258903fdd510b30f751e6ee84"
+    },
+    {
+      "bytes": 5082,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/issue_review.py",
+      "sha256": "93e239ba7d9e71311254bbf346ef56add1afbeb4de507050fa34654874068ea6"
+    },
+    {
+      "bytes": 2729,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/integration/install_reviewed_controller.py",
+      "sha256": "fae993c56227bfe413ffa3950fb92e53d8f76fe2e7b6974b8a1014b7b66a7a94"
+    },
+    {
+      "bytes": 11268,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/build_control_packet.py",
+      "sha256": "6cce672ffa0c18c61f74164634fa17787c35cfdfa1173c8b4ee99c5cbb1c5a06"
+    },
+    {
+      "bytes": 112674,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/pressure_fixture.py",
+      "sha256": "e949a89e4745c1e3c8cc151bdaa3b6b535be73b1a119390886a60f96dc9a9047"
+    },
+    {
+      "bytes": 14582,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/run_matrix.py",
+      "sha256": "fcb7f9ff0b696028d11597c1eaf0c145b26857e7440c500fc0c086e07c779048"
+    },
+    {
+      "bytes": 17519,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run_hosted_pressure.py",
+      "sha256": "19f6676477c0ac6c717554d0810c635099f9bcc1156d6a1263bf3285aa6fca6d"
+    },
+    {
+      "bytes": 3363,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/download_inputs.py",
+      "sha256": "0ee33c0585ed892e8be4a5e3081ae803ca7ad45ac5e5489c3a6748aa52e2e5a3"
+    },
+    {
+      "bytes": 2327,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/download-inputs.json",
+      "sha256": "46b700fe910ff6fd14e849c4c42d10d9a8f2f9df23320c23a714a2c0f9e40e39"
+    },
+    {
+      "bytes": 5686,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/rich_probe_archive.py",
+      "sha256": "43ab19da0d19f008375784567880b3fceb6eaa0c564ab99658edf95201edb00d"
+    },
+    {
+      "bytes": 2561,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/rich-probe-archive-layout-v1.json",
+      "sha256": "2277b7861ccba180cf6a3a43d2001fa5a9f2f09e51a26d69c375277f365a2a26"
+    },
+    {
+      "bytes": 2622,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-rich-build-member-ledger-v1.json",
+      "sha256": "b868c19b1caadc34ccfa229644bd6c33318cf390d69c15c21db44db5fd902b09"
+    },
+    {
+      "bytes": 191,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-rich-build-selected-v1/build-terminal.json",
+      "sha256": "d0befe6b25a923797335c175adca5f18c13952df59dad90aa4ea085bbe7187e3"
+    },
+    {
+      "bytes": 3258,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-rich-build-selected-v1/probe-build-receipt.json",
+      "sha256": "76952435521ab600d938c393b64451563766e15d55192786c578d86c082c419d"
+    },
+    {
+      "bytes": 734,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-rich-build-selected-v1/probe-smoke-receipt.json",
+      "sha256": "a254eee9ca2335f7ecd9feb657e06594cd2f44f62febf5d47831a49a2d982e3d"
+    },
+    {
+      "bytes": 34507,
+      "mode": 420,
+      "path": "payload/python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 10285,
+      "mode": 420,
+      "path": "payload/python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 20914,
+      "mode": 420,
+      "path": "payload/python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 17402,
+      "mode": 420,
+      "path": "payload/python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 49916,
+      "mode": 420,
+      "path": "payload/python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "bytes": 7008,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/remote_trace_probe.rs",
+      "sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7"
+    },
+    {
+      "bytes": 1155,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/derivation-v1.json",
+      "sha256": "9ccff96c0b3ff759058457b4fa3475502cd5a53067704647378a89fec4a9c20b"
+    },
+    {
+      "bytes": 17185,
+      "mode": 420,
+      "path": "payload/evidence/actions/b694db43632d4f4ab950fa0c1ae32ca9/command.stdout.log",
+      "sha256": "b4ed36770324c5877e0ee63f59ade2940c3c06e6d30e97b555f31a33ba56dafa"
+    },
+    {
+      "bytes": 2049,
+      "mode": 420,
+      "path": "payload/evidence/actions/b694db43632d4f4ab950fa0c1ae32ca9/terminal.json",
+      "sha256": "9df11c7961a3910a5cd828a4179cc5b16954761154d86d5d3f982de28df308ad"
+    },
+    {
+      "bytes": 3494,
+      "mode": 420,
+      "path": "payload/evidence/actions/b53075d996d5416197478d5e895906aa/terminal.json",
+      "sha256": "6265117a78046a89e5308e68731f6a737be1187f3e7b0c9d8665a36288b72ce1"
+    },
+    {
+      "bytes": 2138,
+      "mode": 420,
+      "path": "payload/evidence/actions/b53075d996d5416197478d5e895906aa/command.stderr.log",
+      "sha256": "9f5651f03a26f29c9b1fdac1004eefb046e58d35c0a5f5f2793ef91a67c42590"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "payload/evidence/actions/b53075d996d5416197478d5e895906aa/command.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8572,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/preserve_packet.py",
+      "sha256": "89d19da840f68264a92525b1d2c527a8bb0283e0a6feb21300ab04b298941fa0"
+    },
+    {
+      "bytes": 2236,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/test_preserve_packet.py",
+      "sha256": "5d3d131464b4ef50732b809b91a02f1cd8fb7e4a5afcb63851b4fca278f89fb3"
+    },
+    {
+      "bytes": 3725,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json",
+      "sha256": "d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88"
+    },
+    {
+      "bytes": 94762,
+      "mode": 420,
+      "path": "payload/python/campaign.py",
+      "sha256": "65501b1700364b41bee2aece4352daee320474080e684100cfaffb39ea4201dd"
+    },
+    {
+      "bytes": 7508,
+      "mode": 420,
+      "path": "payload/python/current_native_qualification_transition.py",
+      "sha256": "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
+    },
+    {
+      "bytes": 15144491,
+      "mode": 420,
+      "path": "payload/evidence/source/freeze.json",
+      "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+    },
+    {
+      "bytes": 12278,
+      "mode": 420,
+      "path": "payload/evidence/build/manifest.json",
+      "sha256": "f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f"
+    },
+    {
+      "bytes": 2130,
+      "mode": 420,
+      "path": "payload/evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/controller-rekey-provenance.json",
+      "sha256": "2c25c50f9ff02d00d2058b310106a9933c1f214bf2270ff41b4525d3020a0912"
+    },
+    {
+      "bytes": 28541,
+      "mode": 420,
+      "path": "payload/evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/terminal.json",
+      "sha256": "5f0883880415b3eaad4d2888f6d51fd034274f516c24c29f88fbdb7c787734d4"
+    },
+    {
+      "bytes": 23035,
+      "mode": 420,
+      "path": "payload/evidence/actions/1959e27fb45940918a8803397215d0db/terminal.json",
+      "sha256": "f978bf9a1ffd4f9f728ea392c43262fa749033ff3f1dc790ef7f1b7100162c15"
+    },
+    {
+      "bytes": 3140,
+      "mode": 420,
+      "path": "payload/evidence/actions/1959e27fb45940918a8803397215d0db/local-checks.json",
+      "sha256": "9ddbd3102868ee8d7a8ccb68f2b74337334b519203e497d6d7c90e819f4705ff"
+    },
+    {
+      "bytes": 9854021,
+      "mode": 420,
+      "path": "payload/evidence/actions/1959e27fb45940918a8803397215d0db/verified-source-identity.json",
+      "sha256": "b952b08d36f8d65b74001a77f0d75eade9fcd56e2df4c6b78a9d86ad436e3b54"
+    },
+    {
+      "bytes": 3414,
+      "mode": 420,
+      "path": "payload/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/packet-plan-v1.json",
+      "sha256": "081303490c8a15e54158f24f15bef1425946c25e288c4da57aba71a08af80f0a"
+    }
+  ],
+  "raw_bytes": 91702115,
+  "schema": "current-native-control-packet-local-audit-v5",
+  "status": "ALL_MEMBERS_VERIFIED"
+}
