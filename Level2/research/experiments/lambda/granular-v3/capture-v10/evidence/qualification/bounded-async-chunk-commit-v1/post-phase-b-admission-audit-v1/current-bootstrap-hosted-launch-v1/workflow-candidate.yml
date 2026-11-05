@@ -1,5 +1,10 @@
 name: Current native worker local qualification
 on:
+  push:
+    branches:
+      - codex/lambda-granular-v3-r10
+    paths:
+      - .github/workflows/edinburgh-granular-v3-current-bootstrap.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +18,7 @@ jobs:
   qualify:
     if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -41,6 +46,7 @@ jobs:
           test "$(sudo -n docker info --format '{{.Architecture}}')" = x86_64
           test -n "$REVIEW_SHA"
           printf '%s  %s\n' "$REVIEW_SHA" evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json | sha256sum -c -
+          python3 -B -c 'import json,hashlib;from pathlib import Path;r=Path.cwd();d=json.loads(Path("evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/root-execution-review-v1.json").read_text());assert d["status"]=="ROOT_APPROVED_CURRENT_NATIVE_BOOTSTRAP" and d["execution_allowed"] is True;rows=d["files"];required=["evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download-inputs.json", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/expected-source-bundle-manifest-v1.json", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py", "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json", "evidence/source/freeze.json", "evidence/build/manifest.json", "evidence/references/Q6-SF1.json", "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_fixture.py", "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/full_bootstrap_container-runtime-v3.py", "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-run003-preparer/al2023_target_preflight.py"];assert len({x["path"] for x in rows})==len(rows) and set(required).issubset({x["path"] for x in rows});[(None if not Path(x["path"]).is_absolute() and ".." not in Path(x["path"]).parts and (r/x["path"]).is_file() and not (r/x["path"]).is_symlink() and (r/x["path"]).stat().st_size==x["bytes"] and hashlib.sha256((r/x["path"]).read_bytes()).hexdigest()==x["sha256"] else (_ for _ in ()).throw(ValueError("REVIEWED_SOURCE_CHANGED"))) for x in rows];print("ROOT_REVIEW_FILE_CLOSURE_VERIFIED")'
       - name: Download and fully verify exact qualification inputs
         env:
           PHASE_B_NATIVE_RESULT_READ_URL: ${{ secrets.PHASE_B_NATIVE_RESULT_READ_URL }}
