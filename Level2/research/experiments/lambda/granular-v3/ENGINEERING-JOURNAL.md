@@ -2,6 +2,13 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+### First source17 readiness seed fully verified
+
+Attempt `3772403c-53a1-45b0-a022-eaa56a94a849` (Q3/SF2/10,240 MB/N1) now has durable DISPATCH and OUTCOME records. Query correctness, trace completeness, archive completeness, collector S3 capture, platform joins, identity completeness and cleanup all passed, with no qualification errors. Controller action `649bedd3b64f49e6adf323ced988a828` stopped after one attempt at `WAITING_FOR_ROOT_AUDITOR_ACTIVATION`, as required; this is a readiness observation, not a discovery or model result.
+
+Fresh qualified auditor configuration was checked in `32759097224248719991e5a6051dfe0d`, with the prior response preserved. The request `64107b05d3f54e88b7d2e13b13a9bb46` binds the actual seed proof, source99/build2731/indexee074 and ledger prefix. Root activation `186d82a6c0f041c893439392391b6b6b` passed the unchanged selector and activated REMOTE_SESSION with SHA `579d3becb1ceb0e75b610ec481fbe8afc294ce77b5f6da529505b70da5163943`. No model or main-campaign admission was granted. The controller is now continuing the remaining readiness grid under the existing fixed budgets; all old charges remain.
+
+
 ### Source17 workers deployed; fresh readiness seed controller started
 
 All four new worker functions are Active at published version1, for 1,769, 3,072, 6,144 and 10,240 MB. Exact function creation completed in action `1e25e5c24c1a4d7383f0c5a44aac864b`; actual creation responses and fresh qualified checks were adopted in `4511053cebb740b5a48eac7bce6f6d1f`. Canonical deployment `9d8278ab0c5c4b99a7f6e511c97f1382` succeeded, with index SHA `ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee`. The new telemetry layer is version1 and its exact package is unchanged.
@@ -133792,9 +133799,29 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | a23f9a7bbb6449eda79e6c6c19effeeb | source17-stale-auditor-retirement-root-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/a23f9a7bbb6449eda79e6c6c19effeeb/terminal.json) |
 | 4eaed28cad58474bb5c5922c3ca80d77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4eaed28cad58474bb5c5922c3ca80d77/terminal.json) |
 | 3f636b9c54b74469af9601168cde30df | current-generation-auditor-stale-activation-retirement | SUCCEEDED | [receipt](capture-v10/evidence/actions/3f636b9c54b74469af9601168cde30df/terminal.json) |
-| 649bedd3b64f49e6adf323ced988a828 | readiness | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/649bedd3b64f49e6adf323ced988a828/started.json) |
+| 649bedd3b64f49e6adf323ced988a828 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/649bedd3b64f49e6adf323ced988a828/terminal.json) |
 | 381ac3f105aa4dba8cc6d985f2db4d76 | source17-actual-deployment-readiness-start-journal-study | SUCCEEDED | [receipt](capture-v10/evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/terminal.json) |
 | af1058171b9d42cfbe71d12a81886f8b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af1058171b9d42cfbe71d12a81886f8b/terminal.json) |
+| 3cae343215cd4792805c4195e9b7c0e6 | source17-deployed-identity-metadata-scoped-commit | SUCCEEDED | [receipt](capture-v10/evidence/actions/3cae343215cd4792805c4195e9b7c0e6/terminal.json) |
+| 53de3747d84742f5932ebc3f600bf449 | source17-deployment-study-journal-commit-push | SUCCEEDED | [receipt](capture-v10/evidence/actions/53de3747d84742f5932ebc3f600bf449/terminal.json) |
+| 28bc860cd4184594a2be4e1b8f70e040 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/28bc860cd4184594a2be4e1b8f70e040/terminal.json) |
+| fcf104fdfabb413fbc39c04538b520b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fcf104fdfabb413fbc39c04538b520b3/terminal.json) |
+| b5a6e554abd2433ab870adc655f3b395 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b5a6e554abd2433ab870adc655f3b395/terminal.json) |
+| 32759097224248719991e5a6051dfe0d | source17-auditor-live-config-refresh | SUCCEEDED | [receipt](capture-v10/evidence/actions/32759097224248719991e5a6051dfe0d/terminal.json) |
+| 28bff2e7e7754050a6f1214200cbfdaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/28bff2e7e7754050a6f1214200cbfdaf/terminal.json) |
+| 8386ed45d7a54082bda8ff62fec073f3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8386ed45d7a54082bda8ff62fec073f3/terminal.json) |
+| 9eaf2b9724f54525bbda8957fb4c9457 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9eaf2b9724f54525bbda8957fb4c9457/terminal.json) |
+| f14b1a498a34456e9a3b0473fd900b77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f14b1a498a34456e9a3b0473fd900b77/terminal.json) |
+| 64107b05d3f54e88b7d2e13b13a9bb46 | source17-current-seed-auditor-activation-request | SUCCEEDED | [receipt](capture-v10/evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/terminal.json) |
+| 186d82a6c0f041c893439392391b6b6b | source17-current-seed-root-auditor-activation | SUCCEEDED | [receipt](capture-v10/evidence/actions/186d82a6c0f041c893439392391b6b6b/terminal.json) |
+| 2be7b765d4ce43daad34c4dbb93dcade | readiness | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/2be7b765d4ce43daad34c4dbb93dcade/started.json) |
+| 262d66083dbb4a94b027238a385ad1ea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/262d66083dbb4a94b027238a385ad1ea/terminal.json) |
+| 08468db20f7f449fbbf4f8d67ad94a99 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08468db20f7f449fbbf4f8d67ad94a99/terminal.json) |
+| 7073c7cd418348f3995a3be7a916b74e | source17-first-qualified-seed-journal-study | SUCCEEDED | [receipt](capture-v10/evidence/actions/7073c7cd418348f3995a3be7a916b74e/terminal.json) |
+| 23547011a97143888aac96cd5f01203b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/23547011a97143888aac96cd5f01203b/terminal.json) |
+| fa85c000d6df44b18dda411f026bf5d4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fa85c000d6df44b18dda411f026bf5d4/terminal.json) |
+| 6395a0d1bdee4e5688e536aed9f63403 | prepare-current-output-t-renewal-v3 | SUCCEEDED | [receipt](capture-v10/evidence/actions/6395a0d1bdee4e5688e536aed9f63403/terminal.json) |
+| 7bc5baf1f74044fd841c2b31fa05af31 | inspect-actual-current-output-t-renewal | SUCCEEDED | [receipt](capture-v10/evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -495818,7 +495845,7 @@ python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successo
 
 </details>
 
-<details><summary>readiness · STARTED / NO TERMINAL RECEIPT · 649bedd3b64f49e6adf323ced988a828</summary>
+<details><summary>readiness · SUCCEEDED · 649bedd3b64f49e6adf323ced988a828</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -495830,18 +495857,25 @@ python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successo
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-06T12:22:54.251382+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-06T12:22:54.251382+00:00 · **UTC completion:** 2026-11-06T12:29:31.567945+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "block": "readiness",
+  "campaign_admission": false,
+  "new_attempts": 1,
+  "selector_error": "BOOTSTRAP_SEED_COMPLETE_WAIT_FOR_ROOT_ACTIVATION",
+  "state": "WAITING_FOR_ROOT_AUDITOR_ACTIVATION"
+}
 ```
 
+- [Artifact: evidence/raw/readiness.jsonl](capture-v10/evidence/raw/readiness.jsonl) · SHA-256 `493092662647d99c4d57d89616deac097a47d3b44904af2fceba163eb6cfb28d`
 
-[Machine receipt](capture-v10/evidence/actions/649bedd3b64f49e6adf323ced988a828/started.json)
+[Machine receipt](capture-v10/evidence/actions/649bedd3b64f49e6adf323ced988a828/terminal.json)
 
 </details>
 
@@ -495931,6 +495965,722 @@ for name in paths:
 
 
 [Machine receipt](capture-v10/evidence/actions/af1058171b9d42cfbe71d12a81886f8b/terminal.json)
+
+</details>
+
+<details><summary>source17-deployed-identity-metadata-scoped-commit · SUCCEEDED · 3cae343215cd4792805c4195e9b7c0e6</summary>
+
+**Why:** Save actual published worker identities and strict generation-bound readiness provenance without raw traces, ledgers or unrelated work
+
+**Command:**
+
+~~~sh
+'commit exact source17 deployment and reviewed metadata'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:24:40.033153+00:00 · **UTC completion:** 2026-11-06T12:24:40.320534+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/3cae343215cd4792805c4195e9b7c0e6/commit.json](capture-v10/evidence/actions/3cae343215cd4792805c4195e9b7c0e6/commit.json) · SHA-256 `2df795027799c6d8699548658bb03c1af02fdc328ba9848a97f4d0872820d534`
+
+[Machine receipt](capture-v10/evidence/actions/3cae343215cd4792805c4195e9b7c0e6/terminal.json)
+
+</details>
+
+<details><summary>source17-deployment-study-journal-commit-push · SUCCEEDED · 53de3747d84742f5932ebc3f600bf449</summary>
+
+**Why:** Keep branch, canonical journal and study sheet synchronized with actual published workers and remaining fresh readiness work
+
+**Command:**
+
+~~~sh
+'commit and push exact verified deployment checkpoint'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:25:28.655357+00:00 · **UTC completion:** 2026-11-06T12:25:47.038503+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/53de3747d84742f5932ebc3f600bf449/checkpoint-push.json](capture-v10/evidence/actions/53de3747d84742f5932ebc3f600bf449/checkpoint-push.json) · SHA-256 `8d18073468748ac83c701a3ea6439deefdc1326799acdb6bd4e59708a672ab21`
+
+[Machine receipt](capture-v10/evidence/actions/53de3747d84742f5932ebc3f600bf449/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 28bc860cd4184594a2be4e1b8f70e040</summary>
+
+**Why:** bounded read-only audit of auxiliary calibration and output manifests for deployed source17 generation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json, pathlib, hashlib, os
+root=pathlib.Path(".")
+paths=["config/auxiliary-preinvoke-catalog.json","python/calibration_epoch_runtime.py","python/calibration_epoch_binding.json","python/output_fixture_contract.py","python/auxiliary_schema.py","python/auxiliary_roles.py","python/worker_roles.py","python/calibration_epoch_platform.py","python/calibration_epoch_admission.py","python/calibration_epoch_reference_map.py","python/calibration_epoch_auditor_review.json","python/calibration_epoch_auditor_contract.json","python/calibration_epoch_runtime_binding.json","python/current_generation_archive_auditor_policy.json","evidence/qualification/calibration-epoch-canonical-renewal-v5/RUNBOOK.md","evidence/qualification/output-package-preparation-v2/README.md"]
+for rel in paths:
+ p=root/rel
+ if not p.exists(): print("MISSING",rel); continue
+ b=p.read_bytes(); print("FILE",rel,"bytes",len(b),"sha256",hashlib.sha256(b).hexdigest())
+ if p.suffix==".json":
+  try: d=json.loads(b)
+  except Exception as e: print("JSONERR",str(e)); continue
+  print("JSONTOP",rel,"keys",list(d)[:35])
+  for k in ("schema","status","source_freeze_sha256","build_manifest_sha256","generation_index_sha256","deployment_generation","generation","current_generation","expected_generation","campaign_id","role","roles","files","inputs","binding","identity","epoch","approved_scope"):
+   if k in d:
+    v=d[k]
+    if isinstance(v,(dict,list)): v=(list(v)[:12] if isinstance(v,dict) else (v[:3],"count",len(v)))
+    print(" FIELD",k,repr(v)[:600])
+ elif p.suffix==".py" or p.suffix==".md":
+  lines=b.decode("utf-8","replace").splitlines()
+  hits=[i for i,l in enumerate(lines) if any(x in l.lower() for x in ("551bea","generation","source_freeze","build_manifest","calibration","auxiliary","output_role","role_binding","generation_index","stale","current_generation"))]
+  print("MATCHES",len(hits))
+  shown=0
+  for i in hits:
+   if shown>=18: break
+   print(f" {i+1}: {lines[i][:220]}"); shown+=1'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:25:41.718035+00:00 · **UTC completion:** 2026-11-06T12:25:41.765921+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28bc860cd4184594a2be4e1b8f70e040/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fcf104fdfabb413fbc39c04538b520b3</summary>
+
+**Why:** read exact auxiliary and output role manifest identity pins and calibration runtime references only
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+R=pathlib.Path(".")
+rels=["evidence/qualification/output-only-deployment-v2/output-role.json","evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json","python/calibration_epoch_binding.json","python/calibration_epoch_runtime_binding.json","python/calibration_epoch_auditor_contract.json","python/current_generation_archive_auditor_policy.json","python/worker_roles.py","python/auxiliary_roles.py","python/calibration_epoch_runtime.py","python/calibration_epoch_admission.py","python/output_fixture_contract.py"]
+def show(k,v):
+ if isinstance(v,dict):
+  for a,b in v.items():
+   if any(x in a.lower() for x in ("sha256","generation","prefix","identity","path","status","manifest","index","source","build","function","role","ref","version","memory")):
+    print("  ",k+"."+a,repr(b)[:300])
+for rel in rels:
+ p=R/rel
+ if not p.exists(): print("MISSING",rel); continue
+ raw=p.read_bytes(); print("\nFILE",rel,"bytes",len(raw),"sha",hashlib.sha256(raw).hexdigest())
+ if p.suffix==".json":
+  d=json.loads(raw); print(" schema/status",d.get("schema_version",d.get("schema")),d.get("status"));
+  for k,v in d.items():
+   if isinstance(v,dict): show(k,v)
+   elif any(x in k.lower() for x in ("sha256","generation","prefix","identity","path","status","manifest","index","source","build","function","role","ref","version","memory")): print(" ",k,repr(v)[:300])
+ else:
+  ls=raw.decode().splitlines()
+  needles=("def load_output_role","def load_auxiliary_roles","def load_t_role","def load_calibration","runtime_identity","generation_index","current_source","current_build","required =","required=","source_freeze_sha256","build_manifest_sha256","resolve_generation","function_prefix","CALIBRATION","OUTPUT_ROLE")
+  for i,line in enumerate(ls):
+   if any(n.lower() in line.lower() for n in needles): print(f" {i+1}:{line[:240]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:26:08.353125+00:00 · **UTC completion:** 2026-11-06T12:26:08.407443+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fcf104fdfabb413fbc39c04538b520b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b5a6e554abd2433ab870adc655f3b395</summary>
+
+**Why:** bounded list of existing role and qualification preparation artifacts without reserve access
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib
+for rel in ["evidence/qualification","evidence/qualification/output-only-deployment-v2","evidence/qualification/auxiliary-controller-integration-v1","evidence/qualification/calibration-epoch-canonical-renewal-v5","evidence/qualification/calibration-v5-live-episode-assessor-independent-review-v1","evidence/qualification/output-t-renewal-review-v1","evidence/qualification/current-generation-auditor-bootstrap-v1"]:
+ p=pathlib.Path(rel); print("DIR",rel,"exists",p.exists())
+ if p.is_dir():
+  names=sorted(x.name for x in p.iterdir())
+  print("NAMES",names[:80],"COUNT",len(names))
+for rel in ["evidence/qualification/output-package-preparation-v2/prepare_package.py","evidence/qualification/output-package-preparation-v2/finalize_existing_package.py","evidence/qualification/calibration-epoch-canonical-renewal-v5/prepare_plan.py","evidence/qualification/calibration-epoch-canonical-renewal-v5/prepare_epoch_renewal.py","evidence/qualification/calibration-epoch-canonical-renewal-v5/issue_epoch_qualification.py","python/auxiliary_roles.py","python/worker_roles.py"]:
+ p=pathlib.Path(rel)
+ if p.exists():
+  print("FILE",rel)
+  ls=p.read_text(errors="replace").splitlines()
+  keys=("def main","ArgumentParser","add_argument","--prepare","--issue","output-role","output_role","AUXILIARY","T_MANIFEST","function_prefix","source_freeze_sha256","build_manifest_sha256","generation","identity","status")
+  for i,l in enumerate(ls):
+   if any(k.lower() in l.lower() for k in keys):print(f"{i+1}:{l[:220]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:26:32.337651+00:00 · **UTC completion:** 2026-11-06T12:26:32.371205+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b5a6e554abd2433ab870adc655f3b395/terminal.json)
+
+</details>
+
+<details><summary>source17-auditor-live-config-refresh · SUCCEEDED · 32759097224248719991e5a6051dfe0d</summary>
+
+**Why:** Prepare fresh independently validated auditor configuration for activation after the pending source17 seed; do not invoke any function
+
+**Command:**
+
+~~~sh
+'GetFunctionConfiguration exact auditor qualified ARN and preserve prior live receipt'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:26:41.519967+00:00 · **UTC completion:** 2026-11-06T12:26:49.900701+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "FRESH_AUDITOR_CONFIG_SAVED"
+}
+```
+
+- [Artifact: evidence/actions/32759097224248719991e5a6051dfe0d/live-config-refresh.json](capture-v10/evidence/actions/32759097224248719991e5a6051dfe0d/live-config-refresh.json) · SHA-256 `017b1f5dc5d902169348a9c627829381170bf74dc2dcd4dbb52fc1b5bf1389ae`
+- [Artifact: evidence/qualification/current-generation-auditor-bootstrap-v1/history/b098a8a4670a86a081fe26f2b7161f81278859f0932aa809c8a7a16b8f86e0bd/live-auditor-config.json](capture-v10/evidence/qualification/current-generation-auditor-bootstrap-v1/history/b098a8a4670a86a081fe26f2b7161f81278859f0932aa809c8a7a16b8f86e0bd/live-auditor-config.json) · SHA-256 `b098a8a4670a86a081fe26f2b7161f81278859f0932aa809c8a7a16b8f86e0bd`
+- [Artifact: evidence/qualification/current-generation-auditor-bootstrap-v1/live-auditor-config.json](capture-v10/evidence/qualification/current-generation-auditor-bootstrap-v1/live-auditor-config.json) · SHA-256 `d3a432baf2ff9526cedf210f5c9466dadcd82d457e149904aed082e6ac258328`
+
+[Machine receipt](capture-v10/evidence/actions/32759097224248719991e5a6051dfe0d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 28bff2e7e7754050a6f1214200cbfdaf</summary>
+
+**Why:** confirm existing role renewal stages and generation bindings without mutation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib
+R=pathlib.Path(".")
+for rel in ["config/campaign.json","evidence/orders/readiness.json","evidence/orders/auxiliary.json","evidence/orders/output.json","evidence/qualification/auxiliary-controller-integration-v1/candidate","evidence/qualification/auxiliary-controller-renewal-v4","evidence/qualification/auxiliary-t-role-issuance-v1","evidence/qualification/auxiliary-role-witness-renewal-v2","evidence/qualification/output-only-deployment-v2/output-role.json","evidence/qualification/output-only-deployment-v2/output-role-routing.json","evidence/qualification/output-t-renewal-review-v1/review.json","evidence/qualification/calibration-v5-live-episode-assessor-independent-review-v1/review.json","evidence/qualification/calibration-epoch-canonical-renewal-v5/RUNBOOK.md"]:
+ p=R/rel; print("\n",rel,"exists",p.exists())
+ if p.is_dir(): print("NAMES",sorted(x.name for x in p.iterdir())[:35]);continue
+ if not p.exists(): continue
+ raw=p.read_bytes(); print("bytes",len(raw),"sha",hashlib.sha256(raw).hexdigest())
+ if p.suffix==".json":
+  d=json.loads(raw)
+  print("keys",list(d)[:30])
+  for k in ["aws","matrix","blocks","schema_version","status","role","main_identity","functions","output_role_manifest_sha256","qualification","function_prefix","source_freeze_sha256","build_manifest_sha256","generation"]:
+   if k in d:
+    v=d[k]
+    if k=="blocks" and isinstance(v,dict): v={z:{q:t for q,t in x.items() if q in ("cells","cap","seed","role")} for z,x in v.items() if z in ("readiness","auxiliary","calibration","output","stress","overhead")}
+    print(k,repr(v)[:900])
+ else:
+  for i,l in enumerate(raw.decode(errors="replace").splitlines()):
+   if any(t in l for t in ("python -B", "--prepare", "--issue", "--verify-stage", "--verify-postfreeze", "--prepare-candidate", "stale", "source_freeze_sha256", "build_manifest_sha256")): print(i+1,l[:260])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:26:59.443037+00:00 · **UTC completion:** 2026-11-06T12:26:59.472890+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28bff2e7e7754050a6f1214200cbfdaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8386ed45d7a54082bda8ff62fec073f3</summary>
+
+**Why:** inspect exact existing renewal instructions and status summaries for post-readiness auxiliary calibration and output roles
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib
+R=pathlib.Path(".")
+files=["evidence/qualification/auxiliary-controller-renewal-v4/README.md","evidence/qualification/auxiliary-controller-renewal-v4/closure.json","evidence/qualification/auxiliary-t-role-issuance-v1/README.md","evidence/qualification/auxiliary-t-role-issuance-v1/inputs.json","evidence/qualification/auxiliary-t-role-issuance-v1/root-review-r1.json","evidence/qualification/output-package-preparation-v2/README.md","evidence/qualification/output-only-deployment-v2/output-role.json","evidence/qualification/output-t-renewal-review-v1/review.json","evidence/qualification/calibration-epoch-canonical-renewal-v5/RUNBOOK.md","python/calibration_epoch_runtime.py","python/calibration_epoch_admission.py"]
+for rel in files:
+ p=R/rel
+ if not p.exists():print("MISSING",rel);continue
+ b=p.read_bytes();print("\nFILE",rel,"bytes",len(b),"sha",hashlib.sha256(b).hexdigest())
+ if p.suffix==".json":
+  d=json.loads(b)
+  print("top",list(d)[:30])
+  for k,v in d.items():
+   if any(x in k.lower() for x in ("status","schema","identity","generation","source_freeze","build_manifest","function_prefix","review","qualification","reason","result","role","command","path","sha256")):
+    if isinstance(v,(dict,list)): print(k,repr(v)[:1200])
+    else: print(k,repr(v)[:500])
+ else:
+  ls=b.decode(errors="replace").splitlines()
+  for i,l in enumerate(ls):
+   if p.suffix==".md" or any(x in l.lower() for x in ("def load_context","def verify_","expected","runtime_identity","current_source","previous_generation","def main","add_argument")):
+    print(f"{i+1}:{l[:230]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:27:29.089987+00:00 · **UTC completion:** 2026-11-06T12:27:29.123246+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8386ed45d7a54082bda8ff62fec073f3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9eaf2b9724f54525bbda8957fb4c9457</summary>
+
+**Why:** extract exact prerequisites and role-loader order for post-readiness planning
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib
+R=pathlib.Path(".")
+for rel in ["evidence/qualification/auxiliary-controller-renewal-v4/closure.json","evidence/qualification/auxiliary-t-role-issuance-v1/inputs.json","evidence/qualification/auxiliary-t-role-issuance-v1/root-review-r1.json","evidence/qualification/auxiliary-t-role-issuance-v1/proposal-r1/auxiliary-t-role-candidate.json","evidence/qualification/output-only-deployment-v2/output-role.json","evidence/qualification/output-t-renewal-review-v1/review.json"]:
+ p=R/rel
+ print("\n",rel,"exists",p.exists())
+ if not p.exists():continue
+ d=json.loads(p.read_bytes())
+ def walk(x,path=""):
+  if isinstance(x,dict):
+   for k,v in x.items():
+    q=(path+"."+k).strip(".")
+    if isinstance(v,(dict,list)):walk(v,q)
+    elif any(t in k.lower() for t in ("status","missing","required","block","reason","path","sha256","generation","source_freeze","build_manifest","function_prefix","next","identity","qualification","install","review","receipt")):
+     print(q,repr(v)[:280])
+  elif isinstance(x,list):
+   if len(x)>20: print(path,"list_count",len(x))
+   else:
+    for i,v in enumerate(x):walk(v,f"{path}[{i}]")
+ walk(d)
+# loader excerpts
+for rel,a,z in [("python/auxiliary_roles.py",25,97),("python/worker_roles.py",68,140),("python/calibration_epoch_runtime.py",20,66)]:
+ print("\nSOURCE",rel)
+ ls=(R/rel).read_text().splitlines()
+ for i in range(a-1,min(z,len(ls))): print(f"{i+1}:{ls[i][:220]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:28:22.492812+00:00 · **UTC completion:** 2026-11-06T12:28:22.521943+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9eaf2b9724f54525bbda8957fb4c9457/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f14b1a498a34456e9a3b0473fd900b77</summary>
+
+**Why:** check output-role candidate readiness and calibration renewal blockers without querying or dispatching
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json
+R=pathlib.Path(".")
+rels=["evidence/qualification/output-role-promotion-windowed-v2/qualified-output-role-canonical-candidate.json","evidence/qualification/output-package-preparation-v2/prepare_package.py","evidence/qualification/output-t-renewal-review-v1/review.json","evidence/qualification/calibration-v5-live-episode-assessor-independent-review-v1/review.json","evidence/qualification/calibration-epoch-canonical-renewal-v5/inventory.json","evidence/qualification/calibration-epoch-canonical-renewal-v5/renewal_contract.py","evidence/qualification/auxiliary-controller-renewal-v4/closure.json"]
+for rel in rels:
+ p=R/rel; print("\n",rel,"exists",p.exists())
+ if not p.exists():continue
+ if p.suffix==".json":
+  d=json.loads(p.read_bytes());print("top",list(d)[:28]);
+  for k,v in d.items():
+   if k in ("status","findings","positive_scope","limits","main_identity","output_role_manifest_sha256","shared_worker_identity","source_freeze_sha256","build_manifest_sha256","package_sha256","function_prefix","qualification","next_dependency","missing_external_prerequisites","admission","original_current_source","current_source"):
+    print(k,repr(v)[:1300])
+ elif p.suffix==".py":
+  ls=p.read_text().splitlines();
+  for i,l in enumerate(ls):
+   if i<18 or "def main" in l or "add_argument" in l or "--apply" in l or "SOURCE_SHA" in l or "FREEZE_SHA" in l or "main_identity" in l:print(f"{i+1}:{l[:230]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:29:40.108048+00:00 · **UTC completion:** 2026-11-06T12:29:40.133049+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f14b1a498a34456e9a3b0473fd900b77/terminal.json)
+
+</details>
+
+<details><summary>source17-current-seed-auditor-activation-request · SUCCEEDED · 64107b05d3f54e88b7d2e13b13a9bb46</summary>
+
+**Why:** Bind exact seed proof, current index, ledger prefix, published auditor and unchanged budgets before independent root activation review
+
+**Command:**
+
+~~~sh
+'derive request from one actual verified current seed and fresh auditor config'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:30:16.053573+00:00 · **UTC completion:** 2026-11-06T12:30:16.344917+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "CURRENT_SOURCE17_SEED_ACTIVATION_REQUEST_DERIVED_NOT_APPROVED"
+}
+```
+
+- [Artifact: evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/activation-request.json](capture-v10/evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/activation-request.json) · SHA-256 `eff3c82d69a6f405bf22c0d07fd55b7a6b082d0643da60842607ba1b4f82a871`
+
+[Machine receipt](capture-v10/evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/terminal.json)
+
+</details>
+
+<details><summary>source17-current-seed-root-auditor-activation · SUCCEEDED · 186d82a6c0f041c893439392391b6b6b</summary>
+
+**Why:** Activate only the existing qualified auditor against the one fully verified current seed; preserve budgets and prohibit main-campaign admission claims
+
+**Command:**
+
+~~~sh
+'root approve exact completed seed request and validate frozen selector'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:30:44.123453+00:00 · **UTC completion:** 2026-11-06T12:30:45.004110+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "CURRENT_SOURCE17_REMOTE_SESSION_SELECTOR_ACTIVE"
+}
+```
+
+- [Artifact: evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json](capture-v10/evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json) · SHA-256 `579d3becb1ceb0e75b610ec481fbe8afc294ce77b5f6da529505b70da5163943`
+- [Artifact: evidence/actions/186d82a6c0f041c893439392391b6b6b/activation-validation.json](capture-v10/evidence/actions/186d82a6c0f041c893439392391b6b6b/activation-validation.json) · SHA-256 `7ff9c6b8f6ba43c1d15adfcb4f1e838ddf6486ff71d59053dadf76e2eda9fcac`
+- [Artifact: evidence/actions/186d82a6c0f041c893439392391b6b6b/root-activation-review.json](capture-v10/evidence/actions/186d82a6c0f041c893439392391b6b6b/root-activation-review.json) · SHA-256 `b66e293c48bf68e1c18ca6cd3bdfe0d5820f4082ab1b4765beee974e099739c5`
+
+[Machine receipt](capture-v10/evidence/actions/186d82a6c0f041c893439392391b6b6b/terminal.json)
+
+</details>
+
+<details><summary>readiness · STARTED / NO TERMINAL RECEIPT · 2be7b765d4ce43daad34c4dbb93dcade</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpv0oH1j/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' readiness --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:31:12.841921+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2be7b765d4ce43daad34c4dbb93dcade/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 262d66083dbb4a94b027238a385ad1ea</summary>
+
+**Why:** locate pinned historical calibration runtime verifier command and exact generation refs read-only
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib
+R=pathlib.Path(".")
+for rel in ["python/calibration_epoch_runtime.py","python/calibration_epoch_runtime_binding.json","python/calibration_epoch_runtime.py","evidence/qualification/calibration-epoch-canonical-renewal-v5/RUNBOOK.md","evidence/qualification/minimal-v6-postinstall-renewal-runbook-v1/RUNBOOK.md"]:
+ p=R/rel
+ if not p.exists(): print("MISSING",rel);continue
+ b=p.read_bytes();print("FILE",rel,len(b),hashlib.sha256(b).hexdigest())
+ if p.suffix==".json":
+  d=json.loads(b); print("runtime_identity",d.get("runtime_identity"));print("original_epoch_manifest_ref",d.get("original_epoch_manifest_ref"));print("review_ref",d.get("review_ref"));print("reference_map_count",len(d.get("reference_map",[])))
+ else:
+  for i,l in enumerate(b.decode(errors="replace").splitlines()):
+   if any(s in l.lower() for s in ("verify_current","verify-current","calibration_epoch_runtime","verify-local","python -b", "offline")):print(f"{i+1}:{l[:240]}")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:31:44.237108+00:00 · **UTC completion:** 2026-11-06T12:31:44.265660+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/262d66083dbb4a94b027238a385ad1ea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08468db20f7f449fbbf4f8d67ad94a99</summary>
+
+**Why:** read exact local calibration bridge API before its read-only verification
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path("python/calibration_epoch_runtime.py")
+for i,l in enumerate(p.read_text().splitlines(),1):
+ if 64<=i<=145:print(f"{i}:{l}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:32:09.005933+00:00 · **UTC completion:** 2026-11-06T12:32:09.029155+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08468db20f7f449fbbf4f8d67ad94a99/terminal.json)
+
+</details>
+
+<details><summary>source17-first-qualified-seed-journal-study · SUCCEEDED · 7073c7cd418348f3995a3be7a916b74e</summary>
+
+**Why:** Keep human documentation aligned with durable fully qualified current-generation seed and exact following stage
+
+**Command:**
+
+~~~sh
+'record actual seed qualification and current auditor activation'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:32:25.607784+00:00 · **UTC completion:** 2026-11-06T12:32:25.818071+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/7073c7cd418348f3995a3be7a916b74e/seed-journal-study-checkpoint.json](capture-v10/evidence/actions/7073c7cd418348f3995a3be7a916b74e/seed-journal-study-checkpoint.json) · SHA-256 `2dbfed40fac28907d78a6cfb646d145463116e984d44808f3feaefd58cc1967c`
+
+[Machine receipt](capture-v10/evidence/actions/7073c7cd418348f3995a3be7a916b74e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 23547011a97143888aac96cd5f01203b</summary>
+
+**Why:** inspect calibration bridge return schema only
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+ls=Path("python/calibration_epoch_runtime.py").read_text().splitlines()
+for i in range(41,64): print(f"{i+1}:{ls[i]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:32:41.310990+00:00 · **UTC completion:** 2026-11-06T12:32:41.333987+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/23547011a97143888aac96cd5f01203b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · fa85c000d6df44b18dda411f026bf5d4</summary>
+
+**Why:** run local read-only calibration historical runtime bridge verification against deployed source17 freeze/build; no cloud or episode dispatch
+
+**Command:**
+
+~~~sh
+python -B -c 'import json,pathlib,sys; sys.path.insert(0,"python"); from calibration_epoch_runtime import load_context; root=pathlib.Path.cwd(); context=load_context(root); result=context.verify_current(json.loads((root/"config/campaign.json").read_bytes())); print(json.dumps(result,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:32:59.402148+00:00 · **UTC completion:** 2026-11-06T12:34:11.193523+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-c', 'import json,pathlib,sys; sys.path.insert(0,\"python\"); from calibration_epoch_runtime import load_context; root=pathlib.Path.cwd(); context=load_context(root); result=context.verify_current(json.loads((root/\"config/campaign.json\").read_bytes())); print(json.dumps(result,sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fa85c000d6df44b18dda411f026bf5d4/terminal.json)
+
+</details>
+
+<details><summary>prepare-current-output-t-renewal-v3 · SUCCEEDED · 6395a0d1bdee4e5688e536aed9f63403</summary>
+
+**Why:** Reuse corrected immutable W/T validators and prepare exact current99 main binding; no qualification/cloud/current-source changes.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 prepare-current-output-t-renewal-v3
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:33:45.736283+00:00 · **UTC completion:** 2026-11-06T12:33:45.740797+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "INACTIVE_CORRECTED_VALIDATORS_AND_CURRENT_RENEWAL_STAGED"
+}
+```
+
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/staged/output_role_deployment.py](capture-v10/evidence/qualification/current-output-t-renewal-v3/staged/output_role_deployment.py) · SHA-256 `1907bd2f98f4ff0e358414a8360d371ba963c41ef856779e0093e4f0fa9a128d`
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/staged/t_witness.py](capture-v10/evidence/qualification/current-output-t-renewal-v3/staged/t_witness.py) · SHA-256 `b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66`
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/staged/candidate_auxiliary_roles.py](capture-v10/evidence/qualification/current-output-t-renewal-v3/staged/candidate_auxiliary_roles.py) · SHA-256 `a81e7d0f974c49e2b3ce3a2410f8b2b39e5dbbf9b32b52c721ff7221b78b1221`
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/staged/test_renewal.py](capture-v10/evidence/qualification/current-output-t-renewal-v3/staged/test_renewal.py) · SHA-256 `c5873e3ef7d8f7dc280aafd1b42a90b0757589c09b16bc3428b20d0dc2ade6ea`
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/staged/test_witness.py](capture-v10/evidence/qualification/current-output-t-renewal-v3/staged/test_witness.py) · SHA-256 `f60f248be86e221d7c1373c29de918a0cb50d471a26873d45ccf9f0deb8cf29d`
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/prepare_local_renewal.py](capture-v10/evidence/qualification/current-output-t-renewal-v3/prepare_local_renewal.py) · SHA-256 `9483dc225c55c6fce01d53e8692dd10e01459f4fcab5cada8627caffc31d0d6f`
+- [Artifact: evidence/qualification/current-output-t-renewal-v3/scope-draft.json](capture-v10/evidence/qualification/current-output-t-renewal-v3/scope-draft.json) · SHA-256 `515c09e7e109c7fbb771e5599c618ef67750de0b17d9568c57f87ba6ea9756f5`
+
+[Machine receipt](capture-v10/evidence/actions/6395a0d1bdee4e5688e536aed9f63403/terminal.json)
+
+</details>
+
+<details><summary>inspect-actual-current-output-t-renewal · SUCCEEDED · 7bc5baf1f74044fd841c2b31fa05af31</summary>
+
+**Why:** Read-only actual native W/T evidence validation and exact current main binding; no deployment/approval.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-t-renewal-v3/prepare_local_renewal.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:33:54.012370+00:00 · **UTC completion:** 2026-11-06T12:33:54.222226+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ACTUAL_LOCAL_W_T_RENEWAL_PREPARATION_COMPLETE"
+}
+```
+
+- [Artifact: evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/command.stdout.log](capture-v10/evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/command.stdout.log) · SHA-256 `eecfb0008493e08a2b8c43d6c5cf07e997fc69be10446a95d8cb4e4793903ee8`
+- [Artifact: evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/command.stderr.log](capture-v10/evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/command.stderr.log) · SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+
+[Machine receipt](capture-v10/evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

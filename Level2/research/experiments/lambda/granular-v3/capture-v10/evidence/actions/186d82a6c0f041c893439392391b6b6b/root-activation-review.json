@@ -1,0 +1,12 @@
+{
+  "budget_caps_changed": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "fresh_live_config_action": "32759097224248719991e5a6051dfe0d",
+  "lambda_invoked": false,
+  "main_campaign_admission": false,
+  "readiness_action": "649bedd3b64f49e6adf323ced988a828",
+  "request_sha256": "eff3c82d69a6f405bf22c0d07fd55b7a6b082d0643da60842607ba1b4f82a871",
+  "schema_version": 1,
+  "status": "ROOT_APPROVED_EXACT_CURRENT_SEED_AUDITOR_ACTIVATION",
+  "verified_seed_attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849"
+}

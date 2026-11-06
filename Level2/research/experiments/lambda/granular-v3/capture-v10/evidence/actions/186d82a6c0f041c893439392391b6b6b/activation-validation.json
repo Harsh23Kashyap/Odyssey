@@ -1,0 +1,10 @@
+{
+  "activation_sha256": "579d3becb1ceb0e75b610ec481fbe8afc294ce77b5f6da529505b70da5163943",
+  "lambda_invoked": false,
+  "main_campaign_admission": false,
+  "mode": "REMOTE_SESSION",
+  "seed_attempt_ids": [
+    "3772403c-53a1-45b0-a022-eaa56a94a849"
+  ],
+  "status": "CURRENT_SOURCE17_AUDITOR_ACTIVATION_VERIFIED"
+}
