@@ -34,6 +34,7 @@ CONTROLLER_PATHS = frozenset({
     "python/current_generation_archive_auditor_policy.json",
     "python/local_native_qualification_compatibility.py",
     "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
     "python/readiness_budget_epoch_approval.json",
     "python/readiness_budget_epoch_contract.json",
     "python/readiness_budget_epoch_policy.py",
@@ -450,11 +451,29 @@ def validate_compatibility(old, new, changed_paths):
     return {"status": "CONTROLLER_ONLY_NATIVE_BYTES_EQUAL_SCIENTIFIC_GATES_STALE",
             "changed_paths": delta, "worker_input_count": len(old_inputs),
             "scientific_qualification_reuse": False}
+def recompute_epoch_absolute_caps(scope, root=None, config=None):
+    """Recompute the exact optional extension from its authority chain, never caller caps."""
+    original = {cell:count + scope["max_additional_per_cell"]
+                for cell,count in scope["baseline_current_campaign_dispatches"].items()}
+    if root is None and config is None:
+        return original
+    need(root is not None and isinstance(config,dict), "CAP_EXTENSION_CONTEXT_REQUIRED")
+    need(config.get("campaign_id")==scope.get("campaign_id")
+         and config.get("attempt_ceiling")==scope.get("global_attempt_ceiling_after")==15584,
+         "CAP_EXTENSION_CONFIG_SCOPE_MISMATCH")
+    from readiness_budget_epoch_admission import load_epoch_inputs
+    pinned_contract,_approval,_raw = load_epoch_inputs(root)
+    need(pinned_contract["scope"] == scope, "CAP_EXTENSION_PINNED_SCOPE_MISMATCH")
+    from budget_policy import approved_cell_caps
+    from readiness_cell_cap_extension import apply_readiness_cell_cap_extension
+    prior = approved_cell_caps(root, config)
+    return apply_readiness_cell_cap_extension(root, config, original, prior)
+
 def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
                    active_generation, active_build_identity, generation_index, deployment, budget_state,
                    compatibility_transition=None, ledger_state=None,
                    reviewed_historical_postbaseline=None, native_epoch_binding=None,
-                   generation_index_sha256=None):
+                   generation_index_sha256=None, cap_extension_root=None, cap_extension_config=None):
     """Validate exact baseline prefix, approved attempt ceilings, and active generation."""
     validate_approval(contract, approval)
     scope = contract["scope"]
@@ -498,8 +517,9 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
     new_count = len(dispatches) - len(base_dispatches)
     need(new_count >= 0 and new_count <= scope["max_new_build_dispatches"], "NEW_BUILD_CAP")
     need(scope["charged_before"] + new_count <= scope["shared_ceiling_after"], "SHARED_CAP")
+    effective_caps = recompute_epoch_absolute_caps(scope, cap_extension_root, cap_extension_config)
     for cell, old_count in scope["baseline_current_campaign_dispatches"].items():
-        need(counts.get(cell, 0) - old_count <= scope["max_additional_per_cell"], "PER_CELL_CAP:" + cell)
+        need(counts.get(cell, 0) <= effective_caps[cell], "PER_CELL_CAP:" + cell)
     expected_generation = contract["generation"]
     expected_build = contract["build_identity"]
     if compatibility_transition is not None and native_epoch_binding is not None:

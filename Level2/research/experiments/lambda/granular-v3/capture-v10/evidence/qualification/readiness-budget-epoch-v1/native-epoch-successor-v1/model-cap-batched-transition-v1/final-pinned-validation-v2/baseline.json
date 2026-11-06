@@ -1,0 +1,62 @@
+{
+  "status": "BATCH_CONTROLLER_STAGED_TESTS_PASSED",
+  "manifest_sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0",
+  "manifest_ref": {
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/patch-manifest.json",
+    "bytes": 28291,
+    "sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0"
+  },
+  "kind": "baseline",
+  "tests": 753,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "active_source_edited": false,
+  "runtime_gate_patched": false,
+  "lambda_invoked": false,
+  "offline_test_overlay_only": true,
+  "executed_source_aliases": [
+    {
+      "canonical_path": "python/readiness_cell_cap_extension.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/staged/python/readiness_cell_cap_extension.py",
+      "bytes": 14008,
+      "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+    },
+    {
+      "canonical_path": "python/readiness_budget_epoch_policy.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/staged/python/readiness_budget_epoch_policy.py",
+      "bytes": 38942,
+      "sha256": "b70d8e84c6166a26211ed33e48fc46304994d3382d640d0adda49611fdf43902"
+    },
+    {
+      "canonical_path": "python/local_native_qualification_compatibility.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/staged/python/local_native_qualification_compatibility.py",
+      "bytes": 32200,
+      "sha256": "2512bcf6eeb93bdde91aaf179bf03d8b1f9c89a42e26d9b8b067d47e3c56c21f"
+    },
+    {
+      "canonical_path": "python/current_native_qualification_transition.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/staged/python/current_native_qualification_transition.py",
+      "bytes": 32756,
+      "sha256": "713c85318be4aab3814083d3b0f6f82941468ed93a9c8b2117b3acea10383539"
+    },
+    {
+      "canonical_path": "python/readiness_budget_epoch_admission.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/staged/python/readiness_budget_epoch_admission.py",
+      "bytes": 55599,
+      "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+    },
+    {
+      "canonical_path": "python/models.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v6/python/models.py",
+      "bytes": 74824,
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    }
+  ],
+  "all_thirteen_pinned_rows_unchanged": true,
+  "raw_receipt": {
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-validation-v2/baseline-raw.json",
+    "bytes": 3044,
+    "sha256": "544dcf0639ec23ad918e06397a1cea97e3056a67b8934c5b329d567491f0201e"
+  }
+}

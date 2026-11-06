@@ -1,0 +1,30 @@
+{
+  "action_id": "e8784f35d6574847a721383c41c93edf",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "approve-exact-thirteen-local-source-install"
+  ],
+  "completed_utc_ns": 1793944399898628000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1565709,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "root-source-only-install-decision",
+  "outputs": [
+    {
+      "bytes": 3129,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/root-source-only-install-approved-v1.json",
+      "sha256": "0e650cfb416fa3d5a4ca966b0ea37a7d892ac238b7d85ac9a03837c4a10f0dcd"
+    },
+    {
+      "bytes": 262,
+      "path": "evidence/actions/e8784f35d6574847a721383c41c93edf/decision-ref.json",
+      "sha256": "fc82969dc14c816ea557596b3dabf5dfdec04a3fe0e81bd96761f7b027b31f14"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793944399896227000,
+  "status": "SUCCEEDED",
+  "why": "Authorize exact tested local source install under user implementation request; separate cap activation/deploy/dispatch remains gated"
+}

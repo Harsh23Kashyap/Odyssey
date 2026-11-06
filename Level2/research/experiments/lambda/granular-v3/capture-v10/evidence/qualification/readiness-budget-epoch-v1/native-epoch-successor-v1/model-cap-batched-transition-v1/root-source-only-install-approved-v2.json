@@ -1,0 +1,60 @@
+{
+  "cap_activation_authorized": false,
+  "cap_source_paths": [
+    "python/local_native_qualification_compatibility.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_budget_epoch_policy.py",
+    "python/readiness_cell_cap_extension.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py"
+  ],
+  "exact_paths": [
+    "config/model-protocol.json",
+    "python/current_native_qualification_transition.py",
+    "python/local_native_qualification_compatibility.py",
+    "python/model_production_adapter/analysis/model-protocol.json",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/model_production_adapter/runtime/core.py",
+    "python/model_production_adapter/runtime/schema4.py",
+    "python/models.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_budget_epoch_policy.py",
+    "python/readiness_cell_cap_extension.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py"
+  ],
+  "install_authorized": true,
+  "installer_sha256": "67e1743eca92e47400a7dbb16e474d4fb0212af2da45d357fc625740bc4b01d5",
+  "issued_authority": {
+    "bytes": 15115,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v2.json",
+    "sha256": "cbe4bbf876fe5bbd62673ed4db6fe3a2fa49848cb4f8de3b59c6fdeac46592b0"
+  },
+  "manifest": {
+    "bytes": 28291,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/patch-manifest.json",
+    "sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0"
+  },
+  "offline_rekey_allowed": true,
+  "owner_consent": null,
+  "query_dispatch_authorized": false,
+  "review_basis": "Exact13 finite source changes reviewed; corrected anchored pin compiles and normalizes to reviewed bytes. Final753/72/19 passed against exactmanifest. Preserve original native bytes, authority, all40 effectivecaps7target/shared231/global15584 and charged ledgers. Local source installation only. Installer v2 permits only the exact frozen preserved-tests/*.py reference directory; all other reserve/sealed matching paths and symlinks stay refused. Three focused regressions passed; original installer and failed dryrun preserved.",
+  "status": "ROOT_REVIEWED_INERT_CONTROLLER_SOURCE_ONLY",
+  "test_receipts": {
+    "baseline": {
+      "bytes": 4100,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-validation-v2/baseline.json",
+      "sha256": "a260fab6d3b695458eda6e9a29ea21ef9861dc58a20c28b432837ce43f4461e1"
+    },
+    "cap": {
+      "bytes": 2519,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-validation-v2/cap.json",
+      "sha256": "4bdd68ba606926a8752eb75915f83eacc19129b3f94fc4b5330b7c19a5604964"
+    },
+    "model": {
+      "bytes": 4077,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-validation-v2/model.json",
+      "sha256": "77269dfd6e5b637819c21dc57beb55d3111fe503ee3cd6129505982c41c1f0a7"
+    }
+  }
+}

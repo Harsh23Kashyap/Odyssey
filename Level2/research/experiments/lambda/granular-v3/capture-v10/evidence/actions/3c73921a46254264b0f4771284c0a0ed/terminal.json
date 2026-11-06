@@ -1,0 +1,30 @@
+{
+  "action_id": "3c73921a46254264b0f4771284c0a0ed",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "approve-v2-and-dryrun-exact-source-install"
+  ],
+  "completed_utc_ns": 1793944512016980000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 109849333,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "root-reviewed-pathguard-install-dryrun",
+  "outputs": [
+    {
+      "bytes": 3363,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/root-source-only-install-approved-v2.json",
+      "sha256": "fb382af43ab375fd0b06ca44236bce2c8e7db9d8257bf78da7facffb1fb861d1"
+    },
+    {
+      "bytes": 2485,
+      "path": "evidence/actions/3c73921a46254264b0f4771284c0a0ed/root-dry-run.json",
+      "sha256": "a68e061742debd2e3e4b2f5755c0e54710db49fe3f5a3a7e374a839e1badd4a3"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793944511905729000,
+  "status": "SUCCEEDED",
+  "why": "Bind minimal scoped pathguard correction and dry-run complete final-source install without weakening reserve isolation"
+}

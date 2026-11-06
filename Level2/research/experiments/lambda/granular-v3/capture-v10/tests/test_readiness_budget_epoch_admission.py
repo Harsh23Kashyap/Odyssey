@@ -166,7 +166,8 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
 
     def test_every_absolute_cap_is_baseline_plus_two(self):
         config=json.loads((ROOT/"config/campaign.json").read_text())
-        caps=approved_absolute_cell_caps(ROOT,config,{"Q3-sf2-m10240-n1":6})
+        from budget_policy import approved_cell_caps as approved_legacy_cell_caps
+        caps=approved_absolute_cell_caps(ROOT,config,approved_legacy_cell_caps(ROOT,config))
         base=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
         self.assertEqual(set(caps),set(base))
         self.assertEqual(caps,{cell:count+2 for cell,count in base.items()})
@@ -401,3 +402,157 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+
+import copy
+import sys
+from controller import CellState
+class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
+    def setUp(self):
+        self._temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._temp.cleanup)
+        self.root = Path(self._temp.name).resolve()
+        self.candidate_rel = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"
+        source = json.loads((ROOT / self.candidate_rel).read_text())
+        for rel in source["source_pins"]:
+            src = ROOT / rel
+            dst = self.root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        patch_root = ROOT / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/production-patch-v9"
+        for rel in (
+            "python/readiness_budget_epoch_admission.py",
+            "python/readiness_cell_cap_extension.py",
+            "python/readiness_budget_epoch_policy.py",
+            "python/local_native_qualification_compatibility.py",
+            "tests/test_readiness_budget_epoch_admission.py",
+        ):
+            dst = self.root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(patch_root / rel, dst)
+        candidate_dst = self.root / self.candidate_rel
+        candidate_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / self.candidate_rel, candidate_dst)
+        self.config = json.loads((self.root / "config/campaign.json").read_text())
+        self.prior = {"Q3-sf2-m10240-n1": 6, "Q6-sf2-m10240-n1": 4, "Q1-sf5-m10240-n1": 4}
+        self._sys_path = list(sys.path)
+        self._module_names = ("readiness_budget_epoch_admission", "readiness_budget_epoch_policy", "readiness_cell_cap_extension")
+        self._prior_modules = {name: sys.modules.get(name) for name in self._module_names}
+        sys.path.insert(0, str(self.root / "python"))
+        for name in self._module_names:
+            sys.modules.pop(name, None)
+        from readiness_budget_epoch_admission import approved_absolute_cell_caps
+        self.approved_absolute_cell_caps = approved_absolute_cell_caps
+        self.candidate = json.loads(candidate_dst.read_text())
+        self.owner_path = self.root / self.candidate["owner_consent_requirement"]["path"]
+        self.review_path = self.root / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json"
+        self.activation_path = self.root / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json"
+        self.addCleanup(self._restore_modules)
+    def _restore_modules(self):
+        sys.path[:] = self._sys_path
+        for name, module in self._prior_modules.items():
+            if module is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = module
+    def capmap(self):
+        return self.approved_absolute_cell_caps(self.root, self.config, self.prior)
+    @staticmethod
+    def digest(raw):
+        return hashlib.sha256(raw).hexdigest()
+    @staticmethod
+    def ref(rel, raw):
+        return {"path": rel, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    def _write_json(self, path, doc):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw=(json.dumps(doc,sort_keys=True,indent=2)+"\n").encode()
+        path.write_bytes(raw)
+        return raw
+    def write_consent(self, *, scope=None, status="OWNER_APPROVED", approval_id="test-owner-consent-0001"):
+        scope=copy.deepcopy(scope if scope is not None else self.candidate["owner_consent_requirement"]["exact_scope"])
+        doc={"schema":"readiness-cell-cap-extension-owner-consent-v1","status":status,"approval_id":approval_id,"approval_source":{"call_id":"test-only-fixture","response_index":0,"approved_date":"2026-11-06"},"scope":scope}
+        return self._write_json(self.owner_path,doc)
+    def write_review(self, consent_raw):
+        candidate_raw=(self.root/self.candidate_rel).read_bytes()
+        patch_paths={
+            "python/readiness_budget_epoch_admission.py",
+            "python/readiness_cell_cap_extension.py",
+            "python/readiness_budget_epoch_policy.py",
+            "python/local_native_qualification_compatibility.py",
+        }
+        patch=[]
+        for rel in sorted(patch_paths):
+            data=(self.root/rel).read_bytes()
+            patch.append({"path":rel,"bytes":len(data),"sha256":self.digest(data)})
+        review={"schema":"readiness-cell-cap-extension-root-review-v1","status":"ROOT_REVIEWED_READINESS_CELL_CAP_EXTENSION","candidate_ref":self.ref(self.candidate_rel,candidate_raw),"owner_consent_ref":self.ref(self.owner_path.relative_to(self.root).as_posix(),consent_raw),"scope_sha256":self.digest(json.dumps(self.candidate["scope"],sort_keys=True,separators=(",",":")).encode()),"approval_id":"test-owner-consent-0001","source_pins":self.candidate["source_pins"],"production_patch":patch}
+        return self._write_json(self.review_path,review)
+    def write_activation(self,consent_raw,review_raw,approval_id="test-owner-consent-0001"):
+        candidate_raw=(self.root/self.candidate_rel).read_bytes()
+        review_rel=self.review_path.relative_to(self.root).as_posix()
+        doc={"schema":"readiness-cell-cap-extension-activation-v1","status":"ACTIVE_FOR_READINESS_CELL_CAP_EXTENSION","candidate_ref":self.ref(self.candidate_rel,candidate_raw),"owner_consent_ref":self.ref(self.owner_path.relative_to(self.root).as_posix(),consent_raw),"root_review_ref":self.ref(review_rel,review_raw),"approval_id":approval_id,"scope_sha256":self.digest(json.dumps(self.candidate["scope"],sort_keys=True,separators=(",",":")).encode()),"production_patch":json.loads(review_raw)["production_patch"],"campaign_admission":False,"deployment_authorized":False,"dispatch_refunds":False}
+        return self._write_json(self.activation_path,doc)
+    def activate(self):
+        consent_raw=self.write_consent()
+        review_raw=self.write_review(consent_raw)
+        self.write_activation(consent_raw,review_raw)
+    def test_no_receipts_keeps_original_cap_seven(self):
+        caps=self.capmap()
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],7)
+    def test_owner_consent_alone_does_not_activate_cap(self):
+        self.write_consent()
+        self.assertEqual(self.capmap()["Q3-sf2-m10240-n1"],7)
+    def test_review_without_activation_does_not_activate_cap(self):
+        consent=self.write_consent()
+        self.write_review(consent)
+        self.assertEqual(self.capmap()["Q3-sf2-m10240-n1"],7)
+    def test_complete_root_reviewed_chain_changes_only_target(self):
+        self.activate()
+        caps=self.capmap()
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],9)
+        self.assertEqual(sum(caps[k]!=self.candidate["scope"]["current_absolute_cell_caps"][k] for k in caps),1)
+        self.assertEqual(caps["Q3-sf2-m10240-n2"],3)
+    def test_scope_drift_in_consent_refuses_activation(self):
+        wrong=copy.deepcopy(self.candidate["owner_consent_requirement"]["exact_scope"])
+        wrong["global_attempt_ceiling_after"]=15585
+        consent=self.write_consent(scope=wrong)
+        review=self.write_review(consent)
+        self.write_activation(consent,review)
+        with self.assertRaisesRegex(ValueError,"CAP_EXTENSION_CONSENT_SCOPE"):
+            self.capmap()
+    def test_shared_or_global_candidate_drift_refuses(self):
+        self.activate()
+        doc=copy.deepcopy(self.candidate);doc["scope"]["shared_readiness_ceiling_after"]=232
+        self._write_json(self.root/self.candidate_rel,doc)
+        with self.assertRaisesRegex(ValueError,"CAP_EXTENSION_SHARED_CAP|CAP_EXTENSION_REVIEW_REFERENCES"):
+            self.capmap()
+    def test_changed_other_cell_cap_input_refuses(self):
+        self.activate()
+        from readiness_cell_cap_extension import apply_readiness_cell_cap_extension,ReadinessCellCapExtensionError
+        caps=self.candidate["scope"]["current_absolute_cell_caps"].copy();caps["Q3-sf2-m10240-n2"]+=1
+        with self.assertRaisesRegex(ReadinessCellCapExtensionError,"CAP_EXTENSION_RUNTIME_CAP_MAP"):
+            apply_readiness_cell_cap_extension(self.root,self.config,caps,self.prior)
+    def test_activation_cannot_replay_for_another_approval_id(self):
+        self.activate()
+        doc=json.loads(self.activation_path.read_text());doc["approval_id"]="different-owner-consent"
+        self._write_json(self.activation_path,doc)
+        with self.assertRaisesRegex(ValueError,"CAP_EXTENSION_ACTIVATION_SCOPE"):
+            self.capmap()
+    def test_readiness_and_native_helper_closed_allowlists_match(self):
+        from readiness_budget_epoch_policy import CONTROLLER_PATHS
+        from local_native_qualification_compatibility import CONTROLLER_ALLOWLIST
+        self.assertEqual(CONTROLLER_PATHS, CONTROLLER_ALLOWLIST)
+        self.assertIn("python/readiness_cell_cap_extension.py", CONTROLLER_PATHS)
+    def test_prior_dispatches_remain_charged_under_cap_nine(self):
+        self.activate()
+        caps=self.capmap()
+        control=dict(self.config["blocks"]["readiness"],approved_cell_caps=caps)
+        rows=[]
+        for n in range(7):
+            aid=f"prior-{n}"
+            rows.append({"record_type":"DISPATCH","block":"readiness","cell_id":"Q3-sf2-m10240-n1","attempt_id":aid})
+            rows.append({"record_type":"OUTCOME","block":"readiness","cell_id":"Q3-sf2-m10240-n1","attempt_id":aid,"qualification":{"benchmark_eligible":False},"observation":{"failure":{"category":"TIMEOUT"}}})
+        state=CellState(control,rows,cell_id="Q3-sf2-m10240-n1")
+        self.assertEqual(len(state.dispatches),7)
+        self.assertEqual(state.definition["cap"],9)
+        self.assertTrue(state.can_dispatch())

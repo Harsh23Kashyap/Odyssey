@@ -29,6 +29,7 @@
   },
   "feature_availability": "PREINVOKE_OR_CATALOG_ONLY",
   "features_source": "immutable original preinvoke snapshots; worker postplan snapshots cannot replace them",
+  "finalization_target": "Direct same-Instant prefix checkpoint to completed application future, including internal trace seal/artifact exports; observer publication/runtime transport excluded.",
   "formula_b": "Frozen historical post-execution diagnostic only: exact archived coefficients; DataSource scanning_total plus non-DataSource ElapsedCompute. Never use its realized features in preinvoke models; measured metric coverage reported, missing entire features unavailable.",
   "formula_b_sources": [
     {
@@ -98,6 +99,8 @@
   "prediction_evidence": "Original receipt checksum anchored in DISPATCH; issued_utc_ns must precede dispatch_started_utc_ns.",
   "preprocessing": "training fold only; log1p byte,row and predicted-work features; population standard deviation; constant columns use scale 1",
   "primary_selection": "smallest parameter count among candidates within one absolute MAPE percentage point from best, inclusive; A/B/C tie order",
+  "primary_target_boundary": "application-future-wall-v1",
+  "raw_prefix_compatibility": "Raw stages_ns.handler_ns remains application_handler_prefix_v4; use explicit model_stages_ns and fullapp contract for primary handler modeling.",
   "reporting_extensions": {
     "auxiliary_operator_presence": "Every actual T01\u2013T14 physical plan reports expected names as PRESENT_IN_PLAN or NOT_PRESENT_IN_PLAN with exact node IDs. Optimizer absence never becomes zero-time target and is independent from SQL correctness.",
     "billed_cost_regret": "Actual exact-request CloudWatch billed duration \u00d7 archived regional marginal compute and extra ephemeral-storage tariffs plus one request. Excludes free-tier/discounts/S3/log costs; not invoice total. Selection uses frozen handler prediction rounded to milliseconds: a labeled heuristic, not a fitted billed-duration predictor. Existing handler\u00d7memory proxy is reported separately.",
@@ -112,10 +115,25 @@
   "scope": "fully instrumented runtime on the captured workload grid; no unseen-SQL claim",
   "secondary_confirmation": "Original predispatch receipt contains both independently fitted models and explicit primary handler / secondary query objectives. Evaluate both once without switching primary.",
   "secondary_query_selection": "Independent five-fold outer/inner grouped query-MAPE objective, including fresh operator crossfit inside every training fold. Select alpha and architecture using query error, freeze separate secondary coefficients before confirmation; never replace primary handler model after evaluation.",
+  "selection_eligibility": {
+    "comparison_only": [
+      "C"
+    ],
+    "legacy_replay": "Preserved exact historical schema3 C bundle replay; not permission to newly select unweighted C",
+    "operational_schema3": [
+      "A",
+      "B"
+    ],
+    "operational_schema4": [
+      "A",
+      "B",
+      "C_W",
+      "C_R"
+    ],
+    "threshold_population": "Eligible candidates only, before best-MAPE threshold calculation",
+    "version": "EQUAL_MAIN_CELL_SELECTION_V1"
+  },
   "target_transform": "log1p integer-nanosecond duration; inverse expm1 clipped log prediction [-20,700] and nonnegative output",
   "unsupported_nodes": "Retained with explicit unsupported status, never zero time; static total and family counts enter query-wall regression. Supported operator names frozen from training model; unmodeled remainder stays in query wall target.",
-  "zero_timing_policy": "zero measured stage permitted in regression and absolute-error reports; excluded with explicit count from percentage metrics; missing is never zero",
-  "primary_target_boundary": "application-future-wall-v1",
-  "raw_prefix_compatibility": "Raw stages_ns.handler_ns remains application_handler_prefix_v4; use explicit model_stages_ns and fullapp contract for primary handler modeling.",
-  "finalization_target": "Direct same-Instant prefix checkpoint to completed application future, including internal trace seal/artifact exports; observer publication/runtime transport excluded."
+  "zero_timing_policy": "zero measured stage permitted in regression and absolute-error reports; excluded with explicit count from percentage metrics; missing is never zero"
 }

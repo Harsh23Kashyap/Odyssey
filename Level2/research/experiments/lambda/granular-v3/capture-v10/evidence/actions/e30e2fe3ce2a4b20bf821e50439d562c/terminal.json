@@ -1,0 +1,25 @@
+{
+  "action_id": "e30e2fe3ce2a4b20bf821e50439d562c",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "record-real-source-state"
+  ],
+  "completed_utc_ns": 1793944800344513000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 107370875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "installed-source-and-verification-gap-checkpoint",
+  "outputs": [
+    {
+      "bytes": 226,
+      "path": "evidence/actions/e30e2fe3ce2a4b20bf821e50439d562c/checkpoint.json",
+      "sha256": "9f92dabeeda6c3969febe5ea324db8d4e2561f817dc064c43be471e23c6bc7e7"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793944800235785000,
+  "status": "SUCCEEDED",
+  "why": "Record installed source, passing exact tests, actual canonical refusal, verified storage recovery and remaining work without claiming admission"
+}

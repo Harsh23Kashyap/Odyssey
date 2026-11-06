@@ -3,7 +3,7 @@ import copy,datetime,hashlib,importlib.util,json,math,os,tempfile,time,types
 from pathlib import Path
 H=Path(__file__).resolve().parent
 s=importlib.util.spec_from_file_location('schema4_core',H/'core.py');c=importlib.util.module_from_spec(s);s.loader.exec_module(c);f=c.f
-PROTOCOL='96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486'
+PROTOCOL='4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272'
 def source_pins():return {n:hashlib.sha256((H/n).read_bytes()).hexdigest()for n in ('schema4.py','core.py','foundation.py','adapter-pins.json')}
 def checked_path(path,exists=True,allow_confirmation=False):
  p=Path(path);f.need(not any(x in str(p).lower()for x in (('reserve','sealed')if allow_confirmation else ('reserve','sealed','confirmation'))),'PROTECTED_PATH');q=p.resolve(strict=exists);f.need(not any(x in str(q).lower()for x in (('reserve','sealed')if allow_confirmation else ('reserve','sealed','confirmation'))),'PROTECTED_ALIAS');return q

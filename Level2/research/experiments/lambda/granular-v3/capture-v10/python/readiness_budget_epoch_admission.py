@@ -122,7 +122,8 @@ def approved_absolute_cell_caps(root, config, prior_caps=None):
         raise ValueError("READINESS_EPOCH_PRIOR_CELL_CAP_TYPE")
     if any(prior_caps.get(cell, 0) > cap for cell, cap in caps.items()):
         raise ValueError("READINESS_EPOCH_PRIOR_APPROVAL_EXCEEDS_NEW_DELTA")
-    return caps
+    from readiness_cell_cap_extension import apply_readiness_cell_cap_extension
+    return apply_readiness_cell_cap_extension(root, config, caps, prior_caps)
 
 def _generation_dict(generation):
     return {
@@ -569,7 +570,8 @@ def _check_locked_native_proof_refs(root, refs):
         if current != row["stat"] or current["bytes"] != row["bytes"]:
             raise ValueError("READINESS_NATIVE_EPOCH_LOCKED_PROOF_CHANGED:" + row["path"])
 
-def ensure_prospective_allowance(scope, cell_id, observed_counts, new_dispatches):
+def ensure_prospective_allowance(scope, cell_id, observed_counts, new_dispatches,
+                                 cap_extension_root=None, cap_extension_config=None):
     """Check this next dispatch against the approved incremental caps."""
     cells = scope.get("baseline_current_campaign_dispatches", {})
     if cell_id not in cells:
@@ -581,7 +583,9 @@ def ensure_prospective_allowance(scope, cell_id, observed_counts, new_dispatches
     additional_cell = observed_counts.get(cell_id, 0) - cells[cell_id]
     if additional_cell < 0:
         raise ValueError("READINESS_EPOCH_BASELINE_CHARGE_REFUND")
-    if additional_cell >= scope["max_additional_per_cell"]:
+    from readiness_budget_epoch_policy import recompute_epoch_absolute_caps
+    effective_caps = recompute_epoch_absolute_caps(scope, cap_extension_root, cap_extension_config)
+    if observed_counts.get(cell_id, 0) >= effective_caps[cell_id]:
         raise RuntimeError("READINESS_EPOCH_PROSPECTIVE_CELL_CAP_REACHED")
     if new_dispatches >= scope["max_new_build_dispatches"] or scope["charged_before"] + new_dispatches >= scope["shared_ceiling_after"]:
         raise RuntimeError("READINESS_EPOCH_PROSPECTIVE_SHARED_CAP_REACHED")
@@ -897,10 +901,12 @@ def admit_readiness_dispatch(root, config, cell, deployment, generation, generat
                                 for attempt,identity_items in readiness_context.historical_postbaseline_deployments},
                             native_epoch_binding=native_binding,
                             generation_index_sha256=(readiness_context.generation_index_sha256
-                                                     if native_binding is not None else None))
+                                                     if native_binding is not None else None),
+                            cap_extension_root=root, cap_extension_config=config)
     cell_id = cell.get("cell_id")
     prospective = ensure_prospective_allowance(contract["scope"], cell_id, ledger_state.counts,
-                                                result["new_dispatches"])
+                                                result["new_dispatches"],
+                                                cap_extension_root=root, cap_extension_config=config)
     return {"status": "READINESS_EPOCH_DISPATCH_ADMITTED", "cell_id": cell_id,
             "new_cell_dispatches_before": prospective["new_cell_dispatches_before"],
             "new_dispatches_before": prospective["new_dispatches_before"],

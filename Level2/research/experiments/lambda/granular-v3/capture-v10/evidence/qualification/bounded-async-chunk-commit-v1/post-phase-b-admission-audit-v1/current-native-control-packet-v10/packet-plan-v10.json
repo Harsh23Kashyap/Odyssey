@@ -1,0 +1,133 @@
+{
+  "current_campaign_id": "lambda-granular-v3-capture-r10",
+  "exclusions": [
+    "V9 raw packet archive is represented by its pinned descriptor and verified full-readback receipt, not copied again.",
+    "No reserve data, model results, source modifications, or AWS credentials."
+  ],
+  "files": [
+    "evidence/actions/5c3beeaa82e24195a4e3d1eb5ec03a6b/terminal.json",
+    "evidence/actions/7fe063bafdf64d108e6afc21574bd6a9/root-acceptance.json",
+    "evidence/actions/7fe063bafdf64d108e6afc21574bd6a9/terminal.json",
+    "evidence/actions/91658e08105d4c36a085a96d389d5b5b/command.stdout.log",
+    "evidence/actions/91658e08105d4c36a085a96d389d5b5b/terminal.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/s3-full-readback-proof-v1.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/verified-metadata/execution.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/workflow-candidate.yml",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/full_bootstrap_container-runtime-v4.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/run_current_bootstrap.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/run_trace_diagnostic.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/trace-diagnostic-v1.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v10/build_scope_packet_v10.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v10/packet-plan-v10.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v10/test_build_scope_packet_v10.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/local-member-audit-v9.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/manifest-v9.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/packet-descriptor-v9.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/s3-full-readback-packet-descriptor-v9.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/meeting-example-v5.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/meeting-example-v5.md",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/test_scope.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/validate_meeting_example.py"
+  ],
+  "historical_evidence_campaign_id": "lambda-model-v2",
+  "historical_full_readback_refs": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "descriptor_bytes": 1471,
+      "descriptor_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/s3-full-readback-packet-descriptor-v9.json",
+      "descriptor_sha256": "37661c7ef4069315d741e36362745cd534255cd5dfdf7442e92dc8a18e4e80e1",
+      "full_get_bytes": 48700,
+      "full_get_sha256": "8191e516c72f07c9b1cc271bcbfb2ca521e8b9b501c9370926aaca875df470c0",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-control-packet-v1/8191e516c72f07c9b1cc271bcbfb2ca521e8b9b501c9370926aaca875df470c0/control-packet-v9.tar.gz",
+      "status": "FULL_REMOTE_CONTROL_PACKET_AND_ALL_MEMBERS_VERIFIED",
+      "version": "v9"
+    }
+  ],
+  "limits": {
+    "max_compressed_bytes": 2097152,
+    "max_member_bytes": 4194304,
+    "max_source_raw_bytes": 4194304,
+    "minimum_free_bytes": 51539607552
+  },
+  "package_role": "meeting-example-v5 scope-correction supplement",
+  "schema": "historical-meeting-scope-correction-packet-plan-v10",
+  "scope_bindings": {
+    "accepted_v5_files": {
+      "meeting-example-v5.json": {
+        "bytes": 16590,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/meeting-example-v5.json",
+        "sha256": "bbde1ace0f1e6dc9deb9eb55656a1db9173e08259bb8fb8a541da8b028bdc9d8"
+      },
+      "meeting-example-v5.md": {
+        "bytes": 4182,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/meeting-example-v5.md",
+        "sha256": "84df26c5a18378e9f81823c87814d165dd6fbb135e730eb874fbcf23049f8ab1"
+      },
+      "validate_meeting_example.py": {
+        "bytes": 8503,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/validate_meeting_example.py",
+        "sha256": "07de5cf71e8985b5bbba6beb8e798ee86b9798788b33739e7dfdcb9d224e6af2"
+      }
+    },
+    "execution": {
+      "bytes": 1413,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/verified-metadata/execution.json",
+      "sha256": "6c720855f42184eb952095ef952ad34074d07de9aaca4d19b97378301b32eb29"
+    },
+    "regression_receipts": [
+      {
+        "bytes": 855,
+        "path": "evidence/actions/5c3beeaa82e24195a4e3d1eb5ec03a6b/terminal.json",
+        "sha256": "89bd66ebbaafa1fbbad55cf3ca77c460c8d23afa07adb9b5a595c82333c1e24d"
+      },
+      {
+        "bytes": 1442,
+        "path": "evidence/actions/91658e08105d4c36a085a96d389d5b5b/terminal.json",
+        "sha256": "d31abebb6d30277692b3caab36706050198327f6236a64c8d353c3ee5dac848e"
+      }
+    ],
+    "regression_source": {
+      "bytes": 2173,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v5/test_scope.py",
+      "sha256": "6aeaebb42740d72f8b7535d3b7ba7f0a220f648e00d8fc0334772e5a6a67dd74"
+    },
+    "root_acceptance": {
+      "bytes": 761,
+      "path": "evidence/actions/7fe063bafdf64d108e6afc21574bd6a9/root-acceptance.json",
+      "sha256": "826250f7e1653fdc92107c0cdb125044a396b650e46f8fe29e79513fe85c7bc9"
+    },
+    "root_acceptance_terminal": {
+      "bytes": 961,
+      "path": "evidence/actions/7fe063bafdf64d108e6afc21574bd6a9/terminal.json",
+      "sha256": "528821f2863c5febf51b80ca531862fb07baf07091e5fdf93955e8fdd062c377"
+    },
+    "s3_full_readback_proof": {
+      "bytes": 1217,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/s3-full-readback-proof-v1.json",
+      "sha256": "32b4317c3fac252f3b776c5638403197b6413272de95871105877929b06d346a"
+    },
+    "v9_descriptor": {
+      "bytes": 1051,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/packet-descriptor-v9.json",
+      "sha256": "ebe4e325e0c92993e03df241df5a883d1fe17d3c82418a827ee3325052d916b7"
+    },
+    "v9_full_readback": {
+      "bytes": 1471,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/s3-full-readback-packet-descriptor-v9.json",
+      "sha256": "37661c7ef4069315d741e36362745cd534255cd5dfdf7442e92dc8a18e4e80e1"
+    },
+    "v9_local_audit": {
+      "bytes": 7661,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/local-member-audit-v9.json",
+      "sha256": "05fbbc49be0246afc18c09842ddcd8d56445ff1ba4bcb722c99169ceb4f3d1c7"
+    },
+    "v9_manifest": {
+      "bytes": 6065,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/manifest-v9.json",
+      "sha256": "6d3f509491afaa797422b845da6285b61eeeedb3a690b17734ea0767e6e6471d"
+    }
+  },
+  "status": "FIXED_BOUNDED_LOCAL_PACKET_NO_CLOUD_ACTION"
+}

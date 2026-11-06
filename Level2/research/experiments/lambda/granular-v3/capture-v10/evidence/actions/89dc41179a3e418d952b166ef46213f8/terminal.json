@@ -1,0 +1,45 @@
+{
+  "action_id": "89dc41179a3e418d952b166ef46213f8",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpVGZ0H2/bin/python",
+    "/tmp/edinburgh-preserve-clone-recovery.py"
+  ],
+  "completed_utc_ns": 1793943938865656000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 405674930625,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/private/tmp/edinburgh-preserve-clone-recovery.py",
+      "sha256": "2db795539636a000239c52aaf929b07af1cc5bd397551748707b1b0537f5f4a3"
+    }
+  ],
+  "operation": "preserve-exact-clone-cache-before-eviction",
+  "outputs": [
+    {
+      "bytes": 777,
+      "path": "evidence/actions/89dc41179a3e418d952b166ef46213f8/preserve-intent.json",
+      "sha256": "97a607686b33ee0bd96d846e6473a68c00fdc4e99eee7b01338cf71453fe2542"
+    },
+    {
+      "bytes": 702,
+      "path": "evidence/actions/89dc41179a3e418d952b166ef46213f8/remote-full-readback.json",
+      "sha256": "50cc92b4411429523e89638a569389b5380a8095602b9997563e565b8166d952"
+    },
+    {
+      "bytes": 553,
+      "path": "evidence/actions/89dc41179a3e418d952b166ef46213f8/eviction-intent.json",
+      "sha256": "a53caf77d079372583f70c449456d771c89f47881653a81f0f7659f620896a45"
+    },
+    {
+      "bytes": 346,
+      "path": "evidence/actions/89dc41179a3e418d952b166ef46213f8/eviction-result.json",
+      "sha256": "e6c52d63c0c95ceb1ddcbd1f4f3994d965ede11a71beb5d2422d7dbd57dde49b"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793943533174103000,
+  "status": "SUCCEEDED",
+  "why": "Restore approved disk floor by streaming exact local clone archive to S3, verifying full GET and local CAS before evicting that single bounded-cache copy; preserve all unique bytes remotely"
+}

@@ -90,6 +90,7 @@ CONTROLLER_ALLOWLIST = frozenset({
     'python/current_generation_archive_auditor_policy.json',
     'python/local_native_qualification_compatibility.py',
     'python/readiness_budget_epoch_admission.py',
+    'python/readiness_cell_cap_extension.py',
     'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py',
     'python/readiness_budget_epoch_approval.json',
     'python/readiness_budget_epoch_contract.json',

@@ -1,0 +1,8 @@
+{
+  "bytes": 488829173,
+  "path": "evidence/qualification/source-byte-pass-clone-recovery-v1/clone.tar.gz",
+  "remote_proof_path": "evidence/actions/89dc41179a3e418d952b166ef46213f8/remote-full-readback.json",
+  "scope": "Only duplicate packed local clone archive, primary S3 bytes retained; source manifests and recovery scripts stay local. No raw result, ledger, active source, binary or reserve affected.",
+  "sha256": "989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe",
+  "status": "EXACT_VERIFIED_CACHE_ARCHIVE_EVICTION_REVIEWED"
+}

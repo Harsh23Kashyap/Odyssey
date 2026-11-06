@@ -1,0 +1,77 @@
+{
+  "files": 13,
+  "inert_snapshot": {
+    "campaign_config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "cap_activation_authorized": false,
+    "effective_caps": {
+      "Q1-sf1-m10240-n1": 3,
+      "Q1-sf1-m10240-n2": 3,
+      "Q1-sf10-m10240-n1": 3,
+      "Q1-sf10-m10240-n2": 3,
+      "Q1-sf2-m10240-n1": 3,
+      "Q1-sf2-m10240-n2": 3,
+      "Q1-sf5-m10240-n1": 5,
+      "Q1-sf5-m10240-n2": 3,
+      "Q18-sf1-m10240-n1": 3,
+      "Q18-sf1-m10240-n2": 3,
+      "Q18-sf10-m10240-n1": 3,
+      "Q18-sf10-m10240-n2": 3,
+      "Q18-sf2-m10240-n1": 3,
+      "Q18-sf2-m10240-n2": 3,
+      "Q18-sf5-m10240-n1": 3,
+      "Q18-sf5-m10240-n2": 3,
+      "Q3-sf1-m10240-n1": 3,
+      "Q3-sf1-m10240-n2": 3,
+      "Q3-sf10-m10240-n1": 3,
+      "Q3-sf10-m10240-n2": 4,
+      "Q3-sf2-m10240-n1": 7,
+      "Q3-sf2-m10240-n2": 3,
+      "Q3-sf5-m10240-n1": 3,
+      "Q3-sf5-m10240-n2": 3,
+      "Q6-sf1-m10240-n1": 3,
+      "Q6-sf1-m10240-n2": 3,
+      "Q6-sf10-m10240-n1": 3,
+      "Q6-sf10-m10240-n2": 3,
+      "Q6-sf2-m10240-n1": 5,
+      "Q6-sf2-m10240-n2": 3,
+      "Q6-sf5-m10240-n1": 3,
+      "Q6-sf5-m10240-n2": 4,
+      "Q9-sf1-m10240-n1": 3,
+      "Q9-sf1-m10240-n2": 3,
+      "Q9-sf10-m10240-n1": 3,
+      "Q9-sf10-m10240-n2": 3,
+      "Q9-sf2-m10240-n1": 3,
+      "Q9-sf2-m10240-n2": 3,
+      "Q9-sf5-m10240-n1": 3,
+      "Q9-sf5-m10240-n2": 3
+    },
+    "global_ceiling": 15584,
+    "non_reserve_ledgers": {
+      "evidence/raw/auxiliary.jsonl": null,
+      "evidence/raw/calibration.jsonl": {
+        "bytes": 34558087,
+        "sha256": "414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a"
+      },
+      "evidence/raw/confirmation.jsonl": null,
+      "evidence/raw/discovery.jsonl": null,
+      "evidence/raw/faults.jsonl": null,
+      "evidence/raw/overhead.jsonl": {
+        "bytes": 4937810,
+        "sha256": "a0b53284f79bf7cc82b38e0fbf63b1595d3f631929e197d1960a868396cf5576"
+      },
+      "evidence/raw/readiness.jsonl": {
+        "bytes": 28973954,
+        "sha256": "a75b335d416ceadfc21c7e09c96774f2ae66cbbb73dfae051cc08a08b4893b88"
+      },
+      "evidence/raw/stress.jsonl": {
+        "bytes": 11739882,
+        "sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+      }
+    },
+    "query_dispatch_authorized": false,
+    "reserve_accessed": false,
+    "shared_readiness_ceiling": 231
+  },
+  "mode": "ROOT_REVIEWED_INERT_CONTROLLER_SOURCE_ONLY",
+  "status": "EXACT_BATCH_INSTALL_DRY_RUN_PASSED"
+}

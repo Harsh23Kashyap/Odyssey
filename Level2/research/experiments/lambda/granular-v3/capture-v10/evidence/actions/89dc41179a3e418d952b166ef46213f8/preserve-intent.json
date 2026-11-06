@@ -1,0 +1,12 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 488829173,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/cache-recovery-content-v1/989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe/clone.tar.gz",
+  "local_path": "evidence/qualification/source-byte-pass-clone-recovery-v1/clone.tar.gz",
+  "mode": 420,
+  "mtime_ns": 1793459432428785668,
+  "restore": "GET exact key/version, verify bytes and SHA, then restore original mode and mtime",
+  "sha256": "989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe",
+  "status": "STARTED_REMOTE_PRESERVATION_NO_EVICTION_YET",
+  "user_authorization": "Approved S3 primary archive and bounded local cache; only exact archived cache body may be evicted after full GET verification."
+}

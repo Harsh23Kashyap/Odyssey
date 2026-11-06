@@ -113,7 +113,8 @@ class ReadinessEpochTests(unittest.TestCase):
     def test_readiness_and_native_compatibility_allowlists_match_exactly(self):
         from local_native_qualification_compatibility import CONTROLLER_ALLOWLIST
         self.assertEqual(CONTROLLER_PATHS, CONTROLLER_ALLOWLIST)
-        self.assertEqual(len(CONTROLLER_PATHS), 28)
+        self.assertEqual(len(CONTROLLER_PATHS), 29)
+        self.assertIn("python/readiness_cell_cap_extension.py", CONTROLLER_PATHS)
 
     def test_controller_only_compatibility_passes_but_keeps_gates_stale(self):
         h="a"*64;base="harsh-lambda-granular-v3-r10"

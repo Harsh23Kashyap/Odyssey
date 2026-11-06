@@ -1,0 +1,14 @@
+{
+  "action_id": "e8784f35d6574847a721383c41c93edf",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "approve-exact-thirteen-local-source-install"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "root-source-only-install-decision",
+  "schema_version": 3,
+  "started_utc_ns": 1793944399896227000,
+  "status": "STARTED",
+  "why": "Authorize exact tested local source install under user implementation request; separate cap activation/deploy/dispatch remains gated"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "BATCH_CONTROLLER_STAGED_TESTS_PASSED",
+  "manifest_sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0",
+  "manifest_ref": {
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/patch-manifest.json",
+    "bytes": 28291,
+    "sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0"
+  },
+  "kind": "model",
+  "tests": 72,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "active_source_edited": false,
+  "runtime_gate_patched": false,
+  "lambda_invoked": false,
+  "offline_test_overlay_only": true,
+  "executed_source_aliases": [
+    {
+      "canonical_path": "python/models.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-model-validation-v1/python/models.py",
+      "bytes": 74824,
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    },
+    {
+      "canonical_path": "python/model_production_adapter/runtime/core.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v2/python/model_production_adapter/runtime/core.py",
+      "bytes": 23213,
+      "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917"
+    },
+    {
+      "canonical_path": "python/model_production_adapter/runtime/schema4.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v2/python/model_production_adapter/runtime/schema4.py",
+      "bytes": 30840,
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+    },
+    {
+      "canonical_path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v2/python/model_production_adapter/runtime/adapter-pins.json",
+      "bytes": 4727,
+      "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4"
+    },
+    {
+      "canonical_path": "python/model_production_adapter/analysis/model-protocol.json",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v2/python/model_production_adapter/analysis/model-protocol.json",
+      "bytes": 6037,
+      "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272"
+    },
+    {
+      "canonical_path": "config/model-protocol.json",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-model-validation-v1/config/model-protocol.json",
+      "bytes": 11467,
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+    }
+  ],
+  "all_thirteen_pinned_rows_unchanged": true,
+  "raw_receipt": {
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-validation-v2/model-raw.json",
+    "bytes": 1104,
+    "sha256": "13c101fa60d7b36e0f2ec3d3ab84ee392304284ad275f5682c2b5e621e4738fb"
+  }
+}

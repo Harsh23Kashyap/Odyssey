@@ -101,8 +101,26 @@
   "selection": {
     "inner": "Five cell-grouped folds jointly choose alpha and lambda by objective MAPE. Exact ties: stronger alpha, then smaller lambda.",
     "outer": "Same deterministic five-fold cell grouping as baselines; complete inner tuning and fresh operator crossfit inside each training set.",
-    "primary": "Smallest regression coefficient/intercept count within1 absolute handler-MAPE percentage point of best outer score; fixed candidate_order final tie.",
-    "secondary": "Independent nested query_collect_ns objective using same fixed candidate registry; never replace primary after confirmation."
+    "primary": "Eligible candidates only: smallest coefficient/intercept count within one absolute handler-MAPE percentage point of eligible best; fixed A B C-family tie order.",
+    "secondary": "Independent nested query objective; minimum eligible query MAPE then complexity and declared order. Unweighted C comparison-only."
+  },
+  "selection_eligibility": {
+    "comparison_only": [
+      "C"
+    ],
+    "legacy_replay": "Preserved exact historical schema3 C bundle replay; not permission to newly select unweighted C",
+    "operational_schema3": [
+      "A",
+      "B"
+    ],
+    "operational_schema4": [
+      "A",
+      "B",
+      "C_W",
+      "C_R"
+    ],
+    "threshold_population": "Eligible candidates only, before best-MAPE threshold calculation",
+    "version": "EQUAL_MAIN_CELL_SELECTION_V1"
   },
   "status": "PROPOSED_DISCOVERY_PROTOCOL_NOT_IMPLEMENTED_OR_FITTED",
   "variants": {

@@ -1,0 +1,44 @@
+{
+  "status": "BATCH_CONTROLLER_STAGED_TESTS_PASSED",
+  "manifest_sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0",
+  "manifest_ref": {
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v2/patch-manifest.json",
+    "bytes": 28291,
+    "sha256": "43e20e2f95e389f9b2956b4a26a5bec8ee1e8319d6070e0eeeb106f822b474d0"
+  },
+  "kind": "cap",
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "active_source_edited": false,
+  "runtime_gate_patched": false,
+  "lambda_invoked": false,
+  "offline_test_overlay_only": true,
+  "executed_source_aliases": [
+    {
+      "canonical_path": "python/readiness_budget_epoch_policy.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/full-cap-flow-v1/python/readiness_budget_epoch_policy.py",
+      "bytes": 38942,
+      "sha256": "b70d8e84c6166a26211ed33e48fc46304994d3382d640d0adda49611fdf43902"
+    },
+    {
+      "canonical_path": "python/readiness_budget_epoch_admission.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/full-cap-flow-v1/python/readiness_budget_epoch_admission.py",
+      "bytes": 55599,
+      "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+    },
+    {
+      "canonical_path": "tests/test_readiness_budget_epoch_admission.py",
+      "loaded_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/full-cap-flow-v1/tests/test_readiness_budget_epoch_admission.py",
+      "bytes": 35675,
+      "sha256": "e532a91657e08b2e15b93518f1503fe3dfd748133f5f52f07fa833d006551e2b"
+    }
+  ],
+  "all_thirteen_pinned_rows_unchanged": true,
+  "raw_receipt": {
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-validation-v2/cap-raw.json",
+    "bytes": 66,
+    "sha256": "ed4778e8a961f340da02dc927e512c288c8017ca76c9dba46de70e7d2ff5fd81"
+  }
+}

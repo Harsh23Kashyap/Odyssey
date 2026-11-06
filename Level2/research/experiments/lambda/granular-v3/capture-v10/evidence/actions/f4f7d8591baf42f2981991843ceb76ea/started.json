@@ -1,0 +1,19 @@
+{
+  "action_id": "f4f7d8591baf42f2981991843ceb76ea",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "archive-executed-recovery-script"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/private/tmp/edinburgh-preserve-clone-recovery.py",
+      "sha256": "2db795539636a000239c52aaf929b07af1cc5bd397551748707b1b0537f5f4a3"
+    }
+  ],
+  "operation": "preserve-cache-recovery-executed-source",
+  "schema_version": 3,
+  "started_utc_ns": 1793943558347954000,
+  "status": "STARTED",
+  "why": "Retain actual recovery-script bytes beside immutable action receipts; restore recipe remains offline-readable"
+}

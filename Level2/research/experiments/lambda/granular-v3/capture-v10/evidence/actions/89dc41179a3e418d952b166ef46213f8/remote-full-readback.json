@@ -1,0 +1,16 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 488829173,
+  "full_get": {
+    "bytes": 488829173,
+    "sha256": "989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe"
+  },
+  "get_request_id": "XKMP0CDRYEY8FE9K",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/cache-recovery-content-v1/989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe/clone.tar.gz",
+  "lambda_invoked": false,
+  "local_path": "evidence/qualification/source-byte-pass-clone-recovery-v1/clone.tar.gz",
+  "put_performed": true,
+  "sha256": "989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe",
+  "status": "FULL_REMOTE_CACHE_BODY_VERIFIED",
+  "version_id": null
+}

@@ -1,0 +1,14 @@
+{
+  "action_id": "3c73921a46254264b0f4771284c0a0ed",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "approve-v2-and-dryrun-exact-source-install"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "root-reviewed-pathguard-install-dryrun",
+  "schema_version": 3,
+  "started_utc_ns": 1793944511905729000,
+  "status": "STARTED",
+  "why": "Bind minimal scoped pathguard correction and dry-run complete final-source install without weakening reserve isolation"
+}

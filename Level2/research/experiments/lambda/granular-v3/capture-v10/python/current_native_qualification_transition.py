@@ -8,13 +8,13 @@ from __future__ import annotations
 import hashlib, importlib.util, json, re
 from pathlib import Path, PurePosixPath
 
-AUTHORITY_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/native-transition-authority-v1.json"
-CANDIDATE_PATH = "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/source-transition-candidate-v1.json"
-REVIEW_PATH = "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/source-transition-root-review-v1.json"
+AUTHORITY_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v2.json"
+CANDIDATE_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v2.json"
+REVIEW_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v2.json"
 READINESS_CANDIDATE_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json"
 READINESS_REVIEW_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json"
 READINESS_ACTIVATION_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json"
-AUTHORITY_SHA256="2b368caa28c9845f283e77c4222f54b1ffc72c2846ffc436c02418d63ef870ca"
+AUTHORITY_SHA256="cbe4bbf876fe5bbd62673ed4db6fe3a2fa49848cb4f8de3b59c6fdeac46592b0"
 OLD_GATE_PATH = "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py"
 OLD_GATE_SHA256 = "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
 PARENT_FREEZE_SHA256 = "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"

@@ -1,0 +1,25 @@
+{
+  "all_python_ast_passed": true,
+  "authority_unchanged": {
+    "bytes": 15115,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v2.json",
+    "sha256": "cbe4bbf876fe5bbd62673ed4db6fe3a2fa49848cb4f8de3b59c6fdeac46592b0"
+  },
+  "bad_manifest": {
+    "bytes": 26946,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/issued-inert-full-cap-flow-v1/patch-manifest.json",
+    "sha256": "5e8e34bfe3d3486aa36fbd9dddaac441b4ffe640e0bfa4f7ee3e30b2d24660c3"
+  },
+  "changed_source_lines": 1,
+  "files": 13,
+  "fixed_gate_bytes": 32756,
+  "fixed_gate_sha256": "713c85318be4aab3814083d3b0f6f82941468ed93a9c8b2117b3acea10383539",
+  "normalizer_literal_unchanged": true,
+  "repair_tool_sha256": "34a18b75004d67ab07a7faa8e152c3409d0e1fb33d6ad7f68d8563bc8649063a",
+  "reviewed_summary": {
+    "bytes": 11232,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-full-flow-verified-result-v1.json",
+    "sha256": "d3960f4bcef15d09e16193e40be2b36b20cbde1c38562c8845a8c1cdcb81d031"
+  },
+  "status": "ANCHORED_GATE_PIN_REPAIR_REVIEW_READY"
+}

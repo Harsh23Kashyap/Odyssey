@@ -1,0 +1,9 @@
+{
+  "bytes": 488829173,
+  "floor_bytes": 51539607552,
+  "free_bytes_after": 51883294720,
+  "lambda_invoked": false,
+  "path": "evidence/qualification/source-byte-pass-clone-recovery-v1/clone.tar.gz",
+  "sha256": "989ad633f8ea8c83e4d262efc94e29b98c0ea8c4cadd959a9477538779c089fe",
+  "status": "VERIFIED_CACHE_ARCHIVE_EVICTED_RESTORABLE_FROM_S3"
+}
