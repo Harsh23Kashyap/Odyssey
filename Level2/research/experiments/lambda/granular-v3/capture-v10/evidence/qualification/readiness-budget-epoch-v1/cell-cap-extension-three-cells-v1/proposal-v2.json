@@ -1,0 +1,104 @@
+{
+  "block": "readiness",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "notes": [
+    "The existing epoch approval funds a shared ceiling increase from 181 to 231 with a +2 per-cell allowance; it does not approve this additional increment.",
+    "The old cell amendment and Q3 extension do not approve these three cap changes.",
+    "The latest owner response authorizes authentication only; it is not consent to this scope.",
+    "Q3-sf2-m10240-n1 retains its already active absolute cap of 9."
+  ],
+  "prior_authority_refs": {
+    "active_q3_extension_candidate_ref": {
+      "bytes": 6486,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/candidate.json",
+      "sha256": "b001e164e86cf9c28c29c2e7d6faa23670ec3af7b43e5ed7314be2d45273af47"
+    },
+    "readiness_budget_epoch_approval_sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5",
+    "readiness_budget_epoch_contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
+    "readiness_cell_cap_amendment_sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf"
+  },
+  "proposed_changes": [
+    {
+      "additional_attempts": 2,
+      "cell_id": "Q6-sf2-m10240-n1",
+      "current_absolute_cell_cap": 5,
+      "proposed_absolute_cell_cap": 7
+    },
+    {
+      "additional_attempts": 2,
+      "cell_id": "Q1-sf5-m10240-n1",
+      "current_absolute_cell_cap": 5,
+      "proposed_absolute_cell_cap": 7
+    },
+    {
+      "additional_attempts": 2,
+      "cell_id": "Q6-sf5-m10240-n2",
+      "current_absolute_cell_cap": 4,
+      "proposed_absolute_cell_cap": 6
+    }
+  ],
+  "purpose": "Owner-consent scope proposal only; grants no attempts and changes no production policy or activation.",
+  "required_separate_evidence": {
+    "activation": null,
+    "owner_consent": null,
+    "root_review": null
+  },
+  "schema": "readiness-cell-cap-extension-three-cell-proposal-v2",
+  "scope": {
+    "activation_ref": null,
+    "all_other_cells_unchanged": true,
+    "all_previous_dispatches_remain_charged": true,
+    "campaign_admission": false,
+    "current_shared_readiness_use": 219,
+    "deployment_authorized": false,
+    "dispatch_refunds": false,
+    "global_attempt_ceiling_after": 15584,
+    "global_attempt_ceiling_before": 15584,
+    "proposed_absolute_cell_caps": {
+      "Q1-sf1-m10240-n1": 3,
+      "Q1-sf1-m10240-n2": 3,
+      "Q1-sf10-m10240-n1": 3,
+      "Q1-sf10-m10240-n2": 3,
+      "Q1-sf2-m10240-n1": 3,
+      "Q1-sf2-m10240-n2": 3,
+      "Q1-sf5-m10240-n1": 7,
+      "Q1-sf5-m10240-n2": 3,
+      "Q18-sf1-m10240-n1": 3,
+      "Q18-sf1-m10240-n2": 3,
+      "Q18-sf10-m10240-n1": 3,
+      "Q18-sf10-m10240-n2": 3,
+      "Q18-sf2-m10240-n1": 3,
+      "Q18-sf2-m10240-n2": 3,
+      "Q18-sf5-m10240-n1": 3,
+      "Q18-sf5-m10240-n2": 3,
+      "Q3-sf1-m10240-n1": 3,
+      "Q3-sf1-m10240-n2": 3,
+      "Q3-sf10-m10240-n1": 3,
+      "Q3-sf10-m10240-n2": 4,
+      "Q3-sf2-m10240-n1": 9,
+      "Q3-sf2-m10240-n2": 3,
+      "Q3-sf5-m10240-n1": 3,
+      "Q3-sf5-m10240-n2": 3,
+      "Q6-sf1-m10240-n1": 3,
+      "Q6-sf1-m10240-n2": 3,
+      "Q6-sf10-m10240-n1": 3,
+      "Q6-sf10-m10240-n2": 3,
+      "Q6-sf2-m10240-n1": 7,
+      "Q6-sf2-m10240-n2": 3,
+      "Q6-sf5-m10240-n1": 3,
+      "Q6-sf5-m10240-n2": 6,
+      "Q9-sf1-m10240-n1": 3,
+      "Q9-sf1-m10240-n2": 3,
+      "Q9-sf10-m10240-n1": 3,
+      "Q9-sf10-m10240-n2": 3,
+      "Q9-sf2-m10240-n1": 3,
+      "Q9-sf2-m10240-n2": 3,
+      "Q9-sf5-m10240-n1": 3,
+      "Q9-sf5-m10240-n2": 3
+    },
+    "shared_readiness_ceiling_after": 231,
+    "shared_readiness_ceiling_before": 231,
+    "total_additional_attempts_max": 6
+  },
+  "status": "PENDING_OWNER_CONSENT_NOT_ACTIVE"
+}

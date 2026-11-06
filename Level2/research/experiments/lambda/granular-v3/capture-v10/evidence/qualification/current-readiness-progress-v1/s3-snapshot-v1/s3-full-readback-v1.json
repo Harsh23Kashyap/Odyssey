@@ -1,0 +1,20 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 7457685,
+  "etag": "\"e823bd184e07bfa0240d986bf7b6ff5b\"",
+  "files": 79,
+  "get_request_id": "A4BRDK106Z0Y8R9E",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime99-readiness-snapshot-v1/e5765a11e36e25b24216a08f04f8b2613958ff81ddaeee79386c896f16e93df7/snapshot.tar.gz",
+  "maximum_gets": 1,
+  "maximum_puts": 1,
+  "put_request_id": "3Q5WQFKBGVDNAFNC",
+  "reserve_opened": false,
+  "schema": "bounded-runtime99-readiness-snapshot-full-readback-v1",
+  "scientific_queries_invoked": 0,
+  "server_checksum_sha256": "5XZaEeNuJbJCFqCPBPiyYTlY/4Hdru55OGyJbxbpPfc=",
+  "sha256": "e5765a11e36e25b24216a08f04f8b2613958ff81ddaeee79386c896f16e93df7",
+  "status": "S3_PUT_AND_COMPLETE_STREAMING_GET_SHA256_VERIFIED",
+  "verified_utc": "2026-11-06T14:30:41.202467+00:00",
+  "version_id": null,
+  "whole_project_archive_claimed": false
+}

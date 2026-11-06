@@ -1,0 +1,8 @@
+"""Record the owner's explicit three-cell-only attempt amendment."""
+import json,hashlib,datetime,sys
+from pathlib import Path
+here=Path(__file__).resolve().parent;root=here.parents[3];sys.path.insert(0,str(root/'python'))
+from actions import atomic_create_json,digest
+proposal=here/'proposal-v2.json';assert digest(proposal)=='81a2fd0f8d2c892fa0c170316458c17ac2e2e350adf1777e2c940ae99e7d9a56';d=json.loads(proposal.read_bytes());assert d['scope']['proposed_absolute_cell_caps']['Q3-sf2-m10240-n1']==9
+value={'schema':'readiness-three-cell-owner-consent-v1','status':'OWNER_APPROVED_NOT_ACTIVATED','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'approval_source':{'call_id':'call_7e8d392c10c74b90a29625fd1042e55e','response_index':0,'approved_date':'2026-11-06','exact_answer':'Approve up to 2 additional attempts for each of these 3 cells'},'proposal_ref':{'path':str(proposal.relative_to(root)),'bytes':proposal.stat().st_size,'sha256':digest(proposal)},'cells':[{'cell_id':'Q6-sf2-m10240-n1','old_absolute_cap':5,'new_absolute_cap':7,'additional_attempts_max':2},{'cell_id':'Q1-sf5-m10240-n1','old_absolute_cap':5,'new_absolute_cap':7,'additional_attempts_max':2},{'cell_id':'Q6-sf5-m10240-n2','old_absolute_cap':4,'new_absolute_cap':6,'additional_attempts_max':2}],'maximum_additional_attempts':6,'shared_readiness_ceiling':231,'global_attempt_ceiling':15584,'all_other_cells_unchanged':True,'all_previous_dispatches_remain_charged':True,'dispatch_refunds':False,'activation_issued':False,'lambda_invocation_authorized_by_this_receipt_alone':False}
+p=here/'owner-consent-v1.json';atomic_create_json(p,value);print(json.dumps({'status':value['status'],'owner_consent_sha256':digest(p),'lambda_invoked':False}))

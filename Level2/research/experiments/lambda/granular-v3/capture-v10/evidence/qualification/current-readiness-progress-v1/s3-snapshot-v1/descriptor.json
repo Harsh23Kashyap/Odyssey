@@ -1,0 +1,14 @@
+{
+  "all_payload_members_verified": true,
+  "archive_bytes": 7457685,
+  "archive_path": "evidence/qualification/current-readiness-progress-v1/s3-snapshot-v1/snapshot.tar.gz",
+  "archive_sha256": "e5765a11e36e25b24216a08f04f8b2613958ff81ddaeee79386c896f16e93df7",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "expected_bucket_owner": "356764711652",
+  "files": 79,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime99-readiness-snapshot-v1/e5765a11e36e25b24216a08f04f8b2613958ff81ddaeee79386c896f16e93df7/snapshot.tar.gz",
+  "manifest_sha256": "9459c2f5d5898a4fe278f4c743e3c5d98a260bfdc046874628b051f1936ea60d",
+  "maximum_archive_bytes": 67108864,
+  "network_used": false,
+  "schema": "bounded-runtime99-readiness-snapshot-descriptor-v1"
+}

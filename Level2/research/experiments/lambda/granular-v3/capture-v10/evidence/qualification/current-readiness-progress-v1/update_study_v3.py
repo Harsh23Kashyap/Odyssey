@@ -1,0 +1,8 @@
+"""Publish owner-approved cap scope and actual parallel W run status."""
+from pathlib import Path
+import hashlib,json
+root=Path(__file__).resolve().parents[3]
+p=root/'evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json';assert hashlib.sha256(p.read_bytes()).hexdigest()=='108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85'
+study=root.parents[4]/'reports/study-guide/edinburgh-study-guide.html';s=study.read_text();m='<h2>Engineering and implementation, step by step</h2>';assert s.count(m)==1 and 'id="approved-three-cell-20261106"'not in s
+note='<div class="callout" id="approved-three-cell-20261106"><p><b>Current continuation:</b> The owner has approved at most two additional attempts for each of the three remaining readiness cells. The shared readiness ceiling remains 231 and the global ceiling 15,584; all earlier attempts stay charged. The exact controller-policy integration is being reviewed before dispatch. The current native runtime already has 37 eligible readiness cells, with no pending invocation. In parallel, <a href="https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42231803352">the repaired isolated output-worker Linux build</a> is running. Its first hosted attempt stopped before compilation because of an archive self-copy bug; the failure is preserved, and the one-line fix passed a real-filesystem regression. Native build or functional qualification success is not yet claimed. No main discovery, fit or confirmation result is claimed, and the reserve remains unopened.</p></div>'
+q=study.with_name('.approved-three-cell-study.tmp');assert not q.exists();q.write_text(s.replace(m,m+note,1));q.replace(study);print('OWNER_SCOPE_AND_HOSTED_BUILD_STATUS_UPDATED')

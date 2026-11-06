@@ -1,0 +1,79 @@
+{
+  "audited_utc": "2026-11-06T14:44:25.728707+00:00",
+  "confirmation_or_reserve_evidence_opened": false,
+  "gate_file_presence_is_not_completion": true,
+  "gates": [
+    {
+      "name": "verify-local",
+      "receipt_path": "evidence/actions/1111bd184ed14dd68d3484a1210513a6/terminal.json",
+      "require_gate": "ACCEPTED",
+      "scope_note": "Gate integrity/input match only; cohort and remaining runtime admission still apply"
+    },
+    {
+      "name": "freeze-source",
+      "receipt_path": "evidence/actions/d0d59b33462243449824e9feb8e030c8/terminal.json",
+      "require_gate": "ACCEPTED",
+      "scope_note": "Gate integrity/input match only; cohort and remaining runtime admission still apply"
+    },
+    {
+      "name": "build",
+      "receipt_path": "evidence/actions/c053a2c84ee74ee7acdbad8b82168b1e/terminal.json",
+      "require_gate": "ACCEPTED",
+      "scope_note": "Gate integrity/input match only; cohort and remaining runtime admission still apply"
+    },
+    {
+      "name": "deploy",
+      "receipt_path": "evidence/actions/9d8278ab0c5c4b99a7f6e511c97f1382/terminal.json",
+      "require_gate": "ACCEPTED",
+      "scope_note": "Gate integrity/input match only; cohort and remaining runtime admission still apply"
+    },
+    {
+      "name": "readiness",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "stress",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "calibration",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "overhead",
+      "reason": "REQUIRED_GATE_MISSING:overhead",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "qualification",
+      "reason": "REQUIRED_GATE_MISSING:qualification",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "auxiliary",
+      "reason": "REQUIRED_GATE_MISSING:auxiliary",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "discovery",
+      "reason": "REQUIRED_GATE_MISSING:discovery",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "operator-mapping",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py",
+      "require_gate": "REFUSED"
+    },
+    {
+      "name": "freeze",
+      "reason": "REQUIRED_GATE_MISSING:freeze",
+      "require_gate": "REFUSED"
+    }
+  ],
+  "schema": "current-public-gate-audit-v1",
+  "scientific_queries_invoked": 0,
+  "whole_project_completion_percent": null
+}
