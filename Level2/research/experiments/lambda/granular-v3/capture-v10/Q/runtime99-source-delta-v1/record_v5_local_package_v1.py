@@ -1,0 +1,12 @@
+"""Record the completed local package audit and remaining cloud dependency."""
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+result = json.loads((ROOT / 'evidence/actions/b505013967404fc6b416453532ce8f7e/command.stdout.log').read_text())
+assert result['status'] == 'ALL_ARCHIVE_MEMBERS_HASHED_AND_MODE_VERIFIED'
+assert result['archive']['sha256'] == 'ed066900429dfe43da844c24f31451da18626d441071b4598589b3fc4b32fb00'
+assert result['member_count'] == 76
+with (ROOT.parent / 'ENGINEERING-JOURNAL.md').open('a') as stream:
+    stream.write(f'''\n\n### Cumulative V5 source package prepared — {datetime.now(timezone.utc).isoformat()}\n\nThe local source archive was created by recorded action `b505013967404fc6b416453532ce8f7e` using the reviewed V7 builder and exact V2 input manifest (SHA-256 `19112a2e3d3c8add0a2c4e07874f1902cdb16edb7cacb37db9fd51325193ef09`). It has76 members and41,578,237 uncompressed bytes; every member's bytes, hash and file mode passed the local audit. The compressed archive is27,230,756 bytes, SHA-256 `ed066900429dfe43da844c24f31451da18626d441071b4598589b3fc4b32fb00`, at `capture-v10/Q/runtime99-source-delta-v1/package-v5-candidate/runtime99-source-delta-v5-candidate.tar.gz`.\n\nThe package embeds its complete reviewed input manifest, three current source changes, the earlier V4 package/readback evidence, native epoch documents and beforeimages, retired graph bytes, failed issuance and corrected review evidence, test receipts/logs and publication recipe source. Review caught and corrected two path issues and a missing input-manifest body before the first archive preparation; rejected builder versions and review inputs remain retained. This is a local audit, with S3 upload/full-readback still pending. No native rebuild or new query was performed.\n\nInput provenance, remote input HEAD verification and regional cost forecast refreshed successfully under outer action `13b9e324d4074777bb9ec4fcb2de37eb`. Input provenance reuses the previously archived complete-object reads; it does not claim a new full dataset download. The refreshed gates remain separate from campaign admission. Next dependencies are the V5 complete S3 readback, bridge/cap graph renewal, current deployment readback and the remaining readiness cells.\n''')
+print('Recorded local source-package evidence and remaining admission dependencies.')

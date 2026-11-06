@@ -1,0 +1,66 @@
+{
+  "archive": {
+    "bytes": 27230756,
+    "path": "runtime99-source-delta-v5-candidate.tar.gz",
+    "sha256": "ed066900429dfe43da844c24f31451da18626d441071b4598589b3fc4b32fb00"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "control": {
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "full_qualification_claim": false,
+    "lambda_invoked": false,
+    "native_recompiled_by_archiver": false,
+    "parent_package_closure": "FULL_GET_VERIFIED_V4_BASE_EMBEDDED",
+    "query_invoked": false,
+    "reserve_access": false,
+    "schema": "runtime99-source-delta-v5-control-v1",
+    "scientific_qualification_reuse": false,
+    "status": "LOCAL_SUCCESSOR_PACKAGE_INPUTS_VALIDATED_UNPUBLISHED_NOT_ADMISSION",
+    "successor_source_transition": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION"
+  },
+  "deployment_authorized": false,
+  "full_qualification_claim": false,
+  "input_manifest_ref": {
+    "bytes": 23464,
+    "path": "Q/runtime99-source-delta-v1/package-v5-inputs/root-reviewed-input-manifest-v2.json",
+    "sha256": "19112a2e3d3c8add0a2c4e07874f1902cdb16edb7cacb37db9fd51325193ef09"
+  },
+  "inventory": {
+    "build_candidate_ref": {
+      "bytes": 12278,
+      "path": "Q/runtime99-controller-allowlist-v22/postfreeze-build-candidate-v1.json",
+      "sha256": "ad368d561a38fcb5b78212fb6c65758ce329f2f37dd880b74705fe189d1b9504"
+    },
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "delta_paths_from_v21": [
+      "python/readiness_budget_epoch_admission.py",
+      "python/readiness_cell_cap_extension.py",
+      "tests/test_readiness_budget_epoch_admission.py"
+    ],
+    "historical_failure_and_repair_receipts_preserved": true,
+    "native_epoch_beforeimages": 3,
+    "native_epoch_docs": 3,
+    "parent_v4_closure_ref": {
+      "bytes": 47051,
+      "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v5-candidate.json",
+      "sha256": "d279a9146af94dd4ff7344ee1f974e9d9998b951919dd9d07a85529fb46f1c03"
+    },
+    "retired_graph_beforeimages": 8,
+    "schema": "runtime99-source-delta-v5-inventory-v1",
+    "source_freeze_ref": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+    },
+    "strict_proof_ref_count": 35,
+    "strict_proof_refs_added_directly": []
+  },
+  "local_audit_sha256": "28953a0e737123faac67c40d5b5c0f23b1d1cd683afa44b21ed3eeb6a810da9c",
+  "member_count": 76,
+  "raw_bytes": 41578237,
+  "schema": "runtime99-source-delta-v5-manifest-v1",
+  "schema_version": 5,
+  "status": "LOCAL_ONLY_UNPUBLISHED_CANDIDATE_NOT_ADMISSION"
+}
