@@ -2,6 +2,17 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+### Source17 workers deployed; fresh readiness seed controller started
+
+All four new worker functions are Active at published version1, for 1,769, 3,072, 6,144 and 10,240 MB. Exact function creation completed in action `1e25e5c24c1a4d7383f0c5a44aac864b`; actual creation responses and fresh qualified checks were adopted in `4511053cebb740b5a48eac7bce6f6d1f`. Canonical deployment `9d8278ab0c5c4b99a7f6e511c97f1382` succeeded, with index SHA `ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee`. The new telemetry layer is version1 and its exact package is unchanged.
+
+Four generation-bound readiness/restart documents were issued in `32bac8748c9c45e0a9ad56d651bf59f7`; real native restart/cohort/cap validation passed with zero current and all81 historical attempts retained. Target cap9, shared231, global15,584 and other39caps remain unchanged. Normal restart review438 and cap-v1/v2 bodies remain preserved. The stale551 auditor activation was archived and retired in `3f636b9c54b74469af9601168cde30df`; the unchanged strict selector now requires a local full-GET bootstrap seed for this generation.
+
+The controller command `python -B python/campaign.py readiness --root . --limit 1` is running through the pinned SDK environment. This checkpoint records controller startup, not an observed query dispatch or successful seed. Main discovery, model fitting, confirmation, reserve collection, final offline replay/report and scoped cleanup remain outstanding. Reserve results remain unopened.
+
+The source17 composite summary v9 was rejected during root review because one reference incorrectly named the parent closure as the current proof. Actual remote bytes and the full-GET proof were unchanged and valid. Corrected summary v10 `1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f` passed the independent recursive reference audit `2b9808392c274ac1ad8238ce43c6f532`; both revisions remain visible.
+
+
 ### Source17 archive and branch checkpoint
 
 The exact source17 outer archive is now on S3 with full read-back and all 19 members verified (action `c9d27bf6369e44f5a6b4675d2edbbae9`). The archive has 7,270,574 bytes and SHA-256 `acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa`. Its 60-member inner package contains the eight changed source bodies and the source/build proof chain; the outer package retains its manifest, audit, descriptor and builders. Previously verified large source and execution-environment archives are inherited through exact hash-bound references. This proves preservation of these bytes, not campaign admission.
@@ -133758,6 +133769,32 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d4e794ae5b934b349f310f5e16772ecc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d4e794ae5b934b349f310f5e16772ecc/terminal.json) |
 | 963e7cb7189d4d61b1f13aa8127a17cf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/963e7cb7189d4d61b1f13aa8127a17cf/terminal.json) |
 | 4aa5a23611a249efac5034af58e11f9a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4aa5a23611a249efac5034af58e11f9a/terminal.json) |
+| 14f05ba8901e41bcb5a7540419f1ea3e | source17-four-function-create-root-review | FAILED | [receipt](capture-v10/evidence/actions/14f05ba8901e41bcb5a7540419f1ea3e/terminal.json) |
+| e39225898a414136ad079c910b073421 | source17-four-function-create-root-review-corrected-name | SUCCEEDED | [receipt](capture-v10/evidence/actions/e39225898a414136ad079c910b073421/terminal.json) |
+| 1e25e5c24c1a4d7383f0c5a44aac864b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1e25e5c24c1a4d7383f0c5a44aac864b/terminal.json) |
+| 2b9808392c274ac1ad8238ce43c6f532 | source17-composite-v10-root-reference-audit | SUCCEEDED | [receipt](capture-v10/evidence/actions/2b9808392c274ac1ad8238ce43c6f532/terminal.json) |
+| 02650c697c3f474386352b986b1962f9 | source17-archive-documentation-commit | FAILED | [receipt](capture-v10/evidence/actions/02650c697c3f474386352b986b1962f9/terminal.json) |
+| 2078ae455c924e3789816a5b89a38a13 | source17-archive-doc-commit-after-fixture-marker-inspection | SUCCEEDED | [receipt](capture-v10/evidence/actions/2078ae455c924e3789816a5b89a38a13/terminal.json) |
+| f226229aeb954f54b0535e40cf447877 | push-source17-archive-journal-checkpoint | SUCCEEDED | [receipt](capture-v10/evidence/actions/f226229aeb954f54b0535e40cf447877/terminal.json) |
+| 35bb2885710842c5bc85268287f783ad | prepare-source17-finite-metadata-issuer | SUCCEEDED | [receipt](capture-v10/evidence/actions/35bb2885710842c5bc85268287f783ad/terminal.json) |
+| 1455ea1ad9c8493f8097bac85708a899 | tighten-source17-metadata-issuer-snapshot | SUCCEEDED | [receipt](capture-v10/evidence/actions/1455ea1ad9c8493f8097bac85708a899/terminal.json) |
+| 2c188f12d359430fb6965828a8327926 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c188f12d359430fb6965828a8327926/terminal.json) |
+| c1b3e7b06a784a83a29ce64c8c212874 | source17-actual-published-response-adoption-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/c1b3e7b06a784a83a29ce64c8c212874/terminal.json) |
+| 7d10c03bae5b4f6b8374f6c0a72f84d3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d10c03bae5b4f6b8374f6c0a72f84d3/terminal.json) |
+| 4511053cebb740b5a48eac7bce6f6d1f | published-response-canonical-function-recovery | SUCCEEDED | [receipt](capture-v10/evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/terminal.json) |
+| 9d8278ab0c5c4b99a7f6e511c97f1382 | deploy | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d8278ab0c5c4b99a7f6e511c97f1382/terminal.json) |
+| a3e7140e925749928e3231563978404e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3e7140e925749928e3231563978404e/terminal.json) |
+| ac11fc9de6e74f1388e15cd34a34ac63 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac11fc9de6e74f1388e15cd34a34ac63/terminal.json) |
+| 84914566a2be404ba1b6d44eefee3a8a | source17-four-metadata-root-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/84914566a2be404ba1b6d44eefee3a8a/terminal.json) |
+| dd41516c6cbd47bda13f58b1a10c80c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd41516c6cbd47bda13f58b1a10c80c0/terminal.json) |
+| 32bac8748c9c45e0a9ad56d651bf59f7 | source17-root-reviewed-four-metadata-issuance | SUCCEEDED | [receipt](capture-v10/evidence/actions/32bac8748c9c45e0a9ad56d651bf59f7/terminal.json) |
+| f64be221ba774eb39e2b246e149a93fe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f64be221ba774eb39e2b246e149a93fe/terminal.json) |
+| a23f9a7bbb6449eda79e6c6c19effeeb | source17-stale-auditor-retirement-root-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/a23f9a7bbb6449eda79e6c6c19effeeb/terminal.json) |
+| 4eaed28cad58474bb5c5922c3ca80d77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4eaed28cad58474bb5c5922c3ca80d77/terminal.json) |
+| 3f636b9c54b74469af9601168cde30df | current-generation-auditor-stale-activation-retirement | SUCCEEDED | [receipt](capture-v10/evidence/actions/3f636b9c54b74469af9601168cde30df/terminal.json) |
+| 649bedd3b64f49e6adf323ced988a828 | readiness | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/649bedd3b64f49e6adf323ced988a828/started.json) |
+| 381ac3f105aa4dba8cc6d985f2db4d76 | source17-actual-deployment-readiness-start-journal-study | SUCCEEDED | [receipt](capture-v10/evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/terminal.json) |
+| af1058171b9d42cfbe71d12a81886f8b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af1058171b9d42cfbe71d12a81886f8b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -495109,6 +495146,791 @@ python3 -B Q/source-seventeen-delta-v1/finalize_remote_closure_v10.py
 
 
 [Machine receipt](capture-v10/evidence/actions/4aa5a23611a249efac5034af58e11f9a/terminal.json)
+
+</details>
+
+<details><summary>source17-four-function-create-root-review · FAILED · 14f05ba8901e41bcb5a7540419f1ea3e</summary>
+
+**Why:** Bind unchanged approved role/configuration/package and exact new layer to four fresh worker names; no invocation allowed
+
+**Command:**
+
+~~~sh
+'review exact four memory source17 plan'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:09:08.891491+00:00 · **UTC completion:** 2026-11-06T12:09:08.892354+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "", "type": "AssertionError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/14f05ba8901e41bcb5a7540419f1ea3e/terminal.json)
+
+</details>
+
+<details><summary>source17-four-function-create-root-review-corrected-name · SUCCEEDED · e39225898a414136ad079c910b073421</summary>
+
+**Why:** Correct root review assertion to existing canonical -m memory suffix, preserving failed review; exact approved config and cloud code unchanged
+
+**Command:**
+
+~~~sh
+'review exact canonical -m memory suffix plan'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:09:28.339307+00:00 · **UTC completion:** 2026-11-06T12:09:28.340859+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-create-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-create-review-v1.json) · SHA-256 `985228205081dac77536809aa89779a994fdb2208a514dde25b8afaf0bfd7f85`
+
+[Machine receipt](capture-v10/evidence/actions/e39225898a414136ad079c910b073421/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1e25e5c24c1a4d7383f0c5a44aac864b</summary>
+
+**Why:** Create exactly four source17 workers using root-reviewed S3 package/full GET and immutable published-version responses; no Lambda invocation.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/s3_create_transport.py --root . --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-create-review-v1.json --review-sha256 985228205081dac77536809aa89779a994fdb2208a514dde25b8afaf0bfd7f85 --output evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/execution-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:09:44.887662+00:00 · **UTC completion:** 2026-11-06T12:15:04.882649+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1e25e5c24c1a4d7383f0c5a44aac864b/terminal.json)
+
+</details>
+
+<details><summary>source17-composite-v10-root-reference-audit · SUCCEEDED · 2b9808392c274ac1ad8238ce43c6f532</summary>
+
+**Why:** Independently reject stale parent proof reference and verify corrected successor composite paths, sizes and hashes before reuse
+
+**Command:**
+
+~~~sh
+'verify every actual emitted closure reference'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:10:01.165018+00:00 · **UTC completion:** 2026-11-06T12:10:01.179345+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/2b9808392c274ac1ad8238ce43c6f532/closure-root-audit.json](capture-v10/evidence/actions/2b9808392c274ac1ad8238ce43c6f532/closure-root-audit.json) · SHA-256 `011939b64317a23b2147e1c82ad5f3e0fa1f1fed91c0ff9609994eac862ec681`
+
+[Machine receipt](capture-v10/evidence/actions/2b9808392c274ac1ad8238ce43c6f532/terminal.json)
+
+</details>
+
+<details><summary>source17-archive-documentation-commit · FAILED · 02650c697c3f474386352b986b1962f9</summary>
+
+**Why:** Preserve reproducible source/build and verified remote archive identities with the canonical engineering explanation
+
+**Command:**
+
+~~~sh
+'commit exact source17 archive proof and journal checkpoint'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:10:25.619240+00:00 · **UTC completion:** 2026-11-06T12:10:25.780463+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md", "type": "AssertionError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/02650c697c3f474386352b986b1962f9/terminal.json)
+
+</details>
+
+<details><summary>source17-archive-doc-commit-after-fixture-marker-inspection · SUCCEEDED · 2078ae455c924e3789816a5b89a38a13</summary>
+
+**Why:** Historical journal includes scanner-test header literals, not actual key bodies; preserve evidence and commit only exact verified files
+
+**Command:**
+
+~~~sh
+'commit exact reviewed archive and documentation paths'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:10:59.926187+00:00 · **UTC completion:** 2026-11-06T12:11:01.245087+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/2078ae455c924e3789816a5b89a38a13/commit.json](capture-v10/evidence/actions/2078ae455c924e3789816a5b89a38a13/commit.json) · SHA-256 `65d2c85ca384b2ea67c3dd66c8db55cf1c633c05a1f3fa77e1fb44375d1e3700`
+
+[Machine receipt](capture-v10/evidence/actions/2078ae455c924e3789816a5b89a38a13/terminal.json)
+
+</details>
+
+<details><summary>push-source17-archive-journal-checkpoint · SUCCEEDED · f226229aeb954f54b0535e40cf447877</summary>
+
+**Why:** Keep the authorized branch synchronized with verified archive proof, source/build closure, engineering journal and study sheet
+
+**Command:**
+
+~~~sh
+'git push origin exact current checkpoint'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:11:31.077377+00:00 · **UTC completion:** 2026-11-06T12:11:47.022811+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/f226229aeb954f54b0535e40cf447877/push.json](capture-v10/evidence/actions/f226229aeb954f54b0535e40cf447877/push.json) · SHA-256 `01235096b55954f85c59aa8e61ea78f10d5d10aa016a6144c851d2e6bc0ef0cf`
+
+[Machine receipt](capture-v10/evidence/actions/f226229aeb954f54b0535e40cf447877/terminal.json)
+
+</details>
+
+<details><summary>prepare-source17-finite-metadata-issuer · SUCCEEDED · 35bb2885710842c5bc85268287f783ad</summary>
+
+**Why:** Inactive exact four-path metadata issuer, root review mandatory, no execution.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 prepare-source17-finite-metadata-issuer
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:12:47.317431+00:00 · **UTC completion:** 2026-11-06T12:12:47.321178+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "INACTIVE_METADATA_ISSUER_AST_VALID"
+}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py) · SHA-256 `b2fed0e728d91495e86c3b4eb036908f220f3757a32dbcc92b39a91c0b4a440b`
+
+[Machine receipt](capture-v10/evidence/actions/35bb2885710842c5bc85268287f783ad/terminal.json)
+
+</details>
+
+<details><summary>tighten-source17-metadata-issuer-snapshot · SUCCEEDED · 1455ea1ad9c8493f8097bac85708a899</summary>
+
+**Why:** Bind exact reviewed ledger/index/source/build under publication lock before first metadata mutation.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 tighten-source17-metadata-issuer-snapshot
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:12:59.631064+00:00 · **UTC completion:** 2026-11-06T12:12:59.634646+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "LOCKED_PREFIX_AND_GENERATION_PINNED"
+}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py) · SHA-256 `67f422deac9306cb27a40cd65fd83ea7d4d52caa20edcb2132becaa38399d5a1`
+
+[Machine receipt](capture-v10/evidence/actions/1455ea1ad9c8493f8097bac85708a899/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2c188f12d359430fb6965828a8327926</summary>
+
+**Why:** Derive adoption plan from four actual published creation responses and qualified verification; no AWS mutation or invocation.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/recover_published_receipts.py --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:15:17.028733+00:00 · **UTC completion:** 2026-11-06T12:16:02.974902+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c188f12d359430fb6965828a8327926/terminal.json)
+
+</details>
+
+<details><summary>source17-actual-published-response-adoption-review · SUCCEEDED · c1b3e7b06a784a83a29ce64c8c212874</summary>
+
+**Why:** Record exact immutable creation-response provenance and expected live checks before canonical receipt adoption
+
+**Command:**
+
+~~~sh
+'root review actual four version1 receipts'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:16:21.024958+00:00 · **UTC completion:** 2026-11-06T12:16:21.026996+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-recovery-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-recovery-review-v1.json) · SHA-256 `465477d99e27af65d171f56fc66f35574cf43c139d6ecd37f2a2603dd9fc0602`
+
+[Machine receipt](capture-v10/evidence/actions/c1b3e7b06a784a83a29ce64c8c212874/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7d10c03bae5b4f6b8374f6c0a72f84d3</summary>
+
+**Why:** Adopt exact published creation responses into canonical four-function receipts after fresh live qualified checks; no create/update/invoke.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/recover_published_receipts.py --root . --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-recovery-review-v1.json --review-sha256 465477d99e27af65d171f56fc66f35574cf43c139d6ecd37f2a2603dd9fc0602
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:16:33.917229+00:00 · **UTC completion:** 2026-11-06T12:17:21.207966+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7d10c03bae5b4f6b8374f6c0a72f84d3/terminal.json)
+
+</details>
+
+<details><summary>published-response-canonical-function-recovery · SUCCEEDED · 4511053cebb740b5a48eac7bce6f6d1f</summary>
+
+**Why:** Recover exact immutable published-version receipts after live qualified config/tags validation; no ListVersions permission assumed.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpeP2wbJ/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/recover_published_receipts.py' --root . --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/root-recovery-review-v1.json --review-sha256 465477d99e27af65d171f56fc66f35574cf43c139d6ecd37f2a2603dd9fc0602
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:17:16.312424+00:00 · **UTC completion:** 2026-11-06T12:17:21.167405+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "canonical_generation_index_written": false,
+  "deployment_gate_written": false,
+  "lambda_invoked": false,
+  "status": "FOUR_EXACT_CANONICAL_FUNCTION_RECEIPTS_RECOVERED_INDEX_PENDING"
+}
+```
+
+- [Artifact: evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/1769.json](capture-v10/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/1769.json) · SHA-256 `26f62a39be4a66aacd26f794718fca7be6f64f0db338fc4d2862c1e52da51757`
+- [Artifact: evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/1769-creation-response-adoption.json](capture-v10/evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/1769-creation-response-adoption.json) · SHA-256 `0c3ca1c97fafe073b6049ffd5dc8dae524bc75dadb5b8e9d38a803408938280c`
+- [Artifact: evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/3072.json](capture-v10/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/3072.json) · SHA-256 `64e9b63aab44fb877ea58db00a8c49adeff7b26a114634c83b011d5f3cf45255`
+- [Artifact: evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/3072-creation-response-adoption.json](capture-v10/evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/3072-creation-response-adoption.json) · SHA-256 `1bde236e9d91d39074a50caacce36cadd834e31a7e65223cee4aa81f507bd7f2`
+- [Artifact: evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/6144.json](capture-v10/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/6144.json) · SHA-256 `ae790974b688431b58eaac9c417b333455a3031dcaf6facf2567fdf9caeae303`
+- [Artifact: evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/6144-creation-response-adoption.json](capture-v10/evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/6144-creation-response-adoption.json) · SHA-256 `4b7e30d425b7facd12ec8e885aae7fe76933d5618ca33fa40808f794f5e81087`
+- [Artifact: evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/10240.json](capture-v10/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/10240.json) · SHA-256 `6d4256ab30ed4eae6b7d32a283f099a5a94315b069ea771e302e8e6225181986`
+- [Artifact: evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/10240-creation-response-adoption.json](capture-v10/evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/10240-creation-response-adoption.json) · SHA-256 `c4943315a03d0675af0ec7cfacd47904d7af392235f8d9d8930e8b9b59fb296a`
+
+[Machine receipt](capture-v10/evidence/actions/4511053cebb740b5a48eac7bce6f6d1f/terminal.json)
+
+</details>
+
+<details><summary>deploy · SUCCEEDED · 9d8278ab0c5c4b99a7f6e511c97f1382</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpoeQFhz/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:17:54.755408+00:00 · **UTC completion:** 2026-11-06T12:19:17.742851+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "functions": 4,
+  "telemetry_extension_status": "DEPLOYED"
+}
+```
+
+- [Artifact: evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json](capture-v10/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json) · SHA-256 `ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee`
+- [Artifact: evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/telemetry-layer.json](capture-v10/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/telemetry-layer.json) · SHA-256 `35667ce01d22071b986a522baf59dd20258bd49c313020455fcae43de4a2f504`
+
+[Machine receipt](capture-v10/evidence/actions/9d8278ab0c5c4b99a7f6e511c97f1382/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3e7140e925749928e3231563978404e</summary>
+
+**Why:** Derive four exact source17 native-readiness/restart proposal documents from the actual published deployment index, retaining all historical charges and original cap9 consent; no writes or AWS.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/prepare_metadata_source17.py --root . --source-freeze-sha256 99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084 --build-manifest-sha256 2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee --function-prefix harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75 --reviewed-by root --reviewed-utc 2026-11-06T12:19:36Z
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:19:48.789036+00:00 · **UTC completion:** 2026-11-06T12:19:49.876585+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3e7140e925749928e3231563978404e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac11fc9de6e74f1388e15cd34a34ac63</summary>
+
+**Why:** Independently rederive and validate the exact four-document source17 metadata issuance plan before root review; no metadata writes.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py --root . --proposal evidence/actions/a3e7140e925749928e3231563978404e/command.stdout.log --proposal-sha256 3a85dd010fb869fb7458a651132bc45f182cf972a72e1e67c2e138a003c4a941 --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:20:39.900780+00:00 · **UTC completion:** 2026-11-06T12:20:41.016237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac11fc9de6e74f1388e15cd34a34ac63/terminal.json)
+
+</details>
+
+<details><summary>source17-four-metadata-root-review · SUCCEEDED · 84914566a2be404ba1b6d44eefee3a8a</summary>
+
+**Why:** Review every proposed hash and every preserved prior body against actual new deployment index before exact metadata supersession
+
+**Command:**
+
+~~~sh
+'root review four exact identity-only metadata documents'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:21:13.875660+00:00 · **UTC completion:** 2026-11-06T12:21:13.879442+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-four-metadata-issuance-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-four-metadata-issuance-review-v1.json) · SHA-256 `093e8606efc55fa28d9cee99acf0419c5563e619d535083d297b98c81499dd9f`
+
+[Machine receipt](capture-v10/evidence/actions/84914566a2be404ba1b6d44eefee3a8a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd41516c6cbd47bda13f58b1a10c80c0</summary>
+
+**Why:** Issue only four root-reviewed source17 readiness metadata documents after exact history preservation and verify the actual frozen controller graph; no AWS/query.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py --root . --proposal evidence/actions/a3e7140e925749928e3231563978404e/command.stdout.log --proposal-sha256 3a85dd010fb869fb7458a651132bc45f182cf972a72e1e67c2e138a003c4a941 --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-four-metadata-issuance-review-v1.json --review-sha256 093e8606efc55fa28d9cee99acf0419c5563e619d535083d297b98c81499dd9f
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:21:26.378612+00:00 · **UTC completion:** 2026-11-06T12:21:31.258347+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd41516c6cbd47bda13f58b1a10c80c0/terminal.json)
+
+</details>
+
+<details><summary>source17-root-reviewed-four-metadata-issuance · SUCCEEDED · 32bac8748c9c45e0a9ad56d651bf59f7</summary>
+
+**Why:** Issue only four root-reviewed current-generation metadata documents after exact history preservation, then strict real graph validation; no AWS/query.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpmvuWvB/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/issue_reviewed_metadata_source17.py' --root . --proposal evidence/actions/a3e7140e925749928e3231563978404e/command.stdout.log --proposal-sha256 3a85dd010fb869fb7458a651132bc45f182cf972a72e1e67c2e138a003c4a941 --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-four-metadata-issuance-review-v1.json --review-sha256 093e8606efc55fa28d9cee99acf0419c5563e619d535083d297b98c81499dd9f
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:21:27.481061+00:00 · **UTC completion:** 2026-11-06T12:21:31.242392+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "EXACT_SOURCE17_METADATA_ISSUED_NOT_QUERY_ADMISSION"
+}
+```
+
+- [Artifact: evidence/actions/32bac8748c9c45e0a9ad56d651bf59f7/issued-graph.json](capture-v10/evidence/actions/32bac8748c9c45e0a9ad56d651bf59f7/issued-graph.json) · SHA-256 `b75f825e6cd0198dd5026be57b5ae47f24bb32ecf9e392bdf221ec6fb932b930`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json) · SHA-256 `1c91c948e6a4e98fc785f3f2f216fbe45f4fcc7c23b6b80eaca1262cc1c61b25`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json) · SHA-256 `d8761f15cb9b8e8770214f1e3d19a4cfe3634623a2be5ae10773627873cd30a1`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json) · SHA-256 `310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json) · SHA-256 `96c4acda3c91361e077c7e80e2e0e561020123128224d427d4c62cf928d9b34e`
+
+[Machine receipt](capture-v10/evidence/actions/32bac8748c9c45e0a9ad56d651bf59f7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f64be221ba774eb39e2b246e149a93fe</summary>
+
+**Why:** Inspect exact old551 auditor selector retirement plan for source17 local full-GET bootstrap, without altering policy, charges or dispatching.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/retire_prior_auditor_activation.py --root . --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:21:50.554015+00:00 · **UTC completion:** 2026-11-06T12:21:50.973777+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f64be221ba774eb39e2b246e149a93fe/terminal.json)
+
+</details>
+
+<details><summary>source17-stale-auditor-retirement-root-review · SUCCEEDED · a23f9a7bbb6449eda79e6c6c19effeeb</summary>
+
+**Why:** Retire only stale generation metadata after exact archive preservation, allowing existing strict local bootstrap selector to operate
+
+**Command:**
+
+~~~sh
+'review exact old activation and new verified index'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:22:13.527400+00:00 · **UTC completion:** 2026-11-06T12:22:13.529037+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-stale-auditor-retirement-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-stale-auditor-retirement-review-v1.json) · SHA-256 `ee59be39776d962b39290fda8518752ffac7ecd7761fd1be9a4739ca3b9d7547`
+
+[Machine receipt](capture-v10/evidence/actions/a23f9a7bbb6449eda79e6c6c19effeeb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4eaed28cad58474bb5c5922c3ca80d77</summary>
+
+**Why:** Preserve and retire only exact old551 auditor selector under root review; verify unchanged strict selector requires source17 local bootstrap, no query or AWS.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/retire_prior_auditor_activation.py --root . --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee --retire-stale-activation --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-stale-auditor-retirement-review-v1.json --review-sha256 ee59be39776d962b39290fda8518752ffac7ecd7761fd1be9a4739ca3b9d7547
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:22:24.788727+00:00 · **UTC completion:** 2026-11-06T12:22:25.759906+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4eaed28cad58474bb5c5922c3ca80d77/terminal.json)
+
+</details>
+
+<details><summary>current-generation-auditor-stale-activation-retirement · SUCCEEDED · 3f636b9c54b74469af9601168cde30df</summary>
+
+**Why:** Preserve exact stale-generation activation and return to the existing strict current-generation local bootstrap; no query.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpSAPpj8/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/retire_prior_auditor_activation.py' --root . --deployment-index-sha256 ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee --retire-stale-activation --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1/root-stale-auditor-retirement-review-v1.json --review-sha256 ee59be39776d962b39290fda8518752ffac7ecd7761fd1be9a4739ca3b9d7547
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:22:25.149803+00:00 · **UTC completion:** 2026-11-06T12:22:25.750315+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "lambda_invoked": false,
+  "static_policy_changed": false,
+  "status": "STALE_ACTIVATION_RETIRED_NOT_NEW_ACTIVATION"
+}
+```
+
+- [Artifact: evidence/qualification/current-generation-auditor-bootstrap-v1/history/a56f9756bc9113797d654a041c30857febe5e243c183c37901ac647f329691ac/activation-review-v1.json](capture-v10/evidence/qualification/current-generation-auditor-bootstrap-v1/history/a56f9756bc9113797d654a041c30857febe5e243c183c37901ac647f329691ac/activation-review-v1.json) · SHA-256 `a56f9756bc9113797d654a041c30857febe5e243c183c37901ac647f329691ac`
+- [Artifact: evidence/actions/3f636b9c54b74469af9601168cde30df/rollover-result.json](capture-v10/evidence/actions/3f636b9c54b74469af9601168cde30df/rollover-result.json) · SHA-256 `0f8986c4886566f24dcec56921b9e7963cbb394eeaf249d8b14992a079300a5d`
+
+[Machine receipt](capture-v10/evidence/actions/3f636b9c54b74469af9601168cde30df/terminal.json)
+
+</details>
+
+<details><summary>readiness · STARTED / NO TERMINAL RECEIPT · 649bedd3b64f49e6adf323ced988a828</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp7XgD74/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' readiness --root . --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:22:54.251382+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/649bedd3b64f49e6adf323ced988a828/started.json)
+
+</details>
+
+<details><summary>source17-actual-deployment-readiness-start-journal-study · SUCCEEDED · 381ac3f105aa4dba8cc6d985f2db4d76</summary>
+
+**Why:** Keep journal and study current with verified cloud deployment, preserved historical charges, strict metadata graph and exact remaining work
+
+**Command:**
+
+~~~sh
+'update latest actual deployment and readiness controller state'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:23:26.555608+00:00 · **UTC completion:** 2026-11-06T12:23:26.619789+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/journal-study-deployment-checkpoint.json](capture-v10/evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/journal-study-deployment-checkpoint.json) · SHA-256 `c91b1ede8c2d05fcf88b3729b7b1514f8660a1910ebf1642ab19527aeaa3b679`
+
+[Machine receipt](capture-v10/evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · af1058171b9d42cfbe71d12a81886f8b</summary>
+
+**Why:** inspect current auxiliary/calibration/output role and identity contracts read-only for new generation audit
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib
+paths=[
+"config/campaign.json",
+"python/auxiliary_roles.py",
+"python/worker_roles.py",
+"python/calibration_epoch_runtime.py",
+"python/calibration_epoch_platform.py",
+"python/calibration_epoch_admission.py",
+"python/calibration_epoch_reference_map.py",
+"python/output_fixture_contract.py",
+"python/calibration_epoch_binding.json",
+"python/calibration_epoch_runtime_binding.json",
+"python/calibration_epoch_auditor_contract.json",
+"python/calibration_epoch_auditor_review.json",
+"python/current_generation_archive_auditor_policy.json",
+]
+for name in paths:
+ p=Path(name);print("\\nFILE",name,"exists",p.exists())
+ if not p.exists():continue
+ b=p.read_bytes();print("bytes",len(b),"sha",hashlib.sha256(b).hexdigest())
+ if p.suffix==".json":
+  try:o=json.loads(b)
+  except:print("invalidjson");continue
+  if name=="config/campaign.json":
+   for k,v in o.items():
+    if k in ("campaign_id","attempt_ceiling","blocks","allocations","generation","source","calibration","auxiliary","output"):
+     print(k,json.dumps(v,sort_keys=True)[:8000])
+  else: print(json.dumps(o,sort_keys=True)[:8000])
+ else:
+  lines=b.decode(errors="replace").splitlines()
+  for i,l in enumerate(lines,1):
+   if any(x in l.lower() for x in ("sha256","generation","calibration","auxiliary","output","cell_id","function_prefix","manifest","artifact")):
+    print(f"{i}: {l[:240]}")
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T12:24:39.234376+00:00 · **UTC completion:** 2026-11-06T12:24:39.289537+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/af1058171b9d42cfbe71d12a81886f8b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
