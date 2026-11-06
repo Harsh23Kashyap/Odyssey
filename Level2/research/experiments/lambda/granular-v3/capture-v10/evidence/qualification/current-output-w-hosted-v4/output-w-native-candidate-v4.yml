@@ -1,0 +1,128 @@
+name: Isolated current output W native build and AL2023 functional fixture
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-output-w-native-v4.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: isolated-current-output-w-native
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  build:
+    if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Start monotonic job clock
+        working-directory: .
+        run: python3 -c 'import time,os;open(os.environ["GITHUB_ENV"],"a").write("OUTPUT_W_JOB_START_MONOTONIC="+str(time.monotonic())+"\n")'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/edinburgh-granular-v3-output-w-native-v4.yml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-rebuild-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v9/full_bootstrap_container.py
+      - name: Require exact root-reviewed finite local recipe
+        env:
+          OUTPUT_W_V4_REVIEW_SHA256: ${{ vars.OUTPUT_W_V4_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          test -n "$OUTPUT_W_V4_REVIEW_SHA256"
+          python3 -B evidence/qualification/current-output-w-hosted-v4/hosted_w_driver_v4.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v4/inputs-v4.json --review evidence/qualification/current-output-w-hosted-v4/root-execution-review-v4.json --review-sha256 "$OUTPUT_W_V4_REVIEW_SHA256" --phase build --stage "$RUNNER_TEMP/current-output-w-build"
+      - name: Prepare only reviewed unused ephemeral SDK headroom
+        run: python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py --receipt "$RUNNER_TEMP/output-w-headroom.json"
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: hosted-native-toolchain-41995213269
+          run-id: "41995213269"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/output-w-github-inputs/toolchain
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: native54-packages-42070439729
+          run-id: "42070439729"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/output-w-github-inputs/packages
+      - name: Execute reviewed offline native W build and focused Rust tests
+        env:
+          OUTPUT_W_V4_REVIEW_SHA256: ${{ vars.OUTPUT_W_V4_REVIEW_SHA256 }}
+          OUTPUT_W_READ_EXPIRY_UTC: ${{ vars.OUTPUT_W_READ_EXPIRY_UTC }}
+          OUTPUT_W_GITHUB_INPUTS: ${{ runner.temp }}/output-w-github-inputs
+          OUTPUT_W_SOURCE_READ_URL: ${{ secrets.OUTPUT_W_SOURCE_READ_URL }}
+          OUTPUT_W_IMAGE_READ_URL: ${{ secrets.OUTPUT_W_IMAGE_READ_URL }}
+          OUTPUT_W_PYTHON_OVERLAY_READ_URL: ${{ secrets.OUTPUT_W_PYTHON_OVERLAY_READ_URL }}
+          OUTPUT_W_W1000_READ_URL: ${{ secrets.OUTPUT_W_W1000_READ_URL }}
+          OUTPUT_W_W10000_READ_URL: ${{ secrets.OUTPUT_W_W10000_READ_URL }}
+          OUTPUT_W_W100000_READ_URL: ${{ secrets.OUTPUT_W_W100000_READ_URL }}
+        run: |
+          set -eu
+          set +x
+          python3 -B evidence/qualification/current-output-w-hosted-v4/hosted_w_driver_v4.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v4/inputs-v4.json --review evidence/qualification/current-output-w-hosted-v4/root-execution-review-v4.json --review-sha256 "$OUTPUT_W_V4_REVIEW_SHA256" --phase build --stage "$RUNNER_TEMP/current-output-w-build" --execute
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-output-w-build-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-output-w-build/results
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+  qualify:
+    needs: build
+    if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10' && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Start monotonic job clock
+        working-directory: .
+        run: python3 -c 'import time,os;open(os.environ["GITHUB_ENV"],"a").write("OUTPUT_W_JOB_START_MONOTONIC="+str(time.monotonic())+"\n")'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/edinburgh-granular-v3-output-w-native-v4.yml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-rebuild-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v9/full_bootstrap_container.py
+      - name: Require exact root-reviewed finite local recipe
+        env:
+          OUTPUT_W_V4_REVIEW_SHA256: ${{ vars.OUTPUT_W_V4_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          test -n "$OUTPUT_W_V4_REVIEW_SHA256"
+          python3 -B evidence/qualification/current-output-w-hosted-v4/hosted_w_driver_v4.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v4/inputs-v4.json --review evidence/qualification/current-output-w-hosted-v4/root-execution-review-v4.json --review-sha256 "$OUTPUT_W_V4_REVIEW_SHA256" --phase qualify --stage "$RUNNER_TEMP/current-output-w-qualify"
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: current-output-w-build-${{ github.run_id }}
+          path: ${{ runner.temp }}/output-w-build-artifact
+      - name: Qualify actual new W ELF with exact current helper and launcher
+        env:
+          OUTPUT_W_V4_REVIEW_SHA256: ${{ vars.OUTPUT_W_V4_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          python3 -B evidence/qualification/current-output-w-hosted-v4/hosted_w_driver_v4.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v4/inputs-v4.json --review evidence/qualification/current-output-w-hosted-v4/root-execution-review-v4.json --review-sha256 "$OUTPUT_W_V4_REVIEW_SHA256" --phase qualify --stage "$RUNNER_TEMP/current-output-w-qualify" --build-artifact "$RUNNER_TEMP/output-w-build-artifact" --execute
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-output-w-functional-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-output-w-qualify/results
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
