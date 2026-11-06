@@ -1,0 +1,8 @@
+{
+  "plan_action_id": "6603b013714742b5960314677491df61",
+  "plan_sha256": "7a932946ab43541d0dabe942871ae6cf708e68dbe92d4920de1656d9ee64dd91",
+  "scope": "Recover four canonical per-function receipts only from exact immutable CreateFunction responses plus fresh qualifiedconfig/tags/layer validation; missing ListVersions permission remains missing. No version enumeration, Lambda create/update/delete/invoke, index/gate write, source mutation or budget change. Canonical deploy must subsequently validate and index.",
+  "script_sha256": "cba4cf4fc708c3fa80f83a14db91a6cbd1bbe405da733695811029b1a7a5046f",
+  "status": "ROOT_APPROVED_PUBLISHED_CREATE_RESPONSE_ADOPTION",
+  "tests_action_id": "8a363b5ce9cd4f679e04d643384e5c2a"
+}
