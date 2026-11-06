@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "canonical_build": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+    },
+    "native_parent": {
+      "bytes": 12278,
+      "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    "source_closure": {
+      "bytes": 47051,
+      "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v5-candidate.json",
+      "sha256": "d279a9146af94dd4ff7344ee1f974e9d9998b951919dd9d07a85529fb46f1c03"
+    }
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "query_invoked": false,
+  "reserve_opened": false,
+  "reviewed_by": "root",
+  "schema": "runtime99-build-rekey-v3-input-ref-manifest-v1",
+  "schema_version": 1,
+  "status": "ROOT_REVIEWED_RUNTIME99_BUILD_REKEY_V3_INPUT_REFS",
+  "successor": {
+    "build_candidate": {
+      "bytes": 12278,
+      "path": "Q/runtime99-controller-allowlist-v22/postfreeze-build-candidate-v1.json",
+      "sha256": "ad368d561a38fcb5b78212fb6c65758ce329f2f37dd880b74705fe189d1b9504"
+    },
+    "source_candidate": {
+      "bytes": 16957,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+      "sha256": "73bdd2f990be93582f47e6bb7cbfa0fab1c76ecedb4a730186b57e6432b7d093"
+    },
+    "source_freeze": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+    },
+    "source_review": {
+      "bytes": 13067,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+      "sha256": "37a96fc60af0cb51a9a7a9c73c95921f2c5ebccd76228b36720d6741555f784c"
+    },
+    "strict_source_result": {
+      "bytes": 18920,
+      "path": "Q/runtime99-controller-allowlist-v22/strict-source-transition-result-v1.json",
+      "sha256": "6d1a63d3cba1ab1c5f58d02798480ba1295831bbc5004b95fc1323ff0a8fa8fa"
+    }
+  }
+}

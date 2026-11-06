@@ -1,0 +1,119 @@
+{
+  "actual_native_artifacts": [
+    {
+      "bytes": 29822158,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "role": "worker_package",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "role": "telemetry_layer",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 86187096,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+      "role": "worker_elf",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    {
+      "bytes": 14408488,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+      "role": "helper_elf",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    {
+      "bytes": 23632,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+      "role": "launcher_elf",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  ],
+  "build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-controller-allowlist-v22/postfreeze-build-candidate-v1.json",
+    "sha256": "ad368d561a38fcb5b78212fb6c65758ce329f2f37dd880b74705fe189d1b9504"
+  },
+  "campaign_admission": false,
+  "canonical_predecessor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "fresh_native_build_performed": false,
+  "generation_index_created": false,
+  "input_manifest_ref": {
+    "bytes": 2360,
+    "path": "Q/runtime99-native-build-rekey-v3/root-reviewed-input-refs-v1.json",
+    "sha256": "a007098726f8d61748043ae61d0792353af08d8b398748b502f11b75abc3f648"
+  },
+  "predecessor_closure_ref": {
+    "bytes": 47051,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v5-candidate.json",
+    "sha256": "d279a9146af94dd4ff7344ee1f974e9d9998b951919dd9d07a85529fb46f1c03"
+  },
+  "predecessor_history_destination": "evidence/build/history/manifest.json.8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b.json",
+  "publisher_ref": {
+    "bytes": 26435,
+    "path": "Q/runtime99-native-build-rekey-v3/publish_runtime99_build_rekey_v3_candidate.py",
+    "sha256": "6185ee4491ac1dbf2a834fe999335ae70d9f3b52a96cd6578e83fde477f418b7"
+  },
+  "query_invoked": false,
+  "reserve_opened": false,
+  "review_scope": "Root inspected complete V2-to-V3 diff and publication body. Exact e6be/ad368 successor; preserve canonical8f history and d279 full-readback predecessor closure; rehash five native files and replay strict source gate under lock. No compilation, cloud deployment, index creation, query dispatch or reserve access.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-06T23:14:36.271600+00:00",
+  "runtime_parent_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+    "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "schema": "runtime99-native-preserving-build-rekey-publication-v3",
+  "source_candidate_ref": {
+    "bytes": 16957,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+    "sha256": "73bdd2f990be93582f47e6bb7cbfa0fab1c76ecedb4a730186b57e6432b7d093"
+  },
+  "source_freeze_ref": {
+    "bytes": 15145652,
+    "path": "evidence/source/freeze.json",
+    "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+  },
+  "source_transition_review_ref": {
+    "bytes": 13067,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+    "sha256": "37a96fc60af0cb51a9a7a9c73c95921f2c5ebccd76228b36720d6741555f784c"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_WITH_V22_PREDECESSOR_CLOSURE",
+  "strict_gate_status": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
+  "strict_source_result_ref": {
+    "bytes": 18920,
+    "path": "Q/runtime99-controller-allowlist-v22/strict-source-transition-result-v1.json",
+    "sha256": "6d1a63d3cba1ab1c5f58d02798480ba1295831bbc5004b95fc1323ff0a8fa8fa"
+  },
+  "successor_build_manifest_sha256": "ad368d561a38fcb5b78212fb6c65758ce329f2f37dd880b74705fe189d1b9504",
+  "successor_source_freeze_sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1",
+  "v3_preflight_verifier_ref": {
+    "bytes": 27703,
+    "path": "Q/runtime99-native-build-rekey-v3/prepare_runtime99_build_rekey_v3.py",
+    "sha256": "72a7e3b986f0edbe36918d0411993603b1f20ef88d1e8d23fe6430c00029fe04"
+  }
+}

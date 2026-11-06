@@ -1,0 +1,224 @@
+{
+  "aws_called_during_original_qualification": false,
+  "aws_called_for_preservation": true,
+  "aws_identity": {
+    "account": "356764711652",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1"
+  },
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 4465,
+    "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/candidate-descriptor-v4.json",
+    "sha256": "8ebcf16bf27ce0959c34ab5df7f7d956065158a72971c334a387a51047ca9c4d"
+  },
+  "deletion_performed": false,
+  "deployed_execution": "NOT_EXERCISED",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "full_get_verification": "ALL_FOUR_BODY_BYTES_AND_SHA256_MATCH_MANIFEST",
+  "lambda_invoked": false,
+  "lambda_memory_qualification": false,
+  "manifest_ref": {
+    "bytes": 3435,
+    "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/manifest-v4.json",
+    "sha256": "8a7fd6089fbcc2744b1aea5bef485840f3cfaa36a8340c8e49a6dbb97f477b68"
+  },
+  "object_count": 4,
+  "objects": [
+    {
+      "aws_called": true,
+      "complete_get": {
+        "body_bytes": 47133,
+        "body_sha256": "af6fd55cde72323e5186484a8c50f616b00f682ecf445b451b253cfae4008691",
+        "content_length": 47133,
+        "etag": "\"06114ed34d3a08d256841cfcba61c3fe\"",
+        "http_status": 200,
+        "request_id": "GEDM6QHBPCSXJKTP"
+      },
+      "completed_utc": "2026-11-06T23:07:48.879539+00:00",
+      "conditional_put": {
+        "acknowledged": true,
+        "etag": "\"06114ed34d3a08d256841cfcba61c3fe\"",
+        "http_status": 200,
+        "request_id": "27GF5FQ6Y3GC2167"
+      },
+      "initial_head": {
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "27G18KS9043M7VY0"
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-w-functional-v11/42305368965/af6fd55cde72323e5186484a8c50f616b00f682ecf445b451b253cfae4008691/file-inventory-v1.json",
+      "object_id": "extracted-file-inventory",
+      "progress_ref": {
+        "bytes": 9511,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/progress-v4/extracted-file-inventory.json",
+        "sha256": "c67890fc6174940448ea211c9f430b66c57009d3acbaef61b19eb85d0d8a2a0d"
+      },
+      "request_counts": {
+        "complete_get_attempts": 1,
+        "conditional_put_attempts": 1,
+        "head_attempts": 1
+      },
+      "source_ref": {
+        "bytes": 47133,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/file-inventory-v1.json",
+        "sha256": "af6fd55cde72323e5186484a8c50f616b00f682ecf445b451b253cfae4008691"
+      },
+      "started_utc": "2026-11-06T23:07:45.787448+00:00"
+    },
+    {
+      "aws_called": true,
+      "complete_get": {
+        "body_bytes": 75998994,
+        "body_sha256": "99d64670cf06daaa6ea89bec481cb986acbbec2211c1292e3677a53bb7152164",
+        "content_length": 75998994,
+        "etag": "\"c5b1c6d9370b2f872ed3aa3d314a992c\"",
+        "http_status": 200,
+        "request_id": "KVQ0EPAP7JV0XATH"
+      },
+      "completed_utc": "2026-11-06T23:14:23.995218+00:00",
+      "conditional_put": {
+        "acknowledged": true,
+        "etag": "\"c5b1c6d9370b2f872ed3aa3d314a992c\"",
+        "http_status": 200,
+        "request_id": "7BBCQ3FS50SEKC7D"
+      },
+      "initial_head": {
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "7BB9Y21ATNGVNHKW"
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-w-functional-v11/42305368965/99d64670cf06daaa6ea89bec481cb986acbbec2211c1292e3677a53bb7152164/official-artifact-13546920576.zip",
+      "object_id": "official-artifact-zip",
+      "progress_ref": {
+        "bytes": 9576,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/progress-v4/official-artifact-zip.json",
+        "sha256": "c393141620b93e1fef715e7d0f874261391a7c931f7c06a835e1602e0da4bc51"
+      },
+      "request_counts": {
+        "complete_get_attempts": 1,
+        "conditional_put_attempts": 1,
+        "head_attempts": 1
+      },
+      "source_ref": {
+        "bytes": 75998994,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/official-artifact-13546920576.zip",
+        "sha256": "99d64670cf06daaa6ea89bec481cb986acbbec2211c1292e3677a53bb7152164"
+      },
+      "started_utc": "2026-11-06T23:08:00.456396+00:00"
+    },
+    {
+      "aws_called": true,
+      "complete_get": {
+        "body_bytes": 4158,
+        "body_sha256": "a1561e67268661fceb0081195184ac641d1d772d0979a15d2b97f067f06e885c",
+        "content_length": 4158,
+        "etag": "\"1dad6dae22f3789c59767b2ab8a43353\"",
+        "http_status": 200,
+        "request_id": "DNBQW1M7M3S1Q2DM"
+      },
+      "completed_utc": "2026-11-06T23:07:45.581832+00:00",
+      "conditional_put": {
+        "acknowledged": true,
+        "etag": "\"1dad6dae22f3789c59767b2ab8a43353\"",
+        "http_status": 200,
+        "request_id": "KBVHBQQ1MM66DR7R"
+      },
+      "initial_head": {
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "KBVTY2J5J8BRQ5V7"
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-w-functional-v11/42305368965/a1561e67268661fceb0081195184ac641d1d772d0979a15d2b97f067f06e885c/job-artifact-metadata-v3.json",
+      "object_id": "official-job-artifact-metadata",
+      "progress_ref": {
+        "bytes": 9541,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/progress-v4/official-job-artifact-metadata.json",
+        "sha256": "b3f26f12e936b73fa3f4feaa1bae90a95e40962836483472158c0facfc36667c"
+      },
+      "request_counts": {
+        "complete_get_attempts": 1,
+        "conditional_put_attempts": 1,
+        "head_attempts": 1
+      },
+      "source_ref": {
+        "bytes": 4158,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/job-artifact-metadata-v3.json",
+        "sha256": "a1561e67268661fceb0081195184ac641d1d772d0979a15d2b97f067f06e885c"
+      },
+      "started_utc": "2026-11-06T23:07:41.655929+00:00"
+    },
+    {
+      "aws_called": true,
+      "complete_get": {
+        "body_bytes": 8342,
+        "body_sha256": "eccb4d7805fd87210125332ea8f813d72fed369707069c8053a3490818ea620b",
+        "content_length": 8342,
+        "etag": "\"0ae7737035d74cf118723d91efe0ad4f\"",
+        "http_status": 200,
+        "request_id": "3D5QNGFDR75RGET3"
+      },
+      "completed_utc": "2026-11-06T23:08:00.234601+00:00",
+      "conditional_put": {
+        "acknowledged": true,
+        "etag": "\"0ae7737035d74cf118723d91efe0ad4f\"",
+        "http_status": 200,
+        "request_id": "8PFX8AM6FTBF4QSA"
+      },
+      "initial_head": {
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "ZJTBVZP5B8FAE9F4"
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-w-functional-v11/42305368965/eccb4d7805fd87210125332ea8f813d72fed369707069c8053a3490818ea620b/qualification-outcomes-v1.json",
+      "object_id": "qualification-outcomes",
+      "progress_ref": {
+        "bytes": 9549,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/progress-v4/qualification-outcomes.json",
+        "sha256": "b08013705d782d66d15445f12f9deac0def55324ae0bb41c4153471f49fc2ae4"
+      },
+      "request_counts": {
+        "complete_get_attempts": 1,
+        "conditional_put_attempts": 1,
+        "head_attempts": 1
+      },
+      "source_ref": {
+        "bytes": 8342,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/qualification-outcomes-v1.json",
+        "sha256": "eccb4d7805fd87210125332ea8f813d72fed369707069c8053a3490818ea620b"
+      },
+      "started_utc": "2026-11-06T23:07:49.071909+00:00"
+    }
+  ],
+  "official_run": {
+    "artifact_bytes": 75998994,
+    "artifact_id": 13546920576,
+    "artifact_sha256": "99d64670cf06daaa6ea89bec481cb986acbbec2211c1292e3677a53bb7152164",
+    "head_sha": "62c182648b806b11021abe942f495911d1d269c7",
+    "run_id": 42305368965
+  },
+  "original_qualification_scope": "SUCCESSFUL_LOCAL_W_QUALIFICATION_RAW_NOT_LAMBDA",
+  "performance_claim": false,
+  "request_counts": {
+    "complete_get_attempts": 4,
+    "conditional_put_attempts": 4,
+    "head_attempts": 4,
+    "object_count": 4
+  },
+  "root_review_ref": {
+    "bytes": 5271,
+    "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/root-review-v4.json",
+    "sha256": "156d0794ae7e2cc491c9025c54ec205046e271f133e7b6048b6d6210ec38915d"
+  },
+  "schema": "w-v11-raw-artifact-s3-complete-remote-closure-v1",
+  "status": "FOUR_OBJECTS_FULL_GET_SHA256_VERIFIED_LOCAL_W_QUALIFICATION_RAW_NOT_LAMBDA",
+  "total_bytes": 76058627,
+  "uploader_ref": {
+    "bytes": 28167,
+    "path": "evidence/qualification/current-output-w-functional-42305368965/s3-preservation-candidate-v4/preserve_w_v11_artifacts_v4.py",
+    "sha256": "bebe94e9f4f5c644f6334ea1c709d095bbc07534111d910467893d2ea95529a9"
+  }
+}
