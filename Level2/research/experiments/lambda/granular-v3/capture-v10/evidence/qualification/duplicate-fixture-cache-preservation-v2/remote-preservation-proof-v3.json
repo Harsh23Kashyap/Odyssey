@@ -1,0 +1,275 @@
+{
+  "account": "356764711652",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+  "deletion_performed": false,
+  "identity_rebind_proof_sha256": "2c34ea006ad83105b6777c9422dca818ee755dc715f57953b240c727ef5ee6ef",
+  "lambda_invoked": false,
+  "objects": [
+    {
+      "bytes": 86285416,
+      "canonical_source": {
+        "bytes": 86285416,
+        "ctime_ns": 1793940671443258171,
+        "device": 16777231,
+        "inode": 122373061,
+        "mode": 493,
+        "mtime_ns": 1792948685973034064,
+        "nlink": 1,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-001/binaries/bootstrap",
+        "recovery": "v1",
+        "sha256": "13239533d2d66cd9ce5a1215b3aafb0488618537b12ee944869342afc70dbd1b"
+      },
+      "etag": "\"9be40eec6982d0fba6af3b68c95a3b06\"",
+      "full_get": {
+        "bytes": 86285416,
+        "etag": "\"9be40eec6982d0fba6af3b68c95a3b06\"",
+        "sha256": "13239533d2d66cd9ce5a1215b3aafb0488618537b12ee944869342afc70dbd1b",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/13239533d2d66cd9ce5a1215b3aafb0488618537b12ee944869342afc70dbd1b.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "EyOVM9LWbNnOWhIVs6r7BIhhhTexLulEhpNCr8cNvRs=",
+      "sha256": "13239533d2d66cd9ce5a1215b3aafb0488618537b12ee944869342afc70dbd1b",
+      "source_ref_count": 2,
+      "version_id": null
+    },
+    {
+      "bytes": 86268696,
+      "canonical_source": {
+        "bytes": 86268696,
+        "ctime_ns": 1793940673546435691,
+        "device": 16777231,
+        "inode": 116223544,
+        "mode": 493,
+        "mtime_ns": 1792538042704475431,
+        "nlink": 1,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/bootstrap",
+        "recovery": "v1",
+        "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21"
+      },
+      "etag": "\"640865d6d18a4e355954e0f5b10e14a5\"",
+      "full_get": {
+        "bytes": 86268696,
+        "etag": "\"640865d6d18a4e355954e0f5b10e14a5\"",
+        "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "YpuPK9nb3/uuR77gjP8+z1jE6PHz8YBXXmggqlee2iE=",
+      "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21",
+      "source_ref_count": 2,
+      "version_id": null
+    },
+    {
+      "bytes": 136344576,
+      "canonical_source": {
+        "bytes": 136344576,
+        "ctime_ns": 1793940671430715640,
+        "device": 16777231,
+        "inode": 122370058,
+        "mode": 420,
+        "mtime_ns": 1792948227332990287,
+        "nlink": 1,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/docker-image.tar",
+        "recovery": "v1",
+        "sha256": "6fbd2fb8a2676c5fdd64bc2ea28bb4208fda82dbdf0cbc7280ef59703757d04e"
+      },
+      "etag": "\"e8be6794bd5a971fb18e9d1360787255\"",
+      "full_get": {
+        "bytes": 136344576,
+        "etag": "\"e8be6794bd5a971fb18e9d1360787255\"",
+        "sha256": "6fbd2fb8a2676c5fdd64bc2ea28bb4208fda82dbdf0cbc7280ef59703757d04e",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/6fbd2fb8a2676c5fdd64bc2ea28bb4208fda82dbdf0cbc7280ef59703757d04e.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "b70vuKJnbF/dZLwuoou0II/agtvfDLxygO9ZcDdX0E4=",
+      "sha256": "6fbd2fb8a2676c5fdd64bc2ea28bb4208fda82dbdf0cbc7280ef59703757d04e",
+      "source_ref_count": 1,
+      "version_id": null
+    },
+    {
+      "bytes": 86671160,
+      "canonical_source": {
+        "bytes": 86671160,
+        "ctime_ns": 1793940665915302379,
+        "device": 16777231,
+        "inode": 129088243,
+        "mode": 493,
+        "mtime_ns": 1793400675059598767,
+        "nlink": 1,
+        "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+        "recovery": "v2",
+        "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+      },
+      "etag": "\"fd3f7fd2b9230d9a5f3826a390ab8df9\"",
+      "full_get": {
+        "bytes": 86671160,
+        "etag": "\"fd3f7fd2b9230d9a5f3826a390ab8df9\"",
+        "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "d8iLl2wKAyuwzHOGhj6xisSjO5yhjwi7gPlLl5H2VWQ=",
+      "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564",
+      "source_ref_count": 1,
+      "version_id": null
+    },
+    {
+      "bytes": 86262776,
+      "canonical_source": {
+        "bytes": 86262776,
+        "ctime_ns": 1793940673494525268,
+        "device": 16777231,
+        "inode": 115578146,
+        "mode": 493,
+        "mtime_ns": 1792523410769377520,
+        "nlink": 1,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/bootstrap",
+        "recovery": "v2",
+        "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+      },
+      "etag": "\"f9ad5ae10447a737161a293ae17c3ffe\"",
+      "full_get": {
+        "bytes": 86262776,
+        "etag": "\"f9ad5ae10447a737161a293ae17c3ffe\"",
+        "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "h68qYCWrnK2OTA1W6m5JNTtadeyZhdKeCqg/qV/QrZ0=",
+      "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d",
+      "source_ref_count": 1,
+      "version_id": null
+    },
+    {
+      "bytes": 86264088,
+      "canonical_source": {
+        "bytes": 86264088,
+        "ctime_ns": 1793940673945805866,
+        "device": 16777231,
+        "inode": 115848425,
+        "mode": 493,
+        "mtime_ns": 1792529039260636083,
+        "nlink": 1,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/bootstrap",
+        "recovery": "v2",
+        "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+      },
+      "etag": "\"219694f4dd2a724603a286fee37e5ac3\"",
+      "full_get": {
+        "bytes": 86264088,
+        "etag": "\"219694f4dd2a724603a286fee37e5ac3\"",
+        "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "kEjxZePvuRkZR8cIELftuOgNtyLEX6spVsvtH1Glfe8=",
+      "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def",
+      "source_ref_count": 1,
+      "version_id": null
+    },
+    {
+      "bytes": 86285416,
+      "canonical_source": {
+        "bytes": 86285416,
+        "ctime_ns": 1793940666783273446,
+        "device": 16777231,
+        "inode": 129097043,
+        "mode": 493,
+        "mtime_ns": 1793402455698275872,
+        "nlink": 1,
+        "path": "evidence/qualification/main-fetch-warm-fixture-v1/guest-run-r1/bin/bootstrap",
+        "recovery": "v1",
+        "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159"
+      },
+      "etag": "\"16b305f0d83124871cfe3262927ac0bc\"",
+      "full_get": {
+        "bytes": 86285416,
+        "etag": "\"16b305f0d83124871cfe3262927ac0bc\"",
+        "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "uJbqiotaoT7a+4uT3p4mzgfYutM3MgHm7NWLH4+7gVk=",
+      "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+      "source_ref_count": 2,
+      "version_id": null
+    },
+    {
+      "bytes": 86636472,
+      "canonical_source": {
+        "bytes": 86636472,
+        "ctime_ns": 1793940666748319857,
+        "device": 16777231,
+        "inode": 127611644,
+        "mode": 493,
+        "mtime_ns": 1793205004998867708,
+        "nlink": 1,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/bootstrap",
+        "recovery": "v2",
+        "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+      },
+      "etag": "\"0aab37e5ed7586905c79082e76890c2c\"",
+      "full_get": {
+        "bytes": 86636472,
+        "etag": "\"0aab37e5ed7586905c79082e76890c2c\"",
+        "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "u0ebt/c3HR1m9D+JkCbonkws/e12CBFRW8GcfkP9gi8=",
+      "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+      "source_ref_count": 1,
+      "version_id": null
+    },
+    {
+      "bytes": 86281352,
+      "canonical_source": {
+        "bytes": 86281352,
+        "ctime_ns": 1793940670742721694,
+        "device": 16777231,
+        "inode": 121963107,
+        "mode": 493,
+        "mtime_ns": 1792934851510080078,
+        "nlink": 1,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run001/binaries/bootstrap",
+        "recovery": "v2",
+        "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+      },
+      "etag": "\"f02f53b91e57c6d2499fab459fda2200\"",
+      "full_get": {
+        "bytes": 86281352,
+        "etag": "\"f02f53b91e57c6d2499fab459fda2200\"",
+        "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/duplicate-fixture-cache-recovery-v1-v2/retained-unique-bodies/sha256/e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33.blob",
+      "put_status": "CREATED",
+      "s3_checksum_sha256": "5H2WQp83EhlpYRBF+8ywd4Zo+r2EHWX6aEAmO9onLjM=",
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33",
+      "source_ref_count": 2,
+      "version_id": null
+    }
+  ],
+  "parent_v2_state_sha256": "448329e033b756f3feca459802170846c6639bd774dc3a7094c1bd81cdfa4773",
+  "plan_sha256": "b303c851542afaf61e03bba97e3efb83ca212d759458b5e433b2a01470457b26",
+  "preflight_sha256": "1652cb73a7b944cac4143d0e513b9b8c519923d36dbbdece7e66f556f0223df2",
+  "prior_v2_verified_objects_reused_without_new_get": [
+    "13239533d2d66cd9ce5a1215b3aafb0488618537b12ee944869342afc70dbd1b",
+    "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21"
+  ],
+  "region": "us-west-1",
+  "reserve_access": false,
+  "schema": "duplicate-fixture-retained-body-remote-preservation-v3",
+  "status": "FULL_REMOTE_UNIQUE_BODY_UPLOADS_AND_READBACK_VERIFIED",
+  "unique_body_bytes": 827299952,
+  "unique_body_count": 9
+}

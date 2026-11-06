@@ -1,0 +1,32 @@
+{
+  "approval_sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 1910,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+    "sha256": "bd91f33d6d96418db00feaa0f47de6e5acc6090ce07c7228d8c1db29b8ed5464"
+  },
+  "contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
+  "deployment_identity": {
+    "function_name": "harsh-lambda-granular-v3-r10-g551bea9dfff1-e2a178a2-m10240",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "version": "1"
+  },
+  "generation": {
+    "build_manifest_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g551bea9dfff1-e2a178a2",
+    "source_freeze_sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "generation_index_sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0",
+  "restart_review_ref": {
+    "bytes": 31750,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json",
+    "sha256": "fae4766dbc128d37d74c3ecfa690aa94b2ae8f223ae4325e95411ed18cafb4c3"
+  },
+  "root_review_sha256": "f5460569874dbb4df61c33611904fb0ae144a9cb88a054721e69274475fe68e5",
+  "schema": "readiness-budget-native-epoch-activation-v1",
+  "scientific_qualification_reuse": false,
+  "status": "ACTIVE_FOR_READINESS_EPOCH"
+}

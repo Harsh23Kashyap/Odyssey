@@ -1,0 +1,22 @@
+{
+  "action_id": "51f74a49c2af4eaaaf1571b656f02951",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/duplicate-fixture-cache-preservation-v2/resume_retained_bodies_v3.py",
+    "--resume-v2-prefix",
+    "--expected-v2-plan-sha256",
+    "b303c851542afaf61e03bba97e3efb83ca212d759458b5e433b2a01470457b26",
+    "--expected-v2-preflight-sha256",
+    "1652cb73a7b944cac4143d0e513b9b8c519923d36dbbdece7e66f556f0223df2",
+    "--expected-v2-state-sha256",
+    "448329e033b756f3feca459802170846c6639bd774dc3a7094c1bd81cdfa4773"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793951144272661000,
+  "status": "STARTED",
+  "why": "Resume retained-body preservation from pinned v2 verified prefix after independent current13file identity audit; HEAD/fullGET reconciliation, no local deletion"
+}

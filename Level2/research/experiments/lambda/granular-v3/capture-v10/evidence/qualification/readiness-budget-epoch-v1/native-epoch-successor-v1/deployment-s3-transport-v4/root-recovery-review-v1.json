@@ -1,0 +1,6 @@
+{
+  "plan_sha256": "6a82b43e4cb2813ae39225fab16bdaac3e10a3091ca41f03b60a5cfbdd9bbe7a",
+  "scope": "Adopt only4actualimmutableCreateFunction PublishVersion responses afterlivequalifiedconfig/tags/layer checks; no ListVersions assumption, no invoke.",
+  "script_sha256": "cba4cf4fc708c3fa80f83a14db91a6cbd1bbe405da733695811029b1a7a5046f",
+  "status": "ROOT_APPROVED_PUBLISHED_CREATE_RESPONSE_ADOPTION"
+}

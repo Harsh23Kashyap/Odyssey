@@ -1,0 +1,28 @@
+{
+  "build_manifest_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "lambda_invoked": false,
+  "local_verification": {
+    "bytes": 11804,
+    "path": "local-verification-v3.json",
+    "sha256": "10d2c7d482e8320b40581042baaf59e205927cbd00077cb3527a0f60b45d13ef"
+  },
+  "manifest": {
+    "bytes": 23338,
+    "path": "manifest-v3.json",
+    "sha256": "c255d662ad4f97d978772a1aecabba246a7488b7c6dcfdf064a56d29db82acb3"
+  },
+  "native_recompiled": false,
+  "overlay_body_count": 6,
+  "packet": {
+    "bytes": 9982636,
+    "path": "source-delta-v3.tar.gz",
+    "sha256": "f30d2344f4a4d1196e077374a9928f7876fa526034be5980473274025518d06c"
+  },
+  "raw_bytes": 61242505,
+  "schema": "source-control-composite-delta-descriptor-v3",
+  "source_freeze_sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+  "source_member_count": 46001,
+  "status": "LOCAL_SOURCE16_PACKET_VERIFIED_PENDING_REMOTE_FULL_GET"
+}

@@ -1,0 +1,39 @@
+{
+  "action_id": "8031e682de7641ed948c88013c636235",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "review-current-complete-seed-and-activate-auditor"
+  ],
+  "completed_utc_ns": 1793953323664432000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 363433250,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/d3c5547b650d49fca2ad248b2f27d1c9/auditor-activation-request.json",
+      "sha256": "395f69d05c48c1859a9afb45f1a60afe0e5372e3666c97c6ead4dbccea7a3873"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-generation-auditor-bootstrap-v1/live-auditor-config.json",
+      "sha256": "b098a8a4670a86a081fe26f2b7161f81278859f0932aa809c8a7a16b8f86e0bd"
+    }
+  ],
+  "operation": "activate-current-source16-archive-auditor",
+  "outputs": [
+    {
+      "bytes": 3380,
+      "path": "evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json",
+      "sha256": "a56f9756bc9113797d654a041c30857febe5e243c183c37901ac647f329691ac"
+    },
+    {
+      "bytes": 2853,
+      "path": "evidence/actions/8031e682de7641ed948c88013c636235/verified-remote-session-selection.json",
+      "sha256": "21329a40a0c44f6f335c973db0d338d6afa6243d26d44bd78c7ecc1dda62c235"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793953323298745000,
+  "status": "SUCCEEDED",
+  "why": "Activate only reviewed currentgeneration archiveauditing after actualcorrect/fulltrace/fullarchive/platform/identity seed; preserve oldmetadata, no query/session invocation or maincampaign admission"
+}

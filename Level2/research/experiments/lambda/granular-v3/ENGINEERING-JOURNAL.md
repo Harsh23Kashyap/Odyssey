@@ -2,6 +2,32 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Checkpoint 2026-11-06T08:23:57.372930+00:00
+
+The first actual Lambda query on source551/buildE2 completed successfully: readiness Q3/SF2/10,240 MB/N1, attempt da1848c1-6792-4acf-aeaa-b709477920f0 (295634b0850742e7ad5b442f3e30d1ff). All recorded qualification checks passed: query correctness, complete trace, complete archive, collector S3 capture, platform join, identity, cleanup and benchmark eligibility; qualification_errors is empty. This is a readiness observation, not a completed discovery/confirmation result or a new model accuracy claim.
+
+Strict native restart/cohort/cap validation passed (3f0c87ac86c74865b0c94e043b0f1c2b). The bootstrap used local full verification. After this complete seed, the existing frozen auditor version was inspected live and activation request d3c5547b650d49fca2ad248b2f27d1c9 was derived from the exact seed. Root activation 8031e682de7641ed948c88013c636235 passed the selector as REMOTE_SESSION with main campaign admission still false. No auditor code was changed.
+
+The remaining readiness process is running as `python/campaign.py readiness --limit 79` in the pinned boto3/botocore 1.43.103 environment. Unified execution session 36778 is the current polling handle for this continuation; use the immutable action receipts and ledger as authority across later sessions, not this handle alone. Every dispatch remains subject to actual per-cell, shared and global budgets; the limit is an upper bound rather than a promise to dispatch 79 queries. First-cell cap9, shared231/global15584 and earlier charges remain preserved. Stop or reconcile explicitly on controller refusal; do not blindly reinvoke.
+
+Current source/build remote closure, all nine retained cache bodies, four worker deployment identities and earlier failures remain preserved in the preceding checkpoint and linked action receipts. Remaining work includes completing readiness/stress/overhead admission, calibration and auxiliary capture, discovery, model selection/freeze, current confirmation, opaque reserve collection, final archive/replay/report and exact cleanup. Whole-plan percentage and ETA remain unverified pending qualification.
+
+
+Checkpoint 2026-11-06T08:13:31.023144+00:00
+
+The installed controller correction passed all 758 canonical Python tests (8aea9d79baec4bc18580f4d25d7d62b4). Source freeze 551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0 and exact three-field build rekey e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb are published (3eaf05e1887144bfaba803fbed079bf9, 05635390b9eb4c739566a11cabfeca62). Native binaries/toolchain/test provenance remain unchanged.
+
+The source archive passed full S3 readback in 7a70a9db411d4428a1807825a09113be: 9,642,380 bytes and all 13 outer members verified. Independent composition 47ada4c701954fe3925f2fc6a4e4ae32 proves the verified prior 0d4 map plus six actual changed bodies equals every one of the current 46,001 source entries. Closure Q/source-delta-archive-v3/composite-remote-closure-v3.json has SHA 0f2b58ac2858ef4bc5861fbe4601003ce93265cdcc2c7ef585215946725bddf4. The failed overlarge recursive packet attempt and mistaken verifier tar-member name remain recorded; corrected execution sources are preserved. Earlier archives are inherited through verified references rather than recursively duplicated.
+
+The new telemetry layer and four workers at 1,769, 3,072, 6,144 and 10,240 MB are deployed and verified (7f5ff291e39c42e6a61767e0d8a32da2, 240d77927424497785e984a64748550c, 0e956ca995214fb681a430bffa9695d4, canonical 228f8ad054904310bb72655eb5cf38e8). No query has yet been invoked on this generation.
+
+The real current-index metadata derivation validated all 55 settled readiness dispatches and the exact immutable predecessor (14b892f60f07495fa46256cd3f749a6d). Root issuance 9fc6b209cdee4d60acf5bfabe9d9c2bb activated the previously owner-approved first-cell cap 7 to 9 and successor readiness graph. All other 39 caps, shared 231, global 15,584 and all earlier charges remain unchanged. Strict offline context/cohort/native-proof validation is currently running; dispatch remains gated on its success and the bootstrap selector.
+
+Separate cache preservation is complete: all nine unique retained bodies, 827,299,952 bytes, are remotely preserved and verified (51f74a49c2af4eaaaf1571b656f02951; proof SHA 886325030b5ea8561aafe788a68d705096eca7f15bcd4a0fb5b1a2fbc6eea9f5). Two earlier full-GET proofs were honestly reused and seven bodies verified in this continuation. No local body was deleted. Code and the previous journal/study checkpoint are pushed at d45f707847a5277785c55648dab4f12a7a73d715 and 8d01dbbef42d4288fa655aa88fcf02a82832ad7e.
+
+Readiness, overhead qualification, calibration/auxiliary capture, discovery, fitting/freezing, confirmation, opaque reserve collection, final archive/replay/report and scoped cleanup remain unfinished. No current v3 model accuracy is claimed. Whole-plan percentage and ETA remain unverified.
+
+
 Checkpoint 2026-11-06T07:31:52.753745+00:00
 
 AWS STS verified the renewed session (606b863feaae4c3f9147ff47a8d2eee5). The 0d4/fdc telemetry layer and four versioned workers are deployed and adopted (76333a4ec05e4475bb9ddc413fa664ab, 672978f1f4f049a4bec5263c16f685ef, d129db3dd1a247de8c5e8eb13694306b); none has been invoked. Its full 46,001-row remote source closure passed verification in 7c5c1600f2ed410a8a9c9441488b3950.
@@ -133274,6 +133300,54 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 07e9214f46cb4a9a947e92b405034039 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/07e9214f46cb4a9a947e92b405034039/terminal.json) |
 | 6b4a2ce2ac164826847a1b131649e7a3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b4a2ce2ac164826847a1b131649e7a3/terminal.json) |
 | 82dec7102c5847c8b40a4787b3fb35af | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/82dec7102c5847c8b40a4787b3fb35af/terminal.json) |
+| c59886373cca42d0be5cd929efce5d4f | study-guide-controller-source16 | SUCCEEDED | [receipt](capture-v10/evidence/actions/c59886373cca42d0be5cd929efce5d4f/terminal.json) |
+| 05635390b9eb4c739566a11cabfeca62 | native-readiness-epoch-build-rekey | SUCCEEDED | [receipt](capture-v10/evidence/actions/05635390b9eb4c739566a11cabfeca62/terminal.json) |
+| 35a9d7d1d383462196b46fd27d8ce93f | forecast | SUCCEEDED | [receipt](capture-v10/evidence/actions/35a9d7d1d383462196b46fd27d8ce93f/terminal.json) |
+| 0b146f844a42422a918a08cd9fd71618 | git-push-source16-study-status | SUCCEEDED | [receipt](capture-v10/evidence/actions/0b146f844a42422a918a08cd9fd71618/terminal.json) |
+| 37328f760704477f8d8928df3f0c5f61 | source16-deployment-preconditions | SUCCEEDED | [receipt](capture-v10/evidence/actions/37328f760704477f8d8928df3f0c5f61/terminal.json) |
+| 7fa75ee1818d4f62a0f5137e7ca3e2d8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7fa75ee1818d4f62a0f5137e7ca3e2d8/terminal.json) |
+| 761519f6ce7a464c89a8ba0b1076a23c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/761519f6ce7a464c89a8ba0b1076a23c/terminal.json) |
+| 06e990c396b84b7491ed28e794f41f9d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/06e990c396b84b7491ed28e794f41f9d/terminal.json) |
+| 570bdf0a92d84df98b0f1e2846dbfd7e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/570bdf0a92d84df98b0f1e2846dbfd7e/terminal.json) |
+| 1ae67645a1624dd7b92e229534176fb4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ae67645a1624dd7b92e229534176fb4/terminal.json) |
+| a6560331741d474cae3df41e95bacff0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a6560331741d474cae3df41e95bacff0/terminal.json) |
+| 51f74a49c2af4eaaaf1571b656f02951 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/51f74a49c2af4eaaaf1571b656f02951/terminal.json) |
+| a734cd3255f4429b8991ab73290b967f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a734cd3255f4429b8991ab73290b967f/terminal.json) |
+| 63c3f86d73754f5ebf33f838920b1375 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63c3f86d73754f5ebf33f838920b1375/terminal.json) |
+| dd898b7385574e049c3ac9dbf39af655 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd898b7385574e049c3ac9dbf39af655/terminal.json) |
+| 9a2040fd85854e1c976c5f5441ce72d0 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9a2040fd85854e1c976c5f5441ce72d0/terminal.json) |
+| c024e9e83d474bff8209d4df9a2d253e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c024e9e83d474bff8209d4df9a2d253e/terminal.json) |
+| 455c2ba516784f9abf669144eb4978be | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/455c2ba516784f9abf669144eb4978be/terminal.json) |
+| 3f010229fcba4a96ad9a4f1b3f024f57 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3f010229fcba4a96ad9a4f1b3f024f57/terminal.json) |
+| 57aa53dba67d4ae7b44279493c8c44fe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57aa53dba67d4ae7b44279493c8c44fe/terminal.json) |
+| 6ca7433d4052427bb9409dc25d9c5870 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6ca7433d4052427bb9409dc25d9c5870/terminal.json) |
+| 0131ac9d5535434c959ad1c0a1944b37 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0131ac9d5535434c959ad1c0a1944b37/terminal.json) |
+| 639192cb7bee4cd89b8204bceda1a451 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/639192cb7bee4cd89b8204bceda1a451/terminal.json) |
+| 72c372af9eec43a992fce8044afa0d6f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/72c372af9eec43a992fce8044afa0d6f/terminal.json) |
+| bb828beb7b88408f9c908dae067a0127 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bb828beb7b88408f9c908dae067a0127/terminal.json) |
+| ce85b6c1e84641668a8bfd35e68f8f17 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce85b6c1e84641668a8bfd35e68f8f17/terminal.json) |
+| 76f7f441aa694b6ca7004723f25a100f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/76f7f441aa694b6ca7004723f25a100f/terminal.json) |
+| d76bbfb102a8414a9330069997d76039 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d76bbfb102a8414a9330069997d76039/terminal.json) |
+| aa0039a0381b485db21ae4d73d185c96 | source-archive-inheritance-correction | SUCCEEDED | [receipt](capture-v10/evidence/actions/aa0039a0381b485db21ae4d73d185c96/terminal.json) |
+| e1ac4db657ad4f1895aca2aa42a3ebe6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e1ac4db657ad4f1895aca2aa42a3ebe6/terminal.json) |
+| 1b6ccc6eb6b643138e33ef6655d93f80 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1b6ccc6eb6b643138e33ef6655d93f80/terminal.json) |
+| 8357683f973e4e43b25b3aa32ddead39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8357683f973e4e43b25b3aa32ddead39/terminal.json) |
+| 7a70a9db411d4428a1807825a09113be | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7a70a9db411d4428a1807825a09113be/terminal.json) |
+| 26224bc8c2784a28840b06fd001e5a03 | root-source16-composite-remote-closure | FAILED | [receipt](capture-v10/evidence/actions/26224bc8c2784a28840b06fd001e5a03/terminal.json) |
+| 47ada4c701954fe3925f2fc6a4e4ae32 | root-source16-composite-remote-closure-corrected-member | SUCCEEDED | [receipt](capture-v10/evidence/actions/47ada4c701954fe3925f2fc6a4e4ae32/terminal.json) |
+| 667c6d1a84d846c58f7dc37c2c7376d8 | review-source16-layer-runner | SUCCEEDED | [receipt](capture-v10/evidence/actions/667c6d1a84d846c58f7dc37c2c7376d8/terminal.json) |
+| 7f5ff291e39c42e6a61767e0d8a32da2 | new-qualified-generation-telemetry-layer-deployment | SUCCEEDED | [receipt](capture-v10/evidence/actions/7f5ff291e39c42e6a61767e0d8a32da2/terminal.json) |
+| 5c4b2473304f41ee86a734fa6666f027 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5c4b2473304f41ee86a734fa6666f027/terminal.json) |
+| 7119eaa1e1a341df890a3187cf3e4afb | source16-four-function-creation-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/7119eaa1e1a341df890a3187cf3e4afb/terminal.json) |
+| 240d77927424497785e984a64748550c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/240d77927424497785e984a64748550c/terminal.json) |
+| 43174c5bd96649ce87229332e4e5324e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43174c5bd96649ce87229332e4e5324e/terminal.json) |
+| f79b51b91b084e22b1b4efde0ec86053 | source16-published-response-adoption-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/f79b51b91b084e22b1b4efde0ec86053/terminal.json) |
+| 0e956ca995214fb681a430bffa9695d4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0e956ca995214fb681a430bffa9695d4/terminal.json) |
+| dc42e275b38d4d3e850040d5c67c6241 | published-response-canonical-function-recovery | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc42e275b38d4d3e850040d5c67c6241/terminal.json) |
+| 228f8ad054904310bb72655eb5cf38e8 | deploy | SUCCEEDED | [receipt](capture-v10/evidence/actions/228f8ad054904310bb72655eb5cf38e8/terminal.json) |
+| 14b892f60f07495fa46256cd3f749a6d | current-source16-readiness-metadata-proposal | SUCCEEDED | [receipt](capture-v10/evidence/actions/14b892f60f07495fa46256cd3f749a6d/terminal.json) |
+| 9fc6b209cdee4d60acf5bfabe9d9c2bb | root-issue-source16-readiness-graph | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fc6b209cdee4d60acf5bfabe9d9c2bb/terminal.json) |
+| 3f0c87ac86c74865b0c94e043b0f1c2b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3f0c87ac86c74865b0c94e043b0f1c2b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -482838,6 +482912,1368 @@ python3 -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-success
 
 
 [Machine receipt](capture-v10/evidence/actions/82dec7102c5847c8b40a4787b3fb35af/terminal.json)
+
+</details>
+
+<details><summary>study-guide-controller-source16 · SUCCEEDED · c59886373cca42d0be5cd929efce5d4f</summary>
+
+**Why:** Keep the study guide aligned with tested implementation and distinguish synthetic correctness checks from research results
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 update-study-guide
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:38:23.179871+00:00 · **UTC completion:** 2026-11-06T07:38:23.182274+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/c59886373cca42d0be5cd929efce5d4f/study-update.json](capture-v10/evidence/actions/c59886373cca42d0be5cd929efce5d4f/study-update.json) · SHA-256 `7d445ca60f3fe7d741054ad5684a64092c738c75df244eda2e0e8af9d77b3c74`
+
+[Machine receipt](capture-v10/evidence/actions/c59886373cca42d0be5cd929efce5d4f/terminal.json)
+
+</details>
+
+<details><summary>native-readiness-epoch-build-rekey · SUCCEEDED · 05635390b9eb4c739566a11cabfeca62</summary>
+
+**Why:** Publish only the root-reviewed native readiness epoch build rekey after isolated full-gate verification.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/migration/publish_native_epoch.py' --publish --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:38:27.651154+00:00 · **UTC completion:** 2026-11-06T07:39:03.539817+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "NATIVE_READINESS_EPOCH_REKEYED_NOT_DEPLOYED"
+}
+```
+
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json) · SHA-256 `99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242`
+- [Artifact: evidence/actions/05635390b9eb4c739566a11cabfeca62/native-readiness-epoch-rekey.json](capture-v10/evidence/actions/05635390b9eb4c739566a11cabfeca62/native-readiness-epoch-rekey.json) · SHA-256 `fa3414bb83719908f07cf4156041f284b8b751857d57f5ce8dc1eb6483708549`
+
+[Machine receipt](capture-v10/evidence/actions/05635390b9eb4c739566a11cabfeca62/terminal.json)
+
+</details>
+
+<details><summary>forecast · SUCCEEDED · 35a9d7d1d383462196b46fd27d8ce93f</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpTHzKe6/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' forecast
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:39:15.507961+00:00 · **UTC completion:** 2026-11-06T07:39:24.885666+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "maximum_attempts": 15584,
+  "planned_attempts_if_no_failure": 8292,
+  "status": "FORECAST_ARCHIVED_NO_CLOUD_EXECUTION"
+}
+```
+
+- [Artifact: evidence/sources/pricing/current-head-check.json](capture-v10/evidence/sources/pricing/current-head-check.json) · SHA-256 `c5cdfa5674ee9e5b9e50f16c7bb338e17cc63ea5884f6c7ca5019488a429150f`
+- [Artifact: evidence/budget/launch-forecast.json](capture-v10/evidence/budget/launch-forecast.json) · SHA-256 `efaabfd63a6a972c429d8d7bd7dc3ac351d3f4d41973a72b848afc914d902082`
+
+[Machine receipt](capture-v10/evidence/actions/35a9d7d1d383462196b46fd27d8ce93f/terminal.json)
+
+</details>
+
+<details><summary>git-push-source16-study-status · SUCCEEDED · 0b146f844a42422a918a08cd9fd71618</summary>
+
+**Why:** Keep requested engineering journal and study guide pushed with explicit pending measurement stages
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 push-scoped-docs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:39:39.815690+00:00 · **UTC completion:** 2026-11-06T07:39:44.108132+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0b146f844a42422a918a08cd9fd71618/terminal.json)
+
+</details>
+
+<details><summary>source16-deployment-preconditions · SUCCEEDED · 37328f760704477f8d8928df3f0c5f61</summary>
+
+**Why:** Verify all actual canonical deployment gates for source16 before any resource creation or query
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpR0L0W4/bin/python campaign.launch_preconditions
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:39:52.199734+00:00 · **UTC completion:** 2026-11-06T07:40:27.934700+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/37328f760704477f8d8928df3f0c5f61/preconditions.json](capture-v10/evidence/actions/37328f760704477f8d8928df3f0c5f61/preconditions.json) · SHA-256 `91295decacbef4e1edcd2ac237dfd561ac0ae00b16453c5583a3ffc419191a99`
+
+[Machine receipt](capture-v10/evidence/actions/37328f760704477f8d8928df3f0c5f61/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7fa75ee1818d4f62a0f5137e7ca3e2d8</summary>
+
+**Why:** Root-only dryrun exactindex/nativeepoch/restart/capgraph derivation; normal predecessor immutable and no issuance
+
+**Command:**
+
+~~~sh
+prepare-root-metadata-dryrun-551-e2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:40:52.010608+00:00 · **UTC completion:** 2026-11-06T07:40:52.012354+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/prepare_metadata.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/prepare_metadata.py) · SHA-256 `8bf487939d1612ddbf020ad796a76d90fbd8303a9362916c309cc5902541bcd5`
+
+[Machine receipt](capture-v10/evidence/actions/7fa75ee1818d4f62a0f5137e7ca3e2d8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 761519f6ce7a464c89a8ba0b1076a23c</summary>
+
+**Why:** Optional explicit root review identity/time enter before deterministic graphhashes; preserve prior helper bytes
+
+**Command:**
+
+~~~sh
+bind-root-review-fields-before-metadata-hash-derivation
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:41:12.907703+00:00 · **UTC completion:** 2026-11-06T07:41:12.909258+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/prepare_metadata.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/prepare_metadata.py) · SHA-256 `b9f4612018c6e432a1757f5dcde888ce16291cc81265757bceca7043335934aa`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/history/8bf487939d1612ddbf020ad796a76d90fbd8303a9362916c309cc5902541bcd5/prepare_metadata.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/history/8bf487939d1612ddbf020ad796a76d90fbd8303a9362916c309cc5902541bcd5/prepare_metadata.py) · SHA-256 `8bf487939d1612ddbf020ad796a76d90fbd8303a9362916c309cc5902541bcd5`
+
+[Machine receipt](capture-v10/evidence/actions/761519f6ce7a464c89a8ba0b1076a23c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 06e990c396b84b7491ed28e794f41f9d</summary>
+
+**Why:** Executable realnative/readiness/cohort/capgraph validator for root afterreviewedissuance; no execution/AWS/canonical changes
+
+**Command:**
+
+~~~sh
+prepare-strict-offline-issued-graph-validator
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:42:09.008288+00:00 · **UTC completion:** 2026-11-06T07:42:09.010298+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/validate_issued_graph.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/validate_issued_graph.py) · SHA-256 `3a8e3becc04b8cde388ac167e5530894ce070921c4d914d75c6e2de7451ece29`
+
+[Machine receipt](capture-v10/evidence/actions/06e990c396b84b7491ed28e794f41f9d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 570bdf0a92d84df98b0f1e2846dbfd7e</summary>
+
+**Why:** Read-only audit of v3 resume helper pins and current retained-source stat identities against v2 preflight; no network or source writes
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:43:56.288892+00:00 · **UTC completion:** 2026-11-06T07:43:56.318604+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/570bdf0a92d84df98b0f1e2846dbfd7e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1ae67645a1624dd7b92e229534176fb4</summary>
+
+**Why:** Reconfirm v3 resume helper hash pins and all 13 current source stat identities against v2 preflight; no network or source writes
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:45:13.050226+00:00 · **UTC completion:** 2026-11-06T07:45:13.082460+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1ae67645a1624dd7b92e229534176fb4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a6560331741d474cae3df41e95bacff0</summary>
+
+**Why:** Write inactive source-delta-v3 builder that reuses the verified 7b/8b/0d4 full-readback closure and binds the exact source16 successor.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64,pathlib; p=pathlib.Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/source-delta-archive-v3/build_delta_v3.py"); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(base64.b64decode("IiIiQm91bmRlZCB2MyBzb3VyY2UgZGVsdGEgb3ZlciB0aGUgcmVtb3RlbHkgdmVyaWZpZWQgMGQ0YyBjb21wb3NpdGUuCgpSZXVzZXMgdGhlIHByaW9yIGltbXV0YWJsZSBmdWxsLXJlYWRiYWNrIGNsb3N1cmVzOyBpdCBuZXZlciBkb3dubG9hZHMgdGhlIDQ4NyBNQgpiYXNlIGFyY2hpdmUgYWdhaW4gYW5kIG5ldmVyIHBlcmZvcm1zIGNsb3VkLCBkZXBsb3ltZW50LCBxdWVyeSwgb3Igc291cmNlIHdyaXRlcy4KIiIiCmZyb20gX19mdXR1cmVfXyBpbXBvcnQgYW5ub3RhdGlvbnMKaW1wb3J0IGFyZ3BhcnNlLCBnemlwLCBoYXNobGliLCBpbXBvcnRsaWIudXRpbCwgaW8sIGpzb24sIG9zLCBzdGF0LCB0YXJmaWxlCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKSEVSRT1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50ClJPT1Q9SEVSRS5wYXJlbnRzWzFdClYxPVJPT1QvIlEvc291cmNlLWRlbHRhLWFyY2hpdmUtdjEiClYyPVJPT1QvIlEvc291cmNlLWRlbHRhLWFyY2hpdmUtdjIiClBSRVZfQ0xPU1VSRV9TSEE9IjNmMDBkYjBkOTVkZDc5MzMyZTZjNGExYzQ2NDNiMmU2MjE4ZDQ1NTc4NDA5ZjYxZDYwMDg5NzgzZmUwNDU2YWIiClYyX09VVEVSX1NIQT0iOTA2YTIyYjI2NDNhNTY2M2E3N2Q1ZTNhMjBkZGMzMGZkNzZmMzg5MjRjYjJmNGJkODAyMTYyMjhlODM4NDdiOCIKVjJfUEFDS0VUX1NIQT0iOWIzYWYyNzFhZGJjMThjNWY3NWI4MGMwNjdmMDZlMDBhNjllYWFiM2RlM2Q5MTM4YzU1OGU1YTIwMmUzYmZjOCIKVjJfTUFOSUZFU1RfU0hBPSJhNmYyNTliYTU5ZGRiOWMxZTNkNjk4MDRhMTk0ZGJmNWQyOWQ2MjhiYmQ4ZjI3OWU4ZmY1ZWIzNTU1NzBhMDU0IgpWMl9PVVRFUl9NQU5JRkVTVF9TSEE9ImUwZjFlYjQ5MjgyNzg2Y2I4MzM1MmY5OTRjNzNjNTg3NjE1Y2VlZjAwODkwNGI3NjA3ZmQ0NDFiZDI5NTUzMWEiClYyX09VVEVSX1BST09GX1NIQT0iNWVmMzFmNWQxYjYzMzk0YWFhOTkzNjM0OGYzZTkwMDQ4ZGY0ZjNiYTY1MGEyNTNkY2U5YjkzN2FlNGM0YjA5NiIKVjJfTE9DQUxfQVVESVRfU0hBPSJjMGMzNTc3NDMzYWE3NjUzZjFkY2QwY2U2ZTI1MDBjZTczYzQ3YmRmNWIyZjI3ZWY2YTYzYTQxYmIxNzEwZDFjIgpCQVNFX0ZSRUVaRT0iN2IzMTZjN2QwNGNhMmE3Y2M2YWUxZmU2NTZlYzlhNDE3NmFmZjZjNDgxMTE2YzNlMTRhYjA2ZDg4MzQ4MmU1ZCIKQkFTRV9CVUlMRD0iNGRjZmM3NWUwMzI4Njg1NjhhNzJlMzdmMDQyNDdkYWNiOWM1MmRiOGU5MDYwMmE5YzA4Zjk0ODNlNjcyNWYxNyIKT0xEX0ZSRUVaRT0iMGQ0YzljNjU4MTRmMGJkODEzZGMyYTYyNTA5YWRiM2U2MGJkODc0NzdlMWY2NGEwZmE5ZGFmNzgzYTYxZDg0NyIKT0xEX0JVSUxEPSJmZGMxNGQ1ZmRhMzM4MDA1NTYwZWVhN2U5MWM3NGQ0MDM0Yzk2NjA5ZTM2ZjJiZDdhNTNjNTFlMjY1Yzc4ZWExIgpUQVJHRVRfRlJFRVpFPSI1NTFiZWE5ZGZmZjFiMzJiZGJmZTdmZTE1MzFjYjkwMDlhNDc5N2JjYjQwNTYzODg1OTQ5YzEwNmM1ODhhNGIwIgpUQVJHRVRfQlVJTEQ9ImUyYTE3OGEyM2M3NmI4ODFjZmQ2MDdhMTdjNWE4ZDc0MmVmOWU3MjIyZmY4Yjc5YzViYmQ1YjgzZDE1ZTBjZmIiCkFVVEhPUklUWV9TSEE9IjEyZmVkNWZlYWUzMTFjYmYyZjQ1YTc4YzBlMjljMTU0MWIzMDFhMGEwNmE4ZTE0MGUwNjJmOGE3ZTcyNTAzMjIiClNPVVJDRTE2X0RFQ0lTSU9OPSJldmlkZW5jZS9xdWFsaWZpY2F0aW9uL3JlYWRpbmVzcy1idWRnZXQtZXBvY2gtdjEvbmF0aXZlLWVwb2NoLXN1Y2Nlc3Nvci12MS9jb250cm9sbGVyLWNvbmZpZy1uYXRpdmUtYnJpZGdlLXYxL3Jvb3Qtc291cmNlLXNpeHRlZW4tdjUtZGVjaXNpb24tYXBwcm92ZWQtdjEuanNvbiIKU09VUkNFMTZfTUFOSUZFU1Q9ImV2aWRlbmNlL3F1YWxpZmljYXRpb24vcmVhZGluZXNzLWJ1ZGdldC1lcG9jaC12MS9uYXRpdmUtZXBvY2gtc3VjY2Vzc29yLXYxL2NvbnRyb2xsZXItY29uZmlnLW5hdGl2ZS1icmlkZ2UtdjEvaXNzdWVkLXNvdXJjZS1zaXh0ZWVuLXY1L21hbmlmZXN0Lmpzb24iClNPVVJDRTE2X1RPT0w9ImV2aWRlbmNlL3F1YWxpZmljYXRpb24vcmVhZGluZXNzLWJ1ZGdldC1lcG9jaC12MS9uYXRpdmUtZXBvY2gtc3VjY2Vzc29yLXYxL2NvbnRyb2xsZXItY29uZmlnLW5hdGl2ZS1icmlkZ2UtdjEvc291cmNlX3NpeHRlZW5fdjMucHkiClNPVVJDRTE2X1RPT0xfU0hBPSJkMGJmZmZkYmZkZTE1MmQ0NGI3NDYzMzJhNGRmNDJiZjczOGJhNTBjMjY1YzQ1OTQwMTIwZjdlMDZiYjYyN2Q1IgpFWFBFQ1RFRF9DSEFOR0VEPXsKImNvbmZpZy9tb2RlbC1wcm90b2NvbC5qc29uIiwicHl0aG9uL2NhbXBhaWduLnB5IiwicHl0aG9uL2NvbnRyb2xsZXIucHkiLAoicHl0aG9uL2N1cnJlbnRfbmF0aXZlX3F1YWxpZmljYXRpb25fdHJhbnNpdGlvbi5weSIsCiJweXRob24vaG9zdGVkX25hdGl2ZV9hZG9wdGlvbi9ob3N0ZWRfbmF0aXZlX2Fkb3B0aW9uX2NhbmRpZGF0ZS5weSIsCiJweXRob24vbG9jYWxfbmF0aXZlX3F1YWxpZmljYXRpb25fY29tcGF0aWJpbGl0eS5weSIsCiJweXRob24vbW9kZWxfcHJvZHVjdGlvbl9hZGFwdGVyL2FuYWx5c2lzL21vZGVsLXByb3RvY29sLmpzb24iLAoicHl0aG9uL21vZGVsX3Byb2R1Y3Rpb25fYWRhcHRlci9ydW50aW1lL2FkYXB0ZXItcGlucy5qc29uIiwKInB5dGhvbi9tb2RlbF9wcm9kdWN0aW9uX2FkYXB0ZXIvcnVudGltZS9jb3JlLnB5IiwKInB5dGhvbi9tb2RlbF9wcm9kdWN0aW9uX2FkYXB0ZXIvcnVudGltZS9zY2hlbWE0LnB5IiwicHl0aG9uL21vZGVscy5weSIsCiJweXRob24vcmVhZGluZXNzX2J1ZGdldF9lcG9jaF9hZG1pc3Npb24ucHkiLCJweXRob24vcmVhZGluZXNzX2J1ZGdldF9lcG9jaF9wb2xpY3kucHkiLAoicHl0aG9uL3JlYWRpbmVzc19jZWxsX2NhcF9leHRlbnNpb24ucHkiLCJ0ZXN0cy90ZXN0X3JlYWRpbmVzc19idWRnZXRfZXBvY2hfYWRtaXNzaW9uLnB5IiwKInRlc3RzL3Rlc3RfcmVhZGluZXNzX2J1ZGdldF9lcG9jaF9wb2xpY3kucHkifQoKZGVmIG5lZWQob2ssY29kZSk6CiAgICBpZiBub3Qgb2s6IHJhaXNlIFZhbHVlRXJyb3IoY29kZSkKZGVmIHNoYShiKTogcmV0dXJuIGhhc2hsaWIuc2hhMjU2KGIpLmhleGRpZ2VzdCgpCmRlZiBjYW5vbmljYWxfc2hhKHJvd3MpOgogICAgcmV0dXJuIHNoYShqc29uLmR1bXBzKHJvd3Msc29ydF9rZXlzPVRydWUsc2VwYXJhdG9ycz0oIiwiLCI6IiksZW5zdXJlX2FzY2lpPUZhbHNlKS5lbmNvZGUoKSkKZGVmIHJlYWRfcmVndWxhcihyb290LHJlbCxjYXApOgogICAgcD1QYXRoKHJlbCk7IG5lZWQobm90IHAuaXNfYWJzb2x1dGUoKSBhbmQgIi4uIiBub3QgaW4gcC5wYXJ0cyBhbmQgIlxcIiBub3QgaW4gc3RyKHJlbCksIlVOU0FGRV9QQVRIIikKICAgIGF0PXJvb3QKICAgIGZvciBwYXJ0IGluIHAucGFydHM6CiAgICAgICAgYXQ9YXQvcGFydAogICAgICAgIHN0PWF0LmxzdGF0KCk7IG5lZWQobm90IHN0YXQuU19JU0xOSyhzdC5zdF9tb2RlKSwiU1lNTElOS19QQVRIOiIrc3RyKHJlbCkpCiAgICBzdD1hdC5sc3RhdCgpOyBuZWVkKHN0YXQuU19JU1JFRyhzdC5zdF9tb2RlKSwiUkVHVUxBUl9GSUxFX1JFUVVJUkVEOiIrc3RyKHJlbCkpCiAgICBuZWVkKHN0LnN0X3NpemU8PWNhcCwiRklMRV9UT09fTEFSR0U6IitzdHIocmVsKSk7IHJhdz1hdC5yZWFkX2J5dGVzKCkKICAgIG5lZWQobGVuKHJhdyk9PXN0LnN0X3NpemUsIlNIT1JUX1JFQUQ6IitzdHIocmVsKSkKICAgIHJldHVybiByYXcKZGVmIHJlZihyb290LHJlbCxjYXApOgogICAgcmF3PXJlYWRfcmVndWxhcihyb290LHJlbCxjYXApO3JldHVybiB7InBhdGgiOnN0cihyZWwpLCJieXRlcyI6bGVuKHJhdyksInNoYTI1NiI6c2hhKHJhdyl9LHJhdwpkZWYgbG9hZF9weShuYW1lLHBhdGgpOgogICAgcz1pbXBvcnRsaWIudXRpbC5zcGVjX2Zyb21fZmlsZV9sb2NhdGlvbihuYW1lLHBhdGgpO25lZWQocyBpcyBub3QgTm9uZSBhbmQgcy5sb2FkZXIgaXMgbm90IE5vbmUsIklNUE9SVF9GQUlMRUQiKQogICAgbT1pbXBvcnRsaWIudXRpbC5tb2R1bGVfZnJvbV9zcGVjKHMpO3MubG9hZGVyLmV4ZWNfbW9kdWxlKG0pO3JldHVybiBtCmRlZiB2ZXJpZnlfdGFyX21lbWJlcnMocGFja2V0X3BhdGgsIHJvd3MsIGNvbnRyb2xzKToKICAgIGV4cGVjdGVkPXtyWyJhcmNoaXZlX21lbWJlciJdOnIgZm9yIHIgaW4gcm93c30KICAgIGV4cGVjdGVkLnVwZGF0ZSh7bmFtZTp7ImJ5dGVzIjpsZW4ocmF3KSwic2hhMjU2IjpzaGEocmF3KSwibW9kZSI6bW9kZX0gZm9yIG5hbWUscmF3LG1vZGUgaW4gY29udHJvbHN9KQogICAgd2l0aCB0YXJmaWxlLm9wZW4ocGFja2V0X3BhdGgsInI6Z3oiKSBhcyB0ZjoKICAgICAgICBpbmZvcz10Zi5nZXRtZW1iZXJzKCk7IG5lZWQobGVuKGluZm9zKT09bGVuKGV4cGVjdGVkKSBhbmQge3gubmFtZSBmb3IgeCBpbiBpbmZvc309PXNldChleHBlY3RlZCksIlRBUl9QQVRIU0VUIikKICAgICAgICBib2RpZXM9e30KICAgICAgICBmb3IgaW5mbyBpbiBpbmZvczoKICAgICAgICAgICAgcj1leHBlY3RlZFtpbmZvLm5hbWVdO25lZWQoaW5mby5pc2ZpbGUoKSBhbmQgbm90IGluZm8uaXNzeW0oKSBhbmQgbm90IGluZm8uaXNsbmsoKSwiVEFSX01FTUJFUl9UWVBFIikKICAgICAgICAgICAgYj10Zi5leHRyYWN0ZmlsZShpbmZvKS5yZWFkKHJbImJ5dGVzIl0rMSkKICAgICAgICAgICAgbmVlZChsZW4oYik9PXJbImJ5dGVzIl0gYW5kIHNoYShiKT09clsic2hhMjU2Il0gYW5kIGluZm8ubW9kZT09clsibW9kZSJdLCJUQVJfTUVNQkVSX0lERU5USVRZOiIraW5mby5uYW1lKQogICAgICAgICAgICBpZiBpbmZvLm5hbWUuc3RhcnRzd2l0aCgiY29udHJvbHMvIik6IGJvZGllc1tpbmZvLm5hbWVdPWIKICAgIHJldHVybiBib2RpZXMKCmRlZiB2YWxpZGF0ZV9wcmV2aW91cyhyb290KToKICAgIHByZXZfcmVmLHByZXZfcmF3PXJlZihyb290LCJRL3NvdXJjZS1kZWx0YS1hcmNoaXZlLXYyL2NvbXBvc2l0ZS1yZW1vdGUtY2xvc3VyZS12Mi5qc29uIiw2NTUzNikKICAgIHByZXY9anNvbi5sb2FkcyhwcmV2X3JhdykKICAgIG5lZWQocHJldl9yZWZbInNoYTI1NiJdPT1QUkVWX0NMT1NVUkVfU0hBIGFuZCBwcmV2WyJzdGF0dXMiXT09IkNVUlJFTlRfU09VUkNFX0JVSUxEX0JZVEVTX1BSRVNFUlZFRF9BTkRfVkVSSUZJRURfTk9UX0NBTVBBSUdOX0FETUlTU0lPTiIsIlBSRVZJT1VTX0NMT1NVUkUiKQogICAgbmVlZChwcmV2WyJiYXNlIl1bInNvdXJjZV9mcmVlemVfc2hhMjU2Il09PUJBU0VfRlJFRVpFIGFuZCBwcmV2WyJiYXNlIl1bImJ1aWxkX21hbmlmZXN0X3NoYTI1NiJdPT1CQVNFX0JVSUxELCJCQVNFX0NMT1NVUkVfQklORElORyIpCiAgICBuZWVkKHByZXZbInN1Y2Nlc3NvciJdWyJzb3VyY2VfZnJlZXplIl1bInNoYTI1NiJdPT1PTERfRlJFRVpFIGFuZCBwcmV2WyJzdWNjZXNzb3IiXVsiYnVpbGRfbWFuaWZlc3QiXVsic2hhMjU2Il09PU9MRF9CVUlMRCBhbmQgcHJldlsic3VjY2Vzc29yIl1bInNvdXJjZV9tZW1iZXJfY291bnQiXT09NDYwMDEsIlBSRVZJT1VTX1NVQ0NFU1NPUl9CSU5ESU5HIikKICAgIG5lZWQocHJldlsib3V0ZXJfZnVsbF9nZXQiXVsic2hhMjU2Il09PVYyX09VVEVSX1NIQSBhbmQgcHJldlsib3V0ZXJfZnVsbF9nZXQiXVsiYWxsX21lbWJlcnNfdmVyaWZpZWQiXSBpcyBUcnVlLCJQUkVWSU9VU19PVVRFUl9HRVQiKQogICAgdjI9bG9hZF9weSgic291cmNlX2RlbHRhX3YyX2Zvcl92MyIscm9vdC8iUS9zb3VyY2UtZGVsdGEtYXJjaGl2ZS12Mi9idWlsZF9kZWx0YV92Mi5weSIpCiAgICBwcmlvcj12Mi52ZXJpZnlfYmFzZV9hbmRfdjEoKQogICAgb3V0ZXI9cHJldlsib3V0ZXJfZnVsbF9nZXQiXQogICAgZm9yIHJlbCxrZXkgaW4gKChvdXRlclsiZGVzY3JpcHRvcl9yZWYiXVsicGF0aCJdLCJkZXNjcmlwdG9yIiksKG91dGVyWyJwcm9vZl9yZWYiXVsicGF0aCJdLCJwcm9vZiIpKToKICAgICAgICB3YW50PW91dGVyWyJkZXNjcmlwdG9yX3JlZiIgaWYga2V5PT0iZGVzY3JpcHRvciIgZWxzZSAicHJvb2ZfcmVmIl0KICAgICAgICBycixyYXc9cmVmKHJvb3QscmVsLDY1NTM2KTtuZWVkKHJyWyJzaGEyNTYiXT09d2FudFsic2hhMjU2Il0gYW5kIGxlbihyYXcpPT13YW50WyJieXRlcyJdLCJWMl9PVVRFUl9QUk9PRl9SRUYiKQogICAgb3V0ZXJfbWFuaWZlc3RfcGF0aD0iUS9zb3VyY2UtZGVsdGEtYXJjaGl2ZS12Mi9jb250cm9sLXBhY2tldC12Mi9tYW5pZmVzdC12Ny5qc29uIgogICAgb21yLG9tcmF3PXJlZihyb290LG91dGVyX21hbmlmZXN0X3BhdGgsMioxMDI0KjEwMjQpO25lZWQob21yWyJzaGEyNTYiXT09VjJfT1VURVJfTUFOSUZFU1RfU0hBLCJWMl9PVVRFUl9NQU5JRkVTVCIpCiAgICBvdXRlcl9tYW5pZmVzdD1qc29uLmxvYWRzKG9tcmF3KQogICAgbG9jYWxfcGF0aD0iUS9zb3VyY2UtZGVsdGEtYXJjaGl2ZS12Mi9jb250cm9sLXBhY2tldC12Mi9sb2NhbC1tZW1iZXItYXVkaXQtdjcuanNvbiIKICAgIGxhcixsYXJhdz1yZWYocm9vdCxsb2NhbF9wYXRoLDIqMTAyNCoxMDI0KTtuZWVkKGxhclsic2hhMjU2Il09PVYyX0xPQ0FMX0FVRElUX1NIQSwiVjJfT1VURVJfTE9DQUxfQVVESVQiKQogICAgbG9jYWw9anNvbi5sb2FkcyhsYXJhdyk7bmVlZChsb2NhbFsic3RhdHVzIl09PSJMT0NBTF9BTExfTUVNQkVSU19BTkRfTkVTVEVEX0RFTFRBX1ZFUklGSUVEIiwiVjJfT1VURVJfTE9DQUxfU1RBVFVTIikKICAgIGZvciByb3cgaW4gb3V0ZXJfbWFuaWZlc3RbImZpbGVzIl06CiAgICAgICAgcmF3PXJlYWRfcmVndWxhcihyb290LHJvd1sicGF0aCJdLDgwKjEwMjQqMTAyNCkKICAgICAgICBzdD0ocm9vdC9yb3dbInBhdGgiXSkuc3RhdCgpCiAgICAgICAgbmVlZChsZW4ocmF3KT09cm93WyJieXRlcyJdIGFuZCBzaGEocmF3KT09cm93WyJzaGEyNTYiXSBhbmQgc3RhdC5TX0lNT0RFKHN0LnN0X21vZGUpPT1yb3dbIm1vZGUiXSwiVjJfT1VURVJfRklMRToiK3Jvd1sicGF0aCJdKQogICAgb3V0ZXJfYXJjaGl2ZT1wcmV2WyJvdXRlcl9mdWxsX2dldCJdCiAgICBhcixhcmF3PXJlZihyb290LG91dGVyX21hbmlmZXN0WyJyb290X3JlbGF0aXZlIl1bImFyY2hpdmVfcGF0aCJdLDMyKjEwMjQqMTAyNCkKICAgIG5lZWQoYXJbImJ5dGVzIl09PW91dGVyX2FyY2hpdmVbImJ5dGVzIl0gYW5kIGFyWyJzaGEyNTYiXT09VjJfT1VURVJfU0hBLCJWMl9PVVRFUl9BUkNISVZFIikKICAgIHYybWFuaWZlc3RfcmVmLHYybWFuaWZlc3RfcmF3PXJlZihyb290LCJRL3NvdXJjZS1kZWx0YS1hcmNoaXZlLXYyL3BhY2thZ2UtdjEvbWFuaWZlc3QtdjIuanNvbiIsMjU2KjEwMjQpCiAgICBuZWVkKHYybWFuaWZlc3RfcmVmWyJzaGEyNTYiXT09VjJfTUFOSUZFU1RfU0hBLCJWMl9ERUxUQV9NQU5JRkVTVCIpCiAgICB2bT1qc29uLmxvYWRzKHYybWFuaWZlc3RfcmF3KTtwYWNrZXRfcmVmLHBhY2tldF9yYXc9cmVmKHJvb3QsIlEvc291cmNlLWRlbHRhLWFyY2hpdmUtdjIvcGFja2FnZS12MS9zb3VyY2UtZGVsdGEtdjIudGFyLmd6IiwxNioxMDI0KjEwMjQpCiAgICBuZWVkKHBhY2tldF9yZWZbInNoYTI1NiJdPT1WMl9QQUNLRVRfU0hBIGFuZCBwYWNrZXRfcmVmWyJzaGEyNTYiXT09dm1bInBhY2tldCJdWyJzaGEyNTYiXSwiVjJfREVMVEFfUEFDS0VUIikKICAgIGNvbnRyb2xfcm93cz1bCiAgICAgICAoImNvbnRyb2xzL2V2aWRlbmNlL3NvdXJjZS9mcmVlemUuanNvbiIscmVhZF9yZWd1bGFyKHJvb3QsImV2aWRlbmNlL3NvdXJjZS9vYmplY3RzLyIrT0xEX0ZSRUVaRSwyMCoxMDI0KjEwMjQpLDBvNjQ0KSwKICAgICAgICgiY29udHJvbHMvZXZpZGVuY2UvYnVpbGQvbWFuaWZlc3QuanNvbiIscmVhZF9yZWd1bGFyKHJvb3QsImV2aWRlbmNlL2J1aWxkL29iamVjdHMvIitPTERfQlVJTEQsMioxMDI0KjEwMjQpLDBvNjQ0KV0KICAgIHJvd3M9dm1bIm92ZXJsYXlfbWVtYmVycyJdK3ZtWyJwcm9vZl9tZW1iZXJzIl0KICAgIGJvZGllcz12ZXJpZnlfdGFyX21lbWJlcnMocm9vdC8iUS9zb3VyY2UtZGVsdGEtYXJjaGl2ZS12Mi9wYWNrYWdlLXYxL3NvdXJjZS1kZWx0YS12Mi50YXIuZ3oiLHJvd3MsY29udHJvbF9yb3dzKQogICAgb2xkZnJlZXplPWpzb24ubG9hZHMoYm9kaWVzWyJjb250cm9scy9ldmlkZW5jZS9zb3VyY2UvZnJlZXplLmpzb24iXSkKICAgIG9sZGJ1aWxkPWpzb24ubG9hZHMoYm9kaWVzWyJjb250cm9scy9ldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIl0pCiAgICBuZWVkKHNoYShib2RpZXNbImNvbnRyb2xzL2V2aWRlbmNlL3NvdXJjZS9mcmVlemUuanNvbiJdKT09T0xEX0ZSRUVaRSBhbmQgc2hhKGJvZGllc1siY29udHJvbHMvZXZpZGVuY2UvYnVpbGQvbWFuaWZlc3QuanNvbiJdKT09T0xEX0JVSUxELCJWMl9DT05UUk9MUyIpCiAgICBuZWVkKG9sZGJ1aWxkLmdldCgic291cmNlX2ZyZWV6ZV9zaGEyNTYiKT09T0xEX0ZSRUVaRSwiVjJfQlVJTERfQ09OVFJPTCIpCiAgICBjb21wb3NpdGUsXyxfPXYyLmNvbXBvc2UocHJpb3JbImJhc2Vfcm93cyJdLHByaW9yWyJ2MV9yb3dzIl0sb2xkZnJlZXplWyJhcnRpZmFjdHMiXSxwcmlvclsidjFfbWFuaWZlc3Rfb2JqZWN0Il0pCiAgICByb3dzMD17clsicGF0aCJdOnsiYnl0ZXMiOnJbImJ5dGVzIl0sInNoYTI1NiI6clsic2hhMjU2Il19IGZvciByIGluIG9sZGZyZWV6ZVsiYXJ0aWZhY3RzIl19CiAgICByb3dzYz1beyJwYXRoIjpwLCoqcm93czBbcF19IGZvciBwIGluIHNvcnRlZChyb3dzMCldCiAgICBuZWVkKGNvbXBvc2l0ZT09cm93czAgYW5kIGNhbm9uaWNhbF9zaGEocm93c2MpPT1wcmV2WyJzdWNjZXNzb3IiXVsiY29tcG9zaXRlX3Jvd3Nfc2hhMjU2Il0KICAgICAgICAgYW5kIGxlbihyb3dzYyk9PTQ2MDAxIGFuZCB2bVsic3VjY2Vzc29yIl1bImNvbXBvc2l0ZV9yb3dzX3NoYTI1NiJdPT1jYW5vbmljYWxfc2hhKHJvd3NjKSwiVjJfQ09NUE9TSVRFX01BUCIpCiAgICBuZWVkKHZtWyJzdWNjZXNzb3IiXVsic291cmNlX2ZyZWV6ZV9yZWYiXVsic2hhMjU2Il09PU9MRF9GUkVFWkUgYW5kIHZtWyJzdWNjZXNzb3IiXVsiYnVpbGRfbWFuaWZlc3RfcmVmIl1bInNoYTI1NiJdPT1PTERfQlVJTEQsIlYyX01BTklGRVNUX0NPTlRST0xfQklORElORyIpCiAgICByZXR1cm4geyJwcmlvcl9yb3dzIjpyb3dzMCwicHJpb3JfZnJlZXplIjpib2RpZXNbImNvbnRyb2xzL2V2aWRlbmNlL3NvdXJjZS9mcmVlemUuanNvbiJdLAogICAgICAgICAgICAicHJpb3JfYnVpbGQiOmJvZGllc1siY29udHJvbHMvZXZpZGVuY2UvYnVpbGQvbWFuaWZlc3QuanNvbiJdLAogICAgICAgICAgICAiY2xvc3VyZV9yZWYiOnByZXZfcmVmLCJvdXRlcl9tYW5pZmVzdCI6b21yLCJvdXRlcl9sb2NhbF9hdWRpdCI6bGFyLAogICAgICAgICAgICAib3V0ZXJfYXJjaGl2ZSI6YXIsInYyX21hbmlmZXN0Ijp2Mm1hbmlmZXN0X3JlZiwidjJfcGFja2V0IjpwYWNrZXRfcmVmLAogICAgICAgICAgICAiYmFzZV9yZWZzIjp7azpwcmlvcltrXSBmb3IgayBpbiAoImJhc2VfZGVzY3JpcHRvciIsImJhc2VfbWFuaWZlc3QiLCJiYXNlX3JlbW90ZV9wcm9vZiIpfSwKICAgICAgICAgICAgInYxX3JlZnMiOntrOnByaW9yW2tdIGZvciBrIGluICgidjFfY2xvc3VyZSIsInYxX2RlbHRhX21hbmlmZXN0IiwidjFfZGVsdGFfcGFja2V0IiwidjFfb3V0ZXJfbWFuaWZlc3QiLCJ2MV9vdXRlcl9yZW1vdGVfcHJvb2YiLCJ2MV9vdXRlcl9hcmNoaXZlIil9fQoKZGVmIHZhbGlkYXRlX2N1cnJlbnQocm9vdCxmcmVlemVfcmF3LGJ1aWxkX3Jhdyk6CiAgICBuZWVkKHNoYShmcmVlemVfcmF3KT09VEFSR0VUX0ZSRUVaRSBhbmQgc2hhKGJ1aWxkX3Jhdyk9PVRBUkdFVF9CVUlMRCwiVEFSR0VUX0ZSRUVaRV9PUl9CVUlMRCIpCiAgICBmcmVlemU9anNvbi5sb2FkcyhmcmVlemVfcmF3KTtidWlsZD1qc29uLmxvYWRzKGJ1aWxkX3JhdykKICAgIG5lZWQobGVuKGZyZWV6ZS5nZXQoImFydGlmYWN0cyIsW10pKT09NDYwMDEgYW5kIGZyZWV6ZS5nZXQoInN0YXR1cyIpPT0iRlJPWkVOIiwiVEFSR0VUX0ZSRUVaRV9TSEFQRSIpCiAgICBuZWVkKGJ1aWxkLmdldCgic291cmNlX2ZyZWV6ZV9zaGEyNTYiKT09VEFSR0VUX0ZSRUVaRSwiQlVJTERfRlJFRVpFX0JJTkRJTkciKQogICAgZ2F0ZXBhdGg9cm9vdC8icHl0aG9uL2N1cnJlbnRfbmF0aXZlX3F1YWxpZmljYXRpb25fdHJhbnNpdGlvbi5weSIKICAgIGdhdGU9bG9hZF9weSgiY3VycmVudF9uYXRpdmVfc291cmNlX2dhdGVfZm9yX2RlbHRhX3YzIixnYXRlcGF0aCkKICAgIGFsbG9jPWpzb24ubG9hZHMocmVhZF9yZWd1bGFyKHJvb3QsImNvbmZpZy90ZWxlbWV0cnktYWxsb2NhdGlvbi1jb250cmFjdC12Mi5qc29uIiwyKjEwMjQqMTAyNCkpCiAgICB0cmFuc2l0aW9uPWdhdGUudmVyaWZ5KHJvb3QsYWxsb2MpCiAgICBuZWVkKHRyYW5zaXRpb24uZ2V0KCJzdGF0dXMiKT09IlFVQUxJRklFRF9OQVRJVkVfUkVBRElORVNTX1NPVVJDRV9UUkFOU0lUSU9OIgogICAgICAgICBhbmQgdHJhbnNpdGlvbi5nZXQoImNhbXBhaWduX2FkbWlzc2lvbiIpIGlzIEZhbHNlIGFuZCB0cmFuc2l0aW9uLmdldCgiZGVwbG95bWVudF9hdXRob3JpemVkIikgaXMgRmFsc2UsIk5BVElWRV9UUkFOU0lUSU9OX0dBVEUiKQogICAgZGVjX3JlZixkZWNfcmF3PXJlZihyb290LFNPVVJDRTE2X0RFQ0lTSU9OLDY1NTM2KTtkZWM9anNvbi5sb2FkcyhkZWNfcmF3KQogICAgbWFuaV9yZWYsbWFuaV9yYXc9cmVmKHJvb3QsU09VUkNFMTZfTUFOSUZFU1QsNjU1MzYpO21hbmk9anNvbi5sb2FkcyhtYW5pX3JhdykKICAgIHRvb2xfcmVmLHRvb2xfcmF3PXJlZihyb290LFNPVVJDRTE2X1RPT0wsMTI4KjEwMjQpO25lZWQodG9vbF9yZWZbInNoYTI1NiJdPT1TT1VSQ0UxNl9UT09MX1NIQSwiU09VUkNFMTZfVE9PTCIpCiAgICBuZWVkKGRlY1sic3RhdHVzIl09PSJST09UX1JFVklFV0VEX0lORVJUX1NJWFRFRU5fQ0FOT05JQ0FMX0JSSURHRV9TT1VSQ0UiCiAgICAgICAgIGFuZCBkZWNbImF1dGhvcml0eV9zaGEyNTYiXT09QVVUSE9SSVRZX1NIQQogICAgICAgICBhbmQgZGVjWyJhdXRob3JpdHlfaXNzdWFuY2VfYXV0aG9yaXplZCJdIGlzIFRydWUgYW5kIGRlY1siaW5zdGFsbF9hdXRob3JpemVkIl0gaXMgVHJ1ZQogICAgICAgICBhbmQgZGVjWyJjYXBfYWN0aXZhdGlvbl9hdXRob3JpemVkIl0gaXMgRmFsc2UgYW5kIGRlY1siZGVwbG95bWVudF9hdXRob3JpemVkIl0gaXMgRmFsc2UKICAgICAgICAgYW5kIGRlY1sicXVlcnlfZGlzcGF0Y2hfYXV0aG9yaXplZCJdIGlzIEZhbHNlLCJTT1VSQ0UxNl9ERUNJU0lPTiIpCiAgICBuZWVkKG1hbmlbInN0YXR1cyJdPT0iUk9PVF9JU1NVRURfU0lYVEVFTl9TT1VSQ0VfUElOTkVEX05PVF9JTlNUQUxMRUQiCiAgICAgICAgIGFuZCBtYW5pWyJhdXRob3JpdHlfc2hhMjU2Il09PUFVVEhPUklUWV9TSEEgYW5kIGxlbihtYW5pWyJmaWxlcyJdKT09MTYsIlNPVVJDRTE2X01BTklGRVNUIikKICAgIGF1dGhvcml0eV9wYXRoPWdhdGUuQVVUSE9SSVRZX1BBVEgKICAgIGF1dGhfcmVmLGF1dGhfcmF3PXJlZihyb290LGF1dGhvcml0eV9wYXRoLDEyOCoxMDI0KQogICAgbmVlZChhdXRoX3JlZlsic2hhMjU2Il09PUFVVEhPUklUWV9TSEEgYW5kIGpzb24ubG9hZHMoYXV0aF9yYXcpWyJzdGF0dXMiXT09IlJPT1RfQVBQUk9WRURfTkFUSVZFX1JFQURJTkVTU19FUE9DSF9BVVRIT1JJVFkiLCJTT1VSQ0UxNl9BVVRIT1JJVFkiKQogICAgdGFyZ2V0PXtyWyJwYXRoIl06eyJieXRlcyI6clsiYnl0ZXMiXSwic2hhMjU2IjpyWyJzaGEyNTYiXX0gZm9yIHIgaW4gZnJlZXplWyJhcnRpZmFjdHMiXX0KICAgIHByaW9yPXZhbGlkYXRlX3ByZXZpb3VzKHJvb3QpWyJwcmlvcl9yb3dzIl0KICAgIGNoYW5nZWQ9e3AgZm9yIHAgaW4gcHJpb3Iua2V5cygpJnRhcmdldC5rZXlzKCkgaWYgcHJpb3JbcF0hPXRhcmdldFtwXX0KICAgIGFkZGVkPXNldCh0YXJnZXQpLXNldChwcmlvcik7cmVtb3ZlZD1zZXQocHJpb3IpLXNldCh0YXJnZXQpCiAgICBleHBlY3RlZD17clsicGF0aCJdIGZvciByIGluIG1hbmlbImZpbGVzIl19CiAgICBuZWVkKGNoYW5nZWQ9PWV4cGVjdGVkIGFuZCBsZW4oY2hhbmdlZCk9PTE2IGFuZCBub3QgYWRkZWQgYW5kIG5vdCByZW1vdmVkLCJTT1VSQ0UxNl9ERUxUQV9TRVQiKQogICAgZm9yIHJvdyBpbiBtYW5pWyJmaWxlcyJdOgogICAgICAgIHJlbD1yb3dbInBhdGgiXTtsaXZlPXJlYWRfcmVndWxhcihyb290LHJlbCwyKjEwMjQqMTAyNCk7c3RhZ2VkPXJlYWRfcmVndWxhcihyb290LHJvd1siYWZ0ZXIiXVsicGF0aCJdLDIqMTAyNCoxMDI0KQogICAgICAgIGFjdHVhbD10YXJnZXRbcmVsXQogICAgICAgIG5lZWQobGVuKGxpdmUpPT1yb3dbImFmdGVyIl1bImJ5dGVzIl0gYW5kIHNoYShsaXZlKT09cm93WyJhZnRlciJdWyJzaGEyNTYiXQogICAgICAgICAgICAgYW5kIHN0YWdlZD09bGl2ZSBhbmQgYWN0dWFsPT17ImJ5dGVzIjpsZW4obGl2ZSksInNoYTI1NiI6c2hhKGxpdmUpfSwiU09VUkNFMTZfQk9EWToiK3JlbCkKICAgIHByb29mX3BhdGhzPVtTT1VSQ0UxNl9ERUNJU0lPTixTT1VSQ0UxNl9NQU5JRkVTVCxTT1VSQ0UxNl9UT09MLGF1dGhvcml0eV9wYXRoLAogICAgICAgICAgICAgICAgIGdhdGUuQ0FORElEQVRFX1BBVEgsZ2F0ZS5SRVZJRVdfUEFUSCxnYXRlLlJFQURJTkVTU19DQU5ESURBVEVfUEFUSCwKICAgICAgICAgICAgICAgICBnYXRlLlJFQURJTkVTU19SRVZJRVdfUEFUSCxnYXRlLlJFQURJTkVTU19BQ1RJVkFUSU9OX1BBVEhdCiAgICBwcm9vZnM9W10KICAgIGZvciBwIGluIHByb29mX3BhdGhzOgogICAgICAgIHByLF89cmVmKHJvb3QscCwyKjEwMjQqMTAyNCk7cHJvb2ZzLmFwcGVuZChwcikKICAgIGZvciBuYW1lIGluICgidmVyaWZ5LWxvY2FsIiwiZnJlZXplLXNvdXJjZSIsImJ1aWxkIik6CiAgICAgICAgZ2F0ZV9yYXc9cmVhZF9yZWd1bGFyKHJvb3QsImV2aWRlbmNlL2dhdGVzLyIrbmFtZSsiLmpzb24iLDY1NTM2KTtnPWpzb24ubG9hZHMoZ2F0ZV9yYXcpCiAgICAgICAgdGVybWluYWxfcmF3PXJlYWRfcmVndWxhcihyb290LGdbInJlY2VpcHRfcGF0aCJdLDQqMTAyNCoxMDI0KTt0PWpzb24ubG9hZHModGVybWluYWxfcmF3KQogICAgICAgIG5lZWQoZ1sicmVjZWlwdF9zaGEyNTYiXT09c2hhKHRlcm1pbmFsX3JhdykgYW5kIHQuZ2V0KCJzdGF0dXMiKT09IlNVQ0NFRURFRCIgYW5kIHQuZ2V0KCJleGl0X2NvZGUiKT09MCwiQ0FOT05JQ0FMX0dBVEU6IituYW1lKQogICAgICAgIGlmIG5hbWU9PSJmcmVlemUtc291cmNlIjpuZWVkKGFueSh4LmdldCgicGF0aCIpPT0iZXZpZGVuY2Uvc291cmNlL2ZyZWV6ZS5qc29uIiBhbmQgeC5nZXQoInNoYTI1NiIpPT1UQVJHRVRfRlJFRVpFIGZvciB4IGluIHQuZ2V0KCJvdXRwdXRzIixbXSkpLCJGUkVFWkVfT1VUUFVUIikKICAgICAgICBpZiBuYW1lPT0iYnVpbGQiOm5lZWQoYW55KHguZ2V0KCJwYXRoIik9PSJldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIiBhbmQgeC5nZXQoInNoYTI1NiIpPT1UQVJHRVRfQlVJTEQgZm9yIHggaW4gdC5nZXQoIm91dHB1dHMiLFtdKSksIkJVSUxEX09VVFBVVCIpCiAgICAgICAgZ2F0ZV9yZWY9eyJwYXRoIjoiZXZpZGVuY2UvZ2F0ZXMvIituYW1lKyIuanNvbiIsImJ5dGVzIjpsZW4oZ2F0ZV9yYXcpLCJzaGEyNTYiOnNoYShnYXRlX3Jhdyl9CiAgICAgICAgdGVybV9yZWY9eyJwYXRoIjpnWyJyZWNlaXB0X3BhdGgiXSwiYnl0ZXMiOmxlbih0ZXJtaW5hbF9yYXcpLCJzaGEyNTYiOnNoYSh0ZXJtaW5hbF9yYXcpfQogICAgICAgIHByb29mcy5leHRlbmQoW2dhdGVfcmVmLHRlcm1fcmVmXSkKICAgIHJldHVybiB7InRyYW5zaXRpb25fc3RhdHVzIjp0cmFuc2l0aW9uWyJzdGF0dXMiXSwiY2hhbmdlZF9wYXRocyI6c29ydGVkKGNoYW5nZWQpLAogICAgICAgICAgICAiYWRkZWRfcGF0aHMiOltdLCJyZW1vdmVkX3BhdGhzIjpbXSwicHJvb2ZfcmVmcyI6cHJvb2ZzfQoKZGVmIGFkZF90YXIodGYsbmFtZSxyYXcsbW9kZSk6CiAgICBpbmZvPXRhcmZpbGUuVGFySW5mbyhuYW1lKTtpbmZvLnNpemU9bGVuKHJhdyk7aW5mby5tb2RlPW1vZGU7aW5mby51aWQ9aW5mby5naWQ9MDtpbmZvLnVuYW1lPWluZm8uZ25hbWU9IiI7aW5mby5tdGltZT0wCiAgICB0Zi5hZGRmaWxlKGluZm8saW8uQnl0ZXNJTyhyYXcpKQpkZWYgbWF0ZXJpYWxpemUocm9vdCxvdXRwdXQpOgogICAgcm9vdD1QYXRoKHJvb3QpLnJlc29sdmUoKTtvdXRwdXQ9UGF0aChvdXRwdXQpO291dHB1dD1vdXRwdXQgaWYgb3V0cHV0LmlzX2Fic29sdXRlKCkgZWxzZSByb290L291dHB1dAogICAgbmVlZChvdXRwdXQuaXNfcmVsYXRpdmVfdG8oKHJvb3QvIlEiKS5yZXNvbHZlKCkpLCJPVVRQVVRfT1VUU0lERV9RIikKICAgIG5lZWQobm90IG91dHB1dC5leGlzdHMoKSBhbmQgbm90IG91dHB1dC5pc19zeW1saW5rKCksIk9VVFBVVF9FWElTVFMiKQogICAgcHJldmlvdXM9dmFsaWRhdGVfcHJldmlvdXMocm9vdCkKICAgIGZyZWV6ZV9yZWYsZnJlZXplX3Jhdz1yZWYocm9vdCwiZXZpZGVuY2Uvc291cmNlL2ZyZWV6ZS5qc29uIiwzMioxMDI0KjEwMjQpCiAgICBidWlsZF9yZWYsYnVpbGRfcmF3PXJlZihyb290LCJldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIiwyKjEwMjQqMTAyNCkKICAgIGN1cnJlbnQ9dmFsaWRhdGVfY3VycmVudChyb290LGZyZWV6ZV9yYXcsYnVpbGRfcmF3KQogICAgdGFyZ2V0X3Jvd3M9anNvbi5sb2FkcyhmcmVlemVfcmF3KVsiYXJ0aWZhY3RzIl0KICAgIGNvbXBvc2l0ZT17clsicGF0aCJdOnsiYnl0ZXMiOnJbImJ5dGVzIl0sInNoYTI1NiI6clsic2hhMjU2Il19IGZvciByIGluIHRhcmdldF9yb3dzfQogICAgY29tcG9zaXRlX3Jvd3M9W3sicGF0aCI6cCwqKmNvbXBvc2l0ZVtwXX0gZm9yIHAgaW4gc29ydGVkKGNvbXBvc2l0ZSldCiAgICBuZWVkKGNhbm9uaWNhbF9zaGEoY29tcG9zaXRlX3Jvd3MpPT1jYW5vbmljYWxfc2hhKFt7InBhdGgiOnAsKipjb21wb3NpdGVbcF19IGZvciBwIGluIHNvcnRlZChjb21wb3NpdGUpXSksIkNPTVBPU0lURV9ST1dTIikKICAgIHBheWxvYWQ9W107b3ZlcmxheT1bXQogICAgc291cmNlX2J5X3BhdGg9e3JbInBhdGgiXTpyIGZvciByIGluIHRhcmdldF9yb3dzfQogICAgZm9yIHJlbCBpbiBjdXJyZW50WyJjaGFuZ2VkX3BhdGhzIl06CiAgICAgICAgcmF3PXJlYWRfcmVndWxhcihyb290LHJlbCw0KjEwMjQqMTAyNCk7cm93PXNvdXJjZV9ieV9wYXRoW3JlbF0KICAgICAgICBuZWVkKHJvd1siYnl0ZXMiXT09bGVuKHJhdykgYW5kIHJvd1sic2hhMjU2Il09PXNoYShyYXcpLCJPVkVSTEFZX1NPVVJDRToiK3JlbCkKICAgICAgICBtb2RlPXN0YXQuU19JTU9ERSgocm9vdC9yZWwpLnN0YXQoKS5zdF9tb2RlKTttZW1iZXI9InNvdXJjZS1kZWx0YS8iK3JlbAogICAgICAgIG92ZXJsYXkuYXBwZW5kKHsicGF0aCI6cmVsLCJhcmNoaXZlX21lbWJlciI6bWVtYmVyLCJieXRlcyI6bGVuKHJhdyksInNoYTI1NiI6c2hhKHJhdyksIm1vZGUiOm1vZGV9KQogICAgICAgIHBheWxvYWQuYXBwZW5kKChtZW1iZXIscmF3LG1vZGUpKQogICAgY29udHJvbHM9WygiY29udHJvbHMvZXZpZGVuY2Uvc291cmNlL2ZyZWV6ZS5qc29uIixmcmVlemVfcmF3LDBvNjQ0KSwKICAgICAgICAgICAgICAoImNvbnRyb2xzL2V2aWRlbmNlL2J1aWxkL21hbmlmZXN0Lmpzb24iLGJ1aWxkX3JhdywwbzY0NCldCiAgICBwcm9vZnJlZnM9W3ByZXZpb3VzWyJjbG9zdXJlX3JlZiJdLHByZXZpb3VzWyJvdXRlcl9tYW5pZmVzdCJdLHByZXZpb3VzWyJvdXRlcl9sb2NhbF9hdWRpdCJdLAogICAgICAgICAgICAgICBwcmV2aW91c1sib3V0ZXJfYXJjaGl2ZSJdLHByZXZpb3VzWyJ2Ml9tYW5pZmVzdCJdLHByZXZpb3VzWyJ2Ml9wYWNrZXQiXSwKICAgICAgICAgICAgICAgKnByZXZpb3VzWyJiYXNlX3JlZnMiXS52YWx1ZXMoKSwqcHJldmlvdXNbInYxX3JlZnMiXS52YWx1ZXMoKSwqY3VycmVudFsicHJvb2ZfcmVmcyJdXQogICAgdW5pcXVlPXt4WyJwYXRoIl06eCBmb3IgeCBpbiBwcm9vZnJlZnN9CiAgICBmb3IgcCxyciBpbiBsaXN0KHVuaXF1ZS5pdGVtcygpKToKICAgICAgICByYXc9cmVhZF9yZWd1bGFyKHJvb3QscCwzMioxMDI0KjEwMjQpCiAgICAgICAgbmVlZChsZW4ocmF3KT09cnJbImJ5dGVzIl0gYW5kIHNoYShyYXcpPT1yclsic2hhMjU2Il0sIlBST09GX1JFRjoiK3ApCiAgICAgICAgbW9kZT1zdGF0LlNfSU1PREUoKHJvb3QvcCkuc3RhdCgpLnN0X21vZGUpO21lbWJlcj0icHJvb2ZzLyIrcAogICAgICAgIGNvbnRyb2xzLmFwcGVuZCgobWVtYmVyLHJhdyxtb2RlKSkKICAgIHJhd190b3RhbD1zdW0obGVuKHJhdykgZm9yIF8scmF3LF8gaW4gcGF5bG9hZCtjb250cm9scykKICAgIG5lZWQocmF3X3RvdGFsPD02NCoxMDI0KjEwMjQsIlJBV19QQUNLRVRfQ0FQIikKICAgIG91dHB1dC5ta2RpcihwYXJlbnRzPVRydWUpCiAgICBwYWNrZXRfcGF0aD1vdXRwdXQvInNvdXJjZS1kZWx0YS12My50YXIuZ3oiCiAgICB3aXRoIHBhY2tldF9wYXRoLm9wZW4oInhiIikgYXMgZjoKICAgICAgICB3aXRoIGd6aXAuR3ppcEZpbGUoZmlsZW5hbWU9IiIsbW9kZT0id2IiLGZpbGVvYmo9ZixtdGltZT0wKSBhcyBnejoKICAgICAgICAgICAgd2l0aCB0YXJmaWxlLm9wZW4oZmlsZW9iaj1neixtb2RlPSJ3IikgYXMgdGY6CiAgICAgICAgICAgICAgICBmb3IgbmFtZSxyYXcsbW9kZSBpbiBwYXlsb2FkK2NvbnRyb2xzOmFkZF90YXIodGYsbmFtZSxyYXcsbW9kZSkKICAgIHBhY2tldF9yYXc9cGFja2V0X3BhdGgucmVhZF9ieXRlcygpO25lZWQobGVuKHBhY2tldF9yYXcpPD0zMioxMDI0KjEwMjQsIkNPTVBSRVNTRURfUEFDS0VUX0NBUCIpCiAgICBtZW1iZXJfcm93cz1vdmVybGF5K1t7InBhdGgiOiJldmlkZW5jZS9zb3VyY2UvZnJlZXplLmpzb24iLCJhcmNoaXZlX21lbWJlciI6ImNvbnRyb2xzL2V2aWRlbmNlL3NvdXJjZS9mcmVlemUuanNvbiIsImJ5dGVzIjpsZW4oZnJlZXplX3JhdyksInNoYTI1NiI6c2hhKGZyZWV6ZV9yYXcpLCJtb2RlIjowbzY0NH0sCiAgICAgICAgICAgICAgICAgICAgICAgICB7InBhdGgiOiJldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIiwiYXJjaGl2ZV9tZW1iZXIiOiJjb250cm9scy9ldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIiwiYnl0ZXMiOmxlbihidWlsZF9yYXcpLCJzaGEyNTYiOnNoYShidWlsZF9yYXcpLCJtb2RlIjowbzY0NH1dCiAgICBwcm9vZl9yb3dzPVtdCiAgICBmb3IgbWVtYmVyLHJhdyxtb2RlIGluIGNvbnRyb2xzWzI6XToKICAgICAgICBwcm9vZl9yb3dzLmFwcGVuZCh7ImFyY2hpdmVfbWVtYmVyIjptZW1iZXIsImJ5dGVzIjpsZW4ocmF3KSwic2hhMjU2IjpzaGEocmF3KSwibW9kZSI6bW9kZX0pCiAgICBtYW5pZmVzdD17InNjaGVtYSI6InNvdXJjZS1jb250cm9sLWNvbXBvc2l0ZS1kZWx0YS1tYW5pZmVzdC12MyIsCiAgICAgICJzdGF0dXMiOiJMT0NBTF9TT1VSQ0UxNl9DT01QT1NJVEVfVkVSSUZJRURfUEVORElOR19SRU1PVEVfRlVMTF9HRVQiLAogICAgICAicHJpb3JfY29tcG9zaXRlIjp7InNvdXJjZV9mcmVlemVfc2hhMjU2IjpPTERfRlJFRVpFLCJidWlsZF9tYW5pZmVzdF9zaGEyNTYiOk9MRF9CVUlMRCwKICAgICAgICAgImNsb3N1cmVfcmVmIjpwcmV2aW91c1siY2xvc3VyZV9yZWYiXSwicmVtb3RlX3BhY2tldF9mdWxsX2dldF9yZXVzZWQiOlRydWV9LAogICAgICAiYmFzZSI6eyJzb3VyY2VfZnJlZXplX3NoYTI1NiI6QkFTRV9GUkVFWkUsImJ1aWxkX21hbmlmZXN0X3NoYTI1NiI6QkFTRV9CVUlMRCwKICAgICAgICAgImJhc2VfcmVtb3RlX2Z1bGxfZ2V0X3JldXNlZCI6VHJ1ZSwiYmFzZV9wcm9vZl9yZWYiOnByZXZpb3VzWyJiYXNlX3JlZnMiXVsiYmFzZV9yZW1vdGVfcHJvb2YiXX0sCiAgICAgICJzdWNjZXNzb3IiOnsic291cmNlX2ZyZWV6ZV9yZWYiOmZyZWV6ZV9yZWYsImJ1aWxkX21hbmlmZXN0X3JlZiI6YnVpbGRfcmVmLAogICAgICAgICAic291cmNlX21lbWJlcl9jb3VudCI6bGVuKGNvbXBvc2l0ZV9yb3dzKSwiY29tcG9zaXRlX3Jvd3Nfc2hhMjU2IjpjYW5vbmljYWxfc2hhKGNvbXBvc2l0ZV9yb3dzKX0sCiAgICAgICJjaGFuZ2VkX3BhdGhzIjpjdXJyZW50WyJjaGFuZ2VkX3BhdGhzIl0sImFkZGVkX3BhdGhzIjpbXSwicmVtb3ZlZF9wYXRocyI6W10sCiAgICAgICJvdmVybGF5X3NvdXJjZV9ib2R5X2NvdW50IjpsZW4ob3ZlcmxheSksIm92ZXJsYXlfbWVtYmVycyI6b3ZlcmxheSwicHJvb2ZfbWVtYmVycyI6cHJvb2Zfcm93cywKICAgICAgInByb29mX3JlZnMiOmxpc3QodW5pcXVlLnZhbHVlcygpKSwibWVtYmVyX2NvdW50IjpsZW4obWVtYmVyX3Jvd3MpK2xlbihwcm9vZl9yb3dzKSwKICAgICAgInJhd19ieXRlcyI6cmF3X3RvdGFsLCJwYWNrZXQiOnsicGF0aCI6cGFja2V0X3BhdGgubmFtZSwiYnl0ZXMiOmxlbihwYWNrZXRfcmF3KSwic2hhMjU2IjpzaGEocGFja2V0X3Jhdyl9LAogICAgICAibmF0aXZlX3JlY29tcGlsZWQiOkZhbHNlLCJjYW1wYWlnbl9hZG1pc3Npb24iOkZhbHNlLCJkZXBsb3ltZW50X2F1dGhvcml6ZWQiOkZhbHNlLCJsYW1iZGFfaW52b2tlZCI6RmFsc2V9CiAgICBtcj0oanNvbi5kdW1wcyhtYW5pZmVzdCxzb3J0X2tleXM9VHJ1ZSxpbmRlbnQ9MikrIlxuIikuZW5jb2RlKCk7KG91dHB1dC8ibWFuaWZlc3QtdjMuanNvbiIpLndyaXRlX2J5dGVzKG1yKQogICAgYXVkaXRzPVtdCiAgICByb3dzPXtuOihyYXcsbW9kZSlmb3IgbixyYXcsbW9kZSBpbiBwYXlsb2FkK2NvbnRyb2xzfQogICAgd2l0aCB0YXJmaWxlLm9wZW4ocGFja2V0X3BhdGgsInI6Z3oiKSBhcyB0ZjoKICAgICAgICBpbmZvcz10Zi5nZXRtZW1iZXJzKCk7bmVlZChsZW4oaW5mb3MpPT1sZW4ocm93cykgYW5kIHtpLm5hbWUgZm9yIGkgaW4gaW5mb3N9PT1zZXQocm93cyksIkxPQ0FMX1RBUl9QQVRIU0VUIikKICAgICAgICBmb3IgaSBpbiBpbmZvczoKICAgICAgICAgICAgZXhwZWN0ZWQsbW9kZT1yb3dzW2kubmFtZV07Ym9keT10Zi5leHRyYWN0ZmlsZShpKS5yZWFkKGxlbihleHBlY3RlZCkrMSkKICAgICAgICAgICAgbmVlZChpLmlzZmlsZSgpYW5kIG5vdCBpLmlzc3ltKClhbmQgbm90IGkuaXNsbmsoKWFuZCBsZW4oYm9keSk9PWxlbihleHBlY3RlZCkKICAgICAgICAgICAgICAgICBhbmQgc2hhKGJvZHkpPT1zaGEoZXhwZWN0ZWQpYW5kIGkubW9kZT09bW9kZSwiTE9DQUxfVEFSX01FTUJFUjoiK2kubmFtZSkKICAgICAgICAgICAgYXVkaXRzLmFwcGVuZCh7InBhdGgiOmkubmFtZSwiYnl0ZXMiOmxlbihib2R5KSwibW9kZSI6aS5tb2RlLCJzaGEyNTYiOnNoYShib2R5KX0pCiAgICBsb2NhbD17InNjaGVtYSI6InNvdXJjZS1jb250cm9sLWNvbXBvc2l0ZS1kZWx0YS1sb2NhbC12MyIsInN0YXR1cyI6IkxPQ0FMX1BBQ0tFVF9BTkRfU09VUkNFMTZfTUFQX1ZFUklGSUVEX1BSSU9SX0ZVTExfR0VUX05PVF9SRVBFQVRFRCIsCiAgICAgICJtYW5pZmVzdF9zaGEyNTYiOnNoYShtciksInBhY2tldF9zaGEyNTYiOnNoYShwYWNrZXRfcmF3KSwibWVtYmVyX2NvdW50IjpsZW4oYXVkaXRzKSwibWVtYmVycyI6YXVkaXRzLAogICAgICAic291cmNlX21lbWJlcl9jb3VudCI6bGVuKGNvbXBvc2l0ZV9yb3dzKSwiY29tcG9zaXRlX3Jvd3Nfc2hhMjU2IjpjYW5vbmljYWxfc2hhKGNvbXBvc2l0ZV9yb3dzKSwKICAgICAgInByaW9yX2NvbXBvc2l0ZV9jbG9zdXJlX3NoYTI1NiI6cHJldmlvdXNbImNsb3N1cmVfcmVmIl1bInNoYTI1NiJdLAogICAgICAiYmFzZV9mdWxsX2dldF9yZXBlYXRlZCI6RmFsc2UsImNhbXBhaWduX2FkbWlzc2lvbiI6RmFsc2UsImxhbWJkYV9pbnZva2VkIjpGYWxzZX0KICAgIGxyPShqc29uLmR1bXBzKGxvY2FsLHNvcnRfa2V5cz1UcnVlLGluZGVudD0yKSsiXG4iKS5lbmNvZGUoKTsob3V0cHV0LyJsb2NhbC12ZXJpZmljYXRpb24tdjMuanNvbiIpLndyaXRlX2J5dGVzKGxyKQogICAgZGVzYz17InNjaGVtYSI6InNvdXJjZS1jb250cm9sLWNvbXBvc2l0ZS1kZWx0YS1kZXNjcmlwdG9yLXYzIiwic3RhdHVzIjoiTE9DQUxfU09VUkNFMTZfUEFDS0VUX1ZFUklGSUVEX1BFTkRJTkdfUkVNT1RFX0ZVTExfR0VUIiwKICAgICAgIm1hbmlmZXN0Ijp7InBhdGgiOiJtYW5pZmVzdC12My5qc29uIiwiYnl0ZXMiOmxlbihtciksInNoYTI1NiI6c2hhKG1yKX0sCiAgICAgICJwYWNrZXQiOnsicGF0aCI6cGFja2V0X3BhdGgubmFtZSwiYnl0ZXMiOmxlbihwYWNrZXRfcmF3KSwic2hhMjU2IjpzaGEocGFja2V0X3Jhdyl9LAogICAgICAibG9jYWxfdmVyaWZpY2F0aW9uIjp7InBhdGgiOiJsb2NhbC12ZXJpZmljYXRpb24tdjMuanNvbiIsImJ5dGVzIjpsZW4obHIpLCJzaGEyNTYiOnNoYShscil9LAogICAgICAic291cmNlX2ZyZWV6ZV9zaGEyNTYiOlRBUkdFVF9GUkVFWkUsImJ1aWxkX21hbmlmZXN0X3NoYTI1NiI6VEFSR0VUX0JVSUxELAogICAgICAic291cmNlX21lbWJlcl9jb3VudCI6bGVuKGNvbXBvc2l0ZV9yb3dzKSwib3ZlcmxheV9ib2R5X2NvdW50IjpsZW4ob3ZlcmxheSksInJhd19ieXRlcyI6cmF3X3RvdGFsLAogICAgICAibmF0aXZlX3JlY29tcGlsZWQiOkZhbHNlLCJjYW1wYWlnbl9hZG1pc3Npb24iOkZhbHNlLCJkZXBsb3ltZW50X2F1dGhvcml6ZWQiOkZhbHNlLCJsYW1iZGFfaW52b2tlZCI6RmFsc2V9CiAgICBkcj0oanNvbi5kdW1wcyhkZXNjLHNvcnRfa2V5cz1UcnVlLGluZGVudD0yKSsiXG4iKS5lbmNvZGUoKTsob3V0cHV0LyJkZXNjcmlwdG9yLXYzLmpzb24iKS53cml0ZV9ieXRlcyhkcikKICAgIHJldHVybiB7InN0YXR1cyI6ZGVzY1sic3RhdHVzIl0sImRlc2NyaXB0b3Jfc2hhMjU2IjpzaGEoZHIpLCJwYWNrZXRfc2hhMjU2IjpzaGEocGFja2V0X3JhdyksCiAgICAgICJwYWNrZXRfYnl0ZXMiOmxlbihwYWNrZXRfcmF3KSwibWFuaWZlc3Rfc2hhMjU2IjpzaGEobXIpLCJtZW1iZXJfY291bnQiOmxlbihhdWRpdHMpLAogICAgICAic291cmNlX21lbWJlcl9jb3VudCI6bGVuKGNvbXBvc2l0ZV9yb3dzKSwib3ZlcmxheV9ib2R5X2NvdW50IjpsZW4ob3ZlcmxheSksCiAgICAgICJjaGFuZ2VkX3BhdGhzIjpjdXJyZW50WyJjaGFuZ2VkX3BhdGhzIl0sInByZXZpb3VzX2Nsb3N1cmUiOnByZXZpb3VzWyJjbG9zdXJlX3JlZiJdfQpkZWYgbWFpbigpOgogICAgcD1hcmdwYXJzZS5Bcmd1bWVudFBhcnNlcigpO3AuYWRkX2FyZ3VtZW50KCItLXJvb3QiLHR5cGU9UGF0aCxkZWZhdWx0PVJPT1QpO3AuYWRkX2FyZ3VtZW50KCItLW91dHB1dCIsdHlwZT1QYXRoLGRlZmF1bHQ9UGF0aCgiUS9zb3VyY2UtZGVsdGEtYXJjaGl2ZS12My9wYWNrYWdlLXYxIikpO2E9cC5wYXJzZV9hcmdzKCkKICAgIHByaW50KGpzb24uZHVtcHMobWF0ZXJpYWxpemUoYS5yb290LGEub3V0cHV0KSxzb3J0X2tleXM9VHJ1ZSkpCmlmIF9fbmFtZV9fPT0iX19tYWluX18iOm1haW4oKQo="))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:45:23.367079+00:00 · **UTC completion:** 2026-11-06T07:45:23.392051+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a6560331741d474cae3df41e95bacff0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 51f74a49c2af4eaaaf1571b656f02951</summary>
+
+**Why:** Resume retained-body preservation from pinned v2 verified prefix after independent current13file identity audit; HEAD/fullGET reconciliation, no local deletion
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/duplicate-fixture-cache-preservation-v2/resume_retained_bodies_v3.py --resume-v2-prefix --expected-v2-plan-sha256 b303c851542afaf61e03bba97e3efb83ca212d759458b5e433b2a01470457b26 --expected-v2-preflight-sha256 1652cb73a7b944cac4143d0e513b9b8c519923d36dbbdece7e66f556f0223df2 --expected-v2-state-sha256 448329e033b756f3feca459802170846c6639bd774dc3a7094c1bd81cdfa4773
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:45:44.272661+00:00 · **UTC completion:** 2026-11-06T07:57:20.464666+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/51f74a49c2af4eaaaf1571b656f02951/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a734cd3255f4429b8991ab73290b967f</summary>
+
+**Why:** Correct v3 source-delta builder archive path and avoid duplicate prior-chain validation and copying the large base manifest.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64;exec(compile(base64.b64decode("ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgiL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL1Evc291cmNlLWRlbHRhLWFyY2hpdmUtdjMvYnVpbGRfZGVsdGFfdjMucHkiKQpzPXAucmVhZF90ZXh0KCkKcz1zLnJlcGxhY2UoJ3JlZihyb290LG91dGVyX21hbmlmZXN0WyJyb290X3JlbGF0aXZlIl1bImFyY2hpdmVfcGF0aCJdLDMyKjEwMjQqMTAyNCknLCdyZWYocm9vdCwiUS9zb3VyY2UtZGVsdGEtYXJjaGl2ZS12Mi9jb250cm9sLXBhY2tldC12Mi9jb250cm9sLXBhY2tldC12Ny50YXIuZ3oiLDMyKjEwMjQqMTAyNCknKQpzPXMucmVwbGFjZSgnZGVmIHZhbGlkYXRlX2N1cnJlbnQocm9vdCxmcmVlemVfcmF3LGJ1aWxkX3Jhdyk6JywnZGVmIHZhbGlkYXRlX2N1cnJlbnQocm9vdCxmcmVlemVfcmF3LGJ1aWxkX3Jhdyxwcmlvcl9yb3dzKTonKQpzPXMucmVwbGFjZSgnICAgIHByaW9yPXZhbGlkYXRlX3ByZXZpb3VzKHJvb3QpWyJwcmlvcl9yb3dzIl1cbiAgICBjaGFuZ2VkPXtwIGZvciBwIGluIHByaW9yLmtleXMoKSZ0YXJnZXQua2V5cygpIGlmIHByaW9yW3BdIT10YXJnZXRbcF19XG4gICAgYWRkZWQ9c2V0KHRhcmdldCktc2V0KHByaW9yKTtyZW1vdmVkPXNldChwcmlvciktc2V0KHRhcmdldCknLCcgICAgY2hhbmdlZD17cCBmb3IgcCBpbiBwcmlvcl9yb3dzLmtleXMoKSZ0YXJnZXQua2V5cygpIGlmIHByaW9yX3Jvd3NbcF0hPXRhcmdldFtwXX1cbiAgICBhZGRlZD1zZXQodGFyZ2V0KS1zZXQocHJpb3Jfcm93cyk7cmVtb3ZlZD1zZXQocHJpb3Jfcm93cyktc2V0KHRhcmdldCknKQpzPXMucmVwbGFjZSgnICAgIGN1cnJlbnQ9dmFsaWRhdGVfY3VycmVudChyb290LGZyZWV6ZV9yYXcsYnVpbGRfcmF3KScsJyAgICBjdXJyZW50PXZhbGlkYXRlX2N1cnJlbnQocm9vdCxmcmVlemVfcmF3LGJ1aWxkX3JhdyxwcmV2aW91c1sicHJpb3Jfcm93cyJdKScpCnM9cy5yZXBsYWNlKCcgICAgICAgICAgICAgICAqcHJldmlvdXNbImJhc2VfcmVmcyJdLnZhbHVlcygpLCpwcmV2aW91c1sidjFfcmVmcyJdLnZhbHVlcygpLCpjdXJyZW50WyJwcm9vZl9yZWZzIl1dJywnICAgICAgICAgICAgICAgcHJldmlvdXNbImJhc2VfcmVmcyJdWyJiYXNlX2Rlc2NyaXB0b3IiXSxwcmV2aW91c1siYmFzZV9yZWZzIl1bImJhc2VfcmVtb3RlX3Byb29mIl0sXG4gICAgICAgICAgICAgICAqcHJldmlvdXNbInYxX3JlZnMiXS52YWx1ZXMoKSwqY3VycmVudFsicHJvb2ZfcmVmcyJdXScpCnAud3JpdGVfdGV4dChzKQpwcmludChsZW4ocykpCg=="),"<patch-source-delta-v3>","exec"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:46:32.695187+00:00 · **UTC completion:** 2026-11-06T07:46:32.721317+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a734cd3255f4429b8991ab73290b967f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63c3f86d73754f5ebf33f838920b1375</summary>
+
+**Why:** Syntax-check and hash the v3 source-delta builder before local materialization.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import ast,hashlib,pathlib; p=pathlib.Path("Q/source-delta-archive-v3/build_delta_v3.py"); b=p.read_bytes(); ast.parse(b); print(len(b),hashlib.sha256(b).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:46:45.255157+00:00 · **UTC completion:** 2026-11-06T07:46:45.283124+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63c3f86d73754f5ebf33f838920b1375/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd898b7385574e049c3ac9dbf39af655</summary>
+
+**Why:** Correct v3 verifier to hash the preserved 0d4 controls directly from the verified inner delta tar instead of assuming nonexistent CAS paths.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64;exec(compile(base64.b64decode("ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgiL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL1Evc291cmNlLWRlbHRhLWFyY2hpdmUtdjMvYnVpbGRfZGVsdGFfdjMucHkiKQpzPXAucmVhZF90ZXh0KCkKb2xkPScnJyAgICBjb250cm9sX3Jvd3M9WwogICAgICAgKCJjb250cm9scy9ldmlkZW5jZS9zb3VyY2UvZnJlZXplLmpzb24iLHJlYWRfcmVndWxhcihyb290LCJldmlkZW5jZS9zb3VyY2Uvb2JqZWN0cy8iK09MRF9GUkVFWkUsMjAqMTAyNCoxMDI0KSwwbzY0NCksCiAgICAgICAoImNvbnRyb2xzL2V2aWRlbmNlL2J1aWxkL21hbmlmZXN0Lmpzb24iLHJlYWRfcmVndWxhcihyb290LCJldmlkZW5jZS9idWlsZC9vYmplY3RzLyIrT0xEX0JVSUxELDIqMTAyNCoxMDI0KSwwbzY0NCldCiAgICByb3dzPXZtWyJvdmVybGF5X21lbWJlcnMiXSt2bVsicHJvb2ZfbWVtYmVycyJdCiAgICBib2RpZXM9dmVyaWZ5X3Rhcl9tZW1iZXJzKHJvb3QvIlEvc291cmNlLWRlbHRhLWFyY2hpdmUtdjIvcGFja2FnZS12MS9zb3VyY2UtZGVsdGEtdjIudGFyLmd6Iixyb3dzLGNvbnRyb2xfcm93cykKJycnCm5ldz0nJycgICAgcm93cz12bVsib3ZlcmxheV9tZW1iZXJzIl0rdm1bInByb29mX21lbWJlcnMiXQogICAgZXhwZWN0ZWQ9e3JbImFyY2hpdmVfbWVtYmVyIl06ciBmb3IgciBpbiByb3dzfQogICAgY29udHJvbF9uYW1lcz17ImNvbnRyb2xzL2V2aWRlbmNlL3NvdXJjZS9mcmVlemUuanNvbiIsImNvbnRyb2xzL2V2aWRlbmNlL2J1aWxkL21hbmlmZXN0Lmpzb24ifQogICAgYm9kaWVzPXt9CiAgICB3aXRoIHRhcmZpbGUub3Blbihyb290LyJRL3NvdXJjZS1kZWx0YS1hcmNoaXZlLXYyL3BhY2thZ2UtdjEvc291cmNlLWRlbHRhLXYyLnRhci5neiIsInI6Z3oiKSBhcyB0ZjoKICAgICAgICBpbmZvcz10Zi5nZXRtZW1iZXJzKCkKICAgICAgICBuZWVkKGxlbihpbmZvcyk9PWxlbihleHBlY3RlZCkrbGVuKGNvbnRyb2xfbmFtZXMpCiAgICAgICAgICAgICBhbmQge2kubmFtZSBmb3IgaSBpbiBpbmZvc309PXNldChleHBlY3RlZCl8Y29udHJvbF9uYW1lcywiVjJfREVMVEFfUEFUSFNFVCIpCiAgICAgICAgZm9yIGluZm8gaW4gaW5mb3M6CiAgICAgICAgICAgIG5lZWQoaW5mby5pc2ZpbGUoKSBhbmQgbm90IGluZm8uaXNzeW0oKSBhbmQgbm90IGluZm8uaXNsbmsoKSwiVjJfREVMVEFfTUVNQkVSX1RZUEUiKQogICAgICAgICAgICBpZiBpbmZvLm5hbWUgaW4gY29udHJvbF9uYW1lczoKICAgICAgICAgICAgICAgIGNhcD0yMCoxMDI0KjEwMjQgaWYgaW5mby5uYW1lLmVuZHN3aXRoKCJmcmVlemUuanNvbiIpIGVsc2UgMioxMDI0KjEwMjQKICAgICAgICAgICAgICAgIG5lZWQoaW5mby5tb2RlPT0wbzY0NCBhbmQgaW5mby5zaXplPD1jYXAsIlYyX0RFTFRBX0NPTlRST0xfTU9ERV9PUl9TSVpFIikKICAgICAgICAgICAgICAgIGJvZHk9dGYuZXh0cmFjdGZpbGUoaW5mbykucmVhZChpbmZvLnNpemUrMSkKICAgICAgICAgICAgICAgIHJlcXVpcmVkPU9MRF9GUkVFWkUgaWYgaW5mby5uYW1lLmVuZHN3aXRoKCJmcmVlemUuanNvbiIpIGVsc2UgT0xEX0JVSUxECiAgICAgICAgICAgICAgICBuZWVkKGxlbihib2R5KT09aW5mby5zaXplIGFuZCBzaGEoYm9keSk9PXJlcXVpcmVkLCJWMl9ERUxUQV9DT05UUk9MX1NIQSIpCiAgICAgICAgICAgICAgICBib2RpZXNbaW5mby5uYW1lXT1ib2R5CiAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICByb3c9ZXhwZWN0ZWRbaW5mby5uYW1lXTtib2R5PXRmLmV4dHJhY3RmaWxlKGluZm8pLnJlYWQocm93WyJieXRlcyJdKzEpCiAgICAgICAgICAgICAgICBuZWVkKGxlbihib2R5KT09cm93WyJieXRlcyJdIGFuZCBzaGEoYm9keSk9PXJvd1sic2hhMjU2Il0KICAgICAgICAgICAgICAgICAgICAgYW5kIGluZm8ubW9kZT09cm93WyJtb2RlIl0sIlYyX0RFTFRBX01FTUJFUl9TSEE6IitpbmZvLm5hbWUpCicnJwppZiBvbGQgbm90IGluIHM6IHJhaXNlIFN5c3RlbUV4aXQoIlYyX0NPTlRST0xfQkxPQ0tfTk9UX0ZPVU5EIikKcC53cml0ZV90ZXh0KHMucmVwbGFjZShvbGQsbmV3KSkK"),"<patch-v3-inner-controls>","exec"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:47:56.974797+00:00 · **UTC completion:** 2026-11-06T07:47:56.998411+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd898b7385574e049c3ac9dbf39af655/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9a2040fd85854e1c976c5f5441ce72d0</summary>
+
+**Why:** Build local source16 successor delta over verified 0d4 composite closure using exact current freeze/build identities; no cloud or active-source mutation.
+
+**Command:**
+
+~~~sh
+python3 -B Q/source-delta-archive-v3/build_delta_v3.py --root . --output Q/source-delta-archive-v3/package-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:48:06.884350+00:00 · **UTC completion:** 2026-11-06T07:48:07.325856+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/source-delta-archive-v3/build_delta_v3.py', '--root', '.', '--output', 'Q/source-delta-archive-v3/package-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9a2040fd85854e1c976c5f5441ce72d0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c024e9e83d474bff8209d4df9a2d253e</summary>
+
+**Why:** Align source-delta-v3 prior outer member auditor checks with the actual v7 local audit schema and payload paths.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64;exec(compile(base64.b64decode("ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgiL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL1Evc291cmNlLWRlbHRhLWFyY2hpdmUtdjMvYnVpbGRfZGVsdGFfdjMucHkiKQpzPXAucmVhZF90ZXh0KCkKcz1zLnJlcGxhY2UoJ2xvY2FsPWpzb24ubG9hZHMobGFyYXcpO25lZWQobG9jYWxbInN0YXR1cyJdPT0iTE9DQUxfQUxMX01FTUJFUlNfQU5EX05FU1RFRF9ERUxUQV9WRVJJRklFRCIsIlYyX09VVEVSX0xPQ0FMX1NUQVRVUyIpJywnbG9jYWw9anNvbi5sb2FkcyhsYXJhdyk7bmVlZChsb2NhbFsic3RhdHVzIl09PSJBTExfTUVNQkVSU19WRVJJRklFRCIgYW5kIGxvY2FsWyJtZW1iZXJfY291bnQiXT09MjIsIlYyX09VVEVSX0xPQ0FMX1NUQVRVUyIpJykKbmVlZGxlPScnJyAgICBmb3Igcm93IGluIG91dGVyX21hbmlmZXN0WyJmaWxlcyJdOgogICAgICAgIHJhdz1yZWFkX3JlZ3VsYXIocm9vdCxyb3dbInBhdGgiXSw4MCoxMDI0KjEwMjQpCiAgICAgICAgc3Q9KHJvb3Qvcm93WyJwYXRoIl0pLnN0YXQoKQogICAgICAgIG5lZWQobGVuKHJhdyk9PXJvd1siYnl0ZXMiXSBhbmQgc2hhKHJhdyk9PXJvd1sic2hhMjU2Il0gYW5kIHN0YXQuU19JTU9ERShzdC5zdF9tb2RlKT09cm93WyJtb2RlIl0sIlYyX09VVEVSX0ZJTEU6Iityb3dbInBhdGgiXSkKJycnCnJlcGw9JycnICAgIGF1ZGl0X2J5X3BhdGg9e3JbInBhdGgiXTpyIGZvciByIGluIGxvY2FsWyJtZW1iZXJzIl19CiAgICBuZWVkKHNldChhdWRpdF9ieV9wYXRoKT09eyJtYW5pZmVzdC12Ny5qc29uIn18eyJwYXlsb2FkLyIrclsicGF0aCJdIGZvciByIGluIG91dGVyX21hbmlmZXN0WyJmaWxlcyJdfSwiVjJfT1VURVJfQVVESVRfUEFUSFNFVCIpCiAgICBmb3Igcm93IGluIG91dGVyX21hbmlmZXN0WyJmaWxlcyJdOgogICAgICAgIHJhdz1yZWFkX3JlZ3VsYXIocm9vdCxyb3dbInBhdGgiXSw4MCoxMDI0KjEwMjQpCiAgICAgICAgc3Q9KHJvb3Qvcm93WyJwYXRoIl0pLnN0YXQoKTthdWRpdD1hdWRpdF9ieV9wYXRoWyJwYXlsb2FkLyIrcm93WyJwYXRoIl1dCiAgICAgICAgbmVlZChsZW4ocmF3KT09cm93WyJieXRlcyJdIGFuZCBzaGEocmF3KT09cm93WyJzaGEyNTYiXSBhbmQgc3RhdC5TX0lNT0RFKHN0LnN0X21vZGUpPT1yb3dbIm1vZGUiXQogICAgICAgICAgICAgYW5kIGF1ZGl0WyJieXRlcyJdPT1sZW4ocmF3KSBhbmQgYXVkaXRbInNoYTI1NiJdPT1zaGEocmF3KSBhbmQgYXVkaXRbIm1vZGUiXT09cm93WyJtb2RlIl0sIlYyX09VVEVSX0ZJTEU6Iityb3dbInBhdGgiXSkKICAgIGF1ZGl0X21hbmlmZXN0PWF1ZGl0X2J5X3BhdGhbIm1hbmlmZXN0LXY3Lmpzb24iXQogICAgbmVlZChhdWRpdF9tYW5pZmVzdFsiYnl0ZXMiXT09bGVuKG9tcmF3KSBhbmQgYXVkaXRfbWFuaWZlc3RbInNoYTI1NiJdPT1zaGEob21yYXcpLCJWMl9PVVRFUl9BVURJVF9NQU5JRkVTVCIpCicnJwppZiBuZWVkbGUgbm90IGluIHM6IHJhaXNlIFN5c3RlbUV4aXQoIk9VVEVSX1JPV19MT09QX01JU1NJTkciKQpwLndyaXRlX3RleHQocy5yZXBsYWNlKG5lZWRsZSxyZXBsKSkK"),"<patch-v3-audit-schema>","exec"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:48:51.505386+00:00 · **UTC completion:** 2026-11-06T07:48:51.529631+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c024e9e83d474bff8209d4df9a2d253e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 455c2ba516784f9abf669144eb4978be</summary>
+
+**Why:** Build local source16 successor delta over verified 0d4 composite closure using exact current freeze/build identities; no cloud or active-source mutation.
+
+**Command:**
+
+~~~sh
+python3 -B Q/source-delta-archive-v3/build_delta_v3.py --root . --output Q/source-delta-archive-v3/package-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:49:03.354028+00:00 · **UTC completion:** 2026-11-06T07:49:03.864769+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/source-delta-archive-v3/build_delta_v3.py', '--root', '.', '--output', 'Q/source-delta-archive-v3/package-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/455c2ba516784f9abf669144eb4978be/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3f010229fcba4a96ad9a4f1b3f024f57</summary>
+
+**Why:** Verify the delta covers only genuinely changed source16 rows, compose exactly to the target freeze, and package the gate verified source proof chain without stale readiness documents.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64;exec(compile(base64.b64decode("ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgiL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL1Evc291cmNlLWRlbHRhLWFyY2hpdmUtdjMvYnVpbGRfZGVsdGFfdjMucHkiKQpzPXAucmVhZF90ZXh0KCkKcz1zLnJlcGxhY2UoJ25lZWQoY2hhbmdlZD09ZXhwZWN0ZWQgYW5kIGxlbihjaGFuZ2VkKT09MTYgYW5kIG5vdCBhZGRlZCBhbmQgbm90IHJlbW92ZWQsIlNPVVJDRTE2X0RFTFRBX1NFVCIpJywKJycnbmVlZChib29sKGNoYW5nZWQpIGFuZCBjaGFuZ2VkPD1leHBlY3RlZCBhbmQgZXhwZWN0ZWQ9PXtyWyJwYXRoIl0gZm9yIHIgaW4gbWFuaVsiZmlsZXMiXX0KICAgICAgICAgYW5kIG5vdCBhZGRlZCBhbmQgbm90IHJlbW92ZWQsIlNPVVJDRTE2X0RFTFRBX1NFVCIpJycnKQpzPXMucmVwbGFjZSgnJycgICAgcHJvb2ZfcGF0aHM9W1NPVVJDRTE2X0RFQ0lTSU9OLFNPVVJDRTE2X01BTklGRVNULFNPVVJDRTE2X1RPT0wsYXV0aG9yaXR5X3BhdGgsCiAgICAgICAgICAgICAgICAgZ2F0ZS5DQU5ESURBVEVfUEFUSCxnYXRlLlJFVklFV19QQVRILGdhdGUuUkVBRElORVNTX0NBTkRJREFURV9QQVRILAogICAgICAgICAgICAgICAgIGdhdGUuUkVBRElORVNTX1JFVklFV19QQVRILGdhdGUuUkVBRElORVNTX0FDVElWQVRJT05fUEFUSF0KICAgIHByb29mcz1bXQogICAgZm9yIHAgaW4gcHJvb2ZfcGF0aHM6CiAgICAgICAgcHIsXz1yZWYocm9vdCxwLDIqMTAyNCoxMDI0KTtwcm9vZnMuYXBwZW5kKHByKQonJycsJycnICAgIHByb29mX3BhdGhzPVtTT1VSQ0UxNl9ERUNJU0lPTixTT1VSQ0UxNl9NQU5JRkVTVCxTT1VSQ0UxNl9UT09MLGF1dGhvcml0eV9wYXRoLAogICAgICAgICAgICAgICAgIGdhdGUuQ0FORElEQVRFX1BBVEgsZ2F0ZS5SRVZJRVdfUEFUSF0KICAgIHByb29mcz1bXQogICAgZm9yIHAgaW4gcHJvb2ZfcGF0aHM6CiAgICAgICAgcHIsXz1yZWYocm9vdCxwLDIqMTAyNCoxMDI0KTtwcm9vZnMuYXBwZW5kKHByKQogICAgYmluZGluZz10cmFuc2l0aW9uLmdldCgiYmluZGluZyIpCiAgICBuZWVkKGlzaW5zdGFuY2UoYmluZGluZyxkaWN0KSBhbmQgaXNpbnN0YW5jZShiaW5kaW5nLmdldCgicHJvb2ZfcmVmcyIpLGxpc3QpLCJUUkFOU0lUSU9OX1BST09GX1JFRlMiKQogICAgcHJvb2ZzLmV4dGVuZChiaW5kaW5nWyJwcm9vZl9yZWZzIl0pCicnJykKcz1zLnJlcGxhY2UoJycnICAgIG5lZWQoY2Fub25pY2FsX3NoYShjb21wb3NpdGVfcm93cyk9PWNhbm9uaWNhbF9zaGEoW3sicGF0aCI6cCwqKmNvbXBvc2l0ZVtwXX0gZm9yIHAgaW4gc29ydGVkKGNvbXBvc2l0ZSldKSwiQ09NUE9TSVRFX1JPV1MiKScnJywKJycnICAgIHByaW9yX3Jvd3M9cHJldmlvdXNbInByaW9yX3Jvd3MiXQogICAgY29tYmluZWQ9ZGljdChwcmlvcl9yb3dzKTtjb21iaW5lZC51cGRhdGUoe3A6Y29tcG9zaXRlW3BdIGZvciBwIGluIGN1cnJlbnRfY2hhbmdlZF9wbGFjZWhvbGRlcn0pCiAgICBuZWVkKGNvbXBvc2l0ZT09e3JbInBhdGgiXTp7ImJ5dGVzIjpyWyJieXRlcyJdLCJzaGEyNTYiOnJbInNoYTI1NiJdfSBmb3IgciBpbiB0YXJnZXRfcm93c30sIkNPTVBPU0lURV9ST1dTIiknJycpCiMgUmV2ZXJ0IHRoZSBpbnRlbnRpb25hbGx5IHRlbXBvcmFyeSBwbGFjZWhvbGRlcjsgdmFsaWRhdGUgdGhlIG92ZXJsYXkgbWFwIGRpcmVjdGx5IGluIHZhbGlkYXRlX2N1cnJlbnQuCnM9cy5yZXBsYWNlKCcnJyAgICBwcmlvcl9yb3dzPXByZXZpb3VzWyJwcmlvcl9yb3dzIl0KICAgIGNvbWJpbmVkPWRpY3QocHJpb3Jfcm93cyk7Y29tYmluZWQudXBkYXRlKHtwOmNvbXBvc2l0ZVtwXSBmb3IgcCBpbiBjdXJyZW50X2NoYW5nZWRfcGxhY2Vob2xkZXJ9KQogICAgbmVlZChjb21wb3NpdGU9PXtyWyJwYXRoIl06eyJieXRlcyI6clsiYnl0ZXMiXSwic2hhMjU2IjpyWyJzaGEyNTYiXX0gZm9yIHIgaW4gdGFyZ2V0X3Jvd3N9LCJDT01QT1NJVEVfUk9XUyIpJycnLAonJycgICAgbmVlZChjb21wb3NpdGU9PXtyWyJwYXRoIl06eyJieXRlcyI6clsiYnl0ZXMiXSwic2hhMjU2IjpyWyJzaGEyNTYiXX0gZm9yIHIgaW4gdGFyZ2V0X3Jvd3N9LCJDT01QT1NJVEVfUk9XUyIpJycnKQpuZWVkbGU9JycnICAgIG5lZWQoY2hhbmdlZCBhbmQgbm90IGFkZGVkIGFuZCBub3QgcmVtb3ZlZCwiU09VUkNFMTZfREVMVEFfU0VUIikKJycnCmlmIG5lZWRsZSBpbiBzOgogcz1zLnJlcGxhY2UobmVlZGxlLCcnJyAgICBuZWVkKGNoYW5nZWQgYW5kIG5vdCBhZGRlZCBhbmQgbm90IHJlbW92ZWQsIlNPVVJDRTE2X0RFTFRBX1NFVCIpCiAgICByZWJ1aWx0PWRpY3QocHJpb3Jfcm93cyk7cmVidWlsdC51cGRhdGUoe3A6dGFyZ2V0W3BdIGZvciBwIGluIGNoYW5nZWR9KQogICAgbmVlZChyZWJ1aWx0PT10YXJnZXQsIlNPVVJDRTE2X0NPTVBPU0lURV9BUFBMSUNBVElPTiIpCicnJykKZWxzZToKICMgYWRkIGFmdGVyIHRoZSBleGFjdCBjdXJyZW50IGNoYW5nZWQtc2V0IGJsb2NrCiB0YXJnZXQ9JycnICAgIG5lZWQoYm9vbChjaGFuZ2VkKSBhbmQgY2hhbmdlZDw9ZXhwZWN0ZWQgYW5kIGV4cGVjdGVkPT17clsicGF0aCJdIGZvciByIGluIG1hbmlbImZpbGVzIl19CiAgICAgICAgIGFuZCBub3QgYWRkZWQgYW5kIG5vdCByZW1vdmVkLCJTT1VSQ0UxNl9ERUxUQV9TRVQiKQonJycKIGlmIHRhcmdldCBub3QgaW4gczogcmFpc2UgU3lzdGVtRXhpdCgiQ0hBTkdFRF9TRVRfQU5DSE9SX01JU1NJTkciKQogcz1zLnJlcGxhY2UodGFyZ2V0LHRhcmdldCsnJycgICAgcmVidWlsdD1kaWN0KHByaW9yX3Jvd3MpO3JlYnVpbHQudXBkYXRlKHtwOnRhcmdldFtwXSBmb3IgcCBpbiBjaGFuZ2VkfSkKICAgIG5lZWQocmVidWlsdD09dGFyZ2V0LCJTT1VSQ0UxNl9DT01QT1NJVEVfQVBQTElDQVRJT04iKQonJycpCnAud3JpdGVfdGV4dChzKQo="),"<patch-v3-delta-scope>","exec"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:50:42.971265+00:00 · **UTC completion:** 2026-11-06T07:50:42.995336+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3f010229fcba4a96ad9a4f1b3f024f57/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57aa53dba67d4ae7b44279493c8c44fe</summary>
+
+**Why:** Correct v2 archive digest and enforce unique target source rows and conflict-free provenance references in the v3 source delta builder.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64;exec(compile(base64.b64decode("ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgiL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL1Evc291cmNlLWRlbHRhLWFyY2hpdmUtdjMvYnVpbGRfZGVsdGFfdjMucHkiKQpzPXAucmVhZF90ZXh0KCkKcz1zLnJlcGxhY2UoJ1YyX1BBQ0tFVF9TSEE9IjliM2FmMjcxYWRiYzE4YzVmNzViODBjMDY3ZjA2ZTAwYTY5ZWFhYjNkZTNkOTEzOGM1NThlNWEyMDJlM2JmYzgiJywnVjJfUEFDS0VUX1NIQT0iOWIzYWYyNzFhZGJjMThjNWY3NWI4MGMwNjdmMDZlMDBhNjllYWFiM2RlM2Q5MTM1NTZmZmRmMWMwOTQ3ZjBjOCInKQpzPXMucmVwbGFjZSgnJycgICAgY29tcG9zaXRlPXtyWyJwYXRoIl06eyJieXRlcyI6clsiYnl0ZXMiXSwic2hhMjU2IjpyWyJzaGEyNTYiXX0gZm9yIHIgaW4gdGFyZ2V0X3Jvd3N9CiAgICBjb21wb3NpdGVfcm93cz0nJycsJycnICAgIGNvbXBvc2l0ZT17clsicGF0aCJdOnsiYnl0ZXMiOnJbImJ5dGVzIl0sInNoYTI1NiI6clsic2hhMjU2Il19IGZvciByIGluIHRhcmdldF9yb3dzfQogICAgbmVlZChsZW4oY29tcG9zaXRlKT09bGVuKHRhcmdldF9yb3dzKT09NDYwMDEsIlRBUkdFVF9TT1VSQ0VfRFVQTElDQVRFX09SX0NPVU5UIikKICAgIGNvbXBvc2l0ZV9yb3dzPScnJykKcz1zLnJlcGxhY2UoJycnICAgIHVuaXF1ZT17eFsicGF0aCJdOnggZm9yIHggaW4gcHJvb2ZyZWZzfQogICAgZm9yIHAscnIgaW4gbGlzdCh1bmlxdWUuaXRlbXMoKSk6JycnLCcnJyAgICB1bmlxdWU9e30KICAgIGZvciByb3cgaW4gcHJvb2ZyZWZzOgogICAgICAgIHByaW9yPXVuaXF1ZS5nZXQocm93WyJwYXRoIl0pCiAgICAgICAgbmVlZChwcmlvciBpcyBOb25lIG9yIHByaW9yPT1yb3csIlBST09GX1JFRl9DT05GTElDVDoiK3Jvd1sicGF0aCJdKQogICAgICAgIHVuaXF1ZVtyb3dbInBhdGgiXV09cm93CiAgICBmb3IgcCxyciBpbiBsaXN0KHVuaXF1ZS5pdGVtcygpKTonJycpCnAud3JpdGVfdGV4dChzKQo="),"<patch-v3-identities>","exec"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:51:25.001398+00:00 · **UTC completion:** 2026-11-06T07:51:25.026009+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57aa53dba67d4ae7b44279493c8c44fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6ca7433d4052427bb9409dc25d9c5870</summary>
+
+**Why:** Materialize the source16 delta package locally, binding actual 551bea/e2a178 freeze and build to the reused verified source closure; no cloud calls.
+
+**Command:**
+
+~~~sh
+python3 -B Q/source-delta-archive-v3/build_delta_v3.py --root . --output Q/source-delta-archive-v3/package-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:51:31.930118+00:00 · **UTC completion:** 2026-11-06T07:51:32.445804+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/source-delta-archive-v3/build_delta_v3.py', '--root', '.', '--output', 'Q/source-delta-archive-v3/package-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6ca7433d4052427bb9409dc25d9c5870/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0131ac9d5535434c959ad1c0a1944b37</summary>
+
+**Why:** Correct v2 source-delta control member names to the exact archived paths while verifying the prior composite.
+
+**Command:**
+
+~~~sh
+python3 -c 'import base64;exec(compile(base64.b64decode("ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgiL1VzZXJzL2hhcnNoa2FzaHlhcC9Qcm9qZWN0cy9SZXNlYXJjaC9Vbml2ZXJzaXR5IG9mIEVkaW5idXJnaC9MZXZlbDIvcmVzZWFyY2gvZXhwZXJpbWVudHMvbGFtYmRhL2dyYW51bGFyLXYzL2NhcHR1cmUtdjEwL1Evc291cmNlLWRlbHRhLWFyY2hpdmUtdjMvYnVpbGRfZGVsdGFfdjMucHkiKQpzPXAucmVhZF90ZXh0KCkKcz1zLnJlcGxhY2UoJ2NvbnRyb2xfbmFtZXM9eyJjb250cm9scy9ldmlkZW5jZS9zb3VyY2UvZnJlZXplLmpzb24iLCJjb250cm9scy9ldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIn0nLCdjb250cm9sX25hbWVzPXsiZXZpZGVuY2Uvc291cmNlL2ZyZWV6ZS5qc29uIiwiZXZpZGVuY2UvYnVpbGQvbWFuaWZlc3QuanNvbiJ9JykKcz1zLnJlcGxhY2UoJ2JvZGllc1siY29udHJvbHMvZXZpZGVuY2Uvc291cmNlL2ZyZWV6ZS5qc29uIl0nLCdib2RpZXNbImV2aWRlbmNlL3NvdXJjZS9mcmVlemUuanNvbiJdJykKcz1zLnJlcGxhY2UoJ2JvZGllc1siY29udHJvbHMvZXZpZGVuY2UvYnVpbGQvbWFuaWZlc3QuanNvbiJdJywnYm9kaWVzWyJldmlkZW5jZS9idWlsZC9tYW5pZmVzdC5qc29uIl0nKQpwLndyaXRlX3RleHQocykK"),"<patch-v3-control-members>","exec"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:52:05.948933+00:00 · **UTC completion:** 2026-11-06T07:52:05.972500+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0131ac9d5535434c959ad1c0a1944b37/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 639192cb7bee4cd89b8204bceda1a451</summary>
+
+**Why:** Proven controlpacket recipe versionedv8 wrapping exactv3 innerpackage+builder andimmutablev2 closure; no materialize untilinnerready
+
+**Command:**
+
+~~~sh
+prepare-source-delta-v3-outer-wrapper-v8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:52:33.277896+00:00 · **UTC completion:** 2026-11-06T07:52:33.279112+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: Q/source-delta-archive-v3/build_control_packet_v8.py](capture-v10/Q/source-delta-archive-v3/build_control_packet_v8.py) · SHA-256 `6ca0e4bdcb7205a1945a464f9eb85b2ff055d0c2bdf3bc73aaa26c2dd6cee099`
+
+[Machine receipt](capture-v10/evidence/actions/639192cb7bee4cd89b8204bceda1a451/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 72c372af9eec43a992fce8044afa0d6f</summary>
+
+**Why:** Inspect local proof member byte totals to keep the source-delta packet within its fixed 64 MiB cap.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,pathlib; r=pathlib.Path(".").resolve(); p=r/"python/current_native_qualification_transition.py"; s=importlib.util.spec_from_file_location("g",p);g=importlib.util.module_from_spec(s);s.loader.exec_module(g); a=json.loads((r/"config/telemetry-allocation-contract-v2.json").read_bytes()); x=g.verify(r,a)["binding"]["proof_refs"]; print(sum(v["bytes"] for v in x)); print("\n".join(str(v["bytes"])+" "+v["path"] for v in sorted(x,key=lambda v:-v["bytes"])[:12]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:52:43.026076+00:00 · **UTC completion:** 2026-11-06T07:52:44.154290+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/72c372af9eec43a992fce8044afa0d6f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bb828beb7b88408f9c908dae067a0127</summary>
+
+**Why:** Bound builder import/verification bytes to outerpayload row, reject any midpasssource drift beforematerialization
+
+**Command:**
+
+~~~sh
+bind-v3-builder-executed-and-archived-bytes
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:53:35.055331+00:00 · **UTC completion:** 2026-11-06T07:53:35.056800+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: Q/source-delta-archive-v3/build_control_packet_v8.py](capture-v10/Q/source-delta-archive-v3/build_control_packet_v8.py) · SHA-256 `f5d11cb53ff35d38916378c0d120cbf330fe27969718a1103c13da70209d9ce0`
+- [Artifact: Q/source-delta-archive-v3/wrapper-history/6ca0e4bdcb7205a1945a464f9eb85b2ff055d0c2bdf3bc73aaa26c2dd6cee099/build_control_packet_v8.py](capture-v10/Q/source-delta-archive-v3/wrapper-history/6ca0e4bdcb7205a1945a464f9eb85b2ff055d0c2bdf3bc73aaa26c2dd6cee099/build_control_packet_v8.py) · SHA-256 `6ca0e4bdcb7205a1945a464f9eb85b2ff055d0c2bdf3bc73aaa26c2dd6cee099`
+
+[Machine receipt](capture-v10/evidence/actions/bb828beb7b88408f9c908dae067a0127/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ce85b6c1e84641668a8bfd35e68f8f17</summary>
+
+**Why:** Inspect source-delta-v3 current packaging rules and output state before removing redundant archived proof payloads.
+
+**Command:**
+
+~~~sh
+python -B -c 'from pathlib import Path; p=Path("Q/source-delta-archive-v3/build_delta_v3.py"); print("script",p.exists(),p.stat().st_size if p.exists() else None); print("outputs",[(x.name,x.exists()) for x in [p.parent/"package-v1",p.parent/"package-v2"]]); s=p.read_text(); print("refs block"); i=s.find("proof_refs"); print(s[i-900:i+1500])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:53:42.805392+00:00 · **UTC completion:** 2026-11-06T07:53:42.828126+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ce85b6c1e84641668a8bfd35e68f8f17/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 76f7f441aa694b6ca7004723f25a100f</summary>
+
+**Why:** Read the latest recorded inspection receipt for source-delta-v3 packaging.
+
+**Command:**
+
+~~~sh
+python -B -c 'from pathlib import Path; p=Path("Q"); xs=sorted([x for x in p.rglob("*.json") if "record" in x.name or "action" in x.name],key=lambda x:x.stat().st_mtime,reverse=True)[:8]; print("\n".join(str(x) for x in xs))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:54:01.046217+00:00 · **UTC completion:** 2026-11-06T07:54:01.068818+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/76f7f441aa694b6ca7004723f25a100f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d76bbfb102a8414a9330069997d76039</summary>
+
+**Why:** Materialize reviewed source16 delta with actual changed subset and preserved prior remote closure; no cloud or query
+
+**Command:**
+
+~~~sh
+python3 -B Q/source-delta-archive-v3/build_delta_v3.py --root . --output Q/source-delta-archive-v3/package-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:54:59.082790+00:00 · **UTC completion:** 2026-11-06T07:55:01.124283+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/source-delta-archive-v3/build_delta_v3.py', '--root', '.', '--output', 'Q/source-delta-archive-v3/package-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d76bbfb102a8414a9330069997d76039/terminal.json)
+
+</details>
+
+<details><summary>source-archive-inheritance-correction · SUCCEEDED · aa0039a0381b485db21ae4d73d185c96</summary>
+
+**Why:** Avoid recursively copying already remotely preserved archive bodies; preserve actual failed helper bytes and exact inherited proof references
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 bounded-successor-archive
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:56:27.438764+00:00 · **UTC completion:** 2026-11-06T07:56:27.440651+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: Q/source-delta-archive-v3/history/48568d1d2d41bf7ff82a8b7bdf4c9fbad257b9431fd790f534efd4d88eaba8ce/build_delta_v3.py](capture-v10/Q/source-delta-archive-v3/history/48568d1d2d41bf7ff82a8b7bdf4c9fbad257b9431fd790f534efd4d88eaba8ce/build_delta_v3.py) · SHA-256 `48568d1d2d41bf7ff82a8b7bdf4c9fbad257b9431fd790f534efd4d88eaba8ce`
+- [Artifact: Q/source-delta-archive-v3/build_delta_v3.py](capture-v10/Q/source-delta-archive-v3/build_delta_v3.py) · SHA-256 `cc95b4ed184c95223445537b24bff086ee46167b92d59c111f44915b01ef3b18`
+- [Artifact: evidence/actions/aa0039a0381b485db21ae4d73d185c96/archive-inheritance-correction.json](capture-v10/evidence/actions/aa0039a0381b485db21ae4d73d185c96/archive-inheritance-correction.json) · SHA-256 `e9a54bbd409b738bc2f3802a8ee013b225d051e9eaac44d8b96a068c37d779f5`
+
+[Machine receipt](capture-v10/evidence/actions/aa0039a0381b485db21ae4d73d185c96/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e1ac4db657ad4f1895aca2aa42a3ebe6</summary>
+
+**Why:** Materialize bounded successor source archive using verified prior archive references and actual new source/control bytes
+
+**Command:**
+
+~~~sh
+python3 -B Q/source-delta-archive-v3/build_delta_v3.py --root . --output Q/source-delta-archive-v3/package-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:56:27.530435+00:00 · **UTC completion:** 2026-11-06T07:56:30.858992+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e1ac4db657ad4f1895aca2aa42a3ebe6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1b6ccc6eb6b643138e33ef6655d93f80</summary>
+
+**Why:** Materialize reviewed genericouterwrapper afteractualv3 innerexists; fullinner memberaudit+priorproofs, no AWS
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/source-delta-archive-v3/build_control_packet_v8.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:57:10.327678+00:00 · **UTC completion:** 2026-11-06T07:57:11.350478+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1b6ccc6eb6b643138e33ef6655d93f80/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8357683f973e4e43b25b3aa32ddead39</summary>
+
+**Why:** Independent unchangedpreserve_packet fullouterbody/allmembers localverification only, no AWS
+
+**Command:**
+
+~~~sh
+uv run --offline --with boto3==1.43.103 --with 'botocore[crt]' python evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/preserve_packet.py --descriptor Q/source-delta-archive-v3/control-packet-v3/packet-descriptor-v8.json --expected-descriptor-sha256 b862a5b5e0368ea113acb10eb85237bda850a0d364c095009af3093865eed4ca --verify-local
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:57:33.761620+00:00 · **UTC completion:** 2026-11-06T07:57:34.117605+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8357683f973e4e43b25b3aa32ddead39/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7a70a9db411d4428a1807825a09113be</summary>
+
+**Why:** Preserve independently locally verified source16 composite packet with complete S3 readback; inherit earlier verified archive bytes without another base download
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/preserve_packet.py --descriptor Q/source-delta-archive-v3/control-packet-v3/packet-descriptor-v8.json --expected-descriptor-sha256 b862a5b5e0368ea113acb10eb85237bda850a0d364c095009af3093865eed4ca
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T07:58:09.471701+00:00 · **UTC completion:** 2026-11-06T07:58:41.487999+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7a70a9db411d4428a1807825a09113be/terminal.json)
+
+</details>
+
+<details><summary>root-source16-composite-remote-closure · FAILED · 26224bc8c2784a28840b06fd001e5a03</summary>
+
+**Why:** Independently compose all46001 source rows from verified parent and actualsix bytechecked overlays; bind actualfullS3readback and preserve executed verifier source
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 verify-six-body-source-closure
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:02:37.061873+00:00 · **UTC completion:** 2026-11-06T08:02:37.089210+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "\"filename 'controls/evidence/source/freeze.json' not found\"", "type": "KeyError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/26224bc8c2784a28840b06fd001e5a03/terminal.json)
+
+</details>
+
+<details><summary>root-source16-composite-remote-closure-corrected-member · SUCCEEDED · 47ada4c701954fe3925f2fc6a4e4ae32</summary>
+
+**Why:** Correct verifier to actual archived member name; preserve prior failure, then independently compose every source row and bind actual remote readback
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 verify-actual-tar-member-source-closure
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:02:54.734642+00:00 · **UTC completion:** 2026-11-06T08:02:54.936999+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/47ada4c701954fe3925f2fc6a4e4ae32/executed-root-closure-verifier.py](capture-v10/evidence/actions/47ada4c701954fe3925f2fc6a4e4ae32/executed-root-closure-verifier.py) · SHA-256 `e16669d23afdefbf471adc972233fc56d7efe68af8aa3d597540afcf5176d797`
+- [Artifact: Q/source-delta-archive-v3/composite-remote-closure-v3.json](capture-v10/Q/source-delta-archive-v3/composite-remote-closure-v3.json) · SHA-256 `0f2b58ac2858ef4bc5861fbe4601003ce93265cdcc2c7ef585215946725bddf4`
+
+[Machine receipt](capture-v10/evidence/actions/47ada4c701954fe3925f2fc6a4e4ae32/terminal.json)
+
+</details>
+
+<details><summary>review-source16-layer-runner · SUCCEEDED · 667c6d1a84d846c58f7dc37c2c7376d8</summary>
+
+**Why:** Preserve proven layer deployment algorithm with only actual current source/build/remoteclosure identities changed; no query dispatch
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 adapt-reviewed-layer-runner
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:03:24.033841+00:00 · **UTC completion:** 2026-11-06T08:03:24.036575+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/deploy_reviewed_layer.py](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/deploy_reviewed_layer.py) · SHA-256 `1c11927d6fdab473d9177af2ad38a654f7d1ae84b5a84d922a6c05e35f857bd6`
+
+[Machine receipt](capture-v10/evidence/actions/667c6d1a84d846c58f7dc37c2c7376d8/terminal.json)
+
+</details>
+
+<details><summary>new-qualified-generation-telemetry-layer-deployment · SUCCEEDED · 7f5ff291e39c42e6a61767e0d8a32da2</summary>
+
+**Why:** Publish only the exact archived and qualified telemetry layer with one-attempt Lambda SDK; no query dispatch.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpqG1t7p/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/deploy_reviewed_layer.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:03:24.145367+00:00 · **UTC completion:** 2026-11-06T08:04:18.760700+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/7f5ff291e39c42e6a61767e0d8a32da2/verified-layer.json](capture-v10/evidence/actions/7f5ff291e39c42e6a61767e0d8a32da2/verified-layer.json) · SHA-256 `ed3d5fc3076f64b1f3b1428b230255370fa068efffb2553c43a2710bc97fe4de`
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/telemetry-layer.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/telemetry-layer.json) · SHA-256 `29295170cd1d9d2ef1a76d1788da16952bae5bc620383e4d64aca4bc2994a272`
+
+[Machine receipt](capture-v10/evidence/actions/7f5ff291e39c42e6a61767e0d8a32da2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5c4b2473304f41ee86a734fa6666f027</summary>
+
+**Why:** Derive exact four-function creation plan for archived source16 build and verified layer; no query invocation
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/s3_create_transport.py --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:05:06.884338+00:00 · **UTC completion:** 2026-11-06T08:05:40.744078+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5c4b2473304f41ee86a734fa6666f027/terminal.json)
+
+</details>
+
+<details><summary>source16-four-function-creation-review · SUCCEEDED · 7119eaa1e1a341df890a3187cf3e4afb</summary>
+
+**Why:** Approve only exact four fresh source16 functions in verified Edinburgh account/region with approved role/layer; no invocation/update/delete
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 review-exact-four-function-plan
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:06:02.870999+00:00 · **UTC completion:** 2026-11-06T08:06:02.873552+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-create-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-create-review-v1.json) · SHA-256 `c99073a48970eae7f3bc675222c9e5bcc6b40f866128a4a4b9797bc8d00376ca`
+
+[Machine receipt](capture-v10/evidence/actions/7119eaa1e1a341df890a3187cf3e4afb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 240d77927424497785e984a64748550c</summary>
+
+**Why:** Create exactly four reviewed fresh source16 versioned workers after all deployment gates and source remoteclosure pass; no query invocation
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/s3_create_transport.py --root . --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-create-review-v1.json --review-sha256 c99073a48970eae7f3bc675222c9e5bcc6b40f866128a4a4b9797bc8d00376ca --output evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/execution-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:06:14.141559+00:00 · **UTC completion:** 2026-11-06T08:07:57.579489+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/240d77927424497785e984a64748550c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 43174c5bd96649ce87229332e4e5324e</summary>
+
+**Why:** Derive adoption plan from four actual immutable published creation responses; never assume version-list permission or invoke workers
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/recover_published_receipts.py --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:08:10.895794+00:00 · **UTC completion:** 2026-11-06T08:08:43.013622+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/43174c5bd96649ce87229332e4e5324e/terminal.json)
+
+</details>
+
+<details><summary>source16-published-response-adoption-review · SUCCEEDED · f79b51b91b084e22b1b4efde0ec86053</summary>
+
+**Why:** Authorize exact published-response adoption with fresh qualified-config/tags/layer checks; no invocation or version-list assumption
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 review-four-actual-published-responses
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:08:58.642032+00:00 · **UTC completion:** 2026-11-06T08:08:58.644427+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-recovery-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-recovery-review-v1.json) · SHA-256 `a98908a43ec6fcbd0bbe2195af47ac328eea5ce75b0cff2c8ef93f3ab59191c8`
+
+[Machine receipt](capture-v10/evidence/actions/f79b51b91b084e22b1b4efde0ec86053/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0e956ca995214fb681a430bffa9695d4</summary>
+
+**Why:** Verify all four actually published version1 workers against live qualified configuration, tags and layer then adopt durable receipts; no invocation
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/recover_published_receipts.py --root . --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-recovery-review-v1.json --review-sha256 a98908a43ec6fcbd0bbe2195af47ac328eea5ce75b0cff2c8ef93f3ab59191c8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:09:16.990042+00:00 · **UTC completion:** 2026-11-06T08:09:55.896094+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0e956ca995214fb681a430bffa9695d4/terminal.json)
+
+</details>
+
+<details><summary>published-response-canonical-function-recovery · SUCCEEDED · dc42e275b38d4d3e850040d5c67c6241</summary>
+
+**Why:** Recover exact immutable published-version receipts after live qualified config/tags validation; no ListVersions permission assumed.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp7ulHYy/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/recover_published_receipts.py' --root . --execute --review evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v4/root-recovery-review-v1.json --review-sha256 a98908a43ec6fcbd0bbe2195af47ac328eea5ce75b0cff2c8ef93f3ab59191c8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:09:51.099973+00:00 · **UTC completion:** 2026-11-06T08:09:55.865282+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "canonical_generation_index_written": false,
+  "deployment_gate_written": false,
+  "lambda_invoked": false,
+  "status": "FOUR_EXACT_CANONICAL_FUNCTION_RECEIPTS_RECOVERED_INDEX_PENDING"
+}
+```
+
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/1769.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/1769.json) · SHA-256 `091c23272f421c6c247edee4f1d265aef3f2e9621478c2d2bc2487a3c6796dc7`
+- [Artifact: evidence/actions/dc42e275b38d4d3e850040d5c67c6241/1769-creation-response-adoption.json](capture-v10/evidence/actions/dc42e275b38d4d3e850040d5c67c6241/1769-creation-response-adoption.json) · SHA-256 `10f4cf85f8ef299f9f9236ce00947f0b96dfd45fbb2bed1ecf06e6ed1082b55d`
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/3072.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/3072.json) · SHA-256 `cc4910665ca0913a99d31911be56532df357fe43a56b16c914ef3d225d1ed34d`
+- [Artifact: evidence/actions/dc42e275b38d4d3e850040d5c67c6241/3072-creation-response-adoption.json](capture-v10/evidence/actions/dc42e275b38d4d3e850040d5c67c6241/3072-creation-response-adoption.json) · SHA-256 `97d0491a678dc3676f2fcc3e528ad6689e03dd32d7ce0099504dbcf431ae1109`
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/6144.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/6144.json) · SHA-256 `5005b21462dbf95f74d9ca2e8cd700daf2120cfee9a71ec12db0f94dac21de55`
+- [Artifact: evidence/actions/dc42e275b38d4d3e850040d5c67c6241/6144-creation-response-adoption.json](capture-v10/evidence/actions/dc42e275b38d4d3e850040d5c67c6241/6144-creation-response-adoption.json) · SHA-256 `054338777ea42ca42e0e8091f7befcbd7bd9fb5835b321ebbe0fb68f811f41ff`
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/10240.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/10240.json) · SHA-256 `b77ad937f96e11b2e88b58f54bbf268845b29ed13c117b5532ae7429dc0f6572`
+- [Artifact: evidence/actions/dc42e275b38d4d3e850040d5c67c6241/10240-creation-response-adoption.json](capture-v10/evidence/actions/dc42e275b38d4d3e850040d5c67c6241/10240-creation-response-adoption.json) · SHA-256 `c4840b4a2fd4a183f30ed0afa60ba1fb0f8fc4a74044a0b816f9fd657519849f`
+
+[Machine receipt](capture-v10/evidence/actions/dc42e275b38d4d3e850040d5c67c6241/terminal.json)
+
+</details>
+
+<details><summary>deploy · SUCCEEDED · 228f8ad054904310bb72655eb5cf38e8</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpY9oxpA/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:10:11.265012+00:00 · **UTC completion:** 2026-11-06T08:11:19.483491+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "functions": 4,
+  "telemetry_extension_status": "DEPLOYED"
+}
+```
+
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/index.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/index.json) · SHA-256 `38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0`
+- [Artifact: evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/telemetry-layer.json](capture-v10/evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/telemetry-layer.json) · SHA-256 `29295170cd1d9d2ef1a76d1788da16952bae5bc620383e4d64aca4bc2994a272`
+
+[Machine receipt](capture-v10/evidence/actions/228f8ad054904310bb72655eb5cf38e8/terminal.json)
+
+</details>
+
+<details><summary>current-source16-readiness-metadata-proposal · SUCCEEDED · 14b892f60f07495fa46256cd3f749a6d</summary>
+
+**Why:** Derive exact new-index-bound readiness successor and approved cap graph with real historical prefix/consent validation; no issuance or invocation
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/prepare_metadata.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:11:46.629753+00:00 · **UTC completion:** 2026-11-06T08:11:47.333448+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/14b892f60f07495fa46256cd3f749a6d/metadata-proposal.json](capture-v10/evidence/actions/14b892f60f07495fa46256cd3f749a6d/metadata-proposal.json) · SHA-256 `d8a19a4cda4c9107fe9e6ee51688e829b323c04f143271fb7aba1738c3a7fa41`
+
+[Machine receipt](capture-v10/evidence/actions/14b892f60f07495fa46256cd3f749a6d/terminal.json)
+
+</details>
+
+<details><summary>root-issue-source16-readiness-graph · SUCCEEDED · 9fc6b209cdee4d60acf5bfabe9d9c2bb</summary>
+
+**Why:** Issue only actual-index-bound successor readiness graph and already owner-approved7to9 cap; preserve all prior metadata, all55charges, immutable predecessor and shared/global limits
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 issue-reviewed-native-successor-and-owner-cap
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:12:30.619112+00:00 · **UTC completion:** 2026-11-06T08:12:30.639425+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/9fc6b209cdee4d60acf5bfabe9d9c2bb/issued-reviewed-readiness-graph.json](capture-v10/evidence/actions/9fc6b209cdee4d60acf5bfabe9d9c2bb/issued-reviewed-readiness-graph.json) · SHA-256 `bd4e41a0fb3be09db768bee31366c07cf76cb9de0d3ff2402c44a03b77aafda7`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json) · SHA-256 `6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json) · SHA-256 `9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json) · SHA-256 `c973e096df0ed646a47644b6b457ca189d7d1e79ca6fb1e46ff484312294e6b2`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json) · SHA-256 `bd91f33d6d96418db00feaa0f47de6e5acc6090ce07c7228d8c1db29b8ed5464`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json) · SHA-256 `fae4766dbc128d37d74c3ecfa690aa94b2ae8f223ae4325e95411ed18cafb4c3`
+- [Artifact: evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json](capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json) · SHA-256 `f5460569874dbb4df61c33611904fb0ae144a9cb88a054721e69274475fe68e5`
+
+[Machine receipt](capture-v10/evidence/actions/9fc6b209cdee4d60acf5bfabe9d9c2bb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3f0c87ac86c74865b0c94e043b0f1c2b</summary>
+
+**Why:** Validate actual issued native readiness successor graph, immutable predecessor, prepared controller cohort and owner-approved cap9 with unchangedother39/shared/global; no network or invocation
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/validate_issued_graph.py --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T08:12:39.922064+00:00 · **UTC completion:** 2026-11-06T08:12:42.025303+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3f0c87ac86c74865b0c94e043b0f1c2b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

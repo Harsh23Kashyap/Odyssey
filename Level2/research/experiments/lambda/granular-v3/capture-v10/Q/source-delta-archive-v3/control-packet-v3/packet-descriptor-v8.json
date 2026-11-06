@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "bytes": 9642380,
+    "path": "Q/source-delta-archive-v3/control-packet-v3/control-packet-v8.tar.gz",
+    "sha256": "1b0f706ba854ab19b96a6ab7158a1333280e391c060dc2fcaf5b2f6811df0919"
+  },
+  "build_manifest_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+  "local_member_audit": {
+    "bytes": 3203,
+    "path": "Q/source-delta-archive-v3/control-packet-v3/local-member-audit-v8.json",
+    "sha256": "b923b2e02eb6b5292436e3cc1c6ac920676499de2e82cb0748c5519117c6d439"
+  },
+  "manifest": {
+    "bytes": 2653,
+    "path": "Q/source-delta-archive-v3/control-packet-v3/manifest-v8.json",
+    "sha256": "040d35f0b7c925c2968cd7afce920978c1f4167eaa1764672e35fb0fbafb3443"
+  },
+  "member_count": 12,
+  "raw_bytes": 10093684,
+  "schema": "current-native-control-packet-descriptor-v8",
+  "source_delta_packet_sha256": "f30d2344f4a4d1196e077374a9928f7876fa526034be5980473274025518d06c",
+  "source_freeze_sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+  "status": "FROZEN_LOCAL_PACKET_PENDING_ROOT_REVIEW"
+}

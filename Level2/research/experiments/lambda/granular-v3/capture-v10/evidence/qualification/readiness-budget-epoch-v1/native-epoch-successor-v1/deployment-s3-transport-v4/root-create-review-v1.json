@@ -1,0 +1,8 @@
+{
+  "create_exact_functions_authorized": true,
+  "lambda_invocation_authorized": false,
+  "plan_sha256": "10c56ebbbb4087c5aff0a9a1aec4c73b664f1637aa075a19f21bfb2f3f69249a",
+  "scope": "Only four exact source/build/memory configurations in verified account/region, existing approved role and verified layer; S3-code fullGET beforeone-attempt CreateFunction. No invoke/update/delete or version enumeration workaround claim.",
+  "script_sha256": "2b4f585bca269513fed10c0fb8775f49562ba16b9a20c62b9c275dda9252348c",
+  "status": "ROOT_APPROVED_S3_CREATE_TRANSPORT_ONLY"
+}

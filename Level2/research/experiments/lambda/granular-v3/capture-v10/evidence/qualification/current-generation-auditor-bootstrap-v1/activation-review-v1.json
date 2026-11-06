@@ -1,0 +1,68 @@
+{
+  "auditor_admission": {
+    "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py",
+    "sha256": "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f"
+  },
+  "auditor_binding_path": "python/archive_auditor_binding.json",
+  "auditor_binding_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+  "auditor_protocol": {
+    "session_config_sha256": "4c839d73e6edb6698d6ba6a582bca1c8a2a1324abeddc6cd615aa0addecb0a5a",
+    "session_runtime_source_sha256": "dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06",
+    "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+  },
+  "bootstrap_seed_attempt_ids": [
+    "da1848c1-6792-4acf-aeaa-b709477920f0"
+  ],
+  "bootstrap_seed_proof_sha256s": [
+    "2d62263e5775a5a1aef936d6bf28e3b374967b86d850eac4fce387913c0fc2e4"
+  ],
+  "budget_caps": {
+    "combined_dispatch_ceiling": 15584,
+    "job_assignment_ceiling": 46752,
+    "jobs_per_session": 64,
+    "session_invocation_ceiling": 1536
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "current_generation": {
+    "build_manifest_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g551bea9dfff1-e2a178a2",
+    "source_freeze_sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "deployment_index_sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0",
+  "legacy_worker_compatibility_used": false,
+  "live_configuration": {
+    "path": "evidence/qualification/current-generation-auditor-bootstrap-v1/live-auditor-config.json",
+    "sha256": "b098a8a4670a86a081fe26f2b7161f81278859f0932aa809c8a7a16b8f86e0bd"
+  },
+  "live_configuration_verified": {
+    "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+    "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+    "handler": "session_handler.lambda_handler",
+    "memory_mb": 3072,
+    "role_arn": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "runtime": "python3.13",
+    "session_config_sha256": "4c839d73e6edb6698d6ba6a582bca1c8a2a1324abeddc6cd615aa0addecb0a5a",
+    "timeout_seconds": 900,
+    "version": "1"
+  },
+  "main_campaign_admission": false,
+  "parser": {
+    "identity_contract": "parquet-reader-page-batch-v1",
+    "path": "python/trace_reader.py",
+    "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+    "trace_schema_version": 1
+  },
+  "readiness_ledger_prefix": {
+    "bytes": 29414193,
+    "path": "evidence/raw/readiness.jsonl",
+    "sha256": "32679201ecce080929ccdb0fc62aea581daa0be3c0abd809279681cb5306f76b"
+  },
+  "reviewed_by": "root engineering review",
+  "reviewed_utc": "2026-11-06T08:22:03.301016+00:00",
+  "schema": "current-generation-auditor-activation-v1",
+  "static_policy_path": "python/current_generation_archive_auditor_policy.json",
+  "static_policy_sha256": "8dc43522758db2dba07d04661e156380784a087968ecad7753860b5bf5cd8965",
+  "status": "ROOT_REVIEWED_CURRENT_GENERATION_AUDITOR_ACTIVATION"
+}

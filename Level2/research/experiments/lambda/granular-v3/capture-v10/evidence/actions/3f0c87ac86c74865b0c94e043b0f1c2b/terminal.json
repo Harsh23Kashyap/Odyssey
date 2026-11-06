@@ -1,0 +1,22 @@
+{
+  "action_id": "3f0c87ac86c74865b0c94e043b0f1c2b",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-551bea-readiness-metadata-v1/validate_issued_graph.py",
+    "--root",
+    "."
+  ],
+  "completed_utc_ns": 1793952762025303000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 2102279125,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793952759922064000,
+  "status": "SUCCEEDED",
+  "why": "Validate actual issued native readiness successor graph, immutable predecessor, prepared controller cohort and owner-approved cap9 with unchangedother39/shared/global; no network or invocation"
+}

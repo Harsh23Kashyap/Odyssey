@@ -1,0 +1,23 @@
+{
+  "action_id": "8031e682de7641ed948c88013c636235",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "review-current-complete-seed-and-activate-auditor"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/d3c5547b650d49fca2ad248b2f27d1c9/auditor-activation-request.json",
+      "sha256": "395f69d05c48c1859a9afb45f1a60afe0e5372e3666c97c6ead4dbccea7a3873"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-generation-auditor-bootstrap-v1/live-auditor-config.json",
+      "sha256": "b098a8a4670a86a081fe26f2b7161f81278859f0932aa809c8a7a16b8f86e0bd"
+    }
+  ],
+  "operation": "activate-current-source16-archive-auditor",
+  "schema_version": 3,
+  "started_utc_ns": 1793953323298745000,
+  "status": "STARTED",
+  "why": "Activate only reviewed currentgeneration archiveauditing after actualcorrect/fulltrace/fullarchive/platform/identity seed; preserve oldmetadata, no query/session invocation or maincampaign admission"
+}
