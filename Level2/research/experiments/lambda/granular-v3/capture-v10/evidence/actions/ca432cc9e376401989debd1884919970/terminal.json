@@ -1,0 +1,25 @@
+{
+  "action_id": "ca432cc9e376401989debd1884919970",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "check-settled-readiness-prefix"
+  ],
+  "completed_utc_ns": 1793954006749034000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 107805875,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "verify-readiness-no-dispatch-on-dns-failure",
+  "outputs": [
+    {
+      "bytes": 240,
+      "path": "evidence/actions/ca432cc9e376401989debd1884919970/no-new-dispatch-after-dns-preflight-failure.json",
+      "sha256": "351f9ce80607bae5685d75a109a2c8361fc4ff2e007d491519f8e5225850c883"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793954006640301000,
+  "status": "SUCCEEDED",
+  "why": "Prove networkfailedpreflight spent no additionalquery attempt before resuming; preserveallcharges and actual complete seed"
+}

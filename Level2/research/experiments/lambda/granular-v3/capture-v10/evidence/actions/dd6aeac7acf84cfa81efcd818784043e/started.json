@@ -1,0 +1,22 @@
+{
+  "action_id": "dd6aeac7acf84cfa81efcd818784043e",
+  "argv": [
+    "clarify-walkthrough-generator-vs-actual-run-effects-v3"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v2.json",
+      "sha256": "02015957b1aaaf6be56e17e075187820c784222a289dde7c00db942520af0b3a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v2.md",
+      "sha256": "ae3c34e958a9fccc293e0c8e9cc4c5939c685e2af8368e3e429d0b2105fc395c"
+    }
+  ],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793954392476171000,
+  "status": "STARTED",
+  "why": "Versionedwordingonly scope clarification; preserveallactualrawvalues/provenance andv2bytes; no trace reparse"
+}

@@ -1,0 +1,38 @@
+{
+  "action_id": "dd6aeac7acf84cfa81efcd818784043e",
+  "argv": [
+    "clarify-walkthrough-generator-vs-actual-run-effects-v3"
+  ],
+  "completed_utc_ns": 1793954392478608000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 737125,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v2.json",
+      "sha256": "02015957b1aaaf6be56e17e075187820c784222a289dde7c00db942520af0b3a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v2.md",
+      "sha256": "ae3c34e958a9fccc293e0c8e9cc4c5939c685e2af8368e3e429d0b2105fc395c"
+    }
+  ],
+  "operation": "engineering-command",
+  "outputs": [
+    {
+      "bytes": 16316,
+      "path": "evidence/qualification/first-current-lambda-example-v1/walkthrough-v3.json",
+      "sha256": "374f5b1d63bb3aab3046e46229cbfd8a4697328faa375e2a712c140ceed4d9a2"
+    },
+    {
+      "bytes": 3180,
+      "path": "evidence/qualification/first-current-lambda-example-v1/walkthrough-v3.md",
+      "sha256": "4de06c36fe466b36c6ec6289208de1215374e0d317e6db207874f70cd4b488a6"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793954392476171000,
+  "status": "SUCCEEDED",
+  "why": "Versionedwordingonly scope clarification; preserveallactualrawvalues/provenance andv2bytes; no trace reparse"
+}

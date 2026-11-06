@@ -2,6 +2,21 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Checkpoint 2026-11-06T08:41:05.888524+00:00
+
+Readiness is running in unified session23432 after a pre-dispatch DNS failure. The failed pass36778 made no newquerydispatch; ca432cc9e376401989debd1884919970 verified all56then-dispatched readiness attempts settled. Cloudflare WARP was connected and overriding the Wi-Fi DNS with its failing localproxy. Recorded repair efad1c2cb2604ec2815df9357753c33f disconnected WARP without admin/policy overrides; Lambda endpoint connectivity returned. WARP remains disconnected during cloud continuation; `warp-cli connect` restores its prior connected setting after cloudwork or on ownerrequest. The Wi-Fi public DNS addresses were unchanged.
+
+At the latest check, three current-generation readiness outcomes were fully eligible and a fourth was in flight. Query budgets remain enforced by the active controller; do not infer overallcampaign percentage from this count. Scoped provenance and the preceding journal checkpoint are pushed as112952a78f356529e76868bcc198dc3cd819d472.
+
+### First actual current Lambda example
+
+The [v3 walkthrough](capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v3.md) and [raw-linked JSON](capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v3.json) explain actual readiness attempt da1848c1-6792-4acf-aeaa-b709477920f0. It is one readiness sample, not a main campaign result. The measured application-future handler was15.645192094s, including2.784077550s finalization. Fetch was7.891382132s, input verification2.676208185s and query collection1.748573511s. The handler total contains these stages; it is not another additive component.
+
+The pinned reader streamed all407,948 events across26localchunks, checking71,799,056 decoded bytes and per-chunk hashes/counts. A recorded SNAPPY codec span for customer.parquet/c_custkey/INT64, page971, processed171,543compressedbytes with342,856expected decompressedbytes. That one span measured739,541ns elapsed and737,761ns threadCPU. A join.probe.hash_table_lookup span at HashJoinExec node6 measured160,130ns elapsed and158,676ns threadCPU. These are nested work examples, not additive wall stages or total-query decompression estimates. Native join metrics retain their own definitions and are not relabeled as OS CPU.
+
+The walkthrough generator made no additional cloudcalls or queries; that statement describes only the offline generator. The underlying invocation and S3 activity actually occurred and are separately evidenced. No new model accuracy is claimed; discovery/fitting/confirmation/reserve/replay/report/cleanup remain pending after qualification.
+
+
 Checkpoint 2026-11-06T08:23:57.372930+00:00
 
 The first actual Lambda query on source551/buildE2 completed successfully: readiness Q3/SF2/10,240 MB/N1, attempt da1848c1-6792-4acf-aeaa-b709477920f0 (295634b0850742e7ad5b442f3e30d1ff). All recorded qualification checks passed: query correctness, complete trace, complete archive, collector S3 capture, platform join, identity, cleanup and benchmark eligibility; qualification_errors is empty. This is a readiness observation, not a completed discovery/confirmation result or a new model accuracy claim.

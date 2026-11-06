@@ -1,0 +1,509 @@
+{
+  "actual_spans": {
+    "codec": {
+      "begin": {
+        "batch_id": 963,
+        "boundary": "parquet.codec.decompress",
+        "boundary_id": 15099223348813459124,
+        "column_id": 18440936477476561907,
+        "duration_ns": 0,
+        "file_id": 17962755182798809025,
+        "kind": 1,
+        "node_id": 9,
+        "offset_ns": 10995219571,
+        "outcome": 0,
+        "page_id": 971,
+        "parent_span_id": 972,
+        "partition_id": 0,
+        "reserved_a": 0,
+        "reserved_b": 0,
+        "row_group_id": 0,
+        "sequence": 40548,
+        "span_id": 973,
+        "task_id": null,
+        "thread_cpu_ns": null,
+        "thread_id": 3,
+        "value_a": 0,
+        "value_b": 0
+      },
+      "cpu_availability": "MEASURED",
+      "end": {
+        "batch_id": 963,
+        "boundary": "parquet.codec.decompress",
+        "boundary_id": 15099223348813459124,
+        "column_id": 18440936477476561907,
+        "duration_ns": 739541,
+        "file_id": 17962755182798809025,
+        "kind": 2,
+        "node_id": 9,
+        "offset_ns": 10995959763,
+        "outcome": 1,
+        "page_id": 971,
+        "parent_span_id": 972,
+        "partition_id": 0,
+        "reserved_a": 0,
+        "reserved_b": 0,
+        "row_group_id": 0,
+        "sequence": 40549,
+        "span_id": 973,
+        "task_id": null,
+        "thread_cpu_ns": 737761,
+        "thread_id": 3,
+        "value_a": 0,
+        "value_b": 0
+      },
+      "offset_and_duration_semantics": "End.duration_ns is SpanGuard start.elapsed; emitted event offset delta includes distinct emission boundaries, so equality is not assumed",
+      "offset_delta_ns": 740192,
+      "thread_cpu_ns": 737761,
+      "wall_duration_ns": 739541
+    },
+    "join": {
+      "begin": {
+        "batch_id": 0,
+        "boundary": "join.probe.hash_table_lookup",
+        "boundary_id": 14699435510005347461,
+        "column_id": null,
+        "duration_ns": 0,
+        "file_id": null,
+        "kind": 1,
+        "node_id": 6,
+        "offset_ns": 11041154521,
+        "outcome": 0,
+        "page_id": null,
+        "parent_span_id": 4319,
+        "partition_id": 0,
+        "reserved_a": 0,
+        "reserved_b": 0,
+        "row_group_id": null,
+        "sequence": 51576,
+        "span_id": 4320,
+        "task_id": null,
+        "thread_cpu_ns": null,
+        "thread_id": 3,
+        "value_a": 0,
+        "value_b": 0
+      },
+      "cpu_availability": "MEASURED",
+      "end": {
+        "batch_id": 0,
+        "boundary": "join.probe.hash_table_lookup",
+        "boundary_id": 14699435510005347461,
+        "column_id": null,
+        "duration_ns": 160130,
+        "file_id": null,
+        "kind": 2,
+        "node_id": 6,
+        "offset_ns": 11041315317,
+        "outcome": 1,
+        "page_id": null,
+        "parent_span_id": 4319,
+        "partition_id": 0,
+        "reserved_a": 0,
+        "reserved_b": 0,
+        "row_group_id": null,
+        "sequence": 51577,
+        "span_id": 4320,
+        "task_id": null,
+        "thread_cpu_ns": 158676,
+        "thread_id": 3,
+        "value_a": 0,
+        "value_b": 0
+      },
+      "offset_and_duration_semantics": "End.duration_ns is SpanGuard start.elapsed; emitted event offset delta includes distinct emission boundaries, so equality is not assumed",
+      "offset_delta_ns": 160796,
+      "thread_cpu_ns": 158676,
+      "wall_duration_ns": 160130
+    }
+  },
+  "attempt_id": "da1848c1-6792-4acf-aeaa-b709477920f0",
+  "cell_id": "Q3-sf2-m10240-n1",
+  "codec_page": {
+    "column_metadata": {
+      "codec": "SNAPPY",
+      "column_path": "c_custkey",
+      "physical_type": "INT64"
+    },
+    "file_metadata": {
+      "id": 17962755182798809025,
+      "location": "tmp/harsh-granular-v3-da1848c1-6792-4acf-aeaa-b709477920f0/customer.parquet",
+      "range": "Some(FileRange { start: 0, end: 27771496 })"
+    },
+    "identity": {
+      "column_id": 18440936477476561907,
+      "file_id": 17962755182798809025,
+      "page_id": 971,
+      "row_group_id": 0
+    },
+    "matching_counters": [
+      {
+        "batch_id": 963,
+        "boundary": "parquet.page.sizes",
+        "boundary_id": 2139583110464317092,
+        "column_id": 18440936477476561907,
+        "duration_ns": 0,
+        "file_id": 17962755182798809025,
+        "kind": 4,
+        "node_id": 9,
+        "offset_ns": 10995200181,
+        "outcome": 1,
+        "page_id": 971,
+        "parent_span_id": 969,
+        "partition_id": 0,
+        "reserved_a": 0,
+        "reserved_b": 0,
+        "row_group_id": 0,
+        "sequence": 40545,
+        "span_id": 0,
+        "task_id": null,
+        "thread_cpu_ns": null,
+        "thread_id": 3,
+        "value_a": 171543,
+        "value_b": 342856
+      },
+      {
+        "batch_id": 963,
+        "boundary": "parquet.codec.bytes",
+        "boundary_id": 13486751692390385198,
+        "column_id": 18440936477476561907,
+        "duration_ns": 0,
+        "file_id": 17962755182798809025,
+        "kind": 4,
+        "node_id": 9,
+        "offset_ns": 10995218736,
+        "outcome": 1,
+        "page_id": 971,
+        "parent_span_id": 972,
+        "partition_id": 0,
+        "reserved_a": 0,
+        "reserved_b": 0,
+        "row_group_id": 0,
+        "sequence": 40547,
+        "span_id": 0,
+        "task_id": null,
+        "thread_cpu_ns": null,
+        "thread_id": 3,
+        "value_a": 171543,
+        "value_b": 342856
+      }
+    ]
+  },
+  "correctness_success": true,
+  "direct_model_stages_ns": {
+    "cleanup_ns": 94789924,
+    "feature_snapshot_ns": 761516,
+    "fetch_ns": 7891382132,
+    "finalization_suffix_ns": 2784077550,
+    "handler_ns": 15645192094,
+    "input_verify_ns": 2676208185,
+    "metric_harvest_ns": 1660459,
+    "other_sequential_ns": 36176826,
+    "planning_ns": 174643311,
+    "pre_execution_persist_ns": 55294687,
+    "pre_execution_serialize_ns": 6533014,
+    "query_collect_ns": 1748573511,
+    "reference_load_ns": 82680,
+    "result_materialize_ns": 3959387,
+    "result_validate_ns": 60804,
+    "runtime_setup_ns": 104671238,
+    "table_register_ns": 66316870
+  },
+  "enrichment_source": {
+    "path": "evidence/qualification/first-current-lambda-example-v1/walkthrough.json",
+    "sha256": "2dd9542ced4b15fb21feefcbad9f5c358c1ecdc63c96b238eeadbeb28269c5cd"
+  },
+  "function": {
+    "function_name": "harsh-lambda-granular-v3-r10-g551bea9dfff1-e2a178a2-m10240",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "version": "1"
+  },
+  "join_node_metrics": {
+    "metrics": [
+      {
+        "availability": "MEASURED",
+        "display": "2026-11-06 08:15:47.070164980 UTC",
+        "labels": [],
+        "name": "start_timestamp",
+        "native_name": "start_timestamp",
+        "native_value": "1793952947070164980",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "unix_ns",
+        "value": "1793952947070164980",
+        "variant": "StartTimestamp"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "2026-11-06 08:15:47.107386095 UTC",
+        "labels": [],
+        "name": "end_timestamp",
+        "native_name": "end_timestamp",
+        "native_value": "1793952947107386095",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "unix_ns",
+        "value": "1793952947107386095",
+        "variant": "EndTimestamp"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "94.245754ms",
+        "labels": [],
+        "name": "elapsed_compute",
+        "native_name": "elapsed_compute",
+        "native_value": "94245754",
+        "partition_id": 0,
+        "semantics": "overlapping_elapsed_work",
+        "unit": "ns",
+        "value": "94245754",
+        "variant": "ElapsedCompute"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "294419",
+        "labels": [],
+        "name": "output_rows",
+        "native_name": "output_rows",
+        "native_value": "294419",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "rows",
+        "value": "294419",
+        "variant": "OutputRows"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "33.066661ms",
+        "labels": [],
+        "name": "join_time",
+        "native_name": "join_time",
+        "native_value": "33066661",
+        "partition_id": 0,
+        "semantics": "overlapping_elapsed_work",
+        "unit": "ns",
+        "value": "33066661",
+        "variant": "Time"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "33.808583ms",
+        "labels": [],
+        "name": "build_time",
+        "native_name": "build_time",
+        "native_value": "33808583",
+        "partition_id": 0,
+        "semantics": "overlapping_elapsed_work",
+        "unit": "ns",
+        "value": "33808583",
+        "variant": "Time"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "8",
+        "labels": [],
+        "name": "build_input_batches",
+        "native_name": "build_input_batches",
+        "native_value": "8",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "8",
+        "variant": "Count"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "60359",
+        "labels": [],
+        "name": "build_input_rows",
+        "native_name": "build_input_rows",
+        "native_value": "60359",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "60359",
+        "variant": "Count"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "2711192",
+        "labels": [],
+        "name": "build_mem_used",
+        "native_name": "build_mem_used",
+        "native_value": "2711192",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_gauge",
+        "value": "2711192",
+        "variant": "Gauge"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "124",
+        "labels": [],
+        "name": "input_batches",
+        "native_name": "input_batches",
+        "native_value": "124",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "124",
+        "variant": "Count"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "1457116",
+        "labels": [],
+        "name": "input_rows",
+        "native_name": "input_rows",
+        "native_value": "1457116",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "1457116",
+        "variant": "Count"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "248",
+        "labels": [],
+        "name": "output_batches",
+        "native_name": "output_batches",
+        "native_value": "248",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "248",
+        "variant": "Count"
+      }
+    ],
+    "node_id": 6,
+    "operator": "HashJoinExec"
+  },
+  "limitations": [
+    "One readiness seed, not discovery/main/confirmation result or model validation.",
+    "Nested spans and operator metrics overlap; do not add them to handler wall time.",
+    "Emitted begin/end offset difference is not substituted for SpanGuard measured duration.",
+    "CPU null remains unavailable; no missing measurement is replaced by zero.",
+    "No extrapolation to other configurations or performance claims."
+  ],
+  "local_trace_full_stream": {
+    "all_chunk_raw_sha_bytes_counts_verified_by_pinned_reader": true,
+    "chunk_count": 26,
+    "events": 407948,
+    "raw_bytes": 71799056
+  },
+  "memory_mb": 10240,
+  "observation_legacy_handler_prefix_ns": 12861114544,
+  "offline_walkthrough_generator_effects": {
+    "additional_aws_calls": false,
+    "additional_downloads": false,
+    "additional_query_dispatch": false,
+    "canonical_source_or_journal_edited": false,
+    "reserve_accessed": false,
+    "scope": "OFFLINE_WALKTHROUGH_GENERATOR_ONLY_NOT_UNDERLYING_LAMBDA_RUN"
+  },
+  "provenance": [
+    {
+      "bytes": 13395,
+      "path": "python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    },
+    {
+      "bytes": 611226,
+      "path": "vendor/measurement-dictionary.json",
+      "sha256": "7dae555bcd79a75bbef7f75ee0f004dbe00fee3919e32e1cc18641a29df96c6b"
+    },
+    {
+      "bytes": 71940,
+      "path": "vendor/instrumented-hook-catalog.json",
+      "sha256": "6afb33d1a5c7449ef3c0c46d5d2f58d52a6ee7d16521f75f804752a213b5ecde"
+    },
+    {
+      "bytes": 53282,
+      "path": "config/worker-measurement-catalog.json",
+      "sha256": "ba6cae6f294959070a7ae7ec07c584544f1ce4f58233e840cf56f4e0c2c50d90"
+    },
+    {
+      "bytes": 182263,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb/index.json",
+      "sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0"
+    },
+    {
+      "bytes": 55427,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/da1848c1-6792-4acf-aeaa-b709477920f0/request.json",
+      "sha256": "2cb935525b787a4e3aecd02e70b125ada6b568ffbfe9ba23ea013e2d26b415ff"
+    },
+    {
+      "bytes": 13924,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/da1848c1-6792-4acf-aeaa-b709477920f0/application-timing-join.json",
+      "sha256": "d049e184bcaf68e2fbb1dd0afc82aa086e4bd3fcd20c7db83f6e8c777507cf85"
+    },
+    {
+      "bytes": 12135,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/da1848c1-6792-4acf-aeaa-b709477920f0/trace-audit.json",
+      "sha256": "af45bdb92d1605fb7a67d4979e3bdf3cc9f7a106ae6a86ff9120ffc1fd112125"
+    },
+    {
+      "bytes": 74566,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/da1848c1-6792-4acf-aeaa-b709477920f0/artifact-index.json",
+      "sha256": "ebd0533408c9ff1b9f90764ec4a45c5c45e1df8661eb3d0eb32d57d9cb75b3e4"
+    },
+    {
+      "bytes": 135684,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/da1848c1-6792-4acf-aeaa-b709477920f0/trace/trace-index.json",
+      "sha256": "32a8d763ae688830ff384dea6f65500bdc24183bfc5a4a95626b51604d22672e"
+    },
+    {
+      "bytes": 422078,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/da1848c1-6792-4acf-aeaa-b709477920f0/objects/e222fdd429d5f497958320b9a61a91331043bfb0d6c153730b4de917e33e104b",
+      "sha256": "e222fdd429d5f497958320b9a61a91331043bfb0d6c153730b4de917e33e104b"
+    }
+  ],
+  "query_success": true,
+  "request_id": "31992014-7433-434a-a9ea-67eda60bc366",
+  "saved_qualification": {
+    "archive_complete": true,
+    "benchmark_eligible": true,
+    "cleanup_success": true,
+    "collector_s3_capture_complete": true,
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "qualification_errors": [],
+    "query_correct": true,
+    "trace_complete": true
+  },
+  "schema": "first-current-lambda-readiness-walkthrough-v1",
+  "selected_ledger_lines": [
+    {
+      "raw_line_sha256": "e9981715af097785ed69a9fddd8b9b40960e9a748ed2d3f48d8359e0b62cc616",
+      "record_type": "DISPATCH"
+    },
+    {
+      "raw_line_sha256": "f044489f76e3498236c32f16bf2b6403f5c97fa9b0f7607099291afa2c45ff6c",
+      "record_type": "OUTCOME"
+    }
+  ],
+  "stage_boundary": {
+    "contract": "application-future-wall-v1",
+    "errors": [],
+    "measurement_complete": true,
+    "model_partition_complete": true,
+    "remote_archive_complete": true,
+    "source": "DIRECT_MONOTONIC_WORKER_FUTURE_COMPLETION"
+  },
+  "status": "LOCAL_READINESS_SAMPLE_ONLY_NOT_MAIN_CAMPAIGN_RESULT",
+  "underlying_run_external_effects": {
+    "evidence": "See pinned actual request, artifact index, deployment index and selected readiness DISPATCH/OUTCOME references in provenance; generator flags do not describe these run effects.",
+    "lambda_invocation_occurred": true,
+    "s3_activity_occurred": true,
+    "scope": "UNDERLYING_ACTUAL_READINESS_RUN_SEPARATELY_RECORDED"
+  },
+  "wording_correction_from": {
+    "path": "evidence/qualification/first-current-lambda-example-v1/walkthrough-v2.json",
+    "sha256": "02015957b1aaaf6be56e17e075187820c784222a289dde7c00db942520af0b3a"
+  }
+}

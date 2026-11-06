@@ -1,0 +1,34 @@
+{
+  "action_id": "86356744663548e2ba718cc9358c82c7",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "explain-current-real-lambda-readiness-sample"
+  ],
+  "completed_utc_ns": 1793954465919000000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 46157000,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v3.md",
+      "sha256": "4de06c36fe466b36c6ec6289208de1215374e0d317e6db207874f70cd4b488a6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/first-current-lambda-example-v1/walkthrough-v3.json",
+      "sha256": "374f5b1d63bb3aab3046e46229cbfd8a4697328faa375e2a712c140ceed4d9a2"
+    }
+  ],
+  "operation": "journal-study-first-actual-lambda",
+  "outputs": [
+    {
+      "bytes": 497,
+      "path": "evidence/actions/86356744663548e2ba718cc9358c82c7/journal-study-real-lambda-update.json",
+      "sha256": "4923f339023806b3c6b62aefbd7c64e81b31d724fde9ee67b600f84bc133bdbc"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793954465871003000,
+  "status": "SUCCEEDED",
+  "why": "Keep onecanonicaljournal/study coherent with actualdirectcodec/join examples, honest generator scope, activeprocess and reversible DNSrepair; no newresearchresult claims"
+}

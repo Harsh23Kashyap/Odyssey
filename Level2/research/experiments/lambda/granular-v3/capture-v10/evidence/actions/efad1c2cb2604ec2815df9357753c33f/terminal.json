@@ -1,0 +1,19 @@
+{
+  "action_id": "efad1c2cb2604ec2815df9357753c33f",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "temporarily-disconnect-warp-and-verify-aws"
+  ],
+  "completed_utc_ns": 1793953650177684000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1205403084,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "restore-direct-dns-after-warp-proxy-failure",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793953648971398000,
+  "status": "SUCCEEDED",
+  "why": "Use already authorized reversible network repair: preserve WARP state, disconnect failing local DNS proxy without policy overrides/admin changes, verify public Lambda endpoint; no query dispatch or auth changes"
+}
