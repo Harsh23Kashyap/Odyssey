@@ -112,8 +112,8 @@
     "2"
   ],
   "controller_transition": {
-    "authority_sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4",
-    "parent_build_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+    "authority_sha256": "335eef2895f713f0f1365522ac0fb59bb02d9397153b52c43d1ece43148a53bd",
+    "parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
   },
   "extension_build_profile": {
     "codegen_units": 1,
@@ -249,7 +249,7 @@
   "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
   "pending_approval_references": [],
   "platform_capture_mode": "telemetry_api",
-  "previous_build_manifest_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+  "previous_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
   "remote_trace_memory_identity": {
     "helper_rlimit_as_bytes": 41943040,
     "helper_rust_global_alloc_cap_bytes": 32505856,
@@ -264,7 +264,7 @@
   "reuse_identical_worker_requested": false,
   "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "source_freeze_sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6",
   "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
   "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
   "verified_source_identity_sha256": "cbfa131d921bf82b71e944ca3d5c80f4427eda79fcf56bb246fb4fa82c238d8d",

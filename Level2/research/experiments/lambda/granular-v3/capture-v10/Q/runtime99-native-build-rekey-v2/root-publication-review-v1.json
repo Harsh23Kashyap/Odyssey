@@ -1,0 +1,105 @@
+{
+  "actual_native_artifacts": [
+    {
+      "bytes": 29822158,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "role": "worker_package",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "role": "telemetry_layer",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 86187096,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+      "role": "worker_elf",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    {
+      "bytes": 14408488,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+      "role": "helper_elf",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    {
+      "bytes": 23632,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+      "role": "launcher_elf",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  ],
+  "build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-controller-allowlist-v21/postfreeze-build-candidate-v1.json",
+    "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+  },
+  "campaign_admission": false,
+  "canonical_predecessor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "fresh_native_build_performed": false,
+  "generation_index_created": false,
+  "predecessor_closure_ref": {
+    "bytes": 22485,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v4.json",
+    "sha256": "5fb4f118e1285911e7be559ce786ed0ab46b9c0cc63a0e0425c614944e4b7667"
+  },
+  "predecessor_history_destination": "evidence/build/history/manifest.json.49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1.json",
+  "predecessor_preservation_candidate_ref": {
+    "bytes": 4511,
+    "path": "Q/runtime99-native-build-rekey-v1/canonical-predecessor-preservation-candidate-v2.json",
+    "sha256": "1db55a7035dd0fb4736e862c680bbced774a24ebb46355a298912d74d34680f7"
+  },
+  "publisher_ref": {
+    "bytes": 27993,
+    "path": "Q/runtime99-native-build-rekey-v2/publish_runtime99_build_rekey_v2.py",
+    "sha256": "b2d9c050669f3c27396197a28528f04b8788a5547d235ed6546254d6d691658a"
+  },
+  "query_invoked": false,
+  "reserve_opened": false,
+  "review_scope": "Publish exact controller metadata only; archive prior4942 under its SHA, derive unchanged native fields from2731, retain V18 full S3 closure. Source/freeze/strict verification completed. No cloud, deployment, index creation, query or scientific admission.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-06T21:22:12.474624+00:00",
+  "runtime_parent_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+    "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "schema": "runtime99-native-preserving-build-rekey-publication-v2",
+  "source_candidate_ref": {
+    "bytes": 14213,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+    "sha256": "e2abcca7eb30ec474e8463ac77c82def2cdf34d7b99d417f79c5c402fe92299c"
+  },
+  "source_transition_review_ref": {
+    "bytes": 13125,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+    "sha256": "6159511ba4da0e81a103a782e07f5af83d8ddf99040c25d98543d56a57e74c33"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_WITH_V18_PREDECESSOR_CLOSURE",
+  "strict_gate_status": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
+  "successor_build_manifest_sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b",
+  "successor_source_freeze_sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6",
+  "verification_action": "fbe4b7af986d4f1784839c8942325088"
+}

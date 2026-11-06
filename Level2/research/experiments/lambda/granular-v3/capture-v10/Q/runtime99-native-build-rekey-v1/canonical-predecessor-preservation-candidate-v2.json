@@ -1,0 +1,76 @@
+{
+  "canonical_predecessor_remote_closure_ref": {
+    "bytes": 22485,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v4.json",
+    "sha256": "5fb4f118e1285911e7be559ce786ed0ab46b9c0cc63a0e0425c614944e4b7667"
+  },
+  "canonical_predecessor_to_supersede_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+  },
+  "closure_identity": {
+    "build_manifest_sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+    "full_get_verified_sidecar_count": 6,
+    "qualification_claim": false,
+    "source_archive_full_get_sha256_verified": true,
+    "source_freeze_sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+    "status": "SOURCE_PACKAGE_AND_SIX_SIDECARS_FULL_GET_VERIFIED_NOT_FULL_QUALIFICATION",
+    "verified_nested_member_count": 33
+  },
+  "decision": {
+    "reason": "The reviewed publisher uses campaign.supersede_json to archive the exact preexisting canonical manifest into evidence/build/history during the same locked build-rekey operation. The publisher must first be revised to validate the 4942 predecessor and this V18 full closure, while continuing to derive the new manifest from immutable runtime99 build 2731. A separate retirement write would create an unnecessary intermediate canonical state.",
+    "separate_pre_retirement_write_needed": false
+  },
+  "limitations": [
+    "This is a read-only preservation candidate, not a root decision or publication authorization.",
+    "The V18 closure is full-readback evidence for its 46,004-member source package and six sidecars, not a qualification claim for the new V22 source.",
+    "No cloud, build, deployment, index creation, query, or reserve operation was performed."
+  ],
+  "predecessor_identity": {
+    "build_manifest_sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+    "controller_transition": {
+      "authority_sha256": "335eef2895f713f0f1365522ac0fb59bb02d9397153b52c43d1ece43148a53bd",
+      "parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    "previous_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+  },
+  "required_publication_checks": {
+    "all_native_fields_equal_between_runtime_parent_current_predecessor_and_successor": true,
+    "archive_current_predecessor_to_build_history_before_replacement": true,
+    "campaign_admission": false,
+    "current_canonical_manifest_hash_must_equal": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+    "current_v18_closure_ref_must_equal": {
+      "bytes": 22485,
+      "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v4.json",
+      "sha256": "5fb4f118e1285911e7be559ce786ed0ab46b9c0cc63a0e0425c614944e4b7667"
+    },
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "generation_index_created": false,
+    "history_destination": "evidence/build/history/manifest.json.49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1.json",
+    "query_invoked": false,
+    "strict_source_transition_gate_must_pass_before_publication": true,
+    "successor_must_derive_from_runtime_parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "successor_previous_build_manifest_sha256_must_equal": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "successor_source_freeze_sha256_must_equal": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+  },
+  "runtime_parent_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+    "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "schema": "runtime99-canonical-build-predecessor-preservation-candidate-v2",
+  "status": "PRESERVATION_CANDIDATE_NOT_ROOT_REVIEWED_NOT_PUBLISHED",
+  "successor_build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-controller-allowlist-v21/postfreeze-build-candidate-v1.json",
+    "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+  },
+  "successor_source_freeze_ref": {
+    "bytes": 15145652,
+    "path": "evidence/source/freeze.json",
+    "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+  }
+}
