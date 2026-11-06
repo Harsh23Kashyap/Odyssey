@@ -1,0 +1,61 @@
+{
+  "account": "356764711652",
+  "approved_object_refs": [
+    {
+      "bytes": 2664811,
+      "object_name": "runtime99-source-delta-v3.tar.gz",
+      "path": "Q/runtime99-source-delta-v1/package-v3/runtime99-source-delta-v3.tar.gz",
+      "sha256": "49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329"
+    },
+    {
+      "bytes": 83212,
+      "object_name": "manifest-v3.json",
+      "path": "Q/runtime99-source-delta-v1/package-v3/manifest-v3.json",
+      "sha256": "e59041d365099aae4698f133a7267d2eb3050e9b962c5db372e034fa39ec7eeb"
+    },
+    {
+      "bytes": 8834,
+      "object_name": "local-audit-v3.json",
+      "path": "Q/runtime99-source-delta-v1/package-v3/local-audit-v3.json",
+      "sha256": "e1a73f4e805ac005d4d32643ad48d61fab1f56d87f5ece5b8e9bd900793525cb"
+    },
+    {
+      "bytes": 995,
+      "object_name": "descriptor-v3.json",
+      "path": "Q/runtime99-source-delta-v1/package-v3/descriptor-v3.json",
+      "sha256": "6c9e42b2015a41e99cac3bc3a06608f3e32cf6a7ecfdd953ed6010a2a9fcae87"
+    },
+    {
+      "bytes": 32813,
+      "object_name": "preserve_runtime99_source_package_v1.py",
+      "path": "Q/runtime99-source-delta-v1/package-v3/preserve_runtime99_source_package_v1.py",
+      "sha256": "cdfb0bbbe79d1a282a5acd60e63e4330c4ef04951a06a7f43c54fd9c4b421450"
+    }
+  ],
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "created_utc": "2026-11-06T20:33:42.433984+00:00",
+  "deployment_authorized": false,
+  "descriptor_ref": {
+    "bytes": 995,
+    "path": "Q/runtime99-source-delta-v1/package-v3/descriptor-v3.json",
+    "sha256": "6c9e42b2015a41e99cac3bc3a06608f3e32cf6a7ecfdd953ed6010a2a9fcae87"
+  },
+  "dispatch_authorized": false,
+  "full_qualification_claim": false,
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329/",
+  "lambda_invoked": false,
+  "max_objects": 6,
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "reserve_access": false,
+  "review_object_name": "root-s3-preservation-review-v1.json",
+  "scope": "Preserve historical V18 source bytes. Subsequent bridge allowlist validation failed; this is not admission.",
+  "status": "ROOT_APPROVED_RUNTIME99_SOURCE_PACKAGE_S3_PRESERVATION_ONLY",
+  "uploader_ref": {
+    "bytes": 32813,
+    "path": "Q/runtime99-source-delta-v1/package-v3/preserve_runtime99_source_package_v1.py",
+    "sha256": "cdfb0bbbe79d1a282a5acd60e63e4330c4ef04951a06a7f43c54fd9c4b421450"
+  }
+}

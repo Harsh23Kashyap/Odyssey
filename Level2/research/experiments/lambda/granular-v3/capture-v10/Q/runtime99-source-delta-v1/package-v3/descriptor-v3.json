@@ -1,0 +1,27 @@
+{
+  "archive": {
+    "bytes": 2664811,
+    "path": "runtime99-source-delta-v3.tar.gz",
+    "sha256": "49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329"
+  },
+  "build_manifest_sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+  "campaign_admission": false,
+  "changed_path_count": 12,
+  "deployment_authorized": false,
+  "full_qualification_claim": false,
+  "lambda_invoked": false,
+  "local_audit": {
+    "bytes": 8834,
+    "path": "local-audit-v3.json",
+    "sha256": "e1a73f4e805ac005d4d32643ad48d61fab1f56d87f5ece5b8e9bd900793525cb"
+  },
+  "manifest": {
+    "bytes": 83212,
+    "path": "manifest-v3.json",
+    "sha256": "e59041d365099aae4698f133a7267d2eb3050e9b962c5db372e034fa39ec7eeb"
+  },
+  "schema": "runtime99-source-delta-descriptor-v3",
+  "source_freeze_sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+  "source_member_count": 46004,
+  "status": "LOCAL_SOURCE_DELTA_VERIFIED_PENDING_REVIEW_AND_REMOTE_READBACK"
+}

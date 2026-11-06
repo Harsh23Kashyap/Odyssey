@@ -1,0 +1,209 @@
+{
+  "archive_bytes": 2664811,
+  "archive_sha256": "49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329",
+  "manifest_sha256": "e59041d365099aae4698f133a7267d2eb3050e9b962c5db372e034fa39ec7eeb",
+  "member_count": 33,
+  "members": [
+    {
+      "archive_member": "source-delta/python/campaign.py",
+      "bytes": 94982,
+      "mode": 420,
+      "sha256": "7b7f9e21b52131da2f23adf30714ab020cbc93b8cd27f0c714bbbbf93ffc4023"
+    },
+    {
+      "archive_member": "source-delta/python/controller.py",
+      "bytes": 200581,
+      "mode": 420,
+      "sha256": "b1660d9a30ca31e88909523022a92406ff8de595dc9b64ede46a104d1f2067bc"
+    },
+    {
+      "archive_member": "source-delta/python/current_generation_archive_auditor.py",
+      "bytes": 41801,
+      "mode": 420,
+      "sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52"
+    },
+    {
+      "archive_member": "source-delta/python/current_native_qualification_transition.py",
+      "bytes": 73534,
+      "mode": 420,
+      "sha256": "6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6"
+    },
+    {
+      "archive_member": "source-delta/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "bytes": 23534,
+      "mode": 420,
+      "sha256": "79fbc345761a4c658ecf8eb2fc4ae6e0776960ccc50318cd692200c7e2159808"
+    },
+    {
+      "archive_member": "source-delta/python/readiness_budget_epoch_admission.py",
+      "bytes": 56420,
+      "mode": 420,
+      "sha256": "beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9"
+    },
+    {
+      "archive_member": "source-delta/python/readiness_cell_cap_extension.py",
+      "bytes": 39502,
+      "mode": 420,
+      "sha256": "180799742e76a96b2f9f12982b68051b4516fda142b2b6789145bfdb70301e24"
+    },
+    {
+      "archive_member": "source-delta/python/runtime99_controller_bridge.py",
+      "bytes": 31216,
+      "mode": 420,
+      "sha256": "88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7"
+    },
+    {
+      "archive_member": "source-delta/python/runtime99_readiness_continuity.py",
+      "bytes": 30706,
+      "mode": 420,
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    },
+    {
+      "archive_member": "source-delta/tests/test_readiness_budget_epoch_admission.py",
+      "bytes": 54976,
+      "mode": 420,
+      "sha256": "28ba7d85acd0161132dc2bec148cc86779c48437a51d93f1960654979ba9a6b0"
+    },
+    {
+      "archive_member": "source-delta/tests/test_readiness_budget_epoch_policy.py",
+      "bytes": 42511,
+      "mode": 420,
+      "sha256": "ac029eea1f46080ea169a9f0e87171a4dfaf638fee4982b92956daec07a92e83"
+    },
+    {
+      "archive_member": "source-delta/tests/test_runtime99_controller_bridge.py",
+      "bytes": 37987,
+      "mode": 420,
+      "sha256": "d460bd5d16e7b24521e808449a6f5cbdfff47a0698d9ae9f5ff873aca16d8730"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/staged-manifest-v18.json",
+      "bytes": 4868,
+      "mode": 420,
+      "sha256": "c06f51775a1ff7f510b5237447f99008ac557eaa0a7d139703450edc7485496c"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/strict-source-transition-result-v1.json",
+      "bytes": 19015,
+      "mode": 420,
+      "sha256": "26ee807bdf677be03c20f50756bff8d961124d3fee547fdc8a7f7b4c9892d307"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/postfreeze-build-candidate-v1.json",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+      "bytes": 14308,
+      "mode": 420,
+      "sha256": "0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/preflight-result-v9.json",
+      "bytes": 24730,
+      "mode": 420,
+      "sha256": "22a90c9eea3e2f0e0b339cb9551b6baa02bcd86a36967e279a88890716805b08"
+    },
+    {
+      "archive_member": "proofs/evidence/build/manifest.json",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/composite-remote-closure-v10.json",
+      "bytes": 5832,
+      "mode": 420,
+      "sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+      "bytes": 1439,
+      "mode": 420,
+      "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba"
+    },
+    {
+      "archive_member": "proofs/Q/source-delta-archive-v3/control-packet-v3/s3-full-readback-packet-descriptor-v8.json",
+      "bytes": 1477,
+      "mode": 420,
+      "sha256": "de403771a17799cdc11b23facb993a86a66f3ed627f2832b33e7b3a90a20a7ee"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/packet-descriptor-v9.json",
+      "bytes": 1505,
+      "mode": 420,
+      "sha256": "765c0a3864aa4bb5c0f120a9817d40a686806fda1bcf7acfcbc4c6b315575f9e"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/manifest-v9.json",
+      "bytes": 4564,
+      "mode": 420,
+      "sha256": "ade8983463c67f1ec659514cde2fbada9aff791d48dcbbc97c425a464621fd14"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/local-member-audit-v9.json",
+      "bytes": 4623,
+      "mode": 420,
+      "sha256": "f7fe08f4e238de190edd029a31d2658601f54e16285cd1158583366e22dd9fb1"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+      "bytes": 1476,
+      "mode": 420,
+      "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+      "bytes": 13216,
+      "mode": 420,
+      "sha256": "258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b"
+    },
+    {
+      "archive_member": "proofs/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "bytes": 13755,
+      "mode": 420,
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "bytes": 30706,
+      "mode": 420,
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "bytes": 3642,
+      "mode": 420,
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "bytes": 59716,
+      "mode": 420,
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    {
+      "archive_member": "controls/evidence/source/freeze.json",
+      "bytes": 15145652,
+      "mode": 420,
+      "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+    },
+    {
+      "archive_member": "controls/source-path-inventory-v3.json",
+      "bytes": 4205,
+      "mode": 420,
+      "sha256": "30c0fe4327d54e2a972df8586ba7bd8c45d93eccdc767ac0581a61e6f71242a3"
+    },
+    {
+      "archive_member": "controls/runtime99-source-delta-control-v3.json",
+      "bytes": 36480,
+      "mode": 420,
+      "sha256": "cb070d13e65974b6a3fb580f8e7f9dc078b7a192a6d1d6ff7a053d80bdb28c05"
+    }
+  ],
+  "raw_bytes": 16143515,
+  "schema": "runtime99-source-delta-local-audit-v3",
+  "status": "ALL_MEMBERS_VERIFIED"
+}

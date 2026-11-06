@@ -1,0 +1,1617 @@
+{
+  "archive": {
+    "bytes": 2664811,
+    "path": "runtime99-source-delta-v3.tar.gz",
+    "sha256": "49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329"
+  },
+  "control": {
+    "base_composite_closure_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+    "build_candidate": {
+      "bytes": 12278,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/postfreeze-build-candidate-v1.json",
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+    },
+    "build_manifest": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+    },
+    "campaign_admission": false,
+    "changed_paths": [
+      "python/campaign.py",
+      "python/controller.py",
+      "python/current_generation_archive_auditor.py",
+      "python/current_native_qualification_transition.py",
+      "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "python/readiness_budget_epoch_admission.py",
+      "python/readiness_cell_cap_extension.py",
+      "python/runtime99_controller_bridge.py",
+      "python/runtime99_readiness_continuity.py",
+      "tests/test_readiness_budget_epoch_admission.py",
+      "tests/test_readiness_budget_epoch_policy.py",
+      "tests/test_runtime99_controller_bridge.py"
+    ],
+    "deployment_authorized": false,
+    "full_qualification_claim": false,
+    "inherited_remote_proof_refs": [
+      {
+        "bytes": 12278,
+        "path": "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json"
+          ],
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "controls/evidence/build/manifest.json"
+          ]
+        ],
+        "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+      },
+      {
+        "bytes": 13755,
+        "path": "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json"
+          ]
+        ],
+        "sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0"
+      },
+      {
+        "bytes": 15144781,
+        "path": "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json"
+          ]
+        ],
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      {
+        "bytes": 12278,
+        "path": "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json"
+          ]
+        ],
+        "sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+      },
+      {
+        "bytes": 3525,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json"
+          ]
+        ],
+        "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+      },
+      {
+        "bytes": 3725,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json"
+          ]
+        ],
+        "sha256": "d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88"
+      },
+      {
+        "bytes": 4813,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json"
+          ]
+        ],
+        "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+      },
+      {
+        "bytes": 5293,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json"
+          ]
+        ],
+        "sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b"
+      },
+      {
+        "bytes": 13066,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json"
+          ]
+        ],
+        "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+      },
+      {
+        "bytes": 7508,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py"
+          ]
+        ],
+        "sha256": "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
+      },
+      {
+        "bytes": 1822,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json"
+          ]
+        ],
+        "sha256": "6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b"
+      },
+      {
+        "bytes": 6486,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"
+          ]
+        ],
+        "sha256": "d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9"
+      },
+      {
+        "bytes": 1024,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json"
+          ],
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/owner-consent.json"
+          ]
+        ],
+        "sha256": "b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef"
+      },
+      {
+        "bytes": 3115,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json"
+          ]
+        ],
+        "sha256": "9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1"
+      },
+      {
+        "bytes": 12278,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json"
+          ],
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "controls/evidence/build/manifest.json"
+          ]
+        ],
+        "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+      },
+      {
+        "bytes": 51223,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/history/current_native_qualification_transition-parent99.py",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "source-delta/python/current_native_qualification_transition.py"
+          ]
+        ],
+        "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+      },
+      {
+        "bytes": 7090,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json"
+          ]
+        ],
+        "sha256": "67a8aa8fb418345d8a990d97f623c9a3cb907662f7549180d63a3c328d8878b4"
+      },
+      {
+        "bytes": 32756,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py"
+          ]
+        ],
+        "sha256": "37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058"
+      },
+      {
+        "bytes": 16742,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json"
+          ]
+        ],
+        "sha256": "12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322"
+      },
+      {
+        "bytes": 17398,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json"
+          ]
+        ],
+        "sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4"
+      },
+      {
+        "bytes": 3693,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json"
+          ]
+        ],
+        "sha256": "e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7"
+      },
+      {
+        "bytes": 3777,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json"
+          ]
+        ],
+        "sha256": "008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7"
+      },
+      {
+        "bytes": 961,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json"
+          ]
+        ],
+        "sha256": "99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242"
+      },
+      {
+        "bytes": 1317,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json"
+          ]
+        ],
+        "sha256": "1a1571cffaa1df7f078cf082dd35b77bfb86e7ab4e6bfd0c139d59f8f30c9b7b"
+      },
+      {
+        "bytes": 15144781,
+        "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+          ],
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "controls/evidence/source/freeze.json"
+          ]
+        ],
+        "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+      },
+      {
+        "bytes": 694,
+        "path": "python/readiness_budget_epoch_approval.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/python/readiness_budget_epoch_approval.json"
+          ]
+        ],
+        "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+      },
+      {
+        "bytes": 8889,
+        "path": "python/readiness_budget_epoch_contract.json",
+        "provenance": {
+          "all_members_verified": true,
+          "archive_bytes": 7270574,
+          "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+          "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+          "full_get_proof_ref": {
+            "bytes": 1476,
+            "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+            "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+          },
+          "full_get_request_id": "YN0AAWM1AMHP3J7A",
+          "nested_source_delta_members_verified": true
+        },
+        "remote_archive_member_chains": [
+          [
+            "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+            "proofs/python/readiness_budget_epoch_contract.json"
+          ]
+        ],
+        "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+      }
+    ],
+    "lambda_invoked": false,
+    "native_recompiled_by_archiver": false,
+    "prior_composite_closure": {
+      "bytes": 5832,
+      "path": "Q/source-seventeen-delta-v1/composite-remote-closure-v10.json",
+      "sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f"
+    },
+    "root_transition_review": {
+      "bytes": 13216,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+      "sha256": "258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b"
+    },
+    "schema": "runtime99-source-delta-control-v3",
+    "source_freeze": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+    },
+    "source_member_count": 46004,
+    "staged_manifest": {
+      "bytes": 4868,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/staged-manifest-v18.json",
+      "sha256": "c06f51775a1ff7f510b5237447f99008ac557eaa0a7d139703450edc7485496c"
+    },
+    "status": "LOCAL_SOURCE_DELTA_VERIFIED_PENDING_REVIEW_AND_REMOTE_READBACK",
+    "strict_transition_proof": {
+      "bytes": 19015,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/strict-source-transition-result-v1.json",
+      "sha256": "26ee807bdf677be03c20f50756bff8d961124d3fee547fdc8a7f7b4c9892d307"
+    }
+  },
+  "inherited_remote_proof_refs": [
+    {
+      "bytes": 12278,
+      "path": "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json"
+        ],
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "controls/evidence/build/manifest.json"
+        ]
+      ],
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    {
+      "bytes": 13755,
+      "path": "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json"
+        ]
+      ],
+      "sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0"
+    },
+    {
+      "bytes": 15144781,
+      "path": "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json"
+        ]
+      ],
+      "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+    },
+    {
+      "bytes": 12278,
+      "path": "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json"
+        ]
+      ],
+      "sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+    },
+    {
+      "bytes": 3525,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json"
+        ]
+      ],
+      "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+    },
+    {
+      "bytes": 3725,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json"
+        ]
+      ],
+      "sha256": "d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88"
+    },
+    {
+      "bytes": 4813,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json"
+        ]
+      ],
+      "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+    },
+    {
+      "bytes": 5293,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json"
+        ]
+      ],
+      "sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b"
+    },
+    {
+      "bytes": 13066,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json"
+        ]
+      ],
+      "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+    },
+    {
+      "bytes": 7508,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py"
+        ]
+      ],
+      "sha256": "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
+    },
+    {
+      "bytes": 1822,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json"
+        ]
+      ],
+      "sha256": "6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b"
+    },
+    {
+      "bytes": 6486,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"
+        ]
+      ],
+      "sha256": "d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9"
+    },
+    {
+      "bytes": 1024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json"
+        ],
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/owner-consent.json"
+        ]
+      ],
+      "sha256": "b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef"
+    },
+    {
+      "bytes": 3115,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json"
+        ]
+      ],
+      "sha256": "9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1"
+    },
+    {
+      "bytes": 12278,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json"
+        ],
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "controls/evidence/build/manifest.json"
+        ]
+      ],
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    {
+      "bytes": 51223,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/history/current_native_qualification_transition-parent99.py",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "source-delta/python/current_native_qualification_transition.py"
+        ]
+      ],
+      "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+    },
+    {
+      "bytes": 7090,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json"
+        ]
+      ],
+      "sha256": "67a8aa8fb418345d8a990d97f623c9a3cb907662f7549180d63a3c328d8878b4"
+    },
+    {
+      "bytes": 32756,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py"
+        ]
+      ],
+      "sha256": "37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058"
+    },
+    {
+      "bytes": 16742,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json"
+        ]
+      ],
+      "sha256": "12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322"
+    },
+    {
+      "bytes": 17398,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json"
+        ]
+      ],
+      "sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4"
+    },
+    {
+      "bytes": 3693,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json"
+        ]
+      ],
+      "sha256": "e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7"
+    },
+    {
+      "bytes": 3777,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json"
+        ]
+      ],
+      "sha256": "008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7"
+    },
+    {
+      "bytes": 961,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json"
+        ]
+      ],
+      "sha256": "99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242"
+    },
+    {
+      "bytes": 1317,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json"
+        ]
+      ],
+      "sha256": "1a1571cffaa1df7f078cf082dd35b77bfb86e7ab4e6bfd0c139d59f8f30c9b7b"
+    },
+    {
+      "bytes": 15144781,
+      "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+        ],
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "controls/evidence/source/freeze.json"
+        ]
+      ],
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    },
+    {
+      "bytes": 694,
+      "path": "python/readiness_budget_epoch_approval.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/python/readiness_budget_epoch_approval.json"
+        ]
+      ],
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    },
+    {
+      "bytes": 8889,
+      "path": "python/readiness_budget_epoch_contract.json",
+      "provenance": {
+        "all_members_verified": true,
+        "archive_bytes": 7270574,
+        "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+        "base_composite_sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+        "full_get_proof_ref": {
+          "bytes": 1476,
+          "path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+          "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997"
+        },
+        "full_get_request_id": "YN0AAWM1AMHP3J7A",
+        "nested_source_delta_members_verified": true
+      },
+      "remote_archive_member_chains": [
+        [
+          "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+          "proofs/python/readiness_budget_epoch_contract.json"
+        ]
+      ],
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    }
+  ],
+  "member_count": 33,
+  "proof_members": [
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/staged-manifest-v18.json",
+      "bytes": 4868,
+      "mode": 420,
+      "sha256": "c06f51775a1ff7f510b5237447f99008ac557eaa0a7d139703450edc7485496c",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/staged-manifest-v18.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/strict-source-transition-result-v1.json",
+      "bytes": 19015,
+      "mode": 420,
+      "sha256": "26ee807bdf677be03c20f50756bff8d961124d3fee547fdc8a7f7b4c9892d307",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/strict-source-transition-result-v1.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/postfreeze-build-candidate-v1.json",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/postfreeze-build-candidate-v1.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+      "bytes": 14308,
+      "mode": 420,
+      "sha256": "0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/preflight-result-v9.json",
+      "bytes": 24730,
+      "mode": 420,
+      "sha256": "22a90c9eea3e2f0e0b339cb9551b6baa02bcd86a36967e279a88890716805b08",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/preflight-result-v9.json"
+    },
+    {
+      "archive_member": "proofs/evidence/build/manifest.json",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+      "source_path": "evidence/build/manifest.json"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/composite-remote-closure-v10.json",
+      "bytes": 5832,
+      "mode": 420,
+      "sha256": "1b71586b410396cb132b0d89d61b4154f59e3091534052467a5ba782793f2a5f",
+      "source_path": "Q/source-seventeen-delta-v1/composite-remote-closure-v10.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+      "bytes": 1439,
+      "mode": 420,
+      "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba",
+      "source_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json"
+    },
+    {
+      "archive_member": "proofs/Q/source-delta-archive-v3/control-packet-v3/s3-full-readback-packet-descriptor-v8.json",
+      "bytes": 1477,
+      "mode": 420,
+      "sha256": "de403771a17799cdc11b23facb993a86a66f3ed627f2832b33e7b3a90a20a7ee",
+      "source_path": "Q/source-delta-archive-v3/control-packet-v3/s3-full-readback-packet-descriptor-v8.json"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/packet-descriptor-v9.json",
+      "bytes": 1505,
+      "mode": 420,
+      "sha256": "765c0a3864aa4bb5c0f120a9817d40a686806fda1bcf7acfcbc4c6b315575f9e",
+      "source_path": "Q/source-seventeen-delta-v1/control-packet-v1/packet-descriptor-v9.json"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/manifest-v9.json",
+      "bytes": 4564,
+      "mode": 420,
+      "sha256": "ade8983463c67f1ec659514cde2fbada9aff791d48dcbbc97c425a464621fd14",
+      "source_path": "Q/source-seventeen-delta-v1/control-packet-v1/manifest-v9.json"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/local-member-audit-v9.json",
+      "bytes": 4623,
+      "mode": 420,
+      "sha256": "f7fe08f4e238de190edd029a31d2658601f54e16285cd1158583366e22dd9fb1",
+      "source_path": "Q/source-seventeen-delta-v1/control-packet-v1/local-member-audit-v9.json"
+    },
+    {
+      "archive_member": "proofs/Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json",
+      "bytes": 1476,
+      "mode": 420,
+      "sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997",
+      "source_path": "Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+      "bytes": 13216,
+      "mode": 420,
+      "sha256": "258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json"
+    },
+    {
+      "archive_member": "proofs/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "bytes": 13755,
+      "mode": 420,
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "source_path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "bytes": 30706,
+      "mode": 420,
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "bytes": 3642,
+      "mode": 420,
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json"
+    },
+    {
+      "archive_member": "proofs/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "bytes": 59716,
+      "mode": 420,
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json"
+    }
+  ],
+  "raw_bytes": 16143515,
+  "schema": "runtime99-source-delta-manifest-v3",
+  "source_inventory": [
+    {
+      "archive_member": "source-delta/python/campaign.py",
+      "bytes": 94982,
+      "mode": 420,
+      "sha256": "7b7f9e21b52131da2f23adf30714ab020cbc93b8cd27f0c714bbbbf93ffc4023",
+      "source_path": "python/campaign.py"
+    },
+    {
+      "archive_member": "source-delta/python/controller.py",
+      "bytes": 200581,
+      "mode": 420,
+      "sha256": "b1660d9a30ca31e88909523022a92406ff8de595dc9b64ede46a104d1f2067bc",
+      "source_path": "python/controller.py"
+    },
+    {
+      "archive_member": "source-delta/python/current_generation_archive_auditor.py",
+      "bytes": 41801,
+      "mode": 420,
+      "sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52",
+      "source_path": "python/current_generation_archive_auditor.py"
+    },
+    {
+      "archive_member": "source-delta/python/current_native_qualification_transition.py",
+      "bytes": 73534,
+      "mode": 420,
+      "sha256": "6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6",
+      "source_path": "python/current_native_qualification_transition.py"
+    },
+    {
+      "archive_member": "source-delta/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "bytes": 23534,
+      "mode": 420,
+      "sha256": "79fbc345761a4c658ecf8eb2fc4ae6e0776960ccc50318cd692200c7e2159808",
+      "source_path": "python/hosted_native_adoption/hosted_native_adoption_candidate.py"
+    },
+    {
+      "archive_member": "source-delta/python/readiness_budget_epoch_admission.py",
+      "bytes": 56420,
+      "mode": 420,
+      "sha256": "beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9",
+      "source_path": "python/readiness_budget_epoch_admission.py"
+    },
+    {
+      "archive_member": "source-delta/python/readiness_cell_cap_extension.py",
+      "bytes": 39502,
+      "mode": 420,
+      "sha256": "180799742e76a96b2f9f12982b68051b4516fda142b2b6789145bfdb70301e24",
+      "source_path": "python/readiness_cell_cap_extension.py"
+    },
+    {
+      "archive_member": "source-delta/python/runtime99_controller_bridge.py",
+      "bytes": 31216,
+      "mode": 420,
+      "sha256": "88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7",
+      "source_path": "python/runtime99_controller_bridge.py"
+    },
+    {
+      "archive_member": "source-delta/python/runtime99_readiness_continuity.py",
+      "bytes": 30706,
+      "mode": 420,
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a",
+      "source_path": "python/runtime99_readiness_continuity.py"
+    },
+    {
+      "archive_member": "source-delta/tests/test_readiness_budget_epoch_admission.py",
+      "bytes": 54976,
+      "mode": 420,
+      "sha256": "28ba7d85acd0161132dc2bec148cc86779c48437a51d93f1960654979ba9a6b0",
+      "source_path": "tests/test_readiness_budget_epoch_admission.py"
+    },
+    {
+      "archive_member": "source-delta/tests/test_readiness_budget_epoch_policy.py",
+      "bytes": 42511,
+      "mode": 420,
+      "sha256": "ac029eea1f46080ea169a9f0e87171a4dfaf638fee4982b92956daec07a92e83",
+      "source_path": "tests/test_readiness_budget_epoch_policy.py"
+    },
+    {
+      "archive_member": "source-delta/tests/test_runtime99_controller_bridge.py",
+      "bytes": 37987,
+      "mode": 420,
+      "sha256": "d460bd5d16e7b24521e808449a6f5cbdfff47a0698d9ae9f5ff873aca16d8730",
+      "source_path": "tests/test_runtime99_controller_bridge.py"
+    }
+  ],
+  "status": "LOCAL_SOURCE_DELTA_VERIFIED_PENDING_REVIEW_AND_REMOTE_READBACK"
+}
