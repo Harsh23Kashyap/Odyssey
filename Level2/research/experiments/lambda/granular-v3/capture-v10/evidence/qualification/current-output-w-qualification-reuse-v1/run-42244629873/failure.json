@@ -1,0 +1,12 @@
+{
+  "aws_called": true,
+  "aws_preservation_attempted": true,
+  "aws_preservation_full_get_verified": true,
+  "aws_preservation_status": "FULL_READBACK_VERIFIED",
+  "error_class": "Refused",
+  "lambda_invoked": false,
+  "native_rebuilt": false,
+  "qualification_aws_calls": 0,
+  "reason": "COMMAND_FAILED:functional-W-matrix",
+  "status": "FAILED_NOT_QUALIFIED"
+}

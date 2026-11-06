@@ -1,0 +1,32 @@
+{
+  "action_id": "42f624f2300643bb84e1f8434e15c5cb",
+  "argv": [
+    "materialized-9b03d7a-no-execute"
+  ],
+  "completed_utc_ns": 1793981892324552000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1125366500,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/test_actual_sparse_preflight_v2.py",
+      "sha256": "3e3366bf7b122bceb4dead43689181ee553701b7b818345f9452639fa233c33a"
+    }
+  ],
+  "operation": "verify-exact-committed-W-v5-sparse-build-and-qualify-preflight",
+  "outputs": [
+    {
+      "bytes": 36099,
+      "path": "evidence/qualification/current-output-w-hosted-v4/actual-sparse-corrected-v5-positive.json",
+      "sha256": "362bf788fa4b2f9863df2fc81cb37689100b3d4a3a578b3f392238b250410163"
+    }
+  ],
+  "result": {
+    "actual_build_CLI_preflight_passed": true,
+    "actual_qualify_CLI_preflight_passed": true
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1793981891196754000,
+  "status": "SUCCEEDED",
+  "why": "Actual committed sparse checkout/root review and driver main for both phases; no pin/mock bypass, native/network execution or canonical mutations."
+}

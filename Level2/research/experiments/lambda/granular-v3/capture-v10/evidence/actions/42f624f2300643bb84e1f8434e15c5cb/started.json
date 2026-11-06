@@ -1,0 +1,18 @@
+{
+  "action_id": "42f624f2300643bb84e1f8434e15c5cb",
+  "argv": [
+    "materialized-9b03d7a-no-execute"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/test_actual_sparse_preflight_v2.py",
+      "sha256": "3e3366bf7b122bceb4dead43689181ee553701b7b818345f9452639fa233c33a"
+    }
+  ],
+  "operation": "verify-exact-committed-W-v5-sparse-build-and-qualify-preflight",
+  "schema_version": 3,
+  "started_utc_ns": 1793981891196754000,
+  "status": "STARTED",
+  "why": "Actual committed sparse checkout/root review and driver main for both phases; no pin/mock bypass, native/network execution or canonical mutations."
+}

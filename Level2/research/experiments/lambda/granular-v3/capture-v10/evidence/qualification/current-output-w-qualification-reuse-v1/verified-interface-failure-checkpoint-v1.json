@@ -1,0 +1,13 @@
+{
+  "schema": "output-worker-interface-failure-checkpoint-v1",
+  "recorded_utc": "2026-11-06T15:52:32.537036+00:00",
+  "status": "NATIVE_BUILD_PASSED_FUNCTIONAL_INTERFACE_FAILED",
+  "readiness_verified_cells": 37,
+  "readiness_required_cells": 40,
+  "main_readiness_passed": false,
+  "output_worker_qualified": false,
+  "lambda_invocations_by_this_action": 0,
+  "archive_proof_sha256": "f5c46b024bd22d2c89ddfaba73d22aed18976723125c70b579923182cf6e0e8f",
+  "worker_response_sha256": "4f431c85780b77d3ab326991955af8c1725c3eaaa4f60a7eef99cdaec2f85ab2",
+  "repair": "Port the complete previously qualified frozen Arrow fixture interface into an isolated current-runtime output source, then rebuild and requalify. Preserve current main Rust source and all failed evidence."
+}

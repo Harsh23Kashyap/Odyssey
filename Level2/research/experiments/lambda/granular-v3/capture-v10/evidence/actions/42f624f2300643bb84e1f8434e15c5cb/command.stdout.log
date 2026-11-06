@@ -1,0 +1,54 @@
+{
+  "actual_failure": null,
+  "actual_phase_CLI_results": [
+    {
+      "actual_driver_main_entrypoint": true,
+      "phase": "build",
+      "stage_created": false,
+      "stdout": "ISOLATED_W_HOSTED_PREFLIGHT_ONLY"
+    },
+    {
+      "actual_driver_main_entrypoint": true,
+      "phase": "qualify",
+      "stage_created": false,
+      "stdout": "ISOLATED_W_HOSTED_PREFLIGHT_ONLY"
+    }
+  ],
+  "actual_preflight_outcome": "PASSED",
+  "commit": "9b03d7a34000a46e0071b1e839dd2ef4f9bac3ad",
+  "contract_sha256": "da78804cce7066a0bbb1ed658b70431a17722100c2e81b0a2b5ce2e564556b55",
+  "driver_sha256": "3fbc6ec4227ec42af84eb3e9500854680bf6d5c9030641377d61020dfe26ff82",
+  "free_after_cleanup_bytes": 51607785472,
+  "free_before_bytes": 51608039424,
+  "free_with_tree_bytes": 51565178880,
+  "mocks": [
+    "platform.system=Linux",
+    "platform.machine=x86_64"
+  ],
+  "native_or_network_execution": false,
+  "pin_or_allrefs_mocked": false,
+  "recursive_ref_count": 79,
+  "review_sha256": "117e2f447ca55ffcdd09d2b8db7d857d30428f84a6cb7bfbfd6689165cb0e8c4",
+  "schema": "actual-Git-sparse-W-preflight-test-v1",
+  "simulated_GitHub_environment": {
+    "GITHUB_REF": "refs/heads/codex/lambda-granular-v3-r10",
+    "GITHUB_WORKSPACE": "ACTUAL_RESOLVED_MATERIALIZED_TREE"
+  },
+  "sparse_patterns": [
+    "/.github/workflows/edinburgh-granular-v3-output-w-native-v4.yml",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v1/fixture-source-inputs.json",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-rebuild-v1/",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+    "/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v9/full_bootstrap_container.py"
+  ],
+  "status": "ACTUAL_CORRECTED_SPARSE_PREFLIGHT_PASSED",
+  "temporary_materialization_removed": true,
+  "tracked_sparse_bytes_estimated": 32461099,
+  "tracked_sparse_files_estimated": 284,
+  "workflow_review_or_source_bytes_rewritten": false,
+  "workflow_sha256": "24fe90e626742579b4ac9bbbc8af93d971ee5ac250b90b4864ebde3ddb566174"
+}

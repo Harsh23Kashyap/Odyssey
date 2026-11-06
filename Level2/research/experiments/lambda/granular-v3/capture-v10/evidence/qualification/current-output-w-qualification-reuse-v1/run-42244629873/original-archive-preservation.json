@@ -1,0 +1,31 @@
+{
+  "GET_extended_request_id": "WTpjsCyUfyHm1pRBSCaaROcNNIpTuOnFLSNs51XjgxquZQk7sa9/A7ekm90iuKou9lOBSLgW89M=",
+  "GET_request_id": "H7236SDT0G7MXY8F",
+  "archive_bytes": 179239796,
+  "archive_sha256": "2f50f3312a039ca24b9fb59a9d8353ceee9da1c385cc7c52d1032703c3706756",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "effective_expiry_utc": "2026-11-06T15:50:04+00:00",
+  "etag": "\"ae47aa1eb1521d15b500e186e00e4ba5\"",
+  "full_get_verified": true,
+  "get_attempts": 1,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-W-build-results/run-42231803352/artifact-13512313460.zip",
+  "lambda_invocations": 0,
+  "observed_GET_etag": "\"ae47aa1eb1521d15b500e186e00e4ba5\"",
+  "put_attempts": 1,
+  "put_condition": "If-None-Match:*",
+  "remote": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "etag": "\"ae47aa1eb1521d15b500e186e00e4ba5\"",
+    "full_get": {
+      "bytes": 179239796,
+      "digest_origin": "LOCALLY_COMPUTED_FULL_RESPONSE_BODY_SHA256",
+      "etag": "\"ae47aa1eb1521d15b500e186e00e4ba5\"",
+      "extended_request_id": "WTpjsCyUfyHm1pRBSCaaROcNNIpTuOnFLSNs51XjgxquZQk7sa9/A7ekm90iuKou9lOBSLgW89M=",
+      "request_id": "H7236SDT0G7MXY8F",
+      "sha256": "2f50f3312a039ca24b9fb59a9d8353ceee9da1c385cc7c52d1032703c3706756"
+    },
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-W-build-results/run-42231803352/artifact-13512313460.zip"
+  },
+  "schema": "current-W-build-raw-archive-preservation-v1",
+  "status": "ORIGINAL_BUILD_RAW_ZIP_FULL_S3_READBACK_VERIFIED"
+}

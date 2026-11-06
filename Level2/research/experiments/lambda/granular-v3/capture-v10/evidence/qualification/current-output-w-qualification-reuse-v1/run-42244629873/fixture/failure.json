@@ -1,0 +1,7 @@
+{
+  "error": "output invocation returned Lambda error: /2018-06-01/runtime/invocation/linux-fixture-request-Wipc-1000-m1769/error",
+  "error_type": "RuntimeError",
+  "invocations_started": 1,
+  "scope": "local functional fixture only",
+  "status": "FAILED"
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "W-v5-hosted-run-checkpoint-v1",
+  "observed_utc": "2026-11-06T16:24:25.681194+00:00",
+  "actual_github_state": {
+    "conclusion": "",
+    "headSha": "9b03d7a34000a46e0071b1e839dd2ef4f9bac3ad",
+    "jobs": [
+      {
+        "completedAt": "0001-01-01T00:00:00Z",
+        "conclusion": "",
+        "databaseId": 128008370931,
+        "name": "build",
+        "startedAt": "2026-11-06T16:22:24Z",
+        "status": "in_progress",
+        "steps": [
+          {
+            "completedAt": "2026-11-06T16:22:27Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-06T16:22:25Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-06T16:22:27Z",
+            "conclusion": "success",
+            "name": "Start monotonic job clock",
+            "number": 2,
+            "startedAt": "2026-11-06T16:22:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-06T16:22:33Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 3,
+            "startedAt": "2026-11-06T16:22:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-06T16:22:33Z",
+            "conclusion": "success",
+            "name": "Require exact root-reviewed finite local recipe",
+            "number": 4,
+            "startedAt": "2026-11-06T16:22:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Prepare only reviewed unused ephemeral SDK headroom",
+            "number": 5,
+            "startedAt": "2026-11-06T16:22:33Z",
+            "status": "in_progress"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Run actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53",
+            "number": 6,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Run actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53",
+            "number": 7,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Execute reviewed offline native W build and focused Rust tests",
+            "number": 8,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 9,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 18,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          }
+        ],
+        "url": "https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42251752090/job/128008370931"
+      }
+    ],
+    "status": "in_progress",
+    "url": "https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42251752090"
+  },
+  "prior_failed_run": "42249553324",
+  "actual_sparse_preflight_sha256": "362bf788fa4b2f9863df2fc81cb37689100b3d4a3a578b3f392238b250410163",
+  "readiness_verified_cells": 37,
+  "readiness_required_cells": 40,
+  "output_worker_qualified": false,
+  "main_campaign_admitted": false,
+  "reserve_opened": false,
+  "lambda_invocations_by_this_action": 0
+}

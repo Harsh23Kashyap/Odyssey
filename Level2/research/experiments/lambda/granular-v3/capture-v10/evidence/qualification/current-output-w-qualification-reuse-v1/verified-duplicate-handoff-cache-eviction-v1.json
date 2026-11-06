@@ -1,0 +1,22 @@
+{
+  "schema": "verified-remote-duplicate-cache-eviction-v1",
+  "started_utc": "2026-11-06T16:12:08.866344+00:00",
+  "status": "LOCAL_DUPLICATE_EVICTED_REMOTE_RAW_ZIP_RETAINED",
+  "local_path": "evidence/qualification/current-output-w-hosted-v1/run-42231803352/current-output-w-build-42231803352/build-fixture-handoff.tar.gz",
+  "bytes": 138215456,
+  "sha256": "1b3a5a6a59d2193fd6f13727c416f1cc37cf5df0bad84d48729a30b0eb43edcd",
+  "remote_container": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-W-build-results/run-42231803352/artifact-13512313460.zip",
+    "archive_bytes": 179239796,
+    "archive_sha256": "2f50f3312a039ca24b9fb59a9d8353ceee9da1c385cc7c52d1032703c3706756",
+    "GET_request_id": "H7236SDT0G7MXY8F"
+  },
+  "archive_member": "build-fixture-handoff.tar.gz",
+  "proof_sha256": "f5c46b024bd22d2c89ddfaba73d22aed18976723125c70b579923182cf6e0e8f",
+  "free_bytes_before": 51502137344,
+  "authorization": "Owner-approved raw evidence on S3 with bounded local cache",
+  "evidence_deleted_from_s3": false,
+  "completed_utc": "2026-11-06T16:12:08.896675+00:00",
+  "free_bytes_after": 51640344576
+}

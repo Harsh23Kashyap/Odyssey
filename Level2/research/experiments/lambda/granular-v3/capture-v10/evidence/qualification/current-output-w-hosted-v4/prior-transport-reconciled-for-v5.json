@@ -1,0 +1,13 @@
+{
+  "schema": "W-transport-prior-pointer-reconciliation-v1",
+  "status": "TERMINAL_FAILED_RUN_PRIOR_PUBLIC_SETUP_RETAINED_POINTER_RETIRED",
+  "prior_receipt_sha256": "2c7771eb6295cdb3c8a721d598b777f1056dd3a05ae1a64b7bf8837625576881",
+  "prior_retained_path": "evidence/qualification/current-output-w-hosted-v4/read-secret-setup-v4-before-v5-renewal.json",
+  "run": {
+    "conclusion": "failure",
+    "headSha": "2f3330f49272419f00e44d9b3983e4891b4fbb17",
+    "status": "completed"
+  },
+  "secret_values_read": false,
+  "evidence_deleted": false
+}

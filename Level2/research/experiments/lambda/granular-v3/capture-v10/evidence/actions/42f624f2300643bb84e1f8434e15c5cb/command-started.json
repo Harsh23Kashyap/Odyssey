@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/test_actual_sparse_preflight_v2.py",
+    "--repository",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+    "--commit",
+    "9b03d7a34000a46e0071b1e839dd2ef4f9bac3ad",
+    "--review-name",
+    "root-execution-review-v5.json",
+    "--receipt",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/actual-sparse-corrected-v5-positive.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793981891199354000,
+  "status": "STARTED"
+}
