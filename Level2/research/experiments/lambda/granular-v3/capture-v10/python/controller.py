@@ -694,6 +694,9 @@ def _assert_generation_identity_matches(label, supplied, generation, build, sour
 def resolve_operation_generation(root, config, worker_package, layer_package=None, *, purpose=None):
     """Current-generation auditor campaigns never reuse an older deployed cohort."""
     if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from runtime99_controller_bridge import runtime99_bridge_authority_selected, resolve_runtime99
+        if runtime99_bridge_authority_selected(root):
+            return resolve_runtime99(root, config, worker_package, layer_package, purpose=purpose)
         from deployment_generation import resolve_generation
         return resolve_generation(root, config, worker_package, layer_package), None
     return resolve_controller_generation(root, config, worker_package, layer_package, purpose=purpose)
@@ -2426,7 +2429,8 @@ def settle_function_failure(root, block, cell, state, base, request, dispatch, r
 def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None,
                     worker_selection=None, readiness_epoch_generation=None,
                     readiness_generation_index=None, readiness_epoch_context=None,
-                    current_generation_auditor_selection=None, current_generation_index_sha256=None):
+                    current_generation_auditor_selection=None, current_generation_index_sha256=None,
+                    generation_bridge=None, main_generation_deployment=None):
     if block == 'auxiliary':
         if not isinstance(worker_selection, dict) or worker_selection.get('role') not in ('output', 'auxiliary_t'):
             raise ValueError('AUXILIARY_ROLE_NOT_QUALIFIED')
@@ -2469,6 +2473,13 @@ def execute_attempt(root, config, block, cell, state, client, s3, deployment, au
                     'controller_timing_directory': str(timer.directory.relative_to(root))}
         path = ledger_path(root, block)
         with shared_budget_lock(root, config):
+            if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+                from runtime99_controller_bridge import assert_runtime99_bridge_locked
+                timed_call('runtime99_controller_bridge_dispatch_lock', assert_runtime99_bridge_locked,
+                           root, config, readiness_epoch_generation, readiness_generation_index,
+                           deployment, generation_bridge, block,
+                           main_deployment=main_generation_deployment,
+                           worker_selection=worker_selection, cell=cell, block=block)
             if current_generation_auditor_selection is not None:
                 timed_call('current_generation_auditor_dispatch_selector', assert_current_generation_auditor_selection,
                            root, config, block, cell, readiness_epoch_generation,
@@ -2843,7 +2854,9 @@ def run_block(root, config, block, limit=None):
                         readiness_generation_index=deployment,
                         readiness_epoch_context=readiness_epoch_context,
                         current_generation_auditor_selection=current_auditor_selection,
-                        current_generation_index_sha256=current_auditor_index_sha256)
+                        current_generation_index_sha256=current_auditor_index_sha256,
+                        generation_bridge=generation_bridge,
+                        main_generation_deployment=by_memory[cell["memory_mb"]])
                 outcome = execute_attempt(root, config, block, cell, state, client, s3,
                                           (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]),
                                           **attempt_kwargs)

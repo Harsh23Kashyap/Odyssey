@@ -58,6 +58,64 @@ CONTROLLER_CONFIG_PATH = "config/model-protocol.json"
 CONTROLLER_GATE_PATH = "python/current_native_qualification_transition.py"
 CONTROLLER_AUTHORITY_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json"
 CONTROLLER_BRIDGE_PATHS = frozenset(['config/model-protocol.json', 'python/budget_policy.py', 'python/campaign.py', 'python/controller.py', 'python/current_native_qualification_transition.py', 'python/hosted_native_adoption/hosted_native_adoption_candidate.py', 'python/local_native_qualification_compatibility.py', 'python/model_production_adapter/analysis/model-protocol.json', 'python/model_production_adapter/runtime/adapter-pins.json', 'python/model_production_adapter/runtime/core.py', 'python/model_production_adapter/runtime/schema4.py', 'python/models.py', 'python/readiness_budget_epoch_admission.py', 'python/readiness_budget_epoch_policy.py', 'python/readiness_cell_cap_extension.py', 'tests/test_readiness_budget_epoch_admission.py', 'tests/test_readiness_budget_epoch_policy.py'])
+RUNTIME99_PREFREEZE_REVIEW_PATH = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/prefreeze-source-root-review-v1.json"
+
+def runtime99_controller_source_bridge(root):
+    """Verify a root-reviewed prefreeze plan for the exact current runtime99 source patch."""
+    root = Path(root).resolve()
+    review_path = regular(root, RUNTIME99_PREFREEZE_REVIEW_PATH)
+    review = json_read(review_path)
+    need(review.get("schema") == "runtime99-controller-prefreeze-source-plan-root-review-v1"
+         and review.get("status") == "ROOT_REVIEWED_RUNTIME99_CONTROLLER_PREFREEZE_SOURCE_PLAN"
+         and review.get("reviewed_by") == "root"
+         and review.get("parent_runtime") is not None
+         and review.get("campaign_admission") is False
+         and review.get("deployment_authorized") is False
+         and review.get("dispatch_authorized") is False
+         and review.get("query_invoked") is False,
+         "RUNTIME99_PREFREEZE_REVIEW_STATE")
+    gate_path = regular(root, CONTROLLER_GATE_PATH)
+    spec = importlib.util.spec_from_file_location("runtime99_prefreeze_gate", gate_path)
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    need(review.get("parent_runtime") == gate.RUNTIME99_SOURCE_PARENT,
+         "RUNTIME99_PREFREEZE_PARENT")
+    staged_ref = review.get("staged_manifest_ref")
+    result_ref = review.get("preflight_result_ref")
+    need(isinstance(staged_ref, dict) and set(staged_ref) == {"path", "bytes", "sha256"}
+         and isinstance(result_ref, dict) and set(result_ref) == {"path", "bytes", "sha256"},
+         "RUNTIME99_PREFREEZE_REFS")
+    manifest = pinned(root, staged_ref)
+    result_file = regular(root, result_ref["path"])
+    need(result_file.stat().st_size == result_ref["bytes"] and digest(result_file) == result_ref["sha256"],
+         "RUNTIME99_PREFLIGHT_RESULT_REF")
+    saved_result = json_read(result_file)
+    allocation = json_read(regular(root, "config/telemetry-allocation-contract-v2.json"))
+    actual = gate.preflight_runtime99_controller_successor(root, allocation, staged_ref)
+    need(saved_result == actual, "RUNTIME99_PREFLIGHT_RESULT_REPLAY")
+    paths = actual.get("source_patch_paths")
+    need(review.get("allowed_source_paths") == paths
+         and review.get("source_patch_map") == actual.get("source_patch_map")
+         and review.get("native_parent_proof_refs") == actual.get("prior_native_proof_refs"),
+         "RUNTIME99_PREFREEZE_PATCH_BINDING")
+    rows = {row["path"]:row for row in manifest.get("files", [])}
+    for rel in paths:
+        row = rows.get(rel)
+        need(isinstance(row, dict), "RUNTIME99_PREFREEZE_MANIFEST_ROW:" + rel)
+        live = regular(root, rel)
+        need(live.stat().st_size == row.get("staged_bytes")
+             and digest(live) == row.get("staged_sha256")
+             and stat.S_IMODE(live.stat().st_mode) == row.get("staged_mode"),
+             "RUNTIME99_PREFREEZE_INSTALLED_BYTES:" + rel)
+    parent_freeze = pinned(root, actual["parent_refs"]["freeze"])
+    parent_rows = {row["path"]:row for row in parent_freeze.get("artifacts", [])}
+    return {"status":"ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION",
+            "source_patch_paths":paths,"source_patch_map":actual["source_patch_map"],
+            "parent_rows":parent_rows,"parent_freeze_sha256":actual["runtime_parent"]["source_freeze_sha256"],
+            "review_ref":{"path":RUNTIME99_PREFREEZE_REVIEW_PATH,"bytes":review_path.stat().st_size,
+                          "sha256":digest(review_path)},"campaign_admission":False,
+            "deployment_authorized":False,"dispatch_authorized":False}
+
 def controller_config_bridge(root, archived_row):
     """Exact reviewed controller-only source delta; no fresh freeze or test waiver."""
     root = Path(root).resolve()
@@ -68,6 +126,30 @@ def controller_config_bridge(root, archived_row):
          and stat.S_IMODE(before.stat().st_mode) == archived_row["mode"], "CONTROLLER_CONFIG_ARCHIVED_BEFORE")
     need(stat.S_IMODE(config.stat().st_mode) == archived_row["mode"], "CONTROLLER_CONFIG_MODE_CHANGED")
     gate_path = regular(root, CONTROLLER_GATE_PATH); raw = gate_path.read_bytes()
+    prefreeze_path = root / RUNTIME99_PREFREEZE_REVIEW_PATH
+    runtime_bridge = None
+    if prefreeze_path.exists() or prefreeze_path.is_symlink():
+        need(not prefreeze_path.is_symlink(), "RUNTIME99_PREFREEZE_REVIEW_SYMLINK")
+        runtime_bridge = runtime99_controller_source_bridge(root)
+        parent_row = runtime_bridge["parent_rows"].get(CONTROLLER_CONFIG_PATH)
+        need(isinstance(parent_row, dict)
+             and parent_row.get("path") == CONTROLLER_CONFIG_PATH
+             and parent_row.get("archived_path") == "evidence/source/objects/" + str(parent_row.get("sha256"))
+             and type(parent_row.get("bytes")) is int
+             and isinstance(parent_row.get("sha256"), str)
+             and config.stat().st_size == parent_row["bytes"]
+             and digest(config) == parent_row["sha256"],
+             "RUNTIME99_CONTROLLER_CONFIG_PARENT_BYTES")
+        parent_config = {"bytes": parent_row["bytes"], "sha256": parent_row["sha256"]}
+        return {"status": "LOCAL_CONTROLLER_CONFIG_BYTES_NATIVE_PROOF_CHECKED_NOT_ADMISSION",
+                "runtime99_source_bridge": runtime_bridge["status"],
+                "runtime99_parent_freeze_sha256": runtime_bridge["parent_freeze_sha256"],
+                "config_before": {"bytes": archived_row["bytes"], "sha256": archived_row["sha256"]},
+                "config_after": parent_config,
+                "mode_unchanged": archived_row["mode"],
+                "native_source_manifest_sha256": SOURCE_SHA,
+                "campaign_admission": False, "deployment_authorized": False,
+                "full_successor_transition_review": "REQUIRED_AFTER_FREEZE_AND_REKEY"}
     literals = {node.targets[0].id: ast.literal_eval(node.value) for node in ast.parse(raw).body
                 if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
                 and node.targets[0].id in ("AUTHORITY_PATH", "AUTHORITY_SHA256")}
@@ -96,12 +178,24 @@ def controller_config_bridge(root, archived_row):
     need(isinstance(link, tuple) and len(link) == 13, "SOURCE16_REPLAY_RESULT")
     parent_map, active, source16_cumulative = link[7], link[9], link[10]
     from campaign import source_identity
-    live = gate.source_rows(source_identity(root, allow_pending_approvals=True))
+    live_identity = source_identity(root, allow_pending_approvals=True)
+    live = gate.source_rows(live_identity)
+    if runtime_bridge is not None:
+        for rel in runtime_bridge["source_patch_paths"]:
+            before = runtime_bridge["parent_rows"].get(rel)
+            if before is None: live.pop(rel, None)
+            else: live[rel] = {"bytes":before["bytes"],"sha256":before["sha256"]}
     need(gate.source_map_sha256(active) == authority["active_source_map_sha256"], "CONTROLLER_PARENT_SOURCE_MAP")
     incremental = gate.exact_delta(active, live, authority["readiness_epoch_controller_patches"], root)
     changed = gate.exact_delta(parent_map, live, authority["cumulative_controller_patches"], root)
     need(sorted(set(source16_cumulative) | set(incremental)) == changed, "CONTROLLER_SOURCE16_DELTA_COMPOSITION")
-    gate.verify_changed_source_bytes(root, changed, live)
+    # The source16/native parent rows are replayed from their immutable CAS
+    # objects. Installed successor bytes are checked independently by the
+    # runtime99 prefreeze manifest verifier.
+    if runtime_bridge is not None:
+        current_gate.verify_changed_source_bytes(root, changed, live, source_objects=True)
+    else:
+        gate.verify_changed_source_bytes(root, changed, live)
     patch = authority["cumulative_controller_patches"][CONTROLLER_CONFIG_PATH]
     need(parent_map.get(CONTROLLER_CONFIG_PATH) == {"bytes": archived_row["bytes"], "sha256": archived_row["sha256"]}, "CONTROLLER_CONFIG_NATIVE_PARENT")
     need(patch["before"] == {"bytes": archived_row["bytes"], "sha256": archived_row["sha256"]}
@@ -116,6 +210,7 @@ def check_sources(root, manifest):
     need(manifest["path_count"] == 24408 and len(manifest["members"]) == 24408, "SOURCE_MEMBER_COUNT")
     expected = {}
     bridge = None
+    runtime_bridge = None
     current_bytes = 0
     for row in manifest["members"]:
         rel = row["path"]
@@ -123,8 +218,16 @@ def check_sources(root, manifest):
         p = regular(root, rel)
         need(stat.S_IMODE(p.stat().st_mode) == row["mode"], "SOURCE_MODE_CHANGED:" + rel)
         if p.stat().st_size != row["bytes"] or digest(p) != row["sha256"]:
-            need(rel == CONTROLLER_CONFIG_PATH, "SOURCE_CHANGED:" + rel)
-            bridge = controller_config_bridge(root, row)
+            if rel == CONTROLLER_CONFIG_PATH:
+                bridge = controller_config_bridge(root, row)
+            else:
+                if runtime_bridge is None:
+                    runtime_bridge = runtime99_controller_source_bridge(root)
+                need(rel in runtime_bridge["source_patch_paths"], "SOURCE_CHANGED:" + rel)
+                parent = runtime_bridge["parent_rows"].get(rel)
+                need(isinstance(parent,dict) and parent.get("bytes")==row["bytes"]
+                     and parent.get("sha256")==row["sha256"],
+                     "SOURCE_ARCHIVE_PARENT_MISMATCH:" + rel)
         current_bytes += p.stat().st_size
         expected[rel] = row
     actual = set()
@@ -144,7 +247,7 @@ def check_sources(root, manifest):
     need(actual == set(expected), "SOURCE_PATHSET_DRIFT")
     coverage = manifest["vendor_checksum_coverage"]
     need(coverage["package_checksum_manifests"] == 440 and coverage["declared_files"] == 21302, "VENDOR_COVERAGE")
-    return {"members": len(expected), "source_bytes": current_bytes, "archived_source_bytes": sum(x["bytes"] for x in expected.values()), "controller_config_bridge": bridge}
+    return {"members": len(expected), "source_bytes": current_bytes, "archived_source_bytes": sum(x["bytes"] for x in expected.values()), "controller_config_bridge": bridge, "runtime99_controller_source_bridge": runtime_bridge}
 
 def retention(row, mode, artifact):
     need(row["status"] == "PRESERVED_FULL_GET_VERIFIED" and row["mode"] == mode

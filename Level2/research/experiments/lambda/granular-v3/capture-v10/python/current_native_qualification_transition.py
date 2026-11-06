@@ -131,8 +131,19 @@ def exact_delta(before, after, patches, root):
         declared=row["after"]
         if isinstance(declared,dict) and set(declared)=={"bytes","normalized_sha256"}:
             need(p=="python/current_native_qualification_transition.py","NORMALIZED_HASH_PATH")
-            gate=(Path(root)/p)
-            raw=gate.read_bytes()
+            if RUNTIME99_USE_PARENT_GATE_SNAPSHOT:
+                # Historical parent-chain replay must use the exact archived
+                # successor gate bytes named by its after-row.  The live gate
+                # is the new controller successor after materialization.
+                after_row=after.get(p)
+                need(isinstance(after_row,dict) and type(after_row.get("bytes")) is int
+                     and isinstance(after_row.get("sha256"),str),"PARENT_GATE_AFTER_ROW")
+                gate_ref={"path":"evidence/source/objects/"+after_row["sha256"],
+                          "bytes":after_row["bytes"],"sha256":after_row["sha256"]}
+                raw=read_ref(root,gate_ref,256*MIB)
+            else:
+                gate=(Path(root)/p)
+                raw=gate.read_bytes()
             need(len(raw)==declared["bytes"]==after[p]["bytes"],f"NORMALIZED_GATE_BYTES:{len(raw)}:{declared['bytes']}:{after[p]['bytes']}")
             need(sha(raw)==after[p]["sha256"],"NORMALIZED_GATE_RAW_SHA")
             need(normalized_gate_sha256(raw)==declared["normalized_sha256"],"NORMALIZED_GATE_PATCH")
@@ -158,15 +169,24 @@ def exact_delta_from_snapshot(before, after, patches, root, gate_ref):
             need(declared==after.get(path),"PATCH_AFTER_NOT_DERIVED:"+path)
     return actual
 
-def verify_changed_source_bytes(root, paths, after_rows):
+def verify_changed_source_bytes(root, paths, after_rows, *, source_objects=False):
+    """Verify changed bytes live, or from the immutable content-addressed source CAS.
+
+    Parent-chain replay may run after a reviewed successor has been materialized,
+    so its predecessor rows must be checked against their retained source objects.
+    New successor rows continue to use the live path by default.
+    """
+    source_objects = source_objects or RUNTIME99_VERIFY_PARENT_SOURCE_OBJECTS
     for relative in paths:
         expected = after_rows.get(relative)
         need(isinstance(expected, dict), "CHANGED_SOURCE_ROW_MISSING:" + relative)
-        ref = {"path": relative, "bytes": expected["bytes"], "sha256": expected["sha256"]}
+        ref = {"path": ("evidence/source/objects/" + expected["sha256"] if source_objects else relative),
+               "bytes": expected["bytes"], "sha256": expected["sha256"]}
         try:
             hash_ref(root, ref, 256 * MIB)
         except TransitionError as exc:
-            raise TransitionError("SUCCESSOR_CHANGED_SOURCE_BYTES:" + relative) from exc
+            reason = "PARENT_SOURCE_OBJECT_BYTES:" if source_objects else "SUCCESSOR_CHANGED_SOURCE_BYTES:"
+            raise TransitionError(reason + relative) from exc
 
 def source_map_sha256(rows):
     raw=json.dumps(rows,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()
@@ -209,9 +229,13 @@ def load_authority(root):
     need(doc.get("owner_cap_scope")=={"cell_id":"Q3-sf2-m10240-n1","old_absolute_cap":7,"new_absolute_cap":9,
          "additional_attempts":2,"shared_ceiling":231,"global_ceiling":15584,
          "all_prior_dispatches_remain_charged":True,"dispatch_refunds":False,"other_cells_unchanged":True},"CAP_AUTHORITY_SCOPE")
-    gate=root/"python/current_native_qualification_transition.py"
-    if not gate.is_file():
-        gate=root/Path(__file__).resolve().relative_to(root)
+    if RUNTIME99_USE_PARENT_GATE_SNAPSHOT:
+        gate=root/RUNTIME99_PARENT_GATE_SNAPSHOT_REL
+        need(gate.is_file() and not gate.is_symlink(),"PARENT_GATE_SNAPSHOT_MISSING")
+    else:
+        gate=root/"python/current_native_qualification_transition.py"
+        if not gate.is_file():
+            gate=root/Path(__file__).resolve().relative_to(root)
     need(normalized_gate_sha256(gate.read_bytes())==doc["normalized_gate_sha256"],"GATE_SOURCE_DRIFT")
     return doc
 
@@ -594,8 +618,8 @@ def _ref_for(root, path):
     raw=p.read_bytes()
     return {"path":path,"bytes":len(raw),"sha256":sha(raw)}
 
-def verify(root, allocation):
-    """Campaign-compatible predeployment gate; no readiness activation required."""
+def _verify_parent_551_to_runtime99(root, allocation):
+    """Unchanged v6 chain: immutable qualified native parent through runtime99."""
     root=Path(root).resolve()
     candidate_ref=_ref_for(root,CANDIDATE_PATH)
     candidate=read_json(root,candidate_ref,2*MIB)
@@ -696,3 +720,303 @@ def verify_native_epoch_transition(root, allocation, candidate_ref):
                      "deployment_index_sha256":idx_ref["sha256"]},
         "proof_refs": _unique_refs(source_binding.get("proof_refs",[])+[source_review_ref,candidate_ref,review_ref,activation_ref,restart_ref,idx_ref]),
         "campaign_admission":False,"deployment_authorized":False,"scientific_qualification_reuse":False}
+
+
+# A second, explicit source-transition branch.  It is selected only by the
+# fixed runtime99 candidate path; invalid or incomplete documents never fall
+# through to the historical 551->99 verifier.
+RUNTIME99_SOURCE_DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1"
+RUNTIME99_SOURCE_CANDIDATE_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-candidate-v1.json"
+RUNTIME99_SOURCE_REVIEW_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-root-review-v1.json"
+RUNTIME99_SOURCE_AUTHORITY_SHA256="335eef2895f713f0f1365522ac0fb59bb02d9397153b52c43d1ece43148a53bd"
+RUNTIME99_PARENT_GATE_SNAPSHOT_REL = RUNTIME99_SOURCE_DIR + "/history/current_native_qualification_transition-parent99.py"
+RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES = 51223
+RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256 = "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+RUNTIME99_USE_PARENT_GATE_SNAPSHOT = False
+RUNTIME99_VERIFY_PARENT_SOURCE_OBJECTS = False
+RUNTIME99_SOURCE_PARENT = {
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+}
+RUNTIME99_CONTROLLER_PATCH_PATHS = frozenset({
+    "python/controller.py",
+    "python/campaign.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+})
+RUNTIME99_TEST_PATCH_PATHS = frozenset({
+    "tests/test_runtime99_controller_bridge.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+})
+RUNTIME99_PATCH_ALLOWLIST = RUNTIME99_CONTROLLER_PATCH_PATHS | RUNTIME99_TEST_PATCH_PATHS
+
+def normalized_runtime99_gate_sha256(raw):
+    normalized, count = re.subn(
+        rb'(?m)^RUNTIME99_SOURCE_AUTHORITY_SHA256=(?:None|"[0-9a-f]{64}")$',
+        b"RUNTIME99_SOURCE_AUTHORITY_SHA256=None", raw)
+    need(count == 1, "RUNTIME99_GATE_AUTHORITY_LITERAL")
+    return sha(normalized)
+
+def _runtime99_parent_view(root, base_binding):
+    """Prove the live runtime is the exact 99 parent of the controller patch."""
+    successor = base_binding.get("successor", {})
+    need(successor.get("source_freeze_sha256") == RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]
+         and successor.get("build_manifest_sha256") == RUNTIME99_SOURCE_PARENT["build_manifest_sha256"],
+         "RUNTIME99_PREDECESSOR_NATIVE_CHAIN")
+    from deployment_generation import DeploymentGeneration, validate_generation_index
+    freeze_ref = {"path": "evidence/source/objects/" + RUNTIME99_SOURCE_PARENT["source_freeze_sha256"],
+                  "bytes": 15144781, "sha256": RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]}
+    build_ref = {"path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+                 "bytes": 12278, "sha256": RUNTIME99_SOURCE_PARENT["build_manifest_sha256"]}
+    index_ref = {"path": "evidence/deployment/generations/" + RUNTIME99_SOURCE_PARENT["source_freeze_sha256"] + "/" + RUNTIME99_SOURCE_PARENT["build_manifest_sha256"] + "/index.json",
+                 "bytes": 13755, "sha256": RUNTIME99_SOURCE_PARENT["deployment_index_sha256"]}
+    freeze = read_json(root, freeze_ref, 32*MIB)
+    build = read_json(root, build_ref, 2*MIB)
+    index = validate_deployment(root, index_ref, {
+        "source_freeze_sha256": RUNTIME99_SOURCE_PARENT["source_freeze_sha256"],
+        "build_manifest_sha256": RUNTIME99_SOURCE_PARENT["build_manifest_sha256"],
+        "worker_package_sha256": RUNTIME99_SOURCE_PARENT["worker_package_sha256"],
+        "telemetry_layer_sha256": RUNTIME99_SOURCE_PARENT["telemetry_layer_sha256"],
+        "function_prefix": RUNTIME99_SOURCE_PARENT["function_prefix"],
+    })
+    need(build.get("source_freeze_sha256") == RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]
+         and build.get("package_sha256") == RUNTIME99_SOURCE_PARENT["worker_package_sha256"]
+         and build.get("telemetry_layer_sha256") == RUNTIME99_SOURCE_PARENT["telemetry_layer_sha256"],
+         "RUNTIME99_PARENT_BUILD_IDENTITY")
+    native_fields = NATIVE_FIELDS
+    need(all(build.get(k) == base_binding.get("native_artifacts", {}).get(k) for k in native_fields),
+         "RUNTIME99_PARENT_NATIVE_PROOF_MISMATCH")
+    generation = DeploymentGeneration(
+        RUNTIME99_SOURCE_PARENT["source_freeze_sha256"],
+        RUNTIME99_SOURCE_PARENT["build_manifest_sha256"],
+        RUNTIME99_SOURCE_PARENT["worker_package_sha256"],
+        RUNTIME99_SOURCE_PARENT["telemetry_layer_sha256"],
+        RUNTIME99_SOURCE_PARENT["function_prefix"],
+        root / "evidence/deployment/generations" / RUNTIME99_SOURCE_PARENT["source_freeze_sha256"] / RUNTIME99_SOURCE_PARENT["build_manifest_sha256"])
+    validate_generation_index(index, generation, json.loads((root / "config/campaign.json").read_bytes()))
+    by_memory = {row.get("memory_mb"): row for row in index.get("functions", [])}
+    need(set(by_memory) == set(MEMORIES), "RUNTIME99_PARENT_MEMORY_ROWS")
+    need(all(row.get("source_freeze_sha256") == generation.source_freeze_sha256
+             and row.get("build_manifest_sha256") == generation.build_manifest_sha256
+             and row.get("package_sha256") == generation.worker_package_sha256
+             and row.get("telemetry_layer_sha256") == generation.telemetry_layer_sha256
+             for row in by_memory.values()), "RUNTIME99_PARENT_INDEX_ROWS")
+    return freeze, build, index, generation, freeze_ref, build_ref, index_ref
+
+def _verify_runtime99_continuity_refs(root, candidate):
+    """Validate the already-produced 37-row runtime continuity result by exact pins."""
+    continuity = candidate.get("runtime_continuity")
+    need(isinstance(continuity, dict), "RUNTIME99_CONTINUITY_REFS")
+    for key, expected_path, expected_bytes, expected_sha, cap in (
+        ("contract_ref", "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json", 3642, "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f", 64*1024),
+        ("verifier_ref", "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py", 30706, "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a", 256*1024),
+        ("result_ref", "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json", 59716, "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2", 256*1024),
+    ):
+        ref = continuity.get(key)
+        need(isinstance(ref, dict) and ref == {"path": expected_path, "bytes": expected_bytes, "sha256": expected_sha},
+             "RUNTIME99_CONTINUITY_PIN:" + key)
+        raw = read_ref(root, ref, cap)
+        if key == "result_ref":
+            result = json.loads(raw)
+            need(result.get("schema") == "readiness-runtime99-continuity-result-v1"
+                 and result.get("status") == "SAME_RUNTIME_37_ELIGIBLE_ROWS_BOUND_NOT_NEW_QUALIFICATION"
+                 and result.get("source_freeze_sha256") == RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]
+                 and result.get("build_manifest_sha256") == RUNTIME99_SOURCE_PARENT["build_manifest_sha256"]
+                 and result.get("deployment_index_sha256") == RUNTIME99_SOURCE_PARENT["deployment_index_sha256"]
+                 and result.get("current_dispatches") == result.get("current_settled") == result.get("current_eligible") == 37
+                 and result.get("new_native_qualification_claimed") is False
+                 and result.get("query_invoked") is False
+                 and result.get("trace_reaudit_performed") is False
+                 and result.get("reserve_opened") is False
+                 and result.get("campaign_admission") is False
+                 and result.get("deployment_authorized") is False,
+                 "RUNTIME99_CONTINUITY_RESULT_CONTENT")
+    return continuity
+
+def _controller_patch_rows(parent_rows, successor_rows, patch_map):
+    need(isinstance(patch_map, dict) and set(patch_map) <= RUNTIME99_PATCH_ALLOWLIST,
+         "RUNTIME99_PATCH_ALLOWLIST")
+    actual = sorted(path for path in set(parent_rows) | set(successor_rows)
+                    if parent_rows.get(path) != successor_rows.get(path))
+    need(actual == sorted(patch_map), "RUNTIME99_PATCH_SET_NOT_EXACT")
+    need(RUNTIME99_CONTROLLER_PATCH_PATHS <= set(actual), "RUNTIME99_REQUIRED_PATCH_MISSING")
+    for path, row in patch_map.items():
+        need(isinstance(row, dict) and set(row) == {"before", "after"}, "RUNTIME99_PATCH_ROW_SHAPE")
+        need(row["before"] == parent_rows.get(path) and row["after"] == successor_rows.get(path),
+             "RUNTIME99_PATCH_ROW_NOT_DERIVED:" + path)
+    return actual
+
+def _verify_immutable_parent_native_to_runtime99(root, allocation):
+    """Run the exact frozen predecessor gate against its preserved source bytes."""
+    global RUNTIME99_USE_PARENT_GATE_SNAPSHOT
+    global RUNTIME99_VERIFY_PARENT_SOURCE_OBJECTS
+    snapshot = root / RUNTIME99_PARENT_GATE_SNAPSHOT_REL
+    need(snapshot.is_file() and not snapshot.is_symlink(), "RUNTIME99_PARENT_GATE_SNAPSHOT_MISSING")
+    raw = snapshot.read_bytes()
+    need(len(raw) == RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES
+         and sha(raw) == RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256,
+         "RUNTIME99_PARENT_GATE_SNAPSHOT_IDENTITY")
+    RUNTIME99_USE_PARENT_GATE_SNAPSHOT = True
+    RUNTIME99_VERIFY_PARENT_SOURCE_OBJECTS = True
+    try:
+        result = _verify_parent_551_to_runtime99(root, allocation)
+    finally:
+        RUNTIME99_VERIFY_PARENT_SOURCE_OBJECTS = False
+        RUNTIME99_USE_PARENT_GATE_SNAPSHOT = False
+    ref = {"path":RUNTIME99_PARENT_GATE_SNAPSHOT_REL,
+           "bytes":RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES,
+           "sha256":RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256}
+    binding = result.get("binding", {})
+    binding["proof_refs"] = _unique_refs(binding.get("proof_refs", []) + [ref])
+    binding["parent_gate_snapshot_ref"] = ref
+    return result
+
+def preflight_runtime99_controller_successor(root, allocation, staged_manifest_ref):
+    """Validate a controller patch plan before freeze/review; never launch-eligible."""
+    root = Path(root).resolve(strict=True)
+    prior = _verify_immutable_parent_native_to_runtime99(root, allocation)
+    parent = prior.get("binding", {})
+    freeze, build, index, generation, freeze_ref, build_ref, index_ref = _runtime99_parent_view(root, parent)
+    manifest_raw = read_ref(root, staged_manifest_ref, 4*MIB)
+    manifest = json.loads(manifest_raw)
+    rows = manifest.get("files")
+    need(manifest.get("status") == "ISOLATED_PARENT99_CONTROLLER_BRIDGE_CANDIDATE"
+         and manifest.get("parent_freeze_sha256") == RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]
+         and isinstance(rows, list), "RUNTIME99_PREFLIGHT_MANIFEST")
+    parent_rows = source_rows(freeze)
+    planned = {}
+    staged_root = (root / staged_manifest_ref["path"]).parent / "staged"
+    for row in rows:
+        path = row.get("path")
+        if row.get("candidate_new_file") or row.get("staged_sha256") != row.get("parent_source_sha256"):
+            need(path not in planned and path in RUNTIME99_PATCH_ALLOWLIST, "RUNTIME99_PREFLIGHT_PATCH_PATH")
+            relative = PurePosixPath(path)
+            need(not relative.is_absolute() and relative.as_posix() == path
+                 and all(part not in ("", ".", "..") for part in relative.parts),
+                 "RUNTIME99_PREFLIGHT_SOURCE_PATH")
+            staged_path = staged_root / Path(*relative.parts)
+            need(staged_path.is_file() and not staged_path.is_symlink(), "RUNTIME99_PREFLIGHT_SOURCE_MISSING:" + path)
+            staged_raw = staged_path.read_bytes()
+            need(len(staged_raw) == row.get("staged_bytes")
+                 and sha(staged_raw) == row.get("staged_sha256")
+                 and (staged_path.stat().st_mode & 0o777) == row.get("staged_mode"),
+                 "RUNTIME99_PREFLIGHT_SOURCE_IDENTITY:" + path)
+            planned[path] = {"before": (None if row.get("candidate_new_file") else
+                                         {"bytes": row.get("parent_source_bytes"), "sha256": row.get("parent_source_sha256")}),
+                             "after": {"bytes": row.get("staged_bytes"), "sha256": row.get("staged_sha256")}}
+    _controller_patch_rows(parent_rows, {**parent_rows, **{p:r["after"] for p,r in planned.items()}}, planned)
+    _need_status = "RUNTIME99_CONTROLLER_SUCCESSOR_PREFLIGHT_VALIDATED_PENDING_ROOT_REVIEW"
+    return {"status":_need_status,"runtime_parent":RUNTIME99_SOURCE_PARENT,
+            "parent_refs":{"freeze":freeze_ref,"build":build_ref,"index":index_ref},
+            "parent_generation":generation.as_dict() if hasattr(generation,"as_dict") else {
+                "source_freeze_sha256":generation.source_freeze_sha256,
+                "build_manifest_sha256":generation.build_manifest_sha256,
+                "worker_package_sha256":generation.worker_package_sha256,
+                "telemetry_layer_sha256":generation.telemetry_layer_sha256,
+                "function_prefix":generation.function_prefix},
+            "parent_deployment_identity":next(r for r in index["functions"] if r.get("memory_mb")==10240),
+            "source_patch_paths":sorted(planned),"source_patch_map":planned,
+            "staged_manifest_ref":staged_manifest_ref,
+            "prior_native_proof_refs":prior.get("binding",{}).get("proof_refs",[]),
+            "parent_gate_snapshot_ref":prior.get("binding",{}).get("parent_gate_snapshot_ref"),
+            "native_artifacts":build,
+            "scientific_qualification_reuse":False,"campaign_admission":False,
+            "deployment_authorized":False,"root_review_pending":True}
+
+def _verify_runtime99_controller_successor(root, allocation, candidate_ref):
+    root = Path(root).resolve(strict=True)
+    prior = _verify_immutable_parent_native_to_runtime99(root, allocation)
+    prior_binding = prior.get("binding", {})
+    freeze, build, index, generation, parent_freeze_ref, parent_build_ref, parent_index_ref = _runtime99_parent_view(root, prior_binding)
+    candidate = read_json(root, candidate_ref, 2*MIB)
+    need(candidate.get("schema") == "runtime99-controller-source-transition-candidate-v1"
+         and candidate.get("status") == "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_NOT_ADMISSION"
+         and candidate.get("runtime_parent") == RUNTIME99_SOURCE_PARENT,
+         "RUNTIME99_SOURCE_CANDIDATE_STATE")
+    need(candidate.get("parent_refs") == {"freeze":parent_freeze_ref,"build":parent_build_ref,"index":parent_index_ref},
+         "RUNTIME99_SOURCE_PARENT_REFS")
+    need(candidate.get("parent_deployment_identity")==next(r for r in index["functions"] if r.get("memory_mb")==10240),
+         "RUNTIME99_SOURCE_PARENT_DEPLOYMENT")
+    expected_native_refs = prior_binding.get("proof_refs", [])
+    need(candidate.get("native_parent_proof_refs") == expected_native_refs,
+         "RUNTIME99_NATIVE_PARENT_PROOF_REFS")
+    successor_freeze_ref = candidate.get("successor_freeze_ref")
+    successor_build_ref = candidate.get("successor_build_ref")
+    successor_freeze = read_json(root, successor_freeze_ref, 32*MIB)
+    successor_build = read_json(root, successor_build_ref, 2*MIB)
+    parent_rows = source_rows(freeze)
+    successor_rows = source_rows(successor_freeze)
+    patch_paths = _controller_patch_rows(parent_rows, successor_rows, candidate.get("source_patch_map"))
+    need(candidate.get("source_patch_paths") == patch_paths, "RUNTIME99_SOURCE_PATCH_PATHS")
+    for path in patch_paths:
+        row = successor_rows[path]
+        verify_changed_source_bytes(root, [path], successor_rows)
+    need(successor_build.get("source_freeze_sha256")==successor_freeze_ref["sha256"]
+         and successor_build.get("previous_build_manifest_sha256")==RUNTIME99_SOURCE_PARENT["build_manifest_sha256"],
+         "RUNTIME99_SUCCESSOR_BUILD_REKEY")
+    expected_build=dict(build)
+    expected_build["source_freeze_sha256"]=successor_freeze_ref["sha256"]
+    expected_build["previous_build_manifest_sha256"]=RUNTIME99_SOURCE_PARENT["build_manifest_sha256"]
+    expected_build["controller_transition"]={"authority_sha256":RUNTIME99_SOURCE_AUTHORITY_SHA256,
+                                              "parent_build_sha256":RUNTIME99_SOURCE_PARENT["build_manifest_sha256"]}
+    need(successor_build==expected_build, "RUNTIME99_SUCCESSOR_BUILD_NOT_EXACT_REKEY")
+    review_ref = _ref_for(root, RUNTIME99_SOURCE_REVIEW_PATH)
+    review = read_json(root, review_ref, 2*MIB)
+    need(review.get("schema")=="native-readiness-epoch-source-review-v1"
+         and review.get("status")=="ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION"
+         and review.get("candidate_ref")==candidate_ref
+         and review.get("authority_sha256")==RUNTIME99_SOURCE_AUTHORITY_SHA256
+         and review.get("runtime_parent")==RUNTIME99_SOURCE_PARENT
+         and review.get("successor_freeze_ref")==successor_freeze_ref
+         and review.get("successor_build_ref")==successor_build_ref
+         and review.get("source_patch_paths")==patch_paths
+         and review.get("source_patch_map")==candidate.get("source_patch_map")
+         and review.get("native_parent_proof_refs")==expected_native_refs
+         and review.get("scientific_qualification_reuse") is False
+         and review.get("campaign_admission") is False
+         and review.get("deployment_authorized") is False,
+         "RUNTIME99_SOURCE_REVIEW_BINDING")
+    continuity = _verify_runtime99_continuity_refs(root, candidate)
+    base_native = prior_binding.get("native_artifacts", {})
+    native_fields = NATIVE_FIELDS
+    need(all(build.get(k)==base_native.get(k) for k in native_fields), "RUNTIME99_NATIVE_CHAIN_NOT_PRESERVED")
+    gate_hash = normalized_runtime99_gate_sha256((root/"python/current_native_qualification_transition.py").read_bytes())
+    need(gate_hash==RUNTIME99_SOURCE_AUTHORITY_SHA256, "RUNTIME99_GATE_AUTHORITY_PIN")
+    proof_refs = _unique_refs(expected_native_refs + [candidate_ref,parent_freeze_ref,
+        parent_build_ref,parent_index_ref,successor_freeze_ref,successor_build_ref,review_ref,
+        continuity["contract_ref"],continuity["verifier_ref"],continuity["result_ref"]])
+    return {"status":"QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
+            "campaign_admission":False,"deployment_authorized":False,"scientific_qualification_reuse":False,
+            "binding":{"status":"RUNTIME99_CONTROLLER_SOURCE_TRANSITION_VERIFIED_NOT_ADMISSION",
+                       "active_current":RUNTIME99_SOURCE_PARENT,
+                       "successor":{"source_freeze_sha256":successor_freeze_ref["sha256"],
+                                    "build_manifest_sha256":successor_build_ref["sha256"]},
+                       "changed_paths":patch_paths,"native_artifacts":{k:build[k] for k in native_fields},
+                       "runtime_continuity_ref":candidate["runtime_continuity"],
+                       "source_review_ref":review_ref,"proof_refs":proof_refs,
+                       "scientific_qualification_reuse":False,"campaign_admission":False,
+                       "deployment_authorized":False}}
+
+def verify(root, allocation):
+    """Strict launch gate; an explicit runtime99 candidate selects the new branch."""
+    root=Path(root).resolve()
+    candidate=root/RUNTIME99_SOURCE_CANDIDATE_PATH
+    bridge_dir=root/RUNTIME99_SOURCE_DIR
+    selectors=(candidate, bridge_dir/"source-transition-root-review-v1.json",
+               bridge_dir/"bridge-candidate-v1.json", bridge_dir/"root-review-v1.json",
+               bridge_dir/"activation-v1.json")
+    if any(path.exists() or path.is_symlink() for path in selectors):
+        need(not candidate.is_symlink(), "RUNTIME99_SOURCE_CANDIDATE_SYMLINK")
+        ref=_ref_for(root,RUNTIME99_SOURCE_CANDIDATE_PATH)
+        return _verify_runtime99_controller_successor(root,allocation,ref)
+    return _verify_parent_551_to_runtime99(root,allocation)

@@ -186,9 +186,13 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         self.assertEqual(caps,expected)
 
     def test_readiness_resolution_never_uses_archive_auditor_old_generation(self):
+        from deployment_generation import DeploymentGeneration
         from unittest.mock import patch
         import controller
-        current=object()
+        current=DeploymentGeneration(source_freeze_sha256="a"*64,
+            build_manifest_sha256="b"*64,worker_package_sha256="c"*64,
+            telemetry_layer_sha256="d"*64,function_prefix="test-current",
+            directory=ROOT)
         with patch("deployment_generation.resolve_generation",return_value=current) as resolve_current, \
              patch.object(controller,"resolve_controller_generation",side_effect=AssertionError("old bridge called")):
             generation,bridge=controller.resolve_operation_generation(ROOT,{"campaign_id":"lambda-granular-v3-capture-r10"},Path("worker.zip"),Path("layer.zip"),purpose="readiness")

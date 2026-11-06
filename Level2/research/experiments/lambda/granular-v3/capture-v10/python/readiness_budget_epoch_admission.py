@@ -41,6 +41,7 @@ class VerifiedReadinessContext:
     historical_postbaseline_attempts: tuple
     historical_postbaseline_deployments: tuple
     native_epoch_binding: object | None
+    runtime99_bridge_binding: object | None
     _seal: object
 
 def _read_regular(root, rel, maximum=256 * 1024):
@@ -749,6 +750,11 @@ def _reviewed_native_epoch_postbaseline_charges(root, config, generation,
 
 def prepare_readiness_context(root, config, generation, generation_index, deployment):
     """Validate the complete source/native transition once before the cell loop."""
+    runtime99_bridge_binding = None
+    if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from runtime99_controller_bridge import validate_runtime99_context
+        runtime99_bridge_binding = validate_runtime99_context(
+            root, config, generation, generation_index, deployment)
     contract, _approval, approval_raw = load_epoch_inputs(root)
     selector = Path(root) / NATIVE_EPOCH_ACTIVATION_REL
     if selector.is_symlink():
@@ -798,6 +804,7 @@ def prepare_readiness_context(root, config, generation, generation_index, deploy
             (attempt, tuple(sorted(identity.items())))
             for attempt, identity in sorted(historical_deployments.items())),
         native_epoch_binding=transition.get("native_binding") if native_selected else None,
+        runtime99_bridge_binding=runtime99_bridge_binding,
         _seal=_VERIFIED_CONTEXT_SEAL)
 
 def _check_locked_context(root, context, generation, generation_index, deployment):
@@ -832,6 +839,11 @@ def _check_locked_context(root, context, generation, generation_index, deploymen
                 or row.get("deployment_identity")!=historical_deployments.get(attempt_id)):
             raise ValueError("READINESS_EPOCH_HISTORICAL_RESTART_BINDING_CHANGED")
     native_binding = getattr(context, "native_epoch_binding", None)
+    runtime99_bridge_binding = getattr(context, "runtime99_bridge_binding", None)
+    if runtime99_bridge_binding is not None:
+        from runtime99_controller_bridge import assert_runtime99_bridge_locked
+        assert_runtime99_bridge_locked(root, json.loads((Path(root)/"config/campaign.json").read_bytes()),
+            generation, generation_index, deployment, runtime99_bridge_binding, "readiness")
     if native_binding is not None:
         from readiness_budget_epoch_policy import ValidatedNativeEpochBinding, _VALIDATED_NATIVE_EPOCH_SEAL
         binding = native_binding

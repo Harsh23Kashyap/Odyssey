@@ -180,6 +180,12 @@ def _current_generation(root, policy):
     freeze_raw, freeze_sha = _read(root, FREEZE_REL)
     build, build_sha = _json(root, BUILD_REL)
     _need(isinstance(build, dict), "BUILD_MANIFEST_NOT_OBJECT")
+    from runtime99_controller_bridge import (
+        current_auditor_runtime_view,
+        runtime99_bridge_authority_selected,
+    )
+    if runtime99_bridge_authority_selected(root):
+        return current_auditor_runtime_view(root, config)
     _need(build.get("source_freeze_sha256") == freeze_sha, "BUILD_FREEZE_BINDING_MISMATCH")
     _need(build.get("architecture") == "x86_64", "CURRENT_BUILD_ARCHITECTURE_MISMATCH")
     package_path = build.get("worker_package_path")

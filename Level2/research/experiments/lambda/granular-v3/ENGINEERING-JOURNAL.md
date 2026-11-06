@@ -2,6 +2,22 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+### Current verified state at 2026-11-06T19:30:13.811424+00:00
+
+Public local verification PASSED (`f720fd2fa57f49f1942af9c0d9952cd3`, inner `73b48dbad9194e5f93aeaa95e3e64db5`): all 800 Python tests, independent references, auxiliary compatibility, actual source identity stability and reviewed archived native test adoption. Native tests were adopted from their pinned real evidence, not rerun locally. Actual v18 source freeze completed (`fa382ca3942e46b5980b128a462e8ec8`, inner `aca6e4df8f31453e9d31ae3c2b18f809`): 46,004 source rows, 15,145,652-byte manifest SHA-256 `a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c`; actual source bodies are in the content-addressed closure and prior99 is retained.
+
+The unpublished build candidate is 12,278 bytes SHA-256 `49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1`; it changes exactly source freeze identity, previous build identity and controller transition from parent2731, retaining all native binary/package fields. Separate root source review issued (`3fbebe4996d84dbfb24acea0f502a9ef`). The strict source-transition gate independently PASSED (`21f723cd1f45495d9fb10f0a4fc666fe`); its status explicitly excludes campaign admission. Canonical build publication, source-archive delta/full readback, bridge and cap activation, and ordinary frontdoor gates remain required before any new measurement.
+
+W-v5 run42274009589 remains observed in progress. Readiness remains37/40 eligible, shared219/231 lifetime charges; no new Lambda dispatch. Local free space remains below the pre-dispatch floor, so only independently remote-backed historical caches are being considered for bounded eviction. Later campaign/model/confirmation/unopened reserve/archive/replay/report/cleanup remain outstanding.
+
+
+### Current verified state at 2026-11-06T19:24:00.442642+00:00
+
+The one-file v18 auditor routing correction passed all 35 candidate-imported auditor regressions (`fa98d6c29173459cb2fdfa4d56b214d4`). Root reviewed the exact diff and applied only that file while preserving its v17 before-image (`fb7f5c9c4c6c4d40b60bbd8fb74fc1c7`). The complete canonical Python integration suite then PASSED: 800 tests in 82.164 seconds (`ebb5ec6b3a314c85807208280b53ef6e`). This is a full Python integration pass, not yet public verify-local acceptance or a native build pass.
+
+The closed v18 source plan retains twelve paths; only the auditor row differs from v17. Its actual preflight passed (`0e37137efaf4464386d6e6bc695187f2`). Root issued a separate source-plan review (`dd733dedeee940d0a6074afc64c58f00`), retaining the retired v17 review. The required public verify-local is now running with v18 source records; successor freeze/build publication, cap activation, normal admission and queries remain blocked until it and subsequent gates pass. W-v5 hosted run 42274009589 is still observed live. Readiness remains37/40, shared219/231; no additional Lambda attempt occurred.
+
+
 ### Current verified state at 2026-11-06T19:15:59.263215+00:00
 
 The public v17 local verification is terminal FAILED: 800 tests in 83.060 seconds, 27 errors and zero failures. All 27 errors are in the current-generation archive-auditor tests: its inactive bridge route applied generic generation/account checks in place of the historical auditor validation semantics. The actual full log is retained in action `03d87f0725dd4b6085651f86b54d30b9`, outer action `b52c7bbdc52d48fd8c9bba0c09b064d9`. Candidate-v4 prerequisites now validate, but that does not establish integration acceptance. A minimal isolated correction is being prepared against the preserved legacy source. No freeze, build publication, cap activation, deployment or query is authorized. W-v5 hosted build remains observed live; earlier failed W artifact has passed full S3 preservation/readback.
@@ -134586,6 +134602,33 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | ad7afbf1e4464e2a9933eec5356d6a92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ad7afbf1e4464e2a9933eec5356d6a92/terminal.json) |
 | 82881cd354104f3994d0f9fc0142be19 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/82881cd354104f3994d0f9fc0142be19/terminal.json) |
 | 0fa3afc5a18b469c837980fd8f4ca301 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0fa3afc5a18b469c837980fd8f4ca301/terminal.json) |
+| 7df0d821cf644b1eabe6fedc86033bcb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7df0d821cf644b1eabe6fedc86033bcb/terminal.json) |
+| 7bdbb685c4bf41d0a54a01270d9f917e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7bdbb685c4bf41d0a54a01270d9f917e/terminal.json) |
+| fa98d6c29173459cb2fdfa4d56b214d4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa98d6c29173459cb2fdfa4d56b214d4/terminal.json) |
+| 393d84d8b77c46a680a58e97be0c131b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/393d84d8b77c46a680a58e97be0c131b/terminal.json) |
+| a82d6635adc248a9915ccc4bdf391408 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a82d6635adc248a9915ccc4bdf391408/terminal.json) |
+| dd04e43494444dc48a69b9685091b1d4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd04e43494444dc48a69b9685091b1d4/terminal.json) |
+| fb7f5c9c4c6c4d40b60bbd8fb74fc1c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb7f5c9c4c6c4d40b60bbd8fb74fc1c7/terminal.json) |
+| ebb5ec6b3a314c85807208280b53ef6e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ebb5ec6b3a314c85807208280b53ef6e/terminal.json) |
+| 760b11ced2034644b102ac1330dfcfca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/760b11ced2034644b102ac1330dfcfca/terminal.json) |
+| e3c2bbbb7664473eb06df98d239af425 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3c2bbbb7664473eb06df98d239af425/terminal.json) |
+| d0bf467f691547a5ad7b4071a0a10957 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d0bf467f691547a5ad7b4071a0a10957/terminal.json) |
+| c64f06c2652041f593dadf82b868b17b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c64f06c2652041f593dadf82b868b17b/terminal.json) |
+| 41706e339eba46dbb13a0bd6a1c3c3ed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41706e339eba46dbb13a0bd6a1c3c3ed/terminal.json) |
+| 69c9530838814c5198b4bce55ac1246f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/69c9530838814c5198b4bce55ac1246f/terminal.json) |
+| 0e37137efaf4464386d6e6bc695187f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0e37137efaf4464386d6e6bc695187f2/terminal.json) |
+| 87e08137d06541f08c4b25ae11330c03 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/87e08137d06541f08c4b25ae11330c03/terminal.json) |
+| 31360b97117b476da95a4ba9965c4cdb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/31360b97117b476da95a4ba9965c4cdb/terminal.json) |
+| dd733dedeee940d0a6074afc64c58f00 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd733dedeee940d0a6074afc64c58f00/terminal.json) |
+| f720fd2fa57f49f1942af9c0d9952cd3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f720fd2fa57f49f1942af9c0d9952cd3/terminal.json) |
+| 73b48dbad9194e5f93aeaa95e3e64db5 | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/terminal.json) |
+| e3ae6a26fcfa4e6098df67ec8807bf89 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3ae6a26fcfa4e6098df67ec8807bf89/terminal.json) |
+| fa382ca3942e46b5980b128a462e8ec8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa382ca3942e46b5980b128a462e8ec8/terminal.json) |
+| aca6e4df8f31453e9d31ae3c2b18f809 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/aca6e4df8f31453e9d31ae3c2b18f809/terminal.json) |
+| 4821c038a2b8443b889916a856248ed5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4821c038a2b8443b889916a856248ed5/terminal.json) |
+| 3fbebe4996d84dbfb24acea0f502a9ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3fbebe4996d84dbfb24acea0f502a9ef/terminal.json) |
+| 21f723cd1f45495d9fb10f0a4fc666fe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/21f723cd1f45495d9fb10f0a4fc666fe/terminal.json) |
+| a606dc72f08547d590ac0fa935a973f8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a606dc72f08547d590ac0fa935a973f8/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -518024,6 +518067,771 @@ python3 -B -c 'from pathlib import Path;p=Path("../../../../../reports/study-gui
 
 
 [Machine receipt](capture-v10/evidence/actions/0fa3afc5a18b469c837980fd8f4ca301/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7df0d821cf644b1eabe6fedc86033bcb</summary>
+
+**Why:** Commit scoped failed-build durability proof and honest controller validation journal/study checkpoint; no workflow or unvalidated canonical source included
+
+**Command:**
+
+~~~sh
+git commit -m 'Preserve W build failure archive and controller validation evidence'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:18:18.789502+00:00 · **UTC completion:** 2026-11-06T19:18:19.165722+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7df0d821cf644b1eabe6fedc86033bcb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7bdbb685c4bf41d0a54a01270d9f917e</summary>
+
+**Why:** Push scoped evidence and journal checkpoint to the authorized research branch; unchanged W workflow must not create a second build
+
+**Command:**
+
+~~~sh
+git push origin HEAD:codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:18:28.082073+00:00 · **UTC completion:** 2026-11-06T19:18:34.010933+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7bdbb685c4bf41d0a54a01270d9f917e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa98d6c29173459cb2fdfa4d56b214d4</summary>
+
+**Why:** Validate isolated v18 current-generation archive auditor selector against the existing 27 legacy auditor regressions; no network or campaign actions.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -m unittest discover -s evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/staged/tests -p test_current_generation_archive_auditor.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:18:57.125716+00:00 · **UTC completion:** 2026-11-06T19:18:59.070239+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa98d6c29173459cb2fdfa4d56b214d4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 393d84d8b77c46a680a58e97be0c131b</summary>
+
+**Why:** Syntax-check the read-only W-v5 build binder candidate without network or cloud access.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py"); compile(p.read_text(), str(p), "exec"); print("syntax check passed")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:19:17.534455+00:00 · **UTC completion:** 2026-11-06T19:19:17.573726+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/393d84d8b77c46a680a58e97be0c131b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a82d6635adc248a9915ccc4bdf391408</summary>
+
+**Why:** Run pure v5 source row map and synthetic bounded ZIP validation checks; no GitHub/AWS access.
+
+**Command:**
+
+~~~sh
+python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:19:19.670080+00:00 · **UTC completion:** 2026-11-06T19:19:19.742961+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10', '--self-test']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a82d6635adc248a9915ccc4bdf391408/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd04e43494444dc48a69b9685091b1d4</summary>
+
+**Why:** Validate the exact remaining remote-backed historical ELF cache members, inode allocation, current-source/build exclusion, and proof refs without deletion or cloud calls.
+
+**Command:**
+
+~~~sh
+python Q/storage-recovery-readonly-v1/validate_inventory_v2_candidates.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:19:44.181206+00:00 · **UTC completion:** 2026-11-06T19:19:45.993110+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd04e43494444dc48a69b9685091b1d4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb7f5c9c4c6c4d40b60bbd8fb74fc1c7</summary>
+
+**Why:** Apply only root-reviewed v18 auditor selector correction with v17 preimage preserved after35 candidate-imported regression passes; no admission
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/apply_reviewed_auditor_route_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:20:13.155837+00:00 · **UTC completion:** 2026-11-06T19:20:13.276222+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb7f5c9c4c6c4d40b60bbd8fb74fc1c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ebb5ec6b3a314c85807208280b53ef6e</summary>
+
+**Why:** Run full800-test integration suite after exact reviewed onefile auditor routing correction; public source gate will additionally require v18 source review
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:20:29.978679+00:00 · **UTC completion:** 2026-11-06T19:21:52.720619+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ebb5ec6b3a314c85807208280b53ef6e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 760b11ced2034644b102ac1330dfcfca</summary>
+
+**Why:** Run pure source-map and synthetic ZIP tests for the v5 binder; no network or cloud access.
+
+**Command:**
+
+~~~sh
+python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:20:33.137401+00:00 · **UTC completion:** 2026-11-06T19:20:33.482512+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/760b11ced2034644b102ac1330dfcfca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e3c2bbbb7664473eb06df98d239af425</summary>
+
+**Why:** Syntax-check the final W-v5 binder candidate without invoking services.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py"); compile(p.read_text(), str(p), "exec"); print("syntax check passed")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:21:04.883648+00:00 · **UTC completion:** 2026-11-06T19:21:04.923419+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e3c2bbbb7664473eb06df98d239af425/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d0bf467f691547a5ad7b4071a0a10957</summary>
+
+**Why:** Run pure pinned v5 row-map and synthetic ZIP size/hash/CRC/path/symlink checks; no cloud or network calls.
+
+**Command:**
+
+~~~sh
+python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:21:08.175371+00:00 · **UTC completion:** 2026-11-06T19:21:08.513049+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10', '--self-test']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d0bf467f691547a5ad7b4071a0a10957/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c64f06c2652041f593dadf82b868b17b</summary>
+
+**Why:** Rerun pure W-v5 source map and synthetic ZIP CRC/path/symlink/integrity tests after correcting the CRC mutation fixture.
+
+**Command:**
+
+~~~sh
+python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:21:57.104127+00:00 · **UTC completion:** 2026-11-06T19:21:57.446667+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c64f06c2652041f593dadf82b868b17b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 41706e339eba46dbb13a0bd6a1c3c3ed</summary>
+
+**Why:** Build immutable v18 successor manifest from the frozen 12-path v17 source scope, changing only the reviewed auditor file identity.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/refresh_stage_manifest_v18.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:22:02.278173+00:00 · **UTC completion:** 2026-11-06T19:22:02.385845+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41706e339eba46dbb13a0bd6a1c3c3ed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 69c9530838814c5198b4bce55ac1246f</summary>
+
+**Why:** Syntax-check final W-v5 binder after synthetic ZIP CRC fixture fix.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py"); compile(p.read_text(), str(p), "exec"); print("syntax check passed")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:22:05.583151+00:00 · **UTC completion:** 2026-11-06T19:22:05.622285+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/69c9530838814c5198b4bce55ac1246f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0e37137efaf4464386d6e6bc695187f2</summary>
+
+**Why:** Run isolated source-transition preflight for the exact v18 12-path successor manifest against unchanged runtime99 parent evidence; no review or activation issuance.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/run_preflight_v18.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:22:27.521677+00:00 · **UTC completion:** 2026-11-06T19:22:30.029469+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0e37137efaf4464386d6e6bc695187f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 87e08137d06541f08c4b25ae11330c03</summary>
+
+**Why:** Syntax-check final binder after source repair and ELF identity guard additions.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path("/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py"); compile(p.read_text(), str(p), "exec"); print("syntax check passed")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:22:51.557972+00:00 · **UTC completion:** 2026-11-06T19:22:51.599098+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/87e08137d06541f08c4b25ae11330c03/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 31360b97117b476da95a4ba9965c4cdb</summary>
+
+**Why:** Run local pinned v5 row-map and synthetic ZIP integrity/path/symlink checks only.
+
+**Command:**
+
+~~~sh
+python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-complete-qualification-v2/bind_actual_full_W_v3.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:22:54.019562+00:00 · **UTC completion:** 2026-11-06T19:22:54.354959+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/31360b97117b476da95a4ba9965c4cdb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd733dedeee940d0a6074afc64c58f00</summary>
+
+**Why:** Root-review exact v18 twelve-file source plan and actual800-test pass, preserving retired v17 review; authorize source validation only
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/issue_prefreeze_source_plan_review_v6.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:23:17.633561+00:00 · **UTC completion:** 2026-11-06T19:23:17.715970+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd733dedeee940d0a6074afc64c58f00/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f720fd2fa57f49f1942af9c0d9952cd3</summary>
+
+**Why:** Run required public local verification of reviewed v18 source plan, including full integration and strict native/source closure checks; no Lambda
+
+**Command:**
+
+~~~sh
+python -B python/campaign.py verify-local --hosted-native-evidence evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-contract.json --hosted-native-evidence-sha256 5b71f6dc93c3842ff8f0b761f86ac31b2b790cdae6c48b26fc119aa195ada461 --hosted-native-review evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-root-review.json --hosted-native-review-sha256 b85041b9342d76d5bd3e9384c91fa52d2a169903cf94ac726a0d1f8352b45121
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:23:33.080096+00:00 · **UTC completion:** 2026-11-06T19:25:53.563011+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f720fd2fa57f49f1942af9c0d9952cd3/terminal.json)
+
+</details>
+
+<details><summary>verify-local · SUCCEEDED · 73b48dbad9194e5f93aeaa95e3e64db5</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpn8pVv2/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' verify-local --hosted-native-evidence evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-contract.json --hosted-native-evidence-sha256 5b71f6dc93c3842ff8f0b761f86ac31b2b790cdae6c48b26fc119aa195ada461 --hosted-native-review evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-root-review.json --hosted-native-review-sha256 b85041b9342d76d5bd3e9384c91fa52d2a169903cf94ac726a0d1f8352b45121
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:23:33.893648+00:00 · **UTC completion:** 2026-11-06T19:25:53.526305+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_LOCAL_ONLY_WITH_REVIEWED_HOSTED_NATIVE_TESTS"
+}
+```
+
+- [Artifact: evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/local-checks.json](capture-v10/evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/local-checks.json) · SHA-256 `9ddbd3102868ee8d7a8ccb68f2b74337334b519203e497d6d7c90e819f4705ff`
+- [Artifact: evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/verified-source-identity.json](capture-v10/evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/verified-source-identity.json) · SHA-256 `ebdc82642fe22bf27dfc1eb6a6ce815b7b26f1989414cfe3a3559d5d407c2073`
+- [Artifact: evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/auxiliary-schema-compatibility.json](capture-v10/evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/auxiliary-schema-compatibility.json) · SHA-256 `206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+- [Artifact: evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/hosted-native-test-adoption.json](capture-v10/evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/hosted-native-test-adoption.json) · SHA-256 `44b01257bb62f7899c460ccf36f95321319a40b3be19f0e66d8aadc015819aa7`
+- [Artifact: evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-contract.json](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-contract.json) · SHA-256 `5b71f6dc93c3842ff8f0b761f86ac31b2b790cdae6c48b26fc119aa195ada461`
+- [Artifact: evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-root-review.json](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/verify-only-root-review.json) · SHA-256 `b85041b9342d76d5bd3e9384c91fa52d2a169903cf94ac726a0d1f8352b45121`
+- [Artifact: evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-build-binding-v1.json](capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-build-binding-v1.json) · SHA-256 `c3cd53eadd8ec314562def1497b4410f2247ce673040faea5ad0c23d735f34fa`
+
+[Machine receipt](capture-v10/evidence/actions/73b48dbad9194e5f93aeaa95e3e64db5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e3ae6a26fcfa4e6098df67ec8807bf89</summary>
+
+**Why:** Update journal current-state with actual v18 800-test pass and pending required public verification
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;from datetime import datetime,timezone;import json;r=Path.cwd();now=datetime.now(timezone.utc).isoformat();s=(r/"evidence/actions/ebb5ec6b3a314c85807208280b53ef6e/command.stderr.log").read_text();assert "Ran 800 tests in 82.164s" in s and s.rstrip().endswith("OK");p=r.parent/"ENGINEERING-JOURNAL.md";t=p.read_text();m="<!-- CURRENT ENGINEERING STATE BEGIN -->";e="\n\n### Current verified state at "+now+"\n\nThe one-file v18 auditor routing correction passed all 35 candidate-imported auditor regressions (`fa98d6c29173459cb2fdfa4d56b214d4`). Root reviewed the exact diff and applied only that file while preserving its v17 before-image (`fb7f5c9c4c6c4d40b60bbd8fb74fc1c7`). The complete canonical Python integration suite then PASSED: 800 tests in 82.164 seconds (`ebb5ec6b3a314c85807208280b53ef6e`). This is a full Python integration pass, not yet public verify-local acceptance or a native build pass.\n\nThe closed v18 source plan retains twelve paths; only the auditor row differs from v17. Its actual preflight passed (`0e37137efaf4464386d6e6bc695187f2`). Root issued a separate source-plan review (`dd733dedeee940d0a6074afc64c58f00`), retaining the retired v17 review. The required public verify-local is now running with v18 source records; successor freeze/build publication, cap activation, normal admission and queries remain blocked until it and subsequent gates pass. W-v5 hosted run 42274009589 is still observed live. Readiness remains37/40, shared219/231; no additional Lambda attempt occurred.\n";assert m in t;p.write_text(t.replace(m,m+e,1));print("Current journal updated")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:24:00.410712+00:00 · **UTC completion:** 2026-11-06T19:24:00.565385+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e3ae6a26fcfa4e6098df67ec8807bf89/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa382ca3942e46b5980b128a462e8ec8</summary>
+
+**Why:** Freeze actual v18 source bytes after successful public local verification f720fd2fa57f49f1942af9c0d9952cd3; retain prior source99 closure
+
+**Command:**
+
+~~~sh
+python -B python/campaign.py freeze-source
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:26:07.311787+00:00 · **UTC completion:** 2026-11-06T19:27:29.855370+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa382ca3942e46b5980b128a462e8ec8/terminal.json)
+
+</details>
+
+<details><summary>freeze-source · SUCCEEDED · aca6e4df8f31453e9d31ae3c2b18f809</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpSXZcI7/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' freeze-source
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:26:08.117955+00:00 · **UTC completion:** 2026-11-06T19:27:29.822233+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ACTUAL_SOURCE_BYTES_FROZEN"
+}
+```
+
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c`
+
+[Machine receipt](capture-v10/evidence/actions/aca6e4df8f31453e9d31ae3c2b18f809/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4821c038a2b8443b889916a856248ed5</summary>
+
+**Why:** Prepare exact native-preserving three-field build candidate and read-only source-transition proposal from actual v18 freeze; no publication or authority
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/prepare_actual_postfreeze_candidate_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:28:14.450648+00:00 · **UTC completion:** 2026-11-06T19:28:14.753942+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4821c038a2b8443b889916a856248ed5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3fbebe4996d84dbfb24acea0f502a9ef</summary>
+
+**Why:** Issue separate root source-transition review of actual v18 freeze and unpublished exact three-field build candidate; strict gate required before publication
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/issue_source_transition_review_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:29:11.588145+00:00 · **UTC completion:** 2026-11-06T19:29:11.638647+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3fbebe4996d84dbfb24acea0f502a9ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 21f723cd1f45495d9fb10f0a4fc666fe</summary>
+
+**Why:** Independently run strict source-transition gate against actual v18 freeze and unpublished build candidate before any canonical build publication
+
+**Command:**
+
+~~~sh
+python -B -c 'from pathlib import Path;import json,sys;sys.path.insert(0,"python");import current_native_qualification_transition as gate;r=Path.cwd();a=json.loads((r/"config/telemetry-allocation-contract-v2.json").read_text());d=gate.verify(r,a);assert d["status"]=="QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION" and d["campaign_admission"] is False;p=r/gate.RUNTIME99_SOURCE_DIR/"wip-v18/strict-source-transition-result-v1.json";p.open("x").write(json.dumps(d,sort_keys=True,indent=2)+"\n");print(d["status"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:29:27.595007+00:00 · **UTC completion:** 2026-11-06T19:29:30.393506+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/21f723cd1f45495d9fb10f0a4fc666fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a606dc72f08547d590ac0fa935a973f8</summary>
+
+**Why:** Record passed public validation, actual v18 source freeze, and strict unpublished controller transition gate in canonical journal
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;from datetime import datetime,timezone;import json;r=Path.cwd();now=datetime.now(timezone.utc).isoformat();p=r.parent/"ENGINEERING-JOURNAL.md";s=p.read_text();m="<!-- CURRENT ENGINEERING STATE BEGIN -->";e="\n\n### Current verified state at "+now+"\n\nPublic local verification PASSED (`f720fd2fa57f49f1942af9c0d9952cd3`, inner `73b48dbad9194e5f93aeaa95e3e64db5`): all 800 Python tests, independent references, auxiliary compatibility, actual source identity stability and reviewed archived native test adoption. Native tests were adopted from their pinned real evidence, not rerun locally. Actual v18 source freeze completed (`fa382ca3942e46b5980b128a462e8ec8`, inner `aca6e4df8f31453e9d31ae3c2b18f809`): 46,004 source rows, 15,145,652-byte manifest SHA-256 `a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c`; actual source bodies are in the content-addressed closure and prior99 is retained.\n\nThe unpublished build candidate is 12,278 bytes SHA-256 `49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1`; it changes exactly source freeze identity, previous build identity and controller transition from parent2731, retaining all native binary/package fields. Separate root source review issued (`3fbebe4996d84dbfb24acea0f502a9ef`). The strict source-transition gate independently PASSED (`21f723cd1f45495d9fb10f0a4fc666fe`); its status explicitly excludes campaign admission. Canonical build publication, source-archive delta/full readback, bridge and cap activation, and ordinary frontdoor gates remain required before any new measurement.\n\nW-v5 run42274009589 remains observed in progress. Readiness remains37/40 eligible, shared219/231 lifetime charges; no new Lambda dispatch. Local free space remains below the pre-dispatch floor, so only independently remote-backed historical caches are being considered for bounded eviction. Later campaign/model/confirmation/unopened reserve/archive/replay/report/cleanup remain outstanding.\n";assert m in s;p.write_text(s.replace(m,m+e,1));print("Current frozen-source checkpoint recorded")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-06T19:30:13.780262+00:00 · **UTC completion:** 2026-11-06T19:30:13.884752+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a606dc72f08547d590ac0fa935a973f8/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

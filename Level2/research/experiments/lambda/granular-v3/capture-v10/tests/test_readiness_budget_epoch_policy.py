@@ -523,12 +523,32 @@ with tempfile.TemporaryDirectory() as temp:
         return Path(temp)/"reserve-not-read.jsonl" if block=="reserve" else original_ledger_path(directory,block)
     controller.ledger_path=no_reserve_path
     current_ledger=original_ledger_path(root,"readiness").resolve()
+    if not current_ledger.is_file():
+        raise AssertionError("CURRENT_READINESS_LEDGER_MISSING")
     observed={}
     results={}
+    def raw_readiness_dispatch_count(campaign_root):
+        ledger=Path(campaign_root)/"evidence/raw/readiness.jsonl"
+        if not ledger.exists():
+            return 0
+        count=0
+        with ledger.open("rb") as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                row=json.loads(line)
+                if row.get("record_type")=="DISPATCH" and row.get("block")=="readiness":
+                    count+=1
+        return count
+    expected_local=raw_readiness_dispatch_count(root)
+    historical_roots=[root/rel for rel in policy.HISTORICAL_ROOTS]
+    historical_roots.append(root/"../capture-v9")
+    expected_historical=sum(raw_readiness_dispatch_count(path) for path in historical_roots)
+    expected_shared=expected_local+expected_historical
     real_summary=controller.shared_budget_summary(root,config)
     real_current=next(row for row in real_summary["campaigns"] if Path(row["root"]).resolve()==root)
-    if (real_current["dispatches_by_block"]["readiness"]!=81
-            or real_summary["blocks"]["readiness"]["dispatches"]!=182
+    if (real_current["dispatches_by_block"]["readiness"]!=expected_local
+            or real_summary["blocks"]["readiness"]["dispatches"]!=expected_shared
             or real_summary["blocks"]["readiness"]["allocation"]!=231):
         raise AssertionError("ACTUAL_CURRENT_READINESS_CENSUS_MISMATCH")
     real_auditor=controller.assert_combined_dispatch_budget(root,config)
@@ -536,6 +556,7 @@ with tempfile.TemporaryDirectory() as temp:
         raise AssertionError("ACTUAL_AUDITOR_SETTLEMENT_NOT_WITHIN_GLOBAL_BUDGET")
     results["actual"]={"current_local":real_current["dispatches_by_block"]["readiness"],
         "shared_readiness":real_summary["blocks"]["readiness"]["dispatches"],
+        "raw_current_local":expected_local,"raw_historical_total":expected_historical,
         "allocation":real_summary["blocks"]["readiness"]["allocation"],
         "auditor_allowed":True,"global_remaining":real_auditor["remaining_global"]}
     for local_count in (81,130):
@@ -600,8 +621,10 @@ print(json.dumps(results,sort_keys=True))
         self.assertFalse(observed["130"]["query_allowed"])
         self.assertEqual(observed["global"]["attempt_ceiling"], 15584)
         self.assertTrue(observed["global"]["query_rejected"] and observed["global"]["auditor_rejected"])
-        self.assertEqual(observed["actual"]["current_local"], 81)
-        self.assertEqual(observed["actual"]["shared_readiness"], 182)
+        self.assertEqual(observed["actual"]["current_local"], observed["actual"]["raw_current_local"])
+        self.assertEqual(observed["actual"]["shared_readiness"],
+                         observed["actual"]["raw_current_local"]+observed["actual"]["raw_historical_total"])
+        self.assertEqual(observed["actual"]["raw_historical_total"], 101)
         self.assertEqual(observed["actual"]["allocation"], 231)
         self.assertTrue(observed["actual"]["auditor_allowed"])
 
