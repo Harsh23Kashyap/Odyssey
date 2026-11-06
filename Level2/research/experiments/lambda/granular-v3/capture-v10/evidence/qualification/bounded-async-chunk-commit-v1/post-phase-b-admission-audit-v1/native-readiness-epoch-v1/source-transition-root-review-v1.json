@@ -1,0 +1,23 @@
+{
+  "authority_sha256": "2b368caa28c9845f283e77c4222f54b1ffc72c2846ffc436c02418d63ef870ca",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 3693,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/source-transition-candidate-v1.json",
+    "sha256": "2ea984b19a5e99512f34a3a28e80cfacf4e734869ca84f2cc73f22d0f9744b58"
+  },
+  "deployment_authorized": false,
+  "schema": "native-readiness-epoch-source-review-v1",
+  "scientific_qualification_reuse": false,
+  "status": "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION",
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "7f2ea73ce0a7a8d87f7c8cca5dd2294a2d6b703ed41a00f24210379c88f05eb5"
+  },
+  "successor_freeze_ref": {
+    "bytes": 15144492,
+    "path": "evidence/source/freeze.json",
+    "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+  }
+}

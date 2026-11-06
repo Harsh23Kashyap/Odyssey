@@ -115,6 +115,64 @@ def ledger_accounting(rows, label):
 MAX_LEDGER_BYTES = 4 * 1024 * 1024 * 1024
 MAX_LEDGER_LINE_BYTES = 16 * 1024 * 1024
 _VALIDATED_LEDGER_SEAL = object()
+_VALIDATED_NATIVE_EPOCH_SEAL = object()
+READINESS_CONTRACT_SHA256 = "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+READINESS_APPROVAL_SHA256 = "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+
+@dataclass(frozen=True)
+class ValidatedNativeEpochBinding:
+    """Sealed result of the candidate's reviewed native chain verifier."""
+    contract_sha256: str
+    approval_sha256: str
+    generation: dict
+    build_identity: dict
+    generation_index_sha256: str
+    deployment_identity: dict
+    transition_sha256: str
+    review_sha256: str
+    activation_sha256: str
+    verifier_status: str
+    _seal: object = field(default=None, repr=False, compare=False)
+
+def _seal_validated_native_epoch_binding(*, contract_sha256, approval_sha256,
+                                         generation, build_identity,
+                                         generation_index_sha256, deployment_identity,
+                                         transition_sha256, review_sha256,
+                                         activation_sha256, verifier_result):
+    """Candidate-only constructor; callers must first verify the pinned review chain."""
+    need(contract_sha256 == READINESS_CONTRACT_SHA256, "NATIVE_EPOCH_CONTRACT_BINDING")
+    need(approval_sha256 == READINESS_APPROVAL_SHA256, "NATIVE_EPOCH_APPROVAL_BINDING")
+    need(all(is_sha(x) for x in (generation_index_sha256, transition_sha256,
+                                 review_sha256, activation_sha256)), "NATIVE_EPOCH_REVIEW_HASH")
+    need(isinstance(generation, dict) and isinstance(build_identity, dict)
+         and isinstance(deployment_identity, dict), "NATIVE_EPOCH_ACTIVE_IDENTITY")
+    need(isinstance(verifier_result, dict)
+         and verifier_result.get("status") == "NATIVE_QUALIFIED_READINESS_EPOCH_TRANSITION_VERIFIED_NOT_ADMISSION"
+         and verifier_result.get("qualified_parent") == {
+             "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+             "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17"}
+         and verifier_result.get("active_current") == {
+             "source_freeze_sha256": generation.get("source_freeze_sha256"),
+             "build_manifest_sha256": generation.get("build_manifest_sha256"),
+             "deployment_index_sha256": generation_index_sha256}
+         and verifier_result.get("successor") == {
+             "source_freeze_sha256": generation.get("source_freeze_sha256"),
+             "build_manifest_sha256": generation.get("build_manifest_sha256"),
+             "deployment_index_sha256": generation_index_sha256}
+         and isinstance(verifier_result.get("changed_paths"), list)
+         and verifier_result["changed_paths"] == sorted(set(verifier_result["changed_paths"]))
+         and bool(verifier_result["changed_paths"])
+         and isinstance(verifier_result.get("native_artifacts"), dict)
+         and isinstance(verifier_result.get("proof_refs"), list) and bool(verifier_result["proof_refs"])
+         and verifier_result.get("scientific_qualification_reuse") is False
+         and verifier_result.get("campaign_admission") is False
+         and verifier_result.get("deployment_authorized") is False,
+         "NATIVE_EPOCH_CHAIN_NOT_VERIFIED")
+    return ValidatedNativeEpochBinding(
+        contract_sha256, approval_sha256, dict(generation), dict(build_identity),
+        generation_index_sha256, dict(deployment_identity), transition_sha256,
+        review_sha256, activation_sha256, verifier_result["status"],
+        _VALIDATED_NATIVE_EPOCH_SEAL)
 
 @dataclass
 class ValidatedLedgerState:
@@ -395,7 +453,8 @@ def validate_compatibility(old, new, changed_paths):
 def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
                    active_generation, active_build_identity, generation_index, deployment, budget_state,
                    compatibility_transition=None, ledger_state=None,
-                   reviewed_historical_postbaseline=None):
+                   reviewed_historical_postbaseline=None, native_epoch_binding=None,
+                   generation_index_sha256=None):
     """Validate exact baseline prefix, approved attempt ceilings, and active generation."""
     validate_approval(contract, approval)
     scope = contract["scope"]
@@ -443,10 +502,12 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
         need(counts.get(cell, 0) - old_count <= scope["max_additional_per_cell"], "PER_CELL_CAP:" + cell)
     expected_generation = contract["generation"]
     expected_build = contract["build_identity"]
-    if compatibility_transition is None:
+    if compatibility_transition is not None and native_epoch_binding is not None:
+        need(False, "MULTIPLE_READINESS_EPOCH_BRIDGES")
+    if native_epoch_binding is None and compatibility_transition is None:
         need(active_generation == expected_generation, "ACTIVE_GENERATION_MISMATCH")
         need(active_build_identity == expected_build, "ACTIVE_BUILD_IDENTITY_MISMATCH")
-    else:
+    elif compatibility_transition is not None:
         need(isinstance(compatibility_transition, dict)
              and isinstance(compatibility_transition.get("old"), dict)
              and isinstance(compatibility_transition.get("new"), dict), "COMPATIBILITY_TRANSITION_MISSING")
@@ -460,6 +521,22 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
              "COMPATIBILITY_NEW_GENERATION")
         need({k:new_side.get(k) for k in active_build_identity} == active_build_identity, "COMPATIBILITY_NEW_BUILD")
         need(transition.get("scientific_qualification_reuse") is False, "SCIENTIFIC_REUSE_FORBIDDEN")
+        expected_generation = active_generation
+    else:
+        need(isinstance(native_epoch_binding, ValidatedNativeEpochBinding)
+             and native_epoch_binding._seal is _VALIDATED_NATIVE_EPOCH_SEAL,
+             "VALIDATED_NATIVE_EPOCH_BINDING_REQUIRED")
+        need(native_epoch_binding.contract_sha256 == READINESS_CONTRACT_SHA256
+             and native_epoch_binding.approval_sha256 == READINESS_APPROVAL_SHA256,
+             "NATIVE_EPOCH_APPROVED_BUDGET_BINDING")
+        need(native_epoch_binding.generation == active_generation
+             and native_epoch_binding.build_identity == active_build_identity,
+             "NATIVE_EPOCH_ACTIVE_IDENTITY_MISMATCH")
+        need(generation_index_sha256 == native_epoch_binding.generation_index_sha256,
+             "NATIVE_EPOCH_GENERATION_INDEX_MISMATCH")
+        need(native_epoch_binding.deployment_identity == {
+            key: deployment.get(key) for key in ("function_name", "version", "package_sha256")
+        }, "NATIVE_EPOCH_DEPLOYMENT_IDENTITY_MISMATCH")
         expected_generation = active_generation
     need(isinstance(generation_index, dict) and type(generation_index.get("schema_version")) is int
          and generation_index.get("schema_version") == 1 and generation_index.get("generation") == expected_generation,
@@ -484,8 +561,12 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
          "DEPLOYMENT_INDEX_ROW_IDENTITY_MISMATCH")
     reviewed_history = reviewed_historical_postbaseline or {}
     need(isinstance(reviewed_history, dict), "HISTORICAL_RESTART_REVIEW_INVALID")
-    need(not reviewed_history or compatibility_transition is not None,
-         "HISTORICAL_POSTBASELINE_REQUIRES_CONTROLLER_TRANSITION")
+    if native_epoch_binding is None:
+        need(not reviewed_history or compatibility_transition is not None,
+             "HISTORICAL_POSTBASELINE_REQUIRES_CONTROLLER_TRANSITION")
+    else:
+        need(not reviewed_history or native_epoch_binding._seal is _VALIDATED_NATIVE_EPOCH_SEAL,
+             "HISTORICAL_POSTBASELINE_REQUIRES_REVIEWED_EPOCH_TRANSITION")
     need(all(isinstance(attempt, str) and attempt
              and isinstance(identity, dict)
              and set(identity) == {"function_name", "version", "package_sha256"}
@@ -522,4 +603,6 @@ def validate_epoch(contract, approval, baseline_bytes, observed_bytes,
             "reviewed_historical_postbaseline_dispatches":len(reviewed_history),
             "total_shared_charges":scope["charged_before"] + new_count,
             "generation":expected_generation,
+            "readiness_epoch_bridge": ("NATIVE_REQUALIFICATION" if native_epoch_binding is not None else
+                                        "CONTROLLER_ONLY" if compatibility_transition is not None else "NONE"),
             "scientific_qualification_reuse":False}

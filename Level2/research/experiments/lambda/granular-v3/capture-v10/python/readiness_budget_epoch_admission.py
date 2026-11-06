@@ -13,6 +13,12 @@ APPROVAL_SHA256 = "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5
 TRANSITION_REL = "evidence/qualification/readiness-budget-epoch-v1/controller-only-transition.json"
 TRANSITION_REVIEW_REL = "evidence/qualification/readiness-budget-epoch-v1/controller-only-transition-review.json"
 TRANSITION_ACTIVATION_REL = "evidence/qualification/readiness-budget-epoch-v1/controller-only-transition-activation.json"
+NATIVE_EPOCH_DIR = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1"
+NATIVE_EPOCH_CANDIDATE_REL = NATIVE_EPOCH_DIR + "/candidate.json"
+NATIVE_EPOCH_REVIEW_REL = NATIVE_EPOCH_DIR + "/root-review-v1.json"
+NATIVE_EPOCH_ACTIVATION_REL = NATIVE_EPOCH_DIR + "/activation-v1.json"
+NATIVE_EPOCH_RESTART_REVIEW_REL = NATIVE_EPOCH_DIR + "/readiness-restart-review-v1.json"
+NATIVE_EPOCH_GATE_REL = "python/current_native_qualification_transition.py"
 
 _VERIFIED_CONTEXT_SEAL = object()
 
@@ -34,6 +40,7 @@ class VerifiedReadinessContext:
     restart_review_sha256: str | None
     historical_postbaseline_attempts: tuple
     historical_postbaseline_deployments: tuple
+    native_epoch_binding: object | None
     _seal: object
 
 def _read_regular(root, rel, maximum=256 * 1024):
@@ -386,6 +393,182 @@ def _verified_controller_transition(root, contract, generation, generation_index
     }
     return reconstructed
 
+def _verified_native_epoch_transition(root, contract, approval_raw, generation,
+                                      generation_index, deployment):
+    """Verify the explicit root-reviewed native-epoch selector and chain. Candidate only."""
+    from readiness_budget_epoch_policy import _seal_validated_native_epoch_binding, is_sha
+    root = Path(root).resolve()
+    selector_path = root / NATIVE_EPOCH_ACTIVATION_REL
+    if selector_path.is_symlink() or not selector_path.is_file():
+        raise ValueError("READINESS_NATIVE_EPOCH_SELECTOR_MISSING_OR_SYMLINK")
+    candidate_raw = _read_regular(root, NATIVE_EPOCH_CANDIDATE_REL, 1024 * 1024)
+    review_raw = _read_regular(root, NATIVE_EPOCH_REVIEW_REL, 1024 * 1024)
+    activation_raw = _read_regular(root, NATIVE_EPOCH_ACTIVATION_REL, 256 * 1024)
+    restart_raw = _read_regular(root, NATIVE_EPOCH_RESTART_REVIEW_REL, 4 * 1024 * 1024)
+    candidate_sha = hashlib.sha256(candidate_raw).hexdigest()
+    review_sha = hashlib.sha256(review_raw).hexdigest()
+    activation_sha = hashlib.sha256(activation_raw).hexdigest()
+    restart_sha = hashlib.sha256(restart_raw).hexdigest()
+    try:
+        candidate = json.loads(candidate_raw)
+        review = json.loads(review_raw)
+        activation = json.loads(activation_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError("READINESS_NATIVE_EPOCH_DOCUMENT_INVALID") from None
+    expected_generation = _generation_dict(generation)
+    deployment_identity = {key: deployment.get(key) for key in ("function_name", "version", "package_sha256")}
+    index_path = Path(generation.directory) / "index.json"
+    if index_path.is_symlink() or not index_path.is_file():
+        raise ValueError("READINESS_EPOCH_DEPLOYMENT_INDEX_MISSING")
+    index_raw = index_path.read_bytes()
+    if json.loads(index_raw) != generation_index:
+        raise ValueError("READINESS_EPOCH_DEPLOYMENT_INDEX_CHANGED")
+    index_sha = hashlib.sha256(index_raw).hexdigest()
+    contract_sha = hashlib.sha256(_read_regular(root, CONTRACT_REL)).hexdigest()
+    approval_sha = hashlib.sha256(approval_raw).hexdigest()
+    candidate_ref = {"path": NATIVE_EPOCH_CANDIDATE_REL, "bytes": len(candidate_raw), "sha256": candidate_sha}
+    restart_ref = {"path": NATIVE_EPOCH_RESTART_REVIEW_REL, "bytes": len(restart_raw), "sha256": restart_sha}
+    if (candidate.get("schema") != "readiness-budget-native-epoch-transition-candidate-v1"
+            or candidate.get("status") != "NATIVE_READINESS_EPOCH_TRANSITION_CANDIDATE_NOT_ADMISSION"
+            or candidate.get("contract_sha256") != contract_sha
+            or candidate.get("approval_sha256") != approval_sha
+            or candidate.get("restart_review_ref") != restart_ref):
+        raise ValueError("READINESS_NATIVE_EPOCH_CANDIDATE_BINDING_INVALID")
+    if (review.get("schema") != "readiness-budget-native-epoch-review-v1"
+            or review.get("status") != "ROOT_REVIEWED_READINESS_NATIVE_EPOCH"
+            or review.get("candidate_ref") != candidate_ref
+            or review.get("contract_sha256") != contract_sha
+            or review.get("approval_sha256") != approval_sha
+            or review.get("generation") != expected_generation
+            or review.get("generation_index_sha256") != index_sha
+            or review.get("deployment_identity") != deployment_identity
+            or review.get("restart_review_ref") != restart_ref):
+        raise ValueError("READINESS_NATIVE_EPOCH_ROOT_REVIEW_BINDING_INVALID")
+    if (activation.get("schema") != "readiness-budget-native-epoch-activation-v1"
+            or activation.get("status") != "ACTIVE_FOR_READINESS_EPOCH"
+            or activation.get("candidate_ref") != candidate_ref
+            or activation.get("root_review_sha256") != review_sha
+            or activation.get("contract_sha256") != contract_sha
+            or activation.get("approval_sha256") != approval_sha
+            or activation.get("generation") != expected_generation
+            or activation.get("generation_index_sha256") != index_sha
+            or activation.get("deployment_identity") != deployment_identity
+            or activation.get("restart_review_ref") != restart_ref
+            or activation.get("scientific_qualification_reuse") is not False
+            or activation.get("campaign_admission") is not False):
+        raise ValueError("READINESS_NATIVE_EPOCH_ACTIVATION_BINDING_INVALID")
+    allocation_raw = _read_regular(root, "config/telemetry-allocation-contract-v2.json", 64 * 1024)
+    allocation = json.loads(allocation_raw)
+    gate_ref = candidate.get("native_transition_gate_ref")
+    if (not isinstance(gate_ref, dict) or gate_ref.get("path") != NATIVE_EPOCH_GATE_REL
+            or type(gate_ref.get("bytes")) is not int or not is_sha(gate_ref.get("sha256"))):
+        raise ValueError("READINESS_NATIVE_EPOCH_GATE_REF_INVALID")
+    freeze_raw = _read_regular(root, "evidence/source/freeze.json", 32 * 1024 * 1024)
+    if hashlib.sha256(freeze_raw).hexdigest() != generation.source_freeze_sha256:
+        raise ValueError("READINESS_NATIVE_EPOCH_ACTIVE_SOURCE_FREEZE_MISMATCH")
+    freeze = json.loads(freeze_raw)
+    source_rows = {row.get("path"): row for row in freeze.get("artifacts", [])}
+    gate_row = source_rows.get(NATIVE_EPOCH_GATE_REL)
+    if (not isinstance(gate_row, dict) or gate_row.get("bytes") != gate_ref["bytes"]
+            or gate_row.get("sha256") != gate_ref["sha256"]):
+        raise ValueError("READINESS_NATIVE_EPOCH_GATE_NOT_IN_ACTIVE_FREEZE")
+    gate_path = root / NATIVE_EPOCH_GATE_REL
+    if gate_path.is_symlink() or not gate_path.is_file():
+        raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_GATE_MISSING")
+    if gate_path.stat().st_size != gate_ref["bytes"] or hashlib.sha256(gate_path.read_bytes()).hexdigest() != gate_ref["sha256"]:
+        raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_GATE_DRIFT")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("readiness_native_epoch_chain_gate", gate_path)
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    verifier = getattr(gate, "verify_native_epoch_transition", None)
+    if not callable(verifier):
+        raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_GATE_API_MISSING")
+    result = verifier(root, allocation, candidate_ref)
+    expected_native_parent = {"source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+                              "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17"}
+    expected_native_current = {"source_freeze_sha256": generation.source_freeze_sha256,
+                               "build_manifest_sha256": generation.build_manifest_sha256,
+                               "deployment_index_sha256": index_sha}
+    manifest_raw, manifest = _build_manifest_bytes(root, generation.build_manifest_sha256)
+    expected_native_artifacts = {key: manifest.get(key) for key in (
+        "package_sha256", "telemetry_layer_sha256", "bootstrap_sha256", "extension_sha256",
+        "launcher_sha256", "remote_trace_memory_identity", "build_toolchain", "architecture",
+        "bootstrap_build_profile", "extension_build_profile", "extension_profile_override",
+        "extension_payload_install_path", "launcher_rlimit_as_bytes")}
+    if (not isinstance(result, dict)
+            or result.get("status") != "NATIVE_QUALIFIED_READINESS_EPOCH_TRANSITION_VERIFIED_NOT_ADMISSION"
+            or result.get("qualified_parent") != expected_native_parent
+            or result.get("active_current") != expected_native_current
+            or result.get("successor") != expected_native_current
+            or result.get("native_artifacts") != expected_native_artifacts
+            or not isinstance(result.get("changed_paths"), list)
+            or result.get("changed_paths") != sorted(set(result.get("changed_paths", [])))
+            or not result.get("changed_paths")
+            or not isinstance(result.get("proof_refs"), list)
+            or not result.get("proof_refs")
+            or result.get("scientific_qualification_reuse") is not False
+            or result.get("campaign_admission") is not False
+            or result.get("deployment_authorized") is not False):
+        raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_NOT_VERIFIED")
+    proof_refs = result.get("proof_refs")
+    proof_stats = _verify_native_proof_refs(root, proof_refs)
+    build_identity = _active_build_identity(root, generation)
+    binding = _seal_validated_native_epoch_binding(
+        contract_sha256=contract_sha, approval_sha256=approval_sha,
+        generation=expected_generation, build_identity=build_identity,
+        generation_index_sha256=index_sha,
+        deployment_identity=deployment_identity,
+        transition_sha256=candidate_sha, review_sha256=review_sha,
+        activation_sha256=activation_sha, verifier_result=result)
+    return {"bridge_mode": "NATIVE_REQUALIFICATION", "candidate_sha256": candidate_sha,
+            "review_sha256": review_sha, "activation_sha256": activation_sha,
+            "restart_review_sha256": restart_sha, "generation_index_sha256": index_sha,
+            "document_refs": ((NATIVE_EPOCH_CANDIDATE_REL, candidate_sha),
+                              (NATIVE_EPOCH_REVIEW_REL, review_sha),
+                              (NATIVE_EPOCH_ACTIVATION_REL, activation_sha),
+                              (NATIVE_EPOCH_RESTART_REVIEW_REL, restart_sha)),
+            "proof_stats": proof_stats,
+            "native_binding": binding, "native_chain_result": result}
+
+def _verify_native_proof_refs(root, refs):
+    """Hash the gate's complete proof refs once and retain stat identities for locked checks."""
+    from readiness_budget_epoch_policy import is_sha
+    root = Path(root).resolve()
+    if not isinstance(refs, list) or not refs or len(refs) > 32:
+        raise ValueError("READINESS_NATIVE_EPOCH_PROOF_REFS_INVALID")
+    seen = set()
+    locked = []
+    for row in refs:
+        if (not isinstance(row, dict) or set(row) != {"path", "bytes", "sha256"}
+                or not isinstance(row.get("path"), str) or type(row.get("bytes")) is not int
+                or row["bytes"] < 0 or row["bytes"] > 32 * 1024 * 1024
+                or not is_sha(row.get("sha256"))):
+            raise ValueError("READINESS_NATIVE_EPOCH_PROOF_REF_INVALID")
+        rel = Path(row["path"])
+        if (rel.is_absolute() or not rel.parts or ".." in rel.parts
+                or {part.casefold() for part in rel.parts} & {"reserve", "sealed-reserve", "confirmation", "sealed-confirmation"}
+                or row["path"] in seen):
+            raise ValueError("READINESS_NATIVE_EPOCH_PROOF_PATH_INVALID")
+        seen.add(row["path"])
+        raw = _read_regular(root, row["path"], 32 * 1024 * 1024)
+        if len(raw) != row["bytes"] or hashlib.sha256(raw).hexdigest() != row["sha256"]:
+            raise ValueError("READINESS_NATIVE_EPOCH_PROOF_BYTES_MISMATCH")
+        path = root / rel
+        locked.append({"path": row["path"], "bytes": row["bytes"], "sha256": row["sha256"],
+                       "stat": _stat_identity(path)})
+    return tuple(locked)
+
+def _check_locked_native_proof_refs(root, refs):
+    root = Path(root).resolve()
+    if not isinstance(refs, tuple) or not refs:
+        raise ValueError("READINESS_NATIVE_EPOCH_LOCKED_PROOFS_MISSING")
+    for row in refs:
+        path = root / row["path"]
+        current = _stat_identity(path)
+        if current != row["stat"] or current["bytes"] != row["bytes"]:
+            raise ValueError("READINESS_NATIVE_EPOCH_LOCKED_PROOF_CHANGED:" + row["path"])
+
 def ensure_prospective_allowance(scope, cell_id, observed_counts, new_dispatches):
     """Check this next dispatch against the approved incremental caps."""
     cells = scope.get("baseline_current_campaign_dispatches", {})
@@ -463,23 +646,138 @@ def _reviewed_postbaseline_charges(root, config, generation, ledger_state):
         deployments[attempt_id] = json.loads(json.dumps(identity, sort_keys=True))
     return review_rel, review_sha, tuple(sorted(reviewed_historical)), deployments
 
+def _reviewed_native_epoch_postbaseline_charges(root, config, generation,
+                                                generation_index, deployment,
+                                                ledger_state, review_raw):
+    """Validate a versioned successor restart review and preserve all old charges."""
+    root = Path(root).resolve()
+    review = json.loads(review_raw)
+    identity = _generation_dict(generation)
+    deployment_identity = {key: deployment.get(key) for key in ("function_name", "version", "package_sha256")}
+    if (review.get("schema_version") != 1
+            or review.get("status") != "ENGINEERING_REVIEWED_RESTART_APPROVED"
+            or review.get("decision") != "CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION"
+            or review.get("block") != "readiness"
+            or review.get("current_generation") != identity
+            or review.get("deployment_index_sha256") != hashlib.sha256(
+                (Path(generation.directory) / "index.json").read_bytes()).hexdigest()
+            or not isinstance(review.get("reviewed_by"), str) or not review["reviewed_by"].strip()
+            or not isinstance(review.get("reviewed_utc"), str) or not review["reviewed_utc"].strip()
+            or not isinstance(review.get("rationale"), str) or not review["rationale"].strip()):
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_REVIEW_INVALID")
+    prefix_bytes = review.get("baseline_ledger_prefix_bytes")
+    prefix_sha = review.get("baseline_ledger_prefix_sha256")
+    if (type(prefix_bytes) is not int or prefix_bytes < ledger_state.baseline_bytes
+            or prefix_bytes > ledger_state.offset or len(prefix_sha or "") != 64):
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_PREFIX_BOUNDS")
+    ledger_path = Path(ledger_state.path)
+    before = ledger_path.stat()
+    if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
+            ledger_state.dev, ledger_state.inode, ledger_state.total_bytes,
+            ledger_state.mtime_ns, ledger_state.ctime_ns):
+        raise ValueError("READINESS_NATIVE_EPOCH_LEDGER_IDENTITY_CHANGED")
+    with ledger_path.open("rb") as stream:
+        prefix = stream.read(prefix_bytes)
+    after = ledger_path.stat()
+    if (len(prefix) != prefix_bytes or not prefix.endswith(b"\n")
+            or hashlib.sha256(prefix).hexdigest() != prefix_sha
+            or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+               != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns)):
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_PREFIX_CHANGED")
+    old_review_raw = _read_regular(root, "evidence/reviews/deployment-generation-restarts/readiness.json", 4 * 1024 * 1024)
+    old_review = json.loads(old_review_raw)
+    old_review_ref = {"path": "evidence/reviews/deployment-generation-restarts/readiness.json",
+                      "bytes": len(old_review_raw), "sha256": hashlib.sha256(old_review_raw).hexdigest()}
+    if (old_review_ref["sha256"] != "438bbaceaa09c94171fd5680e476ab54e44c6d8b0bedc6b85aae7786871e2445"
+            or review.get("predecessor_restart_review_ref") != old_review_ref
+            or review.get("predecessor_ledger_prefix_bytes") != old_review.get("baseline_ledger_prefix_bytes")
+            or review.get("predecessor_ledger_prefix_sha256") != old_review.get("baseline_ledger_prefix_sha256")):
+        raise ValueError("READINESS_NATIVE_EPOCH_PREDECESSOR_REVIEW_NOT_PRESERVED")
+    old_prefix_bytes = old_review.get("baseline_ledger_prefix_bytes")
+    if (type(old_prefix_bytes) is not int or old_prefix_bytes > prefix_bytes
+            or hashlib.sha256(prefix[:old_prefix_bytes]).hexdigest() != old_review.get("baseline_ledger_prefix_sha256")):
+        raise ValueError("READINESS_NATIVE_EPOCH_PREDECESSOR_LEDGER_PREFIX_CHANGED")
+    rows = []
+    hashes = {}
+    for line in prefix.splitlines(keepends=True):
+        if not line.endswith(b"\n"):
+            raise ValueError("READINESS_NATIVE_EPOCH_RESTART_PREFIX_TORN")
+        row = json.loads(line)
+        rows.append(row)
+        if row.get("record_type") in ("DISPATCH", "OUTCOME", "RESOLUTION"):
+            hashes[(row["record_type"], row.get("attempt_id"))] = hashlib.sha256(line).hexdigest()
+    dispatches = {row["attempt_id"]: row for row in rows if row.get("record_type") == "DISPATCH"}
+    outcomes = {row["attempt_id"]: row for row in rows if row.get("record_type") in ("OUTCOME", "RESOLUTION")}
+    if set(dispatches) != set(outcomes):
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_PREFIX_UNSETTLED")
+    generation_rows = [row for row in generation_index.get("functions", []) if row.get("memory_mb") == 10240]
+    if len(generation_rows) != 1:
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_FUNCTION_ROW")
+    expected_identity = {key: generation_rows[0].get(key) for key in ("function_name", "version", "package_sha256")}
+    if expected_identity != deployment_identity:
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_DEPLOYMENT_INDEX_MISMATCH")
+    reviewed = []
+    for attempt_id, outcome in outcomes.items():
+        dispatch = dispatches[attempt_id]
+        if dispatch.get("deployment_identity") != expected_identity:
+            reviewed.append({
+                "attempt_id": attempt_id,
+                "dispatch_line_sha256": hashes[("DISPATCH", attempt_id)],
+                "outcome_line_sha256": hashes[(outcome["record_type"], attempt_id)],
+                "record_type": outcome["record_type"],
+                "prior_deployment_identity": dispatch.get("deployment_identity"),
+            })
+    prior_rows = old_review.get("reviewed_historical_attempts")
+    current_rows = review.get("reviewed_historical_attempts")
+    if (not isinstance(prior_rows, list) or not isinstance(current_rows, list)
+            or current_rows[:len(prior_rows)] != prior_rows or reviewed != current_rows):
+        raise ValueError("READINESS_NATIVE_EPOCH_RESTART_REVIEWED_ATTEMPTS_MISMATCH")
+    baseline_ids = set(ledger_state.baseline_dispatches)
+    postbaseline_ids = set(ledger_state.dispatches) - baseline_ids
+    reviewed_ids = {row["attempt_id"] for row in reviewed}
+    historical = postbaseline_ids & reviewed_ids
+    current = postbaseline_ids - historical
+    if any(ledger_state.dispatches[attempt].get("deployment_identity") != expected_identity for attempt in current):
+        raise ValueError("READINESS_NATIVE_EPOCH_UNREVIEWED_POSTBASELINE_ATTEMPT")
+    deployments = {attempt: dispatches[attempt]["deployment_identity"] for attempt in historical}
+    return NATIVE_EPOCH_RESTART_REVIEW_REL, hashlib.sha256(review_raw).hexdigest(), tuple(sorted(historical)), deployments
+
 
 def prepare_readiness_context(root, config, generation, generation_index, deployment):
     """Validate the complete source/native transition once before the cell loop."""
-    contract, _approval, _approval_raw = load_epoch_inputs(root)
-    transition=_verified_controller_transition(root,contract,generation,generation_index,deployment)
+    contract, _approval, approval_raw = load_epoch_inputs(root)
+    selector = Path(root) / NATIVE_EPOCH_ACTIVATION_REL
+    if selector.is_symlink():
+        raise ValueError("READINESS_NATIVE_EPOCH_SELECTOR_SYMLINK")
+    native_selected = selector.exists()
+    if native_selected:
+        transition = _verified_native_epoch_transition(
+            root, contract, approval_raw, generation, generation_index, deployment)
+    else:
+        transition = _verified_controller_transition(root, contract, generation, generation_index, deployment)
     ledger_state=_ledger_parts(root,contract)
-    review_rel, restart_review_sha, historical_ids, historical_deployments = (
-        _reviewed_postbaseline_charges(root, config, generation, ledger_state))
+    if native_selected:
+        restart_raw = _read_regular(root, NATIVE_EPOCH_RESTART_REVIEW_REL, 4 * 1024 * 1024)
+        review_rel, restart_review_sha, historical_ids, historical_deployments = (
+            _reviewed_native_epoch_postbaseline_charges(
+                root, config, generation, generation_index, deployment, ledger_state, restart_raw))
+    else:
+        review_rel, restart_review_sha, historical_ids, historical_deployments = (
+            _reviewed_postbaseline_charges(root, config, generation, ledger_state))
     index_path=Path(generation.directory)/"index.json"
     index_raw=index_path.read_bytes()
     deployment_identity={key:deployment.get(key) for key in ("function_name","version","package_sha256")}
     validated_paths=_artifact_paths(root,generation.build_manifest_sha256)
     stats={name:_stat_identity(path) for name,path in validated_paths.items()}
     relative_paths={name:str(path.relative_to(Path(root).resolve())) for name,path in validated_paths.items()}
-    transition_raw=_read_regular(root,TRANSITION_REL)
-    review_raw=_read_regular(root,TRANSITION_REVIEW_REL)
-    activation_raw=_read_regular(root,TRANSITION_ACTIVATION_REL)
+    if native_selected:
+        transition_raw=_read_regular(root,NATIVE_EPOCH_CANDIDATE_REL,1024*1024)
+        review_raw=_read_regular(root,NATIVE_EPOCH_REVIEW_REL,1024*1024)
+        activation_raw=_read_regular(root,NATIVE_EPOCH_ACTIVATION_REL,256*1024)
+    else:
+        transition_raw=_read_regular(root,TRANSITION_REL)
+        review_raw=_read_regular(root,TRANSITION_REVIEW_REL)
+        activation_raw=_read_regular(root,TRANSITION_ACTIVATION_REL)
     return VerifiedReadinessContext(
         transition=transition,generation_identity=_generation_dict(generation),
         deployment_identity=deployment_identity,
@@ -495,6 +793,7 @@ def prepare_readiness_context(root, config, generation, generation_index, deploy
         historical_postbaseline_deployments=tuple(
             (attempt, tuple(sorted(identity.items())))
             for attempt, identity in sorted(historical_deployments.items())),
+        native_epoch_binding=transition.get("native_binding") if native_selected else None,
         _seal=_VERIFIED_CONTEXT_SEAL)
 
 def _check_locked_context(root, context, generation, generation_index, deployment):
@@ -528,11 +827,25 @@ def _check_locked_context(root, context, generation, generation_index, deploymen
         if (attempt_id not in context.ledger_state.outcomes or not isinstance(row,dict)
                 or row.get("deployment_identity")!=historical_deployments.get(attempt_id)):
             raise ValueError("READINESS_EPOCH_HISTORICAL_RESTART_BINDING_CHANGED")
-    for rel,expected in ((TRANSITION_REL,context.transition_sha256),
-                         (TRANSITION_REVIEW_REL,context.review_sha256),
-                         (TRANSITION_ACTIVATION_REL,context.activation_sha256),
-                         (context.restart_review_path,context.restart_review_sha256)):
-        raw=_read_regular(root,rel)
+    native_binding = getattr(context, "native_epoch_binding", None)
+    if native_binding is not None:
+        from readiness_budget_epoch_policy import ValidatedNativeEpochBinding, _VALIDATED_NATIVE_EPOCH_SEAL
+        binding = native_binding
+        if (not isinstance(binding, ValidatedNativeEpochBinding)
+                or binding._seal is not _VALIDATED_NATIVE_EPOCH_SEAL
+                or binding.generation != context.generation_identity
+                or binding.deployment_identity != context.deployment_identity
+                or binding.generation_index_sha256 != context.generation_index_sha256):
+            raise ValueError("READINESS_NATIVE_EPOCH_LOCKED_BINDING_CHANGED")
+        locked_docs = context.transition.get("document_refs")
+        _check_locked_native_proof_refs(root, context.transition.get("proof_stats"))
+    else:
+        locked_docs = ((TRANSITION_REL,context.transition_sha256),
+                       (TRANSITION_REVIEW_REL,context.review_sha256),
+                       (TRANSITION_ACTIVATION_REL,context.activation_sha256),
+                       (context.restart_review_path,context.restart_review_sha256))
+    for rel,expected in locked_docs:
+        raw=_read_regular(root,rel,4*1024*1024)
         if hashlib.sha256(raw).hexdigest()!=expected:
             raise ValueError("READINESS_EPOCH_LOCKED_TRANSITION_DOCUMENT_CHANGED")
     return context.transition
@@ -561,6 +874,7 @@ def admit_readiness_dispatch(root, config, cell, deployment, generation, generat
         raise ValueError("READINESS_EPOCH_ACTIVE_GENERATION_CONTEXT_MISSING")
     contract, approval, _approval_raw = load_epoch_inputs(root)
     transition = _check_locked_context(root, readiness_context, generation, generation_index, deployment)
+    native_binding = getattr(readiness_context, "native_epoch_binding", None)
     ledger_state = refresh_validated_ledger_state(
         Path(root) / contract["baseline_ledger"]["path"], readiness_context.ledger_state)
     allocations = {name: row.get("allocation") for name, row in config.get("_shared_budget", {}).items()} if isinstance(config.get("_shared_budget"), dict) else None
@@ -575,10 +889,15 @@ def admit_readiness_dispatch(root, config, cell, deployment, generation, generat
     deployed_identity = {key: deployment.get(key) for key in ("function_name", "version", "package_sha256")}
     result = validate_epoch(contract, approval, b"", b"", _generation_dict(generation),
                             _active_build_identity(root, generation), generation_index, deployed_identity,
-                            budget_state, compatibility_transition=transition, ledger_state=ledger_state,
+                            budget_state,
+                            compatibility_transition=(None if native_binding is not None else transition),
+                            ledger_state=ledger_state,
                             reviewed_historical_postbaseline={
                                 attempt:dict(identity_items)
-                                for attempt,identity_items in readiness_context.historical_postbaseline_deployments})
+                                for attempt,identity_items in readiness_context.historical_postbaseline_deployments},
+                            native_epoch_binding=native_binding,
+                            generation_index_sha256=(readiness_context.generation_index_sha256
+                                                     if native_binding is not None else None))
     cell_id = cell.get("cell_id")
     prospective = ensure_prospective_allowance(contract["scope"], cell_id, ledger_state.counts,
                                                 result["new_dispatches"])
