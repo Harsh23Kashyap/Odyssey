@@ -1,0 +1,147 @@
+{
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "auxiliary_relative_mass_grid": [
+    0,
+    0.25,
+    0.5
+  ],
+  "baseline_policy": "Existing A/B/C definitions, unweighted component fits and original coefficients/results remain unchanged and separately identifiable.",
+  "candidate_order": [
+    "A",
+    "B",
+    "C",
+    "C_W",
+    "C_R"
+  ],
+  "complexity": {
+    "selection": "Stored regression coefficients plus intercepts, including fixed zero columns, across actual outer/component/family models.",
+    "separate_reporting": "Preprocessing state count and fit audit manifest hashes; not substituted into legacy complexity rule."
+  },
+  "component_feature_order": [
+    "input_rows",
+    "input_bytes",
+    "partition_count",
+    "memory_mb",
+    "target_partitions",
+    "node_est_output_rows",
+    "node_est_output_bytes",
+    "node_depth",
+    "node_child_count",
+    "node_parent_count",
+    "rows_available",
+    "rows_inexact",
+    "rows_unsupported",
+    "bytes_available",
+    "bytes_inexact",
+    "bytes_unsupported"
+  ],
+  "descriptor_source": {
+    "catalog_sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd",
+    "main_cells": 160,
+    "main_nodes": 2984,
+    "parser_sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+    "path": "evidence/qualification/operator-static-descriptors-v2/descriptors.root-r1.json",
+    "sha256": "fce29fed01482816a0d6fc56a474093bd690d59db6c541fa894c1357f7441c77"
+  },
+  "graph_depth": "Existing extractor maximum root-to-node edge depth; not runtime critical-path latency.",
+  "graph_edges_source": "Exact original catalog parent_ids, independently checked against descriptor graph counts; descriptor output alone does not include edges.",
+  "missing_numeric": "Weighted observed-training mean of log1p value; all missing ->0 with ALL_MISSING metadata; masks distinguish absent/unsupported from exactzero. No validation/test values used.",
+  "numeric_log1p": [
+    "input_rows",
+    "input_bytes",
+    "node_est_output_rows",
+    "node_est_output_bytes"
+  ],
+  "protocol_id": "operator-aware-ridge-discovery-v1",
+  "quality_policy": "EXACT/INEXACT/ABSENT; recognized parser unsupported statuses map to unsupported=1, available=0 with raw reason retained. Unknown parser versions/statuses or numeric MISMATCH reject.",
+  "query_summary_feature_order": [
+    "predicted_sum_work_ns",
+    "predicted_max_work_ns",
+    "operator_count",
+    "unsupported_operator_count",
+    "memory_mb",
+    "target_partitions",
+    "scan_operator_count",
+    "filter_operator_count",
+    "projection_operator_count",
+    "aggregate_operator_count",
+    "join_operator_count",
+    "sort_operator_count",
+    "repartition_operator_count",
+    "other_operator_count",
+    "predicted_supported_scan_work_ns",
+    "predicted_supported_filter_work_ns",
+    "predicted_supported_projection_work_ns",
+    "predicted_supported_aggregate_work_ns",
+    "predicted_supported_join_work_ns",
+    "predicted_supported_sort_work_ns",
+    "predicted_supported_repartition_work_ns",
+    "predicted_supported_other_work_ns",
+    "predicted_path_work_ns",
+    "path_proxy_available",
+    "plan_max_depth",
+    "plan_root_count",
+    "plan_leaf_count",
+    "plan_shared_node_count"
+  ],
+  "reserve_and_confirmation": "No loading during proposal/tuning; original before-dispatch predictions frozen from discovery. Future reserve remains sealed.",
+  "schemas": {
+    "compatibility": "Separate loaders; never reinterpret legacyC as weighted or rich variant.",
+    "legacy_bundle": 3,
+    "legacy_receipt": 3,
+    "new_model_bundle": 4,
+    "new_prediction_receipt": 4
+  },
+  "selection": {
+    "inner": "Five cell-grouped folds jointly choose alpha and lambda by objective MAPE. Exact ties: stronger alpha, then smaller lambda.",
+    "outer": "Same deterministic five-fold cell grouping as baselines; complete inner tuning and fresh operator crossfit inside each training set.",
+    "primary": "Eligible candidates only: smallest coefficient/intercept count within one absolute handler-MAPE percentage point of eligible best; fixed A B C-family tie order.",
+    "secondary": "Independent nested query objective; minimum eligible query MAPE then complexity and declared order. Unweighted C comparison-only."
+  },
+  "selection_eligibility": {
+    "comparison_only": [
+      "C"
+    ],
+    "legacy_replay": "Preserved exact historical schema3 C bundle replay; not permission to newly select unweighted C",
+    "operational_schema3": [
+      "A",
+      "B"
+    ],
+    "operational_schema4": [
+      "A",
+      "B",
+      "C_W",
+      "C_R"
+    ],
+    "threshold_population": "Eligible candidates only, before best-MAPE threshold calculation",
+    "version": "EQUAL_MAIN_CELL_SELECTION_V1"
+  },
+  "status": "PROPOSED_DISCOVERY_PROTOCOL_NOT_IMPLEMENTED_OR_FITTED",
+  "variants": {
+    "C_R": "C_W plus fixed static estimate quality/availability and graph descriptor columns plus richer predicted query summaries.",
+    "C_W": "Existing C descriptors and query summaries, with equal-main-cell weighted component fits."
+  },
+  "weight_policy": {
+    "aux_each_cell_before_mix": "lambda*M/A",
+    "family_threshold": "At least5 distinct main training cells with measured supported family targets; otherwise pooled fallback.",
+    "main_each_cell_before_mix": 1,
+    "normalization": "Divide all weights by1+lambda when A>0; sum final weights=M. If A==0 effective lambda=0.",
+    "query_wall_and_outer_stages": "Main cell mean rows only, weight1; never auxiliary streaming-sink wall targets.",
+    "unit": "fit-specific component table, separately pooled and per family",
+    "within_cell": "Divide cell weight uniformly across that fit scope supported measured node rows.",
+    "zero_weight_rows": "Drop before all preprocessing/support-name/family fitting; lambda0 equals main-only weighted fitting."
+  },
+  "work_performed": {
+    "active_source_changes": 0,
+    "aws_calls": 0,
+    "fits": 0,
+    "measurement_records_read": 0,
+    "timing_targets_read": 0
+  }
+}

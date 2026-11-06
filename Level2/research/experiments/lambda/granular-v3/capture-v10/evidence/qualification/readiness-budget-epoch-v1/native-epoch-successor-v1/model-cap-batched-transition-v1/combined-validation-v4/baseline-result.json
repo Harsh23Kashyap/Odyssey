@@ -1,0 +1,43 @@
+{
+  "status": "BASELINE_COMBINED_STAGED_TESTS_PASSED",
+  "tests": 753,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "owner_consent_present": false,
+  "active_source_edited": false,
+  "lambda_invoked": false,
+  "network_forbidden": true,
+  "loaded_modules": [
+    {
+      "name": "readiness_cell_cap_extension",
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/python/readiness_cell_cap_extension.py",
+      "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+    },
+    {
+      "name": "readiness_budget_epoch_policy",
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/python/readiness_budget_epoch_policy.py",
+      "sha256": "3b4e62713709d457051e31d12e7ac75f6cbec144014689ca047be8594601d3b5"
+    },
+    {
+      "name": "local_native_qualification_compatibility",
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/python/local_native_qualification_compatibility.py",
+      "sha256": "2512bcf6eeb93bdde91aaf179bf03d8b1f9c89a42e26d9b8b067d47e3c56c21f"
+    },
+    {
+      "name": "current_native_qualification_transition",
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/python/current_native_qualification_transition.py",
+      "sha256": "d8705dbb43ab344af1543a0ac657be8355cc47fd887ae6f1bd962852624cc3cd"
+    },
+    {
+      "name": "readiness_budget_epoch_admission",
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/python/readiness_budget_epoch_admission.py",
+      "sha256": "3c429b2ed8480a19050e035d5d804355fa3242607b7294bfdf965f878807d0c3"
+    },
+    {
+      "name": "models",
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/python/models.py",
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    }
+  ]
+}

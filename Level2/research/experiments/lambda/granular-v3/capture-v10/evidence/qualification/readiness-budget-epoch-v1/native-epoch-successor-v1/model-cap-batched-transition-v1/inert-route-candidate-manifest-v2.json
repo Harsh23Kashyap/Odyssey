@@ -1,0 +1,44 @@
+{
+  "status": "INERT_SOURCE_ROUTE_PREPARED_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "derive_batch.py",
+      "bytes": 6106,
+      "sha256": "e8b5499c463d112bb6221ef2ec109fdc3ce26e0f353fa89090703d58c86aa674"
+    },
+    {
+      "path": "install_exact_batch.py",
+      "bytes": 13231,
+      "sha256": "78eca6ed743f5629e56ec710fd596ca2d5a12cb920056e53ba1425c081a4e115"
+    },
+    {
+      "path": "issue_inert_source_authority.py",
+      "bytes": 6472,
+      "sha256": "097de213276a5a7e590385910267b3d4e88b9161664f4cf389270bc68375f631"
+    },
+    {
+      "path": "test_derive_batch.py",
+      "bytes": 2680,
+      "sha256": "557a555f4587747e355e9759bf672e51e9f999a00fc95b1b3dd01fc662d1f295"
+    },
+    {
+      "path": "test_install_exact_batch.py",
+      "bytes": 2123,
+      "sha256": "a7a77c870b9f515c03a6290356592f27b6a891274556376da433a2886c0031d4"
+    },
+    {
+      "path": "test_inert_source_only.py",
+      "bytes": 3944,
+      "sha256": "577b7c2ba558f6c380270e6cdc04c368d6ffbb64f91024c9601f65ad77cf9b60"
+    },
+    {
+      "path": "test_inert_issuance.py",
+      "bytes": 1926,
+      "sha256": "1f4d10bbaeb2fcb07c35ad57fd8efdaf0d6e258ee44273f49524859d82a12076"
+    }
+  ],
+  "actual_source_issued": false,
+  "actual_source_installed": false,
+  "cap_activation_authorized": false,
+  "query_dispatch_authorized": false
+}

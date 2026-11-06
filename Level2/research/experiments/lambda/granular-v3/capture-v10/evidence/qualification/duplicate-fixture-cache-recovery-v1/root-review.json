@@ -1,0 +1,6 @@
+{
+  "plan_sha256": "a18f08597ec16f35a9c85f3b86c949a0ffc6256a31f53ed823f69cf349fbb65c",
+  "remote_full_get_required": true,
+  "status": "ROOT_REVIEWED_EXACT_LOSSLESS_CACHE_DEDUP",
+  "unique_bytes_retained": true
+}

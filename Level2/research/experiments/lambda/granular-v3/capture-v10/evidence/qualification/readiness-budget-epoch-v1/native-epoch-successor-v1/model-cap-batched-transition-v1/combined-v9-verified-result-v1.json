@@ -1,0 +1,182 @@
+{
+  "status": "COMBINED_BATCH_LOCAL_TESTS_PASSED_NOT_APPROVED",
+  "baseline": {
+    "action": "67e5ea018d0a459eb8ff18f29d5dbb07",
+    "tests": 753,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "receipt_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-validation-v4/baseline-result.json"
+  },
+  "model_tests": {
+    "action": "446dc546bdb143849072791bbf39122c",
+    "tests": 72,
+    "source_equivalence_to_v4_verified": [
+      "python/models.py",
+      "python/model_production_adapter/runtime/core.py",
+      "python/model_production_adapter/runtime/schema4.py",
+      "python/model_production_adapter/runtime/foundation.py",
+      "python/model_production_adapter/runtime/adapter-pins.json",
+      "python/model_production_adapter/analysis/model-protocol.json",
+      "config/model-protocol.json"
+    ]
+  },
+  "cap_focused_tests": {
+    "action": "b96c4113c28749b2ba5d9fcc9cd869c7",
+    "tests": 48
+  },
+  "cap_f821_action": "0ca039fc5c6a412a8a6a47f232dfb9ea",
+  "tested_closure_sha256": "311cfa264cc8985bda2da7f200773f766aa6a16d5f9adfced8423e7862de075b",
+  "test_manifest_sha256": "9ee6195f83d2e509492619dc5e616896205258c6a27eb398caa507675381af49",
+  "files": [
+    {
+      "path": "config/model-protocol.json",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/config/model-protocol.json",
+      "bytes": 11467,
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1",
+      "canonical_before": {
+        "bytes": 10989,
+        "sha256": "6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9"
+      }
+    },
+    {
+      "path": "python/current_native_qualification_transition.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/current_native_qualification_transition.py",
+      "bytes": 32694,
+      "sha256": "d8705dbb43ab344af1543a0ac657be8355cc47fd887ae6f1bd962852624cc3cd",
+      "canonical_before": {
+        "bytes": 32732,
+        "sha256": "636a4ae8930c71a161043bb90b2a33d1ec6450d594e297ebf572db12e6faa371"
+      }
+    },
+    {
+      "path": "python/local_native_qualification_compatibility.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/local_native_qualification_compatibility.py",
+      "bytes": 32200,
+      "sha256": "2512bcf6eeb93bdde91aaf179bf03d8b1f9c89a42e26d9b8b067d47e3c56c21f",
+      "canonical_before": {
+        "bytes": 32154,
+        "sha256": "2997df335000e01fba2c39bcc6d534ac75f371dd1327626ad69623fce86f6862"
+      }
+    },
+    {
+      "path": "python/model_production_adapter/analysis/model-protocol.json",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/model_production_adapter/analysis/model-protocol.json",
+      "bytes": 6037,
+      "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272",
+      "canonical_before": {
+        "bytes": 5542,
+        "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+      }
+    },
+    {
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/model_production_adapter/runtime/adapter-pins.json",
+      "bytes": 4727,
+      "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4",
+      "canonical_before": {
+        "bytes": 4727,
+        "sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873"
+      }
+    },
+    {
+      "path": "python/model_production_adapter/runtime/core.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/model_production_adapter/runtime/core.py",
+      "bytes": 23213,
+      "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917",
+      "canonical_before": {
+        "bytes": 22981,
+        "sha256": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e"
+      }
+    },
+    {
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/model_production_adapter/runtime/schema4.py",
+      "bytes": 30840,
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac",
+      "canonical_before": {
+        "bytes": 30840,
+        "sha256": "fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb"
+      }
+    },
+    {
+      "path": "python/models.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/models.py",
+      "bytes": 74824,
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14",
+      "canonical_before": {
+        "bytes": 74558,
+        "sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83"
+      }
+    },
+    {
+      "path": "python/readiness_budget_epoch_admission.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/readiness_budget_epoch_admission.py",
+      "bytes": 55147,
+      "sha256": "3c429b2ed8480a19050e035d5d804355fa3242607b7294bfdf965f878807d0c3",
+      "canonical_before": {
+        "bytes": 55005,
+        "sha256": "937621f5917449a5a007fae95a1b1c069d73f883a4d2c4ee927a79bf2d3d47b5"
+      }
+    },
+    {
+      "path": "python/readiness_budget_epoch_policy.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/readiness_budget_epoch_policy.py",
+      "bytes": 37684,
+      "sha256": "3b4e62713709d457051e31d12e7ac75f6cbec144014689ca047be8594601d3b5",
+      "canonical_before": {
+        "bytes": 37638,
+        "sha256": "26638e5bb7f01c5f83272ef6a07519ce5896670eb4cd7344b04622dfa7dd2061"
+      }
+    },
+    {
+      "path": "python/readiness_cell_cap_extension.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/python/readiness_cell_cap_extension.py",
+      "bytes": 14008,
+      "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183",
+      "canonical_before": null
+    },
+    {
+      "path": "tests/test_readiness_budget_epoch_admission.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/tests/test_readiness_budget_epoch_admission.py",
+      "bytes": 35577,
+      "sha256": "6640a8a096775c766e1bcefb81ffb1cc8e80aac528fb27893ecb914768a7c812",
+      "canonical_before": {
+        "bytes": 25764,
+        "sha256": "3109275005721a528d75adb418c0b6ca1be6be55121616a53d8212c9dc656d30"
+      }
+    },
+    {
+      "path": "tests/test_readiness_budget_epoch_policy.py",
+      "staged_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/combined-stage-v4/staged/tests/test_readiness_budget_epoch_policy.py",
+      "bytes": 23276,
+      "sha256": "a61dd89a7255687eca964a110a902c37197a0dc783f89b3aa5239dc56d4502d2",
+      "canonical_before": {
+        "bytes": 23194,
+        "sha256": "1ff3f82bf56c58e1ef9d80425eec4c526a1891e6c0111ce70294f3e8a70eeeae"
+      }
+    }
+  ],
+  "pin_sets": [
+    {
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "entries": 47,
+      "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4",
+      "changed_from_active": true
+    },
+    {
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "entries": 7,
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+      "changed_from_active": false
+    }
+  ],
+  "canonical_bytes_unchanged": true,
+  "owner_consent_present": false,
+  "authority_issued": false,
+  "installed": false,
+  "frozen": false,
+  "deployed": false,
+  "all_validation_files_unchanged_after_tests": true,
+  "old_authority_sha256": "2b368caa28c9845f283e77c4222f54b1ffc72c2846ffc436c02418d63ef870ca"
+}

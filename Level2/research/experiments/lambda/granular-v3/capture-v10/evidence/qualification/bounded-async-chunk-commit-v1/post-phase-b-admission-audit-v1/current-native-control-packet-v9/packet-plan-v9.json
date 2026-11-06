@@ -1,0 +1,70 @@
+{
+  "schema": "historical-meeting-control-packet-plan-v9",
+  "status": "FIXED_BOUNDED_LOCAL_PACKET_NO_CLOUD_ACTION",
+  "current_campaign_id": "lambda-granular-v3-capture-r10",
+  "historical_evidence_campaign_id": "lambda-model-v2",
+  "package_role": "historical meeting evidence and Candidate B replay controls",
+  "limits": {
+    "max_source_raw_bytes": 4194304,
+    "max_compressed_bytes": 2097152,
+    "max_member_bytes": 4194304,
+    "minimum_free_bytes": 51539607552
+  },
+  "files": [
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/candidate-b-worked-prediction-v4/meeting-note.md",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/candidate-b-worked-prediction-v4/proof.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/candidate-b-worked-prediction-v4/test_verify_candidate_b_replay.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/candidate-b-worked-prediction-v4/verify_candidate_b_replay.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/preserve_packet.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/test_preserve_packet.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/build_control_packet.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/packet-plan-v9.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v9/test_build_control_packet.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-upload-v1/preserve.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-upload-v1/test_preserve.py",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v4/meeting-example-v4.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v4/meeting-example-v4.md",
+    "evidence/qualification/historical-import-export-closure-packet-v8/local-member-audit-v8.json",
+    "evidence/qualification/historical-import-export-closure-packet-v8/manifest-v8.json",
+    "evidence/qualification/historical-import-export-closure-packet-v8/packet-descriptor-v8.json",
+    "evidence/qualification/historical-import-export-closure-packet-v8/s3-full-readback-packet-descriptor-v8.json",
+    "evidence/qualification/historical-import-export-packet-v7/local-member-audit-v7.json",
+    "evidence/qualification/historical-import-export-packet-v7/manifest-v7.json",
+    "evidence/qualification/historical-import-export-packet-v7/packet-descriptor-v7.json",
+    "evidence/qualification/historical-import-export-packet-v7/s3-full-readback-packet-descriptor-v7.json",
+    "evidence/qualification/meeting-example-root-review-v1/ACCEPTANCE.json",
+    "evidence/qualification/meeting-example-root-review-v1/historical-q3-sf10-preexecution-recovery.json",
+    "evidence/qualification/meeting-example-root-review-v1/historical-q3-sf10-preexecution.json",
+    "evidence/qualification/meeting-example-root-review-v1/recover_historical_snapshot.py",
+    "evidence/qualification/meeting-example-root-review-v1/validate_and_integrate.py"
+  ],
+  "historical_full_readback_refs": [
+    {
+      "version": "v7",
+      "descriptor_path": "evidence/qualification/historical-import-export-packet-v7/s3-full-readback-packet-descriptor-v7.json",
+      "descriptor_bytes": 1498,
+      "descriptor_sha256": "9fb4fcd2b1a9442534c106ff7ae163fa9a6325563433d132a1b18d0ed90e45ae",
+      "status": "FULL_REMOTE_CONTROL_PACKET_AND_ALL_MEMBERS_VERIFIED",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-control-packet-v1/cdc4079205f59114b45bdd4c691b8e799be028b27a15712eb24b398bd69d7eac/historical-import-control-packet-v7.tar.gz",
+      "full_get_bytes": 38230610,
+      "full_get_sha256": "cdc4079205f59114b45bdd4c691b8e799be028b27a15712eb24b398bd69d7eac"
+    },
+    {
+      "version": "v8",
+      "descriptor_path": "evidence/qualification/historical-import-export-closure-packet-v8/s3-full-readback-packet-descriptor-v8.json",
+      "descriptor_bytes": 1482,
+      "descriptor_sha256": "21a7553a8af7a41cadaea68c7239148a40c8f46ce09a1625caa0ffe54fdc7f85",
+      "status": "FULL_REMOTE_CONTROL_PACKET_AND_ALL_MEMBERS_VERIFIED",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-control-packet-v1/a36f57b17066e0a12d34aaa444d77215d41be938e0911aeaa188ee734eaad4bd/historical-import-closure-v8.tar.gz",
+      "full_get_bytes": 27023,
+      "full_get_sha256": "a36f57b17066e0a12d34aaa444d77215d41be938e0911aeaa188ee734eaad4bd"
+    }
+  ],
+  "exclusions": [
+    "Historical raw confirmation.jsonl (109,229,365 bytes): represented by exact line identity and historical proof, not copied.",
+    "Historical source gzip archive (38,230,610 bytes) and operator-metrics gzip body: represented by immutable v7/v8 full-readback descriptors and small manifests/audits.",
+    "No reserve data, current benchmark inputs, local cache bodies, or AWS credentials."
+  ]
+}

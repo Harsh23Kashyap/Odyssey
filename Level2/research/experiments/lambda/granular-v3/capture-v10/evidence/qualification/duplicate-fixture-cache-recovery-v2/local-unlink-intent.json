@@ -1,0 +1,77 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "free_before_bytes": 51321372672,
+  "remote_preservation": "PENDING_AUTHENTICATION_NOT_CLAIMED",
+  "retained_source_refs": [
+    {
+      "bytes": 86671160,
+      "ctime_ns": 1793940665915302379,
+      "device": 16777231,
+      "inode": 129088243,
+      "mode": 493,
+      "mtime_ns": 1793400675059598767,
+      "nlink": 1,
+      "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+      "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+    },
+    {
+      "bytes": 86262776,
+      "ctime_ns": 1793940673494525268,
+      "device": 16777231,
+      "inode": 115578146,
+      "mode": 493,
+      "mtime_ns": 1792523410769377520,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/bootstrap",
+      "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+    },
+    {
+      "bytes": 86264088,
+      "ctime_ns": 1793940673945805866,
+      "device": 16777231,
+      "inode": 115848425,
+      "mode": 493,
+      "mtime_ns": 1792529039260636083,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/bootstrap",
+      "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+    },
+    {
+      "bytes": 86636472,
+      "ctime_ns": 1793940666748319857,
+      "device": 16777231,
+      "inode": 127611644,
+      "mode": 493,
+      "mtime_ns": 1793205004998867708,
+      "nlink": 1,
+      "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/bootstrap",
+      "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+    },
+    {
+      "bytes": 86281352,
+      "ctime_ns": 1793940671086148353,
+      "device": 16777231,
+      "inode": 121878696,
+      "mode": 420,
+      "mtime_ns": 1792934064170949608,
+      "nlink": 1,
+      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/bundle/binaries/bootstrap",
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    },
+    {
+      "bytes": 86281352,
+      "ctime_ns": 1793940670742721694,
+      "device": 16777231,
+      "inode": 121963107,
+      "mode": 493,
+      "mtime_ns": 1792934851510080078,
+      "nlink": 1,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run001/binaries/bootstrap",
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    }
+  ],
+  "schema": "granular-v3-local-alias-dedup-intent-v1",
+  "source_plan_sha256": "2265ab0395d888a9a178884112082de871b91ca7a0a96432e61646414be9675c",
+  "status": "STARTED_BEFORE_UNLINK",
+  "unique_bodies_evicted": false
+}

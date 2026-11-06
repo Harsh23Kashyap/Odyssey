@@ -1,0 +1,345 @@
+{
+  "all_bodies_require_full_s3_get_before_unlink": true,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "free_before_bytes": 51686567936,
+  "groups": [
+    {
+      "aliases": [
+        {
+          "bytes": 86671160,
+          "ctime_ns": 1793940665846870331,
+          "device": 16777231,
+          "inode": 129088685,
+          "mode": 493,
+          "mtime_ns": 1793400782888683412,
+          "nlink": 1,
+          "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r2/bin/bootstrap",
+          "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+        },
+        {
+          "bytes": 86671160,
+          "ctime_ns": 1793940665847681833,
+          "device": 16777231,
+          "inode": 129090871,
+          "mode": 493,
+          "mtime_ns": 1793401076453257974,
+          "nlink": 1,
+          "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r3/bin/bootstrap",
+          "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+        },
+        {
+          "bytes": 86671160,
+          "ctime_ns": 1793940667127867899,
+          "device": 16777231,
+          "inode": 127894659,
+          "mode": 493,
+          "mtime_ns": 1793224006872684782,
+          "nlink": 1,
+          "path": "evidence/qualification/output-linux-renewal-local32-v1/guest-run-r1/bin/bootstrap",
+          "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+        },
+        {
+          "bytes": 86671160,
+          "ctime_ns": 1793940665697666871,
+          "device": 16777231,
+          "inode": 127938340,
+          "mode": 493,
+          "mtime_ns": 1793246892659026176,
+          "nlink": 1,
+          "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-run-r1/bin/bootstrap",
+          "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+        }
+      ],
+      "mode": 493,
+      "retained": {
+        "bytes": 86671160,
+        "ctime_ns": 1793940665915302379,
+        "device": 16777231,
+        "inode": 129088243,
+        "mode": 493,
+        "mtime_ns": 1793400675059598767,
+        "nlink": 1,
+        "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+        "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+      },
+      "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+    },
+    {
+      "aliases": [
+        {
+          "bytes": 86262776,
+          "ctime_ns": 1793940674134115883,
+          "device": 16777231,
+          "inode": 115576419,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/input/qualification-host-v1/binaries/bootstrap",
+          "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+        },
+        {
+          "bytes": 86262776,
+          "ctime_ns": 1793940674114370875,
+          "device": 16777231,
+          "inode": 115579813,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/input/qualification-host-v1/binaries/bootstrap",
+          "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+        }
+      ],
+      "mode": 493,
+      "retained": {
+        "bytes": 86262776,
+        "ctime_ns": 1793940673494525268,
+        "device": 16777231,
+        "inode": 115578146,
+        "mode": 493,
+        "mtime_ns": 1792523410769377520,
+        "nlink": 1,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/bootstrap",
+        "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+      },
+      "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+    },
+    {
+      "aliases": [
+        {
+          "bytes": 86264088,
+          "ctime_ns": 1793940673944980072,
+          "device": 16777231,
+          "inode": 115848342,
+          "mode": 493,
+          "mtime_ns": 1792529008005787162,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/input/bootstrap",
+          "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+        },
+        {
+          "bytes": 86264088,
+          "ctime_ns": 1793940673171875620,
+          "device": 16777231,
+          "inode": 115849619,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/binaries/bootstrap",
+          "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+        },
+        {
+          "bytes": 86264088,
+          "ctime_ns": 1793940673190550209,
+          "device": 16777231,
+          "inode": 115849213,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/binaries/bootstrap",
+          "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+        },
+        {
+          "bytes": 86264088,
+          "ctime_ns": 1793940673206613583,
+          "device": 16777231,
+          "inode": 115847823,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/binaries/bootstrap",
+          "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+        },
+        {
+          "bytes": 86264088,
+          "ctime_ns": 1793940673284417612,
+          "device": 16777231,
+          "inode": 115852007,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/binaries/bootstrap",
+          "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+        }
+      ],
+      "mode": 493,
+      "retained": {
+        "bytes": 86264088,
+        "ctime_ns": 1793940673945805866,
+        "device": 16777231,
+        "inode": 115848425,
+        "mode": 493,
+        "mtime_ns": 1792529039260636083,
+        "nlink": 1,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/bootstrap",
+        "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+      },
+      "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+    },
+    {
+      "aliases": [
+        {
+          "bytes": 86636472,
+          "ctime_ns": 1793940666737681831,
+          "device": 16777231,
+          "inode": 127626366,
+          "mode": 493,
+          "mtime_ns": 1793205495214200529,
+          "nlink": 1,
+          "path": "evidence/qualification/output-linux-functional-v1/guest-run-r2/bin/bootstrap",
+          "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+        },
+        {
+          "bytes": 86636472,
+          "ctime_ns": 1793940666738957709,
+          "device": 16777231,
+          "inode": 127660249,
+          "mode": 493,
+          "mtime_ns": 1793206836376163491,
+          "nlink": 1,
+          "path": "evidence/qualification/output-linux-functional-v1/guest-run-r3/bin/bootstrap",
+          "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+        },
+        {
+          "bytes": 86636472,
+          "ctime_ns": 1793940666740686880,
+          "device": 16777231,
+          "inode": 127676970,
+          "mode": 493,
+          "mtime_ns": 1793207053784288109,
+          "nlink": 1,
+          "path": "evidence/qualification/output-linux-functional-v1/guest-run-r4/bin/bootstrap",
+          "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+        },
+        {
+          "bytes": 86636472,
+          "ctime_ns": 1793940666735853243,
+          "device": 16777231,
+          "inode": 127691240,
+          "mode": 493,
+          "mtime_ns": 1793209154677543804,
+          "nlink": 1,
+          "path": "evidence/qualification/output-linux-functional-v1/guest-run-r5/bin/bootstrap",
+          "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+        }
+      ],
+      "mode": 493,
+      "retained": {
+        "bytes": 86636472,
+        "ctime_ns": 1793940666748319857,
+        "device": 16777231,
+        "inode": 127611644,
+        "mode": 493,
+        "mtime_ns": 1793205004998867708,
+        "nlink": 1,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/bootstrap",
+        "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+      },
+      "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+    },
+    {
+      "aliases": [
+        {
+          "bytes": 86281352,
+          "ctime_ns": 1793940671094085873,
+          "device": 16777231,
+          "inode": 121878744,
+          "mode": 420,
+          "mtime_ns": 1792934069089327420,
+          "nlink": 1,
+          "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/bundle/binaries/bootstrap",
+          "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+        }
+      ],
+      "mode": 420,
+      "retained": {
+        "bytes": 86281352,
+        "ctime_ns": 1793940671086148353,
+        "device": 16777231,
+        "inode": 121878696,
+        "mode": 420,
+        "mtime_ns": 1792934064170949608,
+        "nlink": 1,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/bundle/binaries/bootstrap",
+        "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+      },
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    },
+    {
+      "aliases": [
+        {
+          "bytes": 86281352,
+          "ctime_ns": 1793940671098482676,
+          "device": 16777231,
+          "inode": 121880409,
+          "mode": 493,
+          "mtime_ns": 1792934734661212594,
+          "nlink": 1,
+          "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/candidate-run001/binaries/bootstrap",
+          "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+        },
+        {
+          "bytes": 86281352,
+          "ctime_ns": 1793940671326311918,
+          "device": 16777231,
+          "inode": 121882689,
+          "mode": 493,
+          "mtime_ns": 1792934778411155036,
+          "nlink": 1,
+          "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/candidate-run002/binaries/bootstrap",
+          "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+        },
+        {
+          "bytes": 86281352,
+          "ctime_ns": 1793940671215324096,
+          "device": 16777231,
+          "inode": 121884962,
+          "mode": 493,
+          "mtime_ns": 1792934851510080078,
+          "nlink": 1,
+          "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/candidate-run003/binaries/bootstrap",
+          "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+        },
+        {
+          "bytes": 86281352,
+          "ctime_ns": 1793940671087522982,
+          "device": 16777231,
+          "inode": 121878675,
+          "mode": 493,
+          "mtime_ns": 1792934064031379383,
+          "nlink": 1,
+          "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/input/bootstrap",
+          "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+        },
+        {
+          "bytes": 86281352,
+          "ctime_ns": 1793940671095716960,
+          "device": 16777231,
+          "inode": 121878723,
+          "mode": 493,
+          "mtime_ns": 1792934068961991632,
+          "nlink": 1,
+          "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/input/bootstrap",
+          "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+        }
+      ],
+      "mode": 493,
+      "retained": {
+        "bytes": 86281352,
+        "ctime_ns": 1793940670742721694,
+        "device": 16777231,
+        "inode": 121963107,
+        "mode": 493,
+        "mtime_ns": 1792934851510080078,
+        "nlink": 1,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run001/binaries/bootstrap",
+        "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+      },
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    }
+  ],
+  "lambda_invoked": false,
+  "logical_reclaim_bytes": 1814764632,
+  "schema": "granular-v3-lossless-fixture-cache-dedup-v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "unique_bytes_must_be_retained": true
+}

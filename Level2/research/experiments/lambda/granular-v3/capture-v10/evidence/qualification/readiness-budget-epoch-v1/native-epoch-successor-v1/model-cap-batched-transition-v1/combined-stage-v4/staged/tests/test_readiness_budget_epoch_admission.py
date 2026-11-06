@@ -1,0 +1,557 @@
+import hashlib
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from readiness_budget_epoch_admission import (
+    APPROVAL_REL, CONTRACT_REL, CONTRACT_SHA256, _read_regular,
+    admit_readiness_dispatch, approved_absolute_cell_caps, ensure_prospective_allowance,
+    _artifact_paths,
+    load_epoch_inputs, overlay_readiness_allocation,
+    validate_transition_document_graph, compact_transition_candidate,
+    TRANSITION_REL, TRANSITION_REVIEW_REL,
+)
+from readiness_budget_epoch_policy import (
+    PolicyError, MAX_LEDGER_BYTES, MAX_LEDGER_LINE_BYTES,
+    create_validated_ledger_state, refresh_validated_ledger_state,
+)
+
+ROOT=Path(__file__).resolve().parents[1]
+CONTRACT=json.loads((ROOT/CONTRACT_REL).read_bytes())
+
+def pinned_baseline():
+    ref=CONTRACT["baseline_ledger"]
+    raw=(ROOT/ref["path"]).read_bytes()
+    baseline=raw[:ref["bytes"]]
+    if len(baseline)!=ref["bytes"] or hashlib.sha256(baseline).hexdigest()!=ref["sha256"]:
+        raise AssertionError("pinned readiness baseline changed")
+    return baseline
+
+class ReadinessEpochAdmissionTests(unittest.TestCase):
+    def test_streaming_ledger_state_supports_80_attempt_bounded_worst_case_and_refresh(self):
+        baseline_bytes=CONTRACT["baseline_ledger"]["bytes"]
+        self.assertGreater(MAX_LEDGER_BYTES,baseline_bytes+160*MAX_LEDGER_LINE_BYTES)
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"readiness.jsonl"
+            path.write_bytes(pinned_baseline())
+            state=create_validated_ledger_state(path,CONTRACT)
+            cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+            deployment={"function_name":"candidate-m10240","version":"1","package_sha256":"a"*64}
+            rows=[
+                {"record_type":"DISPATCH","block":"readiness","cell_id":cell,
+                 "attempt_id":"stream-refresh-one","deployment_identity":deployment},
+                {"record_type":"OUTCOME","block":"readiness","cell_id":cell,
+                 "attempt_id":"stream-refresh-one"},
+            ]
+            with path.open("ab") as out:
+                for row in rows:
+                    out.write((json.dumps(row,separators=(",",":"))+"\n").encode())
+            refresh_validated_ledger_state(path,state)
+            self.assertEqual(state.counts[cell],CONTRACT["scope"]["baseline_current_campaign_dispatches"][cell]+1)
+            self.assertEqual(state.offset,path.stat().st_size)
+            self.assertEqual(len(state.dispatches),51)
+
+    def test_streaming_ledger_rejects_same_length_suffix_rewrite(self):
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"readiness.jsonl";path.write_bytes(pinned_baseline())
+            state=create_validated_ledger_state(path,CONTRACT)
+            row={"record_type":"DISPATCH","block":"readiness","cell_id":cell,"attempt_id":"rewrite-target",
+                 "deployment_identity":{"function_name":"candidate","version":"1","package_sha256":"a"*64}}
+            row_outcome={"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":"rewrite-target"}
+            line=((json.dumps(row,separators=(",",":"))+"\n")
+                  +(json.dumps(row_outcome,separators=(",",":"))+"\n")).encode()
+            with path.open("ab") as out:out.write(line)
+            refresh_validated_ledger_state(path,state)
+            raw=path.read_bytes()
+            pos=raw.rfind(b"candidate")
+            changed=raw[:pos]+b"otherxxxx"+raw[pos+9:]
+            self.assertEqual(len(raw),len(changed))
+            path.write_bytes(changed)
+            with self.assertRaisesRegex(PolicyError,"SAME_SIZE_METADATA_CHANGED|PREFIX_CHANGED"):
+                refresh_validated_ledger_state(path,state)
+
+    def test_streaming_ledger_rejects_rewrite_then_append(self):
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"readiness.jsonl";path.write_bytes(pinned_baseline())
+            state=create_validated_ledger_state(path,CONTRACT)
+            dispatch={"record_type":"DISPATCH","block":"readiness","cell_id":cell,"attempt_id":"rewrite-append",
+                      "deployment_identity":{"function_name":"candidate","version":"1","package_sha256":"a"*64}}
+            outcome={"record_type":"OUTCOME","block":"readiness","cell_id":cell,"attempt_id":"rewrite-append"}
+            suffix=(json.dumps(dispatch,separators=(",",":"))+"\n"+json.dumps(outcome,separators=(",",":"))+"\n").encode()
+            with path.open("ab") as out:out.write(suffix)
+            refresh_validated_ledger_state(path,state)
+            raw=path.read_bytes();pos=raw.rfind(b"candidate")
+            changed=raw[:pos]+b"otherxxxx"+raw[pos+9:]
+            with path.open("wb") as out:out.write(changed)
+            with path.open("ab") as out:out.write(suffix)
+            with self.assertRaisesRegex(PolicyError,"PREFIX_CHANGED"):
+                refresh_validated_ledger_state(path,state)
+
+    def test_raw_contract_and_approval_bytes_are_checked(self):
+        contract, approval, raw=load_epoch_inputs(ROOT)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),contract["approval_record_ref"]["sha256"])
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp);(target/"python").mkdir()
+            shutil.copyfile(ROOT/CONTRACT_REL,target/CONTRACT_REL)
+            raw=bytearray((ROOT/APPROVAL_REL).read_bytes());raw[-2]=ord(" ")
+            (target/APPROVAL_REL).write_bytes(raw)
+            with self.assertRaisesRegex(ValueError,"APPROVAL_RAW_BYTES_MISMATCH"):
+                load_epoch_inputs(target)
+
+    def test_approved_overlay_is_limited_to_readiness(self):
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        allocations=dict(CONTRACT["scope"]["other_allocations_after"],readiness=181)
+        result,policy=overlay_readiness_allocation(ROOT,config,allocations,{"status":"ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION"})
+        self.assertEqual(result["readiness"],231)
+        self.assertEqual({k:v for k,v in result.items() if k!="readiness"},CONTRACT["scope"]["other_allocations_after"])
+        self.assertEqual(policy["status"],"ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION")
+        self.assertTrue(policy["readiness_epoch_overlay"]["source_epoch_requalification_required"])
+
+    def test_changed_manifest_paths_refuse_before_target_stat(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/"evidence/build").mkdir(parents=True)
+            target=root/"outside-target"
+            manifest={"lambda_dir":"evidence/build/artifacts/test/lambda",
+                      "worker_package_path":"../outside-target",
+                      "telemetry_layer_path":"evidence/build/artifacts/test/layer.zip"}
+            manifest_path=root/"evidence/build/manifest.json"
+            manifest_path.write_text(json.dumps(manifest))
+            expected=hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            original=Path.is_symlink
+            def guarded_is_symlink(path):
+                if path==target:
+                    raise AssertionError("untrusted manifest target was inspected")
+                return original(path)
+            with patch.object(Path,"is_symlink",guarded_is_symlink):
+                with self.assertRaisesRegex(ValueError,"BUILD_ARTIFACT_PATH_INVALID"):
+                    _artifact_paths(root,expected)
+
+    def test_manifest_hash_is_checked_before_manifest_targets_are_inspected(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/"evidence/build").mkdir(parents=True)
+            target=root/"outside-target"
+            (root/"evidence/build/manifest.json").write_text(json.dumps({
+                "lambda_dir":"evidence/build/artifacts/test/lambda",
+                "worker_package_path":"../outside-target",
+                "telemetry_layer_path":"evidence/build/artifacts/test/layer.zip"}))
+            original=Path.is_symlink
+            def guarded_is_symlink(path):
+                if path==target:
+                    raise AssertionError("untrusted manifest target was inspected")
+                return original(path)
+            with patch.object(Path,"is_symlink",guarded_is_symlink):
+                with self.assertRaisesRegex(ValueError,"BUILD_MANIFEST_IDENTITY_MISMATCH"):
+                    _artifact_paths(root,"0"*64)
+
+    def test_current_native_artifacts_match_pinned_build_manifest(self):
+        from types import SimpleNamespace
+        from readiness_budget_epoch_admission import _active_build_identity
+        manifest_path=ROOT/"evidence/build/manifest.json"
+        build=json.loads(manifest_path.read_bytes())
+        gen=SimpleNamespace(build_manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+            source_freeze_sha256=build["source_freeze_sha256"],
+            worker_package_sha256=build["package_sha256"],
+            telemetry_layer_sha256=build["telemetry_layer_sha256"])
+        identity=_active_build_identity(ROOT,gen)
+        manifest_keys={"helper_sha256":"extension_sha256",
+                       "worker_package_sha256":"package_sha256"}
+        for key in ("bootstrap_sha256","helper_sha256","launcher_sha256",
+                    "worker_package_sha256","telemetry_layer_sha256"):
+            self.assertEqual(identity[key],build[manifest_keys.get(key,key)])
+
+    def test_every_absolute_cap_is_baseline_plus_two(self):
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        caps=approved_absolute_cell_caps(ROOT,config,{"Q3-sf2-m10240-n1":6})
+        base=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
+        self.assertEqual(set(caps),set(base))
+        self.assertEqual(caps,{cell:count+2 for cell,count in base.items()})
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],7)
+
+    def test_campaign_configuration_projects_all_40_approved_absolute_caps(self):
+        from campaign import configuration
+        config=configuration(ROOT)
+        caps=config["blocks"]["readiness"]["approved_cell_caps"]
+        baseline=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
+        self.assertEqual(set(caps),set(baseline))
+        self.assertEqual(caps,{cell:count+2 for cell,count in baseline.items()})
+
+    def test_readiness_resolution_never_uses_archive_auditor_old_generation(self):
+        from unittest.mock import patch
+        import controller
+        current=object()
+        with patch("deployment_generation.resolve_generation",return_value=current) as resolve_current, \
+             patch.object(controller,"resolve_controller_generation",side_effect=AssertionError("old bridge called")):
+            generation,bridge=controller.resolve_operation_generation(ROOT,{"campaign_id":"lambda-granular-v3-capture-r10"},Path("worker.zip"),Path("layer.zip"),purpose="readiness")
+        self.assertIs(generation,current)
+        self.assertIsNone(bridge)
+        resolve_current.assert_called_once()
+
+    def test_other_campaigns_keep_existing_reviewed_generation_resolution(self):
+        from unittest.mock import patch
+        import controller
+        prior=object()
+        with patch.object(controller,"resolve_controller_generation",return_value=(prior,{"bridge":"reviewed"})) as resolver, \
+             patch("deployment_generation.resolve_generation",side_effect=AssertionError("forced current generation")):
+            result=controller.resolve_operation_generation(ROOT,{"campaign_id":"lambda-granular-v3-capture-r9"},
+                Path("worker.zip"),Path("layer.zip"),purpose="readiness")
+        self.assertEqual(result,(prior,{"bridge":"reviewed"}))
+        resolver.assert_called_once()
+
+    def test_actual_dispatch_path_validates_fresh_overlay_then_projects_readiness_view(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from fresh_qualification_budget_policy import overlay_allocations
+        import readiness_budget_epoch_policy
+
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        base=dict(CONTRACT["scope"]["other_allocations_after"],readiness=231)
+        actual,_=overlay_allocations(ROOT,config,base,{})
+        config["_shared_budget"]={name:{"allocation":value} for name,value in actual.items()}
+        cell={"cell_id":next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))}
+        deployment={"function_name":"candidate-m10240","version":"1","package_sha256":"a"*64}
+        generation=SimpleNamespace(source_freeze_sha256="b"*64,build_manifest_sha256="c"*64,
+            worker_package_sha256="d"*64,telemetry_layer_sha256="e"*64,function_prefix="candidate")
+        index={"schema_version":1}
+        context=SimpleNamespace(ledger_state=object(),historical_postbaseline_deployments=())
+        policy_result={"new_dispatches":0}
+        with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
+             patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
+                   return_value=SimpleNamespace(counts=dict(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))), \
+             patch("readiness_budget_epoch_admission._active_build_identity",return_value={"build":"pinned"}), \
+             patch.object(readiness_budget_epoch_policy,"validate_epoch",return_value=policy_result) as validate, \
+             patch("readiness_budget_epoch_admission.ensure_prospective_allowance",return_value={"new_dispatches_before":0,"new_cell_dispatches_before":0}):
+            result=admit_readiness_dispatch(ROOT,config,cell,deployment,generation,index,context)
+        self.assertEqual(result["status"],"READINESS_EPOCH_DISPATCH_ADMITTED")
+        budget_state=validate.call_args.args[8]
+        self.assertEqual(budget_state["global_attempt_ceiling"],15584)
+        self.assertEqual(budget_state["effective_allocations"],
+                         dict(CONTRACT["scope"]["other_allocations_after"],readiness=231))
+
+        from readiness_budget_epoch_admission import _readiness_policy_budget_view
+        with self.assertRaisesRegex(ValueError,"SHARED_BUDGET_STATE_INVALID"):
+            _readiness_policy_budget_view(ROOT,config,CONTRACT,actual,True)
+        with self.assertRaisesRegex(ValueError,"SHARED_BUDGET_STATE_INVALID"):
+            _readiness_policy_budget_view(ROOT,config,CONTRACT,actual,15583)
+        config["_shared_budget"]["stress"]["allocation"] += 1
+        with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
+             patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
+                   return_value=SimpleNamespace(counts=dict(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))), \
+             patch.object(readiness_budget_epoch_policy,"validate_epoch",side_effect=AssertionError("unapproved map reached readiness policy")):
+            with self.assertRaisesRegex(ValueError,"FRESH_BUDGET_OVERLAY_MISMATCH"):
+                admit_readiness_dispatch(ROOT,config,cell,deployment,generation,index,context)
+
+
+    def test_readiness_dispatch_refuses_missing_real_generation_index(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as temp:
+            generation=SimpleNamespace(directory=Path(temp)/"generations"/"source"/"build")
+            with self.assertRaisesRegex(ValueError,"VERIFIED_CONTEXT_REQUIRED"):
+                admit_readiness_dispatch(ROOT,{},{"cell_id":next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))},
+                    {"function_name":"candidate","version":"1","package_sha256":"a"*64},
+                    generation,{"schema_version":1,"functions":[]})
+
+    def test_reviewed_postbaseline_history_binds_cohort_review_and_exact_settled_rows(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from readiness_budget_epoch_admission import _reviewed_postbaseline_charges
+
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        prior={"function_name":"prior-f9-m10240","version":"4","package_sha256":"e"*64}
+        state=SimpleNamespace(
+            baseline_dispatches={"old-baseline":{}},
+            dispatches={"old-baseline":{},
+                        "f9-settled":{"cell_id":cell,"deployment_identity":prior}},
+            outcomes={"old-baseline":{},"f9-settled":{}})
+        generation=SimpleNamespace(function_prefix="current-g", source_freeze_sha256="a"*64,
+                                   build_manifest_sha256="b"*64, worker_package_sha256="c"*64,
+                                   telemetry_layer_sha256="d"*64)
+        cohort={"identity":{
+                    "source_freeze_sha256":generation.source_freeze_sha256,
+                    "build_manifest_sha256":generation.build_manifest_sha256,
+                    "worker_package_sha256":generation.worker_package_sha256,
+                    "telemetry_layer_sha256":generation.telemetry_layer_sha256,
+                    "function_prefix":generation.function_prefix},
+                "current_attempt_ids":set(),
+                "historical_attempt_ids":["old-baseline","f9-settled"],
+                "restart_review_sha256":hashlib.sha256(
+                    (ROOT/"evidence/reviews/deployment-generation-restarts/readiness.json").read_bytes()
+                ).hexdigest()}
+        order=Path(ROOT/"evidence/orders/readiness.json")
+        with patch("controller.ledger_path",return_value=ROOT/"evidence/raw/readiness.jsonl"), \
+             patch("controller.read_records",return_value=[]), \
+             patch("controller.deployment_generation_cohort",return_value=cohort) as mocked:
+            review_path, review_sha, ids, deployments=_reviewed_postbaseline_charges(
+                ROOT,json.loads((ROOT/"config/campaign.json").read_text()),generation,state)
+        mocked.assert_called_once()
+        self.assertEqual(review_path,"evidence/reviews/deployment-generation-restarts/readiness.json")
+        self.assertEqual(review_sha,hashlib.sha256(
+            (ROOT/"evidence/reviews/deployment-generation-restarts/readiness.json").read_bytes()
+        ).hexdigest())
+        self.assertEqual(ids,("f9-settled",))
+        self.assertEqual(deployments,{"f9-settled":prior})
+
+    def test_postbaseline_historical_charge_requires_real_review_receipt(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from readiness_budget_epoch_admission import _reviewed_postbaseline_charges
+
+        cell=next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))
+        state=SimpleNamespace(baseline_dispatches={},dispatches={
+            "f9-pending":{"cell_id":cell,"deployment_identity":{"function_name":"old","version":"4","package_sha256":"e"*64}}},
+            outcomes=set())
+        generation=SimpleNamespace(function_prefix="current-g", source_freeze_sha256="a"*64,
+                                   build_manifest_sha256="b"*64, worker_package_sha256="c"*64,
+                                   telemetry_layer_sha256="d"*64)
+        with patch("controller.ledger_path",return_value=ROOT/"evidence/raw/readiness.jsonl"), \
+             patch("controller.read_records",return_value=[]), \
+             patch("controller.deployment_generation_cohort",return_value={
+                 "identity":{
+                    "source_freeze_sha256":generation.source_freeze_sha256,
+                    "build_manifest_sha256":generation.build_manifest_sha256,
+                    "worker_package_sha256":generation.worker_package_sha256,
+                    "telemetry_layer_sha256":generation.telemetry_layer_sha256,
+                    "function_prefix":generation.function_prefix},
+                 "current_attempt_ids":set(),"historical_attempt_ids":["f9-pending"],
+                 "restart_review_sha256":hashlib.sha256(
+                    (ROOT/"evidence/reviews/deployment-generation-restarts/readiness.json").read_bytes()
+                 ).hexdigest()}):
+            with self.assertRaisesRegex(ValueError,"POSTBASELINE_ATTEMPT_UNSETTLED"):
+                _reviewed_postbaseline_charges(
+                    ROOT,json.loads((ROOT/"config/campaign.json").read_text()),generation,state)
+
+    def test_prospective_dispatch_stops_at_two_per_cell_or_eighty_total(self):
+        scope=CONTRACT["scope"];cell=next(iter(scope["baseline_current_campaign_dispatches"]))
+        counts=dict(scope["baseline_current_campaign_dispatches"])
+        counts[cell]+=1
+        self.assertEqual(ensure_prospective_allowance(scope,cell,counts,79)["new_dispatches_before"],79)
+        counts[cell]+=1
+        with self.assertRaisesRegex(RuntimeError,"PROSPECTIVE_CELL_CAP"):
+            ensure_prospective_allowance(scope,cell,counts,79)
+        counts=dict(scope["baseline_current_campaign_dispatches"])
+        with self.assertRaisesRegex(RuntimeError,"PROSPECTIVE_SHARED_CAP"):
+            ensure_prospective_allowance(scope,cell,counts,80)
+
+    def test_large_transition_candidate_serializes_compactly_and_pins_path_delta(self):
+        old={f"src/generated/{n:05d}.rs":hashlib.sha256(f"old{n}".encode()).hexdigest()
+             for n in range(45971)}
+        new=dict(old);new["python/controller.py"]="f"*64
+        old_identity={"source_map":old,"worker_input_map":old,"function_base":"base",
+                      "generation":{"source_freeze_sha256":"a"*64},
+                      "bootstrap_sha256":"b"*64,"scientific_qualification_reuse":False}
+        new_identity={"source_map":new,"worker_input_map":old,"function_base":"base",
+                      "generation":{"source_freeze_sha256":"c"*64},
+                      "bootstrap_sha256":"b"*64,"scientific_qualification_reuse":False,
+                      "requalification_required":True}
+        candidate=compact_transition_candidate(
+            {"path":"evidence/source/objects/"+"a"*64,"bytes":15135346,"sha256":"a"*64},
+            {"path":"evidence/source/freeze.json","bytes":15135346,"sha256":"c"*64},
+            old_identity,new_identity,["python/controller.py"])
+        raw=json.dumps(candidate,sort_keys=True,separators=(",",":")).encode()
+        self.assertLess(len(raw),256*1024)
+        self.assertEqual(candidate["old"]["source_map"]["count"],45971)
+        self.assertEqual(candidate["old"]["worker_input_map"]["canonical_sha256"],
+                         candidate["new"]["worker_input_map"]["canonical_sha256"])
+        self.assertEqual(candidate["changed_paths"],[{"path":"python/controller.py",
+                         "old_sha256":None,"new_sha256":"f"*64}])
+
+    def test_real_json_transition_review_activation_graph_has_no_hash_cycle(self):
+        deployment={"function_name":"f-m10240","version":"7","package_sha256":"a"*64}
+        transition={"schema":"readiness-budget-controller-transition-v1",
+                    "status":"CONTROLLER_ONLY_TRANSITION_CANDIDATE",
+                    "old":{"source_map":{"python/controller.py":"1"*64}},
+                    "new":{"source_map":{"python/controller.py":"2"*64}},
+                    "changed_paths":["python/controller.py"],
+                    "scientific_qualification_reuse":False}
+        transition_raw=(json.dumps(transition,sort_keys=True,separators=(",",":"))+"\n").encode()
+        transition_sha=hashlib.sha256(transition_raw).hexdigest()
+        review={"schema":"readiness-budget-controller-transition-review-v1",
+                "status":"ROOT_REVIEWED_CONTROLLER_ONLY_TRANSITION",
+                "transition_path":TRANSITION_REL,"transition_sha256":transition_sha,
+                "source_freeze_sha256":"b"*64,"build_manifest_sha256":"c"*64,
+                "generation_index_sha256":"d"*64,"deployment_identity":deployment}
+        review_raw=(json.dumps(review,sort_keys=True,separators=(",",":"))+"\n").encode()
+        review_sha=hashlib.sha256(review_raw).hexdigest()
+        activation={"schema":"readiness-budget-controller-transition-activation-v1",
+                   "status":"ACTIVE_FOR_CONTROLLER_BUDGET_ONLY",
+                   "transition_path":TRANSITION_REL,"transition_sha256":transition_sha,
+                   "review_path":TRANSITION_REVIEW_REL,"review_sha256":review_sha,
+                   "source_freeze_sha256":"b"*64,"build_manifest_sha256":"c"*64,
+                   "generation_index_sha256":"d"*64,"deployment_identity":deployment,
+                   "scientific_qualification_reuse":False}
+        activation_raw=(json.dumps(activation,sort_keys=True,separators=(",",":"))+"\n").encode()
+        result=validate_transition_document_graph(transition_raw,review_raw,activation_raw,
+            "b"*64,"c"*64,"d"*64,deployment)
+        self.assertEqual(result,transition)
+        transition["review_sha256"]="e"*64
+        cyclic=(json.dumps(transition,sort_keys=True,separators=(",",":"))+"\n").encode()
+        with self.assertRaisesRegex(ValueError,"TRANSITION_DOCUMENT_INVALID"):
+            validate_transition_document_graph(cyclic,review_raw,activation_raw,
+                "b"*64,"c"*64,"d"*64,deployment)
+
+    def test_missing_transition_and_generation_context_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError,"INPUT_MISSING"):
+                _read_regular(temp,"evidence/qualification/readiness-budget-epoch-v1/controller-only-transition.json")
+        self.assertEqual(CONTRACT["scientific_qualification_reuse"],False)
+
+if __name__=="__main__":
+    unittest.main()
+
+
+
+import copy
+import sys
+from controller import CellState
+class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
+    def setUp(self):
+        self._temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._temp.cleanup)
+        self.root = Path(self._temp.name).resolve()
+        self.candidate_rel = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"
+        source = json.loads((ROOT / self.candidate_rel).read_text())
+        for rel in source["source_pins"]:
+            src = ROOT / rel
+            dst = self.root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        patch_root = ROOT / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/production-patch-v9"
+        for rel in (
+            "python/readiness_budget_epoch_admission.py",
+            "python/readiness_cell_cap_extension.py",
+            "python/readiness_budget_epoch_policy.py",
+            "python/local_native_qualification_compatibility.py",
+            "tests/test_readiness_budget_epoch_admission.py",
+        ):
+            dst = self.root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(patch_root / rel, dst)
+        candidate_dst = self.root / self.candidate_rel
+        candidate_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / self.candidate_rel, candidate_dst)
+        self.config = json.loads((self.root / "config/campaign.json").read_text())
+        self.prior = {"Q3-sf2-m10240-n1": 6, "Q6-sf2-m10240-n1": 4, "Q1-sf5-m10240-n1": 4}
+        self._sys_path = list(sys.path)
+        self._module_names = ("readiness_budget_epoch_admission", "readiness_budget_epoch_policy", "readiness_cell_cap_extension")
+        self._prior_modules = {name: sys.modules.get(name) for name in self._module_names}
+        sys.path.insert(0, str(self.root / "python"))
+        for name in self._module_names:
+            sys.modules.pop(name, None)
+        from readiness_budget_epoch_admission import approved_absolute_cell_caps
+        self.approved_absolute_cell_caps = approved_absolute_cell_caps
+        self.candidate = json.loads(candidate_dst.read_text())
+        self.owner_path = self.root / self.candidate["owner_consent_requirement"]["path"]
+        self.review_path = self.root / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json"
+        self.activation_path = self.root / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json"
+        self.addCleanup(self._restore_modules)
+    def _restore_modules(self):
+        sys.path[:] = self._sys_path
+        for name, module in self._prior_modules.items():
+            if module is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = module
+    def capmap(self):
+        return self.approved_absolute_cell_caps(self.root, self.config, self.prior)
+    @staticmethod
+    def digest(raw):
+        return hashlib.sha256(raw).hexdigest()
+    @staticmethod
+    def ref(rel, raw):
+        return {"path": rel, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    def _write_json(self, path, doc):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw=(json.dumps(doc,sort_keys=True,indent=2)+"\n").encode()
+        path.write_bytes(raw)
+        return raw
+    def write_consent(self, *, scope=None, status="OWNER_APPROVED", approval_id="test-owner-consent-0001"):
+        scope=copy.deepcopy(scope if scope is not None else self.candidate["owner_consent_requirement"]["exact_scope"])
+        doc={"schema":"readiness-cell-cap-extension-owner-consent-v1","status":status,"approval_id":approval_id,"approval_source":{"call_id":"test-only-fixture","response_index":0,"approved_date":"2026-11-06"},"scope":scope}
+        return self._write_json(self.owner_path,doc)
+    def write_review(self, consent_raw):
+        candidate_raw=(self.root/self.candidate_rel).read_bytes()
+        patch_paths={
+            "python/readiness_budget_epoch_admission.py",
+            "python/readiness_cell_cap_extension.py",
+            "python/readiness_budget_epoch_policy.py",
+            "python/local_native_qualification_compatibility.py",
+        }
+        patch=[]
+        for rel in sorted(patch_paths):
+            data=(self.root/rel).read_bytes()
+            patch.append({"path":rel,"bytes":len(data),"sha256":self.digest(data)})
+        review={"schema":"readiness-cell-cap-extension-root-review-v1","status":"ROOT_REVIEWED_READINESS_CELL_CAP_EXTENSION","candidate_ref":self.ref(self.candidate_rel,candidate_raw),"owner_consent_ref":self.ref(self.owner_path.relative_to(self.root).as_posix(),consent_raw),"scope_sha256":self.digest(json.dumps(self.candidate["scope"],sort_keys=True,separators=(",",":")).encode()),"approval_id":"test-owner-consent-0001","source_pins":self.candidate["source_pins"],"production_patch":patch}
+        return self._write_json(self.review_path,review)
+    def write_activation(self,consent_raw,review_raw,approval_id="test-owner-consent-0001"):
+        candidate_raw=(self.root/self.candidate_rel).read_bytes()
+        review_rel=self.review_path.relative_to(self.root).as_posix()
+        doc={"schema":"readiness-cell-cap-extension-activation-v1","status":"ACTIVE_FOR_READINESS_CELL_CAP_EXTENSION","candidate_ref":self.ref(self.candidate_rel,candidate_raw),"owner_consent_ref":self.ref(self.owner_path.relative_to(self.root).as_posix(),consent_raw),"root_review_ref":self.ref(review_rel,review_raw),"approval_id":approval_id,"scope_sha256":self.digest(json.dumps(self.candidate["scope"],sort_keys=True,separators=(",",":")).encode()),"production_patch":json.loads(review_raw)["production_patch"],"campaign_admission":False,"deployment_authorized":False,"dispatch_refunds":False}
+        return self._write_json(self.activation_path,doc)
+    def activate(self):
+        consent_raw=self.write_consent()
+        review_raw=self.write_review(consent_raw)
+        self.write_activation(consent_raw,review_raw)
+    def test_no_receipts_keeps_original_cap_seven(self):
+        caps=self.capmap()
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],7)
+    def test_owner_consent_alone_does_not_activate_cap(self):
+        self.write_consent()
+        self.assertEqual(self.capmap()["Q3-sf2-m10240-n1"],7)
+    def test_review_without_activation_does_not_activate_cap(self):
+        consent=self.write_consent()
+        self.write_review(consent)
+        self.assertEqual(self.capmap()["Q3-sf2-m10240-n1"],7)
+    def test_complete_root_reviewed_chain_changes_only_target(self):
+        self.activate()
+        caps=self.capmap()
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],9)
+        self.assertEqual(sum(caps[k]!=self.candidate["scope"]["current_absolute_cell_caps"][k] for k in caps),1)
+        self.assertEqual(caps["Q3-sf2-m10240-n2"],3)
+    def test_scope_drift_in_consent_refuses_activation(self):
+        wrong=copy.deepcopy(self.candidate["owner_consent_requirement"]["exact_scope"])
+        wrong["global_attempt_ceiling_after"]=15585
+        consent=self.write_consent(scope=wrong)
+        review=self.write_review(consent)
+        self.write_activation(consent,review)
+        with self.assertRaisesRegex(ValueError,"CAP_EXTENSION_CONSENT_SCOPE"):
+            self.capmap()
+    def test_shared_or_global_candidate_drift_refuses(self):
+        self.activate()
+        doc=copy.deepcopy(self.candidate);doc["scope"]["shared_readiness_ceiling_after"]=232
+        self._write_json(self.root/self.candidate_rel,doc)
+        with self.assertRaisesRegex(ValueError,"CAP_EXTENSION_SHARED_CAP|CAP_EXTENSION_REVIEW_REFERENCES"):
+            self.capmap()
+    def test_changed_other_cell_cap_input_refuses(self):
+        self.activate()
+        from readiness_cell_cap_extension import apply_readiness_cell_cap_extension,ReadinessCellCapExtensionError
+        caps=self.candidate["scope"]["current_absolute_cell_caps"].copy();caps["Q3-sf2-m10240-n2"]+=1
+        with self.assertRaisesRegex(ReadinessCellCapExtensionError,"CAP_EXTENSION_RUNTIME_CAP_MAP"):
+            apply_readiness_cell_cap_extension(self.root,self.config,caps,self.prior)
+    def test_activation_cannot_replay_for_another_approval_id(self):
+        self.activate()
+        doc=json.loads(self.activation_path.read_text());doc["approval_id"]="different-owner-consent"
+        self._write_json(self.activation_path,doc)
+        with self.assertRaisesRegex(ValueError,"CAP_EXTENSION_ACTIVATION_SCOPE"):
+            self.capmap()
+    def test_readiness_and_native_helper_closed_allowlists_match(self):
+        from readiness_budget_epoch_policy import CONTROLLER_PATHS
+        from local_native_qualification_compatibility import CONTROLLER_ALLOWLIST
+        self.assertEqual(CONTROLLER_PATHS, CONTROLLER_ALLOWLIST)
+        self.assertIn("python/readiness_cell_cap_extension.py", CONTROLLER_PATHS)
+    def test_prior_dispatches_remain_charged_under_cap_nine(self):
+        self.activate()
+        caps=self.capmap()
+        control=dict(self.config["blocks"]["readiness"],approved_cell_caps=caps)
+        rows=[]
+        for n in range(7):
+            aid=f"prior-{n}"
+            rows.append({"record_type":"DISPATCH","block":"readiness","cell_id":"Q3-sf2-m10240-n1","attempt_id":aid})
+            rows.append({"record_type":"OUTCOME","block":"readiness","cell_id":"Q3-sf2-m10240-n1","attempt_id":aid,"qualification":{"benchmark_eligible":False},"observation":{"failure":{"category":"TIMEOUT"}}})
+        state=CellState(control,rows,cell_id="Q3-sf2-m10240-n1")
+        self.assertEqual(len(state.dispatches),7)
+        self.assertEqual(state.definition["cap"],9)
+        self.assertTrue(state.can_dispatch())
