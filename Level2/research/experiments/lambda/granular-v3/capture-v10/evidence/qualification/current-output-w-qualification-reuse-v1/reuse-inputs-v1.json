@@ -1,0 +1,55 @@
+{
+  "actual_W_build": {
+    "source_manifest_sha256": "2cde642ed5e1d1d400b6db48f2a1586f23cfbb8b263753c35e863213eb06b058",
+    "worker_bytes": 86221784,
+    "worker_sha256": "6af5caf3eb1df7c24daf4dec4d09cf7c9a77b47a438dd3d1d984da9cbd33a389",
+    "worker_zip_sha256": "4fb9651584e79a4d2d58e481b5a1502bfde132630c2e01074075d778545982e6"
+  },
+  "archive_s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-output-W-build-results/run-42231803352/artifact-13512313460.zip",
+  "artifact": {
+    "bytes": 179239796,
+    "id": 13512313460,
+    "name": "current-output-w-build-42231803352",
+    "sha256": "2f50f3312a039ca24b9fb59a9d8353ceee9da1c385cc7c52d1032703c3706756"
+  },
+  "bounded_gh_ref": {
+    "bytes": 6720,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py",
+    "sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7"
+  },
+  "build_manifest_sha256": "601ac1c797c79842717e187e423eb6bc6e346ee836199be3656a433d04bf35dc",
+  "build_terminal_sha256": "dcd2c0c0e6f02ce5777cad66d681b046c9db4d3cbe1fdae81aea0d0c4cf24f3a",
+  "canonical_workflow_path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
+  "finalization_reserve_seconds": 300,
+  "handoff_bytes": 138215456,
+  "handoff_manifest_sha256": "60708937fe3e3375c55277174b4699de78424e6025ef88007d1ff8783ee68604",
+  "handoff_receipt_sha256": "96fd235f5ca39202217e0db9df7c10cb530fc9759339dd247067c046f12f4cc8",
+  "handoff_sha256": "1b3a5a6a59d2193fd6f13727c416f1cc37cf5df0bad84d48729a30b0eb43edcd",
+  "max_job_seconds": 1800,
+  "metadata_evidence": "CRC_SELECTED_MEMBERS_ONLY_FULL_OUTER_VERIFICATION_REQUIRED_ON_HOST",
+  "native_rebuild_authorized": false,
+  "original_build_job_id": 127939283957,
+  "original_contract_ref": {
+    "bytes": 17211,
+    "path": "evidence/qualification/current-output-w-hosted-v1/inputs-v1.json",
+    "sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e"
+  },
+  "original_parent": {
+    "contract_sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e",
+    "head_sha": "2b0975c5abb9583f13c87b654f16a506d24d3855",
+    "root_review_sha256": "f0b5fc86b02ba85d90d70416b0b15732528818cbc7466221873b52aebd7d8d6a",
+    "run_attempt": "1",
+    "run_id": "42231803352"
+  },
+  "original_parent_run_conclusion": "failure",
+  "original_review_ref": {
+    "bytes": 17194,
+    "path": "evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json",
+    "sha256": "f0b5fc86b02ba85d90d70416b0b15732528818cbc7466221873b52aebd7d8d6a"
+  },
+  "preserve_original_archive": false,
+  "repository": "Harsh23Kashyap/Odyssey",
+  "schema": "current-W-qualification-only-reuse-inputs-v1",
+  "status": "ACTUAL_SUCCESSFUL_BUILD_BOUND",
+  "work_seconds": 1500
+}

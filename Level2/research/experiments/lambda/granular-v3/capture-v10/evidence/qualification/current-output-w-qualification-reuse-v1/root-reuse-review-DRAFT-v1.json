@@ -1,0 +1,92 @@
+{
+  "actual_W_build": {
+    "source_manifest_sha256": "2cde642ed5e1d1d400b6db48f2a1586f23cfbb8b263753c35e863213eb06b058",
+    "worker_bytes": 86221784,
+    "worker_sha256": "6af5caf3eb1df7c24daf4dec4d09cf7c9a77b47a438dd3d1d984da9cbd33a389",
+    "worker_zip_sha256": "4fb9651584e79a4d2d58e481b5a1502bfde132630c2e01074075d778545982e6"
+  },
+  "aws_invocations": 0,
+  "compute_forecast": {
+    "USD_at_previously_root_reviewed_0_006_per_min": 0.18,
+    "excludes": [
+      "artifact storage",
+      "S3 storage/requests/transfer"
+    ],
+    "maximum_linux_minutes": 30
+  },
+  "contract_sha256": "415502729f21a66954e0723e3cb763accdd238b00d7abc1e6d18b03a18ce939e",
+  "driver_sha256": "e2a832c4d19132bf0e46fb4740f33f12a1c0a90ebd2faa988e8d1022d3638933",
+  "files": [
+    {
+      "bytes": 22914,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W.py",
+      "sha256": "e2a832c4d19132bf0e46fb4740f33f12a1c0a90ebd2faa988e8d1022d3638933"
+    },
+    {
+      "bytes": 2801,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v1.json",
+      "sha256": "415502729f21a66954e0723e3cb763accdd238b00d7abc1e6d18b03a18ce939e"
+    },
+    {
+      "bytes": 6742,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/test_qualify_existing_W.py",
+      "sha256": "ddb4647793c60a0f47581437246030cbcb80b8a695ce75464dc261c574a19344"
+    },
+    {
+      "bytes": 3960,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/qualification-reuse-candidate-v1.yml",
+      "sha256": "a02aa79cd31adf22f594c9484d316922d71dac4f6d4a0088cefba378dda81ec2"
+    },
+    {
+      "bytes": 17211,
+      "path": "evidence/qualification/current-output-w-hosted-v1/inputs-v1.json",
+      "sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e"
+    },
+    {
+      "bytes": 17194,
+      "path": "evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json",
+      "sha256": "f0b5fc86b02ba85d90d70416b0b15732528818cbc7466221873b52aebd7d8d6a"
+    },
+    {
+      "bytes": 6720,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py",
+      "sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7"
+    },
+    {
+      "bytes": 24013,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+      "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7"
+    },
+    {
+      "bytes": 156215,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+      "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+    }
+  ],
+  "finalization_reserve_seconds": 300,
+  "full_ZIP_required_before_qualification": true,
+  "lambda_invocations": 0,
+  "maximum_job_minutes": 30,
+  "maximum_work_seconds": 1500,
+  "native_rebuild_authorized": false,
+  "optional_raw_archive_preservation_enabled": false,
+  "original_build_parent": {
+    "contract_sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e",
+    "head_sha": "2b0975c5abb9583f13c87b654f16a506d24d3855",
+    "root_review_sha256": "f0b5fc86b02ba85d90d70416b0b15732528818cbc7466221873b52aebd7d8d6a",
+    "run_attempt": "1",
+    "run_id": "42231803352"
+  },
+  "original_outer_ZIP_SHA256": "2f50f3312a039ca24b9fb59a9d8353ceee9da1c385cc7c52d1032703c3706756",
+  "required_root_status": "ROOT_REVIEWED_CURRENT_W_QUALIFICATION_ONLY_REUSE",
+  "reviewed_by": null,
+  "reviewed_utc": null,
+  "schema": "current-W-qualification-only-reuse-root-review-v1",
+  "source_alias_change": {
+    "PYTHONPATH": "/sources/python",
+    "mount": "/sources",
+    "source_root_cli": "/sources"
+  },
+  "status": "DRAFT_NOT_APPROVED",
+  "workflow_sha256": "a02aa79cd31adf22f594c9484d316922d71dac4f6d4a0088cefba378dda81ec2"
+}

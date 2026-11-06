@@ -1,0 +1,40 @@
+{
+  "cloud_or_native_execution": false,
+  "files": [
+    {
+      "bytes": 22914,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W.py",
+      "sha256": "e2a832c4d19132bf0e46fb4740f33f12a1c0a90ebd2faa988e8d1022d3638933"
+    },
+    {
+      "bytes": 2801,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v1.json",
+      "sha256": "415502729f21a66954e0723e3cb763accdd238b00d7abc1e6d18b03a18ce939e"
+    },
+    {
+      "bytes": 3960,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/qualification-reuse-candidate-v1.yml",
+      "sha256": "a02aa79cd31adf22f594c9484d316922d71dac4f6d4a0088cefba378dda81ec2"
+    },
+    {
+      "bytes": 6742,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/test_qualify_existing_W.py",
+      "sha256": "ddb4647793c60a0f47581437246030cbcb80b8a695ce75464dc261c574a19344"
+    },
+    {
+      "bytes": 3975,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/root-reuse-review-DRAFT-v1.json",
+      "sha256": "30ca648e1a36cce1195b1a8c4e779e47266d1b9a9f92e6757101aba2ab4c5312"
+    },
+    {
+      "bytes": 3284,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/REUSE.md",
+      "sha256": "ed4d1df7ed63dc970a4f8044d7ed6782c5ddc56c41d282bed21f50c340abfb1e"
+    }
+  ],
+  "root_approval_created": false,
+  "schema": "current-W-qualification-only-reuse-tested-closure-v1",
+  "status": "OFFLINE_TESTED_ROOT_REVIEW_PENDING_NOT_QUALIFIED",
+  "test_action_id": "bad050e2e7b74c8dac049e06ef956ef0",
+  "tests": 6
+}

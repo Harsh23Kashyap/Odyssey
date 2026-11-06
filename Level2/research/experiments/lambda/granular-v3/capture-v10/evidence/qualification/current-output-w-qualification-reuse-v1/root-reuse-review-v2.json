@@ -1,0 +1,117 @@
+{
+  "actual_W_build": {
+    "source_manifest_sha256": "2cde642ed5e1d1d400b6db48f2a1586f23cfbb8b263753c35e863213eb06b058",
+    "worker_bytes": 86221784,
+    "worker_sha256": "6af5caf3eb1df7c24daf4dec4d09cf7c9a77b47a438dd3d1d984da9cbd33a389",
+    "worker_zip_sha256": "4fb9651584e79a4d2d58e481b5a1502bfde132630c2e01074075d778545982e6"
+  },
+  "archive_bytes_each_direction": 179239796,
+  "aws_invocations": 0,
+  "aws_invocations_scope": "Lambda worker/auditor invocations only; S3 archive transport separately allowed",
+  "compute_forecast": {
+    "USD_at_previously_root_reviewed_0_006_per_min": 0.18,
+    "excludes": [
+      "artifact storage",
+      "S3 storage/requests/transfer"
+    ],
+    "maximum_linux_minutes": 30
+  },
+  "contract_sha256": "fc988abe4371bde8b9cd7c7f293a171a53fc2f8dc522704a4dba2b82c019da87",
+  "driver_sha256": "113421033ff95d0c6671322a367643b75b18738389d5d3264760fbe1d43edbbd",
+  "files": [
+    {
+      "bytes": 26288,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W_v2.py",
+      "sha256": "113421033ff95d0c6671322a367643b75b18738389d5d3264760fbe1d43edbbd"
+    },
+    {
+      "bytes": 3086,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v2.json",
+      "sha256": "fc988abe4371bde8b9cd7c7f293a171a53fc2f8dc522704a4dba2b82c019da87"
+    },
+    {
+      "bytes": 10024,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/test_qualify_existing_W_v2.py",
+      "sha256": "d8128ade49cbaba99cce625cc3e096e3f499e05c61872fa2f38901d214e25d44"
+    },
+    {
+      "bytes": 4194,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/qualification-reuse-candidate-v2.yml",
+      "sha256": "1e740aea536ac442fb451bde9a2744f40b8fb87b39d745d5d037520c8a006386"
+    },
+    {
+      "bytes": 17211,
+      "path": "evidence/qualification/current-output-w-hosted-v1/inputs-v1.json",
+      "sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e"
+    },
+    {
+      "bytes": 17194,
+      "path": "evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json",
+      "sha256": "f0b5fc86b02ba85d90d70416b0b15732528818cbc7466221873b52aebd7d8d6a"
+    },
+    {
+      "bytes": 6720,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py",
+      "sha256": "0ef18331a62bb97824d5e89c643ff927b7187e13539f5e6cdfef48d9d16828d7"
+    },
+    {
+      "bytes": 24013,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+      "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7"
+    },
+    {
+      "bytes": 156215,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+      "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+    },
+    {
+      "bytes": 5078,
+      "path": "evidence/qualification/current-output-w-qualification-reuse-v1/setup_archive_urls_v1.py",
+      "sha256": "5dee30014af2564a92b6cb7d70ee3778d82e6a4eff8475bbea337d2ee16cf37b"
+    }
+  ],
+  "finalization_reserve_seconds": 300,
+  "full_ZIP_required_before_qualification": true,
+  "lambda_invocations": 0,
+  "maximum_S3_get_attempts": 1,
+  "maximum_S3_put_attempts": 1,
+  "maximum_job_minutes": 30,
+  "maximum_work_seconds": 1500,
+  "native_rebuild_authorized": false,
+  "optional_raw_archive_preservation_enabled": true,
+  "original_build_parent": {
+    "contract_sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e",
+    "head_sha": "2b0975c5abb9583f13c87b654f16a506d24d3855",
+    "root_review_sha256": "f0b5fc86b02ba85d90d70416b0b15732528818cbc7466221873b52aebd7d8d6a",
+    "run_attempt": "1",
+    "run_id": "42231803352"
+  },
+  "original_outer_ZIP_SHA256": "2f50f3312a039ca24b9fb59a9d8353ceee9da1c385cc7c52d1032703c3706756",
+  "owner_attempt_ceilings_unchanged": true,
+  "preservation_guard": {
+    "GET_attempts": 1,
+    "GET_request_ids_observed": true,
+    "PUT_attempts": 1,
+    "body_digest_origin": "LOCALLY_COMPUTED_FULL_RESPONSE_BODY_SHA256",
+    "credential_expiry_env": "CURRENT_W_BUILD_ARCHIVE_CREDENTIAL_EXPIRY_UTC",
+    "effective_expiry_definition": "MIN_ACTUAL_CREDENTIAL_EXPIRY_AND_BOTH_SIGNED_URL_DATE_PLUS_TTL",
+    "effective_expiry_env": "CURRENT_W_BUILD_ARCHIVE_EFFECTIVE_EXPIRY_UTC",
+    "minimum_actual_effective_lifetime_start_seconds": 480,
+    "minimum_remaining_before_GET_seconds": 210,
+    "observed_GET_etag_equals_observed_PUT_etag": true
+  },
+  "required_root_status": "ROOT_REVIEWED_CURRENT_W_QUALIFICATION_ONLY_REUSE",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-06T15:33:37.701034+00:00",
+  "schema": "current-W-qualification-only-reuse-root-review-v1",
+  "secret_setup_sha256": "5dee30014af2564a92b6cb7d70ee3778d82e6a4eff8475bbea337d2ee16cf37b",
+  "source_alias_change": {
+    "PYTHONPATH": "/sources/python",
+    "mount": "/sources",
+    "source_root_cli": "/sources"
+  },
+  "source_read_method": "Original driver fully read; v2 diff fully reviewed; actual GitHub immutable ZIP digest plus CRC-selected metadata; host must verify entire ZIP before use",
+  "status": "ROOT_REVIEWED_CURRENT_W_QUALIFICATION_ONLY_REUSE",
+  "supersedes_DRAFT_v1_only": true,
+  "workflow_sha256": "1e740aea536ac442fb451bde9a2744f40b8fb87b39d745d5d037520c8a006386"
+}

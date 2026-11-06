@@ -1,0 +1,61 @@
+name: Existing native W build qualification only
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: isolated-current-W-qualification-reuse
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Start monotonic qualification clock
+        working-directory: .
+        run: python3 -c 'import time,os;open(os.environ["GITHUB_ENV"],"a").write("CURRENT_W_REUSE_START_MONOTONIC="+str(time.monotonic())+"\n")'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-qualification-reuse-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v1/inputs-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+      - name: Require separate exact native reuse review
+        env:
+          CURRENT_W_REUSE_REVIEW_SHA256: ${{ vars.CURRENT_W_REUSE_REVIEW_SHA256 }}
+        run: |
+          set -eu
+          test -n "$CURRENT_W_REUSE_REVIEW_SHA256"
+          python3 -B evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W.py --root "$PWD" --contract evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v1.json --review evidence/qualification/current-output-w-qualification-reuse-v1/root-reuse-review-v1.json --review-sha256 "$CURRENT_W_REUSE_REVIEW_SHA256" --stage "$RUNNER_TEMP/current-W-qualification-reuse"
+      - name: Fully verify original build ZIP then run only local qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_W_REUSE_REVIEW_SHA256: ${{ vars.CURRENT_W_REUSE_REVIEW_SHA256 }}
+          CURRENT_W_BUILD_ARCHIVE_PUT_URL: ${{ secrets.CURRENT_W_BUILD_ARCHIVE_PUT_URL }}
+          CURRENT_W_BUILD_ARCHIVE_GET_URL: ${{ secrets.CURRENT_W_BUILD_ARCHIVE_GET_URL }}
+        run: |
+          set -eu
+          set +x
+          python3 -B evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W.py --root "$PWD" --contract evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v1.json --review evidence/qualification/current-output-w-qualification-reuse-v1/root-reuse-review-v1.json --review-sha256 "$CURRENT_W_REUSE_REVIEW_SHA256" --stage "$RUNNER_TEMP/current-W-qualification-reuse" --execute
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-W-qualification-reuse-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-W-qualification-reuse/results
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
