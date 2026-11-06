@@ -1,0 +1,48 @@
+{
+  "base_archive": {
+    "bytes": 487039237,
+    "path": "current-source-control.tar.gz",
+    "sha256": "c8ec26df0976988a4a5d879d29f738de0fbf81b6c4391c13c6e940e68de200e4"
+  },
+  "base_get_repeated": false,
+  "base_proof": {
+    "bytes": 1439,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+    "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba"
+  },
+  "build_manifest": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "7f2ea73ce0a7a8d87f7c8cca5dd2294a2d6b703ed41a00f24210379c88f05eb5"
+  },
+  "campaign_admission": false,
+  "delta_manifest": {
+    "bytes": 4071,
+    "path": "Q/source-delta-archive-v1/package-v1/manifest-v1.json",
+    "sha256": "f8135b98cdd2209f3ed10dce4987d35a81ef294405fc4914ef6f6418718f935a"
+  },
+  "delta_source_body_count": 4,
+  "deployment_authorized": false,
+  "lambda_invoked": false,
+  "native_recompiled": false,
+  "new_archive_full_get": true,
+  "outer_manifest": {
+    "bytes": 12341,
+    "path": "Q/source-delta-archive-v1/control-packet-v1/manifest-v6.json",
+    "sha256": "0335263baf8ec46b0e36a0956676ae594abd3c7e0ad6c0e940652d8f3f4d4b52"
+  },
+  "outer_remote_proof": {
+    "bytes": 1479,
+    "path": "Q/source-delta-archive-v1/control-packet-v1/s3-full-readback-packet-descriptor-v6.json",
+    "sha256": "7dfd870b999bb18a1daa318dbb852907d21835fcc7f652104cdeb6b360b37a0c"
+  },
+  "schema": "current-source-build-composite-remote-closure-v1",
+  "source_freeze": {
+    "bytes": 15144492,
+    "path": "evidence/source/freeze.json",
+    "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+  },
+  "source_member_count": 46000,
+  "status": "CURRENT_SOURCE_BUILD_BYTES_PRESERVED_AND_VERIFIED_NOT_CAMPAIGN_ADMISSION",
+  "verified_utc": "2026-11-06T01:58:38.559862+00:00"
+}

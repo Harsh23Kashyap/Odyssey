@@ -1,0 +1,44 @@
+{
+  "status": "ISOLATED_GENERATION_ONLY_TRANSPORT_ADAPTED_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "s3_create_transport.py",
+      "old_sha256": "b45936fc701e55d2d98ea8ba9e04b9d117397081f13330c3ee024212f244a046",
+      "new_sha256": "e79fab8fc1e95183816bf4280d1897ecd91732315764eb8dfeaf84ac51df74c0",
+      "old_bytes": 10852,
+      "new_bytes": 10852,
+      "generation_only": true,
+      "behavior_byteidentical_after_reverse_substitution": true
+    },
+    {
+      "path": "recover_published_receipts.py",
+      "old_sha256": "cba4cf4fc708c3fa80f83a14db91a6cbd1bbe405da733695811029b1a7a5046f",
+      "new_sha256": "cba4cf4fc708c3fa80f83a14db91a6cbd1bbe405da733695811029b1a7a5046f",
+      "old_bytes": 8332,
+      "new_bytes": 8332,
+      "generation_only": true,
+      "behavior_byteidentical_after_reverse_substitution": true
+    },
+    {
+      "path": "test_s3_create_transport.py",
+      "old_sha256": "6604912e4c4986593033cc3a26c85adbba16438a2674998e4d9e0ab362580dec",
+      "new_sha256": "6604912e4c4986593033cc3a26c85adbba16438a2674998e4d9e0ab362580dec",
+      "old_bytes": 4057,
+      "new_bytes": 4057,
+      "generation_only": true,
+      "behavior_byteidentical_after_reverse_substitution": true
+    },
+    {
+      "path": "test_recover_published_receipts.py",
+      "old_sha256": "c0aa16a28c5193e188b5d92e09dac16cb4c5ce5bc88a1b5659ed601f0a5d84b1",
+      "new_sha256": "c0aa16a28c5193e188b5d92e09dac16cb4c5ce5bc88a1b5659ed601f0a5d84b1",
+      "old_bytes": 2751,
+      "new_bytes": 2751,
+      "generation_only": true,
+      "behavior_byteidentical_after_reverse_substitution": true
+    }
+  ],
+  "aws_called": false,
+  "layer_created": false,
+  "source_changed": false
+}

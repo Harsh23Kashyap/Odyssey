@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "bytes": 15470815,
+    "path": "Q/source-delta-archive-v1/control-packet-v1/control-packet-v6.tar.gz",
+    "sha256": "e172b3530c94ad396c9903e1d95b1b20dd3e50b7dc3fef87e32015e010c3cf28"
+  },
+  "authority_members_pending_upload_review": 3,
+  "local_member_audit": {
+    "bytes": 15124,
+    "path": "Q/source-delta-archive-v1/control-packet-v1/local-member-audit-v6.json",
+    "sha256": "3c3555c5f88469d0d6a3e88733663e2d42a0614bda4e56daf0f145568492f151"
+  },
+  "manifest": {
+    "bytes": 12341,
+    "path": "Q/source-delta-archive-v1/control-packet-v1/manifest-v6.json",
+    "sha256": "0335263baf8ec46b0e36a0956676ae594abd3c7e0ad6c0e940652d8f3f4d4b52"
+  },
+  "member_count": 53,
+  "raw_bytes": 99017146,
+  "schema": "current-native-control-packet-descriptor-v6",
+  "source_delta_packet_sha256": "480b73d980eb8abdf4a71da7aeef18a5011c0e01f5431438c558e5a202e3bfc8",
+  "status": "FROZEN_LOCAL_PACKET_PENDING_ROOT_REVIEW"
+}

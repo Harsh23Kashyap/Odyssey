@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "input-heads",
-  "receipt_path": "evidence/actions/3d0ce4de3f894e83bc1a1dad4c129273/terminal.json",
-  "receipt_sha256": "d760533936c7a362ae9d33290c835152e877cc1e3d3bf2500fbec63c8b7b1c78"
+  "receipt_path": "evidence/actions/ffa8fc7f8f4042a09a8530adc5d82aad/terminal.json",
+  "receipt_sha256": "8809ca6908a7c1550b935354663fb569fbab907e247354a80af70a0709bf23d1"
 }
