@@ -82,6 +82,7 @@ EXPECTED_EXTENSION_OVERRIDE = 'profile.release.package."edinburgh-granular-v3".o
 # transition. Content-addressed object rows for these files are separately
 # allowed only when the object basename is their exact SHA-256.
 CONTROLLER_ALLOWLIST = frozenset({
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
     'python/budget_policy.py',
     'python/archive.py',
     'python/campaign.py',

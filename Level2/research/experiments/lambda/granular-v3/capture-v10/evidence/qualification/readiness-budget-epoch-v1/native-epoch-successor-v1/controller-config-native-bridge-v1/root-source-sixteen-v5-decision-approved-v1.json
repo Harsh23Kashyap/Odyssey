@@ -1,0 +1,67 @@
+{
+  "authority_draft": {
+    "bytes": 16714,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/authority-v5-draft-v1.json",
+    "sha256": "e0f98961b3f71bed026f7f2ed9c697cd2ed0659ef7c967f7eab2aab769d5f1b5"
+  },
+  "authority_issuance_authorized": true,
+  "authority_output_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json",
+  "authority_sha256": "12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322",
+  "canonical_full_verify_required_before_freeze": true,
+  "cap_activation_authorized": false,
+  "deployment_authorized": false,
+  "focused_checker_sha256": "a12ae436b2002f0f3ccbe79af69ab701f4396029b533d10f78936ce0f6c0d7f4",
+  "focused_stderr": {
+    "bytes": 1585,
+    "path": "evidence/actions/c2a35ca0e8d740bd9474ebec78418f4a/command.stderr.log",
+    "sha256": "be0c0dfde07dc55503de767af0a347861c127024f0b14b51786bdb27e1007cc3"
+  },
+  "focused_terminal": {
+    "bytes": 832,
+    "path": "evidence/actions/c2a35ca0e8d740bd9474ebec78418f4a/terminal.json",
+    "sha256": "7892319ca2c3d0c602fbb0fb79a944d2f54073394d415f91d0b21acca15a5560"
+  },
+  "focused_test_source": {
+    "bytes": 8113,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/test_controller_config_bridge_v5.py",
+    "sha256": "55068a04ef4129fd184044b81afa50fbb4a8b84efce5510a1f47eba9c2562dd2"
+  },
+  "frontdoor_stderr": {
+    "bytes": 1016,
+    "path": "evidence/actions/d46f93026ef74d87a7b65808902a0b80/command.stderr.log",
+    "sha256": "cc7c2ac584a0ee68b7f945f99d1efed2fb3481be4289b89e34ead55e10c069b8"
+  },
+  "frontdoor_terminal": {
+    "bytes": 1610,
+    "path": "evidence/actions/d46f93026ef74d87a7b65808902a0b80/terminal.json",
+    "sha256": "58e7d55d781aa595f963d471b48df037a865f003c5d92797e39ca60d84b70634"
+  },
+  "frontdoor_test_source": {
+    "bytes": 44047,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/tests/test_readiness_budget_epoch_admission.py",
+    "sha256": "401ae299d587a1f648c2a8323c58914723dcf84f9805ab2a454731e1120f15de"
+  },
+  "independent_review": "Controller call path inspected independently; validated context selects successor receipt, immutable predecessor remains checked. Additional unmocked restart-helper validation required before deployment.",
+  "install_authorized": true,
+  "issued_stage_output": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5",
+  "previous_authority_v2": {
+    "bytes": 16124,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v4.json",
+    "sha256": "190fba375ab279d5c2e6faf749295f2064fde328fccf89c1ab32e4bc7e06de5b"
+  },
+  "prior_13_test_packet": {
+    "bytes": 3033,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/final-pinned-install-ready-v1.json",
+    "sha256": "7db2d2c107df9ca0a7f123026da606a33c475d85d48980ed4184494fa0fe0cf9"
+  },
+  "query_dispatch_authorized": false,
+  "required_approved_status": "ROOT_REVIEWED_INERT_SIXTEEN_CANONICAL_BRIDGE_SOURCE",
+  "scope": "Finite16 source-only correction: validated native successor restart selection in generic controller cohort, preserving immutable predecessor review. Prior13 753/72/19, v4canonical753, new9strictbridge+5realfrontdoor synthetic tests; mandatory canonicalfullsuite afterinstall beforefreeze. No source/native/build/deploy/query/capactivation claims.",
+  "stage_manifest": {
+    "bytes": 9968,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/sixteen-staged-review-manifest-v5.json",
+    "sha256": "9f5c96c9120bfaf9f173aae3033421d861959ac90a4d539f4dee53bb78bdf2de"
+  },
+  "status": "ROOT_REVIEWED_INERT_SIXTEEN_CANONICAL_BRIDGE_SOURCE",
+  "tool_sha256": "d0bfffdbfde152d44b746332a4df42bf738ba50c265c45940120f7e06bb627d5"
+}

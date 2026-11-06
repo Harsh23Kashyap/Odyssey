@@ -1,5 +1,8 @@
 """Inactive, read-only native54 adoption prerequisite verifier. Never issues a gate."""
 import argparse
+import ast
+import importlib.util
+import re
 import hashlib
 import json
 import stat
@@ -51,15 +54,72 @@ def pinned(root, row):
     need(p.stat().st_size == row["bytes"] and digest(p) == row["sha256"], "REFERENCE_IDENTITY:" + row["path"])
     return json_read(p)
 
+CONTROLLER_CONFIG_PATH = "config/model-protocol.json"
+CONTROLLER_GATE_PATH = "python/current_native_qualification_transition.py"
+CONTROLLER_AUTHORITY_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json"
+CONTROLLER_BRIDGE_PATHS = frozenset(['config/model-protocol.json', 'python/campaign.py', 'python/controller.py', 'python/current_native_qualification_transition.py', 'python/hosted_native_adoption/hosted_native_adoption_candidate.py', 'python/local_native_qualification_compatibility.py', 'python/model_production_adapter/analysis/model-protocol.json', 'python/model_production_adapter/runtime/adapter-pins.json', 'python/model_production_adapter/runtime/core.py', 'python/model_production_adapter/runtime/schema4.py', 'python/models.py', 'python/readiness_budget_epoch_admission.py', 'python/readiness_budget_epoch_policy.py', 'python/readiness_cell_cap_extension.py', 'tests/test_readiness_budget_epoch_admission.py', 'tests/test_readiness_budget_epoch_policy.py'])
+def controller_config_bridge(root, archived_row):
+    """Exact reviewed controller-only source delta; no fresh freeze or test waiver."""
+    root = Path(root).resolve()
+    need(archived_row["path"] == CONTROLLER_CONFIG_PATH, "CONTROLLER_CONFIG_ONLY")
+    config = regular(root, CONTROLLER_CONFIG_PATH)
+    before = regular(root, "evidence/source/objects/" + archived_row["sha256"])
+    need(before.stat().st_size == archived_row["bytes"] and digest(before) == archived_row["sha256"]
+         and stat.S_IMODE(before.stat().st_mode) == archived_row["mode"], "CONTROLLER_CONFIG_ARCHIVED_BEFORE")
+    need(stat.S_IMODE(config.stat().st_mode) == archived_row["mode"], "CONTROLLER_CONFIG_MODE_CHANGED")
+    gate_path = regular(root, CONTROLLER_GATE_PATH); raw = gate_path.read_bytes()
+    literals = {node.targets[0].id: ast.literal_eval(node.value) for node in ast.parse(raw).body
+                if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id in ("AUTHORITY_PATH", "AUTHORITY_SHA256")}
+    need(literals.get("AUTHORITY_PATH") == CONTROLLER_AUTHORITY_PATH and isinstance(literals.get("AUTHORITY_SHA256"), str)
+         and re.fullmatch(r"[0-9a-f]{64}", literals["AUTHORITY_SHA256"]), "CONTROLLER_AUTHORITY_LITERAL")
+    authority_path = regular(root, CONTROLLER_AUTHORITY_PATH); authority_raw = authority_path.read_bytes()
+    need(hashlib.sha256(authority_raw).hexdigest() == literals["AUTHORITY_SHA256"], "CONTROLLER_AUTHORITY_HASH")
+    authority = json.loads(authority_raw)
+    normalized, count = re.subn(rb'(?m)^AUTHORITY_SHA256="[0-9a-f]{64}"$', b"AUTHORITY_SHA256=None", raw)
+    need(count == 1 and hashlib.sha256(normalized).hexdigest() == authority.get("normalized_gate_sha256"), "CONTROLLER_GATE_BODY")
+    need(authority.get("schema") == "native-qualified-readiness-epoch-authority-v1"
+         and authority.get("status") == "ROOT_APPROVED_NATIVE_READINESS_EPOCH_AUTHORITY"
+         and set(authority.get("readiness_epoch_controller_patches", {})) == CONTROLLER_BRIDGE_PATHS, "CONTROLLER_AUTHORITY_SCOPE")
+    spec = importlib.util.spec_from_file_location("exact_current_controller_native_gate", gate_path)
+    gate = importlib.util.module_from_spec(spec); spec.loader.exec_module(gate)
+    need(gate.load_authority(root) == authority, "CONTROLLER_AUTHORITY_RECOMPUTE")
+    parent = gate.read_json(root, authority["parent_native_authority"], 2 * gate.MIB)
+    native = gate.read_json(root, parent["native_v3_qualification"], 2 * gate.MIB)
+    native_result = gate.read_json(root, parent["native_v3_verifier_result"], 2 * gate.MIB)
+    archive = gate.read_json(root, parent["full_archive_closure"], 4 * gate.MIB)
+    allocation = json.loads(regular(root, "config/telemetry-allocation-contract-v2.json").read_bytes())
+    gate.verify_immutable_parent_chain(root, authority, authority["active_freeze"], authority["active_build"],
+                                       native, native_result, archive, allocation)
+    from campaign import source_identity
+    active = gate.source_rows(gate.read_json(root, authority["active_freeze"], 32 * gate.MIB))
+    live = gate.source_rows(source_identity(root, allow_pending_approvals=True))
+    need(gate.source_map_sha256(active) == authority["active_source_map_sha256"], "CONTROLLER_PARENT_SOURCE_MAP")
+    changed = gate.exact_delta(active, live, authority["readiness_epoch_controller_patches"], root)
+    gate.verify_changed_source_bytes(root, changed, live)
+    patch = authority["readiness_epoch_controller_patches"][CONTROLLER_CONFIG_PATH]
+    need(patch["before"] == {"bytes": archived_row["bytes"], "sha256": archived_row["sha256"]}
+         and patch["after"] == {"bytes": config.stat().st_size, "sha256": digest(config)}, "CONTROLLER_CONFIG_EXACT_BEFORE_AFTER")
+    return {"status": "LOCAL_CONTROLLER_CONFIG_BYTES_NATIVE_PROOF_CHECKED_NOT_ADMISSION", "authority_sha256": literals["AUTHORITY_SHA256"],
+            "changed_controller_paths": changed, "config_before": patch["before"], "config_after": patch["after"],
+            "mode_unchanged": archived_row["mode"], "native_source_manifest_sha256": SOURCE_SHA,
+            "campaign_admission": False, "deployment_authorized": False,
+            "full_successor_transition_review": "REQUIRED_AFTER_FREEZE_AND_REKEY"}
+
 def check_sources(root, manifest):
     need(manifest["path_count"] == 24408 and len(manifest["members"]) == 24408, "SOURCE_MEMBER_COUNT")
     expected = {}
+    bridge = None
+    current_bytes = 0
     for row in manifest["members"]:
         rel = row["path"]
         need(rel not in expected, "DUPLICATE_SOURCE")
         p = regular(root, rel)
-        need(p.stat().st_size == row["bytes"] and digest(p) == row["sha256"]
-             and stat.S_IMODE(p.stat().st_mode) == row["mode"], "SOURCE_CHANGED:" + rel)
+        need(stat.S_IMODE(p.stat().st_mode) == row["mode"], "SOURCE_MODE_CHANGED:" + rel)
+        if p.stat().st_size != row["bytes"] or digest(p) != row["sha256"]:
+            need(rel == CONTROLLER_CONFIG_PATH, "SOURCE_CHANGED:" + rel)
+            bridge = controller_config_bridge(root, row)
+        current_bytes += p.stat().st_size
         expected[rel] = row
     actual = set()
     excluded = set(manifest["excluded_build_outputs"])
@@ -78,7 +138,7 @@ def check_sources(root, manifest):
     need(actual == set(expected), "SOURCE_PATHSET_DRIFT")
     coverage = manifest["vendor_checksum_coverage"]
     need(coverage["package_checksum_manifests"] == 440 and coverage["declared_files"] == 21302, "VENDOR_COVERAGE")
-    return {"members": len(expected), "source_bytes": sum(x["bytes"] for x in expected.values())}
+    return {"members": len(expected), "source_bytes": current_bytes, "archived_source_bytes": sum(x["bytes"] for x in expected.values()), "controller_config_bridge": bridge}
 
 def retention(row, mode, artifact):
     need(row["status"] == "PRESERVED_FULL_GET_VERIFIED" and row["mode"] == mode

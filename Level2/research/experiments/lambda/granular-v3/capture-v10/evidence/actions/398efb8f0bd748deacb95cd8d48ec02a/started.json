@@ -1,0 +1,15 @@
+{
+  "action_id": "398efb8f0bd748deacb95cd8d48ec02a",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-c",
+    "import sys,unittest;sys.path.insert(0,\"python\");r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1',pattern=\"test_native_restart_predecessor_v1.py\"));sys.exit(not r.wasSuccessful())"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793950216685057000,
+  "status": "STARTED",
+  "why": "Unmocked3 charge validation fixtures with canonical Python path explicitly loaded; preserve failed import-only action"
+}

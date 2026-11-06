@@ -1,0 +1,195 @@
+{
+  "action_id": "525e99ff8583437899f18a57876f533c",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/source_sixteen_v3.py",
+    "install"
+  ],
+  "completed_utc_ns": 1793950219802249000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 222429417,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/root-source-sixteen-v5-decision-approved-v1.json",
+      "sha256": "69a95f4b7d68f5b1eb73fcf41193e3724f40abea19bc12acbac6831799691e0a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/source_sixteen_v3.py",
+      "sha256": "d0bfffdbfde152d44b746332a4df42bf738ba50c265c45940120f7e06bb627d5"
+    }
+  ],
+  "operation": "inert-sixteen-source-install",
+  "outputs": [
+    {
+      "bytes": 11467,
+      "path": "evidence/source/objects/8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1",
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+    },
+    {
+      "bytes": 94762,
+      "path": "evidence/source/objects/5bd4bd828fd6c983f8d19c157edd53459d3bf7e6daa8f06435a7cea6636897a1",
+      "sha256": "5bd4bd828fd6c983f8d19c157edd53459d3bf7e6daa8f06435a7cea6636897a1"
+    },
+    {
+      "bytes": 197838,
+      "path": "evidence/source/objects/e1b410f6be262f71fc29dce3cd92ede5518073b5db40a58cce9cb8fa2c87b6b3",
+      "sha256": "e1b410f6be262f71fc29dce3cd92ede5518073b5db40a58cce9cb8fa2c87b6b3"
+    },
+    {
+      "bytes": 32756,
+      "path": "evidence/source/objects/3515d3eaf7aae053ada1007cc2be6a6031b2fcdcd93fcfd06d4bf467166f3e93",
+      "sha256": "3515d3eaf7aae053ada1007cc2be6a6031b2fcdcd93fcfd06d4bf467166f3e93"
+    },
+    {
+      "bytes": 16274,
+      "path": "evidence/source/objects/851754a6aa19ab7e96ae58755f564eb81162db62bcd2534dae63689ce2d0e7ff",
+      "sha256": "851754a6aa19ab7e96ae58755f564eb81162db62bcd2534dae63689ce2d0e7ff"
+    },
+    {
+      "bytes": 32273,
+      "path": "evidence/source/objects/ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26",
+      "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+    },
+    {
+      "bytes": 6037,
+      "path": "evidence/source/objects/4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272",
+      "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272"
+    },
+    {
+      "bytes": 4727,
+      "path": "evidence/source/objects/c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4",
+      "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4"
+    },
+    {
+      "bytes": 23213,
+      "path": "evidence/source/objects/bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917",
+      "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917"
+    },
+    {
+      "bytes": 30840,
+      "path": "evidence/source/objects/5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac",
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+    },
+    {
+      "bytes": 74824,
+      "path": "evidence/source/objects/d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14",
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    },
+    {
+      "bytes": 55599,
+      "path": "evidence/source/objects/a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe",
+      "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+    },
+    {
+      "bytes": 39015,
+      "path": "evidence/source/objects/3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255",
+      "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+    },
+    {
+      "bytes": 14008,
+      "path": "evidence/source/objects/7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183",
+      "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+    },
+    {
+      "bytes": 35570,
+      "path": "evidence/source/objects/2cf5049da6305c90a90694c093e302ff94fc38955d2b3c31d360ad0ad0a50b40",
+      "sha256": "2cf5049da6305c90a90694c093e302ff94fc38955d2b3c31d360ad0ad0a50b40"
+    },
+    {
+      "bytes": 23385,
+      "path": "evidence/source/objects/3d61cf06e0fd62bbfe027a6f5e33473e9b5a875c903158ed15d8d7a11840021b",
+      "sha256": "3d61cf06e0fd62bbfe027a6f5e33473e9b5a875c903158ed15d8d7a11840021b"
+    },
+    {
+      "bytes": 355,
+      "path": "evidence/actions/525e99ff8583437899f18a57876f533c/installed-inert-sixteen.json",
+      "sha256": "e0ae98c9be018857fc5fdb0fefdb242599fc5f0697b096f8b8a634f1ee87befd"
+    },
+    {
+      "bytes": 11467,
+      "path": "config/model-protocol.json",
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+    },
+    {
+      "bytes": 94762,
+      "path": "python/campaign.py",
+      "sha256": "5422562fe83969a847fa7cb0c62c5369ce757dd8ecca8e4dfc4b92fa30017d76"
+    },
+    {
+      "bytes": 199518,
+      "path": "python/controller.py",
+      "sha256": "33b434846500460182577be2c740bc4fa62c88240a8b7c966da27eddb2ce567c"
+    },
+    {
+      "bytes": 32756,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058"
+    },
+    {
+      "bytes": 16298,
+      "path": "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "sha256": "a12ae436b2002f0f3ccbe79af69ab701f4396029b533d10f78936ce0f6c0d7f4"
+    },
+    {
+      "bytes": 32273,
+      "path": "python/local_native_qualification_compatibility.py",
+      "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+    },
+    {
+      "bytes": 6037,
+      "path": "python/model_production_adapter/analysis/model-protocol.json",
+      "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272"
+    },
+    {
+      "bytes": 4727,
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "sha256": "be92c7874c928938f9aa461fb01145bf1ce361bf09f7fd244344521bc864ef52"
+    },
+    {
+      "bytes": 23213,
+      "path": "python/model_production_adapter/runtime/core.py",
+      "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917"
+    },
+    {
+      "bytes": 30840,
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+    },
+    {
+      "bytes": 74824,
+      "path": "python/models.py",
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    },
+    {
+      "bytes": 55599,
+      "path": "python/readiness_budget_epoch_admission.py",
+      "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+    },
+    {
+      "bytes": 39015,
+      "path": "python/readiness_budget_epoch_policy.py",
+      "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+    },
+    {
+      "bytes": 14008,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+    },
+    {
+      "bytes": 44047,
+      "path": "tests/test_readiness_budget_epoch_admission.py",
+      "sha256": "401ae299d587a1f648c2a8323c58914723dcf84f9805ab2a454731e1120f15de"
+    },
+    {
+      "bytes": 23385,
+      "path": "tests/test_readiness_budget_epoch_policy.py",
+      "sha256": "3d61cf06e0fd62bbfe027a6f5e33473e9b5a875c903158ed15d8d7a11840021b"
+    }
+  ],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793950219577428000,
+  "status": "SUCCEEDED",
+  "why": "Root-reviewed finite16 source-only bridge; prior13 proofplus9focused, canonicalfullverifyrequired beforefreeze/query"
+}

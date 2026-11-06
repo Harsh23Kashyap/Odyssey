@@ -279,7 +279,7 @@ def _cohort_from_validated_calibration_epoch(epoch):
 
 def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False,
                                 generation_override=None, generation_bridge=None,
-                                role_bindings=None):
+                                role_bindings=None, readiness_context=None):
     """Return current-generation outcomes only after an explicit immutable-prefix review.
 
     Dispatches remain in the state object and continue to count against every cap.
@@ -365,6 +365,25 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
                 'package_sha256s': sorted({row['deployment']['package_sha256'] for row in members.values()})}
     bridge_provenance = generation_bridge
     receipt_path = root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json')
+    native_restart_sha = None
+    if block == 'readiness' and config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from readiness_budget_epoch_admission import (NATIVE_EPOCH_ACTIVATION_REL,
+            NATIVE_EPOCH_RESTART_REVIEW_REL, prepare_readiness_context, _check_locked_context)
+        selector = root / NATIVE_EPOCH_ACTIVATION_REL
+        if readiness_context is not None or selector.exists() or selector.is_symlink():
+            selected = [row for row in index['functions'] if row.get('memory_mb') == 10240]
+            if len(selected) != 1:
+                raise ValueError('READINESS_NATIVE_EPOCH_FIRST_DEPLOYMENT_REQUIRED')
+            if readiness_context is None:
+                readiness_context = prepare_readiness_context(root, config, generation, index, selected[0])
+            _check_locked_context(root, readiness_context, generation, index, selected[0])
+            if readiness_context.native_epoch_binding is not None:
+                if readiness_context.restart_review_path != NATIVE_EPOCH_RESTART_REVIEW_REL:
+                    raise ValueError('READINESS_NATIVE_EPOCH_RESTART_PATH_MISMATCH')
+                receipt_path = root / readiness_context.restart_review_path
+                native_restart_sha = readiness_context.restart_review_sha256
+            elif selector.exists() or selector.is_symlink():
+                raise ValueError('READINESS_NATIVE_EPOCH_VALIDATED_BINDING_REQUIRED')
     receipt_sha = None
     if historical_ids or receipt_path.exists():
         if receipt_path.is_symlink() or not receipt_path.is_file():
@@ -374,6 +393,8 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
                     'controller_generation_bridge': bridge_provenance,
                     'restart_review_sha256': None, 'historical_attempt_ids': historical_ids}
         receipt_sha = digest(receipt_path)
+        if native_restart_sha is not None and receipt_sha != native_restart_sha:
+            raise ValueError('READINESS_NATIVE_EPOCH_RESTART_BYTES_CHANGED')
         review = json.loads(receipt_path.read_text())
         ledger = ledger_path(root, block)
         raw = ledger.read_bytes() if ledger.is_file() else b''
@@ -2721,7 +2742,8 @@ def run_block(root, config, block, limit=None):
     else:
         cohort = deployment_generation_cohort(root, config, block, order, records,
             require_restart_review=True, generation_override=generation,
-            generation_bridge=generation_bridge, role_bindings=role_bindings)
+            generation_bridge=generation_bridge, role_bindings=role_bindings,
+            readiness_context=readiness_epoch_context)
     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
     if current_attempt_ids is not None:
         states = {c['cell_id']: CellState(config['blocks'][block],

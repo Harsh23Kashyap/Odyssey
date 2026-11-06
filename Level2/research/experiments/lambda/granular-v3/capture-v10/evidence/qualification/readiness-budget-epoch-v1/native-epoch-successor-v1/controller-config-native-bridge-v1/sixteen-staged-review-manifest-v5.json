@@ -1,0 +1,216 @@
+{
+  "actual_native_manifest_members_checked": 24408,
+  "actual_native_manifest_only_current_difference": [
+    "config/model-protocol.json"
+  ],
+  "authority_draft": {
+    "bytes": 16714,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/authority-v5-draft-v1.json",
+    "sha256": "e0f98961b3f71bed026f7f2ed9c697cd2ed0659ef7c967f7eab2aab769d5f1b5"
+  },
+  "canonical_fullsuite_required_after_install": true,
+  "files": [
+    {
+      "after_unbound": {
+        "bytes": 11467,
+        "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+      },
+      "before_installed": {
+        "bytes": 11467,
+        "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/config/model-protocol.json",
+      "path": "config/model-protocol.json"
+    },
+    {
+      "after_unbound": {
+        "bytes": 94762,
+        "sha256": "5422562fe83969a847fa7cb0c62c5369ce757dd8ecca8e4dfc4b92fa30017d76"
+      },
+      "before_installed": {
+        "bytes": 94762,
+        "sha256": "5bd4bd828fd6c983f8d19c157edd53459d3bf7e6daa8f06435a7cea6636897a1"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/campaign.py",
+      "path": "python/campaign.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 199518,
+        "sha256": "33b434846500460182577be2c740bc4fa62c88240a8b7c966da27eddb2ce567c"
+      },
+      "before_installed": {
+        "bytes": 197838,
+        "sha256": "e1b410f6be262f71fc29dce3cd92ede5518073b5db40a58cce9cb8fa2c87b6b3"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/controller.py",
+      "path": "python/controller.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 32694,
+        "sha256": "7c457d327c324ca10bcf7dee09974a90874a0c05c9a1b8781c110f239638f76d"
+      },
+      "before_installed": {
+        "bytes": 32756,
+        "sha256": "3515d3eaf7aae053ada1007cc2be6a6031b2fcdcd93fcfd06d4bf467166f3e93"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/current_native_qualification_transition.py",
+      "path": "python/current_native_qualification_transition.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 16298,
+        "sha256": "a12ae436b2002f0f3ccbe79af69ab701f4396029b533d10f78936ce0f6c0d7f4"
+      },
+      "before_installed": {
+        "bytes": 16274,
+        "sha256": "851754a6aa19ab7e96ae58755f564eb81162db62bcd2534dae63689ce2d0e7ff"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "path": "python/hosted_native_adoption/hosted_native_adoption_candidate.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 32273,
+        "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+      },
+      "before_installed": {
+        "bytes": 32273,
+        "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/local_native_qualification_compatibility.py",
+      "path": "python/local_native_qualification_compatibility.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 6037,
+        "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272"
+      },
+      "before_installed": {
+        "bytes": 6037,
+        "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/model_production_adapter/analysis/model-protocol.json",
+      "path": "python/model_production_adapter/analysis/model-protocol.json"
+    },
+    {
+      "after_unbound": {
+        "bytes": 4727,
+        "sha256": "be92c7874c928938f9aa461fb01145bf1ce361bf09f7fd244344521bc864ef52"
+      },
+      "before_installed": {
+        "bytes": 4727,
+        "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/model_production_adapter/runtime/adapter-pins.json",
+      "path": "python/model_production_adapter/runtime/adapter-pins.json"
+    },
+    {
+      "after_unbound": {
+        "bytes": 23213,
+        "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917"
+      },
+      "before_installed": {
+        "bytes": 23213,
+        "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/model_production_adapter/runtime/core.py",
+      "path": "python/model_production_adapter/runtime/core.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 30840,
+        "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+      },
+      "before_installed": {
+        "bytes": 30840,
+        "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/model_production_adapter/runtime/schema4.py",
+      "path": "python/model_production_adapter/runtime/schema4.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 74824,
+        "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+      },
+      "before_installed": {
+        "bytes": 74824,
+        "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/models.py",
+      "path": "python/models.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 55599,
+        "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+      },
+      "before_installed": {
+        "bytes": 55599,
+        "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/readiness_budget_epoch_admission.py",
+      "path": "python/readiness_budget_epoch_admission.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 39015,
+        "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+      },
+      "before_installed": {
+        "bytes": 39015,
+        "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/readiness_budget_epoch_policy.py",
+      "path": "python/readiness_budget_epoch_policy.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 14008,
+        "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+      },
+      "before_installed": {
+        "bytes": 14008,
+        "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/python/readiness_cell_cap_extension.py",
+      "path": "python/readiness_cell_cap_extension.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 44047,
+        "sha256": "401ae299d587a1f648c2a8323c58914723dcf84f9805ab2a454731e1120f15de"
+      },
+      "before_installed": {
+        "bytes": 35570,
+        "sha256": "2cf5049da6305c90a90694c093e302ff94fc38955d2b3c31d360ad0ad0a50b40"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/tests/test_readiness_budget_epoch_admission.py",
+      "path": "tests/test_readiness_budget_epoch_admission.py"
+    },
+    {
+      "after_unbound": {
+        "bytes": 23385,
+        "sha256": "3d61cf06e0fd62bbfe027a6f5e33473e9b5a875c903158ed15d8d7a11840021b"
+      },
+      "before_installed": {
+        "bytes": 23385,
+        "sha256": "3d61cf06e0fd62bbfe027a6f5e33473e9b5a875c903158ed15d8d7a11840021b"
+      },
+      "candidate_path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/candidate-v5/tests/test_readiness_budget_epoch_policy.py",
+      "path": "tests/test_readiness_budget_epoch_policy.py"
+    }
+  ],
+  "focused_test_action": "c2a35ca0e8d740bd9474ebec78418f4a",
+  "frontdoor_test_action": "d46f93026ef74d87a7b65808902a0b80",
+  "native_source54_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "previous_authority_v2": {
+    "bytes": 16124,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v4.json",
+    "sha256": "190fba375ab279d5c2e6faf749295f2064fde328fccf89c1ab32e4bc7e06de5b"
+  },
+  "status": "SIXTEEN_SOURCE_BRIDGE_STAGED_NOT_ISSUED_OR_INSTALLED",
+  "worker_recompiled": false
+}

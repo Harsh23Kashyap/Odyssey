@@ -420,7 +420,7 @@ class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
-        patch_root = ROOT / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/production-patch-v9"
+        patch_root = ROOT
         for rel in (
             "python/readiness_budget_epoch_admission.py",
             "python/readiness_cell_cap_extension.py",
@@ -556,3 +556,89 @@ class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
         self.assertEqual(len(state.dispatches),7)
         self.assertEqual(state.definition["cap"],9)
         self.assertTrue(state.can_dispatch())
+
+
+class NativeReadinessCohortFrontdoorTests(unittest.TestCase):
+    """Synthetic proof boundary; real prepare, locked-context, cohort and run_block.
+
+    These are controller flow regressions, not actual scientific qualification.
+    Immutable native/source verification is supplied as a synthetic sealed result;
+    artifact/stat/document locking and generic full-ledger review checks are real.
+    """
+    def exercise(self, variant="ok", standalone=False):
+        import contextlib, socket
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import controller as c
+        import readiness_budget_epoch_admission as a
+        import readiness_budget_epoch_policy as p
+        from actions import digest
+        class BeforeNetwork(Exception): pass
+        with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+            root=Path(temp)
+            def put(rel,raw):
+                path=root/rel;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw);return path
+            config=json.loads((ROOT/"config/campaign.json").read_bytes())
+            order=json.loads((ROOT/"evidence/orders/readiness.json").read_bytes())
+            put("evidence/orders/readiness.json",json.dumps(order).encode())
+            for rel in (a.CONTRACT_REL,a.APPROVAL_REL):put(rel,(ROOT/rel).read_bytes())
+            ledger=put("evidence/raw/readiness.jsonl",pinned_baseline())
+            records=c.read_records(ledger)
+            manifest={"lambda_dir":"artifacts/lambda","worker_package_path":"artifacts/worker.zip","telemetry_layer_path":"artifacts/layer.zip"}
+            put("evidence/build/manifest.json",json.dumps(manifest).encode());put("evidence/source/freeze.json",b"synthetic frozen source")
+            for rel in ("artifacts/lambda/bootstrap/bootstrap","artifacts/lambda/telemetry-extension/bootstrap","artifacts/telemetry-limit-launcher","artifacts/worker.zip","artifacts/layer.zip"):put(rel,b"synthetic pinned artifact:"+rel.encode())
+            generation=SimpleNamespace(directory=root/"evidence/deployment/synthetic",source_freeze_sha256=digest(root/"evidence/source/freeze.json"),build_manifest_sha256=digest(root/"evidence/build/manifest.json"),worker_package_sha256="a"*64,telemetry_layer_sha256="b"*64,function_prefix="synthetic-current")
+            functions=[{"memory_mb":m,"function_name":"synthetic-current-m"+str(m),"version":"1","package_sha256":"a"*64}for m in config["matrix"]["memory_mb"]]
+            index={"functions":functions};put(str((generation.directory/"index.json").relative_to(root)),json.dumps(index).encode());first=next(x for x in functions if x["memory_mb"]==10240)
+            identity=a._generation_dict(generation);dep={k:first[k]for k in ("function_name","version","package_sha256")}
+            hashes={};dispatches={};outcomes={}
+            for line in ledger.read_bytes().splitlines(keepends=True):
+                row=json.loads(line);kind=row.get("record_type");attempt=row.get("attempt_id")
+                if kind=="DISPATCH":dispatches[attempt]=row
+                if kind in ("OUTCOME","RESOLUTION"):outcomes[attempt]=row
+                if kind in ("DISPATCH","OUTCOME","RESOLUTION"):hashes[(kind,attempt)]=hashlib.sha256(line).hexdigest()
+            reviewed=[{"attempt_id":attempt,"dispatch_line_sha256":hashes[("DISPATCH",attempt)],"outcome_line_sha256":hashes[(row["record_type"],attempt)],"record_type":row["record_type"],"prior_deployment_identity":dispatches[attempt]["deployment_identity"]}for attempt,row in outcomes.items()]
+            review={"schema_version":1,"status":"ENGINEERING_REVIEWED_RESTART_APPROVED","decision":"CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION","block":"readiness","current_generation":identity,"reviewed_by":"synthetic-offline-fixture","reviewed_utc":"2026-11-06T00:00:00Z","rationale":"Synthetic flow-only fixture, all previous dispatches remain charged","baseline_ledger_prefix_bytes":ledger.stat().st_size,"baseline_ledger_prefix_sha256":digest(ledger),"reviewed_historical_attempts":reviewed}
+            successor=put(a.NATIVE_EPOCH_RESTART_REVIEW_REL,json.dumps(review).encode())
+            predecessor=put("evidence/reviews/deployment-generation-restarts/readiness.json",b"immutable predecessor must not be parsed as current review")
+            oldbytes=predecessor.read_bytes()
+            for rel in (a.NATIVE_EPOCH_CANDIDATE_REL,a.NATIVE_EPOCH_REVIEW_REL,a.NATIVE_EPOCH_ACTIVATION_REL):put(rel,b"{}")
+            proof=put("evidence/synthetic-native-proof.json",b"synthetic native proof boundary")
+            binding=p.ValidatedNativeEpochBinding(p.READINESS_CONTRACT_SHA256,p.READINESS_APPROVAL_SHA256,identity,{},digest(generation.directory/"index.json"),dep,"c"*64,"d"*64,"e"*64,"synthetic-fixture",p._VALIDATED_NATIVE_EPOCH_SEAL)
+            transition={"native_binding":binding,"document_refs":tuple((rel,digest(root/rel))for rel in (a.NATIVE_EPOCH_CANDIDATE_REL,a.NATIVE_EPOCH_REVIEW_REL,a.NATIVE_EPOCH_ACTIVATION_REL,a.NATIVE_EPOCH_RESTART_REVIEW_REL)),"proof_stats":({"path":str(proof.relative_to(root)),"bytes":proof.stat().st_size,"sha256":digest(proof),"stat":a._stat_identity(proof)},)}
+            stack.enter_context(patch.object(a,"_verified_native_epoch_transition",return_value=transition))
+            stack.enter_context(patch.object(a,"_reviewed_native_epoch_postbaseline_charges",return_value=(a.NATIVE_EPOCH_RESTART_REVIEW_REL,digest(successor),(),{})))
+            stack.enter_context(patch("deployment_generation.load_generation_index",return_value=index))
+            # The real context constructor validates pinned contract, baseline ledger,
+            # actual artifact paths/stats and captures exact document references.
+            real_prepare=a.prepare_readiness_context
+            calls=[]
+            def prepare(*args):
+                ctx=real_prepare(*args);calls.append(ctx)
+                if variant=="fake":return SimpleNamespace(native_epoch_binding=binding)
+                if variant=="stale":object.__setattr__(ctx,"generation_identity",dict(identity,function_prefix="other"))
+                if variant=="drift":successor.write_bytes(successor.read_bytes()+b" ")
+                return ctx
+            stack.enter_context(patch.object(a,"prepare_readiness_context",side_effect=prepare))
+            stack.enter_context(patch.object(c,"require_no_unresolved_query_dispatches"))
+            stack.enter_context(patch.object(c,"verify_sources"))
+            stack.enter_context(patch.object(c,"build_artifact_path",side_effect=lambda root,key,legacy:root/manifest[key]))
+            stack.enter_context(patch.object(c,"resolve_operation_generation",return_value=(generation,None)))
+            stack.enter_context(patch.object(c,"select_current_generation_auditor_mode",return_value=None))
+            network=stack.enter_context(patch.object(socket.socket,"connect",side_effect=AssertionError("NETWORK_FORBIDDEN")))
+            sentinel=stack.enter_context(patch.object(c,"session_clients",side_effect=BeforeNetwork("validated frontdoor reached pre-network boundary")))
+            if standalone:
+                cohort=c.deployment_generation_cohort(root,config,"readiness",order,records,require_restart_review=True,generation_override=generation)
+                self.assertEqual(cohort["restart_review_sha256"],digest(successor));self.assertEqual(len(cohort["historical_attempt_ids"]),50);sentinel.assert_not_called()
+            elif variant=="ok":
+                with self.assertRaises(BeforeNetwork):c.run_block(root,config,"readiness",limit=0)
+                sentinel.assert_called_once()
+            else:
+                with self.assertRaisesRegex(ValueError,"VERIFIED_CONTEXT_REQUIRED|LOCKED_GENERATION_CONTEXT_CHANGED|LOCKED_TRANSITION_DOCUMENT_CHANGED"):c.run_block(root,config,"readiness",limit=0)
+                sentinel.assert_not_called()
+            self.assertEqual(len(calls),1);self.assertEqual(predecessor.read_bytes(),oldbytes);network.assert_not_called()
+    def test_frontdoor_native_prepare_and_generic_cohort_agree_before_network(self):self.exercise()
+    def test_other_cohort_callers_require_real_context_validation(self):self.exercise(standalone=True)
+    def test_frontdoor_rejects_fabricated_context_before_network(self):self.exercise("fake")
+    def test_frontdoor_rejects_stale_context_before_network(self):self.exercise("stale")
+    def test_frontdoor_rejects_restart_drift_before_network(self):self.exercise("drift")

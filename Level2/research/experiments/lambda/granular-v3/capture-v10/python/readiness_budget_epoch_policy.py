@@ -21,6 +21,7 @@ BASELINE_IDENTITY = {
 BASELINE_LEDGER_SHA256 = "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
 BASELINE_LEDGER_BYTES = 27262026
 CONTROLLER_PATHS = frozenset({
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
     "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py",
     "python/archive.py",
     "python/budget_policy.py",

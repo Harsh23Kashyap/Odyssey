@@ -1,0 +1,24 @@
+{
+  "action_id": "525e99ff8583437899f18a57876f533c",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/source_sixteen_v3.py",
+    "install"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/root-source-sixteen-v5-decision-approved-v1.json",
+      "sha256": "69a95f4b7d68f5b1eb73fcf41193e3724f40abea19bc12acbac6831799691e0a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/source_sixteen_v3.py",
+      "sha256": "d0bfffdbfde152d44b746332a4df42bf738ba50c265c45940120f7e06bb627d5"
+    }
+  ],
+  "operation": "inert-sixteen-source-install",
+  "schema_version": 3,
+  "started_utc_ns": 1793950219577428000,
+  "status": "STARTED",
+  "why": "Root-reviewed finite16 source-only bridge; prior13 proofplus9focused, canonicalfullverifyrequired beforefreeze/query"
+}
