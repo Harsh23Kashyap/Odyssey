@@ -1,0 +1,180 @@
+{
+  "current_core_unchanged_comparisons": [
+    "src/lib.rs",
+    "src/auxiliary_output.rs",
+    "Cargo.toml",
+    "Cargo.lock",
+    "config/campaign.json",
+    "config/workloads.json"
+  ],
+  "current_main_before_rows": {
+    "Cargo.lock": {
+      "bytes": 119755,
+      "mode": 420,
+      "path": "Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    "Cargo.toml": {
+      "bytes": 2473,
+      "mode": 420,
+      "path": "Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    "config/campaign.json": {
+      "bytes": 11084,
+      "mode": 420,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "config/model-protocol.json": {
+      "bytes": 11467,
+      "mode": 420,
+      "path": "config/model-protocol.json",
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+    },
+    "config/workloads.json": {
+      "bytes": 29695,
+      "mode": 420,
+      "path": "config/workloads.json",
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    "crates/granular-trace/src/lib.rs": {
+      "bytes": 182263,
+      "mode": 420,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    "src/auxiliary.rs": {
+      "bytes": 51755,
+      "mode": 420,
+      "path": "src/auxiliary.rs",
+      "sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3"
+    },
+    "src/auxiliary_output.rs": {
+      "bytes": 19528,
+      "mode": 420,
+      "path": "src/auxiliary_output.rs",
+      "sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949"
+    },
+    "src/bin/bootstrap.rs": {
+      "bytes": 76366,
+      "mode": 420,
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    "src/bin/remote_trace_session.rs": {
+      "bytes": 93515,
+      "mode": 420,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    },
+    "src/bin/worker_remote_trace.rs": {
+      "bytes": 41773,
+      "mode": 420,
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    "src/lib.rs": {
+      "bytes": 55719,
+      "mode": 420,
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    "src/s3.rs": {
+      "bytes": 74431,
+      "mode": 420,
+      "path": "src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    "src/worker_chunk_ipc.rs": {
+      "bytes": 61388,
+      "mode": 420,
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    }
+  },
+  "digest_window_mixed_test_source_sha256": "62ce62875ff00947dc10fbf4435ed34b88800d7ab7c5a762164bb36f192c1715",
+  "helper_layer_required": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "historical_W_manifest_sha256": "a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482",
+  "historical_W_source_rows": {
+    "config/output-fixture-catalog.json": {
+      "bytes": 7577,
+      "mode": 420,
+      "path": "config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    "src/auxiliary.rs": {
+      "bytes": 85760,
+      "mode": 420,
+      "path": "src/auxiliary.rs",
+      "sha256": "66c88393e4bc4e4ec7d3e667544fd7a49da559a907ef7cf701178d5907892af6"
+    },
+    "src/bin/bootstrap.rs": {
+      "bytes": 79506,
+      "mode": 420,
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c"
+    },
+    "src/s3.rs": {
+      "bytes": 78576,
+      "mode": 420,
+      "path": "src/s3.rs",
+      "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+    }
+  },
+  "main_canonical_source_modified": false,
+  "model_protocol_preserved_from_current_main": {
+    "bytes": 11467,
+    "mode": 420,
+    "path": "config/model-protocol.json",
+    "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+  },
+  "native_interface_tests_scope": "ACTUAL_BOOTSTRAP_Request_DESERIALIZATION_AND_SHARED_PRODUCTION_PREFLIGHT_WITHOUT_NETWORK",
+  "native_test_execution_status": "NOT_EXECUTED_LOCALLY_NO_NATIVE_BUILD_AUTHORIZED",
+  "native_tests_required_before_lambda_build": [
+    "cargo test --release --offline --locked --features lambda --bin bootstrap output_fixture_interface_ -j 2"
+  ],
+  "old_W_or_6af_qualification_reused": false,
+  "output_rows": [
+    {
+      "bytes": 81345,
+      "mode": 420,
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "933c49e3ced7f4c30a5c8397a2997076d0124173447ae389f978ed4ab028b661"
+    },
+    {
+      "bytes": 88566,
+      "mode": 420,
+      "path": "src/auxiliary.rs",
+      "sha256": "0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79"
+    },
+    {
+      "bytes": 78576,
+      "mode": 420,
+      "path": "src/s3.rs",
+      "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+    },
+    {
+      "bytes": 7577,
+      "mode": 420,
+      "path": "config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    {
+      "bytes": 50604,
+      "mode": 420,
+      "path": "config/w-output-interface-regression-cases-v1.json",
+      "sha256": "9681bc2cf5728ed4ef955402c83dda28e46d09b2c5c237ad1176140585ee9d26"
+    }
+  ],
+  "pipeline": [
+    "typed descriptor + embedded catalog preflight",
+    "S3 full object If-Match/version/length/SHA before IPC decode",
+    "direct Arrow IPC loading from archived SF1 fixtures",
+    "direct IPC or Snappy Parquet writer",
+    "current auxiliary_output publish + failure retention unchanged"
+  ],
+  "recorder_current_core_retained": true,
+  "schema": "current-main-complete-W-fixture-interface-overlay-v3",
+  "status": "SOURCE_PORT_PREPARED_NATIVE_TESTS_NOT_EXECUTED_NOT_QUALIFIED"
+}

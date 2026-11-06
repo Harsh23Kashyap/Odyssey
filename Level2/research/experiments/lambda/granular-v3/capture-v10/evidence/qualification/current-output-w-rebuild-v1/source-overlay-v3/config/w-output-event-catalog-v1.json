@@ -1,0 +1,38 @@
+{
+  "main_catalog_modified": false,
+  "memory_caps_changed": false,
+  "runtime_dictionary": "granular_trace_dynamic_boundary_name_registration_bounded_1024",
+  "schema": "current-W-supplementary-boundary-catalog-v1",
+  "scope": "W_ONLY_NOT_MAIN_FROZEN_CATALOG",
+  "source_boundaries": [
+    {
+      "kind": "point",
+      "name": "s3.output_fixture.read",
+      "not_cpu_time": true,
+      "source": "src/s3.rs",
+      "values": [
+        "actual_read_bytes_including_EOF0",
+        "elapsed_read_await_wall_ns"
+      ]
+    },
+    {
+      "kind": "point",
+      "name": "s3.output_fixture.write",
+      "not_cpu_time": true,
+      "source": "src/s3.rs",
+      "values": [
+        "actual_written_bytes",
+        "elapsed_local_write_wall_ns"
+      ]
+    },
+    {
+      "cpu_availability": "USE_ACTUAL_TRACE_FIELDS_ONLY",
+      "kind": "span",
+      "name": "output.fixture.load_ipc_batch",
+      "source": "src/auxiliary.rs",
+      "values": [
+        "synchronous_Arrow_FileReader_next"
+      ]
+    }
+  ]
+}
