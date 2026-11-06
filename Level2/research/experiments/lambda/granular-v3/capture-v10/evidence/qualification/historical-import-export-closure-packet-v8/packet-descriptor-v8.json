@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "bytes": 27023,
+    "path": "evidence/qualification/historical-import-export-closure-packet-v8/historical-import-closure-v8.tar.gz",
+    "sha256": "a36f57b17066e0a12d34aaa444d77215d41be938e0911aeaa188ee734eaad4bd"
+  },
+  "authority_members_pending_upload_review": 0,
+  "local_member_audit": {
+    "bytes": 5352,
+    "path": "evidence/qualification/historical-import-export-closure-packet-v8/local-member-audit-v8.json",
+    "sha256": "73b5b7d5f495f7a54dbeb55e289f32c67f2212b345c761987e758f42582fe98d"
+  },
+  "manifest": {
+    "bytes": 4029,
+    "path": "evidence/qualification/historical-import-export-closure-packet-v8/manifest-v8.json",
+    "sha256": "575c19e58e65f7b353f30c716e441657cc30c5c9a9da1f0310d7c0a66189e6ba"
+  },
+  "member_count": 20,
+  "package_role": "historical_import_export_closure",
+  "raw_bytes": 105794,
+  "schema": "current-native-control-packet-descriptor-v8",
+  "status": "FROZEN_LOCAL_PACKET_PENDING_ROOT_REVIEW"
+}
