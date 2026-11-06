@@ -1,0 +1,27 @@
+[
+  {
+    "path": "tests/test_models.py",
+    "bytes": 28752,
+    "sha256": "51f12a10cbb21202328a53e81b52bdc22968a296007c40cf4b4cfeb80fe8c7a3"
+  },
+  {
+    "path": "tests/test_model_reporting_v3.py",
+    "bytes": 6404,
+    "sha256": "2f3325fc0eb7829d43e0dfc490beaf91a9094f198fafea63982a4ed9cefa62c3"
+  },
+  {
+    "path": "tests/test_model_source_pin.py",
+    "bytes": 9028,
+    "sha256": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332"
+  },
+  {
+    "path": "evidence/qualification/operator-aware-model-rich-aux-v3/test_core.py",
+    "bytes": 15832,
+    "sha256": "f129a9aaaa73466f80418d63c06b2f3718c33449c511f8eed9b771e9527fde5a"
+  },
+  {
+    "path": "evidence/qualification/operator-aware-model-candidate-v1/test_foundation.py",
+    "bytes": 8214,
+    "sha256": "36405c2971375dda99da19b6ad8e2947fb2798fc81a1430d5e973c747c21b1a6"
+  }
+]

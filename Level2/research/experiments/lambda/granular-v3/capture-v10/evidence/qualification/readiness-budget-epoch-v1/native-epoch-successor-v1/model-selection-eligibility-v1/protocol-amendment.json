@@ -1,0 +1,20 @@
+{
+  "status": "INACTIVE_CANDIDATE_NOT_FITTED",
+  "selection_eligible_schema4": [
+    "A",
+    "B",
+    "C_W",
+    "C_R"
+  ],
+  "selection_eligible_schema3": [
+    "A",
+    "B"
+  ],
+  "comparison_only": [
+    "C"
+  ],
+  "comparison_retained": true,
+  "primary": "eligible minimum handler MAPE then smallest complexity within one absolute percentage point; family order A B C, weighted C_W before C_R for otherwise identical ties",
+  "secondary": "eligible minimum query MAPE then complexity and declared order",
+  "requires_root_review_and_source_renewal": true
+}

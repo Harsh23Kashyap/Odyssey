@@ -1,0 +1,12 @@
+--- python/model_production_adapter/runtime/core.py
++++ python/model_production_adapter/runtime/core.py
+@@ -156,6 +156,9 @@
+  if model['candidate']in ('A','B','C'):return old.model_complexity(model)
+  return sum(len(s['coefficients'])+1 for s in model['stages'].values())+model['weighted_query_wall']['regression_parameter_count']+sum(x['model']['regression_parameter_count']for x in [model['operators']['pooled'],*model['operators']['families'].values()])
+ def choose(results,secondary=False):
++ # Unweighted legacy C remains reported but cannot select an operational predictor.
++ results={name:result for name,result in results.items()if name in ('A','B','C_W','C_R')}
++ f.need(bool(results),'NO_EQUAL_CELL_ELIGIBLE_CANDIDATE')
+  best=min(r['mape_percent']for r in results.values());eligible=list(results)if secondary else [c for c,r in results.items()if r['mape_percent']<=best+1]
+  return min(eligible,key=lambda c:((results[c]['mape_percent'],results[c]['complexity'],ORDER.index(c))if secondary else (results[c]['complexity'],ORDER.index(c))))
+ def discover(rows,store,old,aux=(),variants=ORDER,aux_store=None):

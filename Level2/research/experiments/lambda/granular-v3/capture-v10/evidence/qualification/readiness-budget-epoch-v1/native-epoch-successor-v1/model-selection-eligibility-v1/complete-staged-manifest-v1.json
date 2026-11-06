@@ -1,0 +1,222 @@
+{
+  "status": "INACTIVE_NOT_FITTED",
+  "files": [
+    {
+      "path": "config/model-protocol.json",
+      "bytes": 11467,
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1",
+      "changed": true
+    },
+    {
+      "path": "python/model_production_adapter/__init__.py",
+      "bytes": 64,
+      "sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/analysis/model-protocol.json",
+      "bytes": 6037,
+      "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272",
+      "changed": true
+    },
+    {
+      "path": "python/model_production_adapter/auxiliary.py",
+      "bytes": 9489,
+      "sha256": "bf486898083bbe82eeb7547714ab7248b01bf81f99223c0a1b8bb10494955bce",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/cli.py",
+      "bytes": 12216,
+      "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/controller_bridge.py",
+      "bytes": 597,
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/excluded.py",
+      "bytes": 6873,
+      "sha256": "e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "bytes": 689,
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/native_issuer.py",
+      "bytes": 10944,
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/operations_hook.py",
+      "bytes": 3616,
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/pipeline.py",
+      "bytes": 26817,
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/population.py",
+      "bytes": 4249,
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/population_assembler.py",
+      "bytes": 6851,
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/promotion.py",
+      "bytes": 2149,
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/refit.py",
+      "bytes": 2345,
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "bytes": 4727,
+      "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4",
+      "changed": true
+    },
+    {
+      "path": "python/model_production_adapter/runtime/core.py",
+      "bytes": 23213,
+      "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917",
+      "changed": true
+    },
+    {
+      "path": "python/model_production_adapter/runtime/foundation.py",
+      "bytes": 14292,
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "bytes": 9165,
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/actions.py",
+      "bytes": 13514,
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/application_timing.py",
+      "bytes": 17578,
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/closure.json",
+      "bytes": 3363,
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "bytes": 11417,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "bytes": 8098,
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "bytes": 9729,
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "bytes": 76136,
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "bytes": 10030,
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/reporting.py",
+      "bytes": 21014,
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "bytes": 9060,
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "bytes": 11417,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/legacy/workloads.py",
+      "bytes": 12128,
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+      "changed": false
+    },
+    {
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "bytes": 30840,
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac",
+      "changed": true
+    },
+    {
+      "path": "python/model_production_adapter/scientific_loader.py",
+      "bytes": 1774,
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735",
+      "changed": false
+    },
+    {
+      "path": "python/models.py",
+      "bytes": 74824,
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14",
+      "changed": true
+    }
+  ],
+  "pin_sets": [
+    {
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "entries": 47,
+      "sha256": "c3e06809accd1e838bbfcd633123bf9d800eb54afb79e96c4f1b4cfb25d4f5c4"
+    },
+    {
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "entries": 7,
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+    }
+  ],
+  "canonical_source_changed": false
+}

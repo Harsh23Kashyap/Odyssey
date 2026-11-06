@@ -1,0 +1,24 @@
+--- python/models.py
++++ python/models.py
+@@ -588,6 +588,9 @@
+     return count
+ 
+ def select_primary_candidate(results):
++    results = {name: result for name, result in results.items() if name in ('A', 'B')}
++    if not results:
++        raise Unavailable('no equal-cell eligible schema3 candidate; legacy C is comparison-only')
+     best = min(result['mape_percent'] for result in results.values())
+     eligible = [candidate for candidate,result in results.items() if result['mape_percent'] <= best+1.0]
+     return min(eligible, key=lambda candidate:(results[candidate]['complexity'],candidate))
+@@ -690,9 +693,9 @@
+     selected = select_primary_candidate(results)
+     # Secondary query-stage selection is frozen separately and never replaces
+     # the primary handler decision after confirmation.
+-    if not secondary_candidates:
++    if not any(c in ('A','B') for c in secondary_candidates):
+         raise Unavailable('no independently query-tuned candidate available')
+-    secondary = min(secondary_candidates,key=lambda c:(secondary_results[c]['query_mape_percent'],secondary_results[c]['complexity'],c))
++    secondary = min((c for c in secondary_candidates if c in ('A','B')),key=lambda c:(secondary_results[c]['query_mape_percent'],secondary_results[c]['complexity'],c))
+     target_boundaries = {r.get('target_boundary', 'LEGACY_PREFIX_TIMING') for r in rows}
+     if len(target_boundaries) != 1:
+         raise ValueError('mixed discovery target boundary contracts')

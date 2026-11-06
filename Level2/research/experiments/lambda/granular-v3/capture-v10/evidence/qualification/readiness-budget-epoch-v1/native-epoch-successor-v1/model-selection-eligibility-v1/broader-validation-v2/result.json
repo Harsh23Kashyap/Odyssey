@@ -1,0 +1,19 @@
+{
+  "tests": 72,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "network_forbidden": true,
+  "synthetic_only": true,
+  "test_original_filenames_preserved": true,
+  "overlay": {
+    "models": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-selection-eligibility-v1/broader-validation-v2/python/models.py",
+    "schema4_core": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-selection-eligibility-v1/complete-staged-v1/python/model_production_adapter/runtime/core.py"
+  },
+  "test_adaptations": [
+    "test_core c global bound to staged production runtime",
+    "test_core setUpClass uses production closed-science loader instead of obsolete evidence c.legacy root pins",
+    "test_foundation module global bound to staged unchanged foundation"
+  ],
+  "expectation_changes": []
+}
