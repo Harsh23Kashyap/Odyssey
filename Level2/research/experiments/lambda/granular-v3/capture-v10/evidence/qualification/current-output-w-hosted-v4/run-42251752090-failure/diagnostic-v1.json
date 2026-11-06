@@ -1,0 +1,74 @@
+{
+  "status": "FULL_OFFICIAL_FAILURE_ZIP_VERIFIED_IN_RAM",
+  "artifact_id": 13523712606,
+  "bytes": 5350070,
+  "sha256": "7a038c1cdce0c676f6c1a508f637e50bd3689c05067bbc0b060cebe1a220c615",
+  "members": [
+    {
+      "name": "build-logs/bootstrap-request-native-preflight-regressions.json",
+      "bytes": 327
+    },
+    {
+      "name": "build-logs/bootstrap-request-native-preflight-regressions.stderr",
+      "bytes": 23191
+    },
+    {
+      "name": "build-logs/bootstrap-request-native-preflight-regressions.stdout",
+      "bytes": 328
+    },
+    {
+      "name": "build-logs/bootstrap.json",
+      "bytes": 449
+    },
+    {
+      "name": "build-logs/bootstrap.stderr",
+      "bytes": 29750
+    },
+    {
+      "name": "build-logs/bootstrap.stdout",
+      "bytes": 0
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.json",
+      "bytes": 305
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.stderr",
+      "bytes": 7088
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.stdout",
+      "bytes": 0
+    },
+    {
+      "name": "failure.json",
+      "bytes": 177
+    },
+    {
+      "name": "source-materialization.json",
+      "bytes": 5282957
+    },
+    {
+      "name": "download-proof.json",
+      "bytes": 3458
+    }
+  ],
+  "selected": [
+    {
+      "name": "build-logs/focused-release-rust-tests.stderr",
+      "bytes": 7088,
+      "sha256": "6e725a5710d3ac4cf291fc335841f7220ce1cbfb5d7dc5357200c7b32df445d0"
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "failure.json",
+      "bytes": 177,
+      "sha256": "0cc7ef8cb6098ef0360bfdd1a0528d564dfe40318a25e79f8bf64e6b8b53e34a"
+    }
+  ],
+  "local_archive_retained": false
+}

@@ -1,0 +1,70 @@
+{
+  "status": "FULL_OFFICIAL_FAILURE_ZIP_AND_ALL_12_MEMBERS_VERIFIED",
+  "artifact_id": 13523712606,
+  "bytes": 5350070,
+  "sha256": "7a038c1cdce0c676f6c1a508f637e50bd3689c05067bbc0b060cebe1a220c615",
+  "members": [
+    {
+      "name": "build-logs/bootstrap-request-native-preflight-regressions.json",
+      "bytes": 327,
+      "sha256": "a912e40d817ddb73057d9f954f9bde48d68eba0e5fd667a89abd9cf81907efe2"
+    },
+    {
+      "name": "build-logs/bootstrap-request-native-preflight-regressions.stderr",
+      "bytes": 23191,
+      "sha256": "2a59ae02354c6a764bdb451caa3d7950a67c06dadcb93dd5b6efe9ed3b7f1b2e"
+    },
+    {
+      "name": "build-logs/bootstrap-request-native-preflight-regressions.stdout",
+      "bytes": 328,
+      "sha256": "073769915f3e0a7d23ada83544b3d24923bd277584b7bd0610260c5fab73a10e"
+    },
+    {
+      "name": "build-logs/bootstrap.json",
+      "bytes": 449,
+      "sha256": "ae607bad27d15b33e21b8a93fa90e528336df96af5dfb7e871becbf44afeda53"
+    },
+    {
+      "name": "build-logs/bootstrap.stderr",
+      "bytes": 29750,
+      "sha256": "17ea0b2446621e48e78137222a3aede80cbe165ab69e09d612bb29332c92983b"
+    },
+    {
+      "name": "build-logs/bootstrap.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.json",
+      "bytes": 305,
+      "sha256": "54fa501a6f588c011095263b10c0eb33c62fc9c433daf1803d56e565ca830d19"
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.stderr",
+      "bytes": 7088,
+      "sha256": "6e725a5710d3ac4cf291fc335841f7220ce1cbfb5d7dc5357200c7b32df445d0"
+    },
+    {
+      "name": "build-logs/focused-release-rust-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "failure.json",
+      "bytes": 177,
+      "sha256": "0cc7ef8cb6098ef0360bfdd1a0528d564dfe40318a25e79f8bf64e6b8b53e34a"
+    },
+    {
+      "name": "source-materialization.json",
+      "bytes": 5282957,
+      "sha256": "3976e6a926d3b8e58a531941e20acd6d69918410a953e208a66807ac629ec3bd"
+    },
+    {
+      "name": "download-proof.json",
+      "bytes": 3458,
+      "sha256": "1110d27f304456cf48398066df35b03967367df15bb2f2f91cfe995dd1005a72"
+    }
+  ],
+  "ELF_archived": false,
+  "full_local_ZIP_retained": false
+}

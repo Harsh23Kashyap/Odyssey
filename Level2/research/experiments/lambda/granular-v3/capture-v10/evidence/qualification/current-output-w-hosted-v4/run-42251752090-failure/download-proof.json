@@ -1,0 +1,75 @@
+{
+  "all_full_bytes_sha256_verified": true,
+  "aws_clients_created": false,
+  "objects": [
+    {
+      "bytes": 49970,
+      "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+      "filename": "W1000.arrow",
+      "fixture_local_path": "testdata/output-fixture/W1000.arrow",
+      "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+      "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d"
+    },
+    {
+      "bytes": 488074,
+      "etag": "\"363d4c12677524fe397357a918c390ab\"",
+      "filename": "W10000.arrow",
+      "fixture_local_path": "testdata/output-fixture/W10000.arrow",
+      "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+      "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2"
+    },
+    {
+      "bytes": 4868882,
+      "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+      "filename": "W100000.arrow",
+      "fixture_local_path": "testdata/output-fixture/W100000.arrow",
+      "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+      "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29"
+    },
+    {
+      "bytes": 120753664,
+      "etag": "\"968c98bc504de51439e04259c930e37d\"",
+      "filename": "image.tar",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+    },
+    {
+      "bytes": 5855993,
+      "filename": "current-telemetry-layer.zip",
+      "github_artifact": {
+        "artifact_id": 13435447109,
+        "directory": "packages",
+        "member": "telemetry-layer.zip",
+        "name": "native54-packages-42070439729",
+        "run_id": 42070439729
+      },
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 22739791,
+      "etag": "\"9324e7139354f9d8f26cadcf6deb3081\"",
+      "filename": "overlay.tar.gz",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12"
+    },
+    {
+      "bytes": 70805521,
+      "etag": "\"970c76b48cbddae72e709de49cd34425\"",
+      "filename": "source.tar.gz",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-native-build-v1/source-closure-v2/54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a/d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026.tar.gz",
+      "sha256": "d3434bbb9e8254e725235d39fc2652cf6dfd68771e4d577a666564d58757b026"
+    },
+    {
+      "bytes": 693641552,
+      "filename": "toolchain.tar.gz",
+      "github_artifact": {
+        "artifact_id": 13399244218,
+        "directory": "toolchain",
+        "member": "hosted-native-toolchain.tar.gz",
+        "name": "hosted-native-toolchain-41995213269",
+        "run_id": 41995213269
+      },
+      "sha256": "384affa683f06d18d3afcba9a7de85843dfcbcea066fde4e871e2edbd478e02f"
+    }
+  ]
+}

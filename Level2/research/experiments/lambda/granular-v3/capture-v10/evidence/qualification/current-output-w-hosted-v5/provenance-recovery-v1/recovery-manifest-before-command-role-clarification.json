@@ -1,0 +1,383 @@
+{
+  "historical_STARTED_modified": false,
+  "records": [
+    {
+      "inline_scripts": [
+        {
+          "bytes": 8765,
+          "name": "actual-inline-script-1.py",
+          "sha256": "67e41b6ce6daa0800fbab323a40c708c2fb02d6394f6091c744409c42c0c2388"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-01",
+      "shell_command_sha256": "7a30c716666127ca285ed8a6fd349568c83b1d06035e19ed708d73467f0e29be",
+      "source_call_id": "call_d5607195c185402ead0cc65efa04298f",
+      "source_record_line": 14937,
+      "source_record_sha256": "63bcb23ab1cca681e863bffdc9c0038393cac4578ccc541eb759d9584bc1525e",
+      "source_record_timestamp": "2026-11-06T17:12:01.317Z",
+      "tool_input_sha256": "628ed535b44265db2412e7546e93f5581a22ecff42d7d42b63a797a89f2e8928"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 734,
+          "name": "actual-inline-script-1.py",
+          "sha256": "5618bccc3b1c0a8b3cceedb87426be5c9c81c90abde0312b2f59907dcebb8c9a"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-02",
+      "shell_command_sha256": "e7b7454ed59b42613676dc07dd46e798f0f88010f2fb68397a9a935fc765cf2b",
+      "source_call_id": "call_71457aa01bab4cf1905f08186887c0e6",
+      "source_record_line": 14944,
+      "source_record_sha256": "2c2511ce25d9eba27f5212ea01696b60fc143784f589ad5fc7230c78fc1cdfc4",
+      "source_record_timestamp": "2026-11-06T17:12:09.055Z",
+      "tool_input_sha256": "75d6666e9c8e552b29c04fbb37690e06e849a95fb1985662c0bec14c35f58b8e"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 1898,
+          "name": "actual-inline-script-1.py",
+          "sha256": "15c188c3850f539cfd7c3448f7a88b70583dd13db38e7424c2a4834ea9e33fc0"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-03",
+      "shell_command_sha256": "86c0372f01c172d6dab77fa8e8c46b74d225781929e850ec69510fb12371415e",
+      "source_call_id": "call_776dcf99362d41e8981ee0c13c69899b",
+      "source_record_line": 14970,
+      "source_record_sha256": "53ac970ec5c7f8d518131e71dd3b4e9369f3a59773a950a8cdca3e9240b5bf48",
+      "source_record_timestamp": "2026-11-06T17:12:39.572Z",
+      "tool_input_sha256": "3877a05f2216347018c6f15622d3d131580ad4a0dce5170476ff4461a9ae24a3"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 3637,
+          "name": "actual-inline-script-1.py",
+          "sha256": "c61a1fa6abfacf5ebd144322f71c7479b834e96da5f1c0085ec6d369abf03c48"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-04",
+      "shell_command_sha256": "772cc68e5e9838613a8a24e24d09868d856dcb823f0f9800b17d519c5ae7f424",
+      "source_call_id": "call_393acf2b8c044c9fbf4b93ac70edb1a3",
+      "source_record_line": 15005,
+      "source_record_sha256": "99353e08ae1000222fab49846e647a47e39d1ebf9795ceda3adb0df8bc898431",
+      "source_record_timestamp": "2026-11-06T17:13:35.692Z",
+      "tool_input_sha256": "f63497343f4dc1ae25d56e4af5873c79b04fafb017fbb2a6a49fd05863348e05"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 3525,
+          "name": "actual-inline-script-1.py",
+          "sha256": "81b269683a1b68aff68d35aa4ab4a416eba3fed3b8377b937d429b8f5439265b"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-05",
+      "shell_command_sha256": "382b8b1fff18e912b680e12b35c988b7e782069ab88ab965bbdda3d377f563ab",
+      "source_call_id": "call_33ba1ba08d754e43b3addabfcf6c6530",
+      "source_record_line": 15020,
+      "source_record_sha256": "b5c87e3f53cf967620c5001d68fdc7f08865533c77f019920742dec7e4833073",
+      "source_record_timestamp": "2026-11-06T17:14:31.263Z",
+      "tool_input_sha256": "6f7f767198c10efdee605929970744db6a6f214f435b725d0282aecbec34f005"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 1903,
+          "name": "actual-inline-script-1.py",
+          "sha256": "1f889c1644a92901d6819d6f11f92223dbb2f65bf61a556ff1a8a000daf4a7af"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-06",
+      "shell_command_sha256": "2eb329ccb4760ffbd690b1b6cea704da8a1fcab92512978aeeb7d7ee3ea5e9b6",
+      "source_call_id": "call_28c812428e904550a699608b112a47fd",
+      "source_record_line": 15033,
+      "source_record_sha256": "a2a958a3910b50dcb14a0714a8883ca8f55358bc51388d74db3edf6bf62ed7db",
+      "source_record_timestamp": "2026-11-06T17:15:00.621Z",
+      "tool_input_sha256": "15ca588166504c0918e585e8f3697a17903ad05f5d93413c37fccac3e55cecbd"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 1191,
+          "name": "actual-inline-script-1.py",
+          "sha256": "a6ca745bec4318160ab597545903b97ae39945e20cbab4ce51874a26d0b1729e"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [
+        [
+          "gh",
+          "run",
+          "view",
+          "42251752090",
+          "--log-failed"
+        ],
+        [
+          "gh",
+          "api",
+          "repos/Harsh23Kashyap/Odyssey/actions/runs/42251752090/jobs?per_page=100"
+        ],
+        [
+          "gh",
+          "api",
+          "repos/Harsh23Kashyap/Odyssey/actions/runs/42251752090/artifacts?per_page=100"
+        ],
+        [
+          "gh",
+          "run",
+          "view",
+          "42251752090",
+          "--repo",
+          "Harsh23Kashyap/Odyssey",
+          "--log-failed"
+        ]
+      ],
+      "recovery_directory": "executed-07",
+      "shell_command_sha256": "832e6719e9a929af50a039f813c12443e8fd69afddc444421668434ba0096561",
+      "source_call_id": "call_d537c3ebb00046d48da7d42e277da32b",
+      "source_record_line": 15058,
+      "source_record_sha256": "b7d8dab1b9d26c447899132be93909fc8131083ab184dc277b7c22072f10b126",
+      "source_record_timestamp": "2026-11-06T17:36:59.366Z",
+      "tool_input_sha256": "38cafb2224845435c9e3010f2cf5405bdc05fcd08376233cf361b9e138f3a8df"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 2507,
+          "name": "actual-inline-script-1.py",
+          "sha256": "32735b73318c046100f622d6237fb8af4ba1781da29cfcb30481787c1e791b7c"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-08",
+      "shell_command_sha256": "0a0ade09ff03cad334dae582e5ef3efa538148905a3f62b66b8d1ee996bb0ef7",
+      "source_call_id": "call_fd84c63501c3425fa9fb884a36357f39",
+      "source_record_line": 15097,
+      "source_record_sha256": "bdcb6a8229793fb1f2896a3c81d05277a565a906432ccf3495cea93885f6beac",
+      "source_record_timestamp": "2026-11-06T17:37:45.999Z",
+      "tool_input_sha256": "ca0e61726390e31f301ec9b160e97698f834de8ddd877a6f7efae1ad56eb0c67"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 2508,
+          "name": "actual-inline-script-1.py",
+          "sha256": "70dcf25759de685867616bd7cc9664a8c9de8d4976d4eef4fe7772fb2569db9d"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [
+        [
+          "gh",
+          "api",
+          "repos/Harsh23Kashyap/Odyssey/actions/artifacts/13523712606/zip"
+        ],
+        [
+          "gh",
+          "api",
+          "artifact13523712606/zip"
+        ]
+      ],
+      "recovery_directory": "executed-09",
+      "shell_command_sha256": "566db6bc220861b5430939b3c551fb800d5707993656c859b86bef09ea2342f0",
+      "source_call_id": "call_12a6c55526ea4a3292b717744c460e92",
+      "source_record_line": 15104,
+      "source_record_sha256": "4c13b41c5efb98d63d286f31a605e0d0d4bb83cb1875128a3110ea986431fc76",
+      "source_record_timestamp": "2026-11-06T17:38:04.229Z",
+      "tool_input_sha256": "f4d3b3ffa2bafd1f7a50f0252be29c7e73fdff33a1f590d6357b3385153c61a7"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 6972,
+          "name": "actual-inline-script-1.py",
+          "sha256": "799e50ffde3e66a323ae35cc97f322db08086406809ba6e281cb3dba37c5e859"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-10",
+      "shell_command_sha256": "0796d82ecef63dc1c347f4cddb51386a3d833e097e855b48b82b2b858ade1bef",
+      "source_call_id": "call_416e04778c7a48e7b4cc1f46b435ef00",
+      "source_record_line": 15201,
+      "source_record_sha256": "fd299970588a31eb2246104038b9309e88bf0cb18c470cde3ef18bf364b1f256",
+      "source_record_timestamp": "2026-11-06T17:40:53.700Z",
+      "tool_input_sha256": "6543588c6984682f3d35d5457bd0b18dc4c7199570b491b192906c728852ce98"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 2214,
+          "name": "actual-inline-script-1.py",
+          "sha256": "b43344023b474e0fc847e6d7ca9e5500c713c4eeb6a5efdc7998ad56afeb37a6"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [
+        [
+          "gh",
+          "api",
+          "repos/Harsh23Kashyap/Odyssey/actions/artifacts/13523712606/zip"
+        ],
+        [
+          "gh",
+          "api",
+          "artifact13523712606/zip"
+        ]
+      ],
+      "recovery_directory": "executed-11",
+      "shell_command_sha256": "c86bd2af5fafaafa33015d043d2f2adcd89c6032e8634af18ab489ee8a7be22b",
+      "source_call_id": "call_42390ff1c97040bd8f92db122adc85e4",
+      "source_record_line": 15217,
+      "source_record_sha256": "9209cde52851a8f1a83bf606470afd878831389ef51c361232ad59ae466b65fe",
+      "source_record_timestamp": "2026-11-06T17:41:24.088Z",
+      "tool_input_sha256": "872520ff21e7ac8e420b5d5489468b00a27f47fc1caffbf72c69afc35dc80695"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 4629,
+          "name": "actual-inline-script-1.py",
+          "sha256": "ab45ae58e53889b1d06c5ba49673e497506c799229405a0ea27ad9ac83f02180"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-12",
+      "shell_command_sha256": "ae3fd920b3bd32162a942be9e296122937df3b89ab3fd0b3b7b9a417a9e6fdfd",
+      "source_call_id": "call_f0bcc36fced84c82b73bb6f76542f6c0",
+      "source_record_line": 15235,
+      "source_record_sha256": "c06f3c70e4497e09bb7fb708cc109c14b7349c26a5196ecf65785725c2a5a977",
+      "source_record_timestamp": "2026-11-06T17:42:15.820Z",
+      "tool_input_sha256": "6711b30aeee93e6190fdabf8df4a7052867ed8e8bf9b7493b8ed47d4e3bf136e"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 715,
+          "name": "actual-inline-script-1.py",
+          "sha256": "55d16b0809b412062342a1138c0314bd7800b25614432d2f9e2ee3016d71306e"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-13",
+      "shell_command_sha256": "8ef5b728ffd6de92612875054bfa0f41e5776c7a97af24a4c93b291412ec8d44",
+      "source_call_id": "call_0908fbfa324e48b18ac13fce76bc5e8e",
+      "source_record_line": 15242,
+      "source_record_sha256": "88fb17ad7be8394a05c5db751b16ab0dc8df8b00629ec66bf6152d382f92ec3a",
+      "source_record_timestamp": "2026-11-06T17:42:24.610Z",
+      "tool_input_sha256": "1f8a7d4f4f1ebbcd31a0e9001f959028e620c186120d3f2bcc4e175ff81a0e8d"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 1153,
+          "name": "actual-inline-script-1.py",
+          "sha256": "485205538b08f8ceb88a26b4ed5255f164111b90bf512604ed95aa2e8ee0bae8"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-14",
+      "shell_command_sha256": "4b6d0b33566a8bff674f2a49abeb669983e7a9843e45b7f640324984f5bcf1d8",
+      "source_call_id": "call_012a45a21bc64be49c09c1429d2dff3c",
+      "source_record_line": 15270,
+      "source_record_sha256": "48b93cf95a0a17d246ba3ccf2913ac660bf7094ac9dc27fc9e7d02edab6652ee",
+      "source_record_timestamp": "2026-11-06T17:42:49.096Z",
+      "tool_input_sha256": "bdac16c0d4faa6e601e9e6b46d98bdd650e845b3c4564aabd86c47f803c2c6ca"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 4001,
+          "name": "actual-inline-script-1.py",
+          "sha256": "33987ff352794df91e6ee77ce422f2a01b79e84796abc077d5b1af85e343949c"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-15",
+      "shell_command_sha256": "02301adbbbf4b5c8069ba34a04a16a294c47f714cbf6e95c9bacf883c4635c55",
+      "source_call_id": "call_1d5aef57b3ec4713b443ea3eb90d7acf",
+      "source_record_line": 15292,
+      "source_record_sha256": "1526f937fdbdb8eb6b657596aeb23cb403ab43b75fed7b05dd0d1a090c9b76d0",
+      "source_record_timestamp": "2026-11-06T17:44:00.770Z",
+      "tool_input_sha256": "01e82eebfade59652fa068aa176a8b74b7084405c0f8f8272e2743f180e8c274"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 2193,
+          "name": "actual-inline-script-1.py",
+          "sha256": "28566325b3c89fcb5e33239d17722ca4a25ac86f2f3626914b884a855f861d57"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-16",
+      "shell_command_sha256": "237db8e8c5d2793916ae1359080a5e2f144bc72c43a4be01c21180c0f972c814",
+      "source_call_id": "call_737377f6e7b04741978550510374dde3",
+      "source_record_line": 15306,
+      "source_record_sha256": "877aff746e2e5d518acfc221f0a776464e033cb510da5049fd9f3101253ab404",
+      "source_record_timestamp": "2026-11-06T17:44:40.851Z",
+      "tool_input_sha256": "ba6ebe10eb330f180c11ab64e9663c66d48211a9eb03d5444612624ad45af3a8"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 3721,
+          "name": "actual-inline-script-1.py",
+          "sha256": "b15d4acab1e20c63d41ee1b215c21311e6103788b849ec9d7f23d52594dd6659"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-17",
+      "shell_command_sha256": "a6e6a516a7fb7480e1e816ff1a93742a45813bd6942d982128c3882f8de80138",
+      "source_call_id": "call_497593404b294683b13662b1d777bfd2",
+      "source_record_line": 15333,
+      "source_record_sha256": "e2569595e295cf86868b2e440df34876ee6944658c27f01e3a1507da2a6ce0e2",
+      "source_record_timestamp": "2026-11-06T17:45:25.846Z",
+      "tool_input_sha256": "f083386b48f85b8f6dfb17ef1cb88ec9b0543970dac18c2f4e6c784635a0da4e"
+    },
+    {
+      "inline_scripts": [
+        {
+          "bytes": 3042,
+          "name": "actual-inline-script-1.py",
+          "sha256": "4eef46aef8cfa323ff4596a660d702bd46e4596e1959cdb5ba55357c030a9ca2"
+        }
+      ],
+      "limitation": "Historical actions.run_action STARTED argv was a logical operation label in some records, not the exact OS command. Preserve it unchanged. Exact executed shell/tool input and embedded subprocess argv are recovered here; no prior command, timestamp, or STARTED record is fabricated.",
+      "literal_actual_gh_argv": [],
+      "recovery_directory": "executed-18",
+      "shell_command_sha256": "9d7b1f1ad068df6c5467e074b481a62e09415261800389ddef53f524739a9c65",
+      "source_call_id": "call_2928df9210ed48ffa1981718e7b794b9",
+      "source_record_line": 15413,
+      "source_record_sha256": "b47737bf0d1821ffe3f602314cbedcf14e7f0cc3c0759db47f19539f77362a03",
+      "source_record_timestamp": "2026-11-06T17:47:50.131Z",
+      "tool_input_sha256": "49123866d87b2fc12a303e3a61ecf3232755ae0e4f06b29e30ccd95c61d55970"
+    }
+  ],
+  "recovery_time_is_not_original_execution_time": true,
+  "reexecution_performed": false,
+  "schema": "executed-tool-input-recovery-for-logical-action-argv-v1",
+  "source_session_path": "/Users/harshkashyap/.codex/sessions/2026/11/05/rollout-2026-11-05T13-52-38-01a1aacd-87b1-7bd0-97d0-e65deb57d69b.jsonl",
+  "status": "EXACT_LOCAL_TOOL_INPUTS_RECOVERED_LATER_HISTORICAL_LOGICAL_ARGV_NOT_RELABELED"
+}

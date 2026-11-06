@@ -1,0 +1,7 @@
+
+running 2 tests
+test platform_capture_tests::output_fixture_interface_four_real_descriptor_mutations_refuse ... ok
+test platform_capture_tests::output_fixture_interface_real_six_positive_requests_deserialize_and_preflight ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 112 filtered out; finished in 0.00s
+

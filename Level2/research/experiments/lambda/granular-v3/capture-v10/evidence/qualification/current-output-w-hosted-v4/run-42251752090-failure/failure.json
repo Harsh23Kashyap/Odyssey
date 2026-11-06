@@ -1,0 +1,7 @@
+{
+  "aws_called": false,
+  "error_class": "Refused",
+  "lambda_invoked": false,
+  "reason": "COMMAND_FAILED:focused-release-rust-tests",
+  "status": "FAILED_NO_QUALIFICATION"
+}

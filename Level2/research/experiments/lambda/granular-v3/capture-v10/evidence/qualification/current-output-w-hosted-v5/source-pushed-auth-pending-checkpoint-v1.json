@@ -1,0 +1,17 @@
+{
+  "schema": "W-v5-source-pushed-hosted-activation-awaiting-auth-v1",
+  "observed_utc": "2026-11-06T17:55:18.730520+00:00",
+  "source_commit_pushed": "e27688c8364540e7dba887ca0e7a97a783339efc",
+  "reviewed_workflow_commit_local": "4769e75a9a64aab8aa26f32d6a0e6bde98f2104c",
+  "exact_Git_sparse_preflight_passed": true,
+  "recursive_references_verified": 90,
+  "hosted_workflow_pushed": false,
+  "hosted_run_started": false,
+  "AWS_setup_action_id": "a83aa2b2926848bd8fb5850fff750b86",
+  "AWS_setup_failure": "LoginRefreshRequired before setting scoped input secrets",
+  "fresh_login_opened": true,
+  "main_readiness_verified": 37,
+  "pending": 0,
+  "new_native_qualification": false,
+  "reserve_opened": false
+}

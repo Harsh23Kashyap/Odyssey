@@ -1,0 +1,50 @@
+{
+  "schema": "verified-control-packet-local-cache-eviction-v1",
+  "status": "VERIFIED_DUPLICATE_LOCAL_ARCHIVE_CACHE_EVICTED_REMOTE_RETAINED",
+  "started_utc": "2026-11-06T17:51:48.333029+00:00",
+  "local_path": "Q/execution-environment-closure-v1/packet-v2/execution-environment-packet-v10.tar.gz",
+  "bytes": 249767532,
+  "sha256": "ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36",
+  "remote": {
+    "auditor_sha256": "5896e66c263671c7289d68dbb293f94d5480aa3fd0e0c681ff10343747b476a9",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 249767532,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "descriptor_sha256": "94393b2fab42979965381a32d643a4d461794d6ab734cc0446989863b9acca5f",
+    "etag": "\"2113c07142186fbf493341b8cffd3687\"",
+    "full_get": {
+      "bytes": 249767532,
+      "sha256": "ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36"
+    },
+    "get_request_id": "HRYFYDT7X9SYEC0M",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-control-packet-v1/ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36/execution-environment-packet-v10.tar.gz",
+    "lambda_invoked": false,
+    "manifest_sha256": "2be4e31ca06e494e424e7ef2148710769d80a5959cfcc277ebdc58788f4c4858",
+    "member_audit": {
+      "all_members_verified": true,
+      "all_rows_sha256": "b4bdf0d67533fd1bcd18e8e916f2a1f1206b9b3635a7bae560548c97439ee09a",
+      "member_count": 45,
+      "raw_bytes": 253386268,
+      "rows_sha256": "b4bdf0d67533fd1bcd18e8e916f2a1f1206b9b3635a7bae560548c97439ee09a"
+    },
+    "put_performed": true,
+    "schema": "current-native-control-packet-full-s3-readback-v1",
+    "sha256": "ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36",
+    "status": "FULL_REMOTE_CONTROL_PACKET_AND_ALL_MEMBERS_VERIFIED",
+    "stream_auditor_sha256": "6bc4221a1e26704c9d06663ed27b26bd5f67d9df48941fe10de847135339bf94",
+    "version_id": null
+  },
+  "proof_ref": {
+    "path": "Q/execution-environment-closure-v1/packet-v2/s3-full-readback-packet-descriptor-v10.json",
+    "bytes": 1497,
+    "sha256": "c1936a16c4dac8f8cdbd9e496151051452ab83d22ab0e924f1472d002e533c00"
+  },
+  "restoration": "Fetch exact bucket/key with ExpectedBucketOwner356764711652; require full byte count and SHA before atomic restore to local_path. No automatic restore performed.",
+  "free_bytes_before": 51398909952,
+  "current_source_or_native_packages_removed": false,
+  "raw_measurements_removed": false,
+  "reserve_accessed": false,
+  "completed_utc": "2026-11-06T17:51:48.448707+00:00",
+  "free_bytes_after": 51648684032
+}

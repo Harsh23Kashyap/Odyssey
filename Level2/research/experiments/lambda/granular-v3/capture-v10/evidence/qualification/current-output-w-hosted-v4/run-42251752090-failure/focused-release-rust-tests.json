@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--features",
+    "lambda",
+    "--lib",
+    "auxiliary::tests::",
+    "-j",
+    "2"
+  ],
+  "elapsed_seconds": 3.5074217749997842,
+  "exit_code": 101
+}
