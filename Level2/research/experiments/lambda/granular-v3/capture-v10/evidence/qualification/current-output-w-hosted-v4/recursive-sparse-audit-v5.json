@@ -1,0 +1,795 @@
+{
+  "Rust_changed": false,
+  "actual_materialized_preflight_pending": true,
+  "candidate_v5_sha256": "24fe90e626742579b4ac9bbbc8af93d971ee5ac250b90b4864ebde3ddb566174",
+  "driver_changed": false,
+  "failed_commit": "2f3330f49272419f00e44d9b3983e4891b4fbb17",
+  "failed_run_id": 42249553324,
+  "original_sparse_missing": [
+    "evidence/qualification/current-output-w-hosted-v1/fixture-source-inputs.json"
+  ],
+  "references": [
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 23940,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py",
+        "sha256": "1d337f06c963d42e4382f0d46a0462858b985d463838be3bd69602b68b8c22cb"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 36411,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/build_native_driver_v3.py",
+        "sha256": "6837feef55a18ebca2642bcf312a25c0f9f3690de0d4c68b4ddfb8f3dcacc016"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 3988,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py",
+        "sha256": "7998d20c3af2f5a7341b8783bad8be434f4560b35e482ec1fe4e909a29f810df"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 5113470,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/source-closure-v2/candidate-manifest-v2.json",
+        "sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 3769,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+        "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 2550,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-toolchain-review-v1.json",
+        "sha256": "b4a688b9e61f43a1b6792876df6ea5937c205138224e2036fd6943fc02c1d7fa"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 15843,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/verify_bundle_v2.py",
+        "sha256": "cdc984d8a0e94685019b20660b91d7718fbf767ab9259058d403ada5884689c5"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 156215,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+        "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 24013,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+        "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": false,
+      "reference": {
+        "bytes": 8219,
+        "path": "evidence/qualification/current-output-w-hosted-v1/fixture-source-inputs.json",
+        "sha256": "f1291d4193752b14b59f952fc916dbc83d46ce547c8b5fd68da0be587f269d75"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 30411,
+        "path": "evidence/qualification/current-output-w-hosted-v4/hosted_w_driver_v4.py",
+        "sha256": "3fbc6ec4227ec42af84eb3e9500854680bf6d5c9030641377d61020dfe26ff82"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 11467,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/config/model-protocol.json",
+        "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 12278,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/evidence/build/manifest.json",
+        "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 15144781,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/evidence/source/freeze.json",
+        "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 17402,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/actions.py",
+        "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 17578,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/application_timing.py",
+        "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 26384,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/archive.py",
+        "sha256": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 93199,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/archive_auditor_session.py",
+        "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 10630,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/archive_upload.py",
+        "sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 11066,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/auxiliary_roles.py",
+        "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 9863,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/auxiliary_schema.py",
+        "sha256": "9a4a961028100b8f9cb99214ccd33bf474ab326841a7a0fb5046e1aab873b280"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 43754,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/budget_policy.py",
+        "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 24495,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/calibration_epoch_admission.py",
+        "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 7208,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/calibration_epoch_platform.py",
+        "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 2993,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/calibration_epoch_reference_map.py",
+        "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 9982,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/calibration_epoch_runtime.py",
+        "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 94982,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/campaign.py",
+        "sha256": "0cf3f5d7f8354a5758f3e63f79b51d3c39161e200ff962ba8839023039acaaad"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 199518,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/controller.py",
+        "sha256": "33b434846500460182577be2c740bc4fa62c88240a8b7c966da27eddb2ce567c"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 41558,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/current_generation_archive_auditor.py",
+        "sha256": "42ed5ea1d2ea5ffbbb1373a43c8cf85a28482b784bc320af2edeea2c90972008"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 51223,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/current_native_qualification_transition.py",
+        "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 9959,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/deployment_generation.py",
+        "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 34507,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/exporter_memory_fixture.py",
+        "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 21325,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/forecast.py",
+        "sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 18431,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/fresh_qualification_budget_policy.py",
+        "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 20914,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/helper_capture.py",
+        "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 8355,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/historical.py",
+        "sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 8098,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/historical_transfer.py",
+        "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 9729,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/historical_v2_inference.py",
+        "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 20314,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/input_archive.py",
+        "sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 1267,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/layer_boundary.py",
+        "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 32273,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/local_native_qualification_compatibility.py",
+        "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 74824,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/models.py",
+        "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 17811,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/native_test_evidence_reuse.py",
+        "sha256": "00f99a674d0115e0faf2d988e2cdc99ee5d12ef2e17c499c08444c6f8991e1ab"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 8601,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/offline_replay.py",
+        "sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 25103,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/operations.py",
+        "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 13258,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/output_fixture_contract.py",
+        "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 10030,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/plan_diff.py",
+        "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 30925,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/platform_logs.py",
+        "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 10405,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/presend_resolution.py",
+        "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 43141,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/qualification.py",
+        "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 55599,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/readiness_budget_epoch_admission.py",
+        "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 39015,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/readiness_budget_epoch_policy.py",
+        "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 14008,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/readiness_cell_cap_extension.py",
+        "sha256": "6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 57700,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/remote_archive.py",
+        "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 21014,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/reporting.py",
+        "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 9060,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/rust_debug.py",
+        "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 3646,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/t_witness.py",
+        "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 10285,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/telemetry_memory_fixture.py",
+        "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 13395,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/trace_reader.py",
+        "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 24037,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/worker_roles.py",
+        "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 12128,
+        "path": "evidence/qualification/current-output-w-hosted-v4/immutable-current99/python/workloads.py",
+        "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 32112,
+        "path": "evidence/qualification/current-output-w-hosted-v4/inputs-v4.json",
+        "sha256": "da78804cce7066a0bbb1ed658b70431a17722100c2e81b0a2b5ce2e564556b55"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 8844,
+        "path": "evidence/qualification/current-output-w-hosted-v4/output-w-native-candidate-v4.yml",
+        "sha256": "4d766142bb38ba7368430d3b3662b8b26305d5466d85f27de4378bbe21d619b4"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 10188,
+        "path": "evidence/qualification/current-output-w-hosted-v4/setup_read_secrets_v4.py",
+        "sha256": "da4b6418750bac037fda3a4823bc389b567b0ab87662d85b437cc7988ff686d1"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 77350,
+        "path": "evidence/qualification/current-output-w-hosted-v4/templates/fixture-plan.json",
+        "sha256": "3105f16745eb6cec489561b31feaf8e836540f84feb4cef04defa86e2113d868"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 35412,
+        "path": "evidence/qualification/current-output-w-hosted-v4/templates/fixture_runner.py",
+        "sha256": "649c21222722d5c36294ed972dcbab445c259a38b09a714482a11c9bb62a3a7f"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 4893,
+        "path": "evidence/qualification/current-output-w-hosted-v4/test_complete_W_v4.py",
+        "sha256": "3256b4326818689730984da322e36a22e59688dc4019871ca66b4da1b818ddf5"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 11508,
+        "path": "evidence/qualification/current-output-w-hosted-v4/test_hosted_w_driver_v4.py",
+        "sha256": "1a9c7d88dfe452e4bff24c5695e740983bcaec0cd11b80d528c08f5e3a8a5c4d"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 1745,
+        "path": "evidence/qualification/current-output-w-hosted-v4/test_setup_read_secrets_v4.py",
+        "sha256": "670fd24be314ee347125a6aa0fdc96c5022b5ea7867ac8668e43b5277f56789a"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 7552,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/hosted-source-inputs-v1.json",
+        "sha256": "ed6e1c4118248719d9bbba5eb7563c4dcf178fe55502cdd226ebac04326b3850"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 7577,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/output-fixture-catalog.json",
+        "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 1008,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/w-output-event-catalog-v1.json",
+        "sha256": "7faddeab57f461886abc90d004a330684d117e15a5eda199b871b00f43a02476"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 50604,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/w-output-interface-regression-cases-v1.json",
+        "sha256": "9681bc2cf5728ed4ef955402c83dda28e46d09b2c5c237ad1176140585ee9d26"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 6822,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/overlay-descriptor-final-v1.json",
+        "sha256": "dfade65889d8e8d49283b790a86acc487dfd583b8b25b9a57895c654fca1d49e"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 88566,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/auxiliary.rs",
+        "sha256": "0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 81345,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/bin/bootstrap.rs",
+        "sha256": "933c49e3ced7f4c30a5c8397a2997076d0124173447ae389f978ed4ab028b661"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 78576,
+        "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/s3.rs",
+        "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+      }
+    },
+    {
+      "corrected_sparse_included": true,
+      "git_tracked": true,
+      "old_sparse_included": true,
+      "reference": {
+        "bytes": 54646,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v9/full_bootstrap_container.py",
+        "sha256": "9489cef74201da19497a12c26b05b0a648e890bbeead7219291a8ce2117108ef"
+      }
+    }
+  ],
+  "schema": "W-v5-all-recursive-contract-and-review-ref-audit-v1",
+  "status": "ALL_78_RECURSIVE_REFERENCES_TRACKED_AND_CORRECTED_SPARSE_COVERED_NOT_PREFLIGHT_EXECUTED"
+}
