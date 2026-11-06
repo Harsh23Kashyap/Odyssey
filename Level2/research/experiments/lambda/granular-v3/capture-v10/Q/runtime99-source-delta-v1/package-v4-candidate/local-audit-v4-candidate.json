@@ -1,0 +1,573 @@
+{
+  "archive": {
+    "bytes": 12631397,
+    "path": "runtime99-source-delta-v4-candidate.tar.gz",
+    "sha256": "35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af"
+  },
+  "member_count": 80,
+  "members": [
+    {
+      "archive_member": "source-delta/python/readiness_cell_cap_extension.py",
+      "bytes": 39502,
+      "mode": 420,
+      "sha256": "ddf5bb9b2f2d6a2ada352dde700a7224ec2928288ef3870ecc3a725af0c7262b",
+      "source_path": "python/readiness_cell_cap_extension.py"
+    },
+    {
+      "archive_member": "source-delta/python/runtime99_controller_bridge.py",
+      "bytes": 31242,
+      "mode": 420,
+      "sha256": "188c2965af13b5967d0b56d3489458b846517624eec703e2ca25162dd52c8d8f",
+      "source_path": "python/runtime99_controller_bridge.py"
+    },
+    {
+      "archive_member": "source-delta/tests/test_runtime99_controller_bridge.py",
+      "bytes": 45089,
+      "mode": 420,
+      "sha256": "d1f17ec8829f045220e48f28f614218db0fc4f4147b7f626df0a943d4dc9028e",
+      "source_path": "tests/test_runtime99_controller_bridge.py"
+    },
+    {
+      "archive_member": "controls/evidence/build/manifest.json",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b",
+      "source_path": "evidence/build/manifest.json"
+    },
+    {
+      "archive_member": "controls/published-build-candidate.json",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/postfreeze-build-candidate-v1.json"
+    },
+    {
+      "archive_member": "proofs/strict-transition-proof.json",
+      "bytes": 18920,
+      "mode": 420,
+      "sha256": "47b7946f909fb6983ddeb8925d822df89526873df395631b1cb4ffb47be3774c",
+      "source_path": "Q/runtime99-controller-allowlist-v21/strict-source-transition-result-v1.json"
+    },
+    {
+      "archive_member": "proofs/source-transition-candidate.json",
+      "bytes": 14213,
+      "mode": 420,
+      "sha256": "e2abcca7eb30ec474e8463ac77c82def2cdf34d7b99d417f79c5c402fe92299c",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json"
+    },
+    {
+      "archive_member": "proofs/source-transition-root-review.json",
+      "bytes": 13125,
+      "mode": 420,
+      "sha256": "6159511ba4da0e81a103a782e07f5af83d8ddf99040c25d98543d56a57e74c33",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json"
+    },
+    {
+      "archive_member": "proofs/prefreeze-review.json",
+      "bytes": 13603,
+      "mode": 420,
+      "sha256": "35bafa1e4fc9a428112f5574677dd460c22d61881e380ce4b4c2f5ffe9bfc6ee",
+      "source_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/prefreeze-source-root-review-v1.json"
+    },
+    {
+      "archive_member": "proofs/preflight.json",
+      "bytes": 29554,
+      "mode": 420,
+      "sha256": "d12c05659bc2c96c04f8d12259bf94b44df5e68a4492ff3eb65143877405f28c",
+      "source_path": "Q/runtime99-controller-allowlist-v21/public-preflight-actual-replay-v1.json"
+    },
+    {
+      "archive_member": "proofs/retired-v18-fixture-manifest.json",
+      "bytes": 26774,
+      "mode": 420,
+      "sha256": "c57f657d756daa15055f24798e9e08959694f41ab9c34aa9ea09173b3c38731e",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-graph-fixture-v4.json"
+    },
+    {
+      "archive_member": "proofs/retired-v18-fixture-outcome.json",
+      "bytes": 2551,
+      "mode": 420,
+      "sha256": "68a15028c12f7da1d153ff83737625b86b27de207996aeceaff4239cd3b09ccf",
+      "source_path": "Q/runtime99-bridge-cap-graph-issuer-v1/retired-allowlist-failure-v1/outcome.json"
+    },
+    {
+      "archive_member": "proofs/v18-composite-remote-closure.json",
+      "bytes": 22485,
+      "mode": 420,
+      "sha256": "5fb4f118e1285911e7be559ce786ed0ab46b9c0cc63a0e0425c614944e4b7667",
+      "source_path": "Q/runtime99-source-delta-v1/composite-remote-closure-v4.json"
+    },
+    {
+      "archive_member": "proofs/native-build-rekey-publisher-v2.py",
+      "bytes": 27993,
+      "mode": 420,
+      "sha256": "b2d9c050669f3c27396197a28528f04b8788a5547d235ed6546254d6d691658a",
+      "source_path": "Q/runtime99-native-build-rekey-v2/publish_runtime99_build_rekey_v2.py"
+    },
+    {
+      "archive_member": "proofs/native-build-rekey-root-review.json",
+      "bytes": 5013,
+      "mode": 420,
+      "sha256": "2c07edc46820cb7d349d11435effcac423dd1b4ed51e62a45352dbc477bd584d",
+      "source_path": "Q/runtime99-native-build-rekey-v2/root-publication-review-v1.json"
+    },
+    {
+      "archive_member": "proofs/native-build-rekey-terminal.json",
+      "bytes": 18553,
+      "mode": 420,
+      "sha256": "ec95237fb9d408eaae4d2a60fca90d624b6f06d543f6c457a2e22a8a5b3510c0",
+      "source_path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json"
+    },
+    {
+      "archive_member": "proofs/native-build-rekey-publication-result.json",
+      "bytes": 24139,
+      "mode": 420,
+      "sha256": "667ad51ab30c076890a0044aabfa6f8e045fa6d35242059bcb5a26c7b2a0c495",
+      "source_path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/runtime99-native-build-rekey-publication.json"
+    },
+    {
+      "archive_member": "proofs/v18-base-source-delta-v3.tar.gz",
+      "bytes": 2664811,
+      "mode": 420,
+      "sha256": "49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/runtime99-source-delta-v3.tar.gz"
+    },
+    {
+      "archive_member": "proofs/v18-base/descriptor-v3.json",
+      "bytes": 995,
+      "mode": 420,
+      "sha256": "6c9e42b2015a41e99cac3bc3a06608f3e32cf6a7ecfdd953ed6010a2a9fcae87",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/descriptor-v3.json"
+    },
+    {
+      "archive_member": "proofs/v18-base/manifest-v3.json",
+      "bytes": 83212,
+      "mode": 420,
+      "sha256": "e59041d365099aae4698f133a7267d2eb3050e9b962c5db372e034fa39ec7eeb",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/manifest-v3.json"
+    },
+    {
+      "archive_member": "proofs/v18-base/local-audit-v3.json",
+      "bytes": 8834,
+      "mode": 420,
+      "sha256": "e1a73f4e805ac005d4d32643ad48d61fab1f56d87f5ece5b8e9bd900793525cb",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/local-audit-v3.json"
+    },
+    {
+      "archive_member": "proofs/v18-base/root-s3-preservation-review-v1.json",
+      "bytes": 2582,
+      "mode": 420,
+      "sha256": "5b6ffc209557ec46165918fe0f97c6c3b625934616afd8a031362784b8de8076",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/root-s3-preservation-review-v1.json"
+    },
+    {
+      "archive_member": "proofs/v18-base/preserve_runtime99_source_package_v1.py",
+      "bytes": 32813,
+      "mode": 420,
+      "sha256": "cdfb0bbbe79d1a282a5acd60e63e4330c4ef04951a06a7f43c54fd9c4b421450",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/preserve_runtime99_source_package_v1.py"
+    },
+    {
+      "archive_member": "proofs/v18-base/s3-preservation-proof-v1.json",
+      "bytes": 52335,
+      "mode": 420,
+      "sha256": "d7c854a3c9776c70bc951427594e1777726711efb63080bd7ed46d0487f5c309",
+      "source_path": "Q/runtime99-source-delta-v1/package-v3/s3-preservation-proof-v1.json"
+    },
+    {
+      "archive_member": "controls/evidence/source/freeze.json",
+      "bytes": 15145652,
+      "mode": 420,
+      "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6",
+      "source_path": "evidence/source/freeze.json"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/9c33e9adb7de1bebe938cf7f9a4c46e3e93be6bab1b802de7be1f4167195b00b",
+      "bytes": 8318,
+      "mode": 420,
+      "sha256": "9c33e9adb7de1bebe938cf7f9a4c46e3e93be6bab1b802de7be1f4167195b00b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/9c33e9adb7de1bebe938cf7f9a4c46e3e93be6bab1b802de7be1f4167195b00b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/0d7fb473cc261b5364be34fc25401b6fef5081ab18f7f5c2e9dc669d1d0cf8ce",
+      "bytes": 6026,
+      "mode": 420,
+      "sha256": "0d7fb473cc261b5364be34fc25401b6fef5081ab18f7f5c2e9dc669d1d0cf8ce",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/0d7fb473cc261b5364be34fc25401b6fef5081ab18f7f5c2e9dc669d1d0cf8ce"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0",
+      "bytes": 13755,
+      "mode": 420,
+      "sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+      "bytes": 15144781,
+      "mode": 420,
+      "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "bytes": 11084,
+      "mode": 420,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+      "bytes": 12278,
+      "mode": 420,
+      "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "bytes": 13755,
+      "mode": 420,
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291",
+      "bytes": 3525,
+      "mode": 420,
+      "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88",
+      "bytes": 3725,
+      "mode": 420,
+      "sha256": "d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8",
+      "bytes": 4813,
+      "mode": 420,
+      "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b",
+      "bytes": 5293,
+      "mode": 420,
+      "sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699",
+      "bytes": 13066,
+      "mode": 420,
+      "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c",
+      "bytes": 7508,
+      "mode": 420,
+      "sha256": "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b",
+      "bytes": 1822,
+      "mode": 420,
+      "sha256": "6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9",
+      "bytes": 6486,
+      "mode": 420,
+      "sha256": "d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef",
+      "bytes": 1024,
+      "mode": 420,
+      "sha256": "b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1",
+      "bytes": 3115,
+      "mode": 420,
+      "sha256": "9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/06f1a561fe4d1979e6c434fdec1ba5b6b178d6352d87c0ed57a9f0d4902ceed0",
+      "bytes": 1822,
+      "mode": 420,
+      "sha256": "06f1a561fe4d1979e6c434fdec1ba5b6b178d6352d87c0ed57a9f0d4902ceed0",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/06f1a561fe4d1979e6c434fdec1ba5b6b178d6352d87c0ed57a9f0d4902ceed0"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/b001e164e86cf9c28c29c2e7d6faa23670ec3af7b43e5ed7314be2d45273af47",
+      "bytes": 6486,
+      "mode": 420,
+      "sha256": "b001e164e86cf9c28c29c2e7d6faa23670ec3af7b43e5ed7314be2d45273af47",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/b001e164e86cf9c28c29c2e7d6faa23670ec3af7b43e5ed7314be2d45273af47"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/758675be1454e57fbce4b911a1ffc01716a28fc9394b479c8db8afdcaa547ddd",
+      "bytes": 3115,
+      "mode": 420,
+      "sha256": "758675be1454e57fbce4b911a1ffc01716a28fc9394b479c8db8afdcaa547ddd",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/758675be1454e57fbce4b911a1ffc01716a28fc9394b479c8db8afdcaa547ddd"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/3fa2286c74800bedfef8ba803328e10f06342a3f78bcb0d4b5591de72ff63c01",
+      "bytes": 3346,
+      "mode": 420,
+      "sha256": "3fa2286c74800bedfef8ba803328e10f06342a3f78bcb0d4b5591de72ff63c01",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/3fa2286c74800bedfef8ba803328e10f06342a3f78bcb0d4b5591de72ff63c01"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de",
+      "bytes": 14008,
+      "mode": 420,
+      "sha256": "6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a",
+      "bytes": 30706,
+      "mode": 420,
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/1a8f8629dd8d9bea23228f006912f9709eb9c1d94bd587cf2963c37ffdd38511",
+      "bytes": 9243,
+      "mode": 420,
+      "sha256": "1a8f8629dd8d9bea23228f006912f9709eb9c1d94bd587cf2963c37ffdd38511",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/1a8f8629dd8d9bea23228f006912f9709eb9c1d94bd587cf2963c37ffdd38511"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/de0a0ebebffd13658c4ede56d5dcd9a14b27c968b5073b5fd144657987ea4944",
+      "bytes": 2761,
+      "mode": 420,
+      "sha256": "de0a0ebebffd13658c4ede56d5dcd9a14b27c968b5073b5fd144657987ea4944",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/de0a0ebebffd13658c4ede56d5dcd9a14b27c968b5073b5fd144657987ea4944"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/e2df168c4d451f2123fbd070b276d6417725acba051fcd4eb28d51c344076376",
+      "bytes": 4662,
+      "mode": 420,
+      "sha256": "e2df168c4d451f2123fbd070b276d6417725acba051fcd4eb28d51c344076376",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/e2df168c4d451f2123fbd070b276d6417725acba051fcd4eb28d51c344076376"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d",
+      "bytes": 51223,
+      "mode": 420,
+      "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/556a6d61020c262cfd0df1bf3fa3e582b0d1848e236cfc3daa9440a0c48b8510",
+      "bytes": 3099,
+      "mode": 420,
+      "sha256": "556a6d61020c262cfd0df1bf3fa3e582b0d1848e236cfc3daa9440a0c48b8510",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/556a6d61020c262cfd0df1bf3fa3e582b0d1848e236cfc3daa9440a0c48b8510"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d",
+      "bytes": 14308,
+      "mode": 420,
+      "sha256": "0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b",
+      "bytes": 13216,
+      "mode": 420,
+      "sha256": "258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85",
+      "bytes": 1383,
+      "mode": 420,
+      "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/81a2fd0f8d2c892fa0c170316458c17ac2e2e350adf1777e2c940ae99e7d9a56",
+      "bytes": 3709,
+      "mode": 420,
+      "sha256": "81a2fd0f8d2c892fa0c170316458c17ac2e2e350adf1777e2c940ae99e7d9a56",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/81a2fd0f8d2c892fa0c170316458c17ac2e2e350adf1777e2c940ae99e7d9a56"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/163a342a112e3c6fd6e7c5345cd6654febebca1e1d2db879704b9e966d91ef7b",
+      "bytes": 3669,
+      "mode": 420,
+      "sha256": "163a342a112e3c6fd6e7c5345cd6654febebca1e1d2db879704b9e966d91ef7b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/163a342a112e3c6fd6e7c5345cd6654febebca1e1d2db879704b9e966d91ef7b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f",
+      "bytes": 3642,
+      "mode": 420,
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+      "bytes": 59716,
+      "mode": 420,
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/67a8aa8fb418345d8a990d97f623c9a3cb907662f7549180d63a3c328d8878b4",
+      "bytes": 7090,
+      "mode": 420,
+      "sha256": "67a8aa8fb418345d8a990d97f623c9a3cb907662f7549180d63a3c328d8878b4",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/67a8aa8fb418345d8a990d97f623c9a3cb907662f7549180d63a3c328d8878b4"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058",
+      "bytes": 32756,
+      "mode": 420,
+      "sha256": "37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322",
+      "bytes": 16742,
+      "mode": 420,
+      "sha256": "12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4",
+      "bytes": 17398,
+      "mode": 420,
+      "sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7",
+      "bytes": 3693,
+      "mode": 420,
+      "sha256": "e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7",
+      "bytes": 3777,
+      "mode": 420,
+      "sha256": "008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242",
+      "bytes": 961,
+      "mode": 420,
+      "sha256": "99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/1a1571cffaa1df7f078cf082dd35b77bfb86e7ab4e6bfd0c139d59f8f30c9b7b",
+      "bytes": 1317,
+      "mode": 420,
+      "sha256": "1a1571cffaa1df7f078cf082dd35b77bfb86e7ab4e6bfd0c139d59f8f30c9b7b",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/1a1571cffaa1df7f078cf082dd35b77bfb86e7ab4e6bfd0c139d59f8f30c9b7b"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+      "bytes": 15145652,
+      "mode": 420,
+      "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "bytes": 15144781,
+      "mode": 420,
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6",
+      "bytes": 73534,
+      "mode": 420,
+      "sha256": "6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5",
+      "bytes": 694,
+      "mode": 420,
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
+      "bytes": 8889,
+      "mode": 420,
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf",
+      "bytes": 1107,
+      "mode": 420,
+      "sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/180799742e76a96b2f9f12982b68051b4516fda142b2b6789145bfdb70301e24",
+      "bytes": 39502,
+      "mode": 420,
+      "sha256": "180799742e76a96b2f9f12982b68051b4516fda142b2b6789145bfdb70301e24",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/180799742e76a96b2f9f12982b68051b4516fda142b2b6789145bfdb70301e24"
+    },
+    {
+      "archive_member": "fixtures/retired-v18-graph-fixture-v4/88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7",
+      "bytes": 31216,
+      "mode": 420,
+      "sha256": "88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7",
+      "source_path": "Q/runtime99-controller-allowlist-v21/retired-v18-fixture-bodies-v1/88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7"
+    },
+    {
+      "archive_member": "controls/source-path-inventory-v4.json",
+      "bytes": 840,
+      "mode": 420,
+      "sha256": "ccdb3a8eec8c02dc2c55c689dc48417a25c9112cf63835f3c87a3a88062a6d04",
+      "source_path": "<generated-inventory>"
+    },
+    {
+      "archive_member": "controls/runtime99-source-delta-control-v4.json",
+      "bytes": 3389,
+      "mode": 420,
+      "sha256": "f0522147ab95a92286d55b02b6be2250e73dcc0e5bafbbe1c68260d37774e1c4",
+      "source_path": "<generated-control>"
+    }
+  ],
+  "raw_bytes": 64396928,
+  "schema": "runtime99-source-delta-v4-candidate-local-audit",
+  "status": "ALL_ARCHIVE_MEMBERS_HASHED_AND_MODE_VERIFIED"
+}

@@ -1,0 +1,117 @@
+{
+  "archive": {
+    "bytes": 12631397,
+    "path": "runtime99-source-delta-v4-candidate.tar.gz",
+    "sha256": "35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-runtime99-controller-allowlist-v21",
+  "control": {
+    "build_candidate_published": true,
+    "campaign_admission": false,
+    "campaign_id": "lambda-granular-v3-runtime99-controller-allowlist-v21",
+    "canonical_build_manifest": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+    },
+    "canonical_freeze": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "rows": 46004,
+      "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+    },
+    "deployment_authorized": false,
+    "exact_changed_paths": [
+      "python/readiness_cell_cap_extension.py",
+      "python/runtime99_controller_bridge.py",
+      "tests/test_runtime99_controller_bridge.py"
+    ],
+    "fresh_native_build_performed": false,
+    "full_qualification_claim": false,
+    "historical_fixture_members": 57,
+    "historical_fixture_physical_unique_bytes": 46044153,
+    "historical_fixture_unique_bodies": 53,
+    "lambda_invoked": false,
+    "network_or_reserve_access": false,
+    "preflight": {
+      "bytes": 29554,
+      "path": "Q/runtime99-controller-allowlist-v21/public-preflight-actual-replay-v1.json",
+      "sha256": "d12c05659bc2c96c04f8d12259bf94b44df5e68a4492ff3eb65143877405f28c"
+    },
+    "publication_result": {
+      "bytes": 24139,
+      "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/runtime99-native-build-rekey-publication.json",
+      "sha256": "667ad51ab30c076890a0044aabfa6f8e045fa6d35242059bcb5a26c7b2a0c495"
+    },
+    "publication_terminal": {
+      "bytes": 18553,
+      "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json",
+      "sha256": "ec95237fb9d408eaae4d2a60fca90d624b6f06d543f6c457a2e22a8a5b3510c0"
+    },
+    "published_build_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "publication_candidate_path": "Q/runtime99-controller-allowlist-v21/postfreeze-build-candidate-v1.json",
+      "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+    },
+    "schema": "runtime99-source-delta-control-v4-candidate",
+    "schema_version": 4,
+    "scientific_qualification_reuse": false,
+    "source_candidate": {
+      "bytes": 14213,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+      "sha256": "e2abcca7eb30ec474e8463ac77c82def2cdf34d7b99d417f79c5c402fe92299c"
+    },
+    "source_review": {
+      "bytes": 13125,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+      "sha256": "6159511ba4da0e81a103a782e07f5af83d8ddf99040c25d98543d56a57e74c33"
+    },
+    "status": "LOCAL_DELTA_INPUTS_VALIDATED_UNPUBLISHED_PENDING_ROOT_REVIEW",
+    "strict_proof_ref_count": 35,
+    "strict_refs_added": [],
+    "strict_refs_added_as_bodies": 0,
+    "strict_refs_covered_by_base_fixture_or_members": 35,
+    "strict_transition_proof": {
+      "bytes": 18920,
+      "path": "Q/runtime99-controller-allowlist-v21/strict-source-transition-result-v1.json",
+      "sha256": "47b7946f909fb6983ddeb8925d822df89526873df395631b1cb4ffb47be3774c"
+    },
+    "v18_remote_closure": {
+      "bytes": 22485,
+      "full_get_verified": true,
+      "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v4.json",
+      "sha256": "5fb4f118e1285911e7be559ce786ed0ab46b9c0cc63a0e0425c614944e4b7667"
+    }
+  },
+  "deployment_authorized": false,
+  "full_qualification_claim": false,
+  "inventory": {
+    "campaign_id": "lambda-granular-v3-runtime99-controller-allowlist-v21",
+    "exact_changed_paths": [
+      "python/readiness_cell_cap_extension.py",
+      "python/runtime99_controller_bridge.py",
+      "tests/test_runtime99_controller_bridge.py"
+    ],
+    "fixture_logical_bytes": 46100439,
+    "fixture_manifest_sha256": "c57f657d756daa15055f24798e9e08959694f41ab9c34aa9ea09173b3c38731e",
+    "fixture_member_count": 57,
+    "fixture_physical_unique_bytes": 46044153,
+    "fixture_unique_body_count": 53,
+    "schema": "runtime99-source-delta-v4-source-inventory",
+    "source_freeze": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "rows": 46004,
+      "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+    },
+    "v18_parent_freeze_sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+  },
+  "local_audit_sha256": "0d5187071cdaf38e28ebae241b7186e029fc7fea6baec7e54e7d43d019b73f78",
+  "member_count": 80,
+  "raw_bytes": 64396928,
+  "schema": "runtime99-source-delta-v4-candidate-manifest",
+  "schema_version": 4,
+  "status": "LOCAL_ONLY_UNPUBLISHED_CANDIDATE_NOT_ADMISSION"
+}

@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "bytes": 12631397,
+    "path": "runtime99-source-delta-v4-candidate.tar.gz",
+    "sha256": "35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-runtime99-controller-allowlist-v21",
+  "deployment_authorized": false,
+  "full_qualification_claim": false,
+  "local_audit": {
+    "bytes": 30867,
+    "path": "local-audit-v4-candidate.json",
+    "sha256": "0d5187071cdaf38e28ebae241b7186e029fc7fea6baec7e54e7d43d019b73f78"
+  },
+  "manifest": {
+    "bytes": 5100,
+    "path": "manifest-v4-candidate.json",
+    "sha256": "a5ab0337aeebde816010de93b3f48c04179d9ea31b568576a083632b72b70597"
+  },
+  "schema": "runtime99-source-delta-v4-candidate-descriptor",
+  "schema_version": 4,
+  "status": "LOCAL_ONLY_UNPUBLISHED_CANDIDATE_NOT_ADMISSION"
+}
