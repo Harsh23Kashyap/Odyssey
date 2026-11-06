@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import os,importlib.util; from pathlib import Path; root=Path.cwd().resolve(); dpath=root/\"evidence/qualification/current-output-w-registered-qualification-v11/qualification_driver_v1.py\"; s=importlib.util.spec_from_file_location(\"wqv11\",dpath); d=importlib.util.module_from_spec(s); s.loader.exec_module(d); d.platform.system=lambda:\"Linux\"; d.platform.machine=lambda:\"x86_64\"; os.environ.update({\"GITHUB_EVENT_NAME\":\"workflow_dispatch\",\"GITHUB_REF\":\"refs/heads/codex/lambda-granular-v3-r10\"}); c=root/\"evidence/qualification/current-output-w-registered-qualification-v11/qualification-inputs-v1.json\"; r=root/\"evidence/qualification/current-output-w-registered-qualification-v11/root-review-v1.json\"; result=d.preflight(root,c,r,d.digest(r),Path(\".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml\")); print(\"V11_REVIEWED_PREFLIGHT_PASS\",result[\"workflow_ref\"][\"sha256\"],result[\"runner_patch_method\"])"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794004020811529000,
+  "status": "STARTED"
+}

@@ -1,0 +1,22 @@
+{
+  "action_id": "f31820ad374349929383eaef35eb4793",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/current-output-w-registered-qualification-v11",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794003724845313000,
+  "status": "STARTED",
+  "why": "Run complete isolated v11 candidate suite, including the exact barrier function extracted from the patched pinned runner; no dispatch or qualification"
+}

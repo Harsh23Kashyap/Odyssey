@@ -1,0 +1,76 @@
+{
+  "aws_called": false,
+  "base_fixture_runner_sha256": "649c21222722d5c36294ed972dcbab445c259a38b09a714482a11c9bb62a3a7f",
+  "build_artifact": {
+    "bytes": 265828432,
+    "created_at": "2026-11-06T19:34:14Z",
+    "expired": false,
+    "expires_at": "2026-11-13T19:34:10Z",
+    "head_sha": "183e8f400d7b5b656030d70a8d8063fe9d73bc3a",
+    "id": 13534598697,
+    "name": "current-output-w-build-42274009589",
+    "run_id": 42274009589,
+    "sha256": "88e3e95d70ec4978c75186416d6b74eec2aa094768da979d8b2eddcdc5a249dd"
+  },
+  "candidate_files": [
+    {
+      "bytes": 33266,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/qualification_driver_v1.py",
+      "sha256": "d70274c5235640a0617109326aa166a56dd599f7cc62b27c233827bc5aef877f"
+    },
+    {
+      "bytes": 4310,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/test_fixture_plan_reconstruction_v1.py",
+      "sha256": "40e2672e296893c835e942628d864a043c19c20d57b50290f432c3d7991db508"
+    },
+    {
+      "bytes": 10018,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/test_handoff_layout_v1.py",
+      "sha256": "978ae1476ecd81caa9cfb482070757f5f55612e8793f6e65dde440df8485fd2f"
+    },
+    {
+      "bytes": 5107,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/test_runtime_next_barrier_v1.py",
+      "sha256": "d95ad9d4335a28b964331f817f1c883972af4fbe3b15ebb974aff2a5f26be14d"
+    },
+    {
+      "bytes": 8736,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+    },
+    {
+      "bytes": 7136,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/test_tls_fixture_v1.py",
+      "sha256": "8ac41782ec508d9849954c71f9a326b1940f3111583640ff472856112b4ab9dd"
+    },
+    {
+      "bytes": 4671,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v11/workflow-candidate-v1.yml",
+      "sha256": "07acb40188662b795e8482515590b2fe6cd53706532a633dab23f15ad49cf172"
+    }
+  ],
+  "contract_sha256": "7bf956356cce89b6e26754fa25e8d3e796f291ec6cb0b06407f364ac76cb3dc8",
+  "created_utc": "2026-11-06T22:24:43.116929+00:00",
+  "deployment": false,
+  "document_role": "ROOT_ISSUED_REVIEW",
+  "driver_sha256": "d70274c5235640a0617109326aa166a56dd599f7cc62b27c233827bc5aef877f",
+  "fixture_matrix_sha256": "5f34a2fb40605bb8ef48ee46a1dcb49dd49a1f27bab12e1ea1078ea34f87a70e",
+  "lambda_invoked": false,
+  "matrix_negative_cases": 5,
+  "matrix_positive_cases": 6,
+  "native_rebuild": false,
+  "protocol_source": "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html",
+  "protocol_source_checked_utc_date": "2026-11-06",
+  "registered_workflow_id": 409489632,
+  "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
+  "review_scope": "Root reviewed exact injected Next barrier and tests executing that same injected function. Runtime and extension must both request their next events before each local invocation is released. All eleven ordered barrier receipts must pass. Same worker/helper processes, original native artifact and six-positive/five-negative matrix, TLS verification and resource limits retained. No native rebuild, AWS call, Lambda invocation or scientific performance claim.",
+  "root_test_action": "4b8755308d88470b898751be9600418b",
+  "runner_patch_method": "TLS_CA_ISSUED_SEPARATE_SERVER_LEAF_V1_PLUS_RUNTIME_EXTENSION_NEXT_BARRIER_V1",
+  "schema": "current-output-w-tls-qualification-root-review-v1",
+  "source_build_contract_sha256": "86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce",
+  "source_build_review_sha256": "47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a",
+  "status": "ROOT_REVIEWED_W_TLS_FIX_QUALIFICATION_ONLY",
+  "supersedes_review_sha256": "f18d7d22c2cfbcf54d43775c309f08f124633fb760fa2e53f88805559ee92733",
+  "tls_helper_sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b",
+  "workflow_sha256": "07acb40188662b795e8482515590b2fe6cd53706532a633dab23f15ad49cf172"
+}

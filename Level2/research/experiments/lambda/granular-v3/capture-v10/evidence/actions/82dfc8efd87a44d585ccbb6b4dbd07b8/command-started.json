@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/ruff",
+    "check",
+    "--select",
+    "F821",
+    "evidence/qualification/current-output-w-registered-qualification-v11/qualification_driver_v1.py",
+    "evidence/qualification/current-output-w-registered-qualification-v11/test_runtime_next_barrier_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794003810151323000,
+  "status": "STARTED"
+}

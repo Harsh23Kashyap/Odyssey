@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/current-output-w-registered-qualification-v11",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1794003725253396000,
+  "exit_code": 0,
+  "stderr_sha256": "c41b0ed56768485c4dff2a78c0d464d21b33c13243c322c9f7ae4e6f8bfc19e1",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
