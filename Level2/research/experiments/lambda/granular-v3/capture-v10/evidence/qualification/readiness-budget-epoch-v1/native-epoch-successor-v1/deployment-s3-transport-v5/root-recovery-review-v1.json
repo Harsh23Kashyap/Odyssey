@@ -1,0 +1,15 @@
+{
+  "lambda_invocation_authorized": false,
+  "plan_action": "2c188f12d359430fb6965828a8327926",
+  "plan_sha256": "dbfbeb86896bda499f9ad58ee413e1034e3bb46b83f02cdc85f240564d9c069a",
+  "scope": "Adopt only exact actual published CreateFunction responses after live qualified config, tags and layer checks; no version enumeration or create/update/invoke.",
+  "script_sha256": "cba4cf4fc708c3fa80f83a14db91a6cbd1bbe405da733695811029b1a7a5046f",
+  "source_create_action": "1e25e5c24c1a4d7383f0c5a44aac864b",
+  "status": "ROOT_APPROVED_PUBLISHED_CREATE_RESPONSE_ADOPTION",
+  "versions": [
+    "1",
+    "1",
+    "1",
+    "1"
+  ]
+}

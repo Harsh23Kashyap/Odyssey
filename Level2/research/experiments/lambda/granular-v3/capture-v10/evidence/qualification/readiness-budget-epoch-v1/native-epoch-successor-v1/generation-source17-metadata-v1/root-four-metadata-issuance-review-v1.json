@@ -1,0 +1,10 @@
+{
+  "budget_limits_changed": false,
+  "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+  "independent_fresh_derivation_action": "ac11fc9de6e74f1388e15cd34a34ac63",
+  "lambda_invocation_authorized": false,
+  "proposal_sha256": "3a85dd010fb869fb7458a651132bc45f182cf972a72e1e67c2e138a003c4a941",
+  "scope": "Exactly four source17 native-readiness/restart documents; preserve all13 prior bodies and all81 settled charges, original normal438 and cap v1/v2 bytes; full real graph validation required.",
+  "script_sha256": "67f422deac9306cb27a40cd65fd83ea7d4d52caa20edcb2132becaa38399d5a1",
+  "status": "ROOT_APPROVED_EXACT_SOURCE17_METADATA_ISSUANCE"
+}

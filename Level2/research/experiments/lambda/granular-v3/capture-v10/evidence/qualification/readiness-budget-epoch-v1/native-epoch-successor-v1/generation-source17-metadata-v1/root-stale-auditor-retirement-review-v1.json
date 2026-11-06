@@ -1,0 +1,9 @@
+{
+  "issued_graph_action": "32bac8748c9c45e0a9ad56d651bf59f7",
+  "lambda_invocation_authorized": false,
+  "plan_action": "f64be221ba774eb39e2b246e149a93fe",
+  "plan_sha256": "3ce4d114a9b857bc6c11a552fc7929e26962b72d15d6d597973a1a8c3f8e97b0",
+  "scope": "Preserve exact old551 activation in content-addressed history and remove only stale selector; frozen policy unchanged, one eligible current seed required for new activation, no charge refunds.",
+  "script_sha256": "5f9bc2165f8f7581754193e802d9ec797b8a23bb59720aa7ef798bb5a252f478",
+  "status": "ROOT_APPROVED_STALE_ACTIVATION_RETIREMENT_FOR_CURRENT_LOCAL_BOOTSTRAP"
+}

@@ -1,0 +1,11 @@
+{
+  "create_exact_functions_authorized": true,
+  "lambda_invocation_authorized": false,
+  "layer_verification_action": "ee7f1a6bbb76461d9ad6eebf68b950cd",
+  "offline_tests_action": "ec4dfd8f0c5e448183ffa4c5c387fc7f",
+  "plan_action": "11917c22ddb44137a4fb1d1fccb22982",
+  "plan_sha256": "2fa3c22d1607651cac284fcab09c9b3ec93bb24566d9dfff0c176f94c081cfcc",
+  "script_sha256": "2aadaa31b1e40004b36272e421f2e1198ececdf0c81b061b69b340e0457412be",
+  "source_archive_full_get_action": "c9d27bf6369e44f5a6b4675d2edbbae9",
+  "status": "ROOT_APPROVED_S3_CREATE_TRANSPORT_ONLY"
+}

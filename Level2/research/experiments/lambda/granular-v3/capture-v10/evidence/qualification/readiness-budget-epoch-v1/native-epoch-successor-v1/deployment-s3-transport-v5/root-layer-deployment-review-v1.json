@@ -1,0 +1,15 @@
+{
+  "account": "356764711652",
+  "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "driver_sha256": "7c09aed62589f0be3226d51551aebdb0d9cecb4a0c01f007ad23e1124328b2e8",
+  "expected_layer_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry",
+  "functions_creation_authorized": false,
+  "lambda_invocation_authorized": false,
+  "layer_publication_or_verified_adoption_authorized": true,
+  "local_preflight_action": "ebdcbc6da5af4bb484c2e5dde04d0bab",
+  "region": "us-west-1",
+  "source_archive_full_readback_action": "c9d27bf6369e44f5a6b4675d2edbbae9",
+  "source_archive_proof_sha256": "7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997",
+  "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "status": "ROOT_APPROVED_EXACT_SOURCE17_LAYER_DEPLOYMENT_ONLY"
+}
