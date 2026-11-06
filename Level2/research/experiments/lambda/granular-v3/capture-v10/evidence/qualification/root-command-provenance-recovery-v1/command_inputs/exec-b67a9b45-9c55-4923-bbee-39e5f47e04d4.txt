@@ -1,0 +1,9 @@
+/bin/zsh -lc "python3 -B - <<'PY'
+from pathlib import Path
+import sys
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+tool=r/'Q/source-seventeen-freeze-rekey-v1/publish_source17_build.py'
+def work(d):
+ assert actions.digest(tool)=='be298df8cd0a3996d37af6a98a80fcaf34eccd8a6cca2082effcc9e412fb97da';p=tool.with_name('root-build-publication-review-v1.json');actions.atomic_create_json(p,{'status':'ROOT_REVIEWED_SOURCE17_BUILD_PUBLICATION','publisher_ref':actions.artifact(tool,r),'source_sha256':'99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084','parent_build_sha256':'e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb','successor_build_sha256':'2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b','authority_sha256':'f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4','read_only_prepare_action':'7288bc81ad0c48039e9e1ac95d3e1657','source_review_action':'0e4d1f0c100548138675a5c214b69666','native_recompiled':False,'deployment_authorized':False,'query_dispatch_authorized':False});return {'artifact_paths':[p]}
+x=actions.run_action(r,'review-source17-exact-build-publication',['approve-only-verified-three-field-native-rekey'],work,inputs=[tool],why='Publish the already-verified2731build bytes from immutableE2, retain prior manifest history, and require post-write full source gate before marking build; no cloud operation');print(x['action_id'],x['status'])
+PY"

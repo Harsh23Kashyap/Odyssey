@@ -1,0 +1,15 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,json,hashlib
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+b=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5';doc=json.loads((r/'evidence/actions/2c188f12d359430fb6965828a8327926/command.stdout.log').read_text())
+def issue(d):
+ assert doc['status']=='PUBLISHED_CREATION_RESPONSE_ADOPTION_PLAN_NO_AWS' and len(doc['functions'])==4
+ for item in doc['functions']:
+  assert item['version']=='1'
+  for key in ['create_response','qualified_verification']:
+   row=item[key];p=r/row['path'];assert p.stat().st_size==row['bytes'] and actions.digest(p)==row['sha256']
+ s=b/'recover_published_receipts.py';assert actions.digest(s)=='cba4cf4fc708c3fa80f83a14db91a6cbd1bbe405da733695811029b1a7a5046f'
+ p=b/'root-recovery-review-v1.json';actions.atomic_create_json(p,{'status':'ROOT_APPROVED_PUBLISHED_CREATE_RESPONSE_ADOPTION','script_sha256':actions.digest(s),'plan_sha256':hashlib.sha256(json.dumps(doc,sort_keys=True,separators=(',',':')).encode()).hexdigest(),'lambda_invocation_authorized':False,'source_create_action':'1e25e5c24c1a4d7383f0c5a44aac864b','plan_action':'2c188f12d359430fb6965828a8327926','versions':['1']*4,'scope':'Adopt only exact actual published CreateFunction responses after live qualified config, tags and layer checks; no version enumeration or create/update/invoke.'});return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'source17-actual-published-response-adoption-review',['root review actual four version1 receipts'],issue,why='Record exact immutable creation-response provenance and expected live checks before canonical receipt adoption'))
+PY"

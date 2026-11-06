@@ -1,0 +1,7 @@
+/bin/zsh -lc "python3 -B - <<'PY'
+from pathlib import Path
+import json,sys
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+tool=r/'Q/source-seventeen-active-installer-v1/install_active_source17_v3.py';p=tool.with_name('root-install-decision-approved-v3.json');ref=actions.artifact(p,r);argv=[sys.executable,'-B',str(tool),'--decision-ref',json.dumps(ref,separators=(',',':'))]
+x=actions.run_action(r,'source17-install-dry-run',argv,lambda d:(actions.subprocess_checked(argv,r,d),{})[1],inputs=[tool,p],why='Validate final issued authority, all17 exact source rows and unchanged active81-settled state before any source replacement');print(x['action_id'],x['status'])
+PY"

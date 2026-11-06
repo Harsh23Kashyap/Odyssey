@@ -1,0 +1,9 @@
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import difflib,json,sys
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+p=r/'Q/source-seventeen-checker-bridge-v1/hosted_native_adoption_candidate_v6.py';old=r/'python/hosted_native_adoption/hosted_native_adoption_candidate.py';diff=p.with_suffix('.diff')
+def work(d):
+ assert actions.digest(p)=='62cb3b052abfde5e9ad4b75ecd4e8c42fbef751e284fbb518c2b6b83ebd0888f';actual=''.join(difflib.unified_diff(old.read_text().splitlines(True),p.read_text().splitlines(True),fromfile='canonical-v5',tofile='inactive-v6'));assert actual==diff.read_text();q=d/'root-checker-composition-review.json';actions.atomic_create_json(q,{'status':'ROOT_REVIEWED_FOR_STAGED_SOURCE17_COMPOSITION_ONLY','candidate':actions.artifact(p,r),'diff':actions.artifact(diff,r),'reviewed_changes':['v6 authority and cumulative17 scope','actual incremental subset and cumulative composition','immutable source16 replay before future freeze','model protocol archived-before check from cumulative map'],'actual_parent_config_identity_crosschecked':'7b and34dd config/model-protocol.json both10989B/6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9','focused_test_action':'8d34125d5a5d4477bb641a56fe2ff5f7','focused_parent_proof_mocked':True,'canonical_full_verification_required':True,'install_authorized':False,'deployment_authorized':False});return {'artifact_paths':[q]}
+x=actions.run_action(r,'root-review-source17-prefreeze-checker',['review-actual-exact-diff-and-parent-config'],work,inputs=[p,old,diff],why='Approve finite staged checker composition after direct diff and real predecessor config identity review, without claiming native qualification or deployment');print(x['action_id'],x['status'])
+PY"

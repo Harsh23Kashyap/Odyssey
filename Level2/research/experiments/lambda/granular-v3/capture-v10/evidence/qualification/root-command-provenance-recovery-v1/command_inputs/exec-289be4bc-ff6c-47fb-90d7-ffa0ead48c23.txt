@@ -1,0 +1,17 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,subprocess,re
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+repo=r.parents[5]
+rels=['evidence/source/freeze.json','evidence/build/manifest.json','evidence/gates/build.json','evidence/gates/freeze-source.json','evidence/gates/verify-local.json','Q/source-seventeen-delta-v1/composite-remote-closure-v10.json','Q/source-seventeen-delta-v1/finalize_remote_closure_v10.py','Q/source-seventeen-delta-v1/control-packet-v1/packet-descriptor-v9.json','Q/source-seventeen-delta-v1/control-packet-v1/s3-full-readback-packet-descriptor-v9.json','Q/source-seventeen-delta-v1/control-packet-v1/manifest-v9.json','Q/source-seventeen-delta-v1/control-packet-v1/local-member-audit-v9.json']
+files=[r/x for x in rels]+[r.parent/'ENGINEERING-JOURNAL.md',r.parents[4]/'reports/study-guide/edinburgh-study-guide.html']
+def save(d):
+ assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=repo,text=True).strip()
+ for p in files:
+  raw=p.read_bytes();assert not re.search(rb'(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)',raw),str(p)
+ subprocess.run(['git','add','-f','--',*[str(p.relative_to(repo)) for p in files]],cwd=repo,check=True)
+ subprocess.run(['git','diff','--cached','--check'],cwd=repo,check=True)
+ subprocess.run(['git','-c','core.editor=true','commit','-m','Archive the verified source17 build and research checkpoint','-m','Save exact source/build identities and full S3 read-back proof. Update the journal and study account with completed verification, preserved failures and the remaining fresh qualification. No model-result or campaign-completion claim.'],cwd=repo,check=True)
+ q=d/'commit.json';actions.atomic_create_json(q,{'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),'file_count':len(files),'raw_trace_or_binary_committed':False});return {'artifact_paths':[str(q)]}
+print(actions.run_action(r,'source17-archive-documentation-commit',['commit exact source17 archive proof and journal checkpoint'],save,why='Preserve reproducible source/build and verified remote archive identities with the canonical engineering explanation'))
+PY"

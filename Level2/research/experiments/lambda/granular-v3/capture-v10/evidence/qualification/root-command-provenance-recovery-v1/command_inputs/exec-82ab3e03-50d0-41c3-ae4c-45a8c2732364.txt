@@ -1,0 +1,23 @@
+/bin/zsh -lc "python3 -B - <<'PY'
+from pathlib import Path
+import sys,json,re,os
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+cand=r/'Q/source-seventeen-canonical-test-correction-v1/test_readiness_budget_epoch_admission.py';test=r/'tests/test_readiness_budget_epoch_admission.py';gate=r/'python/current_native_qualification_transition.py';authority=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json'
+def work(d):
+ with actions.campaign_lock(r):
+  assert actions.digest(cand)=='05d5e62d60a973b7b383ed399b3a7472d994fbc3cd2e456115d9ec6e86497514';oldauthority=authority.read_bytes();assert actions.hashlib.sha256(oldauthority).hexdigest()=='5a1bb7e6a85b4c105ac5a01a4dc811328241f386a860771cbe898675fcff629a';doc=json.loads(oldauthority);beforetest=actions.artifact(test,r);after={'bytes':cand.stat().st_size,'sha256':actions.digest(cand)}
+  for table in ['readiness_epoch_controller_patches','cumulative_controller_patches']:
+   assert doc[table]['tests/test_readiness_budget_epoch_admission.py']['after']=={k:beforetest[k]for k in ['bytes','sha256']};doc[table]['tests/test_readiness_budget_epoch_admission.py']['after']=after
+  newauthority=actions.json_bytes(doc);newsha=actions.hashlib.sha256(newauthority).hexdigest();oldgate=gate.read_bytes();newgate,n=re.subn(rb'"'^AUTHORITY_SHA256="5a1bb7e6a85b4c105ac5a01a4dc811328241f386a860771cbe898675fcff629a"$'"',('AUTHORITY_SHA256=\"'+newsha+'\"').encode(),oldgate,flags=re.M);assert n==1 and len(newgate)==len(oldgate)
+  pins=json.loads((r/'python/model_production_adapter/runtime/adapter-pins.json').read_bytes());assert 'python/current_native_qualification_transition.py'not in pins and 'tests/test_readiness_budget_epoch_admission.py'not in pins
+  for rel,h in pins.items():assert actions.digest(r/rel)==h
+  saved=[]
+  for name,raw in [('prior-authority-v6.json',oldauthority),('prior-gate.py',oldgate),('prior-test.py',test.read_bytes())]:
+   p=d/'preserved-unfrozen-before'/name;actions.atomic_create(p,raw);saved.append(p)
+  # No source17 freeze/build/deployment exists: preserve this failed local-test revision,
+  # then replace only the test and its exact authority binding while all dispatch remains blocked.
+  for path,raw in [(authority,newauthority),(test,cand.read_bytes()),(gate,newgate)]:
+   temporary=path.with_name(path.name+'.root-test-correction-'+d.name+'.tmp');actions.atomic_create(temporary,raw);os.replace(temporary,path);fd=os.open(path.parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+  assert actions.digest(authority)==newsha and actions.digest(test)==after['sha256'];out=d/'unfrozen-test-correction-applied.json';actions.atomic_create_json(out,{'status':'TWO_OBSOLETE_CAP7_TEST_EXPECTATIONS_CORRECTED_TO_APPROVED_CAP9','failed_verify_action':'bdd499a3c3bd436ca98ff017b5f0d7d0','tests_run':778,'previous_failures':2,'focused_corrected_tests_passed_action':'2c092af2b0c644ca9ed55abd862cd0b8','authority_before_sha256':'5a1bb7e6a85b4c105ac5a01a4dc811328241f386a860771cbe898675fcff629a','authority_after_ref':actions.artifact(authority,r),'test_after_ref':actions.artifact(test,r),'gate_after_ref':actions.artifact(gate,r),'production_logic_changed':False,'native_binary_changed':False,'all47_adapter_pins_unchanged':True,'cap_metadata_unchanged':True,'attempt_allowances_unchanged':True,'source17_still_unfrozen':True,'query_authorized':False,'full_canonical_verify_required':True});return {'artifact_paths':[*saved,out,authority,test,gate],'new_authority_sha256':newsha}
+x=actions.run_action(r,'apply-reviewed-unfrozen-source17-test-correction',['correct-actual-active-owner-cap-expectations-and-exact-source-binding'],work,inputs=[cand,test,gate,authority],why='Preserve the failed unfrozen revision and correct only two obsolete expected-cap assertions; update exact authority/test hash and gate pin without changing production logic, native bytes, metadata or budgets');print(x['action_id'],x['status'],x['result'])
+PY"

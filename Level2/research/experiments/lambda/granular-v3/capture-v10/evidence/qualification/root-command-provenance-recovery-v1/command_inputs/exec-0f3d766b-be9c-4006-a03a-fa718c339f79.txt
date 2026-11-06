@@ -1,0 +1,18 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import json,sys,hashlib
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+base=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5';plan=json.loads((r/'evidence/actions/11917c22ddb44137a4fb1d1fccb22982/command.stdout.log').read_text())
+def review(d):
+ assert plan['status']=='S3_CREATE_FUNCTION_TRANSPORT_PLAN_NO_AWS' and plan['source_mutated'] is False and plan['benchmark_queries'] is False
+ assert plan['source_freeze_sha256']=='99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084' and plan['build_manifest_sha256']=='2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b'
+ assert [x['MemorySize'] for x in plan['functions']]==[1769,3072,6144,10240]
+ for x in plan['functions']:
+  assert x['FunctionName']=='harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m'+str(x['MemorySize'])
+  assert x['Role']=='arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh'
+  assert x['Layers']==[plan['layer']['arn']] and x['Runtime']=='provided.al2023' and x['Architectures']==['x86_64'] and x['Timeout']==900 and x['EphemeralStorage']=={'Size':10240}
+ script=base/'s3_create_transport.py';assert actions.digest(script)=='2aadaa31b1e40004b36272e421f2e1198ececdf0c81b061b69b340e0457412be'
+ p=base/'root-create-review-v1.json';actions.atomic_create_json(p,{'status':'ROOT_APPROVED_S3_CREATE_TRANSPORT_ONLY','script_sha256':actions.digest(script),'plan_sha256':hashlib.sha256(json.dumps(plan,sort_keys=True,separators=(',',':')).encode()).hexdigest(),'lambda_invocation_authorized':False,'create_exact_functions_authorized':True,'plan_action':'11917c22ddb44137a4fb1d1fccb22982','source_archive_full_get_action':'c9d27bf6369e44f5a6b4675d2edbbae9','layer_verification_action':'ee7f1a6bbb76461d9ad6eebf68b950cd','offline_tests_action':'ec4dfd8f0c5e448183ffa4c5c387fc7f'})
+ return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'source17-four-function-create-root-review-corrected-name',['review exact canonical -m memory suffix plan'],review,why='Correct root review assertion to existing canonical -m memory suffix, preserving failed review; exact approved config and cloud code unchanged'))
+PY"

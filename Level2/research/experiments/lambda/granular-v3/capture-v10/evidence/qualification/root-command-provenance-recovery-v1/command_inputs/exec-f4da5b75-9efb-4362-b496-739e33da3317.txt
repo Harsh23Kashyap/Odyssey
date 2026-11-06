@@ -1,0 +1,16 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,json,hashlib
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+b=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1';proposal=r/'evidence/actions/a3e7140e925749928e3231563978404e/command.stdout.log';doc=json.loads(proposal.read_text())
+def review(d):
+ assert actions.digest(proposal)=='3a85dd010fb869fb7458a651132bc45f182cf972a72e1e67c2e138a003c4a941'
+ assert doc['charged_dispatches']==doc['settled_dispatches']==81 and doc['readiness_ledger_rows']==162 and doc['shared_ceiling']==231 and doc['global_ceiling']==15584 and doc['all_other_caps_unchanged'] is True
+ for row in doc['proposed_refs']:
+  raw=actions.json_bytes(doc['proposed_documents'][row['path']]);assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+ for row in doc['preserve_before_supersede']:
+  v=row['original_ref'];p=r/v['path'];assert p.stat().st_size==v['bytes'] and actions.digest(p)==v['sha256']
+ s=b/'issue_reviewed_metadata_source17.py';assert actions.digest(s)=='67f422deac9306cb27a40cd65fd83ea7d4d52caa20edcb2132becaa38399d5a1'
+ p=b/'root-four-metadata-issuance-review-v1.json';actions.atomic_create_json(p,{'status':'ROOT_APPROVED_EXACT_SOURCE17_METADATA_ISSUANCE','script_sha256':actions.digest(s),'proposal_sha256':actions.digest(proposal),'deployment_index_sha256':'ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee','lambda_invocation_authorized':False,'budget_limits_changed':False,'independent_fresh_derivation_action':'ac11fc9de6e74f1388e15cd34a34ac63','scope':'Exactly four source17 native-readiness/restart documents; preserve all13 prior bodies and all81 settled charges, original normal438 and cap v1/v2 bytes; full real graph validation required.'});return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'source17-four-metadata-root-review',['root review four exact identity-only metadata documents'],review,why='Review every proposed hash and every preserved prior body against actual new deployment index before exact metadata supersession'))
+PY"

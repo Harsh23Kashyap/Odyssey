@@ -1,0 +1,11 @@
+/bin/zsh -lc "python3 -B - <<'PY'
+from pathlib import Path
+import sys,json
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+import current_native_qualification_transition as g
+candidate=r/g.CANDIDATE_PATH;proof=r/'evidence/actions/e1d0a679914642a5ba5e575bc00dacd1/candidate-verification.json'
+def work(d):
+ with actions.campaign_lock(r):
+  verified=json.loads(proof.read_bytes());assert verified['status']=='NATIVE_QUALIFIED_READINESS_EPOCH_TRANSITION_VERIFIED_NOT_ADMISSION';doc=json.loads(candidate.read_bytes());review={'schema':'native-readiness-epoch-source-review-v1','status':'ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION','candidate_ref':actions.artifact(candidate,r),'authority_sha256':g.AUTHORITY_SHA256,'successor_freeze_ref':doc['refs']['successor_freeze'],'successor_build_ref':doc['refs']['successor_build'],'scientific_qualification_reuse':False,'campaign_admission':False,'deployment_authorized':False,'canonical_verify_action':'1111bd184ed14dd68d3484a1210513a6','freeze_action':'d0d59b33462243449824e9feb8e030c8','exact_native_rekey_plan_action':'a14b76c8f36b4ae3b4067e85dc96c679','full_candidate_validation_action':'e1d0a679914642a5ba5e575bc00dacd1'};p=r/g.REVIEW_PATH;actions.atomic_create_json(p,review);result=g.verify(r,json.loads((r/'config/telemetry-allocation-contract-v2.json').read_bytes()));out=d/'reviewed-source-transition-verification.json';actions.atomic_create_json(out,result);return {'artifact_paths':[p,out],'status':result['status'],'review_ref':actions.artifact(p,r)}
+x=actions.run_action(r,'review-and-verify-real-source17-native-transition',['root-review-frozen99a0-proposed2731'],work,inputs=[candidate,proof],why='Approve the verified controller-only source/native transition and rerun the complete reviewed gate before publishing the reused-native build; no admission or deployment');print(x['action_id'],x['status'],x['result'])
+PY"

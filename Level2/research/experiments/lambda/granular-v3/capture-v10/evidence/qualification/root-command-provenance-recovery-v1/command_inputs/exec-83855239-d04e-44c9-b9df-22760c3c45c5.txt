@@ -1,0 +1,15 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,subprocess,json
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+repo=r.parents[5]
+def finish(d):
+ staged=subprocess.check_output(['git','diff','--cached','--name-only'],cwd=repo,text=True).splitlines();assert len(staged)==15
+ check=subprocess.run(['git','diff','--cached','--check'],cwd=repo,text=True,capture_output=True)
+ expected=['Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_readiness_budget_epoch_admission.py:815: new blank line at EOF.','Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_readiness_budget_epoch_policy.py:698: new blank line at EOF.']
+ assert check.returncode==2 and check.stdout.splitlines()==expected and not check.stderr
+ subprocess.run(['git','-c','core.editor=true','commit','-m','Honor approved readiness budgets in the frozen controller','-m','Preserve the exact source transition, cap consent and direct regression tests. Canonical verification passed all 778 tests; native worker bytes remain unchanged. Retain the two frozen test files byte-for-byte, including their terminal blank lines. Fresh cloud qualification is still required.'],cwd=repo,check=True)
+ p=d/'commit.json';actions.atomic_create_json(p,{'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),'paths':staged,'whitespace_advisories':expected,'frozen_source_modified':False,'pushed':False})
+ return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'source17-scoped-commit-preserve-frozen-bytes',['git commit exact staged source17 closure'],finish,why='Preserve scientifically frozen source bytes and explicitly record the only two nonfunctional EOF whitespace advisories; no hooks bypassed'))
+PY"

@@ -1,0 +1,18 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,subprocess,re
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+repo=r.parents[5];files=[r.parent/'ENGINEERING-JOURNAL.md',r.parents[4]/'reports/study-guide/edinburgh-study-guide.html']
+def save(d):
+ assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=repo,text=True).strip()
+ for p in files:assert not re.search(rb'(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\\r?\\n[A-Za-z0-9+/=]{32,})',p.read_bytes())
+ subprocess.run(['git','add','--',*[str(x.relative_to(repo)) for x in files]],cwd=repo,check=True)
+ subprocess.run(['git','diff','--cached','--check'],cwd=repo,check=True)
+ subprocess.run(['git','-c','core.editor=true','commit','-m','Explain verified source17 deployment and fresh readiness startup'],cwd=repo,check=True)
+ branch='codex/lambda-granular-v3-r10';expected=subprocess.check_output(['git','rev-parse','origin/'+branch],cwd=repo,text=True).strip();remote=subprocess.check_output(['git','ls-remote','--heads','origin',branch],cwd=repo,text=True,timeout=30).split()[0];assert remote==expected
+ subprocess.run(['git','merge-base','--is-ancestor',remote,'HEAD'],cwd=repo,check=True)
+ subprocess.run(['git','push','origin','HEAD:refs/heads/'+branch],cwd=repo,check=True,timeout=120)
+ head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();actual=subprocess.check_output(['git','ls-remote','--heads','origin',branch],cwd=repo,text=True,timeout=30).split()[0];assert actual==head
+ p=d/'checkpoint-push.json';actions.atomic_create_json(p,{'head':head,'verified_remote':actual,'force':False,'query_success_claimed':False});return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'source17-deployment-study-journal-commit-push',['commit and push exact verified deployment checkpoint'],save,why='Keep branch, canonical journal and study sheet synchronized with actual published workers and remaining fresh readiness work'))
+PY"

@@ -1,0 +1,15 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,json
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+base=r/'Q/source-seventeen-delta-v1/control-packet-v1'
+def approve(d):
+ descriptor=base/'packet-descriptor-v9.json'; body=json.loads(descriptor.read_text())
+ assert actions.digest(descriptor)=='765c0a3864aa4bb5c0f120a9817d40a686806fda1bcf7acfcbc4c6b315575f9e'
+ assert body['archive']['bytes']==7270574 and body['source_freeze_sha256']=='99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084'
+ prior=json.loads((r/'evidence/actions/3e23ef25428842998232f2cb28b03bfb/terminal.json').read_text());assert prior['status']=='SUCCEEDED'
+ p=base/'root-s3-preservation-review-v1.json'
+ actions.atomic_create_json(p,{'status':'ROOT_APPROVED_EXACT_SOURCE17_CONTROL_PACKET_S3_PRESERVATION_ONLY','descriptor_sha256':actions.digest(descriptor),'archive':body['archive'],'manifest':body['manifest'],'independent_local_audit_action':'3e23ef25428842998232f2cb28b03bfb','preserver_path':'Q/execution-environment-closure-v1/preserve_environment_packet.py','preserver_sha256':actions.digest(r/'Q/execution-environment-closure-v1/preserve_environment_packet.py'),'source_builder_raw_cap_bytes':268435456,'source_builder_gzip_cap_bytes':67108864,'existing_controller_preserver_cap_bytes':536870912,'worker_telemetry_memory_policy_changed':False,'lambda_invocation_authorized':False,'deployment_authorized':False,'scope':'One conditional S3 object preservation and complete independent remote byte/member audit, expected account 356764711652 and us-west-1 only; inherited large archives are not downloaded again.'})
+ return {'artifact_paths':[str(p)],'status':'ROOT_REVIEW_ISSUED'}
+print(actions.run_action(r,'source17-control-packet-root-review',['root review exact source17 outer archive'],approve,why='Bind independent local audit and reviewed bounded preserver to exact source17 packet before cloud archive write'))
+PY"

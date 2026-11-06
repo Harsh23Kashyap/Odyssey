@@ -1,0 +1,13 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,json,hashlib
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+b=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/generation-source17-metadata-v1';doc=json.loads((r/'evidence/actions/f64be221ba774eb39e2b246e149a93fe/command.stdout.log').read_text())
+print(json.dumps(doc,indent=2))
+def review(d):
+ assert doc['old_activation']['sha256']=='a56f9756bc9113797d654a041c30857febe5e243c183c37901ac647f329691ac' and doc['deployment_index_sha256']=='ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee'
+ assert doc['current_first_cell_dispatches']==doc['current_other_cell_dispatches']==0 and doc['selection_if_stale_activation_retired']['eligible_seed_count']==0
+ s=b/'retire_prior_auditor_activation.py';assert actions.digest(s)=='5f9bc2165f8f7581754193e802d9ec797b8a23bb59720aa7ef798bb5a252f478'
+ p=b/'root-stale-auditor-retirement-review-v1.json';actions.atomic_create_json(p,{'status':'ROOT_APPROVED_STALE_ACTIVATION_RETIREMENT_FOR_CURRENT_LOCAL_BOOTSTRAP','script_sha256':actions.digest(s),'plan_sha256':hashlib.sha256(json.dumps(doc,sort_keys=True,separators=(',',':')).encode()).hexdigest(),'lambda_invocation_authorized':False,'plan_action':'f64be221ba774eb39e2b246e149a93fe','issued_graph_action':'32bac8748c9c45e0a9ad56d651bf59f7','scope':'Preserve exact old551 activation in content-addressed history and remove only stale selector; frozen policy unchanged, one eligible current seed required for new activation, no charge refunds.'});return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'source17-stale-auditor-retirement-root-review',['review exact old activation and new verified index'],review,why='Retire only stale generation metadata after exact archive preservation, allowing existing strict local bootstrap selector to operate'))
+PY"

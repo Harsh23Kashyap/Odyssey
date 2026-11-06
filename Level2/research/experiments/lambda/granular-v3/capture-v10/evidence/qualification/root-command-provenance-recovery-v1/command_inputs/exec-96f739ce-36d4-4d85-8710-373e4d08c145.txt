@@ -1,0 +1,16 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'))
+import actions
+def update(d):
+ p=r.parent/'ENGINEERING-JOURNAL.md'; old=p.read_text()
+ before='It changes only the three declared controller build fields and verifies actual native artifact bytes; it has not yet published the canonical build.'
+ after='It changes only the three declared controller build fields and verifies actual native artifact bytes. Canonical build publication c053a2c84ee74ee7acdbad8b82168b1e (outer receipt 06a3f7fb4f4d4fb8914694696172e7e6) is now complete; the post-publication full gate passed. Current read-only launch prerequisites also passed in action 5b8a04b461b447adbe62866573bc8410. Fresh STS verification confirms the expected account 356764711652 and IAM user harsh. No new worker deployment or query dispatch is claimed.'
+ assert before in old
+ new=old.replace(before,after,1).replace('Next dependencies are exact build publication, source/control archive closure, current launch prerequisites, fresh worker deployment and new readiness/qualification.','Next dependencies are source/control archive closure, fresh worker deployment and new readiness/qualification.',1)
+ p.write_text(new)
+ receipt=d/'journal-update.json';actions.atomic_create_json(receipt,{'journal':str(p),'before_sha256':__import__('hashlib').sha256(old.encode()).hexdigest(),'after_sha256':actions.digest(p),'build_publication_action':'c053a2c84ee74ee7acdbad8b82168b1e','launch_check_action':'5b8a04b461b447adbe62866573bc8410','new_lambda_dispatches':0})
+ return {'artifact_paths':[str(receipt)],'status':'JOURNAL_UPDATED_TO_ACTUAL_PUBLISHED_BUILD_AND_LAUNCH_CHECK'}
+print(actions.run_action(r,'source17-build-publication-journal-update',['update actual build and launch checkpoint'],update,why='Keep canonical human-facing account consistent with completed build publication and read-only launch gates'))
+PY"

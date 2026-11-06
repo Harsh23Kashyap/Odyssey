@@ -1,0 +1,31 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+from datetime import datetime,timezone
+import json,sys,hashlib,fcntl
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+b=r/'evidence/qualification/calibration-generation-restart-candidate-v1';p=b/'calibration-restart-candidate.json'
+def review(d):
+ assert actions.digest(p)=='b325a7a7e817732638adfbd3632f3603081b77f59848864b6d38207b5c8ff780';c=json.loads(p.read_text())
+ for ref in c['refs'].values():
+  q=r/ref['path'];assert q.stat().st_size==ref['bytes'] and actions.digest(q)==ref['sha256']
+ ledger=r/c['refs']['calibration_ledger']['path']
+ with ledger.open('rb')as stream:
+  fcntl.flock(stream,fcntl.LOCK_SH);lines=list(stream);fcntl.flock(stream,fcntl.LOCK_UN)
+ dispatch={};terminal={};hashes={}
+ for raw in lines:
+  assert raw.endswith(b'\\n');v=json.loads(raw);kind=v['record_type'];a=v['attempt_id']
+  if kind=='DISPATCH':assert a not in dispatch;dispatch[a]=v
+  elif kind in ['OUTCOME','RESOLUTION']:assert a not in terminal;terminal[a]=v
+  hashes[kind,a]=hashlib.sha256(raw).hexdigest()
+ assert len(dispatch)==len(terminal)==265 and set(dispatch)==set(terminal)
+ rows=c['candidate_review']['reviewed_historical_attempts'];assert len(rows)==265 and {x['attempt_id']for x in rows}==set(dispatch)
+ for v in rows:
+  a=v['attempt_id'];assert v['dispatch_line_sha256']==hashes['DISPATCH',a] and v['outcome_line_sha256']==hashes[terminal[a]['record_type'],a] and v['prior_deployment_identity']==dispatch[a].get('deployment_identity')
+  assert not dispatch[a].get('deployment_identity',{}).get('function_name','').startswith('harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75')
+ doc=dict(c['candidate_review'],status='ENGINEERING_REVIEWED_RESTART_APPROVED',reviewed_by='root',reviewed_utc=datetime.now(timezone.utc).isoformat(),rationale='All265 prior attempts remain charged and excluded from current-generation scientific cohorts; actual current source99/build2731/indexee074 verified. Approved per-cell baseline+8 and shared899/global15584 limits are unchanged.')
+ assert doc['block']=='calibration' and doc['deployment_index_sha256']=='ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee'
+ proposed=b/'root-reviewed-canonical-review-proposal-v1.json';actions.atomic_create_json(proposed,doc)
+ note=b/'root-review-v1.json';actions.atomic_create_json(note,{'schema_version':1,'campaign_id':'lambda-granular-v3-capture-r10','status':'ROOT_APPROVED_EXACT_CALIBRATION_RESTART_PROPOSAL_NOT_ISSUED','candidate_sha256':actions.digest(p),'proposed_canonical_ref':{'path':str(proposed.relative_to(r)),'bytes':proposed.stat().st_size,'sha256':actions.digest(proposed)},'all265_dispatch_and_terminal_line_hashes_checked':True,'canonical_path':'evidence/reviews/deployment-generation-restarts/calibration.json','lambda_invocation_authorized':False,'budget_limits_changed':False,'issue_only_after_live_readiness_operation_finishes':True,'real_cohort_validation_required_after_issuance':True,'fresh_budget_audit_action':'7bcbde0a3444467a953bf4fb11d62e2a'})
+ return {'artifact_paths':[str(proposed),str(note)],'status':'CALIBRATION_RESTART_REVIEWED_NOT_CANONICAL_NOT_DISPATCHED'}
+print(actions.run_action(r,'source17-calibration-restart-root-review',['verify all265 historical calibration record pairs and current identity'],review,why='Review exact historical accounting and current worker identity for future calibration without touching live readiness or issuing a query'))
+PY"

@@ -1,0 +1,25 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,json,subprocess,re
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+repo=r.parents[5]
+assert (repo/'.git').exists(),repo
+m=json.loads((r/'Q/source-seventeen-v1/canonical-final-v1/manifest.json').read_text())
+base='evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/'
+relative=m['current_delta_paths']+[base+'model-cap-batched-transition-v1/'+x for x in ['native-transition-authority-v6.json','source-transition-candidate-v6.json','source-transition-root-review-v6.json']]+['evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/'+x for x in ['candidate.json','owner-consent.json','root-review.json','activation.json']]
+files=[r/p for p in relative]
+def commit(d):
+ assert subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()=='codex/lambda-granular-v3-r10'
+ assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=repo,text=True).strip()
+ for p in files:
+  raw=p.read_bytes();assert not re.search(rb'(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)',raw)
+ for row in m['rows']:
+  if row['path'] in m['current_delta_paths']:assert actions.digest(r/row['path'])==row['actual_canonical_after']['sha256']
+ subprocess.run(['git','add','-f','--',*[str(p.relative_to(repo)) for p in files]],cwd=repo,check=True)
+ subprocess.run(['git','diff','--cached','--check'],cwd=repo,check=True)
+ subprocess.run(['git','-c','core.editor=true','commit','-m','Honor approved readiness budgets in the frozen controller','-m','Preserve the exact source transition, cap consent and direct regression tests. Canonical verification passed all 778 tests; native worker bytes remain unchanged. Fresh cloud qualification is still required.'],cwd=repo,check=True)
+ head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
+ p=d/'commit.json';actions.atomic_create_json(p,{'commit':head,'paths':[str(x.relative_to(repo)) for x in files],'tests_action':'1111bd184ed14dd68d3484a1210513a6','pushed':False})
+ return {'artifact_paths':[str(p)],'commit':head}
+print(actions.run_action(r,'source17-scoped-tested-source-commit',['git commit exact tested source17 files'],commit,why='Save the tested atomic controller, provenance pins and cap metadata together on the authorized branch without raw traces or unrelated changes'))
+PY"

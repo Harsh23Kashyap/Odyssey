@@ -1,0 +1,10 @@
+/bin/zsh -lc "python3 -B - <<'PY'
+from pathlib import Path
+import json,sys,importlib.util
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+m=r/'Q/source-seventeen-v1/candidate-v3/source-seventeen-manifest-v5.json';a=m.with_name('authority-v6-draft-v3.json');tool=r/'Q/source-seventeen-active-installer-v1/install_active_source17.py';sp=importlib.util.spec_from_file_location('root_installer_review',tool);i=importlib.util.module_from_spec(sp);sp.loader.exec_module(i)
+def work(d):
+ assert actions.digest(m)=='c221e6e7ebc2e4ccb23b51c3e468bef2c96b38d8e01669476fb365427c6d4267' and actions.digest(a)=='e88865288d7bf89b9f714a90ccc26490035d9a01237d7299a75e159d73b2c8ee';assert actions.digest(tool)=='cf44af6b441f2c316753226e780f3b76858de9296166bf522eaf8bd235d5e491';mr=actions.artifact(m,r);ar=actions.artifact(a,r);manifest,authority,raw,bodies=i.material(r,mr,ar);assert len(bodies)==17;changed=sorted(p for p,b in bodies.items() if (r/p).read_bytes()"'!=b);assert len(changed)==8;state=i.active_snapshot(r);snapshot=json.loads((r/'"'evidence/actions/5772bb3dc4df4e74b3855193a185710e/active-source17-before-snapshot.json').read_text());assert state==snapshot
+ p=d/'independent-material-review.json';actions.atomic_create_json(p,{'status':'EXACT17_MATERIAL_AND_ACTIVE_STATE_VERIFIED_NOT_INSTALLED','manifest_ref':mr,'authority_draft_ref':ar,'approved_authority_sha256':i.sha(raw),'changed_paths':changed,'staged_final_rows':[{'path':p,'bytes':len(b),'sha256':i.sha(b)}for p,b in sorted(bodies.items())],'cap':9,'readiness_settled':81,'source_write_performed':False,'query_authorized':False});return {'artifact_paths':[p],'approved_authority_sha256':i.sha(raw),'changed_paths':changed}
+x=actions.run_action(r,'root-review-source17-final-material',['verify-exact-final-bodies-and-unchanged-active-state'],work,inputs=[m,a,tool],why='Independently bind the final eight actual controller changes within17 reviewed paths and confirm all81attempts settled before any issuance or source write');print(x['action_id'],x['status'],x['result'])
+PY"

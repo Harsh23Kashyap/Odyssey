@@ -1,0 +1,13 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions,current_generation_archive_auditor as a
+
+def derive(d):
+ with actions.campaign_lock(r):
+  doc=a.build_activation_request(r,'d3a432baf2ff9526cedf210f5c9466dadcd82d457e149904aed082e6ac258328')
+  assert doc['bootstrap_seed_attempt_ids']==['3772403c-53a1-45b0-a022-eaa56a94a849'] and doc['deployment_index_sha256']=='ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee'
+  p=d/'activation-request.json';actions.atomic_create_json(p,doc)
+ return {'artifact_paths':[str(p)],'status':'CURRENT_SOURCE17_SEED_ACTIVATION_REQUEST_DERIVED_NOT_APPROVED'}
+print(actions.run_action(r,'source17-current-seed-auditor-activation-request',['derive request from one actual verified current seed and fresh auditor config'],derive,why='Bind exact seed proof, current index, ledger prefix, published auditor and unchanged budgets before independent root activation review'))
+PY"

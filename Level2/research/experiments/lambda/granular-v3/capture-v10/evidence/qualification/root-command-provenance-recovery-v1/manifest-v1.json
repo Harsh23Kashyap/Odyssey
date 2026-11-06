@@ -1,0 +1,1246 @@
+{
+  "entries": [
+    {
+      "action_receipt": {
+        "action_id": "f8909229f078475a920711087d8b5671",
+        "logical_argv": [
+          "verify all265 historical calibration record pairs and current identity"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-calibration-restart-root-review",
+        "started_ref": {
+          "bytes": 592,
+          "path": "evidence/actions/f8909229f078475a920711087d8b5671/started.json",
+          "sha256": "7876f63986d6e3b08990dc34928985511d586aaa2721f0dd72078cbb81516062"
+        },
+        "started_utc_ns": 1793970045912909000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 1265,
+          "path": "evidence/actions/f8909229f078475a920711087d8b5671/terminal.json",
+          "sha256": "c823abff8f428d867477b00648d932ece09a8dae398cdacf586db82a0f38917f"
+        },
+        "why": "Review exact historical accounting and current worker identity for future calibration without touching live readiness or issuing a query"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 3494,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-ce037201-e7de-4e19-8c6f-d49ff86b8a62.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "029eec39121bee839d7163cf72e5e809a83ef6bc118134437eace20bb78ba50f"
+      },
+      "operation": "source17-calibration-restart-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-ce037201-e7de-4e19-8c6f-d49ff86b8a62",
+        "turn_started_at_unix_s": 1793969463
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "8cafadea260d443690f46546052435a5",
+        "logical_argv": [
+          "review static stress and overhead exact historical prefixes"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-post-readiness-restart-root-review",
+        "started_ref": {
+          "bytes": 575,
+          "path": "evidence/actions/8cafadea260d443690f46546052435a5/started.json",
+          "sha256": "36c759589afbee7e759e1b33540628e6e12ddaa7bfc65128043d42f4c43abc3d"
+        },
+        "started_utc_ns": 1793969165172240000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 976,
+          "path": "evidence/actions/8cafadea260d443690f46546052435a5/terminal.json",
+          "sha256": "0cad3427cc4b32a8a7524fbf6bb053b472697dcccd8a80fe48484e3b8faf86ee"
+        },
+        "why": "Prepare reviewed successor cohort metadata while readiness runs, without touching current operation or issuing any future query"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 2393,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-c2a86b71-660c-4271-b0d9-3d00594471c5.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "423afb4110b4d0bd3e4eb3b44236c5dc6db4d5d406af4747881dde69d0546474"
+      },
+      "operation": "source17-post-readiness-restart-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-c2a86b71-660c-4271-b0d9-3d00594471c5",
+        "turn_started_at_unix_s": 1793968512
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "c1b3e7b06a784a83a29ce64c8c212874",
+        "logical_argv": [
+          "root review actual four version1 receipts"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-actual-published-response-adoption-review",
+        "started_ref": {
+          "bytes": 547,
+          "path": "evidence/actions/c1b3e7b06a784a83a29ce64c8c212874/started.json",
+          "sha256": "6164ba9da878a001f599f70ca4e1f867e222c88faff68726db72a513d89149ea"
+        },
+        "started_utc_ns": 1793967381024958000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 934,
+          "path": "evidence/actions/c1b3e7b06a784a83a29ce64c8c212874/terminal.json",
+          "sha256": "eec6314f4e769510773543a5cea95aecbb9c49ec92a30e19c290a265eed90a6b"
+        },
+        "why": "Record exact immutable creation-response provenance and expected live checks before canonical receipt adoption"
+      },
+      "categories": [
+        "root_review",
+        "publish"
+      ],
+      "exec_command_input": {
+        "bytes": 1753,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-5e6bd189-1dc4-4603-ad50-8343c609d401.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "f70ec4e8a1896b8eff1ebf69d89ee91164ccba96af364abc57a527e7bfeabdee"
+      },
+      "operation": "source17-actual-published-response-adoption-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-5e6bd189-1dc4-4603-ad50-8343c609d401",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "84914566a2be404ba1b6d44eefee3a8a",
+        "logical_argv": [
+          "root review four exact identity-only metadata documents"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-four-metadata-root-review",
+        "started_ref": {
+          "bytes": 563,
+          "path": "evidence/actions/84914566a2be404ba1b6d44eefee3a8a/started.json",
+          "sha256": "6cc2104826fb92395c9ca502a6240d7f4f52a38b078b0687778f0b3b047d861a"
+        },
+        "started_utc_ns": 1793967673875660000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 969,
+          "path": "evidence/actions/84914566a2be404ba1b6d44eefee3a8a/terminal.json",
+          "sha256": "12dbf0063ea1ef25ebaa044e243c63121e2859b87ff54cfc8a2842f904e55b8d"
+        },
+        "why": "Review every proposed hash and every preserved prior body against actual new deployment index before exact metadata supersession"
+      },
+      "categories": [
+        "root_review",
+        "metadata"
+      ],
+      "exec_command_input": {
+        "bytes": 2167,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-f4da5b75-9efb-4362-b496-739e33da3317.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "1cf75e76500e04829f17ad9e512632250e651e5024d90e07a2ea198e687c15b2"
+      },
+      "operation": "source17-four-metadata-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-f4da5b75-9efb-4362-b496-739e33da3317",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "a23f9a7bbb6449eda79e6c6c19effeeb",
+        "logical_argv": [
+          "review exact old activation and new verified index"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-stale-auditor-retirement-root-review",
+        "started_ref": {
+          "bytes": 573,
+          "path": "evidence/actions/a23f9a7bbb6449eda79e6c6c19effeeb/started.json",
+          "sha256": "d2aa776b9e2aea340fc031b7c36c5d08130c6a73af2cdfcd671806ded9ac6b8c"
+        },
+        "started_utc_ns": 1793967733527400000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 980,
+          "path": "evidence/actions/a23f9a7bbb6449eda79e6c6c19effeeb/terminal.json",
+          "sha256": "2c255b3721e97687e671f1e86e7efe524f9b8d77247a576c62ba792d71fdbf61"
+        },
+        "why": "Retire only stale generation metadata after exact archive preservation, allowing existing strict local bootstrap selector to operate"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 1915,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-bedb5759-d0cf-4a76-bd70-f6f7e63932d2.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "87abe641dab1014ff206d03ddb26abe9a38ca147793f5721b7d25af2944ac961"
+      },
+      "operation": "source17-stale-auditor-retirement-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-bedb5759-d0cf-4a76-bd70-f6f7e63932d2",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "381ac3f105aa4dba8cc6d985f2db4d76",
+        "logical_argv": [
+          "update latest actual deployment and readiness controller state"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-actual-deployment-readiness-start-journal-study",
+        "started_ref": {
+          "bytes": 603,
+          "path": "evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/started.json",
+          "sha256": "e769503b08a5cf1032c8272383457ad1982d46871558b98e910260b6603663ec"
+        },
+        "started_utc_ns": 1793967806555608000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 951,
+          "path": "evidence/actions/381ac3f105aa4dba8cc6d985f2db4d76/terminal.json",
+          "sha256": "99900d035e6ff575b5ae44a836aeb6bc4060f92d9e719ec8b9cdbe782a10eac7"
+        },
+        "why": "Keep journal and study current with verified cloud deployment, preserved historical charges, strict metadata graph and exact remaining work"
+      },
+      "categories": [
+        "journal"
+      ],
+      "exec_command_input": {
+        "bytes": 3590,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-92d700ee-701b-4ae1-9590-35df71e0f8c4.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "c9d37d7f1adb8485e1d2a650f5b496f763a8f927a040ad56be9ba469c5cc27b8"
+      },
+      "operation": "source17-actual-deployment-readiness-start-journal-study",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-92d700ee-701b-4ae1-9590-35df71e0f8c4",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "3cae343215cd4792805c4195e9b7c0e6",
+        "logical_argv": [
+          "commit exact source17 deployment and reviewed metadata"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-deployed-identity-metadata-scoped-commit",
+        "started_ref": {
+          "bytes": 583,
+          "path": "evidence/actions/3cae343215cd4792805c4195e9b7c0e6/started.json",
+          "sha256": "1744de91a42505bde5df4bc2e6f93c635cb9069ec24c68f6e60f46c443fbd107"
+        },
+        "started_utc_ns": 1793967880033153000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 904,
+          "path": "evidence/actions/3cae343215cd4792805c4195e9b7c0e6/terminal.json",
+          "sha256": "3f6b8c569ced90e91b6221475a43c40e9b3ce94892f5eb20b8ff0e8815e3bb18"
+        },
+        "why": "Save actual published worker identities and strict generation-bound readiness provenance without raw traces, ledgers or unrelated work"
+      },
+      "categories": [
+        "metadata",
+        "commit"
+      ],
+      "exec_command_input": {
+        "bytes": 2658,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-93944791-7049-4be7-b0cd-3c25136378a8.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "6acb2a969f48d28f8a4dc20edb0c956f5f991ea1e7243b1adfda43cea53e752d"
+      },
+      "operation": "source17-deployed-identity-metadata-scoped-commit",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-93944791-7049-4be7-b0cd-3c25136378a8",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "53de3747d84742f5932ebc3f600bf449",
+        "logical_argv": [
+          "commit and push exact verified deployment checkpoint"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-deployment-study-journal-commit-push",
+        "started_ref": {
+          "bytes": 567,
+          "path": "evidence/actions/53de3747d84742f5932ebc3f600bf449/started.json",
+          "sha256": "9908f6719fee24d4f6614534524e968bd12decfffa5132343105c77a59b3be2c"
+        },
+        "started_utc_ns": 1793967928655357000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 898,
+          "path": "evidence/actions/53de3747d84742f5932ebc3f600bf449/terminal.json",
+          "sha256": "76b66d9d2c42959f167c6c53c7d124e031cd65f535bd84aa47eaa57c2279fc8a"
+        },
+        "why": "Keep branch, canonical journal and study sheet synchronized with actual published workers and remaining fresh readiness work"
+      },
+      "categories": [
+        "commit",
+        "journal"
+      ],
+      "exec_command_input": {
+        "bytes": 2113,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-71ccd009-e70d-465b-9692-7b77c508efca.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "207c2eecf58940aabc399813da0fb1685f495af9546ac4000eca45e282b1227b"
+      },
+      "operation": "source17-deployment-study-journal-commit-push",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-71ccd009-e70d-465b-9692-7b77c508efca",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "64107b05d3f54e88b7d2e13b13a9bb46",
+        "logical_argv": [
+          "derive request from one actual verified current seed and fresh auditor config"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-current-seed-auditor-activation-request",
+        "started_ref": {
+          "bytes": 605,
+          "path": "evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/started.json",
+          "sha256": "a39540d22b4a4854361fffc28419f99ce1b689231f0651a19a14fa5aa581c332"
+        },
+        "started_utc_ns": 1793968216053573000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 1019,
+          "path": "evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/terminal.json",
+          "sha256": "a6a7203622df284c146e759b493c19116f43de3123f8974074a208092a66ff69"
+        },
+        "why": "Bind exact seed proof, current index, ledger prefix, published auditor and unchanged budgets before independent root activation review"
+      },
+      "categories": [
+        "metadata"
+      ],
+      "exec_command_input": {
+        "bytes": 1035,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-3b07f23c-2bcd-45d7-8d8a-ec64a78e96fa.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "abb664dc5fadd1c93e2c2c201b47c88260315c13c06e78d07469cd6ae64d15aa"
+      },
+      "operation": "source17-current-seed-auditor-activation-request",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-3b07f23c-2bcd-45d7-8d8a-ec64a78e96fa",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "186d82a6c0f041c893439392391b6b6b",
+        "logical_argv": [
+          "root approve exact completed seed request and validate frozen selector"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-current-seed-root-auditor-activation",
+        "started_ref": {
+          "bytes": 1200,
+          "path": "evidence/actions/186d82a6c0f041c893439392391b6b6b/started.json",
+          "sha256": "8d874b2db46c6c3215fcd661015511bd7729f4afa85b38ce7cfb7b1cc54acfe4"
+        },
+        "started_utc_ns": 1793968244123453000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 2036,
+          "path": "evidence/actions/186d82a6c0f041c893439392391b6b6b/terminal.json",
+          "sha256": "a86863fc709bd34b4daa2d2ba55ea0e623d6cfa61d29ad385444d6423eab82f7"
+        },
+        "why": "Activate only the existing qualified auditor against the one fully verified current seed; preserve budgets and prohibit main-campaign admission claims"
+      },
+      "categories": [
+        "metadata"
+      ],
+      "exec_command_input": {
+        "bytes": 2617,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-2795103a-8914-4e5c-85cc-f1535ecfc402.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "9e25da8730be9f9f6b46fca1c69c951bb937098bb1bed4562ca3dd6095ce0b36"
+      },
+      "operation": "source17-current-seed-root-auditor-activation",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-2795103a-8914-4e5c-85cc-f1535ecfc402",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "7073c7cd418348f3995a3be7a916b74e",
+        "logical_argv": [
+          "record actual seed qualification and current auditor activation"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-first-qualified-seed-journal-study",
+        "started_ref": {
+          "bytes": 563,
+          "path": "evidence/actions/7073c7cd418348f3995a3be7a916b74e/started.json",
+          "sha256": "f93a6b4aaba09124a8f9059139256162c7a5714e6a3a9c6801b04245eae54e51"
+        },
+        "started_utc_ns": 1793968345607784000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 906,
+          "path": "evidence/actions/7073c7cd418348f3995a3be7a916b74e/terminal.json",
+          "sha256": "717e9c3f9019f965e72809113f30d6741dc0f45295c5f7fd8f166e96ffe155b4"
+        },
+        "why": "Keep human documentation aligned with durable fully qualified current-generation seed and exact following stage"
+      },
+      "categories": [
+        "journal"
+      ],
+      "exec_command_input": {
+        "bytes": 3063,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-e721390e-9618-4948-8482-88eba1c6a357.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "410b1cf1a2951f228d3af3fb4fa946cbe6b451496b107588f0a143cacde452b4"
+      },
+      "operation": "source17-first-qualified-seed-journal-study",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-e721390e-9618-4948-8482-88eba1c6a357",
+        "turn_started_at_unix_s": 1793967252
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "8ae8e6c2491844759aa5051e8c94b1bc",
+        "logical_argv": [
+          "root review exact source17 outer archive"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-control-packet-root-review",
+        "started_ref": {
+          "bytes": 532,
+          "path": "evidence/actions/8ae8e6c2491844759aa5051e8c94b1bc/started.json",
+          "sha256": "340e8f56bcb9693c6cd0c3b3bc419fe3e48e9b6961377d8016b641cfe33aae74"
+        },
+        "started_utc_ns": 1793966521211989000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 908,
+          "path": "evidence/actions/8ae8e6c2491844759aa5051e8c94b1bc/terminal.json",
+          "sha256": "da77846fb8de545a308c00625256fbbdd535bc0ef5398cf4b8cbf2dee8d5ddc4"
+        },
+        "why": "Bind independent local audit and reviewed bounded preserver to exact source17 packet before cloud archive write"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 1983,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-beb80453-e6a7-417f-8b67-cfb4fc3f2629.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "6d86dd620c96ce12034e5ec6903e912e898d09107e0d684789e6f775789e92ea"
+      },
+      "operation": "source17-control-packet-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-beb80453-e6a7-417f-8b67-cfb4fc3f2629",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "895d128887ab4674a7ca26bd662901b8",
+        "logical_argv": [
+          "git commit exact tested source17 files"
+        ],
+        "match_method": "unique_exact_operation_receipt_on_2026-11-06",
+        "operation": "source17-scoped-tested-source-commit",
+        "started_ref": {
+          "bytes": 561,
+          "path": "evidence/actions/895d128887ab4674a7ca26bd662901b8/started.json",
+          "sha256": "023d0a73f904b25a02ee3b191ae2564ab073eeba95c0a79b56b7c0e4cc732cea"
+        },
+        "started_utc_ns": 1793966639817041000,
+        "status": "FAILED",
+        "terminal_ref": {
+          "bytes": 799,
+          "path": "evidence/actions/895d128887ab4674a7ca26bd662901b8/terminal.json",
+          "sha256": "d1ff420ef5f9dda04cb293c98d46acb9d4b3f43eae2351e020e2934459ec38e9"
+        },
+        "why": "Save the tested atomic controller, provenance pins and cap metadata together on the authorized branch without raw traces or unrelated changes"
+      },
+      "categories": [
+        "commit"
+      ],
+      "exec_command_input": {
+        "bytes": 2543,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-b6a8bd19-06e6-486e-8841-594df84960c4.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "63a6e076445e99d548192e2b8b8f5d44245e76801aa0b08fd41a4135dba9c38e"
+      },
+      "operation": "source17-scoped-tested-source-commit",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-b6a8bd19-06e6-486e-8841-594df84960c4",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "fd230df512844ccdb5205f412796f32b",
+        "logical_argv": [
+          "git commit exact staged source17 closure"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-scoped-commit-preserve-frozen-bytes",
+        "started_ref": {
+          "bytes": 567,
+          "path": "evidence/actions/fd230df512844ccdb5205f412796f32b/started.json",
+          "sha256": "9c4f38a1fabdd46eacdfe97cfc64b2f5af771c4474f230dde7532cf042da123a"
+        },
+        "started_utc_ns": 1793966657288518000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 888,
+          "path": "evidence/actions/fd230df512844ccdb5205f412796f32b/terminal.json",
+          "sha256": "ef7457e7b16b7d678bbc171dfe45b9172b847cc9ef38afabf2286592db7085f1"
+        },
+        "why": "Preserve scientifically frozen source bytes and explicitly record the only two nonfunctional EOF whitespace advisories; no hooks bypassed"
+      },
+      "categories": [
+        "commit"
+      ],
+      "exec_command_input": {
+        "bytes": 1857,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-83855239-d04e-44c9-b9df-22760c3c45c5.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "a684615a4a2734c8161729be73665a918370b6cc3451bf7e10fc682f1dfe0118"
+      },
+      "operation": "source17-scoped-commit-preserve-frozen-bytes",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-83855239-d04e-44c9-b9df-22760c3c45c5",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "2ccd300a05004fe8a263958ec505542d",
+        "logical_argv": [
+          "root review exact tested layer-only driver"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-layer-root-review",
+        "started_ref": {
+          "bytes": 553,
+          "path": "evidence/actions/2ccd300a05004fe8a263958ec505542d/started.json",
+          "sha256": "2294df3939c17a76670ec50d987817cb7cb98ff317c9abd09c03f5cc2ed49a7c"
+        },
+        "started_utc_ns": 1793966735119870000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 948,
+          "path": "evidence/actions/2ccd300a05004fe8a263958ec505542d/terminal.json",
+          "sha256": "653fd4d4b4d25268ef03c82fb8e7b8fdc05c284fc3126f982acd0c72d3d03c8b"
+        },
+        "why": "Bind the successful launch prerequisites and complete source archive proof to the only authorized cloud mutation, one exact telemetry layer"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 1566,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-394c8a02-ba60-4b74-b80e-0d2b45b3c53c.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "abe928dbfff667d4c0231a576d5ebda74d2ac9ce3453e537deee15c85b5b83c0"
+      },
+      "operation": "source17-layer-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-394c8a02-ba60-4b74-b80e-0d2b45b3c53c",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "694776a47e284267aa62fa23a493e196",
+        "logical_argv": [
+          "update canonical journal and study to actual archive and push"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-archive-push-journal-study-checkpoint",
+        "started_ref": {
+          "bytes": 569,
+          "path": "evidence/actions/694776a47e284267aa62fa23a493e196/started.json",
+          "sha256": "bec560e8832271b061f6139433a68f3cdbbffb35bed96dd162f1aced30119c7f"
+        },
+        "started_utc_ns": 1793966820111981000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 902,
+          "path": "evidence/actions/694776a47e284267aa62fa23a493e196/terminal.json",
+          "sha256": "20bc99ab68d2a75591d76af3a98c35347381e91ef5662ba36006868254d63ea9"
+        },
+        "why": "Keep the human-readable research account aligned with independently verified archive closure and remote branch state"
+      },
+      "categories": [
+        "commit",
+        "journal"
+      ],
+      "exec_command_input": {
+        "bytes": 3026,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-6077c745-89f6-4cef-a6f6-0ca77d7602fb.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "53e8405ca7e385a736bf759f5e69c174297ec90e09396a869daf6bd5c386d6d5"
+      },
+      "operation": "source17-archive-push-journal-study-checkpoint",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-6077c745-89f6-4cef-a6f6-0ca77d7602fb",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "14f05ba8901e41bcb5a7540419f1ea3e",
+        "logical_argv": [
+          "review exact four memory source17 plan"
+        ],
+        "match_method": "unique_exact_operation_receipt_on_2026-11-06",
+        "operation": "source17-four-function-create-root-review",
+        "started_ref": {
+          "bytes": 545,
+          "path": "evidence/actions/14f05ba8901e41bcb5a7540419f1ea3e/started.json",
+          "sha256": "0d66bcb595f3baf9f6f455bcf502bce055ea428667d3a281c9030a4c3bc276c2"
+        },
+        "started_utc_ns": 1793966948891491000,
+        "status": "FAILED",
+        "terminal_ref": {
+          "bytes": 696,
+          "path": "evidence/actions/14f05ba8901e41bcb5a7540419f1ea3e/terminal.json",
+          "sha256": "764ec93adcaf313864d9ae2e529253231b1eca80eac2a5865089a3c084cbfcab"
+        },
+        "why": "Bind unchanged approved role/configuration/package and exact new layer to four fresh worker names; no invocation allowed"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 2435,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-e128d807-95f2-48fe-b5e6-db527acf0bb6.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "f81c5eed1b25a7d724ee22b0f415e0fdabaffde2c2f898713ad1ab17640c7221"
+      },
+      "operation": "source17-four-function-create-root-review",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-e128d807-95f2-48fe-b5e6-db527acf0bb6",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "e39225898a414136ad079c910b073421",
+        "logical_argv": [
+          "review exact canonical -m memory suffix plan"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-four-function-create-root-review-corrected-name",
+        "started_ref": {
+          "bytes": 588,
+          "path": "evidence/actions/e39225898a414136ad079c910b073421/started.json",
+          "sha256": "6655326fa45ea743a4f41c460b85ea1c60fc07306b8acd665ddfcbd8a4587d43"
+        },
+        "started_utc_ns": 1793966968339307000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 972,
+          "path": "evidence/actions/e39225898a414136ad079c910b073421/terminal.json",
+          "sha256": "848ab077a4319fb344fe33c087997f0251c4216faed210affb2beb3eb906f78c"
+        },
+        "why": "Correct root review assertion to existing canonical -m memory suffix, preserving failed review; exact approved config and cloud code unchanged"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 2281,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-0f3d766b-be9c-4006-a03a-fa718c339f79.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "c61119c419bfd42af48e4f9c1f8bc1c01aaa3e234b68cf1ffc7ea2e5398d7e31"
+      },
+      "operation": "source17-four-function-create-root-review-corrected-name",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-0f3d766b-be9c-4006-a03a-fa718c339f79",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "02650c697c3f474386352b986b1962f9",
+        "logical_argv": [
+          "commit exact source17 archive proof and journal checkpoint"
+        ],
+        "match_method": "unique_exact_operation_receipt_on_2026-11-06",
+        "operation": "source17-archive-documentation-commit",
+        "started_ref": {
+          "bytes": 557,
+          "path": "evidence/actions/02650c697c3f474386352b986b1962f9/started.json",
+          "sha256": "2ded5b6ceb88760f4b1317a2392541147bccf44136d940647a72e44f5519eaea"
+        },
+        "started_utc_ns": 1793967025619240000,
+        "status": "FAILED",
+        "terminal_ref": {
+          "bytes": 844,
+          "path": "evidence/actions/02650c697c3f474386352b986b1962f9/terminal.json",
+          "sha256": "0f98b76451305c8d0be06c4ca7ea45469269458da073f76068c78b21fec53a5f"
+        },
+        "why": "Preserve reproducible source/build and verified remote archive identities with the canonical engineering explanation"
+      },
+      "categories": [
+        "commit"
+      ],
+      "exec_command_input": {
+        "bytes": 2322,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-289be4bc-ff6c-47fb-90d7-ffa0ead48c23.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "4a65f47ef45b027e32216c97beec9ccff80f8fcedda461e6e5d4ac8382d14d2b"
+      },
+      "operation": "source17-archive-documentation-commit",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-289be4bc-ff6c-47fb-90d7-ffa0ead48c23",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "2078ae455c924e3789816a5b89a38a13",
+        "logical_argv": [
+          "commit exact reviewed archive and documentation paths"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-archive-doc-commit-after-fixture-marker-inspection",
+        "started_ref": {
+          "bytes": 593,
+          "path": "evidence/actions/2078ae455c924e3789816a5b89a38a13/started.json",
+          "sha256": "2516a467837a8ccfd27dc2eae48eb74fde220d41dad55c37c49d602193c5b32f"
+        },
+        "started_utc_ns": 1793967059926187000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 914,
+          "path": "evidence/actions/2078ae455c924e3789816a5b89a38a13/terminal.json",
+          "sha256": "7848f92477fcf5c3c72bfaba36c4b3b6310867c90e6c9f325f39b8b9cdae1cb2"
+        },
+        "why": "Historical journal includes scanner-test header literals, not actual key bodies; preserve evidence and commit only exact verified files"
+      },
+      "categories": [
+        "commit"
+      ],
+      "exec_command_input": {
+        "bytes": 2507,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-757d7b2f-4218-4b20-9612-f17cb8b7e4a5.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "4bd074c61e8c2e0e1b5d62ea71ba641342e86b34b97971f98abcaa91ab6a96ac"
+      },
+      "operation": "source17-archive-doc-commit-after-fixture-marker-inspection",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-757d7b2f-4218-4b20-9612-f17cb8b7e4a5",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "f226229aeb954f54b0535e40cf447877",
+        "logical_argv": [
+          "git push origin exact current checkpoint"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "push-source17-archive-journal-checkpoint",
+        "started_ref": {
+          "bytes": 552,
+          "path": "evidence/actions/f226229aeb954f54b0535e40cf447877/started.json",
+          "sha256": "5671d709a6c9792903bd55d3dabfe480a2d76bbadfc27f19586eda681b0b4d1d"
+        },
+        "started_utc_ns": 1793967091077377000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 872,
+          "path": "evidence/actions/f226229aeb954f54b0535e40cf447877/terminal.json",
+          "sha256": "e2388e59fd1418e7240da2d718d169aed5d17734be77937786e16bd18b3aa81d"
+        },
+        "why": "Keep the authorized branch synchronized with verified archive proof, source/build closure, engineering journal and study sheet"
+      },
+      "categories": [
+        "commit",
+        "journal"
+      ],
+      "exec_command_input": {
+        "bytes": 1407,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-c9b95d4a-f883-44fd-8594-c15d9f2f6f0a.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "eceb6b49352ec31fa03a692340217aac665425376dfd2831a1128dd4eddd56d4"
+      },
+      "operation": "push-source17-archive-journal-checkpoint",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-c9b95d4a-f883-44fd-8594-c15d9f2f6f0a",
+        "turn_started_at_unix_s": 1793966438
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "7a900bea4590493ea9d1544bc5570fa4",
+        "logical_argv": [
+          "verify-exact-final-bodies-and-unchanged-active-state"
+        ],
+        "match_method": "unique_exact_operation_receipt_on_2026-11-06",
+        "operation": "root-review-source17-final-material",
+        "started_ref": {
+          "bytes": 1488,
+          "path": "evidence/actions/7a900bea4590493ea9d1544bc5570fa4/started.json",
+          "sha256": "091fe6cbc96d4b7be38755eb1f5c27e5d9fbb4d5aa5e2433cbab55faab3b3837"
+        },
+        "started_utc_ns": 1793963435040867000,
+        "status": "FAILED",
+        "terminal_ref": {
+          "bytes": 1667,
+          "path": "evidence/actions/7a900bea4590493ea9d1544bc5570fa4/terminal.json",
+          "sha256": "410efc0a9baa5edb00fc3fa400f6943342ae225c9d4fdf06c67408f9b8854b01"
+        },
+        "why": "Independently bind the final eight actual controller changes within17 reviewed paths and confirm all81attempts settled before any issuance or source write"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 2113,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-c1769330-d9e4-47ba-9957-4612478ab450.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "0686ea4dbcf6a13317da42396657078be99b00b226e5d644ba6bc3dd47c42bf6"
+      },
+      "operation": "root-review-source17-final-material",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-c1769330-d9e4-47ba-9957-4612478ab450",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "ef88e7ac494b4825a01bcdcd0f5b5b3b",
+        "logical_argv": [
+          "issue-exact-reviewed-controller-only-transition"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "issue-reviewed-source17-authority-and-install-decision",
+        "started_ref": {
+          "bytes": 2152,
+          "path": "evidence/actions/ef88e7ac494b4825a01bcdcd0f5b5b3b/started.json",
+          "sha256": "d1b3cce7bbe655aeed88a473a0c78419befe16237eb63c20da1ba298ff2e7188"
+        },
+        "started_utc_ns": 1793963617595100000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 3090,
+          "path": "evidence/actions/ef88e7ac494b4825a01bcdcd0f5b5b3b/terminal.json",
+          "sha256": "09ea2491a5d2bddb8735cb0ce5e3e34a27e16d6ae6fdf180897bb6676d8f7b42"
+        },
+        "why": "Issue only the reviewed finite source17 authority and reversible source-install decision after independent material, cap-proposal and settled-state checks; no cloud action"
+      },
+      "categories": [
+        "root_review",
+        "install"
+      ],
+      "exec_command_input": {
+        "bytes": 3200,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-cdd74183-b901-4c31-a253-a53833ee97ba.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "663262e1042994237cc6c0249541a088a066eb3cfba21408ee3122080acdec87"
+      },
+      "operation": "issue-reviewed-source17-authority-and-install-decision",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-cdd74183-b901-4c31-a253-a53833ee97ba",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "a8f6cba601c74600903b5e136330ec5c",
+        "logical_argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/source-seventeen-active-installer-v1/install_active_source17_v3.py",
+          "--decision-ref",
+          "{\"path\":\"Q/source-seventeen-active-installer-v1/root-install-decision-approved-v3.json\",\"bytes\":2365,\"sha256\":\"a9d079c3166cda8b98e571d49191a70e19bd863988bf6495276888ece066e4cf\"}"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-install-dry-run",
+        "started_ref": {
+          "bytes": 1578,
+          "path": "evidence/actions/a8f6cba601c74600903b5e136330ec5c/started.json",
+          "sha256": "b9709518d88e8909810fcdc9b8e72fe1610b1ef1ce8033ebf799e0c046bd2f71"
+        },
+        "started_utc_ns": 1793963635531406000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 1702,
+          "path": "evidence/actions/a8f6cba601c74600903b5e136330ec5c/terminal.json",
+          "sha256": "bce97302a9cc2465fdb772860d13f082ec3ecd18381b4744f72bf25d04500b11"
+        },
+        "why": "Validate final issued authority, all17 exact source rows and unchanged active81-settled state before any source replacement"
+      },
+      "categories": [
+        "install"
+      ],
+      "exec_command_input": {
+        "bytes": 751,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-33576b95-8eed-4e57-ab03-e6c8bef116ef.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "218c2f00ec0bf045714ee25d904b7a1f461beee12368c92d930532ba958fc7b0"
+      },
+      "operation": "source17-install-dry-run",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-33576b95-8eed-4e57-ab03-e6c8bef116ef",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "d55b424491e14ab5b84e6b37d2e79032",
+        "logical_argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/source-seventeen-active-installer-v1/install_active_source17_v3.py",
+          "--decision-ref",
+          "{\"path\":\"Q/source-seventeen-active-installer-v1/root-install-decision-approved-v3.json\",\"bytes\":2365,\"sha256\":\"a9d079c3166cda8b98e571d49191a70e19bd863988bf6495276888ece066e4cf\"}",
+          "--install"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "execute-reviewed-source17-installation",
+        "started_ref": {
+          "bytes": 1667,
+          "path": "evidence/actions/d55b424491e14ab5b84e6b37d2e79032/started.json",
+          "sha256": "f945958adc745ee8da42a5e5ac1722b5a15da39953f3faaa8aafa448ec609767"
+        },
+        "started_utc_ns": 1793963650725239000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 1791,
+          "path": "evidence/actions/d55b424491e14ab5b84e6b37d2e79032/terminal.json",
+          "sha256": "04ca30ca336ed56c791637849d35f0674c8d3c652968369cb58a9577866d0b9d"
+        },
+        "why": "Install only the17 reviewed controller-source bodies after successful dry run; preserve metadata/source CAS and allattemptcharges; fullverification and graph rebind remain mandatory"
+      },
+      "categories": [
+        "root_review",
+        "install"
+      ],
+      "exec_command_input": {
+        "bytes": 827,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-c168d3b7-8948-4540-8a23-46e1434d49ca.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "1e3b66bfd63aa984f7623bba7209465d3818bc502bab61dd92939626d454d513"
+      },
+      "operation": "execute-reviewed-source17-installation",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-c168d3b7-8948-4540-8a23-46e1434d49ca",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "f0c87ce39f7e428292314efb7ff8ece3",
+        "logical_argv": [
+          "correct-actual-active-owner-cap-expectations-and-exact-source-binding"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "apply-reviewed-unfrozen-source17-test-correction",
+        "started_ref": {
+          "bytes": 1937,
+          "path": "evidence/actions/f0c87ce39f7e428292314efb7ff8ece3/started.json",
+          "sha256": "d0a3de62278a99d5de31993ec6d31ce15db4469ebcc92ea7cd8a4a05f3f244bc"
+        },
+        "started_utc_ns": 1793964132213220000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 3710,
+          "path": "evidence/actions/f0c87ce39f7e428292314efb7ff8ece3/terminal.json",
+          "sha256": "3632d9cd23c90a4dcf0c6b6775caf07998b74e869c194d305d7e622694c0f1a2"
+        },
+        "why": "Preserve the failed unfrozen revision and correct only two obsolete expected-cap assertions; update exact authority/test hash and gate pin without changing production logic, native bytes, metadata or budgets"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 4071,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-82ab3e03-50d0-41c3-ae4c-45a8c2732364.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "f48e65cbfed8791af15a05e3cd1d68a695f72ca67617d05e6885893d4d6e03c4"
+      },
+      "operation": "apply-reviewed-unfrozen-source17-test-correction",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-82ab3e03-50d0-41c3-ae4c-45a8c2732364",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "0e4d1f0c100548138675a5c214b69666",
+        "logical_argv": [
+          "root-review-frozen99a0-proposed2731"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "review-and-verify-real-source17-native-transition",
+        "started_ref": {
+          "bytes": 1289,
+          "path": "evidence/actions/0e4d1f0c100548138675a5c214b69666/started.json",
+          "sha256": "2b4c120c5d93cf83320ee447c606560cf0b61e0f14bb99c7892cdc80651be68b"
+        },
+        "started_utc_ns": 1793964814108590000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 2281,
+          "path": "evidence/actions/0e4d1f0c100548138675a5c214b69666/terminal.json",
+          "sha256": "7818db168ef4a2887d8cde4f321349aec0e2f7c034fe347ccf6e938edc2113f3"
+        },
+        "why": "Approve the verified controller-only source/native transition and rerun the complete reviewed gate before publishing the reused-native build; no admission or deployment"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 1960,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-1e6e8cfc-34c4-44f4-83ed-a51309cab7ae.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "0ad0e46974c358fbadc7c6e5b31cc624e01fcf168567752e5cbd538e63c83d53"
+      },
+      "operation": "review-and-verify-real-source17-native-transition",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-1e6e8cfc-34c4-44f4-83ed-a51309cab7ae",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "2bf1b52df8d641989929eeec043a8d91",
+        "logical_argv": [
+          "approve-only-verified-three-field-native-rekey"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "review-source17-exact-build-publication",
+        "started_ref": {
+          "bytes": 901,
+          "path": "evidence/actions/2bf1b52df8d641989929eeec043a8d91/started.json",
+          "sha256": "bda9df2c8b2596338054787890dc2b253fae11c53c10da4795555d3be790e9d6"
+        },
+        "started_utc_ns": 1793965290531097000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 1229,
+          "path": "evidence/actions/2bf1b52df8d641989929eeec043a8d91/terminal.json",
+          "sha256": "ee41971f434869cc13941668e3b4829fde970cda65358f7da6a8af74cff19399"
+        },
+        "why": "Publish the already-verified2731build bytes from immutableE2, retain prior manifest history, and require post-write full source gate before marking build; no cloud operation"
+      },
+      "categories": [
+        "root_review",
+        "publish"
+      ],
+      "exec_command_input": {
+        "bytes": 1505,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-b67a9b45-9c55-4923-bbee-39e5f47e04d4.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "58ab942de4ac50992f9681a77f8d6b4a36d1052cc620de79a2aa70953b3cf805"
+      },
+      "operation": "review-source17-exact-build-publication",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-b67a9b45-9c55-4923-bbee-39e5f47e04d4",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "243726ebf2784ce882939559ed1ca6b1",
+        "logical_argv": [
+          "update actual build and launch checkpoint"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "source17-build-publication-journal-update",
+        "started_ref": {
+          "bytes": 534,
+          "path": "evidence/actions/243726ebf2784ce882939559ed1ca6b1/started.json",
+          "sha256": "669da271f49cb73580602ab58f291fa04c52e1a422b5fcbd92b1247eebc9a3a2"
+        },
+        "started_utc_ns": 1793966431214687000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 939,
+          "path": "evidence/actions/243726ebf2784ce882939559ed1ca6b1/terminal.json",
+          "sha256": "b1170905d15f4e839e01a8387903124afd92b43cee2396724b5107de9b491c65"
+        },
+        "why": "Keep canonical human-facing account consistent with completed build publication and read-only launch gates"
+      },
+      "categories": [
+        "publish",
+        "journal"
+      ],
+      "exec_command_input": {
+        "bytes": 2024,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-96f739ce-36d4-4d85-8710-373e4d08c145.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "1f050e81282b2fd118bd67f06d77c88bd5a5bd5ae032876212b1ad8f2babb1ba"
+      },
+      "operation": "source17-build-publication-journal-update",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-96f739ce-36d4-4d85-8710-373e4d08c145",
+        "turn_started_at_unix_s": 1793962935
+      }
+    },
+    {
+      "action_receipt": {
+        "action_id": "48966b93a0244bc3a816d2a32e07e0c6",
+        "logical_argv": [
+          "review-actual-exact-diff-and-parent-config"
+        ],
+        "match_method": "thread_output_action_id_verified_against_receipt",
+        "operation": "root-review-source17-prefreeze-checker",
+        "started_ref": {
+          "bytes": 1506,
+          "path": "evidence/actions/48966b93a0244bc3a816d2a32e07e0c6/started.json",
+          "sha256": "b59989df480615c6a418e70d2e785d1383661106cb43eafa0055483bd828bd09"
+        },
+        "started_utc_ns": 1793962372778445000,
+        "status": "SUCCEEDED",
+        "terminal_ref": {
+          "bytes": 1849,
+          "path": "evidence/actions/48966b93a0244bc3a816d2a32e07e0c6/terminal.json",
+          "sha256": "b71bed4953316ab579014ff336e6dedcb23a289d2d62bf18e9fb0149cb3853c9"
+        },
+        "why": "Approve finite staged checker composition after direct diff and real predecessor config identity review, without claiming native qualification or deployment"
+      },
+      "categories": [
+        "root_review"
+      ],
+      "exec_command_input": {
+        "bytes": 1825,
+        "path": "evidence/qualification/root-command-provenance-recovery-v1/command_inputs/exec-ba599f5e-a3e2-456d-aba4-cfe1674a4859.txt",
+        "representation": "verbatim Codex thread commandExecution.command string; retained exactly as rendered, without shell unwrapping or reconstruction",
+        "sha256": "a8ea4547bac3f34040b77ba23c279bbbae5f662a0a82f102d2631e8ff59bd901"
+      },
+      "operation": "root-review-source17-prefreeze-checker",
+      "thread": {
+        "cwd_resolution": "recorded per command item",
+        "recorded_cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+        "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+        "thread_item_id": "exec-ba599f5e-a3e2-456d-aba4-cfe1674a4859",
+        "turn_started_at_unix_s": 1793962109
+      }
+    }
+  ],
+  "limitations": [
+    "The Codex app thread transcript supplies commandExecution.command and cwd; it does not supply a separately named raw exec_command cmd parameter. The exact recorded command string is preserved verbatim.",
+    "The actions.run_action argv is a logical description in the action receipt; it is stored only under logical_argv and is not presented as the shell command.",
+    "No commands were reconstructed. Where receipt linkage was not unique, the gap is listed explicitly.",
+    "No whole private transcript was exported; only selected tool input strings were retained."
+  ],
+  "schema": "root-command-provenance-recovery-v1",
+  "scope": {
+    "local_date": "2026-11-06",
+    "source": "Codex app read_thread history; only direct commandExecution items containing actions.run_action calls matching source17 review/install/publish/metadata/commit/journal/activation operations",
+    "thread_id": "01a14ea6-1fc4-7452-9e4d-bdd891c5eca4",
+    "timezone": "Asia/Kolkata",
+    "utc_window_end_exclusive": "2026-11-06T18:30:00Z",
+    "utc_window_start": "2026-11-05T18:30:00Z"
+  },
+  "selection": {
+    "action_receipt_links": 30,
+    "count": 30,
+    "missing_or_ambiguous": [],
+    "raw_command_bytes": 67001
+  },
+  "status": "STAGED_FOR_ROOT_REVIEW",
+  "unavailable": []
+}\n

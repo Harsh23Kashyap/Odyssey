@@ -1,0 +1,10 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+p=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/deployment-s3-transport-v5/deploy_reviewed_layer.py'
+def approve(d):
+ assert actions.digest(p)=='7c09aed62589f0be3226d51551aebdb0d9cecb4a0c01f007ad23e1124328b2e8'
+ q=p.with_name('root-layer-deployment-review-v1.json');actions.atomic_create_json(q,{'status':'ROOT_APPROVED_EXACT_SOURCE17_LAYER_DEPLOYMENT_ONLY','driver_sha256':actions.digest(p),'local_preflight_action':'ebdcbc6da5af4bb484c2e5dde04d0bab','source_archive_full_readback_action':'c9d27bf6369e44f5a6b4675d2edbbae9','source_archive_proof_sha256':'7612bb7cb5e58ecf5bb84d80bd2fddf16601f55ee270cc98a6f74e1f55860997','lambda_invocation_authorized':False,'functions_creation_authorized':False,'layer_publication_or_verified_adoption_authorized':True,'expected_layer_name':'harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry','account':'356764711652','region':'us-west-1','source_freeze_sha256':'99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084','build_manifest_sha256':'2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b'});return {'artifact_paths':[str(q)]}
+print(actions.run_action(r,'source17-layer-root-review',['root review exact tested layer-only driver'],approve,why='Bind the successful launch prerequisites and complete source archive proof to the only authorized cloud mutation, one exact telemetry layer'))
+PY"

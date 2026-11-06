@@ -1,0 +1,16 @@
+/bin/zsh -lc "python3 -B - <<'PY'
+from pathlib import Path
+import json,sys,importlib.util
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+m=r/'Q/source-seventeen-v1/candidate-v3/source-seventeen-manifest-v5.json';a=m.with_name('authority-v6-draft-v3.json');tool=r/'Q/source-seventeen-active-installer-v1/install_active_source17_v3.py';draft=r/'Q/source-seventeen-active-installer-v1/root-install-decision-draft-v1.json';snap=r/'evidence/actions/5772bb3dc4df4e74b3855193a185710e/active-source17-before-snapshot.json'
+def work(d):
+ sp=importlib.util.spec_from_file_location('source17_final_install',tool);i=importlib.util.module_from_spec(sp);sp.loader.exec_module(i)
+ with actions.campaign_lock(r):
+  assert actions.digest(m)=='c221e6e7ebc2e4ccb23b51c3e468bef2c96b38d8e01669476fb365427c6d4267' and actions.digest(a)=='e88865288d7bf89b9f714a90ccc26490035d9a01237d7299a75e159d73b2c8ee';assert actions.digest(tool)=='438a0582f21f5a1610a3f39aa951c597b56167e240c23aa89b6553eb30a05896';manifest,authority,encoded,bodies=i.material(r,actions.artifact(m,r),actions.artifact(a,r));assert i.active_snapshot(r)==json.loads(snap.read_bytes());assert i.sha(encoded)=='5a1bb7e6a85b4c105ac5a01a4dc811328241f386a860771cbe898675fcff629a'
+  proposal=json.loads((r/'evidence/actions/35442ec1cb9c4faca6794ca66f34efb6/cap-v2-proposal.json').read_bytes())
+  for row in proposal['production_patch']:assert i.sha(bodies[row['path']])==row['sha256'] and len(bodies[row['path']])==row['bytes']
+  output=r/'evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json';actions.atomic_create(output,encoded)
+  decision=json.loads(draft.read_bytes());decision.update(status='ROOT_REVIEWED_ACTIVE_SOURCE17_CONTROLLER_TRANSITION',install_authorized=True,script_sha256=actions.digest(tool),manifest_ref=actions.artifact(m,r),authority_draft_ref=actions.artifact(a,r),active_snapshot_ref=actions.artifact(snap,r),authority_output_path=str(output.relative_to(r)),review_actions=['82c1f3d7f900470780da6553cd129ced','48966b93a0244bc3a816d2a32e07e0c6','ee71a71dc58f4da3899ce5e818cbc301'],reviewed_scope='Exact controller budget correction honoring existing local130/shared231/global15584, cap-v2 source pins with same cap9 consent, reserve closure redundant-read protection, and finite native/source provenance bridge. No native binary change; no new attempt allowance.',metadata_rebind_required_before_use=True,query_dispatch_authorized=False,deployment_authorized=False)
+  p=tool.with_name('root-install-decision-approved-v3.json');actions.atomic_create_json(p,decision);return {'artifact_paths':[output,p],'decision_ref':actions.artifact(p,r),'authority_sha256':i.sha(encoded)}
+x=actions.run_action(r,'issue-reviewed-source17-authority-and-install-decision',['issue-exact-reviewed-controller-only-transition'],work,inputs=[m,a,tool,draft,snap],why='Issue only the reviewed finite source17 authority and reversible source-install decision after independent material, cap-proposal and settled-state checks; no cloud action');print(x['action_id'],x['status'],x['result'])
+PY"

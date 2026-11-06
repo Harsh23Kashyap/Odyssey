@@ -1,0 +1,16 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+from datetime import datetime,timezone
+import json,sys
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions
+b=r/'evidence/qualification/post-readiness-generation-restarts-v1';proposal=b/'proposal-v1.json'
+def review(d):
+ assert actions.digest(proposal)=='e2d73ed0f2ee90514642909cf626bb95540faa01987fe557f32238383da95646';doc=json.loads(proposal.read_text());s=b/'prepare_or_issue.py';assert actions.digest(s)=='49c7174a8f5a6113010ebd1492d06c717e2810902b5c2aa334a07c8f15ef4e8c'
+ assert set(doc['proposed_documents'])=={'evidence/reviews/deployment-generation-restarts/stress.json','evidence/reviews/deployment-generation-restarts/overhead.json'}
+ assert doc['counts']['stress']['charged_dispatches']==18 and doc['counts']['overhead']['charged_dispatches']==10 and doc['counts']['faults']['charged_dispatches']==0 and doc['global_ceiling']==15584 and not doc['timings_reused']
+ for v in doc['input_refs']:
+  p=r/v['path'];assert p.exists()==v.get('exists',True)
+  raw=p.read_bytes()if p.exists()else b'';assert len(raw)==v['bytes'] and __import__('hashlib').sha256(raw).hexdigest()==v['sha256']
+ p=b/'root-review-v1.json';actions.atomic_create_json(p,{'schema_version':1,'campaign_id':'lambda-granular-v3-capture-r10','status':'ROOT_APPROVED_EXACT_POST_READINESS_RESTART_REVIEWS','script_sha256':actions.digest(s),'proposal_sha256':actions.digest(proposal),'deployment_index_sha256':'ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee','reviewed_by':'root','reviewed_utc':datetime.now(timezone.utc).isoformat(),'lambda_invocation_authorized':False,'budget_limits_changed':False,'scope':'Only stress/overhead reviewed restart metadata, preserving all28 settled historical charges; faults empty, no document needed; require locked fresh derivation and real strict cohort validation on issuance.','issue_only_after_live_readiness_operation_finishes':True,'tests_action':'b1a443d803f7400ebf596ee6669c7b04'});return {'artifact_paths':[str(p)],'status':'REVIEWED_FUTURE_RESTART_PROPOSAL_NOT_ISSUED'}
+print(actions.run_action(r,'source17-post-readiness-restart-root-review',['review static stress and overhead exact historical prefixes'],review,why='Prepare reviewed successor cohort metadata while readiness runs, without touching current operation or issuing any future query'))
+PY"

@@ -1,0 +1,19 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+from datetime import datetime,timezone
+import sys,json
+r=Path('.').resolve();sys.path.insert(0,str(r/'python'));import actions,current_generation_archive_auditor as a
+request=r/'evidence/actions/64107b05d3f54e88b7d2e13b13a9bb46/activation-request.json'
+def activate(d):
+ with actions.campaign_lock(r):
+  assert actions.digest(request)=='eff3c82d69a6f405bf22c0d07fd55b7a6b082d0643da60842607ba1b4f82a871';doc=json.loads(request.read_text());fresh=a.build_activation_request(r,'d3a432baf2ff9526cedf210f5c9466dadcd82d457e149904aed082e6ac258328');assert fresh==doc
+  assert doc['bootstrap_seed_attempt_ids']==['3772403c-53a1-45b0-a022-eaa56a94a849'] and doc['budget_caps']['combined_dispatch_ceiling']==15584 and doc['main_campaign_admission'] is False
+  target=r/a.ACTIVATION_REL;assert not target.exists()
+  reviewed=dict(doc,schema='current-generation-auditor-activation-v1',status='ROOT_REVIEWED_CURRENT_GENERATION_AUDITOR_ACTIVATION',reviewed_by='root',reviewed_utc=datetime.now(timezone.utc).isoformat())
+  actions.atomic_create_json(d/'root-activation-review.json',{'schema_version':1,'campaign_id':doc['campaign_id'],'status':'ROOT_APPROVED_EXACT_CURRENT_SEED_AUDITOR_ACTIVATION','request_sha256':actions.digest(request),'verified_seed_attempt_id':'3772403c-53a1-45b0-a022-eaa56a94a849','readiness_action':'649bedd3b64f49e6adf323ced988a828','fresh_live_config_action':'32759097224248719991e5a6051dfe0d','main_campaign_admission':False,'budget_caps_changed':False,'lambda_invoked':False})
+  actions.atomic_create_json(target,reviewed)
+  selected=a.select_audit_mode(r,'readiness');assert selected['mode']=='REMOTE_SESSION' and selected['deployment_index_sha256']==doc['deployment_index_sha256']
+  out=d/'activation-validation.json';actions.atomic_create_json(out,{'status':'CURRENT_SOURCE17_AUDITOR_ACTIVATION_VERIFIED','mode':selected['mode'],'activation_sha256':actions.digest(target),'seed_attempt_ids':doc['bootstrap_seed_attempt_ids'],'main_campaign_admission':False,'lambda_invoked':False})
+ return {'artifact_paths':[str(target),str(out),str(d/'root-activation-review.json')],'status':'CURRENT_SOURCE17_REMOTE_SESSION_SELECTOR_ACTIVE'}
+print(actions.run_action(r,'source17-current-seed-root-auditor-activation',['root approve exact completed seed request and validate frozen selector'],activate,inputs=[request,r/'python/current_generation_archive_auditor.py'],why='Activate only the existing qualified auditor against the one fully verified current seed; preserve budgets and prohibit main-campaign admission claims'))
+PY"

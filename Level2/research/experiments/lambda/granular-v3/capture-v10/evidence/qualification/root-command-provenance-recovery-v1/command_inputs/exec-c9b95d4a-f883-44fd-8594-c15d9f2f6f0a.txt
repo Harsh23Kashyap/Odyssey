@@ -1,0 +1,14 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,subprocess
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+repo=r.parents[5]
+def push(d):
+ branch='codex/lambda-granular-v3-r10';assert subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()==branch
+ current=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();parent=subprocess.check_output(['git','rev-parse','HEAD"'^'"'],cwd=repo,text=True).strip()
+ remote=subprocess.check_output(['git','ls-remote','--heads','origin',branch],cwd=repo,text=True,timeout=30).split()[0];assert remote==parent,(remote,parent)
+ subprocess.run(['git','push','origin','HEAD:refs/heads/'+branch],cwd=repo,check=True,timeout=120)
+ actual=subprocess.check_output(['git','ls-remote','--heads','origin',branch],cwd=repo,text=True,timeout=30).split()[0];assert actual==current
+ p=d/'push.json';actions.atomic_create_json(p,{'branch':branch,'commit':current,'verified_remote_commit':actual,'force':False});return {'artifact_paths':[str(p)]}
+print(actions.run_action(r,'push-source17-archive-journal-checkpoint',['git push origin exact current checkpoint'],push,why='Keep the authorized branch synchronized with verified archive proof, source/build closure, engineering journal and study sheet'))
+PY"

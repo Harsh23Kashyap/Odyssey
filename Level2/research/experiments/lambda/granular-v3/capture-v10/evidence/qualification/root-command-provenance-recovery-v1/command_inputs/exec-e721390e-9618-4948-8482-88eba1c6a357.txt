@@ -1,0 +1,17 @@
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+from pathlib import Path
+import sys,json
+r=Path('Level2/research/experiments/lambda/granular-v3/capture-v10').resolve();sys.path.insert(0,str(r/'python'));import actions
+journal=r.parent/'ENGINEERING-JOURNAL.md';study=r.parents[4]/'reports/study-guide/edinburgh-study-guide.html'
+def update(d):
+ p=r/'evidence/raw/readiness.jsonl';a='3772403c-53a1-45b0-a022-eaa56a94a849';outcomes=[]
+ with p.open()as f:
+  for line in f:
+   row=json.loads(line)
+   if row.get('attempt_id')==a and row.get('record_type')=='OUTCOME':outcomes.append(row)
+ assert len(outcomes)==1 and outcomes[0]['qualification']['benchmark_eligible'] is True and not outcomes[0]['qualification']['qualification_errors']
+ marker='<"'!-- CURRENT ENGINEERING STATE BEGIN -->'"';s=journal.read_text();addition='\\n\\n### First source17 readiness seed fully verified\\n\\nAttempt "'`3772403c-53a1-45b0-a022-eaa56a94a849` (Q3/SF2/10,240 MB/N1) now has durable DISPATCH and OUTCOME records. Query correctness, trace completeness, archive completeness, collector S3 capture, platform joins, identity completeness and cleanup all passed, with no qualification errors. Controller action `649bedd3b64f49e6adf323ced988a828` stopped after one attempt at `WAITING_FOR_ROOT_AUDITOR_ACTIVATION`, as required; this is a readiness observation, not a discovery or model result.'"\\n\\nFresh qualified auditor configuration was checked in "'`32759097224248719991e5a6051dfe0d`, with the prior response preserved. The request `64107b05d3f54e88b7d2e13b13a9bb46` binds the actual seed proof, source99/build2731/indexee074 and ledger prefix. Root activation `186d82a6c0f041c893439392391b6b6b` passed the unchanged selector and activated REMOTE_SESSION with SHA `579d3becb1ceb0e75b610ec481fbe8afc294ce77b5f6da529505b70da5163943`. No model or main-campaign admission was granted. The controller is now continuing the remaining readiness grid under the existing fixed budgets; all old charges remain.'"\\n'
+ journal.write_text(s.replace(marker,marker+addition,1));s=study.read_text().replace('a fresh readiness seed controller has started, with no successful new seed claimed yet.','the first new readiness seed (Q3/SF2/10,240 MB/N1) has passed all correctness, full-trace, archive, platform, identity and cleanup checks. The current-generation archive auditor is activated; the remaining readiness grid is running.');study.write_text(s)
+ q=d/'seed-journal-study-checkpoint.json';actions.atomic_create_json(q,{'schema_version':1,'campaign_id':'lambda-granular-v3-capture-r10','seed_attempt_id':a,'seed_eligible':True,'journal_sha256':actions.digest(journal),'study_sha256':actions.digest(study),'main_campaign_admission':False,'visual_render_performed':False});return {'artifact_paths':[str(q)]}
+print(actions.run_action(r,'source17-first-qualified-seed-journal-study',['record actual seed qualification and current auditor activation'],update,why='Keep human documentation aligned with durable fully qualified current-generation seed and exact following stage'))
+PY"
