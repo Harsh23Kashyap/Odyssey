@@ -1,0 +1,22 @@
+{
+  "added_paths": [
+    "python/current_native_qualification_transition.py"
+  ],
+  "base_proof_ref": {
+    "bytes": 1439,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+    "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba"
+  },
+  "campaign_admission": false,
+  "changed_paths": [
+    "python/campaign.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_budget_epoch_policy.py"
+  ],
+  "lambda_invoked": false,
+  "manifest_sha256": "f8135b98cdd2209f3ed10dce4987d35a81ef294405fc4914ef6f6418718f935a",
+  "packet_sha256": "480b73d980eb8abdf4a71da7aeef18a5011c0e01f5431438c558e5a202e3bfc8",
+  "schema": "source-control-delta-local-verification-v1",
+  "source_member_count": 46000,
+  "status": "LOCAL_DELTA_PACKET_AND_COMPOSITE_FREEZE_VERIFIED_BASE_REMOTE_GET_NOT_REPEATED"
+}

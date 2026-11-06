@@ -1,0 +1,101 @@
+{
+  "added_paths": [
+    "python/current_native_qualification_transition.py"
+  ],
+  "base": {
+    "archive": {
+      "bytes": 487039237,
+      "path": "current-source-control.tar.gz",
+      "sha256": "c8ec26df0976988a4a5d879d29f738de0fbf81b6c4391c13c6e940e68de200e4"
+    },
+    "build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+    "proof_refs": {
+      "descriptor": {
+        "bytes": 1617,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/archive-descriptor-v1.json",
+        "sha256": "82f23913e2eea7c1c995b69e45f749014d29cd21d70d8fe26aa14fe039b5a10e"
+      },
+      "manifest": {
+        "bytes": 43921632,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/manifest-v1.json",
+        "sha256": "729f24f5ed63bb46efee844053fe8dcf5a62db66927844d3f9cdb6d706506169"
+      },
+      "remote_proof": {
+        "bytes": 1439,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-source-control-archive-v1/s3-full-readback-proof-v1.json",
+        "sha256": "a60d17748d3c13961c342228cbc4778a1738a66e689417b629c79506d28ed5ba"
+      }
+    },
+    "source_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"
+  },
+  "base_source_member_count": 45999,
+  "campaign_admission": false,
+  "changed_paths": [
+    "python/campaign.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_budget_epoch_policy.py"
+  ],
+  "composite_rows_sha256": "17f9d5b9e5d6407e5145d1f038d2e6c6ce618f24c2c58a104000ff3a157af7bd",
+  "lambda_invoked": false,
+  "members": [
+    {
+      "archive_member": "source-delta/python/campaign.py",
+      "bytes": 94762,
+      "mode": 420,
+      "path": "python/campaign.py",
+      "sha256": "65501b1700364b41bee2aece4352daee320474080e684100cfaffb39ea4201dd"
+    },
+    {
+      "archive_member": "source-delta/python/current_native_qualification_transition.py",
+      "bytes": 32732,
+      "mode": 420,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "636a4ae8930c71a161043bb90b2a33d1ec6450d594e297ebf572db12e6faa371"
+    },
+    {
+      "archive_member": "source-delta/python/readiness_budget_epoch_admission.py",
+      "bytes": 55005,
+      "mode": 420,
+      "path": "python/readiness_budget_epoch_admission.py",
+      "sha256": "937621f5917449a5a007fae95a1b1c069d73f883a4d2c4ee927a79bf2d3d47b5"
+    },
+    {
+      "archive_member": "source-delta/python/readiness_budget_epoch_policy.py",
+      "bytes": 37638,
+      "mode": 420,
+      "path": "python/readiness_budget_epoch_policy.py",
+      "sha256": "26638e5bb7f01c5f83272ef6a07519ce5896670eb4cd7344b04622dfa7dd2061"
+    },
+    {
+      "archive_member": "controls/evidence/source/freeze.json",
+      "bytes": 15144492,
+      "mode": 420,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+    },
+    {
+      "archive_member": "controls/evidence/build/manifest.json",
+      "bytes": 12278,
+      "mode": 420,
+      "path": "evidence/build/manifest.json",
+      "sha256": "7f2ea73ce0a7a8d87f7c8cca5dd2294a2d6b703ed41a00f24210379c88f05eb5"
+    }
+  ],
+  "packet": {
+    "bytes": 2512854,
+    "path": "source-delta.tar.gz",
+    "sha256": "480b73d980eb8abdf4a71da7aeef18a5011c0e01f5431438c558e5a202e3bfc8"
+  },
+  "parent_build": {
+    "relation": "unrekeyed_native_parent",
+    "sha256": "f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f"
+  },
+  "removed_paths": [],
+  "schema": "source-control-delta-overlay-manifest-v1",
+  "status": "LOCAL_DELTA_OVERLAY_VERIFIED_PENDING_ROOT_REVIEW_AND_REMOTE_PRESERVATION",
+  "successor": {
+    "build_manifest_sha256": "7f2ea73ce0a7a8d87f7c8cca5dd2294a2d6b703ed41a00f24210379c88f05eb5",
+    "source_freeze_sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+  },
+  "successor_source_member_count": 46000
+}

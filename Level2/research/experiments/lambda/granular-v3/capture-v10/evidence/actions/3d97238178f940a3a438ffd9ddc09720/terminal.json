@@ -1,0 +1,23 @@
+{
+  "action_id": "3d97238178f940a3a438ffd9ddc09720",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/migration/publish_native_epoch.py",
+    "--root",
+    ".",
+    "--prepare"
+  ],
+  "completed_utc_ns": 1793929303944574000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 29182108959,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793929274770568000,
+  "status": "SUCCEEDED",
+  "why": "Run read-only isolated native readiness epoch source gate and proposed build prepublication verification"
+}
