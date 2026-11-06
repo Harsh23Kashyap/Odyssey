@@ -1,0 +1,123 @@
+{
+  "campaign_admission": false,
+  "candidate_ref_after_canonical_serialization": {
+    "bytes": 1910,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+    "sha256": "699c11314394ba96b396a751c65182661ff310a30b28330c4cb91feec536c3a6"
+  },
+  "current_controller": {
+    "build": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+    },
+    "freeze": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+    },
+    "gate": {
+      "bytes": 73534,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6"
+    }
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "note": "These Q-only wrapper documents are non-authoritative. A root reviewer must independently validate and issue canonical successor documents; no status or authority is conferred here.",
+  "old_docs": {
+    "activation": {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "1c91c948e6a4e98fc785f3f2f216fbe45f4fcc7c23b6b80eaca1262cc1c61b25"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "d8761f15cb9b8e8770214f1e3d19a4cfe3634623a2be5ae10773627873cd30a1"
+    },
+    "restart_review": {
+      "bytes": 45993,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json",
+      "sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82"
+    },
+    "review": {
+      "bytes": 1657,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "96c4acda3c91361e077c7e80e2e0e561020123128224d427d4c62cf928d9b34e"
+    }
+  },
+  "owner_cap_scope": {
+    "all_other_cells_unchanged": true,
+    "all_previous_dispatches_remain_charged": true,
+    "cells": [
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q6-sf2-m10240-n1",
+        "new_absolute_cap": 7,
+        "old_absolute_cap": 5
+      },
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q1-sf5-m10240-n1",
+        "new_absolute_cap": 7,
+        "old_absolute_cap": 5
+      },
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q6-sf5-m10240-n2",
+        "new_absolute_cap": 6,
+        "old_absolute_cap": 4
+      }
+    ],
+    "dispatch_refunds": false,
+    "global_attempt_ceiling": 15584,
+    "maximum_additional_attempts": 6,
+    "shared_readiness_ceiling": 231
+  },
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "preserved_beforeimages": {
+    "activation": {
+      "bytes": 1743,
+      "path": "successor-docs-draft-v2/immutable-beforeimages/1c91c948e6a4e98fc785f3f2f216fbe45f4fcc7c23b6b80eaca1262cc1c61b25.json",
+      "sha256": "1c91c948e6a4e98fc785f3f2f216fbe45f4fcc7c23b6b80eaca1262cc1c61b25"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "successor-docs-draft-v2/immutable-beforeimages/d8761f15cb9b8e8770214f1e3d19a4cfe3634623a2be5ae10773627873cd30a1.json",
+      "sha256": "d8761f15cb9b8e8770214f1e3d19a4cfe3634623a2be5ae10773627873cd30a1"
+    },
+    "review": {
+      "bytes": 1657,
+      "path": "successor-docs-draft-v2/immutable-beforeimages/96c4acda3c91361e077c7e80e2e0e561020123128224d427d4c62cf928d9b34e.json",
+      "sha256": "96c4acda3c91361e077c7e80e2e0e561020123128224d427d4c62cf928d9b34e"
+    }
+  },
+  "query_invoked": false,
+  "runtime_deployment_index": {
+    "bytes": 13755,
+    "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+    "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+  },
+  "runtime_native_generation": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "runtime_parent": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "schema": "readiness-native-epoch-successor-doc-draft-v1",
+  "status": "DRAFT_ONLY_NO_AUTHORITY_NO_ADMISSION"
+}

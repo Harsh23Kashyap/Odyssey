@@ -2,9 +2,9 @@
   "authority_sha256": "335eef2895f713f0f1365522ac0fb59bb02d9397153b52c43d1ece43148a53bd",
   "campaign_admission": false,
   "candidate_ref": {
-    "bytes": 14213,
+    "bytes": 16957,
     "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
-    "sha256": "e2abcca7eb30ec474e8463ac77c82def2cdf34d7b99d417f79c5c402fe92299c"
+    "sha256": "73bdd2f990be93582f47e6bb7cbfa0fab1c76ecedb4a730186b57e6432b7d093"
   },
   "deployment_authorized": false,
   "dispatch_authorized": false,
@@ -141,8 +141,8 @@
     }
   ],
   "reviewed_by": "root",
-  "reviewed_utc": "2026-11-06T21:10:33.792506+00:00",
-  "root_review_scope": "Exact same twelve-path controller transition from immutable runtime99; actual freeze f693a310 and exact three-field unpublished native-preserving build 8f366f6d verified. Full public local validation 1d8c342592bb4ad38d34e7f5248db1e9 passed with802 tests. Strict source gate remains required; no campaign admission, native rebuild, deployment or dispatch.",
+  "reviewed_utc": "2026-11-06T23:01:58.559561+00:00",
+  "root_review_scope": "Exact twelve-path runtime99 controller successor; installed three-file correction,807 Python tests and reviewed hosted native evidence passed public gate963b6f89803c4ca9980bc7e47467e786. Actual e6be freeze and native2731 three-field build candidate. No campaign admission, deployment or dispatch.",
   "runtime_parent": {
     "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
     "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
@@ -206,8 +206,8 @@
     },
     "python/readiness_budget_epoch_admission.py": {
       "after": {
-        "bytes": 56420,
-        "sha256": "beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9"
+        "bytes": 67992,
+        "sha256": "90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"
       },
       "before": {
         "bytes": 55599,
@@ -217,7 +217,7 @@
     "python/readiness_cell_cap_extension.py": {
       "after": {
         "bytes": 39502,
-        "sha256": "ddf5bb9b2f2d6a2ada352dde700a7224ec2928288ef3870ecc3a725af0c7262b"
+        "sha256": "dcc57c03d1dd84f6ad9d19e188d842c4ceacf7909763620509e3582f01715c2a"
       },
       "before": {
         "bytes": 14008,
@@ -240,8 +240,8 @@
     },
     "tests/test_readiness_budget_epoch_admission.py": {
       "after": {
-        "bytes": 54976,
-        "sha256": "28ba7d85acd0161132dc2bec148cc86779c48437a51d93f1960654979ba9a6b0"
+        "bytes": 59717,
+        "sha256": "abc87a35bb58b2dce3fcd6ee22fed41b59c702a4f748efe7c364b00c7da69d2e"
       },
       "before": {
         "bytes": 54699,
@@ -283,12 +283,12 @@
   "status": "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION",
   "successor_build_ref": {
     "bytes": 12278,
-    "path": "Q/runtime99-controller-allowlist-v21/postfreeze-build-candidate-v1.json",
-    "sha256": "8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b"
+    "path": "Q/runtime99-controller-allowlist-v22/postfreeze-build-candidate-v1.json",
+    "sha256": "ad368d561a38fcb5b78212fb6c65758ce329f2f37dd880b74705fe189d1b9504"
   },
   "successor_freeze_ref": {
     "bytes": 15145652,
     "path": "evidence/source/freeze.json",
-    "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+    "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
   }
 }

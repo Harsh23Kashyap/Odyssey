@@ -1,0 +1,66 @@
+{
+  "after_refs": [
+    {
+      "bytes": 39502,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "dcc57c03d1dd84f6ad9d19e188d842c4ceacf7909763620509e3582f01715c2a"
+    },
+    {
+      "bytes": 59717,
+      "path": "tests/test_readiness_budget_epoch_admission.py",
+      "sha256": "abc87a35bb58b2dce3fcd6ee22fed41b59c702a4f748efe7c364b00c7da69d2e"
+    },
+    {
+      "bytes": 9243,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "f5e10e7022a899bcae45e8ee942f2d61b090b484f2e32cbd87b9a81f0abbe4d8"
+    }
+  ],
+  "attempt_caps_changed": false,
+  "before_refs": [
+    {
+      "bytes": 3346,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json",
+      "sha256": "9cb91c2a7d843bdeb369fe014af30fded61b68d31e256f5a90b241b5fd86e1e9"
+    },
+    {
+      "bytes": 9243,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "d8a359a4426a8e5e04f19157cd447ef4d3636ebfad5587865c4579ab18bd6d95"
+    },
+    {
+      "bytes": 2666,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "bdf74015b8c0035f02401bdd7c8be2e03613bccb0750d36c1014669ebf26d3c6"
+    },
+    {
+      "bytes": 4567,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "5896cba8a6ebbc5a6cf1853bae075d23ed72b33af3adfdd022f1e75d06bc75fe"
+    },
+    {
+      "bytes": 3004,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "8a0ad963351aa77de74b11175c7897845d22e36fbc39422bc24edfe3a886bb17"
+    },
+    {
+      "bytes": 3669,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json",
+      "sha256": "f3ba8861e42216155bc98f45738ed8e18fd7ca16437d8da62bbc9edb1b8dbba0"
+    },
+    {
+      "bytes": 39502,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "ddf5bb9b2f2d6a2ada352dde700a7224ec2928288ef3870ecc3a725af0c7262b"
+    },
+    {
+      "bytes": 59477,
+      "path": "tests/test_readiness_budget_epoch_admission.py",
+      "sha256": "d8ac8bab10a8be9b10ce13092bdbd77878ba4349180e3f98b3db148a08a78aa7"
+    }
+  ],
+  "campaign_admission": false,
+  "query_invoked": false,
+  "started_utc": "2026-11-06T22:47:31.630817+00:00",
+  "status": "STARTED_LOCAL_GRAPH_RETIREMENT_AND_PIN_REFRESH"
+}

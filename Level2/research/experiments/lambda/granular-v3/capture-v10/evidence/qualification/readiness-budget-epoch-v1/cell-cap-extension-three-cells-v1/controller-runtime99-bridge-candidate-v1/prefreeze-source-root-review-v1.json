@@ -17,12 +17,12 @@
   "current_source_bytes_already_materialized": true,
   "deployment_authorized": false,
   "dispatch_authorized": false,
-  "focused_python_tests": 802,
-  "focused_test_action_id": "1a6281c857994041872cb3792f942021",
+  "focused_python_tests": 807,
+  "focused_test_action_id": "f6b7f485460d45f08e341f35f214ab1e",
   "materializer_ref": {
-    "bytes": 25164,
-    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/materializer-candidate-v2/materialize_runtime99_source.py",
-    "sha256": "e00677852ec299a4fcbcd06cabb45c758ab19084114a7213c5bde0090208f5c2"
+    "bytes": 3641,
+    "path": "Q/readiness-native-runtime-bridge-fix-v1/retire_graph_refresh_pin_v1.py",
+    "sha256": "bc5dc163911794b5906c371b5dcb2696408b3adfc9155654bc05d1b20452ad5b"
   },
   "native_parent_proof_refs": [
     {
@@ -166,22 +166,20 @@
   },
   "preflight_result_ref": {
     "bytes": 29554,
-    "path": "Q/runtime99-controller-allowlist-v21/public-preflight-actual-replay-v1.json",
-    "sha256": "d12c05659bc2c96c04f8d12259bf94b44df5e68a4492ff3eb65143877405f28c"
+    "path": "Q/runtime99-controller-allowlist-v22/candidate-v1/preflight-raw-v1.json",
+    "sha256": "23863b8947be25b10bfbd5f441dff84cf14e46e865b55201c0fe4fdf1b6fc83c"
   },
   "prior_materialization_action_ids": [
-    "828ee5d40fa94227832d35484ea12b0b",
-    "fb7f5c9c4c6c4d40b60bbd8fb74fc1c7",
-    "e3c901957ea34e548e335402639b27b6",
-    "58c376d51af8428784df8db9c087ac67"
+    "9f7a1d7d477f4ce98734a4010a15b30b",
+    "a78c8bd31b8f48e6a01fd2f785cac309"
   ],
   "public_postinstall_check_sources_already_passed": false,
   "public_postinstall_check_sources_test_required_before_apply": true,
   "query_invoked": false,
   "reserve_opened": false,
-  "review_scope": "Same exact twelve-file cumulative controller source plan from runtime99, with corrected bridge allowlist and cap pin plus immutable historical-graph regression. Canonical802 tests pass. Source verification, freeze and postfreeze review remain required; no campaign admission or dispatch.",
+  "review_scope": "Same twelve-path cumulative controller plan from runtime99; exactly three after-rows changed from f693: native/controller readiness separation, matching admission-source pin, and direct tests.807canonical Python tests passed. Native artifacts and user attempt limits are unchanged. This approves local source verification/freeze preparation only; source/build publication, archive closure and new graph remain required before query dispatch.",
   "reviewed_by": "root",
-  "reviewed_utc": "2026-11-06T21:04:05.713915+00:00",
+  "reviewed_utc": "2026-11-06T22:50:25.035202+00:00",
   "schema": "runtime99-controller-prefreeze-source-plan-root-review-v1",
   "source_materialized_by_this_action": false,
   "source_patch_map": {
@@ -237,8 +235,8 @@
     },
     "python/readiness_budget_epoch_admission.py": {
       "after": {
-        "bytes": 56420,
-        "sha256": "beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9"
+        "bytes": 67992,
+        "sha256": "90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"
       },
       "before": {
         "bytes": 55599,
@@ -248,7 +246,7 @@
     "python/readiness_cell_cap_extension.py": {
       "after": {
         "bytes": 39502,
-        "sha256": "ddf5bb9b2f2d6a2ada352dde700a7224ec2928288ef3870ecc3a725af0c7262b"
+        "sha256": "dcc57c03d1dd84f6ad9d19e188d842c4ceacf7909763620509e3582f01715c2a"
       },
       "before": {
         "bytes": 14008,
@@ -271,8 +269,8 @@
     },
     "tests/test_readiness_budget_epoch_admission.py": {
       "after": {
-        "bytes": 54976,
-        "sha256": "28ba7d85acd0161132dc2bec148cc86779c48437a51d93f1960654979ba9a6b0"
+        "bytes": 59717,
+        "sha256": "abc87a35bb58b2dce3fcd6ee22fed41b59c702a4f748efe7c364b00c7da69d2e"
       },
       "before": {
         "bytes": 54699,
@@ -298,9 +296,9 @@
     }
   },
   "staged_manifest_ref": {
-    "bytes": 4868,
-    "path": "Q/runtime99-controller-allowlist-v21/candidate-v2/staged-manifest-v22.json",
-    "sha256": "d6ea3716a3d4ccbbabb19d20984da207cd7d17f63800695ad5595ec56e7bb1d1"
+    "bytes": 5740,
+    "path": "Q/runtime99-controller-allowlist-v22/candidate-v1/staged-manifest-v22.json",
+    "sha256": "5aab391b3166a89dec030fd9a203ca35da6a97af72e75d9c0487e24f64b106af"
   },
   "status": "ROOT_REVIEWED_RUNTIME99_CONTROLLER_PREFREEZE_SOURCE_PLAN"
 }

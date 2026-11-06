@@ -172,6 +172,9 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         self.assertEqual(set(caps),set(base))
         expected={cell:count+2 for cell,count in base.items()}
         expected["Q3-sf2-m10240-n1"]=9
+        from readiness_cell_cap_extension import TRI_ACTIVATION_REL
+        if (ROOT/TRI_ACTIVATION_REL).is_file():
+            expected.update({"Q6-sf2-m10240-n1":7,"Q1-sf5-m10240-n1":7,"Q6-sf5-m10240-n2":6})
         self.assertEqual(caps,expected)
         self.assertEqual(caps["Q3-sf2-m10240-n1"],9)
 
@@ -183,6 +186,9 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         self.assertEqual(set(caps),set(baseline))
         expected={cell:count+2 for cell,count in baseline.items()}
         expected["Q3-sf2-m10240-n1"]=9
+        from readiness_cell_cap_extension import TRI_ACTIVATION_REL
+        if (ROOT/TRI_ACTIVATION_REL).is_file():
+            expected.update({"Q6-sf2-m10240-n1":7,"Q1-sf5-m10240-n1":7,"Q6-sf5-m10240-n2":6})
         self.assertEqual(caps,expected)
 
     def test_readiness_resolution_never_uses_archive_auditor_old_generation(self):
@@ -194,7 +200,8 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
             telemetry_layer_sha256="d"*64,function_prefix="test-current",
             directory=ROOT)
         with patch("deployment_generation.resolve_generation",return_value=current) as resolve_current, \
-             patch.object(controller,"resolve_controller_generation",side_effect=AssertionError("old bridge called")):
+             patch.object(controller,"resolve_controller_generation",side_effect=AssertionError("old bridge called")), \
+             patch("runtime99_controller_bridge.runtime99_bridge_authority_selected",return_value=False):
             generation,bridge=controller.resolve_operation_generation(ROOT,{"campaign_id":"lambda-granular-v3-capture-r10"},Path("worker.zip"),Path("layer.zip"),purpose="readiness")
         self.assertIs(generation,current)
         self.assertIsNone(bridge)
@@ -691,6 +698,77 @@ def load_gate():
 def ref(root, path):
     raw = (root / path).read_bytes()
     return {"path": path, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+class RuntimeNativeManifestBridgeTests(unittest.TestCase):
+    def make_manifest(self, root):
+        (root/"evidence/build").mkdir(parents=True)
+        (root/"evidence/build/manifest.json").write_bytes(b'{"controller":"different"}\n')
+        body=b'{"runtime":"retained-native-build"}\n'
+        path=root/"history/native-build.json"
+        path.parent.mkdir()
+        path.write_bytes(body)
+        return path, {"path":"history/native-build.json","bytes":len(body),
+                      "sha256":hashlib.sha256(body).hexdigest()}
+
+    def test_archived_native_manifest_is_distinct_from_controller_manifest(self):
+        from readiness_budget_epoch_admission import _build_manifest_bytes
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);path,ref=self.make_manifest(root)
+            raw,value=_build_manifest_bytes(root,ref["sha256"],ref)
+            self.assertEqual(raw,path.read_bytes())
+            self.assertEqual(value,{"runtime":"retained-native-build"})
+            with self.assertRaisesRegex(ValueError,"BUILD_MANIFEST_IDENTITY_MISMATCH"):
+                _build_manifest_bytes(root,ref["sha256"])
+
+    def test_archived_manifest_drift_is_rejected(self):
+        from readiness_budget_epoch_admission import _build_manifest_bytes
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);path,ref=self.make_manifest(root)
+            path.write_bytes(b'{"runtime":"changed"}\n')
+            with self.assertRaisesRegex(ValueError,"BUILD_MANIFEST_IDENTITY_MISMATCH"):
+                _build_manifest_bytes(root,ref["sha256"],ref)
+
+    def test_archived_manifest_symlink_ancestor_is_rejected(self):
+        from readiness_budget_epoch_admission import _build_manifest_bytes
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);path,ref=self.make_manifest(root)
+            (root/"alias").symlink_to(path.parent,target_is_directory=True)
+            ref=dict(ref,path="alias/native-build.json")
+            with self.assertRaisesRegex(ValueError,"MANIFEST_REF_ANCESTOR_INVALID"):
+                _build_manifest_bytes(root,ref["sha256"],ref)
+
+    def test_reserve_manifest_reference_is_rejected_before_access(self):
+        from readiness_budget_epoch_admission import _build_manifest_bytes
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);_path,ref=self.make_manifest(root)
+            ref=dict(ref,path="evidence/sealed-reserve/private.json")
+            with patch.object(Path,"is_symlink",side_effect=AssertionError("reserved path inspected")):
+                with self.assertRaisesRegex(ValueError,"MANIFEST_REF_PATH_INVALID"):
+                    _build_manifest_bytes(root,ref["sha256"],ref)
+
+    def test_proof_count_limit_is_raised_only_when_explicitly_requested(self):
+        from readiness_budget_epoch_admission import _verify_native_proof_refs,_check_locked_native_proof_refs
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);rows=[]
+            for index in range(49):
+                raw=("proof-"+str(index)).encode();relative="proof-"+str(index)+".json"
+                (root/relative).write_bytes(raw)
+                rows.append({"path":relative,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+            self.assertEqual(len(_verify_native_proof_refs(root,rows[:32])),32)
+            with self.assertRaisesRegex(ValueError,"PROOF_REFS_INVALID"):
+                _verify_native_proof_refs(root,rows[:33])
+            locked=_verify_native_proof_refs(root,rows[:39],maximum_refs=48)
+            self.assertEqual(len(locked),39)
+            _check_locked_native_proof_refs(root,locked)
+            with self.assertRaisesRegex(ValueError,"PROOF_REFS_INVALID"):
+                _verify_native_proof_refs(root,rows,maximum_refs=48)
+            with self.assertRaisesRegex(ValueError,"PROOF_REF_LIMIT_INVALID"):
+                _verify_native_proof_refs(root,rows[:1],maximum_refs=64)
+            (root/rows[0]["path"]).write_bytes(b"changed proof")
+            with self.assertRaisesRegex(ValueError,"LOCKED_PROOF_CHANGED"):
+                _check_locked_native_proof_refs(root,locked)
 
 
 class Source17PredecessorChainTests(unittest.TestCase):

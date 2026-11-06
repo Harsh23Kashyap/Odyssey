@@ -42,6 +42,7 @@ class VerifiedReadinessContext:
     historical_postbaseline_deployments: tuple
     native_epoch_binding: object | None
     runtime99_bridge_binding: object | None
+    runtime_build_manifest_ref: dict | None
     _seal: object
 
 def _read_regular(root, rel, maximum=256 * 1024):
@@ -135,23 +136,43 @@ def _generation_dict(generation):
         "function_prefix": generation.function_prefix,
     }
 
-def _build_manifest_bytes(root, expected_sha256):
+def _build_manifest_bytes(root, expected_sha256, manifest_ref=None):
     root=Path(root).resolve()
-    path=root/"evidence/build/manifest.json"
+    if manifest_ref is None:
+        path=root/"evidence/build/manifest.json"
+    else:
+        if (not isinstance(manifest_ref, dict)
+                or set(manifest_ref) != {"path", "bytes", "sha256"}
+                or manifest_ref.get("sha256") != expected_sha256
+                or type(manifest_ref.get("bytes")) is not int
+                or not isinstance(manifest_ref.get("path"), str)):
+            raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_REF_INVALID")
+        rel=Path(manifest_ref["path"])
+        protected={"reserve", "sealed-reserve", "confirmation", "sealed-confirmation"}
+        if (rel.is_absolute() or not rel.parts or ".." in rel.parts
+                or any(part.casefold() in protected for part in rel.parts)):
+            raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_REF_PATH_INVALID")
+        path=root/rel
+        current=root
+        for part in rel.parts[:-1]:
+            current=current/part
+            if current.is_symlink() or not current.is_dir():
+                raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_REF_ANCESTOR_INVALID")
     if path.is_symlink() or not path.is_file():
         raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_MISSING_OR_SYMLINK")
     raw=path.read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=expected_sha256:
+    if (hashlib.sha256(raw).hexdigest()!=expected_sha256
+            or (manifest_ref is not None and len(raw)!=manifest_ref["bytes"])):
         raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_IDENTITY_MISMATCH")
     try:
         return raw,json.loads(raw)
     except (UnicodeDecodeError,json.JSONDecodeError) as exc:
         raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_INVALID") from exc
 
-def _artifact_paths(root, expected_build_sha256, manifest=None):
+def _artifact_paths(root, expected_build_sha256, manifest=None, manifest_ref=None):
     """Validate frozen manifest bytes before resolving or statting any target."""
     root=Path(root).resolve()
-    raw,actual_manifest=_build_manifest_bytes(root,expected_build_sha256)
+    raw,actual_manifest=_build_manifest_bytes(root,expected_build_sha256,manifest_ref)
     if manifest is not None and actual_manifest!=manifest:
         raise ValueError("READINESS_EPOCH_BUILD_MANIFEST_IDENTITY_MISMATCH")
     manifest=actual_manifest
@@ -188,10 +209,10 @@ def _artifact_paths(root, expected_build_sha256, manifest=None):
             raise ValueError("READINESS_EPOCH_BUILD_ARTIFACT_MISSING:"+name)
     return {name:root/relative for name,relative in relatives.items()}
 
-def _active_build_identity(root, generation):
+def _active_build_identity(root, generation, manifest_ref=None):
     root=Path(root).resolve()
-    _raw,manifest=_build_manifest_bytes(root,generation.build_manifest_sha256)
-    paths=_artifact_paths(root,generation.build_manifest_sha256,manifest)
+    _raw,manifest=_build_manifest_bytes(root,generation.build_manifest_sha256,manifest_ref)
+    paths=_artifact_paths(root,generation.build_manifest_sha256,manifest,manifest_ref)
     manifest_fields={"helper_sha256":"extension_sha256","worker_package_sha256":"package_sha256"}
     for field,name in (("bootstrap_sha256","bootstrap"),("helper_sha256","helper"),
                        ("launcher_sha256","launcher"),("worker_package_sha256","worker_package"),
@@ -395,8 +416,70 @@ def _verified_controller_transition(root, contract, generation, generation_index
     }
     return reconstructed
 
+def _runtime99_parent_source_refs(root, generation, generation_index, deployment,
+                                  bridge_binding):
+    """Resolve runtime inputs from the bridge's exact archived parent, not live controller files."""
+    from runtime99_controller_bridge import CANDIDATE_REL
+    index_raw = (Path(generation.directory) / "index.json").read_bytes()
+    if (not isinstance(bridge_binding, dict)
+            or bridge_binding.get("status") != "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED"
+            or bridge_binding.get("runtime_source_freeze_sha256") != generation.source_freeze_sha256
+            or bridge_binding.get("runtime_build_manifest_sha256") != generation.build_manifest_sha256
+            or bridge_binding.get("runtime_deployment_index_sha256") != hashlib.sha256(index_raw).hexdigest()
+            or json.loads(index_raw) != generation_index):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_BRIDGE_IDENTITY_MISMATCH")
+    candidate_raw = _read_regular(root, CANDIDATE_REL, 2 * 1024 * 1024)
+    candidate_ref = {"path": CANDIDATE_REL, "bytes": len(candidate_raw),
+                     "sha256": hashlib.sha256(candidate_raw).hexdigest()}
+    if candidate_ref != bridge_binding.get("candidate_ref"):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_BRIDGE_CHANGED")
+    try:
+        candidate = json.loads(candidate_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_BRIDGE_INVALID") from None
+    expected_runtime = {
+        "source_freeze_sha256": generation.source_freeze_sha256,
+        "build_manifest_sha256": generation.build_manifest_sha256,
+        "deployment_index_sha256": hashlib.sha256(
+            (Path(generation.directory) / "index.json").read_bytes()).hexdigest(),
+        "worker_package_sha256": generation.worker_package_sha256,
+        "telemetry_layer_sha256": generation.telemetry_layer_sha256,
+        "function_prefix": generation.function_prefix,
+    }
+    if candidate.get("parent_runtime") != expected_runtime:
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_PARENT_CHANGED")
+    freeze_ref = candidate.get("parent_freeze_ref")
+    build_ref = candidate.get("parent_build_ref")
+    for ref, expected_sha in ((freeze_ref, generation.source_freeze_sha256),
+                              (build_ref, generation.build_manifest_sha256)):
+        if (not isinstance(ref, dict) or set(ref) != {"path", "bytes", "sha256"}
+                or ref.get("sha256") != expected_sha or type(ref.get("bytes")) is not int):
+            raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_PARENT_REF_INVALID")
+        rel = Path(ref["path"])
+        if rel.is_absolute() or not rel.parts or ".." in rel.parts:
+            raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_PARENT_REF_PATH_INVALID")
+    freeze_raw = _read_regular(root, freeze_ref["path"], 32 * 1024 * 1024)
+    if (len(freeze_raw) != freeze_ref["bytes"]
+            or hashlib.sha256(freeze_raw).hexdigest() != freeze_ref["sha256"]):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_FREEZE_REF_MISMATCH")
+    build_raw = _read_regular(root, build_ref["path"], 2 * 1024 * 1024)
+    if (len(build_raw) != build_ref["bytes"]
+            or hashlib.sha256(build_raw).hexdigest() != build_ref["sha256"]):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_BUILD_REF_MISMATCH")
+    try:
+        freeze = json.loads(freeze_raw)
+        build = json.loads(build_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_PARENT_DOCUMENT_INVALID") from None
+    if (build.get("source_freeze_sha256") != generation.source_freeze_sha256
+            or build.get("package_sha256") != generation.worker_package_sha256
+            or build.get("telemetry_layer_sha256") != generation.telemetry_layer_sha256):
+        raise ValueError("READINESS_NATIVE_EPOCH_RUNTIME99_BUILD_IDENTITY_MISMATCH")
+    return freeze_ref, build_ref, freeze, build
+
+
 def _verified_native_epoch_transition(root, contract, approval_raw, generation,
-                                      generation_index, deployment):
+                                      generation_index, deployment, runtime99_bridge_binding=None):
     """Verify the explicit root-reviewed native-epoch selector and chain. Candidate only."""
     from readiness_budget_epoch_policy import _seal_validated_native_epoch_binding, is_sha
     root = Path(root).resolve()
@@ -465,20 +548,49 @@ def _verified_native_epoch_transition(root, contract, approval_raw, generation,
     if (not isinstance(gate_ref, dict) or gate_ref.get("path") != NATIVE_EPOCH_GATE_REL
             or type(gate_ref.get("bytes")) is not int or not is_sha(gate_ref.get("sha256"))):
         raise ValueError("READINESS_NATIVE_EPOCH_GATE_REF_INVALID")
-    freeze_raw = _read_regular(root, "evidence/source/freeze.json", 32 * 1024 * 1024)
-    if hashlib.sha256(freeze_raw).hexdigest() != generation.source_freeze_sha256:
-        raise ValueError("READINESS_NATIVE_EPOCH_ACTIVE_SOURCE_FREEZE_MISMATCH")
-    freeze = json.loads(freeze_raw)
-    source_rows = {row.get("path"): row for row in freeze.get("artifacts", [])}
-    gate_row = source_rows.get(NATIVE_EPOCH_GATE_REL)
-    if (not isinstance(gate_row, dict) or gate_row.get("bytes") != gate_ref["bytes"]
-            or gate_row.get("sha256") != gate_ref["sha256"]):
-        raise ValueError("READINESS_NATIVE_EPOCH_GATE_NOT_IN_ACTIVE_FREEZE")
     gate_path = root / NATIVE_EPOCH_GATE_REL
     if gate_path.is_symlink() or not gate_path.is_file():
         raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_GATE_MISSING")
-    if gate_path.stat().st_size != gate_ref["bytes"] or hashlib.sha256(gate_path.read_bytes()).hexdigest() != gate_ref["sha256"]:
-        raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_GATE_DRIFT")
+    current_gate_raw = gate_path.read_bytes()
+    runtime_build_ref = None
+    if runtime99_bridge_binding is None:
+        # Preserve the original route for campaigns that do not use the R10
+        # runtime99 bridge: the candidate gate belongs to the deployed freeze.
+        freeze_raw = _read_regular(root, "evidence/source/freeze.json", 32 * 1024 * 1024)
+        if hashlib.sha256(freeze_raw).hexdigest() != generation.source_freeze_sha256:
+            raise ValueError("READINESS_NATIVE_EPOCH_ACTIVE_SOURCE_FREEZE_MISMATCH")
+        active_freeze = json.loads(freeze_raw)
+        source_rows = {row.get("path"): row for row in active_freeze.get("artifacts", [])}
+        gate_row = source_rows.get(NATIVE_EPOCH_GATE_REL)
+        if (not isinstance(gate_row, dict) or gate_row.get("bytes") != gate_ref["bytes"]
+                or gate_row.get("sha256") != gate_ref["sha256"]):
+            raise ValueError("READINESS_NATIVE_EPOCH_GATE_NOT_IN_ACTIVE_FREEZE")
+        if (len(current_gate_raw) != gate_ref["bytes"]
+                or hashlib.sha256(current_gate_raw).hexdigest() != gate_ref["sha256"]):
+            raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_GATE_DRIFT")
+        runtime_build = json.loads(_build_manifest_bytes(root, generation.build_manifest_sha256)[0])
+    else:
+        _runtime_freeze_ref, runtime_build_ref, _runtime_freeze, runtime_build = (
+            _runtime99_parent_source_refs(root, generation, generation_index, deployment,
+                                          runtime99_bridge_binding))
+        controller_freeze_raw = _read_regular(root, "evidence/source/freeze.json", 32 * 1024 * 1024)
+        controller_freeze_sha = hashlib.sha256(controller_freeze_raw).hexdigest()
+        if controller_freeze_sha != runtime99_bridge_binding.get("controller_source_freeze_sha256"):
+            raise ValueError("READINESS_NATIVE_EPOCH_CONTROLLER_FREEZE_BRIDGE_MISMATCH")
+        controller_build_raw = _read_regular(root, "evidence/build/manifest.json", 2 * 1024 * 1024)
+        if hashlib.sha256(controller_build_raw).hexdigest() != runtime99_bridge_binding.get(
+                "controller_build_manifest_sha256"):
+            raise ValueError("READINESS_NATIVE_EPOCH_CONTROLLER_BUILD_BRIDGE_MISMATCH")
+        controller_freeze = json.loads(controller_freeze_raw)
+        controller_rows = {row.get("path"): row for row in controller_freeze.get("artifacts", [])}
+        gate_row = controller_rows.get(NATIVE_EPOCH_GATE_REL)
+        if (not isinstance(gate_row, dict)
+                or gate_path.stat().st_size != gate_row.get("bytes")
+                or hashlib.sha256(current_gate_raw).hexdigest() != gate_row.get("sha256")):
+            raise ValueError("READINESS_NATIVE_EPOCH_CONTROLLER_GATE_DRIFT")
+        if (gate_ref.get("bytes") != gate_row.get("bytes")
+                or gate_ref.get("sha256") != gate_row.get("sha256")):
+            raise ValueError("READINESS_NATIVE_EPOCH_REVIEWED_CONTROLLER_GATE_REF_MISMATCH")
     import importlib.util
     spec = importlib.util.spec_from_file_location("readiness_native_epoch_chain_gate", gate_path)
     gate = importlib.util.module_from_spec(spec)
@@ -492,15 +604,43 @@ def _verified_native_epoch_transition(root, contract, approval_raw, generation,
     expected_native_current = {"source_freeze_sha256": generation.source_freeze_sha256,
                                "build_manifest_sha256": generation.build_manifest_sha256,
                                "deployment_index_sha256": index_sha}
-    manifest_raw, manifest = _build_manifest_bytes(root, generation.build_manifest_sha256)
-    expected_native_artifacts = {key: manifest.get(key) for key in (
+    manifest_raw, manifest = _build_manifest_bytes(root, generation.build_manifest_sha256,
+                                                   runtime_build_ref)
+    expected_native_artifacts = {key: runtime_build.get(key) for key in (
         "package_sha256", "telemetry_layer_sha256", "bootstrap_sha256", "extension_sha256",
         "launcher_sha256", "remote_trace_memory_identity", "build_toolchain", "architecture",
         "bootstrap_build_profile", "extension_build_profile", "extension_profile_override",
         "extension_payload_install_path", "launcher_rlimit_as_bytes")}
+    parent_result = None
+    parent_binding = None
+    if runtime99_bridge_binding is not None:
+        # The bridge gate's current result proves the controller successor but
+        # does not carry the original qualified 7b/4dc parent. Re-run the
+        # gate's strict immutable-parent verifier only for this bridge route.
+        # Legacy native epochs keep their original single-result semantics.
+        parent_verifier = getattr(gate, "_verify_immutable_parent_native_to_runtime99", None)
+        if not callable(parent_verifier):
+            raise ValueError("READINESS_NATIVE_EPOCH_IMMUTABLE_PARENT_API_MISSING")
+        parent_result = parent_verifier(root, allocation)
+        parent_binding = parent_result.get("binding") if isinstance(parent_result, dict) else None
+        if (not isinstance(parent_binding, dict)
+                or parent_result.get("status") != "QUALIFIED_NATIVE_READINESS_SOURCE_TRANSITION"
+                or parent_result.get("scientific_qualification_reuse") is not False
+                or parent_result.get("campaign_admission") is not False
+                or parent_result.get("deployment_authorized") is not False
+                or parent_binding.get("qualified_parent") != expected_native_parent
+                or parent_binding.get("successor") != {
+                    "source_freeze_sha256": generation.source_freeze_sha256,
+                    "build_manifest_sha256": generation.build_manifest_sha256}
+                or parent_binding.get("native_artifacts") != expected_native_artifacts
+                or parent_binding.get("scientific_qualification_reuse") is not False
+                or parent_binding.get("campaign_admission") is not False
+                or parent_binding.get("deployment_authorized") is not False
+                or not isinstance(parent_binding.get("proof_refs"), list)
+                or not parent_binding.get("proof_refs")):
+            raise ValueError("READINESS_NATIVE_EPOCH_IMMUTABLE_PARENT_NOT_VERIFIED")
     if (not isinstance(result, dict)
             or result.get("status") != "NATIVE_QUALIFIED_READINESS_EPOCH_TRANSITION_VERIFIED_NOT_ADMISSION"
-            or result.get("qualified_parent") != expected_native_parent
             or result.get("active_current") != expected_native_current
             or result.get("successor") != expected_native_current
             or result.get("native_artifacts") != expected_native_artifacts
@@ -513,9 +653,29 @@ def _verified_native_epoch_transition(root, contract, approval_raw, generation,
             or result.get("campaign_admission") is not False
             or result.get("deployment_authorized") is not False):
         raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_NOT_VERIFIED")
+    result = dict(result)
+    if runtime99_bridge_binding is None:
+        # Do not change the established non-bridge verifier contract.
+        if result.get("qualified_parent") != expected_native_parent:
+            raise ValueError("READINESS_NATIVE_EPOCH_CHAIN_NOT_VERIFIED")
+    else:
+        # Join the controller-successor result with the independently
+        # validated 7b/4dc ancestry, rejecting conflicting proof identities.
+        proof_map = {}
+        for proof_ref in [*(result.get("proof_refs") or []), *parent_binding["proof_refs"]]:
+            if not isinstance(proof_ref, dict) or set(proof_ref) != {"path", "bytes", "sha256"}:
+                raise ValueError("READINESS_NATIVE_EPOCH_PROOF_REF_INVALID")
+            prior = proof_map.get(proof_ref["path"])
+            if prior is not None and prior != proof_ref:
+                raise ValueError("READINESS_NATIVE_EPOCH_PROOF_REF_CONFLICT")
+            proof_map[proof_ref["path"]] = proof_ref
+        result["qualified_parent"] = dict(parent_binding["qualified_parent"])
+        result["proof_refs"] = [proof_map[path] for path in sorted(proof_map)]
+        result["verified_parent_native_chain_status"] = parent_result["status"]
     proof_refs = result.get("proof_refs")
-    proof_stats = _verify_native_proof_refs(root, proof_refs)
-    build_identity = _active_build_identity(root, generation)
+    proof_stats = _verify_native_proof_refs(
+        root, proof_refs, maximum_refs=48 if runtime99_bridge_binding is not None else 32)
+    build_identity = _active_build_identity(root, generation, runtime_build_ref)
     binding = _seal_validated_native_epoch_binding(
         contract_sha256=contract_sha, approval_sha256=approval_sha,
         generation=expected_generation, build_identity=build_identity,
@@ -530,17 +690,20 @@ def _verified_native_epoch_transition(root, contract, approval_raw, generation,
                               (NATIVE_EPOCH_REVIEW_REL, review_sha),
                               (NATIVE_EPOCH_ACTIVATION_REL, activation_sha),
                               (NATIVE_EPOCH_RESTART_REVIEW_REL, restart_sha)),
-            "proof_stats": proof_stats,
+            "proof_stats": proof_stats, "runtime_build_manifest_ref": runtime_build_ref,
             "native_binding": binding, "native_chain_result": result}
 
-def _verify_native_proof_refs(root, refs):
+def _verify_native_proof_refs(root, refs, maximum_refs=32):
     """Hash the gate's complete proof refs once and retain stat identities for locked checks."""
     from readiness_budget_epoch_policy import is_sha
     root = Path(root).resolve()
-    if not isinstance(refs, list) or not refs or len(refs) > 32:
+    if type(maximum_refs) is not int or maximum_refs not in (32, 48):
+        raise ValueError("READINESS_NATIVE_EPOCH_PROOF_REF_LIMIT_INVALID")
+    if not isinstance(refs, list) or not refs or len(refs) > maximum_refs:
         raise ValueError("READINESS_NATIVE_EPOCH_PROOF_REFS_INVALID")
     seen = set()
     locked = []
+    total_bytes = 0
     for row in refs:
         if (not isinstance(row, dict) or set(row) != {"path", "bytes", "sha256"}
                 or not isinstance(row.get("path"), str) or type(row.get("bytes")) is not int
@@ -553,6 +716,9 @@ def _verify_native_proof_refs(root, refs):
                 or row["path"] in seen):
             raise ValueError("READINESS_NATIVE_EPOCH_PROOF_PATH_INVALID")
         seen.add(row["path"])
+        total_bytes += row["bytes"]
+        if total_bytes > 64 * 1024 * 1024:
+            raise ValueError("READINESS_NATIVE_EPOCH_PROOF_TOTAL_SIZE_LIMIT")
         raw = _read_regular(root, row["path"], 32 * 1024 * 1024)
         if len(raw) != row["bytes"] or hashlib.sha256(raw).hexdigest() != row["sha256"]:
             raise ValueError("READINESS_NATIVE_EPOCH_PROOF_BYTES_MISMATCH")
@@ -762,7 +928,8 @@ def prepare_readiness_context(root, config, generation, generation_index, deploy
     native_selected = selector.exists()
     if native_selected:
         transition = _verified_native_epoch_transition(
-            root, contract, approval_raw, generation, generation_index, deployment)
+            root, contract, approval_raw, generation, generation_index, deployment,
+            runtime99_bridge_binding)
     else:
         transition = _verified_controller_transition(root, contract, generation, generation_index, deployment)
     ledger_state=_ledger_parts(root,contract)
@@ -777,7 +944,9 @@ def prepare_readiness_context(root, config, generation, generation_index, deploy
     index_path=Path(generation.directory)/"index.json"
     index_raw=index_path.read_bytes()
     deployment_identity={key:deployment.get(key) for key in ("function_name","version","package_sha256")}
-    validated_paths=_artifact_paths(root,generation.build_manifest_sha256)
+    runtime_build_manifest_ref = transition.get("runtime_build_manifest_ref") if native_selected else None
+    validated_paths=_artifact_paths(root,generation.build_manifest_sha256,
+                                    manifest_ref=runtime_build_manifest_ref)
     stats={name:_stat_identity(path) for name,path in validated_paths.items()}
     relative_paths={name:str(path.relative_to(Path(root).resolve())) for name,path in validated_paths.items()}
     if native_selected:
@@ -805,6 +974,7 @@ def prepare_readiness_context(root, config, generation, generation_index, deploy
             for attempt, identity in sorted(historical_deployments.items())),
         native_epoch_binding=transition.get("native_binding") if native_selected else None,
         runtime99_bridge_binding=runtime99_bridge_binding,
+        runtime_build_manifest_ref=transition.get("runtime_build_manifest_ref") if native_selected else None,
         _seal=_VERIFIED_CONTEXT_SEAL)
 
 def _check_locked_context(root, context, generation, generation_index, deployment):
@@ -820,8 +990,10 @@ def _check_locked_context(root, context, generation, generation_index, deploymen
     if (hashlib.sha256(index_raw).hexdigest()!=context.generation_index_sha256
             or json.loads(index_raw)!=generation_index):
         raise ValueError("READINESS_EPOCH_DEPLOYMENT_INDEX_CHANGED")
-    _manifest_raw,_manifest=_build_manifest_bytes(root,context.build_manifest_sha256)
-    validated_paths=_artifact_paths(root,context.build_manifest_sha256,_manifest)
+    _manifest_raw,_manifest=_build_manifest_bytes(
+        root,context.build_manifest_sha256,context.runtime_build_manifest_ref)
+    validated_paths=_artifact_paths(root,context.build_manifest_sha256,_manifest,
+                                    context.runtime_build_manifest_ref)
     for name,path in validated_paths.items():
         if str(path.relative_to(Path(root).resolve()))!=context.artifact_paths[name]:
             raise ValueError("READINESS_EPOCH_LOCKED_ARTIFACT_PATH_CHANGED:"+name)

@@ -4,7 +4,7 @@
   "candidate_ref": {
     "bytes": 1910,
     "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
-    "sha256": "d8761f15cb9b8e8770214f1e3d19a4cfe3634623a2be5ae10773627873cd30a1"
+    "sha256": "699c11314394ba96b396a751c65182661ff310a30b28330c4cb91feec536c3a6"
   },
   "contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
   "deployment_identity": {
@@ -25,7 +25,7 @@
     "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json",
     "sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82"
   },
-  "root_review_sha256": "96c4acda3c91361e077c7e80e2e0e561020123128224d427d4c62cf928d9b34e",
+  "root_review_sha256": "e9b5bfefdc4675882af85e43cd91129dc719828832b6e4d5867239cfb4b95c19",
   "schema": "readiness-budget-native-epoch-activation-v1",
   "scientific_qualification_reuse": false,
   "status": "ACTIVE_FOR_READINESS_EPOCH"

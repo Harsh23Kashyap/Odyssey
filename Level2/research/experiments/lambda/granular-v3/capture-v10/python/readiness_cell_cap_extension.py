@@ -219,7 +219,7 @@ TRI_EXPECTED_SOURCE_PINS={
  "config/campaign.json":{"bytes":11084,"sha256":"68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"},
  "python/budget_policy.py":{"bytes":43754,"sha256":"77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"},
  "python/readiness_cell_cap_amendment.json":{"bytes":1107,"sha256":"6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf"},
- "python/readiness_budget_epoch_admission.py":{"bytes":56420,"sha256":"beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9"},
+ "python/readiness_budget_epoch_admission.py":{"bytes":67992,"sha256":"90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"},
  "python/readiness_budget_epoch_policy.py":{"bytes":39015,"sha256":"3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"},
  "python/readiness_budget_epoch_contract.json":{"bytes":8889,"sha256":"66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"},
  "python/readiness_budget_epoch_approval.json":{"bytes":694,"sha256":"ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"},

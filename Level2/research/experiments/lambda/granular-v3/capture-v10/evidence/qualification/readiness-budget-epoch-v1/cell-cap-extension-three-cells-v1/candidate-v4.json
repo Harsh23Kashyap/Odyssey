@@ -135,6 +135,23 @@
     },
     "root_review": null
   },
+  "runtime99_bridge_refs": {
+    "activation_ref": {
+      "bytes": 2666,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "bdf74015b8c0035f02401bdd7c8be2e03613bccb0750d36c1014669ebf26d3c6"
+    },
+    "candidate_ref": {
+      "bytes": 4567,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "5896cba8a6ebbc5a6cf1853bae075d23ed72b33af3adfdd022f1e75d06bc75fe"
+    },
+    "root_review_ref": {
+      "bytes": 3004,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "8a0ad963351aa77de74b11175c7897845d22e36fbc39422bc24edfe3a886bb17"
+    }
+  },
   "runtime_continuity_ref": {
     "bytes": 3642,
     "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
@@ -204,8 +221,8 @@
       "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
     },
     "python/readiness_budget_epoch_admission.py": {
-      "bytes": 56420,
-      "sha256": "beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9"
+      "bytes": 67992,
+      "sha256": "90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"
     },
     "python/readiness_budget_epoch_approval.json": {
       "bytes": 694,

@@ -1,0 +1,20 @@
+{
+  "completed_utc": "2026-11-06T22:40:57.731150+00:00",
+  "query_invoked": false,
+  "rows": [
+    [
+      "python/readiness_budget_epoch_admission.py",
+      "beb35d45f4b0b5588f504427dbd229d3e513511a7a735e9506c7ebfd38cf85a9",
+      "90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"
+    ],
+    [
+      "tests/test_readiness_budget_epoch_admission.py",
+      "28ba7d85acd0161132dc2bec148cc86779c48437a51d93f1960654979ba9a6b0",
+      "d8ac8bab10a8be9b10ce13092bdbd77878ba4349180e3f98b3db148a08a78aa7"
+    ]
+  ],
+  "scope": "Only readiness adapter and its direct test; no source freeze, native build or query admission",
+  "started_utc": "2026-11-06T22:40:57.728720+00:00",
+  "status": "TWO_REVIEWED_FILES_INSTALLED_REQUALIFICATION_REQUIRED",
+  "test_action": "c25710c6b354410780f03be8b26e2938"
+}

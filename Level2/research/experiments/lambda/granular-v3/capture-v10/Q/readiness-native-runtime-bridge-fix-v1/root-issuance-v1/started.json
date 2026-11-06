@@ -1,0 +1,74 @@
+{
+  "beforeimages": {
+    "activation": {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "1c91c948e6a4e98fc785f3f2f216fbe45f4fcc7c23b6b80eaca1262cc1c61b25"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "d8761f15cb9b8e8770214f1e3d19a4cfe3634623a2be5ae10773627873cd30a1"
+    },
+    "restart_review": {
+      "bytes": 45993,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json",
+      "sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82"
+    },
+    "review": {
+      "bytes": 1657,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "96c4acda3c91361e077c7e80e2e0e561020123128224d427d4c62cf928d9b34e"
+    }
+  },
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "owner_cap_scope": {
+    "all_other_cells_unchanged": true,
+    "all_previous_dispatches_remain_charged": true,
+    "cells": [
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q6-sf2-m10240-n1",
+        "new_absolute_cap": 7,
+        "old_absolute_cap": 5
+      },
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q1-sf5-m10240-n1",
+        "new_absolute_cap": 7,
+        "old_absolute_cap": 5
+      },
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q6-sf5-m10240-n2",
+        "new_absolute_cap": 6,
+        "old_absolute_cap": 4
+      }
+    ],
+    "dispatch_refunds": false,
+    "global_attempt_ceiling": 15584,
+    "maximum_additional_attempts": 6,
+    "shared_readiness_ceiling": 231
+  },
+  "planned": [
+    {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "699c11314394ba96b396a751c65182661ff310a30b28330c4cb91feec536c3a6"
+    },
+    {
+      "bytes": 2130,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "e9b5bfefdc4675882af85e43cd91129dc719828832b6e4d5867239cfb4b95c19"
+    },
+    {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "d003245d57dcf4b07242204b7181a807684ffbe8e985598f53d2347a25a377e1"
+    }
+  ],
+  "query_invoked": false,
+  "started_utc": "2026-11-06T22:26:02.048164+00:00",
+  "status": "STARTED_LOCAL_EPOCH_DOC_ISSUANCE"
+}
