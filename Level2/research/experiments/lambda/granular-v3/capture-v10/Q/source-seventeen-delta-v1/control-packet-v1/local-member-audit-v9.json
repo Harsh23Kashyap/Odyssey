@@ -1,0 +1,125 @@
+{
+  "archive_bytes": 7270574,
+  "archive_sha256": "acbc344fdbfd89bdc7e582c864f48f2595eb7577fc89d75b8ddf19f7d69a4efa",
+  "manifest_sha256": "ade8983463c67f1ec659514cde2fbada9aff791d48dcbbc97c425a464621fd14",
+  "member_count": 19,
+  "members": [
+    {
+      "bytes": 4564,
+      "mode": 420,
+      "path": "manifest-v9.json",
+      "sha256": "ade8983463c67f1ec659514cde2fbada9aff791d48dcbbc97c425a464621fd14"
+    },
+    {
+      "bytes": 17843,
+      "mode": 420,
+      "path": "payload/Q/source-seventeen-delta-v1/prepare_source17_delta_v7.py",
+      "sha256": "8fff8b397a21b13705e70d18e252dd9c05d0604efb4e0550b942bee047738c57"
+    },
+    {
+      "bytes": 16533,
+      "mode": 420,
+      "path": "payload/Q/source-seventeen-delta-v1/build_control_packet_v9.py",
+      "sha256": "ad50ef3e173551764d6f72fcd5b99791461cbbabe699a80661766f3e6b66e120"
+    },
+    {
+      "bytes": 7516057,
+      "mode": 420,
+      "path": "payload/Q/source-seventeen-delta-v1/package-v7/source17-delta-v7.tar.gz",
+      "sha256": "2a70fbfedd483eb53f77a1fcf7a394806a665ed67b968eebd1dcadbcf1accc2b"
+    },
+    {
+      "bytes": 35674,
+      "mode": 420,
+      "path": "payload/Q/source-seventeen-delta-v1/package-v7/manifest-v7.json",
+      "sha256": "c2c21d6e056d7104d9cdd4b3762b73e53445a695d17ba350d31baaa2cdbdedf0"
+    },
+    {
+      "bytes": 15540,
+      "mode": 420,
+      "path": "payload/Q/source-seventeen-delta-v1/package-v7/local-member-audit-v7.json",
+      "sha256": "93531f4c67aa0513c7bcdad6e3f3701925ed0b4216378e6f62e6636ec6d02209"
+    },
+    {
+      "bytes": 1020,
+      "mode": 420,
+      "path": "payload/Q/source-seventeen-delta-v1/package-v7/descriptor-v7.json",
+      "sha256": "c04c457cc2e418336b42d07b981a700d4f19cf19be80e12e5a7f9fb4b310b40d"
+    },
+    {
+      "bytes": 2967,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/composite-remote-closure-v3.json",
+      "sha256": "0f2b58ac2858ef4bc5861fbe4601003ce93265cdcc2c7ef585215946725bddf4"
+    },
+    {
+      "bytes": 23338,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/package-v1/manifest-v3.json",
+      "sha256": "c255d662ad4f97d978772a1aecabba246a7488b7c6dcfdf064a56d29db82acb3"
+    },
+    {
+      "bytes": 11804,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/package-v1/local-verification-v3.json",
+      "sha256": "10d2c7d482e8320b40581042baaf59e205927cbd00077cb3527a0f60b45d13ef"
+    },
+    {
+      "bytes": 1016,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/package-v1/descriptor-v3.json",
+      "sha256": "ed469a5893b033b6f7735699a18e644da70fc3f082a6ad95c0fd4c4cab334953"
+    },
+    {
+      "bytes": 2653,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/control-packet-v3/manifest-v8.json",
+      "sha256": "040d35f0b7c925c2968cd7afce920978c1f4167eaa1764672e35fb0fbafb3443"
+    },
+    {
+      "bytes": 3203,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/control-packet-v3/local-member-audit-v8.json",
+      "sha256": "b923b2e02eb6b5292436e3cc1c6ac920676499de2e82cb0748c5519117c6d439"
+    },
+    {
+      "bytes": 1074,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/control-packet-v3/packet-descriptor-v8.json",
+      "sha256": "b862a5b5e0368ea113acb10eb85237bda850a0d364c095009af3093865eed4ca"
+    },
+    {
+      "bytes": 1477,
+      "mode": 420,
+      "path": "payload/Q/source-delta-archive-v3/control-packet-v3/s3-full-readback-packet-descriptor-v8.json",
+      "sha256": "de403771a17799cdc11b23facb993a86a66f3ed627f2832b33e7b3a90a20a7ee"
+    },
+    {
+      "bytes": 11603,
+      "mode": 420,
+      "path": "payload/Q/execution-environment-closure-v1/packet-v2/manifest-v10.json",
+      "sha256": "2be4e31ca06e494e424e7ef2148710769d80a5959cfcc277ebdc58788f4c4858"
+    },
+    {
+      "bytes": 11023,
+      "mode": 420,
+      "path": "payload/Q/execution-environment-closure-v1/packet-v2/local-member-audit-v10.json",
+      "sha256": "26b23405fcf06136addbafe5e291c728caea69a588c3fbbf98237074e46a1b5a"
+    },
+    {
+      "bytes": 2094,
+      "mode": 420,
+      "path": "payload/Q/execution-environment-closure-v1/packet-v2/packet-descriptor-v10.json",
+      "sha256": "94393b2fab42979965381a32d643a4d461794d6ab734cc0446989863b9acca5f"
+    },
+    {
+      "bytes": 1497,
+      "mode": 420,
+      "path": "payload/Q/execution-environment-closure-v1/packet-v2/s3-full-readback-packet-descriptor-v10.json",
+      "sha256": "c1936a16c4dac8f8cdbd9e496151051452ab83d22ab0e924f1472d002e533c00"
+    }
+  ],
+  "raw_bytes": 7680980,
+  "schema": "current-native-control-packet-local-audit-v9",
+  "status": "ALL_MEMBERS_VERIFIED"
+}
