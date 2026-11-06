@@ -1,0 +1,24 @@
+{
+  "actual_account_bill_claimed": false,
+  "artifact_retention_days": 7,
+  "artifact_storage_and_S3_egress_separate": true,
+  "automatic_reruns_authorized": false,
+  "aws_deployments": 0,
+  "aws_query_invocations": 0,
+  "created_utc": "2026-11-06T13:52:50.086296+00:00",
+  "linux_usd_per_minute": 0.006,
+  "mac_disk_floor_bytes": 51539607552,
+  "maximum_compute_list_price_usd": 0.9,
+  "maximum_compute_minutes": 150,
+  "maximum_jobs": 2,
+  "maximum_minutes": {
+    "build": 120,
+    "qualify": 30
+  },
+  "maximum_results_bytes_per_job": 536870912,
+  "pricing_checked_utc": "2026-11-06T13:52:50.086403+00:00",
+  "pricing_method": "Official GitHub documentation search result checked with web tool; billing allowances not inspected",
+  "pricing_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "runner": "ubuntu-24.04 standard Linux x64 2-core private repository",
+  "schema": "isolated-output-w-hosted-resource-forecast-v1"
+}

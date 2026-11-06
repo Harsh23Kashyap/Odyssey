@@ -1,0 +1,10 @@
+{
+  "cloud_called": false,
+  "driver_sha256": "80efbfad71717be8baf68f3d7d7d26666b1ea8a7766198d61618c18aeadef7ca",
+  "inputs_sha256": "786a3137681fa694f51a76845cdb8c84332f71178051fcb28a4012808f217a4e",
+  "native_compile_executed": false,
+  "root_review_draft_sha256": "4a58787a30b1dc174c01732fcf00f7bfecb67a437bdb6b34dfff4770e6c3bf6f",
+  "status": "ELEVEN_FOCUSED_OFFLINE_TESTS_PASSED_FINAL_BYTES",
+  "tests": 11,
+  "workflow_sha256": "2cb8c390cd6f8ad37589f57a2ecc54f04d67d78720ea6fd15f8d117da780525e"
+}

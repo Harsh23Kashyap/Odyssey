@@ -1,0 +1,63 @@
+{
+  "AWS_Lambda_invocations": 0,
+  "S3_and_data_transfer_money_not_in_compute_bound": "Root current approved AWS official-price forecast applies to the explicitly bounded six GET bodies/HEAD/ranges; no S3 writes by hosted jobs",
+  "S3_hosted_requests": {
+    "FULL_GET": 6,
+    "per_request_curl_retries": 0
+  },
+  "S3_setup_requests": {
+    "HEAD": 6,
+    "RANGE_GET_one_byte": 6
+  },
+  "artifact_combined_threshold_bytes": 1073741824,
+  "artifact_retention_days": 7,
+  "artifact_storage_money_not_in_compute_bound": "Separately metered, depends account pooled storage allowance; not treated free",
+  "artifact_threshold_bytes_per_job": 536870912,
+  "billing_rounding": "Each job minute or partial minute rounded upward;120/30 job ceilings already integral",
+  "build_max_minutes": 120,
+  "build_resources": {
+    "ephemeral_sdk_cleanup_exact_paths": [
+      "/usr/local/lib/android",
+      "/usr/share/dotnet"
+    ],
+    "jobs": 2,
+    "start_disk_free_bytes": 10737418240,
+    "stop_disk_free_bytes": 2147483648
+  },
+  "controller_Mac_disk_floor_unchanged_bytes": 51539607552,
+  "deployment_mutations": 0,
+  "global_attempt_ceiling_unchanged": 15584,
+  "included_minutes_or_public_repository_free_usage_assumed": false,
+  "maximum_simultaneous_jobs_this_workflow": 1,
+  "maximum_threshold_storage_gib_hours": 168,
+  "no_execution_approval_issued": true,
+  "observed_utc": "2026-11-06T13:54:01.716682+00:00",
+  "official_billing_source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+  "official_runner_pricing_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "primary_source_checked": "Direct official GitHub Docs read through web tool during this preparation",
+  "qualification_container": {
+    "cpus": 2,
+    "memory_bytes": 2147483648,
+    "network": "none",
+    "pids_limit": 96,
+    "raw_results_host_bind": true,
+    "tmpfs_tmp_bytes": 100663296,
+    "tmpfs_var_tmp_bytes": 33554432
+  },
+  "qualification_max_minutes": 30,
+  "runner": "ubuntu-24.04 standard Linux x64",
+  "runner_rate_usd_per_minute": 0.006,
+  "same_repo_existing_artifact_downloads": {
+    "main_package_outer_bytes": 35681860,
+    "new_S3_GET_URLs_needed": false,
+    "toolchain_outer_bytes": 693642301
+  },
+  "schema": "isolated-current-output-w-hosted-resource-cost-v1",
+  "six_scoped_S3_downloads_gib": 0.204617066308856,
+  "six_scoped_S3_downloads_total_bytes": 219705902,
+  "status": "BOUNDED_PRELAUNCH_FORECAST_NOT_ACTUAL_BILL",
+  "sum_max_minutes": 150,
+  "telemetry_memory_policy_changed": false,
+  "uncovered_compute_upper_bound_usd": 0.9,
+  "workflow_job_count": 2
+}
