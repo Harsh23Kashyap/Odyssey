@@ -45,7 +45,7 @@ jobs:
         run: |
           set -eu
           test -n "$OUTPUT_W_REVIEW_SHA256"
-          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v2.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v2.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase build --stage "$RUNNER_TEMP/current-output-w-build"
+          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v3.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase build --stage "$RUNNER_TEMP/current-output-w-build"
       - name: Prepare only reviewed unused ephemeral SDK headroom
         run: python3 -B evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/native-sparse-checkout-v1/prepare_hosted_headroom.py --receipt "$RUNNER_TEMP/output-w-headroom.json"
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
@@ -74,7 +74,7 @@ jobs:
         run: |
           set -eu
           set +x
-          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v2.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v2.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase build --stage "$RUNNER_TEMP/current-output-w-build" --execute
+          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v3.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase build --stage "$RUNNER_TEMP/current-output-w-build" --execute
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -115,7 +115,7 @@ jobs:
         run: |
           set -eu
           test -n "$OUTPUT_W_REVIEW_SHA256"
-          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v2.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v2.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase qualify --stage "$RUNNER_TEMP/current-output-w-qualify"
+          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v3.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase qualify --stage "$RUNNER_TEMP/current-output-w-qualify"
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         with:
           name: current-output-w-build-${{ github.run_id }}
@@ -125,7 +125,7 @@ jobs:
           OUTPUT_W_REVIEW_SHA256: ${{ vars.OUTPUT_W_REVIEW_SHA256 }}
         run: |
           set -eu
-          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v2.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v2.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase qualify --stage "$RUNNER_TEMP/current-output-w-qualify" --build-artifact "$RUNNER_TEMP/output-w-build-artifact" --execute
+          python3 -B evidence/qualification/current-output-w-hosted-v1/hosted_w_driver_v3.py --root "$PWD" --contract evidence/qualification/current-output-w-hosted-v1/inputs-v1.json --review evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json --review-sha256 "$OUTPUT_W_REVIEW_SHA256" --phase qualify --stage "$RUNNER_TEMP/current-output-w-qualify" --build-artifact "$RUNNER_TEMP/output-w-build-artifact" --execute
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
