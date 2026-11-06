@@ -1,14 +1,16 @@
-name: Existing native W build qualification only
+name: Current W qualification-only TLS repair v7 (reuse reviewed build)
 on:
-  push:
-    branches: [codex/lambda-granular-v3-r10]
-    paths: [.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml]
   workflow_dispatch:
+    inputs:
+      root_review_sha256:
+        description: SHA-256 of the separately issued v7 TLS qualification review
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: isolated-current-W-qualification-reuse
+  group: current-output-w-qualification-v7
   cancel-in-progress: false
 defaults:
   run:
@@ -19,45 +21,57 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Start monotonic qualification clock
+      - name: Start monotonic job clock
         working-directory: .
-        run: python3 -c 'import time,os;open(os.environ["GITHUB_ENV"],"a").write("CURRENT_W_REUSE_START_MONOTONIC="+str(time.monotonic())+"\n")'
+        run: python3 -c 'import time,os;open(os.environ["GITHUB_ENV"],"a").write("OUTPUT_W_JOB_START_MONOTONIC="+str(time.monotonic())+"\n")'
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-qualification-reuse-v1/
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v1/inputs-v1.json
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v1/root-execution-review-v3.json
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/toolchain-hosted-archive-audit-v1/hosted_audit.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-registered-qualification-v7/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v5/inputs-v5.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v4/templates/fixture_runner.py
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
-      - name: Require separate exact native reuse review
-        env:
-          CURRENT_W_REUSE_REVIEW_SHA256: ${{ vars.CURRENT_W_REUSE_REVIEW_SHA256 }}
+      - name: Require exact root-reviewed qualification-only candidate
         run: |
           set -eu
-          test -n "$CURRENT_W_REUSE_REVIEW_SHA256"
-          python3 -B evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W_v2.py --root "$PWD" --contract evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v2.json --review evidence/qualification/current-output-w-qualification-reuse-v1/root-reuse-review-v2.json --review-sha256 "$CURRENT_W_REUSE_REVIEW_SHA256" --stage "$RUNNER_TEMP/current-W-qualification-reuse"
-      - name: Fully verify original build ZIP then run only local qualification
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CURRENT_W_REUSE_REVIEW_SHA256: ${{ vars.CURRENT_W_REUSE_REVIEW_SHA256 }}
-          CURRENT_W_BUILD_ARCHIVE_PUT_URL: ${{ secrets.CURRENT_W_BUILD_ARCHIVE_PUT_URL }}
-          CURRENT_W_BUILD_ARCHIVE_GET_URL: ${{ secrets.CURRENT_W_BUILD_ARCHIVE_GET_URL }}
-          CURRENT_W_BUILD_ARCHIVE_CREDENTIAL_EXPIRY_UTC: ${{ vars.CURRENT_W_BUILD_ARCHIVE_CREDENTIAL_EXPIRY_UTC }}
-          CURRENT_W_BUILD_ARCHIVE_EFFECTIVE_EXPIRY_UTC: ${{ vars.CURRENT_W_BUILD_ARCHIVE_EFFECTIVE_EXPIRY_UTC }}
+          python3 -B evidence/qualification/current-output-w-registered-qualification-v7/qualification_driver_v1.py \
+            --root "$PWD" \
+            --contract evidence/qualification/current-output-w-registered-qualification-v7/qualification-inputs-v1.json \
+            --review evidence/qualification/current-output-w-registered-qualification-v7/root-review-v1.json \
+            --review-sha256 '${{ inputs.root_review_sha256 }}' \
+            --workflow-file .github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml \
+            --stage "$RUNNER_TEMP/current-output-w-qualify-v7" \
+            --build-artifact "$RUNNER_TEMP/output-w-build-artifact" \
+            --preflight-only
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: current-output-w-build-42274009589
+          run-id: "42274009589"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/output-w-build-artifact
+      - name: Qualify the exact prebuilt worker with the CA-issued TLS fixture
         run: |
           set -eu
-          set +x
-          python3 -B evidence/qualification/current-output-w-qualification-reuse-v1/qualify_existing_W_v2.py --root "$PWD" --contract evidence/qualification/current-output-w-qualification-reuse-v1/reuse-inputs-v2.json --review evidence/qualification/current-output-w-qualification-reuse-v1/root-reuse-review-v2.json --review-sha256 "$CURRENT_W_REUSE_REVIEW_SHA256" --stage "$RUNNER_TEMP/current-W-qualification-reuse" --execute
+          python3 -B evidence/qualification/current-output-w-registered-qualification-v7/qualification_driver_v1.py \
+            --root "$PWD" \
+            --contract evidence/qualification/current-output-w-registered-qualification-v7/qualification-inputs-v1.json \
+            --review evidence/qualification/current-output-w-registered-qualification-v7/root-review-v1.json \
+            --review-sha256 '${{ inputs.root_review_sha256 }}' \
+            --workflow-file .github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml \
+            --stage "$RUNNER_TEMP/current-output-w-qualify-v7" \
+            --build-artifact "$RUNNER_TEMP/output-w-build-artifact" \
+            --execute
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: current-W-qualification-reuse-${{ github.run_id }}
-          path: ${{ runner.temp }}/current-W-qualification-reuse/results
+          name: current-output-w-functional-v7-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-output-w-qualify-v7/results
           if-no-files-found: warn
           retention-days: 7
           compression-level: 0
