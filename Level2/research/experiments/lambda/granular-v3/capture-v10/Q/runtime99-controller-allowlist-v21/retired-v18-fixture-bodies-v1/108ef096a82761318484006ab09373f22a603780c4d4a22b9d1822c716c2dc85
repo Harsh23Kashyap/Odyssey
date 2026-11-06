@@ -1,0 +1,44 @@
+{
+  "activation_issued": false,
+  "all_other_cells_unchanged": true,
+  "all_previous_dispatches_remain_charged": true,
+  "approval_source": {
+    "approved_date": "2026-11-06",
+    "call_id": "call_7e8d392c10c74b90a29625fd1042e55e",
+    "exact_answer": "Approve up to 2 additional attempts for each of these 3 cells",
+    "response_index": 0
+  },
+  "cells": [
+    {
+      "additional_attempts_max": 2,
+      "cell_id": "Q6-sf2-m10240-n1",
+      "new_absolute_cap": 7,
+      "old_absolute_cap": 5
+    },
+    {
+      "additional_attempts_max": 2,
+      "cell_id": "Q1-sf5-m10240-n1",
+      "new_absolute_cap": 7,
+      "old_absolute_cap": 5
+    },
+    {
+      "additional_attempts_max": 2,
+      "cell_id": "Q6-sf5-m10240-n2",
+      "new_absolute_cap": 6,
+      "old_absolute_cap": 4
+    }
+  ],
+  "dispatch_refunds": false,
+  "global_attempt_ceiling": 15584,
+  "lambda_invocation_authorized_by_this_receipt_alone": false,
+  "maximum_additional_attempts": 6,
+  "proposal_ref": {
+    "bytes": 3709,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/proposal-v2.json",
+    "sha256": "81a2fd0f8d2c892fa0c170316458c17ac2e2e350adf1777e2c940ae99e7d9a56"
+  },
+  "recorded_utc": "2026-11-06T14:13:21.168602+00:00",
+  "schema": "readiness-three-cell-owner-consent-v1",
+  "shared_readiness_ceiling": 231,
+  "status": "OWNER_APPROVED_NOT_ACTIVATED"
+}

@@ -1,0 +1,23 @@
+{
+  "authority_sha256": "12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 3693,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json",
+    "sha256": "e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7"
+  },
+  "deployment_authorized": false,
+  "schema": "native-readiness-epoch-source-review-v1",
+  "scientific_qualification_reuse": false,
+  "status": "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION",
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+  },
+  "successor_freeze_ref": {
+    "bytes": 15144781,
+    "path": "evidence/source/freeze.json",
+    "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+  }
+}

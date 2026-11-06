@@ -47,7 +47,7 @@ ALLOWED_CONTROLLER_PATCHES = frozenset({
     "python/current_generation_archive_auditor.py",
     "python/current_native_qualification_transition.py",
     "python/readiness_budget_epoch_admission.py",
-    "python/readiness_budget_epoch_policy.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
     "python/readiness_cell_cap_extension.py",
     "python/runtime99_controller_bridge.py",
     "python/runtime99_readiness_continuity.py",

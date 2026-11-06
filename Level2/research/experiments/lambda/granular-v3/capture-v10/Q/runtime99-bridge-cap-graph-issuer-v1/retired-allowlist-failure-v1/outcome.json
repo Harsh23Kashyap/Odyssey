@@ -1,0 +1,49 @@
+{
+  "status": "FAILED_GRAPH_PRESERVED_AND_PENDING_CAP_RESTORED_NOT_ADMITTED",
+  "utc": "2026-11-06T20:23:56.594896+00:00",
+  "reason": "Actual postwrite validator rejected BRIDGE_PATCH_ALLOWLIST; reviewed hosted-native controller adapter path missing from bridge policy. No query occurred.",
+  "failed_action_id": "8653f85081cf43019b13889070fde4d0",
+  "preserved_graph_refs": [
+    {
+      "bytes": 3346,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json",
+      "sha256": "3fa2286c74800bedfef8ba803328e10f06342a3f78bcb0d4b5591de72ff63c01"
+    },
+    {
+      "bytes": 9243,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "1a8f8629dd8d9bea23228f006912f9709eb9c1d94bd587cf2963c37ffdd38511"
+    },
+    {
+      "bytes": 2761,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "de0a0ebebffd13658c4ede56d5dcd9a14b27c968b5073b5fd144657987ea4944"
+    },
+    {
+      "bytes": 4662,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "e2df168c4d451f2123fbd070b276d6417725acba051fcd4eb28d51c344076376"
+    },
+    {
+      "bytes": 3099,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "556a6d61020c262cfd0df1bf3fa3e582b0d1848e236cfc3daa9440a0c48b8510"
+    },
+    {
+      "bytes": 3669,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json",
+      "sha256": "163a342a112e3c6fd6e7c5345cd6654febebca1e1d2db879704b9e966d91ef7b"
+    }
+  ],
+  "before_state": {
+    "evidence/source/freeze.json": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+    "evidence/build/manifest.json": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1",
+    "evidence/raw/readiness.jsonl": "b74cd3b18ccd2c681acdbb024cd5d77045e36f8cd1ccdb0d562496ef9de2d9e8"
+  },
+  "finished_utc": "2026-11-06T20:23:56.647505+00:00",
+  "cap_restored_sha256": "9c33e9adb7de1bebe938cf7f9a4c46e3e93be6bab1b802de7be1f4167195b00b",
+  "source_build_and_ledger_unchanged": true,
+  "query_invoked": false,
+  "owner_consent_remains_valid": true,
+  "attempts_refunded": false
+}

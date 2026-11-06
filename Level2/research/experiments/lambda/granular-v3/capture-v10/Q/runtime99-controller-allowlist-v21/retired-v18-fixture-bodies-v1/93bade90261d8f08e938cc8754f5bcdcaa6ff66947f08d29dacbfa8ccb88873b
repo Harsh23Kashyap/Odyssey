@@ -1,0 +1,75 @@
+{
+  "artifact_count": 8,
+  "artifacts": [
+    {
+      "artifact_id": 13451303608,
+      "bytes": 81701081,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13451303608.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13451303608/s3-retention.json",
+      "proof_sha256": "0afd4e936f533779844d1512429b87d900fc34de74dd1cbc38338904ed39949c",
+      "sha256": "c315e438892dacec5a44674855526d5627def8cf69f56d7caf6bfacc8d4ca3b6"
+    },
+    {
+      "artifact_id": 13451353586,
+      "bytes": 76277457,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13451353586.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13451353586/s3-retention.json",
+      "proof_sha256": "5febb31c66b7dc8879ddbf0ef1874349ad32e2cd79128c4f9a7537f1732410fb",
+      "sha256": "a05be518e123a09479cfbae7c0774d06509ada08581326a6683faba7380d3d3d"
+    },
+    {
+      "artifact_id": 13451403608,
+      "bytes": 77774661,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13451403608.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13451403608/s3-retention.json",
+      "proof_sha256": "00e749708fe6a46e5d1ab889a8ad77f66cc49807ce74b3a9e0bafceb1376f545",
+      "sha256": "cce42a16ef3a659dd97d8096052b8d09e7f0418c25239d81abb69f850bcd4f66"
+    },
+    {
+      "artifact_id": 13451623165,
+      "bytes": 290025421,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13451623165.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13451623165/s3-retention.json",
+      "proof_sha256": "b880c0bd3a8cdb4ce0f4730a7fd1b11c8117e51c32c0c89ae19df210569d395e",
+      "sha256": "cf7d3739c2cdac79ff6d5c2614a8c21cb850bf8c6fa6342e0922e1eca3e5cf7f"
+    },
+    {
+      "artifact_id": 13451848039,
+      "bytes": 86616898,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13451848039.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13451848039/s3-retention.json",
+      "proof_sha256": "f4dff42a17ce19dfbe2c63238da435e30d491e9cceb5989aa5eea9b99352523b",
+      "sha256": "9aa6856055d265e16da39d8c486c96b298e7c4025e5b61e7652653b303ab1846"
+    },
+    {
+      "artifact_id": 13452297890,
+      "bytes": 86621422,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13452297890.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13452297890/s3-retention.json",
+      "proof_sha256": "37fe60c1d26690f142f846b026a821f72cdba8832cad5082212b256770993a47",
+      "sha256": "aecf8349c60dcf3f0e7f5b128fb1e500400e0c9006ad39cc623d450ce2bdfe9e"
+    },
+    {
+      "artifact_id": 13453086348,
+      "bytes": 96786469,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13453086348.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13453086348/s3-retention.json",
+      "proof_sha256": "d0b592879f25d9cd2409a1d4c06d815ee20ef09a1eac81ed65311652b52979ca",
+      "sha256": "db403400dd2d3262d7710edfeb80a7549351a7151548b680dcbafab40177a73a"
+    },
+    {
+      "artifact_id": 13453171370,
+      "bytes": 76271585,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-pressure-results/run-42106583159/artifact-13453171370.zip",
+      "proof_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/verified-metadata/artifact-13453171370/s3-retention.json",
+      "proof_sha256": "172595c5762ef08e0f7f11fe8a896fe7939dc2cb7924a4d63d9a712664006fcb",
+      "sha256": "f31268c99a607cab3d3df9a861fcf6010c8b48dd1979398e01de7913f34803af"
+    }
+  ],
+  "campaign_admission": false,
+  "lambda_invoked": false,
+  "retention_run_id": 42109770509,
+  "status": "ALL_EIGHT_RAW_ARCHIVES_FULL_S3_READBACK_VERIFIED",
+  "successful_run_id": 42106583159,
+  "total_bytes": 872074994
+}

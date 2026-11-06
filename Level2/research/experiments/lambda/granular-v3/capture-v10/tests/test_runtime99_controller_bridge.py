@@ -565,5 +565,101 @@ class Runtime99BridgeTests(unittest.TestCase):
                     adapter.controller_config_bridge(root,{"path":adapter.CONTROLLER_CONFIG_PATH,
                         "bytes":len(original_raw),"sha256":hashlib.sha256(original_raw).hexdigest(),"mode":0o644})
 
+    def test_bridge_allowlist_matches_exact_current_twelve_path_transition(self):
+        bridge=load_bridge()
+        repo=next(p for p in Path(__file__).resolve().parents
+                  if (p/"config/campaign.json").is_file() and (p/"evidence/source/freeze.json").is_file())
+        root_transition=repo/"evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1"
+        source=json.loads((root_transition/"source-transition-candidate-v1.json").read_bytes())
+        gate=json.loads((root_transition/"wip-v18/strict-source-transition-result-v1.json").read_bytes())
+        paths=source["source_patch_paths"]
+        self.assertEqual(len(paths),12)
+        self.assertEqual(paths,gate["binding"]["changed_paths"])
+        self.assertEqual(set(paths),set(bridge.ALLOWED_CONTROLLER_PATCHES))
+        self.assertIn("python/hosted_native_adoption/hosted_native_adoption_candidate.py",paths)
+        self.assertNotIn("python/readiness_budget_epoch_policy.py",paths)
+        self.assertFalse(any(path.startswith("src/") for path in bridge.ALLOWED_CONTROLLER_PATCHES))
+
+        cap_path=STAGE/"python/readiness_cell_cap_extension.py"
+        cap_spec=importlib.util.spec_from_file_location("runtime99_v19_cap_source_pin_test",cap_path)
+        cap=importlib.util.module_from_spec(cap_spec); cap_spec.loader.exec_module(cap)
+        bridge_raw=BRIDGE_PATH.read_bytes()
+        expected_pin={"bytes":len(bridge_raw),"sha256":hashlib.sha256(bridge_raw).hexdigest()}
+        self.assertEqual(cap.TRI_EXPECTED_SOURCE_PINS["python/runtime99_controller_bridge.py"],expected_pin)
+        proposal_path=repo/"Q/runtime99-controller-allowlist-v19/candidate-v4-source-pin-proposal.json"
+        proposal=json.loads(proposal_path.read_bytes())
+        self.assertEqual(proposal["source_pins"]["python/runtime99_controller_bridge.py"],expected_pin)
+
+    def test_preserved_failed_v18_graph_accepts_the_corrected_twelve_path_allowlist(self):
+        repo=next(p for p in Path(__file__).resolve().parents
+                  if (p/"config/campaign.json").is_file() and (p/"evidence/source/freeze.json").is_file())
+        fixture_path=repo/"Q/runtime99-controller-allowlist-v21/retired-v18-graph-fixture-v4.json"
+        fixture_raw=fixture_path.read_bytes()
+        self.assertEqual(hashlib.sha256(fixture_raw).hexdigest(),"c57f657d756daa15055f24798e9e08959694f41ab9c34aa9ea09173b3c38731e")
+        fixture=json.loads(fixture_raw)
+        self.assertEqual(fixture["schema"],"runtime99-historical-v18-retired-graph-fixture-v1")
+        self.assertEqual(fixture["status"],"REAL_RETIRED_V18_GRAPH_INPUTS_HASH_PINNED_TEST_FIXTURE")
+        self.assertEqual(fixture["member_count"],57)
+        self.assertLessEqual(fixture["logical_bytes"],50*1024*1024)
+        self.assertFalse(fixture["network_or_reserve_access"])
+        retired=repo/"Q/runtime99-bridge-cap-graph-issuer-v1/retired-allowlist-failure-v1"
+        outcome=json.loads((retired/"outcome.json").read_bytes())
+        self.assertEqual(outcome["status"],"FAILED_GRAPH_PRESERVED_AND_PENDING_CAP_RESTORED_NOT_ADMITTED")
+        self.assertFalse(outcome["query_invoked"])
+        self.assertEqual(outcome["cap_restored_sha256"],fixture["pending_cap_beforeimage"]["sha256"])
+
+        with tempfile.TemporaryDirectory(prefix="runtime99-v18-retired-graph-") as td:
+            root=Path(td)
+            aliases={
+                "evidence/source/freeze.json":fixture["source_freeze"]["sources"],
+                "evidence/build/manifest.json":[fixture["source_build"]["source"]],
+            }
+            for row in fixture["members"]:
+                candidates=[row["source_path"]]+aliases.get(row["root_path"],[])
+                src=None
+                for candidate in dict.fromkeys(candidates):
+                    source=repo/candidate
+                    if source.is_file() and not source.is_symlink():
+                        body=source.read_bytes()
+                        if len(body)==row["bytes"] and hashlib.sha256(body).hexdigest()==row["sha256"]:
+                            src=source; break
+                self.assertIsNotNone(src,"missing pinned fixture member: "+row["root_path"])
+                dst=root/row["root_path"]
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                if not dst.exists(): shutil.copyfile(src,dst)
+                raw=dst.read_bytes()
+                self.assertEqual(len(raw),row["bytes"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),row["sha256"])
+            tri="evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1"
+            bridge_rel=tri+"/controller-runtime99-bridge-candidate-v1"
+            bridge_candidate=json.loads((root/(bridge_rel+"/bridge-candidate-v1.json")).read_bytes())
+            for ref in (bridge_candidate["parent_freeze_ref"],bridge_candidate["parent_build_ref"],
+                        bridge_candidate["parent_index_ref"],bridge_candidate["owner_consent_ref"],
+                        *bridge_candidate["runtime_continuity"].values(),
+                        bridge_candidate["source_transition_candidate_ref"],
+                        bridge_candidate["source_transition_review_ref"],
+                        bridge_candidate["successor_freeze_ref"],bridge_candidate["successor_build_ref"]):
+                raw=(root/ref["path"]).read_bytes()
+                self.assertEqual(len(raw),ref["bytes"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),ref["sha256"])
+            owner=json.loads((root/(tri+"/owner-consent-v1.json")).read_bytes())
+            proposal_ref=owner["proposal_ref"]
+            raw=(root/proposal_ref["path"]).read_bytes()
+            self.assertEqual(len(raw),proposal_ref["bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),proposal_ref["sha256"])
+            source_candidate=json.loads((root/(bridge_rel+"/source-transition-candidate-v1.json")).read_bytes())
+            for ref in source_candidate["native_parent_proof_refs"]:
+                raw=(root/ref["path"]).read_bytes()
+                self.assertEqual(len(raw),ref["bytes"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),ref["sha256"])
+            provenance=load_bridge().validate_active_bridge_authority(root)
+            self.assertEqual(provenance["status"],"RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED")
+            self.assertEqual(provenance["runtime_source_freeze_sha256"],"99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084")
+            self.assertEqual(provenance["runtime_deployment_index_sha256"],"ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee")
+            self.assertEqual(set(bridge_candidate["controller_patch_paths"]),set(load_bridge().ALLOWED_CONTROLLER_PATCHES))
+            self.assertIn("python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+                          bridge_candidate["controller_patch_paths"])
+            self.assertFalse(any(path.startswith("src/") for path in bridge_candidate["controller_patch_paths"]))
+
 if __name__ == "__main__":
     unittest.main()

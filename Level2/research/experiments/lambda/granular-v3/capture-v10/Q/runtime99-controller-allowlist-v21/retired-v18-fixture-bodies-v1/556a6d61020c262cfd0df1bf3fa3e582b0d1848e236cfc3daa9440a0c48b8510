@@ -1,0 +1,63 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 4662,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+    "sha256": "e2df168c4d451f2123fbd070b276d6417725acba051fcd4eb28d51c344076376"
+  },
+  "controller_patch_paths": [
+    "python/campaign.py",
+    "python/controller.py",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ],
+  "deployment_authorized": false,
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-06T20:19:01.318951+00:00",
+  "root_decision_ref": {
+    "bytes": 6026,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v1/root-decision-v1.json",
+    "sha256": "0d7fb473cc261b5364be34fc25401b6fef5081ab18f7f5c2e9dc669d1d0cf8ce"
+  },
+  "runtime_continuity_result_ref": {
+    "bytes": 59716,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+    "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+  },
+  "schema": "runtime99-controller-bridge-root-review-v1",
+  "scientific_qualification_reuse": false,
+  "source_transition_candidate_ref": {
+    "bytes": 14308,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+    "sha256": "0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d"
+  },
+  "source_transition_review_ref": {
+    "bytes": 13216,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+    "sha256": "258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE",
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/postfreeze-build-candidate-v1.json",
+    "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+  },
+  "successor_freeze_ref": {
+    "bytes": 15145652,
+    "path": "evidence/source/freeze.json",
+    "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+  }
+}

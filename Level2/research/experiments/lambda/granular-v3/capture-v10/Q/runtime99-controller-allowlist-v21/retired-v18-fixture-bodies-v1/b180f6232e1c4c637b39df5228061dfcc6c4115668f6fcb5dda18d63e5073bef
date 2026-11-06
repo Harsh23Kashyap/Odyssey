@@ -1,0 +1,27 @@
+{
+  "approval_id": "q3-sf2-n1-plus-two-20261106-call-1a4931a9",
+  "approval_source": {
+    "answer": "Approve up to 2 additional attempts for this cell",
+    "approved_date": "2026-11-06",
+    "call_id": "call_1a4931a90f07419ba05b739a20d3f6e3",
+    "question_scope": "Q3/SF2/10240 MB/N1 only; absolute cap7 to9; shared231/global15584 unchanged; all previous dispatches remain charged",
+    "response_index": 0
+  },
+  "schema": "readiness-cell-cap-extension-owner-consent-v1",
+  "scope": {
+    "additional_attempts": 2,
+    "all_previous_dispatches_remain_charged": true,
+    "block": "readiness",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "cell_id": "Q3-sf2-m10240-n1",
+    "dispatch_refunds": false,
+    "global_attempt_ceiling_after": 15584,
+    "global_attempt_ceiling_before": 15584,
+    "new_absolute_cell_cap": 9,
+    "old_absolute_cell_cap": 7,
+    "other_cells_unchanged": true,
+    "shared_readiness_ceiling_after": 231,
+    "shared_readiness_ceiling_before": 231
+  },
+  "status": "OWNER_APPROVED"
+}

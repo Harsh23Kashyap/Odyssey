@@ -1,0 +1,41 @@
+{
+  "all_previous_dispatches_remain_charged": true,
+  "approval_quote": "Approve up to 2 extra attempts for each of these 3 cells",
+  "approval_source": {
+    "approved_date": "2026-10-26",
+    "call_id": "call_6cef5bff896c4a8f89feb1b2b313510d",
+    "response_index": 0
+  },
+  "approval_type": "READINESS_CELL_CAP_AMENDMENT_ONLY",
+  "block": "readiness",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cells": [
+    {
+      "additional_attempts": 2,
+      "cell_id": "Q3-sf2-m10240-n1",
+      "dispatches_at_approval": 4,
+      "new_cell_cap": 6,
+      "old_cell_cap": 4
+    },
+    {
+      "additional_attempts": 2,
+      "cell_id": "Q6-sf2-m10240-n1",
+      "dispatches_at_approval": 2,
+      "new_cell_cap": 4,
+      "old_cell_cap": 2
+    },
+    {
+      "additional_attempts": 2,
+      "cell_id": "Q1-sf5-m10240-n1",
+      "dispatches_at_approval": 2,
+      "new_cell_cap": 4,
+      "old_cell_cap": 2
+    }
+  ],
+  "dispatch_refunds": false,
+  "global_attempt_ceiling": 15584,
+  "other_cells_unchanged": true,
+  "schema_version": 1,
+  "shared_readiness_ceiling": 181,
+  "status": "OWNER_APPROVED"
+}

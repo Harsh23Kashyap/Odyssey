@@ -1,0 +1,87 @@
+{
+  "block": "readiness",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "eligible_cohort_ref": {
+    "bytes": 45754,
+    "path": "evidence/qualification/current-readiness-progress-v1/current-runtime-37-baseline-v1.json",
+    "sha256": "822db6308c242f82dd4c28ae6cfb96bfd1c6afd858c2782e16443222420509e7"
+  },
+  "expected_cohort": {
+    "dispatches": 37,
+    "eligible": 37,
+    "missing_current_cells": [
+      "Q1-sf5-m10240-n1",
+      "Q6-sf2-m10240-n1",
+      "Q6-sf5-m10240-n2"
+    ],
+    "noneligible_settled_attempt_ids": [],
+    "pending_attempt_ids": [],
+    "required_cells": 40,
+    "settled": 37
+  },
+  "native_runtime": {
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "function_memories_mb": [
+      1769,
+      3072,
+      6144,
+      10240
+    ],
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "parent_generation": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+  },
+  "parent_refs": {
+    "build_manifest": {
+      "bytes": 12278,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    "deployment_index": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "source_freeze": {
+      "bytes": 15144781,
+      "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    }
+  },
+  "preservation_rules": {
+    "all_37_attempt_line_hashes_must_match": true,
+    "artifact_index_refs_must_match_and_remain_present": true,
+    "campaign_admission": false,
+    "new_native_qualification_claimed": false,
+    "no_row_rewritten_or_relabelled": true,
+    "query_invoked": false,
+    "reserve_opened": false,
+    "same_runtime_identity_required": true,
+    "trace_reaudit_performed": false
+  },
+  "progress_checkpoint_ref": {
+    "bytes": 761,
+    "path": "evidence/qualification/current-readiness-progress-v1/checkpoint-002.json",
+    "sha256": "f04bbedcee35db0cc573f8026093b905964d2415032442205ee5ac158965422e"
+  },
+  "readiness_prefix": {
+    "bytes": 70455249,
+    "path": "evidence/raw/readiness.jsonl",
+    "sha256": "b74cd3b18ccd2c681acdbb024cd5d77045e36f8cd1ccdb0d562496ef9de2d9e8"
+  },
+  "schema": "readiness-runtime99-continuity-contract-v1",
+  "status": "SAME_RUNTIME_37_ELIGIBLE_ROWS_PRESERVED_NOT_NEW_QUALIFICATION",
+  "successor_requirements": {
+    "controller_only_source_delta_review_required": true,
+    "deployment_authorized": false,
+    "new_native_build_or_worker_rebuild_required": false,
+    "same_runtime_continuity_must_be_root_reviewed": true,
+    "same_worker_and_layer_hashes_required": true
+  }
+}

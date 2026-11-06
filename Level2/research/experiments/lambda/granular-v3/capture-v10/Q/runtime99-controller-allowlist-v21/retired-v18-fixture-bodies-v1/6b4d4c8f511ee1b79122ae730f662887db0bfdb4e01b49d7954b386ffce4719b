@@ -1,0 +1,46 @@
+{
+  "approval_id": "q3-sf2-n1-plus-two-20261106-call-1a4931a9",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 6486,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json",
+    "sha256": "d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9"
+  },
+  "deployment_authorized": false,
+  "dispatch_refunds": false,
+  "owner_consent_ref": {
+    "bytes": 1024,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json",
+    "sha256": "b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef"
+  },
+  "production_patch": [
+    {
+      "bytes": 32273,
+      "path": "python/local_native_qualification_compatibility.py",
+      "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+    },
+    {
+      "bytes": 55599,
+      "path": "python/readiness_budget_epoch_admission.py",
+      "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+    },
+    {
+      "bytes": 39015,
+      "path": "python/readiness_budget_epoch_policy.py",
+      "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+    },
+    {
+      "bytes": 14008,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183"
+    }
+  ],
+  "root_review_ref": {
+    "bytes": 3115,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json",
+    "sha256": "9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1"
+  },
+  "schema": "readiness-cell-cap-extension-activation-v1",
+  "scope_sha256": "31418475793c7cc8db36a1b8c4a5050eb00e8b814257e6ca929453b2f80f803a",
+  "status": "ACTIVE_FOR_READINESS_CELL_CAP_EXTENSION"
+}

@@ -226,7 +226,7 @@ TRI_EXPECTED_SOURCE_PINS={
  "python/fresh_qualification_budget_policy.py":{"bytes":18431,"sha256":"c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"},
  "python/fresh_qualification_budget_contract.json":{"bytes":7363,"sha256":"4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"},
  "python/fresh_qualification_budget_approval.json":{"bytes":1521,"sha256":"35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"},
- "python/runtime99_controller_bridge.py":{"bytes":31216,"sha256":"88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7"},
+ "python/runtime99_controller_bridge.py":{"bytes":31242,"sha256":"188c2965af13b5967d0b56d3489458b846517624eec703e2ca25162dd52c8d8f"},
 }
 TRI_PATCH_PATHS={"python/readiness_cell_cap_extension.py","python/current_native_qualification_transition.py","python/runtime99_readiness_continuity.py","python/runtime99_controller_bridge.py"}
 

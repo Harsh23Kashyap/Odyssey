@@ -1,0 +1,113 @@
+{
+  "allowed_write_paths": [
+    "Q/runtime99-bridge-cap-graph-issuer-v1/history/candidate-v4-before-9c33e9adb7de1bebe938cf7f9a4c46e3e93be6bab1b802de7be1f4167195b00b.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json"
+  ],
+  "campaign_admission": false,
+  "cloud_calls_authorized": false,
+  "deployment_authorized": false,
+  "draft_packet_ref": {
+    "bytes": 30381,
+    "path": "Q/runtime99-bridge-cap-activation-draft-v1/draft-packet-v1.json",
+    "sha256": "1cc8086a35de674595a4c73765f2756aac26c1a73e5fa97dae52a9d4d4b6a1a7"
+  },
+  "execution_receipt_root": "Q/runtime99-bridge-cap-graph-issuer-v1/runs",
+  "issuer_ref": {
+    "bytes": 37648,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v1/issue_graph.py",
+    "sha256": "52a3e14d5867febe51c058c5eca487e7ba7470f8e837c46353edb38568b4c662"
+  },
+  "mode": "LOCAL_GRAPH_ISSUANCE_ONLY",
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "owner_scope": {
+    "all_other_cells_unchanged": true,
+    "all_previous_dispatches_remain_charged": true,
+    "cells": [
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q6-sf2-m10240-n1",
+        "new_absolute_cap": 7,
+        "old_absolute_cap": 5
+      },
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q1-sf5-m10240-n1",
+        "new_absolute_cap": 7,
+        "old_absolute_cap": 5
+      },
+      {
+        "additional_attempts_max": 2,
+        "cell_id": "Q6-sf5-m10240-n2",
+        "new_absolute_cap": 6,
+        "old_absolute_cap": 4
+      }
+    ],
+    "dispatch_refunds": false,
+    "global_attempt_ceiling": 15584,
+    "maximum_additional_attempts": 6,
+    "shared_readiness_ceiling": 231
+  },
+  "pre_cap_candidate_ref": {
+    "bytes": 8318,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+    "sha256": "9c33e9adb7de1bebe938cf7f9a4c46e3e93be6bab1b802de7be1f4167195b00b"
+  },
+  "query_invoked": false,
+  "review_scope": "Root reviewed six-document hash DAG, exact owner-only three-cell+2 cap scope, retained runtime99 index and37-row continuity, source/build and source gate joins, beforeimage preservation, actual issuance UTC and real postwrite validators. This permits local graph issuance only; remote archive/readback and all normal dispatch/storage/qualification gates remain independently mandatory.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-06T20:19:01.318951+00:00",
+  "runtime_continuity_result_ref": {
+    "bytes": 59716,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+    "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+  },
+  "runtime_parent": {
+    "build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "index_ref": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "schema": "runtime99-bridge-cap-graph-issuer-root-decision-v1",
+  "scientific_qualification_reuse": false,
+  "source_candidate_ref": {
+    "bytes": 14308,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-candidate-v1.json",
+    "sha256": "0f2a895c46430e438f246188dab42310f5cfd4253df62458745896fdc523dd9d"
+  },
+  "source_freeze_ref": {
+    "bytes": 15145652,
+    "path": "evidence/source/freeze.json",
+    "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+  },
+  "source_review_ref": {
+    "bytes": 13216,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/source-transition-root-review-v1.json",
+    "sha256": "258d2919d4b7bc94186d7eee7df0623e0ddedea575d234e3771bd079c33df51b"
+  },
+  "status": "ROOT_APPROVED_LOCAL_BRIDGE_CAP_GRAPH_WRITES_ONLY",
+  "strict_source_gate_ref": {
+    "bytes": 19015,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/strict-source-transition-result-v1.json",
+    "sha256": "26ee807bdf677be03c20f50756bff8d961124d3fee547fdc8a7f7b4c9892d307"
+  },
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/wip-v18/postfreeze-build-candidate-v1.json",
+    "sha256": "49420951b6d9fc65386337fc03269bebefb1cc0ecadcc286d39e69635a63caf1"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 9243,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+    "sha256": "1a8f8629dd8d9bea23228f006912f9709eb9c1d94bd587cf2963c37ffdd38511"
+  },
+  "deployment_authorized": false,
+  "owner_approval_call_id": "call_7e8d392c10c74b90a29625fd1042e55e",
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "production_patch": [
+    {
+      "bytes": 73534,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6"
+    },
+    {
+      "bytes": 39502,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "180799742e76a96b2f9f12982b68051b4516fda142b2b6789145bfdb70301e24"
+    },
+    {
+      "bytes": 31216,
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "88eaf1ff454472fcbb312f558d63e5bf62b42d389f8b80677e0042538d5720b7"
+    },
+    {
+      "bytes": 30706,
+      "path": "python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  ],
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-06T20:19:01.318951+00:00",
+  "root_decision_ref": {
+    "bytes": 6026,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v1/root-decision-v1.json",
+    "sha256": "0d7fb473cc261b5364be34fc25401b6fef5081ab18f7f5c2e9dc669d1d0cf8ce"
+  },
+  "runtime99_bridge_refs": {
+    "activation_ref": {
+      "bytes": 2761,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "de0a0ebebffd13658c4ede56d5dcd9a14b27c968b5073b5fd144657987ea4944"
+    },
+    "candidate_ref": {
+      "bytes": 4662,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "e2df168c4d451f2123fbd070b276d6417725acba051fcd4eb28d51c344076376"
+    },
+    "root_review_ref": {
+      "bytes": 3099,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "556a6d61020c262cfd0df1bf3fa3e582b0d1848e236cfc3daa9440a0c48b8510"
+    }
+  },
+  "runtime_continuity": {
+    "contract_ref": {
+      "bytes": 3642,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    "result_ref": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "verifier_ref": {
+      "bytes": 30706,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  },
+  "schema": "readiness-cell-cap-extension-three-cell-root-review-v4",
+  "scope_sha256": "cdab929a9a6bae442dc2810c43e08a5de0d6de640b1f97d91a1e75c46943037b",
+  "status": "ROOT_REVIEWED_READINESS_THREE_CELL_CAP_EXTENSION_V4"
+}
