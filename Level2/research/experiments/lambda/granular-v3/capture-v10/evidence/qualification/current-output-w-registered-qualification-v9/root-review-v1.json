@@ -1,0 +1,61 @@
+{
+  "aws_called": false,
+  "base_fixture_runner_sha256": "649c21222722d5c36294ed972dcbab445c259a38b09a714482a11c9bb62a3a7f",
+  "build_artifact": {
+    "bytes": 265828432,
+    "created_at": "2026-11-06T19:34:14Z",
+    "expired": false,
+    "expires_at": "2026-11-13T19:34:10Z",
+    "head_sha": "183e8f400d7b5b656030d70a8d8063fe9d73bc3a",
+    "id": 13534598697,
+    "name": "current-output-w-build-42274009589",
+    "run_id": 42274009589,
+    "sha256": "88e3e95d70ec4978c75186416d6b74eec2aa094768da979d8b2eddcdc5a249dd"
+  },
+  "candidate_files": [
+    {
+      "bytes": 26897,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v9/qualification_driver_v1.py",
+      "sha256": "9fe624046884240edfce3a9176e2ddaac796d85862d4a6b6e3b0be9a0afb7b75"
+    },
+    {
+      "bytes": 10018,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v9/test_handoff_layout_v1.py",
+      "sha256": "978ae1476ecd81caa9cfb482070757f5f55612e8793f6e65dde440df8485fd2f"
+    },
+    {
+      "bytes": 8736,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v9/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+    },
+    {
+      "bytes": 7028,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v9/test_tls_fixture_v1.py",
+      "sha256": "6111c7d308d9ad125130fabbc128609d27d62eeb2ab5e4b3c67ddd3b97ddb91e"
+    },
+    {
+      "bytes": 4502,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v9/workflow-candidate-v1.yml",
+      "sha256": "67afe224f77ebe804caf6fc9f0d207d1a41f06d280d6ac4a67b2f9a397a57fd9"
+    }
+  ],
+  "contract_sha256": "584b96d9079fc7806e8662ad8ba9c237a12b61d886c0fc90dc6e5f66ebedf6a8",
+  "created_utc": "2026-11-06T21:40:30.181518+00:00",
+  "deployment": false,
+  "driver_sha256": "9fe624046884240edfce3a9176e2ddaac796d85862d4a6b6e3b0be9a0afb7b75",
+  "fixture_matrix_sha256": "5f34a2fb40605bb8ef48ee46a1dcb49dd49a1f27bab12e1ea1078ea34f87a70e",
+  "lambda_invoked": false,
+  "matrix_negative_cases": 5,
+  "matrix_positive_cases": 6,
+  "native_rebuild": false,
+  "registered_workflow_id": 409489632,
+  "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
+  "review_scope": "Exact original writer-to-reader artifact contract, including outer compiled ELF/receipt, canonical string identities, complete inner row selection/hash/mode and source/ZIP/build bindings. Actual v5 export_handoff to fresh v9 restore_handoff synthetic integration passed with14 handoff/TLS tests. Original native artifact,6positive/5negative functional matrix and TLS verification unchanged. Manual hosted qualification only, no native rebuild or Lambda.",
+  "runner_patch_method": "TLS_CA_ISSUED_SEPARATE_SERVER_LEAF_V1",
+  "schema": "current-output-w-tls-qualification-root-review-v1",
+  "source_build_contract_sha256": "86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce",
+  "source_build_review_sha256": "47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a",
+  "status": "ROOT_REVIEWED_W_TLS_FIX_QUALIFICATION_ONLY",
+  "tls_helper_sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b",
+  "workflow_sha256": "67afe224f77ebe804caf6fc9f0d207d1a41f06d280d6ac4a67b2f9a397a57fd9"
+}
