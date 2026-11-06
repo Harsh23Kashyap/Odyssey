@@ -1,0 +1,26 @@
+{
+  "status": "STALE_ACTIVATION_PRESERVED_CURRENT_LOCAL_BOOTSTRAP_REQUIRED",
+  "old_activation_sha256": "6e3ce7a74575d290d2978bf4dc8fac83fbc406f04ae34fa4a000c9e8f0495dd8",
+  "history_path": "evidence/qualification/current-generation-auditor-bootstrap-v1/history/6e3ce7a74575d290d2978bf4dc8fac83fbc406f04ae34fa4a000c9e8f0495dd8/activation-review-v1.json",
+  "selection": {
+    "mode": "LOCAL_FULL_GET_BOOTSTRAP",
+    "block": "readiness",
+    "cell_id": "Q3-sf2-m10240-n1",
+    "current_generation": {
+      "source_freeze_sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d",
+      "build_manifest_sha256": "f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g34dd29747ac0-f834bf5b"
+    },
+    "deployment_index_sha256": "b3987cc20802f4afcccd161dfcc1538d2a5f44732d4a035569b640e3c740d80d",
+    "current_attempts_in_cell": 0,
+    "remaining_dispatches_for_cell": 2,
+    "trace_enabled_required": true,
+    "trace_audit_method": "DOWNLOADED_FULL_OBJECT_SHA256_PLUS_LOCAL_TRACE_READER_INSPECT",
+    "stop_after_first_eligible_seed": true,
+    "campaign_admission": false
+  },
+  "aws_called": false,
+  "query_invoked": false
+}

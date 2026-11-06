@@ -1,0 +1,9 @@
+{
+  "basis": "Preserve exact old activation bytes; remove only unfrozen stale-generation evidence pointer; unchanged static selector must require actual current localfullGET seed before activation. No source/policy/limit changes or AWS calls.",
+  "lambda_invocation_authorized": false,
+  "plan_action": "db5283c8e78147388ee06e0cc4f7c95e",
+  "plan_sha256": "9ddd7163a1da25a3c622fe0e9cd609c9485331835f27f182d61978a171b420bc",
+  "script_sha256": "c39074fe379ec5466781a5e510098fb80ff6054d9633536ce34042d89ce03455",
+  "status": "ROOT_APPROVED_STALE_ACTIVATION_RETIREMENT_FOR_CURRENT_LOCAL_BOOTSTRAP",
+  "tests_action": "13cbdcff73cd47a98f0eb67c3328b5c7"
+}
