@@ -1,0 +1,50 @@
+{
+  "helper_ref": {
+    "bytes": 24843,
+    "path": "evidence/qualification/historical-import-export-v1/export_bundle.py",
+    "sha256": "9d9bf014c5d1c2089a9683abe13a4f9223ab791195a8a73c4e3182dc6c7acc8c"
+  },
+  "materialize_authorized": true,
+  "no_plaintext_restore": true,
+  "no_s3_calls": true,
+  "output_manifest_path": "evidence/historical-import/EXPORT-MANIFEST.json",
+  "output_root": "evidence/historical-import/v2",
+  "preflight_action": "3b97f5fac80e468dae5f230032049de4",
+  "review_scope": "Exact content and provenance export via hardlinks and explicitly gzip-encoded table; original records and indexes remain unchanged.",
+  "schema": "historical-v2-export-root-review-v1",
+  "sidecar_ref": {
+    "bytes": 18550479,
+    "path": "evidence/qualification/historical-operator-metrics-compression-v1/operator-metrics.jsonl.gz",
+    "sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db"
+  },
+  "source_index_ref": {
+    "bytes": 23215,
+    "path": "evidence/historical/v2/index.json",
+    "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+  },
+  "status": "ROOT_REVIEWED_HISTORICAL_V2_EXACT_CONTENT_EXPORT",
+  "verified_count_definitions": {
+    "nonempty_operator_metric_payloads": {
+      "confirmation": 1915,
+      "discovery": 1919,
+      "total": 3834
+    },
+    "normalized_metric_rows": 1251536,
+    "plan_wording_discrepancy": "3874 is successful observations in discovery+confirmation+readiness, not full operator-metric payloads; 3834 nonempty payloads are evidenced.",
+    "raw_records": {
+      "controller_failure": 11,
+      "dispatch": 4222,
+      "observation": 4222,
+      "unknown": 1527
+    },
+    "successful_observations": {
+      "all_ledgers": 4114,
+      "calibration": 240,
+      "discovery_confirmation_readiness": 3874
+    },
+    "successful_observations_without_operator_metrics": {
+      "calibration": 240,
+      "readiness": 40
+    }
+  }
+}

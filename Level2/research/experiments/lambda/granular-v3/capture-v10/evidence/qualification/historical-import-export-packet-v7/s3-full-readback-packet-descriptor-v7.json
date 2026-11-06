@@ -1,0 +1,30 @@
+{
+  "auditor_sha256": "89d19da840f68264a92525b1d2c527a8bb0283e0a6feb21300ab04b298941fa0",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 38230610,
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "descriptor_sha256": "df9432f583cc80f05272cbbc4a84e8aa0100ad1c9cc5f5a1427d8ecf3157ad8f",
+  "etag": "\"e57c0cc8e4eb47a74a90fd2b91e38595\"",
+  "full_get": {
+    "bytes": 38230610,
+    "sha256": "cdc4079205f59114b45bdd4c691b8e799be028b27a15712eb24b398bd69d7eac"
+  },
+  "get_request_id": "Q2HYPJQ5782RPTBB",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-control-packet-v1/cdc4079205f59114b45bdd4c691b8e799be028b27a15712eb24b398bd69d7eac/historical-import-control-packet-v7.tar.gz",
+  "lambda_invoked": false,
+  "manifest_sha256": "0253103c57b6e0cbe5dbdfcfe0fd54e57c2b2aa881682046f6e5e167e6bc6f5a",
+  "member_audit": {
+    "all_members_verified": true,
+    "all_rows_sha256": "ae4b493a5840e8d24cbeecd6eb0ed7c833d95d416fe74678c9633046647172c0",
+    "member_count": 72,
+    "raw_bytes": 241105428,
+    "rows_sha256": "ae4b493a5840e8d24cbeecd6eb0ed7c833d95d416fe74678c9633046647172c0"
+  },
+  "put_performed": true,
+  "schema": "current-native-control-packet-full-s3-readback-v1",
+  "sha256": "cdc4079205f59114b45bdd4c691b8e799be028b27a15712eb24b398bd69d7eac",
+  "status": "FULL_REMOTE_CONTROL_PACKET_AND_ALL_MEMBERS_VERIFIED",
+  "stream_auditor_sha256": "6bc4221a1e26704c9d06663ed27b26bd5f67d9df48941fe10de847135339bf94",
+  "version_id": null
+}

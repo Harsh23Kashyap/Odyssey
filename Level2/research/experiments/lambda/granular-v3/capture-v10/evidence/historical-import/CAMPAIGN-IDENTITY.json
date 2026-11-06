@@ -1,0 +1,28 @@
+{
+  "schema": "historical-import-campaign-identity-v1",
+  "current_campaign_id": "lambda-granular-v3-capture-r10",
+  "current_campaign_identity_source": "config/campaign.json",
+  "historical_generation": "v2",
+  "historical_campaign_id": null,
+  "historical_campaign_id_status": "NOT_ASSERTED_BY_PINNED_SOURCE_INDEX",
+  "historical_source_root_as_recorded": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2",
+  "historical_index_ref": {
+    "path": "evidence/historical-import/v2/source-index.json",
+    "bytes": 23215,
+    "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+  },
+  "historical_operator_metrics": {
+    "format": "gzip",
+    "stored_path": "evidence/historical-import/v2/operator-metrics.jsonl.gz",
+    "stored_bytes": 18550479,
+    "stored_sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db",
+    "decoded_bytes": 764802755,
+    "decoded_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+    "decoded_rows": 1251536,
+    "original_plaintext_path_present": false
+  },
+  "successful_observations_discovery_confirmation_readiness": 3874,
+  "nonempty_successful_operator_metric_payloads_discovery_confirmation": 3834,
+  "reserve_inspected": false,
+  "campaign_admission": false
+}
