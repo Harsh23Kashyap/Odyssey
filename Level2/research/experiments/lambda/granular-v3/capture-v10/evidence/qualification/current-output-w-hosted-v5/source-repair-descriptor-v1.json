@@ -1,0 +1,71 @@
+{
+  "added_original_fixture_reference_files": [
+    {
+      "mode": 420,
+      "original": {
+        "bytes": 1887,
+        "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/testdata/output-fixture/W1000.json",
+        "sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e"
+      },
+      "packaged": {
+        "bytes": 1887,
+        "path": "evidence/qualification/current-output-w-hosted-v5/fixture-json/W1000.json",
+        "sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e"
+      },
+      "source_path": "testdata/output-fixture/W1000.json"
+    },
+    {
+      "mode": 420,
+      "original": {
+        "bytes": 1889,
+        "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/testdata/output-fixture/W10000.json",
+        "sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c"
+      },
+      "packaged": {
+        "bytes": 1889,
+        "path": "evidence/qualification/current-output-w-hosted-v5/fixture-json/W10000.json",
+        "sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c"
+      },
+      "source_path": "testdata/output-fixture/W10000.json"
+    },
+    {
+      "mode": 420,
+      "original": {
+        "bytes": 1892,
+        "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/testdata/output-fixture/W100000.json",
+        "sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba"
+      },
+      "packaged": {
+        "bytes": 1892,
+        "path": "evidence/qualification/current-output-w-hosted-v5/fixture-json/W100000.json",
+        "sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba"
+      },
+      "source_path": "testdata/output-fixture/W100000.json"
+    }
+  ],
+  "diagnostic_ref": {
+    "bytes": 1828,
+    "path": "evidence/qualification/current-output-w-hosted-v4/run-42251752090-failure/diagnostic-v1.json",
+    "sha256": "f202e37d199b24598b79cd5c967d04b5c805fbd06eced4d614f88be9235fd6d2"
+  },
+  "expected_source_members": 24464,
+  "failure_artifact": {
+    "bytes": 5350070,
+    "id": 13523712606,
+    "sha256": "7a038c1cdce0c676f6c1a508f637e50bd3689c05067bbc0b060cebe1a220c615"
+  },
+  "main_source_mutated": false,
+  "parent_overlay_descriptor_ref": {
+    "bytes": 6822,
+    "path": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/overlay-descriptor-final-v1.json",
+    "sha256": "dfade65889d8e8d49283b790a86acc487dfd583b8b25b9a57895c654fca1d49e"
+  },
+  "schema": "complete-W-reference-fixture-source-repair-v1",
+  "status": "SOURCE_REPAIR_NOT_QUALIFICATION",
+  "unchanged_native_override_shas": {
+    "config/model-protocol.json": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1",
+    "src/auxiliary.rs": "0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79",
+    "src/bin/bootstrap.rs": "933c49e3ced7f4c30a5c8397a2997076d0124173447ae389f978ed4ab028b661",
+    "src/s3.rs": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+  }
+}

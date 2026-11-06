@@ -1,0 +1,51 @@
+{
+  "schema": "W42251752090-failure-diagnosis-v1",
+  "status": "BOOTSTRAP_INTERFACE_TESTS_AND_WORKER_BUILD_SUCCEEDED_LIB_TEST_COMPILATION_FAILED",
+  "bootstrap_interface_tests": {
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "six_real_positive_requests_and_four_mutated_descriptors": true,
+    "stdout": "\nrunning 2 tests\ntest platform_capture_tests::output_fixture_interface_four_real_descriptor_mutations_refuse ... ok\ntest platform_capture_tests::output_fixture_interface_real_six_positive_requests_deserialize_and_preflight ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 112 filtered out; finished in 0.00s\n\n"
+  },
+  "bootstrap_build": {
+    "argv": [
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "bootstrap",
+      "--lambda-dir",
+      "/home/runner/work/_temp/current-output-w-build/build/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "2"
+    ],
+    "elapsed_seconds": 1455.8424753600002,
+    "exit_code": 0
+  },
+  "ELF_archived": false,
+  "failed_stage": "focused-release-rust-tests",
+  "failure_type": "COMPILE_TIME_MISSING_FIXTURE_REFERENCE_JSON_NOT_RUNTIME_TEST_ASSERTION",
+  "missing_original_files": [
+    "testdata/output-fixture/W1000.json",
+    "testdata/output-fixture/W10000.json",
+    "testdata/output-fixture/W100000.json"
+  ],
+  "repair_source_members_expected": 24464,
+  "production_Rust_changed": false,
+  "new_native_build_and_all_tests_required": true,
+  "old_qualification_and_T_binders_24461_not_compatible_with_new_24464": true,
+  "future_binding_requirements": [
+    "new actual native build run/head/review/artifact/ELF/source manifest",
+    "separate versioned binder expected6source additions and24464map; no reuse of failed422517native ELF identities",
+    "qualifier parent observed success or separately root-reviewed failure reason; no synthetic combined success"
+  ]
+}
