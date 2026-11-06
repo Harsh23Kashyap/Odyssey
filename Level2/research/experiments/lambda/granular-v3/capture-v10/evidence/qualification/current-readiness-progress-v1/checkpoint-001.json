@@ -1,0 +1,21 @@
+{
+  "as_of_utc": "2026-11-06T13:04:08.789534+00:00",
+  "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "current_dispatches": 17,
+  "current_settled": 16,
+  "eligible_cells": 16,
+  "ledger_prefix_bytes": 56705419,
+  "ledger_prefix_sha256": "7f05b08371b2cedf709bf72ef19639afe3a9c4a5a15f96c808594614f5d2ce62",
+  "main_campaign_admission": false,
+  "network_used": false,
+  "noneligible_settled_attempt_ids": [],
+  "pending_attempt_ids": [
+    "de6873f0-aa08-4378-8096-27be44681408"
+  ],
+  "required_readiness_cells": 40,
+  "schema_version": 1,
+  "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "whole_project_completion_percent": null,
+  "whole_project_eta": null
+}
