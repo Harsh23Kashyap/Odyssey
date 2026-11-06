@@ -1,0 +1,18 @@
+{
+  "attempt_id": "0bf19781-7d12-4f40-b4f6-ef6e237f499f",
+  "attempt_refunded": false,
+  "change": "Only SDK retries literal changed; original frozen verifier and invocation bytes unchanged; no OUTCOME present.",
+  "lambda_invocation_authorized": false,
+  "new_auditor_session_authorized": false,
+  "original_driver_sha256": "fbd78f3d73bdf0f511a26555e550f7f8fc40e8888e80f62da9225750d9f1a3d5",
+  "preflight_sha256": "80f0a72ef1ceb35d6db09ab501fb53caeb043fbc17b73c6820a09dfa66735181",
+  "prior_failed_settlement_action": "749dc7382f4c4db7b2c7ed47a357fec4",
+  "query_timing_changed": false,
+  "retry_policy": {
+    "mode": "standard",
+    "scope": "Only idempotent fixed-prefix S3 HEAD/GET before SDK response; streaming body failures are not claimed retried.",
+    "total_max_attempts": 4
+  },
+  "script_sha256": "e6c61067a833e7c2d72ae248bbcc18ab510ea8b840928b0a1be22e304f621060",
+  "status": "ROOT_APPROVED_S3_ONLY_RETURNED_QUERY_SETTLEMENT"
+}
