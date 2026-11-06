@@ -471,6 +471,61 @@ def continuation_source_paths(root, config):
     return validate_phase_continuation(root,config)['source_paths']
 
 
+def _r10_effective_readiness_limits(root):
+    """Return legacy R10 limits or the exact validated successor epoch limits.
+
+    The frozen epoch contract adds 50 readiness attempts to R10's shared
+    ceiling and authorizes up to 80 attempts beyond the 50-row current-build
+    baseline.  It does not change the global ceiling, the other block
+    allocations, or any per-cell cap.  A partial or altered contract pair is
+    an error; only complete absence retains the earlier 80/181 limits.
+    """
+    root = Path(root).resolve()
+    contract_path = root / 'python/readiness_budget_epoch_contract.json'
+    approval_path = root / 'python/readiness_budget_epoch_approval.json'
+    contract_present = contract_path.exists() or contract_path.is_symlink()
+    approval_present = approval_path.exists() or approval_path.is_symlink()
+    if not contract_present and not approval_present:
+        return 80, 181, None
+    if not contract_present or not approval_present:
+        raise ValueError('R10_READINESS_EPOCH_CONTRACT_APPROVAL_PAIR_INCOMPLETE')
+    if contract_path.is_symlink() or approval_path.is_symlink():
+        raise ValueError('R10_READINESS_EPOCH_INPUT_SYMLINK')
+    try:
+        from readiness_budget_epoch_admission import load_epoch_inputs
+        contract, _approval, _approval_raw = load_epoch_inputs(root)
+    except Exception as exc:
+        raise ValueError('R10_READINESS_EPOCH_CONTRACT_OR_APPROVAL_INVALID') from exc
+
+    scope = contract.get('scope')
+    if not isinstance(scope, dict):
+        raise ValueError('R10_READINESS_EPOCH_SCOPE_INVALID')
+    expected_ints = {
+        'historical_readiness_dispatches': 101,
+        'baseline_current_campaign_dispatch_count': 50,
+        'max_new_build_dispatches': 80,
+        'shared_ceiling_before': 181,
+        'shared_ceiling_after': 231,
+        'global_attempt_ceiling_before': 15584,
+        'global_attempt_ceiling_after': 15584,
+    }
+    if (contract.get('schema') != 'readiness-budget-epoch-contract-v1'
+            or scope.get('campaign_id') != CONTINUATION_R10_CAMPAIGN
+            or any(type(scope.get(key)) is not int or scope.get(key) != value
+                   for key, value in expected_ints.items())
+            or scope.get('dispatch_refunds') is not False
+            or scope.get('other_allocations_before') != scope.get('other_allocations_after')):
+        raise ValueError('R10_READINESS_EPOCH_SCOPE_OR_CEILING_INVALID')
+    local_ceiling = (scope['baseline_current_campaign_dispatch_count']
+                     + scope['max_new_build_dispatches'])
+    return local_ceiling, scope['shared_ceiling_after'], {
+        'contract_path': str(contract_path.relative_to(root)),
+        'contract_sha256': digest(contract_path),
+        'approval_path': str(approval_path.relative_to(root)),
+        'approval_sha256': digest(approval_path),
+    }
+
+
 def validate_phase_continuation_r10(root, config, campaigns=None):
     """Validate R10 continuation provenance and its separate +60 approval.
 
@@ -510,6 +565,9 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
         local_sources.append(path)
     derivation=_consent_file(root,budget,'derivation_path','derivation_sha256')
     local_sources.append(derivation)
+    local_readiness_ceiling, shared_readiness_ceiling, epoch_refs = _r10_effective_readiness_limits(root)
+    if epoch_refs is not None:
+        local_sources.extend((root / epoch_refs['contract_path'], root / epoch_refs['approval_path']))
 
     allocations={k:v['cells']*v['cap'] for k,v in config.get('blocks',{}).items()}
     expected_roots=(*HISTORICAL_ROOTS,'../capture-v9')
@@ -551,14 +609,14 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
         if actual[str(root)]['campaign_id']!=CONTINUATION_R10_CAMPAIGN:
             raise ValueError('R10_CURRENT_CAMPAIGN_MISMATCH')
         local_count=actual[str(root)]['dispatches_by_block']['readiness']
-        if local_count>80:
+        if local_count>local_readiness_ceiling:
             raise ValueError('R10_LOCAL_REMAINING_LIMIT_EXCEEDED')
         # Re-run the R9 proof against the exact counted historical campaign set.
         r9_campaigns=[actual[p] for p in actual if p!=str(root)]
         validate_phase_continuation(r9_root,r9_config,r9_campaigns)
         if sum(v['dispatches_by_block']['readiness'] for v in campaigns)!=101+local_count:
             raise ValueError('R10_SHARED_READINESS_TOTAL_MISMATCH')
-        if 101+local_count>181:
+        if 101+local_count>shared_readiness_ceiling:
             raise ValueError('R10_SHARED_READINESS_AMENDMENT_EXCEEDED')
     else:
         # Offline archive/source closure checks bind both predecessor and R10
@@ -566,8 +624,8 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
         count=_readiness_count(r9_root/'evidence/raw/readiness.jsonl')
         if count!=41:raise ValueError('R10_PREDECESSOR_READINESS_CHARGES_CHANGED')
         local_count=_readiness_count(root/'evidence/raw/readiness.jsonl')
-        if local_count>80:raise ValueError('R10_LOCAL_REMAINING_LIMIT_EXCEEDED')
-        if 101+local_count>181:raise ValueError('R10_SHARED_READINESS_AMENDMENT_EXCEEDED')
+        if local_count>local_readiness_ceiling:raise ValueError('R10_LOCAL_REMAINING_LIMIT_EXCEEDED')
+        if 101+local_count>shared_readiness_ceiling:raise ValueError('R10_SHARED_READINESS_AMENDMENT_EXCEEDED')
         validate_phase_continuation(r9_root,r9_config)
 
     # The R10 copies must be byte-identical to the already-approved R9 inputs.
@@ -585,7 +643,10 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
     return {'source_paths':sorted(set(local_sources+[r9_root_config,r9_proof_path])),
         'derivation':{'path':str(derivation.relative_to(root)),'sha256':digest(derivation)},
         'historical_readiness_dispatches':101,'maximum_new_campaign_readiness_dispatches':80,
-        'new_shared_readiness_ceiling':181,'readiness_approval':readiness_approval}
+        'new_shared_readiness_ceiling':shared_readiness_ceiling,
+        'effective_current_campaign_local_ceiling':local_readiness_ceiling,
+        'readiness_epoch_inputs':epoch_refs,
+        'readiness_approval':readiness_approval}
 
 
 CELL_CAP_APPROVAL_SHA256 = "af648fe9bdc5b2efc5c3bc44e4e1ce072ada26c8521232168788d5f67ba56342"

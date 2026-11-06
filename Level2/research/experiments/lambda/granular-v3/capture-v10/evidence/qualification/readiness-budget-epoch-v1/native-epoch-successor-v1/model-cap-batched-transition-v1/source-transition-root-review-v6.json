@@ -1,0 +1,27 @@
+{
+  "authority_sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 3777,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json",
+    "sha256": "008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7"
+  },
+  "canonical_verify_action": "1111bd184ed14dd68d3484a1210513a6",
+  "deployment_authorized": false,
+  "exact_native_rekey_plan_action": "a14b76c8f36b4ae3b4067e85dc96c679",
+  "freeze_action": "d0d59b33462243449824e9feb8e030c8",
+  "full_candidate_validation_action": "e1d0a679914642a5ba5e575bc00dacd1",
+  "schema": "native-readiness-epoch-source-review-v1",
+  "scientific_qualification_reuse": false,
+  "status": "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION",
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json",
+    "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "successor_freeze_ref": {
+    "bytes": 15144781,
+    "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+  }
+}

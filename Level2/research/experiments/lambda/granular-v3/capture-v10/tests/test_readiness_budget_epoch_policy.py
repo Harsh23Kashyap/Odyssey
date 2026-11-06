@@ -370,3 +370,332 @@ class ReadinessEpochTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# SOURCE17_BUDGET_POLICY_REGRESSIONS
+import importlib.util
+import os
+import subprocess
+import sys
+import hashlib
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+BUDGET17_HERE = Path(__file__).resolve().parent
+BUDGET17_STAGE = BUDGET17_HERE.parent
+BUDGET17_ROOT = next(p for p in BUDGET17_HERE.parents if (p / "evidence/source/freeze.json").is_file())
+sys.path.insert(0, str(BUDGET17_ROOT / "python"))
+BUDGET17_SPEC = importlib.util.spec_from_file_location("source17_budget_policy", BUDGET17_STAGE / "python/budget_policy.py")
+budget17 = importlib.util.module_from_spec(BUDGET17_SPEC)
+BUDGET17_SPEC.loader.exec_module(budget17)
+
+
+def campaigns_with_local_count(local_count):
+    rows = []
+    history_roots = list(budget17.HISTORICAL_ROOTS)
+    for index, rel in enumerate(history_roots):
+        rows.append({
+            "root": str((BUDGET17_ROOT / rel).resolve()),
+            "campaign_id": "historical-fixture",
+            "dispatches_by_block": {"readiness": 60 if index == 0 else 0},
+        })
+    rows.append({
+        "root": str((BUDGET17_ROOT / "../capture-v9").resolve()),
+        "campaign_id": budget17.CONTINUATION_CAMPAIGN,
+        "dispatches_by_block": {"readiness": 41},
+    })
+    rows.append({
+        "root": str(BUDGET17_ROOT),
+        "campaign_id": budget17.CONTINUATION_R10_CAMPAIGN,
+        "dispatches_by_block": {"readiness": local_count},
+    })
+    return rows
+
+
+def run_counted(local_count):
+    config = json.loads((BUDGET17_ROOT / "config/campaign.json").read_bytes())
+    with patch.object(budget17, "validate_phase_continuation"):
+        return budget17.validate_phase_continuation_r10(BUDGET17_ROOT, config, campaigns_with_local_count(local_count))
+
+
+def run_offline(local_count):
+    config = json.loads((BUDGET17_ROOT / "config/campaign.json").read_bytes())
+    current_ledger = BUDGET17_ROOT / "evidence/raw/readiness.jsonl"
+    r9_ledger = (BUDGET17_ROOT / "../capture-v9/evidence/raw/readiness.jsonl").resolve()
+
+    def count(path):
+        path = Path(path).resolve()
+        if path == r9_ledger:
+            return 41
+        if path == current_ledger.resolve():
+            return local_count
+        raise AssertionError(f"unexpected ledger path: {path}")
+
+    with patch.object(budget17, "_readiness_count", side_effect=count), patch.object(budget17, "validate_phase_continuation"):
+        return budget17.validate_phase_continuation_r10(BUDGET17_ROOT, config, None)
+
+
+class Source17BudgetPolicyTests(unittest.TestCase):
+    def test_exact_frozen_epoch_raises_only_local_and_shared_readiness_limits(self):
+        local, shared, refs = budget17._r10_effective_readiness_limits(BUDGET17_ROOT)
+        self.assertEqual((local, shared), (130, 231))
+        self.assertEqual(refs["contract_path"], "python/readiness_budget_epoch_contract.json")
+        self.assertEqual(refs["approval_path"], "python/readiness_budget_epoch_approval.json")
+
+    def test_both_validation_paths_accept_81_and_130_and_reject_131(self):
+        for validator in (run_counted, run_offline):
+            for count, expected_shared in ((81, 182), (130, 231)):
+                with self.subTest(validator=validator.__name__, count=count):
+                    result = validator(count)
+                    self.assertEqual(101 + count, expected_shared)
+                    self.assertEqual(result["effective_current_campaign_local_ceiling"], 130)
+                    self.assertEqual(result["new_shared_readiness_ceiling"], 231)
+            with self.subTest(validator=validator.__name__, count=131):
+                with self.assertRaisesRegex(ValueError, "R10_LOCAL_REMAINING_LIMIT_EXCEEDED|R10_SHARED_READINESS_AMENDMENT_EXCEEDED"):
+                    validator(131)
+
+    def test_epoch_inputs_must_be_both_absent_or_exact_and_valid(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.assertEqual(budget17._r10_effective_readiness_limits(root)[:2], (80, 181))
+            (root / "python").mkdir()
+            contract = BUDGET17_ROOT / "python/readiness_budget_epoch_contract.json"
+            approval = BUDGET17_ROOT / "python/readiness_budget_epoch_approval.json"
+            shutil.copyfile(contract, root / "python/readiness_budget_epoch_contract.json")
+            with self.assertRaisesRegex(ValueError, "CONTRACT_APPROVAL_PAIR_INCOMPLETE"):
+                budget17._r10_effective_readiness_limits(root)
+            shutil.copyfile(approval, root / "python/readiness_budget_epoch_approval.json")
+            self.assertEqual(budget17._r10_effective_readiness_limits(root)[:2], (130, 231))
+            (root / "python/readiness_budget_epoch_approval.json").write_bytes(b'{"owner_approved":true}\n')
+            with self.assertRaisesRegex(ValueError, "CONTRACT_OR_APPROVAL_INVALID"):
+                budget17._r10_effective_readiness_limits(root)
+
+    def test_approved_epoch_preserves_global_cap_other_allocations_and_no_refunds(self):
+        contract = json.loads((BUDGET17_ROOT / "python/readiness_budget_epoch_contract.json").read_bytes())
+        scope = contract["scope"]
+        self.assertEqual(scope["global_attempt_ceiling_before"], 15584)
+        self.assertEqual(scope["global_attempt_ceiling_after"], 15584)
+        self.assertEqual(scope["other_allocations_before"], scope["other_allocations_after"])
+        self.assertIs(scope["dispatch_refunds"], False)
+        result = run_counted(130)
+        self.assertEqual(result["historical_readiness_dispatches"], 101)
+        self.assertEqual(result["new_shared_readiness_ceiling"], 231)
+        self.assertEqual(result["maximum_new_campaign_readiness_dispatches"], 80)
+
+    def test_real_controller_guard_rejects_prospective_dispatch_131(self):
+        from readiness_budget_epoch_admission import ensure_prospective_allowance
+
+        contract = json.loads((BUDGET17_ROOT / "python/readiness_budget_epoch_contract.json").read_bytes())
+        scope = contract["scope"]
+        cell = "Q1-sf1-m10240-n1"
+        observed = dict(scope["baseline_current_campaign_dispatches"])
+        with self.assertRaisesRegex(RuntimeError, "READINESS_EPOCH_PROSPECTIVE_SHARED_CAP_REACHED"):
+            ensure_prospective_allowance(scope, cell, observed, new_dispatches=80)
+        # The cell exception remains exactly baseline + 2; the shared overlay
+        # cannot let its first constrained cell advance from 7 to 8.
+        q3 = "Q3-sf2-m10240-n1"
+        observed[q3] = 7
+        with self.assertRaisesRegex(RuntimeError, "READINESS_EPOCH_PROSPECTIVE_CELL_CAP_REACHED"):
+            ensure_prospective_allowance(scope, q3, observed, new_dispatches=79)
+
+    def test_isolated_real_controller_summary_and_combined_guards(self):
+        child = r'''import importlib.util,json,sys,tempfile
+from pathlib import Path
+candidate=Path(sys.argv[1]); root=Path(sys.argv[2]).resolve()
+sys.path.insert(0,str(root/"python"))
+spec=importlib.util.spec_from_file_location("budget_policy",candidate)
+policy=importlib.util.module_from_spec(spec);sys.modules["budget_policy"]=policy;spec.loader.exec_module(policy)
+import controller
+from campaign import configuration
+config=configuration(root)
+original_ledger_path=controller.ledger_path
+original_dispatch_count=controller._dispatch_count
+original_session_count=controller._auditor_session_dispatch_count
+with tempfile.TemporaryDirectory() as temp:
+    def no_reserve_path(directory,block):
+        return Path(temp)/"reserve-not-read.jsonl" if block=="reserve" else original_ledger_path(directory,block)
+    controller.ledger_path=no_reserve_path
+    current_ledger=original_ledger_path(root,"readiness").resolve()
+    observed={}
+    results={}
+    real_summary=controller.shared_budget_summary(root,config)
+    real_current=next(row for row in real_summary["campaigns"] if Path(row["root"]).resolve()==root)
+    if (real_current["dispatches_by_block"]["readiness"]!=81
+            or real_summary["blocks"]["readiness"]["dispatches"]!=182
+            or real_summary["blocks"]["readiness"]["allocation"]!=231):
+        raise AssertionError("ACTUAL_CURRENT_READINESS_CENSUS_MISMATCH")
+    real_auditor=controller.assert_combined_dispatch_budget(root,config)
+    if real_auditor["total_dispatches"]>=real_auditor["attempt_ceiling"]:
+        raise AssertionError("ACTUAL_AUDITOR_SETTLEMENT_NOT_WITHIN_GLOBAL_BUDGET")
+    results["actual"]={"current_local":real_current["dispatches_by_block"]["readiness"],
+        "shared_readiness":real_summary["blocks"]["readiness"]["dispatches"],
+        "allocation":real_summary["blocks"]["readiness"]["allocation"],
+        "auditor_allowed":True,"global_remaining":real_auditor["remaining_global"]}
+    for local_count in (81,130):
+        def counted(path, target=local_count):
+            return target if Path(path).resolve()==current_ledger else original_dispatch_count(path)
+        controller._dispatch_count=counted
+        summary=controller.shared_budget_summary(root,config)
+        current=next(row for row in summary["campaigns"] if Path(row["root"]).resolve()==root)
+        readiness=summary["blocks"]["readiness"]
+        expected_shared=101+local_count
+        if (current["dispatches_by_block"]["readiness"]!=local_count
+                or readiness["dispatches"]!=expected_shared
+                or readiness["allocation"]!=231):
+            raise AssertionError("COMBINED_READINESS_SUMMARY_MISMATCH")
+        combined=controller.assert_combined_dispatch_budget(root,config)
+        if combined["total_dispatches"]>=combined["attempt_ceiling"]:
+            raise AssertionError("AUDITOR_NOT_WITHIN_GLOBAL_BUDGET")
+        if local_count==81:
+            controller.assert_dispatch_budget(root,config,"readiness")
+        else:
+            try: controller.assert_dispatch_budget(root,config,"readiness")
+            except RuntimeError as exc:
+                if str(exc)!="SHARED_BLOCK_ATTEMPT_CAP_REACHED:readiness": raise
+            else: raise AssertionError("QUERY_ALLOWED_AT_SHARED_231")
+        results[str(local_count)]={"readiness_dispatches":readiness["dispatches"],
+            "readiness_allocation":readiness["allocation"],"auditor_allowed":True,
+            "query_allowed":local_count==81,"combined_total":summary["total_dispatches"]}
+    def overlocal(path):
+        return 131 if Path(path).resolve()==current_ledger else original_dispatch_count(path)
+    controller._dispatch_count=overlocal
+    try: controller.assert_combined_dispatch_budget(root,config)
+    except ValueError as exc:
+        if str(exc)!="R10_LOCAL_REMAINING_LIMIT_EXCEEDED": raise
+    else: raise AssertionError("LOCAL_131_NOT_REJECTED")
+    # Drive the real global check to its boundary by substituting only the
+    # analysis-session count; no ledger is written or reserve path read.
+    controller._dispatch_count=lambda path: 81 if Path(path).resolve()==current_ledger else original_dispatch_count(path)
+    base=controller.shared_budget_summary(root,config)
+    controller._auditor_session_dispatch_count=lambda _path: base["attempt_ceiling"]-base["query_dispatches"]
+    for guard in (controller.assert_dispatch_budget,controller.assert_combined_dispatch_budget):
+        try:
+            guard(root,config,"readiness") if guard is controller.assert_dispatch_budget else guard(root,config)
+        except RuntimeError as exc:
+            if str(exc)!="GLOBAL_ATTEMPT_CAP_REACHED": raise
+        else: raise AssertionError("GLOBAL_CEILING_NOT_ENFORCED")
+    results["global"]={"attempt_ceiling":base["attempt_ceiling"],"query_dispatches":base["query_dispatches"],
+        "session_count_synthetic_to_boundary":True,"query_rejected":True,"auditor_rejected":True}
+print(json.dumps(results,sort_keys=True))
+'''
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", child, str(BUDGET17_STAGE / "python/budget_policy.py"), str(BUDGET17_ROOT)],
+            check=False, capture_output=True, text=True, timeout=90,
+            env={**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONOPTIMIZE": "0"},
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stderr or result.stdout)
+        observed = json.loads(result.stdout.strip().splitlines()[-1])
+        self.assertEqual(observed["81"]["readiness_dispatches"], 182)
+        self.assertEqual(observed["81"]["readiness_allocation"], 231)
+        self.assertTrue(observed["81"]["auditor_allowed"] and observed["81"]["query_allowed"])
+        self.assertEqual(observed["130"]["readiness_dispatches"], 231)
+        self.assertTrue(observed["130"]["auditor_allowed"])
+        self.assertFalse(observed["130"]["query_allowed"])
+        self.assertEqual(observed["global"]["attempt_ceiling"], 15584)
+        self.assertTrue(observed["global"]["query_rejected"] and observed["global"]["auditor_rejected"])
+        self.assertEqual(observed["actual"]["current_local"], 81)
+        self.assertEqual(observed["actual"]["shared_readiness"], 182)
+        self.assertEqual(observed["actual"]["allocation"], 231)
+        self.assertTrue(observed["actual"]["auditor_allowed"])
+
+
+
+
+# SOURCE17_CLOSE_RESERVE_REGRESSIONS
+import ast
+import copy
+import os
+import tempfile
+import ast
+import copy
+import tempfile
+import os
+import unittest
+from pathlib import Path
+
+CLOSE17_HERE = Path(__file__).resolve().parent
+CLOSE17_STAGE = CLOSE17_HERE.parent
+CLOSE17_SOURCE = (CLOSE17_STAGE / "python/campaign.py").resolve().read_text()
+CLOSE17_TREE = ast.parse(CLOSE17_SOURCE)
+CLOSE17_DISPATCH = next(node for node in CLOSE17_TREE.body if isinstance(node, ast.FunctionDef) and node.name == "dispatch")
+CLOSE17_CLOSE = next(node for node in CLOSE17_DISPATCH.body if isinstance(node, ast.If) and ast.unparse(node.test) == "command == 'close'")
+CLOSE17_GATE_LOOP = next(node for node in CLOSE17_CLOSE.body if isinstance(node, ast.For) and ast.unparse(node.target) == "gate")
+CLOSE17_PENDING_LOOP = next(node for node in CLOSE17_CLOSE.body if isinstance(node, ast.For) and ast.unparse(node.target) == "block")
+
+
+def isolated_close_check17():
+    args = ast.arguments(posonlyargs=[], args=[ast.arg(arg=name) for name in
+        ("root", "config", "require_gate", "ledger_path", "read_records")],
+        kwonlyargs=[], kw_defaults=[], defaults=[])
+    fn = ast.FunctionDef(name="close_check", args=args,
+        body=[copy.deepcopy(CLOSE17_GATE_LOOP), copy.deepcopy(CLOSE17_PENDING_LOOP)], decorator_list=[])
+    module = ast.fix_missing_locations(ast.Module(body=[fn], type_ignores=[]))
+    scope = {}
+    exec(compile(module, "campaign_candidate_close_loop.py", "exec"), scope)
+    return scope["close_check"]
+
+
+class CloseReserveProtection17Tests(unittest.TestCase):
+    def test_close_requires_current_platform_reserve_gate_before_settlement_loop(self):
+        check = isolated_close_check17()
+        with tempfile.TemporaryDirectory() as temp:
+            calls = []
+            reads = []
+            def gate(_root, name):
+                calls.append(name)
+                return {"ledger_binding": {"block": "reserve", "terminal_full_block": True}}
+            def reader(path):
+                path = Path(path)
+                if "sealed-reserve" in path.parts:
+                    raise AssertionError("sealed reserve reader called")
+                reads.append(str(path))
+                return [{"record_type": "DISPATCH", "attempt_id": "a"},
+                        {"record_type": "OUTCOME", "attempt_id": "a"}]
+            check(Path(temp), {"blocks": {"readiness": {}, "reserve": {}}}, gate,
+                lambda root, block: Path(root) / ("evidence/sealed-reserve" if block == "reserve" else "evidence/raw") / (block + ".jsonl"),
+                reader)
+            self.assertEqual(calls, ["report", "reserve", "platform-reserve", "platform-auxiliary"])
+            self.assertEqual(len(reads), 1)
+            self.assertTrue(reads[0].endswith("evidence/raw/readiness.jsonl"))
+
+    def test_ordinary_pending_dispatch_still_prevents_close(self):
+        check = isolated_close_check17()
+        with tempfile.TemporaryDirectory() as temp:
+            calls = []
+            def gate(_root, name):
+                calls.append(name)
+                return {"ledger_binding": {"block": "reserve", "terminal_full_block": True}}
+            with self.assertRaisesRegex(ValueError, "CANNOT_CLOSE_UNRESOLVED_ATTEMPTS"):
+                check(Path(temp), {"blocks": {"readiness": {}, "reserve": {}}}, gate,
+                    lambda root, block: Path(root) / ("evidence/sealed-reserve" if block == "reserve" else "evidence/raw") / (block + ".jsonl"),
+                    lambda _path: [{"record_type": "DISPATCH", "attempt_id": "pending"}])
+            self.assertEqual(calls, ["report", "reserve", "platform-reserve", "platform-auxiliary"])
+
+    def test_missing_or_stale_platform_reserve_gate_fails_before_any_ledger_read(self):
+        check = isolated_close_check17()
+        for failure in ("missing", "stale", "nonterminal"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temp:
+                calls = []
+                def gate(_root, name):
+                    calls.append(name)
+                    if name == "platform-reserve":
+                        raise RuntimeError("PLATFORM_RESERVE_GATE_" + failure.upper())
+                    return {}
+                def no_read(_path):
+                    raise AssertionError("pending loop ran before platform reserve gate validation")
+                with self.assertRaisesRegex(RuntimeError, "PLATFORM_RESERVE_GATE"):
+                    check(Path(temp), {"blocks": {"readiness": {}, "reserve": {}}}, gate,
+                        lambda root, block: Path(root) / ("evidence/sealed-reserve" if block == "reserve" else "evidence/raw") / (block + ".jsonl"),
+                        no_read)
+                self.assertEqual(calls[-1], "platform-reserve")
+
+
+
+

@@ -8,7 +8,7 @@ accounting remain in their existing admission path.
 import hashlib,json,stat
 from pathlib import Path,PurePosixPath
 
-DIR="evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1"
+DIR="evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2"
 CANDIDATE_REL=DIR+"/candidate.json"
 OWNER_REL=DIR+"/owner-consent.json"
 REVIEW_REL=DIR+"/root-review.json"
@@ -20,7 +20,7 @@ PATCHED_SOURCE_BEFORE={
 }
 EXPECTED_SOURCE_PINS={
  "config/campaign.json":{"bytes":11084,"sha256":"68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"},
- "python/budget_policy.py":{"bytes":40440,"sha256":"6130423f649d79c34faeb071c686effa243c2a70e44f54bd508871b138198f26"},
+ "python/budget_policy.py":{"bytes":43754,"sha256":"77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"},
  "python/readiness_cell_cap_amendment.json":{"bytes":1107,"sha256":"6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf"},
  "python/readiness_budget_epoch_admission.py":PATCHED_SOURCE_BEFORE["python/readiness_budget_epoch_admission.py"],
  "python/readiness_budget_epoch_policy.py":PATCHED_SOURCE_BEFORE["python/readiness_budget_epoch_policy.py"],

@@ -164,14 +164,16 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
                     "worker_package_sha256","telemetry_layer_sha256"):
             self.assertEqual(identity[key],build[manifest_keys.get(key,key)])
 
-    def test_every_absolute_cap_is_baseline_plus_two(self):
+    def test_effective_caps_preserve_baseline_and_exact_approved_owner_amendment(self):
         config=json.loads((ROOT/"config/campaign.json").read_text())
         from budget_policy import approved_cell_caps as approved_legacy_cell_caps
         caps=approved_absolute_cell_caps(ROOT,config,approved_legacy_cell_caps(ROOT,config))
         base=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
         self.assertEqual(set(caps),set(base))
-        self.assertEqual(caps,{cell:count+2 for cell,count in base.items()})
-        self.assertEqual(caps["Q3-sf2-m10240-n1"],7)
+        expected={cell:count+2 for cell,count in base.items()}
+        expected["Q3-sf2-m10240-n1"]=9
+        self.assertEqual(caps,expected)
+        self.assertEqual(caps["Q3-sf2-m10240-n1"],9)
 
     def test_campaign_configuration_projects_all_40_approved_absolute_caps(self):
         from campaign import configuration
@@ -179,7 +181,9 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         caps=config["blocks"]["readiness"]["approved_cell_caps"]
         baseline=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
         self.assertEqual(set(caps),set(baseline))
-        self.assertEqual(caps,{cell:count+2 for cell,count in baseline.items()})
+        expected={cell:count+2 for cell,count in baseline.items()}
+        expected["Q3-sf2-m10240-n1"]=9
+        self.assertEqual(caps,expected)
 
     def test_readiness_resolution_never_uses_archive_auditor_old_generation(self):
         from unittest.mock import patch
@@ -413,14 +417,22 @@ class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
         self._temp = tempfile.TemporaryDirectory()
         self.addCleanup(self._temp.cleanup)
         self.root = Path(self._temp.name).resolve()
-        self.candidate_rel = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"
-        source = json.loads((ROOT / self.candidate_rel).read_text())
+        self.code_root = Path(__file__).resolve().parent.parent
+        self.workspace_root = (self.code_root if (self.code_root / "evidence/source/freeze.json").is_file()
+                               else next(p for p in self.code_root.parents if (p / "evidence/source/freeze.json").is_file()))
+        self.candidate_rel = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/candidate.json"
+        old_candidate_rel = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"
+        source = json.loads((self.workspace_root / old_candidate_rel).read_text())
+        source["owner_consent_requirement"]["path"] = self.candidate_rel.rsplit("/",1)[0] + "/owner-consent.json"
+        source["source_pins"]["python/budget_policy.py"] = {
+            "bytes": 43754, "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"}
         for rel in source["source_pins"]:
-            src = ROOT / rel
+            src = self.code_root / rel
+            if not src.is_file():
+                src = self.workspace_root / rel
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
-        patch_root = ROOT
         for rel in (
             "python/readiness_budget_epoch_admission.py",
             "python/readiness_cell_cap_extension.py",
@@ -428,12 +440,15 @@ class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
             "python/local_native_qualification_compatibility.py",
             "tests/test_readiness_budget_epoch_admission.py",
         ):
+            src = self.code_root / rel
+            if not src.is_file():
+                src = self.workspace_root / rel
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(patch_root / rel, dst)
+            shutil.copyfile(src, dst)
         candidate_dst = self.root / self.candidate_rel
         candidate_dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / self.candidate_rel, candidate_dst)
+        candidate_dst.write_text(json.dumps(source, sort_keys=True, indent=2) + "\n")
         self.config = json.loads((self.root / "config/campaign.json").read_text())
         self.prior = {"Q3-sf2-m10240-n1": 6, "Q6-sf2-m10240-n1": 4, "Q1-sf5-m10240-n1": 4}
         self._sys_path = list(sys.path)
@@ -446,8 +461,9 @@ class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
         self.approved_absolute_cell_caps = approved_absolute_cell_caps
         self.candidate = json.loads(candidate_dst.read_text())
         self.owner_path = self.root / self.candidate["owner_consent_requirement"]["path"]
-        self.review_path = self.root / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json"
-        self.activation_path = self.root / "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json"
+        cap_dir = self.candidate_rel.rsplit("/",1)[0]
+        self.review_path = self.root / (cap_dir + "/root-review.json")
+        self.activation_path = self.root / (cap_dir + "/activation.json")
         self.addCleanup(self._restore_modules)
     def _restore_modules(self):
         sys.path[:] = self._sys_path
@@ -642,3 +658,159 @@ class NativeReadinessCohortFrontdoorTests(unittest.TestCase):
     def test_frontdoor_rejects_fabricated_context_before_network(self):self.exercise("fake")
     def test_frontdoor_rejects_stale_context_before_network(self):self.exercise("stale")
     def test_frontdoor_rejects_restart_drift_before_network(self):self.exercise("drift")
+
+
+# SOURCE17_NATIVE_TRANSITION_REGRESSIONS
+import importlib.util as gate17_importlib
+from unittest.mock import patch as gate17_patch
+import hashlib
+import importlib.util as gate17_importlib
+import json
+import unittest
+from pathlib import Path
+from unittest.mock import patch as gate17_patch
+
+GATE17_HERE = Path(__file__).resolve().parent
+GATE17_ROOT = next(p for p in GATE17_HERE.parents if (p / "evidence/source/freeze.json").is_file())
+GATE17_PATH = GATE17_HERE.parent / "python/current_native_qualification_transition.py"
+GATE17_BASE = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/"
+GATE17_S16 = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/"
+
+
+def load_gate():
+    spec = gate17_importlib.spec_from_file_location("native_transition_v6_test", GATE17_PATH)
+    module = gate17_importlib.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def ref(root, path):
+    raw = (root / path).read_bytes()
+    return {"path": path, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+class Source17PredecessorChainTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = GATE17_ROOT
+        cls.gate = load_gate()
+        cls.authority16 = json.loads((GATE17_ROOT / (GATE17_BASE + "native-transition-authority-v5.json")).read_text())
+        cls.parent_authority = json.loads((GATE17_ROOT / cls.authority16["parent_native_authority"]["path"]).read_text())
+        cls.native = json.loads((GATE17_ROOT / cls.parent_authority["native_v3_qualification"]["path"]).read_text())
+        cls.native_result = json.loads((GATE17_ROOT / cls.parent_authority["native_v3_verifier_result"]["path"]).read_text())
+        cls.archive = json.loads((GATE17_ROOT / cls.parent_authority["full_archive_closure"]["path"]).read_text())
+        cls.allocation = {"contract_id": cls.native["contract_id"], "requested_scope": cls.native["covered_scope"]}
+        cls.authority = dict(cls.authority16)
+        cls.authority.update({
+            "active_freeze": ref(GATE17_ROOT, "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json"),
+            "active_build": ref(GATE17_ROOT, "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json"),
+            "active_index": ref(GATE17_ROOT, "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json"),
+            "active_build": ref(GATE17_ROOT, "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json"),
+            "active_index": ref(GATE17_ROOT, "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json"),
+            "source16_authority_ref": ref(GATE17_ROOT, GATE17_BASE + "native-transition-authority-v5.json"),
+            "source16_candidate_ref": ref(GATE17_ROOT, GATE17_BASE + "source-transition-candidate-v5.json"),
+            "source16_review_ref": ref(GATE17_ROOT, GATE17_BASE + "source-transition-root-review-v5.json"),
+            "source16_manifest_ref": ref(GATE17_ROOT, GATE17_S16 + "manifest.json"),
+            "source16_gate_ref": ref(GATE17_ROOT, GATE17_S16 + "staged/python/current_native_qualification_transition.py"),
+            "owner_cap_chain": {
+                "candidate_ref": ref(GATE17_ROOT, "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json"),
+                "owner_consent_ref": ref(GATE17_ROOT, "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json"),
+                "root_review_ref": ref(GATE17_ROOT, "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json"),
+                "activation_ref": ref(GATE17_ROOT, "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json"),
+            },
+            "owner_cap_scope": {"cell_id":"Q3-sf2-m10240-n1","old_absolute_cap":7,"new_absolute_cap":9,
+                "additional_attempts":2,"shared_ceiling":231,"global_ceiling":15584,
+                "all_prior_dispatches_remain_charged":True,"dispatch_refunds":False,"other_cells_unchanged":True},
+        })
+        index = json.loads((GATE17_ROOT / cls.authority["active_index"]["path"]).read_text())
+        cls.authority["active_generation"] = index["generation"]
+        row = next(item for item in index["functions"] if item.get("memory_mb") == 10240)
+        cls.authority["deployment_identity"] = {
+            "function_name": row["function_name"], "version": row["version"],
+            "memory_mb": 10240, "package_sha256": row["package_sha256"],
+            "source_freeze_sha256": index["generation"]["source_freeze_sha256"],
+            "build_manifest_sha256": index["generation"]["build_manifest_sha256"],
+        }
+        current = json.loads((GATE17_ROOT / cls.authority["active_freeze"]["path"]).read_text())
+        cls.authority["active_source_map_sha256"] = cls.gate.source_map_sha256(cls.gate.source_rows(current))
+
+    def run_link(self, authority=None, read_json=None):
+        if read_json is None:
+            return self.gate._verify_source16_link(self.root, authority or self.authority,
+                self.native, self.native_result, self.archive, self.allocation)
+        with gate17_patch.object(self.gate, "read_json", side_effect=read_json):
+            return self.gate._verify_source16_link(self.root, authority or self.authority,
+                self.native, self.native_result, self.archive, self.allocation)
+
+    def test_real_7b_to_34dd_to_551_chain_passes_with_all16_rows(self):
+        result = self.run_link()
+        self.assertEqual(len(result[10]), 16)
+        self.assertEqual(len(result[11]), 16)
+        self.assertEqual(self.authority["active_freeze"]["sha256"], "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0")
+
+    def test_wrong_source16_authority_hash_rejected(self):
+        bad = dict(self.authority); bad["source16_authority_ref"] = dict(bad["source16_authority_ref"])
+        bad["source16_authority_ref"]["sha256"] = "0" * 64
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_wrong_source16_review_hash_rejected(self):
+        bad = dict(self.authority); bad["source16_review_ref"] = dict(bad["source16_review_ref"])
+        bad["source16_review_ref"]["bytes"] += 1
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_wrong_source16_manifest_hash_rejected(self):
+        bad = dict(self.authority); bad["source16_manifest_ref"] = dict(bad["source16_manifest_ref"])
+        bad["source16_manifest_ref"]["sha256"] = "0" * 64
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_wrong_source16_gate_hash_rejected(self):
+        bad = dict(self.authority); bad["source16_gate_ref"] = dict(bad["source16_gate_ref"])
+        bad["source16_gate_ref"]["sha256"] = "0" * 64
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_wrong_immutable_551_snapshot_rejected(self):
+        bad = dict(self.authority); bad["active_freeze"] = dict(bad["active_freeze"])
+        bad["active_freeze"]["sha256"] = "0" * 64
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_wrong_immutable_551_build_rejected(self):
+        bad = dict(self.authority); bad["active_build"] = dict(bad["active_build"])
+        bad["active_build"]["sha256"] = "0" * 64
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_wrong_immutable_551_index_rejected(self):
+        bad = dict(self.authority); bad["active_index"] = dict(bad["active_index"])
+        bad["active_index"]["sha256"] = "0" * 64
+        with self.assertRaises(self.gate.TransitionError): self.run_link(bad)
+
+    def test_mutated_original_7b_to_34dd_review_rejected(self):
+        original = self.gate.read_json
+        review_path = self.authority16["parent_transition_review"]["path"]
+        def tampered(root, ref_value, cap=32 * 1024 * 1024):
+            value = original(root, ref_value, cap)
+            if ref_value.get("path") == review_path:
+                value = dict(value); value["controller_patches"] = {}
+            return value
+        with self.assertRaises(ValueError): self.run_link(read_json=tampered)
+
+    def test_source16_review_cannot_rebind_candidate(self):
+        original = self.gate.read_json
+        review_path = self.authority["source16_review_ref"]["path"]
+        def tampered(root, ref_value, cap=32 * 1024 * 1024):
+            value = original(root, ref_value, cap)
+            if ref_value.get("path") == review_path:
+                value = dict(value); value["authority_sha256"] = "0" * 64
+            return value
+        with self.assertRaises(ValueError): self.run_link(read_json=tampered)
+
+    def test_changed_551_source_snapshot_rejected(self):
+        original = self.gate.read_json
+        freeze_path = self.authority["active_freeze"]["path"]
+        def tampered(root, ref_value, cap=32 * 1024 * 1024):
+            value = original(root, ref_value, cap)
+            if ref_value.get("path") == freeze_path:
+                value = dict(value); value["artifacts"] = list(value["artifacts"]); value["artifacts"].pop()
+            return value
+        with self.assertRaises(ValueError): self.run_link(read_json=tampered)
+
+
