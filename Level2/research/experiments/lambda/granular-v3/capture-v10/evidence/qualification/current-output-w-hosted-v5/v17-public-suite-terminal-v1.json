@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-06T19:15:59.263215+00:00",
+  "status": "V17_PUBLIC_VERIFY_FAILED_NOT_ADMITTED",
+  "suite_action": "03d87f0725dd4b6085651f86b54d30b9",
+  "outer_action": "b52c7bbdc52d48fd8c9bba0c09b064d9",
+  "tests": 800,
+  "errors": 27,
+  "failures": 0,
+  "reason": "inactive auditor route changed legacy generation validation semantics",
+  "source_freeze_created": false,
+  "dispatch_authorized": false
+}

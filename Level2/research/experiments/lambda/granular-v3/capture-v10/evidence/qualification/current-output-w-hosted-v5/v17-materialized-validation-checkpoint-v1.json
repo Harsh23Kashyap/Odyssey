@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-06T19:10:48.817704+00:00",
+  "status": "V17_MATERIALIZED_VALIDATION_BLOCKED_MISSING_NONADMITTING_CAP_CANDIDATE",
+  "source_action": "828ee5d40fa94227832d35484ea12b0b",
+  "public_verify_action": "3a093b23b224479ab6a2241504e4ae4d",
+  "suite_action": "dc2a96f6d7644023a50cfbede7ce1504",
+  "tests": 800,
+  "failures": 1,
+  "errors": 92,
+  "campaign_admission": false,
+  "dispatch_authorized": false
+}
