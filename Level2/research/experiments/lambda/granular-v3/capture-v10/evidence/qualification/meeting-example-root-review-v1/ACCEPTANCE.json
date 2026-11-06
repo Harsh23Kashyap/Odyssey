@@ -1,0 +1,95 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "current_lambda_campaign_result": false,
+  "failed_root_validation_reason": "Verifier initially used old external_effects key instead of v4 fixture_reported_external_effects; no journal integration occurred before correction.",
+  "files": [
+    {
+      "bytes": 10224,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v1/meeting-example-v1.json",
+      "role": "SUPERSEDED_DRAFT_NOT_FOR_ANALYSIS",
+      "sha256": "29a2846e2cfbbac916d8a4cb20f95e928bddd9f7cb7dfd87b9ce131ef6e1d1f6"
+    },
+    {
+      "bytes": 2935,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v1/meeting-example-v1.md",
+      "role": "SUPERSEDED_DRAFT_NOT_FOR_ANALYSIS",
+      "sha256": "a6286b2ca9459c6647e163f6965d9762531e0c796768d29e3c36e35999ec2c07"
+    },
+    {
+      "bytes": 10999,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v2/meeting-example-v2.json",
+      "role": "SUPERSEDED_DRAFT_NOT_FOR_ANALYSIS",
+      "sha256": "76804a499404cd7bbeaeb3d554d7bb4a776fba92d2ed85ffac7d90a592fdaf3c"
+    },
+    {
+      "bytes": 3330,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v2/meeting-example-v2.md",
+      "role": "SUPERSEDED_DRAFT_NOT_FOR_ANALYSIS",
+      "sha256": "683e1d203e715f35246cce5c2884a8c49e956094d3c93a65a69c5d2517abcb11"
+    },
+    {
+      "bytes": 11428,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v3/meeting-example-v3.json",
+      "role": "SUPERSEDED_DRAFT_NOT_FOR_ANALYSIS",
+      "sha256": "126152d2b1db0dd240118f379e1120ccf00492020faace75a86a03b5b7e8efb1"
+    },
+    {
+      "bytes": 3480,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v3/meeting-example-v3.md",
+      "role": "SUPERSEDED_DRAFT_NOT_FOR_ANALYSIS",
+      "sha256": "3eb1030e384dd693e505e8698ebd4b34c20aafe2551081ea19b674d13209352c"
+    },
+    {
+      "bytes": 11401,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v4/meeting-example-v4.json",
+      "role": "VERIFIED_MACHINE_SOURCE",
+      "sha256": "6c799564b1d569caa620d8d51bb41a28e99d2765f216e0a3aee83b7e67de4bcb"
+    },
+    {
+      "bytes": 3623,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v4/meeting-example-v4.md",
+      "role": "SOURCE_TEXT_WITH_RECORDED_TITLE_LINK_CORRECTION",
+      "sha256": "516d6eaf8de772b6d74ecf962a8dba6a57d27002b47ecbcc4909157ea9cf0adf"
+    },
+    {
+      "bytes": 8603,
+      "path": "evidence/qualification/meeting-example-root-review-v1/validate_and_integrate.py",
+      "role": "REVIEW_SOURCE_OR_HISTORICAL_RECOVERY",
+      "sha256": "4682266e7fe50ae7343907128383413c55c5e1a20f00b8409d0de2ad882c5299"
+    },
+    {
+      "bytes": 4138,
+      "path": "evidence/qualification/meeting-example-root-review-v1/recover_historical_snapshot.py",
+      "role": "REVIEW_SOURCE_OR_HISTORICAL_RECOVERY",
+      "sha256": "c0ef2f360edbfa521e234dd8879840072cf8b9c19e83497d16dc6eced47ae2e3"
+    },
+    {
+      "bytes": 5807,
+      "path": "evidence/qualification/meeting-example-root-review-v1/historical-q3-sf10-preexecution.json",
+      "role": "REVIEW_SOURCE_OR_HISTORICAL_RECOVERY",
+      "sha256": "6a608ed81927cf22a5153ab84c505140a789e14b1acffb80db4a865944fa0644"
+    },
+    {
+      "bytes": 1024,
+      "path": "evidence/qualification/meeting-example-root-review-v1/historical-q3-sf10-preexecution-recovery.json",
+      "role": "REVIEW_SOURCE_OR_HISTORICAL_RECOVERY",
+      "sha256": "bf608c4c38d45b2f509ac75f33b7f74f3f9803cf631868b841e1121003bb9fc9"
+    }
+  ],
+  "historical_recovery_action": "f1eb0e1d4443427c86d881402356cc2b",
+  "journal": "../ENGINEERING-JOURNAL.md",
+  "new_model_fit": false,
+  "preserved_failed_root_validation": "96309937218f417693b496fc7f7b4662",
+  "reserve_access": false,
+  "root_validation_actions": [
+    "97e9778037374a7094e4b0444ecce8c1",
+    "e3007539419349b28d92ff941ed2ec8a"
+  ],
+  "schema": "granular-v3-meeting-example-root-review-v1",
+  "status": "SOURCE_VERIFIED_EXAMPLES_ONLY_NOT_CAMPAIGN_ADMISSION",
+  "superseded_draft_findings": {
+    "v1": "JavaScript integer rounding corrupted u64 identities",
+    "v2": "reader ID was mislabeled as page ordinal",
+    "v3": "fixture execution and later artifact archival effects needed explicit separation"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "current_hosted_local_mock": {
+    "artifact": {
+      "bytes": 32600348,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/artifact-13443632220.zip",
+      "sha256": "9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e"
+    },
+    "artifact_id": 13443632220,
+    "campaign_admission": false,
+    "cell_id": "Q6-sf1-m1769-n2",
+    "correctness_success": true,
+    "diagnostic": {
+      "bytes": 29814,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/trace-diagnostic-run42088200661-v1/trace-diagnostic-v1.json",
+      "sha256": "2e6d61dbd901e75c0b09124b0e2b37b36c14e90afe9c9ba9ec78bb1b1b9678cf"
+    },
+    "external_effects_scope": "These false flags describe fixture execution only. The archive preservation PUT and full GET are separate and are recorded in full_readback_proof.",
+    "fixture_attempt_id": "fixture-full-bootstrap-q6-sf1-v1-001",
+    "fixture_reported_external_effects": {
+      "aws": false,
+      "docker_invoked": false,
+      "lambda_invoked": false,
+      "model_fit": false,
+      "network": false,
+      "reserve_access": false
+    },
+    "full_readback_proof": {
+      "bytes": 1217,
+      "full_get_bytes": 32600348,
+      "full_get_sha256": "9f9f24d565fc2c77c686b351bc2e3d75ae41289046e3fcb0b0d32a678f3df23e",
+      "full_get_verified": true,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/run-42088200661/s3-full-readback-proof-v1.json",
+      "s3_put_performed": true,
+      "sha256": "32b4317c3fac252f3b776c5638403197b6413272de95871105877929b06d346a",
+      "status": "FULL_REMOTE_RAW_ARTIFACT_VERIFIED"
+    },
+    "id_derivation_sources": [
+      {
+        "bytes": 60054,
+        "description": "hashes file_location.to_string() as parquet/file identity",
+        "lines": "110-120",
+        "path": "vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs",
+        "sha256": "d3228a2219d9714cfd34f0f19ea5cbce701b0e26832c37039ec4dcea6e9208c7"
+      },
+      {
+        "bytes": 106321,
+        "description": "hashes schema column path; counter at 889 emits reader_id as value_a and page ordinal as value_b",
+        "lines": "591-599, 887-891",
+        "path": "vendor/parquet-56.2.1/src/file/serialized_reader.rs",
+        "sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427"
+      },
+      {
+        "bytes": 20902,
+        "description": "uses same column-path boundary_id",
+        "lines": "221",
+        "path": "vendor/datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+        "sha256": "f60f2eddf2d7ad6c31b5f6ad550c85780c42d8c28dd9316b87babd0ae0e54d8e"
+      },
+      {
+        "bytes": 182263,
+        "description": "boundary_id is 64-bit FNV-1a over UTF-8 bytes",
+        "lines": "1570-1575",
+        "path": "crates/granular-trace/src/lib.rs",
+        "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+      }
+    ],
+    "no_parquet_reopen": true,
+    "page": {
+      "codec": "SNAPPY",
+      "column_catalog_key": "parquet/column/Some(5195090204829246280)/10402299410278419201",
+      "column_id": "10402299410278419201",
+      "column_path": "l_quantity",
+      "compressed_page_bytes": 236,
+      "file_id": "5195090204829246280",
+      "file_location": "tmp/harsh-granular-v3-fixture-full-bootstrap-q6-sf1-v1-001/lineitem.parquet",
+      "file_range": {
+        "end_byte": 231669547,
+        "interpretation": "Parquet file-range metadata; not an observed S3 body transfer range",
+        "source": "trace-index.json metadata key parquet/file/5195090204829246280",
+        "start_byte": 115834774
+      },
+      "page_entity_id": "3531",
+      "page_id_semantics": "page_id is the page entity identifier; reader_id and page_ordinal are distinct counter fields",
+      "page_ordinal": 0,
+      "physical_type": "INT64",
+      "reader_id": "3494",
+      "row_group": 27,
+      "span_counts": {
+        "codec_decompress": {
+          "completed_spans": 1484,
+          "trace_events": 2968
+        },
+        "page_decode_setup": {
+          "completed_spans": 1484,
+          "trace_events": 2968
+        }
+      },
+      "spans": {
+        "nested_codec_decompress_ns": 4387,
+        "page_decode_setup_ns": 9274,
+        "relation": "codec span is inside page decode_setup span"
+      },
+      "uncompressed_page_bytes": 400
+    },
+    "query_success": true,
+    "run_id": 42088200661,
+    "status": "ACTUAL_BOOTSTRAP_FULL_TRACE_FIXTURE_SUCCEEDED_NOT_ADMISSION",
+    "trace_complete": true,
+    "trace_index": {
+      "attempted_events": 178326,
+      "bytes": 83480,
+      "chunks": 9,
+      "exact_column_metadata_key": "parquet/column/Some(5195090204829246280)/10402299410278419201",
+      "exact_file_metadata_key": "parquet/file/5195090204829246280",
+      "sha256": "70fc136117217b5bb0e2c24b3d7c14d2d534afa15c206679cc4e3421eb698107",
+      "written_events": 178326,
+      "zip_member": "s3-objects/object-0013.bin"
+    }
+  },
+  "derivation_actions": [
+    "6b0b0583ec9745dab33f06b2d78ef859",
+    "2ae76496b20a4bc6ac685a9b54c7b050",
+    "8c18084ae71f4c21bf5737ad1654094f",
+    "51620f18e17242e2a59fc58ecb75b22e",
+    "fdc3f97408e54669ae9d2e40cbfb0e97",
+    "26d4d93714bd4836a0156667369ed857",
+    "a09e12d6443d4f23833967f3d5012bfd",
+    "c35e6d072a3d4629905002453cb1fbd5",
+    "6e8e4019faa24213b975aae1dfdeaeb2",
+    "4f167b8a9c24481f83b686f745793168",
+    "db995f784f8eff4a7055df476e5443a",
+    "ebf420eba523415ca17a04ad0ad22594",
+    "3eb51a3a0782432d9d31edcdbb1d504f",
+    "014709827818490d9514b6abd98a8805",
+    "0a14742934564a61ae9f3ec37987bf58",
+    "07b9cdbc42a943e69a72ae6368b117ff"
+  ],
+  "historical_v2_lambda": {
+    "attempt_id": "821a8229-885e-4026-9ca1-37704dd7cf89",
+    "block": "confirmation",
+    "campaign": "lambda-model-v2",
+    "cell": "Q3-sf10-m6144-n2",
+    "classification": "HISTORICAL_V2_LAMBDA_OBSERVATION_NOT_CURRENT_V3",
+    "correctness": "PASS",
+    "hash_joins": [
+      {
+        "node_id": 8,
+        "parent_id": 7,
+        "partition_metrics": [
+          {
+            "build_input_rows": 730276,
+            "build_mem_used_bytes": 29510264,
+            "build_time_ns": 65107588,
+            "elapsed_compute_ns": 291565804,
+            "input_rows": 16158886,
+            "join_time_ns": 224991609,
+            "output_rows": 150953,
+            "partition": 0
+          },
+          {
+            "build_input_rows": 731647,
+            "build_mem_used_bytes": 29532200,
+            "build_time_ns": 65184477,
+            "elapsed_compute_ns": 290197462,
+            "input_rows": 16175364,
+            "join_time_ns": 223563696,
+            "output_rows": 151161,
+            "partition": 1
+          }
+        ]
+      },
+      {
+        "node_id": 12,
+        "parent_id": 11,
+        "partition_metrics": [
+          {
+            "build_input_rows": 150249,
+            "build_mem_used_bytes": 5658496,
+            "build_time_ns": 10567670,
+            "elapsed_compute_ns": 81594327,
+            "input_rows": 3654453,
+            "join_time_ns": 70797615,
+            "output_rows": 731775,
+            "partition": 0
+          },
+          {
+            "build_input_rows": 150027,
+            "build_mem_used_bytes": 5656720,
+            "build_time_ns": 10656153,
+            "elapsed_compute_ns": 81966612,
+            "input_rows": 3634989,
+            "join_time_ns": 71067335,
+            "output_rows": 730148,
+            "partition": 1
+          }
+        ]
+      }
+    ],
+    "inputs": {
+      "bytes": 3362647739,
+      "join_operators": 2,
+      "repartition_operators": 5,
+      "rows": 76486052
+    },
+    "lifecycle": "cold",
+    "memory_mb": 6144,
+    "metric_unit_basis": "time fields are nanoseconds as recorded; memory fields bytes; row fields rows",
+    "outcome": "SUCCESS",
+    "provenance": {
+      "deployment_metadata": {
+        "campaign_id": "lambda-model-v2",
+        "path": "evidence/historical-import/v2/metadata/deployment.json",
+        "sha256": "bdbae1731db1dcebe5dc621c36c4d8099ea2d090c29968619af6065398c14bd3"
+      },
+      "export_index": {
+        "path": "evidence/historical-import/v2/export-index.json",
+        "sha256": "75299e402f248ee3d0de2a6896d704893d17896edaa500bb5d4faf1b331620ed"
+      },
+      "normalized_metrics_gzip": {
+        "bytes": 18550479,
+        "path": "evidence/historical-import/v2/operator-metrics.jsonl.gz",
+        "rows": 1251536,
+        "selected_hashjoin_metric_rows_for_raw_line": 48,
+        "sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db",
+        "uncompressed_bytes": 764802755,
+        "uncompressed_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965"
+      },
+      "raw_ledger": {
+        "bytes": 109229365,
+        "line_sha256_including_newline": "21a44cd6f0437b3d15bef67dab0e28069f6edc30a6dd86025cead489b6d8525c",
+        "lines": 3943,
+        "original_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/.implementation/lambda-full-v1/Level2/lambda-model-v2/evidence/raw/confirmation.jsonl",
+        "path": "evidence/historical-import/v2/raw/confirmation.jsonl",
+        "record_line": 26,
+        "record_sha256_without_newline": "57456e33ff4d5185dace1ef34b6e4c7268b1a061b2be5fcc677b97b71a0f8f9a",
+        "sha256": "92c4f721fdcf60c615a8b0fc566bea5c1ac4c8c501f9d11506b9cc8c29ce477b"
+      },
+      "source_index": {
+        "path": "evidence/historical-import/v2/source-index.json",
+        "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+      }
+    },
+    "query": "Q3",
+    "repartitions": [
+      {
+        "node_id": 5,
+        "partition_ns": {
+          "0": 1921417,
+          "1": 1926781
+        }
+      },
+      {
+        "node_id": 10,
+        "partition_ns": {
+          "0": 17753662,
+          "1": 17501656
+        }
+      },
+      {
+        "node_id": 14,
+        "partition_ns": {
+          "0": 6713497,
+          "1": 6426468
+        }
+      },
+      {
+        "node_id": 19,
+        "partition_ns": {
+          "0": 90006470,
+          "1": 88708211
+        }
+      },
+      {
+        "node_id": 24,
+        "partition_ns": {
+          "0": 408673563,
+          "1": 404287692
+        }
+      }
+    ],
+    "request_id": "85adfcd5-e8d1-4f7b-ae4c-4afffaa48c17",
+    "scale_factor": 10,
+    "target_partitions": 2
+  },
+  "limitations": [
+    "Current Q6 example is a hosted local-mock bootstrap fixture, not a Lambda measurement or benchmark.",
+    "Historical Q3 record is from the archived v2 Lambda campaign, not the current v3 campaign.",
+    "Instant::elapsed durations are monotonic elapsed durations, not UTC timestamps or OS CPU time.",
+    "Nested and partitioned operator durations overlap; do not sum codec with its parent, build_time with join_time, partition metrics, or operator metrics into query wall time."
+  ],
+  "schema": "granular-v3-meeting-evidence-example-v3",
+  "status": "EVIDENCE_EXAMPLE_ONLY_NOT_CAMPAIGN_ADMISSION",
+  "supersedes": {
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/meeting-example-v2/meeting-example-v2.json",
+    "reason": "v2 misinterpreted value_a of parquet.page.reader_ordinal as an ordinal; pinned hook shows it is reader_id and value_b is ordinal"
+  }
+}

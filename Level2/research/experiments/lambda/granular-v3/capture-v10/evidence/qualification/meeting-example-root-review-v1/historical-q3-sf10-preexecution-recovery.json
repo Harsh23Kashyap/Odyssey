@@ -1,0 +1,20 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 5807,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "etag": "\"4799d81aac70564ef58267213e7a09ae\"",
+  "get_request_id": "HZKK1HK76C5MV5FQ",
+  "historical_campaign_id": "lambda-model-v2",
+  "key": "pre-execution/lambda-model-v2/confirmation/Q3-sf10-m6144-n2/821a8229-885e-4026-9ca1-37704dd7cf89.json",
+  "lambda_invoked": false,
+  "model_fit": false,
+  "reserve_access": false,
+  "schema": "granular-v3-historical-preexecution-recovery-v1",
+  "sha256": "6a608ed81927cf22a5153ab84c505140a789e14b1acffb80db4a865944fa0644",
+  "snapshot_path": "evidence/qualification/meeting-example-root-review-v1/historical-q3-sf10-preexecution.json",
+  "source_ledger_sha256": "92c4f721fdcf60c615a8b0fc566bea5c1ac4c8c501f9d11506b9cc8c29ce477b",
+  "source_line": 26,
+  "source_line_sha256": "21a44cd6f0437b3d15bef67dab0e28069f6edc30a6dd86025cead489b6d8525c",
+  "status": "EXACT_HISTORICAL_PREEXECUTION_BYTES_RECOVERED_NOT_CURRENT_CAMPAIGN_ADMISSION",
+  "version_id": null
+}
