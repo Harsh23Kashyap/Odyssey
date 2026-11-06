@@ -44,9 +44,10 @@
       "sha256": "9dcf0b6fcbc0d2222902683f7a7cf6baa546fda983d0748e645e94a9ca9382ad"
     }
   ],
-  "contract_sha256": "f1dd7c074e105588bc7d620c3c5360314df5c86584254e31384ea45826f4f404",
-  "created_utc": "2026-11-06T21:57:10.860193+00:00",
+  "contract_sha256": "4c5af6a032459ba0f8a86941a53a77d7ba22e79003b6a18e66c3a174bbf4b033",
+  "created_utc": "2026-11-06T22:01:55.636163+00:00",
   "deployment": false,
+  "document_role": "ROOT_ISSUED_REVIEW",
   "driver_sha256": "69f3e3cb67df9c470ed77bf42cf2075527f80e14c8560c7537f71b6feabdc8aa",
   "fixture_matrix_sha256": "5f34a2fb40605bb8ef48ee46a1dcb49dd49a1f27bab12e1ea1078ea34f87a70e",
   "lambda_invoked": false,
@@ -55,12 +56,13 @@
   "native_rebuild": false,
   "registered_workflow_id": 409489632,
   "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
-  "review_scope": "Root inspected exact v9-to-v10 driver/workflow changes and original pinned v5 prepare_fixture. Validate original approved six-positive/five-negative matrix first; replay exact writer substitutions from bound build identities and compare the entire emitted plan. Actual writer integration plus mutated-case rejection tested. Existing artifact, TLS verification and bounded functional-only scope unchanged; no native rebuild, AWS call or Lambda execution.",
+  "review_scope": "Root inspected exact v9-to-v10 driver/workflow changes and original pinned v5 prepare_fixture. Validate original approved six-positive/five-negative matrix first; replay exact writer substitutions from bound build identities and compare the entire emitted plan. Actual writer integration plus mutated-case rejection tested. Existing artifact, TLS verification and bounded functional-only scope unchanged; no native rebuild, AWS call or Lambda execution. Additional preflight closure: tls_helper_ref now points to the candidate v10 helper path, byte-identical to the previously pinned helper; no TLS helper bytes or behavior changed.",
   "runner_patch_method": "TLS_CA_ISSUED_SEPARATE_SERVER_LEAF_V1",
   "schema": "current-output-w-tls-qualification-root-review-v1",
   "source_build_contract_sha256": "86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce",
   "source_build_review_sha256": "47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a",
   "status": "ROOT_REVIEWED_W_TLS_FIX_QUALIFICATION_ONLY",
+  "supersedes_review_sha256": "0358d833b9d5a40ba819de919f51e598b987407b79c92fafbd2921327201e75f",
   "tls_helper_sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b",
   "workflow_sha256": "9dcf0b6fcbc0d2222902683f7a7cf6baa546fda983d0748e645e94a9ca9382ad"
 }
