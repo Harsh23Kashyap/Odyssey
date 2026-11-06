@@ -1,0 +1,9 @@
+Preparation only. stage writes exact production3file copies under unique migrationoutput and validates entire current34ddfreeze bytes; imports/POLICY_REL are normalized from *_candidate to canonicalpolicy/admission. Gate is renamed once, not duplicated. AUTHORITY_SHA256 can be inserted only in the single exactassignment afterfinalauthorityreview; no othergatebyte normalized. Sourcecode owner finalschema/test checkpoint is required before actualstage.
+
+test-staged runs test-only transformed copies with stagedcanonicalimports first and existingrootPython dependencies second. Productiontests are notinstalled. Old45kbaseline policytests remain separate evidence.
+
+install defaults dryrun and requires explicit rootapproved exactpatchmanifest+installerSHA. --execute uses existingcampaignlock and STARTED run_action; everybefore/afterpin and exact3pathset verifiedbeforefirstreplacement, oldbytesCAS preserved, fsync atomic replacement. No sourcefreeze/build/index/deploy changes byinstall.
+
+Afterrootreview/install: use canonical hosted verify-local recipe with original immutable nativeverify-only-contract5b71/reviewb850 (nativeRusttestproof unchanged; fresh currentPython/referencechecks). Run actual743+newtests viaexisting -s tests recipe; run canonicalfreeze-source CLI. rekey-plan computes deterministic manifestfromf834CAS changing onlyglobalsourceSHA/previousBuildSHA/controllerauthority; originalnative verified_source_identity/toolchain/profiles/ELFs/packages retained. Root must review new sourcecandidate/review and full newgate.verify against proposed successorbuild before separatelyrecorded canonicalmanifest/buildgatepublication. No compiler or Lambda invocation bythisutility.
+
+This migration does not issue authority, source review, activation or readiness budget approval. Newactual4workerdeployment may be required by generationpolicy; never weakenindex/bridgeidentity toavoidit.

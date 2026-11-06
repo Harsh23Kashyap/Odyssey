@@ -1,0 +1,37 @@
+{
+  "active_source_edited": false,
+  "entrypoint": {
+    "bytes": 3516,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/migration/baseline_staged_tests.py",
+    "sha256": "31127820419033ed2c400124e74366c945a4eec8a53b6a10d8b4491f288be773"
+  },
+  "errors": 0,
+  "failures": 0,
+  "lambda_invoked": false,
+  "loaded_modules": [
+    {
+      "bytes": 37638,
+      "canonical_name": "readiness_budget_epoch_policy",
+      "loaded_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/migration/staged-pinned-v1/python/readiness_budget_epoch_policy.py",
+      "sha256": "26638e5bb7f01c5f83272ef6a07519ce5896670eb4cd7344b04622dfa7dd2061"
+    },
+    {
+      "bytes": 32732,
+      "canonical_name": "current_native_qualification_transition",
+      "loaded_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/migration/staged-pinned-v1/python/current_native_qualification_transition.py",
+      "sha256": "636a4ae8930c71a161043bb90b2a33d1ec6450d594e297ebf572db12e6faa371"
+    },
+    {
+      "bytes": 55005,
+      "canonical_name": "readiness_budget_epoch_admission",
+      "loaded_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/migration/staged-pinned-v1/python/readiness_budget_epoch_admission.py",
+      "sha256": "937621f5917449a5a007fae95a1b1c069d73f883a4d2c4ee927a79bf2d3d47b5"
+    }
+  ],
+  "offline_test_overlay_only": true,
+  "runtime_gate_patched": false,
+  "skipped": 0,
+  "staged_manifest_sha256": "b70bf7193131656306d47026eef5912aa7950b515b10b7a14654319b11db5784",
+  "status": "BASELINE_STAGED_MODULE_TESTS_PASSED",
+  "tests_run": 743
+}

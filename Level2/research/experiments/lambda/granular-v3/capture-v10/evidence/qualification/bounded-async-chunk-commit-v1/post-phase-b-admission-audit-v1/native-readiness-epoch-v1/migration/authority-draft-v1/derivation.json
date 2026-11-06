@@ -1,0 +1,86 @@
+{
+  "active_source_changed": false,
+  "active_source_map_sha256": "b524a87abb368b9498475294e07c8df07b4ea6f548fa5eeda3a1bd571b572f35",
+  "authority_issued": false,
+  "final_pinned_gate_bytes": 32732,
+  "gate_pin_inserted": false,
+  "intended_authority_status": "ROOT_APPROVED_NATIVE_READINESS_EPOCH_AUTHORITY",
+  "pin_literal_delta_bytes": 62,
+  "qualified_parent_source_map_sha256": "e98165c422b4390b0e859fe9a935f5e047c0e9dcf6bbbbda450e8f18054e15cc",
+  "raw_input_refs": [
+    {
+      "bytes": 3525,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+      "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+    },
+    {
+      "bytes": 3725,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json",
+      "sha256": "d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88"
+    },
+    {
+      "bytes": 15144192,
+      "path": "evidence/source/objects/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+      "sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d"
+    },
+    {
+      "bytes": 11954,
+      "path": "evidence/source/objects/4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+      "sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17"
+    },
+    {
+      "bytes": 15144491,
+      "path": "evidence/source/objects/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d",
+      "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+    },
+    {
+      "bytes": 12278,
+      "path": "evidence/source/objects/f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f",
+      "sha256": "f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f"
+    },
+    {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d/f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f/index.json",
+      "sha256": "b3987cc20802f4afcccd161dfcc1538d2a5f44732d4a035569b640e3c740d80d"
+    },
+    {
+      "bytes": 8889,
+      "path": "python/readiness_budget_epoch_contract.json",
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    },
+    {
+      "bytes": 694,
+      "path": "python/readiness_budget_epoch_approval.json",
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    },
+    {
+      "bytes": 13066,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+      "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+    },
+    {
+      "bytes": 4813,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+      "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+    },
+    {
+      "bytes": 5293,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json",
+      "sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b"
+    },
+    {
+      "bytes": 7508,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py",
+      "sha256": "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
+    }
+  ],
+  "staged_manifest": {
+    "bytes": 5353,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/migration/staged-unbound-v3/patch-manifest.json",
+    "sha256": "5e028e3fc7bda7d2ced2af883354d84020a44f340e40c64dd7fa8c81b15eab62"
+  },
+  "staged_manifest_sha256": "5e028e3fc7bda7d2ced2af883354d84020a44f340e40c64dd7fa8c81b15eab62",
+  "status": "PRE_SUCCESSOR_AUTHORITY_DRAFT_NOT_ISSUED",
+  "successor_identity_created": false,
+  "unbound_gate_bytes": 32670
+}
