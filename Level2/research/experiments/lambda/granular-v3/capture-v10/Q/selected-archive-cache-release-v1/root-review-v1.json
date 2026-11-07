@@ -1,0 +1,14 @@
+{
+  "basis": "Exact local hashes and prior complete remote GET receipts; no direct current production dependency. Preserve all indices, receipts, source and native member bodies. Restore exact object and hash before any historical archive replay.",
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "execute_authorized": true,
+  "helper_sha256": "4536fa174f276435af22cba804e64f8d882223412c6a207100ef40287d297431",
+  "inventory_sha256": "c10bac671defe59d0355fd1677c395b46263667c8731deeff344580318756a6c",
+  "release_bytes": 196437700,
+  "reserve_access": false,
+  "schema": "selected-archive-cache-release-root-review-v1",
+  "status": "ROOT_APPROVED_EXACT_TWO_ARCHIVE_RELEASE",
+  "strict_source_sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+}

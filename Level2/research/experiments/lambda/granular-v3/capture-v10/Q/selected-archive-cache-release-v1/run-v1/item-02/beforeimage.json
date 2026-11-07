@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "bytes": 77947773,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 122384830,
+    "mode": 420,
+    "mtime_ns": 1792950305503927149,
+    "nlink": 1,
+    "sha256": "df1824f85dd954ec77d05a78b3a0f1ce4255f56d67fb510c72828277723e2bef",
+    "uid": 501
+  },
+  "path": "evidence/qualification/checksum-requalification-v1/preservation/selected-current-v1/selected-evidence.tar.gz",
+  "proofs": [
+    [
+      "evidence/qualification/checksum-requalification-v1/preservation/selected-current-v1/remote-verification.json",
+      "21f1e6383a3333b3958ab3d69e48b29481ab6d79ec8cbab69169ad1eaa050cd1"
+    ],
+    [
+      "evidence/qualification/checksum-requalification-v1/preservation/selected-current-v1/index.json",
+      "7c05b58b56b217b6a1261584602d9285a113daf66c30b72f41835db2dce5e50f"
+    ]
+  ],
+  "restore_locator": "restore-locator.json"
+}

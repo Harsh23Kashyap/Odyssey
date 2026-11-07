@@ -1,0 +1,8 @@
+{
+  "beforeimage": "beforeimage.json",
+  "bytes": 77947773,
+  "path": "evidence/qualification/checksum-requalification-v1/preservation/selected-current-v1/selected-evidence.tar.gz",
+  "restore_locator": "restore-locator.json",
+  "sha256": "df1824f85dd954ec77d05a78b3a0f1ce4255f56d67fb510c72828277723e2bef",
+  "status": "INTENT_DURABLE"
+}

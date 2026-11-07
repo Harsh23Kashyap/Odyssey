@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "bytes": 118489927,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 122212823,
+    "mode": 420,
+    "mtime_ns": 1792937211025574642,
+    "nlink": 1,
+    "sha256": "58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5",
+    "uid": 501
+  },
+  "path": "evidence/qualification/platform-group-allocation-v1/preservation/selected-components-v3/selected-component-readiness-evidence.tar.gz",
+  "proofs": [
+    [
+      "evidence/qualification/platform-group-allocation-v1/preservation/selected-components-v3/upload-receipt.json",
+      "57bbcf9f93e09faefd32a483f85ec284d459a0c4e0423a6f85ffc87525336bec"
+    ],
+    [
+      "evidence/qualification/platform-group-allocation-v1/preservation/selected-components-v3/upload-verification.json",
+      "51b51feceb0fff64a4d296a7cc3a8d1d0428f8fddee3bf2792729bfa7b59c82f"
+    ],
+    [
+      "evidence/qualification/platform-group-allocation-v1/preservation/selected-components-v3/selection-index.json",
+      "a604c5d4bf7a16789bde05c5d57089d7e79f5dc44bcce7d1cde5db677d074965"
+    ]
+  ],
+  "restore_locator": "restore-locator.json"
+}

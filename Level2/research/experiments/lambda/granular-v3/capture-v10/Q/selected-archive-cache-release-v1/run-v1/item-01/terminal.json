@@ -1,0 +1,7 @@
+{
+  "bytes": 118489927,
+  "path": "evidence/qualification/platform-group-allocation-v1/preservation/selected-components-v3/selected-component-readiness-evidence.tar.gz",
+  "restore_locator": "restore-locator.json",
+  "sha256": "58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5",
+  "status": "RELEASED_LOCAL_ARCHIVE_COPY"
+}

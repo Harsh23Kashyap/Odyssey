@@ -1,0 +1,9 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 118489927,
+  "full_get_sha256_verified": true,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime-8b178c97/selected-components-v3/58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5/packet.tar.gz",
+  "put_state": "CREATED_IF_NONE_MATCH",
+  "sha256": "58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5",
+  "version_id": null
+}

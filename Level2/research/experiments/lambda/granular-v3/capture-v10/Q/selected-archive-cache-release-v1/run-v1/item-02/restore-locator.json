@@ -1,0 +1,9 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 77947773,
+  "full_get_sha256_verified": true,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/checksum-repair-current/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/df1824f85dd954ec77d05a78b3a0f1ce4255f56d67fb510c72828277723e2bef/selected-evidence.tar.gz",
+  "put_state": "CREATED_IF_NONE_MATCH",
+  "sha256": "df1824f85dd954ec77d05a78b3a0f1ce4255f56d67fb510c72828277723e2bef",
+  "version_id": null
+}
