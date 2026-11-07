@@ -1,0 +1,41 @@
+{
+  "archive_eviction_authorized": false,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "delta_ref": {
+    "bytes": 45597,
+    "path": "Q/execution-environment-closure-v1/v9-restore-delta-v1.json",
+    "sha256": "b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "forecast_ref": {
+    "bytes": 672,
+    "path": "Q/execution-environment-closure-v1/s3-preservation-v1/cost-forecast-v1.json",
+    "sha256": "201977a64d5711e07bbf43e8233b46f6e57e9dd8e9d20985b4e029b715e1167f"
+  },
+  "forecast_usd": 2.0540156249999996e-05,
+  "key_template": "campaigns/lambda-granular-v3-capture-r10/qualification/environment-v9-cache-restore-v1/b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c/{uuid}/restore-delta.json",
+  "lambda_invoked": false,
+  "max_object_bytes": 131072,
+  "max_object_count": 1,
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "reconstruction_proof_ref": {
+    "bytes": 361,
+    "path": "evidence/actions/d78181b5e41e412dae14f9e60134ab15/command.stdout.log",
+    "sha256": "63943874e63eaddb6387bcb15fa01270eaf9337f7ae3230aa7d4222a04ea6af0"
+  },
+  "region": "us-west-1",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T17:38:04.368950+00:00",
+  "schema": "execution-environment-v9-delta-root-review-v1",
+  "scope": "Preserve and full-read one exact restoration delta only; cache release needs a subsequent independent review",
+  "status": "ROOT_REVIEWED_V9_RESTORATION_DELTA_S3_PRESERVATION_V1",
+  "uploader_ref": {
+    "bytes": 15792,
+    "path": "Q/execution-environment-closure-v1/s3-preservation-v1/preserve_v9_delta_v2.py",
+    "sha256": "339d9fc333220a879bfc88e7482cef7cdd58787421b84aecc714222bf1695f28"
+  },
+  "v10_head_check": true
+}

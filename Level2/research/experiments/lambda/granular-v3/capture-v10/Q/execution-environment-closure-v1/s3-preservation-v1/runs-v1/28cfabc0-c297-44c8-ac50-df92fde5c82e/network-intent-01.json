@@ -1,0 +1,7 @@
+{
+  "attempt": 1,
+  "operation": "sts:GetCallerIdentity",
+  "query_invoked": false,
+  "retry_policy": "none",
+  "started_utc": "2026-11-07T17:39:04.737145+00:00"
+}

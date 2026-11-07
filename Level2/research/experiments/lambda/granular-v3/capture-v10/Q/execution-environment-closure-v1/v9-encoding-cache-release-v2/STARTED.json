@@ -1,0 +1,12 @@
+{
+  "operation": "RELEASE_DERIVED_ENCODING_CACHE_AFTER_LOSSLESS_RECONSTRUCTION_AND_REMOTE_DELTA_PROOF",
+  "original_ref": {
+    "bytes": 249764451,
+    "path": "Q/execution-environment-closure-v1/packet-v1/execution-environment-packet-v9.tar.gz",
+    "sha256": "97789d277c4d1f6bdc9b5054676092ad43bcd744f39a0c2e77edae3672746d91"
+  },
+  "raw_scientific_evidence_removed": false,
+  "source_files_removed": false,
+  "started_utc": "2026-11-07T17:42:49.651591+00:00",
+  "status": "STARTED"
+}

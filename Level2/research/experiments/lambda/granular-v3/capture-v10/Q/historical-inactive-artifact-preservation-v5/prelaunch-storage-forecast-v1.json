@@ -1,0 +1,25 @@
+{
+  "actual_counting_sink_bytes": 389810336,
+  "basis": "hash-verified archived November 6 launch pricing; no live tariff claim",
+  "complete_get_max": 1,
+  "counter_receipt_ref": {
+    "bytes": 454,
+    "path": "evidence/actions/7a55b74dda514ff18351f5026d56a381/command.stdout.log",
+    "sha256": "42834a787940df71c4a0840cfc1439f3d00551f98558c8bde6be838e837c385c"
+  },
+  "currency": "USD",
+  "estimated_upper_bound_usd": 0.05836388,
+  "free_tier_assumed": false,
+  "github_runner_cost_excluded_and_requires_separate_review_before_dispatch": true,
+  "launch_forecast_ref": {
+    "bytes": 46241,
+    "path": "evidence/budget/launch-forecast.json",
+    "sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "max_archive_bytes": 536870912,
+  "max_estimated_usd": 0.15,
+  "multipart_parts_max": 64,
+  "objects_max": 1,
+  "retained_storage_months_included": 1,
+  "schema": "inactive-v5-preservation-cost-forecast-v1"
+}

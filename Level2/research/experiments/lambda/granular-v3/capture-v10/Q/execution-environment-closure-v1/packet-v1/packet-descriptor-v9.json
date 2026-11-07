@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "bytes": 249764451,
+    "path": "Q/execution-environment-closure-v1/packet-v1/execution-environment-packet-v9.tar.gz",
+    "sha256": "97789d277c4d1f6bdc9b5054676092ad43bcd744f39a0c2e77edae3672746d91"
+  },
+  "local_member_audit": {
+    "bytes": 9682,
+    "path": "Q/execution-environment-closure-v1/packet-v1/local-member-audit-v9.json",
+    "sha256": "ce5cd5d083004764262747a23cde5f4c76cd5ac17e87315df0be8a95dbcceaf7"
+  },
+  "manifest": {
+    "bytes": 10201,
+    "path": "Q/execution-environment-closure-v1/packet-v1/manifest-v9.json",
+    "sha256": "7b98706ae5775e4fb553239c2cc7a80eb8d49937fcc394af554d1747828c3a5a"
+  },
+  "member_count": 39,
+  "raw_bytes": 253360112,
+  "schema": "current-native-control-packet-descriptor-v9",
+  "status": "FROZEN_LOCAL_PACKET_PENDING_ROOT_REVIEW",
+  "supplementary_scope": {
+    "build_tool_architecture": "Linux x86_64",
+    "campaign_admission": false,
+    "controller_archive_member_count": 4963,
+    "controller_environment_architecture": "macOS ARM64",
+    "controller_environment_existing_full_member_audit_reused": true,
+    "controller_environment_members_reparsed": false,
+    "deployment_authorized": false,
+    "excluded_macos_os_load_references": 109,
+    "excluded_macos_unique_os_load_names": 14,
+    "external_os_dependency_boundary": "macOS system libraries under /usr/lib and /System/Library excluded; no OS bytes archived",
+    "linux_archive_count": 5,
+    "new_compilation_performed": false,
+    "original_hosted_provisioner_source_retained": true,
+    "os_byte_closure": false,
+    "portable_cross_os_replay": false,
+    "purpose": "SUPPLEMENTARY_EXECUTION_DEPENDENCY_BYTES_NOT_SOURCE_CONTROL_OR_ADMISSION",
+    "retrieval_inline_orchestrator_durably_saved": false,
+    "retrieval_provenance": "Actual five recorded curl command/start/exit and terminal receipts retained; original inline orchestration source is not available and is not invented. Archive bytes independently match original build pins."
+  }
+}

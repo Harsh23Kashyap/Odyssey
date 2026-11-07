@@ -1,0 +1,499 @@
+{
+  "candidate_family_roots": [
+    "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3",
+    "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4"
+  ],
+  "created_utc": "2026-11-07T17:25:17.212042+00:00",
+  "current_build_manifest_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+  },
+  "current_controller_source_freeze_sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+  "current_native_artifact_refs": [
+    {
+      "bytes": 29822158,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 86187096,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    {
+      "bytes": 14408488,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    {
+      "bytes": 23632,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  ],
+  "current_native_paths_protected": [
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
+  ],
+  "current_runtime99_index_ref": {
+    "bytes": 13755,
+    "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+    "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+  },
+  "current_strict_proof_paths": [
+    "Q/runtime99-controller-allowlist-v24/postfreeze-build-candidate-v1.json",
+    "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json",
+    "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json",
+    "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+    "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json",
+    "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/source-transition-candidate-v2.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/source-transition-root-review-v2.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json",
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json",
+    "evidence/source/freeze.json",
+    "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "python/readiness_budget_epoch_approval.json",
+    "python/readiness_budget_epoch_contract.json"
+  ],
+  "current_strict_proof_ref_count": 36,
+  "current_strict_result_ref": {
+    "bytes": 21479,
+    "path": "Q/runtime99-controller-allowlist-v24/strict-source-transition-result-v1.json",
+    "sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+  },
+  "current_toolchain_input_paths": [
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo.archive",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo_lambda.archive",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rust-std.archive",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rustc.archive",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/zig.archive",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/rustc",
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig"
+  ],
+  "current_w_protected_prefixes": [
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/",
+    "evidence/qualification/current-output-w-functional-42305368965/",
+    "evidence/qualification/current-output-w-rebuild-v1/",
+    "evidence/qualification/current-output-w-registered-qualification-v17/",
+    "evidence/qualification/current-output-w-registered-qualification-v18/",
+    "evidence/qualification/current-output-w-registered-qualification-v19/"
+  ],
+  "exclusions": {
+    "current_native_artifact_paths": true,
+    "current_w17_w19": true,
+    "hardlinks_nlink_not_one": true,
+    "parquet_or_lineitem": true,
+    "previous_inventories": true,
+    "raw_or_capture_paths": true,
+    "reserve_paths": true,
+    "source_cas": true,
+    "strict_proof_paths": true,
+    "symlinks": true,
+    "toolchain_input_paths": true,
+    "trace_payloads": true
+  },
+  "family_logical_bytes": {
+    "simultaneous-pressure-x86-v3": 142438992,
+    "simultaneous-pressure-x86-v4": 249279541
+  },
+  "limits": {
+    "compressed_size_estimate": "NOT_MEASURED_NO_ARCHIVE_CREATED",
+    "max_compressed_archive_bytes": 2147483648,
+    "max_raw_bytes": 2147483648
+  },
+  "logical_bytes": 391718533,
+  "member_count": 22,
+  "members": [
+    {
+      "bytes": 5835034,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 115849222,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6",
+      "uid": 501
+    },
+    {
+      "bytes": 29774714,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794686,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09",
+      "uid": 501
+    },
+    {
+      "bytes": 5835034,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 115847837,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6",
+      "uid": 501
+    },
+    {
+      "bytes": 29774714,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794694,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09",
+      "uid": 501
+    },
+    {
+      "bytes": 5835034,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 115852015,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6",
+      "uid": 501
+    },
+    {
+      "bytes": 29774714,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794702,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09",
+      "uid": 501
+    },
+    {
+      "bytes": 5835034,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 115849627,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6",
+      "uid": 501
+    },
+    {
+      "bytes": 29774714,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794710,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116190097,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534121783240125,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794715,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534121803852592,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116191243,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534179073308282,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v2/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794723,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534179093722319,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v2/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116192667,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534274690948097,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794732,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534274710767487,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116194771,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534419983803078,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794742,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534420005123302,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116196206,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534661768226547,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v5/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794751,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534661817509165,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v5/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116197865,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534860725392799,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v6/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794764,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534860748451607,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v6/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    },
+    {
+      "bytes": 5835029,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116199049,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534915397175916,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "uid": 501
+    },
+    {
+      "bytes": 29776334,
+      "classification": "historical inactive simultaneous-pressure x86 probe build artifact",
+      "device": 16777231,
+      "gid": 20,
+      "inode": 144794772,
+      "kind": "zip",
+      "mode": 420,
+      "mtime_ns": 1792534915447143243,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "uid": 501
+    }
+  ],
+  "preservation_reason": "Retain exact compiled artifacts from historical inactive simultaneous-pressure x86 v3 and v4 probe candidate families before any later local-cache release decision; selected paths are outside current source proof, native artifacts, toolchain paths, protected W paths, and prior preserved inventories.",
+  "previous_inventory_paths_kept_local_count": 429,
+  "previous_inventory_refs": [
+    {
+      "bytes": 94578,
+      "path": "Q/historical-inactive-artifact-preservation-v1/inventory-v1.json",
+      "sha256": "7c5140fb56a10246d6e4efa84108a364e14fc73395b4053beee2f4e831f42e9b"
+    },
+    {
+      "bytes": 95038,
+      "path": "Q/historical-inactive-artifact-preservation-v2/inventory-v2.json",
+      "sha256": "751278a95afacc55ed44170d3741977e86689c3d610d5b7af43a73367461c60b"
+    },
+    {
+      "bytes": 95447,
+      "path": "Q/historical-inactive-artifact-preservation-v3/inventory-v3.json",
+      "sha256": "55ee29933588a0ba54fb36248f64d58704dc55e7656aef68913a2d27fd28fe57"
+    },
+    {
+      "bytes": 115981,
+      "path": "Q/historical-inactive-artifact-preservation-v3/additional-roots-inventory-v2.json",
+      "sha256": "d43761fb070581cc0c7617900d8f2950d3131109e5a97671dec96422e36fadb6"
+    },
+    {
+      "bytes": 208539,
+      "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+      "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+    }
+  ],
+  "process_inventory_ref": {
+    "path": "evidence/actions/145fae8c639c4b1184594fb00d007ffd/command.stdout.log",
+    "status": "SUCCEEDED_NO_CARGO_RUSTC_OR_QUALIFICATION_WRITER_MATCH"
+  },
+  "schema_version": "historical-inactive-build-artifact-preservation-plan-v5",
+  "scope": {
+    "archive_created": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "full_get_verified": false,
+    "local_removal_performed": false,
+    "query_invoked": false,
+    "reserve_paths_included": false,
+    "scientific_measurements_included": false,
+    "source_objects_included": false,
+    "trace_payloads_included": false,
+    "upload_started": false
+  },
+  "status": "LOCAL_INVENTORY_PREPARED_NOT_UPLOADED_NOT_RELEASED"
+}\n

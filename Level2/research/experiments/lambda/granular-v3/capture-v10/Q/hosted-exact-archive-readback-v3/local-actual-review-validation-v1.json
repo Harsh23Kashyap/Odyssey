@@ -1,0 +1,20 @@
+{
+  "network_used": false,
+  "query_invoked": false,
+  "registered_workflow_ref": {
+    "bytes": 4562,
+    "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "sha256": "e38d0ab5785a3de1806c05521e2a3d1f77c2ccd439a10d44e5bdde5fde5c25df"
+  },
+  "review_ref": {
+    "bytes": 4905,
+    "path": "Q/hosted-exact-archive-readback-v3/reviews/historical-cache-v5-root-review-v1.json",
+    "sha256": "7a3665691b6eeb0a6d320ee208a4ac900c274f67cd31491e54202a263a718027"
+  },
+  "status": "ACTUAL_V5_TARGET_AND_V3_REVIEW_VALIDATED_LOCALLY_NOT_HOSTED_RUN",
+  "target_ref": {
+    "bytes": 2172,
+    "path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+    "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+  }
+}

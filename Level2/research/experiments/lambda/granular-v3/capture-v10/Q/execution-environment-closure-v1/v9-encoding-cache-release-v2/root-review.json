@@ -1,0 +1,39 @@
+{
+  "all_40_member_bodies_retained": true,
+  "campaign_admission": false,
+  "canonical_current_inputs_removed": false,
+  "delta_full_get_proof_ref": {
+    "bytes": 1536,
+    "path": "Q/execution-environment-closure-v1/s3-preservation-v1/runs-v1/28cfabc0-c297-44c8-ac50-df92fde5c82e/final-proof.json",
+    "sha256": "9ce913d7ff22a68e0b4416bed62486e81666eeee0b7be5033b7767a90800b888"
+  },
+  "eviction_authorized": true,
+  "independent_reconstruction_ref": {
+    "bytes": 361,
+    "path": "evidence/actions/d78181b5e41e412dae14f9e60134ab15/command.stdout.log",
+    "sha256": "63943874e63eaddb6387bcb15fa01270eaf9337f7ae3230aa7d4222a04ea6af0"
+  },
+  "original_ref": {
+    "bytes": 249764451,
+    "path": "Q/execution-environment-closure-v1/packet-v1/execution-environment-packet-v9.tar.gz",
+    "sha256": "97789d277c4d1f6bdc9b5054676092ad43bcd744f39a0c2e77edae3672746d91"
+  },
+  "query_invoked": false,
+  "remote_verbatim_v9_copy_claimed": false,
+  "restore_method": "V10 full verified archive plus full-GET verified delta, exact retained V9 manifest and pinned gzip/tar recipe; compatible Python/zlib and network/additional disk required",
+  "retained_local_audit_ref": {
+    "bytes": 9682,
+    "path": "Q/execution-environment-closure-v1/packet-v1/local-member-audit-v9.json",
+    "sha256": "ce5cd5d083004764262747a23cde5f4c76cd5ac17e87315df0be8a95dbcceaf7"
+  },
+  "retained_manifest_ref": {
+    "bytes": 10201,
+    "path": "Q/execution-environment-closure-v1/packet-v1/manifest-v9.json",
+    "sha256": "7b98706ae5775e4fb553239c2cc7a80eb8d49937fcc394af554d1747828c3a5a"
+  },
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T17:42:49.650217+00:00",
+  "schema": "v9-generated-encoding-cache-release-root-review-v1",
+  "scientific_raw_originals_removed": false,
+  "status": "ROOT_REVIEWED_RECONSTRUCTIBLE_GENERATED_ENCODING_CACHE_RELEASE"
+}

@@ -1,0 +1,19 @@
+{
+  "archive_eviction_authorized": false,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "delta_ref": {
+    "bytes": 45597,
+    "path": "Q/execution-environment-closure-v1/v9-restore-delta-v1.json",
+    "sha256": "b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c"
+  },
+  "deployment_authorized": false,
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/environment-v9-cache-restore-v1",
+  "max_object_bytes": 131072,
+  "object_count": 1,
+  "review_sha256": "91931b3f2f5818645140130ea478e529e47467f66f272cf8a3157d6bc509b990",
+  "run_id": "28cfabc0-c297-44c8-ac50-df92fde5c82e",
+  "schema": "v9-delta-preservation-run-v1",
+  "started_utc": "2026-11-07T17:39:04.519139+00:00",
+  "status": "STARTED"
+}

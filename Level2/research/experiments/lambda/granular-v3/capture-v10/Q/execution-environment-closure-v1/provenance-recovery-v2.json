@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_RETRIEVAL_EXECUTED_SOURCE_RECOVERED_LATER_AND_PRESERVED",
+  "original_inline_retrieval_orchestrator_durably_saved": true,
+  "actual_retrieval_command_and_terminal_receipts": [
+    "534dc33f7cdf44908913e3d42870ba7d",
+    "65cd90d77c844be88e003d00b9fcae4f",
+    "4e9600416edb4d7784258d0cc84626d2",
+    "884673f13fde4b1f89eeb395a4a17117",
+    "8832bd48510345c39bc1a5c6540b7575"
+  ],
+  "retrieval_archive_bytes_checked_against_current_build_records": true,
+  "original_linux_hosted_provisioner_source": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py",
+  "original_linux_provisioner_is_not_later_retrieval_orchestrator": true,
+  "controller_platform": "macOS ARM64",
+  "build_tool_platform": "Linux x86_64",
+  "excluded_os_dependency_load_references": 109,
+  "unique_excluded_os_load_names": 14,
+  "os_byte_closure": false,
+  "portable_cross_os_replay": false,
+  "campaign_admission": false,
+  "new_compilation_performed": false,
+  "recovered_from_original_execution_record": 48,
+  "recovery_action_id": "fdf9060522df4df28befb39ec35d4482",
+  "reexecution_performed": false,
+  "source_invented": false,
+  "supersedes_missing_inline_source_declaration": {
+    "path": "Q/execution-environment-closure-v1/provenance-limitations.json",
+    "sha256": "3baf031b37bbcac9d6cbcc8c4a41053b78273b0d0d933b52fc44bd88935f0065"
+  }
+}

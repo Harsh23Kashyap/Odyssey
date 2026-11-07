@@ -1,0 +1,43 @@
+{
+  "archive_eviction_authorized": false,
+  "archive_restored": false,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 45597,
+  "caller_identity": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh"
+  },
+  "campaign_admission": false,
+  "delta_ref": {
+    "bytes": 45597,
+    "path": "Q/execution-environment-closure-v1/v9-restore-delta-v1.json",
+    "sha256": "b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c"
+  },
+  "deployment_authorized": false,
+  "etag": "\"4849ed9227a9668cfb801b8896c0f15f\"",
+  "get_response": {
+    "http_status": 200,
+    "request_id": "AQFWP8GZQJN41082"
+  },
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/environment-v9-cache-restore-v1/b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c/28cfabc0-c297-44c8-ac50-df92fde5c82e/restore-delta.json",
+  "lambda_invoked": false,
+  "network_call_count": 4,
+  "put_request_id": "G8Q7T5JY2RG7JB8M",
+  "put_response": {
+    "http_status": 200,
+    "request_id": "G8Q7T5JY2RG7JB8M"
+  },
+  "review_sha256": "91931b3f2f5818645140130ea478e529e47467f66f272cf8a3157d6bc509b990",
+  "schema": "v9-delta-s3-full-readback-v1",
+  "sha256": "b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c",
+  "status": "DELTA_CONDITIONAL_PUT_AND_FULL_GET_VERIFIED",
+  "sts_response": {
+    "http_status": 200,
+    "request_id": "27420c79-c95e-4183-bb61-e55b07717008"
+  },
+  "v10_head_response": {
+    "http_status": 200,
+    "request_id": "G8QDDD1XF61PZ9ZT"
+  },
+  "version_id": null
+}

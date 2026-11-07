@@ -1,0 +1,30 @@
+{
+  "beforeimage_ref": {
+    "bytes": 4035,
+    "path": "Q/hosted-exact-archive-readback-v3/workflow-installation-v1/registered-beforeimage-v2.yml",
+    "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+  },
+  "candidate_ref": {
+    "bytes": 4562,
+    "path": "Q/hosted-exact-archive-readback-v3/workflow_hosted_exact_archive_candidate_v3.yml",
+    "sha256": "e38d0ab5785a3de1806c05521e2a3d1f77c2ccd439a10d44e5bdde5fde5c25df"
+  },
+  "dispatch_authorized": false,
+  "git_push_authorized": true,
+  "lambda_invoked": false,
+  "local_workflow_install_authorized": true,
+  "policy_ref": {
+    "bytes": 2341,
+    "path": "Q/hosted-exact-archive-readback-v3/candidate-policy-v3.json",
+    "sha256": "538d1b8d8032a092d4fd7936f4d1bd554f45231bddc946889cbb11108cc6c1b4"
+  },
+  "reader_ref": {
+    "bytes": 24957,
+    "path": "Q/hosted-exact-archive-readback-v3/stream_exact_archive_signed_get_v3.py",
+    "sha256": "a283135ece8b5f7cccbf3f791f697987e57f16809746a100385a900775bea564"
+  },
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T17:56:19.643237+00:00",
+  "schema": "hosted-exact-v3-workflow-install-root-review-v1",
+  "source_runtime_changed": false
+}

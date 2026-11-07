@@ -1,0 +1,15 @@
+{
+  "beforeimage_ref": {
+    "bytes": 4035,
+    "path": "Q/hosted-exact-archive-readback-v3/workflow-installation-v1/registered-beforeimage-v2.yml",
+    "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+  },
+  "lambda_invoked": false,
+  "query_invoked": false,
+  "registered_ref": {
+    "bytes": 4562,
+    "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "sha256": "e38d0ab5785a3de1806c05521e2a3d1f77c2ccd439a10d44e5bdde5fde5c25df"
+  },
+  "status": "LOCAL_V3_MANUAL_GET_WORKFLOW_INSTALLED_NOT_DISPATCHED"
+}

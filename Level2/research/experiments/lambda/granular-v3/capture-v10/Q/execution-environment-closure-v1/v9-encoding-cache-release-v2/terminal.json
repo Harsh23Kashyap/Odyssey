@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc": "2026-11-07T17:42:49.675453+00:00",
+  "original_ref": {
+    "bytes": 249764451,
+    "path": "Q/execution-environment-closure-v1/packet-v1/execution-environment-packet-v9.tar.gz",
+    "sha256": "97789d277c4d1f6bdc9b5054676092ad43bcd744f39a0c2e77edae3672746d91"
+  },
+  "path_absent": true,
+  "query_invoked": false,
+  "raw_scientific_evidence_removed": false,
+  "remote_objects_deleted": false,
+  "status": "DERIVED_V9_ENCODING_CACHE_RELEASED_WITH_RESTORE_POINTER"
+}

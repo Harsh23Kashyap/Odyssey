@@ -1,0 +1,7 @@
+{
+  "attempt": 1,
+  "operation": "s3:GetObject",
+  "query_invoked": false,
+  "retry_policy": "none",
+  "started_utc": "2026-11-07T17:39:08.588592+00:00"
+}

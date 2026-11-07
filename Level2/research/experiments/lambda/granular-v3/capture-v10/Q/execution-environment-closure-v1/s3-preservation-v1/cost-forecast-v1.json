@@ -1,0 +1,20 @@
+{
+  "archive_rehydration_cost_excluded": true,
+  "created_utc": "2026-11-07T17:38:04.368640+00:00",
+  "currency": "USD",
+  "discount_assumed": false,
+  "estimated_upper_bound_usd": 2.0540156249999996e-05,
+  "full_get_max": 1,
+  "head_max": 1,
+  "launch_forecast_ref": {
+    "bytes": 46241,
+    "path": "evidence/budget/launch-forecast.json",
+    "sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "max_estimated_usd": 0.01,
+  "max_object_bytes": 131072,
+  "pricing_basis": "archived November 6 launch forecast; no live tariff claim",
+  "put_max": 1,
+  "schema": "v9-restoration-delta-storage-forecast-v1",
+  "storage_months_included": 1
+}

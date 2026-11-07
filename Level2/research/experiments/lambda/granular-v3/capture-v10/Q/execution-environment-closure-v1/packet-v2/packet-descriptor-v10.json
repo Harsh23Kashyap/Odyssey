@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "bytes": 249767532,
+    "path": "Q/execution-environment-closure-v1/packet-v2/execution-environment-packet-v10.tar.gz",
+    "sha256": "ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36"
+  },
+  "local_member_audit": {
+    "bytes": 11023,
+    "path": "Q/execution-environment-closure-v1/packet-v2/local-member-audit-v10.json",
+    "sha256": "26b23405fcf06136addbafe5e291c728caea69a588c3fbbf98237074e46a1b5a"
+  },
+  "manifest": {
+    "bytes": 11603,
+    "path": "Q/execution-environment-closure-v1/packet-v2/manifest-v10.json",
+    "sha256": "2be4e31ca06e494e424e7ef2148710769d80a5959cfcc277ebdc58788f4c4858"
+  },
+  "member_count": 44,
+  "raw_bytes": 253374665,
+  "schema": "current-native-control-packet-descriptor-v10",
+  "status": "FROZEN_LOCAL_PACKET_PENDING_ROOT_REVIEW",
+  "supplementary_scope": {
+    "build_tool_architecture": "Linux x86_64",
+    "campaign_admission": false,
+    "controller_archive_member_count": 4963,
+    "controller_environment_architecture": "macOS ARM64",
+    "controller_environment_existing_full_member_audit_reused": true,
+    "controller_environment_members_reparsed": false,
+    "deployment_authorized": false,
+    "excluded_macos_os_load_references": 109,
+    "excluded_macos_unique_os_load_names": 14,
+    "external_os_dependency_boundary": "macOS system libraries under /usr/lib and /System/Library excluded; no OS bytes archived",
+    "linux_archive_count": 5,
+    "new_compilation_performed": false,
+    "original_hosted_provisioner_source_retained": true,
+    "os_byte_closure": false,
+    "portable_cross_os_replay": false,
+    "purpose": "SUPPLEMENTARY_EXECUTION_DEPENDENCY_BYTES_NOT_SOURCE_CONTROL_OR_ADMISSION",
+    "retrieval_inline_orchestrator_durably_saved": true,
+    "retrieval_provenance": "Actual executed inline orchestrator/tool input/shell command recovered later from original execution record48; exact bytes and recovery provenance preserved without reexecution. Actual five recorded curl command/start/exit and terminal receipts retained. Archive bytes independently match original build pins."
+  }
+}

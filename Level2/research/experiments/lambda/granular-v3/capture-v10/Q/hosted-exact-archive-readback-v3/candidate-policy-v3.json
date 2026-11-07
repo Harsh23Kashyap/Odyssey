@@ -1,0 +1,56 @@
+{
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "fixed_scope": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "campaign_key_prefix": "campaigns/lambda-granular-v3-capture-r10/",
+    "expected_bucket_owner": "356764711652",
+    "presigned_host_suffix": ".s3.us-west-1.amazonaws.com",
+    "region": "us-west-1"
+  },
+  "limits": {
+    "aws_credentials_used": false,
+    "compressed_bytes_max": 2147483648,
+    "delete": false,
+    "evidence_ref_bytes_max": 16777216,
+    "get_attempts_max": 1,
+    "hard_deadline_seconds": 1200,
+    "head": false,
+    "lambda_invocation": false,
+    "local_archive_written": false,
+    "logical_bytes_max": 8589934592,
+    "max_url_age_seconds": 300,
+    "max_url_expiry_seconds": 900,
+    "member_extraction_to_disk": false,
+    "member_manifest_bytes_max": 16777216,
+    "proof_bytes_max": 8388608,
+    "put": false,
+    "query_invoked": false,
+    "redirects_followed": false,
+    "reserve_access": false,
+    "socket_timeout_seconds": 60,
+    "stream_chunk_bytes": 1048576
+  },
+  "pure_verifier_ref": {
+    "bytes": 21814,
+    "path": "Q/retired-build-cache-retention-v1/v2/verify_full_get_v2.py",
+    "sha256": "a7791cef0fbe8427f4ba887906c02542b08fe23fc7f666c3a674ebf8f86aa639"
+  },
+  "reader_path": "Q/hosted-exact-archive-readback-v3/stream_exact_archive_signed_get_v3.py",
+  "registered_workflow_beforeimage_ref": {
+    "bytes": 2687,
+    "path": "Q/hosted-exact-archive-readback-v2/registered-workflow-beforeimage-v1.yml",
+    "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+  },
+  "repository": "Harsh23Kashyap/Odyssey",
+  "root_review_path_prefix": "Q/hosted-exact-archive-readback-v3/reviews/",
+  "schema": "hosted-exact-archive-readback-policy-v3",
+  "secret_name": "HOSTED_EXACT_ARCHIVE_PRESIGNED_GET_URL",
+  "status": "CANDIDATE_ROOT_REVIEW_PENDING",
+  "target_manifest_prefix": "Q/hosted-exact-archive-readback-v3/targets/",
+  "target_manifest_sha_is_runtime_input": true,
+  "tests_path": "Q/hosted-exact-archive-readback-v3/test_stream_exact_archive_signed_get_v3.py",
+  "workflow_candidate_path": "Q/hosted-exact-archive-readback-v3/workflow_hosted_exact_archive_candidate_v3.yml",
+  "workflow_id": 408424526,
+  "workflow_path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml"
+}

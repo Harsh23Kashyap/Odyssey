@@ -1,0 +1,24 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "delete": false,
+    "deployment_authorized": false,
+    "get_only": true,
+    "head": false,
+    "lambda_invocation": false,
+    "put": false,
+    "query_invoked": false,
+    "reserve_access": false
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "member_manifest_ref": null,
+  "review_path": "Q/hosted-exact-archive-readback-v3/reviews/root-review-v3.json",
+  "review_path_prefix": "Q/hosted-exact-archive-readback-v3/reviews/",
+  "schema": "hosted-exact-archive-readback-root-review-target-v3",
+  "status": "AWAITING_ACTUAL_TARGET_AND_ROOT_REVIEW_PINS",
+  "target_manifest_path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+  "target_manifest_prefix": "Q/hosted-exact-archive-readback-v3/targets/",
+  "target_manifest_ref": null,
+  "target_object": null,
+  "upload_evidence_refs": null
+}

@@ -1,0 +1,59 @@
+{
+  "account": "356764711652",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "current_strict_result_ref": {
+    "bytes": 21479,
+    "path": "Q/runtime99-controller-allowlist-v24/strict-source-transition-result-v1.json",
+    "sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "expected_counted_archive_bytes": 389810336,
+  "expected_counted_archive_sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+  "forecast_ref": {
+    "bytes": 944,
+    "path": "Q/historical-inactive-artifact-preservation-v5/prelaunch-storage-forecast-v1.json",
+    "sha256": "14eb49689071510a20c2565fc236636f95e46ec37f8bcdba73e060abd34fc298"
+  },
+  "inventory_interpretations": {
+    "inactive_identical_hash_copies": "Allowed only outside exact current proof/native/toolchain and W paths; those exact current copies remain protected",
+    "previous_inventory_paths_kept_local_count": "429 prior paths excluded from this selection, not a claim they are all still physically local",
+    "toolchain_paths": "protected hosted Linux tool paths; selected family prefixes also exclude the Mac tooling/input roots"
+  },
+  "inventory_ref": {
+    "bytes": 23724,
+    "path": "Q/historical-inactive-artifact-preservation-v5/inventory-v5.json",
+    "sha256": "959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436"
+  },
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/",
+  "local_removal": false,
+  "max_archive_bytes": 536870912,
+  "max_logical_bytes": 391718533,
+  "max_member_count": 22,
+  "max_raw_bytes": 536870912,
+  "native_recompiled_by_archiver": false,
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "protected_prefixes": [
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/",
+    "evidence/qualification/current-output-w-functional-42305368965/",
+    "evidence/qualification/current-output-w-rebuild-v1/",
+    "evidence/qualification/current-output-w-registered-qualification-v17/",
+    "evidence/qualification/current-output-w-registered-qualification-v18/",
+    "evidence/qualification/current-output-w-registered-qualification-v19/"
+  ],
+  "query_invoked": false,
+  "region": "us-west-1",
+  "review_scope": "Stream one archive only. No local unlink; full compressed/member readback and separate release review required.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T17:46:59.200280+00:00",
+  "schema_version": "inactive-build-artifact-preservation-root-review-v5",
+  "status": "ROOT_REVIEWED_INACTIVE_BUILD_ARTIFACT_MULTIPART_PRESERVATION_V5",
+  "uploader_ref": {
+    "bytes": 37708,
+    "path": "Q/historical-inactive-artifact-preservation-v5/stream_preserve_inactive_artifacts_v5.py",
+    "sha256": "5d9ffbc7881150d0741156d70483067fd8a042d197ddfc2e9e28827ca6b4cf6a"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "EXCLUDED_CONTROLLER_ONLY_PACKET_BOUND_AND_LOCATION_ADAPTATION",
+  "original_path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-control-packet-v1/preserve_packet.py",
+  "original_sha256": "89d19da840f68264a92525b1d2c527a8bb0283e0a6feb21300ab04b298941fa0",
+  "successor_sha256": "5896e66c263671c7289d68dbb293f94d5480aa3fd0e0c681ff10343747b476a9",
+  "changes": [
+    "ROOT+sourceauditor location only",
+    "archive/rawreference512MiB instead of64/256MiB"
+  ],
+  "stream_audit_algorithm_changed": false,
+  "lambda_memory_policy_changed": false,
+  "aws_called": false
+}

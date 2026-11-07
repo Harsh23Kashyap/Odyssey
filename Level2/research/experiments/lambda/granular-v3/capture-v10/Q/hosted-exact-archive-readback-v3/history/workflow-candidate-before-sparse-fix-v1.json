@@ -1,0 +1,11 @@
+{
+  "bytes": 4416,
+  "dispatched": false,
+  "installed": false,
+  "path": "Q/hosted-exact-archive-readback-v3/workflow_hosted_exact_archive_candidate_v3.yml",
+  "registered_workflow_changed": false,
+  "schema": "hosted-exact-archive-readback-v3-workflow-beforeimage-v1",
+  "sha256": "01ae6444e8a43cf1e8f572c5e5c6f46bada81ae389b23971b505069a703eaaec",
+  "snapshot_path": "Q/hosted-exact-archive-readback-v3/history/workflow-candidate-before-sparse-fix-v1.yml",
+  "status": "EXACT_V3_WORKFLOW_DRAFT_BEFORE_V2_BEFOREIMAGE_SPARSE_PATH_FIX"
+}

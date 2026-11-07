@@ -1,0 +1,114 @@
+{
+  "aws_credentials_used": false,
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "delete_authorized": false,
+  "deployment_authorized": false,
+  "get_only_authorized": true,
+  "head_authorized": false,
+  "lambda_invocation": false,
+  "local_removal": false,
+  "max_hosted_runs": 1,
+  "max_runner_minutes": 30,
+  "member_manifest_ref": {
+    "bytes": 23724,
+    "path": "Q/historical-inactive-artifact-preservation-v5/inventory-v5.json",
+    "sha256": "959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436"
+  },
+  "policy_ref": {
+    "bytes": 2341,
+    "path": "Q/hosted-exact-archive-readback-v3/candidate-policy-v3.json",
+    "sha256": "538d1b8d8032a092d4fd7936f4d1bd554f45231bddc946889cbb11108cc6c1b4"
+  },
+  "put_authorized": false,
+  "query_invoked": false,
+  "repository": "Harsh23Kashyap/Odyssey",
+  "reserve_access": false,
+  "reviewed_by": "root",
+  "reviewed_files": {
+    "pure_verifier": {
+      "bytes": 21814,
+      "path": "Q/retired-build-cache-retention-v1/v2/verify_full_get_v2.py",
+      "sha256": "a7791cef0fbe8427f4ba887906c02542b08fe23fc7f666c3a674ebf8f86aa639"
+    },
+    "reader": {
+      "bytes": 24957,
+      "path": "Q/hosted-exact-archive-readback-v3/stream_exact_archive_signed_get_v3.py",
+      "sha256": "a283135ece8b5f7cccbf3f791f697987e57f16809746a100385a900775bea564"
+    },
+    "registered_workflow": {
+      "bytes": 4562,
+      "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+      "sha256": "e38d0ab5785a3de1806c05521e2a3d1f77c2ccd439a10d44e5bdde5fde5c25df"
+    },
+    "registered_workflow_beforeimage": {
+      "bytes": 2687,
+      "path": "Q/hosted-exact-archive-readback-v2/registered-workflow-beforeimage-v1.yml",
+      "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+    },
+    "tests": {
+      "bytes": 4201,
+      "path": "Q/hosted-exact-archive-readback-v3/test_stream_exact_archive_signed_get_v3.py",
+      "sha256": "8fe5b5817881da047f8ca9ae93187e7fc4b86155da74bc3681028812aaab7b4b"
+    },
+    "workflow_candidate": {
+      "bytes": 4562,
+      "path": "Q/hosted-exact-archive-readback-v3/workflow_hosted_exact_archive_candidate_v3.yml",
+      "sha256": "e38d0ab5785a3de1806c05521e2a3d1f77c2ccd439a10d44e5bdde5fde5c25df"
+    }
+  },
+  "reviewed_utc": "2026-11-07T17:56:19.647296+00:00",
+  "runner_usage_forecast": "One hosted Linux readback job; max 30 minutes. Monetary runner charge not asserted; S3 full-read transfer forecast recorded separately.",
+  "schema": "hosted-exact-archive-readback-root-review-v3",
+  "status": "ROOT_APPROVED_HOSTED_EXACT_ARCHIVE_READBACK_V3",
+  "target_manifest_ref": {
+    "bytes": 2172,
+    "path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+    "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+  },
+  "target_object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 389810336,
+    "etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+    "version_id": null
+  },
+  "upload_evidence_refs": [
+    {
+      "bytes": 3271,
+      "path": "Q/historical-inactive-artifact-preservation-v5/root-preservation-review-v1.json",
+      "sha256": "c4f4c5799823fa02de885ef5c08fc079eb688cc5ae7c8f7aec0d5d02f5b27055"
+    },
+    {
+      "bytes": 1040,
+      "path": "Q/historical-inactive-artifact-preservation-v5/upload-run-v1/result-v1.json",
+      "sha256": "b8697f844c3dd41e48ef343b8e85f3881ec82795f166ac69bd75840d94d26485"
+    },
+    {
+      "bytes": 37708,
+      "path": "Q/historical-inactive-artifact-preservation-v5/stream_preserve_inactive_artifacts_v5.py",
+      "sha256": "5d9ffbc7881150d0741156d70483067fd8a042d197ddfc2e9e28827ca6b4cf6a"
+    },
+    {
+      "bytes": 73245,
+      "path": "Q/historical-inactive-artifact-preservation-v5/upload-run-v1/operations.jsonl",
+      "sha256": "9a1de89d18f8f0e59f43ccaab68e019df6ac535429ca32329d08d1088c2ae4b8"
+    },
+    {
+      "bytes": 944,
+      "path": "Q/historical-inactive-artifact-preservation-v5/prelaunch-storage-forecast-v1.json",
+      "sha256": "14eb49689071510a20c2565fc236636f95e46ec37f8bcdba73e060abd34fc298"
+    }
+  ],
+  "workflow_id": 408424526,
+  "workflow_installation_ref": {
+    "bytes": 569,
+    "path": "Q/hosted-exact-archive-readback-v3/workflow-installation-v1/terminal.json",
+    "sha256": "6f6dde517ae5a83a33e53f9d1e2715e49ce31d06978afc1f0c0652f8fc869e47"
+  }
+}

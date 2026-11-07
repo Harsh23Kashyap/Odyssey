@@ -1,0 +1,41 @@
+{
+  "delta_object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 45597,
+    "etag": "\"4849ed9227a9668cfb801b8896c0f15f\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/environment-v9-cache-restore-v1/b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c/28cfabc0-c297-44c8-ac50-df92fde5c82e/restore-delta.json",
+    "sha256": "b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c",
+    "version_id": null
+  },
+  "delta_ref": {
+    "bytes": 45597,
+    "path": "Q/execution-environment-closure-v1/v9-restore-delta-v1.json",
+    "sha256": "b9a790408972e16f7ecc8e11dbe5d053a853cae30d01ad0e3dbbca318d48030c"
+  },
+  "gid": 20,
+  "mtime_ns": 1793956649524884487,
+  "native_mode": 420,
+  "original_ref": {
+    "bytes": 249764451,
+    "path": "Q/execution-environment-closure-v1/packet-v1/execution-environment-packet-v9.tar.gz",
+    "sha256": "97789d277c4d1f6bdc9b5054676092ad43bcd744f39a0c2e77edae3672746d91"
+  },
+  "restore_requires_compatible_encoder": true,
+  "restore_requires_extra_space": true,
+  "restore_requires_network": true,
+  "review_file": "root-review.json",
+  "uid": 501,
+  "v10_remote_full_get": {
+    "all_members_verified": true,
+    "all_rows_sha256": "b4bdf0d67533fd1bcd18e8e916f2a1f1206b9b3635a7bae560548c97439ee09a",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 249767532,
+    "etag": "\"2113c07142186fbf493341b8cffd3687\"",
+    "get_request_id": "HRYFYDT7X9SYEC0M",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-native-control-packet-v1/ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36/execution-environment-packet-v10.tar.gz",
+    "member_count": 45,
+    "raw_bytes": 253386268,
+    "sha256": "ad7169fd3225af17182674ed79d383edfe67dd5f9d9ffdaace2fc735fc586f36",
+    "version_id": null
+  }
+}
