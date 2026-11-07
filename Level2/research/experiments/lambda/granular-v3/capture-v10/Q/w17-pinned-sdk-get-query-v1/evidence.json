@@ -1,0 +1,18 @@
+{
+  "cargo_lock_checksum_matches": true,
+  "crate": "aws-sdk-s3",
+  "crate_sha256": "2cd651b4400d4011b8927b83a9552bf90ff11e6e5da0b9f0a7583247aceec971",
+  "excerpt": "                mut output: &mut ::std::string::String,\n            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {\n                let mut query = ::aws_smithy_http::query::Writer::new(output);\n                query.push_kv(\"x-id\", \"GetObject\");\n                if let ::std::option::Option::Some(inner_2) = &_input.response_cache_control {\n                    {\n                        query.push_kv(\"response-cache-control\", &::aws_smithy_http::query::fmt_string(inner_2));",
+  "line": 400,
+  "member": "aws-sdk-s3-1.146.1/src/operation/get_object.rs",
+  "member_bytes": 39183,
+  "member_sha256": "a75fd28367e25fe847fcaf023af28c3ae29c2bb19785178eb991d1dcd97ca1a0",
+  "operation_query_parameter": {
+    "always_added": true,
+    "name": "x-id",
+    "value": "GetObject"
+  },
+  "schema": "pinned-sdk-get-object-query-evidence-v1",
+  "scope": "SOURCE_DEFINITION_NOT_NEW_RUNTIME_MEASUREMENT",
+  "version": "1.146.1"
+}
