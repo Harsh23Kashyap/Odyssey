@@ -1,0 +1,10 @@
+{
+  "campaign_admission": false,
+  "proposal_ref": {
+    "bytes": 24286,
+    "path": "Q/hosted-native-25-prefreeze-refresh-v1/prefreeze-refresh-proposal-v2.json",
+    "sha256": "02dbbe84fff2782937166f45fbdfba8286b7c00251b20056f4d7463602caa8a1"
+  },
+  "query_invoked": false,
+  "utc": "2026-11-07T14:58:55.122951+00:00"
+}

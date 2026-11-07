@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-07T15:18:21.556126+00:00",
+  "before_sha256": "e0eb829459845be7c48156c06f1ef8a111651641b24a9d6ee21076d9f15ea929",
+  "after_sha256": "967e8773bdd6e5d92131b44c7df9a35759a916feaaebda3ad1d5bd85c4ffae6e",
+  "offset": 81,
+  "old_bytes": 1235,
+  "new_bytes": 1757,
+  "all_other_bytes_unchanged": true,
+  "free_bytes": 52057284608
+}

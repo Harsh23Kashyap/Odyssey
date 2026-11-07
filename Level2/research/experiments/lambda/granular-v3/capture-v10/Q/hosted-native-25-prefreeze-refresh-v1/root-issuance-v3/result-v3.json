@@ -1,0 +1,45 @@
+{
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "new_native_test_execution_claimed": false,
+  "previous_review_ref": {
+    "bytes": 13618,
+    "path": "Q/hosted-native-25-prefreeze-refresh-v1/root-issuance-v3/previous-12-path-review.json",
+    "sha256": "9b8451caf4b4e85344fcdc9809ea849c76325291c076c52bcf1c621f21209c42"
+  },
+  "query_invoked": false,
+  "review_ref": {
+    "bytes": 17204,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/prefreeze-source-root-review-v1.json",
+    "sha256": "e4c71fd79bd0790da44d9a879f5d75109f9fc7bdc998b82ad80f55ef1179ba8b"
+  },
+  "source_patch_paths": [
+    "python/auxiliary_roles.py",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/current-stress-policy-v2.json",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+    "python/t_witness.py",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ],
+  "status": "ACTUAL25_PREFREEZE_REVIEW_ISSUED_AND_UNPATCHED_HOSTED_BRIDGE_VERIFIED"
+}

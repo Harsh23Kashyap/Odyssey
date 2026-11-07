@@ -1,0 +1,22 @@
+{
+  "network_calls": 0,
+  "prior_release_receipts_preserved": true,
+  "query_invoked": false,
+  "restored": [
+    {
+      "bytes": 12616969,
+      "original_mode_uid_gid_mtime_restored": true,
+      "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "source_cas": "evidence/source/objects/6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+    },
+    {
+      "bytes": 82418439,
+      "original_mode_uid_gid_mtime_restored": true,
+      "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc",
+      "source_cas": "evidence/source/objects/eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    }
+  ],
+  "status": "TWO_REQUIRED_TOOLCHAIN_INPUTS_RESTORED_FROM_EXACT_RETAINED_CAS"
+}

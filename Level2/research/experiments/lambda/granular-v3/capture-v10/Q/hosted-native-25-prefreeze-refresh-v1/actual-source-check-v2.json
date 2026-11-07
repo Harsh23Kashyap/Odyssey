@@ -1,0 +1,54 @@
+{
+  "campaign_admission": false,
+  "current_source_row_count": 25,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "new_native_qualification_claimed": false,
+  "parent_runtime": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "preflight_result_ref": {
+    "bytes": 34272,
+    "path": "Q/hosted-native-25-prefreeze-refresh-v1/actual-preflight-result-v2.json",
+    "sha256": "606443cd2f973b7d66ed93fc04cfbbaec057d9bac1512dfc7a2a593a764b42ae"
+  },
+  "proposal_ref": {
+    "bytes": 24286,
+    "path": "Q/hosted-native-25-prefreeze-refresh-v1/prefreeze-refresh-proposal-v2.json",
+    "sha256": "02dbbe84fff2782937166f45fbdfba8286b7c00251b20056f4d7463602caa8a1"
+  },
+  "query_invoked": false,
+  "schema": "runtime99-controller-prefreeze-refresh-check-v1",
+  "source_contract_ref": {
+    "bytes": 25139,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "sha256": "c19927bf5282b89f2421b85cec8ebca0bfea84108135234410a6137ecf73a59e"
+  },
+  "staged_manifest_ref": {
+    "bytes": 22662,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged-manifest-v1.json",
+    "sha256": "c4f535ceac99ca8acd7ac3f24c607e044327ac2d84df0f01bcf0012ce923f9b1"
+  },
+  "status": "ACTUAL_25_ROW_PREFLIGHT_AND_SOURCE_BYTES_MATCHED_PROPOSAL_NOT_REVIEWED",
+  "superseded_preflight_differing_source_paths": [
+    "tests/test_auxiliary_schema.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_operations.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ],
+  "superseded_preflight_result_ref": {
+    "bytes": 34272,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/root-actual-preflight-v1.json",
+    "sha256": "2aefdcf094f38d300de45c7a2a1a494d48d39b6877e08b669067b5e91403e2f6"
+  },
+  "superseded_review_ref": {
+    "bytes": 13618,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/prefreeze-source-root-review-v1.json",
+    "sha256": "9b8451caf4b4e85344fcdc9809ea849c76325291c076c52bcf1c621f21209c42"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "network_calls": 0,
+  "paths": [
+    "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+    "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl"
+  ],
+  "query_invoked": false,
+  "reason": "Two released archives remain required by the normal hosted native verification provenance check; restore exact retained CAS bytes.",
+  "utc": "2026-11-07T15:02:09.167480+00:00"
+}
