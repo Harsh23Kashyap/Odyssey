@@ -29,6 +29,91 @@ def pinned_baseline():
     return baseline
 
 class ReadinessEpochAdmissionTests(unittest.TestCase):
+    def test_active_build_identity_uses_pinned_runtime_manifest_not_controller_manifest(self):
+        import hashlib
+        import json
+        from types import SimpleNamespace
+        from readiness_budget_epoch_admission import _active_build_identity
+
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            payloads={
+                "evidence/build/runtime99/bootstrap/bootstrap":b"runtime99-bootstrap",
+                "evidence/build/runtime99/telemetry-extension/bootstrap":b"runtime99-helper",
+                "evidence/build/telemetry-limit-launcher":b"runtime99-launcher",
+                "artifacts/runtime99/worker.zip":b"runtime99-worker-package",
+                "artifacts/runtime99/layer.zip":b"runtime99-layer-package",
+            }
+            for rel,body in payloads.items():
+                path=root/rel
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes(body)
+            def digest(rel):
+                return hashlib.sha256(payloads[rel]).hexdigest()
+            manifest={
+                "lambda_dir":"evidence/build/runtime99",
+                "worker_package_path":"artifacts/runtime99/worker.zip",
+                "telemetry_layer_path":"artifacts/runtime99/layer.zip",
+                "bootstrap_sha256":digest("evidence/build/runtime99/bootstrap/bootstrap"),
+                "extension_sha256":digest("evidence/build/runtime99/telemetry-extension/bootstrap"),
+                "launcher_sha256":digest("evidence/build/telemetry-limit-launcher"),
+                "package_sha256":digest("artifacts/runtime99/worker.zip"),
+                "telemetry_layer_sha256":digest("artifacts/runtime99/layer.zip"),
+                "architecture":"x86_64",
+            }
+            runtime_raw=json.dumps(manifest,sort_keys=True,separators=(",",":")).encode()
+            runtime_path=root/"evidence/deployment/runtime99/build-manifest.json"
+            runtime_path.parent.mkdir(parents=True,exist_ok=True)
+            runtime_path.write_bytes(runtime_raw)
+            # The controller manifest is deliberately different; both are read-only fixtures.
+            controller_path=root/"evidence/build/manifest.json"
+            controller_path.parent.mkdir(parents=True,exist_ok=True)
+            controller_path.write_text("{}\n")
+            source_freeze=root/"evidence/source/freeze.json"
+            source_freeze.parent.mkdir(parents=True,exist_ok=True)
+            source_freeze.write_text("{}\n")
+            runtime_ref={"path":"evidence/deployment/runtime99/build-manifest.json",
+                         "bytes":len(runtime_raw),"sha256":hashlib.sha256(runtime_raw).hexdigest()}
+            generation=SimpleNamespace(source_freeze_sha256="a"*64,
+                build_manifest_sha256=runtime_ref["sha256"])
+            identity=_active_build_identity(root,generation,runtime_ref)
+            self.assertEqual(identity["build_manifest_sha256"],runtime_ref["sha256"])
+            self.assertEqual(identity["worker_package_sha256"],manifest["package_sha256"])
+            self.assertEqual(identity["helper_sha256"],manifest["extension_sha256"])
+
+    def test_real_readiness_admit_passes_runtime_manifest_ref_to_identity_resolver(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import readiness_budget_epoch_policy
+
+        config=json.loads((ROOT/"config/campaign.json").read_text())
+        base=dict(CONTRACT["scope"]["other_allocations_after"],readiness=231)
+        from fresh_qualification_budget_policy import overlay_allocations
+        actual,_=overlay_allocations(ROOT,config,base,{})
+        config["_shared_budget"]={name:{"allocation":value} for name,value in actual.items()}
+        cell={"cell_id":next(iter(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))}
+        deployment={"function_name":"runtime99-m10240","version":"99","package_sha256":"d"*64}
+        generation=SimpleNamespace(source_freeze_sha256="b"*64,build_manifest_sha256="c"*64,
+            worker_package_sha256="d"*64,telemetry_layer_sha256="e"*64,function_prefix="runtime99")
+        index={"schema_version":1}
+        runtime_ref={"path":"evidence/deployment/runtime99/build-manifest.json",
+                     "bytes":123,"sha256":"f"*64}
+        context=SimpleNamespace(ledger_state=object(),historical_postbaseline_deployments=(),
+            runtime_build_manifest_ref=runtime_ref)
+        expected_identity={"source_freeze_sha256":"b"*64,"build_manifest_sha256":"f"*64}
+        with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
+             patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
+                   return_value=SimpleNamespace(counts=dict(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))), \
+             patch("readiness_budget_epoch_admission._active_build_identity",
+                   return_value=expected_identity) as resolve_build, \
+             patch.object(readiness_budget_epoch_policy,"validate_epoch",return_value={"new_dispatches":0}), \
+             patch("readiness_budget_epoch_admission.ensure_prospective_allowance",
+                   return_value={"new_dispatches_before":0,"new_cell_dispatches_before":0}):
+            with __import__("controller").shared_budget_lock(ROOT,config):
+                result=admit_readiness_dispatch(ROOT,config,cell,deployment,generation,index,context)
+        self.assertEqual(result["status"],"READINESS_EPOCH_DISPATCH_ADMITTED")
+        resolve_build.assert_called_once_with(ROOT,generation,runtime_ref)
+
     def test_streaming_ledger_state_supports_80_attempt_bounded_worst_case_and_refresh(self):
         baseline_bytes=CONTRACT["baseline_ledger"]["bytes"]
         self.assertGreater(MAX_LEDGER_BYTES,baseline_bytes+160*MAX_LEDGER_LINE_BYTES)
@@ -233,16 +318,20 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
         generation=SimpleNamespace(source_freeze_sha256="b"*64,build_manifest_sha256="c"*64,
             worker_package_sha256="d"*64,telemetry_layer_sha256="e"*64,function_prefix="candidate")
         index={"schema_version":1}
-        context=SimpleNamespace(ledger_state=object(),historical_postbaseline_deployments=())
+        runtime_build_ref={"path":"evidence/deployment/runtime99/build-manifest.json",
+                           "bytes":123,"sha256":"f"*64}
+        context=SimpleNamespace(ledger_state=object(),historical_postbaseline_deployments=(),
+                                runtime_build_manifest_ref=runtime_build_ref)
         policy_result={"new_dispatches":0}
         with patch("readiness_budget_epoch_admission._check_locked_context",return_value={"verified":True}), \
              patch("readiness_budget_epoch_policy.refresh_validated_ledger_state",
                    return_value=SimpleNamespace(counts=dict(CONTRACT["scope"]["baseline_current_campaign_dispatches"]))), \
-             patch("readiness_budget_epoch_admission._active_build_identity",return_value={"build":"pinned"}), \
+             patch("readiness_budget_epoch_admission._active_build_identity",return_value={"build":"pinned"}) as active_build, \
              patch.object(readiness_budget_epoch_policy,"validate_epoch",return_value=policy_result) as validate, \
              patch("readiness_budget_epoch_admission.ensure_prospective_allowance",return_value={"new_dispatches_before":0,"new_cell_dispatches_before":0}):
             result=admit_readiness_dispatch(ROOT,config,cell,deployment,generation,index,context)
         self.assertEqual(result["status"],"READINESS_EPOCH_DISPATCH_ADMITTED")
+        active_build.assert_called_once_with(ROOT,generation,runtime_build_ref)
         budget_state=validate.call_args.args[8]
         self.assertEqual(budget_state["global_attempt_ceiling"],15584)
         self.assertEqual(budget_state["effective_allocations"],

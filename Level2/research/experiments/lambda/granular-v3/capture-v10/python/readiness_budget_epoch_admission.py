@@ -1076,7 +1076,10 @@ def admit_readiness_dispatch(root, config, cell, deployment, generation, generat
     budget_state = _readiness_policy_budget_view(root, config, contract, allocations, global_ceiling)
     deployed_identity = {key: deployment.get(key) for key in ("function_name", "version", "package_sha256")}
     result = validate_epoch(contract, approval, b"", b"", _generation_dict(generation),
-                            _active_build_identity(root, generation), generation_index, deployed_identity,
+                            _active_build_identity(
+                                root, generation,
+                                getattr(readiness_context, "runtime_build_manifest_ref", None)),
+                            generation_index, deployed_identity,
                             budget_state,
                             compatibility_transition=(None if native_binding is not None else transition),
                             ledger_state=ledger_state,
