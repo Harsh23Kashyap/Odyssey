@@ -1,0 +1,17 @@
+{
+  "path": "Q/controller-numpy-closure-v2/package-v2/numpy-2.4.4-closure-v2.tar.gz",
+  "preimage": {
+    "bytes": 15225440,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 146270845,
+    "mode": 384,
+    "mtime_ns": 1794083001471926004,
+    "sha256": "9257eb0feb5379e948ee16d75e37deb234d8ee5815d8d378ab280e501d34573a",
+    "uid": 501
+  },
+  "proof_path": "Q/controller-numpy-closure-v2/preservation-v2-final/runs/a2fd79d0-ee88-4707-9e48-0c8d31a91036/terminal.json",
+  "proof_sha256": "5eab081dcafc41bd2756bddc05aab14102193bb5fef3888b9a13665024a3499f",
+  "scope": "Generated archive copy only. No source/member body or manifest removal; exact remote restoration required before local package verification.",
+  "status": "ROOT_REVIEWED_EXACT_ONE_ENCODING_RELEASE"
+}

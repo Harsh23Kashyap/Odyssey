@@ -1,0 +1,17 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669537,
+    "logical_bytes": 14972352,
+    "mtime_ns": 1782480201221782833,
+    "name": ".tmpwODxDp",
+    "node_count": 101,
+    "package_entries": [
+      "apiclient",
+      "google_api_python_client-2.197.0.dist-info",
+      "googleapiclient"
+    ],
+    "tree_metadata_sha256": "09434503f11e5d00d55a8df3501d73c8e781d850f40559d201649a3c21819293"
+  },
+  "status": "REMOVAL_INTENT"
+}

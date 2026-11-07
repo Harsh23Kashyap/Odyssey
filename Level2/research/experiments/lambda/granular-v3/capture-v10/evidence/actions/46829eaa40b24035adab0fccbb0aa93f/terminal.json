@@ -1,0 +1,38 @@
+{
+  "action_id": "46829eaa40b24035adab0fccbb0aa93f",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/apfs-cow-clone-plan-v1/clone_plan.py",
+    "--apply-reviewed",
+    "--plan",
+    "Q/historical-trace-cow-pilot-v1/plan-v1.json",
+    "--review",
+    "Q/historical-trace-cow-pilot-v1/root-review-v1.json",
+    "--target",
+    "evidence/qualification/memory-probe/full-bootstrap-q3-v7-audit-v1/trace-events.ndjson",
+    "--receipt-dir",
+    "Q/historical-trace-cow-pilot-v1/run-v1"
+  ],
+  "completed_utc_ns": 1794094685001016000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 530916917,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/apfs-cow-clone-plan-v1/clone_plan.py",
+      "sha256": "809ca14a9a9bacb021328aa917afe36d5b9fcef6c3eb857504681374bd671b1e"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794094684469274000,
+  "status": "SUCCEEDED",
+  "why": "Apply exactly one reviewed historical trace APFS clone; retain both paths and identical bytes/metadata, then measure actual free-space recovery"
+}

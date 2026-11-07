@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61299376,
+    "logical_bytes": 23953488,
+    "mtime_ns": 1782448716676077750,
+    "name": ".tmpi7IUd6",
+    "node_count": 1505,
+    "package_entries": [
+      "isympy.py",
+      "sympy"
+    ],
+    "tree_metadata_sha256": "229ced79726053a3be0c14d947e4c6440e458ab2214ee992b19d0a0450f147be"
+  },
+  "status": "REMOVAL_INTENT"
+}

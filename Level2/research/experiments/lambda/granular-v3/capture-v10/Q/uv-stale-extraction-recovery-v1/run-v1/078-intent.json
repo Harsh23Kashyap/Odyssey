@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61670190,
+    "logical_bytes": 6411518,
+    "mtime_ns": 1782480232356617615,
+    "name": ".tmpUpGNMX",
+    "node_count": 66,
+    "package_entries": [
+      "playwright"
+    ],
+    "tree_metadata_sha256": "c5aacbef3a4e5876f248ca1b591245555e25d87724ccf38521aaa13b5f6558d4"
+  },
+  "status": "REMOVAL_INTENT"
+}

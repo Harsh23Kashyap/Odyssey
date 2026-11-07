@@ -1,0 +1,18 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61670736,
+    "logical_bytes": 7129965,
+    "mtime_ns": 1782480233949487460,
+    "name": ".tmpXoFH9x",
+    "node_count": 269,
+    "package_entries": [
+      "Cython",
+      "cython-3.2.6.dist-info",
+      "cython.py",
+      "pyximport"
+    ],
+    "tree_metadata_sha256": "72fef4d7e6c220fc24884142046da1fb355c9f60e6a32e013eff2ed8e2d4c261"
+  },
+  "status": "REMOVAL_INTENT"
+}

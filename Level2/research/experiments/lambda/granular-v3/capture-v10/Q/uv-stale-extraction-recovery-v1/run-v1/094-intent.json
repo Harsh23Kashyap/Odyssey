@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669768,
+    "logical_bytes": 6339774,
+    "mtime_ns": 1782480207183598255,
+    "name": ".tmpeRluRw",
+    "node_count": 126,
+    "package_entries": [
+      "cryptography",
+      "cryptography-46.0.7.dist-info"
+    ],
+    "tree_metadata_sha256": "20fb6ec0f10cab7947d552c6eccd0e4e8fc75315ff149fe2bcf4f9a15ab104a7"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61231344,
+    "logical_bytes": 20754665,
+    "mtime_ns": 1782449239851606805,
+    "name": ".tmpolKNQa",
+    "node_count": 11420,
+    "package_entries": [
+      "lark_oapi",
+      "lark_oapi-1.6.8.dist-info"
+    ],
+    "tree_metadata_sha256": "e1c949cea979e149dbf419ec2b4299fa7eaae2d1fabc9875c6dba1dbfc45f796"
+  },
+  "status": "REMOVAL_INTENT"
+}

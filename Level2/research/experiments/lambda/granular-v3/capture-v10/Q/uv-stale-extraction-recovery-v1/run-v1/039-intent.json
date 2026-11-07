@@ -1,0 +1,17 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101247685,
+    "logical_bytes": 50797441,
+    "mtime_ns": 1789296933310078561,
+    "name": ".tmpFXfR94",
+    "node_count": 239,
+    "package_entries": [
+      "apiclient",
+      "google_api_python_client-2.197.0.dist-info",
+      "googleapiclient"
+    ],
+    "tree_metadata_sha256": "96e41b117b622bf771d92da43a2d0188e3f4a877a1f9b6dd321d16118880b555"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669769,
+    "logical_bytes": 7681678,
+    "mtime_ns": 1782480207607535112,
+    "name": ".tmpvIIilU",
+    "node_count": 53,
+    "package_entries": [
+      "pyarrow"
+    ],
+    "tree_metadata_sha256": "c702df947bf8fd283eee776774e7118be8c608832882f1e1159f019e8f014249"
+  },
+  "status": "REMOVAL_INTENT"
+}

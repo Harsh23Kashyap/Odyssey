@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92862850,
+    "logical_bytes": 263582,
+    "mtime_ns": 1788431112220804590,
+    "name": ".tmpzurPTF",
+    "node_count": 33,
+    "package_entries": [
+      "websockets",
+      "websockets-17.1.dist-info"
+    ],
+    "tree_metadata_sha256": "0a22b8b6829cbf3f1f513e83f3596613f960a3af7bb72605296376f6143e995c"
+  },
+  "status": "REMOVAL_INTENT"
+}

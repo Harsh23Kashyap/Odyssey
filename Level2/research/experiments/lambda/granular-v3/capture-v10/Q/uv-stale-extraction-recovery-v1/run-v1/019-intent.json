@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669758,
+    "logical_bytes": 4157987,
+    "mtime_ns": 1782480206075656817,
+    "name": ".tmp6BeBfs",
+    "node_count": 8,
+    "package_entries": [
+      "infinity"
+    ],
+    "tree_metadata_sha256": "a3c3525b9422923aeb594c0442837c1b8f7e731b38f1927e1b122d955dc55dd1"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101259056,
+    "logical_bytes": 26133319,
+    "mtime_ns": 1789296937086322329,
+    "name": ".tmp1j361y",
+    "node_count": 1574,
+    "package_entries": [
+      "pandas",
+      "pandas-2.3.3.dist-info"
+    ],
+    "tree_metadata_sha256": "d37bd4ef6f3b1006c493d8fd5c488961d96f2793cc73a51b899983d04f80b0cf"
+  },
+  "status": "REMOVAL_INTENT"
+}

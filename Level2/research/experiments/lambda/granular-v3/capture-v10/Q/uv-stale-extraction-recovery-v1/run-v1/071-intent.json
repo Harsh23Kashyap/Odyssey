@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61353919,
+    "logical_bytes": 14533239,
+    "mtime_ns": 1782449014258082603,
+    "name": ".tmpStX53D",
+    "node_count": 1525,
+    "package_entries": [
+      "PyObjCTest"
+    ],
+    "tree_metadata_sha256": "eae59b2731775a4e3e3f291425497bc320c7cf152f5430db823c34581d84ac6e"
+  },
+  "status": "REMOVAL_INTENT"
+}

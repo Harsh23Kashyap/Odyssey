@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84114675,
+    "logical_bytes": 12653784,
+    "mtime_ns": 1785755034851540932,
+    "name": ".tmpphFEg6",
+    "node_count": 1567,
+    "package_entries": [
+      "botocore"
+    ],
+    "tree_metadata_sha256": "88495adcec3c3489725879bf771b0e4f2733184c7d0b02d46713dc0fd5f2dcad"
+  },
+  "status": "REMOVAL_INTENT"
+}

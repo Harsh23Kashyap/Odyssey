@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669755,
+    "logical_bytes": 4792948,
+    "mtime_ns": 1782480205920290049,
+    "name": ".tmpGgoXav",
+    "node_count": 523,
+    "package_entries": [
+      "botocore"
+    ],
+    "tree_metadata_sha256": "f4bd40cd9de238dbf5a7639193d2254b65c1d52d70cb18d7f831f397d25e8145"
+  },
+  "status": "REMOVAL_INTENT"
+}

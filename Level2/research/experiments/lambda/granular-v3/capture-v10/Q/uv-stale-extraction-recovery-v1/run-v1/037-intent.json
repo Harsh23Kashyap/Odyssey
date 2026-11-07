@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61352151,
+    "logical_bytes": 13156930,
+    "mtime_ns": 1782448983397745777,
+    "name": ".tmpF5Vj2S",
+    "node_count": 809,
+    "package_entries": [
+      "sphinx"
+    ],
+    "tree_metadata_sha256": "c83cddbff5b0dbba7dd94a28b623a8794eb0c22037b256f53c263cdffd0b1b9e"
+  },
+  "status": "REMOVAL_INTENT"
+}

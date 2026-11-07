@@ -1,0 +1,32 @@
+{
+  "action_id": "5c13e66e09164cbdb7902f22034a2179",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/uv_stale_extraction_recovery_v1.py",
+    "--execute",
+    "--root-review-sha256",
+    "cd6991cfd9df6317f930c7743e8a347dad05aff95964cf8dcacec4eeb7b73e7f"
+  ],
+  "completed_utc_ns": 1794095340465215000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 28834045083,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/uv_stale_extraction_recovery_v1.py",
+      "sha256": "ae25f525c0571868f6b045b69cf4a20b8f97ced0f18dc0007a2f1bbddf00a20a"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794095311632833000,
+  "status": "SUCCEEDED",
+  "why": "Remove only 133 exact reviewed unused UV temporary package-extraction directories predating the research phase, with per-item active-use and identity checks; preserve installed environments, toolchains and all research evidence"
+}

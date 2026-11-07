@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669556,
+    "logical_bytes": 6483453,
+    "mtime_ns": 1782480202521857952,
+    "name": ".tmpI2K7vj",
+    "node_count": 100,
+    "package_entries": [
+      "onnxruntime",
+      "onnxruntime-1.23.2.dist-info"
+    ],
+    "tree_metadata_sha256": "3ea9717755009826c7526464affce6dbdc52e3a28030febf5bf700214c616a2a"
+  },
+  "status": "REMOVAL_INTENT"
+}

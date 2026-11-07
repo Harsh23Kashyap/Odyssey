@@ -1,0 +1,8 @@
+{
+  "decision_ref": {
+    "bytes": 3034,
+    "path": "Q/readiness-native-runtime-bridge-fix-v1/root-issued-v1/root-decision.json",
+    "sha256": "ded69498561221fa9e6456bf6704c721d2e6bc9c7cc354d23207f0478dc1456e"
+  },
+  "status": "STARTED_NO_CANONICAL_WRITE_YET"
+}

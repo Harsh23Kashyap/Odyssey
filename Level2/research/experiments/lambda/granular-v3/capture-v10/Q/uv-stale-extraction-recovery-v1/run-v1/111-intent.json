@@ -1,0 +1,18 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61384565,
+    "logical_bytes": 9613676,
+    "mtime_ns": 1782449072482025878,
+    "name": ".tmpmEbPli",
+    "node_count": 307,
+    "package_entries": [
+      "Cython",
+      "cython-3.2.6.dist-info",
+      "cython.py",
+      "pyximport"
+    ],
+    "tree_metadata_sha256": "d9330c89396e9ca493418f0ced5557cdb27f88b4b118a2b6cf98ef795f91243b"
+  },
+  "status": "REMOVAL_INTENT"
+}

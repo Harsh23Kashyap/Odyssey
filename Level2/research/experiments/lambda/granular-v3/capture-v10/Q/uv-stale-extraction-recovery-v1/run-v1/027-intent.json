@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61232561,
+    "logical_bytes": 17478302,
+    "mtime_ns": 1782448481465682238,
+    "name": ".tmp8wbP36",
+    "node_count": 16,
+    "package_entries": [
+      "py_mini_racer"
+    ],
+    "tree_metadata_sha256": "89ecc82c76177cca015974dfa9367a64b91b24ca5339cecf8a9eb3cf86099bac"
+  },
+  "status": "REMOVAL_INTENT"
+}

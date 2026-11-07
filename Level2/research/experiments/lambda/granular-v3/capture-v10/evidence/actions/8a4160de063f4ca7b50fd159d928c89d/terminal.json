@@ -1,0 +1,20 @@
+{
+  "action_id": "8a4160de063f4ca7b50fd159d928c89d",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/release_verified_numpy_encoding_v1.py"
+  ],
+  "completed_utc_ns": 1794093946195994000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 274942625,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794093945920129000,
+  "status": "SUCCEEDED",
+  "why": "Release only the generated NumPy archive encoding after exact six-object full S3 preservation; retain local source/member manifests and exact restoration locator"
+}

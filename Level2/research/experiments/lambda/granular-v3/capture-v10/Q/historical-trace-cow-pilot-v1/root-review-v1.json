@@ -1,0 +1,9 @@
+{
+  "plan_sha256": "ecf64885f51d14d21342b856c1554ddaa57f86bb121bd115e95637eac4037eeb",
+  "root_basis": "Independent full local hashes, metadata equality, no prior applied target and no current native overlap. Existing clone implementation read to EOF; both complete trace copies remain present.",
+  "schema": "apfs-cow-clone-root-review-v1",
+  "source_rel": "evidence/qualification/memory-probe/full-bootstrap-q3-v7-audit-v2/trace-events.ndjson",
+  "status": "ROOT_REVIEWED_APFS_COW_CLONE_PLAN",
+  "target_rel": "evidence/qualification/memory-probe/full-bootstrap-q3-v7-audit-v1/trace-events.ndjson",
+  "target_sha256": "e19a663983dd515bcefe021e3f5f61c97dfd761c28ac69eecbe93116138c5eda"
+}

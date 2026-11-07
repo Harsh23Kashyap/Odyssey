@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61231977,
+    "logical_bytes": 22324816,
+    "mtime_ns": 1782448747300297016,
+    "name": ".tmpE6TheI",
+    "node_count": 95,
+    "package_entries": [
+      "_mysql_connector.cpython-313-darwin.so",
+      "mysql"
+    ],
+    "tree_metadata_sha256": "5433abb3a7295953c750db027d2cf95dd1131f698122d29676856c4088c546f4"
+  },
+  "status": "REMOVAL_INTENT"
+}

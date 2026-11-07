@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84782191,
+    "logical_bytes": 168947,
+    "mtime_ns": 1786633772898077922,
+    "name": ".tmpGqCCsz",
+    "node_count": 39,
+    "package_entries": [
+      "uvicorn"
+    ],
+    "tree_metadata_sha256": "e84ce39c79d11452daa35450d50609bc6b6569cedcb14218786b8ebdf88b8f7e"
+  },
+  "status": "REMOVAL_INTENT"
+}

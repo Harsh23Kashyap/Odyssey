@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 103087472,
+    "logical_bytes": 62832991,
+    "mtime_ns": 1790079372694049974,
+    "name": ".tmpmpK1Vr",
+    "node_count": 11,
+    "package_entries": [
+      "opendal",
+      "opendal-0.45.20.dist-info"
+    ],
+    "tree_metadata_sha256": "65b1fbe671ca76d09653c4a09f2735a04408e947986f3859be13de5b73687981"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92862847,
+    "logical_bytes": 271763,
+    "mtime_ns": 1788431111966899130,
+    "name": ".tmpLd2M16",
+    "node_count": 109,
+    "package_entries": [
+      "authlib"
+    ],
+    "tree_metadata_sha256": "6510433b52e05affe9af591964937412022c8a22fb80c5cb3dfd52837adab33b"
+  },
+  "status": "REMOVAL_INTENT"
+}

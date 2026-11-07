@@ -1,0 +1,1699 @@
+{
+  "base": "/Users/harshkashyap/.cache/uv",
+  "cutoff_utc": "2026-10-18T00:00:00Z",
+  "excluded": [
+    "archive-v0",
+    "builds-v0",
+    "sdists-v9",
+    "all installed environments",
+    "AWS/GitHub credentials",
+    "all research source, toolchains and evidence"
+  ],
+  "items": [
+    {
+      "device": 16777231,
+      "inode": 103104696,
+      "logical_bytes": 20212990,
+      "mtime_ns": 1790079608246956946,
+      "name": ".tmp0AcguF",
+      "node_count": 194,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "18e0b658cbec5197243958e2b005e38c32f00144e7c582d0b20b895fd927722d"
+    },
+    {
+      "device": 16777231,
+      "inode": 61290518,
+      "logical_bytes": 21493208,
+      "mtime_ns": 1782448641808271412,
+      "name": ".tmp19BWrl",
+      "node_count": 89,
+      "package_entries": [
+        "pyarrow"
+      ],
+      "tree_metadata_sha256": "c6544c922695eadb84b89bffcd2ef0911783f56c2c584b5a4dedcc221a7707c1"
+    },
+    {
+      "device": 16777231,
+      "inode": 103088612,
+      "logical_bytes": 20843715,
+      "mtime_ns": 1790079375372644949,
+      "name": ".tmp1KLmzw",
+      "node_count": 194,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "83ee71df552f95995efd8bbe93dada2ae9ae89420210f5cb1394d11b47fa76cf"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314938,
+      "logical_bytes": 136273808,
+      "mtime_ns": 1789297024895738659,
+      "name": ".tmp1Lhybx",
+      "node_count": 134,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "35cae5f37361134965c167ed63b1b839a22f5878494f777bf69bf1303bb6db18"
+    },
+    {
+      "device": 16777231,
+      "inode": 84783380,
+      "logical_bytes": 45679,
+      "mtime_ns": 1786633773256866147,
+      "name": ".tmp1XXeyB",
+      "node_count": 14,
+      "package_entries": [
+        "fastmcp"
+      ],
+      "tree_metadata_sha256": "d7eb45c9f82e33427daefd9cc3e83b9137ea9418869d0f5f58631c060347d521"
+    },
+    {
+      "device": 16777231,
+      "inode": 79017686,
+      "logical_bytes": 15623143,
+      "mtime_ns": 1784951546893027218,
+      "name": ".tmp1hdTVF",
+      "node_count": 2160,
+      "package_entries": [
+        "botocore"
+      ],
+      "tree_metadata_sha256": "d13dd5282ca7dd3a06a465feb8a8190a6baa451d3234e43dcfead0b0aad07f47"
+    },
+    {
+      "device": 16777231,
+      "inode": 101259056,
+      "logical_bytes": 26133319,
+      "mtime_ns": 1789296937086322329,
+      "name": ".tmp1j361y",
+      "node_count": 1574,
+      "package_entries": [
+        "pandas",
+        "pandas-2.3.3.dist-info"
+      ],
+      "tree_metadata_sha256": "d37bd4ef6f3b1006c493d8fd5c488961d96f2793cc73a51b899983d04f80b0cf"
+    },
+    {
+      "device": 16777231,
+      "inode": 103098467,
+      "logical_bytes": 14108136,
+      "mtime_ns": 1790079513897734941,
+      "name": ".tmp1sGv8i",
+      "node_count": 182,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "8a134e862e205c1b2fca5a739e3100cb2b7474773f7fd4e7ef5b100a83332b15"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314966,
+      "logical_bytes": 6483456,
+      "mtime_ns": 1789297025144730678,
+      "name": ".tmp2aj4j7",
+      "node_count": 100,
+      "package_entries": [
+        "onnxruntime",
+        "onnxruntime-1.23.2.dist-info"
+      ],
+      "tree_metadata_sha256": "12748b6b1efca9f21772b199a00a3e3873759f4cea436a7b2429574b174c9315"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669760,
+      "logical_bytes": 18331848,
+      "mtime_ns": 1782480207197554905,
+      "name": ".tmp2fKSUh",
+      "node_count": 495,
+      "package_entries": [
+        "QcloudApi",
+        "tencentcloud"
+      ],
+      "tree_metadata_sha256": "f2e88f640bff6890dd25d85b2c371fa78f5cb53c5f39767bade2f7f0ee02582d"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862849,
+      "logical_bytes": 301217,
+      "mtime_ns": 1788431112197927025,
+      "name": ".tmp31Iyr9",
+      "node_count": 41,
+      "package_entries": [
+        "cfn_lint-1.56.0.dist-info",
+        "cfnlint"
+      ],
+      "tree_metadata_sha256": "9dc4eb07436273666104b2e7a79d2cbb93cfdf66ecfce3bcda83d66aea6e67cc"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782839,
+      "logical_bytes": 106373,
+      "mtime_ns": 1786633773057353029,
+      "name": ".tmp3BjHci",
+      "node_count": 13,
+      "package_entries": [
+        "packaging"
+      ],
+      "tree_metadata_sha256": "fbe916d9bf347a36798fbbb56c564c288c18b2daf5da042eb8a4bc6264593182"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782844,
+      "logical_bytes": 124241,
+      "mtime_ns": 1786633773099100436,
+      "name": ".tmp3C1G44",
+      "node_count": 6,
+      "package_entries": [
+        "botocore"
+      ],
+      "tree_metadata_sha256": "1953ee8add9db108bdeaf04252110de5a40af21d2270713de738664e4933b9cd"
+    },
+    {
+      "device": 16777231,
+      "inode": 61351827,
+      "logical_bytes": 7945249,
+      "mtime_ns": 1782448977558251932,
+      "name": ".tmp3bTtxr",
+      "node_count": 15,
+      "package_entries": [
+        "llvmlite"
+      ],
+      "tree_metadata_sha256": "f20041dcdb193a4256143a12a10e6950a244ecd0fbd7237ba8c6f9597e343b00"
+    },
+    {
+      "device": 16777231,
+      "inode": 101251670,
+      "logical_bytes": 16924281,
+      "mtime_ns": 1789296934341334693,
+      "name": ".tmp4TNbyM",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "2efd783498b6d7fb49daec394ea838a58a5dc266f7f4275f7899a9747966f607"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314965,
+      "logical_bytes": 7384109,
+      "mtime_ns": 1789297025123178477,
+      "name": ".tmp4XUgp9",
+      "node_count": 117,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "6b9333ec09d05e668ab2bcf35e225019c16b074f03a737d93781e49e7fa31feb"
+    },
+    {
+      "device": 16777231,
+      "inode": 61258418,
+      "logical_bytes": 27767845,
+      "mtime_ns": 1782448546621687676,
+      "name": ".tmp59YiX9",
+      "node_count": 1586,
+      "package_entries": [
+        "pandas",
+        "pandas-2.3.3.dist-info"
+      ],
+      "tree_metadata_sha256": "c59ba200e3b646211cbfb46e3f00072474ea1269fadd5b1b1f3dea42502479bf"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782845,
+      "logical_bytes": 50106,
+      "mtime_ns": 1786633773113616969,
+      "name": ".tmp5cV97s",
+      "node_count": 8,
+      "package_entries": [
+        "cyclopts"
+      ],
+      "tree_metadata_sha256": "48248ffde36b88c682f05301eb3acf63dfc5943e5e960b7407b0809f92481959"
+    },
+    {
+      "device": 16777231,
+      "inode": 101251989,
+      "logical_bytes": 20901964,
+      "mtime_ns": 1789296934865418481,
+      "name": ".tmp5qhFHa",
+      "node_count": 12,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "8db578541a6f05f67ec7709eb4f6c85c738f06d26153992ed6efece47c7bbd31"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669758,
+      "logical_bytes": 4157987,
+      "mtime_ns": 1782480206075656817,
+      "name": ".tmp6BeBfs",
+      "node_count": 8,
+      "package_entries": [
+        "infinity"
+      ],
+      "tree_metadata_sha256": "a3c3525b9422923aeb594c0442837c1b8f7e731b38f1927e1b122d955dc55dd1"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669773,
+      "logical_bytes": 8779030,
+      "mtime_ns": 1782480208124830521,
+      "name": ".tmp6F0b9y",
+      "node_count": 565,
+      "package_entries": [
+        "isympy.py",
+        "sympy"
+      ],
+      "tree_metadata_sha256": "8f85f8409c5a4c9fabb3d96d1f79aca93b6700646e383c6853417e0a25118ced"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314961,
+      "logical_bytes": 9086700,
+      "mtime_ns": 1789297025119860430,
+      "name": ".tmp6FFmSf",
+      "node_count": 506,
+      "package_entries": [
+        "pandas",
+        "pandas-2.3.3.dist-info"
+      ],
+      "tree_metadata_sha256": "842791f5fdf0e3d55aa236babb0eb395bd2c251f70f1b8167308326aa408c964"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669776,
+      "logical_bytes": 7008255,
+      "mtime_ns": 1782480208505100556,
+      "name": ".tmp6ZjXHy",
+      "node_count": 99,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "56e41871dda8c885df5130ce8d6b976cfba326fb13c1f4a8ba04a2ee161e2f3c"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669781,
+      "logical_bytes": 7776122,
+      "mtime_ns": 1782480230991782491,
+      "name": ".tmp6hU4N2",
+      "node_count": 589,
+      "package_entries": [
+        "statsmodels",
+        "statsmodels-0.14.6.dist-info"
+      ],
+      "tree_metadata_sha256": "9d8fa36c4a64f319c3b9f44207ee8fec86d477428bd6bb8dc94772f7b5cb7726"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231982,
+      "logical_bytes": 22619623,
+      "mtime_ns": 1782448482648688185,
+      "name": ".tmp7c6JTl",
+      "node_count": 12,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "f840cd073d973f0763aac2fac52cbdf622b6c6d6206eb3281b6a5b3bc0b21b23"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669734,
+      "logical_bytes": 6299289,
+      "mtime_ns": 1782480203669871966,
+      "name": ".tmp7xLX5Y",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "a37f071e76c1d22a2c9bf420bba421148c04d91920234bcaa64caeae19814ced"
+    },
+    {
+      "device": 16777231,
+      "inode": 103104684,
+      "logical_bytes": 29650794,
+      "mtime_ns": 1790079608081453268,
+      "name": ".tmp8p7eeX",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "f94d5cd4eed63b9a9fd3d702726426f7d04072ca1835f4faa61143a5f7038209"
+    },
+    {
+      "device": 16777231,
+      "inode": 61232561,
+      "logical_bytes": 17478302,
+      "mtime_ns": 1782448481465682238,
+      "name": ".tmp8wbP36",
+      "node_count": 16,
+      "package_entries": [
+        "py_mini_racer"
+      ],
+      "tree_metadata_sha256": "89ecc82c76177cca015974dfa9367a64b91b24ca5339cecf8a9eb3cf86099bac"
+    },
+    {
+      "device": 16777231,
+      "inode": 103104577,
+      "logical_bytes": 33735723,
+      "mtime_ns": 1790079607462703568,
+      "name": ".tmp9A4suk",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "6227c5caac691d157004e9be52b4e9926368180e74203ed3ab80590074d14f8b"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669756,
+      "logical_bytes": 3324436,
+      "mtime_ns": 1782480206075729859,
+      "name": ".tmp9DIZeR",
+      "node_count": 116,
+      "package_entries": [
+        "pdfminer"
+      ],
+      "tree_metadata_sha256": "9a24f3388ce8ecdca3ed239aaee90e93ad62ebed15adec3a275b11f64ba92f3a"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314960,
+      "logical_bytes": 61305967,
+      "mtime_ns": 1789297025116979051,
+      "name": ".tmpBkKrgl",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "ac39db97fd645fa6f0b9ed33c7416b5fa2d6c783b398f4f7252284f28600558e"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669772,
+      "logical_bytes": 8685525,
+      "mtime_ns": 1782480208124228022,
+      "name": ".tmpDUD3ad",
+      "node_count": 1448,
+      "package_entries": [
+        "PyObjCTest"
+      ],
+      "tree_metadata_sha256": "60535a725fb221f7de4898a2803bf22732742787aff741d0e0156421fd58aa15"
+    },
+    {
+      "device": 16777231,
+      "inode": 61356638,
+      "logical_bytes": 9822969,
+      "mtime_ns": 1782449026989356781,
+      "name": ".tmpDyRmiy",
+      "node_count": 404,
+      "package_entries": [
+        "babel"
+      ],
+      "tree_metadata_sha256": "b1b6920d0d81f51c4c1f73c31858327e743710f4b0e7e15958c6fbdfdf9116d4"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231977,
+      "logical_bytes": 22324816,
+      "mtime_ns": 1782448747300297016,
+      "name": ".tmpE6TheI",
+      "node_count": 95,
+      "package_entries": [
+        "_mysql_connector.cpython-313-darwin.so",
+        "mysql"
+      ],
+      "tree_metadata_sha256": "5433abb3a7295953c750db027d2cf95dd1131f698122d29676856c4088c546f4"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314963,
+      "logical_bytes": 6796800,
+      "mtime_ns": 1789297025119365096,
+      "name": ".tmpERMGST",
+      "node_count": 47,
+      "package_entries": [
+        "tablestore"
+      ],
+      "tree_metadata_sha256": "d8e9a00fcc9ff0641766cc4fd6fe9570006b95f917c25839f0f53a3665ec6402"
+    },
+    {
+      "device": 16777231,
+      "inode": 90514937,
+      "logical_bytes": 18546844,
+      "mtime_ns": 1788014232633522778,
+      "name": ".tmpEeQHzi",
+      "node_count": 340,
+      "package_entries": [
+        "numpy",
+        "numpy-1.26.4.dist-info"
+      ],
+      "tree_metadata_sha256": "52cfbf4df7ca450ca23ed2aad968918c553ed357dee6aef1fdfc1dcdd1d25b66"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782842,
+      "logical_bytes": 105891,
+      "mtime_ns": 1786633773089216050,
+      "name": ".tmpEtW3Jg",
+      "node_count": 21,
+      "package_entries": [
+        "typer",
+        "typer-0.27.1.dist-info"
+      ],
+      "tree_metadata_sha256": "a8f369a8c39451e5778e8593b15c00433a64069281a32c9810f9c18a09aa10fd"
+    },
+    {
+      "device": 16777231,
+      "inode": 61352151,
+      "logical_bytes": 13156930,
+      "mtime_ns": 1782448983397745777,
+      "name": ".tmpF5Vj2S",
+      "node_count": 809,
+      "package_entries": [
+        "sphinx"
+      ],
+      "tree_metadata_sha256": "c83cddbff5b0dbba7dd94a28b623a8794eb0c22037b256f53c263cdffd0b1b9e"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669779,
+      "logical_bytes": 8361550,
+      "mtime_ns": 1782480209311724988,
+      "name": ".tmpFEpI6m",
+      "node_count": 467,
+      "package_entries": [
+        "pandas",
+        "pandas-2.3.3.dist-info"
+      ],
+      "tree_metadata_sha256": "4041150fae4bdca7e1c4fd8d5e50e3f06fe38e4cb78a47d7f97efa0bb85a62de"
+    },
+    {
+      "device": 16777231,
+      "inode": 101247685,
+      "logical_bytes": 50797441,
+      "mtime_ns": 1789296933310078561,
+      "name": ".tmpFXfR94",
+      "node_count": 239,
+      "package_entries": [
+        "apiclient",
+        "google_api_python_client-2.197.0.dist-info",
+        "googleapiclient"
+      ],
+      "tree_metadata_sha256": "96e41b117b622bf771d92da43a2d0188e3f4a877a1f9b6dd321d16118880b555"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231342,
+      "logical_bytes": 12509714,
+      "mtime_ns": 1782448479040061546,
+      "name": ".tmpG2VvQs",
+      "node_count": 9,
+      "package_entries": [
+        "infinity"
+      ],
+      "tree_metadata_sha256": "215217008985696526f38ed4ed30d4c5f93d7d6275c4b5465eef6ed730fd74a1"
+    },
+    {
+      "device": 16777231,
+      "inode": 101251672,
+      "logical_bytes": 72512612,
+      "mtime_ns": 1789296934353540921,
+      "name": ".tmpGWvIsW",
+      "node_count": 15,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "ccbc1f974e9916584a43de45da9225025cddb7be58ae92bda2d3f8be63d27cce"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231452,
+      "logical_bytes": 24306933,
+      "mtime_ns": 1782448479157578477,
+      "name": ".tmpGfIETy",
+      "node_count": 1721,
+      "package_entries": [
+        "litellm"
+      ],
+      "tree_metadata_sha256": "c1040c61da70729ee6e8c1199f45150cc133347c53d930f2dd1d5d17dc398f88"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669755,
+      "logical_bytes": 4792948,
+      "mtime_ns": 1782480205920290049,
+      "name": ".tmpGgoXav",
+      "node_count": 523,
+      "package_entries": [
+        "botocore"
+      ],
+      "tree_metadata_sha256": "f4bd40cd9de238dbf5a7639193d2254b65c1d52d70cb18d7f831f397d25e8145"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782191,
+      "logical_bytes": 168947,
+      "mtime_ns": 1786633772898077922,
+      "name": ".tmpGqCCsz",
+      "node_count": 39,
+      "package_entries": [
+        "uvicorn"
+      ],
+      "tree_metadata_sha256": "e84ce39c79d11452daa35450d50609bc6b6569cedcb14218786b8ebdf88b8f7e"
+    },
+    {
+      "device": 16777231,
+      "inode": 101251521,
+      "logical_bytes": 17727061,
+      "mtime_ns": 1789296934319099158,
+      "name": ".tmpHffVkB",
+      "node_count": 100,
+      "package_entries": [
+        "onnxruntime",
+        "onnxruntime-1.23.2.dist-info"
+      ],
+      "tree_metadata_sha256": "8992ac4e6fe6a17925cc4aed536c66bade034e160e26a26a46021cc55b2b7e15"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669556,
+      "logical_bytes": 6483453,
+      "mtime_ns": 1782480202521857952,
+      "name": ".tmpI2K7vj",
+      "node_count": 100,
+      "package_entries": [
+        "onnxruntime",
+        "onnxruntime-1.23.2.dist-info"
+      ],
+      "tree_metadata_sha256": "3ea9717755009826c7526464affce6dbdc52e3a28030febf5bf700214c616a2a"
+    },
+    {
+      "device": 16777231,
+      "inode": 90518789,
+      "logical_bytes": 9524763,
+      "mtime_ns": 1788014243315344817,
+      "name": ".tmpIQDF7r",
+      "node_count": 290,
+      "package_entries": [
+        "Cython",
+        "cython-3.3.0.dist-info",
+        "cython.py",
+        "pyximport"
+      ],
+      "tree_metadata_sha256": "318356cb08daac8d39fe80522fc1f7de809d83e5c6f8587744714ccd376ba597"
+    },
+    {
+      "device": 16777231,
+      "inode": 61262489,
+      "logical_bytes": 19982155,
+      "mtime_ns": 1782448552561908161,
+      "name": ".tmpIQYwvC",
+      "node_count": 126,
+      "package_entries": [
+        "cryptography",
+        "cryptography-46.0.7.dist-info"
+      ],
+      "tree_metadata_sha256": "521563727e14adb12d3982d4a2137111df98b8a89c81169f23294084bf971622"
+    },
+    {
+      "device": 16777231,
+      "inode": 61670893,
+      "logical_bytes": 7884300,
+      "mtime_ns": 1782480235758438623,
+      "name": ".tmpIfexBb",
+      "node_count": 206,
+      "package_entries": [
+        "scikit_learn-1.8.0.dist-info",
+        "sklearn"
+      ],
+      "tree_metadata_sha256": "4fac991bd12f743a8bb50834383024f1690e707c491f9d4c3ddfecc4e55bfdad"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314962,
+      "logical_bytes": 78593138,
+      "mtime_ns": 1789297025119291638,
+      "name": ".tmpIiFbcC",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "8e00bb952f003c91d4cdd788eb86d09ac58e8b06bd229789791a86b364ed5841"
+    },
+    {
+      "device": 16777231,
+      "inode": 61272883,
+      "logical_bytes": 18835860,
+      "mtime_ns": 1782448585286299149,
+      "name": ".tmpJ34uOT",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "780e94fa65363a1787ec3eb3f6e30c26efc64e95442f8e8cb97baae4abb89888"
+    },
+    {
+      "device": 16777231,
+      "inode": 61282933,
+      "logical_bytes": 22931219,
+      "mtime_ns": 1782448616911889526,
+      "name": ".tmpJ3PnKx",
+      "node_count": 851,
+      "package_entries": [
+        "statsmodels",
+        "statsmodels-0.14.6.dist-info"
+      ],
+      "tree_metadata_sha256": "0afd1f90d12fbdd58c8dd08f7a1b877e385a1601a49c85f2ff2e54194a542470"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669848,
+      "logical_bytes": 6395139,
+      "mtime_ns": 1782480231547229270,
+      "name": ".tmpK1HEQk",
+      "node_count": 171,
+      "package_entries": [
+        "matplotlib",
+        "matplotlib-3.10.8.dist-info",
+        "mpl_toolkits",
+        "pylab.py"
+      ],
+      "tree_metadata_sha256": "9a98cd756060eeba04a5463518c32639cc5fe4dc9b49061285c4c82d8391c115"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669767,
+      "logical_bytes": 5586666,
+      "mtime_ns": 1782480207178438678,
+      "name": ".tmpK1a3Oa",
+      "node_count": 2,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "bef1ac7cf035141df4b1be6763a494de6107622de8fc9ea8135a7be7436e4fa0"
+    },
+    {
+      "device": 16777231,
+      "inode": 103098353,
+      "logical_bytes": 20093325,
+      "mtime_ns": 1790079513286739357,
+      "name": ".tmpK4Kq6x",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "a2e97cfb5de4887ba81a01980186f304cf9166001e4919fbf2651c653d0e37e8"
+    },
+    {
+      "device": 16777231,
+      "inode": 61280341,
+      "logical_bytes": 17301012,
+      "mtime_ns": 1782448609627391229,
+      "name": ".tmpKNkuim",
+      "node_count": 579,
+      "package_entries": [
+        "matplotlib",
+        "matplotlib-3.10.8.dist-info",
+        "mpl_toolkits",
+        "pylab.py"
+      ],
+      "tree_metadata_sha256": "7c6442ffb42361bf7d16c801b18f15c1b733c9f05db39cf5b7b76f62f78347de"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669774,
+      "logical_bytes": 5550133,
+      "mtime_ns": 1782480232528033280,
+      "name": ".tmpKwpcbB",
+      "node_count": 9,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "5995dc2c3270b4e9315172cd867721c4dca659e908640ceeeb3f310c295817fd"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314964,
+      "logical_bytes": 9991249,
+      "mtime_ns": 1789297025123042019,
+      "name": ".tmpKy5TRI",
+      "node_count": 1459,
+      "package_entries": [
+        "PyObjCTest"
+      ],
+      "tree_metadata_sha256": "86a4651a770acf434cc7e129e08d5d1cad32101940c9d2090105dec4614c7e55"
+    },
+    {
+      "device": 16777231,
+      "inode": 61264112,
+      "logical_bytes": 10077526,
+      "mtime_ns": 1782448555777655562,
+      "name": ".tmpLLt5BA",
+      "node_count": 1196,
+      "package_entries": [
+        "botocore"
+      ],
+      "tree_metadata_sha256": "6864c799373dfe54ed425147a13c2c0c03820d8269d8157146a151146347c151"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862847,
+      "logical_bytes": 271763,
+      "mtime_ns": 1788431111966899130,
+      "name": ".tmpLd2M16",
+      "node_count": 109,
+      "package_entries": [
+        "authlib"
+      ],
+      "tree_metadata_sha256": "6510433b52e05affe9af591964937412022c8a22fb80c5cb3dfd52837adab33b"
+    },
+    {
+      "device": 16777231,
+      "inode": 103087565,
+      "logical_bytes": 75141368,
+      "mtime_ns": 1790079372927369883,
+      "name": ".tmpNvAKEL",
+      "node_count": 15,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "bdaf5b337749d09a1442c4d22d6b7259436afb1076dcd98399e7a59936a4cf5d"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669762,
+      "logical_bytes": 2794122,
+      "mtime_ns": 1782480207178348220,
+      "name": ".tmpOCXbe1",
+      "node_count": 110,
+      "package_entries": [
+        "sphinx_rtd_theme"
+      ],
+      "tree_metadata_sha256": "7652879d1c19cb4da834e997d6e93e53d60e92bba16c5e13193c937c6c1d9feb"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669757,
+      "logical_bytes": 6686586,
+      "mtime_ns": 1782480206075632109,
+      "name": ".tmpOcAxLE",
+      "node_count": 198,
+      "package_entries": [
+        "babel"
+      ],
+      "tree_metadata_sha256": "0393d0e5011e12fce046f7644d4b48b94282a6de08d16f7980724563f3093ee5"
+    },
+    {
+      "device": 16777231,
+      "inode": 84783377,
+      "logical_bytes": 58990,
+      "mtime_ns": 1786633773197419330,
+      "name": ".tmpPKtA9Q",
+      "node_count": 12,
+      "package_entries": [
+        "cfn_lint-1.55.0.dist-info",
+        "cfnlint"
+      ],
+      "tree_metadata_sha256": "ea32f02512de9d76ee5dfc462dced3b0044ecc52546ccbdd35c59d45663f4a24"
+    },
+    {
+      "device": 16777231,
+      "inode": 61258257,
+      "logical_bytes": 14937849,
+      "mtime_ns": 1782448546443851285,
+      "name": ".tmpQOrliK",
+      "node_count": 58,
+      "package_entries": [
+        "lxml",
+        "lxml-5.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "c3ea0ef452dab7f1ab4f2aca957332515857bb96ba354601a0fbf2e5f4b1cf8c"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669770,
+      "logical_bytes": 4585853,
+      "mtime_ns": 1782480207607534154,
+      "name": ".tmpQXGvMW",
+      "node_count": 15,
+      "package_entries": [
+        "llvmlite"
+      ],
+      "tree_metadata_sha256": "55ac6c88f959ac013eb995fa9279e106f373cdcdfa5c5038c781380067185b8c"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669847,
+      "logical_bytes": 9192492,
+      "mtime_ns": 1782480231491415963,
+      "name": ".tmpQtGAO8",
+      "node_count": 157,
+      "package_entries": [
+        "scipy",
+        "scipy-1.17.0.dist-info"
+      ],
+      "tree_metadata_sha256": "ab342f2bbf708c2683ca37b2c941d7b4b6eb844383e275d34d4af43129df2eaf"
+    },
+    {
+      "device": 16777231,
+      "inode": 101283951,
+      "logical_bytes": 11445379,
+      "mtime_ns": 1789296955364507295,
+      "name": ".tmpQwFBpz",
+      "node_count": 47,
+      "package_entries": [
+        "tablestore"
+      ],
+      "tree_metadata_sha256": "93c1fd6e7ee929a5f7504bc1db8c128da6c2d464bef05fa8a4698ab090ba7a2e"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862677,
+      "logical_bytes": 364157,
+      "mtime_ns": 1788431111702494573,
+      "name": ".tmpRa8LI2",
+      "node_count": 42,
+      "package_entries": [
+        "typer",
+        "typer-0.27.2.dist-info"
+      ],
+      "tree_metadata_sha256": "2d7918f7a8dc64dc6d78007b6d838221872e11ae1c3204b90cd0adc575bf109b"
+    },
+    {
+      "device": 16777231,
+      "inode": 61279685,
+      "logical_bytes": 13911580,
+      "mtime_ns": 1782448607955278499,
+      "name": ".tmpSXUR0H",
+      "node_count": 182,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "2950de53617f5ffa5ecabac9e087f933bf66b85600e87fe99e8e8eb62dce8cc6"
+    },
+    {
+      "device": 16777231,
+      "inode": 61353919,
+      "logical_bytes": 14533239,
+      "mtime_ns": 1782449014258082603,
+      "name": ".tmpStX53D",
+      "node_count": 1525,
+      "package_entries": [
+        "PyObjCTest"
+      ],
+      "tree_metadata_sha256": "eae59b2731775a4e3e3f291425497bc320c7cf152f5430db823c34581d84ac6e"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669784,
+      "logical_bytes": 4822506,
+      "mtime_ns": 1782480231040450515,
+      "name": ".tmpSyAiig",
+      "node_count": 18,
+      "package_entries": [
+        "grpc"
+      ],
+      "tree_metadata_sha256": "e1fc63f9c1a1c9f30fccfcb1c2f145d064d75e178e2b15c8ff7677ea92d0f489"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669771,
+      "logical_bytes": 4789759,
+      "mtime_ns": 1782480207617539808,
+      "name": ".tmpTAAcyy",
+      "node_count": 40,
+      "package_entries": [
+        "lxml",
+        "lxml-5.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "1a803ae6370a8895e99927c72c886ce796333985fd6f35c56a4309726b001d12"
+    },
+    {
+      "device": 16777231,
+      "inode": 103098512,
+      "logical_bytes": 16156662,
+      "mtime_ns": 1790079514207879015,
+      "name": ".tmpTAy3jn",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "b1f7b037ebad20fd351e993df35fea75816972d5caeac5f52dab5772f675489d"
+    },
+    {
+      "device": 16777231,
+      "inode": 103104669,
+      "logical_bytes": 38782369,
+      "mtime_ns": 1790079607964971398,
+      "name": ".tmpTUBife",
+      "node_count": 5,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "07de981b8ba90e833c132b9ee17d9de9399806ff6f116b9d9753f8cff1fb7a53"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862594,
+      "logical_bytes": 481495,
+      "mtime_ns": 1788431111701866949,
+      "name": ".tmpToCEWt",
+      "node_count": 44,
+      "package_entries": [
+        "cyclopts"
+      ],
+      "tree_metadata_sha256": "9f2c61a96fb330ed0de984559d02180b58c135df02adb6c7bd4329fcf9918fe4"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669846,
+      "logical_bytes": 3087202,
+      "mtime_ns": 1782480231400869616,
+      "name": ".tmpUPUPR9",
+      "node_count": 15,
+      "package_entries": [
+        "py_mini_racer"
+      ],
+      "tree_metadata_sha256": "08586f17ed47b651190892104d28cb668e48998dc35a26168041b198e31afb46"
+    },
+    {
+      "device": 16777231,
+      "inode": 61670190,
+      "logical_bytes": 6411518,
+      "mtime_ns": 1782480232356617615,
+      "name": ".tmpUpGNMX",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "c5aacbef3a4e5876f248ca1b591245555e25d87724ccf38521aaa13b5f6558d4"
+    },
+    {
+      "device": 16777231,
+      "inode": 103104649,
+      "logical_bytes": 37269415,
+      "mtime_ns": 1790079607803570276,
+      "name": ".tmpUxEkz9",
+      "node_count": 12,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "4ad08938a90fc22e2d08b58934407f71b64e980de2964a0d5eaed715eeac5f53"
+    },
+    {
+      "device": 16777231,
+      "inode": 103088533,
+      "logical_bytes": 74725940,
+      "mtime_ns": 1790079375365671536,
+      "name": ".tmpVGcFBF",
+      "node_count": 22,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "7c690f01d6930acdfcc9aedbef6c87ded22f58d745c82612b2ad4344b71c24bb"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862583,
+      "logical_bytes": 575339,
+      "mtime_ns": 1788431111551604550,
+      "name": ".tmpVxTUjH",
+      "node_count": 82,
+      "package_entries": [
+        "mcp"
+      ],
+      "tree_metadata_sha256": "46f34259032ae387e6fd5dc17bc763cfe816941ed22f897bbb855b3c20b973dd"
+    },
+    {
+      "device": 16777231,
+      "inode": 60081381,
+      "logical_bytes": 17541869,
+      "mtime_ns": 1782239914867202248,
+      "name": ".tmpWF74rC",
+      "node_count": 11,
+      "package_entries": [
+        "ruff",
+        "ruff-0.13.3.data",
+        "ruff-0.13.3.dist-info"
+      ],
+      "tree_metadata_sha256": "dcb49b0217ae5655cd27c2159e497a771dc245e3bd8811757e0636256915c1f8"
+    },
+    {
+      "device": 16777231,
+      "inode": 84783378,
+      "logical_bytes": 28431,
+      "mtime_ns": 1786633773209765875,
+      "name": ".tmpWl32Cf",
+      "node_count": 3,
+      "package_entries": [
+        "_cffi_backend.cpython-312-darwin.so",
+        "cffi",
+        "cffi-2.1.1.dist-info"
+      ],
+      "tree_metadata_sha256": "66c77fa8311d2a4dbd375565abb1889771a114ca0b956aeaab85a38840d7684b"
+    },
+    {
+      "device": 16777231,
+      "inode": 61670736,
+      "logical_bytes": 7129965,
+      "mtime_ns": 1782480233949487460,
+      "name": ".tmpXoFH9x",
+      "node_count": 269,
+      "package_entries": [
+        "Cython",
+        "cython-3.2.6.dist-info",
+        "cython.py",
+        "pyximport"
+      ],
+      "tree_metadata_sha256": "72fef4d7e6c220fc24884142046da1fb355c9f60e6a32e013eff2ed8e2d4c261"
+    },
+    {
+      "device": 16777231,
+      "inode": 73978550,
+      "logical_bytes": 18714407,
+      "mtime_ns": 1784058106099016013,
+      "name": ".tmpZCohdo",
+      "node_count": 2695,
+      "package_entries": [
+        "botocore"
+      ],
+      "tree_metadata_sha256": "b53e73ec7a79acfedcdc75a83cab08681d2c0c4ca1c3057c0936a8d8f33184dd"
+    },
+    {
+      "device": 16777231,
+      "inode": 61284508,
+      "logical_bytes": 19647394,
+      "mtime_ns": 1782448623314109680,
+      "name": ".tmpbU9Kgc",
+      "node_count": 18,
+      "package_entries": [
+        "grpc"
+      ],
+      "tree_metadata_sha256": "347ff0f9dca4ef7a1e9072c88b0b3e526b89b8ad0a46f765e8b4b4d4d724154e"
+    },
+    {
+      "device": 16777231,
+      "inode": 92688330,
+      "logical_bytes": 255781360,
+      "mtime_ns": 1788427764451502520,
+      "name": ".tmpbY8zvI",
+      "node_count": 12492,
+      "package_entries": [
+        "functorch",
+        "torch"
+      ],
+      "tree_metadata_sha256": "64732d2f536605afa62ae62e9b55abcbe3dd7427aeeba454556ca96367d5e451"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669759,
+      "logical_bytes": 6517631,
+      "mtime_ns": 1782480207178032304,
+      "name": ".tmpbyo2mg",
+      "node_count": 4021,
+      "package_entries": [
+        "lark_oapi"
+      ],
+      "tree_metadata_sha256": "36115da574e45b2be088612d4fe5441350074075c3294c18f137a8eeb30a007c"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231333,
+      "logical_bytes": 53800431,
+      "mtime_ns": 1782448478807130261,
+      "name": ".tmpci9dCQ",
+      "node_count": 246,
+      "package_entries": [
+        "apiclient",
+        "google_api_python_client-2.197.0.dist-info",
+        "googleapiclient"
+      ],
+      "tree_metadata_sha256": "f12033c19fec2562507b80d13e2b6ff799e1ea3099def2b1e7d231bbfbafbc00"
+    },
+    {
+      "device": 16777231,
+      "inode": 61244085,
+      "logical_bytes": 63600051,
+      "mtime_ns": 1782448504748949399,
+      "name": ".tmpd4UKBZ",
+      "node_count": 1135,
+      "package_entries": [
+        "QcloudApi",
+        "tencentcloud"
+      ],
+      "tree_metadata_sha256": "caedb0ce29547e2db190478cb35af320a3986d7af5bb6ebeced17b345fa08df7"
+    },
+    {
+      "device": 16777231,
+      "inode": 101265742,
+      "logical_bytes": 39446534,
+      "mtime_ns": 1789296939620830923,
+      "name": ".tmpe3wyHn",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "0d47b4aefedeefda5ea96d2a5fc6c02a34026f06d7edb123bfaca4e4f07baeb6"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231987,
+      "logical_bytes": 18514904,
+      "mtime_ns": 1782448480572502130,
+      "name": ".tmpe8P1vq",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "77b1a12175a0f5fc52814fae7e08337a8a571ca4cf4d0f28091262a5cabf3e6a"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669763,
+      "logical_bytes": 6688391,
+      "mtime_ns": 1782480207181043216,
+      "name": ".tmpeRflhx",
+      "node_count": 232,
+      "package_entries": [
+        "selenium",
+        "selenium-4.32.0.dist-info"
+      ],
+      "tree_metadata_sha256": "c1e5ed93c1c52708cea74d6e85ae93b029ef0166c57026247ac8eb84e5ad1100"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669768,
+      "logical_bytes": 6339774,
+      "mtime_ns": 1782480207183598255,
+      "name": ".tmpeRluRw",
+      "node_count": 126,
+      "package_entries": [
+        "cryptography",
+        "cryptography-46.0.7.dist-info"
+      ],
+      "tree_metadata_sha256": "20fb6ec0f10cab7947d552c6eccd0e4e8fc75315ff149fe2bcf4f9a15ab104a7"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669775,
+      "logical_bytes": 7486772,
+      "mtime_ns": 1782480208505052348,
+      "name": ".tmpfTFLj7",
+      "node_count": 1,
+      "package_entries": [
+        "_mysql_connector.cpython-313-darwin.so"
+      ],
+      "tree_metadata_sha256": "2a15492a927d48b596e23e8fc41a7c07df526fc90a721bb190d81abb37a30c8b"
+    },
+    {
+      "device": 16777231,
+      "inode": 101251671,
+      "logical_bytes": 19407046,
+      "mtime_ns": 1789296951947120054,
+      "name": ".tmpgfmF1f",
+      "node_count": 95,
+      "package_entries": [
+        "_mysql_connector.cpython-313-darwin.so",
+        "mysql"
+      ],
+      "tree_metadata_sha256": "628e69fe29d289adc5d190fbfd7e865ab819d281d429165062c71d3911b1909d"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782837,
+      "logical_bytes": 171838,
+      "mtime_ns": 1786633773039865205,
+      "name": ".tmphJNM6P",
+      "node_count": 22,
+      "package_entries": [
+        "boto3"
+      ],
+      "tree_metadata_sha256": "b9e3cf82e8ea38c39270571d32fe84a4b1ab0e78744fc0dd6aa9ab12b7b7adbe"
+    },
+    {
+      "device": 16777231,
+      "inode": 61301412,
+      "logical_bytes": 6892521,
+      "mtime_ns": 1782448724261246142,
+      "name": ".tmphOsXyY",
+      "node_count": 178,
+      "package_entries": [
+        "pdfminer"
+      ],
+      "tree_metadata_sha256": "ad017d4ec11c58fcd2cb2771a108f27ee50946cf5573bf3f902aba063bca0d3c"
+    },
+    {
+      "device": 16777231,
+      "inode": 61273320,
+      "logical_bytes": 19005037,
+      "mtime_ns": 1782448586250962345,
+      "name": ".tmphgeN9a",
+      "node_count": 70,
+      "package_entries": [
+        "patchright"
+      ],
+      "tree_metadata_sha256": "c17d8fac7cef6f53926be01bd4232da6801a7b39934170d9bf65cf5038a7f789"
+    },
+    {
+      "device": 16777231,
+      "inode": 61352932,
+      "logical_bytes": 12033558,
+      "mtime_ns": 1782448994698446617,
+      "name": ".tmpi3M2Xt",
+      "node_count": 3,
+      "package_entries": [
+        "grpc_tools"
+      ],
+      "tree_metadata_sha256": "1c4acff5db99c521d39d148dc282363ba04ad21aaf2141e046ba58c3fe7de7b1"
+    },
+    {
+      "device": 16777231,
+      "inode": 61299376,
+      "logical_bytes": 23953488,
+      "mtime_ns": 1782448716676077750,
+      "name": ".tmpi7IUd6",
+      "node_count": 1505,
+      "package_entries": [
+        "isympy.py",
+        "sympy"
+      ],
+      "tree_metadata_sha256": "229ced79726053a3be0c14d947e4c6440e458ab2214ee992b19d0a0450f147be"
+    },
+    {
+      "device": 16777231,
+      "inode": 61310007,
+      "logical_bytes": 6267230,
+      "mtime_ns": 1782448795886699628,
+      "name": ".tmpiBDlw3",
+      "node_count": 123,
+      "package_entries": [
+        "sphinx_rtd_theme"
+      ],
+      "tree_metadata_sha256": "ab47da4237cab898fccb3221b1a738fa9bde75b0856e5fad3319a1adf516190f"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231981,
+      "logical_bytes": 25757843,
+      "mtime_ns": 1782448480408089652,
+      "name": ".tmpiRjyFv",
+      "node_count": 100,
+      "package_entries": [
+        "onnxruntime",
+        "onnxruntime-1.23.2.dist-info"
+      ],
+      "tree_metadata_sha256": "858648e937aa09af95b0d3b3d34dfea6d06d58bcd6f883836e6ae667050ef8a4"
+    },
+    {
+      "device": 16777231,
+      "inode": 90514743,
+      "logical_bytes": 18731774,
+      "mtime_ns": 1788014224095402812,
+      "name": ".tmpicRxdB",
+      "node_count": 89,
+      "package_entries": [
+        "pyarrow"
+      ],
+      "tree_metadata_sha256": "33fd7d302521fa037286cc0e7d15f22ce8565452e6949664ce8e054e1ed64c32"
+    },
+    {
+      "device": 16777231,
+      "inode": 61281799,
+      "logical_bytes": 24386215,
+      "mtime_ns": 1782448613329998338,
+      "name": ".tmpjHwDmD",
+      "node_count": 561,
+      "package_entries": [
+        "scipy",
+        "scipy-1.17.0.dist-info"
+      ],
+      "tree_metadata_sha256": "dff2a706b889f6101679f0dba9aa3ff0c37329d9bf7cae14b1c0daf6d80bc229"
+    },
+    {
+      "device": 16777231,
+      "inode": 103088667,
+      "logical_bytes": 33184644,
+      "mtime_ns": 1790079375473048133,
+      "name": ".tmpkXGJwr",
+      "node_count": 66,
+      "package_entries": [
+        "playwright"
+      ],
+      "tree_metadata_sha256": "b3e61dcfbdbf8d63983bc19d902ae05e7eb85d9db89a833da8ee5cce98fc1d59"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782192,
+      "logical_bytes": 188135,
+      "mtime_ns": 1786633772915718456,
+      "name": ".tmpkr5bME",
+      "node_count": 25,
+      "package_entries": [
+        "starlette"
+      ],
+      "tree_metadata_sha256": "76ede495ff778524b333127ec88d26fd396b285606216455d5e1a6c18ea22788"
+    },
+    {
+      "device": 16777231,
+      "inode": 101268291,
+      "logical_bytes": 19984811,
+      "mtime_ns": 1789296940961321086,
+      "name": ".tmpkyTYZa",
+      "node_count": 194,
+      "package_entries": [
+        "gensim",
+        "gensim-4.4.0.dist-info"
+      ],
+      "tree_metadata_sha256": "9dd0a0270be88885fc9c73191985daf0af2d034a96bf8bc627b7dbc0a6d77529"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669783,
+      "logical_bytes": 5085633,
+      "mtime_ns": 1782480230991712699,
+      "name": ".tmpl6UQ4k",
+      "node_count": 3,
+      "package_entries": [
+        "grpc_tools"
+      ],
+      "tree_metadata_sha256": "c0a7b374e408b34bcad3e8704e9f4daa393be8615a8615593269ae65b5a77aa8"
+    },
+    {
+      "device": 16777231,
+      "inode": 103098452,
+      "logical_bytes": 20337297,
+      "mtime_ns": 1790079513796771553,
+      "name": ".tmpm0p54c",
+      "node_count": 2,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "1bc491251dd63e53d1cdc4efa0652a3aa7455a8bc486a71ebed8eb008d155a3c"
+    },
+    {
+      "device": 16777231,
+      "inode": 61384565,
+      "logical_bytes": 9613676,
+      "mtime_ns": 1782449072482025878,
+      "name": ".tmpmEbPli",
+      "node_count": 307,
+      "package_entries": [
+        "Cython",
+        "cython-3.2.6.dist-info",
+        "cython.py",
+        "pyximport"
+      ],
+      "tree_metadata_sha256": "d9330c89396e9ca493418f0ced5557cdb27f88b4b118a2b6cf98ef795f91243b"
+    },
+    {
+      "device": 16777231,
+      "inode": 84783376,
+      "logical_bytes": 45073,
+      "mtime_ns": 1786633773184193106,
+      "name": ".tmpmJVr3m",
+      "node_count": 12,
+      "package_entries": [
+        "caio"
+      ],
+      "tree_metadata_sha256": "6e8246c76b91c11a3c50b828c4c80312ccd70bc4dac0d85662798d957e38022c"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862851,
+      "logical_bytes": 159577,
+      "mtime_ns": 1788431112246511398,
+      "name": ".tmpmQnz5D",
+      "node_count": 6,
+      "package_entries": [
+        "regex",
+        "regex-2026.9.3.dist-info"
+      ],
+      "tree_metadata_sha256": "c3657214579bca6929f4218b95bfa66fca3ff9d836abf18df33ac91b2fb9f244"
+    },
+    {
+      "device": 16777231,
+      "inode": 103087472,
+      "logical_bytes": 62832991,
+      "mtime_ns": 1790079372694049974,
+      "name": ".tmpmpK1Vr",
+      "node_count": 11,
+      "package_entries": [
+        "opendal",
+        "opendal-0.45.20.dist-info"
+      ],
+      "tree_metadata_sha256": "65b1fbe671ca76d09653c4a09f2735a04408e947986f3859be13de5b73687981"
+    },
+    {
+      "device": 16777231,
+      "inode": 61309876,
+      "logical_bytes": 12662086,
+      "mtime_ns": 1782448793404382048,
+      "name": ".tmpntPBu1",
+      "node_count": 235,
+      "package_entries": [
+        "selenium",
+        "selenium-4.32.0.dist-info"
+      ],
+      "tree_metadata_sha256": "0987f288d93656f04b01ec5aca18f31f7acb00d9788e51233b1129b1994fde83"
+    },
+    {
+      "device": 16777231,
+      "inode": 101314959,
+      "logical_bytes": 6038171,
+      "mtime_ns": 1789297025093830764,
+      "name": ".tmpoiba4j",
+      "node_count": 2,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "ca3628488427b9dadfd5921abb6fefd399c2a6572f9f73cc03cac1e2190626c3"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231344,
+      "logical_bytes": 20754665,
+      "mtime_ns": 1782449239851606805,
+      "name": ".tmpolKNQa",
+      "node_count": 11420,
+      "package_entries": [
+        "lark_oapi",
+        "lark_oapi-1.6.8.dist-info"
+      ],
+      "tree_metadata_sha256": "e1c949cea979e149dbf419ec2b4299fa7eaae2d1fabc9875c6dba1dbfc45f796"
+    },
+    {
+      "device": 16777231,
+      "inode": 61280965,
+      "logical_bytes": 23249834,
+      "mtime_ns": 1782448611311130795,
+      "name": ".tmpovolR3",
+      "node_count": 892,
+      "package_entries": [
+        "scikit_learn-1.8.0.dist-info",
+        "sklearn"
+      ],
+      "tree_metadata_sha256": "2d238065271d72aab95cc57661ad6b4deb43c0f63182fb3b022bcb736e28c865"
+    },
+    {
+      "device": 16777231,
+      "inode": 84114675,
+      "logical_bytes": 12653784,
+      "mtime_ns": 1785755034851540932,
+      "name": ".tmpphFEg6",
+      "node_count": 1567,
+      "package_entries": [
+        "botocore"
+      ],
+      "tree_metadata_sha256": "88495adcec3c3489725879bf771b0e4f2733184c7d0b02d46713dc0fd5f2dcad"
+    },
+    {
+      "device": 16777231,
+      "inode": 61290617,
+      "logical_bytes": 17504794,
+      "mtime_ns": 1782448642520109432,
+      "name": ".tmpq4DdDy",
+      "node_count": 239,
+      "package_entries": [
+        "polars",
+        "polars_lts_cpu-1.33.1.dist-info"
+      ],
+      "tree_metadata_sha256": "5c42e1ea4d4417700fe1cda1f0575043be48d9d2a6a6b7d74086cd46419dc6c7"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669761,
+      "logical_bytes": 8185636,
+      "mtime_ns": 1782480207178141262,
+      "name": ".tmpqCaKzH",
+      "node_count": 380,
+      "package_entries": [
+        "sphinx"
+      ],
+      "tree_metadata_sha256": "ed7a40757f4c0e6f9aabe97c59c1ae722e44f040c634bf9a51262a8c785a9747"
+    },
+    {
+      "device": 16777231,
+      "inode": 101297911,
+      "logical_bytes": 15812516,
+      "mtime_ns": 1789297013184682543,
+      "name": ".tmpqMJ3rW",
+      "node_count": 1573,
+      "package_entries": [
+        "PyObjCTest",
+        "PyObjCTools",
+        "objc"
+      ],
+      "tree_metadata_sha256": "69799c77545a3e5d15af82955505ca174b0686fbb6800d619d2aea2c0b292df4"
+    },
+    {
+      "device": 16777231,
+      "inode": 84783379,
+      "logical_bytes": 39406,
+      "mtime_ns": 1786633773224251782,
+      "name": ".tmprFJmZq",
+      "node_count": 14,
+      "package_entries": [
+        "awslabs"
+      ],
+      "tree_metadata_sha256": "233607f4c801d3b396ca93f6676044760bb3913e0c7f783a66d3ce13102e264f"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669777,
+      "logical_bytes": 6508133,
+      "mtime_ns": 1782480208934979198,
+      "name": ".tmprkoTLj",
+      "node_count": 239,
+      "package_entries": [
+        "polars",
+        "polars_lts_cpu-1.33.1.dist-info"
+      ],
+      "tree_metadata_sha256": "bdc3673c6b48fcfa87709918b75141c61c58ffd1c405bd04ee4e7ac3a7b2d394"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669605,
+      "logical_bytes": 7176311,
+      "mtime_ns": 1782480202834426820,
+      "name": ".tmprqC6HP",
+      "node_count": 395,
+      "package_entries": [
+        "litellm"
+      ],
+      "tree_metadata_sha256": "c3b738f42ec0d249217d903cc1eaa9acbfd156eedffcaf80f54d958ead1d84fc"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669780,
+      "logical_bytes": 6606094,
+      "mtime_ns": 1782480209311627863,
+      "name": ".tmpsiTjJR",
+      "node_count": 70,
+      "package_entries": [
+        "patchright"
+      ],
+      "tree_metadata_sha256": "258bd76468217a2d431bd922ed6100e8fe907d203dc06ff05e29632ce688e7a1"
+    },
+    {
+      "device": 16777231,
+      "inode": 84782841,
+      "logical_bytes": 122070,
+      "mtime_ns": 1786633773057342070,
+      "name": ".tmptP5Csd",
+      "node_count": 17,
+      "package_entries": [
+        "pydantic_settings"
+      ],
+      "tree_metadata_sha256": "02751892366985a6102810aa838e687bdb46465ee7896b799cc00a7fdf1c3c25"
+    },
+    {
+      "device": 16777231,
+      "inode": 103098407,
+      "logical_bytes": 19935586,
+      "mtime_ns": 1790079513798172377,
+      "name": ".tmpuklW5p",
+      "node_count": 9,
+      "package_entries": [
+        "cv2",
+        "opencv_python-4.10.0.84.dist-info"
+      ],
+      "tree_metadata_sha256": "77c25a81404fe3a18b3b01f0933b5435d3ef44f945a84260fd023e1510eba319"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669769,
+      "logical_bytes": 7681678,
+      "mtime_ns": 1782480207607535112,
+      "name": ".tmpvIIilU",
+      "node_count": 53,
+      "package_entries": [
+        "pyarrow"
+      ],
+      "tree_metadata_sha256": "c702df947bf8fd283eee776774e7118be8c608832882f1e1159f019e8f014249"
+    },
+    {
+      "device": 16777231,
+      "inode": 61669537,
+      "logical_bytes": 14972352,
+      "mtime_ns": 1782480201221782833,
+      "name": ".tmpwODxDp",
+      "node_count": 101,
+      "package_entries": [
+        "apiclient",
+        "google_api_python_client-2.197.0.dist-info",
+        "googleapiclient"
+      ],
+      "tree_metadata_sha256": "09434503f11e5d00d55a8df3501d73c8e781d850f40559d201649a3c21819293"
+    },
+    {
+      "device": 16777231,
+      "inode": 61231983,
+      "logical_bytes": 22634855,
+      "mtime_ns": 1782448480509031098,
+      "name": ".tmpyOa9UP",
+      "node_count": 5,
+      "package_entries": [
+        "cv2"
+      ],
+      "tree_metadata_sha256": "738d6b811e6550f54dc70cb47985e95d4f7b45446f1913177c0e6e5c16e6dce1"
+    },
+    {
+      "device": 16777231,
+      "inode": 92862850,
+      "logical_bytes": 263582,
+      "mtime_ns": 1788431112220804590,
+      "name": ".tmpzurPTF",
+      "node_count": 33,
+      "package_entries": [
+        "websockets",
+        "websockets-17.1.dist-info"
+      ],
+      "tree_metadata_sha256": "0a22b8b6829cbf3f1f513e83f3596613f960a3af7bb72605296376f6143e995c"
+    }
+  ],
+  "logical_bytes": 2455227271,
+  "schema": "uv-stale-extraction-recovery-plan-v1",
+  "scope": "Reproducible old temporary package unpacking caches, not research evidence or installed packages.",
+  "status": "READ_ONLY_NOT_REMOVED"
+}

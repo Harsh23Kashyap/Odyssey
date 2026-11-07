@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669775,
+    "logical_bytes": 7486772,
+    "mtime_ns": 1782480208505052348,
+    "name": ".tmpfTFLj7",
+    "node_count": 1,
+    "package_entries": [
+      "_mysql_connector.cpython-313-darwin.so"
+    ],
+    "tree_metadata_sha256": "2a15492a927d48b596e23e8fc41a7c07df526fc90a721bb190d81abb37a30c8b"
+  },
+  "status": "REMOVAL_INTENT"
+}

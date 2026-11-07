@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101314962,
+    "logical_bytes": 78593138,
+    "mtime_ns": 1789297025119291638,
+    "name": ".tmpIiFbcC",
+    "node_count": 66,
+    "package_entries": [
+      "playwright"
+    ],
+    "tree_metadata_sha256": "8e00bb952f003c91d4cdd788eb86d09ac58e8b06bd229789791a86b364ed5841"
+  },
+  "status": "REMOVAL_INTENT"
+}

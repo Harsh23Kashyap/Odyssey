@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/controller-numpy-closure-v2/preserve_numpy_closure_v2.py",
+    "--execute",
+    "--root-review-sha256",
+    "70e5253c6c81034c1effd93ac102bddfbbfa9487e758171007d9fa4ac640f85f"
+  ],
+  "completed_utc_ns": 1794084595440749000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "a34962622e617ec5ee34df80fa10e2a2b94c52cf481700a2debb2d1b6be378c0"
+}

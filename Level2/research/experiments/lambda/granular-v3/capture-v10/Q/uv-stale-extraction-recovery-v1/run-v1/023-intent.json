@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669781,
+    "logical_bytes": 7776122,
+    "mtime_ns": 1782480230991782491,
+    "name": ".tmp6hU4N2",
+    "node_count": 589,
+    "package_entries": [
+      "statsmodels",
+      "statsmodels-0.14.6.dist-info"
+    ],
+    "tree_metadata_sha256": "9d8fa36c4a64f319c3b9f44207ee8fec86d477428bd6bb8dc94772f7b5cb7726"
+  },
+  "status": "REMOVAL_INTENT"
+}

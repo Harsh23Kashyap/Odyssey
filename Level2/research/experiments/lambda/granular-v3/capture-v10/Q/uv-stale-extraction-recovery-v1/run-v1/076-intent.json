@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92862594,
+    "logical_bytes": 481495,
+    "mtime_ns": 1788431111701866949,
+    "name": ".tmpToCEWt",
+    "node_count": 44,
+    "package_entries": [
+      "cyclopts"
+    ],
+    "tree_metadata_sha256": "9f2c61a96fb330ed0de984559d02180b58c135df02adb6c7bd4329fcf9918fe4"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669783,
+    "logical_bytes": 5085633,
+    "mtime_ns": 1782480230991712699,
+    "name": ".tmpl6UQ4k",
+    "node_count": 3,
+    "package_entries": [
+      "grpc_tools"
+    ],
+    "tree_metadata_sha256": "c0a7b374e408b34bcad3e8704e9f4daa393be8615a8615593269ae65b5a77aa8"
+  },
+  "status": "REMOVAL_INTENT"
+}

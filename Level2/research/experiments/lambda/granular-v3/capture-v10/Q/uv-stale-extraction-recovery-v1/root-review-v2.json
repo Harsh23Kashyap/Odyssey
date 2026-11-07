@@ -1,0 +1,23 @@
+{
+  "admission_limits_changed": false,
+  "authorization_basis": "Routine reversible environment recovery within the owner-authorized research task; this is a root engineering decision, not a claim of a new owner-specific approval.",
+  "directory_count": 133,
+  "helper_sha256": "ae25f525c0571868f6b045b69cf4a20b8f97ced0f18dc0007a2f1bbddf00a20a",
+  "logical_bytes": 2455227271,
+  "plan_sha256": "8fc06edd075ce33fd09585261f8d02b9974cd8503101eb6ff9ab7917f0dafb91",
+  "query_invoked": false,
+  "reserve_access": false,
+  "review_checks": [
+    "independent scope review",
+    "ancestor revalidation",
+    "descriptor-relative symlink-safe removal",
+    "per-tree identity recheck",
+    "no active open files or process references",
+    "no package installer active",
+    "per-directory durable intent and terminal"
+  ],
+  "reviewer": "root",
+  "schema": "uv-stale-extraction-root-review-v1",
+  "scope": "Old unused temporary package unpacking directories only. No installed environments, UV archive/build/source caches, credentials, toolchains, project source or research evidence.",
+  "status": "ROOT_REVIEWED_UNUSED_TEMP_PACKAGE_EXTRACTION_CLEANUP"
+}

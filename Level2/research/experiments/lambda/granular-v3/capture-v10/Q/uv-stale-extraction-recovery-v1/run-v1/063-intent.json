@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669757,
+    "logical_bytes": 6686586,
+    "mtime_ns": 1782480206075632109,
+    "name": ".tmpOcAxLE",
+    "node_count": 198,
+    "package_entries": [
+      "babel"
+    ],
+    "tree_metadata_sha256": "0393d0e5011e12fce046f7644d4b48b94282a6de08d16f7980724563f3093ee5"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 103088667,
+    "logical_bytes": 33184644,
+    "mtime_ns": 1790079375473048133,
+    "name": ".tmpkXGJwr",
+    "node_count": 66,
+    "package_entries": [
+      "playwright"
+    ],
+    "tree_metadata_sha256": "b3e61dcfbdbf8d63983bc19d902ae05e7eb85d9db89a833da8ee5cce98fc1d59"
+  },
+  "status": "REMOVAL_INTENT"
+}

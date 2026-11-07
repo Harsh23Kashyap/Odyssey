@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669772,
+    "logical_bytes": 8685525,
+    "mtime_ns": 1782480208124228022,
+    "name": ".tmpDUD3ad",
+    "node_count": 1448,
+    "package_entries": [
+      "PyObjCTest"
+    ],
+    "tree_metadata_sha256": "60535a725fb221f7de4898a2803bf22732742787aff741d0e0156421fd58aa15"
+  },
+  "status": "REMOVAL_INTENT"
+}

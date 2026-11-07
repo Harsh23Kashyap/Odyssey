@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61309876,
+    "logical_bytes": 12662086,
+    "mtime_ns": 1782448793404382048,
+    "name": ".tmpntPBu1",
+    "node_count": 235,
+    "package_entries": [
+      "selenium",
+      "selenium-4.32.0.dist-info"
+    ],
+    "tree_metadata_sha256": "0987f288d93656f04b01ec5aca18f31f7acb00d9788e51233b1129b1994fde83"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101251672,
+    "logical_bytes": 72512612,
+    "mtime_ns": 1789296934353540921,
+    "name": ".tmpGWvIsW",
+    "node_count": 15,
+    "package_entries": [
+      "cv2"
+    ],
+    "tree_metadata_sha256": "ccbc1f974e9916584a43de45da9225025cddb7be58ae92bda2d3f8be63d27cce"
+  },
+  "status": "REMOVAL_INTENT"
+}

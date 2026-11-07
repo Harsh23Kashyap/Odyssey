@@ -1,0 +1,52 @@
+{
+  "apply_performed": false,
+  "groups": [
+    {
+      "bytes_each": 85764134,
+      "sha256": "e19a663983dd515bcefe021e3f5f61c97dfd761c28ac69eecbe93116138c5eda",
+      "source": {
+        "bytes": 85764134,
+        "device": 16777231,
+        "gid": 20,
+        "inode": 116359595,
+        "mode": 420,
+        "mtime_ns": 1792540836402816033,
+        "nlink": 1,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-q3-v7-audit-v2/trace-events.ndjson",
+        "sha256": "e19a663983dd515bcefe021e3f5f61c97dfd761c28ac69eecbe93116138c5eda",
+        "uid": 501,
+        "xattrs": [
+          {
+            "bytes": 11,
+            "name": "com.apple.provenance",
+            "sha256": "895b018ed40ab420e5bf0744acb16d8d8b73691269257dae7f1da3ae3bf9a389"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "bytes": 85764134,
+          "device": 16777231,
+          "gid": 20,
+          "inode": 116354452,
+          "mode": 420,
+          "mtime_ns": 1792540727624808021,
+          "nlink": 1,
+          "path": "evidence/qualification/memory-probe/full-bootstrap-q3-v7-audit-v1/trace-events.ndjson",
+          "sha256": "e19a663983dd515bcefe021e3f5f61c97dfd761c28ac69eecbe93116138c5eda",
+          "uid": 501,
+          "xattrs": [
+            {
+              "bytes": 11,
+              "name": "com.apple.provenance",
+              "sha256": "895b018ed40ab420e5bf0744acb16d8d8b73691269257dae7f1da3ae3bf9a389"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "apfs-cow-clone-plan-v1",
+  "scope": "One old duplicate trace, all bytes and paths retained. Recovery-only physical sharing; no capture admission or source modification.",
+  "status": "READ_ONLY_PLAN_ONLY_NOT_APPLIED"
+}

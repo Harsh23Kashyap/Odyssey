@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61670893,
+    "logical_bytes": 7884300,
+    "mtime_ns": 1782480235758438623,
+    "name": ".tmpIfexBb",
+    "node_count": 206,
+    "package_entries": [
+      "scikit_learn-1.8.0.dist-info",
+      "sklearn"
+    ],
+    "tree_metadata_sha256": "4fac991bd12f743a8bb50834383024f1690e707c491f9d4c3ddfecc4e55bfdad"
+  },
+  "status": "REMOVAL_INTENT"
+}

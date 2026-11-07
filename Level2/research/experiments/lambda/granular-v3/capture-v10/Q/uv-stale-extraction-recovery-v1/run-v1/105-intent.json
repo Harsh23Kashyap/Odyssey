@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61281799,
+    "logical_bytes": 24386215,
+    "mtime_ns": 1782448613329998338,
+    "name": ".tmpjHwDmD",
+    "node_count": 561,
+    "package_entries": [
+      "scipy",
+      "scipy-1.17.0.dist-info"
+    ],
+    "tree_metadata_sha256": "dff2a706b889f6101679f0dba9aa3ff0c37329d9bf7cae14b1c0daf6d80bc229"
+  },
+  "status": "REMOVAL_INTENT"
+}

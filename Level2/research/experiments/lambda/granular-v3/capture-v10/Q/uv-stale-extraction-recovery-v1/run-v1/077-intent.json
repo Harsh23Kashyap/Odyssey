@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669846,
+    "logical_bytes": 3087202,
+    "mtime_ns": 1782480231400869616,
+    "name": ".tmpUPUPR9",
+    "node_count": 15,
+    "package_entries": [
+      "py_mini_racer"
+    ],
+    "tree_metadata_sha256": "08586f17ed47b651190892104d28cb668e48998dc35a26168041b198e31afb46"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669780,
+    "logical_bytes": 6606094,
+    "mtime_ns": 1782480209311627863,
+    "name": ".tmpsiTjJR",
+    "node_count": 70,
+    "package_entries": [
+      "patchright"
+    ],
+    "tree_metadata_sha256": "258bd76468217a2d431bd922ed6100e8fe907d203dc06ff05e29632ce688e7a1"
+  },
+  "status": "REMOVAL_INTENT"
+}

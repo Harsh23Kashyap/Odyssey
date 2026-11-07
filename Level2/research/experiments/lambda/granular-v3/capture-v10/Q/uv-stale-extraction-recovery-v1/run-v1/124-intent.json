@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669777,
+    "logical_bytes": 6508133,
+    "mtime_ns": 1782480208934979198,
+    "name": ".tmprkoTLj",
+    "node_count": 239,
+    "package_entries": [
+      "polars",
+      "polars_lts_cpu-1.33.1.dist-info"
+    ],
+    "tree_metadata_sha256": "bdc3673c6b48fcfa87709918b75141c61c58ffd1c405bd04ee4e7ac3a7b2d394"
+  },
+  "status": "REMOVAL_INTENT"
+}

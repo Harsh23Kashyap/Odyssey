@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84782192,
+    "logical_bytes": 188135,
+    "mtime_ns": 1786633772915718456,
+    "name": ".tmpkr5bME",
+    "node_count": 25,
+    "package_entries": [
+      "starlette"
+    ],
+    "tree_metadata_sha256": "76ede495ff778524b333127ec88d26fd396b285606216455d5e1a6c18ea22788"
+  },
+  "status": "REMOVAL_INTENT"
+}

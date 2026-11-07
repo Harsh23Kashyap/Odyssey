@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84782844,
+    "logical_bytes": 124241,
+    "mtime_ns": 1786633773099100436,
+    "name": ".tmp3C1G44",
+    "node_count": 6,
+    "package_entries": [
+      "botocore"
+    ],
+    "tree_metadata_sha256": "1953ee8add9db108bdeaf04252110de5a40af21d2270713de738664e4933b9cd"
+  },
+  "status": "REMOVAL_INTENT"
+}

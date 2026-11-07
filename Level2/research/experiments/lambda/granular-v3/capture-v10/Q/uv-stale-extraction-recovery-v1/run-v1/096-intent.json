@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101251671,
+    "logical_bytes": 19407046,
+    "mtime_ns": 1789296951947120054,
+    "name": ".tmpgfmF1f",
+    "node_count": 95,
+    "package_entries": [
+      "_mysql_connector.cpython-313-darwin.so",
+      "mysql"
+    ],
+    "tree_metadata_sha256": "628e69fe29d289adc5d190fbfd7e865ab819d281d429165062c71d3911b1909d"
+  },
+  "status": "REMOVAL_INTENT"
+}

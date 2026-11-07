@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "python/campaign.py",
+    "reconcile",
+    "--block",
+    "calibration",
+    "--attempt-id",
+    "d0a9385c-af43-4606-833a-c42826fd3bf9",
+    "--proof",
+    "evidence/attempts/calibration/Q6-sf5-m6144-n1/d0a9385c-af43-4606-833a-c42826fd3bf9/original-response-reconciliation-proof-v1.json"
+  ],
+  "completed_utc_ns": 1794084517596561000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "53fd2b36435e2437265fec4b2dc9b1660595b4cd8fff5b0fdd1fa3cd7d68ebcf"
+}

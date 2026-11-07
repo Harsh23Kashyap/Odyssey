@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84782841,
+    "logical_bytes": 122070,
+    "mtime_ns": 1786633773057342070,
+    "name": ".tmptP5Csd",
+    "node_count": 17,
+    "package_entries": [
+      "pydantic_settings"
+    ],
+    "tree_metadata_sha256": "02751892366985a6102810aa838e687bdb46465ee7896b799cc00a7fdf1c3c25"
+  },
+  "status": "REMOVAL_INTENT"
+}

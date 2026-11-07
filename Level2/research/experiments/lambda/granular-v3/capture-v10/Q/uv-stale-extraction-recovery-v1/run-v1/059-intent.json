@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61264112,
+    "logical_bytes": 10077526,
+    "mtime_ns": 1782448555777655562,
+    "name": ".tmpLLt5BA",
+    "node_count": 1196,
+    "package_entries": [
+      "botocore"
+    ],
+    "tree_metadata_sha256": "6864c799373dfe54ed425147a13c2c0c03820d8269d8157146a151146347c151"
+  },
+  "status": "REMOVAL_INTENT"
+}

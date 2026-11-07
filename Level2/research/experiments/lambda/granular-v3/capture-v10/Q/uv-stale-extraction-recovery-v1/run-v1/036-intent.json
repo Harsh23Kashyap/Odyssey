@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84782842,
+    "logical_bytes": 105891,
+    "mtime_ns": 1786633773089216050,
+    "name": ".tmpEtW3Jg",
+    "node_count": 21,
+    "package_entries": [
+      "typer",
+      "typer-0.27.1.dist-info"
+    ],
+    "tree_metadata_sha256": "a8f369a8c39451e5778e8593b15c00433a64069281a32c9810f9c18a09aa10fd"
+  },
+  "status": "REMOVAL_INTENT"
+}

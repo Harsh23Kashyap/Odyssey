@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92688330,
+    "logical_bytes": 255781360,
+    "mtime_ns": 1788427764451502520,
+    "name": ".tmpbY8zvI",
+    "node_count": 12492,
+    "package_entries": [
+      "functorch",
+      "torch"
+    ],
+    "tree_metadata_sha256": "64732d2f536605afa62ae62e9b55abcbe3dd7427aeeba454556ca96367d5e451"
+  },
+  "status": "REMOVAL_INTENT"
+}

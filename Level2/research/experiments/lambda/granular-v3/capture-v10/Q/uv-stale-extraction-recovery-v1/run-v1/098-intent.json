@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61301412,
+    "logical_bytes": 6892521,
+    "mtime_ns": 1782448724261246142,
+    "name": ".tmphOsXyY",
+    "node_count": 178,
+    "package_entries": [
+      "pdfminer"
+    ],
+    "tree_metadata_sha256": "ad017d4ec11c58fcd2cb2771a108f27ee50946cf5573bf3f902aba063bca0d3c"
+  },
+  "status": "REMOVAL_INTENT"
+}

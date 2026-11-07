@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101314959,
+    "logical_bytes": 6038171,
+    "mtime_ns": 1789297025093830764,
+    "name": ".tmpoiba4j",
+    "node_count": 2,
+    "package_entries": [
+      "cv2"
+    ],
+    "tree_metadata_sha256": "ca3628488427b9dadfd5921abb6fefd399c2a6572f9f73cc03cac1e2190626c3"
+  },
+  "status": "REMOVAL_INTENT"
+}

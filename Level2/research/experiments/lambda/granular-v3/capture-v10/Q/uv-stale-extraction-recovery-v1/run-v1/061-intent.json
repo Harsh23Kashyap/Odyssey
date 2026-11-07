@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 103087565,
+    "logical_bytes": 75141368,
+    "mtime_ns": 1790079372927369883,
+    "name": ".tmpNvAKEL",
+    "node_count": 15,
+    "package_entries": [
+      "cv2"
+    ],
+    "tree_metadata_sha256": "bdaf5b337749d09a1442c4d22d6b7259436afb1076dcd98399e7a59936a4cf5d"
+  },
+  "status": "REMOVAL_INTENT"
+}

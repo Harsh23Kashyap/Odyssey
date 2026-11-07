@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 103104649,
+    "logical_bytes": 37269415,
+    "mtime_ns": 1790079607803570276,
+    "name": ".tmpUxEkz9",
+    "node_count": 12,
+    "package_entries": [
+      "cv2",
+      "opencv_python-4.10.0.84.dist-info"
+    ],
+    "tree_metadata_sha256": "4ad08938a90fc22e2d08b58934407f71b64e980de2964a0d5eaed715eeac5f53"
+  },
+  "status": "REMOVAL_INTENT"
+}

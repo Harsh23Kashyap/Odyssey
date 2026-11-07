@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669847,
+    "logical_bytes": 9192492,
+    "mtime_ns": 1782480231491415963,
+    "name": ".tmpQtGAO8",
+    "node_count": 157,
+    "package_entries": [
+      "scipy",
+      "scipy-1.17.0.dist-info"
+    ],
+    "tree_metadata_sha256": "ab342f2bbf708c2683ca37b2c941d7b4b6eb844383e275d34d4af43129df2eaf"
+  },
+  "status": "REMOVAL_INTENT"
+}

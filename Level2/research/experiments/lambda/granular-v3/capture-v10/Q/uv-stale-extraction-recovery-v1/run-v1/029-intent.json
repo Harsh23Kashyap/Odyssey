@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669756,
+    "logical_bytes": 3324436,
+    "mtime_ns": 1782480206075729859,
+    "name": ".tmp9DIZeR",
+    "node_count": 116,
+    "package_entries": [
+      "pdfminer"
+    ],
+    "tree_metadata_sha256": "9a24f3388ce8ecdca3ed239aaee90e93ad62ebed15adec3a275b11f64ba92f3a"
+  },
+  "status": "REMOVAL_INTENT"
+}

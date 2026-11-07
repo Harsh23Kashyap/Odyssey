@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84782845,
+    "logical_bytes": 50106,
+    "mtime_ns": 1786633773113616969,
+    "name": ".tmp5cV97s",
+    "node_count": 8,
+    "package_entries": [
+      "cyclopts"
+    ],
+    "tree_metadata_sha256": "48248ffde36b88c682f05301eb3acf63dfc5943e5e960b7407b0809f92481959"
+  },
+  "status": "REMOVAL_INTENT"
+}

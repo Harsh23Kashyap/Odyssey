@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61284508,
+    "logical_bytes": 19647394,
+    "mtime_ns": 1782448623314109680,
+    "name": ".tmpbU9Kgc",
+    "node_count": 18,
+    "package_entries": [
+      "grpc"
+    ],
+    "tree_metadata_sha256": "347ff0f9dca4ef7a1e9072c88b0b3e526b89b8ad0a46f765e8b4b4d4d724154e"
+  },
+  "status": "REMOVAL_INTENT"
+}

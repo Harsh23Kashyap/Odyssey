@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61231987,
+    "logical_bytes": 18514904,
+    "mtime_ns": 1782448480572502130,
+    "name": ".tmpe8P1vq",
+    "node_count": 11,
+    "package_entries": [
+      "opendal",
+      "opendal-0.45.20.dist-info"
+    ],
+    "tree_metadata_sha256": "77b1a12175a0f5fc52814fae7e08337a8a571ca4cf4d0f28091262a5cabf3e6a"
+  },
+  "status": "REMOVAL_INTENT"
+}

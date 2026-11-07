@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61231342,
+    "logical_bytes": 12509714,
+    "mtime_ns": 1782448479040061546,
+    "name": ".tmpG2VvQs",
+    "node_count": 9,
+    "package_entries": [
+      "infinity"
+    ],
+    "tree_metadata_sha256": "215217008985696526f38ed4ed30d4c5f93d7d6275c4b5465eef6ed730fd74a1"
+  },
+  "status": "REMOVAL_INTENT"
+}

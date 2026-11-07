@@ -1,0 +1,17 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101297911,
+    "logical_bytes": 15812516,
+    "mtime_ns": 1789297013184682543,
+    "name": ".tmpqMJ3rW",
+    "node_count": 1573,
+    "package_entries": [
+      "PyObjCTest",
+      "PyObjCTools",
+      "objc"
+    ],
+    "tree_metadata_sha256": "69799c77545a3e5d15af82955505ca174b0686fbb6800d619d2aea2c0b292df4"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669759,
+    "logical_bytes": 6517631,
+    "mtime_ns": 1782480207178032304,
+    "name": ".tmpbyo2mg",
+    "node_count": 4021,
+    "package_entries": [
+      "lark_oapi"
+    ],
+    "tree_metadata_sha256": "36115da574e45b2be088612d4fe5441350074075c3294c18f137a8eeb30a007c"
+  },
+  "status": "REMOVAL_INTENT"
+}

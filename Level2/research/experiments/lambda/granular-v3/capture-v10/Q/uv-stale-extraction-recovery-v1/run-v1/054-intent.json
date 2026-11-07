@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669767,
+    "logical_bytes": 5586666,
+    "mtime_ns": 1782480207178438678,
+    "name": ".tmpK1a3Oa",
+    "node_count": 2,
+    "package_entries": [
+      "cv2"
+    ],
+    "tree_metadata_sha256": "bef1ac7cf035141df4b1be6763a494de6107622de8fc9ea8135a7be7436e4fa0"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669760,
+    "logical_bytes": 18331848,
+    "mtime_ns": 1782480207197554905,
+    "name": ".tmp2fKSUh",
+    "node_count": 495,
+    "package_entries": [
+      "QcloudApi",
+      "tencentcloud"
+    ],
+    "tree_metadata_sha256": "f2e88f640bff6890dd25d85b2c371fa78f5cb53c5f39767bade2f7f0ee02582d"
+  },
+  "status": "REMOVAL_INTENT"
+}

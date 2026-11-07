@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/controller-numpy-closure-v2/preserve_numpy_closure_v2.py",
+    "--execute",
+    "--root-review-sha256",
+    "70e5253c6c81034c1effd93ac102bddfbbfa9487e758171007d9fa4ac640f85f"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794084493579363000,
+  "status": "STARTED"
+}

@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669763,
+    "logical_bytes": 6688391,
+    "mtime_ns": 1782480207181043216,
+    "name": ".tmpeRflhx",
+    "node_count": 232,
+    "package_entries": [
+      "selenium",
+      "selenium-4.32.0.dist-info"
+    ],
+    "tree_metadata_sha256": "c1e5ed93c1c52708cea74d6e85ae93b029ef0166c57026247ac8eb84e5ad1100"
+  },
+  "status": "REMOVAL_INTENT"
+}

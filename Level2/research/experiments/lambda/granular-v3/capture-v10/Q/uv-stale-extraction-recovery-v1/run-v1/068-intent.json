@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101283951,
+    "logical_bytes": 11445379,
+    "mtime_ns": 1789296955364507295,
+    "name": ".tmpQwFBpz",
+    "node_count": 47,
+    "package_entries": [
+      "tablestore"
+    ],
+    "tree_metadata_sha256": "93c1fd6e7ee929a5f7504bc1db8c128da6c2d464bef05fa8a4698ab090ba7a2e"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669770,
+    "logical_bytes": 4585853,
+    "mtime_ns": 1782480207607534154,
+    "name": ".tmpQXGvMW",
+    "node_count": 15,
+    "package_entries": [
+      "llvmlite"
+    ],
+    "tree_metadata_sha256": "55ac6c88f959ac013eb995fa9279e106f373cdcdfa5c5038c781380067185b8c"
+  },
+  "status": "REMOVAL_INTENT"
+}

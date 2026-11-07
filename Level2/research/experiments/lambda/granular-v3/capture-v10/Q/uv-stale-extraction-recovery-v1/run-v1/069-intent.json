@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92862677,
+    "logical_bytes": 364157,
+    "mtime_ns": 1788431111702494573,
+    "name": ".tmpRa8LI2",
+    "node_count": 42,
+    "package_entries": [
+      "typer",
+      "typer-0.27.2.dist-info"
+    ],
+    "tree_metadata_sha256": "2d7918f7a8dc64dc6d78007b6d838221872e11ae1c3204b90cd0adc575bf109b"
+  },
+  "status": "REMOVAL_INTENT"
+}

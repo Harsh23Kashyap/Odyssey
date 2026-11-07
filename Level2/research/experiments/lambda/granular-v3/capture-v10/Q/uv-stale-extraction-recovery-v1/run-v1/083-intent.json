@@ -1,0 +1,17 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84783378,
+    "logical_bytes": 28431,
+    "mtime_ns": 1786633773209765875,
+    "name": ".tmpWl32Cf",
+    "node_count": 3,
+    "package_entries": [
+      "_cffi_backend.cpython-312-darwin.so",
+      "cffi",
+      "cffi-2.1.1.dist-info"
+    ],
+    "tree_metadata_sha256": "66c77fa8311d2a4dbd375565abb1889771a114ca0b956aeaab85a38840d7684b"
+  },
+  "status": "REMOVAL_INTENT"
+}

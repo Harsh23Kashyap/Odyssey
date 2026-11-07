@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61352932,
+    "logical_bytes": 12033558,
+    "mtime_ns": 1782448994698446617,
+    "name": ".tmpi3M2Xt",
+    "node_count": 3,
+    "package_entries": [
+      "grpc_tools"
+    ],
+    "tree_metadata_sha256": "1c4acff5db99c521d39d148dc282363ba04ad21aaf2141e046ba58c3fe7de7b1"
+  },
+  "status": "REMOVAL_INTENT"
+}

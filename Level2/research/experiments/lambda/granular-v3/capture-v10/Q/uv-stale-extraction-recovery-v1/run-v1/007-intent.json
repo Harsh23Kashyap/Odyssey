@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 103098467,
+    "logical_bytes": 14108136,
+    "mtime_ns": 1790079513897734941,
+    "name": ".tmp1sGv8i",
+    "node_count": 182,
+    "package_entries": [
+      "gensim",
+      "gensim-4.4.0.dist-info"
+    ],
+    "tree_metadata_sha256": "8a134e862e205c1b2fca5a739e3100cb2b7474773f7fd4e7ef5b100a83332b15"
+  },
+  "status": "REMOVAL_INTENT"
+}

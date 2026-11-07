@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 79017686,
+    "logical_bytes": 15623143,
+    "mtime_ns": 1784951546893027218,
+    "name": ".tmp1hdTVF",
+    "node_count": 2160,
+    "package_entries": [
+      "botocore"
+    ],
+    "tree_metadata_sha256": "d13dd5282ca7dd3a06a465feb8a8190a6baa451d3234e43dcfead0b0aad07f47"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669761,
+    "logical_bytes": 8185636,
+    "mtime_ns": 1782480207178141262,
+    "name": ".tmpqCaKzH",
+    "node_count": 380,
+    "package_entries": [
+      "sphinx"
+    ],
+    "tree_metadata_sha256": "ed7a40757f4c0e6f9aabe97c59c1ae722e44f040c634bf9a51262a8c785a9747"
+  },
+  "status": "REMOVAL_INTENT"
+}

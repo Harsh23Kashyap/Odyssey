@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 90514743,
+    "logical_bytes": 18731774,
+    "mtime_ns": 1788014224095402812,
+    "name": ".tmpicRxdB",
+    "node_count": 89,
+    "package_entries": [
+      "pyarrow"
+    ],
+    "tree_metadata_sha256": "33fd7d302521fa037286cc0e7d15f22ce8565452e6949664ce8e054e1ed64c32"
+  },
+  "status": "REMOVAL_INTENT"
+}

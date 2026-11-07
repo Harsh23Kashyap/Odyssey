@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84783376,
+    "logical_bytes": 45073,
+    "mtime_ns": 1786633773184193106,
+    "name": ".tmpmJVr3m",
+    "node_count": 12,
+    "package_entries": [
+      "caio"
+    ],
+    "tree_metadata_sha256": "6e8246c76b91c11a3c50b828c4c80312ccd70bc4dac0d85662798d957e38022c"
+  },
+  "status": "REMOVAL_INTENT"
+}

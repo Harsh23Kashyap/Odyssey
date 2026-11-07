@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84783377,
+    "logical_bytes": 58990,
+    "mtime_ns": 1786633773197419330,
+    "name": ".tmpPKtA9Q",
+    "node_count": 12,
+    "package_entries": [
+      "cfn_lint-1.55.0.dist-info",
+      "cfnlint"
+    ],
+    "tree_metadata_sha256": "ea32f02512de9d76ee5dfc462dced3b0044ecc52546ccbdd35c59d45663f4a24"
+  },
+  "status": "REMOVAL_INTENT"
+}

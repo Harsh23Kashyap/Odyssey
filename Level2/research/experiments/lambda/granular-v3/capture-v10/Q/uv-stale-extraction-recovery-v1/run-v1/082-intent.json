@@ -1,0 +1,17 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 60081381,
+    "logical_bytes": 17541869,
+    "mtime_ns": 1782239914867202248,
+    "name": ".tmpWF74rC",
+    "node_count": 11,
+    "package_entries": [
+      "ruff",
+      "ruff-0.13.3.data",
+      "ruff-0.13.3.dist-info"
+    ],
+    "tree_metadata_sha256": "dcb49b0217ae5655cd27c2159e497a771dc245e3bd8811757e0636256915c1f8"
+  },
+  "status": "REMOVAL_INTENT"
+}

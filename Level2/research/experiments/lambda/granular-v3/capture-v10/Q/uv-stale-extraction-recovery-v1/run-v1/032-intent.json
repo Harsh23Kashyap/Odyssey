@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61356638,
+    "logical_bytes": 9822969,
+    "mtime_ns": 1782449026989356781,
+    "name": ".tmpDyRmiy",
+    "node_count": 404,
+    "package_entries": [
+      "babel"
+    ],
+    "tree_metadata_sha256": "b1b6920d0d81f51c4c1f73c31858327e743710f4b0e7e15958c6fbdfdf9116d4"
+  },
+  "status": "REMOVAL_INTENT"
+}

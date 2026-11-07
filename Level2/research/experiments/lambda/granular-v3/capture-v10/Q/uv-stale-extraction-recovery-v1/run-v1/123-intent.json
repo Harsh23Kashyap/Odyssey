@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 84783379,
+    "logical_bytes": 39406,
+    "mtime_ns": 1786633773224251782,
+    "name": ".tmprFJmZq",
+    "node_count": 14,
+    "package_entries": [
+      "awslabs"
+    ],
+    "tree_metadata_sha256": "233607f4c801d3b396ca93f6676044760bb3913e0c7f783a66d3ce13102e264f"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,21 @@
+<!-- CURRENT ENGINEERING STATE BEGIN -->
+
+## Current status (2026-11-07T19:15:49.157903+00:00)
+
+ACTIVE; the full research phase remains incomplete. The latest native readiness evidence covers 40/40 cells, but its current controller gate has not yet been refreshed. The readiness ledger remains 121 dispatches / 121 outcomes. No new scientific query was dispatched during this source/archive recovery.
+
+The current frozen controller source is 75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5 and build metadata is 60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648. The five native artifacts remain unchanged. Full guarded verification previously passed 840 Python tests, auxiliary compatibility and 20 reference checks, using retained hosted native-test evidence.
+
+Actual V8 source package preparation passed b2670fda594846b2b3e7f5ac116d21d4: 102 members / 185,957,174 raw bytes / 105,896,037 compressed bytes, including all 25 frozen source bodies and five native artifacts. Six conditional S3 PUTs and six complete GETs passed ee4d4146f9da46a7ae845bbeb4aee61e. The archive SHA is f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0. Offline closure 4d3a08a9da0342e89634f1354eac01c0 produced SHA 416fb627863202a8e40e0427d0d8b999d14a3fd6179d70a80b34263098188b62. The first closure reader failed on absent optional receipt fields; its versioned successor was validated against the actual receipts without altering them.
+
+Six reviewed bridge/cap control documents were installed in 212f1c7d55fa474ab90475f9f58c4ba2, with production binding checks and preserved beforeimages. Ordinary forecast, input-identity and input-head gates were refreshed. Live validation of the existing qualified Lambda generation passed 76b0532ed86245b99de8a7c8828e181b. The default Python lacked CRT, and the SDK-only environment lacked NumPy; a dedicated offline-created runtime now verifies Python 3.14.7, boto3/botocore 1.43.103, NumPy 2.4.4 and CRT 0.36.0. Its CRT bytes match the archived SDK. The NumPy byte closure is being completed separately; V10 alone is not claimed to contain NumPy.
+
+The next dependency is a metadata-only correction to the readiness native-epoch candidate/review/activation chain. The ordinary readiness action d228e4528d1d448883f6534d106e0bd1 refused READINESS_NATIVE_EPOCH_REVIEWED_CONTROLLER_GATE_REF_MISMATCH before dispatch. No gate is being bypassed. Every historical attempt stays charged, and the global 15,584 / readiness 231 ceilings are unchanged.
+
+Verified cache releases retained exact remote recovery locators. The optional repeated six-object readback was cancelled before any object completed; it is not fresh proof. Original full-GET proofs remain the recovery basis. S3-primary storage and the unchanged 48-GiB local floor remain in force.
+
+Remaining work includes current readiness/qualification, calibration, overhead/fault and auxiliary suites, discovery, model fitting and freeze, confirmation, sealed-reserve integrity, offline reproduction, final reporting and scoped cleanup. The model source contains grouped fitting and operator cross-fitting, and a separate model-refit4 command for exact discovery refitting; no fitted granular result is claimed. Reserve contents remain unopened. Overall percentage and final ETA are not yet verified.
+
+The prior current-state block is preserved byte-for-byte in capture-v10/Q/source-closure-status-checkpoint-v1/prior-current-state-block.txt; its older “current” headings are historical snapshots.
+
+<!-- CURRENT ENGINEERING STATE END -->

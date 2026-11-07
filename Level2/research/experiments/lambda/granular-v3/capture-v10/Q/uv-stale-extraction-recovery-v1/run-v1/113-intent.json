@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92862851,
+    "logical_bytes": 159577,
+    "mtime_ns": 1788431112246511398,
+    "name": ".tmpmQnz5D",
+    "node_count": 6,
+    "package_entries": [
+      "regex",
+      "regex-2026.9.3.dist-info"
+    ],
+    "tree_metadata_sha256": "c3657214579bca6929f4218b95bfa66fca3ff9d836abf18df33ac91b2fb9f244"
+  },
+  "status": "REMOVAL_INTENT"
+}

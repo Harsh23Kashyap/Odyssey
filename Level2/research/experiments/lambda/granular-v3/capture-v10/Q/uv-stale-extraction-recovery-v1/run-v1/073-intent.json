@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669771,
+    "logical_bytes": 4789759,
+    "mtime_ns": 1782480207617539808,
+    "name": ".tmpTAAcyy",
+    "node_count": 40,
+    "package_entries": [
+      "lxml",
+      "lxml-5.4.0.dist-info"
+    ],
+    "tree_metadata_sha256": "1a803ae6370a8895e99927c72c886ce796333985fd6f35c56a4309726b001d12"
+  },
+  "status": "REMOVAL_INTENT"
+}

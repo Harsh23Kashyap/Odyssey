@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 73978550,
+    "logical_bytes": 18714407,
+    "mtime_ns": 1784058106099016013,
+    "name": ".tmpZCohdo",
+    "node_count": 2695,
+    "package_entries": [
+      "botocore"
+    ],
+    "tree_metadata_sha256": "b53e73ec7a79acfedcdc75a83cab08681d2c0c4ca1c3057c0936a8d8f33184dd"
+  },
+  "status": "REMOVAL_INTENT"
+}

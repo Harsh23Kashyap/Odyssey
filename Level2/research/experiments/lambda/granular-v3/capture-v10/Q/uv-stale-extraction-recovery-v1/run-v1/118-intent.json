@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61280965,
+    "logical_bytes": 23249834,
+    "mtime_ns": 1782448611311130795,
+    "name": ".tmpovolR3",
+    "node_count": 892,
+    "package_entries": [
+      "scikit_learn-1.8.0.dist-info",
+      "sklearn"
+    ],
+    "tree_metadata_sha256": "2d238065271d72aab95cc57661ad6b4deb43c0f63182fb3b022bcb736e28c865"
+  },
+  "status": "REMOVAL_INTENT"
+}

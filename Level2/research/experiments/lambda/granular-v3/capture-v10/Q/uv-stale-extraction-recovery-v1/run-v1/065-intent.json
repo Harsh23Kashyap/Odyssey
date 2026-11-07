@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61258257,
+    "logical_bytes": 14937849,
+    "mtime_ns": 1782448546443851285,
+    "name": ".tmpQOrliK",
+    "node_count": 58,
+    "package_entries": [
+      "lxml",
+      "lxml-5.4.0.dist-info"
+    ],
+    "tree_metadata_sha256": "c3ea0ef452dab7f1ab4f2aca957332515857bb96ba354601a0fbf2e5f4b1cf8c"
+  },
+  "status": "REMOVAL_INTENT"
+}

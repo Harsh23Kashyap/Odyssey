@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61273320,
+    "logical_bytes": 19005037,
+    "mtime_ns": 1782448586250962345,
+    "name": ".tmphgeN9a",
+    "node_count": 70,
+    "package_entries": [
+      "patchright"
+    ],
+    "tree_metadata_sha256": "c17d8fac7cef6f53926be01bd4232da6801a7b39934170d9bf65cf5038a7f789"
+  },
+  "status": "REMOVAL_INTENT"
+}

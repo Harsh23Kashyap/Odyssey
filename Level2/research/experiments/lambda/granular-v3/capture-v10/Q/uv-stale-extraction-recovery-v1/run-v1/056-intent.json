@@ -1,0 +1,18 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61280341,
+    "logical_bytes": 17301012,
+    "mtime_ns": 1782448609627391229,
+    "name": ".tmpKNkuim",
+    "node_count": 579,
+    "package_entries": [
+      "matplotlib",
+      "matplotlib-3.10.8.dist-info",
+      "mpl_toolkits",
+      "pylab.py"
+    ],
+    "tree_metadata_sha256": "7c6442ffb42361bf7d16c801b18f15c1b733c9f05db39cf5b7b76f62f78347de"
+  },
+  "status": "REMOVAL_INTENT"
+}

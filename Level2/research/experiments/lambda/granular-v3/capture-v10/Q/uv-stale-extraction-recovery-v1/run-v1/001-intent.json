@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61290518,
+    "logical_bytes": 21493208,
+    "mtime_ns": 1782448641808271412,
+    "name": ".tmp19BWrl",
+    "node_count": 89,
+    "package_entries": [
+      "pyarrow"
+    ],
+    "tree_metadata_sha256": "c6544c922695eadb84b89bffcd2ef0911783f56c2c584b5a4dedcc221a7707c1"
+  },
+  "status": "REMOVAL_INTENT"
+}

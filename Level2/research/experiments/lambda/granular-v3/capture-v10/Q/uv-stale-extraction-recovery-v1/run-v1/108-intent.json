@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 101268291,
+    "logical_bytes": 19984811,
+    "mtime_ns": 1789296940961321086,
+    "name": ".tmpkyTYZa",
+    "node_count": 194,
+    "package_entries": [
+      "gensim",
+      "gensim-4.4.0.dist-info"
+    ],
+    "tree_metadata_sha256": "9dd0a0270be88885fc9c73191985daf0af2d034a96bf8bc627b7dbc0a6d77529"
+  },
+  "status": "REMOVAL_INTENT"
+}

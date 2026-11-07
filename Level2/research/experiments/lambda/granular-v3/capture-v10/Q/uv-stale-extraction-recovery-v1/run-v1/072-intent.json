@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 61669784,
+    "logical_bytes": 4822506,
+    "mtime_ns": 1782480231040450515,
+    "name": ".tmpSyAiig",
+    "node_count": 18,
+    "package_entries": [
+      "grpc"
+    ],
+    "tree_metadata_sha256": "e1fc63f9c1a1c9f30fccfcb1c2f145d064d75e178e2b15c8ff7677ea92d0f489"
+  },
+  "status": "REMOVAL_INTENT"
+}

@@ -1,0 +1,21 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 15225440,
+  "complete_get_attempts": 1,
+  "conditional_put_attempts": 1,
+  "etag": "\"d01756297096cbef70d4963e984ba69a\"",
+  "full_get_sha256_verified": true,
+  "get_bytes": 15225440,
+  "get_http_status": 200,
+  "get_request_id": "M500DMVW018ZJD33",
+  "get_sha256": "9257eb0feb5379e948ee16d75e37deb234d8ee5815d8d378ab280e501d34573a",
+  "get_version_id": null,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/controller-numpy-closure-v1/9257eb0feb5379e948ee16d75e37deb234d8ee5815d8d378ab280e501d34573a/a2fd79d0-ee88-4707-9e48-0c8d31a91036/numpy-2.4.4-closure-v2.tar.gz",
+  "local_path": "Q/controller-numpy-closure-v2/package-v2/numpy-2.4.4-closure-v2.tar.gz",
+  "object_name": "numpy-2.4.4-closure-v2.tar.gz",
+  "put_http_status": 200,
+  "put_request_id": "4QFG3BZG3CP4K425",
+  "restore_method": "GET exact key with IfMatch etag; verify exact bytes/SHA; atomically restore original path and mode/mtime before local verification.",
+  "sha256": "9257eb0feb5379e948ee16d75e37deb234d8ee5815d8d378ab280e501d34573a",
+  "version_id": null
+}

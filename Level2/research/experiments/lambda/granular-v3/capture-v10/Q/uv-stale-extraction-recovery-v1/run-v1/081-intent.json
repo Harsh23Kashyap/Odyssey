@@ -1,0 +1,15 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 92862583,
+    "logical_bytes": 575339,
+    "mtime_ns": 1788431111551604550,
+    "name": ".tmpVxTUjH",
+    "node_count": 82,
+    "package_entries": [
+      "mcp"
+    ],
+    "tree_metadata_sha256": "46f34259032ae387e6fd5dc17bc763cfe816941ed22f897bbb855b3c20b973dd"
+  },
+  "status": "REMOVAL_INTENT"
+}

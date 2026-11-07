@@ -1,0 +1,16 @@
+{
+  "item": {
+    "device": 16777231,
+    "inode": 90514937,
+    "logical_bytes": 18546844,
+    "mtime_ns": 1788014232633522778,
+    "name": ".tmpEeQHzi",
+    "node_count": 340,
+    "package_entries": [
+      "numpy",
+      "numpy-1.26.4.dist-info"
+    ],
+    "tree_metadata_sha256": "52cfbf4df7ca450ca23ed2aad968918c553ed357dee6aef1fdfc1dcdd1d25b66"
+  },
+  "status": "REMOVAL_INTENT"
+}
