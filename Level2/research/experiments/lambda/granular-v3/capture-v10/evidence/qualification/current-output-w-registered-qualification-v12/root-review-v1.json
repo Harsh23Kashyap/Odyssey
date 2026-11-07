@@ -1,0 +1,97 @@
+{
+  "aws_called": false,
+  "base_fixture_runner_sha256": "649c21222722d5c36294ed972dcbab445c259a38b09a714482a11c9bb62a3a7f",
+  "build_artifact": {
+    "bytes": 265828432,
+    "created_at": "2026-11-06T19:34:14Z",
+    "expired": false,
+    "expires_at": "2026-11-13T19:34:10Z",
+    "head_sha": "183e8f400d7b5b656030d70a8d8063fe9d73bc3a",
+    "id": 13534598697,
+    "name": "current-output-w-build-42274009589",
+    "run_id": 42274009589,
+    "sha256": "88e3e95d70ec4978c75186416d6b74eec2aa094768da979d8b2eddcdc5a249dd"
+  },
+  "candidate_files": [
+    {
+      "bytes": 77422,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/fixture-plan-high-memory-v1.json",
+      "sha256": "2f91a1effed6485312a30adf0b2c5bbd10edd6dce21255f6716944d3366bdbaa"
+    },
+    {
+      "bytes": 35742,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/qualification_driver_v1.py",
+      "sha256": "22c690758ab8ae61bcb883ec6a4323a0e25e5ed56d1d9c837cb6cd5699f31235"
+    },
+    {
+      "bytes": 10018,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/test_handoff_layout_v1.py",
+      "sha256": "978ae1476ecd81caa9cfb482070757f5f55612e8793f6e65dde440df8485fd2f"
+    },
+    {
+      "bytes": 6663,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/test_high_memory_plan_v1.py",
+      "sha256": "426255538ba035d9347307fc74d3fd9b34d6183233bdc082ebb2e308b1557073"
+    },
+    {
+      "bytes": 5107,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/test_runtime_next_barrier_v1.py",
+      "sha256": "d95ad9d4335a28b964331f817f1c883972af4fbe3b15ebb974aff2a5f26be14d"
+    },
+    {
+      "bytes": 7190,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/test_tls_fixture_v1.py",
+      "sha256": "be8e90454f3b25cf39c4005d25dcd271a5d7db3f15a629ddd2b072a0144bbd8a"
+    },
+    {
+      "bytes": 8736,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+    },
+    {
+      "bytes": 4894,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v12/workflow-candidate-v1.yml",
+      "sha256": "9a468f4d3319a395a81614911938e39ad80892a88d069ccf40f0c2085ea4c08e"
+    }
+  ],
+  "contract_sha256": "bf7fc1274e36a5235266f3419a678bba9cc4cd5e460678c270ba0c57bac25a2f",
+  "created_utc": "2026-11-07T03:32:02.708117+00:00",
+  "deployment": false,
+  "document_role": "ROOT_ISSUED_REVIEW",
+  "driver_sha256": "22c690758ab8ae61bcb883ec6a4323a0e25e5ed56d1d9c837cb6cd5699f31235",
+  "fixture_matrix_sha256": "d5aaea452b173a80c9b4d6ceecb7469cae2e214dce4c9b23917e1d941a2b888e",
+  "lambda_invoked": false,
+  "lambda_memory_qualification": false,
+  "local_container_memory_limit_bytes": 2147483648,
+  "local_test_terminal_ref": {
+    "path": "evidence/actions/3158e0d43d18420fa681a886faad1d5a/terminal.json",
+    "sha256": "b075728314067c31af2f778df5a56ce0a3621ff7bdf72d1f6a65ce5733c0013c"
+  },
+  "matrix_negative_cases": 5,
+  "matrix_positive_cases": 6,
+  "memory_mb": 10240,
+  "native_rebuild": false,
+  "performance_claim": false,
+  "prior_low_memory_review_ref": {
+    "path": "evidence/qualification/current-output-w-registered-qualification-v11/root-review-v1.json",
+    "sha256": "31cdc671c6ca8e36ea42f5d4408cb541590b6c1d7383a35da1ad16afe7e3b461"
+  },
+  "protocol_source": "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html",
+  "protocol_source_checked_utc_date": "2026-11-06",
+  "registered_workflow_id": 409489632,
+  "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
+  "resource_envelope_claim": false,
+  "review_basis": "Root inspected V11-to-V12 driver diff, exact workflow/contract and 23-test result; corrected stale V11 TLS helper path in a preserved R2 draft before publication.",
+  "review_revision": 2,
+  "review_scope": "Six original positive W case semantics projected to the exact 10,240 MB catalog cells, plus five unchanged negative mutations. Same prebuilt worker/helper, verified TLS, Runtime/Extension Next barriers, and 2 GiB local container limit. The Lambda memory setting is simulated. No native rebuild, AWS/Lambda invocation, 10 GiB resource-envelope or scientific-performance claim.",
+  "reviewed_test_action": "3158e0d43d18420fa681a886faad1d5a",
+  "runner_patch_method": "TLS_CA_ISSUED_SEPARATE_SERVER_LEAF_V1_PLUS_RUNTIME_EXTENSION_NEXT_BARRIER_V1",
+  "schema": "current-output-w-high-memory-qualification-root-review-v1",
+  "simulated_lambda_memory_mb": 10240,
+  "source_build_contract_sha256": "86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce",
+  "source_build_review_sha256": "47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a",
+  "status": "ROOT_REVIEWED_W_HIGH_MEMORY_LOCAL_FUNCTIONAL_QUALIFICATION_ONLY",
+  "supersedes_review_sha256": "1e7469e2025c4beb72a906f32de0ec4853e5c49a07898227559f4789686e4f9e",
+  "tls_helper_sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b",
+  "workflow_sha256": "9a468f4d3319a395a81614911938e39ad80892a88d069ccf40f0c2085ea4c08e"
+}
