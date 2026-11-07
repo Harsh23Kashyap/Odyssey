@@ -1,0 +1,47 @@
+{
+  "account": "356764711652",
+  "build_manifest_sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+  "catalog_sha256": "06b707fa1ff6fb1d17ac362b3e8af43da419966828ada6012fb5ed28430c16e1",
+  "claims": {
+    "campaign_admission": false,
+    "lambda_invoked": false,
+    "lambda_memory_qualification": false,
+    "performance_claim": false
+  },
+  "deployed_execution": "NOT_EXERCISED",
+  "fixture_catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+  "function_prefix": "harsh-lambda-v3-output-13285c62-3a752e08",
+  "functions": [
+    {
+      "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "memory_mb": 1769,
+      "version": "1"
+    },
+    {
+      "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "memory_mb": 10240,
+      "version": "1"
+    }
+  ],
+  "index_sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e",
+  "local_t7_t01_audit_sha256": "5e1bd9894dae32f5ece5ee48d61c985fc0741c83f9d68604750e2f4d172b1b69",
+  "local_w12_combined_proof_sha256": "0299da2bbf1797ca74defd1329259acb0024d501385f2d182d1624acb1e6737c",
+  "main_identity": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "output_worker_invocation_count": 0,
+  "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+  "profile": "edinburgh-shyam",
+  "qualification_scope": "ROOT_REVIEWED_LOCAL_FUNCTIONAL_EVIDENCE_AND_LIVE_CONFIGURATION_READBACKS",
+  "region": "us-west-1",
+  "source_freeze_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+  "status": "OUTPUT_ROLE_QUALIFICATION_PASSED",
+  "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+}

@@ -1,0 +1,197 @@
+{
+  "account": "356764711652",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 20374,
+    "path": "Q/current-auxiliary-role-materializer-v1/prepared-v3/deployment-candidate-v1.json",
+    "sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff"
+  },
+  "deployment_authorized": false,
+  "fresh_account_layer_check": {
+    "account": "356764711652",
+    "architecture": "x86_64",
+    "checked_utc": "2026-11-07T09:47:42.167274+00:00",
+    "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "layer_code_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+    "runtime": "provided.al2023"
+  },
+  "function_invocation_count": 0,
+  "functions": [
+    {
+      "configuration": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+        "CodeSize": 29882934,
+        "Description": "",
+        "Environment": {
+          "Variables": {
+            "BUILD_ID": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+            "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+            "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+            "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+            "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+            "TELEMETRY_BUILD_ID": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+            "TOKIO_WORKER_THREADS": "2"
+          }
+        },
+        "EphemeralStorage": {
+          "Size": 10240
+        },
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769:1",
+        "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "Handler": "bootstrap",
+        "LastModified": "2026-11-07T09:47:55.393+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "LoggingConfig": {
+          "LogFormat": "Text",
+          "LogGroup": "/aws/lambda/harsh-lambda-v3-output-13285c62-3a752e08-m1769"
+        },
+        "MemorySize": 1769,
+        "PackageType": "Zip",
+        "ResponseMetadata": {
+          "HTTPHeaders": {
+            "connection": "keep-alive",
+            "content-length": "2162",
+            "content-type": "application/json",
+            "date": "Sat, 07 Nov 2026 09:48:02 GMT",
+            "x-amzn-requestid": "fb418c7f-bb43-40f6-b671-28df3ef5665e"
+          },
+          "HTTPStatusCode": 200,
+          "MaxAttemptsReached": true,
+          "RequestId": "fb418c7f-bb43-40f6-b671-28df3ef5665e",
+          "RetryAttempts": 0
+        },
+        "RevisionId": "59545206-6c36-4c14-9e27-0192dd1fb9ed",
+        "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+        "Runtime": "provided.al2023",
+        "RuntimeVersionConfig": {
+          "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7"
+        },
+        "SnapStart": {
+          "ApplyOn": "None",
+          "OptimizationStatus": "Off"
+        },
+        "State": "Active",
+        "Timeout": 900,
+        "TracingConfig": {
+          "Mode": "PassThrough"
+        },
+        "Version": "1"
+      },
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "memory_mb": 1769,
+      "readiness_poll_count": 3,
+      "tags": {
+        "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "Owner": "harsh",
+        "Project": "EdinburghLambdaGranularV3",
+        "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+        "worker_role": "output"
+      },
+      "version": "1"
+    },
+    {
+      "configuration": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+        "CodeSize": 29882934,
+        "Description": "",
+        "Environment": {
+          "Variables": {
+            "BUILD_ID": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+            "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+            "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+            "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+            "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+            "TELEMETRY_BUILD_ID": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+            "TOKIO_WORKER_THREADS": "2"
+          }
+        },
+        "EphemeralStorage": {
+          "Size": 10240
+        },
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240:1",
+        "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "Handler": "bootstrap",
+        "LastModified": "2026-11-07T09:48:10.425+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "LoggingConfig": {
+          "LogFormat": "Text",
+          "LogGroup": "/aws/lambda/harsh-lambda-v3-output-13285c62-3a752e08-m10240"
+        },
+        "MemorySize": 10240,
+        "PackageType": "Zip",
+        "ResponseMetadata": {
+          "HTTPHeaders": {
+            "connection": "keep-alive",
+            "content-length": "2166",
+            "content-type": "application/json",
+            "date": "Sat, 07 Nov 2026 09:48:17 GMT",
+            "x-amzn-requestid": "64cecdf3-b171-4a13-b961-0b3c0ccbe866"
+          },
+          "HTTPStatusCode": 200,
+          "MaxAttemptsReached": true,
+          "RequestId": "64cecdf3-b171-4a13-b961-0b3c0ccbe866",
+          "RetryAttempts": 0
+        },
+        "RevisionId": "7e744131-c71b-4aa7-a303-841ecd17bc77",
+        "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+        "Runtime": "provided.al2023",
+        "RuntimeVersionConfig": {
+          "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7"
+        },
+        "SnapStart": {
+          "ApplyOn": "None",
+          "OptimizationStatus": "Off"
+        },
+        "State": "Active",
+        "Timeout": 900,
+        "TracingConfig": {
+          "Mode": "PassThrough"
+        },
+        "Version": "1"
+      },
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "memory_mb": 10240,
+      "readiness_poll_count": 3,
+      "tags": {
+        "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "Owner": "harsh",
+        "Project": "EdinburghLambdaGranularV3",
+        "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+        "worker_role": "output"
+      },
+      "version": "1"
+    }
+  ],
+  "index_ref": {
+    "bytes": 10030,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/output-deployment-index-v1.json",
+    "sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+  },
+  "region": "us-west-1",
+  "root_readback_review_pending": true,
+  "schema": "current-output-role-getfunction-readbacks-v1",
+  "status": "CAPTURED_GET_FUNCTION_CONFIGURATION_AND_TAGS"
+}

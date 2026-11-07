@@ -1,0 +1,32 @@
+{
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "function_invocation_count": 0,
+  "function_memories": [
+    1769,
+    10240
+  ],
+  "index_ref": {
+    "bytes": 10030,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/output-deployment-index-v1.json",
+    "sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+  },
+  "output_cells": 12,
+  "qualification_receipt_ref": {
+    "bytes": 2494,
+    "path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/output-role-qualification.json",
+    "sha256": "bbf7ed4dc096cabadffd68cbded5734e0a47e8b7ac03f4a3eca72b3cd7430184"
+  },
+  "readbacks_ref": {
+    "bytes": 7989,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/getfunction-readbacks-v1.json",
+    "sha256": "509692eb6e5bbec2748da27ec06c3e3d579de979e3e7d5f844ae5c14a01c3833"
+  },
+  "role_manifest_ref": {
+    "bytes": 2842,
+    "path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/qualified-output-role.json",
+    "sha256": "bd6fc8f49b39f54498a299436a41c67c2d509a761151ca8ccfd8715caba57729"
+  },
+  "schema": "current-output-role-materializer-final-receipt-v1",
+  "status": "STRICT_WORKER_ROLE_LOADER_PASSED_NOT_INVOKED"
+}

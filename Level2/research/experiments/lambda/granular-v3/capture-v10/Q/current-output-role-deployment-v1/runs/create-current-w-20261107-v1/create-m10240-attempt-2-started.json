@@ -1,0 +1,25 @@
+{
+  "api_operation": "CreateFunction",
+  "attempt": 2,
+  "candidate_ref": {
+    "bytes": 20374,
+    "path": "Q/current-auxiliary-role-materializer-v1/prepared-v3/deployment-candidate-v1.json",
+    "sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff"
+  },
+  "configuration_sha256": "bd1fc63c59ffc54f9e901df9f02944307a24d2ea1d9ebd3fd6f4467586a04018",
+  "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+  "lambda_invocation_authorized": false,
+  "memory_mb": 10240,
+  "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+  "publish": true,
+  "retry_authorized": false,
+  "root_review_ref": {
+    "bytes": 8619,
+    "path": "Q/current-output-role-deployment-v1/root-create-review-v1.json",
+    "sha256": "0cee2225899ed29a07cf15ec4879132acf78875711a6c95c7c918e389ddbc8cb"
+  },
+  "schema": "current-output-role-create-mutation-started-v1",
+  "started_utc": "2026-11-07T09:48:02.982801+00:00",
+  "status": "STARTED_BEFORE_SINGLE_CREATE_FUNCTION_API_ATTEMPT",
+  "tags_sha256": "13ef6d413948865176878b604d39853ae9176dbb41af6dc30a1ecb3b84304da6"
+}

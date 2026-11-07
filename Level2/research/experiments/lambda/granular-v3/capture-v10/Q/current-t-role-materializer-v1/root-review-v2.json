@@ -1,0 +1,35 @@
+{
+  "campaign_admission": false,
+  "canonical_install_authorized": false,
+  "created_utc": "2026-11-07T09:58:34.766658+00:00",
+  "deployment_authorized": false,
+  "function_invocation_authorized": false,
+  "independent_test_action": "19cc5cf95d2f44b8bfb65004a8fe9d27",
+  "local_q_materialization_authorized": true,
+  "qualified_w_role_ref": {
+    "bytes": 3458,
+    "path": "Q/current-output-role-portable-manifest-v2/output-role.json",
+    "sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35"
+  },
+  "reserve_access": false,
+  "reviewed_scope": [
+    "Exact112preexecution plans and28 references, declared workload templates andsource identities.",
+    "Genuine W role must pass unchanged strict loader before deriving local T receipt.",
+    "Exact historical257row proof remains historical; currentT7rawaudit/currentbinarysourcepins separately bound.",
+    "Pinned staged validator source bytes and module origins reject cached wrong module.",
+    "Finalrole/qualification are validated beforeandafter persistent Qwrite."
+  ],
+  "schema": "current-t112-materializer-root-review-v2",
+  "source": {
+    "bytes": 21087,
+    "path": "Q/current-t-role-materializer-v1/materialize_t_role_v2.py",
+    "sha256": "4f73ff011145928fe447a28a1f43d5606423ce36ffb8472530417aa0f76913f5"
+  },
+  "status": "ROOT_REVIEWED_LOCAL_T112_ROLE_MATERIALIZATION_ONLY",
+  "t112_execution_claim": false,
+  "tests": {
+    "bytes": 13354,
+    "path": "Q/current-t-role-materializer-v1/test_materialize_t_role_v2.py",
+    "sha256": "d004e36de53787d12f8b51a1a40057077766db10826f1d7497c9af372d355ef1"
+  }
+}

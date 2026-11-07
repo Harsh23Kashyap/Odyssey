@@ -1,0 +1,38 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 20374,
+    "path": "Q/current-auxiliary-role-materializer-v1/prepared-v3/deployment-candidate-v1.json",
+    "sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff"
+  },
+  "deployment_authorized": false,
+  "deployment_index_ref": {
+    "bytes": 10030,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/output-deployment-index-v1.json",
+    "sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+  },
+  "fresh_account_layer_check": {
+    "account": "356764711652",
+    "architecture": "x86_64",
+    "checked_utc": "2026-11-07T09:47:42.167274+00:00",
+    "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "layer_code_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+    "runtime": "provided.al2023"
+  },
+  "function_invocation_count": 0,
+  "getfunction_readbacks_ref": {
+    "bytes": 7989,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/getfunction-readbacks-v1.json",
+    "sha256": "509692eb6e5bbec2748da27ec06c3e3d579de979e3e7d5f844ae5c14a01c3833"
+  },
+  "lambda_invocation_authorized": false,
+  "readback_root_review_pending": true,
+  "root_create_review_ref": {
+    "bytes": 8619,
+    "path": "Q/current-output-role-deployment-v1/root-create-review-v1.json",
+    "sha256": "0cee2225899ed29a07cf15ec4879132acf78875711a6c95c7c918e389ddbc8cb"
+  },
+  "schema": "current-output-role-deployment-result-v1",
+  "status": "TWO_OUTPUT_FUNCTIONS_PUBLISHED_READBACK_REVIEW_PENDING"
+}

@@ -1,0 +1,9 @@
+{
+  "bytes": 1248,
+  "current_sha256": "1a6fe82896aa4047e643dbcfec88973acffe571f95b06d95c0d7572946c21e95",
+  "historical_tail_rewritten": false,
+  "observed_utc": "2026-11-07T10:07:55.491092+00:00",
+  "offset": 81,
+  "previous_sha256": "c2af18ce94e552f51584bd9f1c452e1d57908f68e54f633b216294ee203cb895",
+  "schema": "fixed-range-journal-panel-refresh-v1"
+}

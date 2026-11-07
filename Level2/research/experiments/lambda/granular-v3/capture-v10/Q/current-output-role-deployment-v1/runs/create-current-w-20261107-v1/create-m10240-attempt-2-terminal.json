@@ -1,0 +1,11 @@
+{
+  "code_sha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+  "finished_utc": "2026-11-07T09:48:12.074785+00:00",
+  "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+  "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+  "lambda_invocation_count": 0,
+  "retry_authorized": false,
+  "schema": "current-output-role-create-mutation-terminal-v1",
+  "status": "CREATE_FUNCTION_PUBLISHED",
+  "version": "1"
+}

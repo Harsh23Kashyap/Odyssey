@@ -1,0 +1,73 @@
+{
+  "configuration": {
+    "Architectures": [
+      "x86_64"
+    ],
+    "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+    "CodeSize": 29882934,
+    "Description": "",
+    "Environment": {
+      "Variables": {
+        "BUILD_ID": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+        "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+        "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+        "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "TELEMETRY_BUILD_ID": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+        "TOKIO_WORKER_THREADS": "2"
+      }
+    },
+    "EphemeralStorage": {
+      "Size": 10240
+    },
+    "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769:1",
+    "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+    "Handler": "bootstrap",
+    "LastModified": "2026-11-07T09:47:55.393+0000",
+    "Layers": [
+      {
+        "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+        "CodeSize": 5855993
+      }
+    ],
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/harsh-lambda-v3-output-13285c62-3a752e08-m1769"
+    },
+    "MemorySize": 1769,
+    "PackageType": "Zip",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "connection": "keep-alive",
+        "content-length": "2189",
+        "content-type": "application/json",
+        "date": "Sat, 07 Nov 2026 09:47:59 GMT",
+        "x-amzn-requestid": "5b644ee5-951b-4010-8325-d789cd4e00e4"
+      },
+      "HTTPStatusCode": 200,
+      "MaxAttemptsReached": true,
+      "RequestId": "5b644ee5-951b-4010-8325-d789cd4e00e4",
+      "RetryAttempts": 0
+    },
+    "RevisionId": "30c33129-df83-4c44-9ded-641f7e69105f",
+    "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "Runtime": "provided.al2023",
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7"
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "State": "Pending",
+    "StateReason": "The function is being created.",
+    "StateReasonCode": "Creating",
+    "Timeout": 900,
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "Version": "1"
+  },
+  "observed_utc": "2026-11-07T09:48:00.024177+00:00",
+  "poll": 2
+}

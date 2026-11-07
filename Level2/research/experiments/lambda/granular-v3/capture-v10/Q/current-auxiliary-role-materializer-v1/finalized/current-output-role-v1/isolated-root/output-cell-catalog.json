@@ -1,0 +1,115 @@
+{
+  "cells": [
+    {
+      "cell_id": "Wipc-1000-m1769",
+      "fixture_id": "W1000",
+      "format": "ipc",
+      "memory_mb": 1769,
+      "row_count": 1000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wipc-1000-m10240",
+      "fixture_id": "W1000",
+      "format": "ipc",
+      "memory_mb": 10240,
+      "row_count": 1000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wparquet-1000-m1769",
+      "fixture_id": "W1000",
+      "format": "parquet",
+      "memory_mb": 1769,
+      "row_count": 1000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wparquet-1000-m10240",
+      "fixture_id": "W1000",
+      "format": "parquet",
+      "memory_mb": 10240,
+      "row_count": 1000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wipc-10000-m1769",
+      "fixture_id": "W10000",
+      "format": "ipc",
+      "memory_mb": 1769,
+      "row_count": 10000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wipc-10000-m10240",
+      "fixture_id": "W10000",
+      "format": "ipc",
+      "memory_mb": 10240,
+      "row_count": 10000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wparquet-10000-m1769",
+      "fixture_id": "W10000",
+      "format": "parquet",
+      "memory_mb": 1769,
+      "row_count": 10000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wparquet-10000-m10240",
+      "fixture_id": "W10000",
+      "format": "parquet",
+      "memory_mb": 10240,
+      "row_count": 10000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wipc-100000-m1769",
+      "fixture_id": "W100000",
+      "format": "ipc",
+      "memory_mb": 1769,
+      "row_count": 100000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wipc-100000-m10240",
+      "fixture_id": "W100000",
+      "format": "ipc",
+      "memory_mb": 10240,
+      "row_count": 100000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wparquet-100000-m1769",
+      "fixture_id": "W100000",
+      "format": "parquet",
+      "memory_mb": 1769,
+      "row_count": 100000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "Wparquet-100000-m10240",
+      "fixture_id": "W100000",
+      "format": "parquet",
+      "memory_mb": 10240,
+      "row_count": 100000,
+      "scale_factor": 1,
+      "target_partitions": 1
+    }
+  ],
+  "role": "output",
+  "schema_version": 1,
+  "status": "ARCHIVED_VERIFIED"
+}

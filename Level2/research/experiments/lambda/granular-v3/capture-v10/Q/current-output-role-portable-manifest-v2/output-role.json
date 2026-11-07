@@ -1,0 +1,50 @@
+{
+  "account": "356764711652",
+  "build_manifest_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/build/current-output-role/build-binding.json",
+  "build_manifest_sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+  "build_recipe_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/hosted-w-build-driver.py",
+  "build_recipe_sha256": "93c3fcded4c67aeee90b1f29a6c714f0d9c657e627e0e7415f65d46a7da3e11f",
+  "catalog_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/output-cell-catalog.json",
+  "catalog_sha256": "06b707fa1ff6fb1d17ac362b3e8af43da419966828ada6012fb5ed28430c16e1",
+  "fixture_catalog_path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+  "fixture_catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+  "function_prefix": "harsh-lambda-v3-output-13285c62-3a752e08",
+  "index_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/output-deployment-index.json",
+  "index_sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e",
+  "main_identity": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "package_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/build/current-output-role/worker.zip",
+  "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+  "qualification_receipt_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/output-role-qualification.json",
+  "qualification_receipt_sha256": "bbf7ed4dc096cabadffd68cbded5734e0a47e8b7ac03f4a3eca72b3cd7430184",
+  "region": "us-west-1",
+  "role": "output",
+  "schema_version": 1,
+  "scope": {
+    "cells": [
+      "Wipc-1000-m10240",
+      "Wipc-1000-m1769",
+      "Wipc-10000-m10240",
+      "Wipc-10000-m1769",
+      "Wipc-100000-m10240",
+      "Wipc-100000-m1769",
+      "Wparquet-1000-m10240",
+      "Wparquet-1000-m1769",
+      "Wparquet-10000-m10240",
+      "Wparquet-10000-m1769",
+      "Wparquet-100000-m10240",
+      "Wparquet-100000-m1769"
+    ],
+    "kind": "output_fixture_cells_only"
+  },
+  "source_freeze_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/source-manifest.json",
+  "source_freeze_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+  "status": "QUALIFIED_OUTPUT_ONLY",
+  "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+}

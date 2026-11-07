@@ -1,0 +1,42 @@
+{
+  "controller_main_identity": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "origin_build_manifest_ref": {
+    "bytes": 1595,
+    "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json",
+    "sha256": "09a3d7a8cf11f3ad3ddbd7d6385cd6d00688ab8039320f9ab85eb5044d5d418a"
+  },
+  "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+  "parent_native_generation": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+  },
+  "schema": "current-output-role-build-binding-v1",
+  "source_closure_archive_ref": {
+    "bytes": 110877151,
+    "etag": "\"ee50975241405c3dea8d1a1b0218b174\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/output-w-source-closure-v1/07d275b6b42f55d6ccb5b9a9e5b29e371f8c7409ab3bc79beefe9c8dec9d1c25/w-source-closure-v1.tar.gz",
+    "path": "Q/output-role-current-generation-v1/source-closure-v1/package-v1-candidate/w-source-closure-v1.tar.gz.remote-cache.json",
+    "remote_full_get_proof_ref": {
+      "path": "Q/output-role-current-generation-v1/source-closure-v1/package-s3-ranged-v1/progress-v5/source-archive.json",
+      "sha256": "0469ba6750b397f7e9a8410515c32eb5ccc6521e61de69e758afe390c9c3c4da"
+    },
+    "sha256": "07d275b6b42f55d6ccb5b9a9e5b29e371f8c7409ab3bc79beefe9c8dec9d1c25",
+    "version_id": null
+  },
+  "source_freeze_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+  "source_manifest_ref": {
+    "bytes": 5511606,
+    "path": "Q/output-role-current-generation-v1/source-closure-v1/retained-build-cache-index-v1/W-source-manifest-13285.json",
+    "sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9"
+  },
+  "status": "DERIVED_BINDING_TO_VERIFIED_CURRENT_W_BUILD_NOT_BUILDER_ORIGINAL",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "worker_build_claim": "References the exact hosted W build manifest and package; wrapper adds the schema fields required by unchanged worker_roles loader.",
+  "worker_elf_sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994"
+}

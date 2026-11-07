@@ -1,0 +1,42 @@
+{
+  "campaign_admission": false,
+  "candidate_sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff",
+  "conditions": [
+    "Both published versions Active; exact code SHA/runtime/role/memory/storage/env/layer/tags independently reread.",
+    "No query invocation has been authorized by this review."
+  ],
+  "created_utc": "2026-11-07T09:49:42.249479+00:00",
+  "function_invocations": 0,
+  "identity_ref": {
+    "bytes": 554,
+    "path": "Q/current-output-role-deployment-v1/root-live-readback-review-v1/identity.json",
+    "sha256": "dd25e6210b873e71090cbfef72d7655dc1fc171fb49eaf211a0f92210bd177a8"
+  },
+  "independent_live_configuration_refs": [
+    {
+      "bytes": 2909,
+      "path": "Q/current-output-role-deployment-v1/root-live-readback-review-v1/harsh-lambda-v3-output-13285c62-3a752e08-m1769.json",
+      "sha256": "c80c38230121ff112b633f11be3cc90a3ed13bb3cc5a3076f6c38c43ed2ea0b1"
+    },
+    {
+      "bytes": 2914,
+      "path": "Q/current-output-role-deployment-v1/root-live-readback-review-v1/harsh-lambda-v3-output-13285c62-3a752e08-m10240.json",
+      "sha256": "26f75dc9a0d3c2bd3b8fa9dde9e7cd69bbf6c4d15fd1da6bb3d1aba5e6d79e6c"
+    }
+  ],
+  "index_ref": {
+    "bytes": 10030,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/output-deployment-index-v1.json",
+    "sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+  },
+  "lambda_memory_qualification": false,
+  "performance_claim": false,
+  "readbacks_ref": {
+    "bytes": 7989,
+    "path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1/getfunction-readbacks-v1.json",
+    "sha256": "509692eb6e5bbec2748da27ec06c3e3d579de979e3e7d5f844ae5c14a01c3833"
+  },
+  "schema": "current-output-role-live-readback-review-v1",
+  "scope": "PUBLISHED_CONFIGURATION_IDENTITY_AND_LOCAL_FUNCTIONAL_QUALIFICATION_ONLY",
+  "status": "ROOT_REVIEWED_CURRENT_OUTPUT_ROLE_READBACKS"
+}

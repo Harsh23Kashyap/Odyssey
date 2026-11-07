@@ -1,0 +1,83 @@
+{
+  "campaign_admission": false,
+  "canonical_role_pointer_changed": false,
+  "fixed_fixture_catalog_path_preserved": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+  "function_invocations": 0,
+  "main_identity": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "original_manifest_ref": {
+    "bytes": 2842,
+    "path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/qualified-output-role.json",
+    "sha256": "bd6fc8f49b39f54498a299436a41c67c2d509a761151ca8ccfd8715caba57729"
+  },
+  "path_bindings": [
+    {
+      "field": "source_freeze_path",
+      "original": "evidence/qualification/current-output-role/source-manifest.json",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/source-manifest.json",
+      "target_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9"
+    },
+    {
+      "field": "build_manifest_path",
+      "original": "evidence/build/current-output-role/build-binding.json",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/build/current-output-role/build-binding.json",
+      "target_sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6"
+    },
+    {
+      "field": "build_recipe_path",
+      "original": "evidence/qualification/current-output-role/hosted-w-build-driver.py",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/hosted-w-build-driver.py",
+      "target_sha256": "93c3fcded4c67aeee90b1f29a6c714f0d9c657e627e0e7415f65d46a7da3e11f"
+    },
+    {
+      "field": "package_path",
+      "original": "evidence/build/current-output-role/worker.zip",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/build/current-output-role/worker.zip",
+      "target_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+    },
+    {
+      "field": "catalog_path",
+      "original": "output-cell-catalog.json",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/output-cell-catalog.json",
+      "target_sha256": "06b707fa1ff6fb1d17ac362b3e8af43da419966828ada6012fb5ed28430c16e1"
+    },
+    {
+      "field": "index_path",
+      "original": "evidence/qualification/current-output-role/output-deployment-index.json",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/output-deployment-index.json",
+      "target_sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+    },
+    {
+      "field": "qualification_receipt_path",
+      "original": "output-role-qualification.json",
+      "portable": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/output-role-qualification.json",
+      "target_sha256": "bbf7ed4dc096cabadffd68cbded5734e0a47e8b7ac03f4a3eca72b3cd7430184"
+    }
+  ],
+  "portable_manifest_ref": {
+    "bytes": 3458,
+    "path": "Q/current-output-role-portable-manifest-v2/output-role.json",
+    "sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35"
+  },
+  "prior_failed_adaptation_retained": "Q/current-output-role-portable-manifest-v1/output-role.json",
+  "published_functions": [
+    {
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "memory_mb": 1769,
+      "version": "1"
+    },
+    {
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "memory_mb": 10240,
+      "version": "1"
+    }
+  ],
+  "schema": "current-output-role-portable-path-binding-v1",
+  "source_and_package_bytes_changed": false,
+  "status": "UNCHANGED_STRICT_LOADER_PASSED_REAL_PUBLISHED_W_ROLE_NOT_INSTALLED"
+}
