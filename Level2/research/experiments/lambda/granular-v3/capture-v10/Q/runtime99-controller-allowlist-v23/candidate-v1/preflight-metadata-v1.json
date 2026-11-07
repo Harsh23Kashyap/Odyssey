@@ -1,0 +1,34 @@
+{
+  "campaign_admission": false,
+  "candidate_manifest_ref": {
+    "bytes": 5740,
+    "path": "Q/runtime99-controller-allowlist-v23/candidate-v1/staged-manifest-v23.json",
+    "sha256": "f208078861e6670b033d8f2b97e8771069b4ba4b7aaab1e0a744066048aa01a3"
+  },
+  "changed_paths": [
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "tests/test_readiness_budget_epoch_admission.py"
+  ],
+  "deployment_authorized": false,
+  "preflight_status": "RUNTIME99_CONTROLLER_SUCCESSOR_PREFLIGHT_VALIDATED_PENDING_ROOT_REVIEW",
+  "query_invoked": false,
+  "raw_preflight_ref": {
+    "bytes": 29554,
+    "path": "Q/runtime99-controller-allowlist-v23/candidate-v1/preflight-raw-v1.json",
+    "sha256": "13a21ba8080570f902ce9f5d4e17b28c165150c5a3e2f64c9038c8c62f8a9c32"
+  },
+  "schema": "runtime99-controller-v23-preflight-metadata-v1",
+  "status": "READ_ONLY_PREFLIGHT_RESULT_RECORDED_NOT_REVIEWED_NOT_FROZEN",
+  "unchanged_paths": [
+    "python/campaign.py",
+    "python/controller.py",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ]
+}

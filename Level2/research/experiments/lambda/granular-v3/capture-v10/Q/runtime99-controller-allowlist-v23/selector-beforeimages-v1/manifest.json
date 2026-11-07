@@ -1,0 +1,19 @@
+{
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "refs": [
+    {
+      "bytes": 16957,
+      "path": "Q/runtime99-controller-allowlist-v23/selector-beforeimages-v1/candidate-73bdd2f990be93582f47e6bb7cbfa0fab1c76ecedb4a730186b57e6432b7d093.json",
+      "sha256": "73bdd2f990be93582f47e6bb7cbfa0fab1c76ecedb4a730186b57e6432b7d093"
+    },
+    {
+      "bytes": 13067,
+      "path": "Q/runtime99-controller-allowlist-v23/selector-beforeimages-v1/review-37a96fc60af0cb51a9a7a9c73c95921f2c5ebccd76228b36720d6741555f784c.json",
+      "sha256": "37a96fc60af0cb51a9a7a9c73c95921f2c5ebccd76228b36720d6741555f784c"
+    }
+  ],
+  "schema": "runtime99-v23-selector-beforeimages-v1",
+  "status": "PRESERVED_BEFORE_V23_SELECTOR_SUCCESSOR"
+}

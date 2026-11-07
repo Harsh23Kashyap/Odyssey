@@ -297,8 +297,8 @@
     },
     "python/readiness_budget_epoch_admission.py": {
       "after": {
-        "bytes": 67992,
-        "sha256": "90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"
+        "bytes": 68149,
+        "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
       },
       "before": {
         "bytes": 55599,
@@ -308,7 +308,7 @@
     "python/readiness_cell_cap_extension.py": {
       "after": {
         "bytes": 39502,
-        "sha256": "dcc57c03d1dd84f6ad9d19e188d842c4ceacf7909763620509e3582f01715c2a"
+        "sha256": "03549156af37a8abc6825265bbdfd81530f9b494e28e6fd96df3fe5491705159"
       },
       "before": {
         "bytes": 14008,
@@ -331,8 +331,8 @@
     },
     "tests/test_readiness_budget_epoch_admission.py": {
       "after": {
-        "bytes": 59717,
-        "sha256": "abc87a35bb58b2dce3fcd6ee22fed41b59c702a4f748efe7c364b00c7da69d2e"
+        "bytes": 65655,
+        "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef"
       },
       "before": {
         "bytes": 54699,
@@ -374,12 +374,12 @@
   "status": "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_NOT_ADMISSION",
   "successor_build_ref": {
     "bytes": 12278,
-    "path": "Q/runtime99-controller-allowlist-v22/postfreeze-build-candidate-v1.json",
-    "sha256": "ad368d561a38fcb5b78212fb6c65758ce329f2f37dd880b74705fe189d1b9504"
+    "path": "Q/runtime99-controller-allowlist-v23/postfreeze-build-candidate-v1.json",
+    "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
   },
   "successor_freeze_ref": {
     "bytes": 15145652,
     "path": "evidence/source/freeze.json",
-    "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+    "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
   }
 }

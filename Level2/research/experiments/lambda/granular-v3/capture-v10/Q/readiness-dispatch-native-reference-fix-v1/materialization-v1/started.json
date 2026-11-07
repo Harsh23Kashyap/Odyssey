@@ -1,0 +1,78 @@
+{
+  "after_refs": [
+    {
+      "bytes": 68149,
+      "path": "python/readiness_budget_epoch_admission.py",
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+    },
+    {
+      "bytes": 39502,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "03549156af37a8abc6825265bbdfd81530f9b494e28e6fd96df3fe5491705159"
+    },
+    {
+      "bytes": 65655,
+      "path": "tests/test_readiness_budget_epoch_admission.py",
+      "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef"
+    },
+    {
+      "bytes": 9951,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "b85629a2231e26fbbfda2e12c50823be575f2fa1a4c94697698fdc3ba0951021"
+    }
+  ],
+  "attempt_caps_changed": false,
+  "before_refs": [
+    {
+      "bytes": 4054,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json",
+      "sha256": "faf21c09eb684f7c2ea97fb4cad9fd1dc028032c8fea03216dbb13d7372fc195"
+    },
+    {
+      "bytes": 9951,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "51e2abf4c55cad301fae11033e18b5134b37dc234f48d86005990115b23507e8"
+    },
+    {
+      "bytes": 3374,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "a2aa0f36415e6f5e4619b359274058222fc4fdbe153234e374626850d0b4e6ce"
+    },
+    {
+      "bytes": 5275,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "2465fdf524c39366dd864bd4d880cb2ac5fdff54b0b1f362b7b367950d6bbc7f"
+    },
+    {
+      "bytes": 3712,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "f2aa2fe5deec683a3a28c651eccb22b960c946b49ba2f6ffdd15a6838077e9ff"
+    },
+    {
+      "bytes": 4377,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json",
+      "sha256": "c14b4489a3664fd60eb8819d294490e255dcf6fa66dcd565e4c1b2125daf7f7e"
+    },
+    {
+      "bytes": 67992,
+      "path": "python/readiness_budget_epoch_admission.py",
+      "sha256": "90f785a27f53ee58f4b45e534a6431e60ceca67b6d645570cc2720eb0b014499"
+    },
+    {
+      "bytes": 39502,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "dcc57c03d1dd84f6ad9d19e188d842c4ceacf7909763620509e3582f01715c2a"
+    },
+    {
+      "bytes": 59717,
+      "path": "tests/test_readiness_budget_epoch_admission.py",
+      "sha256": "abc87a35bb58b2dce3fcd6ee22fed41b59c702a4f748efe7c364b00c7da69d2e"
+    }
+  ],
+  "campaign_admission": false,
+  "query_invoked": false,
+  "readiness_dispatches": 118,
+  "readiness_settled": 118,
+  "started_utc": "2026-11-07T00:14:18.029084+00:00",
+  "status": "STARTED_SOURCE_FIX_AND_GRAPH_RETIREMENT"
+}
