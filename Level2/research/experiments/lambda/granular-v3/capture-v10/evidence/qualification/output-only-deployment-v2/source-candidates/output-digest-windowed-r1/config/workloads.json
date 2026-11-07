@@ -1,0 +1,1120 @@
+{
+  "schema_version": 3,
+  "scope": "auxiliary_only_not_main_confirmation",
+  "operator_templates": [
+    {
+      "template_id": "T01",
+      "name": "scan_narrow",
+      "sql": "SELECT l_orderkey FROM lineitem",
+      "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T02",
+      "name": "scan_wide",
+      "sql": "SELECT * FROM lineitem",
+      "sql_sha256": "c9783276d5e39726687b1402b689eb4b4a61e5989830d6f41e937ab0d238e3e7",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T03",
+      "name": "filter_quantity_1",
+      "sql": "SELECT l_orderkey, l_quantity FROM lineitem WHERE l_quantity < 1",
+      "sql_sha256": "e0b4d2e79cb770fb5bdc80a85eefae5e61ff862b3e331c24a7df1b4a064a6f4c",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T04",
+      "name": "filter_quantity_25",
+      "sql": "SELECT l_orderkey, l_quantity FROM lineitem WHERE l_quantity < 25",
+      "sql_sha256": "b4e1848b246129041add7653b6604ab2376fbf30749294b7b07913b3f2a08293",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T05",
+      "name": "filter_quantity_50",
+      "sql": "SELECT l_orderkey, l_quantity FROM lineitem WHERE l_quantity < 50",
+      "sql_sha256": "bf445792f312106a5c6666f1e89abb4a117a503eb3f066db4d870d83bc72a97a",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T06",
+      "name": "projection_simple",
+      "sql": "SELECT l_extendedprice * (1 - l_discount) AS revenue FROM lineitem",
+      "sql_sha256": "2fb6912f07fa6d4eb6d6d67fdcb60132cc2e402d47f99b5908269ad7500c9bf8",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T07",
+      "name": "projection_complex",
+      "sql": "SELECT (l_extendedprice * (CAST('1.00' AS DECIMAL(3,2)) - l_discount)) * (CAST('1.00' AS DECIMAL(3,2)) + l_tax) + l_quantity * CAST('0.125' AS DECIMAL(4,3)) AS amount FROM lineitem",
+      "sql_sha256": "ec009387edf233a68bae2f623b270d51a1eb7435dfde76fcab012c98aebb4497",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T08",
+      "name": "group_few",
+      "sql": "SELECT l_returnflag, l_linestatus, SUM(l_quantity) AS qty FROM lineitem GROUP BY l_returnflag, l_linestatus",
+      "sql_sha256": "1bf617886f0d00071602d4bcd3fabdc3e7ce92a0307a6e38493c62f9957c0d14",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T09",
+      "name": "group_many",
+      "sql": "SELECT l_orderkey, SUM(l_quantity) AS qty FROM lineitem GROUP BY l_orderkey",
+      "sql_sha256": "2cd5e3a3825cb96cebd6ede4c902a1d3b5205c08b06b5e4eb1e452a60b9d38a4",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T10",
+      "name": "join_small",
+      "sql": "SELECT l.l_orderkey, l.l_linenumber, l.l_extendedprice FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey WHERE o.o_orderdate < DATE '1992-02-01'",
+      "sql_sha256": "20314e5ca236c1ed971019352ab1da96068c55a90849df418da53eb9507d6f66",
+      "tables": [
+        "lineitem",
+        "orders"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T11",
+      "name": "join_large",
+      "sql": "SELECT l.l_orderkey, l.l_linenumber, l.l_extendedprice FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey WHERE o.o_orderdate < DATE '1998-01-01'",
+      "sql_sha256": "7e7cf753f12f33eac8ccc196ac6ee37ddcf79594e681962f646de3c69859efb5",
+      "tables": [
+        "lineitem",
+        "orders"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T12",
+      "name": "sort_full",
+      "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem ORDER BY l_extendedprice DESC, l_orderkey, l_linenumber",
+      "sql_sha256": "18bd9c54046f299d316cc335a16b771ff089eac05fe2d7ec22397fcced4776d3",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "ordered",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T13",
+      "name": "sort_topk",
+      "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem ORDER BY l_extendedprice DESC, l_orderkey, l_linenumber LIMIT 100",
+      "sql_sha256": "b728f995e40053f9f9ef34139668d02e6039c9af62f9e36caed5f250578c2b30",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "ordered",
+      "sink": "streaming_validate",
+      "physical_override": null
+    },
+    {
+      "template_id": "T14",
+      "name": "physical_repartition",
+      "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem",
+      "sql_sha256": "ac9b44dcadceed94f3b85868d433c0b26f817b1c25313159e660fca217da0268",
+      "tables": [
+        "lineitem"
+      ],
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "physical_override": {
+        "operator": "RepartitionExec",
+        "partitioning": "RoundRobinBatch",
+        "partitions_source": "target_partitions",
+        "must_observe_operator": true
+      }
+    }
+  ],
+  "operator_cells": [
+    {
+      "cell_id": "T01-sf1-m1769-n1",
+      "template_id": "T01",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T01-sf1-m1769-n2",
+      "template_id": "T01",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T01-sf1-m10240-n1",
+      "template_id": "T01",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T01-sf1-m10240-n2",
+      "template_id": "T01",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T01-sf10-m1769-n1",
+      "template_id": "T01",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T01-sf10-m1769-n2",
+      "template_id": "T01",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T01-sf10-m10240-n1",
+      "template_id": "T01",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T01-sf10-m10240-n2",
+      "template_id": "T01",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T02-sf1-m1769-n1",
+      "template_id": "T02",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T02-sf1-m1769-n2",
+      "template_id": "T02",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T02-sf1-m10240-n1",
+      "template_id": "T02",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T02-sf1-m10240-n2",
+      "template_id": "T02",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T02-sf10-m1769-n1",
+      "template_id": "T02",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T02-sf10-m1769-n2",
+      "template_id": "T02",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T02-sf10-m10240-n1",
+      "template_id": "T02",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T02-sf10-m10240-n2",
+      "template_id": "T02",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T03-sf1-m1769-n1",
+      "template_id": "T03",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T03-sf1-m1769-n2",
+      "template_id": "T03",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T03-sf1-m10240-n1",
+      "template_id": "T03",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T03-sf1-m10240-n2",
+      "template_id": "T03",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T03-sf10-m1769-n1",
+      "template_id": "T03",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T03-sf10-m1769-n2",
+      "template_id": "T03",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T03-sf10-m10240-n1",
+      "template_id": "T03",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T03-sf10-m10240-n2",
+      "template_id": "T03",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T04-sf1-m1769-n1",
+      "template_id": "T04",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T04-sf1-m1769-n2",
+      "template_id": "T04",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T04-sf1-m10240-n1",
+      "template_id": "T04",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T04-sf1-m10240-n2",
+      "template_id": "T04",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T04-sf10-m1769-n1",
+      "template_id": "T04",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T04-sf10-m1769-n2",
+      "template_id": "T04",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T04-sf10-m10240-n1",
+      "template_id": "T04",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T04-sf10-m10240-n2",
+      "template_id": "T04",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T05-sf1-m1769-n1",
+      "template_id": "T05",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T05-sf1-m1769-n2",
+      "template_id": "T05",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T05-sf1-m10240-n1",
+      "template_id": "T05",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T05-sf1-m10240-n2",
+      "template_id": "T05",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T05-sf10-m1769-n1",
+      "template_id": "T05",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T05-sf10-m1769-n2",
+      "template_id": "T05",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T05-sf10-m10240-n1",
+      "template_id": "T05",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T05-sf10-m10240-n2",
+      "template_id": "T05",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T06-sf1-m1769-n1",
+      "template_id": "T06",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T06-sf1-m1769-n2",
+      "template_id": "T06",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T06-sf1-m10240-n1",
+      "template_id": "T06",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T06-sf1-m10240-n2",
+      "template_id": "T06",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T06-sf10-m1769-n1",
+      "template_id": "T06",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T06-sf10-m1769-n2",
+      "template_id": "T06",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T06-sf10-m10240-n1",
+      "template_id": "T06",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T06-sf10-m10240-n2",
+      "template_id": "T06",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T07-sf1-m1769-n1",
+      "template_id": "T07",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T07-sf1-m1769-n2",
+      "template_id": "T07",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T07-sf1-m10240-n1",
+      "template_id": "T07",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T07-sf1-m10240-n2",
+      "template_id": "T07",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T07-sf10-m1769-n1",
+      "template_id": "T07",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T07-sf10-m1769-n2",
+      "template_id": "T07",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T07-sf10-m10240-n1",
+      "template_id": "T07",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T07-sf10-m10240-n2",
+      "template_id": "T07",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T08-sf1-m1769-n1",
+      "template_id": "T08",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T08-sf1-m1769-n2",
+      "template_id": "T08",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T08-sf1-m10240-n1",
+      "template_id": "T08",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T08-sf1-m10240-n2",
+      "template_id": "T08",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T08-sf10-m1769-n1",
+      "template_id": "T08",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T08-sf10-m1769-n2",
+      "template_id": "T08",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T08-sf10-m10240-n1",
+      "template_id": "T08",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T08-sf10-m10240-n2",
+      "template_id": "T08",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T09-sf1-m1769-n1",
+      "template_id": "T09",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T09-sf1-m1769-n2",
+      "template_id": "T09",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T09-sf1-m10240-n1",
+      "template_id": "T09",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T09-sf1-m10240-n2",
+      "template_id": "T09",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T09-sf10-m1769-n1",
+      "template_id": "T09",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T09-sf10-m1769-n2",
+      "template_id": "T09",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T09-sf10-m10240-n1",
+      "template_id": "T09",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T09-sf10-m10240-n2",
+      "template_id": "T09",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T10-sf1-m1769-n1",
+      "template_id": "T10",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T10-sf1-m1769-n2",
+      "template_id": "T10",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T10-sf1-m10240-n1",
+      "template_id": "T10",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T10-sf1-m10240-n2",
+      "template_id": "T10",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T10-sf10-m1769-n1",
+      "template_id": "T10",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T10-sf10-m1769-n2",
+      "template_id": "T10",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T10-sf10-m10240-n1",
+      "template_id": "T10",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T10-sf10-m10240-n2",
+      "template_id": "T10",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T11-sf1-m1769-n1",
+      "template_id": "T11",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T11-sf1-m1769-n2",
+      "template_id": "T11",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T11-sf1-m10240-n1",
+      "template_id": "T11",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T11-sf1-m10240-n2",
+      "template_id": "T11",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T11-sf10-m1769-n1",
+      "template_id": "T11",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T11-sf10-m1769-n2",
+      "template_id": "T11",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T11-sf10-m10240-n1",
+      "template_id": "T11",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T11-sf10-m10240-n2",
+      "template_id": "T11",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T12-sf1-m1769-n1",
+      "template_id": "T12",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T12-sf1-m1769-n2",
+      "template_id": "T12",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T12-sf1-m10240-n1",
+      "template_id": "T12",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T12-sf1-m10240-n2",
+      "template_id": "T12",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T12-sf10-m1769-n1",
+      "template_id": "T12",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T12-sf10-m1769-n2",
+      "template_id": "T12",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T12-sf10-m10240-n1",
+      "template_id": "T12",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T12-sf10-m10240-n2",
+      "template_id": "T12",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T13-sf1-m1769-n1",
+      "template_id": "T13",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T13-sf1-m1769-n2",
+      "template_id": "T13",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T13-sf1-m10240-n1",
+      "template_id": "T13",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T13-sf1-m10240-n2",
+      "template_id": "T13",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T13-sf10-m1769-n1",
+      "template_id": "T13",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T13-sf10-m1769-n2",
+      "template_id": "T13",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T13-sf10-m10240-n1",
+      "template_id": "T13",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T13-sf10-m10240-n2",
+      "template_id": "T13",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T14-sf1-m1769-n1",
+      "template_id": "T14",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T14-sf1-m1769-n2",
+      "template_id": "T14",
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T14-sf1-m10240-n1",
+      "template_id": "T14",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T14-sf1-m10240-n2",
+      "template_id": "T14",
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T14-sf10-m1769-n1",
+      "template_id": "T14",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T14-sf10-m1769-n2",
+      "template_id": "T14",
+      "scale_factor": 10,
+      "memory_mb": 1769,
+      "target_partitions": 2
+    },
+    {
+      "cell_id": "T14-sf10-m10240-n1",
+      "template_id": "T14",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 1
+    },
+    {
+      "cell_id": "T14-sf10-m10240-n2",
+      "template_id": "T14",
+      "scale_factor": 10,
+      "memory_mb": 10240,
+      "target_partitions": 2
+    }
+  ],
+  "output_cells": [
+    {
+      "cell_id": "Wipc-1000-m1769",
+      "format": "ipc",
+      "row_count": 1000,
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+      "compression": "none",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wipc-1000-m10240",
+      "format": "ipc",
+      "row_count": 1000,
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+      "compression": "none",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wparquet-1000-m1769",
+      "format": "parquet",
+      "row_count": 1000,
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+      "compression": "snappy",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wparquet-1000-m10240",
+      "format": "parquet",
+      "row_count": 1000,
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+      "compression": "snappy",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wipc-10000-m1769",
+      "format": "ipc",
+      "row_count": 10000,
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+      "compression": "none",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wipc-10000-m10240",
+      "format": "ipc",
+      "row_count": 10000,
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+      "compression": "none",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wparquet-10000-m1769",
+      "format": "parquet",
+      "row_count": 10000,
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+      "compression": "snappy",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wparquet-10000-m10240",
+      "format": "parquet",
+      "row_count": 10000,
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+      "compression": "snappy",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wipc-100000-m1769",
+      "format": "ipc",
+      "row_count": 100000,
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+      "compression": "none",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wipc-100000-m10240",
+      "format": "ipc",
+      "row_count": 100000,
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+      "compression": "none",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wparquet-100000-m1769",
+      "format": "parquet",
+      "row_count": 100000,
+      "scale_factor": 1,
+      "memory_mb": 1769,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+      "compression": "snappy",
+      "separate_fixture_preparation": true
+    },
+    {
+      "cell_id": "Wparquet-100000-m10240",
+      "format": "parquet",
+      "row_count": 100000,
+      "scale_factor": 1,
+      "memory_mb": 10240,
+      "target_partitions": 1,
+      "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+      "compression": "snappy",
+      "separate_fixture_preparation": true
+    }
+  ],
+  "counts": {
+    "operator_templates": 14,
+    "operator_cells": 112,
+    "output_cells": 12,
+    "total_cells": 124
+  },
+  "controls": {
+    "conditioning": 2,
+    "retained": 3,
+    "attempt_cap_per_cell": 8
+  },
+  "correctness": {
+    "integer_string_date_null": "exact",
+    "float_atol": 1e-06,
+    "float_rtol": 1e-08,
+    "unordered": "multiplicity-preserving matching; hashes are probabilistic screening only",
+    "float_hash": "never rounded to claim numeric equality"
+  },
+  "catalog_sha256": "7765c17f8c3224f874a28983ff7639aca3a716c2908720ae205cf54868deea09"
+}
