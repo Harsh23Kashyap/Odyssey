@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "bytes": 64689713,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 120313869,
+    "mode": 420,
+    "mtime_ns": 1792872250049259481,
+    "nlink": 1,
+    "sha256": "7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042",
+    "uid": 501
+  },
+  "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/protocol-current-evidence.tar.gz",
+  "proofs": [
+    [
+      "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/preservation-receipt.json",
+      "a571dcddfe8154b0e61d14b0ba1cd2554c12078336ee0c8c997d8cd853667625"
+    ],
+    [
+      "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/selection-index.json",
+      "50d0df822b78401b914652ddfd0c5baa3b6668d55bf14330f3270d9fca52baaa"
+    ]
+  ],
+  "restore_locator": "restore-locator.json"
+}

@@ -1,0 +1,8 @@
+{
+  "beforeimage": "beforeimage.json",
+  "bytes": 64689713,
+  "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/protocol-current-evidence.tar.gz",
+  "restore_locator": "restore-locator.json",
+  "sha256": "7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042",
+  "status": "INTENT_DURABLE"
+}

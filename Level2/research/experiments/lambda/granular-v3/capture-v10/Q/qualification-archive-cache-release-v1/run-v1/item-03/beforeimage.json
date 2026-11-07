@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "bytes": 78088163,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 115648676,
+    "mode": 420,
+    "mtime_ns": 1792524179264991425,
+    "nlink": 1,
+    "sha256": "2694f269c13f8b9e8483050928b62c1933a7b39152e4b7bc30743938daa14b01",
+    "uid": 501
+  },
+  "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/output/x86-tcg-20261020T191811Z.tar.gz",
+  "proofs": [
+    [
+      "evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v2/archive-receipt.json",
+      "6b2b8a397370cab2b728a149252fc3b023cba0a894fcee8ee751c5e486f998e7"
+    ],
+    [
+      "evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v2/archive-verification.json",
+      "a3ac1e75ec456b4dedd8e8a0936bced284e9bc71e6dd00bde85df7d7ee9e073a"
+    ]
+  ],
+  "restore_locator": "restore-locator.json"
+}

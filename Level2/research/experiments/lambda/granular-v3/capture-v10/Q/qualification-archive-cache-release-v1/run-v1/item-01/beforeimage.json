@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "bytes": 90007993,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 127751200,
+    "mode": 420,
+    "mtime_ns": 1793212451161031121,
+    "nlink": 1,
+    "sha256": "8d44975349c701b17da3c29cbd124c5e0f2c96b21e9ea0d896d7ab25d04cc96e",
+    "uid": 501
+  },
+  "path": "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/source.tar.gz",
+  "proofs": [
+    [
+      "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/source-bundle-s3-receipt.json",
+      "057cc463ece372f1f21f9baf757f7d3f04af01a96f57a85624645789b501f0c2"
+    ],
+    [
+      "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/archive-local-verification.json",
+      "eb8fe8d28e50196f3b8239882651554ec3eef06bfc1e477ea570337a60ad88bd"
+    ],
+    [
+      "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json",
+      "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2"
+    ]
+  ],
+  "restore_locator": "restore-locator.json"
+}

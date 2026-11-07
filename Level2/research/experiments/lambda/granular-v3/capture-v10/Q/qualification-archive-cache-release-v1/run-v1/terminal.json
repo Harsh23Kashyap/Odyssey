@@ -1,0 +1,11 @@
+{
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "free_bytes_after": 51857547264,
+  "minimum_free_bytes": 51539607552,
+  "query_invoked": false,
+  "release_bytes": 307546066,
+  "reserve_access": false,
+  "status": "RELEASED_FOUR_LOCAL_ARCHIVE_COPIES"
+}

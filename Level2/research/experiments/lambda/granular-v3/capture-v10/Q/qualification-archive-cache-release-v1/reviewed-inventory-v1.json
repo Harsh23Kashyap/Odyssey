@@ -1,0 +1,182 @@
+{
+  "build_manifest_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+  },
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "execute_authorized": false,
+  "item_count": 4,
+  "items": [
+    {
+      "bytes": 90007993,
+      "kind": "output-source-bundle",
+      "local_identity": {
+        "bytes": 90007993,
+        "device": 16777231,
+        "gid": 20,
+        "inode": 127751200,
+        "mode": 420,
+        "mtime_ns": 1793212451161031121,
+        "nlink": 1,
+        "sha256": "8d44975349c701b17da3c29cbd124c5e0f2c96b21e9ea0d896d7ab25d04cc96e",
+        "uid": 501
+      },
+      "path": "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/source.tar.gz",
+      "proofs": [
+        [
+          "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/source-bundle-s3-receipt.json",
+          "057cc463ece372f1f21f9baf757f7d3f04af01a96f57a85624645789b501f0c2"
+        ],
+        [
+          "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/archive-local-verification.json",
+          "eb8fe8d28e50196f3b8239882651554ec3eef06bfc1e477ea570337a60ad88bd"
+        ],
+        [
+          "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json",
+          "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2"
+        ]
+      ],
+      "restore": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 90007993,
+        "etag": "\"90050fa92af120a239e4ed4b328d65fc\"",
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/local-cache/objects/8d44975349c701b17da3c29cbd124c5e0f2c96b21e9ea0d896d7ab25d04cc96e",
+        "sha256": "8d44975349c701b17da3c29cbd124c5e0f2c96b21e9ea0d896d7ab25d04cc96e",
+        "version_id": null
+      },
+      "sha256": "8d44975349c701b17da3c29cbd124c5e0f2c96b21e9ea0d896d7ab25d04cc96e"
+    },
+    {
+      "bytes": 74760197,
+      "kind": "candidate-helper-offline-protocol-fixture",
+      "local_identity": {
+        "bytes": 74760197,
+        "device": 16777231,
+        "gid": 20,
+        "inode": 115728457,
+        "mode": 384,
+        "mtime_ns": 1792527468139756487,
+        "nlink": 1,
+        "sha256": "6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f",
+        "uid": 501
+      },
+      "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/run-001-output/candidate-helper-v3-e85f8ac6-9555-4ee1-8389-7d4071221189.tar.gz",
+      "proofs": [
+        [
+          "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/archive-v3-upload-v1/archive-receipt.json",
+          "a2a81dac36c256bbbe3815af9fdb011927c6a703063b06a92641c637da4b07f0"
+        ],
+        [
+          "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/archive-v3-upload-v1/archive-verification.json",
+          "85ccf2f5237966dc7238d6455b5c6e034f71582c6458ee18d4cfe04b035097e9"
+        ],
+        [
+          "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/run-001-output/candidate-helper-v3-e85f8ac6-9555-4ee1-8389-7d4071221189.receipt.json",
+          "639035aca1df1e15c845f288d05947768d92e28e67c260e8d467de9f2bffde43"
+        ]
+      ],
+      "restore": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 74760197,
+        "etag": null,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/candidate-helper-retest-x86-v3/run-001/6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f/run-evidence/6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f/guest-results.tar.gz",
+        "sha256": "6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f",
+        "version_id": null
+      },
+      "sha256": "6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f"
+    },
+    {
+      "bytes": 78088163,
+      "kind": "offline-x86-tcg-run003-evidence",
+      "local_identity": {
+        "bytes": 78088163,
+        "device": 16777231,
+        "gid": 20,
+        "inode": 115648676,
+        "mode": 420,
+        "mtime_ns": 1792524179264991425,
+        "nlink": 1,
+        "sha256": "2694f269c13f8b9e8483050928b62c1933a7b39152e4b7bc30743938daa14b01",
+        "uid": 501
+      },
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/output/x86-tcg-20261020T191811Z.tar.gz",
+      "proofs": [
+        [
+          "evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v2/archive-receipt.json",
+          "6b2b8a397370cab2b728a149252fc3b023cba0a894fcee8ee751c5e486f998e7"
+        ],
+        [
+          "evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v2/archive-verification.json",
+          "a3ac1e75ec456b4dedd8e8a0936bced284e9bc71e6dd00bde85df7d7ee9e073a"
+        ]
+      ],
+      "restore": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 78088163,
+        "etag": null,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/run-003/2694f269c13f8b9e8483050928b62c1933a7b39152e4b7bc30743938daa14b01/2694f269c13f8b9e8483050928b62c1933a7b39152e4b7bc30743938daa14b01/guest-results.tar.gz",
+        "sha256": "2694f269c13f8b9e8483050928b62c1933a7b39152e4b7bc30743938daa14b01",
+        "version_id": null
+      },
+      "sha256": "2694f269c13f8b9e8483050928b62c1933a7b39152e4b7bc30743938daa14b01"
+    },
+    {
+      "bytes": 64689713,
+      "kind": "protocol-current-offline-preservation",
+      "local_identity": {
+        "bytes": 64689713,
+        "device": 16777231,
+        "gid": 20,
+        "inode": 120313869,
+        "mode": 420,
+        "mtime_ns": 1792872250049259481,
+        "nlink": 1,
+        "sha256": "7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042",
+        "uid": 501
+      },
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/protocol-current-evidence.tar.gz",
+      "proofs": [
+        [
+          "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/preservation-receipt.json",
+          "a571dcddfe8154b0e61d14b0ba1cd2554c12078336ee0c8c997d8cd853667625"
+        ],
+        [
+          "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/protocol-preservation-v1/selection-index.json",
+          "50d0df822b78401b914652ddfd0c5baa3b6668d55bf14330f3270d9fca52baaa"
+        ]
+      ],
+      "restore": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 64689713,
+        "etag": null,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/protocol-current-v1/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da/preservation-v1/7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042/protocol-current-evidence.tar.gz",
+        "sha256": "7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042",
+        "version_id": null
+      },
+      "sha256": "7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042"
+    }
+  ],
+  "minimum_free_bytes": 51539607552,
+  "query_invoked": false,
+  "release_bytes": 307546066,
+  "reserve_access": false,
+  "schema": "qualification-archive-local-release-inventory-v1",
+  "source_freeze_ref": {
+    "bytes": 15147700,
+    "path": "evidence/source/freeze.json",
+    "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+  },
+  "status": "PREFLIGHT_ONLY_NOT_RELEASED",
+  "strict_source_ref": {
+    "bytes": 21479,
+    "path": "Q/runtime99-controller-allowlist-v24/strict-source-transition-result-v1.json",
+    "sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+  }
+}

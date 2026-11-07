@@ -1,0 +1,9 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 64689713,
+  "etag": null,
+  "full_get_sha256_verified": true,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/protocol-current-v1/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da/preservation-v1/7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042/protocol-current-evidence.tar.gz",
+  "sha256": "7cbb9dbc307dca67b530dfe538e14c4bb07b6c2bbcbe86548c61c5b2dac1d042",
+  "version_id": null
+}

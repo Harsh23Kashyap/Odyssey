@@ -1,0 +1,14 @@
+{
+  "basis": "Exact historical archive identities and prior full-object S3 verification. Retain sibling freeze documents, indices, all proof receipts, current source/CAS/native/toolchain inputs. Rehydrate exact objects and verify their hashes before historical archive replay.",
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "execute_authorized": true,
+  "helper_sha256": "7869b95df37c56fa31ce2b4cba3f8263c50800f3116f9cf6dd0a7d698c219a02",
+  "inventory_sha256": "ce94a13cb447d0243f32c321cb3fdef428316e8081f4b26c449b70b85dbc1b0e",
+  "release_bytes": 307546066,
+  "reserve_access": false,
+  "schema": "qualification-archive-local-release-root-review-v1",
+  "status": "ROOT_APPROVED_EXACT_FOUR_ARCHIVE_RELEASE",
+  "strict_source_sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+}

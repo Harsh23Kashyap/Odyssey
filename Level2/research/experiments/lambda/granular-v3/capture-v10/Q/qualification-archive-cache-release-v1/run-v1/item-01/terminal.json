@@ -1,0 +1,7 @@
+{
+  "bytes": 90007993,
+  "path": "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/source.tar.gz",
+  "restore_locator": "restore-locator.json",
+  "sha256": "8d44975349c701b17da3c29cbd124c5e0f2c96b21e9ea0d896d7ab25d04cc96e",
+  "status": "RELEASED_LOCAL_ARCHIVE_COPY"
+}

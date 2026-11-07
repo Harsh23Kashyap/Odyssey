@@ -1,0 +1,7 @@
+{
+  "bytes": 74760197,
+  "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/run-001-output/candidate-helper-v3-e85f8ac6-9555-4ee1-8389-7d4071221189.tar.gz",
+  "restore_locator": "restore-locator.json",
+  "sha256": "6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f",
+  "status": "RELEASED_LOCAL_ARCHIVE_COPY"
+}

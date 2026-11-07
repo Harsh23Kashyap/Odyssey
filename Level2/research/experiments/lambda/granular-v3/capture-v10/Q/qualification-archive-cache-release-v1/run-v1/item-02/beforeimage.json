@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "bytes": 74760197,
+    "device": 16777231,
+    "gid": 20,
+    "inode": 115728457,
+    "mode": 384,
+    "mtime_ns": 1792527468139756487,
+    "nlink": 1,
+    "sha256": "6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f",
+    "uid": 501
+  },
+  "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/run-001-output/candidate-helper-v3-e85f8ac6-9555-4ee1-8389-7d4071221189.tar.gz",
+  "proofs": [
+    [
+      "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/archive-v3-upload-v1/archive-receipt.json",
+      "a2a81dac36c256bbbe3815af9fdb011927c6a703063b06a92641c637da4b07f0"
+    ],
+    [
+      "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/archive-v3-upload-v1/archive-verification.json",
+      "85ccf2f5237966dc7238d6455b5c6e034f71582c6458ee18d4cfe04b035097e9"
+    ],
+    [
+      "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/run-001-output/candidate-helper-v3-e85f8ac6-9555-4ee1-8389-7d4071221189.receipt.json",
+      "639035aca1df1e15c845f288d05947768d92e28e67c260e8d467de9f2bffde43"
+    ]
+  ],
+  "restore_locator": "restore-locator.json"
+}

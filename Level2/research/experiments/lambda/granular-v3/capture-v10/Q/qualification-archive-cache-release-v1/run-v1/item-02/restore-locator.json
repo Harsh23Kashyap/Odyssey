@@ -1,0 +1,9 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 74760197,
+  "etag": null,
+  "full_get_sha256_verified": true,
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/candidate-helper-retest-x86-v3/run-001/6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f/run-evidence/6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f/guest-results.tar.gz",
+  "sha256": "6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f",
+  "version_id": null
+}
