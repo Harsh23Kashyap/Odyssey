@@ -4,16 +4,17 @@
 
 ### Current state — 7 November 2026
 
-Observed 2026-11-07T10:07:55.491092+00:00. Granular v3 remains active and incomplete. Readiness is 40/40. Native runtime is 99a0/2731 (worker ABB, layer EBA); controller C0C072 is unchanged.
+Observed 2026-11-07T11:23:49.034595+00:00. Granular v3 is active and incomplete. Readiness is 40/40; native runtime99/2731 and controller C0C072 remain unchanged.
 
-Calibration has 357 dispatches, 355 outcomes and 2 resolutions. The last run settled 50 new attempts, then paused at cache maintenance. Ordinary cache validation passed; a normal resume is active. Counts are not project-completion percentages.
+Calibration has 398 dispatches, 395 outcomes and 2 resolutions; the normal controller is running. Counts are not project-completion percentages.
 
-Both W functions are published at version 1 (1,769 and 10,240 MB), independently verified Active with matching code/configuration/tags. Strict W validation and real local T112 role derivation passed. Current role packages remain uninstalled; no auxiliary queries were invoked.
+Both W functions are published at version 1; strict W and local T112 packages passed validation but canonical role pointers remain unchanged. Frozen v8 has 14 source/test rows and two independent 117-test passes. It is not installed: a reviewed source/native continuity successor and archive closure are still needed.
 
-Two stress OOMs lack runtimeDone; full platform completeness remains false. Real Lambda/join/Parquet examples are linked below. No granular model is fitted. Remaining: qualification, auxiliary capture, discovery, models/predictions, confirmation, sealed reserve capture, archive/replay/report and scoped cleanup. The reserve remains unopened.
+The debug archive passed full S3 readback. Its failed print suffix is preserved; independent adoption and exact cache release recovered 123564032 bytes with a restoration sidecar.
 
-<!--                                                                                                                                             -->
+Remaining: calibration, qualification, auxiliary capture, discovery, models/predictions, confirmation, sealed reserve capture, archive/replay/report and scoped cleanup. No granular model is fitted. The reserve remains unopened.
 
+<!--                                                                                                                                                                  -->
 ### Current verified controller build publication
 
 Controller build publication SUCCEEDED (outer6f412c5f8fa2448eb3d65bca81973fa2, inner606b6f2b745d41348bb50c94c92f8bd1). Canonical build is8f366f6d11a95b7ab385b666b34954522064a008e1c57824908ca82d07f5936b, bound to actual sourcefreeze f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6. The exact previous49420951 build is retained in build history and its prior S3 closure remains intact. All5 native artifact bodies matched their actualSHA identities;3ELFs matched64-bit little-endian x86-64. This is metadata publication from immutable native parent2731, not native recompilation or fresh scientific admission. Build gate points to [actual publication receipt](capture-v10/evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json).
@@ -136649,6 +136650,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 0faf50a39cd4413b93079e4bb192699c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0faf50a39cd4413b93079e4bb192699c/terminal.json) |
 | ea0669c561c64b82a321625ab40b0a5c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea0669c561c64b82a321625ab40b0a5c/terminal.json) |
 | eece83e4107f494e872cb88a86de47e5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/eece83e4107f494e872cb88a86de47e5/terminal.json) |
+| ff7a4b0d63784d7eb0bc891c48bbba8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff7a4b0d63784d7eb0bc891c48bbba8f/terminal.json) |
+| 1b010e45a85b432eb4cc2b60a0a39ede | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1b010e45a85b432eb4cc2b60a0a39ede/terminal.json) |
+| 0452303c92444056bf76c844cddcfdcd | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0452303c92444056bf76c844cddcfdcd/terminal.json) |
+| 046cc9ec40b743eaba56563239b97452 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/046cc9ec40b743eaba56563239b97452/terminal.json) |
+| 1e8516d5e7c249a6864a58c8c99f3f32 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1e8516d5e7c249a6864a58c8c99f3f32/terminal.json) |
+| 0b6a1d09261c4fc38927678c4e59ec8e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0b6a1d09261c4fc38927678c4e59ec8e/terminal.json) |
+| 7f4155c6e5c6453981bb4e8747ff1e45 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7f4155c6e5c6453981bb4e8747ff1e45/terminal.json) |
+| ecf504fdf2404f8d84b07ef970fdf6a3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ecf504fdf2404f8d84b07ef970fdf6a3/terminal.json) |
+| c988ba68eaff41c9be6fd0f87e8c9deb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c988ba68eaff41c9be6fd0f87e8c9deb/terminal.json) |
+| 1f079cb650424778826ba4f5abbfe6b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f079cb650424778826ba4f5abbfe6b3/terminal.json) |
+| 01fe2b4540ba43d38105c750c443092e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/01fe2b4540ba43d38105c750c443092e/terminal.json) |
+| 43346e9e148844ff903afd6d8ad16b17 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43346e9e148844ff903afd6d8ad16b17/terminal.json) |
+| adbb7403a67549f2a594ccf7e95724bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/adbb7403a67549f2a594ccf7e95724bb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -580586,6 +580600,368 @@ python3 -B -
 [Machine receipt](capture-v10/evidence/actions/eece83e4107f494e872cb88a86de47e5/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · ff7a4b0d63784d7eb0bc891c48bbba8f</summary>
+
+**Why:** Publish byte-identical sidecar copy under Q instead of force-adding ignored evidence; finish scoped storage and journal commits and push
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:14:18.903139+00:00 · **UTC completion:** 2026-11-07T11:14:23.904727+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ff7a4b0d63784d7eb0bc891c48bbba8f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1b010e45a85b432eb4cc2b60a0a39ede</summary>
+
+**Why:** Copy root-approved v3 fault binding producer and tests into the separate v8 staged source tree
+
+**Command:**
+
+~~~sh
+python -c 'import pathlib,hashlib,shutil; q=pathlib.Path("Q/t7-w-output-role-operator-map-integration-v8"); pairs=[(q/"fault_capture_binding_producer_v3.py",q/"staged/python/fault_capture_binding_producer_v3.py","dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f"),(q/"test_fault_capture_binding_producer_v3.py",q/"staged/tests/test_fault_capture_binding_producer_v3.py","7b244e68fc149726a3c06d1e58c1f897914a22a02d3babcdcc2e799a09a68c8a")]; [( (_ for _ in ()).throw(ValueError("V3_INPUT_HASH_MISMATCH")) if hashlib.sha256(src.read_bytes()).hexdigest()!=expected else None, (_ for _ in ()).throw(FileExistsError(str(dst))) if dst.exists() else shutil.copy2(src,dst)) for src,dst,expected in pairs]; print("copied",[(dst.as_posix(),dst.stat().st_size,hashlib.sha256(dst.read_bytes()).hexdigest()) for _,dst,_ in pairs])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:14:56.746189+00:00 · **UTC completion:** 2026-11-07T11:14:56.777328+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1b010e45a85b432eb4cc2b60a0a39ede/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0452303c92444056bf76c844cddcfdcd</summary>
+
+**Why:** Run complete v8 staged suite after approved expected-fault capture binding integration
+
+**Command:**
+
+~~~sh
+env PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Level2/research/experiments/lambda/granular-v3/capture-v10/Q/t7-w-output-role-operator-map-integration-v8/staged/python:Level2/research/experiments/lambda/granular-v3/capture-v10/python python -m unittest discover -s Level2/research/experiments/lambda/granular-v3/capture-v10/Q/t7-w-output-role-operator-map-integration-v8/staged/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:17:25.608138+00:00 · **UTC completion:** 2026-11-07T11:17:25.758915+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Level2/research/experiments/lambda/granular-v3/capture-v10/Q/t7-w-output-role-operator-map-integration-v8/staged/python:Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'python', '-m', 'unittest', 'discover', '-s', 'Level2/research/experiments/lambda/granular-v3/capture-v10/Q/t7-w-output-role-operator-map-integration-v8/staged/tests', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0452303c92444056bf76c844cddcfdcd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 046cc9ec40b743eaba56563239b97452</summary>
+
+**Why:** Run complete v8 staged suite from capture root after approved expected-fault capture binding integration
+
+**Command:**
+
+~~~sh
+env PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:python python -m unittest discover -s Q/t7-w-output-role-operator-map-operator-map-integration-v8/staged/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:17:38.601266+00:00 · **UTC completion:** 2026-11-07T11:17:38.747573+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:python', 'python', '-m', 'unittest', 'discover', '-s', 'Q/t7-w-output-role-operator-map-operator-map-integration-v8/staged/tests', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/046cc9ec40b743eaba56563239b97452/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 1e8516d5e7c249a6864a58c8c99f3f32</summary>
+
+**Why:** Run complete v8 staged suite from capture root after approved expected-fault capture binding integration
+
+**Command:**
+
+~~~sh
+env PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:python python -m unittest discover -s Q/t7-w-output-role-operator-map-integration-v8/staged/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:17:48.683735+00:00 · **UTC completion:** 2026-11-07T11:17:51.862409+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:python', 'python', '-m', 'unittest', 'discover', '-s', 'Q/t7-w-output-role-operator-map-integration-v8/staged/tests', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/1e8516d5e7c249a6864a58c8c99f3f32/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0b6a1d09261c4fc38927678c4e59ec8e</summary>
+
+**Why:** Read-only compare staged V8 source/test bytes against immutable runtime99 parent rows to map exact successor patch set
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib,pathlib; root=pathlib.Path("."); f=json.loads((root/"evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084").read_bytes()); rows={r["path"]:r for r in f["artifacts"]}; stage=root/"Q/t7-w-output-role-operator-map-integration-v8/staged"; changed=[]; 
+for p in sorted(stage.rglob("*")):
+ if p.is_file():
+  rel=p.relative_to(stage).as_posix(); raw=p.read_bytes(); sha=hashlib.sha256(raw).hexdigest(); old=rows.get(rel); oldid=None if old is None else (old["bytes"],old["sha256"])
+  if oldid!=(len(raw),sha): changed.append({"path":rel,"before":oldid,"after":{"bytes":len(raw),"sha256":sha}})
+print(json.dumps({"parent_sha256":hashlib.sha256((root/"evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084").read_bytes()).hexdigest(),"changed_staged_paths":changed},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:18:09.086003+00:00 · **UTC completion:** 2026-11-07T11:18:09.151536+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0b6a1d09261c4fc38927678c4e59ec8e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7f4155c6e5c6453981bb4e8747ff1e45</summary>
+
+**Why:** Rerun complete v8 staged suite after correcting test stubs and isolating exact controller module origin
+
+**Command:**
+
+~~~sh
+env PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final2 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:python python -m unittest discover -s Q/t7-w-output-role-operator-map-integration-v8/staged/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:19:01.500108+00:00 · **UTC completion:** 2026-11-07T11:19:05.241079+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7f4155c6e5c6453981bb4e8747ff1e45/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ecf504fdf2404f8d84b07ef970fdf6a3</summary>
+
+**Why:** Independently verify complete staged v8 controller integration suite after reviewing exact-cohort producer and test-cache isolation changes
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:Q/t7-w-output-role-operator-map-integration-v8/staged/tests:python python -B -m unittest discover -s Q/t7-w-output-role-operator-map-integration-v8/staged/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:19:50.047433+00:00 · **UTC completion:** 2026-11-07T11:19:53.380169+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ecf504fdf2404f8d84b07ef970fdf6a3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c988ba68eaff41c9be6fd0f87e8c9deb</summary>
+
+**Why:** Create final v8 isolated source candidate manifest from frozen stage bytes and successful test receipts
+
+**Command:**
+
+~~~sh
+python Q/t7-w-output-role-operator-map-integration-v8/prepare_source_candidate_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:20:37.145802+00:00 · **UTC completion:** 2026-11-07T11:20:37.178098+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c988ba68eaff41c9be6fd0f87e8c9deb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1f079cb650424778826ba4f5abbfe6b3</summary>
+
+**Why:** Refresh v8 source candidate with independent full-suite receipt references
+
+**Command:**
+
+~~~sh
+python Q/t7-w-output-role-operator-map-integration-v8/prepare_source_candidate_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:21:08.191498+00:00 · **UTC completion:** 2026-11-07T11:21:08.222129+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1f079cb650424778826ba4f5abbfe6b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 01fe2b4540ba43d38105c750c443092e</summary>
+
+**Why:** Root-verify all fourteen frozen v8 candidate rows, unchanged canonical baselines and both complete 117-test receipts before successor transition planning
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:21:58.351123+00:00 · **UTC completion:** 2026-11-07T11:21:58.380725+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/01fe2b4540ba43d38105c750c443092e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 43346e9e148844ff903afd6d8ad16b17</summary>
+
+**Why:** Refresh canonical journal opening with verified v8, storage release and current calibration state; preserve fixed-size prior panel bytes
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:23:48.865897+00:00 · **UTC completion:** 2026-11-07T11:23:49.069667+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/43346e9e148844ff903afd6d8ad16b17/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · adbb7403a67549f2a594ccf7e95724bb</summary>
+
+**Why:** Preserve exact v8 complete-suite and root-review receipts beside the immutable fourteen-file source candidate for publication
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T11:24:28.847988+00:00 · **UTC completion:** 2026-11-07T11:24:28.875534+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/adbb7403a67549f2a594ccf7e95724bb/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -587471,3 +587847,12 @@ Exact local release action f80d969167824946b8c300393219fb78 rechecked the archiv
 Evidence: capture-v10/Q/debug-executables-retention-v1/full-readback-adoption-v1.json and local-release-v1/receipt-v1.json; sidecar evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz.remote-retention-v1.json. Exact command receipt copies are under publication-receipts-v1. Calibration continues under the unchanged approved controller.
 
 The timestamped calibration projection in capture-v10/Q/calibration-target-estimate-20261107/projection-v1.json found 21 of 48 cells complete for the current generation, targeting two conditioning and three retained successes per cell. Its conditional minimum was 131 further eligible successes, or 130 new invocations if the already charged pending attempt supplied one. This is a calibration-only snapshot, not an overall project percentage or dispatch plan. All incomplete cells had sufficient effective per-cell cap slots in that snapshot.
+
+
+### Frozen v8 integration verified, pending source transition
+
+The immutable candidate capture-v10/Q/t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json is 17416 bytes, SHA256 3cccc61dce575b2717a3d29b42a254de802acadc383246916c439aab6035eb43. All fourteen candidate and canonical-before rows were rehashed by root action 01fe2b4540ba43d38105c750c443092e. Complete staged and independent suites each passed 117 tests (7f4155c6e5c6453981bb4e8747ff1e45 and ecf504fdf2404f8d84b07ef970fdf6a3). Earlier harness failures remain preserved.
+
+The qualification path source-pins the binding producer, requires the exact sixteen configured fault attempts to form the current cohort, derives and prevalidates their actual request/index/timing/platform evidence, and returns all consumed references as qualification outputs. It cannot qualify the presently absent live fault ledger. The synthetic fixture exercises the real pinned evaluator without claiming cloud execution.
+
+Canonical source is unchanged. Existing runtime99 transition rules do not admit the new Python paths; a separately reviewed successor contract, metadata-only build rekey and source closure are being prepared. Native worker/source identities and all budgets stay unchanged. No new deployment or reserve access follows from these local tests.

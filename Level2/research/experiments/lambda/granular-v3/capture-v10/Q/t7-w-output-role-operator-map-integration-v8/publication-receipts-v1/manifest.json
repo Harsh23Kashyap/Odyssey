@@ -1,0 +1,77 @@
+{
+  "schema": "exact-v8-source-verification-publication-v1",
+  "files": [
+    {
+      "original_path": "evidence/actions/7f4155c6e5c6453981bb4e8747ff1e45/started.json",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/7f4155c6e5c6453981bb4e8747ff1e45/started.json",
+      "bytes": 793,
+      "sha256": "1fecf6a6ff0419904e72759d0f11be99f5957c915564b073d7f58e8ce47548b1"
+    },
+    {
+      "original_path": "evidence/actions/7f4155c6e5c6453981bb4e8747ff1e45/terminal.json",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/7f4155c6e5c6453981bb4e8747ff1e45/terminal.json",
+      "bytes": 917,
+      "sha256": "2b0a215a688e767a91cb38cf647cf5e2992dac11610a39b7b8d71ee0e4dbbad4"
+    },
+    {
+      "original_path": "evidence/actions/7f4155c6e5c6453981bb4e8747ff1e45/command.stderr.log",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/7f4155c6e5c6453981bb4e8747ff1e45/command.stderr.log",
+      "bytes": 19580,
+      "sha256": "8760915d68ea501c28fd8f93e105aade6fd22f670cfb30e15b4b7ec655ff3c34"
+    },
+    {
+      "original_path": "evidence/actions/7f4155c6e5c6453981bb4e8747ff1e45/command.stdout.log",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/7f4155c6e5c6453981bb4e8747ff1e45/command.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evidence/actions/ecf504fdf2404f8d84b07ef970fdf6a3/started.json",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/ecf504fdf2404f8d84b07ef970fdf6a3/started.json",
+      "bytes": 866,
+      "sha256": "14e41943d24d6806e5132f7ec95ac3aeb5ae77485920f022e600fda16eb8f09b"
+    },
+    {
+      "original_path": "evidence/actions/ecf504fdf2404f8d84b07ef970fdf6a3/terminal.json",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/ecf504fdf2404f8d84b07ef970fdf6a3/terminal.json",
+      "bytes": 990,
+      "sha256": "6530b18e6d5dd0ab37abcc90248b02b3dc174247e21c0781fc9fcc04f4ae48f6"
+    },
+    {
+      "original_path": "evidence/actions/ecf504fdf2404f8d84b07ef970fdf6a3/command.stderr.log",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/ecf504fdf2404f8d84b07ef970fdf6a3/command.stderr.log",
+      "bytes": 19580,
+      "sha256": "3d450a453d708d5c59e26ffd86cb58b5f88c5aa170bd0117ab9ef609e7fa86f2"
+    },
+    {
+      "original_path": "evidence/actions/ecf504fdf2404f8d84b07ef970fdf6a3/command.stdout.log",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/ecf504fdf2404f8d84b07ef970fdf6a3/command.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evidence/actions/01fe2b4540ba43d38105c750c443092e/started.json",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/01fe2b4540ba43d38105c750c443092e/started.json",
+      "bytes": 544,
+      "sha256": "6db5c949608f865081e0e19f1d723accfc06090bc8e18730cdbbe48a9e0cc872"
+    },
+    {
+      "original_path": "evidence/actions/01fe2b4540ba43d38105c750c443092e/terminal.json",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/01fe2b4540ba43d38105c750c443092e/terminal.json",
+      "bytes": 666,
+      "sha256": "de3f71a1bf031ba357c47d69e1db2b6e7db1dbfa4797bba28512fdcf611c171b"
+    },
+    {
+      "original_path": "evidence/actions/01fe2b4540ba43d38105c750c443092e/command.stderr.log",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/01fe2b4540ba43d38105c750c443092e/command.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "evidence/actions/01fe2b4540ba43d38105c750c443092e/command.stdout.log",
+      "published_path": "Q/t7-w-output-role-operator-map-integration-v8/publication-receipts-v1/01fe2b4540ba43d38105c750c443092e/command.stdout.log",
+      "bytes": 72,
+      "sha256": "1e1b189f2d51342ddea6bdf7ba3fbdf6328a1da07b6af7c5cbbbd342ed2f2c49"
+    }
+  ]
+}

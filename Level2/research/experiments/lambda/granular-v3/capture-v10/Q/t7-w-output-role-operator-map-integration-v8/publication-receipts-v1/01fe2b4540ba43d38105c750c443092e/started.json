@@ -1,0 +1,15 @@
+{
+  "action_id": "01fe2b4540ba43d38105c750c443092e",
+  "argv": [
+    "python3",
+    "-B",
+    "-"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794050518351123000,
+  "status": "STARTED",
+  "why": "Root-verify all fourteen frozen v8 candidate rows, unchanged canonical baselines and both complete 117-test receipts before successor transition planning"
+}

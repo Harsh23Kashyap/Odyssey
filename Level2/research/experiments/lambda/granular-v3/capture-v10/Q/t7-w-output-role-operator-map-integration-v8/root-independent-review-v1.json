@@ -1,0 +1,39 @@
+{
+  "schema": "root-v8-controller-source-review-v1",
+  "status": "FOURTEEN_CANDIDATE_ROWS_AND_BOTH_117_TEST_SUITES_VERIFIED_NOT_INSTALLED",
+  "manifest": {
+    "path": "Q/t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json",
+    "bytes": 17416,
+    "sha256": "3cccc61dce575b2717a3d29b42a254de802acadc383246916c439aab6035eb43"
+  },
+  "file_rows_verified": 14,
+  "test_evidence": [
+    {
+      "action_id": "7f4155c6e5c6453981bb4e8747ff1e45",
+      "terminal_sha256": "2b0a215a688e767a91cb38cf647cf5e2992dac11610a39b7b8d71ee0e4dbbad4",
+      "stderr_sha256": "8760915d68ea501c28fd8f93e105aade6fd22f670cfb30e15b4b7ec655ff3c34",
+      "tests": 117
+    },
+    {
+      "action_id": "ecf504fdf2404f8d84b07ef970fdf6a3",
+      "terminal_sha256": "6530b18e6d5dd0ab37abcc90248b02b3dc174247e21c0781fc9fcc04f4ae48f6",
+      "stderr_sha256": "3d450a453d708d5c59e26ffd86cb58b5f88c5aa170bd0117ab9ef609e7fa86f2",
+      "tests": 117
+    }
+  ],
+  "reviewed_behavior": [
+    "actual schema3 platform index and terminal result fields",
+    "exact configured sixteen fault attempts in current deployment cohort only",
+    "full pinned evaluator validates real referenced bytes before immutable binding publication",
+    "source-pinned helper and consumed-reference closure in qualification outputs",
+    "expected stress failures remain excluded from scientific samples with platform incompleteness explicit"
+  ],
+  "canonical_source_changed": false,
+  "campaign_admission": false,
+  "actual_fault_capture_available": false,
+  "remaining": [
+    "review successor source/native continuity contract",
+    "quiescent coordinated installation and source freeze",
+    "ordinary full campaign qualification"
+  ]
+}

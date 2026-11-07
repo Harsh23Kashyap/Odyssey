@@ -1,0 +1,23 @@
+{
+  "action_id": "7f4155c6e5c6453981bb4e8747ff1e45",
+  "argv": [
+    "env",
+    "PYTHONPYCACHEPREFIX=/tmp/edinburgh-v8-pycache-final2",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:python",
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Q/t7-w-output-role-operator-map-integration-v8/staged/tests",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794050341500108000,
+  "status": "STARTED",
+  "why": "Rerun complete v8 staged suite after correcting test stubs and isolating exact controller module origin"
+}

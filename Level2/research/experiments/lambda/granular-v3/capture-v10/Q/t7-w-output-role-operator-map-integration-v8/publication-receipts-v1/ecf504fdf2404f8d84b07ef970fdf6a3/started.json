@@ -1,0 +1,25 @@
+{
+  "action_id": "ecf504fdf2404f8d84b07ef970fdf6a3",
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v8/staged/python:Q/t7-w-output-role-operator-map-integration-v8/staged/tests:python",
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Q/t7-w-output-role-operator-map-integration-v8/staged/tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794050390047433000,
+  "status": "STARTED",
+  "why": "Independently verify complete staged v8 controller integration suite after reviewing exact-cohort producer and test-cache isolation changes"
+}

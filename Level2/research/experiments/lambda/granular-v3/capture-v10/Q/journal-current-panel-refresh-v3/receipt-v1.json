@@ -1,0 +1,14 @@
+{
+  "schema": "fixed-size-journal-panel-refresh-v1",
+  "offset": 81,
+  "bytes": 1248,
+  "previous_sha256": "1a6fe82896aa4047e643dbcfec88973acffe571f95b06d95c0d7572946c21e95",
+  "current_sha256": "87999aa713a773f9379b4879d06016c41afdcfde86dfe1a8f8f338c0296bc7c9",
+  "observed_utc": "2026-11-07T11:23:49.034595+00:00",
+  "ledger_counts": {
+    "DISPATCH": 398,
+    "OUTCOME": 395,
+    "RESOLUTION": 2
+  },
+  "tail_offsets_unchanged": true
+}
