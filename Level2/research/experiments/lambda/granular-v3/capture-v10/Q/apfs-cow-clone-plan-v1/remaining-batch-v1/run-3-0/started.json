@@ -1,0 +1,12 @@
+{
+  "free_bytes_before": 52570320896,
+  "plan_sha256": "2debb94a8dad3db4cf703e3619bec5a21cb6eb356721e601cf07ac3cecf8fa95",
+  "review_sha256": "0c00a341154d93d697cb3dbe7062a620165a7b31562f996d2c408bdd573de569",
+  "schema": "apfs-cow-clone-pilot-started-v1",
+  "source_rel": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda/telemetry-allocator-diagnostic/bootstrap",
+  "started_utc_epoch_seconds": 1794018466,
+  "status": "STARTED",
+  "target_bytes": 29114328,
+  "target_rel": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/binaries/telemetry-extension",
+  "target_sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec"
+}

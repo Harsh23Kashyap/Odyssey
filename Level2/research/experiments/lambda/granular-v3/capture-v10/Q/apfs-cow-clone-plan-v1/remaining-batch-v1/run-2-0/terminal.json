@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 136344576,
+  "free_bytes_after": 52570329088,
+  "free_bytes_before": 52434014208,
+  "free_bytes_delta": 136314880,
+  "gid": 20,
+  "mode": 420,
+  "mtime_ns": 1792867139797741094,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "6fbd2fb8a2676c5fdd64bc2ea28bb4208fda82dbdf0cbc7280ef59703757d04e",
+  "source": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/docker-image.tar",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/readiness-failure-9f80/image-recovery/python-amd64-v1.tar",
+  "uid": 501
+}

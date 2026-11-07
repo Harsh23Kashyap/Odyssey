@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 29785729,
+  "free_bytes_after": 52772659200,
+  "free_bytes_before": 52742901760,
+  "free_bytes_delta": 29757440,
+  "gid": 20,
+  "mode": 420,
+  "mtime_ns": 1793057571467673820,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "source": "evidence/qualification/historical-cow-protection-closure-v1/objects/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/in-region-archive-auditor-v1/session-rotation-v1/regression-overlay-v3/repo/evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/worker.zip",
+  "uid": 501
+}

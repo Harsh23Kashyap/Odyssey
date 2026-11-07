@@ -1,0 +1,12 @@
+{
+  "free_bytes_before": 52434014208,
+  "plan_sha256": "2debb94a8dad3db4cf703e3619bec5a21cb6eb356721e601cf07ac3cecf8fa95",
+  "review_sha256": "469d415d87e27193bbf4e0b8b08a8c727d8ef9b92efcc2d26bda93f1052737c2",
+  "schema": "apfs-cow-clone-pilot-started-v1",
+  "source_rel": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/docker-image.tar",
+  "started_utc_epoch_seconds": 1794018466,
+  "status": "STARTED",
+  "target_bytes": 136344576,
+  "target_rel": "evidence/qualification/readiness-failure-9f80/image-recovery/python-amd64-v1.tar",
+  "target_sha256": "6fbd2fb8a2676c5fdd64bc2ea28bb4208fda82dbdf0cbc7280ef59703757d04e"
+}

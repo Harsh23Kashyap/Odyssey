@@ -1,0 +1,11 @@
+{
+  "evidence_eviction_authorized": false,
+  "maximum_targets": 1,
+  "plan_sha256": "2debb94a8dad3db4cf703e3619bec5a21cb6eb356721e601cf07ac3cecf8fa95",
+  "reviewed_by": "root",
+  "schema": "apfs-cow-clone-root-review-v1",
+  "source_rel": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/lambda-local32/bootstrap/bootstrap",
+  "status": "ROOT_REVIEWED_APFS_COW_CLONE_PLAN",
+  "target_rel": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+  "target_sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+}

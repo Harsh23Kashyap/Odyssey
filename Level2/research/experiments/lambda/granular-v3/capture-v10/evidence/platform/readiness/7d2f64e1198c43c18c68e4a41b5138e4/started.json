@@ -1,0 +1,26 @@
+{
+  "block": "readiness",
+  "capture_id": "7d2f64e1198c43c18c68e4a41b5138e4",
+  "end_time_ms": 1794016076366,
+  "ledger_binding": {
+    "block": "readiness",
+    "deployment_cohort": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "ledger_path": "evidence/raw/readiness.jsonl",
+    "ledger_sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b",
+    "order_path": "evidence/orders/readiness.json",
+    "order_sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c",
+    "restart_review_sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82",
+    "terminal_full_block": true
+  },
+  "ledger_sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b",
+  "max_pages_per_group": 500,
+  "schema_version": 3,
+  "start_time_ms": 1792864957773,
+  "status": "STARTED"
+}

@@ -1,0 +1,16 @@
+{
+  "action_id": "3732423dbe894afe878498b5bba16081",
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,pathlib,subprocess,sys\nargv=json.loads(pathlib.Path('evidence/actions/647331f1550b4013be7a1709ceee7603/started.json').read_text())['argv']\nprefix=argv[:-3]\nassert prefix[-1]=='python/campaign.py'\nsys.exit(subprocess.call(prefix+['platform','--block','readiness']))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794016066297465000,
+  "status": "STARTED",
+  "why": "Reconcile readiness platform evidence against the new terminal-full 121-attempt ledger after all40cells pass; no query dispatch."
+}

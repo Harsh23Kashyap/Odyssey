@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 86671160,
+  "free_bytes_after": 52742377472,
+  "free_bytes_before": 52655726592,
+  "free_bytes_delta": 86650880,
+  "gid": 20,
+  "mode": 493,
+  "mtime_ns": 1793400675059598767,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564",
+  "source": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/lambda-local32/bootstrap/bootstrap",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+  "uid": 501
+}

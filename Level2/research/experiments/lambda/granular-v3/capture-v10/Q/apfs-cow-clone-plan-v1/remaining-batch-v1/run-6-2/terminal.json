@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 29785729,
+  "free_bytes_after": 52832694272,
+  "free_bytes_before": 52802826240,
+  "free_bytes_delta": 29868032,
+  "gid": 20,
+  "mode": 420,
+  "mtime_ns": 1792957299487824759,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "source": "evidence/qualification/historical-cow-protection-closure-v1/objects/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-001/source-snapshot/evidence/build/artifacts/f3ed100778e539375e2363cea72c846b230b4018f3effacc1e2ac0edb7f02705/worker.zip",
+  "uid": 501
+}

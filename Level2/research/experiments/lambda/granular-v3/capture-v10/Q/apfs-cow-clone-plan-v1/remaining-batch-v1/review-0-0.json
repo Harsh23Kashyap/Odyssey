@@ -1,0 +1,11 @@
+{
+  "evidence_eviction_authorized": false,
+  "maximum_targets": 1,
+  "plan_sha256": "2debb94a8dad3db4cf703e3619bec5a21cb6eb356721e601cf07ac3cecf8fa95",
+  "reviewed_by": "root",
+  "schema": "apfs-cow-clone-root-review-v1",
+  "source_rel": "evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-query-probe/bootstrap",
+  "status": "ROOT_REVIEWED_APFS_COW_CLONE_PLAN",
+  "target_rel": "evidence/qualification/memory-probe/remote-query-native-v3/input/remote-trace-probe",
+  "target_sha256": "15a7d6444452c5e587f0c5f6d5e0491c2edb50eb2216e5240471fb8f14258625"
+}

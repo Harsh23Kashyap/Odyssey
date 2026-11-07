@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 29114328,
+  "free_bytes_after": 52655755264,
+  "free_bytes_before": 52626653184,
+  "free_bytes_delta": 29102080,
+  "gid": 20,
+  "mode": 420,
+  "mtime_ns": 1792945345763834723,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec",
+  "source": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/supplemental/allocator-diagnostic/telemetry-allocator-diagnostic",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/supplemental/allocator-diagnostic/telemetry-allocator-diagnostic",
+  "uid": 501
+}

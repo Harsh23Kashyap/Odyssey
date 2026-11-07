@@ -3,20 +3,20 @@
   "ledger_binding": {
     "block": "readiness",
     "deployment_cohort": {
-      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
-      "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
-      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
-      "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
-      "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
     },
     "ledger_path": "evidence/raw/readiness.jsonl",
-    "ledger_sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8",
+    "ledger_sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b",
     "order_path": "evidence/orders/readiness.json",
     "order_sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c",
-    "restart_review_sha256": "48558d64ef5d9a4e209786f6ce0a8eaba0e21a8b229c3e6895fc486cae628d42",
+    "restart_review_sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82",
     "terminal_full_block": true
   },
   "name": "platform-readiness",
-  "receipt_path": "evidence/actions/1abe00b487d14c1da16c02054e92c1ac/terminal.json",
-  "receipt_sha256": "4749eec358b7828445eb32b143e556dc53a94b21b14b76e69be0e0cd6b84d24f"
+  "receipt_path": "evidence/actions/5e91ba34622746c9ab885d3da17e04cf/terminal.json",
+  "receipt_sha256": "dddfd8fed212a1205d0ad53bcf2c9f7b93d572d28bf0ac5d0197372569bff547"
 }
