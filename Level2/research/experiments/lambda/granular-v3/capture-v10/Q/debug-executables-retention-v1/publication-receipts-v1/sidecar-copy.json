@@ -1,0 +1,7 @@
+{
+  "original_path": "evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz.remote-retention-v1.json",
+  "published_path": "Q/debug-executables-retention-v1/publication-receipts-v1/archive-restoration-sidecar.json",
+  "bytes": 2348,
+  "sha256": "5ed8a9a38023387973efad15628b737c21db087e9daabddfad3e244c2ea15d77",
+  "reason": "Preserve ignored evidence bytes without changing ignore rules"
+}

@@ -1,0 +1,17 @@
+{
+  "above_floor_after": true,
+  "actual_free_change_bytes": 123564032,
+  "bytes": 123579858,
+  "free_after_bytes": 51898470400,
+  "free_before_bytes": 51774906368,
+  "original_manifest_unchanged": true,
+  "path": "evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz",
+  "production_binary_deleted": false,
+  "required_floor_bytes": 51539607552,
+  "schema": "bounded-debug-cache-release-receipt-v1",
+  "scientific_raw_evidence_deleted": false,
+  "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+  "sidecar_path": "evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz.remote-retention-v1.json",
+  "sidecar_sha256": "5ed8a9a38023387973efad15628b737c21db087e9daabddfad3e244c2ea15d77",
+  "status": "EXACT_REMOTE_VERIFIED_DEBUG_CACHE_RELEASED"
+}

@@ -1,0 +1,66 @@
+{
+  "archive": {
+    "bytes": 123579858,
+    "gid": 20,
+    "mode": 420,
+    "mtime_ns": 1793214082159350826,
+    "path": "evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz",
+    "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+    "uid": 501
+  },
+  "checked_source_modules": {
+    "Q/debug-executables-retention-v1/prepare_local_retention.py": {
+      "bytes": 5583,
+      "sha256": "35939c8316e464828c1de993b90bb4e0a534f03851c1dbb1597430815ce30e1d"
+    },
+    "python/archive.py": {
+      "bytes": 26384,
+      "sha256": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1"
+    },
+    "python/archive_upload.py": {
+      "bytes": 10630,
+      "sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80"
+    },
+    "python/remote_archive.py": {
+      "bytes": 57700,
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    }
+  },
+  "existing_manifest": {
+    "path": "evidence/build/local-native-cache-compression-r1/manifest.json",
+    "sha256": "ae7d1774818438ea8ef835c2b66b642e72226e18feb3df85ae7716464ead1562",
+    "status": "UNCHANGED_NOT_OVERWRITTEN"
+  },
+  "local_removal": false,
+  "new_manifest": {
+    "bytes": 399,
+    "files": 1,
+    "path": "Q/debug-executables-retention-v1/prepared-v1/manifest.json",
+    "sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+    "total_bytes": 123579858,
+    "verify_result": {
+      "file_count": 1,
+      "manifest_sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+      "status": "VERIFIED"
+    }
+  },
+  "remote_upload": false,
+  "schema": "debug-executables-local-retention-preparation-v1",
+  "status": "LOCAL_MANIFEST_AND_FULL_ARCHIVE_MEMBERS_VERIFIED_NO_REMOTE_ACTION",
+  "tar_members": [
+    {
+      "bytes": 266932936,
+      "member": "target/debug/bootstrap",
+      "mode": 493,
+      "sha256": "84e0677fb293a44a51907161e2bbb6c0e983fb5425f896e602becc689cb0326e",
+      "verified": true
+    },
+    {
+      "bytes": 213882240,
+      "member": "target/debug/remote-query-probe",
+      "mode": 493,
+      "sha256": "6129aceb9d582a0f6f5a637f0ac9c09a25ee3046e361747c08dc395bf3849a2f",
+      "verified": true
+    }
+  ]
+}

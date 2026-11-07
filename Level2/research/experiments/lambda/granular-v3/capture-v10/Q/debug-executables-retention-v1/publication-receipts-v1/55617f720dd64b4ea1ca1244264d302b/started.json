@@ -1,0 +1,16 @@
+{
+  "action_id": "55617f720dd64b4ea1ca1244264d302b",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python",
+    "-B",
+    "-c",
+    "from pathlib import Path;import sys,json,hashlib;sys.path.insert(0,\"python\");from actions import atomic_create_json,digest;from archive_upload import audit_remote;r=Path.cwd();q=r/\"Q/debug-executables-retention-v1\";p=q/\"prepared-v1/preparation-proof.json\";x=json.loads(p.read_text());assert x[\"status\"]==\"LOCAL_MANIFEST_AND_FULL_ARCHIVE_MEMBERS_VERIFIED_NO_REMOTE_ACTION\";refs=list(x[\"checked_source_modules\"].items())+[(x[\"archive\"][\"path\"],x[\"archive\"]),(x[\"existing_manifest\"][\"path\"],x[\"existing_manifest\"]),(x[\"new_manifest\"][\"path\"],x[\"new_manifest\"])];[(None if digest(r/k)==v[\"sha256\"] else (_ for _ in ()).throw(ValueError(\"IDENTITY_CHANGED:\"+k))) for k,v in refs];c=json.loads((r/\"config/campaign.json\").read_text());assert c[\"aws\"][\"account\"]==\"356764711652\" and c[\"aws\"][\"profile\"]==\"edinburgh-shyam\" and c[\"aws\"][\"region\"]==\"us-west-1\" and c[\"aws\"][\"bucket\"]==\"harsh-lambda-full-v1-356764711652\";d=q/\"remote-full-readback-v1\";d.mkdir(exist_ok=False);atomic_create_json(d/\"root-review-v1.json\",{\"schema\":\"bounded-debug-retention-review-v1\",\"status\":\"APPROVED_EXACT_TWO_OBJECT_CONDITIONAL_PUBLISH_FULL_GET\",\"preparation_sha256\":digest(p),\"source_module_refs\":x[\"checked_source_modules\"],\"manifest_sha256\":x[\"new_manifest\"][\"sha256\"],\"max_objects\":2,\"max_payload_bytes\":124000000,\"local_removal\":False,\"query_invocations\":False,\"scope\":\"Only these debug bytes and one manifest; not complete phase closure\"});z=audit_remote(r,c,r/x[\"new_manifest\"][\"path\"],d,publish=True);assert z[\"unique_objects\"]==2 and z[\"unique_bytes\"]==123580257;print(json.dumps(z))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794049004422193000,
+  "status": "STARTED",
+  "why": "Publish only exact locally verified debug archive and one-file manifest through existing conditional S3 archive helper; require full streamed GET of both objects; no local removal"
+}

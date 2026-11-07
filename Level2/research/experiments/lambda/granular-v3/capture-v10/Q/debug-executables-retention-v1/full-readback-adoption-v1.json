@@ -1,0 +1,60 @@
+{
+  "fresh_remote_get_claimed": false,
+  "index_ref": {
+    "bytes": 2052,
+    "path": "Q/debug-executables-retention-v1/remote-full-readback-v1/index.json",
+    "sha256": "3dc10bc35aacefce2d150ca6d91c9267cae6b62002ddbcafef4e6bedb228fbe9"
+  },
+  "local_manifest_reverified": true,
+  "local_removal": false,
+  "operations_ref": {
+    "bytes": 1432,
+    "path": "Q/debug-executables-retention-v1/remote-full-readback-v1/operations.jsonl",
+    "sha256": "24f8b9a5db35cd55146e922dba6d7e9912c2b7fb436e39d869d1d4ecf85532bc"
+  },
+  "original_failure_phase": "POST_AUDIT_PRINT_JSON_PATH_SERIALIZATION",
+  "original_stderr_ref": {
+    "bytes": 4190,
+    "path": "evidence/actions/55617f720dd64b4ea1ca1244264d302b/command.stderr.log",
+    "sha256": "fd51631bd22d7d722a887fa9205be9f56487d3102cc5c1df8b01c089dd8e4a51"
+  },
+  "original_terminal_ref": {
+    "bytes": 4267,
+    "path": "evidence/actions/55617f720dd64b4ea1ca1244264d302b/terminal.json",
+    "sha256": "930819fdba740852b803ffa89327b4dae49ca13fc1b51464f806473ca0841b1a"
+  },
+  "original_terminal_status": "FAILED",
+  "preparation_ref": {
+    "bytes": 2245,
+    "path": "Q/debug-executables-retention-v1/prepared-v1/preparation-proof.json",
+    "sha256": "f19934fd604bc4cebcbe5f227b19f0f9e966341d605f2b9e60be89d36ecb612d"
+  },
+  "remote_objects": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 399,
+      "etag": "\"f9eeff885a66bf7ea63d73f094899987\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/archive/objects/8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+      "sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+      "status": "VERIFIED",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 123579858,
+      "etag": "\"63c5b797b2d610540f72f167206ba5d7\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/archive/objects/bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+      "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+      "status": "VERIFIED",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    }
+  ],
+  "schema": "completed-debug-full-readback-adoption-v1",
+  "scope": "Only debug archive and one manifest; not whole research closure",
+  "source_modules_reverified": true,
+  "status": "EXACT_TWO_OBJECT_FULL_GET_PROOF_VERIFIED_ORIGINAL_PRESENTATION_FAILURE_PRESERVED"
+}

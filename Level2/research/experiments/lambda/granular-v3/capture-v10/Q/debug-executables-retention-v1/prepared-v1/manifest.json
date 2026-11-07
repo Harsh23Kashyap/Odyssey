@@ -1,0 +1,13 @@
+{
+  "aggregate_sha256": "53d7979fbd3d38f619060143e9bcb000937991c5eb6952fccedee139eb876201",
+  "file_count": 1,
+  "files": [
+    {
+      "bytes": 123579858,
+      "path": "evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz",
+      "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db"
+    }
+  ],
+  "schema_version": 3,
+  "total_bytes": 123579858
+}

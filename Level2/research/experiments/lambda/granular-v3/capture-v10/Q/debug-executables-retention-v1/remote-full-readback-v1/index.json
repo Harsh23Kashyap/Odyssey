@@ -1,0 +1,43 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "complete_remote_raw_audit": true,
+  "local_integrity": {
+    "file_count": 1,
+    "manifest_sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+    "status": "VERIFIED"
+  },
+  "manifest_key": "campaigns/lambda-granular-v3-capture-r10/archive/objects/8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+  "manifest_sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+  "objects": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 399,
+      "etag": "\"f9eeff885a66bf7ea63d73f094899987\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/archive/objects/8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+      "sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+      "status": "VERIFIED",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 123579858,
+      "etag": "\"63c5b797b2d610540f72f167206ba5d7\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/archive/objects/bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+      "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+      "status": "VERIFIED",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    }
+  ],
+  "reserve_access": "Integrity only; opaque bytes hashed and never interpreted as outcomes.",
+  "schema_version": 3,
+  "scope": "Complete remote closure including original raw objects and exact cached representations. Final audit/upload/cleanup receipts form the subsequent append-only receipt chain.",
+  "status": "CLOSED_ARCHIVE_REMOTE_OBJECTS_VERIFIED",
+  "storage_contract": "full-local-v1",
+  "unique_bytes": 123580257,
+  "unique_objects": 2,
+  "verification": "EVERY_OBJECT_FULL_GET_SHA256_AND_PINNED_VERSION_CHECKED"
+}

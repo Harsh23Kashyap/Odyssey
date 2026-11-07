@@ -1,0 +1,51 @@
+{
+  "adoption_ref": {
+    "path": "Q/debug-executables-retention-v1/full-readback-adoption-v1.json",
+    "sha256": "2de62667fdd8523bc8c98ede2b343c08e59e7bc98c6e08638275404e3ce65a65"
+  },
+  "adoption_terminal_ref": {
+    "path": "evidence/actions/f706f70d01914dfb9e63644f18437da6/terminal.json",
+    "sha256": "f7be5216bfb797688f25b85599cac61e63b72caa357940ff4f1e3db55ea65a15"
+  },
+  "local_archive": {
+    "bytes": 123579858,
+    "gid": 20,
+    "mode": 420,
+    "mtime_ns": 1793214082159350826,
+    "path": "evidence/build/local-native-cache-compression-r1/macos-debug-executables.tar.gz",
+    "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+    "uid": 501
+  },
+  "local_available_after_release": false,
+  "remote_object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 123579858,
+    "etag": "\"63c5b797b2d610540f72f167206ba5d7\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/archive/objects/bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+    "sha256": "bf72f400c5c76e82f9619cfef7eeb36c1cecd20fea1fa564ba3fffae21bca2db",
+    "status": "VERIFIED",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null,
+    "version_state": "UNVERSIONED"
+  },
+  "restore": "Use python/remote_archive.py verify_remote_reference with exact remote identity and a temporary sibling destination. Require full GET SHA/size and matching ETag/version; atomically restore the archive path, chmod recorded mode and mtime_ns, then stream-verify both tar members without extracting until their names/bytes/modes/hashes match. Never infer immutable S3 storage from this unversioned receipt.",
+  "schema": "debug-archive-restoration-sidecar-v1",
+  "scope": "This one generated debug archive only; no scientific raw evidence or production binary removed",
+  "status": "EXACT_LOCAL_CACHE_RELEASE_AUTHORIZED_BY_VERIFIED_REMOTE_BYTES",
+  "tar_members": [
+    {
+      "bytes": 266932936,
+      "member": "target/debug/bootstrap",
+      "mode": 493,
+      "sha256": "84e0677fb293a44a51907161e2bbb6c0e983fb5425f896e602becc689cb0326e",
+      "verified": true
+    },
+    {
+      "bytes": 213882240,
+      "member": "target/debug/remote-query-probe",
+      "mode": 493,
+      "sha256": "6129aceb9d582a0f6f5a637f0ac9c09a25ee3046e361747c08dc395bf3849a2f",
+      "verified": true
+    }
+  ]
+}

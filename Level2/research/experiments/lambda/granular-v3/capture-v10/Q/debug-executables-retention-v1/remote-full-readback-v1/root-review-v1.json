@@ -1,0 +1,29 @@
+{
+  "local_removal": false,
+  "manifest_sha256": "8d8c8f37ae5d236cd97e2653da6e9cc4a77962cb4b05723fcfd2dbc66de4d87b",
+  "max_objects": 2,
+  "max_payload_bytes": 124000000,
+  "preparation_sha256": "f19934fd604bc4cebcbe5f227b19f0f9e966341d605f2b9e60be89d36ecb612d",
+  "query_invocations": false,
+  "schema": "bounded-debug-retention-review-v1",
+  "scope": "Only these debug bytes and one manifest; not complete phase closure",
+  "source_module_refs": {
+    "Q/debug-executables-retention-v1/prepare_local_retention.py": {
+      "bytes": 5583,
+      "sha256": "35939c8316e464828c1de993b90bb4e0a534f03851c1dbb1597430815ce30e1d"
+    },
+    "python/archive.py": {
+      "bytes": 26384,
+      "sha256": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1"
+    },
+    "python/archive_upload.py": {
+      "bytes": 10630,
+      "sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80"
+    },
+    "python/remote_archive.py": {
+      "bytes": 57700,
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    }
+  },
+  "status": "APPROVED_EXACT_TWO_OBJECT_CONDITIONAL_PUBLISH_FULL_GET"
+}
