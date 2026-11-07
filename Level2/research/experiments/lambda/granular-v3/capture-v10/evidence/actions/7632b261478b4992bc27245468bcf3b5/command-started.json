@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=python",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-native-build-rekey-v4/publish_runtime99_build_rekey_v4_candidate.py",
+    "--publish",
+    "--input-ref-manifest",
+    "Q/runtime99-native-build-rekey-v4/root-reviewed-input-refs-v1.json",
+    "--input-ref-manifest-sha256",
+    "9fa4b084571f52a99bf2f6dc0d6eee167f159a483735aeda9ca55948c68ee26e",
+    "--review",
+    "Q/runtime99-native-build-rekey-v4/root-publication-review-v1.json",
+    "--review-sha256",
+    "d2d99eadc6ffc0f30e517995181834ee254991d180a039026787fff9b419fab3"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794011865454946000,
+  "status": "STARTED"
+}
