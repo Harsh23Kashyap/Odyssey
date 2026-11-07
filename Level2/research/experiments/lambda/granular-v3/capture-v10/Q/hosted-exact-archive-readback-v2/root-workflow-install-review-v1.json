@@ -1,0 +1,39 @@
+{
+  "beforeimage_ref": {
+    "bytes": 2687,
+    "path": "Q/hosted-exact-archive-readback-v2/registered-workflow-beforeimage-v1.yml",
+    "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+  },
+  "branch": "codex/lambda-granular-v3-r10",
+  "candidate_ref": {
+    "bytes": 4035,
+    "path": "Q/hosted-exact-archive-readback-v2/workflow_hosted_exact_archive_candidate_v2.yml",
+    "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+  },
+  "code_review_scope": "Independent source/security review plus root review of target and review binding, runner checks, output sanitization and manual-only workflow with explicit sparse paths. Reader limits one exact GET, 2GiB compressed, 1200 seconds, fixed campaign bucket/owner/region; no SDK credentials, redirects, retries, Lambda, extraction or deletion.",
+  "lambda_invocation_authorized": false,
+  "policy_ref": {
+    "bytes": 2265,
+    "path": "Q/hosted-exact-archive-readback-v2/candidate-policy-v2.json",
+    "sha256": "0a7f13d430b31b7cedb8881cc1b61a97dbf21bfc2a7a0cf2343d9d6959273054"
+  },
+  "query_invoked": false,
+  "reader_ref": {
+    "bytes": 24421,
+    "path": "Q/hosted-exact-archive-readback-v2/stream_exact_archive_signed_get_v2.py",
+    "sha256": "4c09d4f57a75ed252bbd307713f82246d506ce15a061f1a412a5f552c580f937"
+  },
+  "repository": "Harsh23Kashyap/Odyssey",
+  "repository_before_ref": {
+    "bytes": 2687,
+    "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+  },
+  "schema": "root-hosted-readback-workflow-installation-review-v1",
+  "signed_url_secret_set": false,
+  "source_contract_row_change": false,
+  "status": "ROOT_REVIEWED_MANUAL_GET_ONLY_WORKFLOW_ADAPTER_INSTALLATION_NOT_DISPATCH",
+  "target_review_still_required": true,
+  "workflow_dispatch_authorized": false,
+  "workflow_id": 408424526
+}

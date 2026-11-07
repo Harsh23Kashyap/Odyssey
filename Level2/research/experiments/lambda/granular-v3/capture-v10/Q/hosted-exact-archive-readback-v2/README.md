@@ -1,0 +1,11 @@
+# Hosted exact archive readback candidate V2
+
+This V2 candidate keeps the V1 reader and registered workflow untouched. It snapshots the current registered workflow bytes at `registered-workflow-beforeimage-v1.yml` (2,687 bytes, SHA-256 `db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4`) before any proposed workflow update.
+
+The reader is parameterized by an exact target-manifest path and SHA-256, both supplied as manual workflow inputs and bound by a later root review. It refuses paths outside the fixed V2 target-manifest directory, requires the fixed Edinburgh account, bucket, region, and capture-r10 key prefix, and permits exactly one GET for the target key in the manifest. There is no list, wildcard, HEAD, PUT, delete, Lambda, query, AWS SDK or AWS credential use.
+
+The full-get/member checker imports `verify_archive_stream` only from the exact pinned V2 verifier source bytes. It streams 1 MiB chunks, rejects redirects, verifies `If-Match`, expected bucket owner, response status/ETag/length/identity encoding, complete archive SHA-256, and every tar member hash and metadata. It accepts up to 2 GiB compressed archive bytes, a 16 MiB member manifest, one GET, a 60-second socket timeout and a 1,200-second hard deadline. It writes no archive or extracted member files, only bounded JSON progress, terminal and member audit receipts.
+
+`targets/current-retired-build-cache-v1.json` is an exact 380,930,962-byte target used by offline verification. A future larger archive must have its own exact target manifest containing the actual uploaded object identity and its member-manifest reference; that manifest must be reviewed and passed by exact path and SHA. The current local full GET remains separately pending and is not presumed complete by this candidate.
+
+The workflow draft intentionally uses the already registered workflow filename so a reviewed branch version can be run under existing workflow ID 408424526. GitHub requires `workflow_dispatch` workflows to exist on the default branch; this file under Q alone is not dispatchable. This is only a candidate: no registered workflow update, push, secret creation, workflow dispatch, or AWS/GitHub request has occurred.

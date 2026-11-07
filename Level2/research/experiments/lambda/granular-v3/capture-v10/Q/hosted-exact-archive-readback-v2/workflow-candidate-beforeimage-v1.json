@@ -1,0 +1,11 @@
+{
+  "bytes": 3555,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "path": "Q/hosted-exact-archive-readback-v2/workflow_hosted_exact_archive_candidate_v2.yml",
+  "registered_workflow_changed": false,
+  "root_review_issued": false,
+  "schema": "hosted-exact-archive-v2-workflow-candidate-beforeimage-v1",
+  "sha256": "082f8c39d1688768289d1c11bfce20d7e849d67f839ce8acf29f4dcc1a48a86e",
+  "snapshot_path": "Q/hosted-exact-archive-readback-v2/workflow-candidate-beforeimage-v1.yml",
+  "status": "EXACT_V2_DRAFT_BYTES_BEFORE_SPARSE_CHECKOUT_UPDATE"
+}

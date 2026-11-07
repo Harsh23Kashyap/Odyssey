@@ -1,0 +1,26 @@
+{
+  "archive_written": false,
+  "campaign_admission": false,
+  "compressed_bytes": 1487585552,
+  "compressed_limit_bytes": 1073741824,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "inventory_ref": {
+    "bytes": 94578,
+    "path": "Q/historical-inactive-artifact-preservation-v1/inventory-v1.json",
+    "sha256": "7c5140fb56a10246d6e4efa84108a364e14fc73395b4053beee2f4e831f42e9b"
+  },
+  "local_removal_performed": false,
+  "logical_bytes": 3011223351,
+  "member_count": 186,
+  "query_invoked": false,
+  "schema_version": "historical-inactive-artifact-compression-probe-v1",
+  "status": "COMPRESSED_SIZE_MEASURED_TO_COUNTING_SINK_NO_ARCHIVE_WRITTEN",
+  "tar_producer_ref": {
+    "bytes": 31878,
+    "path": "Q/retired-build-cache-retention-v1/v2/stream_retired_build_caches.py",
+    "sha256": "6a1ba852676f402ad4c1a6ff6560c9011ec4b7860109438b39d73f8efd09756d"
+  },
+  "upload_performed": false,
+  "within_compressed_limit": false
+}

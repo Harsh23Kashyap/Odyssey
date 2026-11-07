@@ -1,0 +1,12 @@
+{
+  "after_sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2",
+  "before_sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4",
+  "cloud_get_performed": false,
+  "lambda_invocation": false,
+  "query_invoked": false,
+  "secret_set": false,
+  "source_contract_rows_changed": false,
+  "status": "MANUAL_GET_ONLY_WORKFLOW_ADAPTER_INSTALLED_NOT_DISPATCHED",
+  "target_root_review_still_required": true,
+  "workflow_path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml"
+}

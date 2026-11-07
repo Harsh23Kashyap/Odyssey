@@ -1,0 +1,26 @@
+{
+  "action_completed_utc_ns": 1794057679701295000,
+  "action_started_utc_ns": 1794057677772444000,
+  "action_stdout_contains_target_identity": true,
+  "aws_or_network_calls": false,
+  "created_utc_reconstruction_attempted": false,
+  "current_inventory_ref": {
+    "bytes": 95038,
+    "path": "Q/historical-inactive-artifact-preservation-v2/inventory-v2.json",
+    "sha256": "751278a95afacc55ed44170d3741977e86689c3d610d5b7af43a73367461c60b"
+  },
+  "preserved_history_ref": {
+    "bytes": 95038,
+    "path": "Q/historical-inactive-artifact-preservation-v2/history/inventory-v2-751278a95afacc55.json",
+    "sha256": "751278a95afacc55ed44170d3741977e86689c3d610d5b7af43a73367461c60b"
+  },
+  "reason": "The action records exact output identity and timestamps, but the retained inventory/history bytes differ; timestamps alone cannot reconstruct all serialized members. No byte candidate was written or claimed recovered.",
+  "schema": "inactive-artifact-inventory-v2-exact-recovery-audit-v1",
+  "source_or_model_files_changed": false,
+  "status": "EXACT_BYTES_NOT_RECOVERED_FROM_RETAINED_FILES",
+  "target": {
+    "action_id": "d55a2067bd874a8baf2bdf7ee493758f",
+    "bytes": 84070,
+    "sha256": "1806679367d43b82a982fd9d3e99a9db4a2b40c9cb44dd0d389123a41d997834"
+  }
+}

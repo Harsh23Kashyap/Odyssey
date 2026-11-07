@@ -1,0 +1,78 @@
+{
+  "assumptions": [
+    "Use the already archived us-west-1 first-tier marginal tariffs checked this UTC day; not a new claim of invoice rates.",
+    "Free-tier allowances, volume discounts, taxes and unrelated usage are excluded.",
+    "GitHub runner billing is not estimated; actual job duration will be retained and job is capped at30minutes.",
+    "Storage retention is ongoing; monthly and12-month scenarios do not imply automatic deletion.",
+    "Successful upload is insufficient for release: full remote hash/member proof and separate exact local-release review remain required."
+  ],
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "created_utc": "2026-11-07T14:05:48.281953+00:00",
+  "dispatch_authorized": false,
+  "hard_dollar_limit": null,
+  "inventory_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  },
+  "local_removal_authorized": false,
+  "observed_prelaunch_encoding_estimate_bytes": 2057456098,
+  "original_price_currentness_check": {
+    "checked_at_utc": "2026-11-07T01:23:11.701141+00:00",
+    "path": "evidence/sources/pricing/current-head-check.json",
+    "sha256": "abc5e6df5a4e2eeeb0683cfc6c93a24088108802b14d67e9de8fd75dfc6248d0"
+  },
+  "original_tariff_forecast_ref": {
+    "bytes": 46241,
+    "path": "evidence/budget/launch-forecast.json",
+    "sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "previous_forecast_ref": {
+    "bytes": 2491,
+    "path": "Q/historical-inactive-artifact-preservation-v4/prelaunch-storage-forecast-v1.json",
+    "sha256": "aaeeec06602771042dc8d661384e6d727482c84d886a784a9222fd846e0ebccd"
+  },
+  "price_currentness_check": {
+    "bytes": 5714,
+    "checked_at_utc": "2026-11-07T01:23:11.701141+00:00",
+    "path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/current-head-check.json",
+    "sha256": "abc5e6df5a4e2eeeb0683cfc6c93a24088108802b14d67e9de8fd75dfc6248d0"
+  },
+  "rates_usd": {
+    "internet_egress_gb_first_tier": 0.09,
+    "s3_gb_month": 0.026,
+    "s3_get": 4.4e-07,
+    "s3_put_list": 5.5e-06
+  },
+  "resource_bounds": {
+    "archive_bytes_max": 2147483648,
+    "body_get_max": 1,
+    "context_retained_count": 276,
+    "ec2_instances": 0,
+    "github_job_minutes_max": 30,
+    "head_get_max": 1,
+    "lambda_invocations": 0,
+    "member_count": 428,
+    "multipart_parts_max": 256,
+    "objects_max": 1,
+    "part_bytes": 8388608,
+    "raw_bytes_max": 4294967296,
+    "release_eligible_count": 152,
+    "sdk_attempts_per_operation_max": 1
+  },
+  "schema": "prelaunch-historical-cache-storage-forecast-v2",
+  "status": "FORECAST_NOT_ACTUAL_CHARGES",
+  "tariff_created_utc": "2026-11-07T01:23:39.540531+00:00",
+  "tariff_forecast_ref": {
+    "bytes": 46241,
+    "path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/launch-forecast.json",
+    "sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "upper_bound_scenarios_usd": {
+    "head_and_full_get_requests": 8.8e-07,
+    "internet_egress_full_price_one_read": 0.18,
+    "put_create_complete_requests": 0.001419,
+    "s3_storage_for_12_months": 0.624,
+    "s3_storage_per_month": 0.052
+  }
+}

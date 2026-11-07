@@ -1,0 +1,60 @@
+{
+  "account": "356764711652",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "context_retained_count": 276,
+  "create_ack_local_write_gap": "Unavoidable remote-create ACK before first durable local write is not claimed atomic; durable fresh-key intent supports read-only reconciliation. Never retry blindly.",
+  "current_strict_result_ref": {
+    "bytes": 18920,
+    "path": "Q/runtime99-controller-allowlist-v23/strict-source-transition-result-v1.json",
+    "sha256": "69c82ba9028d8ee0a9841e1618e5e6c3d78a42182a3d4a9831a46d5eadaf056b"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "excluded_and_retained_locally": [
+    {
+      "bytes": 97060147,
+      "path": "evidence/build/full-bootstrap-x86-v5/full-bootstrap-x86-v5.tar.gz",
+      "sha256": "c21961eeb693e5984d90a92b648df2cc13ec9187cd6c451de8e3bb92fc243c1b"
+    }
+  ],
+  "forecast_ref": {
+    "bytes": 3276,
+    "path": "Q/historical-inactive-artifact-preservation-v4/prelaunch-storage-forecast-v2.json",
+    "sha256": "79147a531dd5559b4dbaba5e675bf267148dca0878ec05249df3d8ec65bfb200"
+  },
+  "inventory_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  },
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/a4dfa4cb-4086-4c04-a556-52900ce254da/inactive-build-artifacts.tar.gz",
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/",
+  "local_removal": false,
+  "max_archive_bytes": 2147483648,
+  "max_logical_bytes": 3760822162,
+  "max_member_count": 428,
+  "max_raw_bytes": 4294967296,
+  "native_recompiled_by_archiver": false,
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "protected_prefixes": [
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/",
+    "evidence/qualification/current-output-w-functional-42305368965/",
+    "evidence/qualification/current-output-w-rebuild-v1/",
+    "evidence/qualification/current-output-w-registered-qualification-v17/",
+    "evidence/qualification/current-output-w-registered-qualification-v18/",
+    "evidence/qualification/current-output-w-registered-qualification-v19/"
+  ],
+  "query_invoked": false,
+  "region": "us-west-1",
+  "release_eligible_count": 152,
+  "review_scope": "Root read base uploader to EOF and both cumulative diffs; independent inventory/scope and10-test review. Exact native five/current strict proof references are excluded and rechecked. One bounded multipart object, durable before-call intents and returned ID/parts/archive identity, no SDK retry or automatic replay. Whole remote GET and member validation plus separate release review are mandatory before any local unlink.",
+  "schema_version": "inactive-build-artifact-preservation-root-review-v1",
+  "status": "ROOT_REVIEWED_INACTIVE_BUILD_ARTIFACT_MULTIPART_PRESERVATION_V1",
+  "uploader_ref": {
+    "bytes": 39830,
+    "path": "Q/historical-inactive-artifact-preservation-v4/stream_preserve_inactive_artifacts_v4.py",
+    "sha256": "a1330094f28b92655b08306a763ea2999ee50fc3cce27adec3b29df1f12d4684"
+  }
+}

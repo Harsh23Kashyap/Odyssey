@@ -1,0 +1,10 @@
+{
+  "bytes": 2687,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "no_registered_workflow_write": true,
+  "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+  "schema": "hosted-exact-archive-registered-workflow-beforeimage-v1",
+  "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4",
+  "status": "EXACT_PRECHANGE_BYTES_SNAPSHOTTED",
+  "workflow_id": 408424526
+}

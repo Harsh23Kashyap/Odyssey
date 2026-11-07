@@ -1,0 +1,37 @@
+{
+  "schema": "hosted-exact-archive-target-v1",
+  "status": "TARGET_BYTES_PINNED_PENDING_ROOT_REVIEW",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-cache-v2/447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3/a80d70d7-f36a-4bca-a09e-584a9f347ec8/build-caches.tar.gz",
+    "bytes": 380930962,
+    "sha256": "a5dc0468707c43c0bc2763a28b55b8b1cb479bfecd94c3e9ba7c3c99bcd892f0",
+    "etag": "\"79ab1ba59682d76b80b6bcdbd64adc02-46\"",
+    "version_id": null,
+    "expected_bucket_owner": "356764711652",
+    "region": "us-west-1",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com"
+  },
+  "member_manifest_ref": {
+    "path": "Q/retired-build-cache-retention-v1/v2/manifest-v2.json",
+    "bytes": 561952,
+    "sha256": "447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3"
+  },
+  "member_count": 1453,
+  "logical_bytes": 827466899,
+  "upload_evidence_refs": [
+    {"path": "Q/retired-build-cache-retention-v1/v2/root-preservation-review-v2.json", "bytes": 2508, "sha256": "ef38764843303579044c51b55b21b14fd679985142acc817bd4cad50b5b4afb4"},
+    {"path": "Q/retired-build-cache-retention-v1/v2/upload-run-v1/result-v1.json", "bytes": 1022, "sha256": "32e685a93187f3f9b70522e035486c2f9d56207f5455820cd59137aac722a5ee"},
+    {"path": "Q/retired-build-cache-retention-v1/v2/full-get-v2/root-review-v2.json", "bytes": 1940, "sha256": "cd21e748b2eae0e399a360f681242520c91b5d67186e299d17e9af6249c3b57f"}
+  ],
+  "limitations": [
+    "This target manifest is for offline tests and a currently uploaded object; the full remote GET remains pending until separately authorized and reviewed.",
+    "This target is unrelated to the later estimated historical archive; that object requires a new exact target manifest and root review."
+  ],
+  "full_get_authorized": false,
+  "local_removal": false,
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "query_invoked": false
+}

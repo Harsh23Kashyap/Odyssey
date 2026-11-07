@@ -1,0 +1,83 @@
+name: Hosted exact archive full readback (candidate v2)
+run-name: Verify reviewed exact archive (${{ inputs.target_manifest_sha256 }})
+on:
+  workflow_dispatch:
+    inputs:
+      root_review_sha256:
+        description: SHA-256 of the root-reviewed exact-object readback review
+        required: true
+        type: string
+      target_manifest_path:
+        description: Exact target manifest path under the V2 targets directory
+        required: true
+        type: string
+      target_manifest_sha256:
+        description: SHA-256 of the exact reviewed target manifest bytes
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: hosted-exact-archive-readback-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  readback:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/edinburgh-granular-v3-native-package-retention.yml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/hosted-exact-archive-readback-v2/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/retired-build-cache-retention-v1/v2/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-inactive-artifact-preservation-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-inactive-artifact-preservation-v2/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-inactive-artifact-preservation-v3/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-inactive-artifact-preservation-v4/
+      - name: Verify root review and exact target refs without reading signed URL
+        env:
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+          TARGET_MANIFEST_PATH: ${{ inputs.target_manifest_path }}
+          TARGET_MANIFEST_SHA256: ${{ inputs.target_manifest_sha256 }}
+          OUTPUT_DIR: ${{ runner.temp }}/hosted-exact-archive-v2-${{ github.run_id }}
+        run: |
+          set -eu
+          set +x
+          python3 -B Q/hosted-exact-archive-readback-v2/stream_exact_archive_signed_get_v2.py \
+            --preflight --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --target-manifest "$TARGET_MANIFEST_PATH" \
+            --target-manifest-sha256 "$TARGET_MANIFEST_SHA256" \
+            --output-dir "$OUTPUT_DIR"
+      - name: Stream one exact conditional GET and verify all archive members
+        if: success()
+        env:
+          HOSTED_EXACT_ARCHIVE_PRESIGNED_GET_URL: ${{ secrets.HOSTED_EXACT_ARCHIVE_PRESIGNED_GET_URL }}
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+          TARGET_MANIFEST_PATH: ${{ inputs.target_manifest_path }}
+          TARGET_MANIFEST_SHA256: ${{ inputs.target_manifest_sha256 }}
+          OUTPUT_DIR: ${{ runner.temp }}/hosted-exact-archive-v2-${{ github.run_id }}
+        run: |
+          set -eu
+          set +x
+          python3 -B Q/hosted-exact-archive-readback-v2/stream_exact_archive_signed_get_v2.py \
+            --execute --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --target-manifest "$TARGET_MANIFEST_PATH" \
+            --target-manifest-sha256 "$TARGET_MANIFEST_SHA256" \
+            --output-dir "$OUTPUT_DIR"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hosted-exact-archive-v2-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/hosted-exact-archive-v2-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

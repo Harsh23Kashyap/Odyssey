@@ -1,0 +1,42 @@
+{
+  "account": "356764711652",
+  "archive_sha256": "a5dc0468707c43c0bc2763a28b55b8b1cb479bfecd94c3e9ba7c3c99bcd892f0",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "content_length": 380930962,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "etag": "\"79ab1ba59682d76b80b6bcdbd64adc02-46\"",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-cache-v2/447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3/a80d70d7-f36a-4bca-a09e-584a9f347ec8/build-caches.tar.gz",
+  "local_removal": false,
+  "manifest_ref": {
+    "bytes": 561952,
+    "path": "Q/retired-build-cache-retention-v1/v2/manifest-v2.json",
+    "sha256": "447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3"
+  },
+  "max_get_attempts": 1,
+  "native_recompiled_by_archiver": false,
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "query_invoked": false,
+  "region": "us-west-1",
+  "root_review_scope": "Full V1 source and complete V1-to-V2 diff reviewed; exact pinned archive full body and all members must verify. No extraction or removal.",
+  "schema_version": "retired-build-cache-full-get-root-review-v2",
+  "status": "ROOT_REVIEWED_EXACT_FULL_GET_MEMBER_VERIFICATION",
+  "upload_result_ref": {
+    "bytes": 1022,
+    "path": "Q/retired-build-cache-retention-v1/v2/upload-run-v1/result-v1.json",
+    "sha256": "32e685a93187f3f9b70522e035486c2f9d56207f5455820cd59137aac722a5ee"
+  },
+  "upload_review_ref": {
+    "bytes": 2508,
+    "path": "Q/retired-build-cache-retention-v1/v2/root-preservation-review-v2.json",
+    "sha256": "ef38764843303579044c51b55b21b14fd679985142acc817bd4cad50b5b4afb4"
+  },
+  "verifier_ref": {
+    "bytes": 21814,
+    "path": "Q/retired-build-cache-retention-v1/v2/verify_full_get_v2.py",
+    "sha256": "a7791cef0fbe8427f4ba887906c02542b08fe23fc7f666c3a674ebf8f86aa639"
+  },
+  "version_id": null
+}

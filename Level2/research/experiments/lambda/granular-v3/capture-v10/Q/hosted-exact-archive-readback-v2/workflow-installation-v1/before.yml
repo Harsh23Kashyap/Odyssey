@@ -1,0 +1,61 @@
+name: Hosted VM v1 full readback (root-reviewed candidate)
+run-name: Verify retained vm-v1 archive (${{ inputs.root_review_sha256 }})
+on:
+  workflow_dispatch:
+    inputs:
+      root_review_sha256:
+        description: SHA-256 of the committed root-review-v1.json for this exact read-only GET candidate
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: hosted-vm-v1-readback-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+jobs:
+  readback:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/edinburgh-granular-v3-native-package-retention.yml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/hosted-vm-v1-readback-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/
+      - name: Validate fresh reviewed candidate without reading the URL secret
+        env:
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+          OUTPUT_DIR: ${{ runner.temp }}/hosted-vm-v1-readback-${{ github.run_id }}
+        run: |
+          set -eu
+          set +x
+          python3 -B Q/hosted-vm-v1-readback-v1/stream_vm_v1_signed_get.py \
+            --preflight --review-sha256 "$ROOT_REVIEW_SHA256" --output-dir "$OUTPUT_DIR"
+      - name: Stream exactly the reviewed object through the signed GET
+        if: success()
+        env:
+          VM_V1_PRESIGNED_GET_URL: ${{ secrets.VM_V1_PRESIGNED_GET_URL }}
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+          OUTPUT_DIR: ${{ runner.temp }}/hosted-vm-v1-readback-${{ github.run_id }}
+        run: |
+          set -eu
+          set +x
+          python3 -B Q/hosted-vm-v1-readback-v1/stream_vm_v1_signed_get.py \
+            --execute --review-sha256 "$ROOT_REVIEW_SHA256" --output-dir "$OUTPUT_DIR"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hosted-vm-v1-readback-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/hosted-vm-v1-readback-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
