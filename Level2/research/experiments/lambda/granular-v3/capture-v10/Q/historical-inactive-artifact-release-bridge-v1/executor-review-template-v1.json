@@ -1,0 +1,13 @@
+{
+  "schema_version": "historical-inactive-archive-release-executor-review-v1",
+  "status": "ROOT_REVIEW_PENDING",
+  "release_authorized": false,
+  "bindings": null,
+  "counts": null,
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "remote_archive_removal": false
+}

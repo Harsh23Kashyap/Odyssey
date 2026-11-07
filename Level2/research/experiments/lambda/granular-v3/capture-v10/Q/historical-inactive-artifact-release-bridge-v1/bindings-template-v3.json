@@ -1,0 +1,32 @@
+{
+  "schema_version": "historical-inactive-archive-release-bindings-v3",
+  "status": "ROOT_REVIEW_PENDING",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "refs": {
+    "inventory": null,
+    "adoption": null,
+    "release_review": null,
+    "target_manifest": null,
+    "workflow": null,
+    "run_receipt": null,
+    "run_query_started": null,
+    "run_query_terminal": null,
+    "hosted_preflight": null,
+    "hosted_started": null,
+    "hosted_progress": null,
+    "hosted_terminal": null,
+    "member_audit": null,
+    "strict_result": null,
+    "runtime_index": null,
+    "build_manifest": null
+  },
+  "scope": {
+    "local_removal_performed": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "query_invoked": false,
+    "reserve_access": false
+  },
+  "note": "Template only. The raw GitHub run receipt and hosted reader files must be adopted and reviewed as their actual schemas. No refs are filled here."
+}

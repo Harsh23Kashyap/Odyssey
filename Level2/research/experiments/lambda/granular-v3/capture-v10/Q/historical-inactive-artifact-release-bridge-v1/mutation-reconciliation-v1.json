@@ -1,0 +1,37 @@
+{
+  "schema_version": "release-bridge-source-mutation-reconciliation-v1",
+  "status": "HASH_DRIFT_RECONCILED_WITH_BOTH_SOURCE_VERSIONS_PRESERVED",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "schema": "historical-inactive-artifact-release-bridge-v1",
+  "history": [
+    {
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/release_bridge_v1.py",
+      "sha256": "ef3d754d079412f6c28d8d1d37e74a6ff332d50d79abf827775e2635bac042d8",
+      "bytes": 12810,
+      "meaning": "Previously announced version-1 bytes, restored and verified by SHA-256."
+    },
+    {
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/release_bridge_v2.py",
+      "sha256": "b22b9fe9fae8936a429925426858c85e503f2742c0b15c998adb45c365e3c5ad",
+      "bytes": 13428,
+      "meaning": "Exact bytes of the briefly modified bridge, preserved before restoring version 1."
+    }
+  ],
+  "correction": {
+    "incorrect_statement": "The bridge remained unchanged at the earlier announced hash.",
+    "actual_change": "After the earlier announcement, four checks were added binding the hosted terminal target-manifest ref, archive SHA, member-audit ref, and member/logical totals to the audited result, and the archive SHA field gained a target-object SHA fallback.",
+    "resolution": "The modified bytes were preserved as release_bridge_v2.py; release_bridge_v1.py was restored to the earlier announced hash and size."
+  },
+  "prior_test_receipt": {
+    "action_id": "c10f886c82424ba5b1d050669f419e1b",
+    "status": "SUCCEEDED",
+    "exit_code": 0,
+    "applicability": "The 10-test suite ran against the then-current bridge bytes SHA b22b9fe9fae8936a429925426858c85e503f2742c0b15c998adb45c365e3c5ad and executor-v1. It remains an accurate record of that run; it is not a test receipt for restored bridge-v1 bytes."
+  },
+  "external_actions": {
+    "hosted_readback": false,
+    "cloud_calls": false,
+    "local_release_or_unlink": false,
+    "canonical_mutation": false
+  }
+}

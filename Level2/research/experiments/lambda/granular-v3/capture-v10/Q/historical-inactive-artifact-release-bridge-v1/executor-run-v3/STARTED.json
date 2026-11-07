@@ -1,0 +1,170 @@
+{
+  "adoption_ref": {
+    "bytes": 5198,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/adoption-v3.json",
+    "sha256": "aae479db16cf1ceedf8c33993efa917eedc34cf5a428f9b9ee6c37562aa93d13"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "context_retained_count": 276,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "eligible_bytes": 3746803297,
+  "eligible_count": 152,
+  "evidence_copies": {
+    "adoption": {
+      "bytes": 5198,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/adoption.json",
+      "sha256": "aae479db16cf1ceedf8c33993efa917eedc34cf5a428f9b9ee6c37562aa93d13"
+    },
+    "bindings": {
+      "bytes": 3875,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/bindings.json",
+      "sha256": "7b8d323e3cc4cf7eeaea6be21cab6d37adbb044e4b01110e22de081fd01df055"
+    },
+    "bridge_source": {
+      "bytes": 21818,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/release_bridge_v3.py",
+      "sha256": "dcc207270cd9cb7983c82fea228f22ace5417a4f9f0303123919cc91a70f2870"
+    },
+    "build_manifest": {
+      "bytes": 12278,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/build_manifest.json",
+      "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+    },
+    "execution_review": {
+      "bytes": 5123,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/execution-review.json",
+      "sha256": "69f7fcd6d10506c14a38eca4f072f9d13381195d96b26fd4749fdb1a7584a8eb"
+    },
+    "executor_source": {
+      "bytes": 19986,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/release_executor_v3.py",
+      "sha256": "e77436fd11845dcc9c488b4b6781f3ac05214ce245d95ffef4e5057302e0a1b3"
+    },
+    "executor_test": {
+      "bytes": 3863,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/test_release_executor_v3.py",
+      "sha256": "fba3684e05dda91af928023b9f5b31fa0d5eba1772b91b6d1d33db43eb3c8ff6"
+    },
+    "hosted_preflight": {
+      "bytes": 1796,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/hosted_preflight.json",
+      "sha256": "766fa995434bbee0e15a1040db349575ad4f57472df4fb22d6cf89593ab017b9"
+    },
+    "hosted_progress": {
+      "bytes": 2314,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/hosted_progress.json",
+      "sha256": "bf43652ec5c48ca51e66b8022c8bc0e2f0fbcd6e37cbec01d9f36a617ab0bf98"
+    },
+    "hosted_started": {
+      "bytes": 1980,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/hosted_started.json",
+      "sha256": "d69aae7a13b29e0233e35e36fc838df89bab5ddbf699983ff1db762049c3eae0"
+    },
+    "hosted_terminal": {
+      "bytes": 2027,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/hosted_terminal.json",
+      "sha256": "17970824498a91214dac3d30a8f8f972d9922e8a20e5449f9c846916ddc71ebf"
+    },
+    "inventory": {
+      "bytes": 208539,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/inventory.json",
+      "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+    },
+    "member_audit": {
+      "bytes": 103477,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/member_audit.json",
+      "sha256": "4b1f5b6b3940d2074584ee529dd3e8f45b7180705a1bcb5612cbebd02dcca734"
+    },
+    "release_review": {
+      "bytes": 3393,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/release_review.json",
+      "sha256": "ba2584d9ccbc92746baac9cf90039bfa520dc0ef05f6aa639969793d3043a2a8"
+    },
+    "run_query_started": {
+      "bytes": 502,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/run_query_started.json",
+      "sha256": "73e9d74486a5d5ff03c214e859fc1af861dfe7708fe8f310a9343a0b48d3cf4e"
+    },
+    "run_query_terminal": {
+      "bytes": 625,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/run_query_terminal.json",
+      "sha256": "b6ce7a510e731a1b585a1544500a1366de42a79091c6c96e092dfa212c55ef3f"
+    },
+    "run_receipt": {
+      "bytes": 12750,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/run_receipt.json",
+      "sha256": "0083744b91d460c08accf654624b3eaf4258d9afaf780f48af13c0c29b4006be"
+    },
+    "runtime_index": {
+      "bytes": 13755,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/runtime_index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "strict_result": {
+      "bytes": 18920,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/strict_result.json",
+      "sha256": "69c82ba9028d8ee0a9841e1618e5e6c3d78a42182a3d4a9831a46d5eadaf056b"
+    },
+    "target_manifest": {
+      "bytes": 2188,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/target_manifest.json",
+      "sha256": "a98a490cd0e1c61a26bda2dcb47925e11d21849865be4f6ff6042ae4d33cb67c"
+    },
+    "target_member_manifest": {
+      "bytes": 208539,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/target-member-manifest.json",
+      "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+    },
+    "workflow": {
+      "bytes": 4035,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/workflow.yml",
+      "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+    }
+  },
+  "excluded_and_retained_locally": [
+    {
+      "bytes": 97060147,
+      "path": "evidence/build/full-bootstrap-x86-v5/full-bootstrap-x86-v5.tar.gz",
+      "sha256": "c21961eeb693e5984d90a92b648df2cc13ec9187cd6c451de8e3bb92fc243c1b"
+    }
+  ],
+  "execution_review_ref": {
+    "bytes": 5123,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/execution-review-v3.json",
+    "sha256": "69f7fcd6d10506c14a38eca4f072f9d13381195d96b26fd4749fdb1a7584a8eb"
+  },
+  "inventory_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  },
+  "local_removal_performed": false,
+  "query_invoked": false,
+  "release_review_ref": {
+    "bytes": 3393,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/release-review-v3.json",
+    "sha256": "ba2584d9ccbc92746baac9cf90039bfa520dc0ef05f6aa639969793d3043a2a8"
+  },
+  "remote_object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 2057323549,
+    "etag": "\"af23bdc066518d86d21960a9f47f2603-246\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/a4dfa4cb-4086-4c04-a556-52900ce254da/inactive-build-artifacts.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "restore_sidecar_ref": {
+    "bytes": 4100,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/remote-restore-sidecar.json",
+    "sha256": "a4b65470f1e6f770a7a7c4fd7814e6c2b1f97aeb6475a751d7c9ec1f2e6853be"
+  },
+  "schema_version": "historical-inactive-archive-release-started-v1",
+  "started_utc": "2026-11-07T14:54:10.173976+00:00",
+  "status": "RELEASE_INTENT_DURABLE_RESUMABLE"
+}

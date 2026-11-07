@@ -1,0 +1,28 @@
+{
+  "schema_version": "historical-inactive-artifact-release-bindings-v1",
+  "status": "ROOT_REVIEWED_INPUTS_REQUIRED_NOT_READY",
+  "campaign_id": null,
+  "refs": {
+    "inventory": null,
+    "adoption": null,
+    "review": null,
+    "target_manifest": null,
+    "workflow": null,
+    "run_receipt": null,
+    "action_started": null,
+    "action_terminal": null,
+    "member_audit": null,
+    "strict_result": null,
+    "runtime_index": null,
+    "build_manifest": null
+  },
+  "scope": {
+    "local_removal_performed": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "query_invoked": false,
+    "reserve_access": false
+  },
+  "note": "Template only. Replace nulls only with exact root-reviewed future refs after a successful hosted full archive GET and member audit. This bridge is read-only and cannot release files."
+}

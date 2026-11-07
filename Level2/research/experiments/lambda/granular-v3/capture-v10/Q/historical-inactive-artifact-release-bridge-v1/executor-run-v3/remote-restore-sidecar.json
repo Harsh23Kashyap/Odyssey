@@ -1,0 +1,86 @@
+{
+  "adoption_ref": {
+    "bytes": 5198,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/adoption-v3.json",
+    "sha256": "aae479db16cf1ceedf8c33993efa917eedc34cf5a428f9b9ee6c37562aa93d13"
+  },
+  "archive_bytes": 2057323549,
+  "archive_sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+  "bindings_ref": {
+    "bytes": 3875,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/bindings-v3.json",
+    "sha256": "7b8d323e3cc4cf7eeaea6be21cab6d37adbb044e4b01110e22de081fd01df055"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "excluded_and_retained_locally": [
+    {
+      "bytes": 97060147,
+      "path": "evidence/build/full-bootstrap-x86-v5/full-bootstrap-x86-v5.tar.gz",
+      "sha256": "c21961eeb693e5984d90a92b648df2cc13ec9187cd6c451de8e3bb92fc243c1b"
+    }
+  ],
+  "execution_review_ref": {
+    "bytes": 5123,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/execution-review-v3.json",
+    "sha256": "69f7fcd6d10506c14a38eca4f072f9d13381195d96b26fd4749fdb1a7584a8eb"
+  },
+  "expected_bucket_owner": "356764711652",
+  "hosted_action_terminal_ref": {
+    "bytes": 2027,
+    "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/terminal.json",
+    "sha256": "17970824498a91214dac3d30a8f8f972d9922e8a20e5449f9c846916ddc71ebf"
+  },
+  "hosted_run_receipt_ref": {
+    "bytes": 12750,
+    "path": "evidence/actions/b77414f764f04595806a992208ea5d6a/command.stdout.log",
+    "sha256": "0083744b91d460c08accf654624b3eaf4258d9afaf780f48af13c0c29b4006be"
+  },
+  "inventory_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  },
+  "logical_bytes": 3760822162,
+  "member_audit_ref": {
+    "bytes": 103477,
+    "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/member-audit.json",
+    "sha256": "4b1f5b6b3940d2074584ee529dd3e8f45b7180705a1bcb5612cbebd02dcca734"
+  },
+  "member_count": 428,
+  "query_invoked": false,
+  "region": "us-west-1",
+  "release_review_ref": {
+    "bytes": 3393,
+    "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/release-review-v3.json",
+    "sha256": "ba2584d9ccbc92746baac9cf90039bfa520dc0ef05f6aa639969793d3043a2a8"
+  },
+  "remote_object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 2057323549,
+    "etag": "\"af23bdc066518d86d21960a9f47f2603-246\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/a4dfa4cb-4086-4c04-a556-52900ce254da/inactive-build-artifacts.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "restore_method": "Fetch the exact S3 object key with ExpectedBucketOwner and conditional ETag; verify full object SHA/length and every member against the archived inventory before restoring any file, then restore only the selected paths with recorded mode, uid, gid, and mtime and verify each identity.",
+  "retained_context_count": 276,
+  "schema_version": "historical-inactive-archive-restore-sidecar-v1",
+  "status": "ROOT_REVIEWED_EXACT_REMOTE_ARCHIVE_FULL_GET_AND_ALL_MEMBERS_VERIFIED",
+  "target_manifest_ref": {
+    "bytes": 2188,
+    "path": "Q/hosted-exact-archive-readback-v2/targets/historical-cache-v4.json",
+    "sha256": "a98a490cd0e1c61a26bda2dcb47925e11d21849865be4f6ff6042ae4d33cb67c"
+  },
+  "target_member_manifest_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  }
+}

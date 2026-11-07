@@ -1,0 +1,120 @@
+{
+  "artifact": {
+    "artifact_id": 13578296136,
+    "contents": {
+      "hosted_preflight": {
+        "bytes": 1796,
+        "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/preflight.json",
+        "sha256": "766fa995434bbee0e15a1040db349575ad4f57472df4fb22d6cf89593ab017b9"
+      },
+      "hosted_progress": {
+        "bytes": 2314,
+        "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/progress.json",
+        "sha256": "bf43652ec5c48ca51e66b8022c8bc0e2f0fbcd6e37cbec01d9f36a617ab0bf98"
+      },
+      "hosted_started": {
+        "bytes": 1980,
+        "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/STARTED.json",
+        "sha256": "d69aae7a13b29e0233e35e36fc838df89bab5ddbf699983ff1db762049c3eae0"
+      },
+      "hosted_terminal": {
+        "bytes": 2027,
+        "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/terminal.json",
+        "sha256": "17970824498a91214dac3d30a8f8f972d9922e8a20e5449f9c846916ddc71ebf"
+      },
+      "member_audit": {
+        "bytes": 103477,
+        "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/member-audit.json",
+        "sha256": "4b1f5b6b3940d2074584ee529dd3e8f45b7180705a1bcb5612cbebd02dcca734"
+      }
+    },
+    "downloaded_archive_sha256": "cf68167ac21d064d365a27ac1368522cec5cc871c1b8ea136f1338a6e9f1bfdc",
+    "downloaded_bytes": 112214,
+    "downloaded_zip_ref": {
+      "bytes": 112214,
+      "path": "Q/historical-inactive-artifact-release-bridge-v1/actual-release-inputs-v3/actual-hosted-proof.zip",
+      "sha256": "cf68167ac21d064d365a27ac1368522cec5cc871c1b8ea136f1338a6e9f1bfdc"
+    },
+    "expired": false,
+    "metadata_ref": {
+      "bytes": 769,
+      "path": "evidence/actions/8d95681e7c264ffba5f9c9bafe1fe636/command.stdout.log",
+      "sha256": "989f926010d7336809b85fa9b7a8f170ad8bad98bbdf6a1c0543a0cd0a5462c5"
+    },
+    "name": "hosted-exact-archive-v2-proof-42382642071",
+    "workflow_run_id": "42382642071"
+  },
+  "bindings": {
+    "hosted_preflight": {
+      "bytes": 1796,
+      "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/preflight.json",
+      "sha256": "766fa995434bbee0e15a1040db349575ad4f57472df4fb22d6cf89593ab017b9"
+    },
+    "hosted_progress": {
+      "bytes": 2314,
+      "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/progress.json",
+      "sha256": "bf43652ec5c48ca51e66b8022c8bc0e2f0fbcd6e37cbec01d9f36a617ab0bf98"
+    },
+    "hosted_started": {
+      "bytes": 1980,
+      "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/STARTED.json",
+      "sha256": "d69aae7a13b29e0233e35e36fc838df89bab5ddbf699983ff1db762049c3eae0"
+    },
+    "hosted_terminal": {
+      "bytes": 2027,
+      "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/terminal.json",
+      "sha256": "17970824498a91214dac3d30a8f8f972d9922e8a20e5449f9c846916ddc71ebf"
+    },
+    "inventory": {
+      "bytes": 208539,
+      "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+      "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+    },
+    "member_audit": {
+      "bytes": 103477,
+      "path": "Q/hosted-exact-archive-readback-v2/hosted-run-42382642071/member-audit.json",
+      "sha256": "4b1f5b6b3940d2074584ee529dd3e8f45b7180705a1bcb5612cbebd02dcca734"
+    },
+    "run_query_started": {
+      "bytes": 502,
+      "path": "evidence/actions/b77414f764f04595806a992208ea5d6a/started.json",
+      "sha256": "73e9d74486a5d5ff03c214e859fc1af861dfe7708fe8f310a9343a0b48d3cf4e"
+    },
+    "run_query_terminal": {
+      "bytes": 625,
+      "path": "evidence/actions/b77414f764f04595806a992208ea5d6a/terminal.json",
+      "sha256": "b6ce7a510e731a1b585a1544500a1366de42a79091c6c96e092dfa212c55ef3f"
+    },
+    "run_receipt": {
+      "bytes": 12750,
+      "path": "evidence/actions/b77414f764f04595806a992208ea5d6a/command.stdout.log",
+      "sha256": "0083744b91d460c08accf654624b3eaf4258d9afaf780f48af13c0c29b4006be"
+    },
+    "target_manifest": {
+      "bytes": 2188,
+      "path": "Q/hosted-exact-archive-readback-v2/targets/historical-cache-v4.json",
+      "sha256": "a98a490cd0e1c61a26bda2dcb47925e11d21849865be4f6ff6042ae4d33cb67c"
+    },
+    "workflow": {
+      "bytes": 4035,
+      "path": "Q/hosted-exact-archive-readback-v2/workflow_hosted_exact_archive_candidate_v2.yml",
+      "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+    }
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "local_release_authorized": false,
+  "root_independent_proof_action": "1046bf12183441cb85e3e92a17320b95",
+  "run_identity": {
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_branch": "codex/lambda-granular-v3-r10",
+    "head_sha": "5fe6942f5b34bdbc662689500e84ac2edd0656a8",
+    "html_url": "https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42382642071",
+    "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "run_attempt": "1",
+    "run_id": "42382642071",
+    "workflow_id": 408424526
+  },
+  "schema_version": "historical-inactive-archive-release-adoption-v3",
+  "status": "ROOT_APPROVED_HOSTED_ARCHIVE_FULL_GET_AND_MEMBER_AUDIT"
+}
