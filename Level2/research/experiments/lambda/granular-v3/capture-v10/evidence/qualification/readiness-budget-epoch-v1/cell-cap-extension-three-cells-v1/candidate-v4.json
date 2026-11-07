@@ -67,6 +67,11 @@
     "Q9-sf5-m10240-n2": 3
   },
   "deployment_authorized": false,
+  "issuer_input_manifest_ref": {
+    "bytes": 8368,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v3/issuer-input-manifest-v1.json",
+    "sha256": "c6063d84b4e7061538abee4973351faf61fd6154efa0d2bb49fa64be539bb6c2"
+  },
   "new_native_qualification_claimed": false,
   "owner_consent_ref": {
     "bytes": 1383,
@@ -137,19 +142,19 @@
   },
   "runtime99_bridge_refs": {
     "activation_ref": {
-      "bytes": 2666,
+      "bytes": 3374,
       "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
-      "sha256": "bdf74015b8c0035f02401bdd7c8be2e03613bccb0750d36c1014669ebf26d3c6"
+      "sha256": "a2aa0f36415e6f5e4619b359274058222fc4fdbe153234e374626850d0b4e6ce"
     },
     "candidate_ref": {
-      "bytes": 4567,
+      "bytes": 5275,
       "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
-      "sha256": "5896cba8a6ebbc5a6cf1853bae075d23ed72b33af3adfdd022f1e75d06bc75fe"
+      "sha256": "2465fdf524c39366dd864bd4d880cb2ac5fdff54b0b1f362b7b367950d6bbc7f"
     },
     "root_review_ref": {
-      "bytes": 3004,
+      "bytes": 3712,
       "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
-      "sha256": "8a0ad963351aa77de74b11175c7897845d22e36fbc39422bc24edfe3a886bb17"
+      "sha256": "f2aa2fe5deec683a3a28c651eccb22b960c946b49ba2f6ffdd15a6838077e9ff"
     }
   },
   "runtime_continuity_ref": {
@@ -198,6 +203,16 @@
     "shared_readiness_ceiling_after": 231,
     "shared_readiness_ceiling_before": 231,
     "total_additional_attempts_max": 6
+  },
+  "source_package_closure_ref": {
+    "bytes": 50847,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v6-candidate.json",
+    "sha256": "4015d1d07dd2d9e268a596985e293d787c5f0f4bab455017fec5d31fb451b828"
+  },
+  "source_package_closure_review_ref": {
+    "bytes": 41518,
+    "path": "Q/runtime99-source-delta-v1/package-v5-preservation-candidate/root-s3-preservation-review-v5.json",
+    "sha256": "d4367466c79c787433343ff9b38e2941098442eaf877df034a09d7af46b959ab"
   },
   "source_pins": {
     "config/campaign.json": {
