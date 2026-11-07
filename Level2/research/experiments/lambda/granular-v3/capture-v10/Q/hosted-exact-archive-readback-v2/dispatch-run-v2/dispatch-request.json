@@ -1,0 +1,8 @@
+{
+  "ref": "codex/lambda-granular-v3-r10",
+  "inputs": {
+    "root_review_sha256": "c1dcfbc8e583ee01d18a92f138a82617759c7b7317ef7727454fa1c79a70b27b",
+    "target_manifest_path": "Q/hosted-exact-archive-readback-v2/targets/historical-cache-v4.json",
+    "target_manifest_sha256": "a98a490cd0e1c61a26bda2dcb47925e11d21849865be4f6ff6042ae4d33cb67c"
+  }
+}

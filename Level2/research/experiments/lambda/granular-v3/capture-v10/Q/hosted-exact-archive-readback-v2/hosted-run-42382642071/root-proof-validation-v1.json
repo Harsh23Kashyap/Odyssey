@@ -1,0 +1,11 @@
+{
+  "status": "ROOT_VERIFIED_ACTUAL_HOSTED_FULL_GET_AND_ALL_428_MEMBERS",
+  "utc": "2026-11-07T14:41:50.713119+00:00",
+  "run_id": 42382642071,
+  "head_sha": "5fe6942f5b34bdbc662689500e84ac2edd0656a8",
+  "archive_sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+  "archive_bytes": 2057323549,
+  "members": 428,
+  "local_release_authorized": false,
+  "query_invoked": false
+}
