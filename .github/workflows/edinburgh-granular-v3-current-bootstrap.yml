@@ -1,4 +1,4 @@
-name: Current W bootstrap T01 local SF1 functional witness (candidate v6)
+name: Current W bootstrap T01 local SF1 functional witness (candidate v7)
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +10,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: current-t01-local-witness-v6
+  group: current-t01-local-witness-v7
   cancel-in-progress: false
 jobs:
   local-t01:
@@ -26,12 +26,17 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t01-bootstrap-witness-v6/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t01-bootstrap-witness-v7/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/bootstrap.rs
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/objects/78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v5/run-42274009589-functional-diagnosis-v2/reconstructed-source-manifest-candidate-v2.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/bin/bootstrap.rs
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
       - name: Run offline T01 candidate tests before large downloads
-        run: python3 -B Q/current-t01-bootstrap-witness-v6/test_t01_candidate_v6_fake_only.py
+        run: python3 -B Q/current-t01-bootstrap-witness-v7/test_t01_candidate_v7_fake_only.py
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         with:
           name: current-output-w-functional-v11-42305368965
@@ -45,8 +50,8 @@ jobs:
         run: |
           set -eu
           mkdir -m 700 "$RUNNER_TEMP/t01-inputs"
-          python3 -B Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py \
-            --object input --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+          python3 -B Q/current-t01-bootstrap-witness-v7/fetch_sf1_input_v7.py \
+            --object input --review Q/current-t01-bootstrap-witness-v7/root-review-v7.json \
             --review-sha256 "$ROOT_REVIEW_SHA256" \
             --output "$RUNNER_TEMP/t01-inputs/lineitem.parquet" \
             --receipt "$RUNNER_TEMP/t01-inputs/input-fetch.json"
@@ -55,8 +60,8 @@ jobs:
           OUTPUT_W_IMAGE_READ_URL: ${{ secrets.OUTPUT_W_IMAGE_READ_URL }}
           ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
         run: |
-          python3 -B Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py \
-            --object image --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+          python3 -B Q/current-t01-bootstrap-witness-v7/fetch_sf1_input_v7.py \
+            --object image --review Q/current-t01-bootstrap-witness-v7/root-review-v7.json \
             --review-sha256 "$ROOT_REVIEW_SHA256" \
             --output "$RUNNER_TEMP/t01-inputs/image.tar" \
             --receipt "$RUNNER_TEMP/t01-inputs/image-fetch.json"
@@ -65,8 +70,8 @@ jobs:
           OUTPUT_W_PYTHON_OVERLAY_READ_URL: ${{ secrets.OUTPUT_W_PYTHON_OVERLAY_READ_URL }}
           ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
         run: |
-          python3 -B Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py \
-            --object python_overlay --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+          python3 -B Q/current-t01-bootstrap-witness-v7/fetch_sf1_input_v7.py \
+            --object python_overlay --review Q/current-t01-bootstrap-witness-v7/root-review-v7.json \
             --review-sha256 "$ROOT_REVIEW_SHA256" \
             --output "$RUNNER_TEMP/t01-inputs/overlay.tar.gz" \
             --receipt "$RUNNER_TEMP/t01-inputs/overlay-fetch.json"
@@ -75,8 +80,8 @@ jobs:
           ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
         run: |
           set -eu
-          python3 -B Q/current-t01-bootstrap-witness-v6/run_local_t01_v6.py --preflight \
-            --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+          python3 -B Q/current-t01-bootstrap-witness-v7/run_local_t01_v7.py --preflight \
+            --review Q/current-t01-bootstrap-witness-v7/root-review-v7.json \
             --review-sha256 "$ROOT_REVIEW_SHA256" \
             --w-artifact "$RUNNER_TEMP/current-w-functional-artifact" \
             --object-dir "$RUNNER_TEMP/t01-inputs" \
@@ -86,8 +91,8 @@ jobs:
           ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
         run: |
           set -eu
-          python3 -B Q/current-t01-bootstrap-witness-v6/run_local_t01_v6.py --execute \
-            --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+          python3 -B Q/current-t01-bootstrap-witness-v7/run_local_t01_v7.py --execute \
+            --review Q/current-t01-bootstrap-witness-v7/root-review-v7.json \
             --review-sha256 "$ROOT_REVIEW_SHA256" \
             --w-artifact "$RUNNER_TEMP/current-w-functional-artifact" \
             --object-dir "$RUNNER_TEMP/t01-inputs" \
@@ -105,15 +110,15 @@ jobs:
           T01_GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           set -eu
-          python3 -B Q/current-t01-bootstrap-witness-v6/finalize_hosted_result_v6.py \
+          python3 -B Q/current-t01-bootstrap-witness-v7/finalize_hosted_result_v7.py \
             --result-dir "$RUNNER_TEMP/current-t01-results" \
             --input-dir "$RUNNER_TEMP/t01-inputs" \
-            --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review Q/current-t01-bootstrap-witness-v7/root-review-v7.json \
             --review-sha256 "$ROOT_REVIEW_SHA256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: current-t01-bootstrap-witness-v6-${{ github.run_id }}
+          name: current-t01-bootstrap-witness-v7-${{ github.run_id }}
           path: ${{ runner.temp }}/current-t01-results
           if-no-files-found: warn
           retention-days: 7
@@ -122,7 +127,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: current-t01-fetch-receipts-v6-${{ github.run_id }}
+          name: current-t01-fetch-receipts-v7-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/t01-inputs/input-fetch.json
             ${{ runner.temp }}/t01-inputs/image-fetch.json
