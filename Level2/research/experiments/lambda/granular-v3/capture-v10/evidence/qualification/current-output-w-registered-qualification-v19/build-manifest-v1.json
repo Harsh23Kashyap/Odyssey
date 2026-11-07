@@ -1,0 +1,29 @@
+{
+  "helper_recompiled": false,
+  "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "main_source_mutated": false,
+  "output_source_manifest_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+  "overlay_sha256": "0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79",
+  "parent_main_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "parent_main_source_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "schema": "isolated-current-output-w-build-v1",
+  "status": "BUILT_TESTED_NOT_QUALIFIED",
+  "toolchain_manifest_ref": {
+    "bytes": 3769,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+    "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+  },
+  "worker_elf": {
+    "bytes": 86384792,
+    "elf_class": "ELF64",
+    "endianness": "little",
+    "machine": "EM_X86_64",
+    "mode": 493,
+    "path": "/home/runner/work/_temp/current-output-w-build/build/lambda/bootstrap/bootstrap",
+    "sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994"
+  },
+  "worker_sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994",
+  "worker_zip_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+}
