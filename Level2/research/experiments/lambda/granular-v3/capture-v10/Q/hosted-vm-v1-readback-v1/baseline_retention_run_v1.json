@@ -1,0 +1,73 @@
+{
+  "artifact_receipt": {
+    "created_at": "2026-11-05T17:10:44Z",
+    "digest": "sha256:0d7aae205ef627285df35e8827dc447e9740668ddc61ef3d09d357c92d79c77d",
+    "expired": false,
+    "expires_at": "2026-11-12T17:10:43Z",
+    "id": 13437026782,
+    "name": "native-package-retention-metadata-42071990004",
+    "size_in_bytes": 6411,
+    "updated_at": "2026-11-05T17:10:44Z"
+  },
+  "historical_run": {
+    "conclusion": "success",
+    "created_at": "2026-11-05T17:10:30Z",
+    "event": "push",
+    "head_branch": "codex/lambda-granular-v3-r10",
+    "head_sha": "8335dc526ea7e412405178094b1624eb60b63b4c",
+    "id": 42071990004,
+    "name": "Candidate Phase B raw artifact retention",
+    "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "run_attempt": 1,
+    "run_number": 1,
+    "status": "completed",
+    "updated_at": "2026-11-05T17:10:47Z",
+    "workflow_id": 408424526
+  },
+  "interpretation": "This completed run is historical workflow context only. Its locally retained metadata describes native package artifact 13435447109 from run 42070439729; it is not a readback proof for the vm-v1 object in the current candidate.",
+  "local_receipts": {
+    "artifacts_json": {
+      "bytes": 771,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-package-retention-v1/run-42071990004/artifacts.json",
+      "sha256": "9b0ad73b85d08fff4ad1a925b88543d3a3d11bbd81eb7380aaaf0b9a8a16b435"
+    },
+    "metadata_json": {
+      "bytes": 1737,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-package-retention-v1/run-42071990004/verified-metadata/metadata.json",
+      "sha256": "cac7ca214f6d3560956fce0892e74ea658bba9f8714371643820a82ced239687"
+    },
+    "run_json": {
+      "bytes": 12631,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-package-retention-v1/run-42071990004/run.json",
+      "sha256": "11b6330716b66909aaf84eeea0d53c9c046fb38ea69133bf0299b144a1369c56"
+    },
+    "s3_retention_json": {
+      "bytes": 903,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-package-retention-v1/run-42071990004/verified-metadata/s3-retention.json",
+      "sha256": "429783ec448d843faac78552e343ebb3f61c5384b0eda767782e60c3d18ddb53"
+    }
+  },
+  "retained_package": {
+    "artifact_bytes": 35681860,
+    "artifact_id": 13435447109,
+    "artifact_name": "native54-packages-42070439729",
+    "artifact_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+    "run_id": 42070439729,
+    "s3_bucket": "harsh-lambda-full-v1-356764711652",
+    "s3_bytes": 35681860,
+    "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification/native-packages/run-42070439729/artifact-13435447109.zip",
+    "s3_sha256": "9541a66c4544baf483ab425689e56c96723953ef8673e84b60a1d6a107b65821",
+    "s3_status": "PRESERVED_FULL_GET_VERIFIED",
+    "status": "RAW_ZIP_PRESERVED_AND_FULL_GET_VERIFIED"
+  },
+  "schema": "hosted-vm-v1-readback-historical-retention-baseline-v1",
+  "schema_version": 1,
+  "source_workflow": {
+    "bytes": 2553,
+    "candidate_snapshot": "Q/hosted-vm-v1-readback-v1/baseline_retention_workflow_v1.yml",
+    "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "sha256": "9ceef55db47a5a095bb3049ddf66fbdf0f086fcf96968268a660e3c46eab47b4",
+    "snapshot_bytes_match_source": true
+  },
+  "status": "HISTORICAL_BASELINE_ONLY_NOT_VM_V1_READBACK"
+}

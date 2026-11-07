@@ -1,0 +1,10 @@
+# Hosted VM v1 readback candidate
+
+This is an isolated candidate only. The workflow body is intended to replace the registered `.github/workflows/edinburgh-granular-v3-native-package-retention.yml` only after root review. This retains workflow ID 408424526 and uses `workflow_dispatch` as its only trigger. The job is pinned to `codex/lambda-granular-v3-r10` and has a 30-minute hosted-job ceiling; the GET itself has a 1,200-second hard deadline.
+
+The first step validates the committed root review, exact candidate files, target branch, current commit, and checkout identity (commit age is recorded but does not gate the run) without reading `VM_V1_PRESIGNED_GET_URL`. The second step receives that one secret and makes only the two-attempt-capped exact S3 GET. The secret is not placed in argv or proof files. The runner streams 1 MiB chunks into a SHA-256 accumulator and never writes archive bytes to disk. The plan pins the earlier local PUT/partial ranged-read failure receipts and separates those historical request/byte counts from the new hosted GET attempts. The final artifact contains small receipts only.
+
+The candidate has no AWS credentials or AWS SDK usage. The pre-signed URL must be generated externally and scoped to the single object, `ExpectedBucketOwner=356764711652`, `If-Match` for the reviewed ETag, identity content encoding, and expiry at most 900 seconds and no more than 300 seconds old when each GET starts. Local URL checks validate shape, host, path, scope, signed-header set, expiry, and capability age; only S3 can validate the cryptographic signature.
+
+Root review and actual publication/dispatch are pending. No AWS/GitHub request, workflow publication, archive write, deletion, Lambda call, reserve access, or qualification claim was performed here.
+The candidate directory also snapshots the prior retention workflow bytes and a compact local receipt summary for historical context. That successful run preserved metadata for a different native-package artifact; it does not prove the vm-v1 archive was read back. The baseline files are hash-bound in the candidate manifest.

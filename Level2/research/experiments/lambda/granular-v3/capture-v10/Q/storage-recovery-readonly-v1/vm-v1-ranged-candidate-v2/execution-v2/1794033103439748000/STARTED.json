@@ -1,0 +1,34 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "counts": {
+    "head_attempted": 0,
+    "put_attempted": 0,
+    "put_result_received": 0,
+    "range_get_attempted": 0,
+    "range_get_bytes": 0,
+    "range_get_live_max": 0,
+    "range_get_result_received": 0
+  },
+  "lambda_invoked": false,
+  "local_deletion": false,
+  "local_verification": null,
+  "network_calls_attempted": 0,
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca"
+  },
+  "plan_sha256": "115264956a06bf6bd7f449ae1de232796095ab96234fabd1bffa595e25876956",
+  "qualification_issued": false,
+  "range_proofs": [],
+  "remote_deletion": false,
+  "reserve_access": false,
+  "review_sha256": "e28cbef391a26d0df531c357c1a4ae7b19afd607daa97c1ccd31ef2f9687700a",
+  "schema": "vm-v1-ranged-preservation-progress-v2",
+  "started_utc": "2026-11-07T06:31:43.439884+00:00",
+  "status": "STARTED",
+  "uploader_sha256": "c813d25b3e2833a49f46d176bb44b843ad6d0ae43ee428a102b11e4416c9f6b5"
+}

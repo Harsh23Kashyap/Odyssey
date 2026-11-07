@@ -1,0 +1,128 @@
+{
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_qualification": false,
+  "candidate_files": {
+    "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "workflow_body": "Q/hosted-vm-v1-readback-v1/workflow_hosted_vm_v1_readback_candidate.yml"
+  },
+  "delete_authorized": false,
+  "get_only_authorized": false,
+  "head_authorized": false,
+  "historical_baseline": {
+    "historical_run_conclusion": "success",
+    "historical_run_head_sha": "8335dc526ea7e412405178094b1624eb60b63b4c",
+    "historical_run_id": 42071990004,
+    "historical_run_status": "completed",
+    "historical_workflow_id": 408424526,
+    "source_workflow_bytes": 2553,
+    "source_workflow_path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+    "source_workflow_sha256": "9ceef55db47a5a095bb3049ddf66fbdf0f086fcf96968268a660e3c46eab47b4",
+    "summary": {
+      "bytes": 3460,
+      "path": "Q/hosted-vm-v1-readback-v1/baseline_retention_run_v1.json",
+      "sha256": "78d0d7d6fd66912644b3193d564655d3ded68a4eb6ce1ade7468c0f14c062578"
+    },
+    "vm_v1_readback_proof": false,
+    "workflow_snapshot": {
+      "bytes": 2553,
+      "path": "Q/hosted-vm-v1-readback-v1/baseline_retention_workflow_v1.yml",
+      "sha256": "9ceef55db47a5a095bb3049ddf66fbdf0f086fcf96968268a660e3c46eab47b4"
+    }
+  },
+  "lambda_invocation": false,
+  "limits": {
+    "aws_credentials_used": false,
+    "delete": false,
+    "get_attempts_max": 2,
+    "hard_deadline_seconds": 1200,
+    "head": false,
+    "lambda_invocation": false,
+    "local_archive_written": false,
+    "max_transfer_bytes": 2212117732,
+    "put": false,
+    "redirects_followed": false,
+    "reserve_access": false,
+    "socket_timeout_seconds": 60,
+    "stream_chunk_bytes": 1048576
+  },
+  "local_archive_written": false,
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz",
+    "put_checksum_sha256": "qsbTCAMNv9HyU1+59tplUY1hE2Ywcw7BLg9MMF5Wqco=",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca",
+    "version_id": null
+  },
+  "presigned_get_secret_name": "VM_V1_PRESIGNED_GET_URL",
+  "presigned_url_max_age_seconds": 300,
+  "prior_execution": {
+    "failure_type": "ConnectionClosedError",
+    "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000",
+    "prior_get_attempts": 12,
+    "prior_get_successes": 8,
+    "prior_get_verified_bytes": 67108864,
+    "prior_head_attempts": 0,
+    "prior_lambda_invocations": 0,
+    "prior_network_calls_attempted": 14,
+    "prior_put_attempts": 1,
+    "prior_put_http_status": 200,
+    "prior_put_request_id": "FM21MEY9ZMMX6MMG",
+    "prior_put_result_received": 1,
+    "progress": {
+      "bytes": 6323,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/progress.json",
+      "sha256": "dbcae49915674e4cefb6092254e63eb76f5c8bff6a503e8cc7266120acbf508f"
+    },
+    "started": {
+      "bytes": 1369,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/STARTED.json",
+      "sha256": "92f173e1197e6de8cd0a11da26776d2590c6cb16749c4baa4b886601b91519f4"
+    },
+    "status": "FAILED",
+    "terminal": {
+      "bytes": 6419,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/terminal.json",
+      "sha256": "b12ffc1ce850705e6188fec67dea639afce7bda147427ec87e4cc76c3202f59f"
+    }
+  },
+  "put_authorized": false,
+  "repository": "Harsh23Kashyap/Odyssey",
+  "reserve_access": false,
+  "review_sha256_input_required": true,
+  "reviewed_files": {
+    "candidate_manifest": {
+      "bytes": null,
+      "path": "Q/hosted-vm-v1-readback-v1/candidate-manifest-v1.json",
+      "sha256": "<root pins final bytes>"
+    },
+    "candidate_workflow_body": {
+      "bytes": null,
+      "path": "Q/hosted-vm-v1-readback-v1/workflow_hosted_vm_v1_readback_candidate.yml",
+      "sha256": "<root pins final bytes>"
+    },
+    "fake_tests": {
+      "bytes": null,
+      "path": "Q/hosted-vm-v1-readback-v1/test_stream_vm_v1_signed_get.py",
+      "sha256": "<root pins final bytes>"
+    },
+    "stream_script": {
+      "bytes": null,
+      "path": "Q/hosted-vm-v1-readback-v1/stream_vm_v1_signed_get.py",
+      "sha256": "<root pins final bytes>"
+    },
+    "workflow": {
+      "bytes": null,
+      "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+      "sha256": "<root pins final bytes>"
+    }
+  },
+  "schema": "hosted-vm-v1-readback-root-review-v1",
+  "status": "REVIEW_REQUIRED_NOT_APPROVED",
+  "workflow_id": 408424526,
+  "workflow_manual_only": true
+}

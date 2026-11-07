@@ -1,0 +1,171 @@
+{
+  "caller": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh",
+    "user_id": "AIDAVGEGVPLSK7JE5XEG7"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "counts": {
+    "head_attempted": 0,
+    "put_attempted": 1,
+    "put_result_received": 1,
+    "range_get_attempted": 12,
+    "range_get_bytes": 67108864,
+    "range_get_live_max": 4,
+    "range_get_result_received": 8
+  },
+  "lambda_invoked": false,
+  "local_deletion": false,
+  "local_verification": {
+    "aws_calls": 0,
+    "bytes": 1106058866,
+    "local_deletion": false,
+    "plan_sha256": "115264956a06bf6bd7f449ae1de232796095ab96234fabd1bffa595e25876956",
+    "prior_root_review_path": "Q/storage-recovery-readonly-v1/root-s3-archive-preservation-review-v1.json",
+    "prior_root_review_sha256": "093f341f9ed89deb8650a6eaf1d3bb368b36de37acdc929bc5b9941ac601ceb6",
+    "remote_deletion": false,
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca",
+    "source_path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz",
+    "status": "LOCAL_ARCHIVE_IDENTITY_VERIFIED_NO_NETWORK"
+  },
+  "network_calls_attempted": 13,
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca"
+  },
+  "plan_sha256": "115264956a06bf6bd7f449ae1de232796095ab96234fabd1bffa595e25876956",
+  "put": {
+    "checksum_sha256": "qsbTCAMNv9HyU1+59tplUY1hE2Ywcw7BLg9MMF5Wqco=",
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "existing_object_reconciled": false,
+    "put_http_status": 200,
+    "put_request_id": "FM21MEY9ZMMX6MMG",
+    "version_id": null
+  },
+  "qualification_issued": false,
+  "range_proofs": [
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 0-8388607/1106058866",
+      "end": 8388607,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 0,
+      "range": "bytes=0-8388607",
+      "range_sha256": "274ee28153c05ccc005096bafc2148b581d9187a241506225bb76e1d9333173a",
+      "request_id": "P006JZRCYSJ5ZB7R",
+      "start": 0,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 8388608-16777215/1106058866",
+      "end": 16777215,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 1,
+      "range": "bytes=8388608-16777215",
+      "range_sha256": "a63c5dd1ebbb2f0428f42d60d3883ff25d091cf745df06806353b67a5bbfa767",
+      "request_id": "P00A5D4BWFANCCBD",
+      "start": 8388608,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 16777216-25165823/1106058866",
+      "end": 25165823,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 2,
+      "range": "bytes=16777216-25165823",
+      "range_sha256": "d70557f84da04cf36f78b9cc59cb6c3f5d9f0fb51da5cc842871cdc49350d2a8",
+      "request_id": "P007P457YW4VMCSK",
+      "start": 16777216,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 25165824-33554431/1106058866",
+      "end": 33554431,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 3,
+      "range": "bytes=25165824-33554431",
+      "range_sha256": "37bccea04dfa1cc2c50f6721849bfee94688e2812e9840059ad548a0e9ba01ba",
+      "request_id": "P007CGV2TGAT6AVR",
+      "start": 25165824,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 33554432-41943039/1106058866",
+      "end": 41943039,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 4,
+      "range": "bytes=33554432-41943039",
+      "range_sha256": "440b4f80520340a3139e59bb61e9648e8bde6427c07401f58a233047eb0d99d1",
+      "request_id": "CR48X0446G0TXZG9",
+      "start": 33554432,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 41943040-50331647/1106058866",
+      "end": 50331647,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 5,
+      "range": "bytes=41943040-50331647",
+      "range_sha256": "1f3a694f1b4d58b1fe496b0a3b4393e060cfd2e78e32f6158c310357adc67c4c",
+      "request_id": "BQ5F90KNAFQ1ZNBV",
+      "start": 41943040,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 50331648-58720255/1106058866",
+      "end": 58720255,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 6,
+      "range": "bytes=50331648-58720255",
+      "range_sha256": "22a71c950e9998bb41da87433e0178f46c50801f7736dce512dabcb3f860c3fb",
+      "request_id": "BQ574B243BJ6HKAJ",
+      "start": 50331648,
+      "version_id": null
+    },
+    {
+      "content_length": 8388608,
+      "content_range": "bytes 58720256-67108863/1106058866",
+      "end": 67108863,
+      "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+      "http_status": 206,
+      "ordinal": 7,
+      "range": "bytes=58720256-67108863",
+      "range_sha256": "f135b81a33b8cc3bb325c52ad341c9df37e0d9145ec7bb4fe0c1258b8537cd5f",
+      "request_id": "BQ598BAQNJTQA6YW",
+      "start": 58720256,
+      "version_id": null
+    }
+  ],
+  "remote_deletion": false,
+  "remote_entity": {
+    "checksum_sha256": "qsbTCAMNv9HyU1+59tplUY1hE2Ywcw7BLg9MMF5Wqco=",
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "existing_object_reconciled": false,
+    "put_http_status": 200,
+    "put_request_id": "FM21MEY9ZMMX6MMG",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "review_sha256": "e28cbef391a26d0df531c357c1a4ae7b19afd607daa97c1ccd31ef2f9687700a",
+  "schema": "vm-v1-ranged-preservation-progress-v2",
+  "started_utc": "2026-11-07T06:31:43.439884+00:00",
+  "status": "RANGED_READBACK_IN_PROGRESS",
+  "uploader_sha256": "c813d25b3e2833a49f46d176bb44b843ad6d0ae43ee428a102b11e4416c9f6b5"
+}
