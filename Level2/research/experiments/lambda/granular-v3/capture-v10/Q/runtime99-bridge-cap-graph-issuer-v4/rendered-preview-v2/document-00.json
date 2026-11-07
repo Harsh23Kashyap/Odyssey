@@ -1,0 +1,90 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 9952,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+    "sha256": "757c915cb58d0ba5b20da90cc6078a33fea8869740240e4a0a5fcfe81bb8946f"
+  },
+  "deployment_authorized": false,
+  "dispatch_refunds": false,
+  "issued_by": "root",
+  "issued_utc": "2026-11-07T01:21:36.525399+00:00",
+  "issuer_input_manifest_ref": {
+    "bytes": 10214,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v4/issuer-input-manifest-v2.json",
+    "sha256": "8da67a345f02a36a78c0e412b243d300d31c945c0c8ac1abfc7042e543927143"
+  },
+  "owner_approval_call_id": "call_7e8d392c10c74b90a29625fd1042e55e",
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "production_patch": [
+    {
+      "bytes": 73534,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "6af83a575fc38bb47f53abc6a83ac253fd58304de969a2f50abf23265140bff6"
+    },
+    {
+      "bytes": 39502,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "03549156af37a8abc6825265bbdfd81530f9b494e28e6fd96df3fe5491705159"
+    },
+    {
+      "bytes": 31242,
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "188c2965af13b5967d0b56d3489458b846517624eec703e2ca25162dd52c8d8f"
+    },
+    {
+      "bytes": 30706,
+      "path": "python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  ],
+  "root_decision_ref": {
+    "bytes": 51688,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v4/root-decision-v2.json",
+    "sha256": "8c3013493e85b68378ab348d8f9b270de40f4b1c6bdec38e34062bdeda856769"
+  },
+  "root_review_ref": {
+    "bytes": 4379,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json",
+    "sha256": "bb193297ddbccb6c6a04183fc83962025a3257a969c478f02dbfc894ba02c404"
+  },
+  "runtime99_bridge_refs": {
+    "activation_ref": {
+      "bytes": 3376,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "3c947d3828a046a02f2dd7fec549a3e99faeed24684fc5771e33f7db5ea0cdda"
+    },
+    "candidate_ref": {
+      "bytes": 5276,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "a342e535abc598e2948e25427bf78f21ed16331a3a239d892fdd2f21255fade5"
+    },
+    "root_review_ref": {
+      "bytes": 3714,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "9291dde253e54da839ef0e06ee0c565d2e8f7585c819a373af32f02f24694f86"
+    }
+  },
+  "runtime_continuity_result_ref": {
+    "bytes": 59716,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+    "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+  },
+  "schema": "readiness-cell-cap-extension-three-cell-activation-v4",
+  "scope_sha256": "cdab929a9a6bae442dc2810c43e08a5de0d6de640b1f97d91a1e75c46943037b",
+  "source_package_closure_ref": {
+    "bytes": 94497,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v7-candidate.json",
+    "sha256": "5f6ef77c6846b322001cc6e2a57b90d2866b94695165a7e987c81aa3ca3873c1"
+  },
+  "source_package_closure_review_ref": {
+    "bytes": 37389,
+    "path": "Q/runtime99-source-delta-v1/package-v6-preservation-candidate/root-s3-preservation-review-v6.json",
+    "sha256": "ddee27d720861cc33d43c367fcd1457bcef0cc609e0b7d85edaef2f1aa015b2f"
+  },
+  "status": "ACTIVE_FOR_THREE_CELL_CAP_EXTENSION_V4"
+}

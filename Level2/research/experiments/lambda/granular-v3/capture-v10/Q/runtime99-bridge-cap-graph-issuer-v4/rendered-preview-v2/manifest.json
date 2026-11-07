@@ -1,0 +1,38 @@
+{
+  "authority_docs_written": false,
+  "correct_continuity_keyset": true,
+  "documents": [
+    {
+      "bytes": 4056,
+      "sha256": "fca0af9675cd82d4b5b4a5ace050cda7efeee3d9405c67eb36bab9c78ba88f87",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json"
+    },
+    {
+      "bytes": 9952,
+      "sha256": "757c915cb58d0ba5b20da90cc6078a33fea8869740240e4a0a5fcfe81bb8946f",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json"
+    },
+    {
+      "bytes": 3376,
+      "sha256": "3c947d3828a046a02f2dd7fec549a3e99faeed24684fc5771e33f7db5ea0cdda",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json"
+    },
+    {
+      "bytes": 5276,
+      "sha256": "a342e535abc598e2948e25427bf78f21ed16331a3a239d892fdd2f21255fade5",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json"
+    },
+    {
+      "bytes": 3714,
+      "sha256": "9291dde253e54da839ef0e06ee0c565d2e8f7585c819a373af32f02f24694f86",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json"
+    },
+    {
+      "bytes": 4379,
+      "sha256": "bb193297ddbccb6c6a04183fc83962025a3257a969c478f02dbfc894ba02c404",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json"
+    }
+  ],
+  "query_invoked": false,
+  "schema": "runtime99-v4-rendered-semantic-preview-v2"
+}

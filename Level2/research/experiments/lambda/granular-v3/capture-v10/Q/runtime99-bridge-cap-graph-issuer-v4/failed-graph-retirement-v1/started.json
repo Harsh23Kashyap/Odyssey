@@ -1,0 +1,54 @@
+{
+  "beforeimage_refs": [
+    {
+      "bytes": 4055,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json",
+      "sha256": "e3c1aa2d6612e20f7bc88c88b64a43894558067a409dbcbc97ef3cbe8dc156d3"
+    },
+    {
+      "bytes": 9951,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "aa74a874a337fce0074c638a0a2134259f6f203844e212fb230895ec902677c4"
+    },
+    {
+      "bytes": 3375,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "e93ad5668671696bcca656b7354a269cd92f54eff07d040fa8b348bcce8bf808"
+    },
+    {
+      "bytes": 5308,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "eb01aa19a4a0e6e2c07cb5731efaf3387e72ea798dd1a8d9a205cfb7d64b087d"
+    },
+    {
+      "bytes": 3713,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "abd7899f9bd7faa2931bba286be4e2e91265de18084666c7a45139bf80e7cc99"
+    },
+    {
+      "bytes": 4378,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json",
+      "sha256": "948c2035c194bd75fdf0a81f813d78114717162b07d175d9a92d92cc46555a30"
+    }
+  ],
+  "campaign_admission": false,
+  "original_run_started_ref": {
+    "bytes": 2711,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v4/runs/1e9b3a243a934e7d9114f82a664c1388/started.json",
+    "sha256": "e127df8e4dc329b845d67e3eb0dae7f09449312b1bf52c2d605a83cff538200a"
+  },
+  "outer_failure_ref": {
+    "bytes": 1793,
+    "path": "evidence/actions/1ccbab1bff6b408d8e444667b3d6dd32/terminal.json",
+    "sha256": "a5a07423d144c9658165cf2f40f94507d3497ab295ae0572f6d24339168437f5"
+  },
+  "query_invoked": false,
+  "reason": "BRIDGE_REVIEW_CHAIN_BINDING",
+  "restore_cap_from": {
+    "bytes": 9951,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v4/history/candidate-v4-before-b85629a2231e26fbbfda2e12c50823be575f2fa1a4c94697698fdc3ba0951021.json",
+    "sha256": "b85629a2231e26fbbfda2e12c50823be575f2fa1a4c94697698fdc3ba0951021"
+  },
+  "schema": "runtime99-failed-local-graph-retirement-v1",
+  "status": "STARTED"
+}

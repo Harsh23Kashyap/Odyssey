@@ -1,0 +1,50 @@
+{
+  "authority_docs_written": false,
+  "documents": [
+    {
+      "bytes": 4055,
+      "schema": "readiness-cell-cap-extension-three-cell-activation-v4",
+      "sha256": "d8a9f9641584ccff75c7f4de23df957b3a460ec680f169564a5f9fc7cdf47189",
+      "status": "ACTIVE_FOR_THREE_CELL_CAP_EXTENSION_V4",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json"
+    },
+    {
+      "bytes": 9951,
+      "schema": "readiness-cell-cap-extension-three-cell-candidate-v4",
+      "sha256": "694ac97b59da7fff60d13d63aa213bcab99777ca29aef4fbb8243a3bef6ffdcc",
+      "status": "OWNER_APPROVED_ROOT_REVIEW_PENDING",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json"
+    },
+    {
+      "bytes": 3375,
+      "schema": "runtime99-controller-bridge-activation-v1",
+      "sha256": "5f653b5a6dd0c04aba5228e4bcd19f73ec44e26e6db6f316e98a17d142e788d4",
+      "status": "ACTIVE_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json"
+    },
+    {
+      "bytes": 5308,
+      "schema": "runtime99-controller-bridge-candidate-v1",
+      "sha256": "eb01aa19a4a0e6e2c07cb5731efaf3387e72ea798dd1a8d9a205cfb7d64b087d",
+      "status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_CANDIDATE_NOT_ACTIVE",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json"
+    },
+    {
+      "bytes": 3713,
+      "schema": "runtime99-controller-bridge-root-review-v1",
+      "sha256": "abd7899f9bd7faa2931bba286be4e2e91265de18084666c7a45139bf80e7cc99",
+      "status": "ROOT_REVIEWED_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json"
+    },
+    {
+      "bytes": 4378,
+      "schema": "readiness-cell-cap-extension-three-cell-root-review-v4",
+      "sha256": "fa99d3b4c41f538b367902863a44f44bd81348cb3b73229d1b9fcfe431c5ebe0",
+      "status": "ROOT_REVIEWED_READINESS_THREE_CELL_CAP_EXTENSION_V4",
+      "target": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json"
+    }
+  ],
+  "query_invoked": false,
+  "schema": "runtime99-v4-rendered-semantic-preview-v1",
+  "write_count": 6
+}

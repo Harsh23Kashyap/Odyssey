@@ -1,0 +1,58 @@
+{
+  "campaign_admission": false,
+  "cap_before_ref": {
+    "bytes": 9951,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+    "sha256": "b85629a2231e26fbbfda2e12c50823be575f2fa1a4c94697698fdc3ba0951021"
+  },
+  "cap_history_path": "Q/runtime99-bridge-cap-graph-issuer-v4/history/candidate-v4-before-b85629a2231e26fbbfda2e12c50823be575f2fa1a4c94697698fdc3ba0951021.json",
+  "cloud_calls_performed": false,
+  "decision_ref": {
+    "bytes": 50767,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v4/root-decision-v1.json",
+    "sha256": "4dfefabf3d9775ea4e5b0ebb03c7236ea2a2af08e97b6493c0532ebc3c46185e"
+  },
+  "deployment_authorized": false,
+  "manifest_ref": {
+    "bytes": 9885,
+    "path": "Q/runtime99-bridge-cap-graph-issuer-v4/issuer-input-manifest-v1.json",
+    "sha256": "6360d98f049e65224ae307a02884142dced4c088e1edde0447043492b2537a76"
+  },
+  "planned_refs": [
+    {
+      "bytes": 4055,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v4.json",
+      "sha256": "e3c1aa2d6612e20f7bc88c88b64a43894558067a409dbcbc97ef3cbe8dc156d3"
+    },
+    {
+      "bytes": 9951,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v4.json",
+      "sha256": "aa74a874a337fce0074c638a0a2134259f6f203844e212fb230895ec902677c4"
+    },
+    {
+      "bytes": 3375,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/activation-v1.json",
+      "sha256": "e93ad5668671696bcca656b7354a269cd92f54eff07d040fa8b348bcce8bf808"
+    },
+    {
+      "bytes": 5308,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/bridge-candidate-v1.json",
+      "sha256": "eb01aa19a4a0e6e2c07cb5731efaf3387e72ea798dd1a8d9a205cfb7d64b087d"
+    },
+    {
+      "bytes": 3713,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/root-review-v1.json",
+      "sha256": "abd7899f9bd7faa2931bba286be4e2e91265de18084666c7a45139bf80e7cc99"
+    },
+    {
+      "bytes": 4378,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v4.json",
+      "sha256": "948c2035c194bd75fdf0a81f813d78114717162b07d175d9a92d92cc46555a30"
+    }
+  ],
+  "query_invoked": false,
+  "run_id": "1e9b3a243a934e7d9114f82a664c1388",
+  "schema": "runtime99-bridge-cap-graph-v4-started",
+  "started_utc": "2026-11-07T01:14:22.926998+00:00",
+  "status": "STARTED_BEFORE_GRAPH_WRITES"
+}
