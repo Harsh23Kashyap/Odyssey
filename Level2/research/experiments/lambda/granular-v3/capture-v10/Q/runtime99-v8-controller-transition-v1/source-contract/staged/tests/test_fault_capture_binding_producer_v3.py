@@ -233,8 +233,10 @@ class ProducerTests(unittest.TestCase):
                 controller = importlib.util.module_from_spec(controller_spec)
                 assert controller_spec.loader is not None
                 controller_cache_name = "_stress_accounting_controller_" + evaluator.CONTROLLER_REF[1][:16]
+                v2_cache_name = "expected_failure_accounting_v2_pinned_" + evaluator.V2_ACCOUNTING_REF[1][:16]
                 with patch.dict(sys.modules, {"controller": controller,
-                                               controller_cache_name: None}):
+                                               controller_cache_name: None,
+                                               v2_cache_name: None}):
                     controller_spec.loader.exec_module(controller)
                     order = json.loads((root / "evidence/orders/faults.json").read_bytes())
                     api = make_real_case(root, order)
@@ -273,8 +275,10 @@ class ProducerTests(unittest.TestCase):
                 controller = importlib.util.module_from_spec(controller_spec)
                 assert controller_spec.loader is not None
                 controller_cache_name = "_stress_accounting_controller_" + evaluator.CONTROLLER_REF[1][:16]
+                v2_cache_name = "expected_failure_accounting_v2_pinned_" + evaluator.V2_ACCOUNTING_REF[1][:16]
                 with patch.dict(sys.modules, {"controller": controller,
-                                               controller_cache_name: None}):
+                                               controller_cache_name: None,
+                                               v2_cache_name: None}):
                     controller_spec.loader.exec_module(controller)
                     order = json.loads((root / "evidence/orders/faults.json").read_bytes())
                     api = make_real_case(root, order)

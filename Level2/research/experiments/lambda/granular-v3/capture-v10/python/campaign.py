@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import types
 import zipfile
 from actions import (atomic_create, atomic_create_json, campaign_lock, digest, json_bytes,
                      render_journal, run_action, subprocess_checked, supersede_json)
@@ -419,6 +420,71 @@ def require_pinned_operator_mapping_sources(root, mapping=None):
                 or not source.is_file() or digest(source) != row.get('sha256')):
             raise ValueError('OPERATOR_MAPPING_SOURCE_NOT_FROZEN:' + relative)
     return True
+
+
+def validate_operator_mapping_document(root, mapping):
+    """Validate an exact map for the current build and frozen native sources."""
+    root = Path(root).resolve()
+    if not isinstance(mapping, dict) or mapping.get('status') != 'VALIDATED_NATIVE_EXTRACTION':
+        raise ValueError('OPERATOR_MAPPING_STATUS_REQUIRED')
+    supplied_sha = mapping.get('mapping_sha256')
+    if not isinstance(supplied_sha, str) or len(supplied_sha) != 64:
+        raise ValueError('OPERATOR_MAPPING_HASH_REQUIRED')
+    from workloads import digest as semantic_digest
+    unsigned = {key: value for key, value in mapping.items() if key != 'mapping_sha256'}
+    if semantic_digest(unsigned) != supplied_sha:
+        raise ValueError('OPERATOR_MAPPING_SELF_HASH_MISMATCH')
+    require_gate(root, 'freeze-source')
+    if not gate_is_current(root, 'build'):
+        raise ValueError('OPERATOR_MAPPING_BUILD_GATE_STALE')
+    build_path = root / 'evidence/build/manifest.json'
+    if build_path.is_symlink() or not build_path.is_file():
+        raise ValueError('OPERATOR_MAPPING_CURRENT_BUILD_MISSING')
+    build = json.loads(build_path.read_bytes())
+    if mapping.get('build_sha256') != build.get('package_sha256'):
+        raise ValueError('OPERATOR_MAPPING_CURRENT_BUILD_MISMATCH')
+    require_pinned_operator_mapping_sources(root, mapping)
+    return True
+
+
+def current_operator_mapping_path(root):
+    """Select the sole mapping emitted by the successful current gate action."""
+    root = Path(root).resolve()
+    gate = require_gate(root, 'operator-mapping')
+    receipt_rel = Path(gate.get('receipt_path', ''))
+    if (receipt_rel.is_absolute() or '..' in receipt_rel.parts or len(receipt_rel.parts) != 4
+            or receipt_rel.parts[:2] != ('evidence', 'actions') or receipt_rel.name != 'terminal.json'):
+        raise ValueError('OPERATOR_MAPPING_GATE_RECEIPT_PATH')
+    terminal_path = root / receipt_rel
+    if terminal_path.is_symlink() or not terminal_path.is_file():
+        raise ValueError('OPERATOR_MAPPING_GATE_RECEIPT_MISSING')
+    receipt = json.loads(terminal_path.read_bytes())
+    action_id = receipt.get('action_id')
+    if (not isinstance(action_id, str) or len(action_id) != 32
+            or any(char not in '0123456789abcdef' for char in action_id)
+            or receipt_rel.parts[2] != action_id or receipt.get('operation') != 'operator-mapping'
+            or receipt.get('status') != 'SUCCEEDED'):
+        raise ValueError('OPERATOR_MAPPING_GATE_ACTION_BINDING')
+    expected_rel = Path('evidence/actions') / action_id / 'operator-mapping.json'
+    matches = [row for row in receipt.get('outputs', [])
+               if isinstance(row, dict) and row.get('path') == expected_rel.as_posix()]
+    if len(matches) != 1:
+        raise ValueError('OPERATOR_MAPPING_OUTPUT_CARDINALITY')
+    row = matches[0]
+    mapping_path = root / expected_rel
+    current = root
+    for part in expected_rel.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError('OPERATOR_MAPPING_OUTPUT_SYMLINK')
+    raw = mapping_path.read_bytes()
+    if (type(row.get('bytes')) is not int or isinstance(row.get('bytes'), bool)
+            or len(raw) != row.get('bytes') or not isinstance(row.get('sha256'), str)
+            or digest(mapping_path) != row.get('sha256')):
+        raise ValueError('OPERATOR_MAPPING_OUTPUT_IDENTITY')
+    mapping = json.loads(raw)
+    validate_operator_mapping_document(root, mapping)
+    return mapping_path
 
 
 def require_verified_sources(root):
@@ -900,11 +966,216 @@ def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
     return identity_rows, sorted(archive_incomplete_attempt_ids)
 
 
-def qualify_capture(root, config):
-    """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
+EXPECTED_STRESS_ACCOUNTING_SHA256 = '84bfcc6d57e2f885a69a4e7c141829ac5f61e6c1a2420a24a6af0013d2512b8a'
+EXPECTED_FAULT_ACCOUNTING_SHA256 = '44f156a502af46f9163c3e6af3ae7081a55a0249c6c308db7bb49c0b469ec7cb'
+EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
+HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
+HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
+HISTORICAL_STRESS_RECEIPT_SHA256 = '9b2114cc2189b9b4f5571df07dee17e9242c005890f6a08fdde8b0dece75115b'
+HISTORICAL_STRESS_BINDING = {
+    'block': 'stress',
+    'deployment_cohort': {
+        'build_manifest_sha256': '223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8',
+        'function_prefix': 'harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea',
+        'source_freeze_sha256': '8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f',
+        'telemetry_layer_sha256': '613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7',
+        'worker_package_sha256': '8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea',
+    },
+    'ledger_path': 'evidence/raw/stress.jsonl',
+    'ledger_sha256': 'e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b',
+    'order_path': 'evidence/orders/stress.json',
+    'order_sha256': '1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c',
+    'restart_review_sha256': None,
+    'terminal_full_block': True,
+}
+
+
+def _load_pinned_qualification_accounting_module(root, relative, expected_sha256):
+    relative_path = Path(relative)
+    if relative_path.is_absolute() or '..' in relative_path.parts:
+        raise ValueError('ACCOUNTING_SOURCE_PATH_NOT_RELATIVE')
+    root = Path(root).resolve()
+    path = root
+    for part in relative_path.parts:
+        path = path / part
+        if path.is_symlink():
+            raise ValueError('ACCOUNTING_SOURCE_SYMLINK:' + relative)
+    if not path.is_file():
+        raise ValueError('ACCOUNTING_SOURCE_MISSING:' + relative)
+    source = path.read_bytes()
+    if len(source) > 8 * 1024 * 1024:
+        raise ValueError('ACCOUNTING_SOURCE_SIZE_CAP:' + relative)
+    actual_sha = hashlib.sha256(source).hexdigest()
+    if actual_sha != expected_sha256:
+        raise ValueError('ACCOUNTING_SOURCE_PIN_MISMATCH:' + relative)
+    module_name = '_qualification_accounting_' + Path(relative).stem + '_' + actual_sha[:16]
+    cached = sys.modules.get(module_name)
+    expected_path = str(path.resolve())
+    if cached is not None and getattr(cached, '__file__', None) != expected_path:
+        raise ValueError('ACCOUNTING_SOURCE_CACHED_ORIGIN_MISMATCH:' + relative)
+    module = types.ModuleType(module_name)
+    module.__file__ = expected_path
+    module.__package__ = ''
+    module.__spec__ = __import__('importlib.util', fromlist=['spec_from_file_location']).spec_from_file_location(module_name, path)
+    sys.modules[module_name] = module
+    try:
+        exec(compile(source, expected_path, 'exec'), module.__dict__)
+    except Exception as error:
+        raise ValueError('ACCOUNTING_SOURCE_LOAD_FAILED:' + relative + ':' + type(error).__name__) from None
+    return module, {'path': relative, 'bytes': len(source), 'sha256': actual_sha}
+
+
+def _validated_accounting_refs(root, refs):
+    root = Path(root).resolve()
+    unique = {}
+    for ref in refs:
+        if ref is None:
+            continue
+        if (not isinstance(ref, dict) or not isinstance(ref.get('path'), str)
+                or not isinstance(ref.get('bytes'), int) or isinstance(ref.get('bytes'), bool)
+                or not isinstance(ref.get('sha256'), str)):
+            raise ValueError('ACCOUNTING_OUTPUT_REF_MALFORMED')
+        relative = Path(ref['path'])
+        if relative.is_absolute() or '..' in relative.parts:
+            raise ValueError('ACCOUNTING_OUTPUT_REF_UNSAFE_PATH')
+        path = root
+        for part in relative.parts:
+            path = path / part
+            if path.is_symlink():
+                raise ValueError('ACCOUNTING_OUTPUT_REF_SYMLINK:' + ref['path'])
+        if not path.is_file():
+            raise ValueError('ACCOUNTING_OUTPUT_REF_MISSING:' + ref['path'])
+        raw = path.read_bytes()
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        if len(raw) != ref['bytes'] or actual_sha != ref['sha256']:
+            raise ValueError('ACCOUNTING_OUTPUT_REF_CHANGED:' + ref['path'])
+        normalized = {'path': relative.as_posix(), 'bytes': len(raw), 'sha256': actual_sha}
+        previous = unique.get(normalized['path'])
+        if previous is not None and previous != normalized:
+            raise ValueError('ACCOUNTING_OUTPUT_REF_CONFLICT:' + normalized['path'])
+        unique[normalized['path']] = normalized
+    return [unique[path] for path in sorted(unique)]
+
+
+def qualification_platform_evidence(root):
+    """Validate current platform evidence without promoting planned failures.
+
+    A single exact old platform-stress gate is retained as historical evidence.
+    Its replacement for qualification is a separate read-only accounting
+    receipt; the gate remains stale and incomplete. Every other platform gate
+    follows the ordinary current-gate validator.
+    """
+    root = Path(root)
     for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
         require_gate(root, name)
+    for name in ('readiness', 'calibration', 'overhead', 'faults'):
         require_gate(root, 'platform-' + name)
+
+    gate_path_value = gate_path(root, 'platform-stress')
+    if not gate_path_value.is_file() or gate_path_value.is_symlink():
+        raise RuntimeError('REQUIRED_GATE_MISSING:platform-stress')
+    gate_raw = gate_path_value.read_bytes()
+    gate_digest = hashlib.sha256(gate_raw).hexdigest()
+    if gate_digest != HISTORICAL_STRESS_GATE_SHA256:
+        require_gate(root, 'platform-stress')
+        stress_accounting = None
+        stress_mode = 'CURRENT_FULL_PLATFORM_CAPTURE_GATE'
+    else:
+        gate = json.loads(gate_raw)
+        if (gate.get('name') != 'platform-stress'
+                or gate.get('receipt_path') != HISTORICAL_STRESS_RECEIPT_PATH
+                or gate.get('receipt_sha256') != HISTORICAL_STRESS_RECEIPT_SHA256
+                or gate.get('ledger_binding') != HISTORICAL_STRESS_BINDING):
+            raise ValueError('HISTORICAL_STRESS_GATE_BINDING_MISMATCH')
+        receipt_path = root / HISTORICAL_STRESS_RECEIPT_PATH
+        if receipt_path.is_symlink() or not receipt_path.is_file():
+            raise ValueError('HISTORICAL_STRESS_RECEIPT_MISSING')
+        receipt_raw = receipt_path.read_bytes()
+        if hashlib.sha256(receipt_raw).hexdigest() != HISTORICAL_STRESS_RECEIPT_SHA256:
+            raise ValueError('HISTORICAL_STRESS_RECEIPT_CHANGED')
+        receipt = json.loads(receipt_raw)
+        if (receipt.get('action_id') != '6ac9ed1cbc3b4c61bf022302b305e10e'
+                or receipt.get('status') != 'SUCCEEDED' or receipt.get('exit_code') != 0):
+            raise ValueError('HISTORICAL_STRESS_RECEIPT_NOT_SUCCESSFUL')
+        stress_module, stress_module_ref = _load_pinned_qualification_accounting_module(
+            root, 'python/expected_failure_accounting.py', EXPECTED_STRESS_ACCOUNTING_SHA256)
+        stress_accounting = stress_module.evaluate(root)
+        if (stress_accounting.get('status') != 'ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED'
+                or stress_accounting.get('accounting_complete') is not True
+                or len(stress_accounting.get('scientific_accepted_attempt_ids', [])) != 14
+                or len(stress_accounting.get('expected_failure_attempts', [])) != 4
+                or len(stress_accounting.get('historical_excluded_attempt_ids', [])) != 18
+                or stress_accounting.get('platform_gate_eligible') is not False
+                or stress_accounting.get('gate_written') is not False
+                or stress_accounting.get('scientific_failure_rows_included') is not False):
+            raise ValueError('EXPECTED_STRESS_FAILURE_ACCOUNTING_NOT_EXACT')
+        missing = stress_accounting.get('platform_completeness_preserved', {}).get(
+            'current_missing_runtime_done_attempts')
+        expected_missing = sorted(('293e760b-cb6c-488c-b47c-6ce668e4e133',
+                                   '454ca257-7203-4b2c-8cc2-387d2dc832c9'))
+        if missing != expected_missing:
+            raise ValueError('EXPECTED_STRESS_MISSING_RUNTIME_SET_CHANGED')
+        stress_mode = 'EXPECTED_FAILURES_ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED'
+
+    fault_module, fault_module_ref = _load_pinned_qualification_accounting_module(
+        root, 'python/expected_fault_accounting.py', EXPECTED_FAULT_ACCOUNTING_SHA256)
+    binding_producer, binding_producer_ref = _load_pinned_qualification_accounting_module(
+        root, 'python/fault_capture_binding_producer_v3.py',
+        EXPECTED_FAULT_BINDING_PRODUCER_SHA256)
+    fault_binding_materialization = binding_producer.materialize_fault_capture_binding(
+        root, fault_module, sys.modules[__name__])
+    if (not isinstance(fault_binding_materialization, dict)
+            or fault_binding_materialization.get('status') not in (
+                'CAPTURE_EVIDENCE_BOUND', 'EXISTING_IDENTICAL_BINDING_REVALIDATED')
+            or not isinstance(fault_binding_materialization.get('binding_ref'), dict)
+            or not isinstance(fault_binding_materialization.get('validation_status'), str)
+            or type(fault_binding_materialization.get('written')) is not bool):
+        raise ValueError('FAULT_CAPTURE_BINDING_PRODUCER_RESULT_INVALID')
+    fault_accounting = fault_module.evaluate(root)
+    if fault_binding_materialization['validation_status'] != fault_accounting.get('status'):
+        raise ValueError('FAULT_CAPTURE_BINDING_VALIDATION_STATUS_MISMATCH')
+    if (fault_accounting.get('file_backed_fault_capture_verified') is not True
+            or fault_accounting.get('scientific_sample_ids') != []
+            or fault_accounting.get('platform_gate_eligible') is not False
+            or fault_accounting.get('platform_gate_written') is not False
+            or fault_accounting.get('campaign_admission') is not False
+            or fault_accounting.get('full_platform_capture_claim') is not False):
+        raise ValueError('EXPECTED_FAULT_ACCOUNTING_NOT_FILE_BACKED_OR_NOT_INERT')
+    source_refs = [stress_module_ref if stress_accounting is not None else None,
+                   fault_module_ref, binding_producer_ref,
+                   stress_accounting.get('module_ref') if stress_accounting else None,
+                   fault_accounting.get('module_ref'),
+                   fault_accounting.get('child_accounting_module_ref')]
+    consumed_refs = list(source_refs)
+    if stress_accounting is not None:
+        consumed_refs.extend(stress_accounting.get('consumed_refs', []))
+        consumed_refs.extend((
+            {'path': 'evidence/gates/platform-stress.json', 'bytes': len(gate_raw), 'sha256': gate_digest},
+            {'path': HISTORICAL_STRESS_RECEIPT_PATH, 'bytes': len(receipt_raw),
+             'sha256': HISTORICAL_STRESS_RECEIPT_SHA256},
+        ))
+    consumed_refs.extend(fault_accounting.get('consumed_refs', []))
+    consumed_refs.append(fault_binding_materialization['binding_ref'])
+    consumed_refs = _validated_accounting_refs(root, consumed_refs)
+    return {
+        'stress_mode': stress_mode,
+        'historical_stress_gate_ref': ({'path': 'evidence/gates/platform-stress.json',
+            'bytes': len(gate_raw), 'sha256': gate_digest} if stress_accounting is not None else None),
+        'historical_stress_receipt_ref': ({'path': HISTORICAL_STRESS_RECEIPT_PATH,
+            'bytes': len(receipt_raw), 'sha256': HISTORICAL_STRESS_RECEIPT_SHA256} if stress_accounting is not None else None),
+        'stress_accounting': stress_accounting,
+        'fault_accounting': fault_accounting,
+        'fault_binding_materialization': fault_binding_materialization,
+        'source_refs': [ref for ref in source_refs if ref is not None],
+        'consumed_refs': consumed_refs,
+        'platform_completeness_claimed': False,
+        'platform_gate_written': False,
+    }
+
+
+def qualify_capture(root, config):
+    """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
+    platform_evidence = qualification_platform_evidence(root)
     require_gate(root, 'operator-mapping')
     from controller import deployment_generation_cohort, scientific_attempt_ids
     records_by_block = {}
@@ -990,6 +1261,7 @@ def qualify_capture(root, config):
     if not report['feasibility_coverage']['complete']:
         raise ValueError('OVERHEAD_160_CELL_ACCOUNTING_INCOMPLETE; unknown failures cannot be labelled infeasible')
     atomic_create_json(evidence, dict(report, source_boundaries=sorted(measured),
+                                    expected_failure_accounting=platform_evidence,
                                     identity_contract=IDENTITY_CONTRACT, identity_verified_attempts=len(identity_rows),
                                     archive_incomplete_attempt_ids=archive_incomplete_attempt_ids,
                                     archive_incomplete_attempt_count=len(archive_incomplete_attempt_ids),
@@ -1021,7 +1293,16 @@ def qualify_capture(root, config):
                                         'total_telemetry_rss_cap_enforced': False}))
     from qualification import write_admission_supplement
     supplement = write_admission_supplement(root, config)
-    return {'status': 'QUALIFIED_INSTRUMENTED_TIMINGS', 'artifact_paths': [evidence, *supplement['artifact_paths']]}
+    accounting_artifacts = [Path(root) / ref['path'] for ref in platform_evidence.get('consumed_refs', [])]
+    artifact_paths = []
+    seen_paths = set()
+    for artifact_path in [evidence, *supplement['artifact_paths'], *accounting_artifacts]:
+        normalized = Path(artifact_path)
+        resolved = normalized.resolve()
+        if resolved not in seen_paths:
+            seen_paths.add(resolved)
+            artifact_paths.append(normalized)
+    return {'status': 'QUALIFIED_INSTRUMENTED_TIMINGS', 'artifact_paths': artifact_paths}
 
 
 def gate_statuses(root):
@@ -1213,10 +1494,11 @@ def dispatch(args, root, config, directory):
         native_sources = [root / 'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
                           root / 'vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs']
         require_pinned_operator_mapping_sources(root)
+        mapping_path = Path(directory) / 'operator-mapping.json'
+        mapping_rel = mapping_path.resolve().relative_to(Path(root).resolve()).as_posix()
         subprocess_checked([sys.executable, 'python/models.py', 'validate-operator-mapping', '--input', str(source),
-            '--output', 'evidence/validation/operator-mapping.json', '--source-file', *map(str, native_sources)], root, directory, 'validate-native-mapping')
-        mapping_path = root / 'evidence/validation/operator-mapping.json'
-        require_pinned_operator_mapping_sources(root, json.loads(mapping_path.read_text()))
+            '--output', mapping_rel, '--source-file', *map(str, native_sources)], root, directory, 'validate-native-mapping')
+        validate_operator_mapping_document(root, json.loads(mapping_path.read_text()))
         return {'artifact_paths': [*export_result['artifact_paths'], source, mapping_path]}
     if command == 'freeze':
         require_gate(root, 'discovery')
@@ -1227,10 +1509,8 @@ def dispatch(args, root, config, directory):
         output = root / 'evidence/derived/discovery.jsonl'
         export_block(root, 'discovery', output)
         freeze_command = [sys.executable, 'python/models.py', 'freeze', '--input', str(output), '--output', 'evidence/models/frozen.json']
-        mapping = root / 'evidence/validation/operator-mapping.json'
-        if mapping.exists():
-            require_pinned_operator_mapping_sources(root, json.loads(mapping.read_text()))
-            freeze_command += ['--mapping', str(mapping)]
+        mapping = current_operator_mapping_path(root)
+        freeze_command += ['--mapping', str(mapping)]
         auxiliary = root / 'evidence/derived/auxiliary.jsonl'
         export_block(root, 'auxiliary', auxiliary)
         freeze_command += ['--aux-input', str(auxiliary)]

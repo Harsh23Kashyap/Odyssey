@@ -7,13 +7,20 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
+def find_cap_root(start):
+    for candidate in (Path(start).resolve(), *Path(start).resolve().parents):
+        if (candidate/'config/campaign.json').is_file() and (candidate/'python/controller.py').is_file():
+            return candidate
+    raise AssertionError('CAP_ROOT_NOT_FOUND')
+
+
+ROOT=find_cap_root(__file__)
+sys.path.insert(0,str(ROOT/'python'))
 from actions import append_jsonl,atomic_create_json,digest,json_bytes
 from archive import assert_readable,reserve_access_state,create_manifest,verify_manifest
 from operations import ControllerTimings,timed_call,salvage_attempt_artifacts,resolve_command_alias,composite_archive,postclosure_receipt_snapshot
 from qualification import full_overhead_diagnostics,scenario_coverage,overhead_report
 from controller import GLOBAL_DISPATCH_CEILING
-ROOT=Path(__file__).resolve().parents[1]
 
 
 class OperationsTests(unittest.TestCase):
@@ -67,9 +74,13 @@ class OperationsTests(unittest.TestCase):
                 return {'artifact_paths': [output, provenance]}
             def validated(argv, actual_root, directory, label):
                 self.assertEqual(Path(argv[argv.index('--input')+1]), Path(directory)/'operator-mapping-input.jsonl')
-                self.assertEqual(argv[argv.index('--output')+1], 'evidence/validation/operator-mapping.json')
+                output_rel = argv[argv.index('--output')+1]
+                self.assertEqual(output_rel, f'evidence/actions/{Path(directory).name}/operator-mapping.json')
                 self.assertEqual((root/'evidence/validation/operator-mapping.json').read_bytes(), prior[root/'evidence/validation/operator-mapping.json'])
-            with patch.object(campaign, 'require_gate'), patch.object(campaign, 'export_block', side_effect=exported), patch.object(campaign, 'require_pinned_operator_mapping_sources'), patch.object(campaign, 'subprocess_checked', side_effect=validated):
+                target = actual_root / output_rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps({'status': 'VALIDATED_NATIVE_EXTRACTION'}))
+            with patch.object(campaign, 'require_gate'), patch.object(campaign, 'export_block', side_effect=exported), patch.object(campaign, 'require_pinned_operator_mapping_sources'), patch.object(campaign, 'validate_operator_mapping_document'), patch.object(campaign, 'subprocess_checked', side_effect=validated):
                 for name in ('first-current-controller', 'second-current-controller'):
                     directory = root/'evidence/actions'/name
                     result = campaign.dispatch(SimpleNamespace(command='operator-mapping'), root, {}, directory)

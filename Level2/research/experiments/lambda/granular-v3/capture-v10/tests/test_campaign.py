@@ -1,9 +1,11 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
 from actions import atomic_create_json, run_action
@@ -12,13 +14,28 @@ from controller import CellState, cells, read_records
 from historical import metric_unit
 from qualification import platform_report, qualify, overhead_report
 from workloads import catalog
+from workloads import digest as semantic_digest
+import campaign as campaign_module
+campaign = campaign_module
+SOURCE = Path(campaign.__file__)
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = next((parent for parent in Path(__file__).resolve().parents
+             if (parent / 'config/campaign.json').is_file()
+             and (parent / 'python/controller.py').is_file()), None)
+if ROOT is None:
+    raise RuntimeError('CAMPAIGN_TEST_ROOT_NOT_FOUND')
+# Use the detected repository root for module defaults in both Q staging and installed tests.
+campaign_module.ROOT = ROOT
+campaign_module.telemetry_resource_contract.__defaults__ = (ROOT,)
 
 
 class CampaignTests(unittest.TestCase):
     def setUp(self):
-        self.config = configuration(ROOT)
+        # Unit tests use frozen campaign configuration bytes. Policy/ledger integration is
+        # exercised explicitly by dedicated tests, not implicitly during every setUp.
+        self.config = json.loads((ROOT / 'config/campaign.json').read_bytes())
+        self.config['_config_sha256'] = hashlib.sha256((ROOT / 'config/campaign.json').read_bytes()).hexdigest()
+        self.config['_data_sha256'] = hashlib.sha256((ROOT / 'config/dataset-manifest.json').read_bytes()).hexdigest()
         import copy
         self.cloudwatch = copy.deepcopy(self.config)
         self.cloudwatch['platform_capture'] = {'mode': 'cloudwatch_only'}
@@ -283,7 +300,7 @@ class CampaignTests(unittest.TestCase):
              'qualification':{'benchmark_eligible':True},
              'observation':{'query_success':True,'plan_parity_status':'MATCH',
                             'trace_index':{'boundaries':{'1':'parquet.codec.decompress','2':'parquet.batch.decode_to_arrow'}}}}
-        with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
+        with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.qualification_platform_evidence', return_value={}), patch('campaign.read_records',return_value=[row]):
             with self.assertRaisesRegex(ValueError,'PARQUET_IDENTITY_COVERAGE_NOT_QUALIFIED'):
                 qualify_capture(Path(tmp),self.config)
 
@@ -306,7 +323,7 @@ class CampaignTests(unittest.TestCase):
                     'measurement_scope':'WORKER_PROCESS_LIFETIME_CUMULATIVE',
                     'peak_scope':'PROCESS_LIFETIME_NOT_QUERY',
                     'snapshot_boundary':'AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD'}}}
-        with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
+        with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.qualification_platform_evidence', return_value={}), patch('campaign.read_records',return_value=[row]):
             with self.assertRaisesRegex(ValueError,'DIRECT_SOURCE_BOUNDARY_COVERAGE_MISSING'):
                 qualify_capture(Path(tmp),self.config)
 
@@ -335,7 +352,7 @@ class CampaignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'evidence/orders').mkdir(parents=True);(root/'evidence/qualification').mkdir(parents=True)
             (root/'evidence/orders/overhead.json').write_text('{}')
-            with patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]), \
+            with patch('campaign.require_gate'), patch('campaign.qualification_platform_evidence', return_value={}), patch('campaign.read_records',return_value=[row]), \
                  patch('qualification.overhead_report',return_value={'feasibility_coverage':{'complete':True}}), \
                  patch('controller.cell_terminal_states',return_value={}), \
                  patch('qualification.write_admission_supplement',return_value={'artifact_paths':[]}):
@@ -350,7 +367,7 @@ class CampaignTests(unittest.TestCase):
             self.assertEqual(admission['worker_heap_observations'][0]['denied_allocations'],0)
 
             row['observation']['worker_telemetry_heap']['denied_allocations']=1
-            with patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
+            with patch('campaign.require_gate'), patch('campaign.qualification_platform_evidence', return_value={}), patch('campaign.read_records',return_value=[row]):
                 with self.assertRaisesRegex(ValueError,'WORKER_FIXED_HEAP_SNAPSHOT_MISSING_OR_INVALID'):
                     qualify_capture(root,self.config)
 
@@ -919,8 +936,10 @@ class CampaignTests(unittest.TestCase):
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            with patch('campaign.require_gate') as gate, patch('campaign.export_block') as export, patch('campaign.subprocess_checked') as command:
+            mapping = root / 'evidence/actions/test-action/operator-mapping.json'
+            with patch('campaign.require_gate') as gate, patch('campaign.export_block') as export, patch('campaign.subprocess_checked') as command, patch('campaign.current_operator_mapping_path', return_value=mapping) as select_mapping:
                 result = dispatch(SimpleNamespace(command='freeze'), root, {}, root / 'action')
+            select_mapping.assert_called_once_with(root)
             names = [call.args[1] for call in gate.call_args_list]
             self.assertIn('auxiliary', names); self.assertIn('platform-auxiliary', names)
             self.assertIn('auxiliary', [call.args[1] for call in export.call_args_list])
@@ -988,3 +1007,142 @@ class CampaignTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class VersionedOperatorMappingTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        for rel in ("config", "evidence/actions", "evidence/gates", "evidence/build", "evidence/source", "evidence/validation"):
+            (self.root / rel).mkdir(parents=True, exist_ok=True)
+        (self.root / "config/campaign.json").write_text("{}\n")
+        self.action_id = "a" * 32
+        self.old = self.root / "evidence/validation/operator-mapping.json"
+        self.old.write_bytes(b"immutable legacy mapping bytes\n")
+        self.expected_old = self.old.read_bytes()
+        freeze_raw = b'{"artifacts":[]}\n'
+        freeze_path = self.root / "evidence/source/freeze.json"
+        freeze_path.write_bytes(freeze_raw)
+        build = {"package_sha256": "b" * 64,
+                 "source_freeze_sha256": hashlib.sha256(freeze_raw).hexdigest()}
+        build_path = self.root / "evidence/build/manifest.json"
+        build_path.write_text(json.dumps(build, sort_keys=True) + "\n")
+        self._install_simple_gate("freeze-source", "c" * 32,
+                                  "evidence/source/freeze.json", freeze_path)
+        self._install_simple_gate("build", "d" * 32,
+                                  "evidence/build/manifest.json", build_path)
+
+        self.action_dir = self.root / "evidence/actions" / self.action_id
+        self.action_dir.mkdir(parents=True)
+        self.mapping_path = self.action_dir / "operator-mapping.json"
+        mapping = {
+            "schema_version": 3,
+            "status": "VALIDATED_NATIVE_EXTRACTION",
+            "build_sha256": "b" * 64,
+            "mapping_version": "datafusion50.3-native-work-v1",
+            "source_identities": [
+                {"path": str(self.root / "vendor/a.rs"), "sha256": "1" * 64},
+                {"path": str(self.root / "vendor/b.rs"), "sha256": "2" * 64},
+            ],
+            "supported_operators": {"HashJoinExec": {"family": "join", "variant": "Time", "native_name": "join_time"}},
+            "operators_without_supported_metric": [],
+            "examples": [],
+            "calibration_observations_sha256": "3" * 64,
+            "semantics": "bounded test mapping",
+            "unknown_nodes": "retained",
+        }
+        mapping["mapping_sha256"] = semantic_digest(mapping)
+        self.mapping = mapping
+        self.mapping_path.write_text(json.dumps(mapping, sort_keys=True) + "\n")
+        self._install_mapping_gate([self._output_row(self.mapping_path)])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _output_row(self, path):
+        raw = path.read_bytes()
+        return {"path": path.relative_to(self.root).as_posix(), "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest()}
+
+    def _install_simple_gate(self, name, action_id, rel, output_path):
+        action_dir = self.root / "evidence/actions" / action_id
+        action_dir.mkdir(parents=True)
+        receipt = {"action_id": action_id, "operation": name, "status": "SUCCEEDED",
+                   "inputs": [], "outputs": [self._output_row(output_path)]}
+        terminal = action_dir / "terminal.json"
+        terminal.write_text(json.dumps(receipt, sort_keys=True) + "\n")
+        self._write_gate(name, terminal, action_id)
+
+    def _install_mapping_gate(self, outputs):
+        receipt = {"action_id": self.action_id, "operation": "operator-mapping",
+                   "status": "SUCCEEDED", "inputs": [], "outputs": outputs}
+        terminal = self.action_dir / "terminal.json"
+        terminal.write_text(json.dumps(receipt, sort_keys=True) + "\n")
+        self._write_gate("operator-mapping", terminal, self.action_id)
+
+    def _write_gate(self, name, terminal, action_id):
+        gate = {"name": name,
+                "receipt_path": f"evidence/actions/{action_id}/terminal.json",
+                "receipt_sha256": hashlib.sha256(terminal.read_bytes()).hexdigest(),
+                "config_sha256": campaign.digest(self.root / "config/campaign.json")}
+        (self.root / "evidence/gates" / f"{name}.json").write_text(
+            json.dumps(gate, sort_keys=True) + "\n")
+
+    def _resolve_with_source_validator_stub(self):
+        with patch.object(campaign, "require_pinned_operator_mapping_sources") as validate_sources:
+            result = campaign.current_operator_mapping_path(self.root)
+            validate_sources.assert_called_once_with(self.root.resolve(), self.mapping)
+        return result
+
+    def test_selects_current_action_output_and_preserves_old_fixed_file(self):
+        selected = self._resolve_with_source_validator_stub()
+        self.assertEqual(selected.resolve(), self.mapping_path.resolve())
+        self.assertEqual(self.old.read_bytes(), self.expected_old)
+
+    def test_stale_gate_output_refuses(self):
+        self.mapping_path.write_bytes(b"changed after successful receipt\n")
+        with self.assertRaisesRegex(ValueError, "GATE_OUTPUT_CHANGED"):
+            campaign.current_operator_mapping_path(self.root)
+        self.assertEqual(self.old.read_bytes(), self.expected_old)
+
+    def test_multiple_action_local_mapping_outputs_refuse(self):
+        self._install_mapping_gate([self._output_row(self.mapping_path), self._output_row(self.mapping_path)])
+        with patch.object(campaign, "require_pinned_operator_mapping_sources"):
+            with self.assertRaisesRegex(ValueError, "OPERATOR_MAPPING_OUTPUT_CARDINALITY"):
+                campaign.current_operator_mapping_path(self.root)
+
+    def test_output_from_a_different_action_refuses_without_legacy_fallback(self):
+        other = self.root / "evidence/actions" / ("e" * 32) / "operator-mapping.json"
+        other.parent.mkdir(parents=True)
+        other.write_bytes(self.mapping_path.read_bytes())
+        self._install_mapping_gate([self._output_row(other)])
+        with patch.object(campaign, "require_pinned_operator_mapping_sources"):
+            with self.assertRaisesRegex(ValueError, "OPERATOR_MAPPING_OUTPUT_CARDINALITY"):
+                campaign.current_operator_mapping_path(self.root)
+        self.assertEqual(self.old.read_bytes(), self.expected_old)
+
+    def test_mapping_must_match_current_build_even_with_valid_self_hash(self):
+        self.mapping["build_sha256"] = "f" * 64
+        unsigned = {key: value for key, value in self.mapping.items() if key != "mapping_sha256"}
+        self.mapping["mapping_sha256"] = semantic_digest(unsigned)
+        self.mapping_path.write_text(json.dumps(self.mapping, sort_keys=True) + "\n")
+        self._install_mapping_gate([self._output_row(self.mapping_path)])
+        with patch.object(campaign, "require_pinned_operator_mapping_sources"):
+            with self.assertRaisesRegex(ValueError, "OPERATOR_MAPPING_CURRENT_BUILD_MISMATCH"):
+                campaign.current_operator_mapping_path(self.root)
+
+    def test_self_hash_must_be_valid_before_source_check(self):
+        self.mapping["mapping_sha256"] = "0" * 64
+        self.mapping_path.write_text(json.dumps(self.mapping, sort_keys=True) + "\n")
+        self._install_mapping_gate([self._output_row(self.mapping_path)])
+        with patch.object(campaign, "require_pinned_operator_mapping_sources"):
+            with self.assertRaisesRegex(ValueError, "OPERATOR_MAPPING_SELF_HASH_MISMATCH"):
+                campaign.current_operator_mapping_path(self.root)
+
+    def test_campaign_copy_only_writes_and_reads_action_local_map(self):
+        source = SOURCE.read_text()
+        self.assertIn("mapping_path = Path(directory) / 'operator-mapping.json'", source)
+        self.assertIn("mapping = current_operator_mapping_path(root)", source)
+        self.assertNotIn("'--output', 'evidence/validation/operator-mapping.json'", source)
+        self.assertNotIn("mapping = root / 'evidence/validation/operator-mapping.json'", source)
+

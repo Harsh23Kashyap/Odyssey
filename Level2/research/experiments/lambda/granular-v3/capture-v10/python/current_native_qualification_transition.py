@@ -246,7 +246,8 @@ def load_old_gate(root):
     need(sha(raw)==OLD_GATE_SHA256,"PARENT_GATE_DRIFT")
     spec=importlib.util.spec_from_file_location("approved_native_transition_v1",p)
     need(spec and spec.loader,"PARENT_GATE_IMPORT")
-    mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    mod=importlib.util.module_from_spec(spec)
+    exec(compile(raw,str(p),"exec"),mod.__dict__)
     return mod
 
 def verify_immutable_parent_chain(root, authority, active_freeze_ref, active_build_ref,
@@ -381,7 +382,8 @@ def _verify_approved_cell_cap_v1(root, source16_manifest, authority_cap_chain):
     need(sha(module_raw)=="7a05511ddc1a0620a5a26ec5fe1741fd7cefe3ea1e2f34e2cd37eaa00a92e183","CELL_CAP_V1_MODULE_SHA")
     spec=importlib.util.spec_from_file_location("approved_cell_cap_extension_v1",module_path)
     need(spec and spec.loader,"CELL_CAP_V1_IMPORT")
-    capmod=importlib.util.module_from_spec(spec); spec.loader.exec_module(capmod)
+    capmod=importlib.util.module_from_spec(spec)
+    exec(compile(module_raw,str(module_path),"exec"),capmod.__dict__)
     original_read=capmod._read
     def staged_read(root_arg,rel,limit=256*1024):
         if rel=="python/budget_policy.py":
@@ -725,10 +727,11 @@ def verify_native_epoch_transition(root, allocation, candidate_ref):
 # A second, explicit source-transition branch.  It is selected only by the
 # fixed runtime99 candidate path; invalid or incomplete documents never fall
 # through to the historical 551->99 verifier.
-RUNTIME99_SOURCE_DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1"
-RUNTIME99_SOURCE_CANDIDATE_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-candidate-v1.json"
-RUNTIME99_SOURCE_REVIEW_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-root-review-v1.json"
-RUNTIME99_SOURCE_AUTHORITY_SHA256="335eef2895f713f0f1365522ac0fb59bb02d9397153b52c43d1ece43148a53bd"
+RUNTIME99_SOURCE_DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2"
+RUNTIME99_SOURCE_CANDIDATE_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-candidate-v2.json"
+RUNTIME99_SOURCE_REVIEW_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-root-review-v2.json"
+RUNTIME99_SOURCE_CONTRACT_PATH = "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json"
+RUNTIME99_SOURCE_AUTHORITY_SHA256="89e599a9f17e714934c74609c7ff49a3d207152d8eb3f9bd448019761450340c"
 RUNTIME99_PARENT_GATE_SNAPSHOT_REL = RUNTIME99_SOURCE_DIR + "/history/current_native_qualification_transition-parent99.py"
 RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES = 51223
 RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256 = "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
@@ -742,6 +745,10 @@ RUNTIME99_SOURCE_PARENT = {
     "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
     "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
 }
+CONTROLLER_SOURCE_PARENT = {'source_freeze_ref': {'path': 'evidence/source/freeze.json', 'bytes': 15145652, 'sha256': 'c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c'}, 'build_manifest_ref': {'path': 'evidence/build/manifest.json', 'bytes': 12278, 'sha256': '38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a'}}
+CONTROLLER_SOURCE_PARENT_HISTORY = {'source_freeze_ref': {'path': 'Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json', 'bytes': 15145652, 'sha256': 'c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c'}, 'build_manifest_ref': {'path': 'Q/current-output-role-pretransition-source-bytes-v1/evidence/build/manifest.json', 'bytes': 12278, 'sha256': '38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a'}}
+CONTROLLER_SOURCE_CURRENT = {'freeze': {'path': 'evidence/source/freeze.json', 'bytes': 15145652, 'sha256': 'c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c'}, 'build': {'path': 'evidence/build/manifest.json', 'bytes': 12278, 'sha256': '38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a'}}
+
 RUNTIME99_CONTROLLER_PATCH_PATHS = frozenset({
     "python/controller.py",
     "python/campaign.py",
@@ -752,11 +759,24 @@ RUNTIME99_CONTROLLER_PATCH_PATHS = frozenset({
     "python/readiness_cell_cap_extension.py",
     "python/runtime99_controller_bridge.py",
     "python/runtime99_readiness_continuity.py",
+    "python/auxiliary_roles.py",
+    "python/current-stress-policy-v2.json",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
+    "python/t_witness.py",
 })
 RUNTIME99_TEST_PATCH_PATHS = frozenset({
     "tests/test_runtime99_controller_bridge.py",
     "tests/test_readiness_budget_epoch_policy.py",
     "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
 })
 RUNTIME99_PATCH_ALLOWLIST = RUNTIME99_CONTROLLER_PATCH_PATHS | RUNTIME99_TEST_PATCH_PATHS
 
@@ -843,6 +863,62 @@ def _verify_runtime99_continuity_refs(root, candidate):
                  "RUNTIME99_CONTINUITY_RESULT_CONTENT")
     return continuity
 
+def _verify_runtime99_composite_source_contract(root, candidate, review, parent_rows, successor_rows, patch_paths):
+    """Bind the cumulative native99 delta and separate C0c controller preimage."""
+    contract_ref = candidate.get("source_contract_ref")
+    need(contract_ref == _ref_for(root, RUNTIME99_SOURCE_CONTRACT_PATH),
+         "RUNTIME99_SOURCE_CONTRACT_REF")
+    contract = read_json(root, contract_ref, 4*MIB)
+    need(contract.get("schema") == "runtime99-v8-controller-source-contract-v1"
+         and contract.get("status") == "CUMULATIVE_25_PARENT99_SOURCE_SCOPE_STAGED_NOT_INSTALLED",
+         "RUNTIME99_SOURCE_CONTRACT_STATUS")
+    need(contract.get("controller_source_parent") == CONTROLLER_SOURCE_PARENT
+         and contract.get("immutable_controller_source_parent_snapshots") == CONTROLLER_SOURCE_PARENT_HISTORY
+         and contract.get("parent_runtime") == RUNTIME99_SOURCE_PARENT,
+         "RUNTIME99_SOURCE_CONTRACT_PARENT_BINDING")
+    files = contract.get("files")
+    paths = contract.get("allowed_source_paths")
+    need(isinstance(paths, list) and paths == sorted(RUNTIME99_PATCH_ALLOWLIST)
+         and len(paths) == 25 and len(set(paths)) == 25
+         and isinstance(files, list) and len(files) == 25
+         and {row.get("path") for row in files if isinstance(row, dict)} == set(paths),
+         "RUNTIME99_SOURCE_CONTRACT_SCOPE")
+    need(contract.get("source_patch_paths") == patch_paths
+         and contract.get("source_patch_map") == candidate.get("source_patch_map"),
+         "RUNTIME99_SOURCE_CONTRACT_PATCH_BINDING")
+    snap_freeze_raw = read_ref(root, CONTROLLER_SOURCE_PARENT_HISTORY["source_freeze_ref"], 32*MIB)
+    snap_build_raw = read_ref(root, CONTROLLER_SOURCE_PARENT_HISTORY["build_manifest_ref"], 2*MIB)
+    snap_freeze = json.loads(snap_freeze_raw); snap_build = json.loads(snap_build_raw)
+    need(snap_build.get("source_freeze_sha256") == CONTROLLER_SOURCE_PARENT["source_freeze_ref"]["sha256"],
+         "RUNTIME99_SOURCE_CONTRACT_HISTORICAL_BUILD")
+    current_rows = source_rows(snap_freeze)
+    actual_preimage_delta = []
+    by_path = {row["path"]:row for row in files}
+    for path in paths:
+        row = by_path[path]
+        native_before = row.get("parent_runtime_before")
+        current_before = row.get("current_controller_before")
+        after = row.get("after")
+        need(native_before == parent_rows.get(path), "RUNTIME99_SOURCE_CONTRACT_NATIVE_BEFORE:"+path)
+        current_row = current_rows.get(path)
+        expected_current = None if current_row is None else current_row
+        declared_current = None if current_before is None else {
+            "bytes":current_before.get("bytes"),"sha256":current_before.get("sha256")}
+        need(declared_current == expected_current, "RUNTIME99_SOURCE_CONTRACT_CONTROLLER_BEFORE:"+path)
+        actual_after = successor_rows.get(path)
+        need(isinstance(after, dict) and actual_after == {"bytes":after.get("bytes"),"sha256":after.get("sha256")},
+             "RUNTIME99_SOURCE_CONTRACT_AFTER:"+path)
+        if expected_current != actual_after:
+            actual_preimage_delta.append(path)
+    need(contract.get("controller_preimage_delta_paths") == sorted(actual_preimage_delta),
+         "RUNTIME99_SOURCE_CONTRACT_PREIMAGE_DELTA")
+    need(review.get("source_contract_ref") == contract_ref
+         and review.get("immutable_controller_source_parent_snapshots") == CONTROLLER_SOURCE_PARENT_HISTORY,
+         "RUNTIME99_SOURCE_REVIEW_CONTRACT_BINDING")
+    for key in ("campaign_admission","deployment_authorized","native_requalification_claimed"):
+        need(contract.get(key) is False, "RUNTIME99_SOURCE_CONTRACT_AUTHORITY:"+key)
+    return contract_ref
+
 def _controller_patch_rows(parent_rows, successor_rows, patch_map):
     need(isinstance(patch_map, dict) and set(patch_map) <= RUNTIME99_PATCH_ALLOWLIST,
          "RUNTIME99_PATCH_ALLOWLIST")
@@ -890,14 +966,29 @@ def preflight_runtime99_controller_successor(root, allocation, staged_manifest_r
     manifest_raw = read_ref(root, staged_manifest_ref, 4*MIB)
     manifest = json.loads(manifest_raw)
     rows = manifest.get("files")
-    need(manifest.get("status") == "ISOLATED_PARENT99_CONTROLLER_BRIDGE_CANDIDATE"
+    need(manifest.get("status") == "RUNTIME99_V8_COMPOSITE_SOURCE_CANDIDATE_PENDING_REVIEW"
          and manifest.get("parent_freeze_sha256") == RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]
+         and manifest.get("controller_source_parent") == CONTROLLER_SOURCE_PARENT
          and isinstance(rows, list), "RUNTIME99_PREFLIGHT_MANIFEST")
     parent_rows = source_rows(freeze)
+    controller_freeze_raw = read_ref(root, CONTROLLER_SOURCE_CURRENT["freeze"], 32*MIB)
+    controller_build_raw = read_ref(root, CONTROLLER_SOURCE_CURRENT["build"], 2*MIB)
+    need(sha(controller_freeze_raw) == CONTROLLER_SOURCE_CURRENT["freeze"]["sha256"]
+         and sha(controller_build_raw) == CONTROLLER_SOURCE_CURRENT["build"]["sha256"],
+         "RUNTIME99_CONTROLLER_SOURCE_PREIMAGE")
+    controller_freeze = json.loads(controller_freeze_raw)
+    controller_build = json.loads(controller_build_raw)
+    need(controller_build.get("source_freeze_sha256") == CONTROLLER_SOURCE_CURRENT["freeze"]["sha256"],
+         "RUNTIME99_CONTROLLER_BUILD_PREIMAGE")
+    controller_rows = source_rows(controller_freeze)
     planned = {}
     staged_root = (root / staged_manifest_ref["path"]).parent / "staged"
     for row in rows:
         path = row.get("path")
+        current_row = controller_rows.get(path)
+        declared_current = row.get("current_controller_source")
+        expected_current = None if current_row is None else current_row
+        need(declared_current == expected_current, "RUNTIME99_CONTROLLER_PREIMAGE_ROW:" + str(path))
         if row.get("candidate_new_file") or row.get("staged_sha256") != row.get("parent_source_sha256"):
             need(path not in planned and path in RUNTIME99_PATCH_ALLOWLIST, "RUNTIME99_PREFLIGHT_PATCH_PATH")
             relative = PurePosixPath(path)
@@ -927,6 +1018,8 @@ def preflight_runtime99_controller_successor(root, allocation, staged_manifest_r
             "parent_deployment_identity":next(r for r in index["functions"] if r.get("memory_mb")==10240),
             "source_patch_paths":sorted(planned),"source_patch_map":planned,
             "staged_manifest_ref":staged_manifest_ref,
+            "controller_source_parent":CONTROLLER_SOURCE_PARENT,
+            "controller_source_current_refs":CONTROLLER_SOURCE_CURRENT,
             "prior_native_proof_refs":prior.get("binding",{}).get("proof_refs",[]),
             "parent_gate_snapshot_ref":prior.get("binding",{}).get("parent_gate_snapshot_ref"),
             "native_artifacts":build,
@@ -939,9 +1032,10 @@ def _verify_runtime99_controller_successor(root, allocation, candidate_ref):
     prior_binding = prior.get("binding", {})
     freeze, build, index, generation, parent_freeze_ref, parent_build_ref, parent_index_ref = _runtime99_parent_view(root, prior_binding)
     candidate = read_json(root, candidate_ref, 2*MIB)
-    need(candidate.get("schema") == "runtime99-controller-source-transition-candidate-v1"
-         and candidate.get("status") == "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_NOT_ADMISSION"
-         and candidate.get("runtime_parent") == RUNTIME99_SOURCE_PARENT,
+    need(candidate.get("schema") == "runtime99-controller-source-transition-candidate-v2"
+         and candidate.get("status") == "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_V2_NOT_ADMISSION"
+         and candidate.get("runtime_parent") == RUNTIME99_SOURCE_PARENT
+         and candidate.get("controller_source_parent") == CONTROLLER_SOURCE_PARENT,
          "RUNTIME99_SOURCE_CANDIDATE_STATE")
     need(candidate.get("parent_refs") == {"freeze":parent_freeze_ref,"build":parent_build_ref,"index":parent_index_ref},
          "RUNTIME99_SOURCE_PARENT_REFS")
@@ -972,11 +1066,12 @@ def _verify_runtime99_controller_successor(root, allocation, candidate_ref):
     need(successor_build==expected_build, "RUNTIME99_SUCCESSOR_BUILD_NOT_EXACT_REKEY")
     review_ref = _ref_for(root, RUNTIME99_SOURCE_REVIEW_PATH)
     review = read_json(root, review_ref, 2*MIB)
-    need(review.get("schema")=="native-readiness-epoch-source-review-v1"
-         and review.get("status")=="ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION"
+    need(review.get("schema")=="native-readiness-epoch-source-review-v2"
+         and review.get("status")=="ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION_V2"
          and review.get("candidate_ref")==candidate_ref
          and review.get("authority_sha256")==RUNTIME99_SOURCE_AUTHORITY_SHA256
          and review.get("runtime_parent")==RUNTIME99_SOURCE_PARENT
+         and review.get("controller_source_parent")==CONTROLLER_SOURCE_PARENT
          and review.get("successor_freeze_ref")==successor_freeze_ref
          and review.get("successor_build_ref")==successor_build_ref
          and review.get("source_patch_paths")==patch_paths
@@ -986,13 +1081,15 @@ def _verify_runtime99_controller_successor(root, allocation, candidate_ref):
          and review.get("campaign_admission") is False
          and review.get("deployment_authorized") is False,
          "RUNTIME99_SOURCE_REVIEW_BINDING")
+    source_contract_ref = _verify_runtime99_composite_source_contract(
+        root,candidate,review,parent_rows,successor_rows,patch_paths)
     continuity = _verify_runtime99_continuity_refs(root, candidate)
     base_native = prior_binding.get("native_artifacts", {})
     native_fields = NATIVE_FIELDS
     need(all(build.get(k)==base_native.get(k) for k in native_fields), "RUNTIME99_NATIVE_CHAIN_NOT_PRESERVED")
     gate_hash = normalized_runtime99_gate_sha256((root/"python/current_native_qualification_transition.py").read_bytes())
     need(gate_hash==RUNTIME99_SOURCE_AUTHORITY_SHA256, "RUNTIME99_GATE_AUTHORITY_PIN")
-    proof_refs = _unique_refs(expected_native_refs + [candidate_ref,parent_freeze_ref,
+    proof_refs = _unique_refs(expected_native_refs + [candidate_ref,source_contract_ref,parent_freeze_ref,
         parent_build_ref,parent_index_ref,successor_freeze_ref,successor_build_ref,review_ref,
         continuity["contract_ref"],continuity["verifier_ref"],continuity["result_ref"]])
     return {"status":"QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
@@ -1003,7 +1100,8 @@ def _verify_runtime99_controller_successor(root, allocation, candidate_ref):
                                     "build_manifest_sha256":successor_build_ref["sha256"]},
                        "changed_paths":patch_paths,"native_artifacts":{k:build[k] for k in native_fields},
                        "runtime_continuity_ref":candidate["runtime_continuity"],
-                       "source_review_ref":review_ref,"proof_refs":proof_refs,
+                       "source_contract_ref":source_contract_ref,"source_candidate_ref":candidate_ref,
+                       "source_review_ref":review_ref,"source_patch_paths":patch_paths,"proof_refs":proof_refs,
                        "scientific_qualification_reuse":False,"campaign_admission":False,
                        "deployment_authorized":False}}
 
@@ -1012,9 +1110,9 @@ def verify(root, allocation):
     root=Path(root).resolve()
     candidate=root/RUNTIME99_SOURCE_CANDIDATE_PATH
     bridge_dir=root/RUNTIME99_SOURCE_DIR
-    selectors=(candidate, bridge_dir/"source-transition-root-review-v1.json",
-               bridge_dir/"bridge-candidate-v1.json", bridge_dir/"root-review-v1.json",
-               bridge_dir/"activation-v1.json")
+    selectors=(candidate, bridge_dir/"source-transition-root-review-v2.json",
+               bridge_dir/"bridge-candidate-v2.json", bridge_dir/"root-review-v2.json",
+               bridge_dir/"activation-v2.json")
     if any(path.exists() or path.is_symlink() for path in selectors):
         need(not candidate.is_symlink(), "RUNTIME99_SOURCE_CANDIDATE_SYMLINK")
         ref=_ref_for(root,RUNTIME99_SOURCE_CANDIDATE_PATH)

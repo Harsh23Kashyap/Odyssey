@@ -10,14 +10,15 @@ from __future__ import annotations
 import hashlib
 import json
 import stat
+import importlib.util
 from pathlib import Path, PurePosixPath
 
-DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1"
-CANDIDATE_REL = DIR + "/bridge-candidate-v1.json"
-REVIEW_REL = DIR + "/root-review-v1.json"
-ACTIVATION_REL = DIR + "/activation-v1.json"
-SOURCE_TRANSITION_CANDIDATE_REL = DIR + "/source-transition-candidate-v1.json"
-SOURCE_TRANSITION_REVIEW_REL = DIR + "/source-transition-root-review-v1.json"
+DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2"
+CANDIDATE_REL = DIR + "/bridge-candidate-v2.json"
+REVIEW_REL = DIR + "/root-review-v2.json"
+ACTIVATION_REL = DIR + "/activation-v2.json"
+SOURCE_TRANSITION_CANDIDATE_REL = DIR + "/source-transition-candidate-v2.json"
+SOURCE_TRANSITION_REVIEW_REL = DIR + "/source-transition-root-review-v2.json"
 CONTINUITY_CONTRACT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json"
 CONTINUITY_RESULT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json"
 CONTINUITY_VERIFIER_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py"
@@ -42,15 +43,28 @@ PROPOSAL_SHA = "81a2fd0f8d2c892fa0c170316458c17ac2e2e350adf1777e2c940ae99e7d9a56
 PROPOSAL_BYTES = 3709
 
 ALLOWED_CONTROLLER_PATCHES = frozenset({
+    "python/auxiliary_roles.py",
     "python/campaign.py",
     "python/controller.py",
+    "python/current-stress-policy-v2.json",
     "python/current_generation_archive_auditor.py",
     "python/current_native_qualification_transition.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
     "python/readiness_budget_epoch_admission.py",
     "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
     "python/readiness_cell_cap_extension.py",
     "python/runtime99_controller_bridge.py",
     "python/runtime99_readiness_continuity.py",
+    "python/t_witness.py",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
     "tests/test_readiness_budget_epoch_admission.py",
     "tests/test_readiness_budget_epoch_policy.py",
     "tests/test_runtime99_controller_bridge.py",
@@ -143,8 +157,8 @@ def _load_active_bridge(root: Path, current_generation=None, current_index=None,
     root = Path(root).resolve(strict=True)
     candidate_raw = _read(root, CANDIDATE_REL, 2 * 1024 * 1024)
     candidate = _json(candidate_raw, "BRIDGE_CANDIDATE")
-    _need(candidate.get("schema") == "runtime99-controller-bridge-candidate-v1"
-          and candidate.get("status") == "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_CANDIDATE_NOT_ACTIVE",
+    _need(candidate.get("schema") == "runtime99-controller-bridge-candidate-v2"
+          and candidate.get("status") == "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_CANDIDATE_V2_NOT_ACTIVE",
           "BRIDGE_CANDIDATE_STATE")
     review_raw = _read(root, REVIEW_REL, 1024 * 1024)
     review = _json(review_raw, "BRIDGE_REVIEW")
@@ -152,11 +166,11 @@ def _load_active_bridge(root: Path, current_generation=None, current_index=None,
     activation = _json(activation_raw, "BRIDGE_ACTIVATION")
     candidate_ref = _ref(CANDIDATE_REL, candidate_raw)
     review_ref = _ref(REVIEW_REL, review_raw)
-    _need(review.get("schema") == "runtime99-controller-bridge-root-review-v1"
-          and review.get("status") == "ROOT_REVIEWED_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE"
+    _need(review.get("schema") == "runtime99-controller-bridge-root-review-v2"
+          and review.get("status") == "ROOT_REVIEWED_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_V2"
           and review.get("candidate_ref") == candidate_ref, "BRIDGE_REVIEW_BINDING")
-    _need(activation.get("schema") == "runtime99-controller-bridge-activation-v1"
-          and activation.get("status") == "ACTIVE_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE"
+    _need(activation.get("schema") == "runtime99-controller-bridge-activation-v2"
+          and activation.get("status") == "ACTIVE_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_V2"
           and activation.get("candidate_ref") == candidate_ref
           and activation.get("root_review_ref") == review_ref, "BRIDGE_ACTIVATION_BINDING")
     continuity = candidate.get("runtime_continuity")
@@ -252,14 +266,14 @@ def _load_active_bridge(root: Path, current_generation=None, current_index=None,
           "BRIDGE_SOURCE_TRANSITION_CANDIDATE_REF")
     source_transition_candidate = _json(_read_ref(root, source_transition_candidate_ref, 2 * 1024 * 1024),
                                         "BRIDGE_SOURCE_TRANSITION_CANDIDATE")
-    _need(source_transition_candidate.get("schema") == "runtime99-controller-source-transition-candidate-v1"
-          and source_transition_candidate.get("status") == "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_NOT_ADMISSION"
+    _need(source_transition_candidate.get("schema") == "runtime99-controller-source-transition-candidate-v2"
+          and source_transition_candidate.get("status") == "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_V2_NOT_ADMISSION"
           and source_transition_candidate.get("runtime_parent") == source_transition.get("runtime_parent")
           and source_transition_candidate.get("successor_freeze_ref") == candidate.get("successor_freeze_ref")
           and source_transition_candidate.get("successor_build_ref") == candidate.get("successor_build_ref"),
           "BRIDGE_SOURCE_TRANSITION_CANDIDATE_BINDING")
-    _need(source_transition.get("schema") == "native-readiness-epoch-source-review-v1"
-          and source_transition.get("status") == "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION"
+    _need(source_transition.get("schema") == "native-readiness-epoch-source-review-v2"
+          and source_transition.get("status") == "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION_V2"
           and source_transition.get("successor_freeze_ref") == candidate.get("successor_freeze_ref")
           and source_transition.get("successor_build_ref") == candidate.get("successor_build_ref"),
           "BRIDGE_SOURCE_TRANSITION_BINDING")
@@ -362,8 +376,15 @@ def _load_active_bridge(root: Path, current_generation=None, current_index=None,
 def _verify_source_transition(root: Path) -> dict:
     allocation = _json(_read(root, "config/telemetry-allocation-contract-v2.json", 1024 * 1024),
                        "BRIDGE_ALLOCATION")
-    from current_native_qualification_transition import verify as verify_native_source_transition
-    result = verify_native_source_transition(root, allocation)
+    gate_path = root / "python/current_native_qualification_transition.py"
+    gate_raw = _read(root, "python/current_native_qualification_transition.py", 1024 * 1024)
+    spec = importlib.util.spec_from_file_location("_runtime99_source_gate_verified_bytes", gate_path)
+    _need(spec is not None and spec.loader is not None, "BRIDGE_SOURCE_GATE_IMPORT")
+    gate = importlib.util.module_from_spec(spec)
+    exec(compile(gate_raw, str(gate_path), "exec"), gate.__dict__)
+    _need(gate.normalized_runtime99_gate_sha256(gate_raw) == gate.RUNTIME99_SOURCE_AUTHORITY_SHA256,
+          "BRIDGE_SOURCE_GATE_SELF_PIN")
+    result = gate.verify(root, allocation)
     binding = result.get("binding", {})
     active = binding.get("active_current", {})
     _need(active.get("source_freeze_sha256") == PARENT_FREEZE

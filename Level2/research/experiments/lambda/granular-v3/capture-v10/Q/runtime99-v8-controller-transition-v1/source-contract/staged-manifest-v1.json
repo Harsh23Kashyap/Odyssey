@@ -243,9 +243,9 @@
       "parent_source_bytes": 8479,
       "parent_source_sha256": "b3ff9fcc45cee6e169a7d2b525a9dc5eaeb85f8972b132d732a1ed8b82fbfbb4",
       "path": "tests/test_auxiliary_schema.py",
-      "staged_bytes": 14913,
+      "staged_bytes": 15273,
       "staged_mode": 420,
-      "staged_sha256": "6d3db4635f426b525c0804c05c976467a19e61069984cd566e1270007fca6401"
+      "staged_sha256": "3b4e2d18525bdd2d8df33b50206a22ca467677c0d12251ad1ea6ff54f4c3ad7e"
     },
     {
       "candidate_new_file": false,
@@ -276,9 +276,9 @@
       "parent_source_bytes": null,
       "parent_source_sha256": null,
       "path": "tests/test_fault_capture_binding_producer_v3.py",
-      "staged_bytes": 22490,
+      "staged_bytes": 22848,
       "staged_mode": 420,
-      "staged_sha256": "608512a556f2cad76b1970b60315aefaf3aa109b54b3eca6ee19fee1eaf534b0"
+      "staged_sha256": "e6e7bdcf5baba9e5bfd707cc5bcf8156b4a980ebc291805d8f8d8d4298c8924e"
     },
     {
       "candidate_new_file": false,
@@ -302,9 +302,9 @@
       "parent_source_bytes": 23700,
       "parent_source_sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5",
       "path": "tests/test_operations.py",
-      "staged_bytes": 24027,
+      "staged_bytes": 24272,
       "staged_mode": 420,
-      "staged_sha256": "4a4fe136a3f00dfdd1adbc2d5a24d472f9d417c42092f9a73cb0b02c57ecbbe4"
+      "staged_sha256": "3116ded9b8672c96fb7a856796692a60e44d3ce608d796b5ded5d343bac10d87"
     },
     {
       "candidate_new_file": false,
@@ -341,9 +341,9 @@
       "parent_source_bytes": null,
       "parent_source_sha256": null,
       "path": "tests/test_runtime99_controller_bridge.py",
-      "staged_bytes": 52364,
+      "staged_bytes": 52587,
       "staged_mode": 420,
-      "staged_sha256": "d9b452329687c7e913110ebdc885ea886f6785831796fea2fc1fda1a0be76d3a"
+      "staged_sha256": "6b175905df06bd9a8f7d48c2cc8532d4e13781804d55954eefd302e130347f0e"
     }
   ],
   "immutable_controller_source_parent_snapshots": {

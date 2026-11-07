@@ -1,0 +1,57 @@
+{
+  "accepted_outcome_ref": {
+    "bytes": 88166,
+    "path": "Q/calibration-468bd146-original-response-recovery-v1/accepted-original-outcome.jsonl",
+    "sha256": "9729f0b5940eedbe4b61cf7bca1531b803d418273d8d6f8868e3afeac0da5d57"
+  },
+  "attempt_id": "468bd146-31cd-4f9b-86f0-2ac22892ab77",
+  "cell_id": "Q6-sf5-m6144-n1",
+  "cohort": "conditioning",
+  "ledger_after_reconcile": {
+    "bytes": 57327526,
+    "path": "evidence/raw/calibration.jsonl",
+    "pending_count": 0,
+    "sha256": "a32319cb73774f483453152caedb9cbdb1ade9a59bc14081f5d127408c64bcfb"
+  },
+  "ledger_before_reconcile": {
+    "bytes": 57239360,
+    "pending_count": 1,
+    "sha256": "f816cfa5b77d02ad18803ed5df50150f482f5f346dada495532e2e803b035c40"
+  },
+  "ledger_counts": {
+    "DISPATCH": 427,
+    "OUTCOME": 425,
+    "RESOLUTION": 2
+  },
+  "new_query_invocations": 0,
+  "original_controller_round_trip_ns": 25717886584,
+  "original_metadata_sha256": "0a2534ee9db02b3bb422cc650f4f71d925e83abdb89597089febab61e65ac926",
+  "original_response_sha256": "6464185c85720c7b217f8a025ac2ecc6f0acb5810293b0edff59ccb1cb1d5c3e",
+  "outcome_flags": {
+    "archive_complete": true,
+    "benchmark_eligible": true,
+    "cleanup_success": true,
+    "collector_s3_capture_complete": true,
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "query_correct": true,
+    "trace_complete": true
+  },
+  "pending_attempt_count": 0,
+  "query_dispatch_count_for_attempt": 1,
+  "reconcile_action": {
+    "action_id": "e59eb0baa55249539610ca4b086fdbee",
+    "attempt_cap_refunded": false,
+    "error_type": "CacheHoldError",
+    "status": "FAILED_AFTER_OUTCOME_CACHE_MAINTENANCE_HOLD",
+    "worker_reinvoked": false
+  },
+  "recovery_proof_ref": {
+    "bytes": 519,
+    "path": "Q/calibration-468bd146-original-response-recovery-v1/proof-v2.json",
+    "sha256": "aa7a57461eca97e65ccf52080e31ddb4b684645823345afa4671161be7658c6a"
+  },
+  "remaining_uncertainty": "Outcome is durably settled; local archive cache maintenance remains on hold.",
+  "schema": "original-invocation-recovery-result-v1",
+  "status": "ORIGINAL_RESPONSE_OUTCOME_DURABLE_NO_QUERY_REINVOKE_CACHE_MAINTENANCE_HOLD"
+}

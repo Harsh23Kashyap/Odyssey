@@ -1,0 +1,68 @@
+{
+  "canonical_source_changed": false,
+  "files": [
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/tests__test_auxiliary_schema.py.before",
+      "bytes": 14913,
+      "original_path": "tests/test_auxiliary_schema.py",
+      "sha256": "6d3db4635f426b525c0804c05c976467a19e61069984cd566e1270007fca6401"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/tests__test_operations.py.before",
+      "bytes": 24027,
+      "original_path": "tests/test_operations.py",
+      "sha256": "4a4fe136a3f00dfdd1adbc2d5a24d472f9d417c42092f9a73cb0b02c57ecbbe4"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/tests__test_runtime99_controller_bridge.py.before",
+      "bytes": 52364,
+      "original_path": "tests/test_runtime99_controller_bridge.py",
+      "sha256": "d9b452329687c7e913110ebdc885ea886f6785831796fea2fc1fda1a0be76d3a"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/tests__test_fault_capture_binding_producer_v3.py.before",
+      "bytes": 22490,
+      "original_path": "tests/test_fault_capture_binding_producer_v3.py",
+      "sha256": "608512a556f2cad76b1970b60315aefaf3aa109b54b3eca6ee19fee1eaf534b0"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/Q__runtime99-v8-controller-transition-v1__source-contract__staged__tests__test_auxiliary_schema.py.before",
+      "bytes": 14913,
+      "original_path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged/tests/test_auxiliary_schema.py",
+      "sha256": "6d3db4635f426b525c0804c05c976467a19e61069984cd566e1270007fca6401"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/Q__runtime99-v8-controller-transition-v1__source-contract__staged__tests__test_operations.py.before",
+      "bytes": 24027,
+      "original_path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged/tests/test_operations.py",
+      "sha256": "4a4fe136a3f00dfdd1adbc2d5a24d472f9d417c42092f9a73cb0b02c57ecbbe4"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/Q__runtime99-v8-controller-transition-v1__source-contract__staged__tests__test_runtime99_controller_bridge.py.before",
+      "bytes": 52364,
+      "original_path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged/tests/test_runtime99_controller_bridge.py",
+      "sha256": "d9b452329687c7e913110ebdc885ea886f6785831796fea2fc1fda1a0be76d3a"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/Q__runtime99-v8-controller-transition-v1__source-contract__staged__tests__test_fault_capture_binding_producer_v3.py.before",
+      "bytes": 22490,
+      "original_path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged/tests/test_fault_capture_binding_producer_v3.py",
+      "sha256": "608512a556f2cad76b1970b60315aefaf3aa109b54b3eca6ee19fee1eaf534b0"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/Q__runtime99-v8-controller-transition-v1__source-contract__source-contract-v1.json.before",
+      "bytes": 25139,
+      "original_path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+      "sha256": "a823b9dde22a033f45c21bfa2f25080d4cff927771a4fdfb2cc62c7e6f3d8a98"
+    },
+    {
+      "beforeimage_path": "Q/runtime99-v8-controller-transition-v1/source-contract/history/test-root-portability-preimages-v1/Q__runtime99-v8-controller-transition-v1__source-contract__staged-manifest-v1.json.before",
+      "bytes": 22662,
+      "original_path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged-manifest-v1.json",
+      "sha256": "12c03284d9f8ae684dfea90bbed7f94923597c74e807929e586457a900efbeec"
+    }
+  ],
+  "schema": "runtime99-v8-test-root-portability-preimages-v1",
+  "status": "EXACT_TEST_AND_SOURCE_MANIFEST_PREIMAGES_PRESERVED",
+  "tests_run": false
+}

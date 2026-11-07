@@ -7,13 +7,20 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
+def find_cap_root(start):
+    for candidate in (Path(start).resolve(), *Path(start).resolve().parents):
+        if (candidate/'config/campaign.json').is_file() and (candidate/'python/controller.py').is_file():
+            return candidate
+    raise AssertionError('CAP_ROOT_NOT_FOUND')
+
+
+ROOT=find_cap_root(__file__)
+sys.path.insert(0,str(ROOT/'python'))
 from actions import append_jsonl,atomic_create_json,digest,json_bytes
 from archive import assert_readable,reserve_access_state,create_manifest,verify_manifest
 from operations import ControllerTimings,timed_call,salvage_attempt_artifacts,resolve_command_alias,composite_archive,postclosure_receipt_snapshot
 from qualification import full_overhead_diagnostics,scenario_coverage,overhead_report
 from controller import GLOBAL_DISPATCH_CEILING
-ROOT=Path(__file__).resolve().parents[4]
 
 
 class OperationsTests(unittest.TestCase):

@@ -311,9 +311,9 @@
     },
     {
       "after": {
-        "bytes": 14913,
+        "bytes": 15273,
         "mode": 420,
-        "sha256": "6d3db4635f426b525c0804c05c976467a19e61069984cd566e1270007fca6401"
+        "sha256": "3b4e2d18525bdd2d8df33b50206a22ca467677c0d12251ad1ea6ff54f4c3ad7e"
       },
       "current_controller_before": {
         "bytes": 8479,
@@ -358,9 +358,9 @@
     },
     {
       "after": {
-        "bytes": 22490,
+        "bytes": 22848,
         "mode": 420,
-        "sha256": "608512a556f2cad76b1970b60315aefaf3aa109b54b3eca6ee19fee1eaf534b0"
+        "sha256": "e6e7bdcf5baba9e5bfd707cc5bcf8156b4a980ebc291805d8f8d8d4298c8924e"
       },
       "current_controller_before": null,
       "parent_runtime_before": null,
@@ -387,9 +387,9 @@
     },
     {
       "after": {
-        "bytes": 24027,
+        "bytes": 24272,
         "mode": 420,
-        "sha256": "4a4fe136a3f00dfdd1adbc2d5a24d472f9d417c42092f9a73cb0b02c57ecbbe4"
+        "sha256": "3116ded9b8672c96fb7a856796692a60e44d3ce608d796b5ded5d343bac10d87"
       },
       "current_controller_before": {
         "bytes": 23700,
@@ -441,9 +441,9 @@
     },
     {
       "after": {
-        "bytes": 52364,
+        "bytes": 52587,
         "mode": 420,
-        "sha256": "d9b452329687c7e913110ebdc885ea886f6785831796fea2fc1fda1a0be76d3a"
+        "sha256": "6b175905df06bd9a8f7d48c2cc8532d4e13781804d55954eefd302e130347f0e"
       },
       "current_controller_before": {
         "bytes": 45089,
@@ -619,8 +619,8 @@
     },
     "tests/test_auxiliary_schema.py": {
       "after": {
-        "bytes": 14913,
-        "sha256": "6d3db4635f426b525c0804c05c976467a19e61069984cd566e1270007fca6401"
+        "bytes": 15273,
+        "sha256": "3b4e2d18525bdd2d8df33b50206a22ca467677c0d12251ad1ea6ff54f4c3ad7e"
       },
       "before": {
         "bytes": 8479,
@@ -646,8 +646,8 @@
     },
     "tests/test_fault_capture_binding_producer_v3.py": {
       "after": {
-        "bytes": 22490,
-        "sha256": "608512a556f2cad76b1970b60315aefaf3aa109b54b3eca6ee19fee1eaf534b0"
+        "bytes": 22848,
+        "sha256": "e6e7bdcf5baba9e5bfd707cc5bcf8156b4a980ebc291805d8f8d8d4298c8924e"
       },
       "before": null
     },
@@ -663,8 +663,8 @@
     },
     "tests/test_operations.py": {
       "after": {
-        "bytes": 24027,
-        "sha256": "4a4fe136a3f00dfdd1adbc2d5a24d472f9d417c42092f9a73cb0b02c57ecbbe4"
+        "bytes": 24272,
+        "sha256": "3116ded9b8672c96fb7a856796692a60e44d3ce608d796b5ded5d343bac10d87"
       },
       "before": {
         "bytes": 23700,
@@ -693,8 +693,8 @@
     },
     "tests/test_runtime99_controller_bridge.py": {
       "after": {
-        "bytes": 52364,
-        "sha256": "d9b452329687c7e913110ebdc885ea886f6785831796fea2fc1fda1a0be76d3a"
+        "bytes": 52587,
+        "sha256": "6b175905df06bd9a8f7d48c2cc8532d4e13781804d55954eefd302e130347f0e"
       },
       "before": null
     }

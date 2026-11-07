@@ -26,6 +26,7 @@ if (STAGED_PYTHON / 'campaign.py').is_file():
     sys.path.insert(0, str(STAGED_PYTHON))
 import campaign
 import models
+from workloads import digest as semantic_digest
 
 SOURCE_PATHS = (
     'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
@@ -52,17 +53,50 @@ class ModelSourcePinTests(unittest.TestCase):
         freeze = root / 'evidence/source/freeze.json'
         freeze.parent.mkdir(parents=True, exist_ok=True)
         freeze.write_text(json.dumps({'status': 'FROZEN', 'artifacts': frozen}))
-        (root / 'evidence/validation').mkdir(parents=True, exist_ok=True)
         (root / 'config').mkdir(parents=True, exist_ok=True)
         (root / 'config/campaign.json').write_text('{}')
-        for name in ('readiness', 'freeze-source'):
+        build_path = root / 'evidence/build/manifest.json'
+        build_path.parent.mkdir(parents=True, exist_ok=True)
+        build_path.write_text(json.dumps({'package_sha256': 'b' * 64,
+                                          'source_freeze_sha256': sha(freeze.read_bytes())},
+                                         sort_keys=True) + '\n')
+        for name, artifact in (('readiness', freeze), ('freeze-source', freeze), ('build', build_path)):
             receipt = campaign.run_action(
                 root, name, ['synthetic-gate'],
-                lambda _directory: {'artifact_paths': [freeze]},
+                lambda _directory, output=artifact: {'artifact_paths': [output]},
                 inputs=[root / 'config/campaign.json'],
             )
             campaign.mark_gate(root, name, receipt)
         return root, hashes
+
+    def mapping_document(self, root: Path, hashes: dict[str, str]) -> dict:
+        mapping = {
+            'schema_version': 3,
+            'status': 'VALIDATED_NATIVE_EXTRACTION',
+            'build_sha256': 'b' * 64,
+            'mapping_version': 'datafusion50.3-native-work-v1',
+            'source_identities': self.identities(root, hashes),
+            'supported_operators': {},
+            'operators_without_supported_metric': [],
+            'examples': [],
+        }
+        mapping['mapping_sha256'] = semantic_digest(mapping)
+        return mapping
+
+    def install_mapping_gate(self, root: Path, hashes: dict[str, str]) -> Path:
+        written = {}
+        def create_mapping(directory):
+            mapping_path = Path(directory) / 'operator-mapping.json'
+            mapping_path.parent.mkdir(parents=True, exist_ok=True)
+            mapping_path.write_text(json.dumps(self.mapping_document(root, hashes), sort_keys=True) + '\n')
+            written['path'] = mapping_path
+            return {'artifact_paths': [mapping_path]}
+        receipt = campaign.run_action(
+            root, 'operator-mapping', ['synthetic-mapping-gate'], create_mapping,
+            inputs=[root / 'config/campaign.json'],
+        )
+        campaign.mark_gate(root, 'operator-mapping', receipt)
+        return written['path']
 
     def identities(self, root: Path, hashes: dict[str, str]) -> list[dict[str, str]]:
         return [{'path': str(root / relative), 'sha256': hashes[relative]} for relative in SOURCE_PATHS]
@@ -79,10 +113,9 @@ class ModelSourcePinTests(unittest.TestCase):
             def write_mapping(argv, _root, _directory, _name):
                 seen['argv'] = argv
                 output = Path(argv[argv.index('--output') + 1])
-                (root / output).write_text(json.dumps({
-                    'status': 'VALIDATED_NATIVE_EXTRACTION',
-                    'source_identities': self.identities(root, actual_hashes),
-                }))
+                target = root / output
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(self.mapping_document(root, actual_hashes), sort_keys=True) + '\n')
 
             with patch.object(campaign, 'verify_sources'), \
                  patch.object(campaign, 'export_block'), \
@@ -105,10 +138,9 @@ class ModelSourcePinTests(unittest.TestCase):
                 current = dict(frozen_hashes)
                 current[SOURCE_PATHS[0]] = sha(changed.read_bytes())
                 output = Path(argv[argv.index('--output') + 1])
-                (root / output).write_text(json.dumps({
-                    'status': 'VALIDATED_NATIVE_EXTRACTION',
-                    'source_identities': self.identities(root, current),
-                }))
+                target = root / output
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(self.mapping_document(root, current), sort_keys=True) + '\n')
                 seen['subprocess_reached'] = True
 
             with patch.object(campaign, 'verify_sources'), \
@@ -125,15 +157,11 @@ class ModelSourcePinTests(unittest.TestCase):
             root, frozen_hashes = self.make_root(Path(temporary))
             wrong_hashes = dict(frozen_hashes)
             wrong_hashes[SOURCE_PATHS[0]] = '0' * 64
-            mapping = root / 'evidence/validation/operator-mapping.json'
-            mapping.write_text(json.dumps({
-                'status': 'VALIDATED_NATIVE_EXTRACTION',
-                'source_identities': self.identities(root, wrong_hashes),
-            }))
+            self.install_mapping_gate(root, wrong_hashes)
             # Current files are restored to their frozen bytes; mapping provenance remains wrong.
             real_require_gate = campaign.require_gate
             def gate(_root, name):
-                if name == 'freeze-source':
+                if name in ('freeze-source', 'build', 'operator-mapping'):
                     return real_require_gate(_root, name)
                 return {}
             with patch.object(campaign, 'require_gate', side_effect=gate), \
@@ -147,15 +175,11 @@ class ModelSourcePinTests(unittest.TestCase):
     def test_freeze_rejects_source_changed_after_valid_mapping(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, frozen_hashes = self.make_root(Path(temporary))
-            mapping = root / 'evidence/validation/operator-mapping.json'
-            mapping.write_text(json.dumps({
-                'status': 'VALIDATED_NATIVE_EXTRACTION',
-                'source_identities': self.identities(root, frozen_hashes),
-            }))
+            self.install_mapping_gate(root, frozen_hashes)
             (root / SOURCE_PATHS[1]).write_bytes(b'changed after mapping creation')
             real_require_gate = campaign.require_gate
             def gate(_root, name):
-                if name == 'freeze-source':
+                if name in ('freeze-source', 'build', 'operator-mapping'):
                     return real_require_gate(_root, name)
                 return {}
             with patch.object(campaign, 'require_gate', side_effect=gate), \

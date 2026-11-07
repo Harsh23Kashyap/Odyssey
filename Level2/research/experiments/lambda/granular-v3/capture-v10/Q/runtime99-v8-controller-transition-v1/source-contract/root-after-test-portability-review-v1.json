@@ -1,0 +1,20 @@
+{
+  "campaign_admission": false,
+  "complete_suite_action": "81c24ceb925c4cd98d644e4f48f5f286",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "official_verify_local_current": false,
+  "predecessor_preimages_preserved": true,
+  "python_test_seconds": 44.416,
+  "python_tests": 840,
+  "source_contract_sha256": "c19927bf5282b89f2421b85cec8ebca0bfea84108135234410a6137ecf73a59e",
+  "source_frozen": false,
+  "staged_manifest_sha256": "c4f535ceac99ca8acd7ac3f24c607e044327ac2d84df0f01bcf0012ce923f9b1",
+  "status": "INSTALLED_25_BYTES_MATCH_REFRESHED_CONTRACT_FULL_840_PYTHON_PASS_PENDING_OFFICIAL_GATES",
+  "test_afterimages_changed_only": [
+    "tests/test_auxiliary_schema.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_operations.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ]
+}

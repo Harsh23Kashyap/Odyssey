@@ -1,0 +1,11 @@
+{
+  "command_count": 22,
+  "commands_bytes": 43829,
+  "commands_sha256": "d8a8b0de876e9113de8d51483135d2607a0ddca619069d9fbf780246359fb475",
+  "excluded_authentication_commands": 1,
+  "limitation": "These full orchestration sources were recovered after execution from the existing tool transcript. Action STARTED receipts preceded actions, but argv entries using python stdin alone did not contain the script body. This supplemental archive does not claim that full script sources were prewritten in those action receipts.",
+  "reserve_accessed": false,
+  "selected_start_utc": "2026-11-07T12:25:00Z",
+  "selected_transcript_tail_max_bytes": 16777216,
+  "status": "EXACT_TOOL_ORCHESTRATION_SOURCES_CAPTURED_AFTER_EXECUTION"
+}

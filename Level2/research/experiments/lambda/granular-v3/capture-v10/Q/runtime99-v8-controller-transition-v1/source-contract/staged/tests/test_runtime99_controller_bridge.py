@@ -11,8 +11,16 @@ from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
 
-HERE = Path(__file__).resolve().parents[1]
-STAGE = HERE / "staged" if (HERE / "staged").is_dir() else HERE
+def find_cap_root(start):
+    for candidate in (Path(start).resolve(), *Path(start).resolve().parents):
+        if (candidate / "config/campaign.json").is_file() and (candidate / "python/controller.py").is_file():
+            return candidate
+    raise AssertionError("CAP_ROOT_NOT_FOUND")
+
+
+CAP = find_cap_root(__file__)
+STAGE = CAP / "Q/runtime99-v8-controller-transition-v1/source-contract/staged"
+HERE = STAGE
 STAGED_CONTROLLER = STAGE / "python/controller.py"
 BRIDGE_PATH = STAGE / "python/runtime99_controller_bridge.py"
 TRANSITION_PATH = STAGE / "python/current_native_qualification_transition.py"
@@ -697,8 +705,8 @@ class Runtime99BridgeTests(unittest.TestCase):
         contract_path=HERE.parent/"source-contract-v1.json"
         contract=json.loads(contract_path.read_bytes())
         bridge=load_bridge(); gate=load_transition()
-        v8=json.loads((HERE.parent.parent.parent/"t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json").read_bytes())
-        v23_bridge=Path(__file__).resolve().parents[5]/"Q/runtime99-controller-allowlist-v23/candidate-v1/staged/python/runtime99_controller_bridge.py"
+        v8=json.loads((CAP/"Q/t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json").read_bytes())
+        v23_bridge=CAP/"Q/runtime99-controller-allowlist-v23/candidate-v1/staged/python/runtime99_controller_bridge.py"
         old_v23=ast.parse(v23_bridge.read_text())
         v23_allowed=set()
         for node in old_v23.body:
@@ -745,7 +753,7 @@ class Runtime99BridgeTests(unittest.TestCase):
         self.assertEqual(gate.normalized_runtime99_gate_sha256(gate_raw),gate.RUNTIME99_SOURCE_AUTHORITY_SHA256)
         self.assertFalse(any(path.startswith(("src/","crates/",".cargo/")) for path in expected))
         for ref in contract["immutable_controller_source_parent_snapshots"].values():
-            body=(Path(__file__).resolve().parents[5]/ref["path"]).read_bytes()
+            body=(CAP/ref["path"]).read_bytes()
             self.assertEqual(len(body),ref["bytes"])
             self.assertEqual(hashlib.sha256(body).hexdigest(),ref["sha256"])
 

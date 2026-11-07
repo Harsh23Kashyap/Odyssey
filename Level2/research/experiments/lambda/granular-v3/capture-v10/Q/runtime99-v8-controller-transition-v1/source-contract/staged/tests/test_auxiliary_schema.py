@@ -6,9 +6,18 @@ import sys
 import tempfile
 import unittest
 
-CAP = Path(__file__).resolve().parents[4]
+def find_cap_root(start):
+    for candidate in (Path(start).resolve(), *Path(start).resolve().parents):
+        if (candidate / 'config/campaign.json').is_file() and (candidate / 'python/controller.py').is_file():
+            return candidate
+    raise AssertionError('CAP_ROOT_NOT_FOUND')
+
+
+CAP = find_cap_root(__file__)
 sys.path.insert(0, str(CAP / 'python'))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+STAGED_PYTHON = CAP / 'Q/runtime99-v8-controller-transition-v1/source-contract/staged/python'
+if STAGED_PYTHON.is_dir():
+    sys.path.insert(0, str(STAGED_PYTHON))
 import auxiliary_schema
 import workloads
 import auxiliary_roles
@@ -150,7 +159,7 @@ if __name__ == '__main__':
 class CurrentT01WitnessIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.cap = Path(__file__).resolve().parents[4]
+        cls.cap = find_cap_root(__file__)
         cls.run_root = cls.cap / 'Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-bootstrap-witness-v7-42355289677'
         cls.review = cls.cap / 'Q/current-t01-bootstrap-witness-v7/root-review-v7.json'
         cls.audit = cls.cap / 'Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json'

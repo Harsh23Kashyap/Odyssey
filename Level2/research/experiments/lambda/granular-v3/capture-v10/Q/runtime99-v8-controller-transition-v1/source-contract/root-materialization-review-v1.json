@@ -1,0 +1,39 @@
+{
+  "actual_preflight_ref": {
+    "bytes": 34272,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/root-actual-preflight-v1.json",
+    "sha256": "2aefdcf094f38d300de45c7a2a1a494d48d39b6877e08b669067b5e91403e2f6"
+  },
+  "backup_before_any_replacement": true,
+  "byte_review_ref": {
+    "bytes": 4668,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/root-byte-review-v1.json",
+    "sha256": "1b8c8a7239c65837df23d99db1466a9a489a14e3c866addddc76283512d1acb5"
+  },
+  "campaign_admission": false,
+  "changed_source_count": 18,
+  "current_preimage_source": "source_contract.files[].current_controller_before",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "native_parent_map_role": "Strict native99-to-successor proof only; never installation preimages.",
+  "native_recompiled": false,
+  "pending_cap_ref": {
+    "bytes": 9027,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/bootstrap/candidate-v5.json",
+    "sha256": "7fdfe677edbb9e390b76d718eda790fd427cb364516c8a7eee0f52ce0b0f7525"
+  },
+  "schema": "root-v8-controller-materialization-review-v1",
+  "scope": "Install source and pending unactivated cap selector only, preserve C0 source bytes and all existing native binaries. Run official actual-root local checks; no claim of successful full suite from failed temporary view.",
+  "source_contract_ref": {
+    "bytes": 25139,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "sha256": "a823b9dde22a033f45c21bfa2f25080d4cff927771a4fdfb2cc62c7e6f3d8a98"
+  },
+  "source_frozen_by_this_review": false,
+  "source_manifest_ref": {
+    "bytes": 22662,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged-manifest-v1.json",
+    "sha256": "12c03284d9f8ae684dfea90bbed7f94923597c74e807929e586457a900efbeec"
+  },
+  "status": "ROOT_REVIEWED_EXACT_REVERSIBLE_SOURCE_INSTALL_FOR_LOCAL_VERIFICATION"
+}

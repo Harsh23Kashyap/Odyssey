@@ -6,9 +6,22 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+def find_cap_root(start):
+    for candidate in (Path(start).resolve(), *Path(start).resolve().parents):
+        if (candidate / 'config/campaign.json').is_file() and (candidate / 'python/controller.py').is_file():
+            return candidate
+    raise AssertionError('CAP_ROOT_NOT_FOUND')
+
+
+CAP = find_cap_root(__file__)
+sys.path.insert(0, str(CAP / 'python'))
+STAGED_PYTHON = CAP / 'Q/runtime99-v8-controller-transition-v1/source-contract/staged/python'
+if STAGED_PYTHON.is_dir():
+    sys.path.insert(0, str(STAGED_PYTHON))
 import auxiliary_schema
 import workloads
+import auxiliary_roles
+import t_witness
 from actions import digest
 
 
@@ -141,3 +154,102 @@ class AuxiliarySchemaTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CurrentT01WitnessIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cap = find_cap_root(__file__)
+        cls.run_root = cls.cap / 'Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-bootstrap-witness-v7-42355289677'
+        cls.review = cls.cap / 'Q/current-t01-bootstrap-witness-v7/root-review-v7.json'
+        cls.audit = cls.cap / 'Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json'
+
+    def ref(self, path):
+        raw = path.read_bytes()
+        return {'path': path.relative_to(self.cap).as_posix(), 'bytes': len(raw),
+                'sha256': hashlib.sha256(raw).hexdigest()}
+
+    def current_qualification(self):
+        names = {
+            'contract': self.cap / 'Q/current-t01-bootstrap-witness-v7/contract-v7.json',
+            'request_plan': self.cap / 'Q/current-t01-bootstrap-witness-v7/request-plan-v7.json',
+            'witness': self.run_root / 'witness-v1.json',
+            'terminal': self.run_root / 'terminal.json',
+            'root_review': self.review,
+            'input_fetch_receipt': self.run_root / 'input-fetch.json',
+            'image_fetch_receipt': self.run_root / 'image-fetch.json',
+            'overlay_fetch_receipt': self.run_root / 'overlay-fetch.json',
+            'hosted_run_receipt': self.run_root / 'hosted-run-provenance.json',
+        }
+        return {
+            'scope': 'LOCAL_FUNCTIONAL_W_AND_SYNTHETIC_T01_SHARED_SOURCE_ONLY',
+            'bootstrap_helper_memory_qualified': False,
+            'local_t_witness_chain': dict(t_witness.FIXED_WITNESS_REFS),
+            'legacy_t_witness_identity': {'source_freeze_sha256': t_witness.FIXED_WITNESS_REFS['worker_source_freeze']['sha256']},
+            'current_w_t01_bootstrap_chain': {key: self.ref(path) for key, path in names.items()},
+            'current_w_t01_raw_audit': self.ref(self.audit),
+        }
+
+    def test_actual_root_audited_current_t01_and_legacy_257_paths_both_validate(self):
+        qualification = self.current_qualification()
+        identity = {'package_sha256': t_witness.CURRENT_W['worker_zip_sha256'],
+                    'telemetry_layer_sha256': t_witness.CURRENT_W['telemetry_layer_sha256'],
+                    'source_freeze_sha256': t_witness.CURRENT_W['source_manifest_sha256']}
+        refs = t_witness.validate(self.cap, qualification, identity, auxiliary_roles.bound)
+        paths = {row['path'] for row in refs}
+        self.assertIn(self.audit.relative_to(self.cap).as_posix(), paths)
+        self.assertIn(self.run_root.joinpath('witness-v1.json').relative_to(self.cap).as_posix(), paths)
+        self.assertIn(t_witness.FIXED_WITNESS_REFS['verified_result']['path'], paths)
+        review = json.loads(self.review.read_bytes())
+        for code_ref in review['pinned_files'].values():
+            self.assertIn(code_ref['path'], paths)
+        self.assertEqual(len(paths), len(refs))
+
+    def test_current_t01_requires_exact_root_raw_audit_not_only_pre_run_approval(self):
+        qualification = self.current_qualification()
+        qualification['current_w_t01_raw_audit']['sha256'] = '0' * 64
+        identity = {'package_sha256': t_witness.CURRENT_W['worker_zip_sha256'],
+                    'telemetry_layer_sha256': t_witness.CURRENT_W['telemetry_layer_sha256']}
+        with self.assertRaisesRegex(ValueError, 'CURRENT_W_T01_RAW_AUDIT_REF_REQUIRED'):
+            t_witness.validate(self.cap, qualification, identity, auxiliary_roles.bound)
+
+    def test_current_t01_worker_identity_must_match_role_worker(self):
+        qualification = self.current_qualification()
+        wrong_identity = {'package_sha256': '0' * 64,
+                          'telemetry_layer_sha256': t_witness.CURRENT_W['telemetry_layer_sha256'],
+                          'source_freeze_sha256': t_witness.CURRENT_W['source_manifest_sha256']}
+        with self.assertRaisesRegex(ValueError, 'CURRENT_W_T01_NOT_THE_SHARED_DEPLOYED_WORKER'):
+            t_witness.validate(self.cap, qualification, wrong_identity, auxiliary_roles.bound)
+
+    def test_current_t01_requires_caller_shared_identity_and_legacy_witness(self):
+        qualification = self.current_qualification()
+        identity = {'package_sha256': t_witness.CURRENT_W['worker_zip_sha256'],
+                    'telemetry_layer_sha256': t_witness.CURRENT_W['telemetry_layer_sha256'],
+                    'source_freeze_sha256': t_witness.CURRENT_W['source_manifest_sha256']}
+        with self.assertRaisesRegex(ValueError, 'CURRENT_W_T01_SHARED_IDENTITY_REQUIRED'):
+            t_witness.validate(self.cap, qualification, None, auxiliary_roles.bound)
+        qualification.pop('local_t_witness_chain')
+        with self.assertRaisesRegex(ValueError, 'CURRENT_T01_LEGACY_WITNESS_REQUIRED'):
+            t_witness.validate(self.cap, qualification, identity, auxiliary_roles.bound)
+
+    def test_legacy_only_call_still_requires_its_original_shared_identity(self):
+        qualification = self.current_qualification()
+        legacy_only = {'scope': qualification['scope'],
+                       'bootstrap_helper_memory_qualified': False,
+                       'local_t_witness_chain': qualification['local_t_witness_chain']}
+        with self.assertRaisesRegex(ValueError, 'T_WITNESS_WORKER_SOURCE_CHANGED'):
+            t_witness.validate(self.cap, legacy_only,
+                               {'source_freeze_sha256': '0' * 64}, auxiliary_roles.bound)
+
+    def test_qualification_artifact_closure_keeps_legacy_and_current_audit_refs(self):
+        refs = auxiliary_roles.t_witness_artifact_refs(self.current_qualification())
+        paths = {row['path'] for row in refs}
+        self.assertIn(t_witness.FIXED_WITNESS_REFS['verified_result']['path'], paths)
+        self.assertIn('Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json', paths)
+        self.assertIn(self.ref(self.run_root / 'witness-v1.json')['path'], paths)
+
+    def test_qualification_artifact_closure_refuses_missing_current_audit(self):
+        qualification = self.current_qualification()
+        qualification.pop('current_w_t01_raw_audit')
+        with self.assertRaisesRegex(ValueError, 'CURRENT_W_T01_RAW_AUDIT_REF_REQUIRED'):
+            auxiliary_roles.t_witness_artifact_refs(qualification)

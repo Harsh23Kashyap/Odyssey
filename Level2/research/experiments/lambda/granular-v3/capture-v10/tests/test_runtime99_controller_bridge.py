@@ -11,8 +11,16 @@ from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
 
-HERE = Path(__file__).resolve().parents[1]
-STAGE = HERE / "staged" if (HERE / "staged").is_dir() else HERE
+def find_cap_root(start):
+    for candidate in (Path(start).resolve(), *Path(start).resolve().parents):
+        if (candidate / "config/campaign.json").is_file() and (candidate / "python/controller.py").is_file():
+            return candidate
+    raise AssertionError("CAP_ROOT_NOT_FOUND")
+
+
+CAP = find_cap_root(__file__)
+STAGE = CAP / "Q/runtime99-v8-controller-transition-v1/source-contract/staged"
+HERE = STAGE
 STAGED_CONTROLLER = STAGE / "python/controller.py"
 BRIDGE_PATH = STAGE / "python/runtime99_controller_bridge.py"
 TRANSITION_PATH = STAGE / "python/current_native_qualification_transition.py"
@@ -66,7 +74,7 @@ class Runtime99BridgeTests(unittest.TestCase):
                         "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py"):
                 copy_rel(rel)
             legacy_candidate=json.loads((repo/(cap.TRI_DIR+"/candidate-v3.json")).read_bytes())
-            legacy_candidate["schema"]="readiness-cell-cap-extension-three-cell-candidate-v4"
+            legacy_candidate["schema"]="readiness-cell-cap-extension-three-cell-candidate-v5"
             legacy_candidate["source_pins"]=cap.TRI_EXPECTED_SOURCE_PINS
             candidate_path=root/cap.TRI_CANDIDATE_REL
             candidate_path.parent.mkdir(parents=True,exist_ok=True)
@@ -293,10 +301,20 @@ class Runtime99BridgeTests(unittest.TestCase):
     def test_source_gate_preflight_checks_exact_staged_patch_map_and_stays_pending(self):
         gate = load_transition()
         patch_paths = sorted(gate.RUNTIME99_CONTROLLER_PATCH_PATHS | gate.RUNTIME99_TEST_PATCH_PATHS)
+        repo = next(p for p in Path(__file__).resolve().parents
+                    if (p / "config/campaign.json").is_file() and (p / "evidence/source/freeze.json").is_file())
+        current_freeze_raw = (repo / gate.CONTROLLER_SOURCE_CURRENT["freeze"]["path"]).read_bytes()
+        current_freeze = json.loads(current_freeze_raw)
+        controller_rows = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]}
+                           for row in current_freeze["artifacts"]}
         parent_rows = {}
         manifest_rows = []
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
+            for rel in ("evidence/source/freeze.json", "evidence/build/manifest.json"):
+                destination = root / rel
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(repo / rel, destination)
             staged_root = root / "bundle/staged"
             for index, rel in enumerate(patch_paths):
                 raw = ("new-source-" + str(index)).encode()
@@ -314,12 +332,19 @@ class Runtime99BridgeTests(unittest.TestCase):
                     "parent_source_bytes":None if new else len(old_raw),
                     "parent_source_sha256":None if new else hashlib.sha256(old_raw).hexdigest(),
                     "candidate_new_file":new,
+                    "current_controller_source":controller_rows.get(rel),
                     "staged_bytes":len(raw),
                     "staged_sha256":hashlib.sha256(raw).hexdigest(),
                     "staged_mode":0o644,
                 })
-            manifest = {"status":"ISOLATED_PARENT99_CONTROLLER_BRIDGE_CANDIDATE",
+            parent_freeze = {"artifacts": [
+                {"path": rel, "bytes": row["bytes"], "sha256": row["sha256"]}
+                for rel, row in sorted(parent_rows.items())
+            ]}
+            manifest = {"status":"RUNTIME99_V8_COMPOSITE_SOURCE_CANDIDATE_PENDING_REVIEW",
                         "parent_freeze_sha256":gate.RUNTIME99_SOURCE_PARENT["source_freeze_sha256"],
+                        "controller_source_parent":gate.CONTROLLER_SOURCE_PARENT,
+                        "immutable_controller_source_parent_snapshots":gate.CONTROLLER_SOURCE_PARENT_HISTORY,
                         "files":manifest_rows}
             manifest_raw = json.dumps(manifest,sort_keys=True,separators=(",",":")).encode()
             manifest_path = root / "bundle/staged-manifest.json"
@@ -337,8 +362,7 @@ class Runtime99BridgeTests(unittest.TestCase):
             index = {"functions":[{"memory_mb":10240,"function_name":"fixture","version":"1",
                 "package_sha256":gate.RUNTIME99_SOURCE_PARENT["worker_package_sha256"]}]}
             with patch.object(gate,"_verify_immutable_parent_native_to_runtime99",return_value=prior), \
-                 patch.object(gate,"_runtime99_parent_view",return_value=({}, {}, index, generation, {}, {}, {})), \
-                 patch.object(gate,"source_rows",return_value=parent_rows):
+                 patch.object(gate,"_runtime99_parent_view",return_value=(parent_freeze, {}, index, generation, {}, {}, {})):
                 result = gate.preflight_runtime99_controller_successor(root,{},
                     {"path":"bundle/staged-manifest.json","bytes":len(manifest_raw),
                      "sha256":hashlib.sha256(manifest_raw).hexdigest()})
@@ -565,10 +589,12 @@ class Runtime99BridgeTests(unittest.TestCase):
                     adapter.controller_config_bridge(root,{"path":adapter.CONTROLLER_CONFIG_PATH,
                         "bytes":len(original_raw),"sha256":hashlib.sha256(original_raw).hexdigest(),"mode":0o644})
 
-    def test_bridge_allowlist_matches_exact_current_twelve_path_transition(self):
-        bridge=load_bridge()
+    def test_v23_predecessor_bridge_keeps_its_exact_twelve_path_transition(self):
         repo=next(p for p in Path(__file__).resolve().parents
                   if (p/"config/campaign.json").is_file() and (p/"evidence/source/freeze.json").is_file())
+        bridge_path=repo/"Q/runtime99-controller-allowlist-v23/candidate-v1/staged/python/runtime99_controller_bridge.py"
+        bridge_spec=importlib.util.spec_from_file_location("runtime99_v23_predecessor_bridge_test",bridge_path)
+        bridge=importlib.util.module_from_spec(bridge_spec); bridge_spec.loader.exec_module(bridge)
         root_transition=repo/"evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1"
         source=json.loads((root_transition/"source-transition-candidate-v1.json").read_bytes())
         gate=json.loads((root_transition/"wip-v18/strict-source-transition-result-v1.json").read_bytes())
@@ -580,19 +606,22 @@ class Runtime99BridgeTests(unittest.TestCase):
         self.assertNotIn("python/readiness_budget_epoch_policy.py",paths)
         self.assertFalse(any(path.startswith("src/") for path in bridge.ALLOWED_CONTROLLER_PATCHES))
 
-        cap_path=STAGE/"python/readiness_cell_cap_extension.py"
-        cap_spec=importlib.util.spec_from_file_location("runtime99_v19_cap_source_pin_test",cap_path)
+        cap_path=repo/"Q/runtime99-controller-allowlist-v23/candidate-v1/staged/python/readiness_cell_cap_extension.py"
+        cap_spec=importlib.util.spec_from_file_location("runtime99_v23_cap_source_pin_test",cap_path)
         cap=importlib.util.module_from_spec(cap_spec); cap_spec.loader.exec_module(cap)
-        bridge_raw=BRIDGE_PATH.read_bytes()
+        bridge_raw=bridge_path.read_bytes()
         expected_pin={"bytes":len(bridge_raw),"sha256":hashlib.sha256(bridge_raw).hexdigest()}
         self.assertEqual(cap.TRI_EXPECTED_SOURCE_PINS["python/runtime99_controller_bridge.py"],expected_pin)
         proposal_path=repo/"Q/runtime99-controller-allowlist-v19/candidate-v4-source-pin-proposal.json"
         proposal=json.loads(proposal_path.read_bytes())
         self.assertEqual(proposal["source_pins"]["python/runtime99_controller_bridge.py"],expected_pin)
 
-    def test_preserved_failed_v18_graph_accepts_the_corrected_twelve_path_allowlist(self):
+    def test_preserved_failed_v18_graph_accepts_its_original_twelve_path_allowlist(self):
         repo=next(p for p in Path(__file__).resolve().parents
                   if (p/"config/campaign.json").is_file() and (p/"evidence/source/freeze.json").is_file())
+        bridge_path=repo/"Q/runtime99-controller-allowlist-v23/candidate-v1/staged/python/runtime99_controller_bridge.py"
+        bridge_spec=importlib.util.spec_from_file_location("runtime99_v1_historical_bridge_test",bridge_path)
+        bridge=importlib.util.module_from_spec(bridge_spec); bridge_spec.loader.exec_module(bridge)
         fixture_path=repo/"Q/runtime99-controller-allowlist-v21/retired-v18-graph-fixture-v4.json"
         fixture_raw=fixture_path.read_bytes()
         self.assertEqual(hashlib.sha256(fixture_raw).hexdigest(),"c57f657d756daa15055f24798e9e08959694f41ab9c34aa9ea09173b3c38731e")
@@ -652,14 +681,95 @@ class Runtime99BridgeTests(unittest.TestCase):
                 raw=(root/ref["path"]).read_bytes()
                 self.assertEqual(len(raw),ref["bytes"])
                 self.assertEqual(hashlib.sha256(raw).hexdigest(),ref["sha256"])
-            provenance=load_bridge().validate_active_bridge_authority(root)
+            python_path=str(repo/"python")
+            old_deployment=sys.modules.get("deployment_generation")
+            sys.path.insert(0,python_path)
+            try:
+                provenance=bridge.validate_active_bridge_authority(root)
+            finally:
+                if sys.path and sys.path[0]==python_path:
+                    sys.path.pop(0)
+                if old_deployment is None:
+                    sys.modules.pop("deployment_generation",None)
+                else:
+                    sys.modules["deployment_generation"]=old_deployment
             self.assertEqual(provenance["status"],"RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED")
             self.assertEqual(provenance["runtime_source_freeze_sha256"],"99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084")
             self.assertEqual(provenance["runtime_deployment_index_sha256"],"ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee")
-            self.assertEqual(set(bridge_candidate["controller_patch_paths"]),set(load_bridge().ALLOWED_CONTROLLER_PATCHES))
+            self.assertEqual(set(bridge_candidate["controller_patch_paths"]),set(bridge.ALLOWED_CONTROLLER_PATCHES))
             self.assertIn("python/hosted_native_adoption/hosted_native_adoption_candidate.py",
                           bridge_candidate["controller_patch_paths"])
             self.assertFalse(any(path.startswith("src/") for path in bridge_candidate["controller_patch_paths"]))
+
+    def test_composite_source_contract_binds_exact_25_union_and_two_predecessors(self):
+        contract_path=HERE.parent/"source-contract-v1.json"
+        contract=json.loads(contract_path.read_bytes())
+        bridge=load_bridge(); gate=load_transition()
+        v8=json.loads((CAP/"Q/t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json").read_bytes())
+        v23_bridge=CAP/"Q/runtime99-controller-allowlist-v23/candidate-v1/staged/python/runtime99_controller_bridge.py"
+        old_v23=ast.parse(v23_bridge.read_text())
+        v23_allowed=set()
+        for node in old_v23.body:
+            if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="ALLOWED_CONTROLLER_PATCHES" for t in node.targets):
+                value=node.value
+                if isinstance(value,ast.Call): value=value.args[0]
+                v23_allowed=set(ast.literal_eval(value));break
+        v8_allowed={row["path"] for row in v8["files"]}
+        expected=v23_allowed|v8_allowed
+        self.assertEqual(len(v23_allowed),12)
+        self.assertEqual(len(v8_allowed),14)
+        self.assertEqual(len(expected),25)
+        self.assertEqual(contract["allowed_source_paths"],sorted(expected))
+        self.assertEqual(set(bridge.ALLOWED_CONTROLLER_PATCHES),expected)
+        self.assertEqual(set(gate.RUNTIME99_PATCH_ALLOWLIST),expected)
+        self.assertEqual(len(gate.RUNTIME99_CONTROLLER_PATCH_PATHS),15)
+        self.assertEqual(len(gate.RUNTIME99_TEST_PATCH_PATHS),10)
+        self.assertEqual(contract["controller_source_parent"],{
+            "source_freeze_ref":{"path":"evidence/source/freeze.json","bytes":15145652,
+                                  "sha256":"c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"},
+            "build_manifest_ref":{"path":"evidence/build/manifest.json","bytes":12278,
+                                   "sha256":"38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"}})
+        rows={row["path"]:row for row in contract["files"]}
+        self.assertEqual(set(rows),expected)
+        parent={path:row["parent_runtime_before"] for path,row in rows.items()}
+        after={path:{"bytes":row["after"]["bytes"],"sha256":row["after"]["sha256"]} for path,row in rows.items()}
+        patch={path:{"before":row["parent_runtime_before"],"after":after[path]}
+               for path,row in rows.items() if row["parent_runtime_before"]!=after[path]}
+        self.assertEqual(patch,contract["source_patch_map"])
+        self.assertEqual(sorted(patch),contract["source_patch_paths"])
+        self.assertEqual(gate._controller_patch_rows(parent,after,patch),sorted(expected))
+        c0delta=sorted(path for path,row in rows.items() if
+            (None if row["current_controller_before"] is None else
+             {"bytes":row["current_controller_before"]["bytes"],"sha256":row["current_controller_before"]["sha256"]}) != after[path])
+        self.assertEqual(c0delta,contract["controller_preimage_delta_paths"])
+        self.assertEqual(len(c0delta),18)
+        cap_path=STAGE/"python/readiness_cell_cap_extension.py"
+        cap_spec=importlib.util.spec_from_file_location("runtime99_v2_cap_composite_scope_test",cap_path)
+        cap=importlib.util.module_from_spec(cap_spec); cap_spec.loader.exec_module(cap)
+        bridge_raw=BRIDGE_PATH.read_bytes()
+        self.assertEqual(cap.TRI_EXPECTED_SOURCE_PINS["python/runtime99_controller_bridge.py"],
+                         {"bytes":len(bridge_raw),"sha256":hashlib.sha256(bridge_raw).hexdigest()})
+        gate_raw=TRANSITION_PATH.read_bytes()
+        self.assertEqual(gate.normalized_runtime99_gate_sha256(gate_raw),gate.RUNTIME99_SOURCE_AUTHORITY_SHA256)
+        self.assertFalse(any(path.startswith(("src/","crates/",".cargo/")) for path in expected))
+        for ref in contract["immutable_controller_source_parent_snapshots"].values():
+            body=(CAP/ref["path"]).read_bytes()
+            self.assertEqual(len(body),ref["bytes"])
+            self.assertEqual(hashlib.sha256(body).hexdigest(),ref["sha256"])
+
+    def test_composite_source_allowlist_rejects_unapproved_native_path(self):
+        gate=load_transition()
+        paths=sorted(gate.RUNTIME99_PATCH_ALLOWLIST)
+        before={path:{"bytes":10,"sha256":"0"*64} for path in paths}
+        after={path:{"bytes":11,"sha256":"1"*64} for path in paths}
+        patch={path:{"before":before[path],"after":after[path]} for path in paths}
+        self.assertEqual(gate._controller_patch_rows(before,after,patch),paths)
+        native="src/remote_trace.rs"
+        before[native]={"bytes":10,"sha256":"0"*64}
+        after[native]={"bytes":11,"sha256":"1"*64}
+        patch[native]={"before":before[native],"after":after[native]}
+        with self.assertRaisesRegex(gate.TransitionError,"RUNTIME99_PATCH_ALLOWLIST"):
+            gate._controller_patch_rows(before,after,patch)
 
 if __name__ == "__main__":
     unittest.main()

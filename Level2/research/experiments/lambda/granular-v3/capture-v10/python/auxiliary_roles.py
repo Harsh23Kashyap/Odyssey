@@ -44,10 +44,14 @@ def load_t_role(root, manifest_ref, workloads, main_identity, output_role):
     qualification = json.loads(bound(root, m['qualification']).read_bytes())
     need(qualification.get('status') == 'PASSED_LOCAL_AUXILIARY_PREQUALIFICATION', 'T_LOCAL_QUALIFICATION_REQUIRED')
     need(qualification.get('shared_worker_identity') == identity, 'T_QUALIFICATION_IDENTITY_CHANGED')
-    need(qualification.get('claims') == {'bounded_digest_witness': True, 'local_t_fixture_witness': True, 'aws_t_tested': False, 'aws_w_tested': False}, 'T_QUALIFICATION_CLAIMS_INVALID')
+    expected_claims = {'bounded_digest_witness': True, 'local_t_fixture_witness': True,
+                       'aws_t_tested': False, 'aws_w_tested': False}
+    if 'current_w_t01_bootstrap_chain' in qualification:
+        expected_claims['current_w_t01_bootstrap_witness'] = True
+    need(qualification.get('claims') == expected_claims, 'T_QUALIFICATION_CLAIMS_INVALID')
     import t_witness
     need(Path(t_witness.__file__).resolve()==Path(__file__).with_name("t_witness.py").resolve(), "T_WITNESS_MODULE_ORIGIN_CHANGED")
-    t_witness.validate(root, qualification, identity, bound)
+    witness_refs = t_witness.validate(root, qualification, identity, bound)
     for ref in qualification.get('evidence', []):
         bound(root, ref)
     need(bool(qualification.get('evidence')), 'T_QUALIFICATION_EVIDENCE_REQUIRED')
@@ -65,7 +69,7 @@ def load_t_role(root, manifest_ref, workloads, main_identity, output_role):
         need(all(plan.get('cell', {}).get(k) == v for k, v in cell.items()) and plan['cell'].get('template') == template and plan.get('sql_sha256') == template['sql_sha256'] and plan.get('query_executed') is False, 'T_PLAN_BINDING_CHANGED')
         need(reference.get('identity') == f"{cell['template_id']}-SF{cell['scale_factor']}" and reference.get('scale_factor') == cell['scale_factor'] and reference.get('sql_sha256') == template['sql_sha256'] and isinstance(reference.get('digest'), dict), 'T_REFERENCE_BINDING_CHANGED')
         by_id[cell['cell_id']] = row
-    return {'role': 'auxiliary_t', 'manifest_sha256': manifest_ref['sha256'], 'manifest': m, 'cells': by_id, 'functions': output_role['functions']}
+    return {'role': 'auxiliary_t', 'manifest_sha256': manifest_ref['sha256'], 'manifest': m, 'cells': by_id, 'functions': output_role['functions'], 'witness_refs': witness_refs}
 
 
 def select_auxiliary_role(block, cell, workloads, main_by_memory, output_role, t_role, original_selector):
@@ -108,6 +112,32 @@ def require_t_gate_binding(root):
     return ref
 
 
+def t_witness_artifact_refs(qualification):
+    """Return explicit old and current T witness refs for the qualification action."""
+    legacy = qualification.get('local_t_witness_chain')
+    need(isinstance(legacy, dict) and legacy, 'T_LEGACY_WITNESS_CHAIN_REQUIRED')
+    current = qualification.get('current_w_t01_bootstrap_chain')
+    need(isinstance(current, dict) and current, 'CURRENT_W_T01_CHAIN_REQUIRED')
+    audit = qualification.get('current_w_t01_raw_audit')
+    need(audit == {'path': 'Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json',
+                   'bytes': 31094,
+                   'sha256': '5e1bd9894dae32f5ece5ee48d61c985fc0741c83f9d68604750e2f4d172b1b69'},
+         'CURRENT_W_T01_RAW_AUDIT_REF_REQUIRED')
+    rows = list(legacy.values())
+    rows.extend(current.values())
+    rows.append(audit)
+    out = {}
+    for ref in rows:
+        need(isinstance(ref, dict) and {'path', 'sha256'} <= set(ref), 'T_WITNESS_REFERENCE_FIELDS')
+        path, sha = ref['path'], ref['sha256']
+        need(isinstance(path, str) and isinstance(sha, str) and len(sha) == 64,
+             'T_WITNESS_REFERENCE_INVALID')
+        previous = out.get(path)
+        need(previous is None or previous['sha256'] == sha, 'T_WITNESS_REFERENCE_CONFLICT')
+        out[path] = {'path': path, 'sha256': sha}
+    return [out[path] for path in sorted(out)]
+
+
 def qualification_artifacts(root, config, manifest_path):
     need(str(manifest_path) == T_MANIFEST, 'T_QUALIFICATION_MANIFEST_PATH')
     from deployment_generation import resolve_generation, load_generation_index
@@ -127,7 +157,8 @@ def qualification_artifacts(root, config, manifest_path):
         refs += [row['preinvoke_plan'], row['reference']]
     qualification = json.loads(bound(root, role['manifest']['qualification']).read_bytes())
     refs += qualification['evidence']
-    refs += list(qualification['local_t_witness_chain'].values())
+    refs += t_witness_artifact_refs(qualification)
+    refs += role['witness_refs']
     # The ordinary qualification action must retain the W authority which T aliases.
     # Validation by the loader does not itself add these bytes to action outputs.
     manifest = output['manifest']
