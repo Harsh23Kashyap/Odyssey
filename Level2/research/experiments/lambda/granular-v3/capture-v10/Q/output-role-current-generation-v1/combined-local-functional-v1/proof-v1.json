@@ -1,0 +1,578 @@
+{
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cells": [
+    {
+      "attempt_id": "linux-fixture-Wipc-1000-m10240",
+      "cell": {
+        "cell_id": "Wipc-1000-m10240",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+        "format": "ipc",
+        "memory_mb": 10240,
+        "row_count": 1000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "9896671cd48234e5c8150108f84d3f1a7f03ce22ffc7be4327d75d1139cbe7f5",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 49970,
+        "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-1000-m10240/linux-fixture-Wipc-1000-m10240/output/fixture.arrow",
+        "object_id": 9223372036854775821,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 2635333,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "upload_and_verification_ns": 4578413,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 49970,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 1468370,
+        "verification_ns": 1855898,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wipc-1000-m10240",
+      "root_audit_ref": {
+        "bytes": 11764,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+        "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wipc-1000-m1769",
+      "cell": {
+        "cell_id": "Wipc-1000-m1769",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+        "format": "ipc",
+        "memory_mb": 1769,
+        "row_count": 1000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "51a9d441afb26fd6dc6b3a75ef7cec533e966cae36db82689d318cfb1052bef9",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 49970,
+        "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-1000-m1769/linux-fixture-Wipc-1000-m1769/output/fixture.arrow",
+        "object_id": 9223372036854775821,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 4178906,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "upload_and_verification_ns": 7153219,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 49970,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 2474560,
+        "verification_ns": 2900600,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wipc-1000-m1769",
+      "root_audit_ref": {
+        "bytes": 11725,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+        "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wipc-10000-m10240",
+      "cell": {
+        "cell_id": "Wipc-10000-m10240",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+        "format": "ipc",
+        "memory_mb": 10240,
+        "row_count": 10000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "38a3e5c0cba7b6a9b5268b41bddd7da4dcf9f843b876503b7ad2fcd60a190bd8",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 488074,
+        "etag": "\"363d4c12677524fe397357a918c390ab\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-10000-m10240/linux-fixture-Wipc-10000-m10240/output/fixture.arrow",
+        "object_id": 9223372036854775823,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 5389938,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "upload_and_verification_ns": 8499479,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 488074,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 2089466,
+        "verification_ns": 2807314,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wipc-10000-m10240",
+      "root_audit_ref": {
+        "bytes": 11764,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+        "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wipc-10000-m1769",
+      "cell": {
+        "cell_id": "Wipc-10000-m1769",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+        "format": "ipc",
+        "memory_mb": 1769,
+        "row_count": 10000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "55772e2179fc4ffea2dc886181cf08f86b32a3209fcb7577830e5051fa7c1f62",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 488074,
+        "etag": "\"363d4c12677524fe397357a918c390ab\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-10000-m1769/linux-fixture-Wipc-10000-m1769/output/fixture.arrow",
+        "object_id": 9223372036854775823,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 6528135,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "upload_and_verification_ns": 10671146,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 488074,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 2663161,
+        "verification_ns": 3770187,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wipc-10000-m1769",
+      "root_audit_ref": {
+        "bytes": 11725,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+        "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wipc-100000-m10240",
+      "cell": {
+        "cell_id": "Wipc-100000-m10240",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+        "format": "ipc",
+        "memory_mb": 10240,
+        "row_count": 100000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "128b77beb0ed964f65232fba32b03abd766f8c2aa67c9c7ee15daec52d0d79b0",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4868882,
+        "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-100000-m10240/linux-fixture-Wipc-100000-m10240/output/fixture.arrow",
+        "object_id": 9223372036854775845,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 56481952,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "upload_and_verification_ns": 72010917,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 4868882,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 6236181,
+        "verification_ns": 12734480,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wipc-100000-m10240",
+      "root_audit_ref": {
+        "bytes": 11764,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+        "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wipc-100000-m1769",
+      "cell": {
+        "cell_id": "Wipc-100000-m1769",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+        "format": "ipc",
+        "memory_mb": 1769,
+        "row_count": 100000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "08f054c0bc3ba0d6ebac6a8a5d2c9b905372cd7778d237a2a5c10bde8f604e2b",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4868882,
+        "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-100000-m1769/linux-fixture-Wipc-100000-m1769/output/fixture.arrow",
+        "object_id": 9223372036854775845,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 73861385,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "upload_and_verification_ns": 92441872,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 4868882,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 7766519,
+        "verification_ns": 15112223,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wipc-100000-m1769",
+      "root_audit_ref": {
+        "bytes": 11725,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+        "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wparquet-1000-m10240",
+      "cell": {
+        "cell_id": "Wparquet-1000-m10240",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+        "format": "parquet",
+        "memory_mb": 10240,
+        "row_count": 1000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "b5610cfc126655c42d3ca04383b1e02284b5c470c56d4871cc0c92017c9bfcd4",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 15864,
+        "etag": "\"dc0f11f32bb97907660a286c278f70c4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-1000-m10240/linux-fixture-Wparquet-1000-m10240/output/fixture.parquet",
+        "object_id": 9223372036854776230,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 2611858,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "09c83fe0317c53ad1153f40c4ae814bef07425b8b2693c1120cd5ba3c8f50b1f",
+        "upload_and_verification_ns": 4633737,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 15864,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 1589163,
+        "verification_ns": 1990731,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "09c83fe0317c53ad1153f40c4ae814bef07425b8b2693c1120cd5ba3c8f50b1f",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wparquet-1000-m10240",
+      "root_audit_ref": {
+        "bytes": 11764,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+        "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wparquet-1000-m1769",
+      "cell": {
+        "cell_id": "Wparquet-1000-m1769",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+        "format": "parquet",
+        "memory_mb": 1769,
+        "row_count": 1000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "c24e5ab24d8eb185fb129ee5dbe7877d9e503e0efcf573dc4b646955f1b3f63c",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 15864,
+        "etag": "\"dc0f11f32bb97907660a286c278f70c4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-1000-m1769/linux-fixture-Wparquet-1000-m1769/output/fixture.parquet",
+        "object_id": 9223372036854776230,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 4140567,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "09c83fe0317c53ad1153f40c4ae814bef07425b8b2693c1120cd5ba3c8f50b1f",
+        "upload_and_verification_ns": 7056418,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 15864,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 2782481,
+        "verification_ns": 2862422,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "09c83fe0317c53ad1153f40c4ae814bef07425b8b2693c1120cd5ba3c8f50b1f",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wparquet-1000-m1769",
+      "root_audit_ref": {
+        "bytes": 11725,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+        "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wparquet-10000-m10240",
+      "cell": {
+        "cell_id": "Wparquet-10000-m10240",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+        "format": "parquet",
+        "memory_mb": 10240,
+        "row_count": 10000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "d9af4adb08ed400cb404e15a53c776834876577b99bbcddcc83202b527c925e3",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 126777,
+        "etag": "\"9d6e23433fd3e43ea4eb951e94a8afa3\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-10000-m10240/linux-fixture-Wparquet-10000-m10240/output/fixture.parquet",
+        "object_id": 9223372036854778717,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 10104114,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "9f9871b53b1248fdf735ebc5f87f06c1729572ccf59b756125c7c86b986970e7",
+        "upload_and_verification_ns": 12330513,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 126777,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 1773563,
+        "verification_ns": 2112106,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "9f9871b53b1248fdf735ebc5f87f06c1729572ccf59b756125c7c86b986970e7",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wparquet-10000-m10240",
+      "root_audit_ref": {
+        "bytes": 11764,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+        "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wparquet-10000-m1769",
+      "cell": {
+        "cell_id": "Wparquet-10000-m1769",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+        "format": "parquet",
+        "memory_mb": 1769,
+        "row_count": 10000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "ce5087c34b06246135742763feb25205a0590dca1054793d4d8f718c73600a7b",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 126777,
+        "etag": "\"9d6e23433fd3e43ea4eb951e94a8afa3\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-10000-m1769/linux-fixture-Wparquet-10000-m1769/output/fixture.parquet",
+        "object_id": 9223372036854778717,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 5001653,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "9f9871b53b1248fdf735ebc5f87f06c1729572ccf59b756125c7c86b986970e7",
+        "upload_and_verification_ns": 7753144,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 126777,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 2211866,
+        "verification_ns": 2615690,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "9f9871b53b1248fdf735ebc5f87f06c1729572ccf59b756125c7c86b986970e7",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wparquet-10000-m1769",
+      "root_audit_ref": {
+        "bytes": 11725,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+        "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wparquet-100000-m10240",
+      "cell": {
+        "cell_id": "Wparquet-100000-m10240",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+        "format": "parquet",
+        "memory_mb": 10240,
+        "row_count": 100000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "730313464c2e754241c4d8c6e7e7da2eae7b08d0c3997eafd2e79dfab2a2a17e",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 1225221,
+        "etag": "\"d849008bd38848d729af88dd1abfa687\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-100000-m10240/linux-fixture-Wparquet-100000-m10240/output/fixture.parquet",
+        "object_id": 9223372036854803464,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 9840432,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "04b609410b997e6af1257bce49bae0aad5b8eb4245a414a8ef6d23013d4385dc",
+        "upload_and_verification_ns": 15159502,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 1225221,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 2930100,
+        "verification_ns": 4588213,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "04b609410b997e6af1257bce49bae0aad5b8eb4245a414a8ef6d23013d4385dc",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wparquet-100000-m10240",
+      "root_audit_ref": {
+        "bytes": 11764,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+        "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+      }
+    },
+    {
+      "attempt_id": "linux-fixture-Wparquet-100000-m1769",
+      "cell": {
+        "cell_id": "Wparquet-100000-m1769",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+        "format": "parquet",
+        "memory_mb": 1769,
+        "row_count": 100000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "observation_sha256": "534f3b86647947ea556970e5b04feacc22598fa6f7d42b937c31158fad8310da",
+      "output_receipt": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 1225221,
+        "etag": "\"d849008bd38848d729af88dd1abfa687\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-100000-m1769/linux-fixture-Wparquet-100000-m1769/output/fixture.parquet",
+        "object_id": 9223372036854803464,
+        "outcome": "VERIFIED",
+        "put_attempts": 1,
+        "put_ns": 40128008,
+        "put_outcome": "ACKNOWLEDGED",
+        "retry_semantics": "SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.",
+        "role": "workload_output",
+        "sha256": "04b609410b997e6af1257bce49bae0aad5b8eb4245a414a8ef6d23013d4385dc",
+        "upload_and_verification_ns": 47855308,
+        "verification": "FULL_DOWNLOAD_SHA256_MATCH",
+        "verification_bytes": 1225221,
+        "verification_get_attempts": 1,
+        "verification_headers_ns": 4411061,
+        "verification_ns": 6834499,
+        "verification_response_version_id": "fixture-object-v1",
+        "verification_sha256": "04b609410b997e6af1257bce49bae0aad5b8eb4245a414a8ef6d23013d4385dc",
+        "version_id": "fixture-object-v1"
+      },
+      "request_id": "linux-fixture-request-Wparquet-100000-m1769",
+      "root_audit_ref": {
+        "bytes": 11725,
+        "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+        "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+      }
+    }
+  ],
+  "created_utc": "2026-11-07T08:19:36.171715+00:00",
+  "deployment_readback_verified": false,
+  "lambda_memory_qualification": false,
+  "limitations": [
+    "Configuration memory values are simulated in 2 GiB local AL2023 containers",
+    "No AWS Lambda execution or performance measurement",
+    "IPC payload decoder corruption is not exercised; frozen catalog/checksum rejection is distinct"
+  ],
+  "native_identity": {
+    "layer_zip_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "source_manifest_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+    "worker_elf_sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994",
+    "worker_zip_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+  },
+  "negative_cases_per_run": 5,
+  "negative_coverage": {
+    "frozen_catalog_preflight_rejections": 4,
+    "ipc_decoder_corruption": 0,
+    "ipc_decoder_corruption_status": "NOT_EXERCISED_EXACT_ELF_EMBEDDED_CATALOG_REQUIRES_FROZEN_SHA",
+    "pre_decode_full_get_checksum_rejection": 1
+  },
+  "performance_claim": false,
+  "positive_cells": 12,
+  "reserve_access": false,
+  "resource_envelope_claim": false,
+  "runs": [
+    {
+      "bytes": 11764,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v18/successful-run-42352439918/root-audit-v1/proof-v1.json",
+      "sha256": "8f619dc90381fa233ad007531af4f16a5f854cb119a58c44c85da9f8e474c4f9"
+    },
+    {
+      "bytes": 11725,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+      "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+    }
+  ],
+  "schema": "current-output-twelve-cell-local-functional-proof-v1",
+  "status": "ROOT_AUDITED_EXACT_TWELVE_OUTPUT_CELLS_LOCAL_FUNCTIONAL_ONLY",
+  "workloads_ref": {
+    "bytes": 29695,
+    "path": "config/workloads.json",
+    "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  }
+}

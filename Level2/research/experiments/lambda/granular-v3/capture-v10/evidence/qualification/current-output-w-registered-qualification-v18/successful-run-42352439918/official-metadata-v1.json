@@ -1,0 +1,36 @@
+{
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/Harsh23Kashyap/Odyssey/actions/artifacts/13566390742/zip",
+    "created_at": "2026-11-07T07:44:41Z",
+    "digest": "sha256:1092b6399c08ee70143260265d1bc6f2b1bf9ab9e62bd03da6a5068de02089a8",
+    "expired": false,
+    "expires_at": "2026-11-14T07:44:39Z",
+    "id": 13566390742,
+    "name": "current-output-w-output-roundtrip-v18-42352439918",
+    "node_id": "MDg6QXJ0aWZhY3QxMzU2NjM5MDc0Mg==",
+    "size_in_bytes": 76295397,
+    "updated_at": "2026-11-07T07:44:41Z",
+    "url": "https://api.github.com/repos/Harsh23Kashyap/Odyssey/actions/artifacts/13566390742",
+    "workflow_run": {
+      "head_branch": "codex/lambda-granular-v3-r10",
+      "head_repository_id": 1257490428,
+      "head_sha": "4d0140e150aa7ee3feade201d95b9212f4dfa0fc",
+      "id": 42352439918,
+      "repository_id": 1257490428
+    }
+  },
+  "artifact_digest_scope": "OFFICIAL_API_REPORTED_NOT_YET_INDEPENDENTLY_HASHED_ZIP_BODY",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "lambda_invoked": false,
+  "qualification_accepted": false,
+  "raw_member_audit_pending": true,
+  "recorded_utc": "2026-11-07T07:47:03.539254+00:00",
+  "run": {
+    "conclusion": "success",
+    "databaseId": 42352439918,
+    "headSha": "4d0140e150aa7ee3feade201d95b9212f4dfa0fc",
+    "status": "completed",
+    "url": "https://github.com/Harsh23Kashyap/Odyssey/actions/runs/42352439918"
+  },
+  "schema": "w18-official-hosted-result-metadata-v1"
+}
