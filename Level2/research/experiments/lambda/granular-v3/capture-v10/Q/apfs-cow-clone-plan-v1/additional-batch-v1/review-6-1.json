@@ -1,0 +1,11 @@
+{
+  "evidence_eviction_authorized": false,
+  "maximum_targets": 1,
+  "plan_sha256": "49038b7d4c0f5df12ad1a4a1d9f9a597849b9abd08fdfa6a8d44b6e68ea2aaba",
+  "reviewed_by": "root",
+  "schema": "apfs-cow-clone-root-review-v1",
+  "source_rel": "evidence/build/full-bootstrap-x86-v3/materialized-002/canonical-packages/worker.zip",
+  "status": "ROOT_REVIEWED_APFS_COW_CLONE_PLAN",
+  "target_rel": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/canonical-packages/worker.zip",
+  "target_sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09"
+}

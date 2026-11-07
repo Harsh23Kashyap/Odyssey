@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 77234432,
+  "free_bytes_after": 51910778880,
+  "free_bytes_before": 51910803456,
+  "free_bytes_delta": -24576,
+  "gid": 20,
+  "mode": 493,
+  "mtime_ns": 1792493971776307225,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "568880f35b3349156e4e65ea23126ea2e7cea6846ff9831c40ef2aa018ec143a",
+  "source": "evidence/build/artifacts/8ef7aef1075b3b1809d95b0c026b3fb5d2d30b45f70865ec23d2e659ce3e88b0/lambda/bootstrap/bootstrap",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/build/artifacts/f5bbc786e0295d67b24c9bb0a232814f0f3762324084b057649bbe44759e5788/lambda/bootstrap/bootstrap",
+  "uid": 501
+}

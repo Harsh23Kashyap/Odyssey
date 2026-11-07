@@ -1,0 +1,11 @@
+{
+  "evidence_eviction_authorized": false,
+  "maximum_targets": 1,
+  "plan_sha256": "27fc43649fde6782e33b760abcc3db543a57e1116ccc01b4907f76d52631f543",
+  "reviewed_by": "root",
+  "schema": "apfs-cow-clone-root-review-v1",
+  "source_rel": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/bootstrap/bootstrap",
+  "status": "ROOT_REVIEWED_APFS_COW_CLONE_PLAN",
+  "target_rel": "target/x86_64-unknown-linux-gnu/release/deps/bootstrap-6300e5a502189285",
+  "target_sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+}

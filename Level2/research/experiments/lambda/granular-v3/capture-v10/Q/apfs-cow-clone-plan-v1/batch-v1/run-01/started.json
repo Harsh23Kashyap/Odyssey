@@ -1,0 +1,12 @@
+{
+  "free_bytes_before": 50219823104,
+  "plan_sha256": "635d87617555bfe004dbbc693a5bebd565da7b3039a0be89027098bdc25f0c2b",
+  "review_sha256": "4463117f9a9978e3a9b15104eecaaf23a7635c4ed9e613ed48ed8210e5ae954f",
+  "schema": "apfs-cow-clone-pilot-started-v1",
+  "source_rel": "evidence/build/full-bootstrap-x86-v6/materialized-001/binaries/remote_query_probe",
+  "started_utc_epoch_seconds": 1794013575,
+  "status": "STARTED",
+  "target_bytes": 68487136,
+  "target_rel": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v2/binaries/remote_query_probe",
+  "target_sha256": "06a74447090a4b0481ce0d33e2489041d75dfc190de1ce5b69f3badfe7cc677a"
+}

@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 86305192,
+  "free_bytes_after": 51426902016,
+  "free_bytes_before": 51340619776,
+  "free_bytes_delta": 86282240,
+  "gid": 20,
+  "mode": 493,
+  "mtime_ns": 1793657420291016499,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+  "source": "evidence/build/artifacts/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039/lambda/bootstrap/bootstrap",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/bootstrap",
+  "uid": 501
+}

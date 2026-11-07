@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 68487136,
+  "free_bytes_after": 50190729216,
+  "free_bytes_before": 50122190848,
+  "free_bytes_delta": 68538368,
+  "gid": 20,
+  "mode": 493,
+  "mtime_ns": 1792533995264247850,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "06a74447090a4b0481ce0d33e2489041d75dfc190de1ce5b69f3badfe7cc677a",
+  "source": "evidence/build/full-bootstrap-x86-v6/materialized-001/binaries/remote_query_probe",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/memory-probe/remote-protocol-x86-v6/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+  "uid": 501
+}

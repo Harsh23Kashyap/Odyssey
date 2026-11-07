@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 68482560,
+  "free_bytes_after": 51315318784,
+  "free_bytes_before": 51315331072,
+  "free_bytes_delta": -12288,
+  "gid": 20,
+  "mode": 493,
+  "mtime_ns": 1792519384498134752,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "2594d40a7e61df6d1c670e66086ba75036fd72ddfc55631458879770360c37a5",
+  "source": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/input/qualification-host-v1/binaries/remote-query-probe",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/memory-probe/remote-protocol-x86-v2/remote-query-probe/bootstrap",
+  "uid": 501
+}

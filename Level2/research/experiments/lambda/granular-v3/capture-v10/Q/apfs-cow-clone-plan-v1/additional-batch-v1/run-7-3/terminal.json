@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 29776334,
+  "free_bytes_after": 52596932608,
+  "free_bytes_before": 52567166976,
+  "free_bytes_delta": 29765632,
+  "gid": 20,
+  "mode": 420,
+  "mtime_ns": 1792534420005123302,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+  "source": "evidence/build/full-bootstrap-x86-v6/materialized-001/canonical-packages/worker.zip",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/canonical-packages/worker.zip",
+  "uid": 501
+}

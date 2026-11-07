@@ -1,0 +1,12 @@
+{
+  "evidence_eviction_authorized": false,
+  "maximum_targets": 1,
+  "parent_review_sha256": "d34ebd1a93c35ebed6cc8a0451f42a1a44315257741d820b492a5ad9f4cd09d8",
+  "plan_sha256": "635d87617555bfe004dbbc693a5bebd565da7b3039a0be89027098bdc25f0c2b",
+  "reviewed_by": "root",
+  "schema": "apfs-cow-clone-root-review-v1",
+  "source_rel": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/binaries/remote_query_probe",
+  "status": "ROOT_REVIEWED_APFS_COW_CLONE_PLAN",
+  "target_rel": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/binaries/remote_query_probe",
+  "target_sha256": "06a74447090a4b0481ce0d33e2489041d75dfc190de1ce5b69f3badfe7cc677a"
+}
