@@ -1,0 +1,132 @@
+name: Current W bootstrap T01 local SF1 functional witness (candidate v6)
+on:
+  workflow_dispatch:
+    inputs:
+      root_review_sha256:
+        description: SHA-256 of the separately issued local T01 workflow review
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: current-t01-local-witness-v6
+  cancel-in-progress: false
+jobs:
+  local-t01:
+    if: github.ref == 'refs/heads/codex/lambda-granular-v3-r10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t01-bootstrap-witness-v6/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+      - name: Run offline T01 candidate tests before large downloads
+        run: python3 -B Q/current-t01-bootstrap-witness-v6/test_t01_candidate_v6_fake_only.py
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: current-output-w-functional-v11-42305368965
+          run-id: "42305368965"
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/current-w-functional-artifact
+      - name: Retrieve the exact full SF1 object through its short-lived presigned GET
+        env:
+          T01_SF1_PRESIGNED_GET_URL: ${{ secrets.T01_SF1_PRESIGNED_GET_URL }}
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+        run: |
+          set -eu
+          mkdir -m 700 "$RUNNER_TEMP/t01-inputs"
+          python3 -B Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py \
+            --object input --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --output "$RUNNER_TEMP/t01-inputs/lineitem.parquet" \
+            --receipt "$RUNNER_TEMP/t01-inputs/input-fetch.json"
+      - name: Retrieve the reviewed AL2023 image
+        env:
+          OUTPUT_W_IMAGE_READ_URL: ${{ secrets.OUTPUT_W_IMAGE_READ_URL }}
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+        run: |
+          python3 -B Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py \
+            --object image --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --output "$RUNNER_TEMP/t01-inputs/image.tar" \
+            --receipt "$RUNNER_TEMP/t01-inputs/image-fetch.json"
+      - name: Retrieve the reviewed Python runtime overlay
+        env:
+          OUTPUT_W_PYTHON_OVERLAY_READ_URL: ${{ secrets.OUTPUT_W_PYTHON_OVERLAY_READ_URL }}
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+        run: |
+          python3 -B Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py \
+            --object python_overlay --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --output "$RUNNER_TEMP/t01-inputs/overlay.tar.gz" \
+            --receipt "$RUNNER_TEMP/t01-inputs/overlay-fetch.json"
+      - name: Verify the reviewed plan and exact W/input/runtime identities
+        env:
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+        run: |
+          set -eu
+          python3 -B Q/current-t01-bootstrap-witness-v6/run_local_t01_v6.py --preflight \
+            --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --w-artifact "$RUNNER_TEMP/current-w-functional-artifact" \
+            --object-dir "$RUNNER_TEMP/t01-inputs" \
+            --output "$RUNNER_TEMP/current-t01-results"
+      - name: Run one network-isolated current-W bootstrap T01 invocation
+        env:
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+        run: |
+          set -eu
+          python3 -B Q/current-t01-bootstrap-witness-v6/run_local_t01_v6.py --execute \
+            --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review-sha256 "$ROOT_REVIEW_SHA256" \
+            --w-artifact "$RUNNER_TEMP/current-w-functional-artifact" \
+            --object-dir "$RUNNER_TEMP/t01-inputs" \
+            --output "$RUNNER_TEMP/current-t01-results"
+      - name: Close result over fetch receipts and hosted run identity
+        if: success()
+        env:
+          ROOT_REVIEW_SHA256: ${{ inputs.root_review_sha256 }}
+          T01_GITHUB_REPOSITORY: ${{ github.repository }}
+          T01_GITHUB_REF: ${{ github.ref }}
+          T01_GITHUB_SHA: ${{ github.sha }}
+          T01_GITHUB_RUN_ID: ${{ github.run_id }}
+          T01_GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          T01_GITHUB_WORKFLOW: ${{ github.workflow }}
+          T01_GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -eu
+          python3 -B Q/current-t01-bootstrap-witness-v6/finalize_hosted_result_v6.py \
+            --result-dir "$RUNNER_TEMP/current-t01-results" \
+            --input-dir "$RUNNER_TEMP/t01-inputs" \
+            --review Q/current-t01-bootstrap-witness-v6/root-review-v6.json \
+            --review-sha256 "$ROOT_REVIEW_SHA256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-t01-bootstrap-witness-v6-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-t01-results
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-t01-fetch-receipts-v6-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/t01-inputs/input-fetch.json
+            ${{ runner.temp }}/t01-inputs/image-fetch.json
+            ${{ runner.temp }}/t01-inputs/overlay-fetch.json
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

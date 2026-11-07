@@ -1,0 +1,124 @@
+{
+  "benchmark_eligible": false,
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "ci_execution_authorized": true,
+  "contract_sha256": "51f58d726d6e0fcf8cc6b303bac9da3c2753114794afcc76d6d62f9554943bf4",
+  "created_utc": "2026-11-07T06:21:33.102287+00:00",
+  "expected_ref": "refs/heads/codex/lambda-granular-v3-r10",
+  "expected_repository": "Harsh23Kashyap/Odyssey",
+  "lambda_invoked": false,
+  "local_execution_authorized": true,
+  "local_test_action": "af263473d1684b259ff9dfb11356f7a5",
+  "memory_qualification": false,
+  "performance_claim": false,
+  "pinned_files": {
+    "container_harness": {
+      "bytes": 69822,
+      "path": "Q/current-t01-bootstrap-witness-v6/bootstrap_t01_container_v9.py",
+      "sha256": "8389c7954f0cf0371fee799d1e048942a3a4a52390316a10a4d3bbe2ebf181fb"
+    },
+    "contract": {
+      "bytes": 8065,
+      "path": "Q/current-t01-bootstrap-witness-v6/contract-v6.json",
+      "sha256": "51f58d726d6e0fcf8cc6b303bac9da3c2753114794afcc76d6d62f9554943bf4"
+    },
+    "derivation": {
+      "bytes": 5943,
+      "path": "Q/current-t01-bootstrap-witness-v6/derive_container_t01.py",
+      "sha256": "4de141019861040b189ea05e1295162942f98894c8187476c9baf68a8318a845"
+    },
+    "fake_tests": {
+      "bytes": 45553,
+      "path": "Q/current-t01-bootstrap-witness-v6/test_t01_candidate_v6_fake_only.py",
+      "sha256": "4f22834c84f650679b9c55c28ca5a2dffdd4e20fdb8da30d105f0ce948cc773c"
+    },
+    "fetcher": {
+      "bytes": 7961,
+      "path": "Q/current-t01-bootstrap-witness-v6/fetch_sf1_input_v6.py",
+      "sha256": "c1bd29bdaad054f9a91594dff38eaa0d729dfa53f4cfd26c2e6768f86a955246"
+    },
+    "fixture_decoder": {
+      "bytes": 10285,
+      "path": "Q/current-t01-bootstrap-witness-v6/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    "fixture_helper": {
+      "bytes": 34507,
+      "path": "Q/current-t01-bootstrap-witness-v6/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    "plan": {
+      "bytes": 8541,
+      "path": "Q/current-t01-bootstrap-witness-v6/request-plan-v6.json",
+      "sha256": "597a74e6e22926ef33b0db22cd675097a6bc334359af70d1cf5293fed49f4188"
+    },
+    "result_finalizer": {
+      "bytes": 7544,
+      "path": "Q/current-t01-bootstrap-witness-v6/finalize_hosted_result_v6.py",
+      "sha256": "e24ec16ce49600b2738651f9c0ae7db56bf35e51f98d031d655ad3d942c33a9d"
+    },
+    "retained_observation_fixture": {
+      "bytes": 91331,
+      "path": "Q/current-t01-bootstrap-witness-v6/fixtures/retained-t5-observation-v1.json",
+      "sha256": "8e238d0c2359712115f85bf7b71a04e22bb3b51ed20848c7c06af3f162d82931"
+    },
+    "retained_observation_provenance": {
+      "bytes": 758,
+      "path": "Q/current-t01-bootstrap-witness-v6/fixtures/retained-t5-observation-provenance-v1.json",
+      "sha256": "2b5b63e20dce1d4fa62fc3e1a7483274e5daa38a8873e7063843a6da59ecf11d"
+    },
+    "runner": {
+      "bytes": 28887,
+      "path": "Q/current-t01-bootstrap-witness-v6/run_local_t01_v6.py",
+      "sha256": "819c81fae0dd254a5fb98445fbe098b40cb9ef22658b67d6a3904eee1d91a5c4"
+    },
+    "tls_helper": {
+      "bytes": 8736,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+    },
+    "workflow": {
+      "bytes": 6678,
+      "path": "Q/current-t01-bootstrap-witness-v6/workflow-candidate-v6.yml",
+      "sha256": "3b31f87172bc5a4a2b72005ce4564840c3fc316ca8e40ffe1e36f9c1261f0928"
+    }
+  },
+  "presigned_sources": {
+    "image": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 120753664,
+      "host": "s3.us-west-1.amazonaws.com",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "max_presigned_lifetime_seconds": 900,
+      "path": "/harsh-lambda-full-v1-356764711652/campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "secret_env": "OUTPUT_W_IMAGE_READ_URL",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+    },
+    "input": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 231669547,
+      "host": "s3.us-west-1.amazonaws.com",
+      "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+      "max_presigned_lifetime_seconds": 900,
+      "path": "/harsh-lambda-full-v1-356764711652/inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+      "secret_env": "T01_SF1_PRESIGNED_GET_URL",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"
+    },
+    "python_overlay": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 22739791,
+      "host": "s3.us-west-1.amazonaws.com",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "max_presigned_lifetime_seconds": 900,
+      "path": "/harsh-lambda-full-v1-356764711652/campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "secret_env": "OUTPUT_W_PYTHON_OVERLAY_READ_URL",
+      "sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12"
+    }
+  },
+  "registered_workflow_id": 408503822,
+  "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-current-bootstrap.yml",
+  "review_basis": "Root reviewed T5-to-T6 runtime/digest deltas and corrected request/case/prefix joins; independent review found and fixed stale identities. 24 focused tests include real retained observation, separate measured digest/reference policy checks, second-poll blocking, and stale identity refusals. Exact self-contained fixture bytes/provenance included. Hosted local-functional execution only; no Lambda, benchmark or memory qualification.",
+  "schema": "current-t01-bootstrap-local-root-review-v1",
+  "status": "ROOT_APPROVED_CURRENT_W_T01_LOCAL_BOOTSTRAP_WITNESS"
+}

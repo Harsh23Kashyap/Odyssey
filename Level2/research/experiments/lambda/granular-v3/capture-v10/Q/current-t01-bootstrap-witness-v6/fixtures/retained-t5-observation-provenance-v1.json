@@ -1,0 +1,17 @@
+{
+  "fixture": {
+    "bytes": 91331,
+    "path": "Q/current-t01-bootstrap-witness-v6/fixtures/retained-t5-observation-v1.json",
+    "sha256": "8e238d0c2359712115f85bf7b71a04e22bb3b51ed20848c7c06af3f162d82931"
+  },
+  "schema": "t01-retained-observation-fixture-v1",
+  "scope": "REGRESSION_FIXTURE_ONLY_NO_HOSTED_EXECUTION_OR_CAMPAIGN_RESULT",
+  "source_archive": {
+    "bytes": 9854204,
+    "path": "Q/current-t01-bootstrap-witness-v5/failed-run-42344787178/official-artifact-13562688561.zip",
+    "run_id": "42344787178",
+    "sha256": "83d6919d2f06cf2e82f9ed4f6bc75aa9b6995eabfcd7e9f355471a381fc6d76c"
+  },
+  "source_member": "container-results/s3-objects/object-0019.bin",
+  "status": "RAW_MEMBER_EXTRACTED_AND_SHA256_VERIFIED_FROM_PRESERVED_T5_FAILURE"
+}
