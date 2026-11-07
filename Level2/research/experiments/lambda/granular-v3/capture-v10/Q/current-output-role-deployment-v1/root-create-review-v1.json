@@ -1,0 +1,183 @@
+{
+  "account": "356764711652",
+  "admission_evidence_refs": [
+    {
+      "purpose": "W12_LOCAL_FUNCTIONAL_EVIDENCE",
+      "ref": {
+        "bytes": 28552,
+        "path": "Q/output-role-current-generation-v1/combined-local-functional-v1/proof-v1.json",
+        "sha256": "0299da2bbf1797ca74defd1329259acb0024d501385f2d182d1624acb1e6737c"
+      }
+    },
+    {
+      "purpose": "T7_LOCAL_T01_RAW_AUDIT",
+      "ref": {
+        "bytes": 31094,
+        "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json",
+        "sha256": "5e1bd9894dae32f5ece5ee48d61c985fc0741c83f9d68604750e2f4d172b1b69"
+      }
+    },
+    {
+      "purpose": "W_SOURCE_MANIFEST",
+      "ref": {
+        "bytes": 5511606,
+        "path": "Q/output-role-current-generation-v1/source-closure-v1/retained-build-cache-index-v1/W-source-manifest-13285.json",
+        "sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9"
+      }
+    },
+    {
+      "purpose": "W_BUILD_MANIFEST",
+      "ref": {
+        "bytes": 1595,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json",
+        "sha256": "09a3d7a8cf11f3ad3ddbd7d6385cd6d00688ab8039320f9ab85eb5044d5d418a"
+      }
+    },
+    {
+      "purpose": "W_SOURCE_ARCHIVE_REMOTE_READBACK",
+      "ref": {
+        "path": "Q/output-role-current-generation-v1/source-closure-v1/package-s3-ranged-v1/progress-v5/source-archive.json",
+        "sha256": "0469ba6750b397f7e9a8410515c32eb5ccc6521e61de69e758afe390c9c3c4da"
+      }
+    },
+    {
+      "purpose": "W_PACKAGE",
+      "ref": {
+        "bytes": 29882934,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/worker.zip",
+        "sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+      }
+    },
+    {
+      "purpose": "W_TELEMETRY_LAYER",
+      "ref": {
+        "bytes": 5855993,
+        "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/telemetry-layer.zip",
+        "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+      }
+    },
+    {
+      "purpose": "OUTPUT_FIXTURE_CATALOG",
+      "ref": {
+        "bytes": 7577,
+        "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+        "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+      }
+    }
+  ],
+  "authority_basis": "Existing owner-approved Lambda output suite, named account/profile/role/resources; this review authorizes no benchmark dispatch.",
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 20374,
+    "path": "Q/current-auxiliary-role-materializer-v1/prepared-v3/deployment-candidate-v1.json",
+    "sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff"
+  },
+  "conditions": [
+    "Fresh STS account/principal, region and layer SHA/runtime/architecture checked before create.",
+    "Both exact names absent before first create, next name rechecked before its create.",
+    "Each mutation intent persisted before one SDK attempt; no automatic retry after uncertain create.",
+    "Published numerical-version configuration and complete ownership tags retained.",
+    "Actual readback root review and ordinary campaign qualification still required before any query invocation.",
+    "Known incomplete stress/fault platform evidence stays incomplete; no admission bypass."
+  ],
+  "created_utc": "2026-11-07T09:46:23.846869+00:00",
+  "current_controller_source_identity": {
+    "build_manifest_sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a",
+    "deployment_index_ref": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "meaning": "Current controller source/build candidate identity; deployed output-role main_identity remains the unchanged 99/2731 runtime index.",
+    "source_freeze_sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+  },
+  "deployment_authorized": true,
+  "deployment_tool_sha256": "a2483485d5af079730e1b7f5735f50c50c153cef32fdce17f6d002127c18a9ea",
+  "event_source_authorized": false,
+  "function_creation_authorized": true,
+  "function_invocation_authorized": false,
+  "function_names": [
+    "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+    "harsh-lambda-v3-output-13285c62-3a752e08-m10240"
+  ],
+  "function_url_authorized": false,
+  "independent_test_actions": [
+    "13453bd58807497fb7471f081232d913",
+    "34c33910ad7b424ea36518391bd00055"
+  ],
+  "journal_path": "Q/current-output-role-deployment-v1/runs/create-current-w-20261107-v1",
+  "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+  "layer_publish_authorized": false,
+  "layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "main_identity": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+  "preflight_identity_ref": {
+    "bytes": 554,
+    "path": "Q/current-output-role-live-preflight-v1/identity.json",
+    "sha256": "9ae03c34c13db07c0305928b5ae07518e68d1f077f87eeb4bf81899f8773231d"
+  },
+  "profile": "edinburgh-shyam",
+  "provisioned_concurrency_authorized": false,
+  "read_only_preflight_ref": {
+    "bytes": 2442,
+    "path": "Q/current-output-role-live-preflight-v1/terminal.json",
+    "sha256": "2fba776f30ea57589572a1beac1716dd92cecd70c6ee57a8b86d859d391f243d"
+  },
+  "region": "us-west-1",
+  "reserve_access": false,
+  "resource_forecast": {
+    "additional_zipped_code_bytes": 59765868,
+    "existing_campaign_forecast_ref": {
+      "bytes": 46241,
+      "path": "evidence/budget/launch-forecast.json",
+      "sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+    },
+    "hard_dollar_ceiling": null,
+    "lambda_invocations": 0,
+    "maximum_create_function_calls": 2,
+    "provisioned_concurrency": 0
+  },
+  "reviewed_by": "root",
+  "role_build_binding_ref": {
+    "bytes": 2757,
+    "path": "evidence/build/current-output-role/build-binding.json",
+    "sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6"
+  },
+  "role_build_binding_sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+  "schema": "current-output-role-create-review-v1",
+  "scope": "CREATE_EXACT_TWO_OUTPUT_FUNCTIONS_AND_READ_PUBLISHED_METADATA_ONLY",
+  "source_manifest_ref": {
+    "bytes": 5511606,
+    "path": "Q/output-role-current-generation-v1/source-closure-v1/retained-build-cache-index-v1/W-source-manifest-13285.json",
+    "sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9"
+  },
+  "source_manifest_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+  "status": "ROOT_REVIEWED_EXACT_TWO_OUTPUT_FUNCTION_CREATES",
+  "tags_by_function": {
+    "harsh-lambda-v3-output-13285c62-3a752e08-m10240": {
+      "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "Owner": "harsh",
+      "Project": "EdinburghLambdaGranularV3",
+      "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+      "campaign": "lambda-granular-v3-capture-r10",
+      "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+      "worker_role": "output"
+    },
+    "harsh-lambda-v3-output-13285c62-3a752e08-m1769": {
+      "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "Owner": "harsh",
+      "Project": "EdinburghLambdaGranularV3",
+      "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+      "campaign": "lambda-granular-v3-capture-r10",
+      "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+      "worker_role": "output"
+    }
+  },
+  "update_or_delete_authorized": false
+}

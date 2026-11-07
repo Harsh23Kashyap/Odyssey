@@ -1,0 +1,22 @@
+{
+  "aws_mutations": 0,
+  "deployment_authorized": false,
+  "findings": [
+    "Binary ZIP admission refs require byte verification rather than JSON parsing.",
+    "GetLayerVersionByArn checksum is Content.CodeSha256.",
+    "Published tags must match augmented expected Name/Project/Owner tags.",
+    "Use SDK integer MaxItems and fail closed on unexpected empty version lists.",
+    "Verify exact approved principal and region for creation and read-only reconciliation.",
+    "Bound read-only polls for Pending to Active after create; never retry create on readback delay.",
+    "Bind executing source and exact scoped journal to root review before mutation."
+  ],
+  "observed_utc": "2026-11-07T09:30:10.097089+00:00",
+  "reviewed_scope": "Initial tool source lines1-565 while candidate development remains active",
+  "schema": "current-output-deployment-root-initial-review-v1",
+  "source_snapshot": {
+    "bytes": 30524,
+    "path": "Q/current-output-role-deployment-v1/root-initial-source-review-v1/source-observed.py",
+    "sha256": "7e131c16093ec2028c21a663123c65b6a9c21fd16399b5ac520cdeaa23282871"
+  },
+  "status": "CORRECTIONS_REQUIRED_NOT_DEPLOYMENT_AUTHORITY"
+}

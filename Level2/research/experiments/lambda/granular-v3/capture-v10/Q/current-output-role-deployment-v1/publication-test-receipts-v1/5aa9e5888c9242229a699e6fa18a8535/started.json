@@ -1,0 +1,32 @@
+{
+  "action_id": "5aa9e5888c9242229a699e6fa18a8535",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Q/current-output-role-deployment-v1",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794044543310878000,
+  "status": "STARTED",
+  "why": "Focused mock-only deployment tool tests including pinned Lambda SDK service-model validation"
+}

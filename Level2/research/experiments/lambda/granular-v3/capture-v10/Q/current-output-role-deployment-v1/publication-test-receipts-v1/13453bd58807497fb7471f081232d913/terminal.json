@@ -1,0 +1,27 @@
+{
+  "action_id": "13453bd58807497fb7471f081232d913",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Q/current-output-role-deployment-v1",
+    "-p",
+    "test_deploy_output_role.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1794044634966744000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 621239666,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794044634344138000,
+  "status": "SUCCEEDED",
+  "why": "Independently test exact output deployment tool with pinned SDK mocks and actual botocore request-shape validation before any creation authority"
+}
