@@ -1,0 +1,13 @@
+{
+  "deployment_authorized": false,
+  "findings": [
+    "Actual witness and terminal use distinct status strings; direct equality rejects accepted T7.",
+    "Actual raw audit member paths witness-v1.json and terminal.json are artifact root paths.",
+    "Forward caller shared_identity into current validator to bind real routed binary.",
+    "Exercise real T7 chain validation, alongside synthetic negatives and legacy compatibility."
+  ],
+  "observed_utc": "2026-11-07T09:14:09.913867+00:00",
+  "schema": "root-current-t7-integration-review-v1",
+  "source_sha256": "427e426283b6bd435b005f2b540315294cae9a33f450d04a7e6473e24f75fc3d",
+  "status": "CORRECTIONS_REQUIRED"
+}

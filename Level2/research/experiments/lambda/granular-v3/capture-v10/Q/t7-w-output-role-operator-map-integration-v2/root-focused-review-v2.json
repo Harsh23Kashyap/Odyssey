@@ -1,0 +1,31 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 7628,
+    "path": "Q/t7-w-output-role-operator-map-integration-v2/source-candidate-v1.json",
+    "sha256": "1851f1dfc4eede4fc1ffa0d097168437da55b218d6541aab09ba455e3029418a"
+  },
+  "canonical_changed": false,
+  "checked": [
+    "Real accepted T7 bytes join root raw audit, official run, worker package/source/layer, input, reference and seven required digest fields.",
+    "Supplemental legacy witness remains bound to historical source; legacy-only caller retains original identity check.",
+    "Current branch requires caller deployed package, layer and source identity.",
+    "Operator mappings resolve action-specific sole successful gate output; no mutable fixed-path fallback.",
+    "Returned qualification closure includes pinned current code refs and raw audit.",
+    "Canonical before bytes and all staged candidate bytes match exact manifest."
+  ],
+  "created_utc": "2026-11-07T09:38:10.162401+00:00",
+  "deployment_authorized": false,
+  "independent_test_action": "b16e38faf8a24bbe9cd9706ad6ff16d4",
+  "remaining": [
+    "Explain broader baseline fixture failures with observed baseline comparison.",
+    "Complete ordinary full verification and independently frozen source closure before any installation/deployment use.",
+    "Keep live calibration controller and its source files unchanged.",
+    "Known failed stress/fault outcomes still require explicit dedicated accounting integration; full platform completeness must not be fabricated."
+  ],
+  "reserve_access": false,
+  "schema": "current-t7-mapping-root-focused-review-v2",
+  "source_install_authorized": false,
+  "status": "FOCUSED_REVIEW_PASSED_PENDING_BASELINE_CLASSIFICATION_AND_FULL_VERIFICATION",
+  "tests_passed": 29
+}

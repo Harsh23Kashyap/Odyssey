@@ -1,0 +1,190 @@
+{
+  "base_stage_ref": {
+    "bytes": 2616,
+    "path": "Q/t7-w-output-role-operator-map-integration-v2/source-stage-v1.json",
+    "sha256": "72790d8c0b3f953c4f12812f36bb29eed6d70908925c5372bdd0a3032c920075"
+  },
+  "created_utc": "2026-11-07T09:33:55.665256+00:00",
+  "current_t01": {
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "identity": {
+      "source_manifest_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_elf_sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994",
+      "worker_zip_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+    },
+    "lambda_invoked": false,
+    "legacy_257_row_witness_preserved": true,
+    "memory_qualification": false,
+    "performance_claim": false,
+    "proof_refs": {
+      "t01_contract": {
+        "bytes": 13895,
+        "path": "Q/current-t01-bootstrap-witness-v7/contract-v7.json",
+        "sha256": "b6a4ffaaed5a3abe1e4442e4c6ae1a8fcc8e8b70bd9702986e4e3d2379b64812"
+      },
+      "t01_hosted_provenance": {
+        "bytes": 2676,
+        "path": "Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-bootstrap-witness-v7-42355289677/hosted-run-provenance.json",
+        "sha256": "fe7ca1bb703c35ee9b3de3489d98c1730c96d70bb325a91526a921af858eec5a"
+      },
+      "t01_raw_audit": {
+        "bytes": 31094,
+        "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json",
+        "sha256": "5e1bd9894dae32f5ece5ee48d61c985fc0741c83f9d68604750e2f4d172b1b69"
+      },
+      "t01_request_plan": {
+        "bytes": 8473,
+        "path": "Q/current-t01-bootstrap-witness-v7/request-plan-v7.json",
+        "sha256": "0c2006bdefd7bc32d6834c3ab2b1b3700bbfb42cb63767be62380330cb369123"
+      },
+      "t01_root_review": {
+        "bytes": 7806,
+        "path": "Q/current-t01-bootstrap-witness-v7/root-review-v7.json",
+        "sha256": "bc368a2b3ab2429041cf63a40deca2dc2382b1632b5da06c2bbc777ee541fb8f"
+      },
+      "t01_terminal": {
+        "bytes": 282,
+        "path": "Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-bootstrap-witness-v7-42355289677/terminal.json",
+        "sha256": "15a6a2b68c1c64c622241fd3b85bb90f94412738db9efbfc5b556102cc837569"
+      },
+      "t01_witness": {
+        "bytes": 6431,
+        "path": "Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-bootstrap-witness-v7-42355289677/witness-v1.json",
+        "sha256": "8b11419a228b9f78e67859770b93badc8b686246560b8105a9a1fab64afbfcfd"
+      }
+    },
+    "raw_audit_required": true,
+    "scope": "LOCAL_T01_SF1_FUNCTIONAL_ONLY"
+  },
+  "files": [
+    {
+      "before": {
+        "bytes": 94982,
+        "sha256": "7b7f9e21b52131da2f23adf30714ab020cbc93b8cd27f0c714bbbbf93ffc4023"
+      },
+      "candidate": {
+        "bytes": 98363,
+        "sha256": "559eb4c8dcdd97fd3d6aaefe677ce783d6bc933931305b185345c37caeb29992",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/python/campaign.py"
+      },
+      "path": "python/campaign.py"
+    },
+    {
+      "before": {
+        "bytes": 11066,
+        "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+      },
+      "candidate": {
+        "bytes": 12695,
+        "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/python/auxiliary_roles.py"
+      },
+      "path": "python/auxiliary_roles.py"
+    },
+    {
+      "before": {
+        "bytes": 3646,
+        "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+      },
+      "candidate": {
+        "bytes": 28567,
+        "sha256": "278946f33cafa41126046a06ac44c13fe1632ba16bf71547440f53298c4e65da",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/python/t_witness.py"
+      },
+      "path": "python/t_witness.py"
+    },
+    {
+      "before": {
+        "bytes": 8479,
+        "sha256": "b3ff9fcc45cee6e169a7d2b525a9dc5eaeb85f8972b132d732a1ed8b82fbfbb4"
+      },
+      "candidate": {
+        "bytes": 14913,
+        "sha256": "6d3db4635f426b525c0804c05c976467a19e61069984cd566e1270007fca6401",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/tests/test_auxiliary_schema.py"
+      },
+      "path": "tests/test_auxiliary_schema.py"
+    },
+    {
+      "before": {
+        "bytes": 9028,
+        "sha256": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332"
+      },
+      "candidate": {
+        "bytes": 10394,
+        "sha256": "2a676f7d9e63dcbc3a299b444acd0ef22b39b470c39858989a385fa2d07e3f31",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/tests/test_model_source_pin.py"
+      },
+      "path": "tests/test_model_source_pin.py"
+    },
+    {
+      "before": {
+        "bytes": 23700,
+        "sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5"
+      },
+      "candidate": {
+        "bytes": 24027,
+        "sha256": "4a4fe136a3f00dfdd1adbc2d5a24d472f9d417c42092f9a73cb0b02c57ecbbe4",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/tests/test_operations.py"
+      },
+      "path": "tests/test_operations.py"
+    },
+    {
+      "before": {
+        "bytes": 74158,
+        "sha256": "a4ccff8e88fa35b504ae7f9088ce234a9a10b9ba03a7191d3b4c351ace2eb97c"
+      },
+      "candidate": {
+        "bytes": 82185,
+        "sha256": "9a0374c1f17db6463a5b1be3c8baa7e6aa1f0bf5f244091cfc52b60ef61e3b6e",
+        "stage_path": "Q/t7-w-output-role-operator-map-integration-v2/staged/tests/test_campaign.py"
+      },
+      "path": "tests/test_campaign.py"
+    }
+  ],
+  "operator_mapping": {
+    "candidate_ref": {
+      "bytes": 98347,
+      "path": "Q/operator-mapping-versioned-resolution-v1/candidate-v2/python/campaign.py",
+      "sha256": "f7a3c3ad0d5625d7cb15be3af60c3044907aef9aa07dc40d60e5031bbe955773"
+    },
+    "resolution": "only successful operator-mapping action output; no fixed-path fallback"
+  },
+  "output_role_context": {
+    "combined_local_12_ref": {
+      "bytes": 28552,
+      "path": "Q/output-role-current-generation-v1/combined-local-functional-v1/proof-v1.json",
+      "sha256": "0299da2bbf1797ca74defd1329259acb0024d501385f2d182d1624acb1e6737c"
+    },
+    "deployment_readbacks_complete": false,
+    "plan_ref": {
+      "bytes": 10860,
+      "path": "Q/output-role-current-generation-v1/output-role-plan-v2.json",
+      "sha256": "17d4347453f6500e1c543d33703db7142dfd5d2620dca9d112929b8d547b3f7f"
+    },
+    "t112_role_manifest_present": false
+  },
+  "schema": "t7-w-output-role-operator-map-controller-source-candidate-v1",
+  "scope": {
+    "aws_called": false,
+    "build_created": false,
+    "campaign_admission": false,
+    "canonical_changed": false,
+    "deployment_authorized": false,
+    "freeze_created": false,
+    "gate_written": false,
+    "lambda_invoked": false,
+    "source_installed": false
+  },
+  "status": "ISOLATED_Q_SOURCE_CANDIDATE_AWAITING_ROOT_REVIEW",
+  "tests": {
+    "action_id": "26c46e05091141c9b3b09b2951e1bb1f",
+    "command_log_sha256": "76f542dcd8a4f27713d83587bf3e514535784ade8d1ed23834353e636bf5e9c2",
+    "count": 29,
+    "status": "SUCCEEDED",
+    "suite": "test_auxiliary_schema + VersionedOperatorMappingTests + ModelSourcePinTests + action-scoped operator-mapping OperationsTests",
+    "terminal_sha256": "ee5b8089e5e1949c70888ce700171c05a7014ad5070f6ad5b4b85bc3470b2d6a"
+  }
+}

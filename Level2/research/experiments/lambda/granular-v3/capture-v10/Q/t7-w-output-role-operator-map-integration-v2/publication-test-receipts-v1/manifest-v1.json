@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "bytes": 927,
+      "original_path": "evidence/actions/26c46e05091141c9b3b09b2951e1bb1f/started.json",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/26c46e05091141c9b3b09b2951e1bb1f/started.json",
+      "sha256": "1720b250592f9b9958cd31deed9b8732c843ca11fe71b7e5f622413b1cb74329"
+    },
+    {
+      "bytes": 1051,
+      "original_path": "evidence/actions/26c46e05091141c9b3b09b2951e1bb1f/terminal.json",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/26c46e05091141c9b3b09b2951e1bb1f/terminal.json",
+      "sha256": "ee5b8089e5e1949c70888ce700171c05a7014ad5070f6ad5b4b85bc3470b2d6a"
+    },
+    {
+      "bytes": 5117,
+      "original_path": "evidence/actions/26c46e05091141c9b3b09b2951e1bb1f/command.stderr.log",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/26c46e05091141c9b3b09b2951e1bb1f/command.stderr.log",
+      "sha256": "76f542dcd8a4f27713d83587bf3e514535784ade8d1ed23834353e636bf5e9c2"
+    },
+    {
+      "bytes": 0,
+      "original_path": "evidence/actions/26c46e05091141c9b3b09b2951e1bb1f/command.stdout.log",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/26c46e05091141c9b3b09b2951e1bb1f/command.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 954,
+      "original_path": "evidence/actions/b16e38faf8a24bbe9cd9706ad6ff16d4/started.json",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/b16e38faf8a24bbe9cd9706ad6ff16d4/started.json",
+      "sha256": "b7f5838f6f2871374ee88a9600c169e997f1215c35c47fbee1cbf38428d827fa"
+    },
+    {
+      "bytes": 1078,
+      "original_path": "evidence/actions/b16e38faf8a24bbe9cd9706ad6ff16d4/terminal.json",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/b16e38faf8a24bbe9cd9706ad6ff16d4/terminal.json",
+      "sha256": "dc058b3d9c94bfe14ae4ae80667f18d891e40e4302463f6cbb5822eb65414b43"
+    },
+    {
+      "bytes": 5117,
+      "original_path": "evidence/actions/b16e38faf8a24bbe9cd9706ad6ff16d4/command.stderr.log",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/b16e38faf8a24bbe9cd9706ad6ff16d4/command.stderr.log",
+      "sha256": "d4ef7cc9ab2375ecbec9e2673c00212c2bd156deabf3418002d9a0d556299137"
+    },
+    {
+      "bytes": 0,
+      "original_path": "evidence/actions/b16e38faf8a24bbe9cd9706ad6ff16d4/command.stdout.log",
+      "preserved_path": "Q/t7-w-output-role-operator-map-integration-v2/publication-test-receipts-v1/b16e38faf8a24bbe9cd9706ad6ff16d4/command.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ignored_raw_evidence_policy_preserved": true,
+  "original_receipts_changed": false,
+  "schema": "compact-test-receipt-publication-v1"
+}

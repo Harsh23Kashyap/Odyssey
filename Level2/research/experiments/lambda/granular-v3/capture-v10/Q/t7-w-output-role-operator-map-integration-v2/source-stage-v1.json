@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "bytes": 98347,
+      "path": "python/campaign.py",
+      "sha256": "f7a3c3ad0d5625d7cb15be3af60c3044907aef9aa07dc40d60e5031bbe955773",
+      "source_bytes": 98347,
+      "source_path": "Q/operator-mapping-versioned-resolution-v1/candidate-v2/python/campaign.py",
+      "source_sha256": "f7a3c3ad0d5625d7cb15be3af60c3044907aef9aa07dc40d60e5031bbe955773"
+    },
+    {
+      "bytes": 11066,
+      "path": "python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+      "source_bytes": 11066,
+      "source_path": "python/auxiliary_roles.py",
+      "source_sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "bytes": 3646,
+      "path": "python/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "source_bytes": 3646,
+      "source_path": "python/t_witness.py",
+      "source_sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+    },
+    {
+      "bytes": 8479,
+      "path": "tests/test_auxiliary_schema.py",
+      "sha256": "b3ff9fcc45cee6e169a7d2b525a9dc5eaeb85f8972b132d732a1ed8b82fbfbb4",
+      "source_bytes": 8479,
+      "source_path": "tests/test_auxiliary_schema.py",
+      "source_sha256": "b3ff9fcc45cee6e169a7d2b525a9dc5eaeb85f8972b132d732a1ed8b82fbfbb4"
+    },
+    {
+      "bytes": 9028,
+      "path": "tests/test_model_source_pin.py",
+      "sha256": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332",
+      "source_bytes": 9028,
+      "source_path": "tests/test_model_source_pin.py",
+      "source_sha256": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332"
+    },
+    {
+      "bytes": 23700,
+      "path": "tests/test_operations.py",
+      "sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5",
+      "source_bytes": 23700,
+      "source_path": "tests/test_operations.py",
+      "source_sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5"
+    },
+    {
+      "bytes": 74158,
+      "path": "tests/test_campaign.py",
+      "sha256": "a4ccff8e88fa35b504ae7f9088ce234a9a10b9ba03a7191d3b4c351ace2eb97c",
+      "source_bytes": 74158,
+      "source_path": "tests/test_campaign.py",
+      "source_sha256": "a4ccff8e88fa35b504ae7f9088ce234a9a10b9ba03a7191d3b4c351ace2eb97c"
+    }
+  ],
+  "schema": "t7-output-map-controller-source-stage-v1",
+  "scope": {
+    "aws_called": false,
+    "gates_written": false,
+    "lambda_invoked": false,
+    "source_installed": false
+  },
+  "status": "ISOLATED_STAGED_BASES_NO_CANONICAL_WRITES"
+}
