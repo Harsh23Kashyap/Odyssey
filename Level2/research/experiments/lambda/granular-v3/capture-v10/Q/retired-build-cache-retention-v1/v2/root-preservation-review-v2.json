@@ -1,0 +1,49 @@
+{
+  "account": "356764711652",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "current_strict_result_ref": {
+    "bytes": 18920,
+    "path": "Q/runtime99-controller-allowlist-v23/strict-source-transition-result-v1.json",
+    "sha256": "69c82ba9028d8ee0a9841e1618e5e6c3d78a42182a3d4a9831a46d5eadaf056b",
+    "status": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "independent_test_action_id": "2b2b01df81144b5d8fe73c1a862937e3",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-cache-v2/447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3/a80d70d7-f36a-4bca-a09e-584a9f347ec8/build-caches.tar.gz",
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-cache-v2/447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3/",
+  "limitations": [
+    "Upload only; local files stay intact until complete remote GET hash and tar member verification plus separate release review.",
+    "Any ambiguous completion requires read-only reconciliation; no blind retry."
+  ],
+  "local_removal": false,
+  "manifest_ref": {
+    "bytes": 561952,
+    "path": "Q/retired-build-cache-retention-v1/v2/manifest-v2.json",
+    "sha256": "447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3"
+  },
+  "max_archive_bytes": 1073741824,
+  "max_logical_bytes": 827466899,
+  "max_member_count": 1453,
+  "native_recompiled_by_archiver": false,
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "protected_prefixes": [
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/",
+    "evidence/qualification/current-output-w-functional-42305368965/",
+    "evidence/qualification/current-output-w-rebuild-v1/",
+    "evidence/qualification/current-output-w-registered-qualification-v17/",
+    "evidence/qualification/current-output-w-registered-qualification-v18/",
+    "evidence/qualification/current-output-w-registered-qualification-v19/"
+  ],
+  "query_invoked": false,
+  "region": "us-west-1",
+  "schema_version": "retired-build-cache-retention-root-review-v2",
+  "status": "ROOT_REVIEWED_EXACT_BUILD_CACHE_MULTIPART_PRESERVATION_V2",
+  "uploader_ref": {
+    "bytes": 31878,
+    "path": "Q/retired-build-cache-retention-v1/v2/stream_retired_build_caches.py",
+    "sha256": "6a1ba852676f402ad4c1a6ff6560c9011ec4b7860109438b39d73f8efd09756d"
+  }
+}

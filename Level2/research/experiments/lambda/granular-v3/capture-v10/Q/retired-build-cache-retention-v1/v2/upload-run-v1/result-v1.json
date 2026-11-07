@@ -1,0 +1,20 @@
+{
+  "archive_bytes": 380930962,
+  "archive_sha256": "a5dc0468707c43c0bc2763a28b55b8b1cb479bfecd94c3e9ba7c3c99bcd892f0",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "etag": "\"79ab1ba59682d76b80b6bcdbd64adc02-46\"",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-cache-v2/447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3/a80d70d7-f36a-4bca-a09e-584a9f347ec8/build-caches.tar.gz",
+  "local_removal": false,
+  "logical_bytes": 827466899,
+  "manifest_sha256": "447bf03fef3f963bc9072d80f5ca800a08dff8836beb67fbaa61237e188906d3",
+  "member_count": 1453,
+  "native_recompiled_by_archiver": false,
+  "object_count": 1,
+  "query_invoked": false,
+  "status": "MULTIPART_COMPLETE_UPLOAD_ONLY_FULL_GET_PENDING",
+  "upload_id": "1SBeSn2qwCniC268D1xIdPktWGT_IBSMp6rZL2wNKWp6RITigz9CkPioV3Sq6.1Ep547M5SaUvriFCVYjlf0R6dL0bZm1XVTX7cr5QP.14XufOnyw3guUsE35crhwJ.6",
+  "version_id": null
+}

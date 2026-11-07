@@ -1,0 +1,152 @@
+{
+  "canonical_mutated": false,
+  "current_delta_paths": [
+    "python/auxiliary_roles.py",
+    "python/campaign.py",
+    "python/current-stress-policy-v2.json",
+    "python/current_native_qualification_transition.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/t_witness.py",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ],
+  "dispatch_authorized": false,
+  "files": [
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/auxiliary_roles.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/campaign.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/controller.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/current-stress-policy-v2.json"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/current_generation_archive_auditor.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/current_native_qualification_transition.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/expected_failure_accounting.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/expected_fault_accounting.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/fault_capture_binding_producer_v3.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/hosted_native_adoption/hosted_native_adoption_candidate.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/readiness_budget_epoch_admission.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/readiness_cell_cap_extension.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/runtime99_controller_bridge.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/runtime99_readiness_continuity.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "python/t_witness.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_accounting_source_pins.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_auxiliary_schema.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_campaign.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_expected_failure_qualification_integration.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_fault_capture_binding_producer_v3.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_model_source_pin.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_operations.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_readiness_budget_epoch_admission.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_readiness_budget_epoch_policy.py"
+    },
+    {
+      "candidate_bytes_verified": true,
+      "current_preimage_verified": true,
+      "path": "tests/test_runtime99_controller_bridge.py"
+    }
+  ],
+  "status": "ROOT_VERIFIED_25_STAGED_BYTES_AND_18_CURRENT_PREIMAGE_DELTAS_NOT_INSTALLED"
+}
