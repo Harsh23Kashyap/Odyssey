@@ -1,0 +1,32 @@
+{
+  "actions": {
+    "current_v8_schema_test": "56cdf92edb6b47aabdcd780faf7dc823",
+    "first_preserved_candidate_test": "7f03cc23baa746d4866c01198f9be0e9",
+    "temporary_edited_candidate_test": "38d21656fe4046d689979d31f824d411"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "canonical_changes": false,
+  "cloud_calls": false,
+  "git_head_blob_ref": {
+    "commit": "545884b3f5782de4b89dd504502a6f86ef344197",
+    "sha256": "5ed108c240a4e3474a55b1c2fd5a0dcb0bbc6cc06b8a3316baa8693c69ac8bde"
+  },
+  "git_mutation": false,
+  "historical_path": "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v7_candidate.py",
+  "historical_working_preimage_sha256": "UNKNOWN_NOT_RECOVERED",
+  "preserved_candidate_ref": {
+    "bytes": 35555,
+    "path": "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v8_controller_candidate.py",
+    "sha256": "adfe1bc2c2361511d7db87f067a543448a40bdaac2427f60770b5f4b612b9fbf"
+  },
+  "preserved_test_ref": {
+    "bytes": 4898,
+    "path": "Q/runtime99-source-delta-v1/test_prepare_runtime99_source_delta_v8_controller_candidate.py",
+    "sha256": "e47611fc8d6b7c78c91d3f31f9fdd329473714627db28dbce3a60e56bcab0b46"
+  },
+  "receipt_policy": "Existing action terminals remain unchanged; each test receipt is tied to its executed bytes where a pin was captured. The temporary edited test action is not claimed as validation of the restored Git blob or current V8 bytes.",
+  "schema": "runtime99-source-delta-v7-path-collision-reconciliation-v1",
+  "schema_version": 1,
+  "status": "HISTORICAL_GIT_BLOB_RESTORED_NEW_CANDIDATE_PRESERVED",
+  "v6_audit_search": "No member path for the V7 writer was present in the V6 local audit inventory inspected."
+}

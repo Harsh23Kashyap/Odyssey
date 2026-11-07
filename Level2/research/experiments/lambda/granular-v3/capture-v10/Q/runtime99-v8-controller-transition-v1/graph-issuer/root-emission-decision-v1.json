@@ -1,0 +1,45 @@
+{
+  "authority": {
+    "activation_installed": false,
+    "campaign_admission": false,
+    "candidate_pack_emission": true,
+    "canonical_writes": false,
+    "cloud_calls": false,
+    "deployment_authorized": false,
+    "query_invoked": false
+  },
+  "candidate_pack_path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2",
+  "cap_bootstrap_candidate_ref": {
+    "bytes": 9027,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/bootstrap/candidate-v5.json",
+    "sha256": "7fdfe677edbb9e390b76d718eda790fd427cb364516c8a7eee0f52ce0b0f7525"
+  },
+  "emitter_ref": {
+    "bytes": 23548,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/emit_graph_pack_v5.py",
+    "sha256": "b30bd4d04bd66556ab0228e3589d40e76480b4dbeb154671a4a02d9483432b9c"
+  },
+  "manifest_ref": {
+    "bytes": 11870,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/actual-input-manifest-v3.json",
+    "sha256": "7d9b1e13e6d681b404d15dd544744aaded91e832f6aa86f5c3c27223585c0711"
+  },
+  "mode": "Q_ONLY_CANDIDATE_PACK_EMISSION",
+  "planned_target_paths": {
+    "bridge_activation": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+    "bridge_candidate": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+    "bridge_review": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+    "cap_activation": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+    "cap_candidate": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+    "cap_review": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json"
+  },
+  "preflight_ref": {
+    "bytes": 37417,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/preflight_v4.py",
+    "sha256": "3519c18d9e68e5625f7dfb85778d6944ad6e87b8e7eb024bab523a22eec54cf5"
+  },
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T16:34:05.397359+00:00",
+  "schema": "runtime99-v8-controller-graph-pack-root-decision-v2",
+  "status": "ROOT_REVIEWED_Q_ONLY_GRAPH_PACK_EMISSION_V2"
+}

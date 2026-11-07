@@ -1,0 +1,93 @@
+{
+  "activation_installed": false,
+  "beforeimages": [
+    {
+      "bytes": 9027,
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/beforeimages/bootstrap-cap-candidate-v5.json",
+      "path": "Q/runtime99-v8-controller-transition-v1/source-contract/bootstrap/candidate-v5.json",
+      "role": "cap-v5-bootstrap-preimage",
+      "sha256": "7fdfe677edbb9e390b76d718eda790fd427cb364516c8a7eee0f52ce0b0f7525"
+    }
+  ],
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "canonical_writes_performed": false,
+  "cloud_calls_performed": false,
+  "deployment_authorized": false,
+  "emitter_ref": {
+    "bytes": 23548,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/emit_graph_pack_v5.py",
+    "sha256": "b30bd4d04bd66556ab0228e3589d40e76480b4dbeb154671a4a02d9483432b9c"
+  },
+  "manifest_ref": {
+    "bytes": 11870,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/actual-input-manifest-v3.json",
+    "sha256": "7d9b1e13e6d681b404d15dd544744aaded91e832f6aa86f5c3c27223585c0711"
+  },
+  "package_content_members_excluding_descriptor": [
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/beforeimages/bootstrap-cap-candidate-v5.json",
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+    "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json"
+  ],
+  "planned_targets": {
+    "bridge_activation": {
+      "bytes": 3415,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "sha256": "c945d5b8b8ddccc81f25d3cb35e1401e897e35fd3a4a370b4d6e9cbb6fa1b033"
+    },
+    "bridge_candidate": {
+      "bytes": 5837,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "sha256": "70b961e8513202ff9cf0268f604ab78110dd53a67f13821a7dea87c536ff7b44"
+    },
+    "bridge_review": {
+      "bytes": 4297,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "sha256": "7af4ddcc14f77a4e9098bde6f400590f9042f0e72bece9516d39d1bc9e5a90f3"
+    },
+    "cap_activation": {
+      "bytes": 4092,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+      "sha256": "fb933d24f1a8a6e6cf8ffec57685f75b30083dbb463bfb5b088968012aa3e6ff"
+    },
+    "cap_candidate": {
+      "bytes": 9966,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+      "sha256": "4e24d92d445bbc44a600fee49f428e00684b516d695967ebe5fcb514dbba0cd9"
+    },
+    "cap_review": {
+      "bytes": 4415,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json",
+      "sha256": "453d8b0780ebc1a5f70f2609f0881e3ec41d90c3383924f3d18616ce241770b5"
+    }
+  },
+  "preflight_ref": {
+    "bytes": 37417,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/preflight_v4.py",
+    "sha256": "3519c18d9e68e5625f7dfb85778d6944ad6e87b8e7eb024bab523a22eec54cf5"
+  },
+  "query_invoked": false,
+  "root_decision_ref": {
+    "bytes": 2410,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/root-emission-decision-v1.json",
+    "sha256": "4dc5aa831c33cbdfe103bfa8d631793034a60bb8052c9a3971a8dc0fe893560f"
+  },
+  "schema": "runtime99-v8-controller-graph-candidate-pack-v1",
+  "status": "Q_ONLY_PLANNED_NOT_INSTALLED"
+}

@@ -1,0 +1,133 @@
+{
+  "active_runtime_parent": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_ref": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "authority": {
+    "campaign_admission": false,
+    "cloud_calls_performed": false,
+    "deployment_authorized": false,
+    "metadata_publication_authorized": false,
+    "query_invoked": false,
+    "writes_performed": false
+  },
+  "basis": {
+    "adaptation": "Replace only stale successor/source/metadata hardcoded refs with mandatory typed refs; retain exact native parent, continuity and false authority boundaries.",
+    "legacy_contract": "Q/runtime99-bridge-cap-graph-issuer-v4/issuer-input-manifest-proposal-v3.json",
+    "legacy_issuer": "Q/runtime99-bridge-cap-graph-issuer-v4/issue_graph_v4_candidate.py"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "controller_source_parent": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+    },
+    "source_freeze_ref": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    }
+  },
+  "controller_source_parent_note": "Canonical historical path identities retain their C0/38aa values; exact pretransition snapshot refs verify those bytes after canonical paths advance.",
+  "controller_source_parent_snapshot": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/build/manifest.json",
+      "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+    },
+    "source_freeze_ref": {
+      "bytes": 15145652,
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    }
+  },
+  "current_v8_source_candidate_ref": {
+    "bytes": 17416,
+    "path": "Q/t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json",
+    "sha256": "3cccc61dce575b2717a3d29b42a254de802acadc383246916c439aab6035eb43"
+  },
+  "current_v8_source_review_ref": {
+    "bytes": 1705,
+    "path": "Q/t7-w-output-role-operator-map-integration-v8/root-independent-review-v1.json",
+    "sha256": "879159f68a02d9352568672083a207e13b53c8f9b610140eea64a9683062a4ef"
+  },
+  "graph_output_namespace": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2",
+  "metadata_publication_contract": {
+    "operation": "runtime99-native-build-rekey-v4",
+    "result_status": "RUNTIME99_CONTROLLER_REKEY_PUBLISHED_NOT_FRESH_NATIVE_BUILD"
+  },
+  "planned_outputs": {
+    "activation_or_query": "not in scope",
+    "candidate_graph": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-v1/",
+    "root_decision": "separate exact-byte root-reviewed input required before any candidate graph writes"
+  },
+  "ref_contract": {
+    "publisher_success_rule": "Publication requires exact publisher terminal status SUCCEEDED and matching result status, operation, input refs, and actual target/readback refs. Candidate/preflight alone is insufficient.",
+    "rule": "Every non-null ref must be read from a regular non-symlink file and match path, byte length, and SHA-256. Null, placeholder, guessed, absent, stale, or mismatched refs refuse before graph derivation or output creation.",
+    "runtime_separation": "The c0/38aa controller source/build is separate from the currently deployed native99/2731 runtime identity; neither substitutes for the other.",
+    "shape": {
+      "bytes": "positive integer from actual file",
+      "path": "CAP-relative normalized POSIX path",
+      "sha256": "lowercase SHA-256 of exact actual file bytes"
+    }
+  },
+  "ref_requirements": {
+    "metadata_manifest_schema": "runtime99-build-rekey-v4-input-ref-manifest-v1",
+    "metadata_manifest_status": "ROOT_REVIEWED_RUNTIME99_BUILD_REKEY_V4_INPUT_REFS",
+    "metadata_publication_operation": "runtime99-native-build-rekey-v4",
+    "metadata_publication_result_status": "RUNTIME99_CONTROLLER_REKEY_PUBLISHED_NOT_FRESH_NATIVE_BUILD",
+    "rule": "Each key in required_runtime_refs must be replaced only by a root-reviewed exact {path,bytes,sha256} ref whose actual regular-file bytes match. Placeholder strings and inferred hashes are invalid.",
+    "source_contract_schema": "runtime99-v8-controller-source-contract-v1",
+    "transition_candidate_status": "RUNTIME99_CONTROLLER_SOURCE_TRANSITION_CANDIDATE_V2_NOT_ADMISSION",
+    "transition_review_status": "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION_V2"
+  },
+  "required_runtime_refs": {
+    "metadata_preflight_result_ref": null,
+    "metadata_publication_result_ref": null,
+    "metadata_publication_terminal_ref": null,
+    "metadata_publisher_input_manifest_ref": null,
+    "metadata_publisher_root_review_ref": null,
+    "metadata_publisher_source_ref": null,
+    "metadata_target_generation_ref": null,
+    "metadata_target_readback_ref": null,
+    "native_continuity_contract_ref": null,
+    "native_continuity_result_ref": null,
+    "native_continuity_verifier_ref": null,
+    "source_closure_ref": null,
+    "source_closure_root_review_ref": null,
+    "source_contract_ref": null,
+    "source_transition_candidate_ref": null,
+    "source_transition_root_review_ref": null,
+    "strict_source_result_ref": null,
+    "successor_build_candidate_ref": null,
+    "successor_freeze_ref": null
+  },
+  "schema": "runtime99-v8-controller-graph-issuer-input-contract-draft-v7",
+  "source_contract_binding": {
+    "controller_source_parent_keys": [
+      "source_freeze_ref",
+      "build_manifest_ref"
+    ],
+    "current_native_runtime_parent_keys": [
+      "source_freeze_sha256",
+      "build_manifest_sha256",
+      "deployment_index_sha256",
+      "worker_package_sha256",
+      "telemetry_layer_sha256",
+      "function_prefix"
+    ],
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "schema": "runtime99-v8-controller-source-contract-v1",
+    "status": "CUMULATIVE_25_PARENT99_SOURCE_SCOPE_STAGED_NOT_INSTALLED"
+  },
+  "status": "DRAFT_BLOCKED_ON_ACTUAL_V8_SOURCE_AND_METADATA_PUBLICATION_REFS"
+}

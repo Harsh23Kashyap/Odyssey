@@ -1,0 +1,22 @@
+{
+  "schema": "root-source-archive-writer-review-findings-v1",
+  "status": "V9_NOT_READY_FOR_ACTUAL_ARCHIVE_PREPARATION",
+  "writer_path": "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v9_controller_candidate.py",
+  "writer_sha256": "cd3024cfdeb1f41d907c59231a4d975f95568216e94183e2f3d021a1ac4b902b",
+  "reading_coverage": "Root read lines 1 through EOF, in two non-truncated ranges.",
+  "focused_agent_tests": "9 passed; these do not establish that the full entrypoint can prepare a real package.",
+  "blocking_findings": [
+    "plan_future has two parameters, while main passes three and the function uses undefined prepare.",
+    "BRIDGE is used when validating graph document targets but is not defined.",
+    "active_runtime_parent must equal the source contract parent, whose identity uses deployment_index_sha256; later requiring an extra deployment_index_ref in that same dictionary is inconsistent."
+  ],
+  "recipe_coverage_findings": [
+    "The actual graph emitter is V3; the required recipe set currently names V2.",
+    "The actual V3 source installer and its tests must be included in the reviewed archive input."
+  ],
+  "decision": "Preserve V9 unchanged. Prepare a separate V10 with targeted entrypoint and reference-shape checks. Full actual plan-only validation is required after successful publication and Q graph-pack creation, before archive emission.",
+  "archive_emitted": false,
+  "cloud_calls": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

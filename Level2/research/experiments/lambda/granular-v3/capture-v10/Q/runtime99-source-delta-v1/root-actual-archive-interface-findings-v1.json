@@ -1,0 +1,26 @@
+{
+  "archive_emitted": false,
+  "cloud_calls_performed": false,
+  "findings": [
+    {
+      "issue": "verify_embedded_ref uses 4 MiB cap for actual 15147700-byte source freeze",
+      "observed_sha256": "315daca67fccacec3e7ab154a42bbe1464f1cb98b291736d217377a2696bfefe",
+      "required": "Preserve old source; add explicit bounded 32 MiB freeze-only allowance and regression; keep small metadata caps",
+      "target": "package-v8-preservation-candidate/preserve_runtime99_source_package_v8_candidate.py"
+    },
+    {
+      "issue": "Actual successful publication result does not contain successor_source_freeze_ref, strict_source_result_ref or root_review_ref",
+      "required": "Validate actual nested source_transition binding against strict evidence, actual root review refs and terminal argv; do not modify historical result",
+      "target": "V10 writer and V8 draft assembler"
+    },
+    {
+      "issue": "Graph input runtime-parent descriptor contains deployment_index_ref while source contract parent has deployment_index_sha256",
+      "required": "Carry exact source-contract parent and a separately verified index ref",
+      "target": "V8 draft assembler"
+    }
+  ],
+  "query_invoked": false,
+  "reviewed_utc": "2026-11-07T16:45:26.527408+00:00",
+  "schema": "runtime99-actual-archive-interface-review-v1",
+  "status": "PRE_EMISSION_CORRECTIONS_REQUIRED"
+}

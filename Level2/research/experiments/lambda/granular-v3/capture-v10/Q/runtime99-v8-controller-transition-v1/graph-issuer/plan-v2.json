@@ -1,0 +1,117 @@
+{
+  "authority": {
+    "activation": false,
+    "campaign_admission": false,
+    "cloud_calls": false,
+    "deployment_authorized": false,
+    "graph_writes": false,
+    "query_invoked": false,
+    "read_only_plan": true,
+    "source_or_canonical_writes": false
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "controller_parent_representation": {
+    "actual_immutable_bytes": {
+      "build_manifest_ref": {
+        "bytes": 12278,
+        "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/build/manifest.json",
+        "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+      },
+      "source_freeze_ref": {
+        "bytes": 15145652,
+        "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+        "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+      }
+    },
+    "historical_metadata_refs": {
+      "build_manifest_ref": {
+        "bytes": 12278,
+        "path": "evidence/build/manifest.json",
+        "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+      },
+      "source_freeze_ref": {
+        "bytes": 15145652,
+        "path": "evidence/source/freeze.json",
+        "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+      }
+    },
+    "rule": "Verify old bytes from immutable snapshot refs; do not read current canonical paths expecting the old hash after publication."
+  },
+  "fail_closed_conditions": [
+    "Any unknown or null required ref",
+    "Path/size/hash mismatch, symlink or non-regular file",
+    "Source review/strict result binds a different candidate or parent",
+    "Publication terminal/result absent, failed, or bound to different inputs/target",
+    "Controller source/build confused with active native runtime",
+    "Any native artifact, layer, deployment index or function-prefix drift"
+  ],
+  "immutable_parents": {
+    "active_runtime": {
+      "build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "controller": {
+      "build_sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a",
+      "freeze_sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    }
+  },
+  "known_v8_source_inputs": {
+    "candidate": {
+      "bytes": 17416,
+      "path": "Q/t7-w-output-role-operator-map-integration-v8/source-candidate-v1.json",
+      "sha256": "3cccc61dce575b2717a3d29b42a254de802acadc383246916c439aab6035eb43"
+    },
+    "root_review": {
+      "bytes": 1705,
+      "path": "Q/t7-w-output-role-operator-map-integration-v8/root-independent-review-v1.json",
+      "sha256": "879159f68a02d9352568672083a207e13b53c8f9b610140eea64a9683062a4ef"
+    }
+  },
+  "legacy_basis": "Q/runtime99-bridge-cap-graph-issuer-v4/issue_graph_v4_candidate.py; replace stale v22/v23 successor constants with explicit refs without changing native99 parent or cap/budget scope.",
+  "outputs": {
+    "activation_or_query": false,
+    "candidate_only": true,
+    "new_graph_namespace": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/"
+  },
+  "preflight_candidate_ref": "Q/runtime99-v8-controller-transition-v1/graph-issuer/preflight_v1.py",
+  "preflight_test_ref": "Q/runtime99-v8-controller-transition-v1/graph-issuer/test_preflight_v1.py",
+  "required_not_yet_available": {
+    "metadata_publication": {
+      "preflight_result_ref": "exact passed source/build preflight",
+      "publisher_input_manifest_ref": "exact reviewed input ref manifest",
+      "publisher_root_review_ref": "exact root decision ref bound to input and code",
+      "publisher_source_ref": "exact code bytes used",
+      "readback_ref": "actual readback bytes/path/SHA if the publisher protocol emits it",
+      "result_ref": "exact publication result bound to source/build/review and target",
+      "target_generation_ref": "actual metadata target bytes/path/SHA",
+      "terminal_ref": "exact successful publication terminal"
+    },
+    "source_closure": {
+      "closure_ref": "exact body/manifest or remote-closure receipt required by current v8 contract",
+      "closure_review_ref": "exact root-reviewed closure evidence"
+    },
+    "source_contract": {
+      "build_candidate_ref": "exact actual build bytes/path/SHA",
+      "publication_result_ref": "successful result exact ref bound to actual source/build refs",
+      "publication_terminal_ref": "successful terminal exact ref",
+      "root_review_ref": "exact path/bytes/SHA",
+      "source_candidate_ref": "exact path/bytes/SHA",
+      "source_freeze_ref": "exact actual freeze bytes/path/SHA",
+      "strict_source_result_ref": "exact path/bytes/SHA and replay against reviewed candidate"
+    }
+  },
+  "schema": "runtime99-v8-controller-graph-issuer-plan-v2",
+  "sequence": [
+    "Read all refs through normalized CAP-relative paths; require regular files, no symlinks, exact positive byte size and SHA-256.",
+    "Validate v8 candidate parent refs and source patch rows; require root-review candidate binding.",
+    "Replay strict-source result against actual source contract, freeze, build candidate and immutable runtime parent.",
+    "Require publisher terminal SUCCEEDED and result binding to the exact reviewed inputs and actual metadata target; candidate/preflight alone cannot satisfy publication.",
+    "Verify source closure/root-review refs and exact preserved native runtime continuity proofs.",
+    "Only then allow local candidate-graph derivation; root decision is separate and no activation/query is in scope."
+  ],
+  "status": "DRAFT_BLOCKED_ON_ACTUAL_V8_SOURCE_GATE_AND_METADATA_PUBLICATION"
+}

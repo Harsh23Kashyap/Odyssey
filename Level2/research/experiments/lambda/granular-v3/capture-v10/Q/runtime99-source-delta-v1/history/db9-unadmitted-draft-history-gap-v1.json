@@ -1,0 +1,24 @@
+{
+  "announced_writer_sha256": "db9ebaf152d0df43ae7b7e5d9d1a26699965fb3998619b345d77b75ce8d850d9",
+  "archive_prepared": false,
+  "final_writer_ref": {
+    "bytes": 54753,
+    "path": "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v10_controller_candidate.py",
+    "sha256": "d0f83f86859b123cefe723f4b59286c7a408f495c3d20b53d4611dc602825f47"
+  },
+  "focused_test_action_id": "2fe38d15a5634ecca962739387eb841a",
+  "focused_test_result": "14/14 passed",
+  "recorded_utc": "2026-11-07T16:56:50.600827+00:00",
+  "recovery_claimed": false,
+  "review_or_authority_claimed": false,
+  "ruff_action_id": "332c99c18f1543f3abbac8e1fcb4d69d",
+  "ruff_result": "F821/F823 passed",
+  "schema": "runtime99-v10-db9-draft-history-gap-v1",
+  "search_scope": "Read-only exact SHA search over bounded source files under Q/runtime99-source-delta-v1, restricted to 45,000 through 60,000 bytes; 11 files checked; no exact match.",
+  "status": "DB9_SOURCE_BYTES_NOT_RECOVERED_UNADMITTED_DRAFT",
+  "test_ref": {
+    "bytes": 14489,
+    "path": "Q/runtime99-source-delta-v1/test_prepare_runtime99_source_delta_v10_controller_candidate.py",
+    "sha256": "38ba593296aaed65f442e556f641bb5e09e93293ad3622ae9df907e4dfa40a7d"
+  }
+}

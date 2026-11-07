@@ -1,0 +1,64 @@
+{
+  "assumptions": [
+    "Uses archived November 6 tariff bodies; no new live price lookup claimed.",
+    "One PUT and one complete GET per object, six HEAD checks; no SDK automatic retries.",
+    "Includes one month retained storage; subsequent months accrue separately.",
+    "No free-tier discount assumed. Taxes and optional future restoration excluded."
+  ],
+  "cloud_calls_performed": false,
+  "components_upper_bound_usd": {
+    "one_full_download": 0.0123046875,
+    "one_month_retained_storage": 0.0035546874999999997,
+    "six_gets": 2.64e-06,
+    "six_head_get_equivalent": 2.64e-06,
+    "six_puts": 3.3e-05
+  },
+  "created_utc": "2026-11-07T16:37:21.038900+00:00",
+  "currency": "USD",
+  "estimated_cost_usd": 0.015897655,
+  "launch_forecast_ref": {
+    "bytes": 46241,
+    "path": "evidence/budget/launch-forecast.json",
+    "sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "max_archive_bytes": 134217728,
+  "max_estimated_cost_usd": 0.05,
+  "max_total_object_bytes": 146800640,
+  "object_count": 6,
+  "pricing_body_refs": [
+    {
+      "bytes": 514048,
+      "path": "evidence/sources/pricing/refresh-20261106-r1/AWSLambda-294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2.json",
+      "sha256": "294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2"
+    },
+    {
+      "bytes": 202963,
+      "path": "evidence/sources/pricing/refresh-20261106-r1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
+      "sha256": "fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602"
+    },
+    {
+      "bytes": 519668,
+      "path": "evidence/sources/pricing/refresh-20261106-r1/AmazonS3-cb840c8f7c09fc7c0097af32436bdea6980b1bf90e456e8294ad94c1ed1c1585.json",
+      "sha256": "cb840c8f7c09fc7c0097af32436bdea6980b1bf90e456e8294ad94c1ed1c1585"
+    },
+    {
+      "bytes": 1545107,
+      "path": "evidence/sources/pricing/refresh-20261106-r1/AWSDataTransfer-03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203.json",
+      "sha256": "03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203"
+    }
+  ],
+  "query_invoked": false,
+  "rates_usd": {
+    "internet_egress_gb_first_tier": 0.09,
+    "lambda_gb_second": 1.66667e-05,
+    "lambda_request": 2e-07,
+    "lambda_tmp_gb_second": 3.7e-08,
+    "logs_ingest_gb": 0.67,
+    "logs_storage_gb_month": 0.033,
+    "s3_gb_month": 0.026,
+    "s3_get": 4.4e-07,
+    "s3_put_list": 5.5e-06
+  },
+  "schema": "runtime99-source-package-v8-preservation-cost-forecast-v1",
+  "status": "BOUNDED_SIX_OBJECT_PRESERVATION_COST_FORECAST"
+}

@@ -1,0 +1,24 @@
+{
+  "canonical_writes_performed": false,
+  "findings": [
+    {
+      "evidence": "HERE.parents[3] resolves granular-v3, while required CAP is HERE.parents[2].",
+      "issue": "DEFAULT_ROOT_PARENT_INDEX"
+    },
+    {
+      "evidence": "make_docs reads owner using global CAP instead of validated root or already verified owner document.",
+      "issue": "EXPLICIT_ROOT_IGNORED_FOR_OWNER"
+    },
+    {
+      "evidence": "validate_inputs reads preflight bytes but importlib loader executes path and may reuse pyc; compile verified frozen bytes instead.",
+      "issue": "PREFLIGHT_SOURCE_EXECUTION_NOT_BYTE_BOUND"
+    }
+  ],
+  "pack_emission_authorized": false,
+  "source_ref": {
+    "bytes": 23491,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/emit_graph_pack_v2.py",
+    "sha256": "30e7a3d5b0a9fddb5e175ea7867c29ff1a7ea521a19501d896da48cc7a220d4d"
+  },
+  "status": "V2_REVIEW_REFUSED_FOR_USE_PENDING_CORRECTIVE_V3"
+}
