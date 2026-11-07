@@ -1,9 +1,9 @@
-name: Current W high-memory qualification-only output roundtrip v17 (reuse reviewed build)
+name: Current W high-memory qualification-only output roundtrip v18 (reuse reviewed build)
 on:
   workflow_dispatch:
     inputs:
       root_review_sha256:
-        description: SHA-256 of the separately issued v17 output-roundtrip qualification review
+        description: SHA-256 of the separately issued v18 output-roundtrip qualification review
         required: true
         type: string
 permissions:
@@ -30,7 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml
-            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-registered-qualification-v17/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-registered-qualification-v18/
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v5/inputs-v5.json
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/workloads.json
             /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json
@@ -42,13 +42,13 @@ jobs:
       - name: Require exact root-reviewed qualification-only candidate
         run: |
           set -eu
-          python3 -B evidence/qualification/current-output-w-registered-qualification-v17/qualification_driver_v1.py \
+          python3 -B evidence/qualification/current-output-w-registered-qualification-v18/qualification_driver_v1.py \
             --root "$PWD" \
-            --contract evidence/qualification/current-output-w-registered-qualification-v17/qualification-inputs-v1.json \
-            --review evidence/qualification/current-output-w-registered-qualification-v17/root-review-v1.json \
+            --contract evidence/qualification/current-output-w-registered-qualification-v18/qualification-inputs-v1.json \
+            --review evidence/qualification/current-output-w-registered-qualification-v18/root-review-v1.json \
             --review-sha256 '${{ inputs.root_review_sha256 }}' \
             --workflow-file .github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml \
-            --stage "$RUNNER_TEMP/current-output-w-qualify-v17" \
+            --stage "$RUNNER_TEMP/current-output-w-qualify-v18" \
             --build-artifact "$RUNNER_TEMP/output-w-build-artifact" \
             --preflight-only
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
@@ -60,20 +60,35 @@ jobs:
       - name: Qualify the exact prebuilt worker with the CA-issued TLS fixture
         run: |
           set -eu
-          python3 -B evidence/qualification/current-output-w-registered-qualification-v17/qualification_driver_v1.py \
+          python3 -B evidence/qualification/current-output-w-registered-qualification-v18/qualification_driver_v1.py \
             --root "$PWD" \
-            --contract evidence/qualification/current-output-w-registered-qualification-v17/qualification-inputs-v1.json \
-            --review evidence/qualification/current-output-w-registered-qualification-v17/root-review-v1.json \
+            --contract evidence/qualification/current-output-w-registered-qualification-v18/qualification-inputs-v1.json \
+            --review evidence/qualification/current-output-w-registered-qualification-v18/root-review-v1.json \
             --review-sha256 '${{ inputs.root_review_sha256 }}' \
             --workflow-file .github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml \
-            --stage "$RUNNER_TEMP/current-output-w-qualify-v17" \
+            --stage "$RUNNER_TEMP/current-output-w-qualify-v18" \
             --build-artifact "$RUNNER_TEMP/output-w-build-artifact" \
             --execute
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: current-output-w-output-roundtrip-v17-${{ github.run_id }}
-          path: ${{ runner.temp }}/current-output-w-qualify-v17/results
+          name: current-output-w-output-roundtrip-v18-${{ github.run_id }}
+          path: ${{ runner.temp }}/current-output-w-qualify-v18/results
           if-no-files-found: warn
           retention-days: 7
           compression-level: 0
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: current-output-w-output-roundtrip-v18-failure-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/current-output-w-qualify-v18/results/failure.json
+            ${{ runner.temp }}/current-output-w-qualify-v18/results/fixture/failure.json
+            ${{ runner.temp }}/current-output-w-qualify-v18/results/fixture/*.response.json
+            ${{ runner.temp }}/current-output-w-qualify-v18/results/fixture/*.observation.json
+            ${{ runner.temp }}/current-output-w-qualify-v18/results/fixture/s3-events.jsonl
+            ${{ runner.temp }}/current-output-w-qualify-v18/results/runtime-logs/functional-W-matrix.stderr
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 6

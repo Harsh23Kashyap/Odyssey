@@ -1,0 +1,42 @@
+{
+  "artifact_bytes_metadata": 35967048,
+  "artifact_id": 13566035241,
+  "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-1000-m10240/linux-fixture-Wipc-1000-m10240",
+  "artifact_sha256_metadata": "79eb79d2fc28974b78730b767d2422de74f29371e29d3cdf0f29f63d7aff53d1",
+  "attempt_id": "linux-fixture-Wipc-1000-m10240",
+  "case_request_id": "linux-fixture-request-Wipc-1000-m10240",
+  "expected_observation_key": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-1000-m10240/linux-fixture-Wipc-1000-m10240/observation.json",
+  "members": [
+    {
+      "bytes": 11533,
+      "path": "case.json",
+      "sha256": "0ecdae4ec3428ae7073935bc73f8ee50c6a8b218661980038d93d7451d073594"
+    },
+    {
+      "bytes": 44678,
+      "path": "observation.json",
+      "sha256": "b2b94e2be82b61dce0b33a903b3ba37b0c2c08a68cf99b1b9bec70f84a9d09fc"
+    },
+    {
+      "bytes": 24516,
+      "path": "response.json",
+      "sha256": "359ba46317e3cba3224cd650dd5076a4e038d0420426588937f5dc04cd610796"
+    },
+    {
+      "bytes": 6630,
+      "path": "s3-events.jsonl",
+      "sha256": "e0e9476a94fe4b60abafcd6b891d8d44fd0a85b7a5c1bcbb9bdd959e402930e7"
+    },
+    {
+      "bytes": 49970,
+      "path": "s3-objects/s3-objects/object-0003.bin",
+      "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d"
+    }
+  ],
+  "official_zip_bytes_retained": false,
+  "run_id": 42351013421,
+  "schema": "w17-real-output-roundtrip-golden-v1",
+  "source_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "worker_sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994"
+}
