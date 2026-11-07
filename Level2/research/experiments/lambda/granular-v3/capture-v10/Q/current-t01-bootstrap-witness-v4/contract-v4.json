@@ -1,0 +1,143 @@
+{
+  "acceptance": {
+    "all_artifact_puts_allowlisted_and_hash_verified": true,
+    "correctness_success": true,
+    "helper_capture_complete": true,
+    "input_download_sha_exact": true,
+    "query_success": true,
+    "reference_digest_exact": true,
+    "request_cell_and_identity_match": true,
+    "runtime_response_and_observation_join_on_request_attempt_cell": true,
+    "trace_archive_complete": true
+  },
+  "case": {
+    "attempt_id": "local-t01-sf1-functional-v1-001",
+    "auxiliary_cell_id": "T01-sf1-m1769-n1",
+    "block": "auxiliary",
+    "cell_id": "T01-sf1-m1769-n1",
+    "invocation_count": 1,
+    "memory_mb_env": 1769,
+    "mode": "auxiliary",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "current_w_build": {
+    "build_manifest_ref": {
+      "bytes": 1595,
+      "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json",
+      "sha256": "09a3d7a8cf11f3ad3ddbd7d6385cd6d00688ab8039320f9ab85eb5044d5d418a"
+    },
+    "build_status": "BUILT_TESTED_NOT_QUALIFIED",
+    "head_sha": "62c182648b806b11021abe942f495911d1d269c7",
+    "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "layer_zip_ref": {
+      "bytes": 5855993,
+      "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "overlay_sha256": "0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79",
+    "parent_main_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "parent_main_source_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "run_id": "42305368965",
+    "source_manifest_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+    "worker_elf": {
+      "bytes": 86384792,
+      "machine": "EM_X86_64",
+      "sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994"
+    },
+    "worker_zip_ref": {
+      "bytes": 29882934,
+      "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/worker.zip",
+      "sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+    }
+  },
+  "execution": {
+    "ci_authorized_by_this_document": false,
+    "container_harness_candidate": "bootstrap_t01_container_v7.py",
+    "execution_authorized_by_this_document": false,
+    "runner_candidate": "run_local_t01_v4.py",
+    "workflow_candidate": "workflow-candidate-v4.yml"
+  },
+  "fixture_decoder": {
+    "bytes": 10285,
+    "path": "Q/current-t01-bootstrap-witness-v4/telemetry_memory_fixture.py",
+    "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+  },
+  "fixture_helper": {
+    "bytes": 34507,
+    "path": "Q/current-t01-bootstrap-witness-v4/exporter_memory_fixture.py",
+    "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+  },
+  "input": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 231669547,
+    "columns": 16,
+    "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+    "rows": 6001215,
+    "scale_factor": 1,
+    "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+    "source_hash_action_id": "eea341330fcc43789b31de0a35c3b82d",
+    "source_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+    "table": "lineitem"
+  },
+  "local_fixture": {
+    "aws_credentials": false,
+    "benchmark_eligible": false,
+    "campaign_ledger_written": false,
+    "container_memory_limit_bytes": 2147483648,
+    "lambda_invoked": false,
+    "lambda_memory_qualification": false,
+    "network": "none inside the bootstrap container; host uses root-reviewed short-lived presigned GETs for the exact input and runtime objects",
+    "performance_claim": false,
+    "runtime_api": "loopback-only",
+    "s3_endpoint": "TLS loopback-only; one allowlisted frozen input GET; output PUTs captured locally",
+    "telemetry_endpoint": "loopback-only actual helper listener",
+    "tpch_scale_factor_claim": false
+  },
+  "reference": {
+    "bytes": 1523,
+    "digest_algorithm": "v3-typed-row-v1",
+    "identity": "T01-SF1",
+    "input_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "path": "evidence/references/auxiliary/T01-SF1.json",
+    "rows": 6001215,
+    "sha256": "4193494857ec35e6ce323f5f24cd8bfc7d830bd9ee8dab903438082f64bc724e",
+    "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+    "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+  },
+  "runtime": {
+    "image": {
+      "bytes": 120753664,
+      "filename": "image.tar",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+    },
+    "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "overlay_manifest_ref": {
+      "bytes": 156215,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+      "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+    },
+    "python_overlay": {
+      "bytes": 22739791,
+      "filename": "overlay.tar.gz",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12"
+    },
+    "runtime_stager_ref": {
+      "bytes": 24013,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+      "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7"
+    }
+  },
+  "schema": "current-t01-bootstrap-local-functional-contract-v2",
+  "scope": "LOCAL_T01_SF1_FUNCTIONAL_ONLY",
+  "status": "CANDIDATE_V4_NOT_ROOT_REVIEWED_NOT_EXECUTED",
+  "tls_fixture_helper": {
+    "bytes": 8736,
+    "path": "evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py",
+    "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+  }
+}
