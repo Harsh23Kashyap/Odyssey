@@ -1,0 +1,111 @@
+{
+  "aws_identity": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh",
+    "http_status": 200,
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1",
+    "request_id": "8c7b1b69-e9e4-4b2a-bfab-54bdea7ad0ba",
+    "sdk_versions": {
+      "boto3": "1.43.103",
+      "botocore": "1.43.103"
+    }
+  },
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "capability": {
+    "age_seconds_before_dispatch": 2,
+    "expires_seconds": 900,
+    "status": "CREATED_IN_MEMORY_ONLY",
+    "url_or_signature_persisted": false,
+    "url_scope": {
+      "age_seconds": 0,
+      "expires_seconds": 900,
+      "host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+      "path_matches": true,
+      "region": "us-west-1",
+      "signature_checked_by": "S3_ON_GET",
+      "signed_header_names": [
+        "host",
+        "if-match",
+        "x-amz-expected-bucket-owner"
+      ]
+    }
+  },
+  "completed_monotonic_ns": 190103956092625,
+  "completed_utc": "2026-11-07T08:36:52.240745+00:00",
+  "counts": {
+    "dispatch_attempts": 1,
+    "github_reads": 4,
+    "presign_operations": 1,
+    "s3_head_calls": 1,
+    "secret_set_attempts": 1,
+    "sts_calls": 1
+  },
+  "dispatch_intent": {
+    "attempts_max": 1,
+    "input_name": "root_review_sha256",
+    "input_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+    "method": "POST",
+    "ref": "codex/lambda-granular-v3-r10",
+    "workflow_id": 408424526
+  },
+  "dispatch_outcome": "REQUEST_ACCEPTED_NOT_RUN_COMPLETION",
+  "dispatch_review_sha256": "95b86b005d9980d93a578515c3b9ae18baa7db15a22fd21f3283415bc556fcce",
+  "github_secret_status": "SET_ONCE",
+  "limits": {
+    "aws_credentials_persisted": false,
+    "no_retry_on_uncertain_dispatch": true,
+    "stage_budget_check_seconds": 240,
+    "url_expires_seconds": 900,
+    "url_max_age_seconds": 300,
+    "url_or_signature_persisted": false
+  },
+  "local_checkout": {
+    "branch": "codex/lambda-granular-v3-r10",
+    "head_sha": "1d536ceea9e9ee15bc36b86034cb3eaa6201d447"
+  },
+  "monotonic_clock": {
+    "domain": "process_local_only",
+    "implementation": "mach_absolute_time()"
+  },
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca"
+  },
+  "published": {
+    "branch_head_sha": "1d536ceea9e9ee15bc36b86034cb3eaa6201d447",
+    "bytes_verified": true,
+    "dispatch_review_readback": "LOCAL_SHA_PINNED_REVIEW",
+    "final_head_check_sha": "1d536ceea9e9ee15bc36b86034cb3eaa6201d447",
+    "readback_review_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+    "workflow_sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+  },
+  "readback_review_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "s3_head": {
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "http_status": 200,
+    "request_id": "XDEJM0E6XZHF24HK",
+    "version_id": null
+  },
+  "schema": "vm-v1-capability-dispatch-execution-v1",
+  "started_monotonic_ns": 190095068957291,
+  "started_utc": "2026-11-07T08:36:43.353375+00:00",
+  "status": "DISPATCH_REQUEST_ACCEPTED",
+  "steps": {
+    "aws_identity": "VERIFIED",
+    "local_identity": "VERIFIED",
+    "published_files": "EXACT_BYTES_VERIFIED",
+    "s3_head": "EXPECTED_OWNER_SIZE_ETAG_VERIFIED",
+    "secret_set": "SET_ONCE"
+  },
+  "workflow_id": 408424526,
+  "workflow_run_completion_verified": false
+}

@@ -1,0 +1,98 @@
+{
+  "aws": {
+    "account_id": "356764711652",
+    "expected_bucket_owner": "356764711652",
+    "max_attempts_per_call": 1,
+    "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1",
+    "sdk_versions": {
+      "boto3": "1.43.103",
+      "botocore": "1.43.103"
+    }
+  },
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "limits": {
+    "aws_connect_timeout_seconds": 10,
+    "aws_read_timeout_seconds": 30,
+    "aws_secret_values_printed_or_persisted": false,
+    "delete": false,
+    "get_object": false,
+    "github_call_timeout_seconds": 20,
+    "github_read_calls_max": 4,
+    "head_only": true,
+    "lambda_invocation": false,
+    "local_archive_read_or_written": false,
+    "no_retry_on_uncertain_dispatch": true,
+    "presign_operations_max": 1,
+    "put": false,
+    "qualification_claim": false,
+    "reserve_access": false,
+    "s3_head_calls_max": 1,
+    "secret_set_attempts_max": 1,
+    "stage_budget_check_seconds": 240,
+    "sts_calls_max": 1,
+    "url_printed_or_persisted": false,
+    "workflow_dispatch_attempts_max": 1
+  },
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "put_checksum_sha256": "qsbTCAMNv9HyU1+59tplUY1hE2Ywcw7BLg9MMF5Wqco=",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca",
+    "version_id": null
+  },
+  "presigned_get": {
+    "addressing_style": "virtual",
+    "expires_seconds": 900,
+    "host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "maximum_age_at_dispatch_seconds": 300,
+    "method": "GET",
+    "required_signed_headers": [
+      "host",
+      "if-match",
+      "x-amz-expected-bucket-owner"
+    ],
+    "response_content_encoding": "identity"
+  },
+  "readback": {
+    "manifest": {
+      "bytes": 5153,
+      "path": "Q/hosted-vm-v1-readback-v1/candidate-manifest-v1.json",
+      "sha256": "247e07d358bef6df8f59bddf41d65969218b60de62d72c5090b7791860358243"
+    },
+    "readback_review": {
+      "bytes": 5723,
+      "path": "Q/hosted-vm-v1-readback-v1/root-review-v1.json",
+      "sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e"
+    },
+    "registered_workflow": {
+      "bytes": 2687,
+      "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+      "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+    },
+    "root_review_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+    "secret_name": "VM_V1_PRESIGNED_GET_URL",
+    "workflow_candidate_body": {
+      "bytes": 2687,
+      "path": "Q/hosted-vm-v1-readback-v1/workflow_hosted_vm_v1_readback_candidate.yml",
+      "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+    }
+  },
+  "recovery_note": "This script may set the repository Actions secret with gh secret set using stdin, then issue at most one workflow_dispatch request. A timeout or ambiguous dispatch response is recorded as UNKNOWN and is never retried.",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "review_handling": "The dispatch review is an exact local SHA-pinned authorization; it includes the already-published head and is not required to exist at that head. The published workflow and readback review are verified as exact remote bytes.",
+  "schema": "vm-v1-capability-dispatch-plan-v1",
+  "schema_version": 1,
+  "scope": {
+    "readback_campaign_qualification": false,
+    "single_manual_dispatch_only": true,
+    "workflow_dispatch_input": "root_review_sha256"
+  },
+  "status": "CANDIDATE_REQUIRES_ROOT_REVIEW_NOT_AUTHORIZED",
+  "workflow_id": 408424526
+}

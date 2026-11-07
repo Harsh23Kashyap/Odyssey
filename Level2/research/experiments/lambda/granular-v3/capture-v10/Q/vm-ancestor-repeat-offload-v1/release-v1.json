@@ -1,0 +1,45 @@
+{
+  "after_free_bytes": 52588511232,
+  "archive": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1481913275,
+    "etag": "\"8199ce0d9588786e84e4c8537bd42f0c\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/archive.tar.gz",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+    "version_id": null
+  },
+  "before_free_bytes": 50880872448,
+  "created_utc": "2026-11-07T08:53:01.356820+00:00",
+  "current_provider_identity_verified": true,
+  "files": [
+    {
+      "bytes": 1086193664,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "sha256": "db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb",
+      "sidecar": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2.remote-cache.json",
+      "source_now_absent": true
+    },
+    {
+      "bytes": 621284352,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "sidecar": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img.remote-cache.json",
+      "source_now_absent": true
+    }
+  ],
+  "floor_pass": true,
+  "fresh_full_get": false,
+  "identity_ref": {
+    "path": "Q/vm-ancestor-repeat-offload-v1/identity-v1.json",
+    "sha256": "71ae97e08081ad8227326c0776212538c02afd907124d7730e4e7939730488f8"
+  },
+  "lambda_invoked": false,
+  "no_open_handles": true,
+  "observed_free_increase_bytes": 1707638784,
+  "prior_full_get_and_tar_members_verified": true,
+  "remote_deleted": false,
+  "restore_required_before_vm_use": true,
+  "schema": "repeat-vm-ancestor-bounded-cache-release-v1",
+  "status": "TWO_PREVIOUSLY_VERIFIED_VM_ANCESTOR_CACHES_RELEASED",
+  "stop_floor_bytes": 51539607552
+}

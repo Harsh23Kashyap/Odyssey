@@ -1,0 +1,90 @@
+{
+  "authorization": {
+    "aws_identity_and_head": true,
+    "campaign_qualification": false,
+    "delete": false,
+    "get_object": false,
+    "lambda_invocation": false,
+    "local_archive_write": false,
+    "put": false,
+    "reserve_access": false,
+    "retry_uncertain_dispatch": false,
+    "set_repository_secret": true,
+    "single_manual_dispatch": true
+  },
+  "branch": "codex/lambda-granular-v3-r10",
+  "created_utc": "2026-11-07T08:34:44.222994+00:00",
+  "dispatch_review_storage": "LOCAL_SHA_PINNED_NOT_REMOTE_READ",
+  "failed_pre_network_action": "f9c7aa5378144d4db6cbd4aab74bd212",
+  "limits": {
+    "github_read_calls_max": 4,
+    "presign_operations_max": 1,
+    "s3_head_calls_max": 1,
+    "secret_set_attempts_max": 1,
+    "stage_budget_check_seconds": 240,
+    "sts_calls_max": 1,
+    "url_expires_seconds": 900,
+    "url_max_age_at_dispatch_seconds": 300,
+    "url_or_signature_persisted": false,
+    "workflow_dispatch_attempts_max": 1
+  },
+  "published_head_sha": "1d536ceea9e9ee15bc36b86034cb3eaa6201d447",
+  "readback_review_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "review_basis": "Exact final source with corrected stdin and no circular publication requirement; additional final URL age check and STS metadata check reviewed. Earlier execution refused script pin before STARTED/network. Review v1 is retained unchanged. Only review path constant is versioned; actual GET worker workflow remains published unchanged.",
+  "review_revision": 2,
+  "reviewed_files": {
+    "manifest": {
+      "bytes": 5153,
+      "path": "Q/hosted-vm-v1-readback-v1/candidate-manifest-v1.json",
+      "sha256": "247e07d358bef6df8f59bddf41d65969218b60de62d72c5090b7791860358243"
+    },
+    "plan": {
+      "bytes": 3948,
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/dispatch-plan-v1.json",
+      "sha256": "b11fc0b4b832b9c88616711af4f6a865ae4d37e1c02b1bb6b90275713be853e5"
+    },
+    "readback_review": {
+      "bytes": 5723,
+      "path": "Q/hosted-vm-v1-readback-v1/root-review-v1.json",
+      "sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e"
+    },
+    "script": {
+      "bytes": 34443,
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/generate_and_dispatch_vm_v1_v1.py",
+      "sha256": "bda0af650239a2b1bb9ff4a59e3b46807f89513326786d4f316acf21eace9f69"
+    },
+    "tests": {
+      "bytes": 5331,
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/test_generate_and_dispatch_vm_v1.py",
+      "sha256": "c2055617a45f0fa8f88bdff04fcf332e0711baaedbb562fdb85a75271d165987"
+    },
+    "workflow": {
+      "bytes": 2687,
+      "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+      "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+    },
+    "workflow_candidate_body": {
+      "bytes": 2687,
+      "path": "Q/hosted-vm-v1-readback-v1/workflow_hosted_vm_v1_readback_candidate.yml",
+      "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+    }
+  },
+  "root_test_action": "93b860fe0a0a49af9e725e3b0b9a43b0",
+  "schema": "vm-v1-capability-dispatch-root-review-v1",
+  "schema_version": 1,
+  "status": "ROOT_APPROVED_SINGLE_CAPABILITY_AND_DISPATCH",
+  "supersedes_review_sha256": "9eeb682fdc549fdaa72b637fc5016da8751450d4e2983fbec71cc5df16cd0bb2",
+  "usage_forecast": {
+    "account_bill_claim": false,
+    "github_job_max_minutes": 30,
+    "host_get_max": 2,
+    "host_payload_bytes_max": 2212117732,
+    "planned_head": 1,
+    "planned_sts": 1,
+    "request_and_egress_upper_scenario_usd": 0.18541888633669137,
+    "source_path": "evidence/budget/launch-forecast.json",
+    "source_sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "workflow_id": 408424526
+}

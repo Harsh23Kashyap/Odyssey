@@ -1,0 +1,41 @@
+{
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "counts": {
+    "dispatch_attempts": 0,
+    "github_reads": 0,
+    "presign_operations": 0,
+    "s3_head_calls": 0,
+    "secret_set_attempts": 0,
+    "sts_calls": 0
+  },
+  "dispatch_review_sha256": "dec7789d3eacd12fd0d1a7c9d80475c94d85fc95ca4d7f62c522723d4a9441bf",
+  "limits": {
+    "aws_credentials_persisted": false,
+    "no_retry_on_uncertain_dispatch": true,
+    "stage_budget_check_seconds": 240,
+    "url_expires_seconds": 900,
+    "url_max_age_seconds": 300,
+    "url_or_signature_persisted": false
+  },
+  "monotonic_clock": {
+    "domain": "process_local_only",
+    "implementation": "mach_absolute_time()"
+  },
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca"
+  },
+  "readback_review_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+  "repository": "Harsh23Kashyap/Odyssey",
+  "schema": "vm-v1-capability-dispatch-execution-v1",
+  "started_monotonic_ns": 189998808707958,
+  "started_utc": "2026-11-07T08:35:07.016506+00:00",
+  "status": "STARTED",
+  "workflow_id": 408424526
+}

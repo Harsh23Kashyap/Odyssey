@@ -1,0 +1,85 @@
+{
+  "aws_credentials_used": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "candidate_manifest_sha256": "247e07d358bef6df8f59bddf41d65969218b60de62d72c5090b7791860358243",
+  "get_only": true,
+  "max_get_attempts": 2,
+  "monotonic_clock": {
+    "domain": "process_local_only",
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "resolution_seconds": 1e-09
+  },
+  "network_calls": 0,
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca",
+    "version_id": null
+  },
+  "preflight_utc": "2026-11-07T08:36:59.150386+00:00",
+  "presigned_url_secret_read": false,
+  "prior_execution": {
+    "failure_type": "ConnectionClosedError",
+    "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000",
+    "prior_get_attempts": 12,
+    "prior_get_successes": 8,
+    "prior_get_verified_bytes": 67108864,
+    "prior_head_attempts": 0,
+    "prior_lambda_invocations": 0,
+    "prior_network_calls_attempted": 14,
+    "prior_put_attempts": 1,
+    "prior_put_http_status": 200,
+    "prior_put_request_id": "FM21MEY9ZMMX6MMG",
+    "prior_put_result_received": 1,
+    "prior_range_request_ids": [
+      "P006JZRCYSJ5ZB7R",
+      "P00A5D4BWFANCCBD",
+      "P007P457YW4VMCSK",
+      "P007CGV2TGAT6AVR",
+      "CR48X0446G0TXZG9",
+      "BQ5F90KNAFQ1ZNBV",
+      "BQ574B243BJ6HKAJ",
+      "BQ598BAQNJTQA6YW"
+    ],
+    "progress": {
+      "bytes": 6323,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/progress.json",
+      "sha256": "dbcae49915674e4cefb6092254e63eb76f5c8bff6a503e8cc7266120acbf508f"
+    },
+    "started": {
+      "bytes": 1369,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/STARTED.json",
+      "sha256": "92f173e1197e6de8cd0a11da26776d2590c6cb16749c4baa4b886601b91519f4"
+    },
+    "status": "FAILED",
+    "terminal": {
+      "bytes": 6419,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/terminal.json",
+      "sha256": "b12ffc1ce850705e6188fec67dea639afce7bda147427ec87e4cc76c3202f59f"
+    }
+  },
+  "review_sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e",
+  "review_status": "ROOT_APPROVED_HOSTED_VM_V1_READBACK",
+  "runner": {
+    "event_name": "workflow_dispatch",
+    "head_commit_age_seconds": 979,
+    "head_commit_timestamp_utc": "2026-11-07T08:20:40+00:00",
+    "head_sha": "1d536ceea9e9ee15bc36b86034cb3eaa6201d447",
+    "ref": "refs/heads/codex/lambda-granular-v3-r10",
+    "repository": "Harsh23Kashyap/Odyssey",
+    "run_attempt": "1",
+    "run_id": "42356234829",
+    "workflow_id": 408424526,
+    "workflow_ref": "Harsh23Kashyap/Odyssey/.github/workflows/edinburgh-granular-v3-native-package-retention.yml@refs/heads/codex/lambda-granular-v3-r10"
+  },
+  "schema": "hosted-vm-v1-readback-preflight-v1",
+  "script_sha256": "fef42f6717a3a3ef2fbb066d64e7497d3bcd23aaae471c1c13e57d60b806ec9e",
+  "started_utc": "2026-11-07T08:36:59.108988+00:00",
+  "status": "PREFLIGHT_PASSED",
+  "url_or_signature_persisted": false,
+  "workflow_sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+}

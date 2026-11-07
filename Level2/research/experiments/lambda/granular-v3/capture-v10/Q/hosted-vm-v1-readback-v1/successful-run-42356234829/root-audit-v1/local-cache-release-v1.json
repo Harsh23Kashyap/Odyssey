@@ -1,0 +1,15 @@
+{
+  "after_free_bytes": 50876944384,
+  "before_free_bytes": 49770512384,
+  "created_utc": "2026-11-07T08:40:55.447865+00:00",
+  "floor_pass": false,
+  "lambda_invoked": false,
+  "observed_free_increase_bytes": 1106432000,
+  "released_logical_bytes": 1106058866,
+  "remote_delete": false,
+  "schema": "vm-v1-bounded-cache-release-v1",
+  "sidecar_path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz.remote-cache.json",
+  "source_path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz",
+  "status": "LOCAL_CACHE_RELEASED_REMOTE_RAW_AND_PROOF_RETAINED",
+  "stop_floor_bytes": 51539607552
+}

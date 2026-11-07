@@ -1,0 +1,22 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 17794,
+  "created_utc": "2026-11-07T08:40:11.795613+00:00",
+  "etag": "\"a3c3d86daabdfe66754dc1784e48a660\"",
+  "full_readback_bytes": 17794,
+  "full_readback_sha256": "17dc65a5f0bbb1eca4ea461844d3a436cebaf15cbad8bdc98cdcaf8e723b9c12",
+  "get_request_id": "5ZHE6X9TBG4AHDP1",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-proof-v1/17dc65a5f0bbb1eca4ea461844d3a436cebaf15cbad8bdc98cdcaf8e723b9c12/control-bundle-v1.tar.gz",
+  "lambda_invoked": false,
+  "local_bundle_path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/control-bundle-v1.tar.gz",
+  "planned_calls": {
+    "get": 1,
+    "put": 1,
+    "sts": 1
+  },
+  "put_request_id": "8MTC43ZENZ5F74XK",
+  "schema": "archive-readback-proof-bundle-s3-v1",
+  "sha256": "17dc65a5f0bbb1eca4ea461844d3a436cebaf15cbad8bdc98cdcaf8e723b9c12",
+  "status": "FULL_S3_PROOF_BUNDLE_GET_VERIFIED",
+  "version_id": null
+}

@@ -1,0 +1,108 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "created_utc": "2026-11-07T08:39:16.552581+00:00",
+  "final_sha_field": "full_readback.sha256; attempts.sha256",
+  "head_sha": "1d536ceea9e9ee15bc36b86034cb3eaa6201d447",
+  "lambda_invoked": false,
+  "legacy_progress_note": "attempts.prefix_sha256 is the last periodic prefix snapshot and is not the final whole-body hash; full_readback and attempts.sha256 are authoritative",
+  "local_cache_release_eligible": true,
+  "new_hosted_get_attempts": 1,
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-historical-failed-archive-v1/aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca/vm-cache-blocks-v1.tar.gz",
+    "object_id": "vm-v1",
+    "path": "evidence/qualification/vm-cache-block-archive-v1/vm-cache-blocks-v1.tar.gz",
+    "put_checksum_sha256": "qsbTCAMNv9HyU1+59tplUY1hE2Ywcw7BLg9MMF5Wqco=",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca",
+    "version_id": null
+  },
+  "official_metadata_ref": {
+    "bytes": 15498,
+    "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/official-metadata-v1.json",
+    "sha256": "eba45e5ac5adc2a7bfb82757aa142bd69d9b09bd097d81091445ee9fab230857"
+  },
+  "original_put_repeated": false,
+  "prior_failed_execution": {
+    "failure_type": "ConnectionClosedError",
+    "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000",
+    "prior_get_attempts": 12,
+    "prior_get_successes": 8,
+    "prior_get_verified_bytes": 67108864,
+    "prior_head_attempts": 0,
+    "prior_lambda_invocations": 0,
+    "prior_network_calls_attempted": 14,
+    "prior_put_attempts": 1,
+    "prior_put_http_status": 200,
+    "prior_put_request_id": "FM21MEY9ZMMX6MMG",
+    "prior_put_result_received": 1,
+    "prior_range_request_ids": [
+      "P006JZRCYSJ5ZB7R",
+      "P00A5D4BWFANCCBD",
+      "P007P457YW4VMCSK",
+      "P007CGV2TGAT6AVR",
+      "CR48X0446G0TXZG9",
+      "BQ5F90KNAFQ1ZNBV",
+      "BQ574B243BJ6HKAJ",
+      "BQ598BAQNJTQA6YW"
+    ],
+    "progress": {
+      "bytes": 6323,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/progress.json",
+      "sha256": "dbcae49915674e4cefb6092254e63eb76f5c8bff6a503e8cc7266120acbf508f"
+    },
+    "started": {
+      "bytes": 1369,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/STARTED.json",
+      "sha256": "92f173e1197e6de8cd0a11da26776d2590c6cb16749c4baa4b886601b91519f4"
+    },
+    "status": "FAILED",
+    "terminal": {
+      "bytes": 6419,
+      "path": "Q/storage-recovery-readonly-v1/vm-v1-ranged-candidate-v2/execution-v2/1794033103439748000/terminal.json",
+      "sha256": "b12ffc1ce850705e6188fec67dea639afce7bda147427ec87e4cc76c3202f59f"
+    }
+  },
+  "proof_files": [
+    {
+      "bytes": 4409,
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/STARTED.json",
+      "sha256": "4c87ba5850a9c58f9fa4af492a6b570a96119eaf0eb9476163f0790842e7a691"
+    },
+    {
+      "bytes": 3607,
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/preflight.json",
+      "sha256": "1422c74504d2bcca80b773e4fe294a2866c9f948f99ebd7fb23741a4dc2054d3"
+    },
+    {
+      "bytes": 5734,
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/progress.json",
+      "sha256": "6efd4bbfcdb5102683af2facc12c8c6bbd09653d612221858e96c62057bdee59"
+    },
+    {
+      "bytes": 5734,
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/terminal.json",
+      "sha256": "6efd4bbfcdb5102683af2facc12c8c6bbd09653d612221858e96c62057bdee59"
+    }
+  ],
+  "readback": {
+    "attempt_number": 1,
+    "bytes": 1106058866,
+    "etag": "\"747fe0d080fba2d13abf891e18175979\"",
+    "http_status": 200,
+    "request_id": "J4PP0XDYPYMJ3ACD",
+    "sha256": "aac6d308030dbfd1f2535fb9f6da65518d61136630730ec12e0f4c305e56a9ca",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "root_review_ref": {
+    "bytes": 5723,
+    "path": "Q/hosted-vm-v1-readback-v1/root-review-v1.json",
+    "sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e"
+  },
+  "run_id": 42356234829,
+  "schema": "exact-vm-v1-remote-closure-root-audit-v1",
+  "status": "FULL_REMOTE_SHA256_AND_LOCAL_SOURCE_VERIFIED"
+}

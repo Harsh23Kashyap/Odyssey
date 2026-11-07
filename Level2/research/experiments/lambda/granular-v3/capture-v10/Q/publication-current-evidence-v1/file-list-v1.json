@@ -1,0 +1,221 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-v10",
+  "created_utc": "2026-11-07",
+  "excluded_large_artifacts": [
+    "T7 raw artifact bodies/ZIP (10,013,526 bytes)",
+    "T7 additional raw artifact (~77 MB)",
+    "VM-v1 raw archive (1,106,058,866 bytes; remote-only after verified cache release)"
+  ],
+  "file_count": 33,
+  "files": [
+    {
+      "bytes": 48600,
+      "kind": "t7_audit_source",
+      "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/audit_t7_raw_artifact_v4.py",
+      "sha256": "4e097dec51c120118deea60eab307158ad93811616b18548692d3c6dd76911cf"
+    },
+    {
+      "bytes": 31094,
+      "kind": "t7_local_functional_audit_proof",
+      "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json",
+      "sha256": "5e1bd9894dae32f5ece5ee48d61c985fc0741c83f9d68604750e2f4d172b1b69"
+    },
+    {
+      "bytes": 8984,
+      "kind": "t7_audited_member_index",
+      "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/members-v1.json",
+      "sha256": "c57d4d6137442e6737ef7440410fce9a21b368513c97ce87850cf26c5b063a93"
+    },
+    {
+      "bytes": 9680,
+      "kind": "t7_official_artifact_manifest",
+      "path": "Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-bootstrap-witness-v7-42355289677/container-results/verified-s3-artifacts.json",
+      "sha256": "48537032306a30fd3109fc9bfab8738649f051f450661efb8361b0bd07cd08e8"
+    },
+    {
+      "bytes": 7197,
+      "kind": "real_parquet_page_example",
+      "path": "Q/meeting-t7-parquet-page-example-v1/example-v1.json",
+      "sha256": "2aba027e8474a76f7f9105f299c0ae9b45983e82ef047e2beb6d99579ef6b7cd"
+    },
+    {
+      "bytes": 1328,
+      "kind": "parquet_example_source_binding",
+      "path": "Q/meeting-t7-parquet-page-example-v1/source-binding-v1.json",
+      "sha256": "503af2d0f8d9cc06a203279c9587406af7cb259d9c9569359da2ed5fdc59ba96"
+    },
+    {
+      "bytes": 5723,
+      "kind": "vm_readback_root_review",
+      "path": "Q/hosted-vm-v1-readback-v1/root-review-v1.json",
+      "sha256": "a8e3d061568fb54788da8287348c5221fedcea9213fe955cbe0f8594a0e05d6e"
+    },
+    {
+      "bytes": 4409,
+      "kind": "vm_readback_started",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/STARTED.json",
+      "sha256": "4c87ba5850a9c58f9fa4af492a6b570a96119eaf0eb9476163f0790842e7a691"
+    },
+    {
+      "bytes": 3607,
+      "kind": "vm_readback_preflight",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/preflight.json",
+      "sha256": "1422c74504d2bcca80b773e4fe294a2866c9f948f99ebd7fb23741a4dc2054d3"
+    },
+    {
+      "bytes": 5734,
+      "kind": "vm_readback_progress",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/progress.json",
+      "sha256": "6efd4bbfcdb5102683af2facc12c8c6bbd09653d612221858e96c62057bdee59"
+    },
+    {
+      "bytes": 5734,
+      "kind": "vm_readback_terminal",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/artifact/terminal.json",
+      "sha256": "6efd4bbfcdb5102683af2facc12c8c6bbd09653d612221858e96c62057bdee59"
+    },
+    {
+      "bytes": 4533,
+      "kind": "vm_readback_independent_root_proof",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/proof-v1.json",
+      "sha256": "063565123f8716a7d2e78e577c9f51c09691256f2b2b77762d0ff1414f605a80"
+    },
+    {
+      "bytes": 986,
+      "kind": "vm_control_bundle_full_s3_get_receipt",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/control-bundle-s3-v1.json",
+      "sha256": "99ea0a310f65273dc34e8a1f99265c184efb7f0fa2b8188e17dccc18152f7a5c"
+    },
+    {
+      "bytes": 17794,
+      "kind": "vm_control_bundle_bytes",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/control-bundle-v1.tar.gz",
+      "sha256": "17dc65a5f0bbb1eca4ea461844d3a436cebaf15cbad8bdc98cdcaf8e723b9c12"
+    },
+    {
+      "bytes": 645,
+      "kind": "vm_local_cache_release_receipt",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/local-cache-release-v1.json",
+      "sha256": "1493b0ec46cf4a559b6ec410a0f0cf7684c45b8b54b678b65506c6b0d4a245dc"
+    },
+    {
+      "bytes": 15498,
+      "kind": "vm_official_metadata",
+      "path": "Q/hosted-vm-v1-readback-v1/successful-run-42356234829/root-audit-v1/official-metadata-v1.json",
+      "sha256": "eba45e5ac5adc2a7bfb82757aa142bd69d9b09bd097d81091445ee9fab230857"
+    },
+    {
+      "bytes": 33871,
+      "kind": "launcher_exact_source_reviewed_epoch1",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/archived-review-epoch1.py",
+      "sha256": "55c21a999ab0edc9c50385b28ba87b98d071ed84bd0fccd1d23aa2e21a48a87b"
+    },
+    {
+      "bytes": 34480,
+      "kind": "launcher_current_source",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/generate_and_dispatch_vm_v1_v1.py",
+      "sha256": "94d1bde53e0406eef5fc88d2ebf6e8686012a550b483bb85e52cd5b3cee9dd2d"
+    },
+    {
+      "bytes": 3948,
+      "kind": "launcher_dispatch_plan",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/dispatch-plan-v1.json",
+      "sha256": "b11fc0b4b832b9c88616711af4f6a865ae4d37e1c02b1bb6b90275713be853e5"
+    },
+    {
+      "bytes": 3686,
+      "kind": "launcher_root_review_epoch1",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/root-dispatch-review-v1.json",
+      "sha256": "9eeb682fdc549fdaa72b637fc5016da8751450d4e2983fbec71cc5df16cd0bb2"
+    },
+    {
+      "bytes": 3836,
+      "kind": "launcher_root_review_epoch2",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/root-dispatch-review-v2.json",
+      "sha256": "dec7789d3eacd12fd0d1a7c9d80475c94d85fc95ca4d7f62c522723d4a9441bf"
+    },
+    {
+      "bytes": 3808,
+      "kind": "launcher_root_review_epoch3",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/root-dispatch-review-v3.json",
+      "sha256": "95b86b005d9980d93a578515c3b9ae18baa7db15a22fd21f3283415bc556fcce"
+    },
+    {
+      "bytes": 6160,
+      "kind": "launcher_current_tests",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/test_generate_and_dispatch_vm_v1.py",
+      "sha256": "5fd1e2e7532dacc9d5d1ded88c275d8a397d80238665bf1aa1404caade76b8a6"
+    },
+    {
+      "bytes": 5331,
+      "kind": "launcher_prior_test_epoch",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/tests-before-review-v3.py",
+      "sha256": "c2055617a45f0fa8f88bdff04fcf332e0711baaedbb562fdb85a75271d165987"
+    },
+    {
+      "bytes": 1548,
+      "kind": "launcher_attempt1_started",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/execution-v1/1794040506914568000/STARTED.json",
+      "sha256": "034df62ac7c6520c292276e7b771c54157ec66d738fe76974a2e625230038e03"
+    },
+    {
+      "bytes": 1914,
+      "kind": "launcher_attempt1_progress",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/execution-v1/1794040506914568000/progress.json",
+      "sha256": "5ad8c635918c3afa25cd5192f8972e48832af8dbf8c3b9fa62b614596fab35dd"
+    },
+    {
+      "bytes": 1914,
+      "kind": "launcher_attempt1_terminal",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/execution-v1/1794040506914568000/terminal.json",
+      "sha256": "5ad8c635918c3afa25cd5192f8972e48832af8dbf8c3b9fa62b614596fab35dd"
+    },
+    {
+      "bytes": 1548,
+      "kind": "launcher_attempt2_started",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/execution-v1/1794040603223109000/STARTED.json",
+      "sha256": "75d1884d1a6cfeb9193aa0c96a65387acaa52f2a078eeff2b74d08e04647257a"
+    },
+    {
+      "bytes": 3919,
+      "kind": "launcher_attempt2_progress",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/execution-v1/1794040603223109000/progress.json",
+      "sha256": "d9501b1548d54301d7c1fd004dd7a12df35d104b56b717751a381a30f53e7d9e"
+    },
+    {
+      "bytes": 3919,
+      "kind": "launcher_attempt2_terminal",
+      "path": "Q/hosted-vm-v1-readback-v1/capability-dispatch-v1/execution-v1/1794040603223109000/terminal.json",
+      "sha256": "d9501b1548d54301d7c1fd004dd7a12df35d104b56b717751a381a30f53e7d9e"
+    },
+    {
+      "bytes": 2922,
+      "kind": "vm_ancestor_repeat_identity",
+      "path": "Q/vm-ancestor-repeat-offload-v1/identity-v1.json",
+      "sha256": "71ae97e08081ad8227326c0776212538c02afd907124d7730e4e7939730488f8"
+    },
+    {
+      "bytes": 2171,
+      "kind": "vm_ancestor_repeat_archive_index",
+      "path": "Q/vm-ancestor-repeat-offload-v1/archive-index.json",
+      "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+    },
+    {
+      "bytes": 2083,
+      "kind": "vm_ancestor_repeat_release_receipt",
+      "path": "Q/vm-ancestor-repeat-offload-v1/release-v1.json",
+      "sha256": "eb3b57a1346d3b0023a8217ee110c04a3397d606b3bbd7b3087f737e7fb72d8c"
+    }
+  ],
+  "listed_bytes": 288604,
+  "purpose": "Scoped publication inventory for T7 proof/example, VM-v1 remote readback, launcher review epochs, and repeat VM ancestor identity/release.",
+  "schema_version": "compact-publication-file-list-v1",
+  "scope_notes": [
+    "T7 semantic audit is local functional evidence only; no qualification or admission claim.",
+    "The 77 MB T7 raw artifact and 10,013,526-byte raw T7 artifact ZIP bodies are excluded.",
+    "The 1,106,058,866-byte VM-v1 local archive was released after independent full S3 readback; its raw bytes are absent locally. The readback and cache-release receipts are included.",
+    "The repeat VM ancestor identity uses a prior full archive proof; fresh full GET is false and restore is required before VM use.",
+    "No reserve, credentials, signed URLs, or unrelated files are included.",
+    "Credential-pattern scan covered selected text files and small control bundle members; no credential-like patterns were found."
+  ]
+}
