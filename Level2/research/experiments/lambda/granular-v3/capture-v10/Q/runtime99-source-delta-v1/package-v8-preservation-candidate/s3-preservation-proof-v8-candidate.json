@@ -1,0 +1,797 @@
+{
+  "archive_ref": {
+    "bytes": 105896037,
+    "path": "Q/runtime99-source-delta-v1/package-v8-candidate/runtime99-source-delta-v8-candidate.tar.gz",
+    "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+  },
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "caller": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh",
+    "host_id": null,
+    "http_status": 200,
+    "request_id": "ed62e224-8361-4feb-acd3-2b3d2d53bd02",
+    "user_id": "AIDAVGEGVPLSK7JE5XEG7"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "completed_utc": "2026-11-07T18:49:01.542585+00:00",
+  "cost_bound_usd": 0.05,
+  "cost_forecast_ref": {
+    "bytes": 2603,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/cost-forecast-v1.json",
+    "sha256": "065f59d3854f5c2382623a5350187692b8a7967fa7ad29266e8a3dcf7ccd853f"
+  },
+  "deployment_authorized": false,
+  "descriptor_ref": {
+    "bytes": 1109,
+    "path": "Q/runtime99-source-delta-v1/package-v8-candidate/descriptor-v8-candidate.json",
+    "sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632"
+  },
+  "dispatch_authorized": false,
+  "expected_account": "356764711652",
+  "expected_principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "full_qualification_claim": false,
+  "history": [
+    {
+      "details": {
+        "archive_ref": {
+          "bytes": 105896037,
+          "path": "Q/runtime99-source-delta-v1/package-v8-candidate/runtime99-source-delta-v8-candidate.tar.gz",
+          "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+        },
+        "member_count": 102,
+        "object_count": 6,
+        "raw_bytes": 185957174
+      },
+      "monotonic_ns": 12666,
+      "stage": "STARTED",
+      "utc": "2026-11-07T18:42:22.935518+00:00"
+    },
+    {
+      "details": {
+        "expected_account": "356764711652",
+        "expected_arn": "arn:aws:iam::356764711652:user/harsh"
+      },
+      "monotonic_ns": 182325041,
+      "stage": "CALLER_LOOKUP_STARTED",
+      "utc": "2026-11-07T18:42:23.117825+00:00"
+    },
+    {
+      "details": {
+        "account": "356764711652",
+        "arn": "arn:aws:iam::356764711652:user/harsh",
+        "host_id": null,
+        "http_status": 200,
+        "request_id": "ed62e224-8361-4feb-acd3-2b3d2d53bd02",
+        "user_id": "AIDAVGEGVPLSK7JE5XEG7"
+      },
+      "monotonic_ns": 2146506333,
+      "stage": "CALLER_IDENTITY_OBSERVED",
+      "utc": "2026-11-07T18:42:25.082005+00:00"
+    },
+    {
+      "details": {
+        "account": "356764711652",
+        "arn": "arn:aws:iam::356764711652:user/harsh"
+      },
+      "monotonic_ns": 2147871875,
+      "stage": "CALLER_VERIFIED",
+      "utc": "2026-11-07T18:42:25.083379+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "runtime99-source-delta-v8-candidate.tar.gz"
+      },
+      "monotonic_ns": 2170565500,
+      "stage": "HEAD_STARTED",
+      "utc": "2026-11-07T18:42:25.106078+00:00"
+    },
+    {
+      "details": {
+        "error_code": "404",
+        "http_status": 404,
+        "object_name": "runtime99-source-delta-v8-candidate.tar.gz",
+        "request_id": "17VT56CJ50FWZN0K"
+      },
+      "monotonic_ns": 3005972083,
+      "stage": "HEAD_NOT_FOUND",
+      "utc": "2026-11-07T18:42:25.941462+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "runtime99-source-delta-v8-candidate.tar.gz"
+      },
+      "monotonic_ns": 3008215625,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-07T18:42:25.943721+00:00"
+    },
+    {
+      "details": {
+        "checksum_sha256": "+bGiYU5XojdWSP3862A6hy3Oqk1JFi5IhdA9okqiNaA=",
+        "etag": "\"52a4d3720ca887de443223578c42437e\"",
+        "host_id": "T83TLY1Gsn5oRjSBVkXxy27IwdfUl6NG4r3Armt739IzvM+K19Odq1FcOEOTEhDMTj+jx7AFNQ23d89QAicXQyaT+HlZm+kt",
+        "http_status": 200,
+        "object_name": "runtime99-source-delta-v8-candidate.tar.gz",
+        "request_id": "RENMN499K4M27YR6",
+        "version_id": null
+      },
+      "monotonic_ns": 28726717708,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-07T18:42:51.662222+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "runtime99-source-delta-v8-candidate.tar.gz"
+      },
+      "monotonic_ns": 28728288458,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-07T18:42:51.663917+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 105896037,
+        "body_sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0",
+        "etag": "\"52a4d3720ca887de443223578c42437e\"",
+        "object_name": "runtime99-source-delta-v8-candidate.tar.gz",
+        "version_id": null
+      },
+      "monotonic_ns": 392239476083,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-07T18:48:55.171130+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "manifest-v8-candidate.json"
+      },
+      "monotonic_ns": 392241526416,
+      "stage": "HEAD_STARTED",
+      "utc": "2026-11-07T18:48:55.173266+00:00"
+    },
+    {
+      "details": {
+        "error_code": "404",
+        "http_status": 404,
+        "object_name": "manifest-v8-candidate.json",
+        "request_id": "V5138GEDTENKJVZX"
+      },
+      "monotonic_ns": 392576027000,
+      "stage": "HEAD_NOT_FOUND",
+      "utc": "2026-11-07T18:48:55.507736+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "manifest-v8-candidate.json"
+      },
+      "monotonic_ns": 392577859041,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-07T18:48:55.509581+00:00"
+    },
+    {
+      "details": {
+        "checksum_sha256": "/FzIjht3sXeeShaidF/Obio0jK5Sx3/TaZfCaq9pxjI=",
+        "etag": "\"95fadd94d7c4ca30dc3233e749b58c4d\"",
+        "host_id": "kjRMEJSIW0Yj1bg+IeyLBXGcE0vp8fX4iRH2yxRMacKZkdyeno7T81ATkvsJQ7rofEMoNwHIfx0oHpwNIursNqQwGnyd2eN0",
+        "http_status": 200,
+        "object_name": "manifest-v8-candidate.json",
+        "request_id": "060BY0ZSNB45RR2Z",
+        "version_id": null
+      },
+      "monotonic_ns": 393622772625,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-07T18:48:56.554489+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "manifest-v8-candidate.json"
+      },
+      "monotonic_ns": 393625521875,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-07T18:48:56.557261+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 6060,
+        "body_sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632",
+        "etag": "\"95fadd94d7c4ca30dc3233e749b58c4d\"",
+        "object_name": "manifest-v8-candidate.json",
+        "version_id": null
+      },
+      "monotonic_ns": 393924616458,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-07T18:48:56.856347+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "local-audit-v8-candidate.json"
+      },
+      "monotonic_ns": 393927025875,
+      "stage": "HEAD_STARTED",
+      "utc": "2026-11-07T18:48:56.858771+00:00"
+    },
+    {
+      "details": {
+        "error_code": "404",
+        "http_status": 404,
+        "object_name": "local-audit-v8-candidate.json",
+        "request_id": "DC5ZHYNNM3ZAX9B8"
+      },
+      "monotonic_ns": 394183379875,
+      "stage": "HEAD_NOT_FOUND",
+      "utc": "2026-11-07T18:48:57.115108+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "local-audit-v8-candidate.json"
+      },
+      "monotonic_ns": 394185201875,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-07T18:48:57.116942+00:00"
+    },
+    {
+      "details": {
+        "checksum_sha256": "daEMR84aak+XZRQxLPW3B0whnAhV+endJRWejovG8UA=",
+        "etag": "\"c5c2848cb47ad188ebf09843c4510d65\"",
+        "host_id": "Zg35lQIgpzEa0wNIfptqKxIJ+xNrhYjAP+z7IkIQHMvuqzS9aBTH8aUqjxuhIspS5r2WfC0BNTrOYEVgsbnqKF7GcxG10r0n",
+        "http_status": 200,
+        "object_name": "local-audit-v8-candidate.json",
+        "request_id": "DC5QJ46ZEMAHA3N5",
+        "version_id": null
+      },
+      "monotonic_ns": 394681574708,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-07T18:48:57.613299+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "local-audit-v8-candidate.json"
+      },
+      "monotonic_ns": 394683565541,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-07T18:48:57.615308+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 29618,
+        "body_sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140",
+        "etag": "\"c5c2848cb47ad188ebf09843c4510d65\"",
+        "object_name": "local-audit-v8-candidate.json",
+        "version_id": null
+      },
+      "monotonic_ns": 395155826250,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-07T18:48:58.087514+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "descriptor-v8-candidate.json"
+      },
+      "monotonic_ns": 395158734208,
+      "stage": "HEAD_STARTED",
+      "utc": "2026-11-07T18:48:58.090473+00:00"
+    },
+    {
+      "details": {
+        "error_code": "404",
+        "http_status": 404,
+        "object_name": "descriptor-v8-candidate.json",
+        "request_id": "63E44SVX5XN0J54M"
+      },
+      "monotonic_ns": 395401662875,
+      "stage": "HEAD_NOT_FOUND",
+      "utc": "2026-11-07T18:48:58.333382+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "descriptor-v8-candidate.json"
+      },
+      "monotonic_ns": 395404585625,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-07T18:48:58.336330+00:00"
+    },
+    {
+      "details": {
+        "checksum_sha256": "XdJ9CZ9ynCbLxD0zCM8GcoHk7LIt1bzLHXkmwtDKtjI=",
+        "etag": "\"d490d258b8d26bf57d61f7e8491d796a\"",
+        "host_id": "kOuj8ra54VGH6qGMwFFL8T51Mo7mezGdDgObZzrjGHFPnUuFJVqmmpd4r7dcEtltRwUSJAKZNM42lXTTQxn8It7YbVETfJZG",
+        "http_status": 200,
+        "object_name": "descriptor-v8-candidate.json",
+        "request_id": "63EC74H5EDP850FR",
+        "version_id": null
+      },
+      "monotonic_ns": 395975077208,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-07T18:48:58.906830+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "descriptor-v8-candidate.json"
+      },
+      "monotonic_ns": 395975911583,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-07T18:48:58.907671+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 1109,
+        "body_sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632",
+        "etag": "\"d490d258b8d26bf57d61f7e8491d796a\"",
+        "object_name": "descriptor-v8-candidate.json",
+        "version_id": null
+      },
+      "monotonic_ns": 396223095833,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-07T18:48:59.154845+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "root-s3-preservation-review-v8.json"
+      },
+      "monotonic_ns": 396224038750,
+      "stage": "HEAD_STARTED",
+      "utc": "2026-11-07T18:48:59.155801+00:00"
+    },
+    {
+      "details": {
+        "error_code": "404",
+        "http_status": 404,
+        "object_name": "root-s3-preservation-review-v8.json",
+        "request_id": "Q5RQW868K8YQ160S"
+      },
+      "monotonic_ns": 396455042250,
+      "stage": "HEAD_NOT_FOUND",
+      "utc": "2026-11-07T18:48:59.386789+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "root-s3-preservation-review-v8.json"
+      },
+      "monotonic_ns": 396455969875,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-07T18:48:59.387729+00:00"
+    },
+    {
+      "details": {
+        "checksum_sha256": "gM7L2Nc1rYJ4M1n6N0V0NCyFdzKDvSYdLgDtZQ3T36Q=",
+        "etag": "\"7e2ac5c4ae33ea9dfcb60b3639c6b429\"",
+        "host_id": "NnWU/8NnLlO2AcmszrUL8Li/8+LquRzXqIId2SJ+6Orq5RBB2dK1Cl8NU3gOZbqLhNnlX+J9woisP5RTUY9CeGawapz5Fhf7",
+        "http_status": 200,
+        "object_name": "root-s3-preservation-review-v8.json",
+        "request_id": "Q5RX007DW0XXHY4V",
+        "version_id": null
+      },
+      "monotonic_ns": 397044127791,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-07T18:48:59.975892+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "root-s3-preservation-review-v8.json"
+      },
+      "monotonic_ns": 397045043666,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-07T18:48:59.976810+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 3940,
+        "body_sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4",
+        "etag": "\"7e2ac5c4ae33ea9dfcb60b3639c6b429\"",
+        "object_name": "root-s3-preservation-review-v8.json",
+        "version_id": null
+      },
+      "monotonic_ns": 397375404041,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-07T18:49:00.307170+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "preserve_runtime99_source_package_v8_candidate.py"
+      },
+      "monotonic_ns": 397376329500,
+      "stage": "HEAD_STARTED",
+      "utc": "2026-11-07T18:49:00.308097+00:00"
+    },
+    {
+      "details": {
+        "error_code": "404",
+        "http_status": 404,
+        "object_name": "preserve_runtime99_source_package_v8_candidate.py",
+        "request_id": "MNWAHSQVYM1BMF3E"
+      },
+      "monotonic_ns": 397607288458,
+      "stage": "HEAD_NOT_FOUND",
+      "utc": "2026-11-07T18:49:00.539055+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "preserve_runtime99_source_package_v8_candidate.py"
+      },
+      "monotonic_ns": 397608290333,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-07T18:49:00.540059+00:00"
+    },
+    {
+      "details": {
+        "checksum_sha256": "AcZlGII9aJEDO7JSGOKp94gG0AXgrsv1amie+iHghsI=",
+        "etag": "\"318216c9e27f075b09fbe1b1a51b2ccf\"",
+        "host_id": "ww2e5PDpb1VytfCxMh0BIbsskQDdUegM48I7OlPjCzlNsNXHb29+X/vKnTOGkyuM0vCYgzohLLyEWToV5dLbRHt3DDOuQhe/",
+        "http_status": 200,
+        "object_name": "preserve_runtime99_source_package_v8_candidate.py",
+        "request_id": "MNW9W1PRXE0D0494",
+        "version_id": null
+      },
+      "monotonic_ns": 398086194541,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-07T18:49:01.017963+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "object_name": "preserve_runtime99_source_package_v8_candidate.py"
+      },
+      "monotonic_ns": 398087108750,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-07T18:49:01.018879+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 49821,
+        "body_sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2",
+        "etag": "\"318216c9e27f075b09fbe1b1a51b2ccf\"",
+        "object_name": "preserve_runtime99_source_package_v8_candidate.py",
+        "version_id": null
+      },
+      "monotonic_ns": 398610045541,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-07T18:49:01.541811+00:00"
+    },
+    {
+      "details": {
+        "member_count": 102,
+        "object_count": 6,
+        "raw_bytes": 185957174
+      },
+      "monotonic_ns": 398610816666,
+      "stage": "COMPLETE",
+      "utc": "2026-11-07T18:49:01.542591+00:00"
+    }
+  ],
+  "input_manifest_ref": {
+    "bytes": 35976,
+    "path": "Q/runtime99-source-delta-v1/package-v8-inputs/root-reviewed-input-manifest-v1.json",
+    "sha256": "f34a372233d6de19aa19e258e2b58bb7a9c0fe6f5e4d01c8f3a70875b40b58b9"
+  },
+  "lambda_invoked": false,
+  "local_audit_ref": {
+    "bytes": 29618,
+    "path": "Q/runtime99-source-delta-v1/package-v8-candidate/local-audit-v8-candidate.json",
+    "sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140"
+  },
+  "manifest_ref": {
+    "bytes": 6060,
+    "path": "Q/runtime99-source-delta-v1/package-v8-candidate/manifest-v8-candidate.json",
+    "sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632"
+  },
+  "max_script_seconds": 1800,
+  "member_count": 102,
+  "monotonic_origin_ns": 226434538250000,
+  "native_artifact_count": 5,
+  "native_recompiled_by_archiver": false,
+  "object_plan": [
+    {
+      "bytes": 105896037,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/runtime99-source-delta-v8-candidate.tar.gz",
+      "object_name": "runtime99-source-delta-v8-candidate.tar.gz",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/runtime99-source-delta-v8-candidate.tar.gz",
+      "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+    },
+    {
+      "bytes": 6060,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/manifest-v8-candidate.json",
+      "object_name": "manifest-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/manifest-v8-candidate.json",
+      "sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632"
+    },
+    {
+      "bytes": 29618,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/local-audit-v8-candidate.json",
+      "object_name": "local-audit-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/local-audit-v8-candidate.json",
+      "sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140"
+    },
+    {
+      "bytes": 1109,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/descriptor-v8-candidate.json",
+      "object_name": "descriptor-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/descriptor-v8-candidate.json",
+      "sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632"
+    },
+    {
+      "bytes": 3940,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/root-s3-preservation-review-v8.json",
+      "object_name": "root-s3-preservation-review-v8.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/root-s3-preservation-review-v8.json",
+      "sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4"
+    },
+    {
+      "bytes": 49821,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/preserve_runtime99_source_package_v8_candidate.py",
+      "object_name": "preserve_runtime99_source_package_v8_candidate.py",
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/preserve_runtime99_source_package_v8_candidate.py",
+      "sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2"
+    }
+  ],
+  "objects": [
+    {
+      "archive_member_audit": {
+        "member_count": 102,
+        "raw_bytes": 185957174,
+        "status": "ALL_V8_MEMBERS_VERIFIED"
+      },
+      "bytes": 105896037,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 105896037,
+        "body_sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0",
+        "checksum_sha256": "+bGiYU5XojdWSP3862A6hy3Oqk1JFi5IhdA9okqiNaA=",
+        "content_length": 105896037,
+        "etag": "\"52a4d3720ca887de443223578c42437e\"",
+        "host_id": "o2htdPw/qc8GkJgY4ZJDgtPRY9eaYW4UWH638owKRU/3Kp7UFECRoOEnC8fTKzI0bBhcdeQoHxiG3EBfBrDeFbrL6gxQr6b1",
+        "http_status": 200,
+        "request_id": "CY9E9J6M6DV72695",
+        "version_id": null
+      },
+      "head": {
+        "error_code": "404",
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "17VT56CJ50FWZN0K"
+      },
+      "head_attempts": 1,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/runtime99-source-delta-v8-candidate.tar.gz",
+      "object_name": "runtime99-source-delta-v8-candidate.tar.gz",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/runtime99-source-delta-v8-candidate.tar.gz",
+      "put": {
+        "checksum_sha256": "+bGiYU5XojdWSP3862A6hy3Oqk1JFi5IhdA9okqiNaA=",
+        "etag": "\"52a4d3720ca887de443223578c42437e\"",
+        "host_id": "T83TLY1Gsn5oRjSBVkXxy27IwdfUl6NG4r3Armt739IzvM+K19Odq1FcOEOTEhDMTj+jx7AFNQ23d89QAicXQyaT+HlZm+kt",
+        "http_status": 200,
+        "request_id": "RENMN499K4M27YR6",
+        "version_id": null
+      },
+      "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 6060,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 6060,
+        "body_sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632",
+        "checksum_sha256": "/FzIjht3sXeeShaidF/Obio0jK5Sx3/TaZfCaq9pxjI=",
+        "content_length": 6060,
+        "etag": "\"95fadd94d7c4ca30dc3233e749b58c4d\"",
+        "host_id": "ey6nHMHQwEBWH0gVpnG10LYROZDomolkOWLrCWw1IbUuAV1XjSqrQsDx3fcXa9qSLkbswgTNcYOBBdvFh8N8D4jU6qCG3D1f",
+        "http_status": 200,
+        "request_id": "0600CKG99WG1N8SP",
+        "version_id": null
+      },
+      "head": {
+        "error_code": "404",
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "V5138GEDTENKJVZX"
+      },
+      "head_attempts": 1,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/manifest-v8-candidate.json",
+      "object_name": "manifest-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/manifest-v8-candidate.json",
+      "put": {
+        "checksum_sha256": "/FzIjht3sXeeShaidF/Obio0jK5Sx3/TaZfCaq9pxjI=",
+        "etag": "\"95fadd94d7c4ca30dc3233e749b58c4d\"",
+        "host_id": "kjRMEJSIW0Yj1bg+IeyLBXGcE0vp8fX4iRH2yxRMacKZkdyeno7T81ATkvsJQ7rofEMoNwHIfx0oHpwNIursNqQwGnyd2eN0",
+        "http_status": 200,
+        "request_id": "060BY0ZSNB45RR2Z",
+        "version_id": null
+      },
+      "sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 29618,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 29618,
+        "body_sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140",
+        "checksum_sha256": "daEMR84aak+XZRQxLPW3B0whnAhV+endJRWejovG8UA=",
+        "content_length": 29618,
+        "etag": "\"c5c2848cb47ad188ebf09843c4510d65\"",
+        "host_id": "C+FwwahhaoKCEr38Z3ss0Y3LeSPVk8/0OhKSQ0i9Eo802EKqHnJ9tLMplK+WTPqsFUGHI8QJX7SpKgn67y6xWI7NZBDUUDjk",
+        "http_status": 200,
+        "request_id": "DC5VB7DJFZ10CEB3",
+        "version_id": null
+      },
+      "head": {
+        "error_code": "404",
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "DC5ZHYNNM3ZAX9B8"
+      },
+      "head_attempts": 1,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/local-audit-v8-candidate.json",
+      "object_name": "local-audit-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/local-audit-v8-candidate.json",
+      "put": {
+        "checksum_sha256": "daEMR84aak+XZRQxLPW3B0whnAhV+endJRWejovG8UA=",
+        "etag": "\"c5c2848cb47ad188ebf09843c4510d65\"",
+        "host_id": "Zg35lQIgpzEa0wNIfptqKxIJ+xNrhYjAP+z7IkIQHMvuqzS9aBTH8aUqjxuhIspS5r2WfC0BNTrOYEVgsbnqKF7GcxG10r0n",
+        "http_status": 200,
+        "request_id": "DC5QJ46ZEMAHA3N5",
+        "version_id": null
+      },
+      "sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 1109,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 1109,
+        "body_sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632",
+        "checksum_sha256": "XdJ9CZ9ynCbLxD0zCM8GcoHk7LIt1bzLHXkmwtDKtjI=",
+        "content_length": 1109,
+        "etag": "\"d490d258b8d26bf57d61f7e8491d796a\"",
+        "host_id": "EM4RLNsfTobvNyvsp/C4f92ucEuB3qPGPj6YN6zA/qIRnWi9f52UigNFPvhRfvzIIdMgUmpKCSxIlv54qQPX3Hk98FchE3ka",
+        "http_status": 200,
+        "request_id": "Q5RZVNDMVQVGGT3Z",
+        "version_id": null
+      },
+      "head": {
+        "error_code": "404",
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "63E44SVX5XN0J54M"
+      },
+      "head_attempts": 1,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/descriptor-v8-candidate.json",
+      "object_name": "descriptor-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/descriptor-v8-candidate.json",
+      "put": {
+        "checksum_sha256": "XdJ9CZ9ynCbLxD0zCM8GcoHk7LIt1bzLHXkmwtDKtjI=",
+        "etag": "\"d490d258b8d26bf57d61f7e8491d796a\"",
+        "host_id": "kOuj8ra54VGH6qGMwFFL8T51Mo7mezGdDgObZzrjGHFPnUuFJVqmmpd4r7dcEtltRwUSJAKZNM42lXTTQxn8It7YbVETfJZG",
+        "http_status": 200,
+        "request_id": "63EC74H5EDP850FR",
+        "version_id": null
+      },
+      "sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 3940,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 3940,
+        "body_sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4",
+        "checksum_sha256": "gM7L2Nc1rYJ4M1n6N0V0NCyFdzKDvSYdLgDtZQ3T36Q=",
+        "content_length": 3940,
+        "etag": "\"7e2ac5c4ae33ea9dfcb60b3639c6b429\"",
+        "host_id": "Z2G/3C5Xejtqt1vHld9S8MGhJc9oTricf2C22/0pjScYS1XlTbZrRc2gOVmbkWzswmg11CfnSEwo2umVZxWD3gou0szYCCPV",
+        "http_status": 200,
+        "request_id": "MNW9T8BPX98NSN21",
+        "version_id": null
+      },
+      "head": {
+        "error_code": "404",
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "Q5RQW868K8YQ160S"
+      },
+      "head_attempts": 1,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/root-s3-preservation-review-v8.json",
+      "object_name": "root-s3-preservation-review-v8.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/root-s3-preservation-review-v8.json",
+      "put": {
+        "checksum_sha256": "gM7L2Nc1rYJ4M1n6N0V0NCyFdzKDvSYdLgDtZQ3T36Q=",
+        "etag": "\"7e2ac5c4ae33ea9dfcb60b3639c6b429\"",
+        "host_id": "NnWU/8NnLlO2AcmszrUL8Li/8+LquRzXqIId2SJ+6Orq5RBB2dK1Cl8NU3gOZbqLhNnlX+J9woisP5RTUY9CeGawapz5Fhf7",
+        "http_status": 200,
+        "request_id": "Q5RX007DW0XXHY4V",
+        "version_id": null
+      },
+      "sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 49821,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 49821,
+        "body_sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2",
+        "checksum_sha256": "AcZlGII9aJEDO7JSGOKp94gG0AXgrsv1amie+iHghsI=",
+        "content_length": 49821,
+        "etag": "\"318216c9e27f075b09fbe1b1a51b2ccf\"",
+        "host_id": "xlJpwVwnscrNenuB0StGwpLcCISiF1aPgeDoOxh3ZMASI9BMlxVB7PO+TZUMdHLI6kUt00gnHu2dfV/RYVGOOF+peWY0r7NL",
+        "http_status": 200,
+        "request_id": "ERC4RXD6BG4VYK4R",
+        "version_id": null
+      },
+      "head": {
+        "error_code": "404",
+        "http_status": 404,
+        "not_found": true,
+        "request_id": "MNWAHSQVYM1BMF3E"
+      },
+      "head_attempts": 1,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/preserve_runtime99_source_package_v8_candidate.py",
+      "object_name": "preserve_runtime99_source_package_v8_candidate.py",
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/preserve_runtime99_source_package_v8_candidate.py",
+      "put": {
+        "checksum_sha256": "AcZlGII9aJEDO7JSGOKp94gG0AXgrsv1amie+iHghsI=",
+        "etag": "\"318216c9e27f075b09fbe1b1a51b2ccf\"",
+        "host_id": "ww2e5PDpb1VytfCxMh0BIbsskQDdUegM48I7OlPjCzlNsNXHb29+X/vKnTOGkyuM0vCYgzohLLyEWToV5dLbRHt3DDOuQhe/",
+        "http_status": 200,
+        "request_id": "MNW9W1PRXE0D0494",
+        "version_id": null
+      },
+      "sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    }
+  ],
+  "profile": "edinburgh-shyam",
+  "query_invoked": false,
+  "raw_bytes": 185957174,
+  "region": "us-west-1",
+  "request_counts": {
+    "complete_get_attempts": 6,
+    "conditional_put_attempts": 6,
+    "object_count": 6
+  },
+  "reserve_access": false,
+  "root_review_ref": {
+    "bytes": 3940,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/root-s3-preservation-review-v8.json",
+    "sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4"
+  },
+  "root_review_sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4",
+  "schema": "runtime99-source-package-v8-s3-preservation-progress-v1",
+  "schema_version": 8,
+  "scientific_qualification_reuse": false,
+  "started_utc": "2026-11-07T18:42:22.935304+00:00",
+  "status": "FULL_REMOTE_V8_SOURCE_PACKAGE_AND_SIX_OBJECTS_VERIFIED_NOT_QUALIFICATION",
+  "uploader_ref": {
+    "bytes": 49821,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/preserve_runtime99_source_package_v8_candidate.py",
+    "sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2"
+  }
+}

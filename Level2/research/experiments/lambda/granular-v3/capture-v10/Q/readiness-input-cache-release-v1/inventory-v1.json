@@ -1,0 +1,154 @@
+{
+  "campaign_admission": false,
+  "current_strict_source_result_ref": {
+    "bytes": 21479,
+    "path": "Q/runtime99-controller-allowlist-v24/strict-source-transition-result-v1.json",
+    "sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+  },
+  "current_strict_source_status": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "local_removal_authorized": false,
+  "logical_bytes": 686312638,
+  "member_count": 6,
+  "members": [
+    {
+      "bytes": 231669547,
+      "device": 16777231,
+      "gid": 20,
+      "inode": 131381294,
+      "mode": 420,
+      "mtime_ns": 1793657419721322110,
+      "nlink": 1,
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/lineitem.parquet",
+      "remote_bucket": "harsh-lambda-full-v1-356764711652",
+      "remote_key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+      "remote_receipt_ref": {
+        "bytes": 435,
+        "path": "Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-fetch-receipts-v7-42355289677/input-fetch.json",
+        "sha256": "353009384b10074c61edced927af6f53bf0eaeda565a36d554ce25ec06b64591"
+      },
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "uid": 501
+    },
+    {
+      "bytes": 120753664,
+      "device": 16777231,
+      "gid": 20,
+      "inode": 122234932,
+      "mode": 420,
+      "mtime_ns": 1792944658381401177,
+      "nlink": 1,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar",
+      "remote_bucket": "harsh-lambda-full-v1-356764711652",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "remote_receipt_ref": {
+        "bytes": 519,
+        "path": "Q/current-t01-bootstrap-witness-v7/successful-run-42355289677/artifacts/current-t01-fetch-receipts-v7-42355289677/image-fetch.json",
+        "sha256": "ea1d919cfb9fbfda09da2eed372df78f9d0a0ff01ba46076cdc277cb0e53d822"
+      },
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+      "uid": 501
+    },
+    {
+      "bytes": 70035878,
+      "device": 16777231,
+      "gid": 20,
+      "inode": 116211897,
+      "mode": 420,
+      "mtime_ns": 1792537514528415494,
+      "nlink": 1,
+      "path": "evidence/qualification/telemetry-allocation-x86-archive-v1/telemetry-allocation-x86-final-packet.tar.gz",
+      "remote_bucket": "harsh-lambda-full-v1-356764711652",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1/c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597/telemetry-allocation-x86-final-packet.tar.gz",
+      "remote_receipt_ref": {
+        "bytes": 2934,
+        "path": "evidence/qualification/telemetry-allocation-x86-archive-v1/archive-receipt-v2.json",
+        "sha256": "a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245"
+      },
+      "sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597",
+      "uid": 501
+    },
+    {
+      "bytes": 90914973,
+      "device": 16777231,
+      "gid": 20,
+      "inode": 139121360,
+      "mode": 420,
+      "mtime_ns": 1793852176824644226,
+      "nlink": 1,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-evidence-archive-v1/phase-a-evidence.tar.gz",
+      "remote_bucket": "harsh-lambda-full-v1-356764711652",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/qualification/local-phase-a-evidence-archive-v1/1ee69e74b48b046aaf8faab9c3f0a92a13625afcd17d87d5bb340ca3a6e6fafe/phase-a-evidence.tar.gz",
+      "remote_receipt_ref": {
+        "bytes": 608,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-evidence-archive-v1/remote-proof-v1.json",
+        "sha256": "97adb56f6e1fb609dccb9e390461f317e6e17a9b01e88afb67e346e858bbec39"
+      },
+      "sha256": "1ee69e74b48b046aaf8faab9c3f0a92a13625afcd17d87d5bb340ca3a6e6fafe",
+      "uid": 501
+    },
+    {
+      "bytes": 86548451,
+      "device": 16777231,
+      "gid": 20,
+      "inode": 120150418,
+      "mode": 420,
+      "mtime_ns": 1792871794971072038,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/archive-paired-raw-v2/bounded-drain-paired-evidence.tar.gz",
+      "remote_bucket": "harsh-lambda-full-v1-356764711652",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-bootstrap-bounded-drain-v1/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da/archive-paired-raw-v2/1f0602beb278c4b8ec1fd14a9f92e0633dd3f604ee26b73cafd658d5678a4cc7/bounded-drain-paired-evidence.tar.gz",
+      "remote_receipt_ref": {
+        "bytes": 2404,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/archive-paired-raw-v2/preservation-receipt.json",
+        "sha256": "91b270558a7c7b68a8b5a86f5df38add623470421d38d800ecfa9f22e3b878b2"
+      },
+      "sha256": "1f0602beb278c4b8ec1fd14a9f92e0633dd3f604ee26b73cafd658d5678a4cc7",
+      "uid": 501
+    },
+    {
+      "bytes": 86390125,
+      "device": 16777231,
+      "gid": 20,
+      "inode": 121050174,
+      "mode": 420,
+      "mtime_ns": 1792878083805082678,
+      "nlink": 1,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/buffer-repair-paired-q3-q9-evidence.tar.gz",
+      "remote_bucket": "harsh-lambda-full-v1-356764711652",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-bootstrap-buffer-repair-v1/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a/archive-paired-raw-v1/a9da7c3cfc2904bdfd1a17a6f494113da707c3b516cfaf1513e1d506dee293d8/buffer-repair-paired-q3-q9-evidence.tar.gz",
+      "remote_receipt_ref": {
+        "bytes": 2543,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-receipt.json",
+        "sha256": "b5f465e8344f016174d8bd9afb16ee6c18965af6e5806dd267d3d48894153c58"
+      },
+      "sha256": "a9da7c3cfc2904bdfd1a17a6f494113da707c3b516cfaf1513e1d506dee293d8",
+      "uid": 501
+    }
+  ],
+  "query_invoked": false,
+  "recovery_policy": "Before any per-file unlink intent, persist and fsync a restore sidecar containing the exact path, bytes, SHA-256, mode, uid, gid, mtime_ns, remote bucket/key, and receipt ref. Require actual root review over this inventory/tool plus fresh identity checks. Reconcile each UNLINK_STARTED against path absence/presence; never repeat an ambiguous unlink; restore only from exact remote key after full response size/SHA validation.",
+  "schema": "readiness-input-cache-release-inventory-v1",
+  "six_archive_full_get_command_stdout_ref": {
+    "bytes": 4170,
+    "path": "evidence/actions/0deb1173b28547d6b7187c9227060231/command.stdout.log",
+    "sha256": "721769825228970382ede23eb5cc57dcf183396aacc720567d53c07a64e22d68"
+  },
+  "six_archive_full_get_command_terminal_ref": {
+    "bytes": 665,
+    "path": "evidence/actions/0deb1173b28547d6b7187c9227060231/terminal.json",
+    "sha256": "f7f8da2bbcab509ceb802cdecf39d2cb91bb9e66d3d737d1982a854b024f06bb"
+  },
+  "source_contract_ref": {
+    "bytes": 25139,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "sha256": "c19927bf5282b89f2421b85cec8ebca0bfea84108135234410a6137ecf73a59e"
+  },
+  "status": "PREPARED_NOT_ROOT_REVIEWED_NOT_RELEASED",
+  "v7_raw_audit_proof_ref": {
+    "bytes": 31094,
+    "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json",
+    "sha256": "5e1bd9894dae32f5ece5ee48d61c985fc0741c83f9d68604750e2f4d172b1b69"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-11-07T18:56:17.531676+00:00",
+  "intent_ref": {
+    "bytes": 1251,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/install-runs-v1/ab385d0711bb493383a6e52edc751f28/write-04-intent.json",
+    "sha256": "477fe58223c54bce860dd40a2ac518848dcadf556ef559e3c94913203a7a91c3"
+  },
+  "ordinal": 4,
+  "run_id": "ab385d0711bb493383a6e52edc751f28",
+  "schema": "runtime99-v8-controller-graph-write-terminal-v1",
+  "status": "WRITE_SUCCEEDED",
+  "target_name": "cap_candidate",
+  "target_ref": {
+    "bytes": 9966,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+    "sha256": "4e24d92d445bbc44a600fee49f428e00684b516d695967ebe5fcb514dbba0cd9"
+  }
+}

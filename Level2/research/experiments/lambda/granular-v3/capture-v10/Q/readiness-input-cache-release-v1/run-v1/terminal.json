@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc": "2026-11-07T18:41:13.929256+00:00",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "floor_bytes": 51539607552,
+  "floor_satisfied": true,
+  "free_bytes_after": 52086759424,
+  "logical_bytes": 686312638,
+  "member_count": 6,
+  "query_invoked": false,
+  "schema": "readiness-input-cache-release-terminal-v1",
+  "status": "ALL_SIX_RELEASED_FROM_VERIFIED_REMOTE_OBJECTS"
+}

@@ -1,0 +1,31 @@
+{
+  "crt_binary": {
+    "bytes": 14848844,
+    "matches_existing_sdk_binary": true,
+    "path": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/lib/python3.14/site-packages/_awscrt.abi3.so",
+    "sha256": "079d87040a6aa0871ac920951cbda6ef4d537e8966b6f68a678511a9d6763f22"
+  },
+  "network_used": false,
+  "packages": {
+    "awscrt": {
+      "path": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/lib/python3.14/site-packages/awscrt/__init__.py",
+      "version": "0.36.0"
+    },
+    "boto3": {
+      "path": "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/boto3/__init__.py",
+      "version": "1.43.103"
+    },
+    "botocore": {
+      "path": "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/__init__.py",
+      "version": "1.43.103"
+    },
+    "numpy": {
+      "path": "/opt/homebrew/lib/python3.14/site-packages/numpy/__init__.py",
+      "version": "2.4.4"
+    }
+  },
+  "python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+  "query_invoked": false,
+  "status": "PINNED_COMPLETE_CONTROLLER_IMPORTS_VERIFIED",
+  "version": "3.14.7"
+}

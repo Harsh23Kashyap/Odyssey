@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-11-07T18:56:17.533320+00:00",
+  "intent_ref": {
+    "bytes": 872,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/install-runs-v1/ab385d0711bb493383a6e52edc751f28/write-06-intent.json",
+    "sha256": "aecd293bea3e940f0ec38453c5c236b5519c074021d785cdd32c097b4c96e546"
+  },
+  "ordinal": 6,
+  "run_id": "ab385d0711bb493383a6e52edc751f28",
+  "schema": "runtime99-v8-controller-graph-write-terminal-v1",
+  "status": "WRITE_SUCCEEDED",
+  "target_name": "cap_activation",
+  "target_ref": {
+    "bytes": 4092,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+    "sha256": "fb933d24f1a8a6e6cf8ffec57685f75b30083dbb463bfb5b088968012aa3e6ff"
+  }
+}

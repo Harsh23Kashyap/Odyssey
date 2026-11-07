@@ -1,0 +1,148 @@
+{
+  "active_runtime_parent": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "archive": {
+    "bytes": 105896037,
+    "path": "runtime99-source-delta-v8-candidate.tar.gz",
+    "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cloud_calls_performed": false,
+  "controller_source_parent": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+    },
+    "source_freeze_ref": {
+      "bytes": 15145652,
+      "path": "evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    }
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "full_qualification_claim": false,
+  "input_manifest_ref": {
+    "bytes": 35976,
+    "path": "Q/runtime99-source-delta-v1/package-v8-inputs/root-reviewed-input-manifest-v1.json",
+    "sha256": "f34a372233d6de19aa19e258e2b58bb7a9c0fe6f5e4d01c8f3a70875b40b58b9"
+  },
+  "lambda_invoked": false,
+  "local_audit_sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140",
+  "member_count": 102,
+  "native_artifact_refs": [
+    {
+      "archive_member": "native/worker-package.zip",
+      "mode": 420,
+      "ref": {
+        "bytes": 29822158,
+        "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+        "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+      },
+      "role": "worker_package"
+    },
+    {
+      "archive_member": "native/telemetry-layer.zip",
+      "mode": 420,
+      "ref": {
+        "bytes": 5855993,
+        "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+        "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+      },
+      "role": "telemetry_layer"
+    },
+    {
+      "archive_member": "native/bootstrap/bootstrap",
+      "mode": 493,
+      "ref": {
+        "bytes": 86187096,
+        "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+        "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+      },
+      "role": "worker_elf"
+    },
+    {
+      "archive_member": "native/telemetry-extension/bootstrap",
+      "mode": 493,
+      "ref": {
+        "bytes": 14408488,
+        "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+        "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+      },
+      "role": "helper_elf"
+    },
+    {
+      "archive_member": "native/telemetry-limit-launcher",
+      "mode": 493,
+      "ref": {
+        "bytes": 23632,
+        "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+        "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+      },
+      "role": "launcher_elf"
+    }
+  ],
+  "parent_v6_archive_ref": {
+    "bytes": 32092753,
+    "path": "Q/runtime99-source-delta-v1/package-v6-candidate/runtime99-source-delta-v6-candidate.tar.gz",
+    "sha256": "6e5244224d2098e22964dc06b8fb4c443f9a99faa15a9596cf1ec3062a8a617b"
+  },
+  "parent_v6_closure_ref": {
+    "bytes": 94497,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v7-candidate.json",
+    "sha256": "5f6ef77c6846b322001cc6e2a57b90d2866b94695165a7e987c81aa3ca3873c1"
+  },
+  "parent_v6_member_count": 153,
+  "query_invoked": false,
+  "raw_bytes": 185957174,
+  "reserve_access": false,
+  "schema": "runtime99-source-delta-v8-manifest-v1",
+  "schema_version": 8,
+  "source_body_count": 25,
+  "source_patch_paths": [
+    "python/auxiliary_roles.py",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/current-stress-policy-v2.json",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+    "python/t_witness.py",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_runtime99_controller_bridge.py"
+  ],
+  "status": "LOCAL_ONLY_UNPUBLISHED_CANDIDATE_NOT_ADMISSION",
+  "successor_build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-controller-allowlist-v24/postfreeze-build-candidate-v1.json",
+    "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+  },
+  "successor_source_freeze_ref": {
+    "bytes": 15147700,
+    "path": "evidence/source/freeze.json",
+    "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+  }
+}

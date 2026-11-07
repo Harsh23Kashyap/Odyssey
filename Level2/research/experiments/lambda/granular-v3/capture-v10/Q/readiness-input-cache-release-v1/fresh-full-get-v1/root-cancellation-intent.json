@@ -1,0 +1,13 @@
+{
+  "body_bytes_verified": null,
+  "completed_object_count": 0,
+  "get_dispatch_intents": 1,
+  "lambda_invoked": false,
+  "pid": 93262,
+  "query_invoked": false,
+  "reason": "A process-specific nettop snapshot showed about 30.6 MB received after roughly three minutes. A fresh full readback is optional; existing complete full-GET preservation proofs remain the required recovery basis. Do not replace or upgrade them with this incomplete refresh.",
+  "reserve_access": false,
+  "signal": "SIGTERM",
+  "status": "ROOT_CANCELLED_OPTIONAL_REDUNDANT_REFRESH_INCOMPLETE_NOT_REUSABLE",
+  "utc": "2026-11-07T18:38:42.048308+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "campaign_admission": false,
+  "decision_ref": {
+    "bytes": 6860,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/root-graph-install-decision-v1.json",
+    "sha256": "a366e456af876a08975f394f24939704d90e52c89550e4fdcd51421342d978fa"
+  },
+  "deployment_authorized": false,
+  "ordinal": 4,
+  "preimage_ref": {
+    "bytes": 9027,
+    "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/beforeimages/bootstrap-cap-candidate-v5.json",
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/bootstrap/candidate-v5.json",
+    "role": "cap-v5-bootstrap-preimage",
+    "sha256": "7fdfe677edbb9e390b76d718eda790fd427cb364516c8a7eee0f52ce0b0f7525"
+  },
+  "run_id": "ab385d0711bb493383a6e52edc751f28",
+  "schema": "runtime99-v8-controller-graph-write-intent-v1",
+  "status": "WRITE_STARTED",
+  "target_name": "cap_candidate",
+  "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+  "target_ref": {
+    "bytes": 9966,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+    "sha256": "4e24d92d445bbc44a600fee49f428e00684b516d695967ebe5fcb514dbba0cd9"
+  }
+}

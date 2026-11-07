@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-11-07T18:56:17.530163+00:00",
+  "intent_ref": {
+    "bytes": 957,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/install-runs-v1/ab385d0711bb493383a6e52edc751f28/write-03-intent.json",
+    "sha256": "2fe2a637af079bb00a2048b800162ddf38a1b06d7ee2a2672464eb5985d0000e"
+  },
+  "ordinal": 3,
+  "run_id": "ab385d0711bb493383a6e52edc751f28",
+  "schema": "runtime99-v8-controller-graph-write-terminal-v1",
+  "status": "WRITE_SUCCEEDED",
+  "target_name": "bridge_activation",
+  "target_ref": {
+    "bytes": 3415,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+    "sha256": "c945d5b8b8ddccc81f25d3cb35e1401e897e35fd3a4a370b4d6e9cbb6fa1b033"
+  }
+}

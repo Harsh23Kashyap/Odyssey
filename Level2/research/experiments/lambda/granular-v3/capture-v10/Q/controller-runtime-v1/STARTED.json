@@ -1,0 +1,25 @@
+{
+  "status": "STARTED",
+  "commands": [
+    [
+      "/opt/homebrew/bin/uv",
+      "venv",
+      "--system-site-packages",
+      "--python",
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1"
+    ],
+    [
+      "/opt/homebrew/bin/uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+      "awscrt==0.36.0"
+    ]
+  ],
+  "network_allowed": false,
+  "query_invoked": false
+}

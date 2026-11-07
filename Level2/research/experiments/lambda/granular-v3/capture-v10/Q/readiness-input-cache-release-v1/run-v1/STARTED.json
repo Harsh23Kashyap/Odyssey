@@ -1,0 +1,27 @@
+{
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "inventory_ref": {
+    "bytes": 8090,
+    "path": "Q/readiness-input-cache-release-v1/inventory-v1.json",
+    "sha256": "bf08ba97e2aa9109463e4c57858ed9a63b400996390350223999a351e528f6ad"
+  },
+  "logical_bytes": 686312638,
+  "member_count": 6,
+  "query_invoked": false,
+  "restore_sidecar_ref": {
+    "bytes": 6947,
+    "path": "Q/readiness-input-cache-release-v1/run-v1/remote-restore-sidecar-v1.json",
+    "sha256": "883baf0511aa23ef056b37f8144bd4e0ece6ed356f2e0d58818a1dbee5bb81ac"
+  },
+  "root_review_ref": {
+    "bytes": 3257,
+    "path": "Q/readiness-input-cache-release-v1/root-release-review-v1.json",
+    "sha256": "0fe410196a248f7ed14aca8755a51665ea31dd15c63f01ded4ebd6005044e335"
+  },
+  "root_review_sha256": "0fe410196a248f7ed14aca8755a51665ea31dd15c63f01ded4ebd6005044e335",
+  "schema": "readiness-input-cache-release-started-v1",
+  "started_utc": "2026-11-07T18:41:11.573482+00:00",
+  "status": "RELEASE_INTENT_DURABLE_NO_UNLINK_YET"
+}

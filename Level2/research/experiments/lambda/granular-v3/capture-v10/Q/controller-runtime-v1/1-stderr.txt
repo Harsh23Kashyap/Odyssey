@@ -1,0 +1,4 @@
+Using Python 3.14.7 environment at: /Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1
+Resolved 1 package in 17ms
+Installed 1 package in 6ms
+ + awscrt==0.36.0

@@ -1,0 +1,68 @@
+{
+  "campaign_admission": false,
+  "cancelled_optional_refresh_ref": {
+    "bytes": 627,
+    "path": "Q/readiness-input-cache-release-v1/fresh-full-get-v1/root-cancellation-intent.json",
+    "sha256": "a5676df64db05d68f91454f25b26f1251a794c8ee6b157602c812d2131078197"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "fresh_full_get_ref": null,
+  "inventory_ref": {
+    "bytes": 8090,
+    "path": "Q/readiness-input-cache-release-v1/inventory-v1.json",
+    "sha256": "bf08ba97e2aa9109463e4c57858ed9a63b400996390350223999a351e528f6ad"
+  },
+  "limitations": "Historical complete full-GET receipts and T7 raw audit establish preserved exact bytes; no fresh full-GET claim is made. The optional incomplete refresh is excluded. Only six duplicate cache copies may be removed; preserve all source controls, current native files, toolchains, W17-W19 and remote objects.",
+  "local_removal_authorized": true,
+  "members": [
+    {
+      "bytes": 231669547,
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/lineitem.parquet",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"
+    },
+    {
+      "bytes": 120753664,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+    },
+    {
+      "bytes": 70035878,
+      "path": "evidence/qualification/telemetry-allocation-x86-archive-v1/telemetry-allocation-x86-final-packet.tar.gz",
+      "sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597"
+    },
+    {
+      "bytes": 90914973,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/local-phase-a-evidence-archive-v1/phase-a-evidence.tar.gz",
+      "sha256": "1ee69e74b48b046aaf8faab9c3f0a92a13625afcd17d87d5bb340ca3a6e6fafe"
+    },
+    {
+      "bytes": 86548451,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/archive-paired-raw-v2/bounded-drain-paired-evidence.tar.gz",
+      "sha256": "1f0602beb278c4b8ec1fd14a9f92e0633dd3f604ee26b73cafd658d5678a4cc7"
+    },
+    {
+      "bytes": 86390125,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/buffer-repair-paired-q3-q9-evidence.tar.gz",
+      "sha256": "a9da7c3cfc2904bdfd1a17a6f494113da707c3b516cfaf1513e1d506dee293d8"
+    }
+  ],
+  "preservation_basis": "PRIOR_FULL_GET_RECEIPTS_AND_T7_RAW_AUDIT",
+  "query_invoked": false,
+  "release_tool_ref": {
+    "bytes": 20030,
+    "path": "Q/readiness-input-cache-release-v1/release_input_cache_v1.py",
+    "sha256": "54f9f400db4d0c6e71103aef2aed3ec9376d5283b0fc751bfe9d737956481194"
+  },
+  "remote_removal_authorized": false,
+  "reserve_access": false,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T18:40:48.146766+00:00",
+  "root_issuer_ref": {
+    "bytes": 3170,
+    "path": "Q/readiness-input-cache-release-v1/root_review_and_release_v1.py",
+    "sha256": "e3a65a95cbc1455924ddbbe16d9627bbd88b009d3df63b02e10b4509aec3d77a"
+  },
+  "schema": "readiness-input-cache-local-release-review-v1",
+  "status": "ROOT_REVIEWED_READINESS_INPUT_CACHE_LOCAL_RELEASE_V1"
+}

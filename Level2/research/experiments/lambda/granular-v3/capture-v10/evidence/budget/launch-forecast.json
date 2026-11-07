@@ -121,7 +121,7 @@
     }
   ],
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "created_utc": "2026-11-06T02:00:10.899723+00:00",
+  "created_utc": "2026-11-07T18:58:30.868353+00:00",
   "ephemeral_storage_usd_scenario": 9.870952352,
   "hard_dollar_limit": null,
   "historical_duration_scenario": {
@@ -1000,7 +1000,7 @@
   "lambda_compute_usd_upper_bound": 2456.218666073341,
   "lambda_duration_scenario_seconds_per_attempt": 1802,
   "lambda_requests_usd_upper_bound": 0.0031168,
-  "local_disk_free_bytes_at_forecast": 51642740736,
+  "local_disk_free_bytes_at_forecast": 51987189760,
   "local_trace_evidence": {
     "bytes": 10945176,
     "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
@@ -1018,9 +1018,9 @@
   },
   "planned_attempts_if_no_failure": 8292,
   "price_currentness_check": {
-    "checked_at_utc": "2026-11-06T01:59:52.342282+00:00",
+    "checked_at_utc": "2026-11-07T18:58:14.717101+00:00",
     "path": "evidence/sources/pricing/current-head-check.json",
-    "sha256": "51172749573ef7b02a56aaa4a75d8baadadbd36de9eebf43527064c69f6d2c93"
+    "sha256": "7d4881ae33c7d365fdfdc952292d57bd2eb7c731c2031e0aaa2eeca17b991c60"
   },
   "price_sources": [
     {
@@ -1091,14 +1091,14 @@
         },
         "current_campaign_dispatches_by_block": {
           "auxiliary": 0,
-          "calibration": 265,
+          "calibration": 427,
           "confirmation": 0,
           "discovery": 0,
           "faults": 0,
           "overhead": 10,
-          "readiness": 55,
+          "readiness": 121,
           "reserve": 0,
-          "stress": 18
+          "stress": 36
         },
         "global_attempt_ceiling": 15584,
         "historical_dispatches_by_block": {
@@ -1195,8 +1195,8 @@
     },
     "attempt_ceiling": 15584,
     "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
-    "auditor_job_assignments": 318,
-    "auditor_session_dispatches": 88,
+    "auditor_job_assignments": 559,
+    "auditor_session_dispatches": 128,
     "blocks": {
       "auxiliary": {
         "allocation": 992,
@@ -1205,8 +1205,8 @@
       },
       "calibration": {
         "allocation": 899,
-        "dispatches": 515,
-        "remaining": 384
+        "dispatches": 677,
+        "remaining": 222
       },
       "confirmation": {
         "allocation": 3840,
@@ -1230,8 +1230,8 @@
       },
       "readiness": {
         "allocation": 231,
-        "dispatches": 156,
-        "remaining": 75
+        "dispatches": 222,
+        "remaining": 9
       },
       "reserve": {
         "allocation": 3840,
@@ -1240,8 +1240,8 @@
       },
       "stress": {
         "allocation": 69,
-        "dispatches": 37,
-        "remaining": 32
+        "dispatches": 55,
+        "remaining": 14
       }
     },
     "campaigns": [
@@ -1264,14 +1264,14 @@
         "campaign_id": "lambda-granular-v3-capture-r10",
         "dispatches_by_block": {
           "auxiliary": 0,
-          "calibration": 265,
+          "calibration": 427,
           "confirmation": 0,
           "discovery": 0,
           "faults": 0,
           "overhead": 10,
-          "readiness": 55,
+          "readiness": 121,
           "reserve": 0,
-          "stress": 18
+          "stress": 36
         },
         "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
       },
@@ -1411,11 +1411,11 @@
         "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
       }
     ],
-    "query_dispatches": 1066,
-    "remaining_global": 14430,
+    "query_dispatches": 1312,
+    "remaining_global": 14144,
     "schema_version": 4,
     "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
-    "total_dispatches": 1154
+    "total_dispatches": 1440
   },
   "storage_arrangement": {
     "contract": "complete-s3-raw-bounded-local-v1",

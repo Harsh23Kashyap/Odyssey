@@ -1,0 +1,86 @@
+{
+  "account": "356764711652",
+  "approved_object_refs": [
+    {
+      "bytes": 105896037,
+      "object_name": "runtime99-source-delta-v8-candidate.tar.gz",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/runtime99-source-delta-v8-candidate.tar.gz",
+      "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+    },
+    {
+      "bytes": 6060,
+      "object_name": "manifest-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/manifest-v8-candidate.json",
+      "sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632"
+    },
+    {
+      "bytes": 29618,
+      "object_name": "local-audit-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/local-audit-v8-candidate.json",
+      "sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140"
+    },
+    {
+      "bytes": 1109,
+      "object_name": "descriptor-v8-candidate.json",
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/descriptor-v8-candidate.json",
+      "sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632"
+    },
+    {
+      "bytes": 49821,
+      "object_name": "preserve_runtime99_source_package_v8_candidate.py",
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/preserve_runtime99_source_package_v8_candidate.py",
+      "sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2"
+    }
+  ],
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "build_manifest_sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cost_forecast_ref": {
+    "bytes": 2603,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/cost-forecast-v1.json",
+    "sha256": "065f59d3854f5c2382623a5350187692b8a7967fa7ad29266e8a3dcf7ccd853f"
+  },
+  "deployment_authorized": false,
+  "descriptor_ref": {
+    "bytes": 1109,
+    "path": "Q/runtime99-source-delta-v1/package-v8-candidate/descriptor-v8-candidate.json",
+    "sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632"
+  },
+  "dispatch_authorized": false,
+  "full_qualification_claim": false,
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/",
+  "key_suffix_uuid": "50fabc2d-3844-4dfc-af2a-da3b831d86e1",
+  "lambda_invoked": false,
+  "max_archive_bytes": 134217728,
+  "max_member_bytes": 134217728,
+  "max_member_count": 102,
+  "max_objects": 6,
+  "max_raw_bytes": 268435456,
+  "max_script_seconds": 1800,
+  "max_total_bytes": 146800640,
+  "native_recompiled_by_archiver": false,
+  "package_input_manifest_ref": {
+    "bytes": 35976,
+    "path": "Q/runtime99-source-delta-v1/package-v8-inputs/root-reviewed-input-manifest-v1.json",
+    "sha256": "f34a372233d6de19aa19e258e2b58bb7a9c0fe6f5e4d01c8f3a70875b40b58b9"
+  },
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "query_invoked": false,
+  "region": "us-west-1",
+  "reserve_access": false,
+  "review_scope": "Six bounded S3 objects with conditional PUT and complete GET; no Lambda, deployment, admission or reserve access",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T18:42:02.030805+00:00",
+  "schema": "runtime99-source-package-v8-s3-preservation-review-v1",
+  "schema_version": 8,
+  "scientific_qualification_reuse": false,
+  "source_freeze_sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+  "status": "ROOT_APPROVED_RUNTIME99_V8_SOURCE_PACKAGE_S3_PRESERVATION_ONLY",
+  "uploader_ref": {
+    "bytes": 49821,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/preserve_runtime99_source_package_v8_candidate.py",
+    "sha256": "01c66518823d6891033bb25218e2a9f78806d005e0aecbf56a689efa21e086c2"
+  }
+}

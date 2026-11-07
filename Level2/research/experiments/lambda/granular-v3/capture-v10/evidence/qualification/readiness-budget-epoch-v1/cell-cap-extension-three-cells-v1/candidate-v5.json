@@ -1,0 +1,264 @@
+{
+  "active_q3_extension": {
+    "activation_ref": {
+      "bytes": 1822,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/activation.json",
+      "sha256": "06f1a561fe4d1979e6c434fdec1ba5b6b178d6352d87c0ed57a9f0d4902ceed0"
+    },
+    "candidate_ref": {
+      "bytes": 6486,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/candidate.json",
+      "sha256": "b001e164e86cf9c28c29c2e7d6faa23670ec3af7b43e5ed7314be2d45273af47"
+    },
+    "owner_consent_ref": {
+      "bytes": 1024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/owner-consent.json",
+      "sha256": "b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef"
+    },
+    "root_review_ref": {
+      "bytes": 3115,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v2/root-review.json",
+      "sha256": "758675be1454e57fbce4b911a1ffc01716a28fc9394b479c8db8afdcaa547ddd"
+    }
+  },
+  "block": "readiness",
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "current_absolute_cell_caps": {
+    "Q1-sf1-m10240-n1": 3,
+    "Q1-sf1-m10240-n2": 3,
+    "Q1-sf10-m10240-n1": 3,
+    "Q1-sf10-m10240-n2": 3,
+    "Q1-sf2-m10240-n1": 3,
+    "Q1-sf2-m10240-n2": 3,
+    "Q1-sf5-m10240-n1": 5,
+    "Q1-sf5-m10240-n2": 3,
+    "Q18-sf1-m10240-n1": 3,
+    "Q18-sf1-m10240-n2": 3,
+    "Q18-sf10-m10240-n1": 3,
+    "Q18-sf10-m10240-n2": 3,
+    "Q18-sf2-m10240-n1": 3,
+    "Q18-sf2-m10240-n2": 3,
+    "Q18-sf5-m10240-n1": 3,
+    "Q18-sf5-m10240-n2": 3,
+    "Q3-sf1-m10240-n1": 3,
+    "Q3-sf1-m10240-n2": 3,
+    "Q3-sf10-m10240-n1": 3,
+    "Q3-sf10-m10240-n2": 4,
+    "Q3-sf2-m10240-n1": 9,
+    "Q3-sf2-m10240-n2": 3,
+    "Q3-sf5-m10240-n1": 3,
+    "Q3-sf5-m10240-n2": 3,
+    "Q6-sf1-m10240-n1": 3,
+    "Q6-sf1-m10240-n2": 3,
+    "Q6-sf10-m10240-n1": 3,
+    "Q6-sf10-m10240-n2": 3,
+    "Q6-sf2-m10240-n1": 5,
+    "Q6-sf2-m10240-n2": 3,
+    "Q6-sf5-m10240-n1": 3,
+    "Q6-sf5-m10240-n2": 4,
+    "Q9-sf1-m10240-n1": 3,
+    "Q9-sf1-m10240-n2": 3,
+    "Q9-sf10-m10240-n1": 3,
+    "Q9-sf10-m10240-n2": 3,
+    "Q9-sf2-m10240-n1": 3,
+    "Q9-sf2-m10240-n2": 3,
+    "Q9-sf5-m10240-n1": 3,
+    "Q9-sf5-m10240-n2": 3
+  },
+  "deployment_authorized": false,
+  "issuer_input_manifest_ref": {
+    "bytes": 11870,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/actual-input-manifest-v3.json",
+    "sha256": "7d9b1e13e6d681b404d15dd544744aaded91e832f6aa86f5c3c27223585c0711"
+  },
+  "new_native_qualification_claimed": false,
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "production_patch_paths": [
+    "python/current_native_qualification_transition.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py"
+  ],
+  "proposed_absolute_cell_caps": {
+    "Q1-sf1-m10240-n1": 3,
+    "Q1-sf1-m10240-n2": 3,
+    "Q1-sf10-m10240-n1": 3,
+    "Q1-sf10-m10240-n2": 3,
+    "Q1-sf2-m10240-n1": 3,
+    "Q1-sf2-m10240-n2": 3,
+    "Q1-sf5-m10240-n1": 7,
+    "Q1-sf5-m10240-n2": 3,
+    "Q18-sf1-m10240-n1": 3,
+    "Q18-sf1-m10240-n2": 3,
+    "Q18-sf10-m10240-n1": 3,
+    "Q18-sf10-m10240-n2": 3,
+    "Q18-sf2-m10240-n1": 3,
+    "Q18-sf2-m10240-n2": 3,
+    "Q18-sf5-m10240-n1": 3,
+    "Q18-sf5-m10240-n2": 3,
+    "Q3-sf1-m10240-n1": 3,
+    "Q3-sf1-m10240-n2": 3,
+    "Q3-sf10-m10240-n1": 3,
+    "Q3-sf10-m10240-n2": 4,
+    "Q3-sf2-m10240-n1": 9,
+    "Q3-sf2-m10240-n2": 3,
+    "Q3-sf5-m10240-n1": 3,
+    "Q3-sf5-m10240-n2": 3,
+    "Q6-sf1-m10240-n1": 3,
+    "Q6-sf1-m10240-n2": 3,
+    "Q6-sf10-m10240-n1": 3,
+    "Q6-sf10-m10240-n2": 3,
+    "Q6-sf2-m10240-n1": 7,
+    "Q6-sf2-m10240-n2": 3,
+    "Q6-sf5-m10240-n1": 3,
+    "Q6-sf5-m10240-n2": 6,
+    "Q9-sf1-m10240-n1": 3,
+    "Q9-sf1-m10240-n2": 3,
+    "Q9-sf10-m10240-n1": 3,
+    "Q9-sf10-m10240-n2": 3,
+    "Q9-sf2-m10240-n1": 3,
+    "Q9-sf2-m10240-n2": 3,
+    "Q9-sf5-m10240-n1": 3,
+    "Q9-sf5-m10240-n2": 3
+  },
+  "q3_parent_module_ref": {
+    "bytes": 14008,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/parent-q3/readiness_cell_cap_extension.py",
+    "sha256": "6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de"
+  },
+  "required_separate_evidence": {
+    "activation": null,
+    "owner_consent": {
+      "bytes": 1383,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+      "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+    },
+    "root_review": null
+  },
+  "runtime99_bridge_refs": {
+    "activation_ref": {
+      "bytes": 3415,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "sha256": "c945d5b8b8ddccc81f25d3cb35e1401e897e35fd3a4a370b4d6e9cbb6fa1b033"
+    },
+    "candidate_ref": {
+      "bytes": 5837,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "sha256": "70b961e8513202ff9cf0268f604ab78110dd53a67f13821a7dea87c536ff7b44"
+    },
+    "root_review_ref": {
+      "bytes": 4297,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "sha256": "7af4ddcc14f77a4e9098bde6f400590f9042f0e72bece9516d39d1bc9e5a90f3"
+    }
+  },
+  "runtime_continuity_ref": {
+    "bytes": 3642,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+    "result_ref": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f",
+    "verifier_bytes": 30706,
+    "verifier_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+    "verifier_sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+  },
+  "schema": "readiness-cell-cap-extension-three-cell-candidate-v5",
+  "scientific_qualification_reuse": false,
+  "scope": {
+    "all_other_cells_unchanged": true,
+    "all_previous_dispatches_remain_charged": true,
+    "block": "readiness",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "cells": [
+      {
+        "additional_attempts": 2,
+        "cell_id": "Q6-sf2-m10240-n1",
+        "new_absolute_cell_cap": 7,
+        "old_absolute_cell_cap": 5
+      },
+      {
+        "additional_attempts": 2,
+        "cell_id": "Q1-sf5-m10240-n1",
+        "new_absolute_cell_cap": 7,
+        "old_absolute_cell_cap": 5
+      },
+      {
+        "additional_attempts": 2,
+        "cell_id": "Q6-sf5-m10240-n2",
+        "new_absolute_cell_cap": 6,
+        "old_absolute_cell_cap": 4
+      }
+    ],
+    "dispatch_refunds": false,
+    "global_attempt_ceiling_after": 15584,
+    "global_attempt_ceiling_before": 15584,
+    "shared_readiness_ceiling_after": 231,
+    "shared_readiness_ceiling_before": 231,
+    "total_additional_attempts_max": 6
+  },
+  "source_package_closure_ref": {
+    "bytes": 94497,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v7-candidate.json",
+    "sha256": "5f6ef77c6846b322001cc6e2a57b90d2866b94695165a7e987c81aa3ca3873c1"
+  },
+  "source_package_closure_review_ref": {
+    "bytes": 37389,
+    "path": "Q/runtime99-source-delta-v1/package-v6-preservation-candidate/root-s3-preservation-review-v6.json",
+    "sha256": "ddee27d720861cc33d43c367fcd1457bcef0cc609e0b7d85edaef2f1aa015b2f"
+  },
+  "source_pins": {
+    "config/campaign.json": {
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "python/budget_policy.py": {
+      "bytes": 43754,
+      "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"
+    },
+    "python/fresh_qualification_budget_approval.json": {
+      "bytes": 1521,
+      "sha256": "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"
+    },
+    "python/fresh_qualification_budget_contract.json": {
+      "bytes": 7363,
+      "sha256": "4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"
+    },
+    "python/fresh_qualification_budget_policy.py": {
+      "bytes": 18431,
+      "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+    },
+    "python/readiness_budget_epoch_admission.py": {
+      "bytes": 68149,
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+    },
+    "python/readiness_budget_epoch_approval.json": {
+      "bytes": 694,
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    },
+    "python/readiness_budget_epoch_contract.json": {
+      "bytes": 8889,
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    },
+    "python/readiness_budget_epoch_policy.py": {
+      "bytes": 39015,
+      "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+    },
+    "python/readiness_cell_cap_amendment.json": {
+      "bytes": 1107,
+      "sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf"
+    },
+    "python/runtime99_controller_bridge.py": {
+      "bytes": 32318,
+      "sha256": "119efb240f09409fc99991122b17995fc57e2c5391a44fe068b6a0b29d60ad41"
+    }
+  },
+  "status": "OWNER_APPROVED_ROOT_REVIEW_PENDING"
+}

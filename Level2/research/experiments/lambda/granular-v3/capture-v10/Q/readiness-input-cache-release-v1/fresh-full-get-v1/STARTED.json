@@ -1,0 +1,10 @@
+{
+  "cost_basis": "Conservative transfer allowance for at most 686312638 bytes plus six GETs; actual billing pending, prior archive tariff context retained separately.",
+  "cost_forecast_usd": 0.1,
+  "lambda_invoked": false,
+  "max_body_bytes": 686312638,
+  "max_get_requests": 6,
+  "reserve_access": false,
+  "status": "STARTED_NO_OBJECT_REQUEST_YET",
+  "utc": "2026-11-07T18:35:28.043224+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "archive": {
+    "bytes": 105896037,
+    "path": "runtime99-source-delta-v8-candidate.tar.gz",
+    "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "deployment_authorized": false,
+  "full_qualification_claim": false,
+  "local_audit": {
+    "bytes": 29618,
+    "path": "local-audit-v8-candidate.json",
+    "sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140"
+  },
+  "manifest": {
+    "bytes": 6060,
+    "path": "manifest-v8-candidate.json",
+    "sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632"
+  },
+  "network_used": false,
+  "parent_v6_archive_ref": {
+    "bytes": 32092753,
+    "path": "Q/runtime99-source-delta-v1/package-v6-candidate/runtime99-source-delta-v6-candidate.tar.gz",
+    "sha256": "6e5244224d2098e22964dc06b8fb4c443f9a99faa15a9596cf1ec3062a8a617b"
+  },
+  "schema": "runtime99-source-delta-v8-descriptor-v1",
+  "schema_version": 8,
+  "source_body_count": 25,
+  "status": "LOCAL_ONLY_UNPUBLISHED_CANDIDATE_NOT_ADMISSION"
+}

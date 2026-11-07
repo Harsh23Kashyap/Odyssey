@@ -1,0 +1,110 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "canonical_graph_install": true,
+    "cloud_calls": false,
+    "deployment_authorized": false,
+    "lambda_invoked": false,
+    "query_invoked": false,
+    "reserve_access": false
+  },
+  "bootstrap_beforeimage_ref": {
+    "bytes": 9027,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/bootstrap/candidate-v5.json",
+    "sha256": "7fdfe677edbb9e390b76d718eda790fd427cb364516c8a7eee0f52ce0b0f7525"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "descriptor_ref": {
+    "bytes": 7076,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/pack-descriptor-v1.json",
+    "sha256": "c7cbc534b100f7ca3f450c9c9e850042db3ef9902e917135945a6018205b9ff5"
+  },
+  "installer_ref": {
+    "bytes": 30993,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/install_graph_pack_v2_candidate.py",
+    "sha256": "447607a2d1bf13971ddd90e3714588adec5367e39e2e8e2682dbbcb432737571"
+  },
+  "mode": "LOCAL_CANONICAL_GRAPH_INSTALL_ONLY",
+  "planned_targets": {
+    "bridge_activation": {
+      "bytes": 3415,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
+      "sha256": "c945d5b8b8ddccc81f25d3cb35e1401e897e35fd3a4a370b4d6e9cbb6fa1b033"
+    },
+    "bridge_candidate": {
+      "bytes": 5837,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+      "sha256": "70b961e8513202ff9cf0268f604ab78110dd53a67f13821a7dea87c536ff7b44"
+    },
+    "bridge_review": {
+      "bytes": 4297,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
+      "sha256": "7af4ddcc14f77a4e9098bde6f400590f9042f0e72bece9516d39d1bc9e5a90f3"
+    },
+    "cap_activation": {
+      "bytes": 4092,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v5.json",
+      "sha256": "fb933d24f1a8a6e6cf8ffec57685f75b30083dbb463bfb5b088968012aa3e6ff"
+    },
+    "cap_candidate": {
+      "bytes": 9966,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v5.json",
+      "sha256": "4e24d92d445bbc44a600fee49f428e00684b516d695967ebe5fcb514dbba0cd9"
+    },
+    "cap_review": {
+      "bytes": 4415,
+      "canonical_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json",
+      "package_member": "Q/runtime99-v8-controller-transition-v1/graph-issuer/candidate-pack-v2/proposed/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json",
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v5.json",
+      "sha256": "453d8b0780ebc1a5f70f2609f0881e3ec41d90c3383924f3d18616ce241770b5"
+    }
+  },
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T18:55:55.133833+00:00",
+  "schema": "runtime99-v8-controller-graph-install-decision-v1",
+  "status": "ROOT_REVIEWED_V8_GRAPH_CANONICAL_INSTALL_V1",
+  "successor_archive_binding": {
+    "closure_ref": {
+      "bytes": 64984,
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/remote-closure-v8-candidate.json",
+      "sha256": "416fb627863202a8e40e0427d0d8b999d14a3fd6179d70a80b34263098188b62"
+    },
+    "closure_status": "V8_SOURCE_PACKAGE_AND_SIX_OBJECTS_FULL_GET_VERIFIED_NOT_FULL_QUALIFICATION",
+    "root_review_ref": {
+      "bytes": 3940,
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/root-s3-preservation-review-v8.json",
+      "sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4"
+    },
+    "root_review_status": "ROOT_APPROVED_RUNTIME99_V8_SOURCE_PACKAGE_S3_PRESERVATION_ONLY"
+  },
+  "successor_archive_closure_ref": {
+    "bytes": 64984,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/remote-closure-v8-candidate.json",
+    "sha256": "416fb627863202a8e40e0427d0d8b999d14a3fd6179d70a80b34263098188b62"
+  },
+  "successor_archive_root_review_ref": {
+    "bytes": 3940,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/root-s3-preservation-review-v8.json",
+    "sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4"
+  },
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-controller-allowlist-v24/postfreeze-build-candidate-v1.json",
+    "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+  },
+  "successor_source_freeze_ref": {
+    "bytes": 15147700,
+    "path": "evidence/source/freeze.json",
+    "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+  }
+}

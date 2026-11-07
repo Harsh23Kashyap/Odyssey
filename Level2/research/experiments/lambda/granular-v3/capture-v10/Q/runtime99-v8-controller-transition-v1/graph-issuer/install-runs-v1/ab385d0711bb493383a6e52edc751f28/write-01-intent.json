@@ -1,0 +1,21 @@
+{
+  "campaign_admission": false,
+  "decision_ref": {
+    "bytes": 6860,
+    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/root-graph-install-decision-v1.json",
+    "sha256": "a366e456af876a08975f394f24939704d90e52c89550e4fdcd51421342d978fa"
+  },
+  "deployment_authorized": false,
+  "ordinal": 1,
+  "preimage_ref": null,
+  "run_id": "ab385d0711bb493383a6e52edc751f28",
+  "schema": "runtime99-v8-controller-graph-write-intent-v1",
+  "status": "WRITE_STARTED",
+  "target_name": "bridge_candidate",
+  "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+  "target_ref": {
+    "bytes": 5837,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
+    "sha256": "70b961e8513202ff9cf0268f604ab78110dd53a67f13821a7dea87c536ff7b44"
+  }
+}
