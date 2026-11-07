@@ -1,0 +1,152 @@
+{
+  "contract_sha256": "af3dd9b72579f6d24d81d99d74f3e9b391e3b2f617b4bb43f8d722bae79d45a2",
+  "external_effects": {
+    "aws_called": false,
+    "benchmark_eligible": false,
+    "campaign_admission": false,
+    "campaign_ledger_written": false,
+    "lambda_invoked": false,
+    "performance_claim": false
+  },
+  "input_identity": {
+    "bytes": 231669547,
+    "columns": 16,
+    "read_only_source": true,
+    "rows": 6001215,
+    "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+    "source_class": "LOCAL_COPY_OF_FULL_PINNED_S3_INPUT"
+  },
+  "reference_identity": {
+    "bytes": 1523,
+    "digest_algorithm": "v3-typed-row-v1",
+    "identity": "T01-SF1",
+    "input_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "path": "evidence/references/auxiliary/T01-SF1.json",
+    "rows": 6001215,
+    "sha256": "4193494857ec35e6ce323f5f24cd8bfc7d830bd9ee8dab903438082f64bc724e",
+    "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+    "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+  },
+  "request": {
+    "application_timing_contract": "application-future-wall-v1",
+    "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+    "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/T01-sf1-m1769-n1/local-t01-sf1-functional-v1-001",
+    "attempt_id": "local-t01-sf1-functional-v1-001",
+    "auxiliary_cell_id": "T01-sf1-m1769-n1",
+    "block": "auxiliary",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "cell_id": "T01-sf1-m1769-n1",
+    "expected_identities": {
+      "build": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+      "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+      "reference": "4193494857ec35e6ce323f5f24cd8bfc7d830bd9ee8dab903438082f64bc724e",
+      "sql": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+      "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "fault_case": null,
+    "input_bucket": "harsh-lambda-full-v1-356764711652",
+    "inputs": [
+      {
+        "columns": 16,
+        "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+        "rows": 6001215,
+        "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+        "size_bytes": 231669547,
+        "table": "lineitem",
+        "version_id": null
+      }
+    ],
+    "mode": "auxiliary",
+    "output_capture_contract": null,
+    "preinvoke_snapshot": {
+      "availability": "CONTROLLER_PREINVOKE",
+      "available_at": "PREINVOKE",
+      "catalog_source": {
+        "cell_id": "T01-sf1-m1769-n1",
+        "path": "config/auxiliary-preinvoke-catalog.json",
+        "sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3"
+      },
+      "nodes": [
+        {
+          "estimates": {
+            "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(6000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }]",
+            "num_rows": "Exact(6001215)",
+            "total_byte_size": "Exact(377368755)"
+          },
+          "family": "scan",
+          "metrics": [],
+          "name": "DataSourceExec",
+          "node_id": 0,
+          "parent_ids": [],
+          "partition_count": 1,
+          "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+          "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+          "static_feature_availability": "WORKER_PRECOLLECTION",
+          "static_features": {
+            "estimated_bytes": 377368755,
+            "estimated_rows": 6001215,
+            "partition_count": 1
+          },
+          "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+        }
+      ],
+      "plan_fingerprint": {
+        "sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+        "version": "canonical-input-files-v2"
+      },
+      "plan_sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+      "prediction": null,
+      "prediction_status": "CAPTURE_ONLY",
+      "resource_guard": {
+        "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+        "spill_allowance_bytes": 67108864
+      },
+      "snapshot_sha256": "6d2f60b36fa7eb6bdbddb90a787365048f4495f5cec2d72a3bf39331194fb59b",
+      "values": {
+        "input_bytes": 231669547,
+        "input_rows": 6001215,
+        "memory_mb": 1769,
+        "object_count": 1,
+        "target_partitions": 1
+      }
+    },
+    "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"d79ac7daa650df9e4cdbccea4d62d0198b4442160be8a60152a2fe4b276a66e5\",\n    \"rows\": 6001215,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"69efb81b5fc38cbe0605aeb1d4627d8ad3f4f01a7466a1ff1bfb420290cd112b\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"ebec2f6703c095b6c98c5376e9f46fb9ed742a3b0d0afa1752609d0144404564\",\n    \"sum_sha256_mod_2_256\": \"b220c0487d5a78496b92d833bfa61500b2ea693727b1fc90180191c5b98899e2\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"T01-SF1\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 19306057541,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": false,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661\"\n}\n",
+    "schema_version": 3,
+    "spec": {
+      "memory_mb": 1769,
+      "query": "T01",
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    "spill_allowance_bytes": 67108864,
+    "trace_enabled": true
+  },
+  "request_id": "t01-local-f81c2ab90b1646b188ec28057470f41c",
+  "schema": "current-t01-bootstrap-local-request-plan-v1",
+  "scope": "LOCAL_T01_SF1_FUNCTIONAL_ONLY",
+  "status": "PLAN_DERIVED_NOT_INVOKED",
+  "worker_identity": {
+    "build_manifest": {
+      "bytes": 1595,
+      "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json",
+      "sha256": "09a3d7a8cf11f3ad3ddbd7d6385cd6d00688ab8039320f9ab85eb5044d5d418a"
+    },
+    "layer_zip": {
+      "bytes": 5855993,
+      "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "status": "BUILT_TESTED_NOT_QUALIFIED",
+    "worker_elf": {
+      "bytes": 86384792,
+      "machine": "EM_X86_64",
+      "sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994"
+    },
+    "worker_zip": {
+      "bytes": 29882934,
+      "path": "evidence/qualification/current-output-w-functional-42305368965/download-v1/worker.zip",
+      "sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+    }
+  }
+}

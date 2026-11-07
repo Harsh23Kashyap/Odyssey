@@ -1,0 +1,6 @@
+{
+  "bytes": 43210,
+  "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_container.py",
+  "role": "ACTUAL_DERIVATION_SOURCE_BYTES; not executed by hosted runner",
+  "sha256": "8a5afc23820ce2f604e10577558e2feefb0f28450f91351e19eeb82dc791beb5"
+}

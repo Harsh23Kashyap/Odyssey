@@ -1,0 +1,68 @@
+{
+  "schema": "current-t01-sparse-dependency-closure-v3",
+  "status": "LOCAL_CLOSURE_AUDITED_NOT_COMMITTED_NOT_DISPATCHABLE",
+  "repository_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+  "observed_head": "36170fe2bf855b996546678a7d6780419d558c2b",
+  "workflow_candidate": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t01-bootstrap-witness-v1/workflow-candidate-v3.yml",
+  "candidate_files": {
+    "location": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t01-bootstrap-witness-v1/",
+    "observed_git_state": "UNTRACKED_AT_AUDIT_TIME",
+    "required_before_hosted_run": "Commit the reviewed candidate files and root review before dispatch."
+  },
+  "sparse_checkout_inputs": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t01-bootstrap-witness-v1/",
+      "state": "candidate-tree; must be committed before dispatch"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b",
+      "git_blob": "8cca187ae2c5fc60833629eb59d813524f1ed7e7",
+      "head_state": "COMMITTED_IN_HEAD"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+      "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7",
+      "git_blob": "bdf1a3c56daf64a38a8dbe005eb0c561e55c42da",
+      "head_state": "COMMITTED_IN_HEAD"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+      "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+      "git_blob": "74e4bd9fbd0296c7a7205eb8fdfae6d2c03155a9",
+      "head_state": "COMMITTED_IN_HEAD"
+    }
+  ],
+  "external_artifacts": [
+    {
+      "kind": "GitHub Actions artifact",
+      "source_run_id": "42305368965",
+      "name": "current-output-w-functional-v11-42305368965",
+      "required_permissions": ["actions: read"],
+      "identity_checked_by_runner": ["build manifest", "worker ZIP", "embedded ELF", "telemetry layer ZIP"]
+    },
+    {
+      "kind": "reviewed short-lived presigned GET",
+      "objects": ["SF1 lineitem.parquet", "AL2023 image", "Python runtime overlay"],
+      "secret_environment_names_only": ["T01_SF1_PRESIGNED_GET_URL", "OUTPUT_W_IMAGE_READ_URL", "OUTPUT_W_PYTHON_OVERLAY_READ_URL"],
+      "URLs_or_credentials_recorded": false
+    }
+  ],
+  "workflow_actions": [
+    {"action": "actions/checkout", "commit": "11bd71901bbe5b1630ceea73d27597364c9af683"},
+    {"action": "actions/download-artifact", "commit": "018cc2cf5baa6db3ef3c5f8a56943fffe632ef53"},
+    {"action": "actions/upload-artifact", "commit": "ea165f8d65b6e75b540449e92b4886f43607fa02"}
+  ],
+  "result_closure": {
+    "fetch_receipts_copied_into_uploaded_result": ["input-fetch.json", "image-fetch.json", "overlay-fetch.json"],
+    "provenance_file": "hosted-run-provenance.json",
+    "provenance_binds": ["root review SHA-256", "workflow run ID and attempt", "workflow head SHA", "ref", "event", "witness and terminal hashes", "three copied fetch receipt hashes"]
+  },
+  "network_and_claim_boundary": {
+    "manual_workflow_dispatch_only": true,
+    "bootstrap_container_network": "none inside the bootstrap container; host performs only reviewed presigned GETs",
+    "worker_or_lambda_invocation": false,
+    "campaign_admission": false,
+    "performance_or_memory_qualification": false
+  }
+}
