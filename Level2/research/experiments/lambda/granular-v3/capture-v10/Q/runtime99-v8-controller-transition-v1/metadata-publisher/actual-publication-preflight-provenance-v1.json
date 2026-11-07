@@ -1,0 +1,20 @@
+{
+  "copied_bytes_equal": true,
+  "copied_ref": {
+    "bytes": 25952,
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-publication-preflight-result-v1.json",
+    "sha256": "08d5218eafa2d96d5baae414555077d6121284b05379fd987c1f0abb5f1c82e3"
+  },
+  "new_execution_claimed": false,
+  "schema": "exact-recorded-publication-preflight-copy-v1",
+  "source_ref": {
+    "bytes": 25952,
+    "path": "evidence/actions/4399dd0033ca4d3cada89f96ae51b286/command.stdout.log",
+    "sha256": "08d5218eafa2d96d5baae414555077d6121284b05379fd987c1f0abb5f1c82e3"
+  },
+  "terminal_ref": {
+    "bytes": 866,
+    "path": "evidence/actions/4399dd0033ca4d3cada89f96ae51b286/terminal.json",
+    "sha256": "13e604eebf300b069249b9d9621f436136ef26868c0c7b17e06059b277ccccdc"
+  }
+}

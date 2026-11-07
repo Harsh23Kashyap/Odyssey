@@ -1,0 +1,45 @@
+{
+  "schema": "root-v4-metadata-tool-independent-review-v1",
+  "status": "NINE_GUARDS_AND_FIVE_REAL_NATIVE_BODY_BASELINE_VERIFIED_PUBLICATION_PENDING",
+  "source_refs": [
+    {
+      "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/prepare_runtime99_build_rekey_v4.py",
+      "bytes": 32340,
+      "sha256": "00c72a208184c211eb2e46408c8522cdeadb66c42e6c2bbcbbbef5fb4c345087"
+    },
+    {
+      "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/publish_runtime99_build_rekey_v4_candidate.py",
+      "bytes": 27569,
+      "sha256": "564a8200a9fe37ffd3c8f47edb1fcfea5f1cdbe63ef44a4d3df514b62642f5b8"
+    },
+    {
+      "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/test_runtime99_build_rekey_v4.py",
+      "bytes": 6918,
+      "sha256": "068aa229f28e22deda7dcd0d03efe9040395470f7f356e7294602b0d123473d3"
+    }
+  ],
+  "reading_scope": "Selected verifier, publisher and gate-loading functions; independent guard suite and actual baseline replay",
+  "independent_test_action": "dfe23cc9e6be43418445651798351f74",
+  "actual_baseline_action": "09a8dec7bd814e47a189bf583f8f5ca5",
+  "verified_properties": [
+    "fixed c0/38aa predecessor closure and immutable native2731",
+    "actual five native artifact SHA and ELF identity checks",
+    "exact native2731-based three-field rekey",
+    "canonical serialization required before mutation",
+    "verified source bytes compiled without stale pycache",
+    "root-authored exact publication decision required before canonical write"
+  ],
+  "remaining": [
+    "actual successor freeze/source-contract/candidate/review/strict result/build inputs",
+    "quiescent source installation with ordinary verification and archive closure",
+    "separate actual publication review",
+    "postpublication graph verification"
+  ],
+  "publication_authorized": false,
+  "canonical_source_changed": false,
+  "build_manifest_changed": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "campaign_admission": false,
+  "reserve_access": false
+}

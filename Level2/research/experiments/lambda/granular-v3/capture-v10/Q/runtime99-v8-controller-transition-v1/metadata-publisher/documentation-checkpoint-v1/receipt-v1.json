@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-07T16:01:31.049381+00:00",
+  "publication_action_id": "3ff4a3516b0647cfbb4b32ca55f9077a",
+  "journal_previous_sha256": "a0b74cd77a28e4b8575e7bea8f57df8badec5316001f9b48e6a7d5e6b198432b",
+  "journal_new_sha256": "038087c3a8d94108510aa44a5f5a4342f8c76bcd0c9f165046d2051527c2b52c",
+  "study_previous_sha256": "50365dea164fcb949dbd83df4b4e9de700076908e791681f380427f58545cbb9",
+  "study_new_sha256": "044ce1c289d5d4fa87269f2139b02595f0bca8a1d1deb576854d06b4e1786105",
+  "study_changed_paragraphs": 1,
+  "query_invoked": false
+}

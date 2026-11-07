@@ -112,7 +112,7 @@
     "2"
   ],
   "controller_transition": {
-    "authority_sha256": "335eef2895f713f0f1365522ac0fb59bb02d9397153b52c43d1ece43148a53bd",
+    "authority_sha256": "89e599a9f17e714934c74609c7ff49a3d207152d8eb3f9bd448019761450340c",
     "parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
   },
   "extension_build_profile": {
@@ -264,7 +264,7 @@
   "reuse_identical_worker_requested": false,
   "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c",
+  "source_freeze_sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
   "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
   "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
   "verified_source_identity_sha256": "cbfa131d921bf82b71e944ca3d5c80f4427eda79fcf56bb246fb4fa82c238d8d",

@@ -2,15 +2,15 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-## Current status (2026-11-07T15:18:21.556126+00:00)
+## Current status (2026-11-07T16:01:31.049381+00:00)
 
-ACTIVE; research phase incomplete. Readiness 40/40. Calibration ledger: 427 dispatches, 425 outcomes, 2 resolutions, zero pending. The last saved response was reconciled without repeating its query.
+ACTIVE; research phase incomplete. Readiness 40/40. Calibration ledger: 427 dispatches, 425 outcomes, 2 resolutions, zero pending. No earlier query was repeated during this recovery.
 
-The installed controller passed full guarded verification: 840 Python tests in 59.730 seconds, auxiliary compatibility and all 20 independent references, with exact previously validated hosted native evidence. This is not a new Rust execution. Source freeze succeeded: 75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5. Five qualified native binaries and deployed runtime are unchanged; canonical build publication and campaign admission remain pending. No new benchmark dispatch is admitted.
+Full guarded local verification passed: 840 Python tests in 59.730 seconds, auxiliary compatibility and all 20 independent references, with exact previously validated hosted native evidence (not new Rust execution). Actual source freeze: 75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5. The installed V24 source candidate/root review passed the unmodified strict gate. Controller build metadata publication succeeded: 60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648. The previous 38aa manifest is preserved; all 5 native artifacts and deployed runtime remain unchanged.
 
-Both inactive-cache archives passed full remote checksum/member readback (1,453 and 428 members). Approved cache bodies were released with durable restoration metadata. Two still-required toolchain archives were then restored from exact retained source CAS. Current free space is 52057284608 bytes; the unchanged campaign floor is 51,539,607,552 bytes. The transition checker refused stale Q preflight packaging and four redundant test-file hashes before any candidate/build publication; corrected versioned metadata is being prepared without changing the frozen source.
+Both inactive-cache archives passed full remote checksum/member readback (1,453 and 428 members). Cache bodies were released with durable restoration records; two still-required toolchain archives were restored from exact retained source CAS. The disk floor and normal prepare/reference gates passed. The current source package is being completed with all 5 native bodies and actual recipes. A versioned resume-graph preflight is being aligned to the actual V5 publication origins. Archive readback and graph/admission checks remain required before further scientific dispatches.
 
-Code, archive proofs and restore receipts are pushed through branch checkpoint f5fbfd3b7; subsequent guarded verification/freeze receipts and journal/study updates are local pending the next checkpoint push. Discovery, model fitting and confirmation remain incomplete. Reserve contents remain unopened. Overall percentage and completion time are not yet verified. See the chronological entries and linked receipts below.
+Discovery, model fitting and confirmation remain incomplete. Reserve contents remain unopened. Overall percentage and completion time are not yet verified. See the chronological entries and linked receipts below.
 
              ### Current verified controller build publication
 
@@ -137015,6 +137015,50 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1eb7103b000549688fcac06b0df16ad0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1eb7103b000549688fcac06b0df16ad0/terminal.json) |
 | 0768548f6fb7461daecbcc2851d5efa7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0768548f6fb7461daecbcc2851d5efa7/terminal.json) |
 | b156dee067dd470194f14baf6c46dc0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b156dee067dd470194f14baf6c46dc0e/terminal.json) |
+| 46c9d6640dad4954bdf672c119d493e2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/46c9d6640dad4954bdf672c119d493e2/terminal.json) |
+| 26157724669d4d1ba2a6b87dc0e0527a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/26157724669d4d1ba2a6b87dc0e0527a/terminal.json) |
+| e24d385e464e42f49705d57e3723e907 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e24d385e464e42f49705d57e3723e907/terminal.json) |
+| 4969915b958540519e6cdcfb7378068b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4969915b958540519e6cdcfb7378068b/terminal.json) |
+| 2d06277b611f4914ace259ade38c1ad1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2d06277b611f4914ace259ade38c1ad1/terminal.json) |
+| f46c4cf6efdd4baf982cf01e130f30a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f46c4cf6efdd4baf982cf01e130f30a1/terminal.json) |
+| 4b44abb783cc43c8a4627664416e3e9a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b44abb783cc43c8a4627664416e3e9a/terminal.json) |
+| 44b95c3c8381461db5cdef185af057d6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/44b95c3c8381461db5cdef185af057d6/terminal.json) |
+| bbede03baa9d428882a37975d8f0123b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bbede03baa9d428882a37975d8f0123b/terminal.json) |
+| 17b9da134b4f44ef920d6cc934825473 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/17b9da134b4f44ef920d6cc934825473/terminal.json) |
+| 022a0efa3aca44bda6af24835f3b1e33 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/022a0efa3aca44bda6af24835f3b1e33/terminal.json) |
+| 5c7666000986476a8d595ecd279f79b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5c7666000986476a8d595ecd279f79b5/terminal.json) |
+| 96ab1f6a41d9477e9fa56a1bc7df5f77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/96ab1f6a41d9477e9fa56a1bc7df5f77/terminal.json) |
+| b08b6ddaac324294849aad9046434c10 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b08b6ddaac324294849aad9046434c10/terminal.json) |
+| 73b02369314e44868869c04271e9b862 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/73b02369314e44868869c04271e9b862/terminal.json) |
+| 3c0088c8391d41a091f92fbf41a08ed2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3c0088c8391d41a091f92fbf41a08ed2/terminal.json) |
+| f76c588de5fb44a9b58cad5c42fa5002 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f76c588de5fb44a9b58cad5c42fa5002/terminal.json) |
+| dc762983c6964a3d88c6d087545b3ede | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/dc762983c6964a3d88c6d087545b3ede/terminal.json) |
+| 4c0a4ef2d65d4a509e41443ae9732800 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4c0a4ef2d65d4a509e41443ae9732800/terminal.json) |
+| 7c840538413c4ecc81db26049eced63d | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7c840538413c4ecc81db26049eced63d/terminal.json) |
+| 4acc278792534c63844bbe68e0827fa7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4acc278792534c63844bbe68e0827fa7/terminal.json) |
+| 0252f06035e24fedb15cb51ea2f15a6e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0252f06035e24fedb15cb51ea2f15a6e/terminal.json) |
+| 0ccb3f6e473941ceb4431c3c40c2fdcd | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0ccb3f6e473941ceb4431c3c40c2fdcd/terminal.json) |
+| 04151ea8bc3044368b12b61970e05773 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/04151ea8bc3044368b12b61970e05773/terminal.json) |
+| ebf92cc1e3d14168ad4e59536583af63 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ebf92cc1e3d14168ad4e59536583af63/terminal.json) |
+| 3de3526f0e0e424bbbb050cc919f23af | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3de3526f0e0e424bbbb050cc919f23af/terminal.json) |
+| 9ee45cf9578e4c309c24fdde817e17ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9ee45cf9578e4c309c24fdde817e17ef/terminal.json) |
+| c469b349a1a14150b5a3e444d1fb3d18 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c469b349a1a14150b5a3e444d1fb3d18/terminal.json) |
+| 90614eb33caa4662814067ea09c4d3b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90614eb33caa4662814067ea09c4d3b7/terminal.json) |
+| 5d792936d67d4e0291404a9191c2f065 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5d792936d67d4e0291404a9191c2f065/terminal.json) |
+| 48b893c390064fc1bcec959ba3f8e062 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/48b893c390064fc1bcec959ba3f8e062/terminal.json) |
+| 8d001d97529a4d26a9dc46d9c1f43515 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d001d97529a4d26a9dc46d9c1f43515/terminal.json) |
+| d1a5f5d99cd544bd8667d253483c0bc0 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d1a5f5d99cd544bd8667d253483c0bc0/terminal.json) |
+| 4399dd0033ca4d3cada89f96ae51b286 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4399dd0033ca4d3cada89f96ae51b286/terminal.json) |
+| a3da4a3dd2b741a88e10cc5d3f27b767 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3da4a3dd2b741a88e10cc5d3f27b767/terminal.json) |
+| 0df9773b09424109bb69b7f7f2240f6e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0df9773b09424109bb69b7f7f2240f6e/terminal.json) |
+| d06fd5a94c8d46ee88ede085c228735f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d06fd5a94c8d46ee88ede085c228735f/terminal.json) |
+| 62a652378d214857b40eff32764a25fa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/62a652378d214857b40eff32764a25fa/terminal.json) |
+| 7ebc7a1f67244255944320523a9fff49 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7ebc7a1f67244255944320523a9fff49/terminal.json) |
+| 3ff4a3516b0647cfbb4b32ca55f9077a | runtime99-native-build-rekey-v4 | SUCCEEDED | [receipt](capture-v10/evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/terminal.json) |
+| 68129590d5d84037ab1afc9f26e32686 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68129590d5d84037ab1afc9f26e32686/terminal.json) |
+| f7bd48e6d3f74dbbbd2ab98a3c6d6676 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7bd48e6d3f74dbbbd2ab98a3c6d6676/terminal.json) |
+| 93d911166c5a4c49a30d0f9bb531abb5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/93d911166c5a4c49a30d0f9bb531abb5/terminal.json) |
+| 448dbaae3b5d44af93fe97fee3c8cd18 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/448dbaae3b5d44af93fe97fee3c8cd18/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -591545,6 +591589,1222 @@ python3 -B -m unittest Q.runtime99-controller-allowlist-v24.test_prepare_v24_pac
 [Machine receipt](capture-v10/evidence/actions/b156dee067dd470194f14baf6c46dc0e/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 46c9d6640dad4954bdf672c119d493e2</summary>
+
+**Why:** Stage current verified source freeze, passed gates, journal and study checkpoint using only their tracked paths
+
+**Command:**
+
+~~~sh
+git add -u -- ../ENGINEERING-JOURNAL.md ../../../../../reports/study-guide/edinburgh-study-guide.html evidence/source/freeze.json evidence/gates/verify-local.json evidence/gates/freeze-source.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:21:48.889638+00:00 · **UTC completion:** 2026-11-07T15:21:49.747717+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/46c9d6640dad4954bdf672c119d493e2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 26157724669d4d1ba2a6b87dc0e0527a</summary>
+
+**Why:** Run frozen V4 metadata derivation guard suite with a fresh bytecode cache: test wrapper rejection, stale-map rejection, source row hashes/modes, and positive current 25-row metadata.
+
+**Command:**
+
+~~~sh
+env PYTHONPYCACHEPREFIX=/tmp/v24-guard-cache-20261107 python3 -B -m unittest Q.runtime99-controller-allowlist-v24.test_prepare_v24_packet_v4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:22:02.170503+00:00 · **UTC completion:** 2026-11-07T15:22:02.609710+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPYCACHEPREFIX=/tmp/v24-guard-cache-20261107', 'python3', '-B', '-m', 'unittest', 'Q.runtime99-controller-allowlist-v24.test_prepare_v24_packet_v4']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/26157724669d4d1ba2a6b87dc0e0527a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e24d385e464e42f49705d57e3723e907</summary>
+
+**Why:** Preserve exact CAS restoration and root-issued25-path prefreeze review evidence on the research branch
+
+**Command:**
+
+~~~sh
+git add Q/historical-inactive-artifact-release-bridge-v1/restore_required_toolchain_inputs_v1.py Q/historical-inactive-artifact-release-bridge-v1/required-toolchain-restore-v1 Q/hosted-native-25-prefreeze-refresh-v1/issue_root_prefreeze_review_v3.py Q/hosted-native-25-prefreeze-refresh-v1/root-issuance-v3 Q/hosted-native-25-prefreeze-refresh-v1/prefreeze-refresh-proposal-v2.json Q/hosted-native-25-prefreeze-refresh-v1/actual-preflight-result-v2.json Q/hosted-native-25-prefreeze-refresh-v1/actual-source-check-v2.json Q/runtime99-controller-allowlist-v24/issue_actual_postfreeze_inputs_v2.py Q/runtime99-controller-allowlist-v24/postfreeze-inputs-v2.json Q/runtime99-controller-allowlist-v24/append_freeze_checkpoint_v1.py Q/runtime99-controller-allowlist-v24/update_study_freeze_checkpoint_v1.py Q/runtime99-controller-allowlist-v24/study-freeze-checkpoint-v1 Q/runtime99-controller-allowlist-v24/refresh_journal_panel_v5.py Q/runtime99-controller-allowlist-v24/journal-current-panel-v5
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:22:06.705533+00:00 · **UTC completion:** 2026-11-07T15:22:06.816095+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e24d385e464e42f49705d57e3723e907/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4969915b958540519e6cdcfb7378068b</summary>
+
+**Why:** Track the exact newly issued prefreeze review metadata required to reproduce hosted verification; no raw data or credentials
+
+**Command:**
+
+~~~sh
+git add -f evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/prefreeze-source-root-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:22:18.692467+00:00 · **UTC completion:** 2026-11-07T15:22:18.745410+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4969915b958540519e6cdcfb7378068b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2d06277b611f4914ace259ade38c1ad1</summary>
+
+**Why:** Re-run V4 metadata derivation guard suite after importing stat for source mode verification; fresh cache, no source/gate/output writes.
+
+**Command:**
+
+~~~sh
+env PYTHONPYCACHEPREFIX=/tmp/v24-guard-cache-20261107b python3 -B -m unittest Q.runtime99-controller-allowlist-v24.test_prepare_v24_packet_v4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:22:23.139730+00:00 · **UTC completion:** 2026-11-07T15:22:23.586052+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2d06277b611f4914ace259ade38c1ad1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f46c4cf6efdd4baf982cf01e130f30a1</summary>
+
+**Why:** Commit actual guarded840-test verification, new source freeze, exact restoration and current engineering documentation
+
+**Command:**
+
+~~~sh
+git commit -m 'Freeze verified controller source and preserve qualification recovery'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:22:34.633841+00:00 · **UTC completion:** 2026-11-07T15:22:35.050181+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f46c4cf6efdd4baf982cf01e130f30a1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4b44abb783cc43c8a4627664416e3e9a</summary>
+
+**Why:** Independently test corrected V24 metadata packet helper against actual25-source rows and reject wrapper/map/derivation drift
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/runtime99-controller-allowlist-v24 -p test_prepare_v24_packet_v4.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:23:17.188469+00:00 · **UTC completion:** 2026-11-07T15:23:17.334672+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4b44abb783cc43c8a4627664416e3e9a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 44b95c3c8381461db5cdef185af057d6</summary>
+
+**Why:** Local syntax and bounded V3 installer unit tests only; no campaign gates or canonical writes
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest Level2.research.experiments.lambda.granular_v3.capture_v10.Q.runtime99_controller_allowlist_v24.test_install_root_source_review_v3
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:23:39.803294+00:00 · **UTC completion:** 2026-11-07T15:23:39.857825+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'Level2.research.experiments.lambda.granular_v3.capture_v10.Q.runtime99_controller_allowlist_v24.test_install_root_source_review_v3']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/44b95c3c8381461db5cdef185af057d6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · bbede03baa9d428882a37975d8f0123b</summary>
+
+**Why:** Run bounded local V3 installer tests by exact file path; no campaign gates or canonical writes
+
+**Command:**
+
+~~~sh
+python3 -B Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:23:46.758128+00:00 · **UTC completion:** 2026-11-07T15:23:46.786609+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bbede03baa9d428882a37975d8f0123b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 17b9da134b4f44ef920d6cc934825473</summary>
+
+**Why:** Issue corrected actual postfreeze refs and prepare Q-only V24 packet using independently tested V4 metadata derivation guards; no canonical writes or campaign admission
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/issue_actual_postfreeze_inputs_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:24:19.872778+00:00 · **UTC completion:** 2026-11-07T15:25:53.778809+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/17b9da134b4f44ef920d6cc934825473/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 022a0efa3aca44bda6af24835f3b1e33</summary>
+
+**Why:** Push current actual source freeze, passed qualification receipts and engineering documentation checkpoint
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:24:21.027013+00:00 · **UTC completion:** 2026-11-07T15:24:25.849484+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/022a0efa3aca44bda6af24835f3b1e33/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5c7666000986476a8d595ecd279f79b5</summary>
+
+**Why:** Run V3 installer unit tests by CAP-relative path; local fixtures only
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:24:30.451610+00:00 · **UTC completion:** 2026-11-07T15:24:30.534560+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5c7666000986476a8d595ecd279f79b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 96ab1f6a41d9477e9fa56a1bc7df5f77</summary>
+
+**Why:** Run isolated V3 installer validation tests only; synthetic temporary refs, no campaign/gate/canonical action
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:26:26.583825+00:00 · **UTC completion:** 2026-11-07T15:26:26.665716+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/96ab1f6a41d9477e9fa56a1bc7df5f77/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b08b6ddaac324294849aad9046434c10</summary>
+
+**Why:** Rerun focused V3 installer validation tests after binding updates; synthetic fixtures only
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:28:51.402476+00:00 · **UTC completion:** 2026-11-07T15:28:51.481449+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b08b6ddaac324294849aad9046434c10/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 73b02369314e44868869c04271e9b862</summary>
+
+**Why:** Run final focused V3 installer validation tests after matching reviewed V3 packet fields
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:29:09.526927+00:00 · **UTC completion:** 2026-11-07T15:29:09.603954+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/73b02369314e44868869c04271e9b862/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3c0088c8391d41a091f92fbf41a08ed2</summary>
+
+**Why:** Read-only validation of exact root-issued postfreeze packet and proposal/build pins using local current gate refs; installer is not invoked
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,sys; from pathlib import Path; root=Path(".").resolve(); sys.path.insert(0,str(root/"python")); import campaign,current_native_qualification_transition as gate; p=Path("Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py"); spec=importlib.util.spec_from_file_location("installer_v3",p); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e","8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0","60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",gate,campaign); print("READ_ONLY_INPUT_VALID",len(out["refs"]),out["refs"]["manifest"]["sha256"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:29:27.357369+00:00 · **UTC completion:** 2026-11-07T15:29:27.449830+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import importlib.util,sys; from pathlib import Path; root=Path(\".\").resolve(); sys.path.insert(0,str(root/\"python\")); import campaign,current_native_qualification_transition as gate; p=Path(\"Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py\"); spec=importlib.util.spec_from_file_location(\"installer_v3\",p); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,\"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e\",\"8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0\",\"60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648\",gate,campaign); print(\"READ_ONLY_INPUT_VALID\",len(out[\"refs\"]),out[\"refs\"][\"manifest\"][\"sha256\"])']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3c0088c8391d41a091f92fbf41a08ed2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f76c588de5fb44a9b58cad5c42fa5002</summary>
+
+**Why:** Run focused V3 installer regression suite after correcting bounded JSON read helper use
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:29:53.328760+00:00 · **UTC completion:** 2026-11-07T15:29:53.400433+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f76c588de5fb44a9b58cad5c42fa5002/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · dc762983c6964a3d88c6d087545b3ede</summary>
+
+**Why:** Read-only validation of exact root-issued postfreeze refs via V3 validator; no installer, gate mutation or canonical write
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,sys; from pathlib import Path; root=Path(".").resolve(); sys.path.insert(0,str(root/"python")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location("installer_v3",Path("Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e","8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0","60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",gate,campaign); print("READ_ONLY_INPUT_VALID",len(out["refs"]),out["refs"]["manifest"]["sha256"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:30:04.250692+00:00 · **UTC completion:** 2026-11-07T15:30:04.347994+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import importlib.util,sys; from pathlib import Path; root=Path(\".\").resolve(); sys.path.insert(0,str(root/\"python\")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location(\"installer_v3\",Path(\"Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py\")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,\"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e\",\"8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0\",\"60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648\",gate,campaign); print(\"READ_ONLY_INPUT_VALID\",len(out[\"refs\"]),out[\"refs\"][\"manifest\"][\"sha256\"])']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/dc762983c6964a3d88c6d087545b3ede/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4c0a4ef2d65d4a509e41443ae9732800</summary>
+
+**Why:** Read-only validation of exact root-issued postfreeze refs after schema alignment; installer not invoked
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,sys; from pathlib import Path; root=Path(".").resolve(); sys.path.insert(0,str(root/"python")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location("installer_v3",Path("Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e","8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0","60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",gate,campaign); print("READ_ONLY_INPUT_VALID",len(out["refs"]),out["refs"]["manifest"]["sha256"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:30:34.063948+00:00 · **UTC completion:** 2026-11-07T15:31:45.466369+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import importlib.util,sys; from pathlib import Path; root=Path(\".\").resolve(); sys.path.insert(0,str(root/\"python\")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location(\"installer_v3\",Path(\"Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py\")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,\"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e\",\"8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0\",\"60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648\",gate,campaign); print(\"READ_ONLY_INPUT_VALID\",len(out[\"refs\"]),out[\"refs\"][\"manifest\"][\"sha256\"])']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4c0a4ef2d65d4a509e41443ae9732800/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 7c840538413c4ecc81db26049eced63d</summary>
+
+**Why:** Read-only validation of exact root-issued postfreeze refs after parent parsing fix; installer not invoked
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,sys; from pathlib import Path; root=Path(".").resolve(); sys.path.insert(0,str(root/"python")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location("installer_v3",Path("Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e","8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0","60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",gate,campaign); print("READ_ONLY_INPUT_VALID",len(out["refs"]),out["refs"]["manifest"]["sha256"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:32:02.074017+00:00 · **UTC completion:** 2026-11-07T15:33:11.287733+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import importlib.util,sys; from pathlib import Path; root=Path(\".\").resolve(); sys.path.insert(0,str(root/\"python\")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location(\"installer_v3\",Path(\"Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py\")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,\"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e\",\"8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0\",\"60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648\",gate,campaign); print(\"READ_ONLY_INPUT_VALID\",len(out[\"refs\"]),out[\"refs\"][\"manifest\"][\"sha256\"])']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/7c840538413c4ecc81db26049eced63d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4acc278792534c63844bbe68e0827fa7</summary>
+
+**Why:** Read-only validation of exact root-issued V3 manifest/candidate/build refs with bounded full proof hash checks; installer is not invoked
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,sys; from pathlib import Path; root=Path(".").resolve(); sys.path.insert(0,str(root/"python")); import campaign,current_native_qualification_transition as gate; spec=importlib.util.spec_from_file_location("installer_v3",Path("Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py")); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out=mod.validate_inputs(root,"a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e","8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0","60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",gate,campaign); print("READ_ONLY_INPUT_VALID",len(out["refs"]),out["refs"]["manifest"]["sha256"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:33:46.155896+00:00 · **UTC completion:** 2026-11-07T15:34:53.456172+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4acc278792534c63844bbe68e0827fa7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0252f06035e24fedb15cb51ea2f15a6e</summary>
+
+**Why:** Final focused V3 installer test suite after exact-input read-only validation
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:35:08.036157+00:00 · **UTC completion:** 2026-11-07T15:35:08.114019+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0252f06035e24fedb15cb51ea2f15a6e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0ccb3f6e473941ceb4431c3c40c2fdcd</summary>
+
+**Why:** Final V3 source-review installer regression suite including fail-closed flags, build rekey, symlink and lock-drift checks
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:35:52.416363+00:00 · **UTC completion:** 2026-11-07T15:35:52.488698+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0ccb3f6e473941ceb4431c3c40c2fdcd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 04151ea8bc3044368b12b61970e05773</summary>
+
+**Why:** Final V3 source-review installer regression suite after synthetic fixture field correction
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/test_install_root_source_review_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:36:07.956826+00:00 · **UTC completion:** 2026-11-07T15:36:08.029563+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/04151ea8bc3044368b12b61970e05773/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ebf92cc1e3d14168ad4e59536583af63</summary>
+
+**Why:** Validate isolated V9 source archive writer syntax and bounded native-body helper tests only; do not prepare or emit an archive.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest -v Q.runtime99-source-delta-v1.test_prepare_runtime99_source_delta_v9_controller_candidate
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:36:43.829588+00:00 · **UTC completion:** 2026-11-07T15:36:44.165161+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ebf92cc1e3d14168ad4e59536583af63/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3de3526f0e0e424bbbb050cc919f23af</summary>
+
+**Why:** Run the isolated V9 source package writer unit tests and real V6 closure validation; do not prepare or emit an archive.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-source-delta-v1 -p test_prepare_runtime99_source_delta_v9_controller_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:36:53.432000+00:00 · **UTC completion:** 2026-11-07T15:36:53.486486+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-source-delta-v1', '-p', 'test_prepare_runtime99_source_delta_v9_controller_candidate.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3de3526f0e0e424bbbb050cc919f23af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9ee45cf9578e4c309c24fdde817e17ef</summary>
+
+**Why:** Independently test exact-input root source installer guards including changed input refs before canonical writes
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/runtime99-controller-allowlist-v24 -p test_install_root_source_review_v3.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:36:55.932233+00:00 · **UTC completion:** 2026-11-07T15:36:56.005212+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9ee45cf9578e4c309c24fdde817e17ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c469b349a1a14150b5a3e444d1fb3d18</summary>
+
+**Why:** Run the isolated V9 source package writer unit tests and real V6 closure validation; do not prepare or emit an archive.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/runtime99-source-delta-v1 -p test_prepare_runtime99_source_delta_v9_controller_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:37:03.698836+00:00 · **UTC completion:** 2026-11-07T15:37:04.023222+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c469b349a1a14150b5a3e444d1fb3d18/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90614eb33caa4662814067ea09c4d3b7</summary>
+
+**Why:** Install exact root-reviewed V24 source candidate and review after complete source review and independent installer tests; recheck54 pinned inputs under campaign lock; no build publication or Lambda admission
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/install_root_source_review_v3.py --input-manifest-sha256 a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e --candidate-sha256 8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0 --build-sha256 60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:37:25.000339+00:00 · **UTC completion:** 2026-11-07T15:39:56.210858+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90614eb33caa4662814067ea09c4d3b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5d792936d67d4e0291404a9191c2f065</summary>
+
+**Why:** Run isolated V9 source package writer tests after requiring full writer, source-history, graph, and rekey recipe refs; no archive preparation or network.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/runtime99-source-delta-v1 -p test_prepare_runtime99_source_delta_v9_controller_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:37:59.424458+00:00 · **UTC completion:** 2026-11-07T15:37:59.752588+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5d792936d67d4e0291404a9191c2f065/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 48b893c390064fc1bcec959ba3f8e062</summary>
+
+**Why:** Independent read-only focused test suite for V9 source-delta writer review; tests use temporary fixtures and existing local parent evidence only
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-source-delta-v1/test_prepare_runtime99_source_delta_v9_controller_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:40:58.158871+00:00 · **UTC completion:** 2026-11-07T15:40:58.494834+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/48b893c390064fc1bcec959ba3f8e062/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d001d97529a4d26a9dc46d9c1f43515</summary>
+
+**Why:** Run unmodified strict current-native source-transition verifier against the exact installed V24 candidate and root review; no campaign admission
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-controller-allowlist-v24/prepare_v24_packet_v4.py --input-manifest-sha256 a87d7e5544d361fcc98296386d3a0a3a0925abb6d7e489b0a1216e48bab7478e --verify-installed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:42:02.728371+00:00 · **UTC completion:** 2026-11-07T15:43:31.770428+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d001d97529a4d26a9dc46d9c1f43515/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d1a5f5d99cd544bd8667d253483c0bc0</summary>
+
+**Why:** Issue actual six-ref source/build publication inputs after strict V24 verification and run read-only V4 publication preflight against immutable parent and five native bodies
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-v8-controller-transition-v1/metadata-publisher/issue_actual_publication_inputs_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:44:51.912414+00:00 · **UTC completion:** 2026-11-07T15:44:52.166997+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/runtime99-v8-controller-transition-v1/metadata-publisher/issue_actual_publication_inputs_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d1a5f5d99cd544bd8667d253483c0bc0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4399dd0033ca4d3cada89f96ae51b286</summary>
+
+**Why:** Validate versioned V5 publisher correction with complete actual six-ref read-only publication chain plus prior safety guards; preserve V4 failure and leave canonical build unchanged
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/runtime99-v8-controller-transition-v1/metadata-publisher -p test_runtime99_build_rekey_v5.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:50:05.704128+00:00 · **UTC completion:** 2026-11-07T15:51:39.846437+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4399dd0033ca4d3cada89f96ae51b286/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3da4a3dd2b741a88e10cc5d3f27b767</summary>
+
+**Why:** Issue concrete root publication review from successful real six-reference end-to-end preflight, ten tests and independent V5 diff/static review; no canonical write yet
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-v8-controller-transition-v1/metadata-publisher/issue_root_publication_review_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:55:08.168945+00:00 · **UTC completion:** 2026-11-07T15:55:08.211241+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3da4a3dd2b741a88e10cc5d3f27b767/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0df9773b09424109bb69b7f7f2240f6e</summary>
+
+**Why:** Publish only the exact root-reviewed controller build metadata rekey from immutable native2731 after actual source freeze, strict gate, real six-reference preflight and ten passing tests; preserve38aa predecessor and all native bodies
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-v8-controller-transition-v1/metadata-publisher/publish_runtime99_build_rekey_v5_candidate.py --input-ref-manifest Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-input-refs-v1.json --input-ref-manifest-sha256 ec90c069f70bde47648844549e84f8c6a54d1469bfbde751b9f0387d88f0bc47 --publish --decision Q/runtime99-v8-controller-transition-v1/metadata-publisher/root-publication-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:55:27.655869+00:00 · **UTC completion:** 2026-11-07T15:58:38.176887+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0df9773b09424109bb69b7f7f2240f6e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d06fd5a94c8d46ee88ede085c228735f</summary>
+
+**Why:** Read actual graph-issuer input draft and publication preflight schema for a new inert Q-only issuer recipe
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import json; b=Path('"'"'Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-v8-controller-transition-v1'"'"'); paths=[b/'"'"'graph-issuer/input-contract-draft-v7.json'"'"', b/'"'"'metadata-publisher/actual-publication-preflight-result-v1.json'"'"']; [(print('"'"'PATH'"'"',p), print(p.read_text()[:18000])) for p in paths]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:56:05.486010+00:00 · **UTC completion:** 2026-11-07T15:56:05.576024+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', \"from pathlib import Path; import json; b=Path('Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-v8-controller-transition-v1'); paths=[b/'graph-issuer/input-contract-draft-v7.json', b/'metadata-publisher/actual-publication-preflight-result-v1.json']; [(print('PATH',p), print(p.read_text()[:18000])) for p in paths]\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d06fd5a94c8d46ee88ede085c228735f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 62a652378d214857b40eff32764a25fa</summary>
+
+**Why:** Read actual graph-issuer input draft and publication preflight schema for a new inert Q-only issuer recipe
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; b=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-v8-controller-transition-v1'"'"'); paths=[b/'"'"'graph-issuer/input-contract-draft-v7.json'"'"', b/'"'"'metadata-publisher/actual-publication-preflight-result-v1.json'"'"']; [(print('"'"'PATH'"'"',p), print(p.read_text()[:16000])) for p in paths]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:56:20.487786+00:00 · **UTC completion:** 2026-11-07T15:56:20.521929+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/62a652378d214857b40eff32764a25fa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7ebc7a1f67244255944320523a9fff49</summary>
+
+**Why:** Inspect the recorded read-only schema command output without rerunning project logic
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; p=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/62a652378d214857b40eff32764a25fa'"'"'); print((p/'"'"'stdout.log'"'"').read_text() if (p/'"'"'stdout.log'"'"').exists() else '"'"'NO_STDOUT_LOG'"'"'); print('"'"'FILES'"'"',[(x.name,x.stat().st_size) for x in p.iterdir()])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:56:32.039699+00:00 · **UTC completion:** 2026-11-07T15:56:32.072633+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7ebc7a1f67244255944320523a9fff49/terminal.json)
+
+</details>
+
+<details><summary>runtime99-native-build-rekey-v4 · SUCCEEDED · 3ff4a3516b0647cfbb4b32ca55f9077a</summary>
+
+**Why:** Publish only the root-reviewed runtime99 controller build rekey; preserve the verified 38aa predecessor and V6 full-readback closure, derive metadata from immutable runtime99 build 2731, and preserve the five native artifact bodies. No compilation, deployment, index creation, or query dispatch.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-v8-controller-transition-v1/metadata-publisher/publish_runtime99_build_rekey_v5_candidate.py' --publish --input-ref-manifest Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-input-refs-v1.json --input-ref-manifest-sha256 ec90c069f70bde47648844549e84f8c6a54d1469bfbde751b9f0387d88f0bc47 --decision Q/runtime99-v8-controller-transition-v1/metadata-publisher/root-publication-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T15:57:05.035041+00:00 · **UTC completion:** 2026-11-07T15:58:38.031940+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "RUNTIME99_CONTROLLER_REKEY_PUBLISHED_NOT_FRESH_NATIVE_BUILD"
+}
+```
+
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648`
+- [Artifact: evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/runtime99-native-build-rekey-publication.json](capture-v10/evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/runtime99-native-build-rekey-publication.json) · SHA-256 `0b8e51f4a6e046a962c24a9444965c83f862df3c36633931f93c5e94c1a62b74`
+
+[Machine receipt](capture-v10/evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 68129590d5d84037ab1afc9f26e32686</summary>
+
+**Why:** Update canonical journal and study with actual strict source transition, successful build publication, preserved failures and exact remaining admission work
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-v8-controller-transition-v1/metadata-publisher/document_actual_publication_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T16:01:31.016546+00:00 · **UTC completion:** 2026-11-07T16:01:31.146101+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/68129590d5d84037ab1afc9f26e32686/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f7bd48e6d3f74dbbbd2ab98a3c6d6676</summary>
+
+**Why:** Create versioned V3/V4 graph-issuer successors while preserving the reviewed V2/V3 files
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; b=Path('"'"'Q/runtime99-v8-controller-transition-v1/graph-issuer'"'"'); pairs=[('"'"'preflight_v2.py'"'"','"'"'preflight_v3.py'"'"'),('"'"'test_preflight_v2.py'"'"','"'"'test_preflight_v3.py'"'"'),('"'"'emit_graph_pack_v3.py'"'"','"'"'emit_graph_pack_v4.py'"'"'),('"'"'test_emit_graph_pack_v3.py'"'"','"'"'test_emit_graph_pack_v4.py'"'"')]; [(b.joinpath(dst).write_bytes(b.joinpath(src).read_bytes())) for src,dst in pairs]; print('"'"'created'"'"',pairs)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T16:02:15.034795+00:00 · **UTC completion:** 2026-11-07T16:02:15.068091+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f7bd48e6d3f74dbbbd2ab98a3c6d6676/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 93d911166c5a4c49a30d0f9bb531abb5</summary>
+
+**Why:** Improve word spacing only in the new publication checkpoint and study paragraph; preserve original text and all research values
+
+**Command:**
+
+~~~sh
+python3 -B Q/runtime99-v8-controller-transition-v1/metadata-publisher/format_publication_checkpoint_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T16:02:40.462741+00:00 · **UTC completion:** 2026-11-07T16:02:40.605888+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/93d911166c5a4c49a30d0f9bb531abb5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 448dbaae3b5d44af93fe97fee3c8cd18</summary>
+
+**Why:** Stage completed source transition and build-publication code/evidence with current journal and study updates; raw campaign data stays outside Git
+
+**Command:**
+
+~~~sh
+git add Q/runtime99-controller-allowlist-v24 Q/runtime99-v8-controller-transition-v1/metadata-publisher Q/runtime99-v8-controller-transition-v1/source-contract/staged-manifest-v2.json Q/runtime99-v8-controller-transition-v1/source-contract/root-actual-preflight-v3.json Q/runtime99-v8-controller-transition-v1/source-contract/root-actual-preflight-v3-derivation.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T16:03:23.484293+00:00 · **UTC completion:** 2026-11-07T16:03:23.612880+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/448dbaae3b5d44af93fe97fee3c8cd18/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -598513,3 +599773,15 @@ The old native-test reuse shortcut pins an older build manifest and was not used
 Full guarded `campaign.py verify-local` succeeded in outer action `2617c69669684e30931e663b2dc9a083`, inner action `e48eb8708b004a28859ceb616b7887c3`. The Python suite ran 840 tests in 59.730 seconds and passed; auxiliary compatibility and all 20 independent references also passed, using the exact reviewed hosted native evidence. `freeze-source` then succeeded in action `fa96fefcd8ce41b6980e89a7bd0f2eb2`. The actual frozen source manifest SHA-256 is `75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5`.
 
 The V24 packet-preparation action `88e166441b6346a784057d9347cc1083` refused with `PREFLIGHT_BINDING` before writing candidate/build selectors. Its Q-only input manifest remains preserved. The checker expected a bare preflight result while the selected root record was an envelope containing that result. The staged manifest's actual file rows and the source contract were current, but its redundant top-level patch map still contained four earlier test-file hashes. The source itself and the successful verification/freeze are unchanged. New versioned Q metadata and a corrected packet helper are being prepared; old helper/manifest/input bytes are retained. Build publication, graph installation and cloud campaign admission remain pending. No new Lambda query was invoked and the reserve remains unopened.
+
+### Actual strict source transition and build publication, 2026-11-07
+
+The corrected V24 metadata helper passed 11 independent tests (`4b44abb783cc43c8a4627664416e3e9a`) and prepared actual Q-only source/build candidates in `17b9da134b4f44ef920d6cc934825473`. Its preflight result is explicitly a pointer rebinding of the saved actual prefreeze result to a map-only corrected staged manifest, not a new replay after freeze. V1 metadata and the failed V3 preparation remain preserved.
+
+The root-reviewed V3 installer passed independent guards (`9ee45cf9578e4c309c24fdde817e17ef`), then installed the source candidate/review after rechecking 54 inputs under the campaign lock (`90614eb33caa4662814067ea09c4d3b7`). The unmodified strict source gate passed in `8d001d97529a4d26a9dc46d9c1f43515`, producing the actual strict result SHA `1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521`.
+
+The original V4 publisher preflight refused in `d1a5f5d99cd544bd8667d253483c0bc0`: its verifier required six successor refs while its publisher expected five. Static review also found an undefined return variable. A separate V5 implementation corrects these two interface defects while retaining the V4 publication protocol. All 10 tests passed, including the complete real six-ref read-only chain, in `4399dd0033ca4d3cada89f96ae51b286` (94.062 seconds); the canonical build remained unchanged during that test. Independent diff and Ruff checks passed. Original V4 bytes and failure receipts are preserved.
+
+Actual publication then SUCCEEDED: outer action `0df9773b09424109bb69b7f7f2240f6e`, inner action `3ff4a3516b0647cfbb4b32ca55f9077a`. The canonical build is now `60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648`, bound to actual frozen source `75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5`. This is exactly the three-field metadata rekey from immutable native parent 2731. The 38aa predecessor was preserved in build history, and all 5 native artifact bodies retained their exact hashes. No native compilation, deployment, generation index or query was created.
+
+The next graph preflight needs a versioned origin update because its old exact origins name the V4 publisher and a proposed input filename, while the actual successful action records V5 and actual-input-refs-v1. The source archive draft is also being corrected before admission: full source review found entrypoint, undefined-name, parent-ref and callable-shadowing defects not covered by its initial focused tests. No actual source archive was emitted from those drafts. The new archive must carry all 5 native bodies, current recipes and the preserved history-gap note; complete real-input plan-only validation and remote readback remain required. No granular model was fitted and no reserve contents were accessed.

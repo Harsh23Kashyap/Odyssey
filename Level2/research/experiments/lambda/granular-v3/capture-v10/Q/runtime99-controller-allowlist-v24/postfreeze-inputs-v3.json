@@ -1,0 +1,90 @@
+{
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "campaign_source_ref": {
+    "bytes": 110982,
+    "path": "python/campaign.py",
+    "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "packet_helper_ref": {
+    "bytes": 29121,
+    "path": "Q/runtime99-controller-allowlist-v24/prepare_v24_packet_v4.py",
+    "sha256": "a10df8242c7e07c4c396827529d43c0c36398fba9d875b32803152aac9481ff5"
+  },
+  "preflight_derivation_ref": {
+    "bytes": 15466,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/root-actual-preflight-v3-derivation.json",
+    "sha256": "ea770e9e6dd17f4942358bf84aafe331d9d950e76c2f2b6e0ec50475377492f4"
+  },
+  "preflight_ref": {
+    "bytes": 34272,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/root-actual-preflight-v3.json",
+    "sha256": "ff148212a99902090dfcfd10a28454ffa8058a606deed260f2533cc961882f67"
+  },
+  "public_gate_refs": {
+    "freeze-source": {
+      "gate_ref": {
+        "bytes": 290,
+        "path": "evidence/gates/freeze-source.json",
+        "sha256": "e653f0d6b6c894b5562c8c3233bcb496d6a92f6298dd138dec7baa86ab46ef9f"
+      },
+      "terminal_ref": {
+        "bytes": 19256,
+        "path": "evidence/actions/ec73980024a147eda58b927f673856e8/terminal.json",
+        "sha256": "3896df45773478fe0e15bdea3f8e341f5eb7867c8dba75060862f72efeed8da1"
+      }
+    },
+    "verify-local": {
+      "gate_ref": {
+        "bytes": 289,
+        "path": "evidence/gates/verify-local.json",
+        "sha256": "dfd900b0cabff4ff7457b67d745a6ca3f5c0b177f3e794c71ba0d6339b6b1e91"
+      },
+      "terminal_ref": {
+        "bytes": 24664,
+        "path": "evidence/actions/e48eb8708b004a28859ceb616b7887c3/terminal.json",
+        "sha256": "7efdde6a0fc00ba8591b7db9773cbc18f0d127c0ea20c43c8b210f9b992aaa33"
+      }
+    }
+  },
+  "query_invoked": false,
+  "review_basis": "Saved actual prefreeze production result rebound only to a map-only corrected manifest; all25 staged/live source bytes unchanged, no new prefreeze replay claimed. Full normal postfreeze strict gate remains required.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T15:24:19.948450+00:00",
+  "runtime_continuity": {
+    "contract_ref": {
+      "bytes": 3642,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    "result_ref": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "verifier_ref": {
+      "bytes": 30706,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  },
+  "schema": "runtime99-v24-postfreeze-packet-input-v2",
+  "source_contract_ref": {
+    "bytes": 25139,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "sha256": "c19927bf5282b89f2421b85cec8ebca0bfea84108135234410a6137ecf73a59e"
+  },
+  "staged_manifest_ref": {
+    "bytes": 22662,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged-manifest-v2.json",
+    "sha256": "08da3e5ee7c36874fe8b9a988b82fdd508d4c3ec04d9bf451a4f766e77b8aa91"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_V24_POSTFREEZE_PACKET_INPUTS_V2",
+  "successor_freeze_ref": {
+    "bytes": 15147700,
+    "path": "evidence/source/freeze.json",
+    "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "runtime99-build-rekey-v4-input-contract-v1",
+  "status": "ISOLATED_INPUT_CONTRACT_NOT_ROOT_REVIEW_OR_SUCCESSOR_RESULT",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "manifest": {
+    "path_prefix": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/",
+    "schema": "runtime99-build-rekey-v4-input-ref-manifest-v1",
+    "status": "ROOT_REVIEWED_RUNTIME99_BUILD_REKEY_V4_INPUT_REFS",
+    "reviewed_by": "root",
+    "required_false_flags": [
+      "campaign_admission",
+      "deployment_authorized",
+      "dispatch_authorized",
+      "query_invoked",
+      "reserve_opened"
+    ],
+    "ref_shape": {
+      "required_keys": ["path", "bytes", "sha256"],
+      "sha256": "lowercase hex SHA-256",
+      "path": "root-relative, non-symlink, no traversal or reserve paths"
+    }
+  },
+  "baseline": {
+    "canonical_build": {
+      "path": "evidence/build/manifest.json",
+      "bytes": 12278,
+      "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+    },
+    "source_closure": {
+      "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v7-candidate.json",
+      "bytes": 94497,
+      "sha256": "5f6ef77c6846b322001cc6e2a57b90d2866b94695165a7e987c81aa3ca3873c1"
+    },
+    "native_parent": {
+      "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+      "bytes": 12278,
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    "runtime_generation": {
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    }
+  },
+  "successor": {
+    "exact_keys": [
+      "source_freeze",
+      "source_contract",
+      "source_candidate",
+      "source_review",
+      "strict_source_result",
+      "build_candidate"
+    ],
+    "refs_required_to_be_actual_reviewed_files": true,
+    "path_policy": "source-freeze is evidence/source/freeze.json; source-transition docs are current runtime99 bridge candidate paths; strict result is under Q/runtime99-controller-allowlist-vN; build candidate is under matching Q/runtime99-controller-allowlist-vN",
+    "semantic_checks": [
+      "review binds exact candidate and successor build refs",
+      "strict gate is replayed and binds exact source review, freeze, and build candidate",
+      "build candidate differs from immutable native parent in exactly source_freeze_sha256, previous_build_manifest_sha256, and controller_transition",
+      "all native binaries and all native build/profile fields match actual 2731 parent bytes",
+      "source contract exact 25-path allowlist, source patch subset/map, runtime parent, and controller-source parent equal the v2 source-transition candidate"
+    ]
+  },
+  "publication_review": {
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/root-publication-review-v1.json",
+    "required_to_publish": true,
+    "must_bind": [
+      "input_manifest_ref",
+      "v4_preflight_verifier_ref",
+      "publisher_ref",
+      "source_freeze_ref",
+      "source_contract_ref",
+      "source_candidate_ref",
+      "source_transition_review_ref",
+      "strict_source_result_ref",
+      "build_candidate_ref",
+      "runtime_parent_build_ref",
+      "canonical_predecessor_build_ref",
+      "predecessor_closure_ref",
+      "actual_native_artifacts"
+    ],
+    "required_false_flags": [
+      "fresh_native_build_performed",
+      "deployment_authorized",
+      "generation_index_created",
+      "campaign_admission",
+      "dispatch_authorized",
+      "query_invoked",
+      "reserve_opened"
+    ]
+  },
+  "successful_publication_evidence": {
+    "outer_terminal": "actual successful evidence/actions/<action_id>/terminal.json returned by run_action; not represented by this contract",
+    "inner_publication_result": "actual runtime99-native-build-rekey-publication.json emitted by the run_action body; binds successor build, source refs, V6 closure, history ref, and five native artifact identities",
+    "publication_does_not_create": ["deployment", "generation index", "query dispatch", "qualification result"]
+  }
+}

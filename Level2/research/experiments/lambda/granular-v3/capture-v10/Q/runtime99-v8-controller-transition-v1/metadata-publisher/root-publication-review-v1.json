@@ -1,0 +1,130 @@
+{
+  "actual_native_artifacts": [
+    {
+      "bytes": 29822158,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "role": "worker_package",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "role": "telemetry_layer",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 86187096,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+      "role": "worker_elf",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    {
+      "bytes": 14408488,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+      "role": "helper_elf",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    {
+      "bytes": 23632,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+      "role": "launcher_elf",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  ],
+  "actual_preflight_ref": {
+    "bytes": 25952,
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-publication-preflight-result-v1.json",
+    "sha256": "08d5218eafa2d96d5baae414555077d6121284b05379fd987c1f0abb5f1c82e3"
+  },
+  "build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-controller-allowlist-v24/postfreeze-build-candidate-v1.json",
+    "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+  },
+  "campaign_admission": false,
+  "canonical_predecessor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "fresh_native_build_performed": false,
+  "generation_index_created": false,
+  "input_manifest_ref": {
+    "bytes": 2648,
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-input-refs-v1.json",
+    "sha256": "ec90c069f70bde47648844549e84f8c6a54d1469bfbde751b9f0387d88f0bc47"
+  },
+  "predecessor_closure_ref": {
+    "bytes": 94497,
+    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v7-candidate.json",
+    "sha256": "5f6ef77c6846b322001cc6e2a57b90d2866b94695165a7e987c81aa3ca3873c1"
+  },
+  "predecessor_history_destination": "evidence/build/history/manifest.json.38aa24566e350c42ff88837f3419070cc0ab6c65f3adaf0ad7af179b8534ed0a.json",
+  "preflight_test_action": "4399dd0033ca4d3cada89f96ae51b286",
+  "publisher_ref": {
+    "bytes": 27668,
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/publish_runtime99_build_rekey_v5_candidate.py",
+    "sha256": "a421f1d8027f90186de7e96247fec9fa8d60e545925236b94693d70aa8a7a8bb"
+  },
+  "query_invoked": false,
+  "reserve_opened": false,
+  "review_scope": "V5 publisher implementation of the V4 metadata protocol, complete actual six-reference chain and five actual native bodies. Preserve 38aa predecessor; publish only the exact2731 three-field rekey. No new native build, deployment, generation index, query, or scientific admission.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T15:55:08.205996+00:00",
+  "runtime_parent_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+    "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "schema": "runtime99-native-preserving-build-rekey-publication-v4",
+  "source_candidate_ref": {
+    "bytes": 21509,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/source-transition-candidate-v2.json",
+    "sha256": "8be1296278fcbbfe29154eb466cb8c11bf455e1701c454c1e1b7d49b305875f0"
+  },
+  "source_contract_ref": {
+    "bytes": 25139,
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/source-contract-v1.json",
+    "sha256": "c19927bf5282b89f2421b85cec8ebca0bfea84108135234410a6137ecf73a59e"
+  },
+  "source_freeze_ref": {
+    "bytes": 15147700,
+    "path": "evidence/source/freeze.json",
+    "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+  },
+  "source_transition_review_ref": {
+    "bytes": 18048,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/source-transition-root-review-v2.json",
+    "sha256": "6103d35f826d563aa40ef4a644befb434e522d2a8c33058fb6a08c661dd404f3"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_WITH_V6_PREDECESSOR_CLOSURE",
+  "strict_gate_status": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
+  "strict_source_result_ref": {
+    "bytes": 21479,
+    "path": "Q/runtime99-controller-allowlist-v24/strict-source-transition-result-v1.json",
+    "sha256": "1aafc8068016ba6fa71323877a76fa466e508963623605a48fd7b6e81d4d1521"
+  },
+  "successor_build_manifest_sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",
+  "successor_source_freeze_sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+  "v4_preflight_verifier_ref": {
+    "bytes": 32340,
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/prepare_runtime99_build_rekey_v4.py",
+    "sha256": "00c72a208184c211eb2e46408c8522cdeadb66c42e6c2bbcbbbef5fb4c345087"
+  }
+}
