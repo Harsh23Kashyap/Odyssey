@@ -1,0 +1,20 @@
+{
+  "archive_bytes": 2057323549,
+  "archive_sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "etag": "\"af23bdc066518d86d21960a9f47f2603-246\"",
+  "inventory_sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/a4dfa4cb-4086-4c04-a556-52900ce254da/inactive-build-artifacts.tar.gz",
+  "local_removal": false,
+  "logical_bytes": 3760822162,
+  "member_count": 428,
+  "native_recompiled_by_archiver": false,
+  "object_count": 1,
+  "query_invoked": false,
+  "status": "MULTIPART_COMPLETE_UPLOAD_ONLY_FULL_GET_PENDING",
+  "upload_id": "QVojEa4Jt08e97nfMDlt31tp.qNUmpRCaBx2Lx.8nr4MH_Q4Q3WEhGpZlJlbUXTw7Nga.so9Q9U9xHaJUsmt5MBy3NXUKq6sgK1BS_oPkq6peq8hZdq2bZan3_waAkZ7",
+  "version_id": null
+}

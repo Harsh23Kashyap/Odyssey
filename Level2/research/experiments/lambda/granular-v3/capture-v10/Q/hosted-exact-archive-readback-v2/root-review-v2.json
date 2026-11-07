@@ -1,0 +1,112 @@
+{
+  "aws_credentials_used": false,
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "delete_authorized": false,
+  "deployment_authorized": false,
+  "get_only_authorized": true,
+  "head_authorized": false,
+  "independent_nine_test_action": "6205e02172d549b29b5dc562a7a928c5",
+  "lambda_invocation": false,
+  "local_removal": false,
+  "member_manifest_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  },
+  "policy_ref": {
+    "bytes": 2265,
+    "path": "Q/hosted-exact-archive-readback-v2/candidate-policy-v2.json",
+    "sha256": "0a7f13d430b31b7cedb8881cc1b61a97dbf21bfc2a7a0cf2343d9d6959273054"
+  },
+  "put_authorized": false,
+  "query_invoked": false,
+  "repository": "Harsh23Kashyap/Odyssey",
+  "reserve_access": false,
+  "review_scope": "Root and independent GET/code/workflow review; exact target from successful actual upload. One GET, no redirects/retries, no local archive/extraction. URL secret and dispatch are separate recorded actions.",
+  "reviewed_files": {
+    "pure_verifier": {
+      "bytes": 21814,
+      "path": "Q/retired-build-cache-retention-v1/v2/verify_full_get_v2.py",
+      "sha256": "a7791cef0fbe8427f4ba887906c02542b08fe23fc7f666c3a674ebf8f86aa639"
+    },
+    "reader": {
+      "bytes": 24421,
+      "path": "Q/hosted-exact-archive-readback-v2/stream_exact_archive_signed_get_v2.py",
+      "sha256": "4c09d4f57a75ed252bbd307713f82246d506ce15a061f1a412a5f552c580f937"
+    },
+    "registered_workflow": {
+      "bytes": 4035,
+      "path": ".github/workflows/edinburgh-granular-v3-native-package-retention.yml",
+      "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+    },
+    "registered_workflow_beforeimage": {
+      "bytes": 2687,
+      "path": "Q/hosted-exact-archive-readback-v2/registered-workflow-beforeimage-v1.yml",
+      "sha256": "db7f7f063adffb79a5f891e699d10d818745ef3e4ebb80dd131254670ba2f8d4"
+    },
+    "tests": {
+      "bytes": 8382,
+      "path": "Q/hosted-exact-archive-readback-v2/test_stream_exact_archive_signed_get_v2.py",
+      "sha256": "30c2adce4167eb71891258e2025d6d6c61acb56b4468cdf18bbf95b1d0e8a260"
+    },
+    "workflow_candidate": {
+      "bytes": 4035,
+      "path": "Q/hosted-exact-archive-readback-v2/workflow_hosted_exact_archive_candidate_v2.yml",
+      "sha256": "7caaab66a2c1c095b787857a17c048fa16dcdd586f9e097a1297b2d8fde244f2"
+    }
+  },
+  "reviewed_utc": "2026-11-07T14:30:26.381212+00:00",
+  "schema": "hosted-exact-archive-readback-root-review-v2",
+  "security_tests_ref": {
+    "bytes": 6009,
+    "path": "Q/hosted-exact-archive-readback-v2/test_hosted_exact_archive_readback_v2_security.py",
+    "sha256": "6f4095a0da8f511fcaa052e8920f9bed4e4904565f6687bf07c2297a49860104"
+  },
+  "status": "ROOT_APPROVED_HOSTED_EXACT_ARCHIVE_READBACK_V2",
+  "target_manifest_ref": {
+    "bytes": 2188,
+    "path": "Q/hosted-exact-archive-readback-v2/targets/historical-cache-v4.json",
+    "sha256": "a98a490cd0e1c61a26bda2dcb47925e11d21849865be4f6ff6042ae4d33cb67c"
+  },
+  "target_object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 2057323549,
+    "etag": "\"af23bdc066518d86d21960a9f47f2603-246\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/a4dfa4cb-4086-4c04-a556-52900ce254da/inactive-build-artifacts.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+    "version_id": null
+  },
+  "upload_evidence_refs": [
+    {
+      "bytes": 3400,
+      "path": "Q/historical-inactive-artifact-preservation-v4/root-preservation-review-v1.json",
+      "sha256": "458a05daeea0bf59023e0922983a676d33dfb33ca268ec7ea4c49ea85f232d40"
+    },
+    {
+      "bytes": 1041,
+      "path": "Q/historical-inactive-artifact-preservation-v4/upload-run-v1/result-v1.json",
+      "sha256": "2fee0d7304d00be49b969aa678257cd09f6a814583a7713c8f09537d76ffb6c5"
+    },
+    {
+      "bytes": 39830,
+      "path": "Q/historical-inactive-artifact-preservation-v4/stream_preserve_inactive_artifacts_v4.py",
+      "sha256": "a1330094f28b92655b08306a763ea2999ee50fc3cce27adec3b29df1f12d4684"
+    },
+    {
+      "bytes": 1991,
+      "path": "Q/historical-inactive-artifact-preservation-v4/publication-receipts-v1/upload-terminal.json",
+      "sha256": "1a2b1c8238271fdd6e785524770fe43518f6fa4b86dde609e45495c2d8b53fbe"
+    },
+    {
+      "bytes": 3276,
+      "path": "Q/historical-inactive-artifact-preservation-v4/prelaunch-storage-forecast-v2.json",
+      "sha256": "79147a531dd5559b4dbaba5e675bf267148dca0878ec05249df3d8ec65bfb200"
+    }
+  ],
+  "workflow_id": 408424526
+}

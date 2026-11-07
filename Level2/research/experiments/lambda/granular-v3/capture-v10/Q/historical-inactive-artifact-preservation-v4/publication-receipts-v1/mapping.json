@@ -1,0 +1,12 @@
+{
+  "copy": {
+    "bytes": 1991,
+    "path": "Q/historical-inactive-artifact-preservation-v4/publication-receipts-v1/upload-terminal.json",
+    "sha256": "1a2b1c8238271fdd6e785524770fe43518f6fa4b86dde609e45495c2d8b53fbe"
+  },
+  "original": {
+    "bytes": 1991,
+    "path": "evidence/actions/df3c93fdf3064372a30eb2ecc2cd23a6/terminal.json",
+    "sha256": "1a2b1c8238271fdd6e785524770fe43518f6fa4b86dde609e45495c2d8b53fbe"
+  }
+}

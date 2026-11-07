@@ -1,0 +1,50 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "logical_bytes": 3760822162,
+  "member_count": 428,
+  "member_manifest_ref": {
+    "bytes": 208539,
+    "path": "Q/historical-inactive-artifact-preservation-v4/inventory-v4.json",
+    "sha256": "2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3"
+  },
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 2057323549,
+    "etag": "\"af23bdc066518d86d21960a9f47f2603-246\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v1/2a808a3ea972823ac81060985a4aa908c002def4c0589d548d95f170551878f3/a4dfa4cb-4086-4c04-a556-52900ce254da/inactive-build-artifacts.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "7c67bbc852da2a1ee56a3a7218f7fb724538952b5d17826c4532f23d47ec9620",
+    "version_id": null
+  },
+  "schema": "hosted-exact-archive-target-v1",
+  "status": "TARGET_BYTES_PINNED_PENDING_ROOT_REVIEW",
+  "upload_evidence_refs": [
+    {
+      "bytes": 3400,
+      "path": "Q/historical-inactive-artifact-preservation-v4/root-preservation-review-v1.json",
+      "sha256": "458a05daeea0bf59023e0922983a676d33dfb33ca268ec7ea4c49ea85f232d40"
+    },
+    {
+      "bytes": 1041,
+      "path": "Q/historical-inactive-artifact-preservation-v4/upload-run-v1/result-v1.json",
+      "sha256": "2fee0d7304d00be49b969aa678257cd09f6a814583a7713c8f09537d76ffb6c5"
+    },
+    {
+      "bytes": 39830,
+      "path": "Q/historical-inactive-artifact-preservation-v4/stream_preserve_inactive_artifacts_v4.py",
+      "sha256": "a1330094f28b92655b08306a763ea2999ee50fc3cce27adec3b29df1f12d4684"
+    },
+    {
+      "bytes": 1991,
+      "path": "Q/historical-inactive-artifact-preservation-v4/publication-receipts-v1/upload-terminal.json",
+      "sha256": "1a2b1c8238271fdd6e785524770fe43518f6fa4b86dde609e45495c2d8b53fbe"
+    },
+    {
+      "bytes": 3276,
+      "path": "Q/historical-inactive-artifact-preservation-v4/prelaunch-storage-forecast-v2.json",
+      "sha256": "79147a531dd5559b4dbaba5e675bf267148dca0878ec05249df3d8ec65bfb200"
+    }
+  ]
+}
