@@ -1,0 +1,23 @@
+{
+  "action_id": "8955f23d08e34eb2bb8e34c2a5705fbe",
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/issue_root_s3_review_v6.py"
+  ],
+  "completed_utc_ns": 1794012870120158000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 355611458,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794012869763300000,
+  "status": "SUCCEEDED",
+  "why": "Issue bounded source-preservation-only S3 review for actual V6 package after full local, independent nested-archive and six-object plan validation; embed actual finalizer/auditor/issuer bytes, authorize no Lambda work."
+}

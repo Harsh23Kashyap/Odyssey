@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/issue_root_s3_review_v6.py"
+  ],
+  "completed_utc_ns": 1794012870119485000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d46c2654bef1c66facb3b6a2cb7f0319ba160b767bc6194dc6e98dc0ceaf1033"
+}

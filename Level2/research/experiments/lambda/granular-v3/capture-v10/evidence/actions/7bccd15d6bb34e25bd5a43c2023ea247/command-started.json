@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v6_successor_candidate.py",
+    "--prepare",
+    "--input-manifest",
+    "Q/runtime99-source-delta-v1/package-v6-inputs/root-reviewed-v23-inputs-v1.json",
+    "--input-manifest-sha256",
+    "a9c4513b31cd07800a2d8698423c15e43ee5c157b19dc98f7471495a16aa8435"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794012424161932000,
+  "status": "STARTED"
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v6_successor_candidate.py",
+    "--prepare",
+    "--input-manifest",
+    "Q/runtime99-source-delta-v1/package-v6-inputs/root-reviewed-v23-inputs-v1.json",
+    "--input-manifest-sha256",
+    "a9c4513b31cd07800a2d8698423c15e43ee5c157b19dc98f7471495a16aa8435"
+  ],
+  "completed_utc_ns": 1794012425461671000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b0025526876bd3e49529527b7891d182c5b4b5e47fe9b7e1b178e2c958803ebb"
+}

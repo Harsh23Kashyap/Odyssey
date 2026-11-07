@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/package-v6-preservation-candidate/finalize_runtime99_source_package_v6_candidate.py",
+    "--finalize"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794013127545043000,
+  "status": "STARTED"
+}

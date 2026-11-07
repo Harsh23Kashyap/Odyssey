@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/audit_runtime99_source_delta_v6_actual_archive_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794012774303449000,
+  "status": "STARTED"
+}

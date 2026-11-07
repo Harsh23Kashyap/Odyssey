@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/package-v6-preservation-candidate/finalize_runtime99_source_package_v6_candidate.py",
+    "--finalize"
+  ],
+  "completed_utc_ns": 1794013127877469000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ff4b6cb9447a597907245dbc14edb7028ef35128620eb147d1dd218fc6bcc253"
+}

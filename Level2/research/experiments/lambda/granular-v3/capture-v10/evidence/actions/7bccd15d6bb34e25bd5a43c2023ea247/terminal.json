@@ -1,0 +1,28 @@
+{
+  "action_id": "7bccd15d6bb34e25bd5a43c2023ea247",
+  "argv": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONOPTIMIZE=0",
+    "python3",
+    "-B",
+    "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v6_successor_candidate.py",
+    "--prepare",
+    "--input-manifest",
+    "Q/runtime99-source-delta-v1/package-v6-inputs/root-reviewed-v23-inputs-v1.json",
+    "--input-manifest-sha256",
+    "a9c4513b31cd07800a2d8698423c15e43ee5c157b19dc98f7471495a16aa8435"
+  ],
+  "completed_utc_ns": 1794012425462339000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1300479792,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794012424160604000,
+  "status": "SUCCEEDED",
+  "why": "Create the bounded deduplicated V6 source archive from exact root-reviewed V23 inputs after all153 member sources validated; reopen and hash every member, without network or campaign admission."
+}

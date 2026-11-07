@@ -1,0 +1,58 @@
+{
+  "archive": {
+    "bytes": 32092753,
+    "path": "Q/runtime99-source-delta-v1/package-v6-candidate/runtime99-source-delta-v6-candidate.tar.gz",
+    "sha256": "6e5244224d2098e22964dc06b8fb4c443f9a99faa15a9596cf1ec3062a8a617b"
+  },
+  "audit_elapsed_seconds": 0.531,
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "deployment_authorized": false,
+  "full_qualification_claim": false,
+  "input_manifest": {
+    "bytes": 48148,
+    "path": "Q/runtime99-source-delta-v1/package-v6-inputs/root-reviewed-v23-inputs-v1.json",
+    "sha256": "a9c4513b31cd07800a2d8698423c15e43ee5c157b19dc98f7471495a16aa8435"
+  },
+  "lambda_invoked": false,
+  "outer_member_count": 153,
+  "outer_raw_bytes": 53753994,
+  "planner_source": {
+    "bytes": 28333,
+    "path": "Q/runtime99-source-delta-v1/plan_runtime99_source_delta_v6_successor_v2.py",
+    "sha256": "480cb10b5500c70c0deeb5b8ebfb28f9313951140e5f2d92193bac0cb66d4b34"
+  },
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "runtime99-source-delta-v6-independent-actual-audit-v1",
+  "schema_version": 1,
+  "status": "ACTUAL_V6_ARCHIVE_AND_NESTED_CLOSURE_VERIFIED",
+  "v18_embedded_archive": {
+    "bytes": 2664811,
+    "member_count": 33,
+    "sha256": "49ec9aa65c52a7a1cbf8d99e3ea26152a9f5635ba9f7b62e0e5671a871f04329"
+  },
+  "v4_embedded_archive": {
+    "bytes": 12631397,
+    "member_count": 80,
+    "sha256": "35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af"
+  },
+  "v5_embedded_archive": {
+    "bytes": 27230756,
+    "member_count": 76,
+    "occurrences": 1,
+    "sha256": "ed066900429dfe43da844c24f31451da18626d441071b4598589b3fc4b32fb00"
+  },
+  "writer_action_id": "7bccd15d6bb34e25bd5a43c2023ea247",
+  "writer_action_terminal": {
+    "bytes": 1089,
+    "path": "evidence/actions/7bccd15d6bb34e25bd5a43c2023ea247/terminal.json",
+    "sha256": "1637ca74351359c7314710078a6a7af535ede2ca482a46d95f79396777be13ec"
+  },
+  "writer_source": {
+    "bytes": 14161,
+    "path": "Q/runtime99-source-delta-v1/prepare_runtime99_source_delta_v6_successor_candidate.py",
+    "sha256": "049059d08fd34d15b503f594014afce7e0aeff21441e40b6c7b1d2ab7bbefc0e"
+  },
+  "writer_terminal_status": "SUCCEEDED"
+}
