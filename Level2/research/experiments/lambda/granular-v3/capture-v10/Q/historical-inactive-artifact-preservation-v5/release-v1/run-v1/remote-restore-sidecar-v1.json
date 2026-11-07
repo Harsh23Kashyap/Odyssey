@@ -1,0 +1,65 @@
+{
+  "archive": {
+    "archive_bytes": 389810336,
+    "archive_sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+    "version_id": null
+  },
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "inventory_copy_ref": {
+    "bytes": 23724,
+    "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/inventory-v5.json",
+    "sha256": "959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436"
+  },
+  "inventory_ref": {
+    "bytes": 23724,
+    "path": "Q/historical-inactive-artifact-preservation-v5/inventory-v5.json",
+    "sha256": "959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436"
+  },
+  "local_removal_authorized": false,
+  "proof_sidecars": {
+    "api_root_adoption.json": {
+      "bytes": 2037,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/api_root_adoption.json",
+      "sha256": "b364e9e44ef1c6cebdfea45ef18aa09c0bd76c738dbd21b2c2b0ba7cbcdebb5b"
+    },
+    "full_get_root_review.json": {
+      "bytes": 4905,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/full_get_root_review.json",
+      "sha256": "7a3665691b6eeb0a6d320ee208a4ac900c274f67cd31491e54202a263a718027"
+    },
+    "full_get_target.json": {
+      "bytes": 2172,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/full_get_target.json",
+      "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+    },
+    "full_get_terminal.json": {
+      "bytes": 2128,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/full_get_terminal.json",
+      "sha256": "07f54d7e34eac855666c26bde29e030c17f8ed6dfba5cc2fd970a95aaf10caf5"
+    },
+    "member_audit.json": {
+      "bytes": 6737,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/member_audit.json",
+      "sha256": "b5d6181dc7334a451fb465d1a481a6ca07cfc9c7e130c5aa64acabc475ffc618"
+    },
+    "upload_result.json": {
+      "bytes": 1040,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/upload_result.json",
+      "sha256": "b8697f844c3dd41e48ef343b8e85f3881ec82795f166ac69bd75840d94d26485"
+    },
+    "upload_review.json": {
+      "bytes": 3271,
+      "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/run-v1/upload_review.json",
+      "sha256": "c4f4c5799823fa02de885ef5c08fc079eb688cc5ae7c8f7aec0d5d02f5b27055"
+    }
+  },
+  "query_invoked": false,
+  "restore_method": "GET the exact bucket/key/version with ExpectedBucketOwner; verify compressed byte count and SHA, then verify all 22 tar members against inventory-v5.json before restoring any member; restore each path atomically with recorded mode, uid, gid, and mtime, then verify SHA/stat.",
+  "schema": "inactive-build-artifact-v5-remote-restore-sidecar-v1",
+  "status": "EXACT_V5_ARCHIVE_FULL_GET_AND_MEMBER_AUDIT_VERIFIED"
+}

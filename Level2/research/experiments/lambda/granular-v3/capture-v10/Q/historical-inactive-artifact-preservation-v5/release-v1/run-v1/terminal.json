@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+  "campaign_admission": false,
+  "completed_utc": "2026-11-07T18:19:31.242920+00:00",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "floor_bytes": 51539607552,
+  "floor_satisfied": false,
+  "free_bytes_after": 51370049536,
+  "logical_bytes": 391718533,
+  "member_count": 22,
+  "query_invoked": false,
+  "schema": "inactive-build-artifact-v5-release-terminal-v1",
+  "status": "ALL_MEMBERS_RELEASED_CAMPAIGN_CACHE_HOLD_REMAINS"
+}

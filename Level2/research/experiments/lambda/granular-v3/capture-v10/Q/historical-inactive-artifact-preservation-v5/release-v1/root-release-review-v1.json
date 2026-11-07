@@ -1,0 +1,74 @@
+{
+  "api_root_adoption_binding": {
+    "schema": "root-verified-hosted-v5-full-get-v1",
+    "status": "ROOT_VERIFIED_V5_FULL_GET_AND_ALL_22_MEMBERS"
+  },
+  "api_root_adoption_ref": {
+    "bytes": 2037,
+    "path": "Q/hosted-exact-archive-readback-v3/hosted-run-42399195767/root-verified-proof-v1.json",
+    "sha256": "b364e9e44ef1c6cebdfea45ef18aa09c0bd76c738dbd21b2c2b0ba7cbcdebb5b"
+  },
+  "archive": {
+    "archive_bytes": 389810336,
+    "archive_sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+    "version_id": null
+  },
+  "archive_bytes": 389810336,
+  "archive_sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "full_get_root_review_ref": {
+    "bytes": 4905,
+    "path": "Q/hosted-exact-archive-readback-v3/reviews/historical-cache-v5-root-review-v1.json",
+    "sha256": "7a3665691b6eeb0a6d320ee208a4ac900c274f67cd31491e54202a263a718027"
+  },
+  "full_get_target_ref": {
+    "bytes": 2172,
+    "path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+    "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+  },
+  "full_get_terminal_ref": {
+    "bytes": 2128,
+    "path": "Q/hosted-exact-archive-readback-v3/hosted-run-42399195767/terminal.json",
+    "sha256": "07f54d7e34eac855666c26bde29e030c17f8ed6dfba5cc2fd970a95aaf10caf5"
+  },
+  "inventory_ref": {
+    "bytes": 23724,
+    "path": "Q/historical-inactive-artifact-preservation-v5/inventory-v5.json",
+    "sha256": "959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436"
+  },
+  "logical_bytes": 391718533,
+  "member_audit_ref": {
+    "bytes": 6737,
+    "path": "Q/hosted-exact-archive-readback-v3/hosted-run-42399195767/member-audit.json",
+    "sha256": "b5d6181dc7334a451fb465d1a481a6ca07cfc9c7e130c5aa64acabc475ffc618"
+  },
+  "member_count": 22,
+  "query_invoked": false,
+  "release_authorized": true,
+  "release_tool_ref": {
+    "bytes": 34013,
+    "path": "Q/historical-inactive-artifact-preservation-v5/release-v1/release_local_cache_v5.py",
+    "sha256": "a22ce60d4a00280030510b8402ea185682e7f27f02326e8f3c411c1095d136e5"
+  },
+  "remote_archive_removal": false,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-07T18:18:48.340591+00:00",
+  "schema": "inactive-build-artifact-local-release-review-v5",
+  "scope": "Only the 22 inactive duplicate native artifacts in the pinned inventory; exact current native artifacts, source, W17-W19 and toolchain inputs remain protected. Full remote GET and member proof precede durable restore pointers and local release.",
+  "status": "ROOT_REVIEWED_INACTIVE_BUILD_ARTIFACT_LOCAL_RELEASE_V5",
+  "upload_result_ref": {
+    "bytes": 1040,
+    "path": "Q/historical-inactive-artifact-preservation-v5/upload-run-v1/result-v1.json",
+    "sha256": "b8697f844c3dd41e48ef343b8e85f3881ec82795f166ac69bd75840d94d26485"
+  },
+  "upload_review_ref": {
+    "bytes": 3271,
+    "path": "Q/historical-inactive-artifact-preservation-v5/root-preservation-review-v1.json",
+    "sha256": "c4f4c5799823fa02de885ef5c08fc079eb688cc5ae7c8f7aec0d5d02f5b27055"
+  }
+}

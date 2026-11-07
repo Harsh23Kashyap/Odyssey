@@ -1,0 +1,56 @@
+{
+  "archive_file_written": false,
+  "attempt_started_utc": "2026-11-07T18:01:54.801509+00:00",
+  "aws_credentials_used": false,
+  "bytes_received": 369098762,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "delete_attempts": 0,
+  "get_attempts": 1,
+  "head_attempts": 0,
+  "http_status": 200,
+  "lambda_invocations": 0,
+  "last_progress_utc": "2026-11-07T18:02:00.579690+00:00",
+  "member_files_extracted": false,
+  "member_manifest_ref": {
+    "bytes": 23724,
+    "path": "Q/historical-inactive-artifact-preservation-v5/inventory-v5.json",
+    "sha256": "959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436"
+  },
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 389810336,
+    "etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+    "version_id": null
+  },
+  "policy_sha256": "538d1b8d8032a092d4fd7936f4d1bd554f45231bddc946889cbb11108cc6c1b4",
+  "put_attempts": 0,
+  "query_invoked": false,
+  "request_id": "FAQ7NN4QB3B0QTAB",
+  "reserve_access": false,
+  "response_content_encoding": "identity",
+  "response_content_length": 389810336,
+  "response_etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+  "root_review_path": "Q/hosted-exact-archive-readback-v3/reviews/historical-cache-v5-root-review-v1.json",
+  "root_review_sha256": "7a3665691b6eeb0a6d320ee208a4ac900c274f67cd31491e54202a263a718027",
+  "schema": "hosted-exact-archive-v3-state-v1",
+  "started_monotonic_ns": 434312989337,
+  "started_utc": "2026-11-07T18:01:54.800836+00:00",
+  "status": "STARTED",
+  "target_manifest_ref": {
+    "bytes": 2172,
+    "path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+    "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+  },
+  "url_scope": {
+    "expiry_seconds": 900,
+    "host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "signature_checked_by": "S3_ON_GET",
+    "url_age_seconds": 12
+  }
+}

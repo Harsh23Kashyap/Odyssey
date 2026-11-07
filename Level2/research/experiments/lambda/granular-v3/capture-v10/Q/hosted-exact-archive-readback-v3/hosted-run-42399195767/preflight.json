@@ -1,0 +1,39 @@
+{
+  "archive_written": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "logical_bytes": 391718533,
+  "member_count": 22,
+  "network_calls": 0,
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 389810336,
+    "etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+    "version_id": null
+  },
+  "policy_sha256": "538d1b8d8032a092d4fd7936f4d1bd554f45231bddc946889cbb11108cc6c1b4",
+  "preflight_utc": "2026-11-07T18:01:54.794197+00:00",
+  "root_review_path": "Q/hosted-exact-archive-readback-v3/reviews/historical-cache-v5-root-review-v1.json",
+  "root_review_sha256": "7a3665691b6eeb0a6d320ee208a4ac900c274f67cd31491e54202a263a718027",
+  "runner": {
+    "head_sha": "d841e1bfb4ba3e29703cf7efb18d522d65bb1d4a",
+    "ref": "refs/heads/codex/lambda-granular-v3-r10",
+    "repository": "Harsh23Kashyap/Odyssey",
+    "run_attempt": "1",
+    "run_id": "42399195767",
+    "workflow_ref": "Harsh23Kashyap/Odyssey/.github/workflows/edinburgh-granular-v3-native-package-retention.yml@refs/heads/codex/lambda-granular-v3-r10"
+  },
+  "schema": "hosted-exact-archive-v3-preflight-v1",
+  "secret_read": false,
+  "started_utc": "2026-11-07T18:01:54.785207+00:00",
+  "status": "PREFLIGHT_PASSED",
+  "target_manifest_ref": {
+    "bytes": 2172,
+    "path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+    "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "logical_bytes": 391718533,
+  "member_count": 22,
+  "members": [
+    {
+      "bytes": 5835034,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6"
+    },
+    {
+      "bytes": 29774714,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09"
+    },
+    {
+      "bytes": 5835034,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6"
+    },
+    {
+      "bytes": 29774714,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09"
+    },
+    {
+      "bytes": 5835034,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6"
+    },
+    {
+      "bytes": 29774714,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09"
+    },
+    {
+      "bytes": 5835034,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6"
+    },
+    {
+      "bytes": 29774714,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/canonical-packages/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v2/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v2/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v5/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v5/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v6/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v6/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/canonical-packages/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/canonical-packages/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    }
+  ],
+  "object": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 389810336,
+    "etag": "\"100bd1aca13b880c24570d0a22dc1917-47\"",
+    "expected_bucket_owner": "356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/retired-build-artifacts-v5/959e42ee7b70b3359ab2d7e49428a77b5c6426c8916e33928296b9b74a87b436/d3f7326a-b45d-4df2-8aa4-04514cfc12fc/inactive-build-artifacts-v5.tar.gz",
+    "presigned_host": "harsh-lambda-full-v1-356764711652.s3.us-west-1.amazonaws.com",
+    "region": "us-west-1",
+    "sha256": "f144d03d1059921a4f65b211fdd4447fe31501cbc2501facc0a9a9358799000d",
+    "version_id": null
+  },
+  "schema": "hosted-exact-archive-member-audit-v2",
+  "status": "ALL_MEMBERS_VERIFIED_FROM_FULL_GET",
+  "target_manifest_ref": {
+    "bytes": 2172,
+    "path": "Q/hosted-exact-archive-readback-v3/targets/historical-cache-v5.json",
+    "sha256": "b73391afe64a9254ede55e84d0f1426ce773ed6c44925ada81a0aa1145cec566"
+  }
+}
