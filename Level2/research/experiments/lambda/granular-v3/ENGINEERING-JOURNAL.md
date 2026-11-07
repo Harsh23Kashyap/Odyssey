@@ -136361,6 +136361,30 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | a5ac5d9768f44ed09af71d9f3005f398 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a5ac5d9768f44ed09af71d9f3005f398/terminal.json) |
 | bb887ec1c87e439382d72d394dc973b3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bb887ec1c87e439382d72d394dc973b3/terminal.json) |
 | f8c4a68f5aba473d854087cbf70e6de9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f8c4a68f5aba473d854087cbf70e6de9/terminal.json) |
+| f2022757689a45889fdfcd4dd0196060 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f2022757689a45889fdfcd4dd0196060/terminal.json) |
+| 104bceaf2e654ed28c9ef237f9c2f5db | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/104bceaf2e654ed28c9ef237f9c2f5db/terminal.json) |
+| a51b66a47da24e65bae58f10fc99b0eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a51b66a47da24e65bae58f10fc99b0eb/terminal.json) |
+| 8da95a32054b4b87a8fad69c7be550ea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8da95a32054b4b87a8fad69c7be550ea/terminal.json) |
+| ffff10c023444a388662c158414a7a4a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ffff10c023444a388662c158414a7a4a/terminal.json) |
+| bb8457224223469f8ab6dd81f7454999 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bb8457224223469f8ab6dd81f7454999/terminal.json) |
+| 47f07421f3d84e1bb1299f5051024405 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/47f07421f3d84e1bb1299f5051024405/terminal.json) |
+| 2ad880bc6b714e9db80d17679f7021ed | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2ad880bc6b714e9db80d17679f7021ed/terminal.json) |
+| 1bbb7494aa3e4c7bbfd18293c44ff0b3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1bbb7494aa3e4c7bbfd18293c44ff0b3/terminal.json) |
+| 21842bca6c2f44deb6c1857cda9fe791 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/21842bca6c2f44deb6c1857cda9fe791/terminal.json) |
+| fb5ffd2636294adfa306f1e4ebb71423 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb5ffd2636294adfa306f1e4ebb71423/terminal.json) |
+| 797e090840f04cf899dbd56706936eb1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/797e090840f04cf899dbd56706936eb1/terminal.json) |
+| 4998aa15ca214987905cbf4d7454850a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4998aa15ca214987905cbf4d7454850a/terminal.json) |
+| 6058f093b0cf48a8bfa68547bea6879a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6058f093b0cf48a8bfa68547bea6879a/terminal.json) |
+| 294f6636f064481da1c4c8ae12469592 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/294f6636f064481da1c4c8ae12469592/terminal.json) |
+| 81ff37ad1bb5463280ce1d78e65a1d8d | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/81ff37ad1bb5463280ce1d78e65a1d8d/terminal.json) |
+| 9a81ea4d7f354507afcd9d384788a439 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a81ea4d7f354507afcd9d384788a439/terminal.json) |
+| 46797e3624d0405caa293ae374b81d59 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/46797e3624d0405caa293ae374b81d59/terminal.json) |
+| 047e5a9eb3e2458bbfbaa8015ee812eb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/047e5a9eb3e2458bbfbaa8015ee812eb/terminal.json) |
+| 48a06b13a1614fbaa61fd09346166d46 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/48a06b13a1614fbaa61fd09346166d46/terminal.json) |
+| 0f5867e134194ec48fce6519e8486888 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f5867e134194ec48fce6519e8486888/terminal.json) |
+| 0abbf0ecab724d64971c4695340b190a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0abbf0ecab724d64971c4695340b190a/terminal.json) |
+| 8ad08a71f0124a23bfa2f16fc9c82e60 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8ad08a71f0124a23bfa2f16fc9c82e60/terminal.json) |
+| 74805429de874beaa81c494de257caf9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/74805429de874beaa81c494de257caf9/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -572028,6 +572052,729 @@ python -
 [Machine receipt](capture-v10/evidence/actions/f8c4a68f5aba473d854087cbf70e6de9/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · f2022757689a45889fdfcd4dd0196060</summary>
+
+**Why:** Publish verified compact T7 and archive recovery evidence with current journal and study sheet
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib,subprocess
+root=pathlib.Path.cwd(); m=json.loads((root/'"'"'Q/publication-current-evidence-v1/file-list-v1.json'"'"').read_text())
+paths=[]
+for e in m['"'"'files'"'"']:
+ p=root/e['"'"'path'"'"']; assert p.stat().st_size==e['"'"'bytes'"'"']; assert hashlib.sha256(p.read_bytes()).hexdigest()==e['"'"'sha256'"'"']; paths.append(str(p))
+paths += [str(root/'"'"'Q/publication-current-evidence-v1/file-list-v1.json'"'"'),str(root.parent/'"'"'ENGINEERING-JOURNAL.md'"'"'),str(root.parents[4]/'"'"'reports/study-guide/edinburgh-study-guide.html'"'"')]
+assert pathlib.Path(paths[-1]).exists(),paths[-1]
+assert not subprocess.check_output(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"']).strip(),'"'"'preexisting staged changes'"'"'
+subprocess.run(['"'"'git'"'"','"'"'add'"'"','"'"'--'"'"',*paths],check=True)
+subprocess.run(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--stat'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'commit'"'"','"'"'-m'"'"','"'"'Preserve current T7 functional audit and verified archive recovery'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'HEAD'"'"'],check=True)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:10:54.511493+00:00 · **UTC completion:** 2026-11-07T09:11:01.494784+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f2022757689a45889fdfcd4dd0196060/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 104bceaf2e654ed28c9ef237f9c2f5db</summary>
+
+**Why:** Make isolated test imports resolve staged controller modules plus unchanged canonical Python dependencies
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:10:56.543905+00:00 · **UTC completion:** 2026-11-07T09:10:56.579116+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/104bceaf2e654ed28c9ef237f9c2f5db/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a51b66a47da24e65bae58f10fc99b0eb</summary>
+
+**Why:** Run isolated W12/T7 materializer tests after separating current controller candidate from deployed runtime identity.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/current-auxiliary-role-materializer-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:11:25.541360+00:00 · **UTC completion:** 2026-11-07T09:11:25.954220+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a51b66a47da24e65bae58f10fc99b0eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8da95a32054b4b87a8fad69c7be550ea</summary>
+
+**Why:** Prepare the isolated W12/T7 two-function output-role deployment candidate from verified local evidence; no AWS, function creation, invocation, or campaign admission.
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-auxiliary-role-materializer-v1/materialize_output_role.py --prepare-deployment --destination Q/current-auxiliary-role-materializer-v1/prepared-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:11:38.724852+00:00 · **UTC completion:** 2026-11-07T09:11:39.113420+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8da95a32054b4b87a8fad69c7be550ea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ffff10c023444a388662c158414a7a4a</summary>
+
+**Why:** Add an explicit T witness evidence-closure helper and test that it includes both legacy and current T7 proof refs
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:11:57.429884+00:00 · **UTC completion:** 2026-11-07T09:11:57.466855+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ffff10c023444a388662c158414a7a4a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bb8457224223469f8ab6dd81f7454999</summary>
+
+**Why:** Preserve independent materializer source review and concrete predeployment corrections
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib,datetime
+r=pathlib.Path.cwd();p=r/'"'"'Q/current-auxiliary-role-materializer-v1/materialize_output_role.py'"'"';out=r/'"'"'Q/current-auxiliary-role-materializer-v1/root-review-initial-v1.json'"'"'
+d={'"'"'schema'"'"':'"'"'root-initial-materializer-review-v1'"'"','"'"'status'"'"':'"'"'CORRECTIONS_REQUIRED_NOT_DEPLOYMENT_AUTHORITY'"'"','"'"'reviewed_source_sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest(),'"'"'reviewed_lines'"'"':'"'"'1-700'"'"','"'"'observed_utc'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'findings'"'"':['"'"'GetFunction Configuration.Layers is list of objects; compare normalized exact Arn list against CreateFunction ARN list while preserving original readback bytes.'"'"','"'"'Final manifest/catalog/qualification paths must resolve inside isolated root passed to unchanged loader.'"'"','"'"'Published version must be positive integer; reject zero.'"'"','"'"'Pin strict loader dependencies during prepare rather than discovering mutable bytes at finalization.'"'"'],'"'"'aws_called'"'"':False,'"'"'deployment_authorized'"'"':False}
+out.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\n'"'"')
+print(out.relative_to(r))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:12:52.420360+00:00 · **UTC completion:** 2026-11-07T09:12:52.459861+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bb8457224223469f8ab6dd81f7454999/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 47f07421f3d84e1bb1299f5051024405</summary>
+
+**Why:** Record independent current T7 adapter findings against accepted raw artifact schema
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib,datetime
+r=pathlib.Path.cwd();p=r/'"'"'Q/t7-w-output-role-operator-map-integration-v2/staged/python/t_witness.py'"'"';o=p.parents[2]/'"'"'root-initial-review-v1.json'"'"'
+d={'"'"'schema'"'"':'"'"'root-current-t7-integration-review-v1'"'"','"'"'status'"'"':'"'"'CORRECTIONS_REQUIRED'"'"','"'"'source_sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest(),'"'"'observed_utc'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'findings'"'"':['"'"'Actual witness and terminal use distinct status strings; direct equality rejects accepted T7.'"'"','"'"'Actual raw audit member paths witness-v1.json and terminal.json are artifact root paths.'"'"','"'"'Forward caller shared_identity into current validator to bind real routed binary.'"'"','"'"'Exercise real T7 chain validation, alongside synthetic negatives and legacy compatibility.'"'"'],'"'"'deployment_authorized'"'"':False}
+o.write_text(json.dumps(d,indent=2,sort_keys=True)+'"'"'\n'"'"');print(o.relative_to(r))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:14:09.880165+00:00 · **UTC completion:** 2026-11-07T09:14:09.919077+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/47f07421f3d84e1bb1299f5051024405/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2ad880bc6b714e9db80d17679f7021ed</summary>
+
+**Why:** Actual T7 proof validation through isolated T7 controller candidate
+
+**Command:**
+
+~~~sh
+python -B -m unittest -v test_auxiliary_schema.CurrentT01WitnessIntegrationTests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:14:18.899708+00:00 · **UTC completion:** 2026-11-07T09:14:18.959723+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', '-v', 'test_auxiliary_schema.CurrentT01WitnessIntegrationTests']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2ad880bc6b714e9db80d17679f7021ed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 1bbb7494aa3e4c7bbfd18293c44ff0b3</summary>
+
+**Why:** Actual T7 proof validation through isolated T7 controller candidate
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests python -B -m unittest -v test_auxiliary_schema.CurrentT01WitnessIntegrationTests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:14:44.904653+00:00 · **UTC completion:** 2026-11-07T09:14:44.999769+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests', 'python', '-B', '-m', 'unittest', '-v', 'test_auxiliary_schema.CurrentT01WitnessIntegrationTests']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/1bbb7494aa3e4c7bbfd18293c44ff0b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 21842bca6c2f44deb6c1857cda9fe791</summary>
+
+**Why:** Focused current output role materializer finalizer regression suite
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/current-auxiliary-role-materializer-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:15:12.395594+00:00 · **UTC completion:** 2026-11-07T09:15:12.787777+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/21842bca6c2f44deb6c1857cda9fe791/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb5ffd2636294adfa306f1e4ebb71423</summary>
+
+**Why:** Prepare versioned isolated current output role candidate after finalizer fixes
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-auxiliary-role-materializer-v1/materialize_output_role.py --prepare-deployment --destination Q/current-auxiliary-role-materializer-v1/prepared-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:15:21.210586+00:00 · **UTC completion:** 2026-11-07T09:15:21.570974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb5ffd2636294adfa306f1e4ebb71423/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 797e090840f04cf899dbd56706936eb1</summary>
+
+**Why:** Correct isolated T witness candidate against actual raw T7 artifact layout and shared W identity binding
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:15:52.833583+00:00 · **UTC completion:** 2026-11-07T09:15:52.867655+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/797e090840f04cf899dbd56706936eb1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4998aa15ca214987905cbf4d7454850a</summary>
+
+**Why:** Independently run current output materializer validation and missing-readback regression tests after source review fixes
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s Q/current-auxiliary-role-materializer-v1 -p test_materialize_output_role.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:15:55.150328+00:00 · **UTC completion:** 2026-11-07T09:15:55.534134+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4998aa15ca214987905cbf4d7454850a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6058f093b0cf48a8bfa68547bea6879a</summary>
+
+**Why:** Run actual T7 proof bytes through strict staged current and legacy validators
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests python -B -m unittest -v test_auxiliary_schema.CurrentT01WitnessIntegrationTests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:16:00.146779+00:00 · **UTC completion:** 2026-11-07T09:16:00.249352+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests', 'python', '-B', '-m', 'unittest', '-v', 'test_auxiliary_schema.CurrentT01WitnessIntegrationTests']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6058f093b0cf48a8bfa68547bea6879a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 294f6636f064481da1c4c8ae12469592</summary>
+
+**Why:** Align isolated T witness validator to actual reviewed v7 contract schema
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:16:22.863850+00:00 · **UTC completion:** 2026-11-07T09:16:22.896306+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/294f6636f064481da1c4c8ae12469592/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 81ff37ad1bb5463280ce1d78e65a1d8d</summary>
+
+**Why:** Run actual T7 proof bytes through strict staged current and legacy validators
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests python -B -m unittest -v test_auxiliary_schema.CurrentT01WitnessIntegrationTests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:16:29.261543+00:00 · **UTC completion:** 2026-11-07T09:16:30.190210+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests', 'python', '-B', '-m', 'unittest', '-v', 'test_auxiliary_schema.CurrentT01WitnessIntegrationTests']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/81ff37ad1bb5463280ce1d78e65a1d8d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9a81ea4d7f354507afcd9d384788a439</summary>
+
+**Why:** Build a real current Lambda readiness invocation and two-join worked example from exact recorded outcome with disjoint timing audit
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib,datetime
+r=pathlib.Path.cwd();ledger=r/'"'"'evidence/raw/readiness.jsonl'"'"';attempt='"'"'45a51654-60a2-49b2-b0ce-cdec8e591348'"'"';hits=[]
+for n,line in enumerate(ledger.open('"'"'rb'"'"'),1):
+ d=json.loads(line)
+ if d.get('"'"'attempt_id'"'"')==attempt and d.get('"'"'record_type'"'"')=='"'"'OUTCOME'"'"':hits.append((n,line,d))
+assert len(hits)==1
+n,raw,d=hits[0];o=d['"'"'observation'"'"'];assert o['"'"'identities'"'"']['"'"'build'"'"']=='"'"'abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad'"'"'
+assert all(d['"'"'qualification'"'"'][k] is True for k in ['"'"'query_correct'"'"','"'"'trace_complete'"'"','"'"'archive_complete'"'"','"'"'platform_join_complete'"'"','"'"'identity_complete'"'"','"'"'cleanup_success'"'"','"'"'benchmark_eligible'"'"'])
+s=o['"'"'model_stages_ns'"'"'];assert sum(v for k,v in s.items() if k!='"'"'handler_ns'"'"')==s['"'"'handler_ns'"'"']
+out=r/'"'"'Q/meeting-real-lambda-invocation-example-v1'"'"';out.mkdir(exist_ok=False)
+(out/'"'"'original-outcome.jsonl'"'"').write_bytes(raw)
+joins=[x for x in o['"'"'operator_metrics'"'"'] if x.get('"'"'family'"'"')=='"'"'join'"'"'];assert len(joins)==2
+example={'"'"'schema'"'"':'"'"'meeting-real-lambda-invocation-example-v1'"'"','"'"'scope'"'"':'"'"'ONE_READINESS_INVOCATION_NOT_DISCOVERY_MODEL_OR_GENERAL_PERFORMANCE_CLAIM'"'"','"'"'created_utc'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'provenance'"'"':{'"'"'ledger_path'"'"':'"'"'evidence/raw/readiness.jsonl'"'"','"'"'line_1_based'"'"':n,'"'"'original_record_sha256'"'"':hashlib.sha256(raw).hexdigest(),'"'"'attempt_id'"'"':attempt,'"'"'cell_id'"'"':d['"'"'cell_id'"'"'],'"'"'request_id'"'"':o['"'"'request_id'"'"'],'"'"'identities'"'"':o['"'"'identities'"'"'],'"'"'artifact_index_path'"'"':d['"'"'artifact_index_path'"'"']},'"'"'disjoint_application_stages_ns'"'"':s,'"'"'outer_stage_sum_verified'"'"':True,'"'"'application_target_boundary'"'"':o['"'"'model_target_boundary'"'"'],'"'"'application_completion'"'"':o['"'"'application_completion'"'"'],'"'"'platform'"'"':d['"'"'platform'"'"'],'"'"'controller_round_trip_ns'"'"':d['"'"'controller_round_trip_ns'"'"'],'"'"'qualification'"'"':d['"'"'qualification'"'"'],'"'"'physical_plan'"'"':o['"'"'physical_plan'"'"'],'"'"'joins'"'"':joins,'"'"'trace_summary'"'"':{k:o['"'"'trace_index'"'"'].get(k) for k in ['"'"'attempted_events'"'"','"'"'written_events'"'"','"'"'complete'"'"']},'"'"'interpretation'"'"':['"'"'Application wall target equals disjoint outer stages including separately joined finalization suffix.'"'"','"'"'AWS duration, billed duration and controller round trip have distinct boundaries and clocks.'"'"','"'"'Join metrics are inclusive/native work sums across partitions; they are not an additive wall decomposition.'"'"','"'"'Native elapsed_compute is elapsed instrumentation, not an operating-system CPU measurement.'"'"','"'"'This observation is a readiness result, excluded from discovery fit/confirmation/reserve.'"'"']}
+(out/'"'"'example-v1.json'"'"').write_text(json.dumps(example,indent=2,sort_keys=True)+'"'"'\n'"'"')
+lines=['"'"'### Real Lambda invocation and join example — '"'"'+attempt,'"'"''"'"','"'"'This saved readiness invocation ran Q3 at SF1, 10,240 MB, and two partitions. The full recorded outcome and physical plan are retained in [the worked example](capture-v10/Q/meeting-real-lambda-invocation-example-v1/example-v1.json). It is an individual qualification observation, not a fitted model or a discovery performance estimate.'"'"','"'"''"'"','"'"'| Disjoint application stage | Measured seconds |'"'"','"'"'|---|---:|'"'"']
+for k,v in s.items():lines.append('"'"'| '"'"'+k+'"'"' | '"'"'+format(v/1e9,'"'"'.9f'"'"')+'"'"' |'"'"')
+lines+=['"'"''"'"','"'"'The disjoint stages sum exactly to '"'"'+str(s['"'"'handler_ns'"'"'])+'"'"' ns. AWS REPORT duration is '"'"'+str(d['"'"'platform'"'"']['"'"'duration_ms'"'"'])+'"'"' ms; controller round trip is '"'"'+str(d['"'"'controller_round_trip_ns'"'"'])+'"'"' ns. These have different boundaries and must not be substituted for one another.'"'"','"'"''"'"','"'"'The physical plan contains two inner hash joins: customer to orders, then orders to lineitem. The example retains every native metric for both nodes and partitions. Their build/probe work can overlap other execution, so those timers must not be added to the query wall duration. Native elapsed_compute remains an elapsed timer, not OS CPU.'"'"','"'"''"'"','"'"'The separately saved Parquet page example explains codec elapsed time, thread CPU, byte counts, and span offsets from actual T7 raw events. A fitted prediction example remains pending real discovery data and frozen coefficients.'"'"','"'"''"'"']
+with (r.parent/'"'"'ENGINEERING-JOURNAL.md'"'"').open('"'"'a'"'"') as f:f.write('"'"'\n'"'"'.join(lines)+'"'"'\n'"'"')
+print(json.dumps({'"'"'example'"'"':str(out.relative_to(r)),'"'"'join_nodes'"'"':len(joins),'"'"'stage_sum_ns'"'"':s['"'"'handler_ns'"'"'],'"'"'source_line'"'"':n}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:16:54.548028+00:00 · **UTC completion:** 2026-11-07T09:16:54.922901+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a81ea4d7f354507afcd9d384788a439/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 46797e3624d0405caa293ae374b81d59</summary>
+
+**Why:** Validate actual current T01 digest fields against the reference projection only
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:17:01.954337+00:00 · **UTC completion:** 2026-11-07T09:17:01.988003+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/46797e3624d0405caa293ae374b81d59/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 047e5a9eb3e2458bbfbaa8015ee812eb</summary>
+
+**Why:** Run actual T7 proof bytes through strict staged current and legacy validators
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests python -B -m unittest -v test_auxiliary_schema.CurrentT01WitnessIntegrationTests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:17:08.257456+00:00 · **UTC completion:** 2026-11-07T09:17:09.208681+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests', 'python', '-B', '-m', 'unittest', '-v', 'test_auxiliary_schema.CurrentT01WitnessIntegrationTests']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/047e5a9eb3e2458bbfbaa8015ee812eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 48a06b13a1614fbaa61fd09346166d46</summary>
+
+**Why:** Match actual raw-audit run identity string and head to hosted proof
+
+**Command:**
+
+~~~sh
+python -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:17:30.404919+00:00 · **UTC completion:** 2026-11-07T09:17:30.437368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/48a06b13a1614fbaa61fd09346166d46/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0f5867e134194ec48fce6519e8486888</summary>
+
+**Why:** Run actual T7 proof bytes through strict staged current and legacy validators
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests python -B -m unittest -v test_auxiliary_schema.CurrentT01WitnessIntegrationTests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:17:37.034789+00:00 · **UTC completion:** 2026-11-07T09:17:37.963518+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0f5867e134194ec48fce6519e8486888/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0abbf0ecab724d64971c4695340b190a</summary>
+
+**Why:** Run complete focused staged controller compatibility suite
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests python -B -m unittest discover -v -s Q/t7-w-output-role-operator-map-integration-v2/staged/tests
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:17:52.211244+00:00 · **UTC completion:** 2026-11-07T09:17:54.037408+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONPATH=Q/t7-w-output-role-operator-map-integration-v2/staged/tests', 'python', '-B', '-m', 'unittest', 'discover', '-v', '-s', 'Q/t7-w-output-role-operator-map-integration-v2/staged/tests']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0abbf0ecab724d64971c4695340b190a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8ad08a71f0124a23bfa2f16fc9c82e60</summary>
+
+**Why:** Preserve production schema4 nested fitting and deterministic selection review with resolved legacy-only finding
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib,datetime
+r=pathlib.Path.cwd();out=r/'"'"'Q/model-current-selection-review-v1'"'"';out.mkdir(exist_ok=False)
+paths=['"'"'python/models.py'"'"','"'"'config/model-protocol.json'"'"','"'"'python/model_production_adapter/runtime/core.py'"'"','"'"'python/model_production_adapter/runtime/foundation.py'"'"','"'"'python/model_production_adapter/runtime/schema4.py'"'"']
+d={'"'"'schema'"'"':'"'"'current-model-selection-source-review-v1'"'"','"'"'status'"'"':'"'"'NO_CONCRETE_LEAKAGE_OR_SELECTION_DEFECT_FOUND_IN_INSPECTED_PRODUCTION_PATH'"'"','"'"'observed_utc'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'source_refs'"'"':[{'"'"'path'"'"':p,'"'"'bytes'"'"':(r/p).stat().st_size,'"'"'sha256'"'"':hashlib.sha256((r/p).read_bytes()).hexdigest()} for p in paths],'"'"'resolved_legacy_finding'"'"':'"'"'Schema3 unweighted C is explicitly comparison-only; production schema4 selects eligible A/B/C_W/C_R. Do not re-enable legacy unweighted C.'"'"','"'"'review_findings'"'"':['"'"'Production component fitting crossfits inside each training set; query wall regression trains on OOF component summaries.'"'"','"'"'Alpha/lambda tuning nests inside each outer training fold; auxiliary exclusions propagate through all inner holdouts.'"'"','"'"'Main component cell mass is equal and distributed over supported nodes; query stage uses one equal-weight row per cell.'"'"','"'"'Training-fold weighted imputation, mean, scale and ridge are fit on training rows only.'"'"','"'"'Primary selection restricts eligible candidates before minimum-MAPE threshold, within one absolute percentage point, then complexity and declared order.'"'"','"'"'Secondary query predictor is selected independently.'"'"'],'"'"'limitations'"'"':['"'"'Read-only source review; no actual discovery fit performed or implied.'"'"','"'"'No reserve files accessed.'"'"'],'"'"'model_fitted'"'"':False,'"'"'reserve_access'"'"':False}
+(out/'"'"'review-v1.json'"'"').write_text(json.dumps(d,sort_keys=True,indent=2)+'"'"'\n'"'"');print(out.relative_to(r))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:18:30.347133+00:00 · **UTC completion:** 2026-11-07T09:18:30.388008+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8ad08a71f0124a23bfa2f16fc9c82e60/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 74805429de874beaa81c494de257caf9</summary>
+
+**Why:** Explain actual Q3 hash-join node and partition metrics without overlap or CPU mislabeling
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib
+r=pathlib.Path.cwd();out=r/'"'"'Q/meeting-real-lambda-invocation-example-v1'"'"';d=json.loads((out/'"'"'example-v1.json'"'"').read_text())
+rows=[]
+for node in d['"'"'joins'"'"']:
+ for partition in sorted({x.get('"'"'partition_id'"'"') for x in node['"'"'metrics'"'"'] if x.get('"'"'partition_id'"'"') is not None}):
+  ms={x['"'"'name'"'"']:x for x in node['"'"'metrics'"'"'] if x.get('"'"'partition_id'"'"')==partition}
+  rows.append({'"'"'node_id'"'"':node['"'"'node_id'"'"'],'"'"'partition_id'"'"':partition,'"'"'native_metrics'"'"':{k:ms[k] for k in ['"'"'build_input_rows'"'"','"'"'build_time'"'"','"'"'join_time'"'"','"'"'output_rows'"'"'] if k in ms}})
+sources=[]
+for rel in ['"'"'vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs'"'"','"'"'vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs'"'"']:
+ p=r/rel;sources.append({'"'"'path'"'"':rel,'"'"'sha256'"'"':hashlib.sha256(p.read_bytes()).hexdigest(),'"'"'bytes'"'"':p.stat().st_size})
+doc={'"'"'schema'"'"':'"'"'meeting-real-lambda-join-table-v1'"'"','"'"'attempt_id'"'"':d['"'"'provenance'"'"']['"'"'attempt_id'"'"'],'"'"'rows'"'"':rows,'"'"'source_ranges'"'"':[{'"'"'path'"'"':sources[0]['"'"'path'"'"'],'"'"'lines'"'"':'"'"'364-378; 435-446'"'"'}],'"'"'source_refs'"'"':sources,'"'"'interpretation'"'"':['"'"'build_time is native elapsed instrumentation around collecting the shared build future; different partitions may observe shared-build activity differently.'"'"','"'"'join_time includes native probe-batch processing and unmatched-build handling paths; it is not exclusively one hash instruction.'"'"','"'"'Shared CollectLeft build counters need not be duplicated across partitions. Recorded zero counters are preserved as native measurements.'"'"','"'"'Do not sum these overlapping native timers into the 825861863 ns query wall time.'"'"']}
+(out/'"'"'join-table-v1.json'"'"').write_text(json.dumps(doc,indent=2,sort_keys=True)+'"'"'\n'"'"')
+lines=['"'"'### Native join metrics for the worked Lambda invocation'"'"','"'"''"'"','"'"'The following are the exact native counters and elapsed timers from the two HashJoinExec nodes of the saved Q3 readiness invocation. The query collection wall time was 0.825861863 seconds.'"'"','"'"''"'"','"'"'| Join node | Partition | Native build-input rows | Native build time (ns) | Native join time (ns) | Output rows |'"'"','"'"'|---|---:|---:|---:|---:|---:|'"'"']
+for row in rows:
+ m=row['"'"'native_metrics'"'"'];lines.append('"'"'| '"'"'+str(row['"'"'node_id'"'"'])+'"'"' | '"'"'+str(row['"'"'partition_id'"'"'])+'"'"' | '"'"'+'"'"' | '"'"'.join(str(m[k]['"'"'value'"'"']) for k in ['"'"'build_input_rows'"'"','"'"'build_time'"'"','"'"'join_time'"'"','"'"'output_rows'"'"'])+'"'"' |'"'"')
+lines+=['"'"''"'"','"'"'CollectLeft shares its build-side state. These partition labels and recorded zeros must stay intact; duplicating a shared build into every partition would fabricate work. The native build timer surrounds polling the shared build future, and the join timer covers processing paths. Neither is a separately measured OS CPU clock, and their sum is not a wall-time decomposition. [Exact metrics and selected source definitions](capture-v10/Q/meeting-real-lambda-invocation-example-v1/join-table-v1.json) remain linked for further investigation.'"'"','"'"''"'"']
+with (r.parent/'"'"'ENGINEERING-JOURNAL.md'"'"').open('"'"'a'"'"') as f:f.write('"'"'\n'"'"'.join(lines)+'"'"'\n'"'"')
+print('"'"'saved'"'"',len(rows),'"'"'node/partition rows'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T09:18:56.920100+00:00 · **UTC completion:** 2026-11-07T09:18:56.960533+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/74805429de874beaa81c494de257caf9/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -578816,3 +579563,46 @@ Recorded UTC: 2026-11-07T08:57:02.248736+00:00
 The reviewed policy evidence/qualification/vm-ancestor-stable-object-offload-v1/root-cache-policy.json already permits exact two-ancestor cache offload using prior complete remote SHA/member proof plus fresh unchanged provider identity and current local hashes. Root verified neither file was open and no QEMU/VFKit/Lima/UTM job was live. Fresh identity action45e95912855c48189eb53f921de69072 checked owner/ETag/length/version/checksum/last-modified metadata against the prior full proof, retrieved and SHA-checked the exact archive index, and rehashed both local files. Release5254a1bc23cc4d5ebe074570424a40be matched every source to its verified archive member and preserved explicit restoration sidecars before removing only those two cache files. This uses the existing trusted unversioned S3 identity policy; fresh_full_get remains false, never relabeled as a new whole-archive read. Old VM use requires restoration first.
 
 Observed free space became 52588511232bytes, above the unchanged48GiB floor. Ordinary cache enforcement initially still held in71d28637bc9d4cefbdc8ab6d44e711cc before the ancestor release; it passed afterward inside33a3462acc804250b19bd2a6cea3a52d with52,584,898,560freebytes and250,277,976managedbytes. That same recorded action started the normal frozen campaign calibration controller. It was confirmed live as PID71652/session80817, checking existing settled evidence before further dispatch. At the latest read, calibration remained307DISPATCH/305OUTCOME/2RESOLUTION; starting a process was not counted as a new measurement. No budget, source, platform-completeness, admission, or reserve rule changed.
+### Real Lambda invocation and join example — 45a51654-60a2-49b2-b0ce-cdec8e591348
+
+This saved readiness invocation ran Q3 at SF1, 10,240 MB, and two partitions. The full recorded outcome and physical plan are retained in [the worked example](capture-v10/Q/meeting-real-lambda-invocation-example-v1/example-v1.json). It is an individual qualification observation, not a fitted model or a discovery performance estimate.
+
+| Disjoint application stage | Measured seconds |
+|---|---:|
+| cleanup_ns | 0.050538460 |
+| feature_snapshot_ns | 0.000993605 |
+| fetch_ns | 3.142657464 |
+| input_verify_ns | 1.312654386 |
+| metric_harvest_ns | 0.002883082 |
+| other_sequential_ns | 0.016166424 |
+| planning_ns | 0.016651432 |
+| pre_execution_persist_ns | 0.073124490 |
+| pre_execution_serialize_ns | 0.008704963 |
+| query_collect_ns | 0.825861863 |
+| reference_load_ns | 0.000083622 |
+| result_materialize_ns | 0.000064115 |
+| result_validate_ns | 0.000052340 |
+| runtime_setup_ns | 0.000461785 |
+| table_register_ns | 0.005188899 |
+| finalization_suffix_ns | 2.283961143 |
+| handler_ns | 7.740048073 |
+
+The disjoint stages sum exactly to 7740048073 ns. AWS REPORT duration is 10003.97 ms; controller round trip is 10712978667 ns. These have different boundaries and must not be substituted for one another.
+
+The physical plan contains two inner hash joins: customer to orders, then orders to lineitem. The example retains every native metric for both nodes and partitions. Their build/probe work can overlap other execution, so those timers must not be added to the query wall duration. Native elapsed_compute remains an elapsed timer, not OS CPU.
+
+The separately saved Parquet page example explains codec elapsed time, thread CPU, byte counts, and span offsets from actual T7 raw events. A fitted prediction example remains pending real discovery data and frozen coefficients.
+
+### Native join metrics for the worked Lambda invocation
+
+The following are the exact native counters and elapsed timers from the two HashJoinExec nodes of the saved Q3 readiness invocation. The query collection wall time was 0.825861863 seconds.
+
+| Join node | Partition | Native build-input rows | Native build time (ns) | Native join time (ns) | Output rows |
+|---|---:|---:|---:|---:|---:|
+| 8 | 0 | 147126 | 5623238 | 42971158 | 15977 |
+| 8 | 1 | 0 | 1855072 | 39939777 | 14542 |
+| 11 | 0 | 0 | 62447 | 10350215 | 82631 |
+| 11 | 1 | 30142 | 1005427 | 8006997 | 64495 |
+
+CollectLeft shares its build-side state. These partition labels and recorded zeros must stay intact; duplicating a shared build into every partition would fabricate work. The native build timer surrounds polling the shared build future, and the join timer covers processing paths. Neither is a separately measured OS CPU clock, and their sum is not a wall-time decomposition. [Exact metrics and selected source definitions](capture-v10/Q/meeting-real-lambda-invocation-example-v1/join-table-v1.json) remain linked for further investigation.
+

@@ -1,0 +1,47 @@
+{
+  "limitations": [
+    "Read-only source review; no actual discovery fit performed or implied.",
+    "No reserve files accessed."
+  ],
+  "model_fitted": false,
+  "observed_utc": "2026-11-07T09:18:30.381767+00:00",
+  "reserve_access": false,
+  "resolved_legacy_finding": "Schema3 unweighted C is explicitly comparison-only; production schema4 selects eligible A/B/C_W/C_R. Do not re-enable legacy unweighted C.",
+  "review_findings": [
+    "Production component fitting crossfits inside each training set; query wall regression trains on OOF component summaries.",
+    "Alpha/lambda tuning nests inside each outer training fold; auxiliary exclusions propagate through all inner holdouts.",
+    "Main component cell mass is equal and distributed over supported nodes; query stage uses one equal-weight row per cell.",
+    "Training-fold weighted imputation, mean, scale and ridge are fit on training rows only.",
+    "Primary selection restricts eligible candidates before minimum-MAPE threshold, within one absolute percentage point, then complexity and declared order.",
+    "Secondary query predictor is selected independently."
+  ],
+  "schema": "current-model-selection-source-review-v1",
+  "source_refs": [
+    {
+      "bytes": 74824,
+      "path": "python/models.py",
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    },
+    {
+      "bytes": 11467,
+      "path": "config/model-protocol.json",
+      "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+    },
+    {
+      "bytes": 23213,
+      "path": "python/model_production_adapter/runtime/core.py",
+      "sha256": "bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917"
+    },
+    {
+      "bytes": 14292,
+      "path": "python/model_production_adapter/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "bytes": 30840,
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+    }
+  ],
+  "status": "NO_CONCRETE_LEAKAGE_OR_SELECTION_DEFECT_FOUND_IN_INSPECTED_PRODUCTION_PATH"
+}

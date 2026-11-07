@@ -1,0 +1,262 @@
+{
+  "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+  "interpretation": [
+    "build_time is native elapsed instrumentation around collecting the shared build future; different partitions may observe shared-build activity differently.",
+    "join_time includes native probe-batch processing and unmatched-build handling paths; it is not exclusively one hash instruction.",
+    "Shared CollectLeft build counters need not be duplicated across partitions. Recorded zero counters are preserved as native measurements.",
+    "Do not sum these overlapping native timers into the 825861863 ns query wall time."
+  ],
+  "rows": [
+    {
+      "native_metrics": {
+        "build_input_rows": {
+          "availability": "MEASURED",
+          "display": "147126",
+          "labels": [],
+          "name": "build_input_rows",
+          "native_name": "build_input_rows",
+          "native_value": "147126",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "147126",
+          "variant": "Count"
+        },
+        "build_time": {
+          "availability": "MEASURED",
+          "display": "5.623238ms",
+          "labels": [],
+          "name": "build_time",
+          "native_name": "build_time",
+          "native_value": "5623238",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "5623238",
+          "variant": "Time"
+        },
+        "join_time": {
+          "availability": "MEASURED",
+          "display": "42.971158ms",
+          "labels": [],
+          "name": "join_time",
+          "native_name": "join_time",
+          "native_value": "42971158",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "42971158",
+          "variant": "Time"
+        },
+        "output_rows": {
+          "availability": "MEASURED",
+          "display": "15977",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "15977",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "15977",
+          "variant": "OutputRows"
+        }
+      },
+      "node_id": 8,
+      "partition_id": 0
+    },
+    {
+      "native_metrics": {
+        "build_input_rows": {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "build_input_rows",
+          "native_name": "build_input_rows",
+          "native_value": "0",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        "build_time": {
+          "availability": "MEASURED",
+          "display": "1.855072ms",
+          "labels": [],
+          "name": "build_time",
+          "native_name": "build_time",
+          "native_value": "1855072",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "1855072",
+          "variant": "Time"
+        },
+        "join_time": {
+          "availability": "MEASURED",
+          "display": "39.939777ms",
+          "labels": [],
+          "name": "join_time",
+          "native_name": "join_time",
+          "native_value": "39939777",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "39939777",
+          "variant": "Time"
+        },
+        "output_rows": {
+          "availability": "MEASURED",
+          "display": "14542",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "14542",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "14542",
+          "variant": "OutputRows"
+        }
+      },
+      "node_id": 8,
+      "partition_id": 1
+    },
+    {
+      "native_metrics": {
+        "build_input_rows": {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "build_input_rows",
+          "native_name": "build_input_rows",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        "build_time": {
+          "availability": "MEASURED",
+          "display": "62.447\u00b5s",
+          "labels": [],
+          "name": "build_time",
+          "native_name": "build_time",
+          "native_value": "62447",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "62447",
+          "variant": "Time"
+        },
+        "join_time": {
+          "availability": "MEASURED",
+          "display": "10.350215ms",
+          "labels": [],
+          "name": "join_time",
+          "native_name": "join_time",
+          "native_value": "10350215",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "10350215",
+          "variant": "Time"
+        },
+        "output_rows": {
+          "availability": "MEASURED",
+          "display": "82631",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "82631",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "82631",
+          "variant": "OutputRows"
+        }
+      },
+      "node_id": 11,
+      "partition_id": 0
+    },
+    {
+      "native_metrics": {
+        "build_input_rows": {
+          "availability": "MEASURED",
+          "display": "30142",
+          "labels": [],
+          "name": "build_input_rows",
+          "native_name": "build_input_rows",
+          "native_value": "30142",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "30142",
+          "variant": "Count"
+        },
+        "build_time": {
+          "availability": "MEASURED",
+          "display": "1.005427ms",
+          "labels": [],
+          "name": "build_time",
+          "native_name": "build_time",
+          "native_value": "1005427",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "1005427",
+          "variant": "Time"
+        },
+        "join_time": {
+          "availability": "MEASURED",
+          "display": "8.006997ms",
+          "labels": [],
+          "name": "join_time",
+          "native_name": "join_time",
+          "native_value": "8006997",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "8006997",
+          "variant": "Time"
+        },
+        "output_rows": {
+          "availability": "MEASURED",
+          "display": "64495",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "64495",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "64495",
+          "variant": "OutputRows"
+        }
+      },
+      "node_id": 11,
+      "partition_id": 1
+    }
+  ],
+  "schema": "meeting-real-lambda-join-table-v1",
+  "source_ranges": [
+    {
+      "lines": "364-378; 435-446",
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs"
+    }
+  ],
+  "source_refs": [
+    {
+      "bytes": 22601,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "sha256": "1c017746fcdd43d143222bb157dc36a176ed7206b549882adaa52fe832a38e6b"
+    },
+    {
+      "bytes": 159513,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "sha256": "c363b61db759f6958dca2acd155435ccbaf86c70041282206aff3f39e70beb8a"
+    }
+  ]
+}
