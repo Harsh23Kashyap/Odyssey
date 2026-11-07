@@ -1,0 +1,147 @@
+{
+  "aws_called": false,
+  "base_fixture_matrix_sha256": "5f34a2fb40605bb8ef48ee46a1dcb49dd49a1f27bab12e1ea1078ea34f87a70e",
+  "build_artifact": {
+    "bytes": 265828432,
+    "created_at": "2026-11-06T19:34:14Z",
+    "expired": false,
+    "expires_at": "2026-11-13T19:34:10Z",
+    "head_sha": "183e8f400d7b5b656030d70a8d8063fe9d73bc3a",
+    "id": 13534598697,
+    "name": "current-output-w-build-42274009589",
+    "run_id": 42274009589,
+    "sha256": "88e3e95d70ec4978c75186416d6b74eec2aa094768da979d8b2eddcdc5a249dd"
+  },
+  "build_fixture_matrix_sha256": "5f34a2fb40605bb8ef48ee46a1dcb49dd49a1f27bab12e1ea1078ea34f87a70e",
+  "candidate_refs": {
+    "driver": {
+      "bytes": 36094,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/qualification_driver_v1.py",
+      "sha256": "4d4a12b3339676a96f1d3abf4a1ddf995e887e919ff6087f00c4982ed501474c"
+    },
+    "fixture_plan_tests": {
+      "bytes": 6663,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/test_high_memory_plan_v1.py",
+      "sha256": "426255538ba035d9347307fc74d3fd9b34d6183233bdc082ebb2e308b1557073"
+    },
+    "handoff_tests": {
+      "bytes": 10018,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/test_handoff_layout_v1.py",
+      "sha256": "978ae1476ecd81caa9cfb482070757f5f55612e8793f6e65dde440df8485fd2f"
+    },
+    "projected_fixture_plan": {
+      "bytes": 77422,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/fixture-plan-high-memory-v1.json",
+      "sha256": "2f91a1effed6485312a30adf0b2c5bbd10edd6dce21255f6716944d3366bdbaa"
+    },
+    "runtime_next_barrier_tests": {
+      "bytes": 5267,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/test_runtime_next_barrier_v1.py",
+      "sha256": "5f76f9c0b966840b006f50120690735ffc6926b9bcdfbd795fbbd86597ed1ca8"
+    },
+    "tls_helper": {
+      "bytes": 8736,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+    },
+    "tls_tests": {
+      "bytes": 9153,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/test_tls_fixture_v1.py",
+      "sha256": "ca2d48491ceba13aed8b96c3f91ee1c7bdfada5b9b17ca68ff98363c87afa5c9"
+    },
+    "workflow": {
+      "bytes": 4894,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v13/workflow-candidate-v1.yml",
+      "sha256": "700a6e2081f032ca5b92e3c0431c680f4750145fd0788cb9d40fc55e37fe9983"
+    }
+  },
+  "deployment": false,
+  "fixture_matrix_sha256": "d5aaea452b173a80c9b4d6ceecb7469cae2e214dce4c9b23917e1d941a2b888e",
+  "fixture_runner_base_ref": {
+    "bytes": 35412,
+    "path": "evidence/qualification/current-output-w-hosted-v4/templates/fixture_runner.py",
+    "sha256": "649c21222722d5c36294ed972dcbab445c259a38b09a714482a11c9bb62a3a7f"
+  },
+  "full_fault_matrix_unchanged": true,
+  "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+  "high_memory_fixture_matrix_sha256": "d5aaea452b173a80c9b4d6ceecb7469cae2e214dce4c9b23917e1d941a2b888e",
+  "image_id": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+  "lambda_invoked": false,
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "memory_contract": {
+    "lambda_memory_qualification": false,
+    "local_container_memory_limit_bytes": 2147483648,
+    "performance_claim": false,
+    "resource_envelope_claim": false,
+    "simulated_lambda_memory_mb": 10240
+  },
+  "native_rebuild": false,
+  "negative_cases": 5,
+  "no_tls_verification_bypass": true,
+  "objects": {
+    "image": {
+      "bytes": 120753664,
+      "etag": "\"968c98bc504de51439e04259c930e37d\"",
+      "filename": "image.tar",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/hosted-x86-phase-a-v1/36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091/provided-al2023-linux-amd64-v1.tar",
+      "secret": "OUTPUT_W_IMAGE_READ_URL",
+      "sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091"
+    },
+    "python_overlay": {
+      "bytes": 22739791,
+      "etag": "\"9324e7139354f9d8f26cadcf6deb3081\"",
+      "filename": "overlay.tar.gz",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/phase-b-runtime-overlay-v1/44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04/8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12.tar.gz",
+      "secret": "OUTPUT_W_PYTHON_OVERLAY_READ_URL",
+      "sha256": "8f44bf8e701f4b2a8c8352bae13165da3cb3d4a473e55ae6607c824c698cee12"
+    }
+  },
+  "overlay_manifest_ref": {
+    "bytes": 156215,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json",
+    "sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+  },
+  "positive_cases": 6,
+  "private_keys_archived": false,
+  "qualification_only": true,
+  "qualification_scope": "SAME_PREBUILT_WORKER_LOCAL_AL2023_FUNCTIONAL_MATRIX_AT_10240_MB_ONLY",
+  "root_qualification_issued": false,
+  "root_review_path": "evidence/qualification/current-output-w-registered-qualification-v13/root-review-v1.json",
+  "runner_patch_method": "TLS_CA_ISSUED_SEPARATE_SERVER_LEAF_V1_PLUS_RUNTIME_EXTENSION_NEXT_BARRIER_V1",
+  "runtime_stager_ref": {
+    "bytes": 24013,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py",
+    "sha256": "f368383e2a49ce52f1123f021343acc57271af50df9df914d61b32334bec37d7"
+  },
+  "schema": "current-output-w-high-memory-qualification-inputs-v1",
+  "source_build_contract_ref": {
+    "bytes": 33131,
+    "path": "evidence/qualification/current-output-w-hosted-v5/inputs-v5.json",
+    "sha256": "86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce"
+  },
+  "source_build_review_ref": {
+    "bytes": 24373,
+    "path": "evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json",
+    "sha256": "47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a"
+  },
+  "source_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "source_parent_build_artifact_id": 13534598697,
+  "status": "CANDIDATE_NOT_ROOT_REVIEWED",
+  "tls_helper_ref": {
+    "bytes": 8736,
+    "path": "evidence/qualification/current-output-w-registered-qualification-v13/tls_fixture_v1.py",
+    "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+  },
+  "workflow_ref": {
+    "bytes": 4894,
+    "path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
+    "sha256": "700a6e2081f032ca5b92e3c0431c680f4750145fd0788cb9d40fc55e37fe9983"
+  },
+  "workload_catalog_ref": {
+    "bytes": 29695,
+    "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/workloads.json",
+    "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  }
+}
