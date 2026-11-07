@@ -1,0 +1,108 @@
+{
+  "aws_called": false,
+  "base_fixture_runner_sha256": "649c21222722d5c36294ed972dcbab445c259a38b09a714482a11c9bb62a3a7f",
+  "build_artifact": {
+    "bytes": 265828432,
+    "created_at": "2026-11-06T19:34:14Z",
+    "expired": false,
+    "expires_at": "2026-11-13T19:34:10Z",
+    "head_sha": "183e8f400d7b5b656030d70a8d8063fe9d73bc3a",
+    "id": 13534598697,
+    "name": "current-output-w-build-42274009589",
+    "run_id": 42274009589,
+    "sha256": "88e3e95d70ec4978c75186416d6b74eec2aa094768da979d8b2eddcdc5a249dd"
+  },
+  "candidate_files": [
+    {
+      "bytes": 77422,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/fixture-plan-high-memory-v1.json",
+      "sha256": "2f91a1effed6485312a30adf0b2c5bbd10edd6dce21255f6716944d3366bdbaa"
+    },
+    {
+      "bytes": 15184,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/output_roundtrip_v2.py",
+      "sha256": "e2fdce3e3de10635768f60336cf0a4fa4c5d017aee2861101cb027dda7953de1"
+    },
+    {
+      "bytes": 38816,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/qualification_driver_v1.py",
+      "sha256": "a72c46d95dbc58a86125e0044289163a71d633f401d57779bc75b5595e6e0cb4"
+    },
+    {
+      "bytes": 10018,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/test_handoff_layout_v1.py",
+      "sha256": "978ae1476ecd81caa9cfb482070757f5f55612e8793f6e65dde440df8485fd2f"
+    },
+    {
+      "bytes": 6663,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/test_high_memory_plan_v1.py",
+      "sha256": "426255538ba035d9347307fc74d3fd9b34d6183233bdc082ebb2e308b1557073"
+    },
+    {
+      "bytes": 13610,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/test_output_roundtrip_v2.py",
+      "sha256": "a197cb2afd9184b065f38c5da44e8d3a6467ef247913574aea0759c1710ecdc7"
+    },
+    {
+      "bytes": 4680,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/test_plan_guard_v14.py",
+      "sha256": "2fa0d0d18aa8945599544a5410cd48d3c42a6cf646151122ecd554e0adb6110e"
+    },
+    {
+      "bytes": 5267,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/test_runtime_next_barrier_v1.py",
+      "sha256": "5f76f9c0b966840b006f50120690735ffc6926b9bcdfbd795fbbd86597ed1ca8"
+    },
+    {
+      "bytes": 9572,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/test_tls_fixture_v1.py",
+      "sha256": "0294cc13f11dec8042c17a23389a87d4c08eabbf3d4f7e84732220f076e5f9e2"
+    },
+    {
+      "bytes": 8736,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/tls_fixture_v1.py",
+      "sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b"
+    },
+    {
+      "bytes": 4889,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v16/workflow-candidate-v1.yml",
+      "sha256": "3a179a6fbafe93e447910801f53312fbbece8f60478e8d79991ecc067b5f36c0"
+    }
+  ],
+  "contract_sha256": "ac48dff19702ffcc2f10f697ef99332b3941a26c71d1972cc5b620aaf35cf714",
+  "created_utc": "2026-11-07T06:37:31.320431+00:00",
+  "deployment": false,
+  "document_role": "ROOT_ISSUED_REVIEW",
+  "driver_sha256": "a72c46d95dbc58a86125e0044289163a71d633f401d57779bc75b5595e6e0cb4",
+  "earlier_low_memory_output_roundtrip_accepted": false,
+  "fixture_matrix_sha256": "d5aaea452b173a80c9b4d6ceecb7469cae2e214dce4c9b23917e1d941a2b888e",
+  "lambda_invoked": false,
+  "lambda_memory_qualification": false,
+  "local_container_memory_limit_bytes": 2147483648,
+  "local_test_terminal_ref": {
+    "path": "evidence/actions/cbe3678bebe34de090cead835ba461d7/terminal.json",
+    "sha256": "4c11e2fd8eda164b7f62b39a997568954a31de5abf2faf87db9002b0707c2f98"
+  },
+  "matrix_negative_cases": 5,
+  "matrix_positive_cases": 6,
+  "memory_mb": 10240,
+  "native_rebuild": false,
+  "performance_claim": false,
+  "protocol_source": "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html",
+  "protocol_source_checked_utc_date": "2026-11-06",
+  "registered_workflow_id": 409489632,
+  "registered_workflow_path": ".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml",
+  "resource_envelope_claim": false,
+  "review_basis": "Root read complete output module, strict saved-body path validation, actual PUT-created GET patch, contract, workflow, and driver delta. Independent root33-test suite passed. Real pinned parent-handler HTTP PUT/GET regression is included. W11 and V14 false-positive observations remain rejected; low-memory qualification must be refreshed separately.",
+  "review_revision": 1,
+  "review_scope": "Six original positive W case semantics projected to the exact 10,240 MB catalog cells, plus five unchanged negative mutations. Same prebuilt worker/helper, verified TLS, Runtime/Extension Next barriers, and 2 GiB local container limit. The Lambda memory setting is simulated. No native rebuild, AWS/Lambda invocation, 10 GiB resource-envelope or scientific-performance claim.",
+  "reviewed_test_action": "cbe3678bebe34de090cead835ba461d7",
+  "runner_patch_method": "TLS_CA_ISSUED_SEPARATE_SERVER_LEAF_V1_PLUS_RUNTIME_EXTENSION_NEXT_BARRIER_V1_PLUS_PUT_CREATED_OUTPUT_FULL_GET_V2_CONTAINER_PATH",
+  "schema": "current-output-w-high-memory-qualification-root-review-v1",
+  "simulated_lambda_memory_mb": 10240,
+  "source_build_contract_sha256": "86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce",
+  "source_build_review_sha256": "47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a",
+  "status": "ROOT_REVIEWED_W_HIGH_MEMORY_LOCAL_FUNCTIONAL_QUALIFICATION_ONLY",
+  "tls_helper_sha256": "2a529ad99d69d98aa75a5cd8a964e86a056c02f18ac0e5464375005d0b69b69b",
+  "workflow_sha256": "3a179a6fbafe93e447910801f53312fbbece8f60478e8d79991ecc067b5f36c0"
+}
