@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "bytes": 20374,
+    "path": "Q/current-auxiliary-role-materializer-v1/prepared-v3/deployment-candidate-v1.json",
+    "sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff"
+  },
+  "deployment_authorized": false,
+  "independent_test_action": "34c33910ad7b424ea36518391bd00055",
+  "lambda_invoked": false,
+  "limits": [
+    "Synthetic readbacks do not establish actual deployment.",
+    "No real published output functions or their readbacks yet.",
+    "No auxiliary query invocation admitted by this receipt."
+  ],
+  "live_readonly_preflight": {
+    "bytes": 2442,
+    "path": "Q/current-output-role-live-preflight-v1/terminal.json",
+    "sha256": "2fba776f30ea57589572a1beac1716dd92cecd70c6ee57a8b86d859d391f243d"
+  },
+  "observed_utc": "2026-11-07T09:21:42.950411+00:00",
+  "resolved_findings": [
+    "AWS-shaped layer objects normalized only for comparison; actual readback bytes preserved.",
+    "Positive published versions required.",
+    "All manifest/catalog/qualification files resolve inside isolated strict-loader root.",
+    "Missing or changed pinned loader dependencies reject before final destination creation.",
+    "Synthetic end-to-end finalization invokes unchanged loader and removes temporary outputs."
+  ],
+  "schema": "current-output-materializer-root-review-v2",
+  "source": {
+    "bytes": 46932,
+    "path": "Q/current-auxiliary-role-materializer-v1/materialize_output_role.py",
+    "sha256": "3921bc67fe4f57849a5b98b067e3e2c239b11f685aefb0de9b7a0b0e92515b3a"
+  },
+  "status": "LOCAL_MATERIALIZER_SOURCE_AND_TESTS_ACCEPTED_NOT_DEPLOYMENT_AUTHORITY",
+  "tests": {
+    "bytes": 16061,
+    "path": "Q/current-auxiliary-role-materializer-v1/test_materialize_output_role.py",
+    "sha256": "df0dc546cbd6e2b843007d5bc2e6fec0c4039f4c615611f0ac6830be4f036784"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "Account": "356764711652",
+  "Arn": "arn:aws:iam::356764711652:user/harsh",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "content-length": "402",
+      "content-type": "text/xml",
+      "date": "Sat, 07 Nov 2026 09:21:02 GMT",
+      "x-amz-sts-extended-request-id": "MTp1cy13ZXN0LTE6UzoxNzk0MDQzMjYyMjcyOlI6MWp4MFNhWFU=",
+      "x-amzn-requestid": "ba6024a4-1f23-49b0-adfe-86d6cb638462"
+    },
+    "HTTPStatusCode": 200,
+    "RequestId": "ba6024a4-1f23-49b0-adfe-86d6cb638462",
+    "RetryAttempts": 0
+  },
+  "UserId": "AIDAVGEGVPLSK7JE5XEG7"
+}

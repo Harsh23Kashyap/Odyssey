@@ -1,0 +1,29 @@
+{
+  "CompatibleArchitectures": [
+    "x86_64"
+  ],
+  "CompatibleRuntimes": [
+    "provided.al2023"
+  ],
+  "Content": {
+    "CodeSha256": "66Cuc/0ux6gtRm+rXnBa4+Om7JTV/douZ5NJ//4AIko=",
+    "CodeSize": 5855993
+  },
+  "CreatedDate": "2026-11-06T12:07:27.092+0000",
+  "Description": "campaign=lambda-granular-v3-capture-r10;source=99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084;sha256=eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "LayerArn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry",
+  "LayerVersionArn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "connection": "keep-alive",
+      "content-length": "2729",
+      "content-type": "application/json",
+      "date": "Sat, 07 Nov 2026 09:21:03 GMT",
+      "x-amzn-requestid": "597a3d5c-8a60-489f-9106-d39e583ab906"
+    },
+    "HTTPStatusCode": 200,
+    "RequestId": "597a3d5c-8a60-489f-9106-d39e583ab906",
+    "RetryAttempts": 0
+  },
+  "Version": 1
+}

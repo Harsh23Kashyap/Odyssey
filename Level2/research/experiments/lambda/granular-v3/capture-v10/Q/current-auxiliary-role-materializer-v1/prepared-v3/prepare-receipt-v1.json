@@ -1,0 +1,26 @@
+{
+  "candidate_ref": {
+    "bytes": 20374,
+    "path": "Q/current-auxiliary-role-materializer-v1/prepared-v3/deployment-candidate-v1.json",
+    "sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff"
+  },
+  "claims": {
+    "aws_called": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "function_created": false,
+    "function_invoked": false,
+    "lambda_memory_qualification": false,
+    "performance_claim": false,
+    "reserve_access": false
+  },
+  "deployment_index_ref": null,
+  "function_candidate_count": 2,
+  "function_memories": [
+    1769,
+    10240
+  ],
+  "published_function_configuration_readbacks_ref": null,
+  "schema": "current-output-role-materializer-prepare-receipt-v1",
+  "status": "PREPARED_NOT_DEPLOYED_PENDING_REAL_READBACKS_AND_ROOT_REVIEW"
+}

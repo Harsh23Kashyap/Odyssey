@@ -1,0 +1,15 @@
+{
+  "aws_called": false,
+  "deployment_authorized": false,
+  "findings": [
+    "GetFunction Configuration.Layers is list of objects; compare normalized exact Arn list against CreateFunction ARN list while preserving original readback bytes.",
+    "Final manifest/catalog/qualification paths must resolve inside isolated root passed to unchanged loader.",
+    "Published version must be positive integer; reject zero.",
+    "Pin strict loader dependencies during prepare rather than discovering mutable bytes at finalization."
+  ],
+  "observed_utc": "2026-11-07T09:12:52.454054+00:00",
+  "reviewed_lines": "1-700",
+  "reviewed_source_sha256": "fc7fe5aa936459744d0bd8a13c007da230c0ec176a38284ac7cb03e4efeaa622",
+  "schema": "root-initial-materializer-review-v1",
+  "status": "CORRECTIONS_REQUIRED_NOT_DEPLOYMENT_AUTHORITY"
+}

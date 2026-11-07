@@ -1,0 +1,61 @@
+{
+  "aws_mutations": 0,
+  "candidate_sha256": "c365719f1d49ac1de1f28a08ae78cdf331c0eb1364b56320fe3eecafc24327ff",
+  "deployment_authorized": false,
+  "functions": [
+    {
+      "name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "response": {
+        "Error": {
+          "Code": "ResourceNotFoundException",
+          "Message": "Function not found: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769"
+        },
+        "Message": "Function not found: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "ResponseMetadata": {
+          "HTTPHeaders": {
+            "connection": "keep-alive",
+            "content-length": "141",
+            "content-type": "application/json",
+            "date": "Sat, 07 Nov 2026 09:21:03 GMT",
+            "x-amzn-errortype": "ResourceNotFoundException",
+            "x-amzn-requestid": "da93e8aa-5572-4e58-877b-54bdd84fa435"
+          },
+          "HTTPStatusCode": 404,
+          "RequestId": "da93e8aa-5572-4e58-877b-54bdd84fa435",
+          "RetryAttempts": 0
+        },
+        "Type": "User"
+      },
+      "state": "CONFIRMED_ABSENT"
+    },
+    {
+      "name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "response": {
+        "Error": {
+          "Code": "ResourceNotFoundException",
+          "Message": "Function not found: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240"
+        },
+        "Message": "Function not found: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "ResponseMetadata": {
+          "HTTPHeaders": {
+            "connection": "keep-alive",
+            "content-length": "142",
+            "content-type": "application/json",
+            "date": "Sat, 07 Nov 2026 09:21:03 GMT",
+            "x-amzn-errortype": "ResourceNotFoundException",
+            "x-amzn-requestid": "b538251c-4af5-4991-b132-ce0f49cd71ad"
+          },
+          "HTTPStatusCode": 404,
+          "RequestId": "b538251c-4af5-4991-b132-ce0f49cd71ad",
+          "RetryAttempts": 0
+        },
+        "Type": "User"
+      },
+      "state": "CONFIRMED_ABSENT"
+    }
+  ],
+  "lambda_invocations": 0,
+  "observed_utc": "2026-11-07T09:21:03.668990+00:00",
+  "schema": "current-output-role-live-readonly-preflight-v1",
+  "status": "READONLY_PREFLIGHT_COMPLETE_NOT_DEPLOYMENT_AUTHORITY"
+}
