@@ -135252,13 +135252,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e1c1e85edfd4487eb4a775eacadd0cfa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e1c1e85edfd4487eb4a775eacadd0cfa/terminal.json) |
 | d3f5de069e4b4d3280fb7a7639501ceb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3f5de069e4b4d3280fb7a7639501ceb/terminal.json) |
 | 297f295821264ac9bde7b1766cb3d486 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/297f295821264ac9bde7b1766cb3d486/terminal.json) |
-| 8f78787e92f34c8d808a8916c6114011 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8f78787e92f34c8d808a8916c6114011/started.json) |
+| 8f78787e92f34c8d808a8916c6114011 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8f78787e92f34c8d808a8916c6114011/terminal.json) |
 | 6bbcd277cc0948a89503ded7d4f34841 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6bbcd277cc0948a89503ded7d4f34841/terminal.json) |
 | b3b4c473d0d84ceab2bce290dbe84f19 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b3b4c473d0d84ceab2bce290dbe84f19/terminal.json) |
 | 83690ffbb6cc434dbe6956a8d8bc499f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/83690ffbb6cc434dbe6956a8d8bc499f/terminal.json) |
 | a902f412956645868f1dffad7261e845 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a902f412956645868f1dffad7261e845/terminal.json) |
 | 6d9643bf46f8428d8d595eb767968695 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d9643bf46f8428d8d595eb767968695/terminal.json) |
-| 19b85d3b7510414998c891952e791c70 | stress | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/19b85d3b7510414998c891952e791c70/started.json) |
+| 19b85d3b7510414998c891952e791c70 | stress | FAILED | [receipt](capture-v10/evidence/actions/19b85d3b7510414998c891952e791c70/terminal.json) |
 | e89aa6bf99524416b8bde9aefe8a9855 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e89aa6bf99524416b8bde9aefe8a9855/terminal.json) |
 | c647e18c46e249a083290d92f20e0704 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c647e18c46e249a083290d92f20e0704/terminal.json) |
 | ed4ea33f0e964491b88078940970c5c4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ed4ea33f0e964491b88078940970c5c4/terminal.json) |
@@ -135285,7 +135285,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | f0bffc8ec36140c0af5317f300a9b24b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f0bffc8ec36140c0af5317f300a9b24b/terminal.json) |
 | 42e1699a947347a0adcf251594d15df1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/42e1699a947347a0adcf251594d15df1/terminal.json) |
 | 3de2df0f53cc41728fa879be9adc7c67 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3de2df0f53cc41728fa879be9adc7c67/terminal.json) |
-| c0bdcfa953264f8f8da7b0691360e239 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c0bdcfa953264f8f8da7b0691360e239/started.json) |
+| c0bdcfa953264f8f8da7b0691360e239 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c0bdcfa953264f8f8da7b0691360e239/terminal.json) |
 | 9d678b38ef534833a2ead10d8dda0bcc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d678b38ef534833a2ead10d8dda0bcc/terminal.json) |
 | 326590475ed5485686d59ca407436be5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/326590475ed5485686d59ca407436be5/terminal.json) |
 | 9e9cf5d0580c4507bf6ead3f5dfb6d82 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9e9cf5d0580c4507bf6ead3f5dfb6d82/terminal.json) |
@@ -135295,6 +135295,169 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d92ba4322ae147a4ae41a5959eec6488 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d92ba4322ae147a4ae41a5959eec6488/terminal.json) |
 | eac0ac950b0d4620be38f6560ae01a68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eac0ac950b0d4620be38f6560ae01a68/terminal.json) |
 | 97d175feb0ab448ca49d6ea2b773543f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/97d175feb0ab448ca49d6ea2b773543f/terminal.json) |
+| 06d86746ecf14de780c207643c2f12c2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/06d86746ecf14de780c207643c2f12c2/terminal.json) |
+| 0606735e38f9493389ec62136e6ccc18 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0606735e38f9493389ec62136e6ccc18/terminal.json) |
+| 36e78b75d53d494d8283e01f124680bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/36e78b75d53d494d8283e01f124680bb/terminal.json) |
+| b795c1637a894dcdb8f92a027cd0251f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b795c1637a894dcdb8f92a027cd0251f/terminal.json) |
+| a33fcca91f044afca75f40a0d94625ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a33fcca91f044afca75f40a0d94625ef/terminal.json) |
+| c08a0c38ea514cbf9e9d7b3a5cef2452 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c08a0c38ea514cbf9e9d7b3a5cef2452/terminal.json) |
+| 2be42f403e4b4085b5c220e271d59884 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2be42f403e4b4085b5c220e271d59884/terminal.json) |
+| 18d96759c04e4efcbb5afb22c430515e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/18d96759c04e4efcbb5afb22c430515e/terminal.json) |
+| a2a73607a11e46e98378cc9af22c4f42 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a2a73607a11e46e98378cc9af22c4f42/terminal.json) |
+| e79bde7262b74c60bf329725368e0d85 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e79bde7262b74c60bf329725368e0d85/terminal.json) |
+| 28bdba8ad0d64ba6aa1fefe08010f017 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/28bdba8ad0d64ba6aa1fefe08010f017/terminal.json) |
+| ba8fdff7c76c49bf817bd0315d1c6aa2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ba8fdff7c76c49bf817bd0315d1c6aa2/terminal.json) |
+| faac5708c34841818642db75e2915a07 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/faac5708c34841818642db75e2915a07/terminal.json) |
+| 893a926a48694700b63256cafc4def5c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/893a926a48694700b63256cafc4def5c/terminal.json) |
+| 58ca8af7d03341e5ae96ee20c5e96785 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/58ca8af7d03341e5ae96ee20c5e96785/terminal.json) |
+| f3082ccac83644578cbac87c9b213150 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f3082ccac83644578cbac87c9b213150/terminal.json) |
+| d883226159054be19275af76e2ce542b | reconcile | SUCCEEDED | [receipt](capture-v10/evidence/actions/d883226159054be19275af76e2ce542b/terminal.json) |
+| c9e0884e1f15445bb89b9265ddbf05f0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c9e0884e1f15445bb89b9265ddbf05f0/terminal.json) |
+| b5dfcf840aef40c7860dd31000b12095 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b5dfcf840aef40c7860dd31000b12095/terminal.json) |
+| 32be1381d91443b98b876bb2db785828 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/32be1381d91443b98b876bb2db785828/terminal.json) |
+| dd0e80f743c04febad82033dc8931ee3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd0e80f743c04febad82033dc8931ee3/terminal.json) |
+| 7419c3d035474265b2d1ca0822bb5722 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7419c3d035474265b2d1ca0822bb5722/terminal.json) |
+| febcf2ac9d2345eb92c796377e8bf40a | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/febcf2ac9d2345eb92c796377e8bf40a/terminal.json) |
+| 370e4ecbaa6a451f8457e4143f83d8d5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/370e4ecbaa6a451f8457e4143f83d8d5/terminal.json) |
+| 7d65d63768f64f59a662ea9800b85781 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7d65d63768f64f59a662ea9800b85781/terminal.json) |
+| 3142fee6904148cbad60c4dff90d731c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3142fee6904148cbad60c4dff90d731c/terminal.json) |
+| 160a35a01ccf4c07aa98c1c717069a0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/160a35a01ccf4c07aa98c1c717069a0e/terminal.json) |
+| 7839b14580f14c7ab170304fc71c3d85 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7839b14580f14c7ab170304fc71c3d85/terminal.json) |
+| 1790c6f303b04b38b7af86c9e834ecbc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1790c6f303b04b38b7af86c9e834ecbc/terminal.json) |
+| cda8bbfb459a4101aa3d2629c02b4818 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cda8bbfb459a4101aa3d2629c02b4818/terminal.json) |
+| 4d147882ad114656bf61bc08fc2b435f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4d147882ad114656bf61bc08fc2b435f/terminal.json) |
+| f9f57581e4934804b054a865f6bbde90 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f9f57581e4934804b054a865f6bbde90/terminal.json) |
+| 95d6a93597944114929bd4e9fe69730b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/95d6a93597944114929bd4e9fe69730b/terminal.json) |
+| b5023eceea3c4bd98244a764a759dcaa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b5023eceea3c4bd98244a764a759dcaa/terminal.json) |
+| a6f71af0b7b542d8acee3bef08e9184e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a6f71af0b7b542d8acee3bef08e9184e/terminal.json) |
+| b735bf9135e949fca413842468f4db77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b735bf9135e949fca413842468f4db77/terminal.json) |
+| b8e57ea6e7794508ac7da42240d8dcfa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b8e57ea6e7794508ac7da42240d8dcfa/terminal.json) |
+| 9cf0e364056344b3b35e43ddc20bd261 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9cf0e364056344b3b35e43ddc20bd261/terminal.json) |
+| cd4aacd540c24a31a46e2f4087d0535c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cd4aacd540c24a31a46e2f4087d0535c/terminal.json) |
+| 8a8b2b81f7724a6c87a95760e8102175 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8a8b2b81f7724a6c87a95760e8102175/terminal.json) |
+| 07899934cd2f4efcbb337bbf1006f7da | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/07899934cd2f4efcbb337bbf1006f7da/terminal.json) |
+| 855efc946acb4eb49a3f2d34e3c94e36 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/855efc946acb4eb49a3f2d34e3c94e36/terminal.json) |
+| e3c123ea495242db9cea91637fa4df0f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3c123ea495242db9cea91637fa4df0f/terminal.json) |
+| ed2ff5594542483cb822b9125b4ff732 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ed2ff5594542483cb822b9125b4ff732/terminal.json) |
+| 00d1e214e9c74d10b2c9f5fd54193a61 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/00d1e214e9c74d10b2c9f5fd54193a61/terminal.json) |
+| 141ff23c3fc3446582a433ce01cd25a5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/141ff23c3fc3446582a433ce01cd25a5/terminal.json) |
+| 5f12297b2e7340f0988025e79906eb6b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f12297b2e7340f0988025e79906eb6b/terminal.json) |
+| 9707611722684354adaa559e2a00661d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9707611722684354adaa559e2a00661d/terminal.json) |
+| 5056747c57a54e03a92a01f29be3a361 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5056747c57a54e03a92a01f29be3a361/terminal.json) |
+| ea8921b5b8984c2cabfd0a2579289403 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea8921b5b8984c2cabfd0a2579289403/terminal.json) |
+| 097cecfa8c454fbdab689301efc4fb1f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/097cecfa8c454fbdab689301efc4fb1f/terminal.json) |
+| ea6e992c40eb41d4a07fa2230bc4b340 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea6e992c40eb41d4a07fa2230bc4b340/terminal.json) |
+| 1e51c4e28c8f4e2e89778e83eb8b2b70 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1e51c4e28c8f4e2e89778e83eb8b2b70/terminal.json) |
+| f18c3825e4fe49368bcc20a63bf38494 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f18c3825e4fe49368bcc20a63bf38494/terminal.json) |
+| 1cecf4f2e7f14458800ae8ee4f83f7ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1cecf4f2e7f14458800ae8ee4f83f7ff/terminal.json) |
+| 566d9009c77347239bcfd4608a9cbeb7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/566d9009c77347239bcfd4608a9cbeb7/terminal.json) |
+| a4d5de4f91d6438cbbbdc51028ce05f2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a4d5de4f91d6438cbbbdc51028ce05f2/terminal.json) |
+| e3372cd5fe5640eabbd8d49ae474fdb6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3372cd5fe5640eabbd8d49ae474fdb6/terminal.json) |
+| 302d7b1358784725a52c7256751f0a8a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/302d7b1358784725a52c7256751f0a8a/terminal.json) |
+| 612ea58af0d34038bdea4c165a241c73 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/612ea58af0d34038bdea4c165a241c73/terminal.json) |
+| cc9f18732001464786da494e9916243a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/cc9f18732001464786da494e9916243a/terminal.json) |
+| fd06197ee17c4b8b8446203295e11a50 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd06197ee17c4b8b8446203295e11a50/terminal.json) |
+| 6f06ff284c4444628c9bcb205a700b32 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6f06ff284c4444628c9bcb205a700b32/terminal.json) |
+| a3637e852d45445f8aab8a97bdc074d2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3637e852d45445f8aab8a97bdc074d2/terminal.json) |
+| 18f7a71ad7e847069a204247e46143b6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/18f7a71ad7e847069a204247e46143b6/terminal.json) |
+| 6f5abc48062f4ac0b781ae6beb5e8c0b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6f5abc48062f4ac0b781ae6beb5e8c0b/terminal.json) |
+| abca6c32e0234ef992938114cf847b02 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/abca6c32e0234ef992938114cf847b02/terminal.json) |
+| 0abc061c0ca244c8a7fbfed27a8fde8a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0abc061c0ca244c8a7fbfed27a8fde8a/terminal.json) |
+| 4832e8b3c7354477b4972fbcdf020de0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4832e8b3c7354477b4972fbcdf020de0/terminal.json) |
+| a9ce2c20bdb2473dacb237802c64624f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a9ce2c20bdb2473dacb237802c64624f/terminal.json) |
+| bed09aa72f9440eaba36e2b2bbde8017 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bed09aa72f9440eaba36e2b2bbde8017/terminal.json) |
+| f92b2c4128094700aa207ab74cd67e68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f92b2c4128094700aa207ab74cd67e68/terminal.json) |
+| d90c930d39d941329e81234ed896de48 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d90c930d39d941329e81234ed896de48/terminal.json) |
+| 2f0bc66df8a34f30afe52bf04ce16c80 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2f0bc66df8a34f30afe52bf04ce16c80/terminal.json) |
+| a85cee9984d645de8843803a35f76017 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a85cee9984d645de8843803a35f76017/terminal.json) |
+| 82e7c2b1e0634943947456af8a2256bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/82e7c2b1e0634943947456af8a2256bc/terminal.json) |
+| 509f33d5531c4c1e9a48162484fea3b0 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/509f33d5531c4c1e9a48162484fea3b0/terminal.json) |
+| da6f6ae5f05845be8e7cf39d474ab0f1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/da6f6ae5f05845be8e7cf39d474ab0f1/terminal.json) |
+| b9893f92388440669cc29f91ac05af0a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9893f92388440669cc29f91ac05af0a/terminal.json) |
+| 798beafa35274c65bdfa180ed338e7ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/798beafa35274c65bdfa180ed338e7ef/terminal.json) |
+| 2ad62aa4107b46a998dee187eb603f1a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2ad62aa4107b46a998dee187eb603f1a/terminal.json) |
+| 79ee945c26314ca2bf5ab61943ff1390 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/79ee945c26314ca2bf5ab61943ff1390/terminal.json) |
+| 4f3227380e46456cb1f349aa1738c7d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f3227380e46456cb1f349aa1738c7d9/terminal.json) |
+| 12e58d627dfc456497842e262964ceec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/12e58d627dfc456497842e262964ceec/terminal.json) |
+| eea341330fcc43789b31de0a35c3b82d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eea341330fcc43789b31de0a35c3b82d/terminal.json) |
+| a30ec2165b974b11ac35bf9014268c06 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a30ec2165b974b11ac35bf9014268c06/terminal.json) |
+| 22547a87b0824caa9b47014cfab4819f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/22547a87b0824caa9b47014cfab4819f/terminal.json) |
+| a825cd9c2d434b6fb91a1f9e1a12db8e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a825cd9c2d434b6fb91a1f9e1a12db8e/terminal.json) |
+| c6ca9cd59c9c4b45a8c074d75434728d | platform | FAILED | [receipt](capture-v10/evidence/actions/c6ca9cd59c9c4b45a8c074d75434728d/terminal.json) |
+| 4a0f9d6539f64cc0b03eec12c849edb8 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4a0f9d6539f64cc0b03eec12c849edb8/terminal.json) |
+| b41bba5c1bb54fa2860dfc697d5e453b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b41bba5c1bb54fa2860dfc697d5e453b/terminal.json) |
+| 254bdd5713c5452198329b7c576ae486 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/254bdd5713c5452198329b7c576ae486/terminal.json) |
+| f6f2eee1cca6439182bbed6b68ee282b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6f2eee1cca6439182bbed6b68ee282b/terminal.json) |
+| 2088798640bd4174be72768537b78ede | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2088798640bd4174be72768537b78ede/terminal.json) |
+| a3c950121cdb4c16aa362f430c0dbfaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3c950121cdb4c16aa362f430c0dbfaf/terminal.json) |
+| d164bc086cd84ca691495b739a7eca36 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d164bc086cd84ca691495b739a7eca36/terminal.json) |
+| 960f2fc7a25c44a8872ac2dba1cd0bb9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/960f2fc7a25c44a8872ac2dba1cd0bb9/terminal.json) |
+| 98c7fc68b0be4c48b4c5e12baa93f071 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/98c7fc68b0be4c48b4c5e12baa93f071/terminal.json) |
+| a6af0e51b73a43a2a92f8f37f385d649 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a6af0e51b73a43a2a92f8f37f385d649/terminal.json) |
+| f85e8c7669be4442afea40341313accc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f85e8c7669be4442afea40341313accc/terminal.json) |
+| be20e9d63fd0433ba15b21527866f520 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/be20e9d63fd0433ba15b21527866f520/terminal.json) |
+| bca491441b4541649d1ef60a896dfde3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bca491441b4541649d1ef60a896dfde3/terminal.json) |
+| 8a1d260f85694eaabc5ca258330bde2d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8a1d260f85694eaabc5ca258330bde2d/terminal.json) |
+| 37ccddb79cc14e33b786acab9ddc7428 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/37ccddb79cc14e33b786acab9ddc7428/terminal.json) |
+| 4ee2b7e104af4642b9a57fb30bf28983 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ee2b7e104af4642b9a57fb30bf28983/terminal.json) |
+| fcfb944326da4c3ea1f14bf2a1e82fa7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fcfb944326da4c3ea1f14bf2a1e82fa7/terminal.json) |
+| 88de910012fe4aad84f6fb8bf4a5479b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/88de910012fe4aad84f6fb8bf4a5479b/terminal.json) |
+| 9a1ae2c963fb4ab79820a1667776bd71 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a1ae2c963fb4ab79820a1667776bd71/terminal.json) |
+| ebfff7f7218c43e4be52643431e69eb7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ebfff7f7218c43e4be52643431e69eb7/terminal.json) |
+| 48db70dc547e41969020ad7df3e7b66e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/48db70dc547e41969020ad7df3e7b66e/terminal.json) |
+| cad5830844d1488e962d020eeaf46baf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cad5830844d1488e962d020eeaf46baf/terminal.json) |
+| 5abefa9033944a58800f83d43686c09c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5abefa9033944a58800f83d43686c09c/terminal.json) |
+| 614befdf6a5840c0b35316b4cc86e87a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/614befdf6a5840c0b35316b4cc86e87a/terminal.json) |
+| 3158e0d43d18420fa681a886faad1d5a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3158e0d43d18420fa681a886faad1d5a/terminal.json) |
+| d53054819e1f41c4a264b745cdbbbacb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d53054819e1f41c4a264b745cdbbbacb/terminal.json) |
+| c79a0b8237c94b16a146bd4fce13ff22 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c79a0b8237c94b16a146bd4fce13ff22/terminal.json) |
+| 56bc554422084484a89c15525b9b74fe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56bc554422084484a89c15525b9b74fe/terminal.json) |
+| 93f3e90ffaef44b492179054d7f14040 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/93f3e90ffaef44b492179054d7f14040/terminal.json) |
+| dfcbc085fc5e4aa090a4bdce54f42cbd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dfcbc085fc5e4aa090a4bdce54f42cbd/terminal.json) |
+| 335b42e97ea944d88c38dc1f2e4f837c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/335b42e97ea944d88c38dc1f2e4f837c/terminal.json) |
+| 9d2db6a7aebd4f23bbcf2cf6239ee92c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9d2db6a7aebd4f23bbcf2cf6239ee92c/terminal.json) |
+| 5851e55b17a74a578e5e3280758a849b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5851e55b17a74a578e5e3280758a849b/terminal.json) |
+| 7806987bd22646db8b4081cfe0c9f528 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7806987bd22646db8b4081cfe0c9f528/terminal.json) |
+| 43c9cf329d3f479caceee8c0f6ed3855 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43c9cf329d3f479caceee8c0f6ed3855/terminal.json) |
+| 06aeea2b391945c8b10b141b09458e6c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/06aeea2b391945c8b10b141b09458e6c/terminal.json) |
+| c0353bb07a6d468fa444b32528be7586 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c0353bb07a6d468fa444b32528be7586/terminal.json) |
+| 65f983c997d04dd7a12b5f5527d7e90a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/65f983c997d04dd7a12b5f5527d7e90a/terminal.json) |
+| a18443191f5d42fe8caafaa9cb7804b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a18443191f5d42fe8caafaa9cb7804b5/terminal.json) |
+| 0c3e8e44fea34b21b49ee6eaf19637e4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c3e8e44fea34b21b49ee6eaf19637e4/terminal.json) |
+| 2684bab313df4fb08007732743e56e8d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2684bab313df4fb08007732743e56e8d/terminal.json) |
+| 303c4fc53a174c56b377c25a003bc7e2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/303c4fc53a174c56b377c25a003bc7e2/terminal.json) |
+| 8151dc8d3b954451a1c759e97eaaea72 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8151dc8d3b954451a1c759e97eaaea72/terminal.json) |
+| 45c1366cec4d43b7a3606e6dcbddf17e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45c1366cec4d43b7a3606e6dcbddf17e/terminal.json) |
+| 785ae4adb68d4a678b3594c5ced4dbe7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/785ae4adb68d4a678b3594c5ced4dbe7/terminal.json) |
+| ce64f5867024456c8ada8be64d1b099c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce64f5867024456c8ada8be64d1b099c/terminal.json) |
+| 2aa0aaff638b4dc093b56774838a6c31 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2aa0aaff638b4dc093b56774838a6c31/terminal.json) |
+| 8c8eedc2e6454ac08e60831f8a3ee6e6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8c8eedc2e6454ac08e60831f8a3ee6e6/terminal.json) |
+| f2c8837334534fc7a4133e66bd00e021 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f2c8837334534fc7a4133e66bd00e021/terminal.json) |
+| 6716d5e1a90e4b9692e04744351108fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6716d5e1a90e4b9692e04744351108fd/terminal.json) |
+| 4998589a80934d81864b1d531ebfb956 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4998589a80934d81864b1d531ebfb956/terminal.json) |
+| 4014231ee74045bb9571fe62acc1fb26 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4014231ee74045bb9571fe62acc1fb26/terminal.json) |
+| 6c779ecf409a47aaaa0488dc18309405 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6c779ecf409a47aaaa0488dc18309405/terminal.json) |
+| dc1d6a82a6d84e538af12b964da50ff3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc1d6a82a6d84e538af12b964da50ff3/terminal.json) |
+| 580c1d8d78664cae9bd7c7ca962039d8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/580c1d8d78664cae9bd7c7ca962039d8/terminal.json) |
+| 3236cb91a0cd4ece9c769af4dbf12fff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3236cb91a0cd4ece9c769af4dbf12fff/terminal.json) |
+| d4c2fefc4cd448249858b6a48b400cdf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d4c2fefc4cd448249858b6a48b400cdf/terminal.json) |
+| 2c9e7ce17d3446e18f03088e84aba9dd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c9e7ce17d3446e18f03088e84aba9dd/terminal.json) |
+| f03f695fe38e4655856d69329ee53023 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f03f695fe38e4655856d69329ee53023/terminal.json) |
+| 54e7ea7f4e85422eb7f93ff2dc26682d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54e7ea7f4e85422eb7f93ff2dc26682d/terminal.json) |
+| aa0965de99884f2198ea36824b0116fe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aa0965de99884f2198ea36824b0116fe/terminal.json) |
+| a41be871484645eab0a02ce4496fe531 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a41be871484645eab0a02ce4496fe531/terminal.json) |
+| bf602cf5dd6641bdbc0c50db7c329156 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bf602cf5dd6641bdbc0c50db7c329156/terminal.json) |
+| ec3e23e28bd949cf956d177bd381d20f | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ec3e23e28bd949cf956d177bd381d20f/started.json) |
+| b36a34639fd248bc8847ddf23b5235e5 | platform-stress-bounded-read-recovery | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/b36a34639fd248bc8847ddf23b5235e5/started.json) |
+| d8e36a913c2b4c48b2ab185073313cc7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8e36a913c2b4c48b2ab185073313cc7/terminal.json) |
+| e873817dbc3342e2bf9bcc6e35bb2a83 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e873817dbc3342e2bf9bcc6e35bb2a83/terminal.json) |
+| 7eb4d9b65dbc400bb5952be9fb3a2c37 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7eb4d9b65dbc400bb5952be9fb3a2c37/terminal.json) |
+| 96386047f3644cb9beb9941655001c1d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/96386047f3644cb9beb9941655001c1d/terminal.json) |
+| 7b44b28f9e0b4f1284d2ab737008f61b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7b44b28f9e0b4f1284d2ab737008f61b/terminal.json) |
+| 755c9dbc14c94741b8fdd310ccc65d54 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/755c9dbc14c94741b8fdd310ccc65d54/terminal.json) |
+| 6c4fe0309ac2484982ea0018b0a8a086 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6c4fe0309ac2484982ea0018b0a8a086/terminal.json) |
+| ee09a7ba9ed241cb9ab798e0c76da760 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ee09a7ba9ed241cb9ab798e0c76da760/terminal.json) |
+| eee885f84d7b4f7aaa794b02f84ad3d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eee885f84d7b4f7aaa794b02f84ad3d9/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -536181,7 +536344,7 @@ sys.exit(subprocess.call(prefix+['"'"'stress'"'"']))
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 8f78787e92f34c8d808a8916c6114011</summary>
+<details><summary>engineering-command · FAILED · 8f78787e92f34c8d808a8916c6114011</summary>
 
 **Why:** Wait for exact readiness platform action3732423d to succeed, then run stress via unchanged normal admission controller; fail closed on predecessor failure/missinggate/waitexpiry, never retry unknown query.
 
@@ -536206,9 +536369,9 @@ sys.exit(subprocess.call(prefix+['"'"'stress'"'"']))
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-07T02:01:28.600294+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-07T02:01:28.600294+00:00 · **UTC completion:** 2026-11-07T02:47:16.817037+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -536216,8 +536379,10 @@ sys.exit(subprocess.call(prefix+['"'"'stress'"'"']))
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', \"import pathlib,json,time,subprocess,sys\\nterminal=pathlib.Path('evidence/actions/3732423dbe894afe878498b5bba16081/terminal.json')\\ndeadline=time.monotonic()+7200\\nwhile not terminal.exists():\\n if time.monotonic()>deadline:raise RuntimeError('PLATFORM_PREDECESSOR_WAIT_EXPIRED_NO_DISPATCH')\\n time.sleep(10)\\nr=json.loads(terminal.read_text())\\nif r.get('status')!='SUCCEEDED':raise RuntimeError('PLATFORM_PREDECESSOR_FAILED_NO_DISPATCH')\\ngate=json.loads(pathlib.Path('evidence/gates/platform-readiness.json').read_text())\\nassert gate.get('name')=='platform-readiness'\\nargv=json.loads(pathlib.Path('evidence/actions/647331f1550b4013be7a1709ceee7603/started.json').read_text())['argv'];prefix=argv[:-3];assert prefix[-1]=='python/campaign.py'\\nprint('Exact platform predecessor succeeded; handing stress to normal admission controller.',flush=True)\\nsys.exit(subprocess.call(prefix+['stress']))\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/8f78787e92f34c8d808a8916c6114011/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/8f78787e92f34c8d808a8916c6114011/terminal.json)
 
 </details>
 
@@ -536384,7 +536549,7 @@ python3 -c 'import pathlib,json,hashlib; R=pathlib.Path("."); j=lambda p:json.lo
 
 </details>
 
-<details><summary>stress · STARTED / NO TERMINAL RECEIPT · 19b85d3b7510414998c891952e791c70</summary>
+<details><summary>stress · FAILED · 19b85d3b7510414998c891952e791c70</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -536396,9 +536561,9 @@ python3 -c 'import pathlib,json,hashlib; R=pathlib.Path("."); j=lambda p:json.lo
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-07T02:11:59.624961+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-07T02:11:59.624961+00:00 · **UTC completion:** 2026-11-07T02:47:16.619960+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -536406,8 +536571,10 @@ python3 -c 'import pathlib,json,hashlib; R=pathlib.Path("."); j=lambda p:json.lo
 {}
 ```
 
+**Recorded failure:** {"message": "SESSION_OBJECT_GET_FAILED", "type": "SessionAuditError"}
 
-[Machine receipt](capture-v10/evidence/actions/19b85d3b7510414998c891952e791c70/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/19b85d3b7510414998c891952e791c70/terminal.json)
 
 </details>
 
@@ -537195,7 +537362,7 @@ print(json.dumps({'"'"'targets'"'"':len(results),'"'"'free_bytes_after'"'"':os.s
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · c0bdcfa953264f8f8da7b0691360e239</summary>
+<details><summary>engineering-command · SUCCEEDED · c0bdcfa953264f8f8da7b0691360e239</summary>
 
 **Why:** Read-only download of the exact unexpired GitHub build artifact 13534598697 from run 42274009589; inspect its bounded handoff for the W source manifest and source-body closure without rerunning the workflow.
 
@@ -537207,9 +537374,9 @@ gh run download 42274009589 --repo Harsh23Kashyap/Odyssey --name current-output-
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-07T02:28:50.387862+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-07T02:28:50.387862+00:00 · **UTC completion:** 2026-11-07T03:03:11.513375+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -537218,7 +537385,7 @@ gh run download 42274009589 --repo Harsh23Kashyap/Odyssey --name current-output-
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/c0bdcfa953264f8f8da7b0691360e239/started.json)
+[Machine receipt](capture-v10/evidence/actions/c0bdcfa953264f8f8da7b0691360e239/terminal.json)
 
 </details>
 
@@ -537499,6 +537666,4836 @@ print(json.dumps(safe,sort_keys=True))'
 
 
 [Machine receipt](capture-v10/evidence/actions/97d175feb0ab448ca49d6ea2b773543f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 06d86746ecf14de780c207643c2f12c2</summary>
+
+**Why:** Audit, commit and push exact platform gate/index/receipt and remaining byte-identical disk recovery metadata plus journal/study checkpoint; exclude unrelated files, binaries and pending source candidates.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,subprocess,re
+assert subprocess.check_output(['"'"'git'"'"','"'"'branch'"'"','"'"'--show-current'"'"'],text=True).strip()=='"'"'codex/lambda-granular-v3-r10'"'"'
+assert not subprocess.check_output(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).strip()
+files=['"'"'../ENGINEERING-JOURNAL.md'"'"','"'"'../../../../../reports/study-guide/edinburgh-study-guide.html'"'"','"'"'Q/apfs-cow-clone-plan-v1/remaining-groups-plan-v1.json'"'"']
+files+=sorted(str(p) for p in pathlib.Path('"'"'Q/apfs-cow-clone-plan-v1/remaining-batch-v1'"'"').rglob('"'"'*.json'"'"'))
+files+=['"'"'evidence/gates/platform-readiness.json'"'"','"'"'evidence/platform/readiness/7d2f64e1198c43c18c68e4a41b5138e4/index.json'"'"','"'"'evidence/platform/readiness/7d2f64e1198c43c18c68e4a41b5138e4/started.json'"'"','"'"'evidence/actions/3732423dbe894afe878498b5bba16081/started.json'"'"','"'"'evidence/actions/3732423dbe894afe878498b5bba16081/terminal.json'"'"','"'"'evidence/actions/5e91ba34622746c9ab885d3da17e04cf/started.json'"'"','"'"'evidence/actions/5e91ba34622746c9ab885d3da17e04cf/terminal.json'"'"']
+for f in files:
+ raw=pathlib.Path(f).read_bytes()
+ assert not re.search(rb'"'"'(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|sk-[A-Za-z0-9]{30,})'"'"',raw),f
+print('"'"'Audited selected preservation files'"'"',len(files))
+subprocess.run(['"'"'git'"'"','"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*files],check=True)
+subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'core.editor=true'"'"','"'"'commit'"'"','"'"'-m'"'"','"'"'Record readiness platform pass and stress failure recovery'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"'],check=True)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:39:41.951556+00:00 · **UTC completion:** 2026-11-07T02:39:46.936474+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/06d86746ecf14de780c207643c2f12c2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0606735e38f9493389ec62136e6ccc18</summary>
+
+**Why:** Inspect the same artifact download process for only its temporary ZIP pathname and open-file state to determine whether bytes are arriving; never read or report signed URLs or credentials.
+
+**Command:**
+
+~~~sh
+lsof -p 91984 -Fn
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:39:52.256874+00:00 · **UTC completion:** 2026-11-07T02:39:52.308940+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0606735e38f9493389ec62136e6ccc18/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 36e78b75d53d494d8283e01f124680bb</summary>
+
+**Why:** Measure only the size and modification time of the exact temporary ZIP file held open by the live artifact download, to confirm progress without accessing its contents.
+
+**Command:**
+
+~~~sh
+stat -f '%z %m %N' /private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/gh-artifact.2271985823.zip
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:40:02.274408+00:00 · **UTC completion:** 2026-11-07T02:40:02.281732+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/36e78b75d53d494d8283e01f124680bb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b795c1637a894dcdb8f92a027cd0251f</summary>
+
+**Why:** Preserve reconstruction candidate v1 and create an isolated v2 candidate for the exact Path-based row ordering used by the pinned driver.
+
+**Command:**
+
+~~~sh
+cp evidence/qualification/current-output-w-hosted-v5/run-42274009589-functional-diagnosis-v2/reconstruct_source_manifest_candidate_v1.py evidence/qualification/current-output-w-hosted-v5/run-42274009589-functional-diagnosis-v2/reconstruct_source_manifest_candidate_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:41:31.368806+00:00 · **UTC completion:** 2026-11-07T02:41:31.375708+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b795c1637a894dcdb8f92a027cd0251f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a33fcca91f044afca75f40a0d94625ef</summary>
+
+**Why:** Reconstruct the output source-manifest candidate using the exact pathlib.Path component sort order from the pinned hosted W driver and compare its bytes to the recorded build digest; no compile or canonical writes.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/current-output-w-hosted-v5/run-42274009589-functional-diagnosis-v2/reconstruct_source_manifest_candidate_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:41:44.804155+00:00 · **UTC completion:** 2026-11-07T02:41:44.947168+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a33fcca91f044afca75f40a0d94625ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c08a0c38ea514cbf9e9d7b3a5cef2452</summary>
+
+**Why:** Check byte progress for the same live build-artifact download's temporary ZIP file without opening its contents.
+
+**Command:**
+
+~~~sh
+stat -f '%z %m %N' /private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/gh-artifact.2271985823.zip
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:42:07.935549+00:00 · **UTC completion:** 2026-11-07T02:42:07.941422+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c08a0c38ea514cbf9e9d7b3a5cef2452/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2be42f403e4b4085b5c220e271d59884</summary>
+
+**Why:** Read-only inspect output-role loader schema, existing deployment plan helper, W source/build/source freeze refs. No cloud, canonical writes, or reserve access.
+
+**Command:**
+
+~~~sh
+sh -c 'rg -n "def load_output_role|QUALIFIED_OUTPUT|output_role_manifest|output-role-plan-v2|output-role" python/worker_roles.py evidence/qualification evidence/deployment | head -140; rg --files evidence/qualification | rg "output-role-current-generation-v1|output-only-deployment-v2|current-output-w" | head -120; rg --files evidence/source | rg "13285|manifest|freeze" | head -40'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:44:48.514804+00:00 · **UTC completion:** 2026-11-07T02:44:48.787950+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2be42f403e4b4085b5c220e271d59884/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 18d96759c04e4efcbb5afb22c430515e</summary>
+
+**Why:** Read-only inspect output-role loader and exact current-generation output-role plan; no cloud/canonical writes/reserve access.
+
+**Command:**
+
+~~~sh
+sh -c 'sed -n "1,210p" python/worker_roles.py; sed -n "1,260p" evidence/qualification/output-role-current-generation-v1/output-role-plan-v2.json; rg --files evidence/qualification/output-role-current-generation-v1 evidence/qualification/output-only-deployment-v2 evidence/build | rg "(candidate|plan|manifest|freeze|build|catalog|qualification|output-role).*json$" | head -100'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:45:07.660075+00:00 · **UTC completion:** 2026-11-07T02:45:07.679418+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/18d96759c04e4efcbb5afb22c430515e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a2a73607a11e46e98378cc9af22c4f42</summary>
+
+**Why:** Read-only inspect current output-role plan and lower-half loader checks; no source writes/cloud/reserve.
+
+**Command:**
+
+~~~sh
+sh -c 'python -c "import json,pathlib; p=pathlib.Path(\"Q/output-role-current-generation-v1/output-role-plan-v2.json\"); d=json.loads(p.read_text()); print(json.dumps(d,indent=2)[:24000])"; sed -n "180,430p" python/worker_roles.py; sed -n "1,300p" Q/output-role-current-generation-v1/prepare_output_role_candidate_v2.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:45:42.927007+00:00 · **UTC completion:** 2026-11-07T02:45:42.956057+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a2a73607a11e46e98378cc9af22c4f42/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e79bde7262b74c60bf329725368e0d85</summary>
+
+**Why:** Check that the isolated source-closure-v1 candidate destination is unused and the pinned AWS SDK is available before any exact read-only object retrieval.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,pathlib; p=pathlib.Path("Q/output-role-current-generation-v1/source-closure-v1"); print(json.dumps({"destination_exists":p.exists(),"boto3_available":importlib.util.find_spec("boto3") is not None,"botocore_available":importlib.util.find_spec("botocore") is not None}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:46:09.110943+00:00 · **UTC completion:** 2026-11-07T02:46:09.136105+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e79bde7262b74c60bf329725368e0d85/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 28bdba8ad0d64ba6aa1fefe08010f017</summary>
+
+**Why:** Read-only compare loader-required output catalog and archived fixture catalog schemas with current W source pins; no writes/cloud/reserve.
+
+**Command:**
+
+~~~sh
+python -c 'import json,pathlib; ps=['"'"'capture-v10/evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/output-fixture-catalog.json'"'"','"'"'capture-v10/evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json'"'"','"'"'capture-v10/evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/provenance-verification.json'"'"','"'"'capture-v10/Q/output-role-current-generation-v1/output-role-plan-v2.json'"'"','"'"'capture-v10/evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json'"'"']; [(print('"'"'PATH'"'"',p),print(json.dumps(json.loads(pathlib.Path(p).read_text()),indent=2)[:5000])) for p in ps]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:47:16.621523+00:00 · **UTC completion:** 2026-11-07T02:47:16.659772+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', \"import json,pathlib; ps=['capture-v10/evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/output-fixture-catalog.json','capture-v10/evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json','capture-v10/evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/provenance-verification.json','capture-v10/Q/output-role-current-generation-v1/output-role-plan-v2.json','capture-v10/evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json']; [(print('PATH',p),print(json.dumps(json.loads(pathlib.Path(p).read_text()),indent=2)[:5000])) for p in ps]\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/28bdba8ad0d64ba6aa1fefe08010f017/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ba8fdff7c76c49bf817bd0315d1c6aa2</summary>
+
+**Why:** Read-only compare loader-required output catalog and archived fixture catalog schemas with current W source pins; no writes/cloud/reserve.
+
+**Command:**
+
+~~~sh
+python -c 'import json,pathlib; ps=['"'"'evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/output-fixture-catalog.json'"'"','"'"'evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json'"'"','"'"'evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/provenance-verification.json'"'"','"'"'Q/output-role-current-generation-v1/output-role-plan-v2.json'"'"','"'"'evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json'"'"']; [(print('"'"'PATH'"'"',p),print(json.dumps(json.loads(pathlib.Path(p).read_text()),indent=2)[:5000])) for p in ps]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:47:25.894211+00:00 · **UTC completion:** 2026-11-07T02:47:25.921365+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ba8fdff7c76c49bf817bd0315d1c6aa2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · faac5708c34841818642db75e2915a07</summary>
+
+**Why:** Read-only measure planned output-role inputs and exact required cell catalog; no writes/cloud/reserve.
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,json,pathlib; ps=['"'"'Q/output-role-current-generation-v1/output-role-plan-v2.json'"'"','"'"'evidence/qualification/current-output-w-hosted-v5/run-42274009589-functional-diagnosis-v2/reconstructed-source-manifest-candidate-v2.json'"'"','"'"'evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json'"'"','"'"'evidence/qualification/current-output-w-functional-42305368965/download-v1/worker.zip'"'"','"'"'evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/config/output-fixture-catalog.json'"'"','"'"'config/workloads.json'"'"','"'"'evidence/source/freeze.json'"'"','"'"'evidence/build/manifest.json'"'"']; [(lambda p,b: print(p,len(b),hashlib.sha256(b).hexdigest()))(p,pathlib.Path(p).read_bytes()) for p in ps]; d=json.loads(pathlib.Path('"'"'config/workloads.json'"'"').read_text()); print('"'"'output_cells'"'"',len(d['"'"'output_cells'"'"']),[x['"'"'cell_id'"'"'] for x in d['"'"'output_cells'"'"']]); print('"'"'main_native'"'"',json.loads(pathlib.Path('"'"'evidence/source/history/freeze.json.99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084.json'"'"').read_text())['"'"'schema_version'"'"'])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:48:41.378200+00:00 · **UTC completion:** 2026-11-07T02:48:41.457767+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/faac5708c34841818642db75e2915a07/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 893a926a48694700b63256cafc4def5c</summary>
+
+**Why:** Retrieve only the exact source54 archive and three fixture objects pinned by the reviewed W build contract, after account/IAM/region checks; each object gets one HEAD and at most one complete conditional GET with no retries. This read-only fetch supplies actual bytes for the requested local source closure package.
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v1.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:49:03.116203+00:00 · **UTC completion:** 2026-11-07T02:49:03.311733+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v1.py', '--execute']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/893a926a48694700b63256cafc4def5c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 58ca8af7d03341e5ae96ee20c5e96785</summary>
+
+**Why:** Bind immutable final invoke response and metadata for unresolved Q9 stress attempt after auditor S3 transport failure; no query reinvocation or refund.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib
+root=pathlib.Path.cwd();base=pathlib.Path('"'"'evidence/attempts/stress/Q9-sf10-m1769-n2/d7df3db8-7ab1-43bc-a116-6653bf065a82'"'"')
+rows=[json.loads(x) for x in pathlib.Path('"'"'evidence/raw/stress.jsonl'"'"').read_text().splitlines()]
+aid='"'"'d7df3db8-7ab1-43bc-a116-6653bf065a82'"'"'
+assert sum(r['"'"'record_type'"'"']=='"'"'DISPATCH'"'"' and r['"'"'attempt_id'"'"']==aid for r in rows)==1
+assert not any(r['"'"'record_type'"'"'] in ('"'"'OUTCOME'"'"','"'"'RESOLUTION'"'"') and r['"'"'attempt_id'"'"']==aid for r in rows)
+proof={'"'"'schema_version'"'"':3,'"'"'kind'"'"':'"'"'FINAL_INVOKE_RESPONSE'"'"','"'"'attempt_id'"'"':aid,'"'"'response_sha256'"'"':hashlib.sha256((base/'"'"'invoke-response.bin'"'"').read_bytes()).hexdigest(),'"'"'metadata_sha256'"'"':hashlib.sha256((base/'"'"'invoke-metadata.json'"'"').read_bytes()).hexdigest(),'"'"'worker_reinvoked'"'"':False,'"'"'reason'"'"':'"'"'Saved final response; original settlement failed on S3 auditor-result GET, not on query dispatch.'"'"'}
+p=base/'"'"'recovery-final-response-proof-v1.json'"'"'
+with p.open('"'"'x'"'"') as f:json.dump(proof,f,sort_keys=True,indent=2);f.write('"'"'\n'"'"')
+print(json.dumps(proof))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:49:03.212303+00:00 · **UTC completion:** 2026-11-07T02:49:03.310873+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/58ca8af7d03341e5ae96ee20c5e96785/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f3082ccac83644578cbac87c9b213150</summary>
+
+**Why:** Reconcile exact saved Q9SF10N2 final response via normal recovery path after auditor-result connection failure; no benchmark worker reinvocation or attempt refund.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,subprocess,sys
+argv=json.loads(pathlib.Path('"'"'evidence/actions/647331f1550b4013be7a1709ceee7603/started.json'"'"').read_text())['"'"'argv'"'"'];prefix=argv[:-3];assert prefix[-1]=='"'"'python/campaign.py'"'"'
+sys.exit(subprocess.call(prefix+['"'"'reconcile'"'"','"'"'--block'"'"','"'"'stress'"'"','"'"'--attempt-id'"'"','"'"'d7df3db8-7ab1-43bc-a116-6653bf065a82'"'"','"'"'--proof'"'"','"'"'evidence/attempts/stress/Q9-sf10-m1769-n2/d7df3db8-7ab1-43bc-a116-6653bf065a82/recovery-final-response-proof-v1.json'"'"']))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:49:18.205026+00:00 · **UTC completion:** 2026-11-07T02:50:15.212538+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f3082ccac83644578cbac87c9b213150/terminal.json)
+
+</details>
+
+<details><summary>reconcile · SUCCEEDED · d883226159054be19275af76e2ce542b</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpZH2kZA/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' reconcile --block stress --attempt-id d7df3db8-7ab1-43bc-a116-6653bf065a82 --proof evidence/attempts/stress/Q9-sf10-m1769-n2/d7df3db8-7ab1-43bc-a116-6653bf065a82/recovery-final-response-proof-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:49:18.939890+00:00 · **UTC completion:** 2026-11-07T02:50:15.164905+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "attempt_cap_refunded": false,
+  "cohort": "readiness",
+  "recovery": "FINAL_INVOKE_RESPONSE",
+  "resolved": "d7df3db8-7ab1-43bc-a116-6653bf065a82"
+}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d883226159054be19275af76e2ce542b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c9e0884e1f15445bb89b9265ddbf05f0</summary>
+
+**Why:** Identify only installed SDK package versions and whether the existing SSO credential provider dependency is available after the fetcher failed before any STS or S3 call.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.metadata as m, json; names=["boto3","botocore","awscrt","s3transfer","awscli"]; out={};
+for n in names:
+ try:out[n]=m.version(n)
+ except m.PackageNotFoundError:out[n]=None
+print(json.dumps(out,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:49:46.379785+00:00 · **UTC completion:** 2026-11-07T02:49:46.423512+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c9e0884e1f15445bb89b9265ddbf05f0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b5dfcf840aef40c7860dd31000b12095</summary>
+
+**Why:** Locate existing Python interpreters in the workspace that may already have the pinned awscrt dependency; no install or network access.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,shutil,sys; print(json.dumps({"current":sys.executable,"python":shutil.which("python"),"python3":shutil.which("python3"),"paths":sys.path},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:50:23.372833+00:00 · **UTC completion:** 2026-11-07T02:50:23.398248+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b5dfcf840aef40c7860dd31000b12095/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 32be1381d91443b98b876bb2db785828</summary>
+
+**Why:** Preserve the failed no-AWS v1 fetch recipe and create a v2 using the reviewed offline SDK environment; retain v1 files and receipts unchanged.
+
+**Command:**
+
+~~~sh
+cp Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v1.py Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:50:48.165708+00:00 · **UTC completion:** 2026-11-07T02:50:48.172226+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/32be1381d91443b98b876bb2db785828/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd0e80f743c04febad82033dc8931ee3</summary>
+
+**Why:** Resume normal stress block only after exact Q9 saved-response reconciliation succeeded and ledger28dispatches/28outcomes has no pending attempt; keep prior charges and all caps unchanged.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,subprocess,sys
+rows=[json.loads(x) for x in pathlib.Path('"'"'evidence/raw/stress.jsonl'"'"').read_text().splitlines()]
+assert {x['"'"'attempt_id'"'"'] for x in rows if x['"'"'record_type'"'"']=='"'"'DISPATCH'"'"'}=={x['"'"'attempt_id'"'"'] for x in rows if x['"'"'record_type'"'"'] in ('"'"'OUTCOME'"'"','"'"'RESOLUTION'"'"')}
+argv=json.loads(pathlib.Path('"'"'evidence/actions/647331f1550b4013be7a1709ceee7603/started.json'"'"').read_text())['"'"'argv'"'"'];prefix=argv[:-3];assert prefix[-1]=='"'"'python/campaign.py'"'"'
+sys.exit(subprocess.call(prefix+['"'"'stress'"'"']))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:51:02.391661+00:00 · **UTC completion:** 2026-11-07T03:15:54.333373+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd0e80f743c04febad82033dc8931ee3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 7419c3d035474265b2d1ca0822bb5722</summary>
+
+**Why:** Retrieve the exact source54 archive and three pinned fixture objects through the existing offline awscrt-enabled SDK argv; verify fixed AWS profile/account/IAM/region and perform one conditional full GET per object with zero SDK retries.
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=0 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' --with awscrt==0.36.0 --with jmespath==1.1.0 --with python-dateutil==2.9.0.post0 --with s3transfer==0.19.3 --with six==1.17.0 --with urllib3==2.8.0 -- python -B Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v2.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:51:02.458110+00:00 · **UTC completion:** 2026-11-07T02:51:02.558618+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'PYTHONOPTIMIZE=0', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--with', 'awscrt==0.36.0', '--with', 'jmespath==1.1.0', '--with', 'python-dateutil==2.9.0.post0', '--with', 's3transfer==0.19.3', '--with', 'six==1.17.0', '--with', 'urllib3==2.8.0', '--', 'python', '-B', 'Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v2.py', '--execute']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/7419c3d035474265b2d1ca0822bb5722/terminal.json)
+
+</details>
+
+<details><summary>stress · SUCCEEDED · febcf2ac9d2345eb92c796377e8bf40a</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpb6wKMX/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:51:03.103084+00:00 · **UTC completion:** 2026-11-07T03:15:54.144021+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "stress",
+  "carried_complete_cells": 0,
+  "completed_cells": 14,
+  "exhausted_cells": 2,
+  "new_attempts": 8,
+  "state": "CAPTURE_COMPLETE"
+}
+```
+
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e`
+
+[Machine receipt](capture-v10/evidence/actions/febcf2ac9d2345eb92c796377e8bf40a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 370e4ecbaa6a451f8457e4143f83d8d5</summary>
+
+**Why:** Locate the current offline uv cache directory so I can check for the exact already-pinned awscrt environment without installing packages or accessing credentials.
+
+**Command:**
+
+~~~sh
+uv cache dir
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:51:41.779487+00:00 · **UTC completion:** 2026-11-07T02:51:41.817354+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/370e4ecbaa6a451f8457e4143f83d8d5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 7d65d63768f64f59a662ea9800b85781</summary>
+
+**Why:** Look for the exact already-cached awscrt wheel/directory in uv's cache; no install or network use.
+
+**Command:**
+
+~~~sh
+find /Users/harshkashyap/.cache/uv -iname '*awscrt*' -print
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:51:55.822994+00:00 · **UTC completion:** 2026-11-07T02:52:29.407030+00:00
+
+**Actual status:** FAILED; **exit code:** -15
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['find', '/Users/harshkashyap/.cache/uv', '-iname', '*awscrt*', '-print']' died with <Signals.SIGTERM: 15>.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/7d65d63768f64f59a662ea9800b85781/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3142fee6904148cbad60c4dff90d731c</summary>
+
+**Why:** Stop only my own overbroad cache filename search after determining it would scan the whole cache; preserve the interrupted command receipt and rely on the bounded uv offline resolver result.
+
+**Command:**
+
+~~~sh
+kill -TERM 94803
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:52:29.399608+00:00 · **UTC completion:** 2026-11-07T02:52:29.406724+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3142fee6904148cbad60c4dff90d731c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 160a35a01ccf4c07aa98c1c717069a0e</summary>
+
+**Why:** Inspect only the top level of the previously reported uv cache to determine why the reviewed offline dependency environment is unavailable; no recursive search, install, or network use.
+
+**Command:**
+
+~~~sh
+ls -la /Users/harshkashyap/.cache/uv
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:53:07.267261+00:00 · **UTC completion:** 2026-11-07T02:53:07.288768+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/160a35a01ccf4c07aa98c1c717069a0e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7839b14580f14c7ab170304fc71c3d85</summary>
+
+**Why:** Look only for already cached awscrt wheel archives in uv's wheel cache; no recursive scan of source files and no installs.
+
+**Command:**
+
+~~~sh
+find /Users/harshkashyap/.cache/uv/wheels-v5 /Users/harshkashyap/.cache/uv/wheels-v6 /Users/harshkashyap/.cache/uv/wheels-v7 -type f -iname '*awscrt*' -print
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:53:53.841141+00:00 · **UTC completion:** 2026-11-07T02:53:54.765417+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7839b14580f14c7ab170304fc71c3d85/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1790c6f303b04b38b7af86c9e834ecbc</summary>
+
+**Why:** Create isolated Q-only output-role loader adapter candidate files; no canonical writes, cloud calls, deployment, or reserve access.
+
+**Command:**
+
+~~~sh
+python -c 'import pathlib; p=pathlib.Path("capture-v10/Q/output-role-loader-adapter-v1"); p.mkdir(parents=True,exist_ok=False)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:55:01.010574+00:00 · **UTC completion:** 2026-11-07T02:55:01.033515+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1790c6f303b04b38b7af86c9e834ecbc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cda8bbfb459a4101aa3d2629c02b4818</summary>
+
+**Why:** Verify the exact already-running workflow virtualenv path, Python version, and every pinned SDK dependency before any AWS access; read-only import/version check.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpb6wKMX/bin/python -B -c 'import importlib.metadata as m, json, sys, boto3, botocore, awscrt, jmespath, dateutil, s3transfer, six, urllib3; expected={"boto3":"1.43.103","botocore":"1.43.103","awscrt":"0.36.0","jmespath":"1.1.0","python-dateutil":"2.9.0.post0","s3transfer":"0.19.3","six":"1.17.0","urllib3":"2.8.0"}; actual={k:m.version(k) for k in expected}; assert actual==expected,(actual,expected); print(json.dumps({"python_executable":sys.executable,"python_version":sys.version.split()[0],"package_versions":actual,"module_paths":{"boto3":boto3.__file__,"botocore":botocore.__file__,"awscrt":awscrt.__file__,"jmespath":jmespath.__file__,"dateutil":dateutil.__file__,"s3transfer":s3transfer.__file__,"six":six.__file__,"urllib3":urllib3.__file__}},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:55:06.283996+00:00 · **UTC completion:** 2026-11-07T02:55:06.450819+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cda8bbfb459a4101aa3d2629c02b4818/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4d147882ad114656bf61bc08fc2b435f</summary>
+
+**Why:** Retrieve the exact source54 archive and three pinned fixture objects through the already verified active workflow Python environment; verify profile/account/IAM/region, issue one conditional complete GET per object, and use zero SDK retries.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpb6wKMX/bin/python -B Q/output-role-current-generation-v1/source-closure-v1/fetch_w_source_assets_v2.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:55:24.627304+00:00 · **UTC completion:** 2026-11-07T03:03:17.145170+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4d147882ad114656bf61bc08fc2b435f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f9f57581e4934804b054a865f6bbde90</summary>
+
+**Why:** Read-only inspect current T-role tested closure manifest and relevant role loader source paths
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+paths=["evidence/qualification/current-output-t-renewal-v3/tested-closure-manifest.json","python/auxiliary_roles.py"]
+for name in paths:
+ p=pathlib.Path(name); b=p.read_bytes(); print("FILE",name,"bytes",len(b),"sha256",hashlib.sha256(b).hexdigest())
+ if p.suffix==".json": print(json.dumps(json.loads(b),indent=2)[:16000])
+ else:
+  s=b.decode(errors="replace").splitlines()
+  for i,line in enumerate(s,1):
+   if any(x in line.lower() for x in ("transfer","runtime99","t_role","auxiliary","generation","deployment","package","source")): print(f"{i}:{line}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:56:00.517407+00:00 · **UTC completion:** 2026-11-07T02:56:00.609302+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f9f57581e4934804b054a865f6bbde90/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 95d6a93597944114929bd4e9fe69730b</summary>
+
+**Why:** Read-only inspect T-role preparation, current output manifest and deployed generation refs
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+for name in ["evidence/qualification/current-output-t-renewal-v3/actual-local-preparation.json","evidence/qualification/output-only-deployment-v2/output-role.json","evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json","evidence/deployment/current-generation/index.json","evidence/source/freeze.json","evidence/build/manifest.json"]:
+ p=pathlib.Path(name)
+ if not p.exists(): print("MISSING",name); continue
+ b=p.read_bytes(); print("FILE",name,"bytes",len(b),"sha256",hashlib.sha256(b).hexdigest())
+ try:
+  d=json.loads(b); print(json.dumps(d,indent=2)[:10000])
+ except: pass'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:56:19.299326+00:00 · **UTC completion:** 2026-11-07T02:56:19.388544+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/95d6a93597944114929bd4e9fe69730b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b5023eceea3c4bd98244a764a759dcaa</summary>
+
+**Why:** Read-only trace T role loader source and deployment/index path selectors
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib
+for name in ["python/auxiliary_roles.py","python/output_role_deployment.py","python/deployment_generation.py","evidence/qualification/current-output-t-renewal-v3/staged/candidate_auxiliary_roles.py","evidence/qualification/current-output-t-renewal-v3/staged/output_role_deployment.py"]:
+ p=pathlib.Path(name)
+ if not p.exists(): print("MISSING",name);continue
+ print("FILE",name)
+ s=p.read_text().splitlines()
+ for a,b in ((1,min(len(s),130)),):
+  for i in range(a,b+1): print(f"{i}:{s[i-1]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:56:38.172933+00:00 · **UTC completion:** 2026-11-07T02:56:38.199289+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b5023eceea3c4bd98244a764a759dcaa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a6f71af0b7b542d8acee3bef08e9184e</summary>
+
+**Why:** Read-only enumerate deployment generation indexes and T/output role files
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,pathlib,hashlib
+for top in ("evidence/deployment/generations","evidence/qualification/auxiliary-controller-integration-v1","evidence/qualification/current-output-t-renewal-v3","evidence/qualification/output-only-deployment-v2"):
+ print("DIR",top,"exists",os.path.isdir(top))
+ for dp,dns,files in os.walk(top):
+  if len(pathlib.Path(dp).relative_to(top).parts)>3: dns[:]=[]
+  for n in files:
+   p=pathlib.Path(dp)/n
+   if n.endswith("index.json") or "t-role" in n or n=="output-role.json" or n in {"qualification.json","root-review.json"}:
+    try:
+     b=p.read_bytes(); d=json.loads(b); print("FILE",p.as_posix(),len(b),hashlib.sha256(b).hexdigest(),"schema",d.get("schema"),"status",d.get("status"),"keys",sorted(d.keys()))
+     if "functions" in d: print("FUNCTIONS",json.dumps(d["functions"],sort_keys=True))
+    except Exception as e: print("ERR",p,e)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:57:09.953616+00:00 · **UTC completion:** 2026-11-07T02:57:09.995950+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a6f71af0b7b542d8acee3bef08e9184e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b735bf9135e949fca413842468f4db77</summary>
+
+**Why:** Read-only summarize deployed generation indexes and role deployments without querying cloud
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib
+for base in (pathlib.Path("evidence/deployment/generations"),pathlib.Path("evidence/qualification/output-only-deployment-v2"),pathlib.Path("evidence/qualification/auxiliary-controller-integration-v1")):
+ print("BASE",base)
+ if not base.exists(): continue
+ for p in base.rglob("index.json"):
+  try:
+   d=json.loads(p.read_bytes()); fs=d.get("functions",[]); print("INDEX",p.as_posix(),"sha",hashlib.sha256(p.read_bytes()).hexdigest(),"generation",d.get("generation"),"functions",len(fs),"rows",[(x.get("function_name"),x.get("memory_mb"),x.get("package_sha256"),x.get("source_freeze_sha256"),x.get("build_manifest_sha256")) for x in fs])
+  except Exception as e: print("BAD",p,e)
+ for name in ("output-role.json","auxiliary-t-role.json"):
+  p=base/name
+  if p.exists():
+   d=json.loads(p.read_bytes());print("ROLE",p.as_posix(),"schema",d.get("schema_version"),"status",d.get("status"),"role",d.get("role"),"main_identity",d.get("main_identity"),"functions",d.get("functions"))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:57:34.477165+00:00 · **UTC completion:** 2026-11-07T02:57:35.138385+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b735bf9135e949fca413842468f4db77/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b8e57ea6e7794508ac7da42240d8dcfa</summary>
+
+**Why:** Read-only search role-loader contracts and local T deployment metadata for current status
+
+**Command:**
+
+~~~sh
+rg -n 'T_MANIFEST|QUALIFIED_AUXILIARY_T_ROLE|auxiliary_t|role.*transfer|transfer.*role|t_role|T_ROLE' python evidence/qualification/auxiliary-controller-integration-v1 evidence/qualification/current-output-t-renewal-v3 evidence/qualification/output-only-deployment-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:57:49.836227+00:00 · **UTC completion:** 2026-11-07T02:57:49.913580+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b8e57ea6e7794508ac7da42240d8dcfa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9cf0e364056344b3b35e43ddc20bd261</summary>
+
+**Why:** Verify exact current controller/native identities and any locally recorded T/output function index rows
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+for name in ["evidence/source/freeze.json","evidence/build/manifest.json","evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json"]:
+ b=pathlib.Path(name).read_bytes();d=json.loads(b);print("IDENTITY",name,len(b),hashlib.sha256(b).hexdigest(),d.get("source_freeze_sha256"),d.get("build_manifest_sha256"),d.get("generation"))
+ if "functions" in d: print("ROWS",[(x.get("function_name"),x.get("memory_mb"),x.get("package_sha256"),x.get("source_freeze_sha256"),x.get("build_manifest_sha256")) for x in d["functions"]])
+for p in pathlib.Path("evidence/deployment/generations").rglob("index.json"):
+ try:
+  d=json.loads(p.read_bytes());g=d.get("generation",{}); fs=d.get("functions",[])
+  if g.get("source_freeze_sha256") in {"99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084","c0c072092a217efc6bf4edee"} or any("output" in x.get("function_name","") or "aux" in x.get("function_name","") or "-t-" in x.get("function_name","") for x in fs): print("ROLE_INDEX",p.as_posix(),[(x.get("function_name"),x.get("memory_mb")) for x in fs])
+ except Exception: pass'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:58:26.923209+00:00 · **UTC completion:** 2026-11-07T02:58:26.987636+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9cf0e364056344b3b35e43ddc20bd261/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cd4aacd540c24a31a46e2f4087d0535c</summary>
+
+**Why:** Read-only verify auxiliary role loader freeze pin and T local-test terminal
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+freeze=json.loads(pathlib.Path("evidence/source/freeze.json").read_bytes());row=next((r for r in freeze.get("artifacts",[]) if r.get("path")=="python/auxiliary_roles.py"),None);print("AUX_SOURCE_ROW",row)
+for name in ["evidence/actions/90b4672e0f68486c9c9e0cdf2e7c1bb8/terminal.json","evidence/actions/7bc5baf1f74044fd841c2b31fa05af31/terminal.json"]:
+ p=pathlib.Path(name);d=json.loads(p.read_bytes());print("TERMINAL",name,hashlib.sha256(p.read_bytes()).hexdigest(),json.dumps(d,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T02:58:58.497170+00:00 · **UTC completion:** 2026-11-07T02:58:58.556338+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cd4aacd540c24a31a46e2f4087d0535c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 8a8b2b81f7724a6c87a95760e8102175</summary>
+
+**Why:** Derive a deterministic W 10,240 MB six-case local functional plan from pinned six-cell plan and the exact twelve-cell workload catalog; no AWS or canonical changes.
+
+**Command:**
+
+~~~sh
+python3 Q/output-w-high-memory-functional-v1/derive_high_memory_plan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:02:37.291046+00:00 · **UTC completion:** 2026-11-07T03:02:37.328365+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'Q/output-w-high-memory-functional-v1/derive_high_memory_plan_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8a8b2b81f7724a6c87a95760e8102175/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 07899934cd2f4efcbb337bbf1006f7da</summary>
+
+**Why:** Run high-memory candidate plan derivation for validation; no AWS/canonical changes.
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-w-high-memory-functional-v1/derive_high_memory_plan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:02:48.142284+00:00 · **UTC completion:** 2026-11-07T03:02:48.182260+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-w-high-memory-functional-v1/derive_high_memory_plan_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/07899934cd2f4efcbb337bbf1006f7da/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 855efc946acb4eb49a3f2d34e3c94e36</summary>
+
+**Why:** Derive the exact six 10,240 MB output case plan from the pinned baseline and twelve-cell catalog, then run plan projection invariants; no AWS or canonical changes.
+
+**Command:**
+
+~~~sh
+sh -c 'python3 -B Q/output-w-high-memory-functional-v1/derive_high_memory_plan_v1.py && python3 -B -m unittest discover -s Q/output-w-high-memory-functional-v1 -p "test_*.py" -v'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:03:18.156456+00:00 · **UTC completion:** 2026-11-07T03:03:18.239587+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/855efc946acb4eb49a3f2d34e3c94e36/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e3c123ea495242db9cea91637fa4df0f</summary>
+
+**Why:** Read-only locate current W overlay and existing T/W witness fixtures and source references
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os
+for top,dirs,files in os.walk("evidence/qualification"):
+ dirs[:]=[d for d in dirs if d not in {"reserve","sealed-reserve","sealed"}]
+ for n in files:
+  if n in {"auxiliary.rs","bootstrap.rs","t_witness.py","witness.py"} or "t01" in n.lower() or "t-witness" in n.lower() or "t_witness" in n.lower(): print(os.path.join(top,n))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:03:31.743994+00:00 · **UTC completion:** 2026-11-07T03:03:34.453269+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e3c123ea495242db9cea91637fa4df0f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ed2ff5594542483cb822b9125b4ff732</summary>
+
+**Why:** Correct the parent runtime worker package identity to its exact pinned SHA; no canonical or cloud changes.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path("Q/output-role-loader-adapter-v1/adapter-input-draft-v1.json"); assert "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad" in p.read_text()'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:03:33.626397+00:00 · **UTC completion:** 2026-11-07T03:03:33.649774+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ed2ff5594542483cb822b9125b4ff732/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 00d1e214e9c74d10b2c9f5fd54193a61</summary>
+
+**Why:** Check byte progress for the existing exact build artifact download without reading its contents or starting a second download.
+
+**Command:**
+
+~~~sh
+stat -f '%z %m %N' /private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/gh-artifact.2271985823.zip
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:03:38.404221+00:00 · **UTC completion:** 2026-11-07T03:03:38.413215+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['stat', '-f', '%z %m %N', '/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/gh-artifact.2271985823.zip']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/00d1e214e9c74d10b2c9f5fd54193a61/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 141ff23c3fc3446582a433ce01cd25a5</summary>
+
+**Why:** Read-only locate current W overlay, package and witness execution artifacts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os
+root="evidence/qualification/current-output-w-hosted-v4"
+for dp,dns,files in os.walk(root):
+ dns[:]=[d for d in dns if d not in {"immutable-current99","__pycache__"}]
+ for n in files:
+  if n in {"auxiliary.rs","bootstrap.rs","manifest.json","worker.zip","bootstrap","output-role.json","witness.json","t_witness.py"} or "0818" in n or "1124" in n:
+   print(os.path.join(dp,n))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:03:57.239667+00:00 · **UTC completion:** 2026-11-07T03:03:57.261051+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/141ff23c3fc3446582a433ce01cd25a5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5f12297b2e7340f0988025e79906eb6b</summary>
+
+**Why:** Read-only locate the exact current W worker package/ELF and overlay identity by pinned SHA
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,hashlib,pathlib
+need={"3a752","0818","1124"}
+for top in ("evidence/qualification/current-output-w-hosted-v4","evidence/qualification/current-output-w-renewal-v3","evidence/qualification/current-output-t-renewal-v3","evidence/build"):
+ for dp,dns,files in os.walk(top):
+  dns[:]=[d for d in dns if d not in {"__pycache__","target"}]
+  for n in files:
+   p=pathlib.Path(dp)/n
+   if p.suffix not in {".json",".py",".md",".log"}: continue
+   try:
+    b=p.read_bytes()
+    if any(x.encode() in b for x in need): print(p.as_posix(),len(b),hashlib.sha256(b).hexdigest())
+   except OSError: pass'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:04:11.964825+00:00 · **UTC completion:** 2026-11-07T03:04:12.332799+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5f12297b2e7340f0988025e79906eb6b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9707611722684354adaa559e2a00661d</summary>
+
+**Why:** Read-only inspect current W output completion and artifact identities for local T witness planning
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib
+for n in ["evidence/qualification/current-output-w-hosted-v4/actual-sparse-corrected-v5-positive.json","evidence/qualification/current-output-w-hosted-v4/inputs-v4.json","evidence/qualification/current-output-w-hosted-v4/root-execution-review-v5.json"]:
+ p=pathlib.Path(n); d=json.loads(p.read_bytes()); print("FILE",n,"keys",sorted(d.keys()))
+ for k,v in d.items():
+  if any(w in k.lower() for w in ("artifact","output","build","source","worker","overlay","success","status","sha","runner","terminal")): print(k,repr(v)[:2500])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:04:33.740097+00:00 · **UTC completion:** 2026-11-07T03:04:33.764595+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9707611722684354adaa559e2a00661d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5056747c57a54e03a92a01f29be3a361</summary>
+
+**Why:** Read-only locate current W build identity references by known hash prefixes
+
+**Command:**
+
+~~~sh
+rg -n '3a752|1124|0818b7dcb839|933c49e3' evidence/qualification/current-output-w-hosted-v4 evidence/qualification/current-output-w-rebuild-v1 evidence/build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:04:49.646597+00:00 · **UTC completion:** 2026-11-07T03:04:49.708424+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5056747c57a54e03a92a01f29be3a361/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ea8921b5b8984c2cabfd0a2579289403</summary>
+
+**Why:** Read-only inspect pinned old T witness and staged renewal witness implementation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,hashlib
+for n in ["python/t_witness.py","evidence/qualification/current-output-t-renewal-v3/staged/t_witness.py","evidence/qualification/current-output-t-renewal-v3/staged/candidate_auxiliary_roles.py"]:
+ p=pathlib.Path(n);b=p.read_bytes();print("FILE",n,"bytes",len(b),"sha",hashlib.sha256(b).hexdigest());print(b.decode(errors="replace")[:18000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:05:05.838324+00:00 · **UTC completion:** 2026-11-07T03:05:05.863607+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ea8921b5b8984c2cabfd0a2579289403/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 097cecfa8c454fbdab689301efc4fb1f</summary>
+
+**Why:** Read-only inspect current W overlay T01 path and synthetic fixture interface
+
+**Command:**
+
+~~~sh
+rg -n -i 't01|auxiliary.*transfer|transfer.*auxiliary|synthetic.*operator|query_executed|operator' evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/auxiliary.rs evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/bin/bootstrap.rs evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/s3.rs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:05:39.447485+00:00 · **UTC completion:** 2026-11-07T03:05:39.460552+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/097cecfa8c454fbdab689301efc4fb1f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ea6e992c40eb41d4a07fa2230bc4b340</summary>
+
+**Why:** Read-only list current W hosted output child directories and artifact names
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os
+for p in ("evidence/qualification/current-output-w-hosted-v4","evidence/qualification/current-output-w-rebuild-v1","evidence/qualification/current-output-t-renewal-v3"):
+ print("BASE",p)
+ for n in sorted(os.listdir(p)): print(n)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:05:56.148953+00:00 · **UTC completion:** 2026-11-07T03:05:56.169070+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ea6e992c40eb41d4a07fa2230bc4b340/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1e51c4e28c8f4e2e89778e83eb8b2b70</summary>
+
+**Why:** Read-only inspect W v4 test closure and latest hosted run checkpoint
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+for n in ["evidence/qualification/current-output-w-hosted-v4/tested-complete-W-v4-closure.json","evidence/qualification/current-output-w-hosted-v4/terminal-and-bridge-checkpoint-v1.json","evidence/qualification/current-output-w-hosted-v4/live-run-42251752090-checkpoint-v1.json","evidence/qualification/current-output-w-rebuild-v1/build-attempt-v1/manifest.json"]:
+ p=pathlib.Path(n)
+ if not p.exists():print("MISSING",n);continue
+ b=p.read_bytes(); d=json.loads(b);print("FILE",n,len(b),hashlib.sha256(b).hexdigest()); print("KEYS",sorted(d.keys()))
+ for k,v in d.items():
+  if any(t in k.lower() for t in ("status","artifact","elf","worker","package","build","source","sha","terminal","complete")):print(k,repr(v)[:1400])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:06:10.892172+00:00 · **UTC completion:** 2026-11-07T03:06:10.918885+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1e51c4e28c8f4e2e89778e83eb8b2b70/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f18c3825e4fe49368bcc20a63bf38494</summary>
+
+**Why:** Read-only enumerate current-output and W-renewal evidence namespaces
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os
+for n in sorted(os.listdir("evidence/qualification")):
+ if any(x in n.lower() for x in ("current-output","output-w","t-renewal","w-renewal")): print(n)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:06:42.425293+00:00 · **UTC completion:** 2026-11-07T03:06:42.445819+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f18c3825e4fe49368bcc20a63bf38494/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1cecf4f2e7f14458800ae8ee4f83f7ff</summary>
+
+**Why:** Read-only inspect actual current W functional proof and existing T01 synthetic fixture runner assets
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,pathlib,hashlib
+for base in ["evidence/qualification/current-output-w-functional-42305368965","evidence/qualification/current-output-w-functional-42305368965/download-v1","evidence/qualification/local-t-wrapper-vm-v1","evidence/qualification/local-t-stream-wrapper-v3","evidence/qualification/current-output-t-successor-preparer-v1"]:
+ print("BASE",base,"exists",os.path.exists(base))
+ if not os.path.exists(base):continue
+ for dp,dns,files in os.walk(base):
+  depth=len(pathlib.Path(dp).relative_to(base).parts)
+  if depth>3: dns[:]=[]
+  for n in files:
+   p=pathlib.Path(dp)/n
+   if p.suffix in {".json",".py",".sh",".log"} or n in {"worker.zip","bootstrap"}:
+    try:
+     st=p.stat(); print(p.as_posix(),st.st_size)
+    except:pass'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:06:58.323232+00:00 · **UTC completion:** 2026-11-07T03:06:58.358885+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1cecf4f2e7f14458800ae8ee4f83f7ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 566d9009c77347239bcfd4608a9cbeb7</summary>
+
+**Why:** Read-only inventory current T successor preparer v1 candidate files and recorded status
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,pathlib
+for base in ["evidence/qualification/current-output-t-successor-preparer-v1","evidence/qualification/local-t-wrapper-vm-v1","evidence/qualification/local-t-stream-wrapper-v3"]:
+ print("BASE",base)
+ if not os.path.isdir(base):continue
+ for dp,dns,files in os.walk(base):
+  if len(pathlib.Path(dp).relative_to(base).parts)>2:dns[:]=[]
+  for n in sorted(files):print(os.path.join(dp,n))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:07:11.767355+00:00 · **UTC completion:** 2026-11-07T03:07:11.790222+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/566d9009c77347239bcfd4608a9cbeb7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a4d5de4f91d6438cbbbdc51028ce05f2</summary>
+
+**Why:** Resolve and hash the exact v5 build recipe, contract, review, source verifier, toolchain provisioner, and workflow blobs at the build run's recorded HEAD; compare local bytes where applicable.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess,hashlib,json,pathlib; head="183e8f400d7b5b656030d70a8d8063fe9d73bc3a"; files=[".github/workflows/edinburgh-granular-v3-output-w-native-v5.yml","evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py","evidence/qualification/current-output-w-hosted-v5/inputs-v5.json","evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json","evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/verify_bundle_v2.py","evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py"]; out=[]
+for p in files:
+ r=subprocess.run(["git","show",head+":"+p],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True); local=pathlib.Path(p); h=hashlib.sha256(r.stdout).hexdigest(); out.append({"path":p,"bytes":len(r.stdout),"sha256":h,"local_equal":local.is_file() and local.read_bytes()==r.stdout})
+print(json.dumps({"head":head,"files":out},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:07:23.311103+00:00 · **UTC completion:** 2026-11-07T03:07:23.385742+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import subprocess,hashlib,json,pathlib; head=\"183e8f400d7b5b656030d70a8d8063fe9d73bc3a\"; files=[\".github/workflows/edinburgh-granular-v3-output-w-native-v5.yml\",\"evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py\",\"evidence/qualification/current-output-w-hosted-v5/inputs-v5.json\",\"evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json\",\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/verify_bundle_v2.py\",\"evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/toolchain-provision-v1/provision_linux_toolchain.py\"]; out=[]\\nfor p in files:\\n r=subprocess.run([\"git\",\"show\",head+\":\"+p],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True); local=pathlib.Path(p); h=hashlib.sha256(r.stdout).hexdigest(); out.append({\"path\":p,\"bytes\":len(r.stdout),\"sha256\":h,\"local_equal\":local.is_file() and local.read_bytes()==r.stdout})\\nprint(json.dumps({\"head\":head,\"files\":out},sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a4d5de4f91d6438cbbbdc51028ce05f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e3372cd5fe5640eabbd8d49ae474fdb6</summary>
+
+**Why:** Read-only inspect existing current T successor candidate schemas and validation status
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+base=pathlib.Path("evidence/qualification/current-output-t-successor-preparer-v1")
+for n in ["T-producer-tested-closure-v1.json","hosted-two-phase-tested-closure-v1.json","tested-preparation-closure-v1.json","tested-preparation-closure-v2.json","T-hosted-recipe-DRAFT.json","hosted-build-inputs-FULL-W-TEMPLATE-v2.json","hosted-probe-inputs-FULL-W-TEMPLATE-v2.json"]:
+ p=base/n
+ if not p.exists():continue
+ b=p.read_bytes();d=json.loads(b);print("FILE",n,"bytes",len(b),"sha",hashlib.sha256(b).hexdigest(),"schema",d.get("schema"),"status",d.get("status"),"keys",sorted(d.keys()))
+ for k,v in d.items():
+  if any(x in k.lower() for x in ("current","identity","artifact","source","build","worker","scope","status","aws","query","review","sha","proof","path","function")):print(k,repr(v)[:1000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:07:27.194201+00:00 · **UTC completion:** 2026-11-07T03:07:27.222985+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e3372cd5fe5640eabbd8d49ae474fdb6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 302d7b1358784725a52c7256751f0a8a</summary>
+
+**Why:** Read-only inspect actual current W build manifest and artifact identity details
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+p=pathlib.Path("evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json");b=p.read_bytes();d=json.loads(b);print("bytes",len(b),"sha",hashlib.sha256(b).hexdigest());print(json.dumps(d,indent=2))
+for n in ["worker.zip","bootstrap"]:
+ q=p.parent/n; print("ARTIFACT",n,"exists",q.exists(),"bytes",q.stat().st_size if q.exists() else None,"sha",hashlib.sha256(q.read_bytes()).hexdigest() if q.exists() else None)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:07:41.665764+00:00 · **UTC completion:** 2026-11-07T03:07:41.708037+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/302d7b1358784725a52c7256751f0a8a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 612ea58af0d34038bdea4c165a241c73</summary>
+
+**Why:** Read-only inspect current T witness execution scripts and W functional runtime harness interfaces
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,hashlib
+for n in ["evidence/qualification/current-output-t-successor-preparer-v1/execute_current_t_witness_v2.py","evidence/qualification/current-output-t-successor-preparer-v1/execute_current_t_witness.py","evidence/qualification/current-output-t-successor-preparer-v1/T-PRODUCER.md","evidence/qualification/current-output-w-functional-42305368965/download-v1/runtime-logs/functional-W-matrix.json","evidence/qualification/current-output-w-functional-42305368965/download-v1/fixture/run-plan-binding.json"]:
+ p=pathlib.Path(n);b=p.read_bytes();print("FILE",n,"bytes",len(b),"sha",hashlib.sha256(b).hexdigest());print(b.decode(errors="replace")[:14000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:08:02.991202+00:00 · **UTC completion:** 2026-11-07T03:08:03.015535+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/612ea58af0d34038bdea4c165a241c73/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · cc9f18732001464786da494e9916243a</summary>
+
+**Why:** Build isolated V12 candidate from immutable V11 qualification-only sources and exact 10,240 MB cell projection; no CI, AWS, canonical writes, deployment, or qualification claim.
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:08:18.388685+00:00 · **UTC completion:** 2026-11-07T03:08:18.434265+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-w-high-memory-functional-v1/build_v12_candidate.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cc9f18732001464786da494e9916243a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fd06197ee17c4b8b8446203295e11a50</summary>
+
+**Why:** Read-only inspect exact T01 workload definition and local synthetic reference source
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+for n in ["config/workloads.json","evidence/qualification/local-t-wrapper-vm-v1/guest-run-r1/input/reference.json","evidence/qualification/local-t-stream-wrapper-v3/prepared-r1/synthetic-reference.json","evidence/qualification/current-output-t-successor-preparer-v1/T-hosted-recipe-DRAFT.json"]:
+ p=pathlib.Path(n);b=p.read_bytes();d=json.loads(b);print("FILE",n,"bytes",len(b),"sha",hashlib.sha256(b).hexdigest())
+ if n.endswith("workloads.json"):
+  print("T01",json.dumps([t for t in d.get("operator_templates",[]) if t.get("template_id")=="T01"],indent=2));print("Tcells",json.dumps([c for c in d.get("operator_cells",[]) if c.get("template_id")=="T01"][:4],indent=2));print("T01_count",sum(c.get("template_id")=="T01" for c in d.get("operator_cells",[])))
+ else: print(json.dumps(d,indent=2)[:3000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:08:24.102104+00:00 · **UTC completion:** 2026-11-07T03:08:24.129552+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fd06197ee17c4b8b8446203295e11a50/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6f06ff284c4444628c9bcb205a700b32</summary>
+
+**Why:** Read only the exact output-W native-v5 workflow blob at build run HEAD 183e8f to confirm how the pinned driver/control bundle was supplied; store its bytes without logging API body or URLs.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import base64,hashlib,json,subprocess,pathlib; head="183e8f400d7b5b656030d70a8d8063fe9d73bc3a"; path=".github/workflows/edinburgh-granular-v3-output-w-native-v5.yml"; endpoint="repos/Harsh23Kashyap/Odyssey/contents/"+path+"?ref="+head; r=subprocess.run(["gh","api",endpoint],capture_output=True,text=True,check=True,timeout=45); d=json.loads(r.stdout); raw=base64.b64decode(d["content"],validate=True); out=pathlib.Path("Q/output-role-current-generation-v1/source-closure-v1/build-workflow-183e8f.yml"); out.parent.mkdir(parents=True,exist_ok=True); out.open("xb").write(raw); print(json.dumps({"path":path,"ref":head,"git_blob_sha":d["sha"],"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"local_equal":pathlib.Path(path).is_file() and pathlib.Path(path).read_bytes()==raw,"saved_as":str(out)},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:08:41.861818+00:00 · **UTC completion:** 2026-11-07T03:08:42.636064+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import base64,hashlib,json,subprocess,pathlib; head=\"183e8f400d7b5b656030d70a8d8063fe9d73bc3a\"; path=\".github/workflows/edinburgh-granular-v3-output-w-native-v5.yml\"; endpoint=\"repos/Harsh23Kashyap/Odyssey/contents/\"+path+\"?ref=\"+head; r=subprocess.run([\"gh\",\"api\",endpoint],capture_output=True,text=True,check=True,timeout=45); d=json.loads(r.stdout); raw=base64.b64decode(d[\"content\"],validate=True); out=pathlib.Path(\"Q/output-role-current-generation-v1/source-closure-v1/build-workflow-183e8f.yml\"); out.parent.mkdir(parents=True,exist_ok=True); out.open(\"xb\").write(raw); print(json.dumps({\"path\":path,\"ref\":head,\"git_blob_sha\":d[\"sha\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"local_equal\":pathlib.Path(path).is_file() and pathlib.Path(path).read_bytes()==raw,\"saved_as\":str(out)},sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6f06ff284c4444628c9bcb205a700b32/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3637e852d45445f8aab8a97bdc074d2</summary>
+
+**Why:** Read-only inspect reusable W local AL2023 fixture runner and template plan format
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,hashlib
+for n in ["evidence/qualification/current-output-w-hosted-v4/templates/fixture_runner.py","evidence/qualification/current-output-w-hosted-v4/templates/fixture-plan.json","evidence/qualification/current-output-w-functional-42305368965/download-v1/fixture/summary.json","evidence/qualification/current-output-w-functional-42305368965/download-v1/fixture/linux-fixture-request-Wparquet-1000-m1769.response.json"]:
+ p=pathlib.Path(n);b=p.read_bytes();print("FILE",n,"bytes",len(b),"sha",hashlib.sha256(b).hexdigest());print(b.decode(errors="replace")[:9000])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:08:48.590267+00:00 · **UTC completion:** 2026-11-07T03:08:48.615433+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3637e852d45445f8aab8a97bdc074d2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 18f7a71ad7e847069a204247e46143b6</summary>
+
+**Why:** Remove only the partial, unreviewed Q candidate directory created by this builder after its recorded anchor failure, then regenerate from immutable V11 sources.
+
+**Command:**
+
+~~~sh
+python3 -c 'import shutil; from pathlib import Path; p=Path("Q/output-w-high-memory-functional-v1/candidate-v12"); assert p.is_dir() and all(x.is_file() and not x.is_symlink() for x in p.iterdir()); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:08:57.557511+00:00 · **UTC completion:** 2026-11-07T03:08:57.583459+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/18f7a71ad7e847069a204247e46143b6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6f5abc48062f4ac0b781ae6beb5e8c0b</summary>
+
+**Why:** Repeat the same exact read-only workflow blob retrieval with GitHub's wrapped base64 content normalized in memory; store only the validated bytes and report hashes, never content or URLs.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import base64,hashlib,json,subprocess,pathlib; head="183e8f400d7b5b656030d70a8d8063fe9d73bc3a"; path=".github/workflows/edinburgh-granular-v3-output-w-native-v5.yml"; endpoint="repos/Harsh23Kashyap/Odyssey/contents/"+path+"?ref="+head; r=subprocess.run(["gh","api",endpoint],capture_output=True,text=True,check=True,timeout=45); d=json.loads(r.stdout); raw=base64.b64decode("".join(d["content"].split()),validate=True); out=pathlib.Path("Q/output-role-current-generation-v1/source-closure-v1/build-workflow-183e8f.yml"); out.parent.mkdir(parents=True,exist_ok=True); out.open("xb").write(raw); print(json.dumps({"path":path,"ref":head,"git_blob_sha":d["sha"],"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"local_equal":pathlib.Path(path).is_file() and pathlib.Path(path).read_bytes()==raw,"saved_as":str(out)},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:09:01.375609+00:00 · **UTC completion:** 2026-11-07T03:09:01.927351+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6f5abc48062f4ac0b781ae6beb5e8c0b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · abca6c32e0234ef992938114cf847b02</summary>
+
+**Why:** Build isolated V12 high-memory qualification candidate from pinned V11 sources with exact catalog projection; no CI, AWS, canonical changes, deployment, or qualification claim.
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:09:03.675165+00:00 · **UTC completion:** 2026-11-07T03:09:03.716821+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-w-high-memory-functional-v1/build_v12_candidate.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/abca6c32e0234ef992938114cf847b02/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0abc061c0ca244c8a7fbfed27a8fde8a</summary>
+
+**Why:** Inspect only the exact source/driver/artifact input steps in the retrieved build workflow to identify whether the hosted W driver was tracked or downloaded as a separate object.
+
+**Command:**
+
+~~~sh
+rg -n -C 2 'sparse-checkout:|hosted_w_driver_v5.py|inputs-v5.json|source-overlay-v3|download-artifact|upload-artifact|OUTPUT_W_GITHUB_INPUTS' Q/output-role-current-generation-v1/source-closure-v1/build-workflow-183e8f.yml
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:09:19.317064+00:00 · **UTC completion:** 2026-11-07T03:09:19.333631+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0abc061c0ca244c8a7fbfed27a8fde8a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4832e8b3c7354477b4972fbcdf020de0</summary>
+
+**Why:** Read-only inspect existing 257-row lineitem fixture generation, parser and trace scope
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,pathlib,hashlib
+for n in ["evidence/qualification/local-t-wrapper-vm-v1/guest-run-r1/preparation.json","evidence/qualification/local-t-stream-wrapper-v3/prepared-r1/preparation.json","evidence/qualification/local-t-wrapper-vm-v1/verified-result-r1.json","evidence/qualification/local-t-wrapper-vm-v1/guest-output-r1/synthetic-result/synthetic-witness-result.json","evidence/qualification/local-t-wrapper-vm-v1/guest-output-r1/synthetic-result/synthetic-trace-summary.json"]:
+ p=pathlib.Path(n);b=p.read_bytes();d=json.loads(b);print("FILE",n,len(b),hashlib.sha256(b).hexdigest());print(json.dumps(d,indent=2)[:3500])
+p=pathlib.Path("evidence/qualification/local-t-wrapper-vm-v1/guest-output-r1/synthetic-result/lineitem.parquet");print("PARQUET",p.exists(),p.stat().st_size if p.exists() else None,hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:09:21.965210+00:00 · **UTC completion:** 2026-11-07T03:09:21.992891+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4832e8b3c7354477b4972fbcdf020de0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a9ce2c20bdb2473dacb237802c64624f</summary>
+
+**Why:** Remove only the partial V12 Q candidate directory from the recorded anchor-count failure before regenerating; retain failure action.
+
+**Command:**
+
+~~~sh
+python3 -c 'import shutil; from pathlib import Path; p=Path("Q/output-w-high-memory-functional-v1/candidate-v12"); assert p.is_dir() and all(x.is_file() and not x.is_symlink() for x in p.iterdir()); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:09:35.995845+00:00 · **UTC completion:** 2026-11-07T03:09:36.028944+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a9ce2c20bdb2473dacb237802c64624f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · bed09aa72f9440eaba36e2b2bbde8017</summary>
+
+**Why:** Build isolated V12 high-memory qualification candidate from pinned V11 sources; no CI, AWS, canonical changes, deployment, or qualification claim.
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:09:37.557495+00:00 · **UTC completion:** 2026-11-07T03:09:37.603608+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-w-high-memory-functional-v1/build_v12_candidate.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bed09aa72f9440eaba36e2b2bbde8017/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f92b2c4128094700aa207ab74cd67e68</summary>
+
+**Why:** Read-only inspect W auxiliary planning and T01 request execution contracts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib
+p=pathlib.Path("evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/auxiliary.rs");s=p.read_text().splitlines()
+for a,b in [(150,245),(340,385),(900,1065)]:
+ print(f"SECTION {a}-{b}")
+ for i in range(a,min(b,len(s))+1): print(f"{i}:{s[i-1]}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:01.811206+00:00 · **UTC completion:** 2026-11-07T03:10:01.833317+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f92b2c4128094700aa207ab74cd67e68/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d90c930d39d941329e81234ed896de48</summary>
+
+**Why:** Remove only the V12 draft from the recorded candidate-generation failure before rerunning the fixed generator.
+
+**Command:**
+
+~~~sh
+python3 -c 'import shutil; from pathlib import Path; p=Path("Q/output-w-high-memory-functional-v1/candidate-v12"); assert p.is_dir() and all(x.is_file() and not x.is_symlink() for x in p.iterdir()); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:13.236928+00:00 · **UTC completion:** 2026-11-07T03:10:13.262607+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d90c930d39d941329e81234ed896de48/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2f0bc66df8a34f30afe52bf04ce16c80</summary>
+
+**Why:** Build isolated V12 high-memory qualification candidate from pinned V11 sources; no CI, AWS, canonical changes, deployment, or qualification claim.
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:14.840167+00:00 · **UTC completion:** 2026-11-07T03:10:14.879860+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2f0bc66df8a34f30afe52bf04ce16c80/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a85cee9984d645de8843803a35f76017</summary>
+
+**Why:** Retrieve only the three exact v5 driver/contract/review files that the workflow at build HEAD 183e8 sparse-checks out; compare hashes to pinned local bytes and store versioned snapshots.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import base64,hashlib,json,subprocess,pathlib; head="183e8f400d7b5b656030d70a8d8063fe9d73bc3a"; root=pathlib.Path("Q/output-role-current-generation-v1/source-closure-v1/control/build-head"); root.mkdir(parents=True,exist_ok=False); files={"evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py":"93c3fcded4c67aeee90b1f29a6c714f0d9c657e627e0e7415f65d46a7da3e11f","evidence/qualification/current-output-w-hosted-v5/inputs-v5.json":"86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce","evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json":"47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a"}; rows=[]
+for path,expected in files.items():
+ endpoint="repos/Harsh23Kashyap/Odyssey/contents/"+path+"?ref="+head; r=subprocess.run(["gh","api",endpoint],capture_output=True,text=True,check=True,timeout=45); d=json.loads(r.stdout); raw=base64.b64decode("".join(d["content"].split()),validate=True); sha=hashlib.sha256(raw).hexdigest(); local=pathlib.Path(path); matches=local.is_file() and hashlib.sha256(local.read_bytes()).hexdigest()==sha; name=path.rsplit("/",1)[-1]; (root/name).write_bytes(raw); rows.append({"path":path,"git_blob_sha":d["sha"],"bytes":len(raw),"sha256":sha,"expected_local_sha256":expected,"local_equal":matches,"expected_equal":sha==expected,"saved_as":str(root/name)})
+if any(not x["expected_equal"] or not x["local_equal"] for x in rows): raise SystemExit("BUILD_HEAD_PIN_MISMATCH")
+print(json.dumps({"head":head,"files":rows},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:22.066003+00:00 · **UTC completion:** 2026-11-07T03:10:23.068132+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'import base64,hashlib,json,subprocess,pathlib; head=\"183e8f400d7b5b656030d70a8d8063fe9d73bc3a\"; root=pathlib.Path(\"Q/output-role-current-generation-v1/source-closure-v1/control/build-head\"); root.mkdir(parents=True,exist_ok=False); files={\"evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py\":\"93c3fcded4c67aeee90b1f29a6c714f0d9c657e627e0e7415f65d46a7da3e11f\",\"evidence/qualification/current-output-w-hosted-v5/inputs-v5.json\":\"86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce\",\"evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json\":\"47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a\"}; rows=[]\\nfor path,expected in files.items():\\n endpoint=\"repos/Harsh23Kashyap/Odyssey/contents/\"+path+\"?ref=\"+head; r=subprocess.run([\"gh\",\"api\",endpoint],capture_output=True,text=True,check=True,timeout=45); d=json.loads(r.stdout); raw=base64.b64decode(\"\".join(d[\"content\"].split()),validate=True); sha=hashlib.sha256(raw).hexdigest(); local=pathlib.Path(path); matches=local.is_file() and hashlib.sha256(local.read_bytes()).hexdigest()==sha; name=path.rsplit(\"/\",1)[-1]; (root/name).write_bytes(raw); rows.append({\"path\":path,\"git_blob_sha\":d[\"sha\"],\"bytes\":len(raw),\"sha256\":sha,\"expected_local_sha256\":expected,\"local_equal\":matches,\"expected_equal\":sha==expected,\"saved_as\":str(root/name)})\\nif any(not x[\"expected_equal\"] or not x[\"local_equal\"] for x in rows): raise SystemExit(\"BUILD_HEAD_PIN_MISMATCH\")\\nprint(json.dumps({\"head\":head,\"files\":rows},sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a85cee9984d645de8843803a35f76017/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 82e7c2b1e0634943947456af8a2256bc</summary>
+
+**Why:** Read-only inspect W bootstrap event routing into auxiliary T01 execution
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib
+p=pathlib.Path("evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/bin/bootstrap.rs");s=p.read_text().splitlines()
+for i,l in enumerate(s,1):
+ if any(x in l.lower() for x in ("auxiliary","cell_id","template_id","planning_only","run_mode","input_root","request")): print(f"{i}:{l}")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:29.782891+00:00 · **UTC completion:** 2026-11-07T03:10:29.806332+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/82e7c2b1e0634943947456af8a2256bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 509f33d5531c4c1e9a48162484fea3b0</summary>
+
+**Why:** Run local V12 candidate tests and syntax check without AWS, hosted dispatch, deploy, or canonical changes.
+
+**Command:**
+
+~~~sh
+sh -c 'python3 -B -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p "test_*.py" -v && python3 -B -m py_compile Q/output-w-high-memory-functional-v1/candidate-v12/qualification_driver_v1.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:36.748877+00:00 · **UTC completion:** 2026-11-07T03:10:37.229525+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['sh', '-c', 'python3 -B -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p \"test_*.py\" -v && python3 -B -m py_compile Q/output-w-high-memory-functional-v1/candidate-v12/qualification_driver_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/509f33d5531c4c1e9a48162484fea3b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · da6f6ae5f05845be8e7cf39d474ab0f1</summary>
+
+**Why:** Read exact GitHub metadata for the v5 driver path at build HEAD after the batched fetch failed, so we can distinguish a path/content issue from rate limiting; no source body downloaded.
+
+**Command:**
+
+~~~sh
+gh api repos/Harsh23Kashyap/Odyssey/contents/evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py --field ref=183e8f400d7b5b656030d70a8d8063fe9d73bc3a --jq '{sha,size,name}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:10:47.999081+00:00 · **UTC completion:** 2026-11-07T03:10:48.637291+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['gh', 'api', 'repos/Harsh23Kashyap/Odyssey/contents/evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py', '--field', 'ref=183e8f400d7b5b656030d70a8d8063fe9d73bc3a', '--jq', '{sha,size,name}']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/da6f6ae5f05845be8e7cf39d474ab0f1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b9893f92388440669cc29f91ac05af0a</summary>
+
+**Why:** Fetch only the exact v5 driver, contract, and review blobs from repository-relative paths at build HEAD 183e8, using the correct capture-v10 path prefix; check against pinned local hashes and retain the bytes.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import base64,hashlib,json,subprocess,pathlib; head="183e8f400d7b5b656030d70a8d8063fe9d73bc3a"; cap="Level2/research/experiments/lambda/granular-v3/capture-v10/"; rels={"evidence/qualification/current-output-w-hosted-v5/hosted_w_driver_v5.py":"93c3fcded4c67aeee90b1f29a6c714f0d9c657e627e0e7415f65d46a7da3e11f","evidence/qualification/current-output-w-hosted-v5/inputs-v5.json":"86e1551aa1a6e7d47ab3bede31df5ae5324d186c323bbdfb049b7df2143ac0ce","evidence/qualification/current-output-w-hosted-v5/root-execution-review-v1.json":"47688ec624861b303ee63423627f56c345d168cfe8bd0c773467e07486ba9c3a"}; root=pathlib.Path("Q/output-role-current-generation-v1/source-closure-v1/control/build-head"); root.mkdir(parents=True,exist_ok=True); rows=[]
+for rel,expected in rels.items():
+ repo_path=cap+rel; endpoint="repos/Harsh23Kashyap/Odyssey/contents/"+repo_path+"?ref="+head; r=subprocess.run(["gh","api",endpoint],capture_output=True,text=True,check=True,timeout=45); d=json.loads(r.stdout); raw=base64.b64decode("".join(d["content"].split()),validate=True); sha=hashlib.sha256(raw).hexdigest(); local=pathlib.Path(rel); local_sha=hashlib.sha256(local.read_bytes()).hexdigest() if local.is_file() else None; name=rel.rsplit("/",1)[-1]; dest=root/name; dest.write_bytes(raw); rows.append({"repository_path":repo_path,"git_blob_sha":d["sha"],"bytes":len(raw),"sha256":sha,"expected_contract_sha256":expected,"local_sha256":local_sha,"local_equal":local_sha==sha,"expected_equal":sha==expected,"saved_as":str(dest)})
+if any(not x["expected_equal"] or not x["local_equal"] for x in rows): raise SystemExit("BUILD_HEAD_PIN_MISMATCH")
+print(json.dumps({"head":head,"files":rows},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:11:27.853505+00:00 · **UTC completion:** 2026-11-07T03:11:30.549387+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b9893f92388440669cc29f91ac05af0a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 798beafa35274c65bdfa180ed338e7ef</summary>
+
+**Why:** Prepare read-only exact-duplicate plan for historical copies of native binaries while protecting every primary current artifact path; no replacement permitted until campaign idle and root review.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,hashlib,json,importlib.util
+root=pathlib.Path.cwd(); helper=root/'"'"'Q/apfs-cow-clone-plan-v1/clone_plan.py'"'"'
+assert hashlib.sha256(helper.read_bytes()).hexdigest()=='"'"'809ca14a9a9bacb021328aa917afe36d5b9fcef6c3eb857504681374bd671b1e'"'"'
+spec=importlib.util.spec_from_file_location('"'"'cow_plan'"'"',helper);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+build=json.loads((root/'"'"'evidence/build/manifest.json'"'"').read_text()); primary=pathlib.Path(build['"'"'worker_package_path'"'"']).parent
+hashes={build[k] for k in ('"'"'package_sha256'"'"','"'"'bootstrap_sha256'"'"','"'"'extension_sha256'"'"','"'"'launcher_sha256'"'"','"'"'telemetry_layer_sha256'"'"')}
+groups={}
+protected={p.relative_to(root).as_posix() for p in (root/primary).rglob('"'"'*'"'"') if p.is_file()}
+for rel in protected:
+ p=root/rel;h=m.sha256_file(p)
+ if h in hashes:groups[h]=p.stat().st_size
+assert set(groups)==hashes
+old=m.protected_current_native
+def protect(r):
+ _,paths=old(r)
+ return set(),paths|protected
+m.protected_current_native=protect;m.GROUPS=groups
+plan=m.collect_plan(root);plan['"'"'policy'"'"']={'"'"'kind'"'"':'"'"'historical_duplicate_copies_only_primary_native_directory_protected'"'"','"'"'primary_directory'"'"':str(primary),'"'"'primary_files_protected'"'"':sorted(protected),'"'"'native_hash_groups'"'"':groups,'"'"'apply_requires_idle_campaign_and_new_root_review'"'"':True,'"'"'build_manifest_sha256'"'"':hashlib.sha256((root/'"'"'evidence/build/manifest.json'"'"').read_bytes()).hexdigest(),'"'"'canonical_bytes_changed'"'"':False}
+out=root/'"'"'Q/apfs-cow-native-copy-plan-v1'"'"';out.mkdir(exist_ok=False);m.write_receipt(out/'"'"'plan.json'"'"',plan)
+print(json.dumps({'"'"'groups'"'"':len(plan['"'"'groups'"'"']),'"'"'targets'"'"':sum(len(g['"'"'targets'"'"']) for g in plan['"'"'groups'"'"']),'"'"'logical_redundant_bytes'"'"':plan['"'"'potential_logical_redundant_bytes'"'"'],'"'"'plan_sha256'"'"':m.sha256_file(out/'"'"'plan.json'"'"'),'"'"'apply_performed'"'"':False}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:13:22.006109+00:00 · **UTC completion:** 2026-11-07T03:13:28.938453+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/798beafa35274c65bdfa180ed338e7ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2ad62aa4107b46a998dee187eb603f1a</summary>
+
+**Why:** Capture the exact W qualification-reuse workflow at functional artifact HEAD 62c182648b806b11021abe942f495911d1d269c7 so build and functional recipe provenance stay separately bound.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import subprocess,hashlib,json,pathlib; commit="62c182648b806b11021abe942f495911d1d269c7"; path=".github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml"; r=subprocess.run(["git","show",commit+":"+path],capture_output=True,check=True); raw=r.stdout; out=pathlib.Path("Q/output-role-current-generation-v1/source-closure-v1/functional-workflow-62c.yml"); out.open("xb").write(raw); print(json.dumps({"commit":commit,"path":path,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"git_blob_sha":"bd315c8c1c73ed17db20c7848b2c28bfda604d36","saved_as":str(out)},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:13:49.469350+00:00 · **UTC completion:** 2026-11-07T03:13:49.540237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2ad62aa4107b46a998dee187eb603f1a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 79ee945c26314ca2bf5ab61943ff1390</summary>
+
+**Why:** Validate the isolated V12 candidate builder syntax before rebuilding its Q-only draft.
+
+**Command:**
+
+~~~sh
+python -m py_compile Q/output-w-high-memory-functional-v1/build_v12_candidate.py Q/output-w-high-memory-functional-v1/derive_high_memory_plan_v1.py Q/output-w-high-memory-functional-v1/test_high_memory_plan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:16:16.720052+00:00 · **UTC completion:** 2026-11-07T03:16:16.757739+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/79ee945c26314ca2bf5ab61943ff1390/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4f3227380e46456cb1f349aa1738c7d9</summary>
+
+**Why:** Remove only the previous inactive V12 candidate draft so the corrected builder can recreate it from pinned V11 inputs.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:16:25.513723+00:00 · **UTC completion:** 2026-11-07T03:16:25.539283+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4f3227380e46456cb1f349aa1738c7d9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 12e58d627dfc456497842e262964ceec</summary>
+
+**Why:** Rebuild only the isolated V12 high-memory local functional qualification candidate from pinned V11 sources and catalog.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:16:30.903249+00:00 · **UTC completion:** 2026-11-07T03:16:30.941147+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/12e58d627dfc456497842e262964ceec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eea341330fcc43789b31de0a35c3b82d</summary>
+
+**Why:** Read-only verification of the exact frozen T01 SF1 local input against the compiled worker manifest identity
+
+**Command:**
+
+~~~sh
+shasum -a 256 /Users/harshkashyap/data/tpch-sf1/lineitem.parquet
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:16:32.367509+00:00 · **UTC completion:** 2026-11-07T03:16:32.830421+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eea341330fcc43789b31de0a35c3b82d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a30ec2165b974b11ac35bf9014268c06</summary>
+
+**Why:** Run the complete inactive V12 candidate unit and contract tests against the pinned local sources; no hosted workflow or AWS call.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:16:43.024558+00:00 · **UTC completion:** 2026-11-07T03:16:43.450317+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a30ec2165b974b11ac35bf9014268c06/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 22547a87b0824caa9b47014cfab4819f</summary>
+
+**Why:** Read-only derivation of a candidate T01 SF1 request using current W package identity; no invocation or external calls
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,sys;from pathlib import Path;sys.path.insert(0,"python");import controller;root=Path(".").resolve();config=controller.configuration(root);cell=next(c for c in controller.cells(config,"auxiliary") if c["cell_id"]=="T01-sf1-m1769-n1");r=controller.build_request(root,config,"auxiliary",cell,"local-t01-sf1-functional-v1-001",worker_selection={"role":"auxiliary_t","package_sha256":"3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b","role_manifest_sha256":"0"*64});print(json.dumps(r,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:16:58.387213+00:00 · **UTC completion:** 2026-11-07T03:16:58.436481+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import json,sys;from pathlib import Path;sys.path.insert(0,\"python\");import controller;root=Path(\".\").resolve();config=controller.configuration(root);cell=next(c for c in controller.cells(config,\"auxiliary\") if c[\"cell_id\"]==\"T01-sf1-m1769-n1\");r=controller.build_request(root,config,\"auxiliary\",cell,\"local-t01-sf1-functional-v1-001\",worker_selection={\"role\":\"auxiliary_t\",\"package_sha256\":\"3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b\",\"role_manifest_sha256\":\"0\"*64});print(json.dumps(r,sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/22547a87b0824caa9b47014cfab4819f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a825cd9c2d434b6fb91a1f9e1a12db8e</summary>
+
+**Why:** Collect platform evidence for the completed36-attempt stress ledger; retain resource failures and incomplete trace states without promoting them to successful benchmarks.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,subprocess,sys
+a=json.loads(pathlib.Path('"'"'evidence/actions/647331f1550b4013be7a1709ceee7603/started.json'"'"').read_text())['"'"'argv'"'"'];sys.exit(subprocess.call(a[:-3]+['"'"'platform'"'"','"'"'--block'"'"','"'"'stress'"'"']))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:17:16.381383+00:00 · **UTC completion:** 2026-11-07T03:23:33.521894+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', \"import pathlib,json,subprocess,sys\\na=json.loads(pathlib.Path('evidence/actions/647331f1550b4013be7a1709ceee7603/started.json').read_text())['argv'];sys.exit(subprocess.call(a[:-3]+['platform','--block','stress']))\\n\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a825cd9c2d434b6fb91a1f9e1a12db8e/terminal.json)
+
+</details>
+
+<details><summary>platform · FAILED · c6ca9cd59c9c4b45a8c074d75434728d</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpN3bgKT/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' platform --block stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:17:17.194455+00:00 · **UTC completion:** 2026-11-07T03:23:33.310880+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Could not connect to the endpoint URL: \"https://s3.us-west-1.amazonaws.com/harsh-lambda-full-v1-356764711652/campaigns/lambda-granular-v3-capture-r10/platform-raw/cc40aa91-989d-4714-94d9-59802eb39910/5180d869-4d55-4903-bf7b-a3b51b70a624.json\"", "type": "EndpointConnectionError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c6ca9cd59c9c4b45a8c074d75434728d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4a0f9d6539f64cc0b03eec12c849edb8</summary>
+
+**Why:** Read-only derivation of candidate T01 SF1 request from frozen controller with exact W worker package identity; no invocation or external calls
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,sys;from pathlib import Path;sys.path.insert(0,"python");import campaign,controller;root=Path(".").resolve();config=campaign.configuration(root);cell=next(c for c in controller.cells(config,"auxiliary") if c["cell_id"]=="T01-sf1-m1769-n1");r=controller.build_request(root,config,"auxiliary",cell,"local-t01-sf1-functional-v1-001",worker_selection={"role":"auxiliary_t","package_sha256":"3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b","role_manifest_sha256":"0"*64});print(json.dumps(r,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:17:17.509395+00:00 · **UTC completion:** 2026-11-07T03:17:18.112109+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import json,sys;from pathlib import Path;sys.path.insert(0,\"python\");import campaign,controller;root=Path(\".\").resolve();config=campaign.configuration(root);cell=next(c for c in controller.cells(config,\"auxiliary\") if c[\"cell_id\"]==\"T01-sf1-m1769-n1\");r=controller.build_request(root,config,\"auxiliary\",cell,\"local-t01-sf1-functional-v1-001\",worker_selection={\"role\":\"auxiliary_t\",\"package_sha256\":\"3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b\",\"role_manifest_sha256\":\"0\"*64});print(json.dumps(r,sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4a0f9d6539f64cc0b03eec12c849edb8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b41bba5c1bb54fa2860dfc697d5e453b</summary>
+
+**Why:** Read-only derivation of candidate T01 SF1 request from frozen controller with exact W worker package identity; no invocation or external calls
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,sys;from pathlib import Path;sys.path.insert(0,"python");import campaign,controller;root=Path(".").resolve();config=campaign.configuration(root);workloads=json.loads((root/"config/workloads.json").read_text());cell=next(c for c in controller.cells(config,"auxiliary",workloads) if c["cell_id"]=="T01-sf1-m1769-n1");r=controller.build_request(root,config,"auxiliary",cell,"local-t01-sf1-functional-v1-001",worker_selection={"role":"auxiliary_t","package_sha256":"3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b","role_manifest_sha256":"0"*64});print(json.dumps(r,sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:17:36.141373+00:00 · **UTC completion:** 2026-11-07T03:17:36.718683+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b41bba5c1bb54fa2860dfc697d5e453b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 254bdd5713c5452198329b7c576ae486</summary>
+
+**Why:** Replace only the isolated inactive V12 draft after adding an actual pinned V5 fixture-writer regression.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:18:13.580974+00:00 · **UTC completion:** 2026-11-07T03:18:13.606209+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/254bdd5713c5452198329b7c576ae486/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f6f2eee1cca6439182bbed6b68ee282b</summary>
+
+**Why:** Rebuild the isolated V12 high-memory candidate with the actual pinned V5 writer-plan integration regression.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:18:18.629269+00:00 · **UTC completion:** 2026-11-07T03:18:18.665475+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f6f2eee1cca6439182bbed6b68ee282b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2088798640bd4174be72768537b78ede</summary>
+
+**Why:** Run the complete isolated V12 candidate tests, including actual V5 writer output verification followed by high-memory projection.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:18:23.910792+00:00 · **UTC completion:** 2026-11-07T03:18:24.309528+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v12', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2088798640bd4174be72768537b78ede/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3c950121cdb4c16aa362f430c0dbfaf</summary>
+
+**Why:** Replace only the inactive V12 draft after fixing the actual-writer regression hook and workflow V12 display name.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:19:04.219352+00:00 · **UTC completion:** 2026-11-07T03:19:04.245776+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3c950121cdb4c16aa362f430c0dbfaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d164bc086cd84ca691495b739a7eca36</summary>
+
+**Why:** Rebuild only the isolated V12 local functional candidate using the pinned V11 build sources.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:19:09.132590+00:00 · **UTC completion:** 2026-11-07T03:19:09.170577+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d164bc086cd84ca691495b739a7eca36/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 960f2fc7a25c44a8872ac2dba1cd0bb9</summary>
+
+**Why:** Read-only hash check for current W package, helper layer, and frozen T01-SF1 reference used by the isolated witness candidate
+
+**Command:**
+
+~~~sh
+shasum -a 256 evidence/qualification/current-output-w-functional-42305368965/download-v1/worker.zip evidence/qualification/current-output-w-functional-42305368965/download-v1/telemetry-layer.zip evidence/references/auxiliary/T01-SF1.json evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:19:15.180180+00:00 · **UTC completion:** 2026-11-07T03:19:15.292745+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/960f2fc7a25c44a8872ac2dba1cd0bb9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 98c7fc68b0be4c48b4c5e12baa93f071</summary>
+
+**Why:** Run complete inactive V12 candidate unit tests, including actual pinned V5 writer-plan output through high-memory projection.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:19:15.235138+00:00 · **UTC completion:** 2026-11-07T03:19:15.656740+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v12', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/98c7fc68b0be4c48b4c5e12baa93f071/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a6af0e51b73a43a2a92f8f37f385d649</summary>
+
+**Why:** Validate bounded W source closure inputs by streaming exact source54 and hosted handoff archives; no archive writes
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py --check-only
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:20:20.814604+00:00 · **UTC completion:** 2026-11-07T03:20:22.540069+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a6af0e51b73a43a2a92f8f37f385d649/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f85e8c7669be4442afea40341313accc</summary>
+
+**Why:** Replace only the isolated V12 draft after correcting the actual-writer comparison to normalize its exact build-bound identity fields.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:20:53.502163+00:00 · **UTC completion:** 2026-11-07T03:20:53.531709+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f85e8c7669be4442afea40341313accc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · be20e9d63fd0433ba15b21527866f520</summary>
+
+**Why:** Rebuild isolated V12 candidate after fixing its actual V5 writer regression.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:21:00.437228+00:00 · **UTC completion:** 2026-11-07T03:21:00.476406+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/be20e9d63fd0433ba15b21527866f520/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · bca491441b4541649d1ef60a896dfde3</summary>
+
+**Why:** Run the complete inactive V12 candidate suite including actual V5 writer-plan derivation and exact identity normalization.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:21:05.684853+00:00 · **UTC completion:** 2026-11-07T03:21:06.099518+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v12', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bca491441b4541649d1ef60a896dfde3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8a1d260f85694eaabc5ca258330bde2d</summary>
+
+**Why:** Recheck local W source closure after excluding redundant full handoff archive and bootstrap blob from package members
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py --check-only
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:21:08.656780+00:00 · **UTC completion:** 2026-11-07T03:21:10.265914+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8a1d260f85694eaabc5ca258330bde2d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 37ccddb79cc14e33b786acab9ddc7428</summary>
+
+**Why:** Replace only the inactive V12 draft after moving static-plan equality into preflight where the unbuilt base plan is available.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:22:04.152653+00:00 · **UTC completion:** 2026-11-07T03:22:04.180840+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/37ccddb79cc14e33b786acab9ddc7428/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4ee2b7e104af4642b9a57fb30bf28983</summary>
+
+**Why:** Rebuild the isolated V12 candidate after the static-plan preflight comparison adjustment.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:22:10.355095+00:00 · **UTC completion:** 2026-11-07T03:22:10.394759+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4ee2b7e104af4642b9a57fb30bf28983/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fcfb944326da4c3ea1f14bf2a1e82fa7</summary>
+
+**Why:** Read-only size confirmation for the frozen independent T01-SF1 reference used by the witness contract
+
+**Command:**
+
+~~~sh
+wc -c evidence/references/auxiliary/T01-SF1.json evidence/qualification/current-output-w-functional-42305368965/download-v1/build-manifest.json evidence/qualification/current-output-w-functional-42305368965/download-v1/worker.zip evidence/qualification/current-output-w-functional-42305368965/download-v1/telemetry-layer.zip
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:22:14.259760+00:00 · **UTC completion:** 2026-11-07T03:22:14.264526+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fcfb944326da4c3ea1f14bf2a1e82fa7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 88de910012fe4aad84f6fb8bf4a5479b</summary>
+
+**Why:** Run the complete inactive V12 suite including actual pinned V5 writer reconstruction and projection.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:22:15.743278+00:00 · **UTC completion:** 2026-11-07T03:22:16.249881+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v12', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/88de910012fe4aad84f6fb8bf4a5479b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9a1ae2c963fb4ab79820a1667776bd71</summary>
+
+**Why:** Replace only the inactive V12 candidate after fixing field-specific image normalization in the actual writer regression.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:27:50.090374+00:00 · **UTC completion:** 2026-11-07T03:27:50.116273+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a1ae2c963fb4ab79820a1667776bd71/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ebfff7f7218c43e4be52643431e69eb7</summary>
+
+**Why:** Rebuild inactive V12 candidate after the field-aware writer-regression correction.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:27:57.865492+00:00 · **UTC completion:** 2026-11-07T03:27:57.904683+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ebfff7f7218c43e4be52643431e69eb7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 48db70dc547e41969020ad7df3e7b66e</summary>
+
+**Why:** Run final complete inactive V12 candidate tests, including the actual V5 fixture writer replay and high-memory projection.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:28:05.918282+00:00 · **UTC completion:** 2026-11-07T03:28:06.404433+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v12', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/48db70dc547e41969020ad7df3e7b66e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cad5830844d1488e962d020eeaf46baf</summary>
+
+**Why:** Derive the exact local T01 SF1 request plan from frozen config, current W package, full SF1 input and independent reference; no worker is launched
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/prepare_t01_plan.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:28:25.725510+00:00 · **UTC completion:** 2026-11-07T03:28:26.580055+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cad5830844d1488e962d020eeaf46baf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5abefa9033944a58800f83d43686c09c</summary>
+
+**Why:** Replace only the inactive V12 draft after fixing source freeze identity normalization in the actual writer comparison.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; import shutil; p=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); e=Path('"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"').resolve(); assert p==e and p.is_dir() and p.parent==Path('"'"'Q/output-w-high-memory-functional-v1'"'"').resolve(); shutil.rmtree(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:28:40.541910+00:00 · **UTC completion:** 2026-11-07T03:28:40.568253+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5abefa9033944a58800f83d43686c09c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 614befdf6a5840c0b35316b4cc86e87a</summary>
+
+**Why:** Rebuild the isolated V12 high-memory functional candidate after normalizing distinct source manifest and source freeze fields.
+
+**Command:**
+
+~~~sh
+python Q/output-w-high-memory-functional-v1/build_v12_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:28:45.389453+00:00 · **UTC completion:** 2026-11-07T03:28:45.426146+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/614befdf6a5840c0b35316b4cc86e87a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3158e0d43d18420fa681a886faad1d5a</summary>
+
+**Why:** Run the complete inactive V12 candidate suite after the actual V5 writer projection fix.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v12 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:28:50.249519+00:00 · **UTC completion:** 2026-11-07T03:28:50.725935+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3158e0d43d18420fa681a886faad1d5a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d53054819e1f41c4a264b745cdbbbacb</summary>
+
+**Why:** Read-only pinning of reusable AL2023 loopback harness and local helper protocol source before deriving the isolated T01 runner
+
+**Command:**
+
+~~~sh
+shasum -a 256 evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_container.py python/exporter_memory_fixture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:28:58.882346+00:00 · **UTC completion:** 2026-11-07T03:28:58.916848+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d53054819e1f41c4a264b745cdbbbacb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c79a0b8237c94b16a146bd4fce13ff22</summary>
+
+**Why:** Syntax-check inert W source-closure and content-addressed build-cache preservation candidates
+
+**Command:**
+
+~~~sh
+python3 -B -m py_compile Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py Q/output-role-current-generation-v1/source-closure-v1/audit_w_source_closure_v1.py Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:30:52.752969+00:00 · **UTC completion:** 2026-11-07T03:30:52.793857+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c79a0b8237c94b16a146bd4fce13ff22/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 56bc554422084484a89c15525b9b74fe</summary>
+
+**Why:** Locally verify the two pinned build-cache files without AWS calls
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:30:56.526110+00:00 · **UTC completion:** 2026-11-07T03:30:56.664622+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/56bc554422084484a89c15525b9b74fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 93f3e90ffaef44b492179054d7f14040</summary>
+
+**Why:** Remove only the transient Python bytecode directory generated by the syntax check of these candidate scripts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import shutil; shutil.rmtree("Q/output-role-current-generation-v1/source-closure-v1/__pycache__", ignore_errors=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:31:18.154083+00:00 · **UTC completion:** 2026-11-07T03:31:18.180775+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/93f3e90ffaef44b492179054d7f14040/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dfcbc085fc5e4aa090a4bdce54f42cbd</summary>
+
+**Why:** Publish root-reviewed high-memory W local qualification metadata and manual workflow, preserving frozen V12 and prior workflow; fix stale V11 TLS-helper reference in explicit R2 before any CI launch.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,subprocess,shutil
+from datetime import datetime,timezone
+root=Path.cwd(); draft=root/'"'"'Q/output-w-high-memory-functional-v1/candidate-v12'"'"'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(draft/'"'"'qualification_driver_v1.py'"'"')=='"'"'22c690758ab8ae61bcb883ec6a4323a0e25e5ed56d1d9c837cb6cd5699f31235'"'"'
+assert sha(draft/'"'"'workflow-candidate-v1.yml'"'"')=='"'"'9a468f4d3319a395a81614911938e39ad80892a88d069ccf40f0c2085ea4c08e'"'"'
+assert sha(draft/'"'"'qualification-inputs-v1.json'"'"')=='"'"'acaf9f5269298de46a1f1a81ec1faddef94cdd8a212c5cac4afde994e89e07c2'"'"'
+r2=root/'"'"'Q/output-w-high-memory-functional-v1/candidate-v12-r2'"'"';r2.mkdir(exist_ok=False)
+for p in draft.iterdir():
+ if p.is_file():shutil.copy2(p,r2/p.name)
+c=json.loads((r2/'"'"'qualification-inputs-v1.json'"'"').read_text())
+assert c['"'"'tls_helper_ref'"'"']['"'"'path'"'"']=='"'"'evidence/qualification/current-output-w-registered-qualification-v11/tls_fixture_v1.py'"'"'
+c['"'"'tls_helper_ref'"'"']=dict(c['"'"'candidate_refs'"'"']['"'"'tls_helper'"'"'])
+(r2/'"'"'qualification-inputs-v1.json'"'"').write_text(json.dumps(c,sort_keys=True,indent=2)+'"'"'\n'"'"')
+dest=root/'"'"'evidence/qualification/current-output-w-registered-qualification-v12'"'"';dest.mkdir(exist_ok=False)
+for p in r2.iterdir():
+ if p.is_file():shutil.copy2(p,dest/p.name)
+repo=Path(subprocess.check_output(['"'"'git'"'"','"'"'rev-parse'"'"','"'"'--show-toplevel'"'"'],text=True).strip())
+workflow=repo/'"'"'.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml'"'"'
+history=r2/'"'"'history'"'"';history.mkdir();shutil.copy2(workflow,history/('"'"'workflow-before-'"'"'+sha(workflow)+'"'"'.yml'"'"'))
+shutil.copy2(dest/'"'"'workflow-candidate-v1.yml'"'"',workflow)
+for ref in c['"'"'candidate_refs'"'"'].values():
+ p=root/ref['"'"'path'"'"'];assert p.stat().st_size==ref['"'"'bytes'"'"'] and sha(p)==ref['"'"'sha256'"'"'],ref['"'"'path'"'"']
+for ref in (c['"'"'tls_helper_ref'"'"'],c['"'"'source_build_contract_ref'"'"'],c['"'"'source_build_review_ref'"'"'],c['"'"'fixture_runner_base_ref'"'"'],c['"'"'runtime_stager_ref'"'"'],c['"'"'overlay_manifest_ref'"'"'],c['"'"'workload_catalog_ref'"'"']):
+ p=root/ref['"'"'path'"'"'];assert p.stat().st_size==ref['"'"'bytes'"'"'] and sha(p)==ref['"'"'sha256'"'"'],ref['"'"'path'"'"']
+review=json.loads((root/'"'"'evidence/qualification/current-output-w-registered-qualification-v11/root-review-v1.json'"'"').read_text())
+review.update(schema='"'"'current-output-w-high-memory-qualification-root-review-v1'"'"',status='"'"'ROOT_REVIEWED_W_HIGH_MEMORY_LOCAL_FUNCTIONAL_QUALIFICATION_ONLY'"'"',created_utc=datetime.now(timezone.utc).isoformat(),contract_sha256=sha(dest/'"'"'qualification-inputs-v1.json'"'"'),driver_sha256=sha(dest/'"'"'qualification_driver_v1.py'"'"'),workflow_sha256=sha(workflow),candidate_files=sorted(c['"'"'candidate_refs'"'"'].values(),key=lambda x:x['"'"'path'"'"']),fixture_matrix_sha256=c['"'"'fixture_matrix_sha256'"'"'],matrix_positive_cases=6,matrix_negative_cases=5,memory_mb=10240,local_container_memory_limit_bytes=2147483648,simulated_lambda_memory_mb=10240,resource_envelope_claim=False,lambda_memory_qualification=False,performance_claim=False,native_rebuild=False,lambda_invoked=False,aws_called=False,deployment=False)
+review['"'"'review_basis'"'"']='"'"'Root inspected V11-to-V12 driver diff, exact workflow/contract and 23-test result; corrected stale V11 TLS helper path in a preserved R2 draft before publication.'"'"'
+review['"'"'local_test_terminal_ref'"'"']={'"'"'path'"'"':'"'"'evidence/actions/3158e0d43d18420fa681a886faad1d5a/terminal.json'"'"','"'"'sha256'"'"':sha(root/'"'"'evidence/actions/3158e0d43d18420fa681a886faad1d5a/terminal.json'"'"')}
+p=dest/'"'"'root-review-v1.json'"'"'
+with p.open('"'"'x'"'"') as f:json.dump(review,f,sort_keys=True,indent=2);f.write('"'"'\n'"'"')
+print(json.dumps({'"'"'registered'"'"':str(dest.relative_to(root)),'"'"'contract_sha256'"'"':sha(dest/'"'"'qualification-inputs-v1.json'"'"'),'"'"'root_review_sha256'"'"':sha(p),'"'"'workflow_sha256'"'"':sha(workflow),'"'"'workflow_dispatch_performed'"'"':False,'"'"'native_source_changed'"'"':False}))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:32:02.648235+00:00 · **UTC completion:** 2026-11-07T03:32:02.715401+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dfcbc085fc5e4aa090a4bdce54f42cbd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 335b42e97ea944d88c38dc1f2e4f837c</summary>
+
+**Why:** Syntax-check bounded source-closure preparation, independent streaming audit, and root-gated S3 preservation recipe without writing bytecode
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; files=["Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/audit_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py"]; [compile(Path(p).read_text(),p,"exec") for p in files]; print("syntax_ok",len(files))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:32:10.365514+00:00 · **UTC completion:** 2026-11-07T03:32:10.398906+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/335b42e97ea944d88c38dc1f2e4f837c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9d2db6a7aebd4f23bbcf2cf6239ee92c</summary>
+
+**Why:** Confirm execute mode refuses without object and root review hash before any credential or network use
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:32:22.548243+00:00 · **UTC completion:** 2026-11-07T03:32:22.590757+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py', '--execute']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9d2db6a7aebd4f23bbcf2cf6239ee92c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5851e55b17a74a578e5e3280758a849b</summary>
+
+**Why:** Clarify newly prepared V12 review provenance before any CI dispatch: preserve its first draft, remove inherited V11 test attribution and state exact high-memory simulated scope.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import json,hashlib,shutil
+root=Path.cwd();p=root/'"'"'evidence/qualification/current-output-w-registered-qualification-v12/root-review-v1.json'"'"';raw=p.read_bytes();old=hashlib.sha256(raw).hexdigest()
+hist=root/'"'"'Q/output-w-high-memory-functional-v1/candidate-v12-r2/history'"'"'/('"'"'review-before-'"'"'+old+'"'"'.json'"'"');hist.write_bytes(raw)
+r=json.loads(raw);r.pop('"'"'root_test_action'"'"',None);r['"'"'supersedes_review_sha256'"'"']=old;r['"'"'review_revision'"'"']=2
+r['"'"'review_scope'"'"']='"'"'Six original positive W case semantics projected to the exact 10,240 MB catalog cells, plus five unchanged negative mutations. Same prebuilt worker/helper, verified TLS, Runtime/Extension Next barriers, and 2 GiB local container limit. The Lambda memory setting is simulated. No native rebuild, AWS/Lambda invocation, 10 GiB resource-envelope or scientific-performance claim.'"'"'
+r['"'"'reviewed_test_action'"'"']='"'"'3158e0d43d18420fa681a886faad1d5a'"'"'
+r['"'"'prior_low_memory_review_ref'"'"']={'"'"'path'"'"':'"'"'evidence/qualification/current-output-w-registered-qualification-v11/root-review-v1.json'"'"','"'"'sha256'"'"':hashlib.sha256((root/'"'"'evidence/qualification/current-output-w-registered-qualification-v11/root-review-v1.json'"'"').read_bytes()).hexdigest()}
+tmp=p.with_name('"'"'.root-review-revision2.tmp'"'"');tmp.write_text(json.dumps(r,sort_keys=True,indent=2)+'"'"'\n'"'"');tmp.replace(p)
+print('"'"'Clean high-memory review SHA'"'"',hashlib.sha256(p.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:33:51.013722+00:00 · **UTC completion:** 2026-11-07T03:33:51.045359+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5851e55b17a74a578e5e3280758a849b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7806987bd22646db8b4081cfe0c9f528</summary>
+
+**Why:** Run the 23 high-memory W harness regressions against the actual registered V12 files after the corrected TLS helper reference, before committing or launching CI.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/current-output-w-registered-qualification-v12 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:33:58.102355+00:00 · **UTC completion:** 2026-11-07T03:33:58.555374+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7806987bd22646db8b4081cfe0c9f528/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 43c9cf329d3f479caceee8c0f6ed3855</summary>
+
+**Why:** Syntax-check the candidate S3 preservation recipe and local small-index retention helper without generating bytecode
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; files=["Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/audit_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py","Q/output-role-current-generation-v1/source-closure-v1/retain_handoff_index_v1.py"]; [compile(Path(p).read_text(),p,"exec") for p in files]; print("syntax_ok",len(files))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:34:39.090372+00:00 · **UTC completion:** 2026-11-07T03:34:39.125601+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/43c9cf329d3f479caceee8c0f6ed3855/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 06aeea2b391945c8b10b141b09458e6c</summary>
+
+**Why:** Retain the small 84-row handoff index and exact W source manifest with full member verification before any later cache eviction
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/retain_handoff_index_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:34:46.349605+00:00 · **UTC completion:** 2026-11-07T03:34:46.450577+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/output-role-current-generation-v1/source-closure-v1/retain_handoff_index_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/06aeea2b391945c8b10b141b09458e6c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c0353bb07a6d468fa444b32528be7586</summary>
+
+**Why:** Retain the small 84-row handoff index and exact W source manifest with full member verification before any later cache eviction
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/retain_handoff_index_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:35:10.952658+00:00 · **UTC completion:** 2026-11-07T03:35:11.433744+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c0353bb07a6d468fa444b32528be7586/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 65f983c997d04dd7a12b5f5527d7e90a</summary>
+
+**Why:** Read-only pin of the approved actual W bootstrap container harness before deriving an isolated T01-only candidate
+
+**Command:**
+
+~~~sh
+python3 -c 'import hashlib,pathlib; p=pathlib.Path("Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_container.py"); b=p.read_bytes(); print(len(b),hashlib.sha256(b).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:35:33.268708+00:00 · **UTC completion:** 2026-11-07T03:35:33.302160+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import hashlib,pathlib; p=pathlib.Path(\"Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_container.py\"); b=p.read_bytes(); print(len(b),hashlib.sha256(b).hexdigest())']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/65f983c997d04dd7a12b5f5527d7e90a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a18443191f5d42fe8caafaa9cb7804b5</summary>
+
+**Why:** Read-only pin of the approved actual W bootstrap container harness before deriving an isolated T01-only candidate
+
+**Command:**
+
+~~~sh
+python3 -c 'import hashlib,pathlib; p=pathlib.Path("evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/full_bootstrap_container.py"); b=p.read_bytes(); print(len(b),hashlib.sha256(b).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:35:39.842179+00:00 · **UTC completion:** 2026-11-07T03:35:39.867955+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a18443191f5d42fe8caafaa9cb7804b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0c3e8e44fea34b21b49ee6eaf19637e4</summary>
+
+**Why:** Derive a T01-specific candidate harness from the pinned current W bootstrap fixture with exact mode, full-SF1 digest, and TLS trust anchors; no worker execution
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/derive_container_t01.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:35:55.583097+00:00 · **UTC completion:** 2026-11-07T03:35:55.616562+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/current-t01-bootstrap-witness-v1/derive_container_t01.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0c3e8e44fea34b21b49ee6eaf19637e4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2684bab313df4fb08007732743e56e8d</summary>
+
+**Why:** Re-run bounded exact-anchor derivation after correcting a candidate-only transform anchor; no worker execution
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/derive_container_t01.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:36:15.050679+00:00 · **UTC completion:** 2026-11-07T03:36:15.075878+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2684bab313df4fb08007732743e56e8d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 303c4fc53a174c56b377c25a003bc7e2</summary>
+
+**Why:** Syntax-check all versioned W source closure and preservation scripts without bytecode output
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; files=["Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/audit_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py","Q/output-role-current-generation-v1/source-closure-v1/retain_handoff_index_v1.py"]; [compile(Path(p).read_text(),p,"exec") for p in files]; print("syntax_ok",len(files))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:36:15.381129+00:00 · **UTC completion:** 2026-11-07T03:36:15.411914+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/303c4fc53a174c56b377c25a003bc7e2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8151dc8d3b954451a1c759e97eaaea72</summary>
+
+**Why:** Verify exactly the two pinned local cache files with no AWS SDK import, secret read, or network call
+
+**Command:**
+
+~~~sh
+python3 -B Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:36:22.748762+00:00 · **UTC completion:** 2026-11-07T03:36:22.881767+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8151dc8d3b954451a1c759e97eaaea72/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 45c1366cec4d43b7a3606e6dcbddf17e</summary>
+
+**Why:** Syntax-check the exact derived T01 harness candidate without running it or reading the input payload
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import ast,pathlib; p=pathlib.Path("Q/current-t01-bootstrap-witness-v1/bootstrap_t01_container_v1.py"); ast.parse(p.read_text()); print("syntax_ok",p.stat().st_size)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:36:25.420712+00:00 · **UTC completion:** 2026-11-07T03:36:25.447736+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/45c1366cec4d43b7a3606e6dcbddf17e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 785ae4adb68d4a678b3594c5ced4dbe7</summary>
+
+**Why:** Final syntax check of all local W source-closure and cache-preservation candidates without bytecode output
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; files=["Q/output-role-current-generation-v1/source-closure-v1/prepare_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/audit_w_source_closure_v1.py","Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py","Q/output-role-current-generation-v1/source-closure-v1/retain_handoff_index_v1.py"]; [compile(Path(p).read_text(),p,"exec") for p in files]; print("syntax_ok",len(files))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:37:19.591748+00:00 · **UTC completion:** 2026-11-07T03:37:19.620063+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/785ae4adb68d4a678b3594c5ced4dbe7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ce64f5867024456c8ada8be64d1b099c</summary>
+
+**Why:** Commit and push only reviewed registered V12 local qualification files and manual workflow after actual23-test pass; native Lambda worker source and all unrelated changes remain outside this commit.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import subprocess,re,json,hashlib
+root=Path.cwd();repo=Path(subprocess.check_output(['"'"'git'"'"','"'"'rev-parse'"'"','"'"'--show-toplevel'"'"'],text=True).strip())
+assert subprocess.check_output(['"'"'git'"'"','"'"'branch'"'"','"'"'--show-current'"'"'],text=True).strip()=='"'"'codex/lambda-granular-v3-r10'"'"'
+assert not subprocess.check_output(['"'"'git'"'"','"'"'diff'"'"','"'"'--cached'"'"','"'"'--name-only'"'"'],text=True).strip()
+p=root/'"'"'evidence/qualification/current-output-w-registered-qualification-v12'"'"'
+files=sorted(x for x in p.iterdir() if x.is_file() and x.suffix in ('"'"'.py'"'"','"'"'.json'"'"','"'"'.yml'"'"','"'"'.md'"'"'))
+files.append(repo/'"'"'.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml'"'"')
+for f in files:
+ raw=f.read_bytes();assert not re.search(rb'"'"'(?:AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xoxb-[A-Za-z0-9-]{20,}|sk-[A-Za-z0-9]{30,})'"'"',raw),str(f)
+subprocess.run(['"'"'git'"'"','"'"'add'"'"','"'"'-f'"'"','"'"'--'"'"',*[str(f) for f in files]],check=True)
+subprocess.run(['"'"'git'"'"','"'"'-c'"'"','"'"'core.editor=true'"'"','"'"'commit'"'"','"'"'-m'"'"','"'"'Qualify existing W worker at high-memory configuration locally'"'"'],check=True)
+subprocess.run(['"'"'git'"'"','"'"'push'"'"','"'"'origin'"'"','"'"'codex/lambda-granular-v3-r10'"'"'],check=True)
+print('"'"'Published head'"'"',subprocess.check_output(['"'"'git'"'"','"'"'rev-parse'"'"','"'"'HEAD'"'"'],text=True).strip())
+print('"'"'Review SHA'"'"',hashlib.sha256((p/'"'"'root-review-v1.json'"'"').read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:37:54.180963+00:00 · **UTC completion:** 2026-11-07T03:37:56.776235+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ce64f5867024456c8ada8be64d1b099c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2aa0aaff638b4dc093b56774838a6c31</summary>
+
+**Why:** Derive a T01 request plan with a unique local Runtime API request id from current frozen catalog inputs; no query or worker launch
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/prepare_t01_plan.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:39:38.346940+00:00 · **UTC completion:** 2026-11-07T03:39:39.341282+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2aa0aaff638b4dc093b56774838a6c31/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 8c8eedc2e6454ac08e60831f8a3ee6e6</summary>
+
+**Why:** Root review exact two-object build-cache preservation code and local identities; issue bounded S3-only review with actual uploader bytes, no deletion/deployment/query authority.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import importlib.util,hashlib,json,base64
+from datetime import datetime,timezone
+root=Path.cwd();p=root/'"'"'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py'"'"';raw=p.read_bytes()
+assert hashlib.sha256(raw).hexdigest()=='"'"'aff06ba3ecb45fcec4f30d7d64700aaadc0976bd6e0095e75b9919d5e80d73db'"'"'
+s=importlib.util.spec_from_file_location('"'"'preserve_cache'"'"',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+local=m.local_verify()
+rows=[{'"'"'object_id'"'"':k,'"'"'path'"'"':v['"'"'path'"'"'],'"'"'bytes'"'"':v['"'"'bytes'"'"'],'"'"'sha256'"'"':v['"'"'sha256'"'"'],'"'"'classification'"'"':v['"'"'classification'"'"'],'"'"'key'"'"':f"{m.KEY_PREFIX}{v['"'"'sha256'"'"']}/{Path(v['"'"'path'"'"']).name}"} for k,v in m.OBJECTS.items()]
+review={'"'"'schema'"'"':'"'"'root-w-build-cache-preservation-review-v1'"'"','"'"'status'"'"':'"'"'ROOT_APPROVED_W_BUILD_CACHE_PRESERVATION_ONLY'"'"','"'"'campaign_id'"'"':m.CAMPAIGN_ID,'"'"'uploader_ref'"'"':{'"'"'path'"'"':p.relative_to(root).as_posix(),'"'"'bytes'"'"':len(raw),'"'"'sha256'"'"':hashlib.sha256(raw).hexdigest()},'"'"'uploader_bytes_b64'"'"':base64.b64encode(raw).decode(),'"'"'profile'"'"':m.PROFILE,'"'"'account'"'"':m.ACCOUNT,'"'"'principal_arn'"'"':m.ARN,'"'"'region'"'"':m.REGION,'"'"'bucket'"'"':m.BUCKET,'"'"'key_prefix'"'"':m.KEY_PREFIX,'"'"'objects'"'"':rows,'"'"'approved_object_ids'"'"':sorted(m.OBJECTS),'"'"'max_put_attempts_per_object'"'"':1,'"'"'max_complete_get_attempts_per_object'"'"':1,'"'"'max_head_attempts_per_object'"'"':2,'"'"'sdk_total_max_attempts'"'"':1,'"'"'hard_timeout_seconds'"'"':1800,'"'"'stream_chunk_bytes'"'"':1048576,'"'"'local_deletion_authorized'"'"':False,'"'"'lambda_invoked'"'"':False,'"'"'deployment_authorized'"'"':False,'"'"'qualification_issued'"'"':False,'"'"'campaign_admission'"'"':False,'"'"'reserve_access'"'"':False,'"'"'reviewed_by'"'"':'"'"'root'"'"','"'"'created_utc'"'"':datetime.now(timezone.utc).isoformat(),'"'"'review_scope'"'"':'"'"'Preserve only these two newly downloaded build cache representations. Full returned body SHA256/length is mandatory before any later, separately recorded local-cache eviction. The proof must retain returned GET ETag/version; no benchmark qualification or completeness is inferred.'"'"'}
+out=root/m.REVIEW_REL
+with out.open('"'"'x'"'"') as f:json.dump(review,f,sort_keys=True,indent=2);f.write('"'"'\n'"'"')
+m.PROGRESS.mkdir(exist_ok=True)
+print('"'"'Review SHA'"'"',hashlib.sha256(out.read_bytes()).hexdigest())
+print(json.dumps(local))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:39:50.714595+00:00 · **UTC completion:** 2026-11-07T03:39:50.751294+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-c', 'from pathlib import Path\\nimport importlib.util,hashlib,json,base64\\nfrom datetime import datetime,timezone\\nroot=Path.cwd();p=root/\\'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py\\';raw=p.read_bytes()\\nassert hashlib.sha256(raw).hexdigest()==\\'aff06ba3ecb45fcec4f30d7d64700aaadc0976bd6e0095e75b9919d5e80d73db\\'\\ns=importlib.util.spec_from_file_location(\\'preserve_cache\\',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\\nlocal=m.local_verify()\\nrows=[{\\'object_id\\':k,\\'path\\':v[\\'path\\'],\\'bytes\\':v[\\'bytes\\'],\\'sha256\\':v[\\'sha256\\'],\\'classification\\':v[\\'classification\\'],\\'key\\':f\"{m.KEY_PREFIX}{v[\\'sha256\\']}/{Path(v[\\'path\\']).name}\"} for k,v in m.OBJECTS.items()]\\nreview={\\'schema\\':\\'root-w-build-cache-preservation-review-v1\\',\\'status\\':\\'ROOT_APPROVED_W_BUILD_CACHE_PRESERVATION_ONLY\\',\\'campaign_id\\':m.CAMPAIGN_ID,\\'uploader_ref\\':{\\'path\\':p.relative_to(root).as_posix(),\\'bytes\\':len(raw),\\'sha256\\':hashlib.sha256(raw).hexdigest()},\\'uploader_bytes_b64\\':base64.b64encode(raw).decode(),\\'profile\\':m.PROFILE,\\'account\\':m.ACCOUNT,\\'principal_arn\\':m.ARN,\\'region\\':m.REGION,\\'bucket\\':m.BUCKET,\\'key_prefix\\':m.KEY_PREFIX,\\'objects\\':rows,\\'approved_object_ids\\':sorted(m.OBJECTS),\\'max_put_attempts_per_object\\':1,\\'max_complete_get_attempts_per_object\\':1,\\'max_head_attempts_per_object\\':2,\\'sdk_total_max_attempts\\':1,\\'hard_timeout_seconds\\':1800,\\'stream_chunk_bytes\\':1048576,\\'local_deletion_authorized\\':False,\\'lambda_invoked\\':False,\\'deployment_authorized\\':False,\\'qualification_issued\\':False,\\'campaign_admission\\':False,\\'reserve_access\\':False,\\'reviewed_by\\':\\'root\\',\\'created_utc\\':datetime.now(timezone.utc).isoformat(),\\'review_scope\\':\\'Preserve only these two newly downloaded build cache representations. Full returned body SHA256/length is mandatory before any later, separately recorded local-cache eviction. The proof must retain returned GET ETag/version; no benchmark qualification or completeness is inferred.\\'}\\nout=root/m.REVIEW_REL\\nwith out.open(\\'x\\') as f:json.dump(review,f,sort_keys=True,indent=2);f.write(\\'\\\\n\\')\\nm.PROGRESS.mkdir(exist_ok=True)\\nprint(\\'Review SHA\\',hashlib.sha256(out.read_bytes()).hexdigest())\\nprint(json.dumps(local))\\n']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8c8eedc2e6454ac08e60831f8a3ee6e6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f2c8837334534fc7a4133e66bd00e021</summary>
+
+**Why:** Create the isolated Q-only directory for the bounded platform-read recovery candidate.
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path; p=Path('"'"'Q/platform-bounded-read-recovery-v1'"'"'); p.mkdir(parents=True,exist_ok=True); assert p.is_dir() and not p.is_symlink()'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:41:03.291800+00:00 · **UTC completion:** 2026-11-07T03:41:03.314024+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f2c8837334534fc7a4133e66bd00e021/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6716d5e1a90e4b9692e04744351108fd</summary>
+
+**Why:** Review frozen tightened two-object preservation candidate and issue exact S3-only scope after source-hash mismatch refusal; preserve code bytes, permit no local deletion or Lambda action.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import importlib.util,hashlib,json,base64
+from datetime import datetime,timezone
+root=Path.cwd();p=root/'"'"'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py'"'"';raw=p.read_bytes()
+assert hashlib.sha256(raw).hexdigest()=='"'"'1a82d99b516a2a19d422ca2968df73c41cef174f38eb1f53619d876ad3b7c415'"'"'
+s=importlib.util.spec_from_file_location('"'"'preserve_cache'"'"',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);local=m.local_verify()
+rows=[{'"'"'object_id'"'"':k,'"'"'path'"'"':v['"'"'path'"'"'],'"'"'bytes'"'"':v['"'"'bytes'"'"'],'"'"'sha256'"'"':v['"'"'sha256'"'"'],'"'"'classification'"'"':v['"'"'classification'"'"'],'"'"'object_name'"'"':Path(v['"'"'path'"'"']).name,'"'"'key'"'"':f"{m.KEY_PREFIX}{v['"'"'sha256'"'"']}/{Path(v['"'"'path'"'"']).name}"} for k,v in m.OBJECTS.items()]
+r={'"'"'schema'"'"':'"'"'root-w-build-cache-preservation-review-v1'"'"','"'"'schema_version'"'"':1,'"'"'status'"'"':'"'"'ROOT_APPROVED_W_BUILD_CACHE_PRESERVATION_ONLY'"'"','"'"'campaign_id'"'"':m.CAMPAIGN_ID,'"'"'uploader_ref'"'"':{'"'"'path'"'"':p.relative_to(root).as_posix(),'"'"'bytes'"'"':len(raw),'"'"'sha256'"'"':hashlib.sha256(raw).hexdigest()},'"'"'uploader_bytes_b64'"'"':base64.b64encode(raw).decode(),'"'"'profile'"'"':m.PROFILE,'"'"'account'"'"':m.ACCOUNT,'"'"'principal_arn'"'"':m.ARN,'"'"'region'"'"':m.REGION,'"'"'bucket'"'"':m.BUCKET,'"'"'expected_bucket_owner'"'"':m.ACCOUNT,'"'"'key_prefix'"'"':m.KEY_PREFIX,'"'"'objects'"'"':rows,'"'"'approved_object_ids'"'"':sorted(m.OBJECTS),'"'"'max_object_count'"'"':2,'"'"'max_object_bytes'"'"':180*1024**2,'"'"'max_put_attempts_per_object'"'"':1,'"'"'max_complete_get_attempts_per_object'"'"':1,'"'"'max_head_attempts_per_object'"'"':2,'"'"'sdk_total_max_attempts'"'"':1,'"'"'hard_timeout_seconds'"'"':1800,'"'"'stream_chunk_bytes'"'"':1048576,'"'"'local_deletion_authorized'"'"':False,'"'"'lambda_invoked'"'"':False,'"'"'deployment_authorized'"'"':False,'"'"'qualification_issued'"'"':False,'"'"'campaign_admission'"'"':False,'"'"'reserve_access'"'"':False,'"'"'reviewed_by'"'"':'"'"'root'"'"','"'"'created_utc'"'"':datetime.now(timezone.utc).isoformat(),'"'"'review_scope'"'"':'"'"'Preserve only two newly downloaded build-cache representations. Full returned body SHA256/length and returned GET ETag/version are mandatory before any separately recorded local cache eviction. No benchmark qualification is inferred.'"'"'}
+out=root/m.REVIEW_REL
+with out.open('"'"'x'"'"') as f:json.dump(r,f,sort_keys=True,indent=2);f.write('"'"'\n'"'"')
+m.PROGRESS.mkdir(exist_ok=True)
+print('"'"'Root review SHA'"'"',hashlib.sha256(out.read_bytes()).hexdigest());print(json.dumps(local))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:42:11.445947+00:00 · **UTC completion:** 2026-11-07T03:42:11.567917+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6716d5e1a90e4b9692e04744351108fd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4998589a80934d81864b1d531ebfb956</summary>
+
+**Why:** Preserve exact newly downloaded compiled-bootstrap bytes to content-addressed S3 and verify full GET under reviewed one-PUT/one-GET bounds; do not delete local files or invoke Lambda.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python -B -c 'import pathlib,json,hashlib,subprocess,sys,importlib.metadata as md
+pins={'"'"'boto3'"'"':'"'"'1.43.103'"'"','"'"'botocore'"'"':'"'"'1.43.103'"'"','"'"'awscrt'"'"':'"'"'0.36.0'"'"','"'"'jmespath'"'"':'"'"'1.1.0'"'"','"'"'python-dateutil'"'"':'"'"'2.9.0.post0'"'"','"'"'s3transfer'"'"':'"'"'0.19.3'"'"','"'"'six'"'"':'"'"'1.17.0'"'"','"'"'urllib3'"'"':'"'"'2.8.0'"'"'}
+assert all(md.version(k)==v for k,v in pins.items())
+p=pathlib.Path('"'"'Q/output-role-current-generation-v1/source-closure-v1/root-s3-preservation-review-v1.json'"'"');h=hashlib.sha256(p.read_bytes()).hexdigest()
+sys.exit(subprocess.call([sys.executable,'"'"'-B'"'"','"'"'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py'"'"','"'"'--execute'"'"','"'"'--object'"'"',"compiled-bootstrap",'"'"'--root-review-sha256'"'"',h]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:42:40.879780+00:00 · **UTC completion:** 2026-11-07T03:48:42.161803+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python', '-B', '-c', 'import pathlib,json,hashlib,subprocess,sys,importlib.metadata as md\\npins={\\'boto3\\':\\'1.43.103\\',\\'botocore\\':\\'1.43.103\\',\\'awscrt\\':\\'0.36.0\\',\\'jmespath\\':\\'1.1.0\\',\\'python-dateutil\\':\\'2.9.0.post0\\',\\'s3transfer\\':\\'0.19.3\\',\\'six\\':\\'1.17.0\\',\\'urllib3\\':\\'2.8.0\\'}\\nassert all(md.version(k)==v for k,v in pins.items())\\np=pathlib.Path(\\'Q/output-role-current-generation-v1/source-closure-v1/root-s3-preservation-review-v1.json\\');h=hashlib.sha256(p.read_bytes()).hexdigest()\\nsys.exit(subprocess.call([sys.executable,\\'-B\\',\\'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py\\',\\'--execute\\',\\'--object\\',\"compiled-bootstrap\",\\'--root-review-sha256\\',h]))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4998589a80934d81864b1d531ebfb956/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4014231ee74045bb9571fe62acc1fb26</summary>
+
+**Why:** Preserve exact newly downloaded handoff bytes to content-addressed S3 and verify full GET under reviewed one-PUT/one-GET bounds; do not delete local files or invoke Lambda.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python -B -c 'import pathlib,json,hashlib,subprocess,sys,importlib.metadata as md
+pins={'"'"'boto3'"'"':'"'"'1.43.103'"'"','"'"'botocore'"'"':'"'"'1.43.103'"'"','"'"'awscrt'"'"':'"'"'0.36.0'"'"','"'"'jmespath'"'"':'"'"'1.1.0'"'"','"'"'python-dateutil'"'"':'"'"'2.9.0.post0'"'"','"'"'s3transfer'"'"':'"'"'0.19.3'"'"','"'"'six'"'"':'"'"'1.17.0'"'"','"'"'urllib3'"'"':'"'"'2.8.0'"'"'}
+assert all(md.version(k)==v for k,v in pins.items())
+p=pathlib.Path('"'"'Q/output-role-current-generation-v1/source-closure-v1/root-s3-preservation-review-v1.json'"'"');h=hashlib.sha256(p.read_bytes()).hexdigest()
+sys.exit(subprocess.call([sys.executable,'"'"'-B'"'"','"'"'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py'"'"','"'"'--execute'"'"','"'"'--object'"'"',"handoff",'"'"'--root-review-sha256'"'"',h]))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:42:40.880085+00:00 · **UTC completion:** 2026-11-07T03:48:42.427772+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python', '-B', '-c', 'import pathlib,json,hashlib,subprocess,sys,importlib.metadata as md\\npins={\\'boto3\\':\\'1.43.103\\',\\'botocore\\':\\'1.43.103\\',\\'awscrt\\':\\'0.36.0\\',\\'jmespath\\':\\'1.1.0\\',\\'python-dateutil\\':\\'2.9.0.post0\\',\\'s3transfer\\':\\'0.19.3\\',\\'six\\':\\'1.17.0\\',\\'urllib3\\':\\'2.8.0\\'}\\nassert all(md.version(k)==v for k,v in pins.items())\\np=pathlib.Path(\\'Q/output-role-current-generation-v1/source-closure-v1/root-s3-preservation-review-v1.json\\');h=hashlib.sha256(p.read_bytes()).hexdigest()\\nsys.exit(subprocess.call([sys.executable,\\'-B\\',\\'Q/output-role-current-generation-v1/source-closure-v1/preserve_build_cache_objects_v1.py\\',\\'--execute\\',\\'--object\\',\"handoff\",\\'--root-review-sha256\\',h]))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4014231ee74045bb9571fe62acc1fb26/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6c779ecf409a47aaaa0488dc18309405</summary>
+
+**Why:** Verify pushed V12 workflow bytes at exact Git head, dispatch the reviewed native-Linux local functional matrix only, and identify its official run; no rebuild, Lambda or deployment.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+import subprocess,json,base64,hashlib,time
+root=Path.cwd();repo='"'"'Harsh23Kashyap/Odyssey'"'"';head=subprocess.check_output(['"'"'git'"'"','"'"'rev-parse'"'"','"'"'HEAD'"'"'],text=True).strip()
+workflow='"'"'.github/workflows/edinburgh-granular-v3-output-w-qualification-reuse.yml'"'"'
+r=subprocess.run(['"'"'gh'"'"','"'"'api'"'"','"'"'--method'"'"','"'"'GET'"'"',f'"'"'repos/{repo}/contents/{workflow}'"'"','"'"'-f'"'"','"'"'ref='"'"'+head],capture_output=True,text=True,check=True)
+d=json.loads(r.stdout);body=base64.b64decode(d['"'"'content'"'"'])
+assert hashlib.sha256(body).hexdigest()=='"'"'9a468f4d3319a395a81614911938e39ad80892a88d069ccf40f0c2085ea4c08e'"'"'
+review=root/'"'"'evidence/qualification/current-output-w-registered-qualification-v12/root-review-v1.json'"'"';rh=hashlib.sha256(review.read_bytes()).hexdigest()
+payload={'"'"'ref'"'"':'"'"'codex/lambda-granular-v3-r10'"'"','"'"'inputs'"'"':{'"'"'root_review_sha256'"'"':rh}}
+started=time.time()
+subprocess.run(['"'"'gh'"'"','"'"'api'"'"','"'"'--method'"'"','"'"'POST'"'"',f'"'"'repos/{repo}/actions/workflows/409489632/dispatches'"'"','"'"'--input'"'"','"'"'-'"'"'],input=json.dumps(payload),text=True,capture_output=True,check=True)
+print(json.dumps({'"'"'dispatch_acknowledged'"'"':True,'"'"'expected_head_sha'"'"':head,'"'"'root_review_sha256'"'"':rh,'"'"'native_rebuild'"'"':False,'"'"'lambda_invoked'"'"':False}))
+for i in range(5):
+ rr=subprocess.run(['"'"'gh'"'"','"'"'run'"'"','"'"'list'"'"','"'"'--repo'"'"',repo,'"'"'--workflow'"'"',workflow.split('"'"'/'"'"')[-1],'"'"'--branch'"'"','"'"'codex/lambda-granular-v3-r10'"'"','"'"'--event'"'"','"'"'workflow_dispatch'"'"','"'"'--limit'"'"','"'"'5'"'"','"'"'--json'"'"','"'"'databaseId,headSha,status,createdAt,url'"'"'],capture_output=True,text=True,check=True)
+ runs=[x for x in json.loads(rr.stdout) if x['"'"'headSha'"'"']==head]
+ if runs:print(json.dumps({'"'"'matching_runs'"'"':runs}));break
+ time.sleep(2)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:43:05.463951+00:00 · **UTC completion:** 2026-11-07T03:43:17.437403+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c779ecf409a47aaaa0488dc18309405/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dc1d6a82a6d84e538af12b964da50ff3</summary>
+
+**Why:** Copy the exact pinned Python Runtime/Extension mock support module into the isolated T01 candidate fixture payload
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; s=Path("python/exporter_memory_fixture.py"); d=Path("Q/current-t01-bootstrap-witness-v1/exporter_memory_fixture.py"); d.write_bytes(s.read_bytes()); print(d.stat().st_size)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:45:13.479528+00:00 · **UTC completion:** 2026-11-07T03:45:13.502931+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dc1d6a82a6d84e538af12b964da50ff3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 580c1d8d78664cae9bd7c7ca962039d8</summary>
+
+**Why:** Read official V12 native Linux qualification status and exact head after reviewed dispatch; no workflow replay or Lambda action.
+
+**Command:**
+
+~~~sh
+gh run view 42335263135 --repo Harsh23Kashyap/Odyssey --json status,conclusion,headSha,url,jobs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:45:43.162295+00:00 · **UTC completion:** 2026-11-07T03:45:44.529053+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/580c1d8d78664cae9bd7c7ca962039d8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3236cb91a0cd4ece9c769af4dbf12fff</summary>
+
+**Why:** Derive the T01 request plan without retaining a local username path in the hosted workflow payload; no query or worker launch
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/prepare_t01_plan.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:45:51.402186+00:00 · **UTC completion:** 2026-11-07T03:45:52.233875+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3236cb91a0cd4ece9c769af4dbf12fff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d4c2fefc4cd448249858b6a48b400cdf</summary>
+
+**Why:** Validate inactive bounded S3 read-recovery candidate syntax; no AWS or collection.
+
+**Command:**
+
+~~~sh
+python3 -m py_compile Q/platform-bounded-read-recovery-v1/platform_bounded_read_recovery_v1.py Q/platform-bounded-read-recovery-v1/test_platform_bounded_read_recovery_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:52:57.648958+00:00 · **UTC completion:** 2026-11-07T03:52:57.689305+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d4c2fefc4cd448249858b6a48b400cdf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2c9e7ce17d3446e18f03088e84aba9dd</summary>
+
+**Why:** Run local fake-client tests for bounded platform-read recovery; no AWS, collection, or gate writes.
+
+**Command:**
+
+~~~sh
+python3 -m unittest Q.platform-bounded-read-recovery-v1.test_platform_bounded_read_recovery_v1 -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:53:06.054899+00:00 · **UTC completion:** 2026-11-07T03:53:06.144509+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c9e7ce17d3446e18f03088e84aba9dd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f03f695fe38e4655856d69329ee53023</summary>
+
+**Why:** Derive versioned T01 container harness v2 with strict field-by-field full SF1 digest matching; preserve v1 unchanged
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/derive_container_t01.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:53:16.979787+00:00 · **UTC completion:** 2026-11-07T03:53:17.008030+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f03f695fe38e4655856d69329ee53023/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 54e7ea7f4e85422eb7f93ff2dc26682d</summary>
+
+**Why:** Derive a minimized T01 SF1 request plan without local filesystem location or inode metadata; no worker invocation
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/prepare_t01_plan.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:54:49.992885+00:00 · **UTC completion:** 2026-11-07T03:54:50.847462+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/54e7ea7f4e85422eb7f93ff2dc26682d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aa0965de99884f2198ea36824b0116fe</summary>
+
+**Why:** Verify renewed Edinburgh AWS session before continuing authorized campaign work.
+
+**Command:**
+
+~~~sh
+aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 10 --cli-read-timeout 20
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:56:16.104038+00:00 · **UTC completion:** 2026-11-07T03:56:28.586064+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aa0965de99884f2198ea36824b0116fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a41be871484645eab0a02ce4496fe531</summary>
+
+**Why:** Read failed W high-memory qualification logs to identify actual failure without replaying job.
+
+**Command:**
+
+~~~sh
+gh run view 42335263135 --repo Harsh23Kashyap/Odyssey --log-failed
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:56:53.374144+00:00 · **UTC completion:** 2026-11-07T03:56:56.532680+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a41be871484645eab0a02ce4496fe531/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bf602cf5dd6641bdbc0c50db7c329156</summary>
+
+**Why:** Issue exact root review for bounded read-only stress platform recovery after complete source inspection.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import sys,json,importlib.util,hashlib
+from pathlib import Path
+r=Path.cwd()
+p=r/'"'"'Q/platform-bounded-read-recovery-v1/platform_bounded_read_recovery_v1.py'"'"'
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='"'"'b05c55ac97719738f60623a1b4df12a9b8d42a6bdd76f138a96244152e32664d'"'"'
+s=importlib.util.spec_from_file_location('"'"'bounded_recovery'"'"',p);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+sys.path.insert(0,str(r/'"'"'python'"'"'))
+import campaign
+from controller import ledger_path,read_records,block_ledger_binding
+c=campaign.configuration(r);l=ledger_path(r,'"'"'stress'"'"');rows=read_records(l)
+d={'"'"'schema'"'"':'"'"'platform-stress-bounded-read-recovery-root-review-v1'"'"','"'"'status'"'"':'"'"'ROOT_REVIEWED_PLATFORM_STRESS_BOUNDED_READ_RECOVERY'"'"','"'"'source_refs'"'"':m.expected_input_refs(r,l,m.stress_request_paths(r,rows)),'"'"'stress_ledger_binding'"'"':block_ledger_binding(r,c,'"'"'stress'"'"'),'"'"'max_get_attempts'"'"':3,'"'"'prefetch_window'"'"':4,'"'"'max_object_bytes'"'"':1048576,'"'"'block'"'"':'"'"'stress'"'"','"'"'reserve_read'"'"':False,'"'"'lambda_invoked'"'"':False,'"'"'dispatch_authorized'"'"':False,'"'"'review_basis'"'"':'"'"'Root read complete wrapper source and fake-client test results. Unchanged collector decides eligibility; read-only bounded transport cannot authorize dispatch.'"'"'}
+o=r/m.REVIEW_REL
+assert not o.exists()
+o.write_text(json.dumps(d,sort_keys=True,indent=2)+'"'"'\n'"'"')
+print(hashlib.sha256(o.read_bytes()).hexdigest())
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:57:40.873521+00:00 · **UTC completion:** 2026-11-07T03:57:43.786673+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bf602cf5dd6641bdbc0c50db7c329156/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · ec3e23e28bd949cf956d177bd381d20f</summary>
+
+**Why:** Recover terminal stress platform evidence with root-reviewed bounded read-only S3 transport; no query dispatch.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/archive-v0/ZQIPjiTqEbxmpGHs/bin/python -B Q/platform-bounded-read-recovery-v1/platform_bounded_read_recovery_v1.py --review-sha256 d371ec5e2c5a58c49261195a7caebd1c7e2dd99cf648bca90db112d6720df541 --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:57:59.010655+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ec3e23e28bd949cf956d177bd381d20f/started.json)
+
+</details>
+
+<details><summary>platform-stress-bounded-read-recovery · STARTED / NO TERMINAL RECEIPT · b36a34639fd248bc8847ddf23b5235e5</summary>
+
+**Why:** Recover the reviewed stress platform capture with bounded read-only S3 transport.
+
+**Command:**
+
+~~~sh
+platform-stress-bounded-read-recovery --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --review Q/platform-bounded-read-recovery-v1/root-review-v1.json --review-sha256 d371ec5e2c5a58c49261195a7caebd1c7e2dd99cf648bca90db112d6720df541
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:58:02.115931+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b36a34639fd248bc8847ddf23b5235e5/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d8e36a913c2b4c48b2ab185073313cc7</summary>
+
+**Why:** Document actual stress completion, failed W preflight and incomplete cache retention without promoting them to qualification.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+from datetime import datetime,timezone
+p=Path('"'"'../ENGINEERING-JOURNAL.md'"'"')
+text='"'"'\n\n### Stress completed; independent qualification and retention recovery — '"'"'+datetime.now(timezone.utc).isoformat()+'"'"'\n\nThe stress ledger is terminal with 36 DISPATCH and 36 OUTCOME records. The current stress action febcf2ac9d2345eb92c796377e8bf40a succeeded; 14 fresh configurations passed and Q18/SF10 at 1,769 MB with N1 and N2 reached their permitted resource-failure outcomes. Earlier S3 transport failures were reconciled without blindly repeating their query executions. Platform-stress remains unqualified until the unchanged collector validates its fresh capture. Root review bf602cf5dd6641bdbc0c50db7c329156 issued bounded read-only transport review d371ec5e2c5a58c49261195a7caebd1c7e2dd99cf648bca90db112d6720df541; its recovery process is live.\n\nThe W high-memory local qualification workflow 42335263135 failed before exercising the worker: the checkout could not resolve its pinned workflow path. Failed logs are retained by action a41be871484645eab0a02ce4496fe531. This is not a successful worker qualification. A minimal checkout correction is being prepared separately. Both build-cache preservation PUTs were acknowledged, but their complete GET verification timed out after partial reads; no local bytes were evicted. Bounded ranged read recovery is being prepared, retaining the failed receipts. The predispatch disk floor remains unchanged and currently prevents new query dispatch. AWS identity was freshly verified by action aa0965de99884f2198ea36824b0116fe as account 356764711652/user harsh. Reserve contents remain unopened.\n'"'"'
+with p.open('"'"'a'"'"') as f:f.write(text)
+print('"'"'Journal appended'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:59:00.231052+00:00 · **UTC completion:** 2026-11-07T03:59:00.255410+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d8e36a913c2b4c48b2ab185073313cc7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e873817dbc3342e2bf9bcc6e35bb2a83</summary>
+
+**Why:** Derive v3 T01 harness that removes invented mock version-id headers while preserving the full pinned SF1 digest checks
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/derive_container_t01.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:59:24.476885+00:00 · **UTC completion:** 2026-11-07T03:59:24.512567+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'Q/current-t01-bootstrap-witness-v1/derive_container_t01.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e873817dbc3342e2bf9bcc6e35bb2a83/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7eb4d9b65dbc400bb5952be9fb3a2c37</summary>
+
+**Why:** Derive versioned T01 harness with no synthetic version IDs in the local S3 response; preserve current W binaries and reference verification
+
+**Command:**
+
+~~~sh
+python3 -B Q/current-t01-bootstrap-witness-v1/derive_container_t01.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T03:59:57.971196+00:00 · **UTC completion:** 2026-11-07T03:59:57.997610+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7eb4d9b65dbc400bb5952be9fb3a2c37/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 96386047f3644cb9beb9941655001c1d</summary>
+
+**Why:** Materialize separate V13 W high-memory qualification-only candidate fixing the CAP-root versus repository-root workflow pin; preserve V12 and do not dispatch.
+
+**Command:**
+
+~~~sh
+python3 Q/output-w-high-memory-functional-v1/build_v13_checkout_fix_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T04:00:15.801337+00:00 · **UTC completion:** 2026-11-07T04:00:15.837194+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/96386047f3644cb9beb9941655001c1d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7b44b28f9e0b4f1284d2ab737008f61b</summary>
+
+**Why:** Update engineering study sheet with settled stress results and precise pending platform/W qualification states.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path
+p=Path('"'"'../../../../../reports/study-guide/edinburgh-study-guide.html'"'"')
+s=p.read_text()
+old='"'"'Fresh low-memory stress is active; handled engine-memory failures and AWS runtime kills are retained separately from successful full captures. Overhead qualification follows.'"'"'
+new='"'"'Fresh low-memory stress is complete: 14 configurations passed; Q18/SF10 at 1,769 MB with N1 and N2 reached their permitted memory-failure outcomes. The stress ledger has 36 dispatches and 36 settled outcomes. Handled engine-memory failures and AWS runtime kills remain separate from successful full captures. Stress platform evidence recovery is running after a transport timeout; its gate has not passed for this cohort. Transfer calibration and overhead qualification remain.'"'"'
+assert s.count(old)==1;s=s.replace(old,new)
+old2='"'"'W local functional evidence is retained and fully read back from S3, but this does not establish Lambda performance qualification.'"'"'
+new2=old2+'"'"' The separate high-memory functional job failed during checkout preflight before running the worker; the path correction is being prepared. Build-cache uploads have acknowledgements but incomplete full-readback checks, so their local copies remain retained.'"'"'
+assert s.count(old2)==1;s=s.replace(old2,new2);p.write_text(s)
+print('"'"'Study guide status updated; historical v2 results preserved.'"'"')
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T04:00:44.095046+00:00 · **UTC completion:** 2026-11-07T04:00:44.119711+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7b44b28f9e0b4f1284d2ab737008f61b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 755c9dbc14c94741b8fdd310ccc65d54</summary>
+
+**Why:** Syntax-check isolated V13 checkout-path candidate only; no CI or AWS.
+
+**Command:**
+
+~~~sh
+python3 -m py_compile Q/output-w-high-memory-functional-v1/candidate-v13/qualification_driver_v1.py Q/output-w-high-memory-functional-v1/candidate-v13/test_tls_fixture_v1.py Q/output-w-high-memory-functional-v1/build_v13_checkout_fix_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T04:01:08.513452+00:00 · **UTC completion:** 2026-11-07T04:01:08.555415+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/755c9dbc14c94741b8fdd310ccc65d54/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6c4fe0309ac2484982ea0018b0a8a086</summary>
+
+**Why:** Run isolated V13 qualification tests including an actual nested CAP-root/repository-root checkout-layout workflow binding; no AWS, CI, or dispatch.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v13 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T04:01:13.991105+00:00 · **UTC completion:** 2026-11-07T04:01:14.438024+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v13', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6c4fe0309ac2484982ea0018b0a8a086/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ee09a7ba9ed241cb9ab798e0c76da760</summary>
+
+**Why:** Rerun isolated V13 full candidate suite after resolving the simulated CAP root to the same absolute path used by production preflight; no AWS, CI, or dispatch.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v13 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T04:01:47.051552+00:00 · **UTC completion:** 2026-11-07T04:01:47.527225+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-m', 'unittest', 'discover', '-s', 'Q/output-w-high-memory-functional-v1/candidate-v13', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ee09a7ba9ed241cb9ab798e0c76da760/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eee885f84d7b4f7aaa794b02f84ad3d9</summary>
+
+**Why:** Run isolated V13 qualification tests after normalizing resolved paths in the simulated checkout; no AWS, CI, or dispatch.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s Q/output-w-high-memory-functional-v1/candidate-v13 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-07T04:02:10.186934+00:00 · **UTC completion:** 2026-11-07T04:02:10.589505+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eee885f84d7b4f7aaa794b02f84ad3d9/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -544047,3 +549044,10 @@ Read-only connectivity action 9d678b38ef534833a2ead10d8dda0bcc passed TLS/HTTP c
 ### Q18 failure settled and stress resumed — 2026-11-07T02:35:58.745554+00:00
 
 The terminal OUTCOME for 293e760b-cb6c-488c-b47c-6ce668e4e133 is now durable. Recovery fetched all 146 listed objects (92,742,615 bytes), with listing_complete true and no recovery errors. The salvage explicitly retains trace_complete false, archive_complete false and benchmark_eligible false: a missing final worker record/index remains missing even when every durable object is recovered. The original controller continued to other cells only after settlement. Q6/SF1/1,769 MB/N1 then passed correctness and every capture/identity/cleanup check.
+
+
+### Stress completed; independent qualification and retention recovery — 2026-11-07T03:59:00.252052+00:00
+
+The stress ledger is terminal with 36 DISPATCH and 36 OUTCOME records. The current stress action febcf2ac9d2345eb92c796377e8bf40a succeeded; 14 fresh configurations passed and Q18/SF10 at 1,769 MB with N1 and N2 reached their permitted resource-failure outcomes. Earlier S3 transport failures were reconciled without blindly repeating their query executions. Platform-stress remains unqualified until the unchanged collector validates its fresh capture. Root review bf602cf5dd6641bdbc0c50db7c329156 issued bounded read-only transport review d371ec5e2c5a58c49261195a7caebd1c7e2dd99cf648bca90db112d6720df541; its recovery process is live.
+
+The W high-memory local qualification workflow 42335263135 failed before exercising the worker: the checkout could not resolve its pinned workflow path. Failed logs are retained by action a41be871484645eab0a02ce4496fe531. This is not a successful worker qualification. A minimal checkout correction is being prepared separately. Both build-cache preservation PUTs were acknowledged, but their complete GET verification timed out after partial reads; no local bytes were evicted. Bounded ranged read recovery is being prepared, retaining the failed receipts. The predispatch disk floor remains unchanged and currently prevents new query dispatch. AWS identity was freshly verified by action aa0965de99884f2198ea36824b0116fe as account 356764711652/user harsh. Reserve contents remain unopened.
