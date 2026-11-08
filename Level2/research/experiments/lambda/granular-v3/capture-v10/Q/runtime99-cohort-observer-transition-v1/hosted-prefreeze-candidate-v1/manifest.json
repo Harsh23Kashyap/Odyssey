@@ -1,0 +1,34 @@
+{
+  "campaign_admission": false,
+  "canonical_changed": false,
+  "changes": [
+    {
+      "after": {
+        "bytes": 23533,
+        "sha256": "bad84c386a4e4150830189e8d1aad8b81791bd0a04d328920f5def80acb92920"
+      },
+      "before": {
+        "bytes": 23534,
+        "sha256": "79fbc345761a4c658ecf8eb2fc4ae6e0776960ccc50318cd692200c7e2159808"
+      },
+      "candidate_path": "Q/runtime99-cohort-observer-transition-v1/hosted-prefreeze-candidate-v1/staged/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "path": "python/hosted_native_adoption/hosted_native_adoption_candidate.py"
+    },
+    {
+      "after": {
+        "bytes": 119737,
+        "sha256": "c064fee7ee753365dc70942e4bc793ca3a07983e0a97d3595fb22bd1ab5ae3b4"
+      },
+      "before": {
+        "bytes": 119737,
+        "sha256": "3f399d47dc3f145b14c86ba356fa26595104b49ee886edf2b07993580e7380ec"
+      },
+      "candidate_path": "Q/runtime99-cohort-observer-transition-v1/hosted-prefreeze-candidate-v1/staged/python/campaign.py",
+      "path": "python/campaign.py"
+    }
+  ],
+  "deployment_authorized": false,
+  "historical_review_modified": false,
+  "native_validation_function_bodies_unchanged": true,
+  "status": "EXACT_CURRENT_PREFREEZE_SELECTOR_CANDIDATE_NOT_INSTALLED"
+}

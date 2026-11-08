@@ -1396,7 +1396,7 @@ def dispatch(args, root, config, directory):
         if not args.hosted_native_evidence_sha256 or not args.hosted_native_review or not args.hosted_native_review_sha256:
             raise ValueError('HOSTED_ADOPTION_EXPLICIT_PATH_AND_SHA_REQUIRED')
         candidate_dir = root / 'python/hosted_native_adoption'
-        expected = {'hosted_adoption_execution_candidate.py': 'dfe7e0e51fae06349971442cecddcc39e467107cac0f87b987b09c3741402ed2', 'verify_local_hosted_candidate.py': '8392a252693a23d006bcf5c90dcd255e0beb74834152ad4fda79e796e2a84207', 'hosted_native_adoption_candidate.py': '79fbc345761a4c658ecf8eb2fc4ae6e0776960ccc50318cd692200c7e2159808', 'hosted_packaging_candidate.py': '614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4', 'adoption-pins-v1.json': '17021a860eadb119d88fa3647bf6f4a390eba5ec1b5dd69b1caa13e1c9430e27'}
+        expected = {'hosted_adoption_execution_candidate.py': 'dfe7e0e51fae06349971442cecddcc39e467107cac0f87b987b09c3741402ed2', 'verify_local_hosted_candidate.py': '8392a252693a23d006bcf5c90dcd255e0beb74834152ad4fda79e796e2a84207', 'hosted_native_adoption_candidate.py': 'bad84c386a4e4150830189e8d1aad8b81791bd0a04d328920f5def80acb92920', 'hosted_packaging_candidate.py': '614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4', 'adoption-pins-v1.json': '17021a860eadb119d88fa3647bf6f4a390eba5ec1b5dd69b1caa13e1c9430e27'}
         for name, expected_sha in expected.items():
             path = candidate_dir / name
             if path.is_symlink() or not path.is_file() or digest(path) != expected_sha:

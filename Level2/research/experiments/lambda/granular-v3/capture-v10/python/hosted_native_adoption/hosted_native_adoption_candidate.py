@@ -58,7 +58,7 @@ CONTROLLER_CONFIG_PATH = "config/model-protocol.json"
 CONTROLLER_GATE_PATH = "python/current_native_qualification_transition.py"
 CONTROLLER_AUTHORITY_PATH = "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json"
 CONTROLLER_BRIDGE_PATHS = frozenset(['config/model-protocol.json', 'python/budget_policy.py', 'python/campaign.py', 'python/controller.py', 'python/current_native_qualification_transition.py', 'python/hosted_native_adoption/hosted_native_adoption_candidate.py', 'python/local_native_qualification_compatibility.py', 'python/model_production_adapter/analysis/model-protocol.json', 'python/model_production_adapter/runtime/adapter-pins.json', 'python/model_production_adapter/runtime/core.py', 'python/model_production_adapter/runtime/schema4.py', 'python/models.py', 'python/readiness_budget_epoch_admission.py', 'python/readiness_budget_epoch_policy.py', 'python/readiness_cell_cap_extension.py', 'tests/test_readiness_budget_epoch_admission.py', 'tests/test_readiness_budget_epoch_policy.py'])
-RUNTIME99_PREFREEZE_REVIEW_PATH = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v1/prefreeze-source-root-review-v1.json"
+RUNTIME99_PREFREEZE_REVIEW_PATH = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/prefreeze-source-root-review-v1.json"
 
 def runtime99_controller_source_bridge(root):
     """Verify a root-reviewed prefreeze plan for the exact current runtime99 source patch."""

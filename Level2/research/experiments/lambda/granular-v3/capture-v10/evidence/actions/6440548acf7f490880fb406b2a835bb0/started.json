@@ -1,0 +1,24 @@
+{
+  "action_id": "6440548acf7f490880fb406b2a835bb0",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/prepare_actual_frozen_controller_build_candidate_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/prepare_actual_frozen_controller_build_candidate_v1.py",
+      "sha256": "274f009cfcd82bd4e48023d4ba68921148814a576361c0a4176a554ba288d0e5"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794118933033109000,
+  "status": "STARTED",
+  "why": "Derive exact three-field controller metadata rekey from actual frozen source and immutable native2731 build; no canonical build publication"
+}

@@ -1,0 +1,1 @@
+{"status": "EXACT_BEFOREIMAGES_PRESERVED_NOT_INSTALLED", "change_count": 5, "paths": ["python/campaign.py", "python/current_native_qualification_transition.py", "python/hosted_native_adoption/hosted_native_adoption_candidate.py", "python/t_witness.py", "tests/test_auxiliary_schema.py"]}

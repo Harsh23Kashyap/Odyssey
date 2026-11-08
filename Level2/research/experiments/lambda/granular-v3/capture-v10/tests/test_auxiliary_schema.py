@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -191,6 +192,13 @@ class CurrentT01WitnessIntegrationTests(unittest.TestCase):
         refrows.extend(t_witness.FIXED_WITNESS_REFS.values())
         refrows.append({'path': t_witness.REFERENCE['path'], 'bytes': (cls.source_cap / t_witness.REFERENCE['path']).stat().st_size,
                         'sha256': t_witness.REFERENCE['sha256']})
+        preservation_ref = {'path': 'Q/current-output-role-pretransition-source-bytes-v1/receipt-v1.json',
+                            'bytes': 1502,
+                            'sha256': 'f2cd45994d73bf7cb0e5c98b2a7aedebeb71091e725bbf18a2e99b5a46aebe3b'}
+        preservation = json.loads((cls.source_cap / preservation_ref['path']).read_bytes())
+        stored_freeze = next(row['preserved_ref'] for row in preservation['files']
+                             if row['historical_ref']['path'] == 'evidence/source/freeze.json')
+        refrows.extend((preservation_ref, stored_freeze))
         for ref in refrows:
             copy_ref(ref)
         # Confirm the old root-freeze pin is served from the retained immutable snapshot, not current CAP freeze.
@@ -227,6 +235,50 @@ class CurrentT01WitnessIntegrationTests(unittest.TestCase):
             'current_w_t01_bootstrap_chain': {key: self.ref(path) for key, path in names.items()},
             'current_w_t01_raw_audit': self.ref(self.audit),
         }
+
+    def load_production_t_witness_candidate(self):
+        candidate_path = Path(__file__).resolve().parents[1] / 'python/t_witness.py'
+        spec = importlib.util.spec_from_file_location('production_t_witness_historical_binding_candidate', candidate_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_production_candidate_binds_preserved_freeze_and_returns_closure_provenance(self):
+        candidate = self.load_production_t_witness_candidate()
+        qualification = self.current_qualification()
+        identity = {'package_sha256': candidate.CURRENT_W['worker_zip_sha256'],
+                    'telemetry_layer_sha256': candidate.CURRENT_W['telemetry_layer_sha256'],
+                    'source_freeze_sha256': candidate.CURRENT_W['source_manifest_sha256']}
+        # Emulate the advanced mutable CAP freeze while preserving the historical review's exact bytes under Q.
+        shutil.copyfile(self.source_cap / 'evidence/source/freeze.json', self.cap / 'evidence/source/freeze.json')
+        refs = candidate.validate(self.cap, qualification, identity, auxiliary_roles.bound)
+        by_path = {row['path']: row for row in refs}
+        self.assertEqual(by_path[candidate.HISTORICAL_T01_PRESERVED_FREEZE_REF['path']],
+                         candidate.HISTORICAL_T01_PRESERVED_FREEZE_REF)
+        self.assertEqual(by_path[candidate.HISTORICAL_T01_PRESERVATION_RECEIPT_REF['path']],
+                         candidate.HISTORICAL_T01_PRESERVATION_RECEIPT_REF)
+        self.assertNotIn('evidence/source/freeze.json', by_path)
+        self.assertIn(qualification['current_w_t01_bootstrap_chain']['root_review']['path'], by_path)
+        self.assertIn(qualification['current_w_t01_raw_audit']['path'], by_path)
+        self.assertNotEqual(hashlib.sha256((self.cap / 'evidence/source/freeze.json').read_bytes()).hexdigest(),
+                            candidate.HISTORICAL_T01_FREEZE_PIN['sha256'])
+
+    def test_production_candidate_rejects_changed_preserved_freeze_and_receipt(self):
+        candidate = self.load_production_t_witness_candidate()
+        qualification = self.current_qualification()
+        identity = {'package_sha256': candidate.CURRENT_W['worker_zip_sha256'],
+                    'telemetry_layer_sha256': candidate.CURRENT_W['telemetry_layer_sha256'],
+                    'source_freeze_sha256': candidate.CURRENT_W['source_manifest_sha256']}
+        snapshot = self.cap / candidate.HISTORICAL_T01_PRESERVED_FREEZE_REF['path']
+        snapshot_raw = snapshot.read_bytes(); snapshot.write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, 'T_REFERENCE_CHANGED'):
+            candidate.validate(self.cap, qualification, identity, auxiliary_roles.bound)
+        snapshot.write_bytes(snapshot_raw)
+        receipt = self.cap / candidate.HISTORICAL_T01_PRESERVATION_RECEIPT_REF['path']
+        receipt_raw = receipt.read_bytes(); receipt.write_bytes(receipt_raw + b' ')
+        with self.assertRaisesRegex(ValueError, 'T_REFERENCE_CHANGED'):
+            candidate.validate(self.cap, qualification, identity, auxiliary_roles.bound)
+        receipt.write_bytes(receipt_raw)
 
     def test_actual_root_audited_current_t01_and_legacy_257_paths_both_validate(self):
         qualification = self.current_qualification()

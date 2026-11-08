@@ -1,0 +1,24 @@
+{
+  "action_id": "7aa9830ecb9f4a6893219cbb7f834c68",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/prepare_hosted_prefreeze_selector_candidate_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/prepare_hosted_prefreeze_selector_candidate_v1.py",
+      "sha256": "f465e1ec12019cc664ff8f475be9897eecf6bd7f6ea0c6d5ac81ac6d12663c2d"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794118560519824000,
+  "status": "STARTED",
+  "why": "Prepare exact current hosted-prefreeze selector and caller source-pin update; native validation function bodies and historical review remain unchanged"
+}

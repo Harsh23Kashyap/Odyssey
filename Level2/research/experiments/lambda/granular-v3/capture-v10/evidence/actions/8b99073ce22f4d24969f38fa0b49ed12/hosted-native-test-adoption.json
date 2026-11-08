@@ -1,0 +1,49 @@
+{
+  "artifact_paths": [
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-contract-v3.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-root-review-v3.json",
+    "evidence/qualification/bounded-async-chunk-commit-v1/hosted-phase-b-staging-v2/run-42068428022/complete-local-protocol-build-binding-v1.json"
+  ],
+  "campaign_admission": false,
+  "contract_sha256": "90b4eaf8d0ad424c777ac42f7e662f65c54ed3417060bf0fa7be6a91fa08996f",
+  "inspection": {
+    "campaign_admission": false,
+    "execution_allowed": false,
+    "pins_sha256": "17021a860eadb119d88fa3647bf6f4a390eba5ec1b5dd69b1caa13e1c9430e27",
+    "remaining_prerequisites": [
+      "reviewed actual Phase B production qualification",
+      "locally staged and rehashed three ELF files",
+      "root-reviewed adoption contract",
+      "fresh global freeze and packaging integration"
+    ],
+    "schema": "inactive-native54-adoption-inspection-v1",
+    "source": {
+      "archived_source_bytes": 438547105,
+      "controller_config_bridge": {
+        "campaign_admission": false,
+        "config_after": {
+          "bytes": 11467,
+          "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+        },
+        "config_before": {
+          "bytes": 10989,
+          "sha256": "6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9"
+        },
+        "deployment_authorized": false,
+        "full_successor_transition_review": "REQUIRED_AFTER_FREEZE_AND_REKEY",
+        "mode_unchanged": 420,
+        "native_source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+        "runtime99_parent_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+        "runtime99_source_bridge": "ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION",
+        "status": "LOCAL_CONTROLLER_CONFIG_BYTES_NATIVE_PROOF_CHECKED_NOT_ADMISSION"
+      },
+      "members": 24408,
+      "runtime99_controller_source_bridge": null,
+      "source_bytes": 438547583
+    },
+    "status": "INSPECTED_NOT_ADOPTED_NOT_ADMITTED"
+  },
+  "review_sha256": "21252a2b11abbcf52f81a1291c4d53177264046809b0646d9eb8328057d65d3b",
+  "source_manifest_sha256": "54d22f729c00594b08b956d4d877e61ef49f65678bf9c38cccebf9d9a11f458a",
+  "status": "REVIEWED_HOSTED_NATIVE_PREREQUISITES_VERIFIED_NOT_ADMISSION"
+}

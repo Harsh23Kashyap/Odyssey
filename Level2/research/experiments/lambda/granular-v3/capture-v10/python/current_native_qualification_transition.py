@@ -730,8 +730,8 @@ def verify_native_epoch_transition(root, allocation, candidate_ref):
 RUNTIME99_SOURCE_DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1"
 RUNTIME99_SOURCE_CANDIDATE_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-candidate-v3.json"
 RUNTIME99_SOURCE_REVIEW_PATH = RUNTIME99_SOURCE_DIR + "/source-transition-root-review-v3.json"
-RUNTIME99_SOURCE_CONTRACT_PATH = "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/source-contract-candidate-v1.json"
-RUNTIME99_SOURCE_AUTHORITY_SHA256="1a0728e3ce50e5f961ba9c7729474713d76162f71da84beda862855e08501e4e"
+RUNTIME99_SOURCE_CONTRACT_PATH = "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/source-contract-candidate-v1.json"
+RUNTIME99_SOURCE_AUTHORITY_SHA256="88934cf05ff92e051f94cdfcfc93b6147d1139e71a5b4b8def931eb6aa755fe9"
 RUNTIME99_PARENT_GATE_SNAPSHOT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py"
 RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES = 51223
 RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256 = "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"

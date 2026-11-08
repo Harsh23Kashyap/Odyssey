@@ -38,6 +38,13 @@ CURRENT_W = {
     "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
     "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
 }
+
+# Immutable historical T01 pin preserved before the current controller source advanced.
+HISTORICAL_T01_REVIEW_REF = {'path': 'Q/current-t01-bootstrap-witness-v7/root-review-v7.json', 'bytes': 7806, 'sha256': 'bc368a2b3ab2429041cf63a40deca2dc2382b1632b5da06c2bbc777ee541fb8f'}
+HISTORICAL_T01_FREEZE_PIN = {'path': 'evidence/source/freeze.json', 'bytes': 15145652, 'sha256': 'c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c'}
+HISTORICAL_T01_PRESERVED_FREEZE_REF = {'path': 'Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json', 'bytes': 15145652, 'sha256': 'c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c'}
+HISTORICAL_T01_PRESERVATION_RECEIPT_REF = {'path': 'Q/current-output-role-pretransition-source-bytes-v1/receipt-v1.json', 'bytes': 1502, 'sha256': 'f2cd45994d73bf7cb0e5c98b2a7aedebeb71091e725bbf18a2e99b5a46aebe3b'}
+
 CURRENT_RAW_AUDIT_REF = {
     "path": "Q/current-t01-bootstrap-witness-v7-raw-audit-v1/root-execution-v4/proof-v1.json",
     "bytes": 31094,
@@ -100,6 +107,35 @@ def load_artifact_ref(root: Path, ref: dict, bound) -> tuple[Path, bytes]:
     return path, raw
 
 
+
+def resolve_historical_t01_freeze_ref(root: Path, root_review_ref: dict, pinned_ref: dict, bound) -> tuple[dict, dict | None]:
+    """Resolve only the exact immutable T01 review pin to its retained pretransition bytes."""
+    if root_review_ref != HISTORICAL_T01_REVIEW_REF:
+        return pinned_ref, None
+    need(pinned_ref == HISTORICAL_T01_FREEZE_PIN, "HISTORICAL_T01_FREEZE_PIN_CHANGED")
+    receipt_path = bound(root, {"path": HISTORICAL_T01_PRESERVATION_RECEIPT_REF["path"],
+                                "sha256": HISTORICAL_T01_PRESERVATION_RECEIPT_REF["sha256"]})
+    receipt_raw = receipt_path.read_bytes()
+    need(len(receipt_raw) == HISTORICAL_T01_PRESERVATION_RECEIPT_REF["bytes"] and
+         sha(receipt_raw) == HISTORICAL_T01_PRESERVATION_RECEIPT_REF["sha256"],
+         "HISTORICAL_T01_PRESERVATION_RECEIPT_IDENTITY")
+    receipt = json.loads(receipt_raw)
+    rows = receipt.get("files")
+    need(receipt.get("schema") == "output-role-pretransition-source-bytes-v1" and
+         receipt.get("status") == "EXACT_BYTES_PRESERVED_NO_SOURCE_TRANSITION_OR_DEPLOYMENT" and
+         receipt.get("canonical_source_changed") is False and
+         receipt.get("deployment_authorized") is False and receipt.get("lambda_invoked") is False and
+         isinstance(rows, list) and any(row.get("historical_ref") == HISTORICAL_T01_FREEZE_PIN and
+             row.get("preserved_ref") == HISTORICAL_T01_PRESERVED_FREEZE_REF for row in rows),
+         "HISTORICAL_T01_PRESERVATION_PROVENANCE_INVALID")
+    stored_path = bound(root, {"path": HISTORICAL_T01_PRESERVED_FREEZE_REF["path"],
+                               "sha256": HISTORICAL_T01_PRESERVED_FREEZE_REF["sha256"]})
+    stored_raw = stored_path.read_bytes()
+    need(len(stored_raw) == HISTORICAL_T01_PRESERVED_FREEZE_REF["bytes"] and
+         sha(stored_raw) == HISTORICAL_T01_PRESERVED_FREEZE_REF["sha256"],
+         "HISTORICAL_T01_PRESERVED_FREEZE_IDENTITY")
+    return HISTORICAL_T01_PRESERVED_FREEZE_REF, HISTORICAL_T01_PRESERVATION_RECEIPT_REF
+
 def _check_fetch_receipt(receipt: dict, name: str, expected: dict) -> None:
     need(receipt.get("schema") == "current-t01-sf1-input-fetch-v1" and
          receipt.get("status") == "FULL_OBJECT_SHA256_VERIFIED" and
@@ -146,11 +182,17 @@ def validate_current_w_bootstrap(root: Path, qualification: dict, bound, shared_
     for name, ref in pins.items():
         need(isinstance(ref, dict) and set(ref) == {"path", "bytes", "sha256"},
              "CURRENT_W_T01_REVIEW_CODE_REF_FIELDS")
-        p = bound(root, {"path": ref["path"], "sha256": ref["sha256"]})
+        closure_ref = ref
+        if name == "worker_source_freeze":
+            closure_ref, provenance_ref = resolve_historical_t01_freeze_ref(
+                root, refs["root_review"], ref, bound)
+            if provenance_ref is not None:
+                returned_refs.append(provenance_ref)
+        p = bound(root, {"path": closure_ref["path"], "sha256": closure_ref["sha256"]})
         raw = p.read_bytes()
-        need(len(raw) == ref["bytes"] and sha(raw) == ref["sha256"],
+        need(len(raw) == closure_ref["bytes"] and sha(raw) == closure_ref["sha256"],
              "CURRENT_W_T01_REVIEW_CODE_DRIFT:" + name)
-        returned_refs.append(ref)
+        returned_refs.append(closure_ref)
     for pin_name, chain_name in (("contract", "contract"), ("plan", "request_plan")):
         pin = pins[pin_name]
         chain_ref = refs[chain_name]

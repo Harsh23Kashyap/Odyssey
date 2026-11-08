@@ -1,0 +1,45 @@
+{
+  "campaign_admission": false,
+  "candidate_proposal_ref": {
+    "bytes": 22782,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-transition-proposal-v2/source-transition-candidate-v3-proposal-v2.json",
+    "sha256": "dffe05c35ed7e247176fd98f74aeac5907b8df7af9c1b42413ac7eca370d110d"
+  },
+  "canonical_candidate_target_ref": {
+    "bytes": 22782,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-candidate-v3.json",
+    "sha256": "dffe05c35ed7e247176fd98f74aeac5907b8df7af9c1b42413ac7eca370d110d"
+  },
+  "canonical_selector_written": false,
+  "cloud_calls_performed": false,
+  "deployment_authorized": false,
+  "query_invoked": false,
+  "raw_staged_gate_preflight_ref": {
+    "bytes": 35499,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/raw-hosted-prefreeze-result-v1.json",
+    "sha256": "8e3ae824ab25793b291cb713b0bb4f1c59ca1dbe2e7ecdcc22f3081ac1560a01"
+  },
+  "review_proposal_ref": {
+    "bytes": 19274,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-transition-proposal-v2/source-transition-root-review-v3-proposal-v2.json",
+    "sha256": "dc727d79394d9a86ea55a73be9ef1045b19420d5ffb29dac0364d140af279ad5"
+  },
+  "root_approval_issued": false,
+  "source_contract_ref": {
+    "bytes": 32069,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/source-contract-candidate-v1.json",
+    "sha256": "2592030400a87f211a39f31ff1f755ec9af872d8752d50b95bad60e5bc5a21f4"
+  },
+  "source_patch_count": 29,
+  "staged_manifest_ref": {
+    "bytes": 18050,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/staged-manifest-v1.json",
+    "sha256": "a0c313d9765c58d87675c3430f09ac6a25b369ae6c00dee214d6a3fc2b808d95"
+  },
+  "staged_preflight_ref": {
+    "bytes": 36392,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/actual-staged-gate-preflight-v1.json",
+    "sha256": "d8ea706e1016c93345ba9455376707bdc866d4f50844b30c841b96a6858f66a1"
+  },
+  "status": "SOURCE_TRANSITION_PROPOSAL_VALIDATED_PENDING_ROOT_REVIEW"
+}

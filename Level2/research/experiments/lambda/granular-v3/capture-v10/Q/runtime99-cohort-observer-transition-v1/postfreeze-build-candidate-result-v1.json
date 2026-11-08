@@ -1,0 +1,14 @@
+{
+  "status": "EXACT_NATIVE2731_THREE_FIELD_REKEY_CANDIDATE_NOT_PUBLISHED",
+  "native_parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "source_freeze_sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1",
+  "candidate_ref": {
+    "path": "Q/runtime99-cohort-observer-transition-v1/postfreeze-build-candidate-v1.json",
+    "bytes": 12278,
+    "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+  },
+  "native_binary_changed": false,
+  "canonical_build_changed": false,
+  "campaign_admission": false,
+  "deployment_authorized": false
+}

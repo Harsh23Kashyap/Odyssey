@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 31805,
+      "path": "python/t_witness.py",
+      "sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61"
+    },
+    {
+      "bytes": 21642,
+      "path": "tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+    }
+  ],
+  "schema_version": 1
+}

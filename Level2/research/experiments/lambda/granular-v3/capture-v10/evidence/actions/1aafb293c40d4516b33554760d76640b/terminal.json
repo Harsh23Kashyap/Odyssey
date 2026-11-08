@@ -1,0 +1,29 @@
+{
+  "action_id": "1aafb293c40d4516b33554760d76640b",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/issue_actual_source_transition_and_verify_v1.py"
+  ],
+  "completed_utc_ns": 1794119362720491000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1969812667,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/issue_actual_source_transition_and_verify_v1.py",
+      "sha256": "1e1a783695036e2a495c741d3ebd6d9b42dd37ab2fda406c8c636df37353fd5f"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794119360750012000,
+  "status": "SUCCEEDED",
+  "why": "Root-issue exact actual source transition selectors and replay strict local gate against frozen7f4 and native-preserving20d metadata candidate; no campaign admission or cloud activity"
+}

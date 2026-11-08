@@ -1,0 +1,28 @@
+{
+  "action_id": "d50a2733094a4e1e8f7bd6dbdb75abcb",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/install_reviewed_v8_controller_v1.py",
+    "--source-review",
+    "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/root-review-v1/review.json",
+    "--source-review-sha256",
+    "f278cf14361e51f01f421c889814d1e524c7527b3dbd50c4bbdc7b9fbb9e79e9"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/install_reviewed_v8_controller_v1.py",
+      "sha256": "1f2d9c02f99b09fa4f558983ce03ba6e30f7b7031429163b946809513efa5e03"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794118655017170000,
+  "status": "STARTED",
+  "why": "Install final five-file batched source update and run complete canonical suite; automatic rollback on failure, no freeze/build/gate or cloud mutation"
+}
