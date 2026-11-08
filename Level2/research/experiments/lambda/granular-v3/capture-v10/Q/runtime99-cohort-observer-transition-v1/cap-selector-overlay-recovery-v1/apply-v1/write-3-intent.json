@@ -1,0 +1,23 @@
+{
+  "after_ref": {
+    "bytes": 4100,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+    "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+  },
+  "before_ref": {
+    "bytes": 4124,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+    "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+  },
+  "preserved_before_ref": {
+    "bytes": 4124,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-3.json",
+    "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+  },
+  "proposed_ref": {
+    "bytes": 4100,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-3.json",
+    "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+  },
+  "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json"
+}

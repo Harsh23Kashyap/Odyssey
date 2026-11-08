@@ -1,0 +1,89 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cloud_calls": false,
+  "proposal_ref": {
+    "bytes": 5692,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposal.json",
+    "sha256": "74579459a817b0604e8741b5637a86b8cde39a18e3037bcc5b62d0e6d75f2321"
+  },
+  "query_invoked": false,
+  "root_review_ref": {
+    "bytes": 5830,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/root-review.json",
+    "sha256": "c6100840cf7eba2e30a2a56476ea29e768bbba92fb41bbe2bb4d4fd88b031a3c"
+  },
+  "schema": "runtime99-cap-selector-overlay-recovery-apply-v1",
+  "started_utc": "2026-11-08T08:13:51.655367+00:00",
+  "status": "STARTED",
+  "targets": [
+    {
+      "after_ref": {
+        "bytes": 9987,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+        "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+      },
+      "before_ref": {
+        "bytes": 9966,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+        "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+      },
+      "preserved_before_ref": {
+        "bytes": 9966,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-1.json",
+        "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+      },
+      "proposed_ref": {
+        "bytes": 9987,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-1.json",
+        "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+      },
+      "target_path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json"
+    },
+    {
+      "after_ref": {
+        "bytes": 4423,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+        "sha256": "5dc39f2655a34d4bcb5437b6283ceac8e4b4b32c1c83be640090f66fe5ff4283"
+      },
+      "before_ref": {
+        "bytes": 4447,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+        "sha256": "7dee6c5944f90692435052826adae47316624c1d53e4cfbe8d55f4d290ab61bc"
+      },
+      "preserved_before_ref": {
+        "bytes": 4447,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-2.json",
+        "sha256": "7dee6c5944f90692435052826adae47316624c1d53e4cfbe8d55f4d290ab61bc"
+      },
+      "proposed_ref": {
+        "bytes": 4423,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-2.json",
+        "sha256": "5dc39f2655a34d4bcb5437b6283ceac8e4b4b32c1c83be640090f66fe5ff4283"
+      },
+      "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json"
+    },
+    {
+      "after_ref": {
+        "bytes": 4100,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+        "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+      },
+      "before_ref": {
+        "bytes": 4124,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+        "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+      },
+      "preserved_before_ref": {
+        "bytes": 4124,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-3.json",
+        "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+      },
+      "proposed_ref": {
+        "bytes": 4100,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-3.json",
+        "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+      },
+      "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json"
+    }
+  ]
+}

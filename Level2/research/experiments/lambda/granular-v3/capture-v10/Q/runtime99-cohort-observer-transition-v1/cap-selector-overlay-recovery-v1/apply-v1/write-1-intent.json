@@ -1,0 +1,23 @@
+{
+  "after_ref": {
+    "bytes": 9987,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+    "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+  },
+  "before_ref": {
+    "bytes": 9966,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+    "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+  },
+  "preserved_before_ref": {
+    "bytes": 9966,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-1.json",
+    "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+  },
+  "proposed_ref": {
+    "bytes": 9987,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-1.json",
+    "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+  },
+  "target_path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json"
+}

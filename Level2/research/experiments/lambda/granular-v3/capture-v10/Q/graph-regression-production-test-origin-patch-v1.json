@@ -1,0 +1,12 @@
+{
+  "schema": "runtime99-reviewed-graph-literal-patch-v1",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "history_name": "pre-production-test-origin-v1",
+  "replacements": [
+    {
+      "old": "_need(\"/tests/\" in \"/\" + row[\"path\"], \"REGRESSION_REF_OUTSIDE_TESTS\")",
+      "new": "_need(row[\"path\"].endswith(\".py\") and any(segment in \"/\" + row[\"path\"] for segment in (\"/tests/\", \"/production-tests/\")), \"REGRESSION_REF_OUTSIDE_TESTS\")"
+    }
+  ]
+}

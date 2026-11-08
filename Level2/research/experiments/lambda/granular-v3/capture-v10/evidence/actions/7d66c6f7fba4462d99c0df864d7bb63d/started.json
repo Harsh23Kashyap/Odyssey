@@ -1,0 +1,31 @@
+{
+  "action_id": "7d66c6f7fba4462d99c0df864d7bb63d",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/emit_graph_pack_v4.py",
+    "--manifest",
+    "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/actual-input-manifest-v1.json",
+    "--manifest-sha256",
+    "7b92e877f5d6bb63601457ed7512f9eaa90e7d5ef86f880606b2958dc5a26d31",
+    "--cap-bootstrap-sha256",
+    "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889",
+    "--preview"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/emit_graph_pack_v4.py",
+      "sha256": "bc356966c06b8dd120953ce2358ab0de5af711863174ccc4260f3f2f3cae814e"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794125021087852000,
+  "status": "STARTED",
+  "why": "Preview the exact six graph documents with actual V9 closure and frozen source/build, without writing candidate documents or canonical activation."
+}

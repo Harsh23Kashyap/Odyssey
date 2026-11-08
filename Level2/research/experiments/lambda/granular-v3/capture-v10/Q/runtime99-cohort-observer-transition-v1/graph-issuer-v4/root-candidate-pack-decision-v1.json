@@ -1,0 +1,48 @@
+{
+  "authority": {
+    "activation_installed": false,
+    "campaign_admission": false,
+    "candidate_pack_emission": true,
+    "canonical_writes": false,
+    "cloud_calls": false,
+    "deployment_authorized": false,
+    "query_invoked": false
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "candidate_pack_path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/candidate-pack-v1",
+  "cap_bootstrap_candidate_ref": {
+    "bytes": 9966,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+    "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+  },
+  "emitter_ref": {
+    "bytes": 24410,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/emit_graph_pack_v4.py",
+    "sha256": "9337352ac6da8404a4c9e7ee3110870dc24dc92a178f7c2dd75ba44d8c694c10"
+  },
+  "manifest_ref": {
+    "bytes": 20228,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/actual-input-manifest-v1.json",
+    "sha256": "7b92e877f5d6bb63601457ed7512f9eaa90e7d5ef86f880606b2958dc5a26d31"
+  },
+  "mode": "Q_ONLY_CANDIDATE_PACK_EMISSION",
+  "planned_target_paths": {
+    "bridge_activation": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/activation-v3.json",
+    "bridge_candidate": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+    "bridge_review": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/root-review-v3.json",
+    "cap_activation": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+    "cap_candidate": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v6.json",
+    "cap_review": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json"
+  },
+  "preflight_ref": {
+    "bytes": 76388,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/preflight_v4.py",
+    "sha256": "7e2d896e9451f79bfb4b1038fa85be8c1e58a0cbed99bd9b7ffba460a61c1de0"
+  },
+  "review_scope": "Exact six candidate documents and bootstrap beforeimage only; actual V9 closure and publication/source/native checks required by the pinned emitter. Separate reviewed installation and ordinary admission gates remain required.",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-08T08:04:59.039596+00:00",
+  "schema": "runtime99-cohort-observer-graph-pack-root-decision-v1",
+  "schema_version": 1,
+  "status": "ROOT_REVIEWED_Q_ONLY_COHORT_OBSERVER_GRAPH_PACK_EMISSION_V1"
+}

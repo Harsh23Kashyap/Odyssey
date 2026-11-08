@@ -1,0 +1,24 @@
+{
+  "action_id": "3fd39ed231944c41b2873e56857d7ffa",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/update_study_activated_controller_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_activated_controller_v1.py",
+      "sha256": "045b936af6bd0cf2e4647573bb80bb045977457d816195ad7c5e4715a81f0b92"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794126051365118000,
+  "status": "STARTED",
+  "why": "Update the engineering study sheet from actual successful selector recovery and native live readback, retaining the initial failure and all remaining research dependencies."
+}

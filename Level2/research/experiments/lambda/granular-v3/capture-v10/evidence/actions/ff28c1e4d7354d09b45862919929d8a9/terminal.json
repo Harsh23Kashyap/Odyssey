@@ -1,0 +1,29 @@
+{
+  "action_id": "ff28c1e4d7354d09b45862919929d8a9",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/checkpoint_published_controller_v9_preparation_v1.py"
+  ],
+  "completed_utc_ns": 1794122979754888000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 639681459,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/checkpoint_published_controller_v9_preparation_v1.py",
+      "sha256": "f66ff3dc3666501a50d4c44addd1c523adc8bbea6fca5bf4e6e18cf630f58bf5"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794122979114551000,
+  "status": "FAILED",
+  "why": "Push the scoped actual controller publication, source-package preparation, storage receipts, and current documentation; exclude live upload state and archive binaries."
+}

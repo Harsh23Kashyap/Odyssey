@@ -1,0 +1,24 @@
+{
+  "action_id": "19c88446d43143a5911934d16b0102dd",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/repair_graph_regression_ref_order_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/repair_graph_regression_ref_order_v1.py",
+      "sha256": "b985701569de5c6171c2b6305c8cef20afaf7a4214095d0aad1879f8ccde5aab"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794124750484545000,
+  "status": "STARTED",
+  "why": "Preserve the frozen three-ref regression order while retaining unique paths, approved origins, exact byte identities, and actual test bindings; rerun complete preflight."
+}

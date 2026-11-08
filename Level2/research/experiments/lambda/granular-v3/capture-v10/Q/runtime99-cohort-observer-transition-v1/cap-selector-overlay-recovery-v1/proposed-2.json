@@ -1,0 +1,96 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 9987,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+    "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+  },
+  "deployment_authorized": false,
+  "issuer_input_manifest_ref": {
+    "bytes": 20228,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/actual-input-manifest-v1.json",
+    "sha256": "7b92e877f5d6bb63601457ed7512f9eaa90e7d5ef86f880606b2958dc5a26d31"
+  },
+  "owner_approval_call_id": "call_7e8d392c10c74b90a29625fd1042e55e",
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "production_patch": [
+    {
+      "bytes": 81093,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "45db9f5809e0ba39d383fd2e8b9d6bafe12e72d1008b6d520446829a4f7b7002"
+    },
+    {
+      "bytes": 39648,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "451be7bf5d6c1339a3c0b55f1d3b33fed40ccf4cf444d6372033351351414d30"
+    },
+    {
+      "bytes": 32713,
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "3d7306a03b2b1286351ca9daa9452da2552b96351138453506d8815001dfd860"
+    },
+    {
+      "bytes": 30706,
+      "path": "python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  ],
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-08T08:09:57.288856+00:00",
+  "root_decision_ref": {
+    "bytes": 2762,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/root-candidate-pack-decision-v1.json",
+    "sha256": "dc513f1f5343740ce4d4904510adfa9c3898f2cebd185e1fe8af9410164526d4"
+  },
+  "runtime99_bridge_refs": {
+    "activation_ref": {
+      "bytes": 3450,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/activation-v3.json",
+      "sha256": "cd9ff5bf4e950b6bafe3d165ae4aa912736a24c366a1b81493b885387c3eb153"
+    },
+    "candidate_ref": {
+      "bytes": 6024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+      "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
+    },
+    "root_review_ref": {
+      "bytes": 4495,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/root-review-v3.json",
+      "sha256": "9b2767347b88d25f1dcb253ef71b4a08cba1bdcdb18c5a50c2235b77df5002e4"
+    }
+  },
+  "runtime_continuity": {
+    "contract_ref": {
+      "bytes": 3642,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    "result_ref": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "verifier_ref": {
+      "bytes": 30706,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  },
+  "schema": "readiness-cell-cap-extension-three-cell-root-review-v6",
+  "scope_sha256": "cdab929a9a6bae442dc2810c43e08a5de0d6de640b1f97d91a1e75c46943037b",
+  "source_package_closure_ref": {
+    "bytes": 39182,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/remote-closure-v9-candidate.json",
+    "sha256": "f6095e3366e606b655f3626a6a5fd13c874d23f1ca16b905ec4853bc474d0c79"
+  },
+  "source_package_closure_review_ref": {
+    "bytes": 3553,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+    "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
+  },
+  "status": "ROOT_REVIEWED_READINESS_THREE_CELL_CAP_EXTENSION_V6"
+}

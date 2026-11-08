@@ -1,0 +1,25 @@
+{
+  "action_id": "baeaba6c37d84ca2ad28831e44a3c5db",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/issue_cohort_graph_install_decision_v2.py",
+    "--root-approve-canonical-graph-install"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/issue_cohort_graph_install_decision_v2.py",
+      "sha256": "41ec713b6698d5bb7f475460304bbbc06a638289a7ea09b5ebf185e1ea01afe3"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794125150005197000,
+  "status": "STARTED",
+  "why": "Issue the separate root decision for exactly six local graph targets after the actual emitted package preflight passed; preserve all native, attempt and owner-consent limits."
+}

@@ -1,0 +1,30 @@
+{
+  "action_id": "9354f196346147d3a6808c68fc8fe9b2",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/apply_reviewed_graph_literal_patch_v1.py",
+    "Q/graph-publisher-controller-parent-name-patch-v1.json"
+  ],
+  "completed_utc_ns": 1794124900133595000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 959423208,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/apply_reviewed_graph_literal_patch_v1.py",
+      "sha256": "9fca6889b6e8cd6f9055c04999e7600a6f5e61401bf26ef680275094624ad7d7"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794124899173571000,
+  "status": "FAILED",
+  "why": "Use the existing exact immutable controller-parent constant in the publication predecessor check, fixing an undefined local without changing the expected identity."
+}

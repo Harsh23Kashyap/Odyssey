@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py", line 362, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py", line 344, in main
+    manifest = build_manifest(root, args.publication_action_id)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py", line 314, in build_manifest
+    validation = module.validate_manifest(root, manifest)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/preflight_v4.py", line 1113, in validate_manifest
+    check_exact_origins(refs)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/preflight_v4.py", line 156, in check_exact_origins
+    _need(isinstance(refs.get(key), dict) and refs[key].get("path") == expected_path,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          "REF_ORIGIN:" + key)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/preflight_v4.py", line 162, in _need
+    raise PreflightError(code)
+_cohort_observer_preflight_v3_exact_bytes.PreflightError: REF_ORIGIN:metadata_publication_terminal_ref

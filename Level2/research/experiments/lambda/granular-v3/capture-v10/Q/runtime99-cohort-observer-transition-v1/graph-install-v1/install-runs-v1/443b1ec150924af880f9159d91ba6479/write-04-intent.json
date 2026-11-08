@@ -1,0 +1,27 @@
+{
+  "campaign_admission": false,
+  "decision_ref": {
+    "bytes": 6919,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/root-install-decision-v1.json",
+    "sha256": "aae64a20edc9d35ce8e3278164663cd721178e5e7528c7d942e5d44f40c1e0fe"
+  },
+  "deployment_authorized": false,
+  "ordinal": 4,
+  "preimage_ref": {
+    "bytes": 9966,
+    "package_member": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/candidate-pack-v1/beforeimages/bootstrap-cap-candidate-v6.json",
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+    "role": "cap-v6-bootstrap-preimage",
+    "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+  },
+  "run_id": "443b1ec150924af880f9159d91ba6479",
+  "schema": "runtime99-cohort-observer-graph-write-intent-v1",
+  "status": "WRITE_STARTED",
+  "target_name": "cap_candidate",
+  "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v6.json",
+  "target_ref": {
+    "bytes": 9987,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v6.json",
+    "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+  }
+}

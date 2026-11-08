@@ -1,0 +1,16 @@
+{
+  "schema": "runtime99-reviewed-graph-literal-patch-v1",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "history_name": "pre-output-map-initialization-v1",
+  "replacements": [
+    {
+      "old": "    target_output = output_by_path.get(target_ref[\"path\"])\n    _need(isinstance(target_output, dict)\n          and target_output.get(\"bytes\") == target_ref[\"bytes\"]\n          and target_output.get(\"sha256\") == target_ref[\"sha256\"],\n          \"PUBLISH_TERMINAL_BUILD_OUTPUT_BINDING\")\n",
+      "new": ""
+    },
+    {
+      "old": "    output_by_path = {row.get(\"path\"): row for row in output_rows if isinstance(row, dict)}\n",
+      "new": "    output_by_path = {row.get(\"path\"): row for row in output_rows if isinstance(row, dict)}\n    target_output = output_by_path.get(target_ref[\"path\"])\n    _need(isinstance(target_output, dict)\n          and target_output.get(\"bytes\") == target_ref[\"bytes\"]\n          and target_output.get(\"sha256\") == target_ref[\"sha256\"],\n          \"PUBLISH_TERMINAL_BUILD_OUTPUT_BINDING\")\n"
+    }
+  ]
+}

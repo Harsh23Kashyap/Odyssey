@@ -1,0 +1,24 @@
+{
+  "action_id": "1891243d665746a0b9fbfa184a591199",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/document_actual_controller_publication_and_storage_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/document_actual_controller_publication_and_storage_v1.py",
+      "sha256": "f59550392da5a5c54e6d2e9b4374db239684e0da60d7fe35fa0abbe0734c5b1b"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794123455999484000,
+  "status": "STARTED",
+  "why": "Append an evidence-backed engineering explanation of actual controller publication, storage verification, Git recovery, and the pending archive/activation dependency."
+}

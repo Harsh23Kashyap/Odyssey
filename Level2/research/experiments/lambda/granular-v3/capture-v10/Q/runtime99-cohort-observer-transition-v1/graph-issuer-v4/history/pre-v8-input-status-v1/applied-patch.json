@@ -1,0 +1,12 @@
+{
+  "schema": "runtime99-reviewed-graph-literal-patch-v1",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "history_name": "pre-v8-input-status-v1",
+  "replacements": [
+    {
+      "old": "v8_input.get(\"status\") == \"ROOT_REVIEWED_SOURCE_PACKAGE_INPUTS_V8_NOT_ADMISSION\"",
+      "new": "v8_input.get(\"status\") == \"ROOT_REVIEWED_RUNTIME99_SOURCE_DELTA_V8_INPUTS\""
+    }
+  ]
+}

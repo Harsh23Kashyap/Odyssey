@@ -1,0 +1,25 @@
+{
+  "action_id": "df8caab18c164e50a9444cc8a0caedf3",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/apply_reviewed_graph_literal_patch_v1.py",
+    "Q/graph-v8-historical-input-status-patch-v1.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/apply_reviewed_graph_literal_patch_v1.py",
+      "sha256": "9fca6889b6e8cd6f9055c04999e7600a6f5e61401bf26ef680275094624ad7d7"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794124826256078000,
+  "status": "STARTED",
+  "why": "Check the exact status string in the immutable hash-pinned V8 input manifest rather than the unexecuted draft label, retaining historical contents."
+}

@@ -1,0 +1,23 @@
+{
+  "action_id": "5e96554c8ade48f788981861952b0ddd",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/test_install_graph_pack_v1_candidate.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-install-v1/test_install_graph_pack_v1_candidate.py",
+      "sha256": "763d0118a8be18444cb8998becf124fc0cfff137df44e94585387c89de631339"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794123582289656000,
+  "status": "STARTED",
+  "why": "Run source-pinned installer safety and read-only current-input checks"
+}

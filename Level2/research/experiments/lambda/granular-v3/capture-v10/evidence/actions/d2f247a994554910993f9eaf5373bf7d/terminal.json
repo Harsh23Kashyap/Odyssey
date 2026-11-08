@@ -1,0 +1,32 @@
+{
+  "action_id": "d2f247a994554910993f9eaf5373bf7d",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/apply_cap_selector_overlay_recovery_v1.py",
+    "--apply",
+    "--root-review-sha256",
+    "c6100840cf7eba2e30a2a56476ea29e768bbba92fb41bbe2bb4d4fd88b031a3c"
+  ],
+  "completed_utc_ns": 1794125634542902000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 3672580041,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/apply_cap_selector_overlay_recovery_v1.py",
+      "sha256": "2260f87364f22e5a2f838b2649da10688e93030a03352583f5bb3e51d98f9936"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794125630869494000,
+  "status": "SUCCEEDED",
+  "why": "Apply only the independently and root-reviewed three-document cap-selector repair, preserve protected bridge/native/attempt identities, then run all unchanged production validators and replay the V9 closure."
+}

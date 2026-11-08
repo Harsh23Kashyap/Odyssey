@@ -1,0 +1,399 @@
+{
+  "active_runtime_parent": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_ref": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "authority": {
+    "campaign_admission": false,
+    "cloud_calls_performed": false,
+    "deployment_authorized": false,
+    "metadata_publication_authorized": false,
+    "query_invoked": false,
+    "writes_performed": false
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "controller_source_parent": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    "source_freeze_ref": {
+      "bytes": 15147700,
+      "path": "evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+    }
+  },
+  "controller_source_parent_snapshot": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    "source_freeze_ref": {
+      "bytes": 15147700,
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+    }
+  },
+  "graph_output_namespace": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3",
+  "issuer": {
+    "bytes": 22540,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py",
+    "sha256": "fa7891f972a10b016b1f59882ca2f300eacad28cded8c46f2a6f8084121f6096"
+  },
+  "metadata_publication_contract": {
+    "input_schema": "runtime99-build-rekey-v4-input-ref-manifest-v1",
+    "input_status": "ROOT_REVIEWED_RUNTIME99_BUILD_REKEY_V4_INPUT_REFS",
+    "operation": "runtime99-native-build-rekey-v4",
+    "preflight_status": "RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_READY_NOT_PUBLISHED",
+    "protocol_ref": {
+      "bytes": 2761,
+      "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v1/publication-protocol-v2.json",
+      "sha256": "654504529b486e3699a4018651543a66bac84b859196cd90ee98d84c3409cf1d"
+    },
+    "result_status": "RUNTIME99_CONTROLLER_REKEY_PUBLISHED_NOT_FRESH_NATIVE_BUILD",
+    "review_schema": "runtime99-native-preserving-build-rekey-publication-v4",
+    "review_status": "ROOT_REVIEWED_RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_WITH_V8_PREDECESSOR_CLOSURE"
+  },
+  "publisher_action_id": "9c16ef3071364fbeb57a8a7c9045dbf4",
+  "refs": {
+    "cap_bootstrap_candidate_ref": {
+      "bytes": 9966,
+      "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+      "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+    },
+    "metadata_preflight_result_ref": {
+      "bytes": 34012,
+      "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/actual-publication-preflight-result-v2.json",
+      "sha256": "5ac2ea46fc38c67cbe26da4f6563ab24c03e095c89bc780d6490d222e4949f44"
+    },
+    "metadata_publication_protocol_ref": {
+      "bytes": 2761,
+      "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v1/publication-protocol-v2.json",
+      "sha256": "654504529b486e3699a4018651543a66bac84b859196cd90ee98d84c3409cf1d"
+    },
+    "metadata_publication_result_ref": {
+      "bytes": 28032,
+      "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/runtime99-native-build-rekey-publication.json",
+      "sha256": "266a291c7a9277a4a145c2e3ec1bf413c0be880bcf309b721a583491bcfc838e"
+    },
+    "metadata_publication_terminal_ref": {
+      "bytes": 19526,
+      "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/terminal.json",
+      "sha256": "560269185a1d08627e3eb4388032f40e7077eb7cb47a91e69ee2e9202027a54a"
+    },
+    "metadata_publisher_input_manifest_ref": {
+      "bytes": 3255,
+      "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/actual-input-refs-v1.json",
+      "sha256": "a1abfd3ad248f59123b3072a95340b6a09230d951a1243c21534a6b9f0fff39a"
+    },
+    "metadata_publisher_root_review_ref": {
+      "bytes": 6441,
+      "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/root-publication-review-v1.json",
+      "sha256": "de9ed61b256fa5cc502afbd08c6cb91f86159728e467df7d3785b596fb47abaa"
+    },
+    "metadata_publisher_source_ref": {
+      "bytes": 37061,
+      "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/publish_runtime99_build_rekey_v8_candidate.py",
+      "sha256": "978fd5974de75b9563437c7a3da3a18d4e132f590d69664d50a4c750fcd2fba9"
+    },
+    "metadata_target_generation_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+    },
+    "metadata_target_readback_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+    },
+    "native_continuity_contract_ref": {
+      "bytes": 3642,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    "native_continuity_result_ref": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "native_continuity_verifier_ref": {
+      "bytes": 30706,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    },
+    "parent_v8_archive_ref": {
+      "bytes": 105896037,
+      "path": "Q/runtime99-cohort-observer-transition-v1/parent-archive-rehydration-v1/runtime99-source-delta-v8-parent.tar.gz",
+      "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+    },
+    "parent_v8_closure_ref": {
+      "bytes": 64984,
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/remote-closure-v8-candidate.json",
+      "sha256": "416fb627863202a8e40e0427d0d8b999d14a3fd6179d70a80b34263098188b62"
+    },
+    "parent_v8_descriptor_ref": {
+      "bytes": 1109,
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/descriptor-v8-candidate.json",
+      "sha256": "5dd27d099f729c26cbc43d3308cf067281e4ecb22dd5bccb1d7926c2d0cab632"
+    },
+    "parent_v8_input_manifest_ref": {
+      "bytes": 35976,
+      "path": "Q/runtime99-source-delta-v1/package-v8-inputs/root-reviewed-input-manifest-v1.json",
+      "sha256": "f34a372233d6de19aa19e258e2b58bb7a9c0fe6f5e4d01c8f3a70875b40b58b9"
+    },
+    "parent_v8_local_audit_ref": {
+      "bytes": 29618,
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/local-audit-v8-candidate.json",
+      "sha256": "75a10c47ce1a6a4f976514312cf5b7074c219c0855f9e9dd25159e8e8bc6f140"
+    },
+    "parent_v8_manifest_ref": {
+      "bytes": 6060,
+      "path": "Q/runtime99-source-delta-v1/package-v8-candidate/manifest-v8-candidate.json",
+      "sha256": "fc5cc88e1b77b1779e4a16a2745fce6e2a348cae52c77fd36997c26aaf69c632"
+    },
+    "parent_v8_root_review_ref": {
+      "bytes": 3940,
+      "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/root-s3-preservation-review-v8.json",
+      "sha256": "80cecbd8d735ad82783359fa374574342c85773283bd261d2e00ed650dd3dfa4"
+    },
+    "source_closure_ref": {
+      "bytes": 39182,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/remote-closure-v9-candidate.json",
+      "sha256": "f6095e3366e606b655f3626a6a5fd13c874d23f1ca16b905ec4853bc474d0c79"
+    },
+    "source_closure_root_review_ref": {
+      "bytes": 3553,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+      "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
+    },
+    "source_contract_ref": {
+      "bytes": 32069,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/source-contract-candidate-v1.json",
+      "sha256": "2592030400a87f211a39f31ff1f755ec9af872d8752d50b95bad60e5bc5a21f4"
+    },
+    "source_package_archive_ref": {
+      "bytes": 189374454,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+      "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+    },
+    "source_package_descriptor_ref": {
+      "bytes": 1565,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+      "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f"
+    },
+    "source_package_input_manifest_ref": {
+      "bytes": 41732,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/package-input-manifest-v1.json",
+      "sha256": "03b70ccf73ea518e755a2e9fc39eeb2ef950a36974b142f27f444b09531c2bb9"
+    },
+    "source_package_local_audit_ref": {
+      "bytes": 28881,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+      "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad"
+    },
+    "source_package_manifest_ref": {
+      "bytes": 14478,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+      "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d"
+    },
+    "source_package_root_review_ref": {
+      "bytes": 3553,
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+      "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
+    },
+    "source_transition_candidate_ref": {
+      "bytes": 22782,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-candidate-v3.json",
+      "sha256": "dffe05c35ed7e247176fd98f74aeac5907b8df7af9c1b42413ac7eca370d110d"
+    },
+    "source_transition_root_review_ref": {
+      "bytes": 19505,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-root-review-v3.json",
+      "sha256": "8b9e16d9af2daf6d1a9a9029f5f54d69c9cadd83bb2685df9a77a19d6e38f542"
+    },
+    "strict_source_result_ref": {
+      "bytes": 21872,
+      "path": "Q/runtime99-cohort-observer-transition-v1/strict-source-transition-result-v1.json",
+      "sha256": "c63baec19a143ec1138fb5701c4b12180579da225d66a0f771847a3cc16e91b7"
+    },
+    "successor_build_candidate_ref": {
+      "bytes": 12278,
+      "path": "Q/runtime99-cohort-observer-transition-v1/postfreeze-build-candidate-v1.json",
+      "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+    },
+    "successor_freeze_ref": {
+      "bytes": 15148282,
+      "path": "evidence/source/freeze.json",
+      "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1"
+    },
+    "t01_pretransition_snapshot_receipt_ref": {
+      "bytes": 1502,
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/receipt-v1.json",
+      "sha256": "f2cd45994d73bf7cb0e5c98b2a7aedebeb71091e725bbf18a2e99b5a46aebe3b"
+    },
+    "t01_source_freeze_snapshot_ref": {
+      "bytes": 15145652,
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    }
+  },
+  "schema": "runtime99-cohort-observer-graph-issuer-input-manifest-v1",
+  "status": "ACTUAL_V9_PUBLISHED_INPUTS_VERIFIED_NOT_GRAPH_ISSUED",
+  "validation_summary": {
+    "active_runtime_parent": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "deployment_index_ref": {
+        "bytes": 13755,
+        "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+        "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+      },
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "campaign_admission": false,
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "controller_parent": {
+      "build_manifest_ref": {
+        "bytes": 12278,
+        "path": "evidence/build/manifest.json",
+        "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+      },
+      "source_freeze_ref": {
+        "bytes": 15147700,
+        "path": "evidence/source/freeze.json",
+        "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+      }
+    },
+    "deployment_authorized": false,
+    "future_ref_count": 36,
+    "graph_output_namespace": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3",
+    "graph_writes_performed": false,
+    "query_invoked": false,
+    "source_binding": {
+      "component_refs": {
+        "campaign_candidate_ref": {
+          "bytes": 119737,
+          "path": "Q/run-until-qualification-backend-candidate-v4/python/campaign.py",
+          "sha256": "3f399d47dc3f145b14c86ba356fa26595104b49ee886edf2b07993580e7380ec"
+        },
+        "campaign_candidate_review_ref": {
+          "bytes": 1534,
+          "path": "Q/run-until-qualification-backend-candidate-v4/root-review-v1/review.json",
+          "sha256": "a00e8cbdeb5361f12b309f966e2ddbdf6bb0caa94edd776d0f2ce04ba229c2a3"
+        },
+        "platform_logs_candidate_ref": {
+          "bytes": 35607,
+          "path": "evidence/qualification/platform-current-cohort-scope-v1/candidate/python/platform_logs.py",
+          "sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94"
+        },
+        "platform_logs_candidate_review_ref": {
+          "bytes": 1317,
+          "path": "evidence/qualification/platform-current-cohort-scope-v1/root-review-v1/review.json",
+          "sha256": "ef72b41adbb9f2564ae6fc1b507e03ea3ed7a3d3e4a4cee52b2b425c28c306d2"
+        }
+      },
+      "reviewed_regression_test_refs": [
+        {
+          "bytes": 9731,
+          "path": "evidence/qualification/platform-current-cohort-scope-v1/candidate/tests/test_platform_scope.py",
+          "sha256": "92986e1cb2c852f287ef298973b4f7ecfd8c207dee7d8f2562e0f21dffc890f4"
+        },
+        {
+          "bytes": 10459,
+          "path": "Q/run-until-qualification-backend-candidate-v4/production-tests/test_qualification_stress_alias.py",
+          "sha256": "750178cb30a9e17e9e9b0f110fa6d27e0fdf7b8c2d2e0af2cca0fd4dc27c67d9"
+        },
+        {
+          "bytes": 11277,
+          "path": "Q/run-until-qualification-backend-candidate-v4/production-tests/test_supplemental_archive_index.py",
+          "sha256": "475bb2ec0f203d3b20ddce6d1394e91bd099941cd7cf504439763659c29940df"
+        }
+      ],
+      "source_build_candidate_ref": {
+        "bytes": 12278,
+        "path": "Q/runtime99-cohort-observer-transition-v1/postfreeze-build-candidate-v1.json",
+        "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+      },
+      "source_candidate_ref": {
+        "bytes": 22782,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-candidate-v3.json",
+        "sha256": "dffe05c35ed7e247176fd98f74aeac5907b8df7af9c1b42413ac7eca370d110d"
+      },
+      "source_contract_ref": {
+        "bytes": 32069,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/source-contract-candidate-v1.json",
+        "sha256": "2592030400a87f211a39f31ff1f755ec9af872d8752d50b95bad60e5bc5a21f4"
+      },
+      "source_freeze_ref": {
+        "bytes": 15148282,
+        "path": "evidence/source/freeze.json",
+        "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1"
+      },
+      "source_review_ref": {
+        "bytes": 19505,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-root-review-v3.json",
+        "sha256": "8b9e16d9af2daf6d1a9a9029f5f54d69c9cadd83bb2685df9a77a19d6e38f542"
+      },
+      "strict_result_ref": {
+        "bytes": 21872,
+        "path": "Q/runtime99-cohort-observer-transition-v1/strict-source-transition-result-v1.json",
+        "sha256": "c63baec19a143ec1138fb5701c4b12180579da225d66a0f771847a3cc16e91b7"
+      }
+    },
+    "source_package_binding": {
+      "archive_ref": {
+        "bytes": 189374454,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+        "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+      },
+      "closure_ref": {
+        "bytes": 39182,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/remote-closure-v9-candidate.json",
+        "sha256": "f6095e3366e606b655f3626a6a5fd13c874d23f1ca16b905ec4853bc474d0c79"
+      },
+      "closure_review_ref": {
+        "bytes": 3553,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+        "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
+      },
+      "descriptor_ref": {
+        "bytes": 1565,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+        "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f"
+      },
+      "input_manifest_ref": {
+        "bytes": 41732,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/package-input-manifest-v1.json",
+        "sha256": "03b70ccf73ea518e755a2e9fc39eeb2ef950a36974b142f27f444b09531c2bb9"
+      },
+      "local_audit_ref": {
+        "bytes": 28881,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+        "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad"
+      },
+      "manifest_ref": {
+        "bytes": 14478,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+        "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d"
+      },
+      "review_ref": {
+        "bytes": 3553,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+        "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
+      }
+    },
+    "status": "READ_ONLY_COHORT_OBSERVER_GRAPH_INPUTS_VERIFIED_NOT_ISSUED"
+  }
+}

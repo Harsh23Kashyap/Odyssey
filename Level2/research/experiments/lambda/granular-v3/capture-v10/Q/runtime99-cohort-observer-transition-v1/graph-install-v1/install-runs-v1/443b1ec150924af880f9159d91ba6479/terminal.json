@@ -1,0 +1,55 @@
+{
+  "campaign_admission": false,
+  "cloud_calls": false,
+  "completed_write_refs": [
+    {
+      "bytes": 6024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+      "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
+    },
+    {
+      "bytes": 4495,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/root-review-v3.json",
+      "sha256": "9b2767347b88d25f1dcb253ef71b4a08cba1bdcdb18c5a50c2235b77df5002e4"
+    },
+    {
+      "bytes": 3450,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/activation-v3.json",
+      "sha256": "cd9ff5bf4e950b6bafe3d165ae4aa912736a24c366a1b81493b885387c3eb153"
+    },
+    {
+      "bytes": 9987,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v6.json",
+      "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+    },
+    {
+      "bytes": 4447,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+      "sha256": "7dee6c5944f90692435052826adae47316624c1d53e4cfbe8d55f4d290ab61bc"
+    },
+    {
+      "bytes": 4124,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+      "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+    }
+  ],
+  "decision_ref": {
+    "bytes": 6919,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/root-install-decision-v1.json",
+    "sha256": "aae64a20edc9d35ce8e3278164663cd721178e5e7528c7d942e5d44f40c1e0fe"
+  },
+  "deployment_authorized": false,
+  "error": "TRI_REVIEW_REFS",
+  "error_type": "ReadinessCellCapExtensionError",
+  "failed_utc": "2026-11-08T08:06:17.161159+00:00",
+  "history_ref": {
+    "bytes": 9966,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install-runs-v1/history/bootstrap-cap-v6-fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889.json",
+    "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+  },
+  "lambda_invoked": false,
+  "query_invoked": false,
+  "run_id": "443b1ec150924af880f9159d91ba6479",
+  "schema": "runtime99-cohort-observer-graph-install-terminal-v1",
+  "status": "FAILED_PARTIAL_STATE_RETAINED_REVIEW_REQUIRED"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "runtime99-reviewed-graph-literal-patch-v1",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "history_name": "pre-controller-parent-name-v1",
+  "replacements": [
+    {
+      "old": "result.get(\"superseded_canonical_predecessor_ref\") == controller[\"build_manifest_ref\"]",
+      "new": "result.get(\"superseded_canonical_predecessor_ref\") == CONTROLLER[\"build_manifest_ref\"]"
+    }
+  ]
+}

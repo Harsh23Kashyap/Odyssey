@@ -1,0 +1,21 @@
+{
+  "campaign_admission": false,
+  "decision_ref": {
+    "bytes": 6919,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/root-install-decision-v1.json",
+    "sha256": "aae64a20edc9d35ce8e3278164663cd721178e5e7528c7d942e5d44f40c1e0fe"
+  },
+  "deployment_authorized": false,
+  "ordinal": 1,
+  "preimage_ref": null,
+  "run_id": "443b1ec150924af880f9159d91ba6479",
+  "schema": "runtime99-cohort-observer-graph-write-intent-v1",
+  "status": "WRITE_STARTED",
+  "target_name": "bridge_candidate",
+  "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+  "target_ref": {
+    "bytes": 6024,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+    "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
+  }
+}

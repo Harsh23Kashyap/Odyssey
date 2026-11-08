@@ -1,0 +1,63 @@
+{
+  "schema": "runtime99-cap-selector-overlay-recovery-independent-review-v1",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "PASS_FOR_EXACT_LOCAL_RECOVERY_NOT_ADMISSION",
+  "reviewed_by_agent": "/root/cohort_graph_installer",
+  "reviewed_utc": "2026-11-08T08:13:00+00:00",
+  "proposal_ref": {
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposal.json",
+    "bytes": 5692,
+    "sha256": "74579459a817b0604e8741b5637a86b8cde39a18e3037bcc5b62d0e6d75f2321"
+  },
+  "executor_ref": {
+    "path": "Q/apply_cap_selector_overlay_recovery_v1.py",
+    "bytes": 5508,
+    "sha256": "2260f87364f22e5a2f838b2649da10688e93030a03352583f5bb3e51d98f9936"
+  },
+  "installer_ref": {
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install_graph_pack_v1_candidate.py",
+    "bytes": 28199,
+    "sha256": "f7ef4b12593ff5818a9032d7230bbaa4d1cbf5f2d4e5e1393d74f764590dedfc"
+  },
+  "failed_install_terminal_ref": {
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install-runs-v1/443b1ec150924af880f9159d91ba6479/terminal.json",
+    "bytes": 2569,
+    "sha256": "d369182657ed658f4e73a8896370e1c4908da3377268c34a587e258113e9158e"
+  },
+  "no_write_preflight_terminal_ref": {
+    "path": "evidence/actions/9c6d29a08088494883dfcea1fd985fa4/terminal.json",
+    "bytes": 1290,
+    "sha256": "27be7a87d40160955b71baf417302779f6ffb2a5594eed871e5d02b67836b96b"
+  },
+  "review_findings": {
+    "selected_candidate_path_matches_frozen_selector": true,
+    "candidate_body_unchanged_from_emitted_cap_v6": true,
+    "review_candidate_ref_corrected_to_selected_path": true,
+    "activation_candidate_and_review_refs_match_proposed_documents": true,
+    "review_changes_limited_to_candidate_ref_and_reviewed_utc": true,
+    "all_other_activation_fields_unchanged_except_issued_utc_and_refs": true,
+    "protected_bridge_documents_match_original_refs": true,
+    "old_bootstrap_preserved_in_beforeimage_and_install_history": true,
+    "failed_unselected_evidence_candidate_retained": true,
+    "v9_source_closure_inputs_do_not_reference_cap_selector_documents": true,
+    "source_pins_owner_scope_and_attempt_caps_unchanged": true,
+    "executor_checks_exact_three_targets_under_campaign_lock": true,
+    "executor_replays_v9_closure_and_runs_production_validators_after_writes": true
+  },
+  "postwrite_production_validation_required": true,
+  "postwrite_production_validation_status": "NOT_YET_RUN",
+  "authority": {
+    "local_selector_recovery": false,
+    "source_mutation": false,
+    "native_mutation": false,
+    "attempt_limit_changes": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "cloud_calls": false,
+    "lambda_invoked": false,
+    "query_invoked": false,
+    "reserve_access": false
+  },
+  "review_note": "This review supports only a separate root decision for the exact three target before/after refs in the proposal. It does not authorize writes, reuse the failed six-target install decision, or establish cap activation. Keep the recovery pending unless the postwrite production validators and V9 closure replay pass and are recorded."
+}

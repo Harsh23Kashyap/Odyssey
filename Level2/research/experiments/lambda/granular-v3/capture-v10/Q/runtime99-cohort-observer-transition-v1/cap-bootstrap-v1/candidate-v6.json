@@ -68,9 +68,9 @@
   },
   "deployment_authorized": false,
   "issuer_input_manifest_ref": {
-    "bytes": 11870,
-    "path": "Q/runtime99-v8-controller-transition-v1/graph-issuer/actual-input-manifest-v3.json",
-    "sha256": "7d9b1e13e6d681b404d15dd544744aaded91e832f6aa86f5c3c27223585c0711"
+    "bytes": 20228,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/actual-input-manifest-v1.json",
+    "sha256": "7b92e877f5d6bb63601457ed7512f9eaa90e7d5ef86f880606b2958dc5a26d31"
   },
   "new_native_qualification_claimed": false,
   "owner_consent_ref": {
@@ -142,19 +142,19 @@
   },
   "runtime99_bridge_refs": {
     "activation_ref": {
-      "bytes": 3415,
-      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/activation-v2.json",
-      "sha256": "c945d5b8b8ddccc81f25d3cb35e1401e897e35fd3a4a370b4d6e9cbb6fa1b033"
+      "bytes": 3450,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/activation-v3.json",
+      "sha256": "cd9ff5bf4e950b6bafe3d165ae4aa912736a24c366a1b81493b885387c3eb153"
     },
     "candidate_ref": {
-      "bytes": 5837,
-      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/bridge-candidate-v2.json",
-      "sha256": "70b961e8513202ff9cf0268f604ab78110dd53a67f13821a7dea87c536ff7b44"
+      "bytes": 6024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+      "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
     },
     "root_review_ref": {
-      "bytes": 4297,
-      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/root-review-v2.json",
-      "sha256": "7af4ddcc14f77a4e9098bde6f400590f9042f0e72bece9516d39d1bc9e5a90f3"
+      "bytes": 4495,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/root-review-v3.json",
+      "sha256": "9b2767347b88d25f1dcb253ef71b4a08cba1bdcdb18c5a50c2235b77df5002e4"
     }
   },
   "runtime_continuity_ref": {
@@ -205,14 +205,14 @@
     "total_additional_attempts_max": 6
   },
   "source_package_closure_ref": {
-    "bytes": 94497,
-    "path": "Q/runtime99-source-delta-v1/composite-remote-closure-v7-candidate.json",
-    "sha256": "5f6ef77c6846b322001cc6e2a57b90d2866b94695165a7e987c81aa3ca3873c1"
+    "bytes": 39182,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/remote-closure-v9-candidate.json",
+    "sha256": "f6095e3366e606b655f3626a6a5fd13c874d23f1ca16b905ec4853bc474d0c79"
   },
   "source_package_closure_review_ref": {
-    "bytes": 37389,
-    "path": "Q/runtime99-source-delta-v1/package-v6-preservation-candidate/root-s3-preservation-review-v6.json",
-    "sha256": "ddee27d720861cc33d43c367fcd1457bcef0cc609e0b7d85edaef2f1aa015b2f"
+    "bytes": 3553,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+    "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
   },
   "source_pins": {
     "config/campaign.json": {

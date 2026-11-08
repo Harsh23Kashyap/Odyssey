@@ -1,0 +1,21 @@
+{
+  "campaign_admission": false,
+  "decision_ref": {
+    "bytes": 6919,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/root-install-decision-v1.json",
+    "sha256": "aae64a20edc9d35ce8e3278164663cd721178e5e7528c7d942e5d44f40c1e0fe"
+  },
+  "deployment_authorized": false,
+  "ordinal": 5,
+  "preimage_ref": null,
+  "run_id": "443b1ec150924af880f9159d91ba6479",
+  "schema": "runtime99-cohort-observer-graph-write-intent-v1",
+  "status": "WRITE_STARTED",
+  "target_name": "cap_review",
+  "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+  "target_ref": {
+    "bytes": 4447,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+    "sha256": "7dee6c5944f90692435052826adae47316624c1d53e4cfbe8d55f4d290ab61bc"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-11-08T08:06:15.049767+00:00",
+  "intent_ref": {
+    "bytes": 1251,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install-runs-v1/443b1ec150924af880f9159d91ba6479/write-04-intent.json",
+    "sha256": "bb1fbbd48f6936965d47ccae85192a7254ac0f94f5d504bed6be035edeb7d949"
+  },
+  "ordinal": 4,
+  "run_id": "443b1ec150924af880f9159d91ba6479",
+  "schema": "runtime99-cohort-observer-graph-write-terminal-v1",
+  "status": "WRITE_SUCCEEDED",
+  "target_name": "cap_candidate",
+  "target_ref": {
+    "bytes": 9987,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v6.json",
+    "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+  }
+}

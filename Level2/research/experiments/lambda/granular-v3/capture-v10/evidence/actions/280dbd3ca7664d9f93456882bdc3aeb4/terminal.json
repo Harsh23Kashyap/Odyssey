@@ -1,0 +1,31 @@
+{
+  "action_id": "280dbd3ca7664d9f93456882bdc3aeb4",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py",
+    "--publication-action-id",
+    "9c16ef3071364fbeb57a8a7c9045dbf4"
+  ],
+  "completed_utc_ns": 1794124615727530000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 310662750,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py",
+      "sha256": "e09b6442afe8b2a3074797083a86906be7a1209b15b344e58a414a0e985f2bbc"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794124615416025000,
+  "status": "FAILED",
+  "why": "Run the complete actual graph-input preflight without issuing a manifest, after narrow historical path and V9 member-audit shape repairs."
+}

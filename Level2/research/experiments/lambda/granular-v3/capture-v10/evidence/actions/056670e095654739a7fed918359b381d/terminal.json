@@ -1,0 +1,29 @@
+{
+  "action_id": "056670e095654739a7fed918359b381d",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/repair_graph_contract_mode_projection_v1.py"
+  ],
+  "completed_utc_ns": 1794124677129783000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 453072708,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/repair_graph_contract_mode_projection_v1.py",
+      "sha256": "088368fe6cc3bcc4d8fdeaadbaa1487ac26b225f69e29c6f32c14b63609f3e67"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794124676675940000,
+  "status": "FAILED",
+  "why": "Repair the confirmed 4-field lineage-ref versus 3-field content-ref mismatch, preserving and verifying modes, then rerun the complete actual graph preflight without writes."
+}

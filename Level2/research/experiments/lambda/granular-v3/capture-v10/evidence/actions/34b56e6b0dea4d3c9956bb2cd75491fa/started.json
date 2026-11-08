@@ -1,0 +1,27 @@
+{
+  "action_id": "34b56e6b0dea4d3c9956bb2cd75491fa",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py",
+    "--publication-action-id",
+    "9c16ef3071364fbeb57a8a7c9045dbf4",
+    "--issue"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-issuer-v4/issue_graph_input_manifest_v4.py",
+      "sha256": "fa7891f972a10b016b1f59882ca2f300eacad28cded8c46f2a6f8084121f6096"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794124989800316000,
+  "status": "STARTED",
+  "why": "Issue the actual graph-input manifest after complete real-data preflight succeeded; only a new Q manifest is written, without activation or admission."
+}

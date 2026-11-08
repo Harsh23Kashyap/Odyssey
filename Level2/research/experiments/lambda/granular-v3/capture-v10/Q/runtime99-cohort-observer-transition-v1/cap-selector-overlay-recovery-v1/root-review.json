@@ -1,0 +1,126 @@
+{
+  "authority": {
+    "attempt_limit_changes": false,
+    "campaign_admission": false,
+    "cloud_calls": false,
+    "local_selector_recovery": true,
+    "native_mutation": false,
+    "query_invoked": false,
+    "reserve_access": false,
+    "source_mutation": false
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "executor_ref": {
+    "bytes": 5508,
+    "path": "Q/apply_cap_selector_overlay_recovery_v1.py",
+    "sha256": "2260f87364f22e5a2f838b2649da10688e93030a03352583f5bb3e51d98f9936"
+  },
+  "failed_install_terminal_ref": {
+    "bytes": 2569,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install-runs-v1/443b1ec150924af880f9159d91ba6479/terminal.json",
+    "sha256": "d369182657ed658f4e73a8896370e1c4908da3377268c34a587e258113e9158e"
+  },
+  "independent_review_ref": {
+    "bytes": 3177,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/independent-review.json",
+    "sha256": "f6f6997521576fc879680b46b8ca1ccf58e79d648a3ca8bbc987fadebb126dce"
+  },
+  "proposal_ref": {
+    "bytes": 5692,
+    "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposal.json",
+    "sha256": "74579459a817b0604e8741b5637a86b8cde39a18e3037bcc5b62d0e6d75f2321"
+  },
+  "protected_bridge_refs": [
+    {
+      "bytes": 6024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+      "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
+    },
+    {
+      "bytes": 4495,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/root-review-v3.json",
+      "sha256": "9b2767347b88d25f1dcb253ef71b4a08cba1bdcdb18c5a50c2235b77df5002e4"
+    },
+    {
+      "bytes": 3450,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/activation-v3.json",
+      "sha256": "cd9ff5bf4e950b6bafe3d165ae4aa912736a24c366a1b81493b885387c3eb153"
+    }
+  ],
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-08T08:13:37.129907+00:00",
+  "schema": "runtime99-cap-selector-overlay-recovery-root-review-v1",
+  "schema_version": 1,
+  "status": "ROOT_REVIEWED_EXACT_THREE_DOCUMENT_SELECTOR_RECOVERY_NOT_ADMISSION",
+  "targets": [
+    {
+      "after_ref": {
+        "bytes": 9987,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+        "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+      },
+      "before_ref": {
+        "bytes": 9966,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json",
+        "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+      },
+      "preserved_before_ref": {
+        "bytes": 9966,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-1.json",
+        "sha256": "fd674865461a0c5ca73289bbc5f71d8411980ef520ee639746c6168ffe9ac889"
+      },
+      "proposed_ref": {
+        "bytes": 9987,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-1.json",
+        "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+      },
+      "target_path": "Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json"
+    },
+    {
+      "after_ref": {
+        "bytes": 4423,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+        "sha256": "5dc39f2655a34d4bcb5437b6283ceac8e4b4b32c1c83be640090f66fe5ff4283"
+      },
+      "before_ref": {
+        "bytes": 4447,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+        "sha256": "7dee6c5944f90692435052826adae47316624c1d53e4cfbe8d55f4d290ab61bc"
+      },
+      "preserved_before_ref": {
+        "bytes": 4447,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-2.json",
+        "sha256": "7dee6c5944f90692435052826adae47316624c1d53e4cfbe8d55f4d290ab61bc"
+      },
+      "proposed_ref": {
+        "bytes": 4423,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-2.json",
+        "sha256": "5dc39f2655a34d4bcb5437b6283ceac8e4b4b32c1c83be640090f66fe5ff4283"
+      },
+      "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json"
+    },
+    {
+      "after_ref": {
+        "bytes": 4100,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+        "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+      },
+      "before_ref": {
+        "bytes": 4124,
+        "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+        "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+      },
+      "preserved_before_ref": {
+        "bytes": 4124,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/before-3.json",
+        "sha256": "66145758e6e8db7e14a6c8d616a6d9d564dc2289e4830866ecee1410606aefed"
+      },
+      "proposed_ref": {
+        "bytes": 4100,
+        "path": "Q/runtime99-cohort-observer-transition-v1/cap-selector-overlay-recovery-v1/proposed-3.json",
+        "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+      },
+      "target_path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json"
+    }
+  ]
+}

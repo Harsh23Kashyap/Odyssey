@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-11-08T08:06:15.048089+00:00",
+  "intent_ref": {
+    "bytes": 970,
+    "path": "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install-runs-v1/443b1ec150924af880f9159d91ba6479/write-01-intent.json",
+    "sha256": "c249b3a7b1d80c39dfd31bb00b1fd3d390cd707975f84c591982255092b6b477"
+  },
+  "ordinal": 1,
+  "run_id": "443b1ec150924af880f9159d91ba6479",
+  "schema": "runtime99-cohort-observer-graph-write-terminal-v1",
+  "status": "WRITE_SUCCEEDED",
+  "target_name": "bridge_candidate",
+  "target_ref": {
+    "bytes": 6024,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+    "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "action_id": "079396ca5ed04faeaa454a595b2341e7",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install_graph_pack_v1_candidate.py",
+    "--install",
+    "--decision",
+    "Q/runtime99-cohort-observer-transition-v1/graph-install-v1/root-install-decision-v1.json",
+    "--decision-sha256",
+    "aae64a20edc9d35ce8e3278164663cd721178e5e7528c7d942e5d44f40c1e0fe"
+  ],
+  "completed_utc_ns": 1794125177173800000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 4916714333,
+  "exit_code": 2,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/graph-install-v1/install_graph_pack_v1_candidate.py",
+      "sha256": "f7ef4b12593ff5818a9032d7230bbaa4d1cbf5f2d4e5e1393d74f764590dedfc"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794125172256518000,
+  "status": "FAILED",
+  "why": "Install only the exact six reviewed local bridge/cap documents with durable per-write receipts, then run production source-transition, bridge-authority and cap validators; no cloud or query call."
+}

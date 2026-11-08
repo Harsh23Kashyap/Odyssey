@@ -1,0 +1,531 @@
+{
+  "archive_ref": {
+    "bytes": 189374454,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+    "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+  },
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "build_manifest_sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811",
+  "caller": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh",
+    "host_id": null,
+    "http_status": 200,
+    "request_id": "76e7a1c8-1546-4e7e-a22f-441492058c13"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "completed_utc": "2026-11-08T07:48:45.634779+00:00",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "expected_account": "356764711652",
+  "expected_principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "full_qualification_claim": false,
+  "history": [
+    {
+      "details": {
+        "archive_ref": {
+          "bytes": 189374454,
+          "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+          "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+        },
+        "objects": 5
+      },
+      "monotonic_ns": 6666,
+      "stage": "STARTED",
+      "utc": "2026-11-08T07:26:43.700188+00:00"
+    },
+    {
+      "details": {
+        "account": "356764711652",
+        "arn": "arn:aws:iam::356764711652:user/harsh"
+      },
+      "monotonic_ns": 173874041,
+      "stage": "CALLER_LOOKUP_STARTED",
+      "utc": "2026-11-08T07:26:43.874052+00:00"
+    },
+    {
+      "details": {
+        "account": "356764711652",
+        "arn": "arn:aws:iam::356764711652:user/harsh",
+        "host_id": null,
+        "http_status": 200,
+        "request_id": "76e7a1c8-1546-4e7e-a22f-441492058c13"
+      },
+      "monotonic_ns": 2459123041,
+      "stage": "CALLER_IDENTITY_OBSERVED",
+      "utc": "2026-11-08T07:26:46.159288+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz"
+      },
+      "monotonic_ns": 2474392083,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-08T07:26:46.174557+00:00"
+    },
+    {
+      "details": {
+        "etag": "\"416a43f9f82a0593ab383ac6d78a8cf1\"",
+        "host_id": "fttKVIZJ+V0X7FP3hTkqO7/xFvxLcPUupQU4Ffs8K6Dj5qxZvK937VJTUFf0URSq5LzgAYjLyp71Vd8fp7idkRJJQAbkEzy3",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz",
+        "request_id": "1RVB3R5YMKKA3RH5",
+        "version_id": null
+      },
+      "monotonic_ns": 93938904791,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-08T07:28:17.638433+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz"
+      },
+      "monotonic_ns": 93941794708,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-08T07:28:17.641427+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 189374454,
+        "body_sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb",
+        "content_length": 189374454,
+        "etag": "\"416a43f9f82a0593ab383ac6d78a8cf1\"",
+        "host_id": "Sb4RFWs7nPbpC/xO8qGxhiQb3rq2JaL+eGcA7t/nuEhlRbTNeV9Xh5DRJ1tUvhHMCTo6hbv+FdmRBboj6RqHalvI9QUFbI1X",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz",
+        "request_id": "9AXP87XPPJN5X4NX",
+        "version_id": null
+      },
+      "monotonic_ns": 1303616275375,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-08T07:48:27.429320+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/manifest-v9-candidate.json"
+      },
+      "monotonic_ns": 1303617753583,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-08T07:48:27.430857+00:00"
+    },
+    {
+      "details": {
+        "etag": "\"9d72e7123a06ad10d56161d842a07bca\"",
+        "host_id": "cADZBSkTbkU9OUwRJyQd9/taA6dNisn8OrlQ8jchHgjtpDdlEoWQn7iIcYUx1qeiMl3sBTEE5JVAa0sn1LpwuDVg1ypTQnaz",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/manifest-v9-candidate.json",
+        "request_id": "90DJN7CMG208021Y",
+        "version_id": null
+      },
+      "monotonic_ns": 1307510292875,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-08T07:48:31.323413+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/manifest-v9-candidate.json"
+      },
+      "monotonic_ns": 1307512556041,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-08T07:48:31.325683+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 14478,
+        "body_sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d",
+        "content_length": 14478,
+        "etag": "\"9d72e7123a06ad10d56161d842a07bca\"",
+        "host_id": "GE6Z9J5Ofup9CJSwWkdUpcmAoS4MeXoZ+P2TwVNz9uBD1YRW9CvnIm0rujXcgY1NBgJh+gX4I5M=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/manifest-v9-candidate.json",
+        "request_id": "KAJNWAHM452CKJHC",
+        "version_id": null
+      },
+      "monotonic_ns": 1309019569916,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-08T07:48:32.832707+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/local-audit-v9-candidate.json"
+      },
+      "monotonic_ns": 1309021189333,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-08T07:48:32.834329+00:00"
+    },
+    {
+      "details": {
+        "etag": "\"470f5e62097ebfcc86a441e77d73e4ec\"",
+        "host_id": "7F4bo5ZuzTBeveHdqezcTkY9l7NmlLpRh5saEuMlErGCytpKN7Kj5JfIFnSS38IqBpv2NhqKENE=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/local-audit-v9-candidate.json",
+        "request_id": "NHPEQ0DE0EFE7EX8",
+        "version_id": null
+      },
+      "monotonic_ns": 1311714571583,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-08T07:48:35.527727+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/local-audit-v9-candidate.json"
+      },
+      "monotonic_ns": 1311716480208,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-08T07:48:35.529647+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 28881,
+        "body_sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad",
+        "content_length": 28881,
+        "etag": "\"470f5e62097ebfcc86a441e77d73e4ec\"",
+        "host_id": "4HAaZToPeLPmf8/hTSCuMHw9TgcZzBRyDLtfx9Gmz0diQu+xb1FkBfK0Gk1+PdaZfmy52O4gsUY=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/local-audit-v9-candidate.json",
+        "request_id": "NM4C0BM1XP5GTHGB",
+        "version_id": null
+      },
+      "monotonic_ns": 1314873127416,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-08T07:48:38.686286+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/descriptor-v9-candidate.json"
+      },
+      "monotonic_ns": 1314875676583,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-08T07:48:38.688843+00:00"
+    },
+    {
+      "details": {
+        "etag": "\"a6c00e9ce6d3afd00fef976f9ce7530b\"",
+        "host_id": "qklRKQpIER76fKsEE+l1NtU344znkjC18cq7RUsV4rX+QqKG9LeIGZuDT1DmolExyoI2DSstySQ=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/descriptor-v9-candidate.json",
+        "request_id": "8M6YTK47Q1QDDMZN",
+        "version_id": null
+      },
+      "monotonic_ns": 1319566024833,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-08T07:48:43.379242+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/descriptor-v9-candidate.json"
+      },
+      "monotonic_ns": 1319567605625,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-08T07:48:43.380833+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 1565,
+        "body_sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f",
+        "content_length": 1565,
+        "etag": "\"a6c00e9ce6d3afd00fef976f9ce7530b\"",
+        "host_id": "sdw7j62P+FeoCAQ1RbMFxIwRslg4FdNxAhLVLn2cr5iwodDdAjb7UZSkGtAa4ro3kRjUNY57W/k=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/descriptor-v9-candidate.json",
+        "request_id": "J42HFRCV32NEW1E6",
+        "version_id": null
+      },
+      "monotonic_ns": 1320301749708,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-08T07:48:44.114978+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/preserve_runtime99_source_package_v9_candidate.py"
+      },
+      "monotonic_ns": 1320302562416,
+      "stage": "CONDITIONAL_PUT_STARTED",
+      "utc": "2026-11-08T07:48:44.115797+00:00"
+    },
+    {
+      "details": {
+        "etag": "\"ce77ea481d32db33ee5142a33603da19\"",
+        "host_id": "l2QSfZhM8Q/Rc40z/DCH6b+X1mgFeezsFgo8vVWgyCatLjgF/yrMgzR743AHXgYraC5A5YahEJU=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/preserve_runtime99_source_package_v9_candidate.py",
+        "request_id": "6ZK7ZAT03M65F7V5",
+        "version_id": null
+      },
+      "monotonic_ns": 1321080718750,
+      "stage": "CONDITIONAL_PUT_ACKNOWLEDGED",
+      "utc": "2026-11-08T07:48:44.893926+00:00"
+    },
+    {
+      "details": {
+        "attempt": 1,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/preserve_runtime99_source_package_v9_candidate.py"
+      },
+      "monotonic_ns": 1321082963625,
+      "stage": "COMPLETE_GET_STARTED",
+      "utc": "2026-11-08T07:48:44.896189+00:00"
+    },
+    {
+      "details": {
+        "body_bytes": 24725,
+        "body_sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01",
+        "content_length": 24725,
+        "etag": "\"ce77ea481d32db33ee5142a33603da19\"",
+        "host_id": "DaSjX3YaM1wRGzzq/fgQA/f3MnntfOmxe2oUgqu/pgSaaGqrMK3yLSDRlBJe/t1D8pKo7mrnZfk=",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/preserve_runtime99_source_package_v9_candidate.py",
+        "request_id": "SF9J0JNNA2XV9TGC",
+        "version_id": null
+      },
+      "monotonic_ns": 1321819518666,
+      "stage": "COMPLETE_GET_VERIFIED",
+      "utc": "2026-11-08T07:48:45.632745+00:00"
+    },
+    {
+      "details": {
+        "object_count": 5
+      },
+      "monotonic_ns": 1321821564708,
+      "stage": "COMPLETE",
+      "utc": "2026-11-08T07:48:45.634809+00:00"
+    }
+  ],
+  "input_manifest_ref": {
+    "bytes": 41732,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/package-input-manifest-v1.json",
+    "sha256": "03b70ccf73ea518e755a2e9fc39eeb2ef950a36974b142f27f444b09531c2bb9"
+  },
+  "lambda_invoked": false,
+  "member_count": 99,
+  "monotonic_origin_ns": 272295411258875,
+  "object_plan": [
+    {
+      "bytes": 189374454,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz",
+      "object_name": "runtime99-source-delta-v9-candidate.tar.gz",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+      "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+    },
+    {
+      "bytes": 14478,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/manifest-v9-candidate.json",
+      "object_name": "manifest-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+      "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d"
+    },
+    {
+      "bytes": 28881,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/local-audit-v9-candidate.json",
+      "object_name": "local-audit-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+      "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad"
+    },
+    {
+      "bytes": 1565,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/descriptor-v9-candidate.json",
+      "object_name": "descriptor-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+      "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f"
+    },
+    {
+      "bytes": 24725,
+      "expected_bucket_owner": "356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/preserve_runtime99_source_package_v9_candidate.py",
+      "object_name": "preserve_runtime99_source_package_v9_candidate.py",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/preserve_runtime99_source_package_v9_candidate.py",
+      "sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01"
+    }
+  ],
+  "objects": [
+    {
+      "bytes": 189374454,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 189374454,
+        "body_sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb",
+        "content_length": 189374454,
+        "etag": "\"416a43f9f82a0593ab383ac6d78a8cf1\"",
+        "host_id": "Sb4RFWs7nPbpC/xO8qGxhiQb3rq2JaL+eGcA7t/nuEhlRbTNeV9Xh5DRJ1tUvhHMCTo6hbv+FdmRBboj6RqHalvI9QUFbI1X",
+        "http_status": 200,
+        "request_id": "9AXP87XPPJN5X4NX",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz",
+      "object_name": "runtime99-source-delta-v9-candidate.tar.gz",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+      "put": {
+        "etag": "\"416a43f9f82a0593ab383ac6d78a8cf1\"",
+        "host_id": "fttKVIZJ+V0X7FP3hTkqO7/xFvxLcPUupQU4Ffs8K6Dj5qxZvK937VJTUFf0URSq5LzgAYjLyp71Vd8fp7idkRJJQAbkEzy3",
+        "http_status": 200,
+        "request_id": "1RVB3R5YMKKA3RH5",
+        "version_id": null
+      },
+      "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 14478,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 14478,
+        "body_sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d",
+        "content_length": 14478,
+        "etag": "\"9d72e7123a06ad10d56161d842a07bca\"",
+        "host_id": "GE6Z9J5Ofup9CJSwWkdUpcmAoS4MeXoZ+P2TwVNz9uBD1YRW9CvnIm0rujXcgY1NBgJh+gX4I5M=",
+        "http_status": 200,
+        "request_id": "KAJNWAHM452CKJHC",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/manifest-v9-candidate.json",
+      "object_name": "manifest-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+      "put": {
+        "etag": "\"9d72e7123a06ad10d56161d842a07bca\"",
+        "host_id": "cADZBSkTbkU9OUwRJyQd9/taA6dNisn8OrlQ8jchHgjtpDdlEoWQn7iIcYUx1qeiMl3sBTEE5JVAa0sn1LpwuDVg1ypTQnaz",
+        "http_status": 200,
+        "request_id": "90DJN7CMG208021Y",
+        "version_id": null
+      },
+      "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 28881,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 28881,
+        "body_sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad",
+        "content_length": 28881,
+        "etag": "\"470f5e62097ebfcc86a441e77d73e4ec\"",
+        "host_id": "4HAaZToPeLPmf8/hTSCuMHw9TgcZzBRyDLtfx9Gmz0diQu+xb1FkBfK0Gk1+PdaZfmy52O4gsUY=",
+        "http_status": 200,
+        "request_id": "NM4C0BM1XP5GTHGB",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/local-audit-v9-candidate.json",
+      "object_name": "local-audit-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+      "put": {
+        "etag": "\"470f5e62097ebfcc86a441e77d73e4ec\"",
+        "host_id": "7F4bo5ZuzTBeveHdqezcTkY9l7NmlLpRh5saEuMlErGCytpKN7Kj5JfIFnSS38IqBpv2NhqKENE=",
+        "http_status": 200,
+        "request_id": "NHPEQ0DE0EFE7EX8",
+        "version_id": null
+      },
+      "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 1565,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 1565,
+        "body_sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f",
+        "content_length": 1565,
+        "etag": "\"a6c00e9ce6d3afd00fef976f9ce7530b\"",
+        "host_id": "sdw7j62P+FeoCAQ1RbMFxIwRslg4FdNxAhLVLn2cr5iwodDdAjb7UZSkGtAa4ro3kRjUNY57W/k=",
+        "http_status": 200,
+        "request_id": "J42HFRCV32NEW1E6",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/descriptor-v9-candidate.json",
+      "object_name": "descriptor-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+      "put": {
+        "etag": "\"a6c00e9ce6d3afd00fef976f9ce7530b\"",
+        "host_id": "qklRKQpIER76fKsEE+l1NtU344znkjC18cq7RUsV4rX+QqKG9LeIGZuDT1DmolExyoI2DSstySQ=",
+        "http_status": 200,
+        "request_id": "8M6YTK47Q1QDDMZN",
+        "version_id": null
+      },
+      "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    },
+    {
+      "bytes": 24725,
+      "complete_get_attempts": 1,
+      "conditional_put_attempts": 1,
+      "get": {
+        "body_bytes": 24725,
+        "body_sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01",
+        "content_length": 24725,
+        "etag": "\"ce77ea481d32db33ee5142a33603da19\"",
+        "host_id": "DaSjX3YaM1wRGzzq/fgQA/f3MnntfOmxe2oUgqu/pgSaaGqrMK3yLSDRlBJe/t1D8pKo7mrnZfk=",
+        "http_status": 200,
+        "request_id": "SF9J0JNNA2XV9TGC",
+        "version_id": null
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/preserve_runtime99_source_package_v9_candidate.py",
+      "object_name": "preserve_runtime99_source_package_v9_candidate.py",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/preserve_runtime99_source_package_v9_candidate.py",
+      "put": {
+        "etag": "\"ce77ea481d32db33ee5142a33603da19\"",
+        "host_id": "l2QSfZhM8Q/Rc40z/DCH6b+X1mgFeezsFgo8vVWgyCatLjgF/yrMgzR743AHXgYraC5A5YahEJU=",
+        "http_status": 200,
+        "request_id": "6ZK7ZAT03M65F7V5",
+        "version_id": null
+      },
+      "sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01",
+      "status": "FULL_GET_SHA256_VERIFIED"
+    }
+  ],
+  "profile": "edinburgh-shyam",
+  "query_invoked": false,
+  "raw_bytes": 320367718,
+  "region": "us-west-1",
+  "request_counts": {
+    "complete_get_attempts": 5,
+    "conditional_put_attempts": 5,
+    "object_count": 5
+  },
+  "reserve_access": false,
+  "root_preservation_review_ref": {
+    "bytes": 3553,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/root-preservation-review-v1.json",
+    "sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007"
+  },
+  "root_review_sha256": "436687996748eb666dba91106e875c482dd188765fc2ef9ef581c849a6866007",
+  "schema": "runtime99-source-package-v9-s3-preservation-progress-v1",
+  "schema_version": 9,
+  "source_descriptor_ref": {
+    "bytes": 1565,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+    "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f"
+  },
+  "source_freeze_sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1",
+  "source_local_audit_ref": {
+    "bytes": 28881,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+    "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad"
+  },
+  "source_manifest_ref": {
+    "bytes": 14478,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+    "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d"
+  },
+  "started_utc": "2026-11-08T07:26:43.699826+00:00",
+  "status": "V9_SOURCE_PACKAGE_AND_FIVE_OBJECTS_FULL_GET_VERIFIED_NOT_FULL_QUALIFICATION",
+  "uploader_ref": {
+    "bytes": 24725,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/preserve_runtime99_source_package_v9_candidate.py",
+    "sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01"
+  }
+}

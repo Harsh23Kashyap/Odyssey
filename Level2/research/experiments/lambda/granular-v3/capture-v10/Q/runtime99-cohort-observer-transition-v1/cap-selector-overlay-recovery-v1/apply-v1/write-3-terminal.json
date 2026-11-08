@@ -1,0 +1,8 @@
+{
+  "ref": {
+    "bytes": 4100,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+    "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+  },
+  "status": "WRITE_VERIFIED"
+}
