@@ -1,0 +1,15 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794122842986285000,
+  "count": 23,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 44122,
+    "path": "Q/closed-verify-local-identity-compression-v1/applied-v1/result.json",
+    "sha256": "9dee6f164cce1ac682860f5941f5d01d5dfdff22b576c31e0402898df24fb56c"
+  },
+  "schema": "closed-verify-local-identity-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_CANDIDATE_IDENTITIES_REENCODED_LOGICAL_BYTES_AND_METADATA_VERIFIED"
+}

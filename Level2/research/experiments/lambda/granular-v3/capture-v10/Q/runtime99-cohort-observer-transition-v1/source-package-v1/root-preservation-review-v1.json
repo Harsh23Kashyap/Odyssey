@@ -1,0 +1,80 @@
+{
+  "account": "356764711652",
+  "approved_object_refs": [
+    {
+      "bytes": 189374454,
+      "object_name": "runtime99-source-delta-v9-candidate.tar.gz",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+      "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+    },
+    {
+      "bytes": 14478,
+      "object_name": "manifest-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+      "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d"
+    },
+    {
+      "bytes": 28881,
+      "object_name": "local-audit-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+      "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad"
+    },
+    {
+      "bytes": 1565,
+      "object_name": "descriptor-v9-candidate.json",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+      "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f"
+    },
+    {
+      "bytes": 24725,
+      "object_name": "preserve_runtime99_source_package_v9_candidate.py",
+      "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/preserve_runtime99_source_package_v9_candidate.py",
+      "sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01"
+    }
+  ],
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cost_forecast_ref": {
+    "bytes": 3170,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/cost-forecast-v1.json",
+    "sha256": "d16d16bf8108ae12198bf3816b610f6386ea80c6c7016f1cc9a0190b5c96072a"
+  },
+  "deployment_authorized": false,
+  "descriptor_ref": {
+    "bytes": 1565,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/descriptor-v9-candidate.json",
+    "sha256": "95d1d710a04807b20edbb08d77cb6e47e3a5cb2eb4ab7be46762ce32f837d47f"
+  },
+  "dispatch_authorized": false,
+  "full_qualification_claim": false,
+  "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/",
+  "key_suffix_uuid": "70b45062-09a2-47e4-8252-06bc75107228",
+  "lambda_invoked": false,
+  "max_archive_bytes": 201326592,
+  "max_member_bytes": 268435456,
+  "max_member_count": 99,
+  "max_objects": 5,
+  "max_raw_bytes": 402653184,
+  "max_script_seconds": 3600,
+  "max_total_bytes": 209715200,
+  "package_input_manifest_ref": {
+    "bytes": 41732,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/package-input-manifest-v1.json",
+    "sha256": "03b70ccf73ea518e755a2e9fc39eeb2ef950a36974b142f27f444b09531c2bb9"
+  },
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "query_invoked": false,
+  "region": "us-west-1",
+  "reserve_access": false,
+  "reserve_opened": false,
+  "reviewed_by": "root",
+  "schema": "runtime99-source-package-v9-s3-preservation-review-v1",
+  "status": "ROOT_APPROVED_RUNTIME99_V9_SOURCE_PACKAGE_S3_PRESERVATION_ONLY",
+  "uploader_ref": {
+    "bytes": 24725,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/preserve_runtime99_source_package_v9_candidate.py",
+    "sha256": "5624831a6f01a52019197419b66b2d91bc03086bafeda3db69b450eb5eef3f01"
+  }
+}

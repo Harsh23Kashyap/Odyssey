@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "Q/closed-verify-local-identity-compression-v1/apply_plan_v1.py",
+    "--execute"
+  ],
+  "completed_utc_ns": 1794122842991537000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ce36f877af799c9dad11d198f2ed77786a60f0682dea9240ab174fb4f08e126d"
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "b9a3dc92f4494e5285cb968bb7915a8c",
+  "argv": [
+    "python",
+    "Q/closed-verify-local-identity-compression-v1/apply_plan_v1.py",
+    "--execute"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794122834329863000,
+  "status": "STARTED",
+  "why": "Apply the exact reviewed 23-file byte-identical APFS reencoding plan under campaign lock; preserve private compressed recovery clones and stop on any drift"
+}

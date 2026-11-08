@@ -1,0 +1,37 @@
+{
+  "archive": {
+    "bytes": 189374454,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+    "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb"
+  },
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "input_manifest_ref": {
+    "bytes": 41732,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/package-input-manifest-v1.json",
+    "sha256": "03b70ccf73ea518e755a2e9fc39eeb2ef950a36974b142f27f444b09531c2bb9"
+  },
+  "local_audit": {
+    "bytes": 28881,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/local-audit-v9-candidate.json",
+    "sha256": "7694f23fddcd41cdd486157fc5c70c635fadf1670a4c4ed66e37f674f26577ad"
+  },
+  "manifest": {
+    "bytes": 14478,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/manifest-v9-candidate.json",
+    "sha256": "1701caff61e7706eaeb5dac48c531ac54b7a59306293dd6302cd49c67bc2b59d"
+  },
+  "member_count": 99,
+  "network_used": false,
+  "parent_v8_archive_ref": {
+    "bytes": 105896037,
+    "path": "Q/runtime99-cohort-observer-transition-v1/parent-archive-rehydration-v1/runtime99-source-delta-v8-parent.tar.gz",
+    "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0"
+  },
+  "raw_bytes": 320367718,
+  "schema": "runtime99-source-delta-v9-descriptor-v1",
+  "schema_version": 9,
+  "status": "LOCAL_ONLY_UNPUBLISHED_CANDIDATE_NOT_ADMISSION"
+}

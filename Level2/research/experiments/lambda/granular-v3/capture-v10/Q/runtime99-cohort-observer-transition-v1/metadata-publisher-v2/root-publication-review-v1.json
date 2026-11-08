@@ -1,0 +1,138 @@
+{
+  "actual_native_artifacts": [
+    {
+      "bytes": 29822158,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "role": "worker_package",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "mode": 420,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "role": "telemetry_layer",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 86187096,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+      "role": "worker_elf",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    {
+      "bytes": 14408488,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+      "role": "helper_elf",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    {
+      "bytes": 23632,
+      "elf_class": 64,
+      "elf_endianness": "little",
+      "elf_machine": 62,
+      "mode": 493,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+      "role": "launcher_elf",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    }
+  ],
+  "actual_preflight_ref": {
+    "bytes": 34012,
+    "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/actual-publication-preflight-result-v2.json",
+    "sha256": "5ac2ea46fc38c67cbe26da4f6563ab24c03e095c89bc780d6490d222e4949f44"
+  },
+  "actual_preflight_wrapper_ref": {
+    "bytes": 36741,
+    "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/actual-publication-preflight-result-v1.json",
+    "sha256": "7728ca93c1a00c174c5540638b05a9acc4b69e4c42a8fd51e3399e90fd294634"
+  },
+  "build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/runtime99-cohort-observer-transition-v1/postfreeze-build-candidate-v1.json",
+    "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+  },
+  "campaign_admission": false,
+  "canonical_predecessor_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+  },
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "fresh_native_build_performed": false,
+  "generation_index_created": false,
+  "historical_replay_helper_ref": {
+    "bytes": 10227,
+    "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/historical_predecessor_replay_v1.py",
+    "sha256": "2bac3036d58dd5ae6f524e1c29f9850b8853fcb003fe472769e13194a1792390"
+  },
+  "input_manifest_ref": {
+    "bytes": 3255,
+    "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/actual-input-refs-v1.json",
+    "sha256": "a1abfd3ad248f59123b3072a95340b6a09230d951a1243c21534a6b9f0fff39a"
+  },
+  "predecessor_closure_ref": {
+    "bytes": 64984,
+    "path": "Q/runtime99-source-delta-v1/package-v8-preservation-candidate/remote-closure-v8-candidate.json",
+    "sha256": "416fb627863202a8e40e0427d0d8b999d14a3fd6179d70a80b34263098188b62"
+  },
+  "predecessor_history_destination": "evidence/build/history/manifest.json.60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648.json",
+  "publisher_ref": {
+    "bytes": 37061,
+    "path": "Q/runtime99-cohort-observer-transition-v1/metadata-publisher-v2/publish_runtime99_build_rekey_v8_candidate.py",
+    "sha256": "978fd5974de75b9563437c7a3da3a18d4e132f590d69664d50a4c750fcd2fba9"
+  },
+  "query_invoked": false,
+  "reserve_opened": false,
+  "reviewed_by": "root",
+  "reviewed_validation_action": "ddf9736ce03b41b3ad4f481fe4bf5343",
+  "runtime_parent_build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/history/manifest.json.2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b.json",
+    "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "schema": "runtime99-native-preserving-build-rekey-publication-v4",
+  "source_candidate_ref": {
+    "bytes": 22782,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-candidate-v3.json",
+    "sha256": "dffe05c35ed7e247176fd98f74aeac5907b8df7af9c1b42413ac7eca370d110d"
+  },
+  "source_contract_ref": {
+    "bytes": 32069,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v8/source-contract-candidate-v1.json",
+    "sha256": "2592030400a87f211a39f31ff1f755ec9af872d8752d50b95bad60e5bc5a21f4"
+  },
+  "source_freeze_ref": {
+    "bytes": 15148282,
+    "path": "evidence/source/freeze.json",
+    "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1"
+  },
+  "source_transition_review_ref": {
+    "bytes": 19505,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-root-review-v3.json",
+    "sha256": "8b9e16d9af2daf6d1a9a9029f5f54d69c9cadd83bb2685df9a77a19d6e38f542"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_WITH_V8_PREDECESSOR_CLOSURE",
+  "strict_gate_status": "QUALIFIED_NATIVE_RUNTIME99_CONTROLLER_SOURCE_TRANSITION",
+  "strict_source_result_ref": {
+    "bytes": 21872,
+    "path": "Q/runtime99-cohort-observer-transition-v1/strict-source-transition-result-v1.json",
+    "sha256": "c63baec19a143ec1138fb5701c4b12180579da225d66a0f771847a3cc16e91b7"
+  },
+  "successor_build_manifest_sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811",
+  "successor_source_freeze_sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1",
+  "v4_preflight_verifier_ref": {
+    "bytes": 32340,
+    "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/prepare_runtime99_build_rekey_v4.py",
+    "sha256": "00c72a208184c211eb2e46408c8522cdeadb66c42e6c2bbcbbbef5fb4c345087"
+  }
+}
