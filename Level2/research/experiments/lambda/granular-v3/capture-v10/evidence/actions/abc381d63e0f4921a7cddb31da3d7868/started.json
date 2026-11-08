@@ -1,0 +1,24 @@
+{
+  "action_id": "abc381d63e0f4921a7cddb31da3d7868",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/checkpoint_study_examples_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/checkpoint_study_examples_v1.py",
+      "sha256": "b4733364c6ebaf69a2f5ed265a61f9ed0f16153c9ac939e03c5f7cc7a683bb70"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794098722667231000,
+  "status": "STARTED",
+  "why": "Push the refreshed engineering study checkpoint and its exact update references on the approved research branch"
+}

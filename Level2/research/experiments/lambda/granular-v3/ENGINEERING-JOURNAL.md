@@ -612676,3 +612676,23 @@ Maintenance `35250bfe83fb4d3db88a8067bb13d674`: **STARTED**. Refresh the enginee
 Maintenance `35250bfe83fb4d3db88a8067bb13d674`: **SUCCEEDED**. Refresh the engineering study sheet with source-bound transfer, SQL join and Parquet codec examples and correct the stale NumPy archive status [Machine receipt](capture-v10/evidence/actions/35250bfe83fb4d3db88a8067bb13d674/terminal.json).
 
 Maintenance `abc381d63e0f4921a7cddb31da3d7868`: **STARTED**. Push the refreshed engineering study checkpoint and its exact update references on the approved research branch [Machine receipt](capture-v10/evidence/actions/abc381d63e0f4921a7cddb31da3d7868/started.json).
+
+Maintenance `abc381d63e0f4921a7cddb31da3d7868`: **SUCCEEDED**. Push the refreshed engineering study checkpoint and its exact update references on the approved research branch [Machine receipt](capture-v10/evidence/actions/abc381d63e0f4921a7cddb31da3d7868/terminal.json).
+
+Maintenance `3adb1972eb384b1eb9efb3c1bec45be6`: **STARTED**. Record the actual 53-attempt calibration storage pause, preserving settled work and the unchanged admission guard [Machine receipt](capture-v10/evidence/actions/3adb1972eb384b1eb9efb3c1bec45be6/started.json).
+
+### Calibration storage hold after 53 new attempts
+
+The normal calibration action `d9742833e8a847339b283bdcc2f9b9a0` terminated successfully as a controller action, with result `PAUSED_LOCAL_ARCHIVE_CACHE` and 53 new attempts. This does not pass the calibration gate. The settled observations remain charged and preserved. Recovery must restore local headroom under the unchanged 48 GiB floor before normal resumption; no blind retries or reserve access are authorized by this pause. [Exact receipt and storage check](capture-v10/Q/calibration-53-attempt-storage-hold-v1/result.json).
+
+Maintenance `3adb1972eb384b1eb9efb3c1bec45be6`: **SUCCEEDED**. Record the actual 53-attempt calibration storage pause, preserving settled work and the unchanged admission guard [Machine receipt](capture-v10/evidence/actions/3adb1972eb384b1eb9efb3c1bec45be6/terminal.json).
+
+Maintenance `8ac410eff3ce48219b9c263d2667c636`: **STARTED**. Preserve the calibration CAPTURE_COMPLETE receipt and closed archive while explicitly retaining its one exhausted cell and remaining qualification work [Machine receipt](capture-v10/evidence/actions/8ac410eff3ce48219b9c263d2667c636/started.json).
+
+### Calibration capture terminal; qualification continues
+
+After storage recovered above the unchanged floor, the normal calibration entrypoint resumed. Action `a1db854ac9b245e09b3c1cdb0e927759` returned `CAPTURE_COMPLETE`, with a `CLOSED` archive audit, 40 new attempts, 47 completed cells, zero carried-complete cells and one exhausted cell. The ordinary calibration gate now binds this terminal receipt. Exhaustion remains a visible limitation; this is not 48 successfully completed cells, overall qualification, model validation or phase completion. Current-worker success counts do not replace the declared conditioning/retained epoch rules. The normal `run --until qualification` sequence has been started and remains responsible for all admission checks. [Exact terminal and gate binding](capture-v10/Q/calibration-capture-complete-checkpoint-v1/result.json).
+
+Maintenance `8ac410eff3ce48219b9c263d2667c636`: **SUCCEEDED**. Preserve the calibration CAPTURE_COMPLETE receipt and closed archive while explicitly retaining its one exhausted cell and remaining qualification work [Machine receipt](capture-v10/evidence/actions/8ac410eff3ce48219b9c263d2667c636/terminal.json).
+
+Maintenance `499e946715684bc9acd17ff555e4384d`: **STARTED**. Push the completed calibration gate, actual storage pause and resumption receipts, and journal milestone without raw payloads [Machine receipt](capture-v10/evidence/actions/499e946715684bc9acd17ff555e4384d/started.json).

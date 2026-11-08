@@ -1,0 +1,16 @@
+{
+  "status": "SETTLED_CALIBRATION_RUN_PAUSED_NOT_COMPLETE",
+  "receipt_path": "evidence/actions/d9742833e8a847339b283bdcc2f9b9a0/terminal.json",
+  "receipt_sha256": "b02ca9131b036dbe865ec1b803ccb236e41d38a3de285a9a2740d1db777f1f6b",
+  "result": {
+    "block": "calibration",
+    "new_attempts": 53,
+    "reason": "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY",
+    "retry_allowed": false,
+    "state": "PAUSED_LOCAL_ARCHIVE_CACHE"
+  },
+  "free_bytes": 52195201024,
+  "floor_bytes": 51539607552,
+  "dispatch_performed": false,
+  "reserve_access": false
+}
