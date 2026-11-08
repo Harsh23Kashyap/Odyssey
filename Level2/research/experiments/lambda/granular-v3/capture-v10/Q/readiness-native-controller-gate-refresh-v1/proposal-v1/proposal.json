@@ -1,0 +1,119 @@
+{
+  "active_bridge_v3_refs": {
+    "activation_ref": {
+      "bytes": 3450,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/activation-v3.json",
+      "sha256": "cd9ff5bf4e950b6bafe3d165ae4aa912736a24c366a1b81493b885387c3eb153"
+    },
+    "candidate_ref": {
+      "bytes": 6024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/bridge-candidate-v3.json",
+      "sha256": "1030b3e74ea3cde1171789b3182cdc39949cf794ed9aa1eb030fadb90d61cd6a"
+    },
+    "root_review_ref": {
+      "bytes": 4495,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3/root-review-v3.json",
+      "sha256": "9b2767347b88d25f1dcb253ef71b4a08cba1bdcdb18c5a50c2235b77df5002e4"
+    }
+  },
+  "active_build_manifest_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+  },
+  "active_cap_documents": {
+    "activation": {
+      "bytes": 4100,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/activation-v6.json",
+      "sha256": "84bd34aee77ec1f2e02e6a7afd6670bb12c487312ed4bc712d3394668d5a2ada"
+    },
+    "candidate": {
+      "bytes": 9987,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v6.json",
+      "sha256": "d5de45d412e81595519148b820c2e2b05e2daf77c12cde8418fa908887518b60"
+    },
+    "review": {
+      "bytes": 4423,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/root-review-v6.json",
+      "sha256": "5dc39f2655a34d4bcb5437b6283ceac8e4b4b32c1c83be640090f66fe5ff4283"
+    }
+  },
+  "active_source_freeze_ref": {
+    "bytes": 15148282,
+    "path": "evidence/source/freeze.json",
+    "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1"
+  },
+  "authority": {
+    "campaign_admission": false,
+    "canonical_files_written": false,
+    "cloud_calls": false,
+    "deployment_authorized": false,
+    "query_invoked": false,
+    "reserve_access": false,
+    "root_review_issued": false
+  },
+  "beforeimage_refs": {
+    "activation": {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "c5276208d4340126e811b9eee80d2b76b04479ff09c48b92a2470c2adc0349bf"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "a24bfe1efa30eafd3672e07ee0e93d301d5870902680055179706401a4de71e7"
+    },
+    "review": {
+      "bytes": 2130,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "5385ad5b127af2011187e33f1ffc42fea13b5991b5ec3aa27f2cf8b259dfb6b9"
+    }
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "canonical_targets": {
+    "activation": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+    "candidate": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+    "review": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json"
+  },
+  "changed_fields": {
+    "activation": [
+      "candidate_ref",
+      "root_review_sha256"
+    ],
+    "candidate": [
+      "native_transition_gate_ref"
+    ],
+    "review": [
+      "candidate_ref"
+    ]
+  },
+  "current_controller_gate_ref": {
+    "bytes": 81093,
+    "path": "python/current_native_qualification_transition.py",
+    "sha256": "45db9f5809e0ba39d383fd2e8b9d6bafe12e72d1008b6d520446829a4f7b7002"
+  },
+  "preserved_limits": {
+    "all_previous_dispatches_remain_charged": true,
+    "global_attempt_limit": 15584,
+    "readiness_attempt_limit": 231
+  },
+  "proposed_document_refs": {
+    "activation": {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "fcfec3cdcc37be1bf8c7d49268447587823fd0e7325ff9086e58c55bec826792"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "96d1b67c8d28ab7474a5f452b111bc60a82745d79d6f23a75b7e8ab4ab981bbd"
+    },
+    "review": {
+      "bytes": 2130,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "1fcb8dbebcbac3ac250ef6fe03d36293a2ff7760d4159df72c0dc388b15d1628"
+    }
+  },
+  "schema": "readiness-native-controller-gate-refresh-proposal-v1",
+  "status": "Q_ONLY_PROPOSAL_ROOT_REVIEW_REQUIRED_NOT_INSTALLED"
+}

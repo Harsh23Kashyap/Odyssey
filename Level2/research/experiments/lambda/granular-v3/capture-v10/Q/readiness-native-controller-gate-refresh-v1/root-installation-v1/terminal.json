@@ -1,0 +1,11 @@
+{
+  "query_invoked": false,
+  "status": "THREE_METADATA_FILES_INSTALLED_AND_PRODUCTION_CONTEXT_VERIFIED",
+  "validation": {
+    "cloud_calls": false,
+    "overlay_used": false,
+    "query_invoked": false,
+    "source_changed": false,
+    "status": "FULL_PRODUCTION_NATIVE_AND_READINESS_CONTEXT_VALIDATED"
+  }
+}

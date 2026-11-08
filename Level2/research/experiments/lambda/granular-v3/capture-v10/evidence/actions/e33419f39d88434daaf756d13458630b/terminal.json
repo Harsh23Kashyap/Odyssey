@@ -1,0 +1,29 @@
+{
+  "action_id": "e33419f39d88434daaf756d13458630b",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/record_storage_preparation_review_v1.py"
+  ],
+  "completed_utc_ns": 1794131794518870000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 35618541,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_storage_preparation_review_v1.py",
+      "sha256": "280bf5263758034e6e432bcff4fcd8d9df67dd1ede2529f89445f04d1d01c737"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794131794482358000,
+  "status": "SUCCEEDED",
+  "why": "Record complete source review of two exact byte-preserving storage helpers; defer runtime preflight and execution until active platform collection releases the campaign lock."
+}

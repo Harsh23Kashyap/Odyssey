@@ -1,0 +1,16 @@
+{"objects": 100, "decoded_bytes": 110584463, "elapsed_ns": 214442458}
+{"objects": 200, "decoded_bytes": 262309820, "elapsed_ns": 479745125}
+{"objects": 300, "decoded_bytes": 332770226, "elapsed_ns": 551669792}
+{"objects": 400, "decoded_bytes": 393666879, "elapsed_ns": 650411542}
+{"objects": 500, "decoded_bytes": 469012421, "elapsed_ns": 749953750}
+{"objects": 600, "decoded_bytes": 514586137, "elapsed_ns": 785422458}
+{"objects": 700, "decoded_bytes": 570109066, "elapsed_ns": 827840083}
+{"objects": 800, "decoded_bytes": 725138164, "elapsed_ns": 978539833}
+{"objects": 900, "decoded_bytes": 839542018, "elapsed_ns": 1112004000}
+{"objects": 1000, "decoded_bytes": 985233697, "elapsed_ns": 1234335458}
+{"objects": 1100, "decoded_bytes": 1043398167, "elapsed_ns": 1338927417}
+{"objects": 1200, "decoded_bytes": 1068125638, "elapsed_ns": 1382839417}
+{"objects": 1300, "decoded_bytes": 1189126949, "elapsed_ns": 1511653250}
+{"objects": 1400, "decoded_bytes": 1237620347, "elapsed_ns": 1553169417}
+{"objects": 1500, "decoded_bytes": 1283004683, "elapsed_ns": 1612732417}
+{"objects": 1600, "decoded_bytes": 1488223896, "elapsed_ns": 1815119583}

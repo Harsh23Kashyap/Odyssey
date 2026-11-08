@@ -1,0 +1,773 @@
+{
+  "allocated_bytes_after": 70172672,
+  "allocated_bytes_before": 257425408,
+  "campaign_admission": false,
+  "count": 17,
+  "dispatch_floor_lowered": false,
+  "files": [
+    {
+      "after": {
+        "allocated_bytes": 4206592,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667175,
+        "logical_bytes": 15144781,
+        "mode": 33188,
+        "mtime_ns": 1793950377471787913,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15147008,
+        "flags": 0,
+        "gid": 20,
+        "inode": 142553046,
+        "logical_bytes": 15144781,
+        "mode": 33188,
+        "mtime_ns": 1793950377471787913,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51037413376,
+      "free_bytes_before": 51026276352,
+      "index": 1,
+      "logical_bytes": 15144781,
+      "observed_free_delta_bytes": 11137024,
+      "path": "evidence/source/history/freeze.json.0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847.json",
+      "per_file_allocation_reduction_bytes": 10940416,
+      "private_recovery_copy": {
+        "allocated_bytes": 4206592,
+        "bytes": 15144781,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/01-0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847.json",
+        "sha256": "0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847"
+      },
+      "sha256": "0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4251648,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667198,
+        "logical_bytes": 15144491,
+        "mode": 33188,
+        "mtime_ns": 1793928449297227313,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15147008,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139854168,
+        "logical_bytes": 15144491,
+        "mode": 33188,
+        "mtime_ns": 1793928449297227313,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51045470208,
+      "free_bytes_before": 51035025408,
+      "index": 2,
+      "logical_bytes": 15144491,
+      "observed_free_delta_bytes": 10444800,
+      "path": "evidence/source/history/freeze.json.34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d.json",
+      "per_file_allocation_reduction_bytes": 10895360,
+      "private_recovery_copy": {
+        "allocated_bytes": 4251648,
+        "bytes": 15144491,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/02-34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d.json",
+        "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+      },
+      "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4296704,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667205,
+        "logical_bytes": 15144492,
+        "mode": 33188,
+        "mtime_ns": 1793946905231296816,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15147008,
+        "flags": 0,
+        "gid": 20,
+        "inode": 142197797,
+        "logical_bytes": 15144492,
+        "mode": 33188,
+        "mtime_ns": 1793946905231296816,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51056263168,
+      "free_bytes_before": 51045457920,
+      "index": 3,
+      "logical_bytes": 15144492,
+      "observed_free_delta_bytes": 10805248,
+      "path": "evidence/source/history/freeze.json.8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560.json",
+      "per_file_allocation_reduction_bytes": 10850304,
+      "private_recovery_copy": {
+        "allocated_bytes": 4296704,
+        "bytes": 15144492,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/03-8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560.json",
+        "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+      },
+      "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4255744,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667329,
+        "logical_bytes": 15145652,
+        "mode": 33188,
+        "mtime_ns": 1794011132869243714,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15147008,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144752217,
+        "logical_bytes": 15145652,
+        "mode": 33188,
+        "mtime_ns": 1794011132869243714,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51063955456,
+      "free_bytes_before": 51052687360,
+      "index": 4,
+      "logical_bytes": 15145652,
+      "observed_free_delta_bytes": 11268096,
+      "path": "evidence/source/history/freeze.json.e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1.json",
+      "per_file_allocation_reduction_bytes": 10891264,
+      "private_recovery_copy": {
+        "allocated_bytes": 4255744,
+        "bytes": 15145652,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/04-e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1.json",
+        "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+      },
+      "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4255744,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667336,
+        "logical_bytes": 15145652,
+        "mode": 33188,
+        "mtime_ns": 1794006023293165924,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15147008,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144646272,
+        "logical_bytes": 15145652,
+        "mode": 33188,
+        "mtime_ns": 1794006023293165924,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51074809856,
+      "free_bytes_before": 51063947264,
+      "index": 5,
+      "logical_bytes": 15145652,
+      "observed_free_delta_bytes": 10862592,
+      "path": "evidence/source/history/freeze.json.f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6.json",
+      "per_file_allocation_reduction_bytes": 10891264,
+      "private_recovery_copy": {
+        "allocated_bytes": 4255744,
+        "bytes": 15145652,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/05-f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6.json",
+        "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+      },
+      "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4255744,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667341,
+        "logical_bytes": 15144491,
+        "mode": 33188,
+        "mtime_ns": 1793924640726851620,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15147008,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139749662,
+        "logical_bytes": 15144491,
+        "mode": 33188,
+        "mtime_ns": 1793924640726851620,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51085709312,
+      "free_bytes_before": 51074805760,
+      "index": 6,
+      "logical_bytes": 15144491,
+      "observed_free_delta_bytes": 10903552,
+      "path": "evidence/source/objects/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d",
+      "per_file_allocation_reduction_bytes": 10891264,
+      "private_recovery_copy": {
+        "allocated_bytes": 4255744,
+        "bytes": 15144491,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/06-34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d.json",
+        "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+      },
+      "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3854336,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667363,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793815160285892935,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15142912,
+        "flags": 0,
+        "gid": 20,
+        "inode": 132188965,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793815160285892935,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51096829952,
+      "free_bytes_before": 51085643776,
+      "index": 7,
+      "logical_bytes": 15141004,
+      "observed_free_delta_bytes": 11186176,
+      "path": "evidence/source/history/freeze.json.0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da.json",
+      "per_file_allocation_reduction_bytes": 11288576,
+      "private_recovery_copy": {
+        "allocated_bytes": 3854336,
+        "bytes": 15141004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/07-0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da.json",
+        "sha256": "0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da"
+      },
+      "sha256": "0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3854336,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667368,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793812899993133637,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15142912,
+        "flags": 0,
+        "gid": 20,
+        "inode": 132075837,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793812899993133637,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51108081664,
+      "free_bytes_before": 51096825856,
+      "index": 8,
+      "logical_bytes": 15141004,
+      "observed_free_delta_bytes": 11255808,
+      "path": "evidence/source/history/freeze.json.49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a.json",
+      "per_file_allocation_reduction_bytes": 11288576,
+      "private_recovery_copy": {
+        "allocated_bytes": 3854336,
+        "bytes": 15141004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/08-49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a.json",
+        "sha256": "49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a"
+      },
+      "sha256": "49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3854336,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667374,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793900212251069156,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15142912,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139344138,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793900212251069156,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51119345664,
+      "free_bytes_before": 51108077568,
+      "index": 9,
+      "logical_bytes": 15141004,
+      "observed_free_delta_bytes": 11268096,
+      "path": "evidence/source/history/freeze.json.cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76.json",
+      "per_file_allocation_reduction_bytes": 11288576,
+      "private_recovery_copy": {
+        "allocated_bytes": 3854336,
+        "bytes": 15141004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/09-cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76.json",
+        "sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76"
+      },
+      "sha256": "cf534fcb0c32da20b21dd7d5667628cf71af82464f3f8eb4a921e724b67b7a76"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3854336,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667381,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793821956091217205,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15142912,
+        "flags": 0,
+        "gid": 20,
+        "inode": 132385713,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793821956091217205,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51130589184,
+      "free_bytes_before": 51119333376,
+      "index": 10,
+      "logical_bytes": 15141004,
+      "observed_free_delta_bytes": 11255808,
+      "path": "evidence/source/history/freeze.json.f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64.json",
+      "per_file_allocation_reduction_bytes": 11288576,
+      "private_recovery_copy": {
+        "allocated_bytes": 3854336,
+        "bytes": 15141004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/10-f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64.json",
+        "sha256": "f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64"
+      },
+      "sha256": "f9c018f641448e510492a6300af2ca8d993fe43b3924d527781ddab1db3d6c64"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3854336,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667398,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793815031517015021,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15142912,
+        "flags": 0,
+        "gid": 20,
+        "inode": 132127562,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793815031517015021,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51141722112,
+      "free_bytes_before": 51130466304,
+      "index": 11,
+      "logical_bytes": 15141004,
+      "observed_free_delta_bytes": 11255808,
+      "path": "evidence/source/objects/0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da",
+      "per_file_allocation_reduction_bytes": 11288576,
+      "private_recovery_copy": {
+        "allocated_bytes": 3854336,
+        "bytes": 15141004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/11-0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da.json",
+        "sha256": "0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da"
+      },
+      "sha256": "0112c6d3b98e886f74629788a92294096b0b4b4fe8c96753b398d627c58362da"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3854336,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667420,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793812525818026967,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15142912,
+        "flags": 0,
+        "gid": 20,
+        "inode": 132008805,
+        "logical_bytes": 15141004,
+        "mode": 33188,
+        "mtime_ns": 1793812525818026967,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51150528512,
+      "free_bytes_before": 51141771264,
+      "index": 12,
+      "logical_bytes": 15141004,
+      "observed_free_delta_bytes": 8757248,
+      "path": "evidence/source/objects/49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a",
+      "per_file_allocation_reduction_bytes": 11288576,
+      "private_recovery_copy": {
+        "allocated_bytes": 3854336,
+        "bytes": 15141004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/12-49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a.json",
+        "sha256": "49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a"
+      },
+      "sha256": "49d0034d624da176c077b4a115f920286d2fed12fc421443c6b04624279dae6a"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4632576,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667427,
+        "logical_bytes": 15135345,
+        "mode": 33188,
+        "mtime_ns": 1793651763040187085,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15138816,
+        "flags": 0,
+        "gid": 20,
+        "inode": 131306551,
+        "logical_bytes": 15135345,
+        "mode": 33188,
+        "mtime_ns": 1793651763040187085,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51161006080,
+      "free_bytes_before": 51150528512,
+      "index": 13,
+      "logical_bytes": 15135345,
+      "observed_free_delta_bytes": 10477568,
+      "path": "evidence/source/history/freeze.json.03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25.json",
+      "per_file_allocation_reduction_bytes": 10506240,
+      "private_recovery_copy": {
+        "allocated_bytes": 4632576,
+        "bytes": 15135345,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/13-03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25.json",
+        "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+      },
+      "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4231168,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667434,
+        "logical_bytes": 15135346,
+        "mode": 33188,
+        "mtime_ns": 1793811808504081666,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15138816,
+        "flags": 0,
+        "gid": 20,
+        "inode": 131954700,
+        "logical_bytes": 15135346,
+        "mode": 33188,
+        "mtime_ns": 1793811808504081666,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51171905536,
+      "free_bytes_before": 51161001984,
+      "index": 14,
+      "logical_bytes": 15135346,
+      "observed_free_delta_bytes": 10903552,
+      "path": "evidence/source/history/freeze.json.0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039.json",
+      "per_file_allocation_reduction_bytes": 10907648,
+      "private_recovery_copy": {
+        "allocated_bytes": 4231168,
+        "bytes": 15135346,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/14-0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039.json",
+        "sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+      },
+      "sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4227072,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667439,
+        "logical_bytes": 15135004,
+        "mode": 33188,
+        "mtime_ns": 1793537424640015484,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15138816,
+        "flags": 0,
+        "gid": 20,
+        "inode": 130523451,
+        "logical_bytes": 15135004,
+        "mode": 33188,
+        "mtime_ns": 1793537424640015484,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51182796800,
+      "free_bytes_before": 51171905536,
+      "index": 15,
+      "logical_bytes": 15135004,
+      "observed_free_delta_bytes": 10891264,
+      "path": "evidence/source/history/freeze.json.68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69.json",
+      "per_file_allocation_reduction_bytes": 10911744,
+      "private_recovery_copy": {
+        "allocated_bytes": 4227072,
+        "bytes": 15135004,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/15-68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69.json",
+        "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+      },
+      "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4218880,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667444,
+        "logical_bytes": 15135346,
+        "mode": 33188,
+        "mtime_ns": 1793801301234800752,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15138816,
+        "flags": 0,
+        "gid": 20,
+        "inode": 131702164,
+        "logical_bytes": 15135346,
+        "mode": 33188,
+        "mtime_ns": 1793801301234800752,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51193679872,
+      "free_bytes_before": 51182796800,
+      "index": 16,
+      "logical_bytes": 15135346,
+      "observed_free_delta_bytes": 10883072,
+      "path": "evidence/source/objects/0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039",
+      "per_file_allocation_reduction_bytes": 10919936,
+      "private_recovery_copy": {
+        "allocated_bytes": 4218880,
+        "bytes": 15135346,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/16-0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039.json",
+        "sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+      },
+      "sha256": "0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039"
+    },
+    {
+      "after": {
+        "allocated_bytes": 4214784,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146667449,
+        "logical_bytes": 15129345,
+        "mode": 33188,
+        "mtime_ns": 1793485132216988288,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "before": {
+        "allocated_bytes": 15130624,
+        "flags": 0,
+        "gid": 20,
+        "inode": 130125542,
+        "logical_bytes": 15129345,
+        "mode": 33188,
+        "mtime_ns": 1793485132216988288,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51204550656,
+      "free_bytes_before": 51193671680,
+      "index": 17,
+      "logical_bytes": 15129345,
+      "observed_free_delta_bytes": 10878976,
+      "path": "evidence/source/history/freeze.json.c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d.json",
+      "per_file_allocation_reduction_bytes": 10915840,
+      "private_recovery_copy": {
+        "allocated_bytes": 4214784,
+        "bytes": 15129345,
+        "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/private-compressed-recovery-copies/17-c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d.json",
+        "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+      },
+      "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+    }
+  ],
+  "files_deleted": 0,
+  "logical_bytes_preserved": 257385969,
+  "observed_free_bytes_after_last": 51204550656,
+  "observed_free_bytes_before_first": 51022700544,
+  "per_file_allocation_reduction_bytes": 187252736,
+  "plan_ref": {
+    "bytes": 91217,
+    "path": "Q/historical-source-freeze-compression-plan-v1/plan-v1.json",
+    "sha256": "4f165db50b35d1e8446bc2d392d329cd1669adbafe7107e82c8c61564b9b2c1c"
+  },
+  "private_compressed_recovery_copies_retained": 17,
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "historical-source-freeze-compression-result-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_APPROVED_HISTORICAL_FREEZE_MANIFESTS_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

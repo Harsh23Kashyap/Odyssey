@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794127126674629000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 28651,
+    "path": "Q/historical-source-freeze-compression-plan-v1/applied-v1/result.json",
+    "sha256": "6593a501f5e0aac649bc42df3f2a9f7a87db9c988e9c9d6b8ea0e9f03ce2493c"
+  },
+  "schema": "historical-source-freeze-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_APPROVED_HISTORICAL_FREEZE_MANIFESTS_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

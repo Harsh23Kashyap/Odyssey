@@ -1,0 +1,158 @@
+{
+  "decision": {
+    "campaign_admission": false,
+    "campaign_lock_acquired": false,
+    "compression_performed": false,
+    "current_native_artifacts_touched": false,
+    "deletion_performed": false,
+    "executor_prepared": false,
+    "future_group_safe_executor_required": true,
+    "logical_bytes_or_hashes_changed": false,
+    "query_invoked": false,
+    "reserve_access": false,
+    "source_or_gate_changed": false,
+    "transparent_apfs_compression_only": true
+  },
+  "estimated_unique_allocated_bytes": 218406912,
+  "files": [
+    {
+      "allocated_bytes": 109174784,
+      "device": 16777231,
+      "flags": 0,
+      "gid": 20,
+      "inode": 130766220,
+      "logical_bytes": 109173460,
+      "mode": 420,
+      "mtime_ns": 1792479906539332496,
+      "nlink": 2,
+      "path": "evidence/historical-import/v2/raw/discovery.jsonl",
+      "sha256": "95ca824fae9639c00841e7342864a107ef3d08969470d14e85894c2975f016cd",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 109232128,
+      "device": 16777231,
+      "flags": 0,
+      "gid": 20,
+      "inode": 130766214,
+      "logical_bytes": 109229365,
+      "mode": 420,
+      "mtime_ns": 1792479894488489540,
+      "nlink": 2,
+      "path": "evidence/historical-import/v2/raw/confirmation.jsonl",
+      "sha256": "92c4f721fdcf60c615a8b0fc566bea5c1ac4c8c501f9d11506b9cc8c29ce477b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 109174784,
+      "device": 16777231,
+      "flags": 0,
+      "gid": 20,
+      "inode": 130766220,
+      "logical_bytes": 109173460,
+      "mode": 420,
+      "mtime_ns": 1792479906539332496,
+      "nlink": 2,
+      "path": "evidence/historical/v2/raw/discovery.jsonl",
+      "sha256": "95ca824fae9639c00841e7342864a107ef3d08969470d14e85894c2975f016cd",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 109232128,
+      "device": 16777231,
+      "flags": 0,
+      "gid": 20,
+      "inode": 130766214,
+      "logical_bytes": 109229365,
+      "mode": 420,
+      "mtime_ns": 1792479894488489540,
+      "nlink": 2,
+      "path": "evidence/historical/v2/raw/confirmation.jsonl",
+      "sha256": "92c4f721fdcf60c615a8b0fc566bea5c1ac4c8c501f9d11506b9cc8c29ce477b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    }
+  ],
+  "hardlink_groups": [
+    {
+      "device": 16777231,
+      "expected_alias_count": 2,
+      "inode": 130766220,
+      "name": "discovery",
+      "observed_nlink": 2,
+      "paths": [
+        "evidence/historical-import/v2/raw/discovery.jsonl",
+        "evidence/historical/v2/raw/discovery.jsonl"
+      ],
+      "required_executor_constraint": "Process both aliases as one hardlink group; preserve both pathnames sharing one inode with nlink=2.",
+      "unique_allocated_bytes": 109174784,
+      "unique_logical_bytes": 109173460
+    },
+    {
+      "device": 16777231,
+      "expected_alias_count": 2,
+      "inode": 130766214,
+      "name": "confirmation",
+      "observed_nlink": 2,
+      "paths": [
+        "evidence/historical-import/v2/raw/confirmation.jsonl",
+        "evidence/historical/v2/raw/confirmation.jsonl"
+      ],
+      "required_executor_constraint": "Process both aliases as one hardlink group; preserve both pathnames sharing one inode with nlink=2.",
+      "unique_allocated_bytes": 109232128,
+      "unique_logical_bytes": 109229365
+    }
+  ],
+  "open_handle_checks": [
+    {
+      "open_handles": 0,
+      "path": "evidence/historical-import/v2/raw/discovery.jsonl",
+      "returncode": 1,
+      "stderr": ""
+    },
+    {
+      "open_handles": 0,
+      "path": "evidence/historical-import/v2/raw/confirmation.jsonl",
+      "returncode": 1,
+      "stderr": ""
+    },
+    {
+      "open_handles": 0,
+      "path": "evidence/historical/v2/raw/discovery.jsonl",
+      "returncode": 1,
+      "stderr": ""
+    },
+    {
+      "open_handles": 0,
+      "path": "evidence/historical/v2/raw/confirmation.jsonl",
+      "returncode": 1,
+      "stderr": ""
+    }
+  ],
+  "prepared_utc_ns": 1794131533708690000,
+  "schema": "historical-v2-raw-hardlink-compression-plan-v1",
+  "scope": {
+    "current_native_artifacts_access": false,
+    "current_reserve_access": false,
+    "exact_path_count": 4,
+    "historical_paths_only": true,
+    "paths": [
+      "evidence/historical-import/v2/raw/discovery.jsonl",
+      "evidence/historical-import/v2/raw/confirmation.jsonl",
+      "evidence/historical/v2/raw/discovery.jsonl",
+      "evidence/historical/v2/raw/confirmation.jsonl"
+    ]
+  },
+  "status": "READ_ONLY_INVENTORY_PLAN_NOT_APPLIED"
+}

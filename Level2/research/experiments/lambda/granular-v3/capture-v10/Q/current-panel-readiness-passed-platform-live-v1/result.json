@@ -1,0 +1,10 @@
+{
+  "schema": "current-panel-in-place-update-v1",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "block_offset": 39,
+  "block_bytes": 6366,
+  "before_sha256": "aad4195f73dae48fb070f97a67cf8802baee56af3248f97daccac99552a90f78",
+  "after_sha256": "96562d225aa06e94f236418bb3ddd11aa17e729a931f7d7a8fb115ea1bfce3f8",
+  "journal_tail_offsets_preserved": true,
+  "free_bytes_observed": 51508940800
+}

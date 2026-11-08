@@ -1,0 +1,29 @@
+{
+  "action_id": "f89b37ad64d5492db9bd2a1a66648320",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/continue_verified_git_pack_recovery_v2.py"
+  ],
+  "completed_utc_ns": 1794130329259428000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 388015145625,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/continue_verified_git_pack_recovery_v2.py",
+      "sha256": "790919532730d80bb271e1ffc5641b056d45bc4b1baac2659787cdcbecc5b3fd"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794129941243573000,
+  "status": "SUCCEEDED",
+  "why": "Apply independent review: recheck storage protections and concurrent Git locks before duplicate-pack removal, preserving every original object and advancing automatic Codex checkpoints."
+}

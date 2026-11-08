@@ -1,0 +1,35 @@
+{
+  "all_original_loose_encodings_retained_and_sha256_checked": true,
+  "all_planned_content_ids_and_types_and_sizes_verified": true,
+  "before_state": {
+    "branch": "refs/heads/codex/lambda-granular-v3-r10",
+    "head": "de70bf48ab9fa8d91b779203724b3a96177903e6",
+    "index_sha256": "3f8fdc8c2c1a4d5a7f4085ea6252cbdac0d2e8cfe04287bb6850f248a2f76f89",
+    "refs": "refs/codex/turn-diffs/captures/1794127697065/65646d1f-90b5-4c08-afac-f727e7a3fd4d/base 686b346d1a7787233568e8a0b35c13f7a1a4043f\nrefs/codex/turn-diffs/checkpoints/b2a76cbe5325c6458caf8337cbeb5dee/a66611bc1c8029005bd305ad26caa60b/1794123395714/7392ae84-0356-4e97-a12d-26bdfab9dfff 13f4bd1fb417fac1d993c118cc46086bae7445bd\nrefs/heads/codex/lambda-full-v1 a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/heads/codex/lambda-granular-v3-r10 de70bf48ab9fa8d91b779203724b3a96177903e6\nrefs/heads/codex/pending-x86-qualification-workflow 6d43cc50b24a28e8e8b469c01c3aa531c9597a39\nrefs/heads/main a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/remotes/origin/HEAD a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/remotes/origin/codex/lambda-granular-v3-r10 de70bf48ab9fa8d91b779203724b3a96177903e6\nrefs/remotes/origin/main a77718410bc5b9e2c8a0cb76ba46488300fe5d8d"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "decoded_bytes": 1498428891,
+  "free_bytes": 50818400256,
+  "history_rewritten": false,
+  "loose_allocated_bytes": 567451648,
+  "new_index": {
+    "bytes": 48112,
+    "path": ".git/objects/pack/pack-8af2192a85e8b477c5b3f2f77767edbf6a3087e3.idx",
+    "sha256": "e8e8187fce0b3ed946edfee5cf8b6b841670a92d8e6d40380eb5e7041ec1c176"
+  },
+  "new_pack": {
+    "bytes": 238648649,
+    "path": ".git/objects/pack/pack-8af2192a85e8b477c5b3f2f77767edbf6a3087e3.pack",
+    "sha256": "4499f8b6e880d99e9ccf88e37c1ecc13c6542e7ceccdf64eef33519771cfb4a7"
+  },
+  "object_count": 1680,
+  "pruning_performed": false,
+  "query_invoked": false,
+  "reflogs_expired": false,
+  "refs_head_index_unchanged": true,
+  "reserve_access": false,
+  "schema": "git-loose-object-isolated-pack-verification-v1",
+  "status": "ALL_ORIGINAL_OBJECTS_INDEPENDENTLY_DECODED_FROM_NEW_PACK_NO_PRUNING",
+  "temporary_isolated_view_removed": true,
+  "working_files_changed": false
+}

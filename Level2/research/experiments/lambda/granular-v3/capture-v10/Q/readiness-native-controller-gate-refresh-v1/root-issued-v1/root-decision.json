@@ -1,0 +1,76 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "cloud_calls": false,
+    "deployment_authorized": false,
+    "local_metadata_install": true,
+    "query_invoked": false,
+    "reserve_access": false
+  },
+  "beforeimages": {
+    "activation": {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "c5276208d4340126e811b9eee80d2b76b04479ff09c48b92a2470c2adc0349bf"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "a24bfe1efa30eafd3672e07ee0e93d301d5870902680055179706401a4de71e7"
+    },
+    "review": {
+      "bytes": 2130,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "5385ad5b127af2011187e33f1ffc42fea13b5991b5ec3aa27f2cf8b259dfb6b9"
+    }
+  },
+  "build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811"
+  },
+  "global_attempt_limit": 15584,
+  "issued_refs": {
+    "activation": {
+      "bytes": 1743,
+      "path": "Q/readiness-native-controller-gate-refresh-v1/root-issued-v1/activation.json",
+      "sha256": "f631961e9674568d99759f84226f0c420b4129530d0ee0d62fa27bbc7dc14d29"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "Q/readiness-native-controller-gate-refresh-v1/root-issued-v1/candidate.json",
+      "sha256": "96d1b67c8d28ab7474a5f452b111bc60a82745d79d6f23a75b7e8ab4ab981bbd"
+    },
+    "review": {
+      "bytes": 2130,
+      "path": "Q/readiness-native-controller-gate-refresh-v1/root-issued-v1/review.json",
+      "sha256": "911ab980ff5f5cb4b11f6e4264e7107779b62d90e9ff36adc698e1d494a96e85"
+    }
+  },
+  "issuer_ref": {
+    "bytes": 9431,
+    "path": "Q/root_native_controller_gate_refresh_v2.py",
+    "sha256": "72dc365ab35952f3a6a206e958883714e2639e024259ed044afab13b36ff3f32"
+  },
+  "limits_unchanged": true,
+  "plan_ref": {
+    "bytes": 6151,
+    "path": "Q/readiness-native-controller-gate-refresh-v1/proposal-v2/proposal.json",
+    "sha256": "ea2732543c7390ce45421285e1240e968359c2dcf7948bee6b2ab7b287eb3a93"
+  },
+  "readiness_attempt_limit": 231,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-08T08:34:00.552539+00:00",
+  "schema": "root-readiness-native-controller-gate-metadata-refresh-v1",
+  "source_freeze_ref": {
+    "bytes": 15148282,
+    "path": "evidence/source/freeze.json",
+    "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1"
+  },
+  "status": "ROOT_REVIEWED_THREE_FILE_METADATA_REFRESH_ONLY",
+  "targets": {
+    "activation": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+    "candidate": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+    "review": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json"
+  }
+}

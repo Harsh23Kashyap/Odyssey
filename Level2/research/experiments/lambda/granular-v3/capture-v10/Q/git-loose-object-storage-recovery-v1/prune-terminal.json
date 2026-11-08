@@ -1,0 +1,16 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "free_bytes_after": 51378806784,
+  "free_bytes_before": 50809831424,
+  "history_rewritten": false,
+  "logical_objects_deleted": false,
+  "loose_allocated_bytes_removed": 567451648,
+  "object_count": 1680,
+  "query_invoked": false,
+  "reflogs_expired": false,
+  "refs_head_index_unchanged": true,
+  "reserve_access": false,
+  "schema": "verified-git-duplicate-encoding-removal-v1",
+  "status": "ONLY_VERIFIED_DUPLICATE_LOOSE_ENCODINGS_REMOVED_ALL_OBJECTS_PRESERVED",
+  "working_files_changed": false
+}

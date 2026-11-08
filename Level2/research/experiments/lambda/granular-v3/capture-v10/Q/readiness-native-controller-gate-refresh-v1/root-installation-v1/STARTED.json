@@ -1,0 +1,8 @@
+{
+  "decision_ref": {
+    "bytes": 3041,
+    "path": "Q/readiness-native-controller-gate-refresh-v1/root-issued-v1/root-decision.json",
+    "sha256": "1ea9b0a03e4aeae47f4e767793d7b29360ac7d130d580834eb72d384b883cb6d"
+  },
+  "status": "STARTED_NO_CANONICAL_WRITE_YET"
+}

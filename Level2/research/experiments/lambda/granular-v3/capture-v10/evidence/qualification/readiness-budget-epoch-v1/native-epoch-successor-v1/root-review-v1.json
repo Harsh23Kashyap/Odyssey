@@ -4,7 +4,7 @@
   "candidate_ref": {
     "bytes": 1910,
     "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
-    "sha256": "a24bfe1efa30eafd3672e07ee0e93d301d5870902680055179706401a4de71e7"
+    "sha256": "96d1b67c8d28ab7474a5f452b111bc60a82745d79d6f23a75b7e8ab4ab981bbd"
   },
   "contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
   "deployment_identity": {
@@ -27,7 +27,7 @@
   },
   "review_scope": "Readiness metadata successor only: bind the live controller gate to the retained native runtime generation. Runtime99 source/build/index, deployment, restart charges, owner cap scope and all qualification requirements remain unchanged. Controller/native source integrity is independently enforced by the active source bridge. No query or deployment authority is conferred.",
   "reviewed_by": "root",
-  "reviewed_utc": "2026-11-07T19:25:29.725099+00:00",
+  "reviewed_utc": "2026-11-08T08:34:00.552539+00:00",
   "schema": "readiness-budget-native-epoch-review-v1",
   "scientific_qualification_reuse": false,
   "status": "ROOT_REVIEWED_READINESS_NATIVE_EPOCH"

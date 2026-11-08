@@ -1,0 +1,20 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "codex_turn_diff_refs_may_advance": true,
+  "decoded_bytes": 49200876932,
+  "encoding_bytes_saved": 405112239,
+  "free_bytes_after": 51639259136,
+  "free_bytes_before_removal": 37733498880,
+  "history_rewritten": false,
+  "logical_objects_deleted": false,
+  "new_encoding_bytes": 13503552231,
+  "object_count": 220450,
+  "old_encoding_bytes": 13908664470,
+  "query_invoked": false,
+  "reflogs_expired": false,
+  "reserve_access": false,
+  "schema": "git-full-pack-storage-recovery-result-v1",
+  "status": "ALL_GIT_OBJECTS_PRESERVED_AND_DUPLICATE_PACK_ENCODINGS_REMOVED",
+  "user_refs_head_staged_index_reflogs_unchanged": true,
+  "working_files_modified": false
+}

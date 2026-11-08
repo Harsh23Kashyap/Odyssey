@@ -1,0 +1,232 @@
+{
+  "allowed_change": "Only Codex app turn-diff checkpoint refs may change; preserve all newly created loose objects and current refs.",
+  "current_state": {
+    "branch": "refs/heads/codex/lambda-granular-v3-r10",
+    "head": "de70bf48ab9fa8d91b779203724b3a96177903e6",
+    "index_staged_catalog_sha256": "86680dc549b922518dfb05df7bd801eeaa2ce32abde5d000b9d9ba9b6c28cb4b",
+    "reflog_sha256": {
+      ".git/logs/HEAD": "efa5af296b5514a6d83e923bd1de93f54ac97e385de02a9172ccb925fc55a6ce",
+      ".git/logs/refs/heads/codex/lambda-full-v1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".git/logs/refs/heads/codex/lambda-granular-v3-r10": "d850e2d822fb522d7cbf352a663529f4eeedf09fdbc3e14901e9de394fc5917d",
+      ".git/logs/refs/heads/codex/pending-x86-qualification-workflow": "b8f63f97696a85eb8f7a83e2472621112f312ccbee308657efc6f7a1328757f4",
+      ".git/logs/refs/heads/main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".git/logs/refs/remotes/origin/HEAD": "d05085aeb88c4a7ba5d449a27a2ce6232636d04f92c53b05e25fcb5ab8bb8d44",
+      ".git/logs/refs/remotes/origin/codex/lambda-granular-v3-r10": "574ec0babbd76b071144544b3b4a7866e764778afda32c5a8757684d03929fee",
+      ".git/logs/refs/remotes/origin/main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "refs": "refs/codex/turn-diffs/captures/1794129565878/eb36c32a-de5a-49c6-8e9e-d78300334833/base 60fa22fa52167d386bfd4859cc9a3c29b7a0545b\nrefs/codex/turn-diffs/checkpoints/b2a76cbe5325c6458caf8337cbeb5dee/abbbc16857d5dcfcb16d331d8da45712/1794129565905/0abbe2a5-6f36-4f18-9e41-6e43117b45ba 60fa22fa52167d386bfd4859cc9a3c29b7a0545b\nrefs/heads/codex/lambda-full-v1 a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/heads/codex/lambda-granular-v3-r10 de70bf48ab9fa8d91b779203724b3a96177903e6\nrefs/heads/codex/pending-x86-qualification-workflow 6d43cc50b24a28e8e8b469c01c3aa531c9597a39\nrefs/heads/main a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/remotes/origin/HEAD a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/remotes/origin/codex/lambda-granular-v3-r10 de70bf48ab9fa8d91b779203724b3a96177903e6\nrefs/remotes/origin/main a77718410bc5b9e2c8a0cb76ba46488300fe5d8d"
+  },
+  "original_before": {
+    "all_known_objects_including_unreachable": true,
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "expanded_bytes": 49200876932,
+    "free_bytes": 51352748032,
+    "index_raw_sha256": "3f8fdc8c2c1a4d5a7f4085ea6252cbdac0d2e8cfe04287bb6850f248a2f76f89",
+    "object_count": 220450,
+    "old_encodings": [
+      {
+        "allocated_bytes": 4096,
+        "bytes": 1940,
+        "path": ".git/objects/pack/pack-0539b6f6962c2f034dc2c5c7e22f622b370ae8cc.idx",
+        "sha256": "64f82bd12c131b0ca0dbf993163c5331461a82192f555efbb5ccba402902e8e5"
+      },
+      {
+        "allocated_bytes": 2031616,
+        "bytes": 2029862,
+        "path": ".git/objects/pack/pack-0539b6f6962c2f034dc2c5c7e22f622b370ae8cc.pack",
+        "sha256": "d323b50c276863af07d5db446a58232f19236deb9bed04c83a098e005a43b185"
+      },
+      {
+        "allocated_bytes": 4096,
+        "bytes": 176,
+        "path": ".git/objects/pack/pack-0539b6f6962c2f034dc2c5c7e22f622b370ae8cc.rev",
+        "sha256": "b2f23c41fa89db903f8adfefd9e1b4d817787580697d6ab6ff15793f245cda72"
+      },
+      {
+        "allocated_bytes": 5197824,
+        "bytes": 5196652,
+        "path": ".git/objects/pack/pack-2329ebbdf38026c3c4bdabeb7a6cf69d0ff860d5.idx",
+        "sha256": "76855bbfe8bfea66677b6ebaa018f8b970c63e9f4706b6bf4a4e19d62a41a4a1"
+      },
+      {
+        "allocated_bytes": 11426463744,
+        "bytes": 11426459899,
+        "path": ".git/objects/pack/pack-2329ebbdf38026c3c4bdabeb7a6cf69d0ff860d5.pack",
+        "sha256": "90da340e91f026806681504e95f23940994aeab96302b449dd3856a5c1e307f9"
+      },
+      {
+        "allocated_bytes": 610304,
+        "bytes": 608784,
+        "path": ".git/objects/pack/pack-2329ebbdf38026c3c4bdabeb7a6cf69d0ff860d5.rev",
+        "sha256": "936bf6ab695ada00798e76658f66d6c2aeae40f55db33aa291cadf20ec4ab681"
+      },
+      {
+        "allocated_bytes": 659456,
+        "bytes": 656552,
+        "path": ".git/objects/pack/pack-4452549280db5477fb9f891c98435f56ea99ec09.idx",
+        "sha256": "4f8547d30b48e3cc792ca2101427a70613fa7c6c1244885a872cf05575ba204e"
+      },
+      {
+        "allocated_bytes": 66703360,
+        "bytes": 66701644,
+        "path": ".git/objects/pack/pack-4452549280db5477fb9f891c98435f56ea99ec09.pack",
+        "sha256": "30dcab42163f5bb516ea03ecabc0c9b698df6b8b1d058a7952aab1a41374bd65"
+      },
+      {
+        "allocated_bytes": 94208,
+        "bytes": 93692,
+        "path": ".git/objects/pack/pack-4452549280db5477fb9f891c98435f56ea99ec09.rev",
+        "sha256": "d336665bebc9a060a95df841ea78fe4fb1f9638b28339d15d29f74bb67c451c4"
+      },
+      {
+        "allocated_bytes": 618496,
+        "bytes": 618388,
+        "path": ".git/objects/pack/pack-825c1e4168fb9b1f14d88a75f58c3f8e7877a50e.idx",
+        "sha256": "9cfd46bcf8cc6822ba9f6a0af169dc2d7a474b22c52e157a84a70452fde5bc66"
+      },
+      {
+        "allocated_bytes": 90112,
+        "bytes": 88240,
+        "path": ".git/objects/pack/pack-825c1e4168fb9b1f14d88a75f58c3f8e7877a50e.mtimes",
+        "sha256": "ad0b193d28ecff5bb14e53ec01538ac64f1f901246eb515b2f6b22f651373081"
+      },
+      {
+        "allocated_bytes": 1207324672,
+        "bytes": 1207322489,
+        "path": ".git/objects/pack/pack-825c1e4168fb9b1f14d88a75f58c3f8e7877a50e.pack",
+        "sha256": "c3781fe4cd401dd3d3ce76683bee800a6be3621b4532e831d0add782b2c867bb"
+      },
+      {
+        "allocated_bytes": 90112,
+        "bytes": 88240,
+        "path": ".git/objects/pack/pack-825c1e4168fb9b1f14d88a75f58c3f8e7877a50e.rev",
+        "sha256": "18ec6d5caf1d06fb3424863e7bb51935cad8103ba424299f6d322febb931bdb6"
+      },
+      {
+        "allocated_bytes": 49152,
+        "bytes": 48112,
+        "path": ".git/objects/pack/pack-8af2192a85e8b477c5b3f2f77767edbf6a3087e3.idx",
+        "sha256": "e8e8187fce0b3ed946edfee5cf8b6b841670a92d8e6d40380eb5e7041ec1c176"
+      },
+      {
+        "allocated_bytes": 252706816,
+        "bytes": 238648649,
+        "path": ".git/objects/pack/pack-8af2192a85e8b477c5b3f2f77767edbf6a3087e3.pack",
+        "sha256": "4499f8b6e880d99e9ccf88e37c1ecc13c6542e7ceccdf64eef33519771cfb4a7"
+      },
+      {
+        "allocated_bytes": 8192,
+        "bytes": 6772,
+        "path": ".git/objects/pack/pack-8af2192a85e8b477c5b3f2f77767edbf6a3087e3.rev",
+        "sha256": "4b597d7c12bae1a9857ad700b597070e7c3d173b5c10130912963f43c1fab8da"
+      },
+      {
+        "allocated_bytes": 159744,
+        "bytes": 156276,
+        "path": ".git/objects/pack/pack-902eb6caa35a9ad0292de373649c74818340e346.idx",
+        "sha256": "4f02f22014dbf1163f66c26954160b359c646cbb0a7d4085a7e1f4d51458ddf2"
+      },
+      {
+        "allocated_bytes": 448626688,
+        "bytes": 448623782,
+        "path": ".git/objects/pack/pack-902eb6caa35a9ad0292de373649c74818340e346.pack",
+        "sha256": "ef1c06b8a6c19738af17103b6f75a4aee9881c7ded75a55370a13522bb84b159"
+      },
+      {
+        "allocated_bytes": 24576,
+        "bytes": 22224,
+        "path": ".git/objects/pack/pack-902eb6caa35a9ad0292de373649c74818340e346.rev",
+        "sha256": "30a3abc8246b73e932d5c26b4161344595e865d445c8ccb2f632ac2fe56e8d9c"
+      },
+      {
+        "allocated_bytes": 53248,
+        "bytes": 49596,
+        "path": ".git/objects/pack/pack-9f79eac08dc3171a33537685ae75cd966dae7007.idx",
+        "sha256": "33a164901e185b04619803aa246003bb60194e0e77b18b2d64b49f2928808955"
+      },
+      {
+        "allocated_bytes": 37421056,
+        "bytes": 37419665,
+        "path": ".git/objects/pack/pack-9f79eac08dc3171a33537685ae75cd966dae7007.pack",
+        "sha256": "388e23c478296444972ddcc5508161a3d5c7ddc3240775ede1d1b5443610c26e"
+      },
+      {
+        "allocated_bytes": 8192,
+        "bytes": 6984,
+        "path": ".git/objects/pack/pack-9f79eac08dc3171a33537685ae75cd966dae7007.rev",
+        "sha256": "7551eae2ebf9755159f79e24db801483698e88169db53bcdb127213ac4c456d9"
+      },
+      {
+        "allocated_bytes": 180224,
+        "bytes": 176240,
+        "path": ".git/objects/pack/pack-e1c45ff3e92ce16c56c9d1eb2c21a19678d67158.idx",
+        "sha256": "795751fbc728d70b04051a86c98b4400eb5827e3b9f829eaa6c9164e2f39eb29"
+      },
+      {
+        "allocated_bytes": 28098560,
+        "bytes": 28096348,
+        "path": ".git/objects/pack/pack-e1c45ff3e92ce16c56c9d1eb2c21a19678d67158.pack",
+        "sha256": "f2a127fee7b42ff6e1f22b0ba480402c802f538a7011ff5136a3138db4e6ad63"
+      },
+      {
+        "allocated_bytes": 28672,
+        "bytes": 25076,
+        "path": ".git/objects/pack/pack-e1c45ff3e92ce16c56c9d1eb2c21a19678d67158.rev",
+        "sha256": "2f9bca4c19cabf17fb41dfa467d2a023fbb269a5111785e09c0746d44f848cfd"
+      },
+      {
+        "allocated_bytes": 106496,
+        "bytes": 105372,
+        "path": ".git/objects/pack/pack-f0a2c49667d46a439b18e46625940e46a0ae74ce.idx",
+        "sha256": "9c45239e423e2207b21c7f23deea734fe73d1385f8d0e7fa87bb0daccdecf8d8"
+      },
+      {
+        "allocated_bytes": 422514688,
+        "bytes": 422510602,
+        "path": ".git/objects/pack/pack-f0a2c49667d46a439b18e46625940e46a0ae74ce.pack",
+        "sha256": "ee828b74e7a7eb2092549164d90c2646eb59a9cd661fb71373c0efa403acf41c"
+      },
+      {
+        "allocated_bytes": 16384,
+        "bytes": 14952,
+        "path": ".git/objects/pack/pack-f0a2c49667d46a439b18e46625940e46a0ae74ce.rev",
+        "sha256": "6877d57d5a9af84f03084e001e6495486b233ae2f8814c5fb13d209047e6ed52"
+      },
+      {
+        "allocated_bytes": 110592,
+        "bytes": 108648,
+        "path": ".git/objects/pack/pack-f34895a9b22af864f5cbb946da33642d821e1c06.idx",
+        "sha256": "bd596ba6d5800c6f1a07e92efbf0f60210762edd9e68d1b98ffbef52a939bd50"
+      },
+      {
+        "allocated_bytes": 22765568,
+        "bytes": 22763194,
+        "path": ".git/objects/pack/pack-f34895a9b22af864f5cbb946da33642d821e1c06.pack",
+        "sha256": "fd77f0c10d43d62c8b08f73e5b8b5074c8965478e470e7e695714ad0a8254a1e"
+      },
+      {
+        "allocated_bytes": 16384,
+        "bytes": 15420,
+        "path": ".git/objects/pack/pack-f34895a9b22af864f5cbb946da33642d821e1c06.rev",
+        "sha256": "f1881c5721e2b833c70b9f2cf9523fe04b439a0092b420978a73d7c7eae6b133"
+      }
+    ],
+    "schema": "git-full-pack-storage-before-v1",
+    "state": {
+      "branch": "refs/heads/codex/lambda-granular-v3-r10",
+      "head": "de70bf48ab9fa8d91b779203724b3a96177903e6",
+      "index_staged_catalog_sha256": "86680dc549b922518dfb05df7bd801eeaa2ce32abde5d000b9d9ba9b6c28cb4b",
+      "reflog_sha256": {
+        ".git/logs/HEAD": "efa5af296b5514a6d83e923bd1de93f54ac97e385de02a9172ccb925fc55a6ce",
+        ".git/logs/refs/heads/codex/lambda-full-v1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".git/logs/refs/heads/codex/lambda-granular-v3-r10": "d850e2d822fb522d7cbf352a663529f4eeedf09fdbc3e14901e9de394fc5917d",
+        ".git/logs/refs/heads/codex/pending-x86-qualification-workflow": "b8f63f97696a85eb8f7a83e2472621112f312ccbee308657efc6f7a1328757f4",
+        ".git/logs/refs/heads/main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".git/logs/refs/remotes/origin/HEAD": "d05085aeb88c4a7ba5d449a27a2ce6232636d04f92c53b05e25fcb5ab8bb8d44",
+        ".git/logs/refs/remotes/origin/codex/lambda-granular-v3-r10": "574ec0babbd76b071144544b3b4a7866e764778afda32c5a8757684d03929fee",
+        ".git/logs/refs/remotes/origin/main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "refs": "refs/codex/turn-diffs/captures/1794127697065/65646d1f-90b5-4c08-afac-f727e7a3fd4d/base 686b346d1a7787233568e8a0b35c13f7a1a4043f\nrefs/codex/turn-diffs/checkpoints/b2a76cbe5325c6458caf8337cbeb5dee/a66611bc1c8029005bd305ad26caa60b/1794123395714/7392ae84-0356-4e97-a12d-26bdfab9dfff 13f4bd1fb417fac1d993c118cc46086bae7445bd\nrefs/heads/codex/lambda-full-v1 a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/heads/codex/lambda-granular-v3-r10 de70bf48ab9fa8d91b779203724b3a96177903e6\nrefs/heads/codex/pending-x86-qualification-workflow 6d43cc50b24a28e8e8b469c01c3aa531c9597a39\nrefs/heads/main a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/remotes/origin/HEAD a77718410bc5b9e2c8a0cb76ba46488300fe5d8d\nrefs/remotes/origin/codex/lambda-granular-v3-r10 de70bf48ab9fa8d91b779203724b3a96177903e6\nrefs/remotes/origin/main a77718410bc5b9e2c8a0cb76ba46488300fe5d8d"
+    }
+  }
+}

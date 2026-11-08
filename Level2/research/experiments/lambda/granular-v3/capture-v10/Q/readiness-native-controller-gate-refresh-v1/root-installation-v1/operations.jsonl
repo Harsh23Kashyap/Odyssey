@@ -1,0 +1,33 @@
+{
+  "name": "candidate",
+  "sha256": "96d1b67c8d28ab7474a5f452b111bc60a82745d79d6f23a75b7e8ab4ab981bbd",
+  "status": "WRITE_INTENT",
+  "target": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json"
+}
+{
+  "name": "candidate",
+  "sha256": "96d1b67c8d28ab7474a5f452b111bc60a82745d79d6f23a75b7e8ab4ab981bbd",
+  "status": "WRITE_COMPLETED"
+}
+{
+  "name": "review",
+  "sha256": "911ab980ff5f5cb4b11f6e4264e7107779b62d90e9ff36adc698e1d494a96e85",
+  "status": "WRITE_INTENT",
+  "target": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json"
+}
+{
+  "name": "review",
+  "sha256": "911ab980ff5f5cb4b11f6e4264e7107779b62d90e9ff36adc698e1d494a96e85",
+  "status": "WRITE_COMPLETED"
+}
+{
+  "name": "activation",
+  "sha256": "f631961e9674568d99759f84226f0c420b4129530d0ee0d62fa27bbc7dc14d29",
+  "status": "WRITE_INTENT",
+  "target": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json"
+}
+{
+  "name": "activation",
+  "sha256": "f631961e9674568d99759f84226f0c420b4129530d0ee0d62fa27bbc7dc14d29",
+  "status": "WRITE_COMPLETED"
+}

@@ -1,0 +1,9 @@
+{
+  "all_objects_already_independently_verified_in_pack": true,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "exact_object_count": 1680,
+  "free_bytes_before": 50809831424,
+  "logical_objects_deleted": false,
+  "schema": "verified-git-duplicate-encoding-removal-v1",
+  "status": "STARTED"
+}
