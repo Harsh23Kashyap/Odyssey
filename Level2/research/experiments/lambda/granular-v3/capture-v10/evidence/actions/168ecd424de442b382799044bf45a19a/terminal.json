@@ -1,0 +1,29 @@
+{
+  "action_id": "168ecd424de442b382799044bf45a19a",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/advance_after_platform_calibration_v1.py"
+  ],
+  "completed_utc_ns": 1794109939674042000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 70096380958,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/advance_after_platform_calibration_v1.py",
+      "sha256": "baf563a885a03cf2a8433901851273c61b78d1d52bbb90c51c81b4ba166ca823"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794109869577825000,
+  "status": "FAILED",
+  "why": "One-shot continuation waits for exact active platform-calibration terminal and verifies its gate before normal overhead command; no blind retry or gate bypass"
+}

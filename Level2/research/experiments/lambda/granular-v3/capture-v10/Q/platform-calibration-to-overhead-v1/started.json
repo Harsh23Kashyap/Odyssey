@@ -1,0 +1,14 @@
+{
+  "status": "WAITING_FOR_EXACT_PLATFORM_CALIBRATION_TERMINAL",
+  "action_id": "0b3ad9abf7764ea68ed1ed5244287928",
+  "backend_source_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "next_argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "python/campaign.py",
+    "overhead"
+  ],
+  "started_utc_ns": 1794109869603103000,
+  "max_wait_seconds": 7200,
+  "max_child_launches": 1
+}

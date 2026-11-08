@@ -1,0 +1,39 @@
+{
+  "status": "INCOMPLETE_NOT_ADMITTED",
+  "terminal_ref": {
+    "path": "evidence/actions/0b3ad9abf7764ea68ed1ed5244287928/terminal.json",
+    "sha256": "84cac952cc92669cba92f3d5e4a0eafe5cc33e329b1791d82e4b44c8d472e304"
+  },
+  "index_ref": {
+    "path": "evidence/platform/calibration/e24d9127dfd945d7b31ed1c550785f90/index.json",
+    "sha256": "7c5d1891a0db0936fba0ba005d6cb4a17a4e85adb49078a8c91790322fe396fe"
+  },
+  "current_runtime_done_complete": true,
+  "current_attempt_count": 261,
+  "unresolved_report_joins": [
+    {
+      "attempt_id": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+      "cell_id": "Q3-sf1-m3072-n1",
+      "event_ids": [],
+      "platform": null,
+      "request_id": null,
+      "status": "REQUEST_ID_UNKNOWN"
+    }
+  ],
+  "environment_integrity_failures": [
+    {
+      "environment_id": "440e1fb8-788c-4f04-b339-dca4e3770187",
+      "export_errors": 1,
+      "integrity_complete": false,
+      "pending_bytes": 0,
+      "pending_files": 0,
+      "shutdown_flush_complete": false,
+      "status_found": true,
+      "violations": {
+        "invocation_drain_failures": 1
+      }
+    }
+  ],
+  "gate_written": false,
+  "no_attempt_retried": true
+}

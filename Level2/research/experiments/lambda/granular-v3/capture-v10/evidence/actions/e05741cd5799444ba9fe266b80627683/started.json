@@ -1,0 +1,15 @@
+{
+  "action_id": "e05741cd5799444ba9fe266b80627683",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/historical-v2-import-verification-v1/verify_existing_historical_v2_import_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794110937067156000,
+  "status": "STARTED",
+  "why": "Verify the existing historical v2 export hashes and exact-conservation audit, recording the 3,874 versus 3,834 count distinction without re-exporting data"
+}

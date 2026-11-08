@@ -1,0 +1,20 @@
+{
+  "correction": "The objective plan contains section 2.2. The no-section-2.2 observation applies only to the separate project plan checked in verification-v1; historical import counts and hashes in verification-v1 are unchanged.",
+  "historical_import_repeated": false,
+  "objective_plan_ref": {
+    "bytes": 54723,
+    "heading_line": 82,
+    "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+    "section_2_2_heading": "### 2.2 Recover existing detail before collecting new measurements",
+    "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7"
+  },
+  "prior_import_receipt_ref": {
+    "bytes": 6021,
+    "historical_import_status": "EXISTING_IMPORT_VERIFIED_WITH_COUNT_SCOPE_CLARIFICATION",
+    "path": "Q/historical-v2-import-verification-v1/verification-v1.json",
+    "sha256": "98463e285b1eb63c35caeb2a01607da97274193b1c2cf4f8bfe9a1ba5dfafcd2"
+  },
+  "schema": "historical-v2-import-verification-plan-identity-correction-v2",
+  "status": "OBJECTIVE_PLAN_IDENTITY_CORRECTED_IMPORT_RECEIPT_UNCHANGED",
+  "v1_plan_scope": "The prior receipt inspected the project SHYAM-NEXT-PHASE-PLAN.md, not the objective plan file."
+}

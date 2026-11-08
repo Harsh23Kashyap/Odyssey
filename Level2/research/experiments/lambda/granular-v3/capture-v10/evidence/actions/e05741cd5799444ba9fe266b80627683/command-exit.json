@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/historical-v2-import-verification-v1/verify_existing_historical_v2_import_v1.py"
+  ],
+  "completed_utc_ns": 1794110937362906000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "0d3d8592cda7921fd004b6bc573ff9d767b1e9fe92ef60e1321ae3f25ec65e5f"
+}

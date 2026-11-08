@@ -1,0 +1,62 @@
+{
+  "action_id": "0a0408d0ee6e4f86ab3212d06aa1e19d",
+  "argv": [
+    "Q/historical-v2-import-verification-v1/verify_existing_historical_v2_import_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-v2-import-verification-v1/verify_existing_historical_v2_import_v1.py",
+      "sha256": "f67261ee54ff6b250f8a95c8a1a3c9a58cb27a987dd2dc0549d191b168e8f787"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/EXPORT-MANIFEST.json",
+      "sha256": "98b8adcc937890bbcabf219deef89ef63c96e77d2876b461c05c801bd6466368"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/v2/export-index.json",
+      "sha256": "75299e402f248ee3d0de2a6896d704893d17896edaa500bb5d4faf1b331620ed"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/v2/source-index.json",
+      "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/index.json",
+      "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/phase3-2-operator-audit-v4/audit.json",
+      "sha256": "be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/phase3-2-operator-audit-v4/audit_historical_operator_import_v4.py",
+      "sha256": "28fa94d3041cdb3d50f1d9772e34ad1dce557168a53a95e05fd34da88195fbce"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/README.md",
+      "sha256": "9eaa2fcc10579d9cc6c87c876435096957b27e833e160c00dbf9104810172a87"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/PROOF.json",
+      "sha256": "ed1623203d80fa7345377a20ff9cf6638792a6dc278b67f6c316e2d026b29a3a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/RESTORE-MAP.json",
+      "sha256": "4b71dedf50a290e2adbefabfdc4ddaa7763d1a42615b235d42c9e441634e2204"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical-import/v2/operator-metrics.jsonl.gz",
+      "sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/historical.py",
+      "sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa"
+    }
+  ],
+  "operation": "verify-existing-historical-v2-import",
+  "schema_version": 3,
+  "started_utc_ns": 1794110937094704000,
+  "status": "STARTED",
+  "why": "Verify the existing historical v2 export hashes and exact-conservation audit, recording the 3,874 versus 3,834 count distinction without re-exporting data."
+}

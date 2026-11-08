@@ -1,0 +1,152 @@
+{
+  "count_correction_references": {
+    "current_plan_ref": {
+      "bytes": 5575,
+      "path": "../SHYAM-NEXT-PHASE-PLAN.md",
+      "section_2_2_heading_present": false
+    },
+    "engineering_journal_ref": {
+      "bytes": 44703902,
+      "line": 472810,
+      "path": "../ENGINEERING-JOURNAL.md"
+    },
+    "import_readme_ref": {
+      "bytes": 3050,
+      "path": "evidence/historical-import/README.md",
+      "sha256": "9eaa2fcc10579d9cc6c87c876435096957b27e833e160c00dbf9104810172a87"
+    },
+    "interpretation": "3,874 is a successful-observation count. Only 3,834 successful discovery/confirmation observations carry nonempty operator_metrics; 40 readiness successes and 240 calibration successes have no operator metrics in the preserved source."
+  },
+  "export_manifest_ref": {
+    "bytes": 17775,
+    "path": "evidence/historical-import/EXPORT-MANIFEST.json",
+    "sha256": "98b8adcc937890bbcabf219deef89ef63c96e77d2876b461c05c801bd6466368"
+  },
+  "export_manifest_sha256": "98b8adcc937890bbcabf219deef89ef63c96e77d2876b461c05c801bd6466368",
+  "export_members_checked": 48,
+  "key_file_refs": [
+    {
+      "bytes": 17775,
+      "path": "evidence/historical-import/EXPORT-MANIFEST.json",
+      "sha256": "98b8adcc937890bbcabf219deef89ef63c96e77d2876b461c05c801bd6466368"
+    },
+    {
+      "bytes": 17847,
+      "path": "evidence/historical-import/v2/export-index.json",
+      "sha256": "75299e402f248ee3d0de2a6896d704893d17896edaa500bb5d4faf1b331620ed"
+    },
+    {
+      "bytes": 23215,
+      "path": "evidence/historical-import/v2/source-index.json",
+      "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+    },
+    {
+      "bytes": 23215,
+      "path": "evidence/historical/v2/index.json",
+      "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+    },
+    {
+      "bytes": 67945,
+      "path": "evidence/historical-import/phase3-2-operator-audit-v4/audit.json",
+      "sha256": "be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7"
+    },
+    {
+      "bytes": 17635,
+      "path": "evidence/historical-import/phase3-2-operator-audit-v4/audit_historical_operator_import_v4.py",
+      "sha256": "28fa94d3041cdb3d50f1d9772e34ad1dce557168a53a95e05fd34da88195fbce"
+    },
+    {
+      "bytes": 3050,
+      "path": "evidence/historical-import/README.md",
+      "sha256": "9eaa2fcc10579d9cc6c87c876435096957b27e833e160c00dbf9104810172a87"
+    },
+    {
+      "bytes": 1436,
+      "path": "evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/PROOF.json",
+      "sha256": "ed1623203d80fa7345377a20ff9cf6638792a6dc278b67f6c316e2d026b29a3a"
+    },
+    {
+      "bytes": 642,
+      "path": "evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/RESTORE-MAP.json",
+      "sha256": "4b71dedf50a290e2adbefabfdc4ddaa7763d1a42615b235d42c9e441634e2204"
+    },
+    {
+      "bytes": 18550479,
+      "path": "evidence/historical-import/v2/operator-metrics.jsonl.gz",
+      "sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db"
+    },
+    {
+      "bytes": 8355,
+      "path": "python/historical.py",
+      "sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa"
+    }
+  ],
+  "meaning_and_provenance": {
+    "direct_parquet_decode_instrumented": false,
+    "historical_campaign_id_asserted": false,
+    "normalized_row_keys": [
+      "source_path",
+      "source_sha256",
+      "line",
+      "block",
+      "attempt_id",
+      "request_id",
+      "node_id",
+      "parent_id",
+      "operator_name",
+      "metric"
+    ],
+    "operator_timings_are_disjoint_wall_time": false,
+    "sql_and_input_provenance_gaps": {},
+    "unknown_metric_names_retained": true,
+    "unknown_units_remain_unknown": true
+  },
+  "normalization_rebuilt": false,
+  "normalized_operator_table": {
+    "decoded_bytes": 764802755,
+    "decoded_sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+    "historical_full_decode_proof_ref": {
+      "bytes": 1436,
+      "path": "evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/PROOF.json",
+      "sha256": "ed1623203d80fa7345377a20ff9cf6638792a6dc278b67f6c316e2d026b29a3a"
+    },
+    "normalized_rows": 1251536,
+    "plaintext_copy_currently_present": false,
+    "raw_to_normalized_exact_conservation": true,
+    "restore_map_ref": {
+      "bytes": 642,
+      "path": "evidence/qualification/historical-operator-metrics-compression-v1/transactions/metrics-1793670835164284000/RESTORE-MAP.json",
+      "sha256": "4b71dedf50a290e2adbefabfdc4ddaa7763d1a42615b235d42c9e441634e2204"
+    },
+    "stored_encoding": "gzip",
+    "stored_ref": {
+      "bytes": 18550479,
+      "path": "evidence/historical-import/v2/operator-metrics.jsonl.gz",
+      "sha256": "c6135c1096dfa598734dacf27e604b24b46da0511bb65542d3ab8239fd4678db"
+    },
+    "unknown_metric_rows_retained": 504520
+  },
+  "phase3_2_audit_ref": {
+    "bytes": 67945,
+    "path": "evidence/historical-import/phase3-2-operator-audit-v4/audit.json",
+    "sha256": "be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7"
+  },
+  "phase3_2_audit_tool_ref": {
+    "bytes": 17635,
+    "path": "evidence/historical-import/phase3-2-operator-audit-v4/audit_historical_operator_import_v4.py",
+    "sha256": "28fa94d3041cdb3d50f1d9772e34ad1dce557168a53a95e05fd34da88195fbce"
+  },
+  "raw_ledgers": {
+    "dispatches": 4222,
+    "failed_all_ledgers": 108,
+    "observations": 4222,
+    "successful_all_ledgers": 4114,
+    "successful_calibration_without_operator_metrics": 240,
+    "successful_observations_discovery_confirmation_readiness": 3874,
+    "successful_observations_with_nonempty_operator_metrics_discovery_confirmation": 3834,
+    "successful_readiness_without_operator_metrics": 40
+  },
+  "schema": "historical-v2-import-verification-v1",
+  "source_data_modified": false,
+  "status": "EXISTING_IMPORT_VERIFIED_WITH_COUNT_SCOPE_CLARIFICATION"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/historical-v2-import-verification-v1/record_objective_plan_identity_v2.py"
+  ],
+  "completed_utc_ns": 1794111023778965000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "73f0f6ce0ce26eb57418f2b7c0241f690a69283e2ea3fc44af5ae763ecc2bb1c"
+}
