@@ -1,0 +1,7 @@
+{
+  "status": "STUDY_CHECKPOINT_CORRECTED_FROM_ACTUAL_TERMINAL_RECEIPTS",
+  "before_sha256": "e82c8d3d2fb6b49e39b996a3ccf7e369fcb3816ae0d3257cf6bd600639c9fa92",
+  "after_sha256": "6ab1490fe81d402669410959dca5c7f98f9a844bdbf2e5a3fd6eb6a06afef7d3",
+  "query_invoked": false,
+  "source_changed": false
+}

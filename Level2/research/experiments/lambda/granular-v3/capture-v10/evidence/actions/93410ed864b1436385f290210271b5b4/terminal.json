@@ -1,0 +1,28 @@
+{
+  "action_id": "93410ed864b1436385f290210271b5b4",
+  "argv": [
+    "python3",
+    "Q/update_study_calibration_checkpoint_v1.py"
+  ],
+  "completed_utc_ns": 1794138428840522000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 35379292,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_calibration_checkpoint_v1.py",
+      "sha256": "14f0529bea61db179b00784e4b995877b2cd7b7abfa225b78f1f1b2aa2fffcb3"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794138428804326000,
+  "status": "FAILED",
+  "why": "Refresh engineering study sheet from current readiness, stress and calibration receipts while distinguishing running platform collection from a passed gate."
+}

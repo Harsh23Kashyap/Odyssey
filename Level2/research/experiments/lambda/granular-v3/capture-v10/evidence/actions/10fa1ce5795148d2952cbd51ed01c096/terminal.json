@@ -1,0 +1,28 @@
+{
+  "action_id": "10fa1ce5795148d2952cbd51ed01c096",
+  "argv": [
+    "python3",
+    "Q/update_study_calibration_checkpoint_v2.py"
+  ],
+  "completed_utc_ns": 1794138442760140000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 28067292,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_calibration_checkpoint_v2.py",
+      "sha256": "f1f8193fafd109d4b3f820b9e045337adaf8973d080cd99838cb4904e2ab500b"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794138442731474000,
+  "status": "SUCCEEDED",
+  "why": "Update study checkpoint using a fresh evidence directory after prior attempt stopped before document mutation because its output directory existed."
+}

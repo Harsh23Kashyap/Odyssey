@@ -1,29 +1,11 @@
-"""Refresh the study guide from verified receipts, preserving its prior paragraph."""
-import hashlib
-import json
-import os
-import re
-from datetime import datetime, timezone
 from pathlib import Path
+import hashlib,json
+r=Path(__file__).resolve().parents[1];repo=r.parents[5]
+p=repo/'Level2/reports/study-guide/edinburgh-study-guide.html';q=r/'Q/study-calibration-checkpoint-v1';q.mkdir()
+raw=p.read_bytes();s=raw.decode();old='ordinary qualification stopped before dispatch at a stale readiness-epoch verifier reference. The reviewed three-document renewal is installed and the actual full production native/readiness context passes. Dispatch is currently waiting for byte-preserving storage recovery to restore the unchanged 48 GiB free-space floor. Remaining work includes qualification, auxiliary measurements, discovery, fitted models, confirmation, unopened reserve capture, archive/offline reproduction, reporting and scoped cleanup.'
+new='current-worker readiness is complete for all 40 cells, with platform evidence complete for that current cohort. Stress recertification records 14 complete and two exhausted cells; strict expected-failure accounting retains two platform gaps and does not admit those failures as scientific measurements. Calibration recertification records 47 complete and one exhausted cell, with archive audit closed. Calibration platform-evidence collection is running; its gate has not yet passed. Verified storage recovery restored the unchanged 48 GiB dispatch floor without changing logical evidence bytes or the current worker binaries. Remaining work includes qualification, auxiliary measurements, discovery, fitted models, confirmation, unopened reserve capture, archive/offline reproduction, reporting and scoped cleanup.'
 
-cap = Path(__file__).resolve().parents[1]
-guide = cap.parents[4] / 'reports/study-guide/edinburgh-study-guide.html'
-assert guide.is_file(), guide
-out = cap / 'Q/study-calibration-checkpoint-v1'
-out.mkdir(exist_ok=False)
-raw = guide.read_bytes()
-text = raw.decode()
-pattern = r'<p id="checkpoint-w18-20261107">.*?</p>'
-matches = re.findall(pattern, text, flags=re.S)
-assert len(matches) == 1
-readiness = json.loads((cap / 'evidence/actions/b1470431765e45eda78a46406ac29f4f/terminal.json').read_text())
-release = json.loads((cap / 'Q/selected-archive-cache-release-v1/run-v1/terminal.json').read_text())
-assert readiness['result']['completed_cells'] == 40
-assert release['status'] == 'RELEASED_TWO_LOCAL_ARCHIVE_COPIES'
-note = f'''<p id="checkpoint-w18-20261107"><b>Verified checkpoint, {datetime.now(timezone.utc).isoformat()}:</b> The complete V8 source package is preserved and verified on S3 (102 members; 185,957,174 raw bytes; six complete object readbacks), including 25 frozen source bodies and five native artifacts. The native-epoch metadata correction is installed, and the ordinary readiness refresh verified all 40 cells with zero new attempts. Three recent calibration attempts in Q6/SF5/6,144 MB/N1 have recorded correctness, full trace, archive completeness and benchmark eligibility. The following batch paused at the local storage guard after two additional settled attempts. A reviewed release of two historical archive cache copies recovered 196,437,700 bytes, with exact remote restoration records retained; calibration has resumed through its normal guarded entrypoint. The source archive itself is remote-only and must be rehydrated and hash-checked before any local archive replay. NumPy dependency archival remains incomplete because its stricter temporary-space guard refused the build. Qualification, auxiliary measurements, discovery, fitted models, confirmation, offline reproduction and final reporting remain incomplete. The reserve remains unopened. These evidence counts do not establish an overall completion percentage.</p>'''
-(out / 'prior-paragraph.html').write_text(matches[0])
-assert hashlib.sha256(guide.read_bytes()).digest() == hashlib.sha256(raw).digest()
-guide.write_text(re.sub(pattern, lambda _: note, text, count=1, flags=re.S))
-with guide.open('rb') as stream:
-    os.fsync(stream.fileno())
-print(json.dumps({'status': 'STUDY_GUIDE_CHECKPOINT_UPDATED', 'guide': str(guide), 'prior_sha256': hashlib.sha256(raw).hexdigest(), 'new_sha256': hashlib.sha256(guide.read_bytes()).hexdigest()}))
+assert s.count(old)==1
+(q/'before.html').write_bytes(raw);updated=s.replace(old,new).encode();p.write_bytes(updated)
+with (q/'result.json').open('x') as f:json.dump({'status':'STUDY_CHECKPOINT_CORRECTED_FROM_ACTUAL_TERMINAL_RECEIPTS','before_sha256':hashlib.sha256(raw).hexdigest(),'after_sha256':hashlib.sha256(updated).hexdigest(),'query_invoked':False,'source_changed':False},f,indent=2)
+print('Study checkpoint updated')

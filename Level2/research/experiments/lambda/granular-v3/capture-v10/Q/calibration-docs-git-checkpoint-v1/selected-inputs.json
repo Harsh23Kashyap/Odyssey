@@ -1,0 +1,107 @@
+{
+  "scope": "Closed storage/qualification metadata only; active capture and raw/native payloads excluded",
+  "created_utc_ns": 1794138479156054000,
+  "closed_actions": [
+    "1ecc79227c5741dcb9594f3ef6f6c0f9",
+    "93410ed864b1436385f290210271b5b4",
+    "10fa1ce5795148d2952cbd51ed01c096",
+    "31c9b7f025a0407bb57ca0d410a58f5b"
+  ],
+  "files": [
+    {
+      "path": "Level2/reports/study-guide/edinburgh-study-guide.html",
+      "bytes": 288945,
+      "sha256": "6ab1490fe81d402669410959dca5c7f98f9a844bdbf2e5a3fd6eb6a06afef7d3"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md",
+      "bytes": 45390195,
+      "sha256": "4dc31987d73dae37948711111a19eccf7ff03db9752251b1cc770ebc2a620a9a"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-panel-calibration-collection-v1/result.json",
+      "bytes": 350,
+      "sha256": "d0077f5a10f17045d54e76cd6d1851d73e15f866652486f722e34ad8c4a4ffbb"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/study-calibration-checkpoint-v2/result.json",
+      "bytes": 300,
+      "sha256": "10e4b3f5dd48d05aa167e0730ada58d3efd4263cd2fe75b646ee318bbb02f97a"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_current_panel_calibration_collection_v1.py",
+      "bytes": 6099,
+      "sha256": "6bffc8555353a1b73d95d7bdd18a1df3bda57afcfe19ce0960448623413911cc"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_calibration_checkpoint_v1.py",
+      "bytes": 2015,
+      "sha256": "14f0529bea61db179b00784e4b995877b2cd7b7abfa225b78f1f1b2aa2fffcb3"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_calibration_checkpoint_v2.py",
+      "bytes": 2015,
+      "sha256": "f1f8193fafd109d4b3f820b9e045337adaf8973d080cd99838cb4904e2ab500b"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/10fa1ce5795148d2952cbd51ed01c096/input-snapshots.json",
+      "bytes": 836,
+      "sha256": "18c3e8be6b54c6efebee296e448e278912eb9a99905f933759a343d906839d5f"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/10fa1ce5795148d2952cbd51ed01c096/started.json",
+      "bytes": 1111,
+      "sha256": "017e7e206ea9cd2780a25a615205ff8f875256402c81d214a76c05e5f5df70ab"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/10fa1ce5795148d2952cbd51ed01c096/terminal.json",
+      "bytes": 1233,
+      "sha256": "f2b753f559f17658f3da13863e4d99e5ce97a02854ccbb4d0dfba922a6a3b689"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/1ecc79227c5741dcb9594f3ef6f6c0f9/input-snapshots.json",
+      "bytes": 844,
+      "sha256": "c7ede41624540421c3c751eb745ac03d1f00d9ddbbc3599dd71fc1ec94a94fb3"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/1ecc79227c5741dcb9594f3ef6f6c0f9/started.json",
+      "bytes": 1182,
+      "sha256": "d4ff6c94fc67581d2d505fa83b617dc425fa0c82df86a63396c85068a3d514cb"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/1ecc79227c5741dcb9594f3ef6f6c0f9/terminal.json",
+      "bytes": 1304,
+      "sha256": "79347a61167c7d6b82a2ade23edb669577bc76a7a4eba5189d0789f4d1ea91c6"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/31c9b7f025a0407bb57ca0d410a58f5b/input-snapshots.json",
+      "bytes": 28361,
+      "sha256": "7775de0ddac6c9957706317e84b26166f4c34de38dc25a0c66283b2240d30308"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/31c9b7f025a0407bb57ca0d410a58f5b/started.json",
+      "bytes": 18911,
+      "sha256": "29edf412fe1d57596d9447433f80cd8354462ceee16c1500ef63d9d5f01f70f2"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/31c9b7f025a0407bb57ca0d410a58f5b/terminal.json",
+      "bytes": 19442,
+      "sha256": "319aa08723277ee5da378ba3c2e9f5b36dd87fafd7de5505039d4c502483af03"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/93410ed864b1436385f290210271b5b4/input-snapshots.json",
+      "bytes": 836,
+      "sha256": "684999252372da8a3f86b999e3c06ea5eb88d4a0c02942fb2831851fb7605b08"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/93410ed864b1436385f290210271b5b4/started.json",
+      "bytes": 1120,
+      "sha256": "6c4c6c99049cf25e77b12af9e4b8070f81438d2d505071caa910da252bedaac3"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/93410ed864b1436385f290210271b5b4/terminal.json",
+      "bytes": 1239,
+      "sha256": "5020e0b7e900f8fe010ab799d2df03e7d947a9465e41ed23d3164f0aba1c29d2"
+    }
+  ]
+}
