@@ -1,0 +1,31 @@
+{
+  "status": "STUDY_GUIDE_UPDATED",
+  "guide": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html",
+  "prior_sha256": "151ae654dcbdceaa6f98d8787d0cfcafe96cf2d18b9edd8251dbccfbce3251b1",
+  "new_sha256": "cf6d125ac1a228328e6083bcfcfab420a10ba28e3b906b424363da6d9d4aace5",
+  "checkpoint_id_count": 1,
+  "calibration_action": {
+    "path": "evidence/actions/a1db854ac9b245e09b3c1cdb0e927759/terminal.json",
+    "sha256": "87220b2c50f61c6c5fca60492d892b49b7ad7f064c7e4d7a1e0965a3da7acd96",
+    "result": {
+      "archive_audit_closure": {
+        "state": "CLOSED"
+      },
+      "block": "calibration",
+      "carried_complete_cells": 0,
+      "completed_cells": 47,
+      "exhausted_cells": 1,
+      "new_attempts": 40,
+      "state": "CAPTURE_COMPLETE"
+    }
+  },
+  "calibration_cell": {
+    "cell_id": "Q6-sf5-m6144-n1",
+    "dispatches": 8,
+    "capture_eligible": 8,
+    "conditioning": 7,
+    "retained": 1,
+    "required_retained": 3,
+    "process_uuid_count": 4
+  }
+}

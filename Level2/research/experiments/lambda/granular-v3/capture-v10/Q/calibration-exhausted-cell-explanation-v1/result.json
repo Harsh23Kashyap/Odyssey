@@ -1,0 +1,66 @@
+{
+  "cell_id": "Q6-sf5-m6144-n1",
+  "attempts": [
+    {
+      "attempt_id": "a1378f90-57be-4530-8578-03406beb5d22",
+      "cohort": "conditioning",
+      "process_uuid": "9e80a061-f86b-489a-8c85-00543ec5b3fd",
+      "outcome_line_sha256": "2986b7af0d16f7cbea848d8709522af2ea62111f5679a47eb1009dc7f6b2f587"
+    },
+    {
+      "attempt_id": "468bd146-31cd-4f9b-86f0-2ac22892ab77",
+      "cohort": "conditioning",
+      "process_uuid": "9e80a061-f86b-489a-8c85-00543ec5b3fd",
+      "outcome_line_sha256": "9729f0b5940eedbe4b61cf7bca1531b803d418273d8d6f8868e3afeac0da5d57"
+    },
+    {
+      "attempt_id": "f13d8683-3a7c-43f6-8d3b-11e91ea9c775",
+      "cohort": "conditioning",
+      "process_uuid": "c7beaf87-b1f7-445f-8a77-fb07ecaa99bc",
+      "outcome_line_sha256": "b73514550cce0259e737292d96865c2ba4610589ad84307ce1311c05ffa93cce"
+    },
+    {
+      "attempt_id": "b56a27cc-cf06-441e-bb79-d17c7fd5e7ff",
+      "cohort": "conditioning",
+      "process_uuid": "fba4f629-95f8-4e64-add5-3399103fefee",
+      "outcome_line_sha256": "ccc23d8bdbb18eb3799c6c34116e9263ab8c429c3fc9e954c3c49cd67a180361"
+    },
+    {
+      "attempt_id": "e34e05ea-6e9e-4e05-9a37-65ae383d4c43",
+      "cohort": "conditioning",
+      "process_uuid": "fba4f629-95f8-4e64-add5-3399103fefee",
+      "outcome_line_sha256": "ff554d8d5a57aa6b15ae5e05ca974cd95f9f67394fabb0b1f1b587d0a2d1f9fa"
+    },
+    {
+      "attempt_id": "c420734f-80fb-4816-b6b8-bc302de94399",
+      "cohort": "conditioning",
+      "process_uuid": "499914d0-3319-4a49-a419-ba9e7866aa41",
+      "outcome_line_sha256": "54dc37fc8e185e602670c1adb13eb543bedd4a21446c984a0b97fc186030cc9a"
+    },
+    {
+      "attempt_id": "47eaa3db-ab51-43a3-8c02-a73daa9ba45a",
+      "cohort": "conditioning",
+      "process_uuid": "499914d0-3319-4a49-a419-ba9e7866aa41",
+      "outcome_line_sha256": "941055e2043eb6163c5d1ab7cb9f6a4400ce41f2873407db3e98062e5c4cf089"
+    },
+    {
+      "attempt_id": "d0a9385c-af43-4606-833a-c42826fd3bf9",
+      "cohort": "retained",
+      "process_uuid": "499914d0-3319-4a49-a419-ba9e7866aa41",
+      "outcome_line_sha256": "834bd14eaa82fc41a2b19b056bc307caf94c256f27d77c2f6383d56e512f8182"
+    }
+  ],
+  "current_worker_attempts": 8,
+  "conditioning": 7,
+  "retained": 1,
+  "required_retained": 3,
+  "process_count": 4,
+  "source_refs": [
+    {
+      "path": "python/controller.py",
+      "sha256": "b1660d9a30ca31e88909523022a92406ff8de595dc9b64ede46a104d1f2067bc"
+    }
+  ],
+  "dispatch_performed": false,
+  "reserve_access": false
+}

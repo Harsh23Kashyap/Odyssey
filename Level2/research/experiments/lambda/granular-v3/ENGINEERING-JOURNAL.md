@@ -612696,3 +612696,23 @@ After storage recovered above the unchanged floor, the normal calibration entryp
 Maintenance `8ac410eff3ce48219b9c263d2667c636`: **SUCCEEDED**. Preserve the calibration CAPTURE_COMPLETE receipt and closed archive while explicitly retaining its one exhausted cell and remaining qualification work [Machine receipt](capture-v10/evidence/actions/8ac410eff3ce48219b9c263d2667c636/terminal.json).
 
 Maintenance `499e946715684bc9acd17ff555e4384d`: **STARTED**. Push the completed calibration gate, actual storage pause and resumption receipts, and journal milestone without raw payloads [Machine receipt](capture-v10/evidence/actions/499e946715684bc9acd17ff555e4384d/started.json).
+
+Maintenance `499e946715684bc9acd17ff555e4384d`: **SUCCEEDED**. Push the completed calibration gate, actual storage pause and resumption receipts, and journal milestone without raw payloads [Machine receipt](capture-v10/evidence/actions/499e946715684bc9acd17ff555e4384d/terminal.json).
+
+Maintenance `f28c0b9068ba4e8fa9a2c9e2b0be8b60`: **STARTED**. Explain the one exhausted calibration cell from exact current-worker cohort labels and process identities without changing its cap or classifications [Machine receipt](capture-v10/evidence/actions/f28c0b9068ba4e8fa9a2c9e2b0be8b60/started.json).
+
+### Why one calibration cell exhausted its cap
+
+`Q6-sf5-m6144-n1` has eight current-worker attempts, all capture-eligible. Four process UUIDs occurred; the ordinary CellState conditioning rule reset when the process changed. Seven observations are conditioning and only one is retained, short of three required retained observations at the eight-attempt cap. This is a lifecycle/conditioning shortfall, not a query correctness failure or evidence of SQL infeasibility. The r10 controller disables the special admitted calibration epoch; the ordinary generation and CellState rules apply. Earlier generic references to epoch rules do not mean that special admission mode was active. No attempt extension or replacement was performed. [Exact current-worker outcome bindings](capture-v10/Q/calibration-exhausted-cell-explanation-v1/result.json).
+
+Maintenance `f28c0b9068ba4e8fa9a2c9e2b0be8b60`: **SUCCEEDED**. Explain the one exhausted calibration cell from exact current-worker cohort labels and process identities without changing its cap or classifications [Machine receipt](capture-v10/evidence/actions/f28c0b9068ba4e8fa9a2c9e2b0be8b60/terminal.json).
+
+Maintenance `d5606f45e42f449087e979a042754d96`: **STARTED**. Update the W18 engineering-study checkpoint with the completed calibration receipt and accurately describe the one exhausted cell and still-active qualification sequence. [Machine receipt](capture-v10/evidence/actions/d5606f45e42f449087e979a042754d96/started.json).
+
+Maintenance `d5606f45e42f449087e979a042754d96`: **FAILED**. Update the W18 engineering-study checkpoint with the completed calibration receipt and accurately describe the one exhausted cell and still-active qualification sequence. [Machine receipt](capture-v10/evidence/actions/d5606f45e42f449087e979a042754d96/terminal.json).
+
+Maintenance `e25cd4f3b8fd4f7f866d8e5d43c76b82`: **STARTED**. Update the W18 engineering-study checkpoint with the completed calibration receipt and accurately describe the one exhausted cell and still-active qualification sequence. [Machine receipt](capture-v10/evidence/actions/e25cd4f3b8fd4f7f866d8e5d43c76b82/started.json).
+
+Maintenance `e25cd4f3b8fd4f7f866d8e5d43c76b82`: **SUCCEEDED**. Update the W18 engineering-study checkpoint with the completed calibration receipt and accurately describe the one exhausted cell and still-active qualification sequence. [Machine receipt](capture-v10/evidence/actions/e25cd4f3b8fd4f7f866d8e5d43c76b82/terminal.json).
+
+Maintenance `95374732566740bbb1305acc1b0e1bf8`: **STARTED**. Push the independently verified calibration conditioning explanation and current engineering study checkpoint with actual success and failed-preflight receipts [Machine receipt](capture-v10/evidence/actions/95374732566740bbb1305acc1b0e1bf8/started.json).
