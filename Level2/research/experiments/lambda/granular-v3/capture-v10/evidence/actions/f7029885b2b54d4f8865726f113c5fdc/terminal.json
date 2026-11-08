@@ -1,0 +1,28 @@
+{
+  "action_id": "f7029885b2b54d4f8865726f113c5fdc",
+  "argv": [
+    "python3",
+    "Q/append_verified_codec_correction_v1.py"
+  ],
+  "completed_utc_ns": 1794139022744666000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25150542,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/append_verified_codec_correction_v1.py",
+      "sha256": "a5024c5f4e1bdb14b3c4ee4bb6f5fb49e0763adba2f003dae50f93699580039d"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794139022718778000,
+  "status": "SUCCEEDED",
+  "why": "Append verified SNAPPY file-column-page metadata join and exact non-null decoder counter correction, preserving original v1 evidence and attribution limits."
+}

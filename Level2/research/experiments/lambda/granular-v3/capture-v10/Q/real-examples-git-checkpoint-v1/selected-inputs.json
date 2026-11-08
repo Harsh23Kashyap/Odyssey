@@ -1,0 +1,127 @@
+{
+  "scope": "Closed storage/qualification metadata only; active capture and raw/native payloads excluded",
+  "created_utc_ns": 1794139054004247000,
+  "closed_actions": [
+    "50103b8f849048cca96e114029a08c52",
+    "efda5def7b344ae9b969c1aafb5913a9",
+    "4c83e610e45b4c99b1a71ee151315358",
+    "f7029885b2b54d4f8865726f113c5fdc"
+  ],
+  "files": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md",
+      "bytes": 45401847,
+      "sha256": "2e721997bc47290ece2dfa7114551520ffefef76c352488a81b6a902cbe9c9da"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/append_verified_codec_correction_v1.py",
+      "bytes": 932,
+      "sha256": "a5024c5f4e1bdb14b3c4ee4bb6f5fb49e0763adba2f003dae50f93699580039d"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/integrate_real_readiness_example_v1.py",
+      "bytes": 3694,
+      "sha256": "337f8cea5288b4f3024b1ee568a13634664273e1bd8e33134583dbe28d6a1025"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-journal-integration-v1/entry.md",
+      "bytes": 2705,
+      "sha256": "7aabf7afe202d73003cbc920742f32d0d298b3553ee0720bda1337216cd3abe2"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-journal-integration-v1/result.json",
+      "bytes": 306,
+      "sha256": "1a4ed3820a48fb8b0a06f59f1cc7215a5877eccca94b6fedb03edd789d865cb3"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/proposed-journal-prose.md",
+      "bytes": 957,
+      "sha256": "72b69b97d586c3d8149f5ba1e2bbd8e565325e759df31f6be0e44e0798338576"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/q3-sf1-n1-chunk-00000000-proof.json",
+      "bytes": 1406,
+      "sha256": "b0e2353e9276752a60d530e5c0b4d0d894ad63588e718719e66e6f8c8c556b0b"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/q3-sf1-n1-chunk-00000010-proof.json",
+      "bytes": 1266,
+      "sha256": "f58154529929ebbdb14097dde2ffba6f96405ca9928eccd84f8b0402a7bb2ed1"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/real-readiness-worked-examples-v1.json",
+      "bytes": 13371,
+      "sha256": "437b2aff14aca4680630c7f099e9bb265cb3438b98eeb62f7ec1d3e030e67393"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v2/proposed-journal-correction.md",
+      "bytes": 924,
+      "sha256": "9df350d9bb98804aea2e64bb03259ba1fcdc85fb5ae5d100a04539aa64762bd1"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v2/real-readiness-worked-examples-v2.json",
+      "bytes": 18128,
+      "sha256": "46da22b9c0bd0c814526715fb32a0101acb0107ed8cfb89619a3a02b88beb1da"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/4c83e610e45b4c99b1a71ee151315358/input-snapshots.json",
+      "bytes": 833,
+      "sha256": "87f5563cefb11d3dee09504b49d2cff83f7a718af1a435c246ae8cfffa9ff8c6"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/4c83e610e45b4c99b1a71ee151315358/started.json",
+      "bytes": 1121,
+      "sha256": "4efb7741e0820ace29cc6aec033043c3b43858fbb5723e712c3480479d482f55"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/4c83e610e45b4c99b1a71ee151315358/terminal.json",
+      "bytes": 1243,
+      "sha256": "edee9e6566a3c15b431897ee4077e79343f49e90005c457adbda124093dd7f00"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/50103b8f849048cca96e114029a08c52/input-snapshots.json",
+      "bytes": 831,
+      "sha256": "588b69c96c9869a4f5ddcebc474daabb2e2808f268e763e6a16e3e1eaded1e2f"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/50103b8f849048cca96e114029a08c52/started.json",
+      "bytes": 1101,
+      "sha256": "7c9aad479fd918540e9ead9ffa9e57dd89c52cf111adc67900d560b8a15a9956"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/50103b8f849048cca96e114029a08c52/terminal.json",
+      "bytes": 1224,
+      "sha256": "82f13bf5ab43a4f98f24410260f77082d0c7fb76c7f87b8ab4cf8e337f4284de"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/efda5def7b344ae9b969c1aafb5913a9/input-snapshots.json",
+      "bytes": 831,
+      "sha256": "efb9853fb0b23fb2d66497529895950178a053393b612be57f40c75a3c9d4fcc"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/efda5def7b344ae9b969c1aafb5913a9/started.json",
+      "bytes": 1146,
+      "sha256": "8a40ee85a76657268f45768c82134091379b901f319e471a018a6c5593109f2e"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/efda5def7b344ae9b969c1aafb5913a9/terminal.json",
+      "bytes": 1269,
+      "sha256": "075779792257362df85ce439760f041ede88d389de7649cfb44bc9cfb6a2a5ca"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/f7029885b2b54d4f8865726f113c5fdc/input-snapshots.json",
+      "bytes": 833,
+      "sha256": "de89a95826099a333859cb61eedcfce3f5cf124ba9d1dd34b91d90b44e8187c1"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/f7029885b2b54d4f8865726f113c5fdc/started.json",
+      "bytes": 1114,
+      "sha256": "a1fc0869f9901b7373181a2bd8c057df1ad9c0d3d6a15510ccf6d18153cf8dfc"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/f7029885b2b54d4f8865726f113c5fdc/terminal.json",
+      "bytes": 1236,
+      "sha256": "d8ffdf87d1e251725acfc3425143658f819d2f4e6fa3b0e01dba516b133bff91"
+    }
+  ]
+}

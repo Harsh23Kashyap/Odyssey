@@ -1,0 +1,319 @@
+{
+  "authoritative_index": {
+    "bytes": 3193288,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/platform/readiness/1be8e726c69f487d820993ba0af03c62/index.json",
+    "sha256": "d5d875920b6bab2eb1bf13867082f0dee1d06a400f5bcb6bd073f4e336a09bc4"
+  },
+  "capture_id": "1be8e726c69f487d820993ba0af03c62",
+  "coverage_limits": [
+    "Examples are selected only from authoritative current attempt IDs, with benchmark_eligible, query_correct, trace_complete, and platform_join_complete all true.",
+    "Application timings are invocation scoped; the application future wall boundaries and sequential stage observations are reported separately. Nested stages and elapsed-work operator metrics can overlap and are not additive wall time or CPU.",
+    "One exact Q3 trace chunk was fetched with Range GET (declared length 4,194,264 bytes) and verified by full body SHA-256 against the current outcome trace index. This supports one page example, not an aggregate codec distribution.",
+    "Codec name is not recorded in the selected page trace fields; it remains explicitly unavailable."
+  ],
+  "current_attempt_count": 40,
+  "examples": [
+    {
+      "accepted_qualifications": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "query_correct": true,
+        "trace_complete": true
+      },
+      "application_future_wall": {
+        "application_end_offset_ns": 7391769260,
+        "application_prefix_offset_ns": 5357705476,
+        "application_stages_ns": {
+          "finalization_suffix_ns": 2034063784,
+          "handler_ns": 7391606990,
+          "handler_prefix_ns": 5357543206
+        },
+        "application_start_offset_ns": 162270,
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED"
+        },
+        "boundary": "application-future-wall-v1",
+        "clock": "std::time::Instant; integer nanoseconds; invocation scoped",
+        "clock_domain": "f986ee76-c8bc-4149-b2e9-7b7bce0a82d7:97b61d35-7873-415c-8d98-d784abec3f2c",
+        "contract": "application-future-wall-v1"
+      },
+      "attempt_id": "f683efe5-f8c7-4a06-8aec-36d1b5c4c4ef",
+      "aws_platform_join": {
+        "billed_duration_ms": 9646.0,
+        "duration_ms": 9645.86,
+        "event_ids": [
+          "40006887940276854428568399660388841092824940913562615808",
+          "40006888155412143358793321118445664158006095066014875648",
+          "40006888155412143358793321118445664158006095066014875649"
+        ],
+        "init_duration_ms": null,
+        "join_complete": true,
+        "max_memory_used_mb": 6569.0,
+        "memory_mb": 10240.0,
+        "raw_report": "REPORT RequestId: 97b61d35-7873-415c-8d98-d784abec3f2c\tDuration: 9645.86 ms\tBilled Duration: 9646 ms\tMemory Size: 10240 MB\tMax Memory Used: 6569 MB\t",
+        "request_id": "97b61d35-7873-415c-8d98-d784abec3f2c",
+        "status": "JOINED"
+      },
+      "cell_id": "Q6-sf1-m10240-n1",
+      "identity": {
+        "build_id": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+        "config_id": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data_id": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "reference_id": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173",
+        "sql_id": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc"
+      },
+      "join_metric_examples_directly_present": [],
+      "raw_execution_stage_observations_ns": {
+        "feature_snapshot_ns": 321584,
+        "metric_harvest_ns": 430662,
+        "planning_ns": 9121248,
+        "query_collect_ns": 757919086,
+        "result_materialize_ns": 24753,
+        "result_validate_ns": 14146,
+        "runtime_setup_ns": 481342,
+        "table_register_ns": 4045716
+      },
+      "result": {
+        "correct": true,
+        "result_digest": "b7be96a46e00232da3aabd258ac0d045e166b37d69ffbf74cb802b344666bb70",
+        "row_count": 1
+      },
+      "sequential_stage_observations_ns": {
+        "cleanup_ns": 38670734,
+        "feature_snapshot_ns": 321584,
+        "fetch_ns": 3495067947,
+        "handler_ns": 5357543206,
+        "input_verify_ns": 987260032,
+        "metric_harvest_ns": 430662,
+        "other_sequential_ns": 14877878,
+        "planning_ns": 9121248,
+        "pre_execution_persist_ns": 46555842,
+        "pre_execution_serialize_ns": 2720602,
+        "query_collect_ns": 757919086,
+        "reference_load_ns": 31634,
+        "result_materialize_ns": 24753,
+        "result_validate_ns": 14146,
+        "runtime_setup_ns": 481342,
+        "table_register_ns": 4045716
+      },
+      "source_observation": {
+        "jsonl_line": 210,
+        "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+        "record_type": "OUTCOME",
+        "source_ref": {
+          "bytes": 71338915,
+          "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+          "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+        }
+      },
+      "trace_summary": {
+        "attempted_events": 182881,
+        "complete": true,
+        "encoded_events": 182881,
+        "failure_reasons": [],
+        "open_spans": 0,
+        "rejected_events": 0,
+        "written_events": 182881
+      }
+    },
+    {
+      "accepted_qualifications": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "query_correct": true,
+        "trace_complete": true
+      },
+      "application_future_wall": {
+        "application_end_offset_ns": 8292059976,
+        "application_prefix_offset_ns": 5955156346,
+        "application_stages_ns": {
+          "finalization_suffix_ns": 2336903630,
+          "handler_ns": 8291894000,
+          "handler_prefix_ns": 5954990370
+        },
+        "application_start_offset_ns": 165976,
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED"
+        },
+        "boundary": "application-future-wall-v1",
+        "clock": "std::time::Instant; integer nanoseconds; invocation scoped",
+        "clock_domain": "f986ee76-c8bc-4149-b2e9-7b7bce0a82d7:0f3227fe-ecee-4b9f-8acf-fd6acb536e6c",
+        "contract": "application-future-wall-v1"
+      },
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "aws_platform_join": {
+        "billed_duration_ms": 10537.0,
+        "duration_ms": 10536.04,
+        "event_ids": [
+          "40006842257378721200175136733127740884069948601150275584",
+          "40006842492361673357092312788224552288544174288547676160",
+          "40006842492361673357092312788224552288544174288547676161"
+        ],
+        "init_duration_ms": null,
+        "join_complete": true,
+        "max_memory_used_mb": 3023.0,
+        "memory_mb": 10240.0,
+        "raw_report": "REPORT RequestId: 0f3227fe-ecee-4b9f-8acf-fd6acb536e6c\tDuration: 10536.04 ms\tBilled Duration: 10537 ms\tMemory Size: 10240 MB\tMax Memory Used: 3023 MB\t",
+        "request_id": "0f3227fe-ecee-4b9f-8acf-fd6acb536e6c",
+        "status": "JOINED"
+      },
+      "cell_id": "Q3-sf1-m10240-n1",
+      "identity": {
+        "build_id": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+        "config_id": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data_id": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "reference_id": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00",
+        "sql_id": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd"
+      },
+      "join_metric_examples_directly_present": [
+        {
+          "availability": "MEASURED",
+          "family": "join",
+          "name": "elapsed_compute",
+          "node_id": 4,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "351315200"
+        },
+        {
+          "availability": "MEASURED",
+          "family": "join",
+          "name": "output_rows",
+          "node_id": 4,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "30519"
+        },
+        {
+          "availability": "MEASURED",
+          "family": "join",
+          "name": "build_time",
+          "node_id": 4,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "161376450"
+        },
+        {
+          "availability": "MEASURED",
+          "family": "join",
+          "name": "input_rows",
+          "node_id": 4,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "3241776"
+        },
+        {
+          "availability": "MEASURED",
+          "family": "join",
+          "name": "elapsed_compute",
+          "node_id": 6,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "27860840"
+        }
+      ],
+      "raw_execution_stage_observations_ns": {
+        "feature_snapshot_ns": 743039,
+        "metric_harvest_ns": 1538981,
+        "planning_ns": 16006955,
+        "query_collect_ns": 843446087,
+        "result_materialize_ns": 62341,
+        "result_validate_ns": 50109,
+        "runtime_setup_ns": 467793,
+        "table_register_ns": 5015986
+      },
+      "result": {
+        "correct": true,
+        "result_digest": "17f8fc6894e4d57b8f3362e2150027c80aff41925d5f3bcae659fce25ad361f9",
+        "row_count": 10
+      },
+      "sequential_stage_observations_ns": {
+        "cleanup_ns": 51710579,
+        "feature_snapshot_ns": 743039,
+        "fetch_ns": 3582226168,
+        "handler_ns": 5954990370,
+        "input_verify_ns": 1310061292,
+        "metric_harvest_ns": 1538981,
+        "other_sequential_ns": 14815090,
+        "planning_ns": 16006955,
+        "pre_execution_persist_ns": 122126820,
+        "pre_execution_serialize_ns": 6636075,
+        "query_collect_ns": 843446087,
+        "reference_load_ns": 83055,
+        "result_materialize_ns": 62341,
+        "result_validate_ns": 50109,
+        "runtime_setup_ns": 467793,
+        "table_register_ns": 5015986
+      },
+      "source_observation": {
+        "jsonl_line": 174,
+        "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+        "record_type": "OUTCOME",
+        "source_ref": {
+          "bytes": 71338915,
+          "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+          "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+        }
+      },
+      "trace_summary": {
+        "attempted_events": 209454,
+        "complete": true,
+        "encoded_events": 209454,
+        "failure_reasons": [],
+        "open_spans": 0,
+        "rejected_events": 0,
+        "written_events": 209454
+      }
+    }
+  ],
+  "parquet_page_example": {
+    "chunk_proof": {
+      "bytes": 1266,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/q3-sf1-n1-chunk-00000010-proof.json",
+      "sha256": "f58154529929ebbdb14097dde2ffba6f96405ca9928eccd84f8b0402a7bb2ed1"
+    },
+    "codec_bytes_counter": {
+      "compressed_bytes": 44521,
+      "uncompressed_bytes": 44515
+    },
+    "codec_name": "NOT_RECORDED_IN_PAGE_EVENTS",
+    "compressed_bytes": 44521,
+    "decompressed_value_produced_count": 4416,
+    "decompressed_value_request_count": 4416,
+    "decompression_elapsed_ns": 9194,
+    "decompression_span_id": 41022,
+    "page_identity": {
+      "column_id": 11140363954144803066,
+      "file_id": 3213146484464684051,
+      "native_page_type_code": 0,
+      "page_id": 41020,
+      "row_group_id": 27
+    },
+    "semantics_note": "Per-page native integer event fields; elapsed duration is the codec decompression span. Codec name is not present in these page events.",
+    "source_attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+    "source_cell_id": "Q3-sf1-m10240-n1",
+    "trace_chunk": {
+      "bytes": 4194264,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/chunk-00000010.gtrace",
+      "sha256": "33ba9772035490e7d4630b937fc3dee90493af75b99d0f7f94aa780492215477"
+    },
+    "uncompressed_bytes": 44515
+  },
+  "readiness_source": {
+    "bytes": 71338915,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+    "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+  },
+  "schema_version": 1,
+  "title": "Real current readiness worked examples"
+}

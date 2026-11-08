@@ -1,0 +1,24 @@
+{
+  "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "cell_id": "Q3-sf1-m10240-n1",
+  "declared_chunk": {
+    "bytes": 4194264,
+    "events": 23831,
+    "filename": "chunk-00000010.gtrace",
+    "first_sequence": 143734,
+    "last_sequence": 167564,
+    "ordinal": 10,
+    "sha256": "33ba9772035490e7d4630b937fc3dee90493af75b99d0f7f94aa780492215477"
+  },
+  "get_count_total_for_selected_trace": 2,
+  "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n1/01669a62-8b04-400e-8158-75af3a5562b7/trace/chunk-00000010.gtrace",
+  "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/real-readiness-worked-examples-v1/chunk-00000010.gtrace",
+  "request_id": "0f3227fe-ecee-4b9f-8acf-fd6acb536e6c",
+  "response_content_length": 4194264,
+  "response_etag": "\"b5faaf44159472250728a9d86114cfbc\"",
+  "response_version_id": null,
+  "trace_invocation_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+  "trusted_prefix": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n1/01669a62-8b04-400e-8158-75af3a5562b7/trace/",
+  "wire_sha256": "33ba9772035490e7d4630b937fc3dee90493af75b99d0f7f94aa780492215477"
+}

@@ -628635,3 +628635,86 @@ Maintenance `10fa1ce5795148d2952cbd51ed01c096`: **STARTED**. Update study checkp
 Maintenance `10fa1ce5795148d2952cbd51ed01c096`: **SUCCEEDED**. Update study checkpoint using a fresh evidence directory after prior attempt stopped before document mutation because its output directory existed. [Machine receipt](capture-v10/evidence/actions/10fa1ce5795148d2952cbd51ed01c096/terminal.json).
 
 Maintenance `439a0ccf117e4a91936efd98506a5b8a`: **STARTED**. Commit and push exact verified calibration documentation and closed JSON receipts; exclude all running captures and raw payloads; verify remote branch head. [Machine receipt](capture-v10/evidence/actions/439a0ccf117e4a91936efd98506a5b8a/started.json).
+
+Maintenance `9c4f77ab85ad44b1aab46fe64d521290`: **STARTED**. Prepare auditable current readiness examples and proposed journal prose from accepted local source observations [Machine receipt](capture-v10/evidence/actions/9c4f77ab85ad44b1aab46fe64d521290/started.json).
+
+Maintenance `9c4f77ab85ad44b1aab46fe64d521290`: **SUCCEEDED**. Prepare auditable current readiness examples and proposed journal prose from accepted local source observations [Machine receipt](capture-v10/evidence/actions/9c4f77ab85ad44b1aab46fe64d521290/terminal.json).
+
+Maintenance `439a0ccf117e4a91936efd98506a5b8a`: **SUCCEEDED**. Commit and push exact verified calibration documentation and closed JSON receipts; exclude all running captures and raw payloads; verify remote branch head. [Machine receipt](capture-v10/evidence/actions/439a0ccf117e4a91936efd98506a5b8a/terminal.json).
+
+Maintenance `04124ff923954cd9a43f41e08913915b`: **STARTED**. Check local payload presence for selected readiness trace before any remote retrieval [Machine receipt](capture-v10/evidence/actions/04124ff923954cd9a43f41e08913915b/started.json).
+
+Maintenance `04124ff923954cd9a43f41e08913915b`: **SUCCEEDED**. Check local payload presence for selected readiness trace before any remote retrieval [Machine receipt](capture-v10/evidence/actions/04124ff923954cd9a43f41e08913915b/terminal.json).
+
+Maintenance `083353394d6d46d997e159d5eea54e0c`: **STARTED**. Retrieve one exact accepted Q3 trace chunk under the declared bounded read-only allowance to inspect Parquet page metadata [Machine receipt](capture-v10/evidence/actions/083353394d6d46d997e159d5eea54e0c/started.json).
+
+Maintenance `083353394d6d46d997e159d5eea54e0c`: **SUCCEEDED**. Retrieve one exact accepted Q3 trace chunk under the declared bounded read-only allowance to inspect Parquet page metadata [Machine receipt](capture-v10/evidence/actions/083353394d6d46d997e159d5eea54e0c/terminal.json).
+
+Maintenance `5e153c29df68453f8b8ead13cda556b5`: **STARTED**. Decode the exact locally saved trace chunk with the existing compatible trace reader and extract measured Parquet page fields [Machine receipt](capture-v10/evidence/actions/5e153c29df68453f8b8ead13cda556b5/started.json).
+
+Maintenance `5e153c29df68453f8b8ead13cda556b5`: **FAILED**. Decode the exact locally saved trace chunk with the existing compatible trace reader and extract measured Parquet page fields [Machine receipt](capture-v10/evidence/actions/5e153c29df68453f8b8ead13cda556b5/terminal.json).
+
+Maintenance `e2e17faea8d240a38b7e6e75820754ea`: **STARTED**. Decode the exact locally saved trace chunk with the existing compatible trace reader and extract measured Parquet page fields [Machine receipt](capture-v10/evidence/actions/e2e17faea8d240a38b7e6e75820754ea/started.json).
+
+Maintenance `e2e17faea8d240a38b7e6e75820754ea`: **FAILED**. Decode the exact locally saved trace chunk with the existing compatible trace reader and extract measured Parquet page fields [Machine receipt](capture-v10/evidence/actions/e2e17faea8d240a38b7e6e75820754ea/terminal.json).
+
+Maintenance `21a59c5f335640ec89c6c7b778d22a3a`: **STARTED**. Decode the exact locally saved trace chunk with the existing compatible trace reader and extract measured Parquet page fields [Machine receipt](capture-v10/evidence/actions/21a59c5f335640ec89c6c7b778d22a3a/started.json).
+
+Maintenance `21a59c5f335640ec89c6c7b778d22a3a`: **SUCCEEDED**. Decode the exact locally saved trace chunk with the existing compatible trace reader and extract measured Parquet page fields [Machine receipt](capture-v10/evidence/actions/21a59c5f335640ec89c6c7b778d22a3a/terminal.json).
+
+Maintenance `ee3e701d75dd4362b45a4b7d2767203d`: **STARTED**. Retrieve one further exact chunk from the selected eligible attempt to locate native Parquet page codec and byte fields [Machine receipt](capture-v10/evidence/actions/ee3e701d75dd4362b45a4b7d2767203d/started.json).
+
+Maintenance `ee3e701d75dd4362b45a4b7d2767203d`: **SUCCEEDED**. Retrieve one further exact chunk from the selected eligible attempt to locate native Parquet page codec and byte fields [Machine receipt](capture-v10/evidence/actions/ee3e701d75dd4362b45a4b7d2767203d/terminal.json).
+
+Maintenance `fe6d277efa0f4f00b08eb63829674f3d`: **STARTED**. Inspect only selected accepted trace chunk for directly present Parquet page, codec, byte, and decode fields [Machine receipt](capture-v10/evidence/actions/fe6d277efa0f4f00b08eb63829674f3d/started.json).
+
+Maintenance `fe6d277efa0f4f00b08eb63829674f3d`: **SUCCEEDED**. Inspect only selected accepted trace chunk for directly present Parquet page, codec, byte, and decode fields [Machine receipt](capture-v10/evidence/actions/fe6d277efa0f4f00b08eb63829674f3d/terminal.json).
+
+Maintenance `edea3cb45484470492781abf6884d904`: **STARTED**. Finalize current readiness meeting examples, provenance, AWS joins, and verified direct Parquet page measurement [Machine receipt](capture-v10/evidence/actions/edea3cb45484470492781abf6884d904/started.json).
+
+Maintenance `edea3cb45484470492781abf6884d904`: **FAILED**. Finalize current readiness meeting examples, provenance, AWS joins, and verified direct Parquet page measurement [Machine receipt](capture-v10/evidence/actions/edea3cb45484470492781abf6884d904/terminal.json).
+
+Maintenance `50103b8f849048cca96e114029a08c52`: **STARTED**. Finalize current readiness examples after exact trace-proof binding check [Machine receipt](capture-v10/evidence/actions/50103b8f849048cca96e114029a08c52/started.json).
+
+Maintenance `50103b8f849048cca96e114029a08c52`: **SUCCEEDED**. Finalize current readiness examples after exact trace-proof binding check [Machine receipt](capture-v10/evidence/actions/50103b8f849048cca96e114029a08c52/terminal.json).
+
+Maintenance `4c83e610e45b4c99b1a71ee151315358`: **STARTED**. Append evidence-backed current Lambda Q3 invocation, join and page walkthrough with explicit timing boundaries and codec-identity gap; preserve machine provenance. [Machine receipt](capture-v10/evidence/actions/4c83e610e45b4c99b1a71ee151315358/started.json).
+
+## Real traced Lambda example: Q3 at SF1, 10,240 MB and one partition
+
+This is an accepted current readiness observation, not a discovery/model result. Attempt `01669a62-8b04-400e-8158-75af3a5562b7` returned ten correct rows, with all 209,454 attempted events encoded and written, zero rejected events and zero open spans. Its request ID joins to AWS REPORT duration 10,536.04 ms and billed duration 10,537 ms. Configured memory was 10,240 MB; AWS reported maximum used memory of 3,023 MB.
+
+| Boundary or stage | Observed elapsed time |
+|---|---:|
+| Application future, including finalization suffix | 8,291.894 ms |
+| Handler prefix before finalization suffix | 5,954.990 ms |
+| S3 fetch stage | 3,582.226 ms |
+| Input verification | 1,310.061 ms |
+| Query collection | 843.446 ms |
+| Application finalization suffix | 2,336.904 ms |
+
+The whole application, handler prefix, query stage and AWS REPORT have different boundaries. The rows overlap hierarchically and must not all be added. These are elapsed durations, not CPU measurements. The historical `sequential_stage_observations_ns.handler_ns` field represents the prefix in this observation; the explicit application-future boundary is the complete application duration. Platform overhead cannot be attributed to a specific mechanism from the difference alone.
+
+The join at plan node 4 reports 3,241,776 input rows, 30,519 output rows, 161.376 ms build time and 351.315 ms elapsed compute. These native metrics describe overlapping elapsed work, so build time is not an extra additive wall-time stage. The complete plan and raw observation remain necessary to interpret build/probe sides and partition context.
+
+One verified trace chunk contains page 41020 in row group 27: 44,521 compressed bytes, 44,515 uncompressed bytes, and a 9,194 ns (9.194 microsecond) decompression span. Associated value-decoder observations record 4,416 requested and produced values. This is one page, not the query's total decompression cost. The page event lacks a codec-name field; codec identity remains unavailable in this example pending an exact metadata join. The slightly larger compressed payload is retained as observed, without assuming that compression always saves bytes.
+
+[Machine examples and exact source identities](capture-v10/Q/real-readiness-worked-examples-v1/real-readiness-worked-examples-v1.json) include a second accepted Q6 scan example, raw ledger line references, platform event IDs, trace completeness and a full-SHA-verified page chunk. The example preparation used two bounded S3 reads and no Lambda invocation. This worked example does not supply fitted prediction coefficients; that remains dependent on discovery and model freezing.
+
+Maintenance `4c83e610e45b4c99b1a71ee151315358`: **SUCCEEDED**. Append evidence-backed current Lambda Q3 invocation, join and page walkthrough with explicit timing boundaries and codec-identity gap; preserve machine provenance. [Machine receipt](capture-v10/evidence/actions/4c83e610e45b4c99b1a71ee151315358/terminal.json).
+
+Maintenance `efda5def7b344ae9b969c1aafb5913a9`: **STARTED**. Create v2 correction artifact with native codec and count semantics provenance for the accepted readiness page example [Machine receipt](capture-v10/evidence/actions/efda5def7b344ae9b969c1aafb5913a9/started.json).
+
+Maintenance `efda5def7b344ae9b969c1aafb5913a9`: **SUCCEEDED**. Create v2 correction artifact with native codec and count semantics provenance for the accepted readiness page example [Machine receipt](capture-v10/evidence/actions/efda5def7b344ae9b969c1aafb5913a9/terminal.json).
+
+Maintenance `f7029885b2b54d4f8865726f113c5fdc`: **STARTED**. Append verified SNAPPY file-column-page metadata join and exact non-null decoder counter correction, preserving original v1 evidence and attribution limits. [Machine receipt](capture-v10/evidence/actions/f7029885b2b54d4f8865726f113c5fdc/started.json).
+
+## Verified codec-identity and counter-meaning correction
+
+Correction to the v1 readiness walkthrough: for Q3-sf1-m10240-n1, the selected page 41020 belongs to `lineitem.parquet`, column `l_extendedprice`, whose captured native Parquet column metadata records codec `SNAPPY`. The file and column metadata entries use the same file_id and column_id as the page trace events and bind to the attempt’s lineitem input key and SHA-256. This attribution comes from metadata captured during Parquet reader construction; no separate Parquet footer reopen was performed. The page recorded 44,521 compressed bytes, 44,515 uncompressed bytes, and 9,194 ns in `parquet.codec.decompress`. Its associated counters record 4,416 non-null values requested and 4,416 non-null values decoded. These counters are value counts, not codec output byte counts. See the v2 correction artifact and its source line/hash references; the original v1 artifact remains unchanged.
+
+[Versioned correction and exact native metadata/source references](capture-v10/Q/real-readiness-worked-examples-v2/real-readiness-worked-examples-v2.json).
+
+Maintenance `f7029885b2b54d4f8865726f113c5fdc`: **SUCCEEDED**. Append verified SNAPPY file-column-page metadata join and exact non-null decoder counter correction, preserving original v1 evidence and attribution limits. [Machine receipt](capture-v10/evidence/actions/f7029885b2b54d4f8865726f113c5fdc/terminal.json).
+
+Maintenance `68b3b97c94604a90ad9deede5675019a`: **STARTED**. Commit and push exact worked-example metadata and journal corrections, excluding trace bodies and all live capture files; verify remote head. [Machine receipt](capture-v10/evidence/actions/68b3b97c94604a90ad9deede5675019a/started.json).
