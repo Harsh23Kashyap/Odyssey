@@ -1,0 +1,13 @@
+{
+  "authority": {
+    "aws": false,
+    "campaign_gate_write": false,
+    "lambda_invocation": false,
+    "native_change": false,
+    "role_installation": false,
+    "source_change": false
+  },
+  "schema": "current-auxiliary-pair-active-loader-preflight-v1",
+  "scope": "read-only active frozen loader check; Q-only record",
+  "status": "STARTED"
+}

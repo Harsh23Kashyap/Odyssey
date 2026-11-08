@@ -1,0 +1,13 @@
+{
+  "basis": "Root fully read exact installer and producer; active loader preflight passed, exact two qualified AWS configuration readbacks passed; beforeimage and absent-target constraints, per-file intent and recovery reviewed. Manifest adoption only; no query or gate authority.",
+  "ordinary_qualification_required_after_install": true,
+  "plan_sha256": "16111e73afe353db0961fa11321f0c7d44735581db3b706092d9a00782db4cf8",
+  "readback_ref": {
+    "bytes": 50010,
+    "path": "Q/current-auxiliary-role-pair-install-v1/readbacks/52aafa77b94b432ab9667303f135b5f0-readback-proof.json",
+    "sha256": "eafdab99f746cc70f88da05fbf45fcebf3731a3e3febbb38838aacd7b8f2e1fe"
+  },
+  "reviewed_utc": "2026-11-08T12:33:54.227549+00:00",
+  "status": "ROOT_APPROVED_EXACT_CURRENT_AUXILIARY_ROLE_PAIR_INSTALL",
+  "tool_sha256": "5e8a1342e0d2e663a598a1d9f656c691529eb9fe4d68b59b47ea70e7e7d077a2"
+}

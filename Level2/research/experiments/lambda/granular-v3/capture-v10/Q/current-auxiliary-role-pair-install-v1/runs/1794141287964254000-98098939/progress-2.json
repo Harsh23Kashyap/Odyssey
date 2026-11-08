@@ -1,0 +1,7 @@
+{
+  "replaced": [
+    "evidence/qualification/output-only-deployment-v2/output-role.json",
+    "evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json"
+  ],
+  "target": "evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json"
+}

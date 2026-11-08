@@ -1,0 +1,14 @@
+{
+  "authority": {
+    "AWS": false,
+    "Lambda": false,
+    "canonical_role_write": false,
+    "gate_write": false,
+    "native_write": false,
+    "reserve": false,
+    "source_write": false
+  },
+  "schema": "current-auxiliary-role-pair-install-maintenance-v1",
+  "scope": "Prepare exact two-manifest install helper and pin plan only; helper execution deferred for root review.",
+  "status": "STARTED"
+}

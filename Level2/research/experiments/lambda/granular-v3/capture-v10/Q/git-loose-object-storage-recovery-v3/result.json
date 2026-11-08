@@ -1,0 +1,13 @@
+{
+  "codex_checkpoint_refs_may_advance": true,
+  "free_bytes_after": 51912728576,
+  "free_bytes_before_removal": 51195047936,
+  "logical_objects_deleted": false,
+  "loose_allocated_bytes_removed": 717266944,
+  "new_pack_bytes": 343566541,
+  "object_count": 608,
+  "query_invoked": false,
+  "reserve_access": false,
+  "status": "EXACT_VERIFIED_DUPLICATE_LOOSE_ENCODINGS_REMOVED",
+  "user_refs_head_index_reflogs_unchanged": true
+}

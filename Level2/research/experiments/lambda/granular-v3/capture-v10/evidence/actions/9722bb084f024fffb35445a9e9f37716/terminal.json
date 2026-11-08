@@ -1,0 +1,34 @@
+{
+  "action_id": "9722bb084f024fffb35445a9e9f37716",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/current-auxiliary-role-pair-install-v1/install_role_pair_v1.py",
+    "--execute",
+    "--review",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-auxiliary-role-pair-install-v1/root-review-v1.json",
+    "--readback-proof",
+    "Q/current-auxiliary-role-pair-install-v1/readbacks/52aafa77b94b432ab9667303f135b5f0-readback-proof.json"
+  ],
+  "completed_utc_ns": 1794141251821836000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 6360795875,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-auxiliary-role-pair-install-v1/install_role_pair_v1.py",
+      "sha256": "5e8a1342e0d2e663a598a1d9f656c691529eb9fe4d68b59b47ea70e7e7d077a2"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794141245460010000,
+  "status": "FAILED",
+  "why": "Install exact current W/T metadata pair under shared lock after root-reviewed preflight and fresh qualified AWS readbacks; preserve pending W beforeimage and per-file recovery intent; no gate or query."
+}

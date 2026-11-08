@@ -1,0 +1,30 @@
+{
+  "active_role_manifests_changed": false,
+  "authority": {
+    "campaign_admission": false,
+    "catalog_exemption": false,
+    "deployment": false,
+    "invocation": false,
+    "native_qualification": false,
+    "role_pair_installation": false,
+    "role_pair_issuance": false,
+    "source_installation": false
+  },
+  "campaign_lock_acquired": false,
+  "cloud_calls": 0,
+  "native_artifacts_changed": false,
+  "plan_ref": {
+    "bytes": 12364,
+    "path": "Q/current-w19-auxiliary-pair-adoption-plan-v1/plan.json",
+    "sha256": "b4f35b1a3370316ea6069746362a8cd081e4c7a2ec0a34f496627b94a03a9ebe"
+  },
+  "reserve_accessed": false,
+  "schema": "current-w19-auxiliary-pair-adoption-maintenance-v1",
+  "source_or_gate_files_changed": false,
+  "started_ref": {
+    "bytes": 545,
+    "path": "Q/current-w19-auxiliary-pair-adoption-plan-v1/STARTED.json",
+    "sha256": "dbf6aa42fcdb60a0e112f2d4a316231ffa25bc4f9ad5d0d5c48972d85f49d8bc"
+  },
+  "status": "SUCCEEDED_Q_ONLY_PROPOSAL_WRITTEN"
+}

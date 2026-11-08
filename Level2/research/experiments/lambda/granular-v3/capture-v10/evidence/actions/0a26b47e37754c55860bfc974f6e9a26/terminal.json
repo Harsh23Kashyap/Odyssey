@@ -1,0 +1,28 @@
+{
+  "action_id": "0a26b47e37754c55860bfc974f6e9a26",
+  "argv": [
+    "python3",
+    "Q/update_study_roles_and_example_v1.py"
+  ],
+  "completed_utc_ns": 1794141574754742000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 34741041,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_roles_and_example_v1.py",
+      "sha256": "856903ba97ecfd9068d9a77a586901e55692ed6285d10e2c91ce162342170882"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794141574719050000,
+  "status": "SUCCEEDED",
+  "why": "Update engineering study sheet with completed calibration platform gate, installed loader-validated roles, operator mapping and actual traced SNAPPY page; keep ordinary qualification and model-result limitations explicit."
+}

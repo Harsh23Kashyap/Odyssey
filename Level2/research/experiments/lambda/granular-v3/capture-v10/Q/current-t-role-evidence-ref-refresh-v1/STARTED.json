@@ -1,0 +1,14 @@
+{
+  "authority": {
+    "AWS": false,
+    "Lambda": false,
+    "canonical_role_write": false,
+    "gate_write": false,
+    "native_write": false,
+    "reserve": false,
+    "source_write": false
+  },
+  "schema": "current-t-role-evidence-ref-refresh-maintenance-v1",
+  "scope": "Prepare isolated Q-only helper; helper execution intentionally deferred for root review.",
+  "status": "STARTED"
+}

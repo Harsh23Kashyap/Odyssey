@@ -1,0 +1,27 @@
+{
+  "authority": {
+    "AWS_or_Lambda": false,
+    "campaign_admission": false,
+    "gate_change": false,
+    "native_build": false,
+    "role_installation": false,
+    "source_change": false
+  },
+  "aws_calls": 0,
+  "campaign_lock_acquired": false,
+  "lambda_invocations": 0,
+  "plan_ref": {
+    "bytes": 9804,
+    "path": "Q/current-auxiliary-pair-active-loader-preflight-v1/plan.json",
+    "sha256": "beed1d355ad5e129d364ae695110a4865421aa8905df31153766ed07ed78c6db"
+  },
+  "role_manifests_changed": false,
+  "schema": "current-auxiliary-pair-active-loader-preflight-v1",
+  "source_or_gate_changed": false,
+  "started_ref": {
+    "bytes": 350,
+    "path": "Q/current-auxiliary-pair-active-loader-preflight-v1/STARTED.json",
+    "sha256": "206ce37c457b1af9b0bfe8055da8d6d688c3db3cf5a645f3f0795b26ceb098f3"
+  },
+  "status": "SUCCEEDED_READ_ONLY_Q_PREFLIGHT"
+}

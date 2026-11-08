@@ -1,0 +1,15 @@
+{
+  "authority": {
+    "AWS": false,
+    "Lambda": false,
+    "canonical_role_write": false,
+    "gate_write": false,
+    "native_write": false,
+    "reserve": false,
+    "source_write": false
+  },
+  "observed_unix": 1794140219.062443,
+  "schema": "current-t-role-evidence-ref-refresh-run-v1",
+  "scope": "Q-only candidate derivation and strict local active-loader validation",
+  "status": "STARTED"
+}

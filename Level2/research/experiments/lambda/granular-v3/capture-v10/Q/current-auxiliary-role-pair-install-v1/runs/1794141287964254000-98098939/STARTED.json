@@ -1,0 +1,16 @@
+{
+  "T_sha256": "cb685465bce5f3c217f284ae10f60312c508d5a199be938d9615f08baedb63e9",
+  "W_sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35",
+  "authority": {
+    "AWS": false,
+    "Lambda": false,
+    "gate_write": false,
+    "native_write": false,
+    "reserve": false,
+    "source_write": false
+  },
+  "campaign_lock": "HELD",
+  "plan_sha256": "16111e73afe353db0961fa11321f0c7d44735581db3b706092d9a00782db4cf8",
+  "schema": "current-auxiliary-role-pair-install-started-v1",
+  "status": "STARTED"
+}

@@ -1,0 +1,9 @@
+{
+  "AWS_or_Lambda": false,
+  "active_loader_validation": "PASS",
+  "canonical_role_write": false,
+  "gate_write": false,
+  "schema": "current-t-role-evidence-ref-refresh-terminal-v1",
+  "source_or_native_write": false,
+  "status": "SUCCEEDED"
+}

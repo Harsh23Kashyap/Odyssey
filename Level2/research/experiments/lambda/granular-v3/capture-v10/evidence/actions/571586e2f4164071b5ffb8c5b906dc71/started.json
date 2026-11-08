@@ -1,0 +1,24 @@
+{
+  "action_id": "571586e2f4164071b5ffb8c5b906dc71",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/current-auxiliary-role-pair-install-v1/install_role_pair_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-auxiliary-role-pair-install-v1/install_role_pair_v1.py",
+      "sha256": "5e8a1342e0d2e663a598a1d9f656c691529eb9fe4d68b59b47ea70e7e7d077a2"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794141182848824000,
+  "status": "STARTED",
+  "why": "Run root-reviewed read-only exact current W/T installation preflight through active frozen loaders and native bridge; no installation or cloud call."
+}

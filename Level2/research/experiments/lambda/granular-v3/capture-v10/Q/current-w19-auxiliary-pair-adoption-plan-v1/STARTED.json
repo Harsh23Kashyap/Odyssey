@@ -1,0 +1,15 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "deployment": false,
+    "gate_change": false,
+    "invocation": false,
+    "role_installation": false,
+    "source_change": false
+  },
+  "created_local": "2026-11-08",
+  "purpose": "Prepare authority-false, source-bound next-action proposal from current W19/T candidate chain.",
+  "schema": "current-w19-auxiliary-pair-adoption-maintenance-v1",
+  "scope": "Q-only review record; no source, gate, role, native artifact, campaign action, cloud, or reserve access.",
+  "status": "STARTED"
+}

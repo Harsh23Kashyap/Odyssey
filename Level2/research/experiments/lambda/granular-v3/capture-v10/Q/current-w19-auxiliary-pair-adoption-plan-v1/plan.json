@@ -1,0 +1,195 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "catalog_exemption": false,
+    "deployment": false,
+    "invocation": false,
+    "native_qualification": false,
+    "role_pair_installation": false,
+    "role_pair_issuance": false,
+    "source_installation": false
+  },
+  "findings": [
+    {
+      "detail": "W19 pins current main99/2731 and Eba layer; its terminal says prebuilt worker and local functional matrix passed, explicitly not native or Lambda qualification. Root review is local functional scope. W output manifest passes the strict loader and published metadata readback review, with zero invocations; this is not a W native/functional provenance qualification receipt.",
+      "id": "current-w-is-current-main-but-not-qualified"
+    },
+    {
+      "detail": "The existing T proposal-r1 is bound to its own old W manifest (6004d922\u2026); its prequalification documents the old main8e9c/223b and layer613d, pending controller closure, ordinary qualification NOT_ISSUED, no AWS T/W tests and no helper-memory qualification. It cannot be relabeled to current W c98da\u2026/main99/2731/Eba.",
+      "id": "t-proposal-r1-is-old-parent"
+    },
+    {
+      "detail": "Promotion candidate v4 and its independent review are source-only, strictly pinned to parent8e9c/223b and the old W/T pair. Review explicitly does not authorize role qualification or promotion. No existing reviewed issuer has current99/2731 W/T pair pins and an action-bound successful qualified-config readback receipt.",
+      "id": "no-qualified-current-pair-installer"
+    },
+    {
+      "detail": "T issuer source-closure record remains staged, not frozen or installed; controller-source renewal and native-input policy review for config/output-fixture-catalog.json are pending. T renewal-v3 identifies output-layer difference613d vs current Eba and requires a root-reviewed compatibility proof or exact new native qualification. The source-installation v2 runbook requires actual settled/calibration-complete context plus a separate exact root installation review; that tool only installs source and does not promote roles.",
+      "id": "finite-source-and-catalog-blockers"
+    },
+    {
+      "detail": "Existing W assembler and current99 T preparer define the strict successor path. They require actual current source/build identity, W native and functional evidence, raw full GET, root provenance review, actual two-memory published metadata; then a new T chain with five exact current-source witnesses, actual wrapper binary, raw full GET, exact-chain root provenance, and112 operator bindings. Current W19 artifacts do not satisfy the assembler\u2019s W native/functional root-review status. T witness must bind the exact new W role SHA.",
+      "id": "supported-current99-preparation-route"
+    }
+  ],
+  "identity": {
+    "current_main_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "current_main_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "current_main_source_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "current_w19_elf_sha256": "1124d184e1c5224b0da1b2a6de78536e5c766efe7489c609f7b547b662d1e994",
+    "current_w19_package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b"
+  },
+  "limitations": [
+    "Read-only references are snapshots and can drift; rehash before future use.",
+    "This proposal does not prove the active platform action is finished.",
+    "No campaign/reserve content was read.",
+    "No action, test, build, AWS, deployment, invocation, lock acquisition, source/gate/role/native mutation occurred."
+  ],
+  "recommended_next_actions_after_current_platform_action_settles": [
+    "Wait until active calibration/qualification capture is terminal and lock-free; record its actual terminal and current source/build/config identities before preparing any source-install context.",
+    "Use source-installation-tool-v2 only if its builder accepts the real settled CAPTURE_COMPLETE context and current source beforeimages; obtain a separate root review for exact context. This is source-only and does not authorize pair publication.",
+    "Resolve the finite catalog compiler-input policy delta for config/output-fixture-catalog.json in an exact reviewed source/native-input closure; do not exempt by relabeling or alter main/native bytes.",
+    "For W: satisfy current99 W assembler inputs with actual current-layer build identity and exact native proof, six positive/five negative local cases, raw full GET, root provenance, and two-memory published readbacks; candidate must pass frozen worker_roles strict loader.",
+    "For T: execute the existing current-source wrapper preparation/build/witness chain only after its documented root-reviewed inputs are ready; collect five exact run refs, actual wrapper ELF, 257-row/445-event witness audit and raw full GET; obtain exact-chain root provenance review.",
+    "Run the existing current99 prepare_current_roles.py against a fresh isolated request to stage W/T candidate, then obtain independent root review and a new exact pair-promotion source candidate pinned to99/2731/Eba and both current role manifest hashes. Require actual action-bound successful qualified-config readbacks before any canonical role update.",
+    "Only after explicit root authorization, install/publish the exact role pair transactionally, verify both fixed manifests and strict loader results, then run ordinary current campaign qualification and auxiliary gates; keep local witness/W roundtrip separate from deployed execution and memory qualification."
+  ],
+  "references": {
+    "current99_t_preparation_guide": {
+      "bytes": 3161,
+      "path": "evidence/qualification/current-output-t-successor-preparer-v1/PREPARATION.md",
+      "sha256": "0bf0229d93c12800c336a06692d77345f89a75257785c23d5cc89e2a6ca6c0c8"
+    },
+    "current99_t_preparer": {
+      "bytes": 24016,
+      "path": "evidence/qualification/current-output-t-successor-preparer-v1/prepare_current_roles.py",
+      "sha256": "6dcc83112ae4018553a05955158e0fb9c5c6ecb8c6aea605c4899fb0bc5edb77"
+    },
+    "current99_w_assembler": {
+      "bytes": 10822,
+      "path": "evidence/qualification/current-output-t-successor-preparer-v1/assemble_current_w_packet.py",
+      "sha256": "5c95d764d201d31116903d8d8669984b56f84fe6fbba252e4683339ac7bbb9c3"
+    },
+    "current99_w_assembler_guide": {
+      "bytes": 3236,
+      "path": "evidence/qualification/current-output-t-successor-preparer-v1/W-ASSEMBLER.md",
+      "sha256": "fbe89cf8a28d1c5b74b916a4f09c0f07866be5b98fd0e6e951ecc0e31ff3af34"
+    },
+    "current_w_readback_root_review": {
+      "bytes": 1934,
+      "path": "Q/current-output-role-deployment-v1/root-live-readback-review-v1/review-v1.json",
+      "sha256": "c5296a4aa91603810721175f555d382ed0c8b727cad0a92a83157e7d61a52b32"
+    },
+    "current_w_role_candidate": {
+      "bytes": 3458,
+      "path": "Q/current-output-role-portable-manifest-v2/output-role.json",
+      "sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35"
+    },
+    "current_w_role_check": {
+      "bytes": 4511,
+      "path": "Q/current-output-role-portable-manifest-v2/receipt-v1.json",
+      "sha256": "7ea1a3de68093b09dcd7bdf566eeabbf2fadd61f3ab9acd98ca7faca9dd261aa"
+    },
+    "old_pair_promoter": {
+      "bytes": 11136,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v4/promote.py",
+      "sha256": "ec5621cad4a0475105d32fe9d2e0cf4b7188fa2487c34f98bcfe50895ac05719"
+    },
+    "old_pair_promoter_pins": {
+      "bytes": 1832,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v4/source-pins.json",
+      "sha256": "03548f05df4209847576b5e8724d2c422e502602b9a7aefcf323782506b978e3"
+    },
+    "old_pair_promoter_review": {
+      "bytes": 3418,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-independent-review-v4/review.json",
+      "sha256": "6d88829cf40f8cbe8c95e462ae66384b9ff26002f9b634abcd219a83c815e1ef"
+    },
+    "old_t_candidate": {
+      "bytes": 133116,
+      "path": "evidence/qualification/auxiliary-t-role-issuance-v1/proposal-r1/auxiliary-t-role-candidate.json",
+      "sha256": "15023e15e15c9af19d3fe9fbd201fcf4e041d5effec433460f6be08599df0f93"
+    },
+    "old_t_prequalification": {
+      "bytes": 4137,
+      "path": "evidence/qualification/auxiliary-t-role-issuance-v1/proposal-r1/local-prequalification-proposal.json",
+      "sha256": "fd53bc35ac9f151f58987245c88646959763016bd2b4c13c97adc147cd47874a"
+    },
+    "old_t_renewal_scope": {
+      "bytes": 459,
+      "path": "evidence/qualification/current-output-t-renewal-v3/scope-draft.json",
+      "sha256": "515c09e7e109c7fbb771e5599c618ef67750de0b17d9568c57f87ba6ea9756f5"
+    },
+    "old_t_renewal_state": {
+      "bytes": 4371,
+      "path": "evidence/qualification/current-output-t-renewal-v3/actual-local-preparation.json",
+      "sha256": "eecfb0008493e08a2b8c43d6c5cf07e997fc69be10446a95d8cb4e4793903ee8"
+    },
+    "old_t_renewal_tests": {
+      "bytes": 2386,
+      "path": "evidence/qualification/current-output-t-renewal-v3/tested-closure-manifest.json",
+      "sha256": "028a311ac65e8172e3af2731ecf0f306c02d095060a81b3a19f3266dbe149462"
+    },
+    "old_t_root_review": {
+      "bytes": 850,
+      "path": "evidence/qualification/auxiliary-t-role-issuance-v1/root-review-r1.json",
+      "sha256": "6d37f8458722e6bf51276532f26893bd9a946da6b62b86db6fa7b4f8a075bc93"
+    },
+    "old_t_source_closure": {
+      "bytes": 2215,
+      "path": "evidence/qualification/auxiliary-t-role-issuance-v1/controller-source-closure.json",
+      "sha256": "093f65ae433a9a738c0409dbadb61bd840eb0930bd7404d4e198bfd1c4b6676b"
+    },
+    "old_t_validation": {
+      "bytes": 946,
+      "path": "evidence/qualification/auxiliary-t-role-issuance-v1/proposal-r1/proposal-validation.json",
+      "sha256": "7019545f64963bfec8e14d87a0bec59e2aecf6bff6d4163a9558ea79d3de599c"
+    },
+    "source_installation_pins": {
+      "bytes": 1437,
+      "path": "evidence/qualification/auxiliary-source-installation-tool-v2/source-bindings.json",
+      "sha256": "49340379cb8c5ca913b832bdeef1146209bac3a235f29fb1a061b419f1f45c46"
+    },
+    "source_installation_runbook": {
+      "bytes": 4294,
+      "path": "evidence/qualification/auxiliary-source-installation-tool-v2/RUNBOOK.md",
+      "sha256": "55925c09b8edff762ac9380b1e2745dd96c7c7d061cd2dc1337f8315e77bf7a5"
+    },
+    "t_v2_tested_closure": {
+      "bytes": 1719,
+      "path": "evidence/qualification/current-output-t-successor-preparer-v1/tested-preparation-closure-v2.json",
+      "sha256": "78fb8023564e4f2d19537db8b45677a6ef6155fe1b7fa296642cc28fee034faa"
+    },
+    "w19_build_manifest": {
+      "bytes": 1595,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v19/build-manifest-v1.json",
+      "sha256": "09a3d7a8cf11f3ad3ddbd7d6385cd6d00688ab8039320f9ab85eb5044d5d418a"
+    },
+    "w19_official_metadata": {
+      "bytes": 15458,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/official-metadata-v1.json",
+      "sha256": "386b8bdb698a8061d8dfc0a3b6096084b2aedfd163965a6d7324d74835ab4480"
+    },
+    "w19_raw_roundtrip_audit": {
+      "bytes": 11725,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/root-audit-v1/proof-v1.json",
+      "sha256": "2965f8acb0bff9d2210dd4d49c53a9f00e86a8511cc68a3df7235ba8d6fdfee0"
+    },
+    "w19_root_local_review": {
+      "bytes": 9352,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v19/root-review-v1.json",
+      "sha256": "569b0da7e99b6b87ad17bf70b13e81fcc6696b2f0b0395d6516ecd0252c5ce95"
+    },
+    "w19_terminal": {
+      "bytes": 1150,
+      "path": "evidence/qualification/current-output-w-registered-qualification-v19/successful-run-42354318799/artifact/terminal.json",
+      "sha256": "1bb281f0f7fe0233d726f82fec0d85281e9fc2e81bb23b4adb26ea2a541e33cf"
+    }
+  },
+  "schema": "current-w19-auxiliary-pair-adoption-plan-v1",
+  "started_ref": {
+    "bytes": 545,
+    "path": "Q/current-w19-auxiliary-pair-adoption-plan-v1/STARTED.json",
+    "sha256": "dbf6aa42fcdb60a0e112f2d4a316231ffa25bc4f9ad5d0d5c48972d85f49d8bc"
+  },
+  "status": "PREPARED_READ_ONLY_NO_AUTHORITY"
+}

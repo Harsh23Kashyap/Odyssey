@@ -1,0 +1,28 @@
+{
+  "action_id": "91d1ab375504495db41ef76176a0db88",
+  "argv": [
+    "python3",
+    "Q/current-t-role-evidence-ref-refresh-v1/prepare_t_role_v2.py"
+  ],
+  "completed_utc_ns": 1794140222370942000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 3330369709,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/current-t-role-evidence-ref-refresh-v1/prepare_t_role_v2.py",
+      "sha256": "93950663b016c0a7b820ccd0084f280594080a04518f3215a36086b1eaf6fa1c"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794140219039758000,
+  "status": "SUCCEEDED",
+  "why": "Derive isolated T role qualification pointer correction to exact archived historical source bytes; validate both current W/T roles through active frozen loaders and active negative-reference refusals; no canonical installation."
+}

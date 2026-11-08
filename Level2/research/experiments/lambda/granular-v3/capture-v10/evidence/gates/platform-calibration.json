@@ -1,0 +1,22 @@
+{
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "ledger_binding": {
+    "block": "calibration",
+    "deployment_cohort": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "ledger_path": "evidence/raw/calibration.jsonl",
+    "ledger_sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4",
+    "order_path": "evidence/orders/calibration.json",
+    "order_sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839",
+    "restart_review_sha256": "6e4a59b7695e65d14ef0f441e17fa87844bf520c0824ad03cff8c7f6e52eeb81",
+    "terminal_full_block": true
+  },
+  "name": "platform-calibration",
+  "receipt_path": "evidence/actions/c0c9d79c12684050badf86bc9247f756/terminal.json",
+  "receipt_sha256": "ee8067a26abd65fa375c29d52217c19c662ccfbbcb4c9675aef0ed5380f9c92b"
+}

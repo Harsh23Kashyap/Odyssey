@@ -1,0 +1,10 @@
+{
+  "request": {
+    "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+    "Qualifier": "1",
+    "account": "356764711652",
+    "operation": "GetFunctionConfiguration",
+    "region": "us-west-1"
+  },
+  "started_utc_ns": 1794141209031927000
+}

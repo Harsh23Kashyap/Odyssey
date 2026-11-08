@@ -1,0 +1,97 @@
+{
+  "active_loader": {
+    "T": "PASS",
+    "T_cells": 112,
+    "W": "PASS",
+    "runtime_bridge_status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED"
+  },
+  "after": {
+    "evidence_row": {
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    },
+    "qualification_ref": {
+      "path": "Q/current-t-role-evidence-ref-refresh-v1/prepared-r1/qualification.json",
+      "sha256": "cac3e54570017e8c838f0fe9192b8f45f79115072669a4c82edccc83e32ec354"
+    },
+    "qualification_sha256": "cac3e54570017e8c838f0fe9192b8f45f79115072669a4c82edccc83e32ec354",
+    "role_sha256": "cb685465bce5f3c217f284ae10f60312c508d5a199be938d9615f08baedb63e9"
+  },
+  "authority": {
+    "AWS": false,
+    "Lambda": false,
+    "canonical_role_write": false,
+    "gate_write": false,
+    "native_write": false,
+    "reserve": false,
+    "source_write": false
+  },
+  "before": {
+    "evidence_row": {
+      "path": "evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    },
+    "qualification_ref": {
+      "path": "Q/current-t-role-materializer-v1/materialized-current-v2/qualification.json",
+      "sha256": "f04459afb49bd0a88816a1c7e59fae72e0e007a4c795e9cab7e144d1df978a5b"
+    },
+    "qualification_sha256": "f04459afb49bd0a88816a1c7e59fae72e0e007a4c795e9cab7e144d1df978a5b",
+    "role_sha256": "325885b7a30225a9dce53d331963ff0a739ae8c15b0099e8e4f64a0586adc50a"
+  },
+  "candidate": {
+    "qualification": {
+      "bytes": 11405,
+      "path": "Q/current-t-role-evidence-ref-refresh-v1/prepared-r1/qualification.json",
+      "sha256": "cac3e54570017e8c838f0fe9192b8f45f79115072669a4c82edccc83e32ec354"
+    },
+    "role": {
+      "bytes": 133087,
+      "path": "Q/current-t-role-evidence-ref-refresh-v1/prepared-r1/auxiliary-t-role.json",
+      "sha256": "cb685465bce5f3c217f284ae10f60312c508d5a199be938d9615f08baedb63e9"
+    }
+  },
+  "only_changes": [
+    "qualification.evidence historical freeze row path",
+    "role.qualification.path",
+    "role.qualification.sha256"
+  ],
+  "refs": {
+    "active_source_freeze": {
+      "bytes": 15148282,
+      "path": "evidence/source/freeze.json",
+      "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1"
+    },
+    "old_qualification": {
+      "bytes": 11353,
+      "path": "Q/current-t-role-materializer-v1/materialized-current-v2/qualification.json",
+      "sha256": "f04459afb49bd0a88816a1c7e59fae72e0e007a4c795e9cab7e144d1df978a5b"
+    },
+    "old_role": {
+      "bytes": 133091,
+      "path": "Q/current-t-role-materializer-v1/materialized-current-v2/auxiliary-t-role.json",
+      "sha256": "325885b7a30225a9dce53d331963ff0a739ae8c15b0099e8e4f64a0586adc50a"
+    },
+    "preservation_receipt": {
+      "bytes": 1502,
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/receipt-v1.json",
+      "sha256": "f2cd45994d73bf7cb0e5c98b2a7aedebeb71091e725bbf18a2e99b5a46aebe3b"
+    },
+    "preserved_freeze": {
+      "bytes": 15145652,
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    },
+    "runtime99_index": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "w_role": {
+      "bytes": 3458,
+      "path": "Q/current-output-role-portable-manifest-v2/output-role.json",
+      "sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35"
+    }
+  },
+  "schema": "current-t-role-evidence-ref-refresh-result-v1",
+  "status": "ACTIVE_W_AND_T_LOADERS_ACCEPT_REFRESHED_Q_CANDIDATE"
+}
