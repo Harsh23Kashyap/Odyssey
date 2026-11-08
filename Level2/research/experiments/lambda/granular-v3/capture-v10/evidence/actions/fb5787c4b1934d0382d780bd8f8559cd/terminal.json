@@ -1,0 +1,20 @@
+{
+  "action_id": "fb5787c4b1934d0382d780bd8f8559cd",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/prepare_and_preflight_stage_v2.py"
+  ],
+  "completed_utc_ns": 1794115520827264000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1848088583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794115518978354000,
+  "status": "SUCCEEDED",
+  "why": "Run actual strict source-gate preflight on V6 with bridge and gate pointing to the same transition candidate/review paths"
+}

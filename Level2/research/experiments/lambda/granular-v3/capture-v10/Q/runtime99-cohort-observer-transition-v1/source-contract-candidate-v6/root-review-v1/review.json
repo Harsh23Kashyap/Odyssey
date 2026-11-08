@@ -1,0 +1,29 @@
+{
+  "status": "ROOT_REVIEWED_STAGED_INTEGRATION_FOR_OFFLINE_QUALIFICATION_ONLY",
+  "contract_ref": {
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/source-contract-candidate-v1.json",
+    "bytes": 31424,
+    "sha256": "164ab9bd38daebd28803ce888102aad8eab83c655c69676b756eae5f083e6229"
+  },
+  "actual_unpatched_source_gate_preflight_ref": {
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/actual-staged-gate-preflight-v1.json",
+    "bytes": 36392,
+    "sha256": "c3afb995f7e8f54bf6e5ac9f847bb607097959c5e765392b724c83d9bdffc5c6"
+  },
+  "reviewed": [
+    "V5 to V6 exact three-module delta",
+    "Source gate and bridge share exact transition candidate and review paths",
+    "Cap pins actual corrected bridge bytes",
+    "All 29 staged bodies match exact contract",
+    "Seven integration checks pass",
+    "Canonical controller source and build remain unchanged"
+  ],
+  "installation": false,
+  "gate_written": false,
+  "deployment_or_dispatch_authorized": false,
+  "remaining": [
+    "Actual cap bootstrap and source-transition graph",
+    "Reviewed source package and metadata publisher",
+    "Full merged offline qualification before activation"
+  ]
+}

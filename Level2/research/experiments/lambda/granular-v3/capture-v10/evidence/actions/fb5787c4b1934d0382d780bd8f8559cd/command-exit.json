@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/prepare_and_preflight_stage_v2.py"
+  ],
+  "completed_utc_ns": 1794115520826400000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "34a9d7592809eb476bf29f4f2f397ddda489b4f68610a15b653780898e7f6f94"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "Q.runtime99-cohort-observer-transition-v1.source-contract-candidate-v6.test_source_stage_v6_contract",
+    "-v"
+  ],
+  "completed_utc_ns": 1794115737368071000,
+  "exit_code": 0,
+  "stderr_sha256": "3bc1b6025c346b6ccd459ff5e07d84fcf4e0497db03f2f43ffcbf6902ab91fca",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

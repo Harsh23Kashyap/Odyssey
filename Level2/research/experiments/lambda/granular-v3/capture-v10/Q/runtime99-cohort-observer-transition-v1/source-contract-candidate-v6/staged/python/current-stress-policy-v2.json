@@ -1,0 +1,189 @@
+{
+  "schema": "expected-failure-accounting-policy-v2",
+  "status": "DRAFT_NOT_ADMITTED",
+  "block": "stress",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "scope": "One exact current stress cohort and its archived platform index. This policy is a candidate audit configuration, not a platform gate or a general future-failure allowlist.",
+  "input_pins": {
+    "config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "config/dataset-manifest.json": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "config/workloads.json": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+    "config/sql/Q1.sql": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+    "config/sql/Q3.sql": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd",
+    "config/sql/Q6.sql": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+    "config/sql/Q9.sql": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+    "config/sql/Q18.sql": "15b6f49c73a4902fc22b84514d2c95b672dd6a36b0376bb12ab8f7c550eedb4e",
+    "evidence/references/Q1-SF1.json": "464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739",
+    "evidence/references/Q1-SF10.json": "6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3",
+    "evidence/references/Q3-SF1.json": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00",
+    "evidence/references/Q3-SF10.json": "a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c",
+    "evidence/references/Q6-SF1.json": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173",
+    "evidence/references/Q6-SF10.json": "da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224",
+    "evidence/references/Q9-SF1.json": "6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a",
+    "evidence/references/Q9-SF10.json": "720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646",
+    "evidence/references/Q18-SF1.json": "b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4",
+    "evidence/references/Q18-SF10.json": "155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92",
+    "evidence/orders/stress.json": "1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c",
+    "evidence/raw/stress.jsonl": "272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e",
+    "evidence/platform/stress/84260d74ca124908bd283084dedf573b/index.json": "a953d9f687edb9946d7a2db79adcf738ce31d141ddbbf6d5388993e49e087609",
+    "evidence/attempts/stress/Q18-sf10-m1769-n2/293e760b-cb6c-488c-b47c-6ce668e4e133/application-timing-unavailable.json": "9b910989f45be4b0bba3aef207f7d30170a864478669eceb83aaf758f8e18afc",
+    "evidence/attempts/stress/Q18-sf10-m1769-n1/454ca257-7203-4b2c-8cc2-387d2dc832c9/application-timing-unavailable.json": "9b910989f45be4b0bba3aef207f7d30170a864478669eceb83aaf758f8e18afc"
+  },
+  "expected_current_attempt_ids": [
+    "0965855b-05a2-4e7c-be10-3f837fd25e32",
+    "17cf2947-eb57-49f5-a02d-c691da3e848a",
+    "245c5064-8492-4083-a039-f7f5ae569d34",
+    "293e760b-cb6c-488c-b47c-6ce668e4e133",
+    "2f7a4169-e087-4def-99fb-495457efdcd0",
+    "454ca257-7203-4b2c-8cc2-387d2dc832c9",
+    "81d9213e-3791-4d1b-b30f-349dddfaacf5",
+    "89edbfba-0b8d-4ed5-b513-cd026cc0578f",
+    "9e0a7d56-009f-4643-a40e-4f6618efdb89",
+    "a1def71d-b448-41e1-8862-95a8335458f6",
+    "ab316231-9dac-41be-aab3-21e37176a89a",
+    "b5552bfb-8c2e-4767-9dc2-b8693b1aed7c",
+    "cfc525ff-8036-4cdf-b8e6-3b80a735e686",
+    "d3ec6e3f-d0b8-4274-8495-99e511bdfc4a",
+    "d7df3db8-7ab1-43bc-a116-6653bf065a82",
+    "df09231b-44c8-4994-a038-520e3ea29468",
+    "f9939659-45a4-4c53-83ed-7fa2c3176c3b",
+    "feb3d42e-a201-48a4-b913-7c323104a544"
+  ],
+  "current_deployment_identity": {
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "memory_mb": 1769,
+    "version": "1",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+  },
+  "historical_attempt_ids": [
+    "15d65b94-0bd6-416e-91a9-13bf357ead2a",
+    "4778ea26-6e08-46e6-9dd1-3b8f7b843d2f",
+    "4bb404cc-ac9d-4de3-911b-ce79c2b5cefb",
+    "5be5f8ef-3aaa-45cd-b977-51dbdb4e8c29",
+    "6b9a3511-df82-4fbe-b057-4896e71abf2e",
+    "6f90a6c9-4a12-4631-92b4-20199a0ad19c",
+    "741bde7e-ed95-43d4-87e3-a19ff531c237",
+    "7c43dcfb-cd33-4c8a-8693-b6feb410d1dc",
+    "84353309-b9df-4a2a-bf39-32d818420285",
+    "90c6f2cf-4aca-45d9-845c-d9113a9b32b8",
+    "a1a458c2-6b60-4f23-8d52-3fe111e85a64",
+    "ab78e67c-02c4-4dc1-abd0-125f903cb575",
+    "bec72845-778f-4ca0-9b5b-fb66e8130b27",
+    "cc125582-0cb8-4b09-89f1-62f6dff6d8c6",
+    "d38fc52c-4232-45bc-96a4-3d424f627780",
+    "e4f146bc-7177-4383-99ee-9a33c12c1a05",
+    "e81b6847-2b2d-40af-82c2-f7f449b46960",
+    "f154109b-9234-4574-bfc1-faf79cd20d3b"
+  ],
+  "expected_current_failures": [
+    {
+      "attempt_id": "81d9213e-3791-4d1b-b30f-349dddfaacf5",
+      "cell_id": "Q18-sf10-m1769-n2",
+      "request_id": "06787e09-6a26-4421-9b59-202251a967bd",
+      "kind": "captured_query_failure",
+      "failure_category": "ENGINE_MEMORY_EXHAUSTED",
+      "flags": {
+        "query_success": false,
+        "correctness_success": false,
+        "trace_complete": true,
+        "archive_complete": true,
+        "benchmark_eligible": false
+      },
+      "telemetry_complete": true,
+      "telemetry_report_status": "ARCHIVED"
+    },
+    {
+      "attempt_id": "293e760b-cb6c-488c-b47c-6ce668e4e133",
+      "cell_id": "Q18-sf10-m1769-n2",
+      "request_id": "6412b8dc-6445-4ceb-aaff-44023dd3eb21",
+      "kind": "terminal_platform_failure",
+      "failure_category": "OOM",
+      "flags": {
+        "query_success": false,
+        "correctness_success": false,
+        "trace_complete": false,
+        "archive_complete": false,
+        "benchmark_eligible": false
+      },
+      "telemetry_complete": false,
+      "telemetry_report_status": "PENDING_LATE_DELIVERY"
+    },
+    {
+      "attempt_id": "cfc525ff-8036-4cdf-b8e6-3b80a735e686",
+      "cell_id": "Q18-sf10-m1769-n1",
+      "request_id": "cc16916a-c3d6-45b1-acf3-08db3eb0a343",
+      "kind": "captured_query_failure",
+      "failure_category": "ENGINE_MEMORY_EXHAUSTED",
+      "flags": {
+        "query_success": false,
+        "correctness_success": false,
+        "trace_complete": true,
+        "archive_complete": true,
+        "benchmark_eligible": false
+      },
+      "telemetry_complete": true,
+      "telemetry_report_status": "ARCHIVED"
+    },
+    {
+      "attempt_id": "454ca257-7203-4b2c-8cc2-387d2dc832c9",
+      "cell_id": "Q18-sf10-m1769-n1",
+      "request_id": "8f962e80-7caf-4d3e-801e-45a33ee73035",
+      "kind": "terminal_platform_failure",
+      "failure_category": "OOM",
+      "flags": {
+        "query_success": false,
+        "correctness_success": false,
+        "trace_complete": false,
+        "archive_complete": false,
+        "benchmark_eligible": false
+      },
+      "telemetry_complete": false,
+      "telemetry_report_status": "PENDING_LATE_DELIVERY"
+    }
+  ],
+  "expected_current_cell_counts": {
+    "Q18-sf10-m1769-n1": {
+      "scientific_complete": 0,
+      "ENGINE_MEMORY_EXHAUSTED": 1,
+      "OOM": 1
+    },
+    "Q18-sf10-m1769-n2": {
+      "scientific_complete": 0,
+      "ENGINE_MEMORY_EXHAUSTED": 1,
+      "OOM": 1
+    },
+    "other_configured_stress_cells": {
+      "scientific_complete": 1,
+      "expected_failure": 0
+    }
+  },
+  "acceptance_policy": {
+    "expected_failures_are_scientific_samples": false,
+    "platform_completeness_overridden": false,
+    "platform_gate_eligible": false,
+    "platform_gate_written": false,
+    "lambda_invoked": false,
+    "dispatch_created": false
+  },
+  "expected_current_cell_attempt_counts": {
+    "Q1-sf1-m1769-n1": 1,
+    "Q1-sf1-m1769-n2": 1,
+    "Q1-sf10-m1769-n1": 1,
+    "Q1-sf10-m1769-n2": 1,
+    "Q18-sf1-m1769-n1": 1,
+    "Q18-sf1-m1769-n2": 1,
+    "Q18-sf10-m1769-n1": 2,
+    "Q18-sf10-m1769-n2": 2,
+    "Q6-sf1-m1769-n1": 1,
+    "Q6-sf1-m1769-n2": 1,
+    "Q6-sf10-m1769-n1": 1,
+    "Q6-sf10-m1769-n2": 1,
+    "Q9-sf1-m1769-n1": 1,
+    "Q9-sf1-m1769-n2": 1,
+    "Q9-sf10-m1769-n1": 1,
+    "Q9-sf10-m1769-n2": 1
+  }
+}

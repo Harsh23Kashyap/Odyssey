@@ -1,0 +1,39 @@
+{
+  "schema": "runtime99-cohort-observer-publication-protocol-v1",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "WIRE_INTERFACE_DEFINED_NO_PUBLICATION",
+  "input_manifest_schema": "runtime99-build-rekey-v4-input-ref-manifest-v1",
+  "input_manifest_status": "ROOT_REVIEWED_RUNTIME99_BUILD_REKEY_V4_INPUT_REFS",
+  "root_review_schema": "runtime99-native-preserving-build-rekey-publication-v4",
+  "root_review_status": "ROOT_REVIEWED_RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_WITH_V8_PREDECESSOR_CLOSURE",
+  "preflight_status": "RUNTIME99_NATIVE_PRESERVING_BUILD_REKEY_READY_NOT_PUBLISHED",
+  "publication_operation": "runtime99-native-build-rekey-v4",
+  "publication_result_status": "RUNTIME99_CONTROLLER_REKEY_PUBLISHED_NOT_FRESH_NATIVE_BUILD",
+  "wire_rule": "Retain the existing V5 publisher input/review/preflight/terminal/result field shapes and semantics; only root-review predecessor label changes V6 to V8. Actual future refs and byte identities are mandatory inputs, never defaulted. New implementation and output paths are separately versioned.",
+  "native_parent_source_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "native_parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "immediate_controller_parent_source_sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+  "immediate_controller_parent_build_sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",
+  "prior_actual_wire_refs": [
+    {
+      "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-input-refs-v1.json",
+      "bytes": 2648,
+      "sha256": "ec90c069f70bde47648844549e84f8c6a54d1469bfbde751b9f0387d88f0bc47"
+    },
+    {
+      "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/root-publication-review-v1.json",
+      "bytes": 6197,
+      "sha256": "9acf12ffa9560a6bbf27f875a5ff01e97dd5b1bd6390d95b82d32016a7027876"
+    },
+    {
+      "path": "Q/runtime99-v8-controller-transition-v1/metadata-publisher/actual-publication-preflight-result-v1.json",
+      "bytes": 25952,
+      "sha256": "08d5218eafa2d96d5baae414555077d6121284b05379fd987c1f0abb5f1c82e3"
+    }
+  ],
+  "publication_performed": false,
+  "native_recompile_authorized": false,
+  "query_invocation_authorized": false,
+  "source_or_gate_mutation": false
+}
