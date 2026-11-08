@@ -1,0 +1,20 @@
+{
+  "status": "STUDY_CHECKPOINT_UPDATED",
+  "guide_sha256": "f664a08e50c5120eb161c846f870c5e3df6f4d899d7a2f15c98ca0c99062e9eb",
+  "evidence_refs": {
+    "fa03444cc6f94e298a5df88763b06283": {
+      "path": "evidence/actions/fa03444cc6f94e298a5df88763b06283/terminal.json",
+      "sha256": "bfe0d3de6bdf78054f544d419df5dd3bc59d998a3be3d1053a6fadbdfdd878d9"
+    },
+    "17594fd5f1654b49a81a9e067d9f7cf5": {
+      "path": "evidence/actions/17594fd5f1654b49a81a9e067d9f7cf5/terminal.json",
+      "sha256": "acb20c24d8c74e4c3a379a306f3637081d52089264aa18e9458af0c5dc8f14c7"
+    },
+    "33af75927bc1493e8f00b824b252a9cf": {
+      "path": "evidence/actions/33af75927bc1493e8f00b824b252a9cf/terminal.json",
+      "sha256": "933247623136ee27aa000933f9e41b51caf9e54f84f3a8fd44250e701d8c111e"
+    }
+  },
+  "platform_stress_passed": false,
+  "final_qualification_passed": false
+}

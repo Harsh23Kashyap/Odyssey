@@ -85,11 +85,14 @@ class CandidateTests(unittest.TestCase):
 
     def actual_projection(self, root, accounting):
         original_loader = self.backend._load_pinned_qualification_accounting_module
+        original_require_gate = self.backend.require_gate
         self.backend._load_pinned_qualification_accounting_module = lambda *_args: (FakeAccounting(accounting), {})
+        self.backend.require_gate = lambda _root, name: self.assertEqual(name, "stress")
         try:
             return facade.validate_historical_stress(root, module=self.backend)
         finally:
             self.backend._load_pinned_qualification_accounting_module = original_loader
+            self.backend.require_gate = original_require_gate
 
     def test_live_read_only_projection_accepts_frozen_historical_evidence(self):
         proof = facade.validate_historical_stress(ROOT, module=self.backend)
@@ -98,6 +101,21 @@ class CandidateTests(unittest.TestCase):
         self.assertIs(proof["gate_written"], False)
         self.assertEqual(proof["accepted_count"], 14)
         self.assertEqual(proof["expected_failure_count"], 4)
+
+    def test_standalone_historical_validator_requires_current_stress_gate_first(self):
+        temp, root, gate = self.fixture_root()
+        self.addCleanup(temp.cleanup)
+        called = []
+        def reject_gate(_root, name):
+            called.append(name)
+            raise RuntimeError("CURRENT_STRESS_GATE_REQUIRED")
+        def must_not_load(*_args):
+            self.fail("accounting ran before stress gate")
+        with patch.object(self.backend, "require_gate", reject_gate):
+            with patch.object(self.backend, "_load_pinned_qualification_accounting_module", must_not_load):
+                with self.assertRaisesRegex(RuntimeError, "CURRENT_STRESS_GATE_REQUIRED"):
+                    facade.validate_historical_stress(root, module=self.backend)
+        self.assertEqual(called, ["stress"])
 
     def test_frontdoor_plan_retains_every_ordinary_step(self):
         backend = FakeBackend(ROOT)
@@ -161,8 +179,9 @@ class CandidateTests(unittest.TestCase):
         temp, root, gate = self.fixture_root()
         self.addCleanup(temp.cleanup)
         (root / "python/campaign.py").write_bytes(b"# changed frozen source\n")
-        with self.assertRaisesRegex(facade.Refusal, "FROZEN_CAMPAIGN_SOURCE_PIN_MISMATCH"):
-            facade.validate_historical_stress(root, module=self.backend)
+        with patch.object(self.backend, "require_gate", lambda _root, name: self.assertEqual(name, "stress")):
+            with self.assertRaisesRegex(facade.Refusal, "FROZEN_CAMPAIGN_SOURCE_PIN_MISMATCH"):
+                facade.validate_historical_stress(root, module=self.backend)
 
     def test_changed_ast_branch_rejected_even_when_test_pin_is_rebased(self):
         temp, root, gate = self.fixture_root()
@@ -172,8 +191,9 @@ class CandidateTests(unittest.TestCase):
                                              b"gate_path_value += gate_path(root, 'platform-stress')", 1)
         source.write_bytes(changed)
         with patch.object(facade, "FROZEN_CAMPAIGN_SHA256", hashlib.sha256(changed).hexdigest()):
-            with self.assertRaisesRegex(facade.Refusal, "STRESS_PROOF_AST_SPAN_CHANGED"):
-                facade.validate_historical_stress(root, module=self.backend)
+            with patch.object(self.backend, "require_gate", lambda _root, name: self.assertEqual(name, "stress")):
+                with self.assertRaisesRegex(facade.Refusal, "STRESS_PROOF_AST_SPAN_CHANGED"):
+                    facade.validate_historical_stress(root, module=self.backend)
 
     def test_extra_failure_accounting_rejected(self):
         temp, root, gate = self.fixture_root()

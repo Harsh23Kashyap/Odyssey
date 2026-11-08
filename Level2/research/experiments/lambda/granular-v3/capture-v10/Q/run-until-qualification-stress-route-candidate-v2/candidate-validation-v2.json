@@ -4,9 +4,9 @@
   "backend_source_bytes": 110982,
   "backend_source_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
   "candidate_facade_ref": {
-    "bytes": 12508,
+    "bytes": 12692,
     "path": "Q/run-until-qualification-stress-route-candidate-v2/python/campaign.py",
-    "sha256": "8dec052f0310112221b5bae83452c5291d3fc5a6383f22679b93068084fcdea1"
+    "sha256": "2b0ae7150b647d05a5f84e5b3b652aa7a5a552f9106024e0a285761948be5940"
   },
   "child_executor_invoked": false,
   "gate_written": false,
@@ -56,23 +56,28 @@
     "sha256": "31ee73d6738e7ae9b7148744fe1f4b7526609fbf3b77284c619e4f2cd886a052"
   },
   "readme_ref": {
-    "bytes": 1946,
+    "bytes": 1957,
     "path": "Q/run-until-qualification-stress-route-candidate-v2/README-v2.md",
-    "sha256": "c7ce59c46a2aefd9487627463f4f1e776d524195b5f15a0704e5a83d4fd34a84"
+    "sha256": "4f099ff44bde8b97e2d799b86dacdf1cc3371898265914143a4bd8ae1f0cacd3"
+  },
+  "remaining_work_review_note_ref": {
+    "bytes": 2819,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/ROOT-REVIEW-REMAINING-v1.md",
+    "sha256": "f8fd97c4d6048a334db848a6294f6a22ed031859239f5f484e11d477277c9b09"
   },
   "runner_ref": {
-    "bytes": 6063,
+    "bytes": 6283,
     "path": "Q/run-until-qualification-stress-route-candidate-v2/tests/run_tests.py",
-    "sha256": "7f294938aa25c730e66776d94d034eda8e132d92e5f6e398d893d629ef317ae7"
+    "sha256": "208d60112f2c4e94e9af4a89067ca6dfa163b7298c44fc0b86dcdb236d6fc86c"
   },
   "schema_version": 1,
   "status": "ISOLATED_V2_CANDIDATE_TESTED_NOT_INSTALLED",
   "test_ref": {
-    "bytes": 9787,
+    "bytes": 11053,
     "path": "Q/run-until-qualification-stress-route-candidate-v2/tests/test_candidate.py",
-    "sha256": "59d90afa06b36fa4d2fdadea6af39c34f996f1a144a7d8d1d04924cb45de0fa5"
+    "sha256": "02711ad140d71d73a34122a3a2deb7a278608eacdd15d3caf76faa417f0dddce"
   },
   "tests_errors": 0,
   "tests_failures": 0,
-  "tests_run": 11
+  "tests_run": 12
 }

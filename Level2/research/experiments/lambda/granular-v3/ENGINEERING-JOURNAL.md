@@ -612815,3 +612815,18 @@ Maintenance `8104b0ef0bf84852923004a4237c689e`: **STARTED**. Preserve completed 
 Maintenance `8104b0ef0bf84852923004a4237c689e`: **FAILED**. Preserve completed disk recovery proofs and isolated runbook candidate without changing frozen admission source [Machine receipt](capture-v10/evidence/actions/8104b0ef0bf84852923004a4237c689e/terminal.json).
 
 Maintenance `81df7888694840c0829e9cb2fa4a93d3`: **STARTED**. Checkpoint completed recovery and isolated runbook candidate; prior invocation preserved as failed due to helper path [Machine receipt](capture-v10/evidence/actions/81df7888694840c0829e9cb2fa4a93d3/started.json).
+
+Maintenance `81df7888694840c0829e9cb2fa4a93d3`: **SUCCEEDED**. Checkpoint completed recovery and isolated runbook candidate; prior invocation preserved as failed due to helper path [Machine receipt](capture-v10/evidence/actions/81df7888694840c0829e9cb2fa4a93d3/terminal.json).
+
+Maintenance `e339482902584a4eb7b2920e7be952b3`: **STARTED**. Verify standalone v2 stress validator checks current stress gate before accounting and record remaining full-interface design review; fake executor only plus live read-only proof [Machine receipt](capture-v10/evidence/actions/e339482902584a4eb7b2920e7be952b3/started.json).
+
+Maintenance `e339482902584a4eb7b2920e7be952b3`: **SUCCEEDED**. Verify standalone v2 stress validator checks current stress gate before accounting and record remaining full-interface design review; fake executor only plus live read-only proof [Machine receipt](capture-v10/evidence/actions/e339482902584a4eb7b2920e7be952b3/terminal.json).
+
+Maintenance `478d0f17753e4d6f9c45ff9d16f1af39`: **STARTED**. Refresh study sheet with actual completed stress and incomplete platform evidence, preserving limitations [Machine receipt](capture-v10/evidence/actions/478d0f17753e4d6f9c45ff9d16f1af39/started.json).
+
+
+Study checkpoint refreshed from completed stress and incomplete platform-stress receipts. The exact frozen accounting route is verified but final qualification remains outstanding. See [checkpoint proof](capture-v10/Q/study-stress-accounting-checkpoint-v3/result.json). No gate was changed and no reserve results were read.
+
+Maintenance `478d0f17753e4d6f9c45ff9d16f1af39`: **SUCCEEDED**. Refresh study sheet with actual completed stress and incomplete platform evidence, preserving limitations [Machine receipt](capture-v10/evidence/actions/478d0f17753e4d6f9c45ff9d16f1af39/terminal.json).
+
+Maintenance `18f7a15787d7465cae109d6ce1650a6c`: **STARTED**. Push updated study checkpoint and strict stress-accounting candidate validation; no admission changes [Machine receipt](capture-v10/evidence/actions/18f7a15787d7465cae109d6ce1650a6c/started.json).

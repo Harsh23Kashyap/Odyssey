@@ -1,0 +1,24 @@
+{
+  "action_id": "478d0f17753e4d6f9c45ff9d16f1af39",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/update_study_stress_accounting_v3.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_stress_accounting_v3.py",
+      "sha256": "85e0f97a7cbe4826d5c911e1e0485e829dcad595772f203d292e5db77827a293"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794109598282402000,
+  "status": "STARTED",
+  "why": "Refresh study sheet with actual completed stress and incomplete platform evidence, preserving limitations"
+}

@@ -1,0 +1,29 @@
+{
+  "action_id": "e339482902584a4eb7b2920e7be952b3",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/run-until-qualification-stress-route-candidate-v2/tests/run_tests.py"
+  ],
+  "completed_utc_ns": 1794109568717683000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 474275334,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/run-until-qualification-stress-route-candidate-v2/tests/run_tests.py",
+      "sha256": "208d60112f2c4e94e9af4a89067ca6dfa163b7298c44fc0b86dcdb236d6fc86c"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794109568242640000,
+  "status": "SUCCEEDED",
+  "why": "Verify standalone v2 stress validator checks current stress gate before accounting and record remaining full-interface design review; fake executor only plus live read-only proof"
+}

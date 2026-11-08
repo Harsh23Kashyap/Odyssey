@@ -36,6 +36,7 @@ def sha(path):
 manifest_path = HERE / "config/manifest.json"
 manifest = json.loads(manifest_path.read_text())
 readme_path = HERE / "README-v2.md"
+review_note_path = HERE / "ROOT-REVIEW-REMAINING-v1.md"
 assert manifest["backend"]["sha256"] == facade.FROZEN_CAMPAIGN_SHA256
 assert manifest["qualification_platform_evidence_ast"]["body_slice"] == list(facade.STRESS_PROOF_BODY_SLICE)
 assert manifest["historical_platform_stress_sentinel_sha256"] == facade.HISTORICAL_STRESS_GATE_SHA256
@@ -51,6 +52,7 @@ record = {
     "live_read_only_historical_proof": proof,
     "manifest_ref": {"path": str(manifest_path.relative_to(ROOT)), "bytes": manifest_path.stat().st_size, "sha256": sha(manifest_path)},
     "readme_ref": {"path": str(readme_path.relative_to(ROOT)), "bytes": readme_path.stat().st_size, "sha256": sha(readme_path)},
+    "remaining_work_review_note_ref": {"path": str(review_note_path.relative_to(ROOT)), "bytes": review_note_path.stat().st_size, "sha256": sha(review_note_path)},
     "candidate_facade_ref": {"path": str(candidate_path.relative_to(ROOT)), "bytes": candidate_path.stat().st_size, "sha256": sha(candidate_path)},
     "test_ref": {"path": str(TESTS.relative_to(ROOT)), "bytes": TESTS.stat().st_size, "sha256": sha(TESTS)},
     "runner_ref": {"path": str(Path(__file__).relative_to(ROOT)), "bytes": Path(__file__).stat().st_size, "sha256": sha(Path(__file__))},
