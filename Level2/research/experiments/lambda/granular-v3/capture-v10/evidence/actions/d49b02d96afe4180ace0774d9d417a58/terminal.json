@@ -1,0 +1,29 @@
+{
+  "action_id": "d49b02d96afe4180ace0774d9d417a58",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/test_source_stage_v7_contract.py"
+  ],
+  "completed_utc_ns": 1794117585573230000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 59754542,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/test_source_stage_v7_contract.py",
+      "sha256": "4eaee81d970b8b7864626e376fba67aa0e94104c32942b7ef4e7460aabda79d1"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794117585512143000,
+  "status": "SUCCEEDED",
+  "why": "Run seven V7 path, source authority and exact staged identity checks after successful strict preflight"
+}

@@ -1,0 +1,33 @@
+{
+  "action_id": "367a7a1b69e843538b3a27a254313660",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/install_reviewed_v7_controller_v1.py",
+    "--source-review",
+    "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/root-review-v1/review.json",
+    "--source-review-sha256",
+    "2e6cae85c46b9a4b048cc70b297e57c874ac9dbf2ab8fd38f5c3d428de2fba82"
+  ],
+  "completed_utc_ns": 1794117684550622000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 44362543041,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/install_reviewed_v7_controller_v1.py",
+      "sha256": "3842c0c946ab800485f08bcb6630125f76960fa477ab884eb322490d185b480d"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794117640187548000,
+  "status": "SUCCEEDED",
+  "why": "Install exact reviewed V7 source under lock and run complete canonical Python suite; restore every beforeimage on failure, without changing freeze/build/gates or invoking cloud"
+}

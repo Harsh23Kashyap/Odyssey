@@ -1,0 +1,851 @@
+{
+  "build_written": false,
+  "campaign_admission": false,
+  "candidate_written": false,
+  "canonical_changed": false,
+  "cloud_calls_performed": false,
+  "controller_source_current_refs": {
+    "build": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    "freeze": {
+      "bytes": 15147700,
+      "path": "evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+    }
+  },
+  "controller_source_parent": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    "source_freeze_ref": {
+      "bytes": 15147700,
+      "path": "evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+    }
+  },
+  "deployment_authorized": false,
+  "freeze_written": false,
+  "lambda_invoked": false,
+  "manifest_ref": {
+    "bytes": 18050,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/staged-manifest-v1.json",
+    "sha256": "445447b11f6cf12fdb369785186d7381ca790277870011629f8332b5f016a6eb"
+  },
+  "native_artifacts": {
+    "architecture": "x86_64",
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "build_mode": "ADOPTED_VERIFIED_HOSTED_NATIVE_ARTIFACTS",
+    "build_toolchain": {
+      "archive_records": {
+        "cargo": {
+          "bytes": 11154668,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo.archive",
+          "sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/cargo-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "cargo_lambda": {
+          "bytes": 14391998,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo_lambda.archive",
+          "sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+          "url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.x86_64-unknown-linux-musl.tar.gz"
+        },
+        "rust-std": {
+          "bytes": 29740704,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rust-std.archive",
+          "sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/rust-std-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "bytes": 80188348,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rustc.archive",
+          "sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "zig": {
+          "bytes": 49086504,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/zig.archive",
+          "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+          "url": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz"
+        }
+      },
+      "host_target": "x86_64-unknown-linux-gnu",
+      "observed_versions": {
+        "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+        "cargo_lambda": "cargo-lambda 1.9.2 (67129fc 2026-08-21Z)",
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+        "zig": "0.14.1"
+      },
+      "official_pins": {
+        "channel_manifest_bytes": 857570,
+        "channel_manifest_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+        "linux_tool_pins_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
+        "rust_pins_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e"
+      },
+      "provision_recipe_sha256": "1d337f06c963d42e4382f0d46a0462858b985d463838be3bd69602b68b8c22cb",
+      "provision_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+      "provision_scope": "candidate hosted compiler toolchain; no build or deployment",
+      "rust_std_archive_sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+      "rust_std_libdir": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib",
+      "rust_target": "x86_64-unknown-linux-gnu",
+      "rustc_verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+      "schema": "hosted-native-build-linux-toolchain-v1",
+      "status": "ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN",
+      "tools": {
+        "cargo": {
+          "bytes": 42865872,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+          "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+          "version": "1.96.0 (30a34c682 2026-05-25)"
+        },
+        "cargo_lambda": {
+          "bytes": 34800448,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+          "sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+          "version": "1.9.2"
+        },
+        "rustc": {
+          "bytes": 646032,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/rustc",
+          "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+          "version": "1.96.0 (ac68faa20 2026-05-25)"
+        },
+        "zig": {
+          "bytes": 164675136,
+          "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+          "sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+          "version": "0.14.1"
+        }
+      }
+    },
+    "campaign_admission": false,
+    "command": [
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "bootstrap",
+      "--lambda-dir",
+      "/home/runner/work/_temp/native-output/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "2"
+    ],
+    "controller_transition": {
+      "authority_sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4",
+      "parent_build_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+    },
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_command": [
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "telemetry-extension",
+      "--lambda-dir",
+      "/home/runner/work/_temp/native-output/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "2",
+      "--config",
+      "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+    ],
+    "extension_deployment_status": "PENDING_DEPLOYMENT",
+    "extension_install_path": "/opt/extensions/granular-telemetry",
+    "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+    "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "historical_mac_toolchain_provenance": [
+      {
+        "bytes": 12616969,
+        "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+        "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+      },
+      {
+        "bytes": 82418439,
+        "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+        "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+      },
+      {
+        "bytes": 3600,
+        "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+        "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+      },
+      {
+        "bytes": 3624,
+        "path": "evidence/dependencies/index.json",
+        "sha256": "f92d918571a5987ad8dee92bcba700c5a7dbec64adb9c1f7b14b24b1397775a5"
+      },
+      {
+        "bytes": 1349,
+        "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+        "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+      },
+      {
+        "bytes": 1356,
+        "path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+        "sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569"
+      },
+      {
+        "bytes": 1020,
+        "path": "evidence/receipts/approvals/shared-readiness-121-2026-10-19.json",
+        "sha256": "e04f9a66d42e6ef958ae1b74f37c6cf8f112668a328d94b6913ea141e581ec1d"
+      },
+      {
+        "bytes": 28174416,
+        "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+        "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+      },
+      {
+        "bytes": 181186528,
+        "path": "tools/zig/0.14.1/ziglang/zig",
+        "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+      }
+    ],
+    "hosted_adoption_contract": {
+      "bytes": 7184,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-contract-v3.json",
+      "sha256": "90b4eaf8d0ad424c777ac42f7e662f65c54ed3417060bf0fa7be6a91fa08996f"
+    },
+    "hosted_adoption_review": {
+      "bytes": 1057,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-root-review-v3.json",
+      "sha256": "21252a2b11abbcf52f81a1291c4d53177264046809b0646d9eb8328057d65d3b"
+    },
+    "hosted_prepackaged_provenance": {
+      "environment": {
+        "bytes": 892,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1/environment.json",
+        "sha256": "01769a39ad1af0af126e26579eaba6bd202f77b3269af673c5e158c1ec719013"
+      },
+      "outer_artifact_full_get_proof": {
+        "bytes": 826,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/package-proof-adapter-v1.json",
+        "sha256": "d85a033b17d5f1e17f53fc39f8ecea6a678f49966b32c6cf27f2c27498ff2f1b"
+      },
+      "packages_recompressed_locally": false,
+      "packaging_root_review": {
+        "bytes": 2233,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/root-hosted-packaging-review-v1.json",
+        "sha256": "8d75f06f2740c91526aebc38ca7c7751385e8f8090f231c42650dab9f6402f2e"
+      }
+    },
+    "hosted_toolchain_manifest_ref": {
+      "bytes": 3769,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+      "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+    },
+    "lambda_dir": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda",
+    "launcher_command": [
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+      "cc",
+      "-target",
+      "x86_64-linux-musl",
+      "-static",
+      "-Os",
+      "-fno-stack-protector",
+      "-Wl,--build-id=none",
+      "/home/runner/work/_temp/verified-source/src/bin/telemetry_limit_launcher.c",
+      "-o",
+      "/home/runner/work/_temp/native-output/telemetry-limit-launcher"
+    ],
+    "launcher_license_sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "launcher_rlimit_as_bytes": 41943040,
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "launcher_source_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "pending_approval_references": [],
+    "platform_capture_mode": "telemetry_api",
+    "previous_build_manifest_sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb",
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "reuse_identical_worker_requested": false,
+    "reuse_reason": null,
+    "schema_version": 5,
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "verified_source_identity_sha256": "cbfa131d921bf82b71e944ca3d5c80f4427eda79fcf56bb246fb4fa82c238d8d",
+    "worker_package_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
+  },
+  "parent_deployment_identity": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "configuration": {
+      "Architectures": [
+        "x86_64"
+      ],
+      "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+      "CodeSize": 29822158,
+      "Description": "",
+      "Environment": {
+        "Variables": {
+          "BUILD_ID": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+          "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+          "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+          "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "TELEMETRY_BUILD_ID": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+          "TOKIO_WORKER_THREADS": "2"
+        }
+      },
+      "EphemeralStorage": {
+        "Size": 10240
+      },
+      "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240:1",
+      "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+      "Handler": "bootstrap",
+      "LastModified": "2026-11-06T12:14:56.472+0000",
+      "LastUpdateStatus": "Successful",
+      "Layers": [
+        {
+          "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+          "CodeSize": 5855993
+        }
+      ],
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240"
+      },
+      "MemorySize": 10240,
+      "PackageType": "Zip",
+      "RevisionId": "00809c00-7e62-42bc-9a21-67b72394d5e6",
+      "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+      "Runtime": "provided.al2023",
+      "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7"
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "State": "Active",
+      "Timeout": 900,
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "Version": "1"
+    },
+    "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+    "memory_mb": 10240,
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "platform_capture_mode": "telemetry_api",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_extension_status": "DEPLOYED",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "version": "1"
+  },
+  "parent_gate_snapshot_ref": {
+    "bytes": 51223,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py",
+    "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+  },
+  "parent_generation": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "parent_refs": {
+    "build": {
+      "bytes": 12278,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    "freeze": {
+      "bytes": 15144781,
+      "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    },
+    "index": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    }
+  },
+  "prior_native_proof_refs": [
+    {
+      "bytes": 12278,
+      "path": "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    {
+      "bytes": 13755,
+      "path": "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json",
+      "sha256": "38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0"
+    },
+    {
+      "bytes": 15144781,
+      "path": "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+      "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+    },
+    {
+      "bytes": 12278,
+      "path": "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json",
+      "sha256": "e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb"
+    },
+    {
+      "bytes": 3525,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json",
+      "sha256": "b10cbb863a52be6191048f1ea09a5ff2bd9b074d17fe7c74cbf9ea8a05c1f291"
+    },
+    {
+      "bytes": 3725,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json",
+      "sha256": "d90ccc0e32bce86738a7cbdb374b6c3d6acf0b37860349c3a19b646852926c88"
+    },
+    {
+      "bytes": 4813,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json",
+      "sha256": "ddf5356edac7d8832c6e8ba9b0e21581a3e379830a7c36b890042bc3aa79c0a8"
+    },
+    {
+      "bytes": 5293,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json",
+      "sha256": "93bade90261d8f08e938cc8754f5bcdcaa6ff66947f08d29dacbfa8ccb88873b"
+    },
+    {
+      "bytes": 13066,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+      "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+    },
+    {
+      "bytes": 7508,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py",
+      "sha256": "6e73d71bb42bbf4a3d406c1fda91e2084d80b0f5f1f7d8b7427858cfbb30bd9c"
+    },
+    {
+      "bytes": 1822,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json",
+      "sha256": "6b4d4c8f511ee1b79122ae730f662887db0bfdb4e01b49d7954b386ffce4719b"
+    },
+    {
+      "bytes": 6486,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json",
+      "sha256": "d696d5a8b621057a2c522abf02e2685fc1a61bc81f28fc87eddf2301cd0ba3b9"
+    },
+    {
+      "bytes": 1024,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json",
+      "sha256": "b180f6232e1c4c637b39df5228061dfcc6c4115668f6fcb5dda18d63e5073bef"
+    },
+    {
+      "bytes": 3115,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json",
+      "sha256": "9e406220ac36e8db685d806adf33984279385ac927981c7cd591622e2ea190a1"
+    },
+    {
+      "bytes": 51223,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py",
+      "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+    },
+    {
+      "bytes": 7090,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json",
+      "sha256": "67a8aa8fb418345d8a990d97f623c9a3cb907662f7549180d63a3c328d8878b4"
+    },
+    {
+      "bytes": 32756,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py",
+      "sha256": "37dbb7d186312673933d751d9de574ecd8fa129aa46285edd5501e125a614058"
+    },
+    {
+      "bytes": 16742,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json",
+      "sha256": "12fed5feae311cbf2f45a78c0e29c1541b301a0a06a8e140e062f8a7e7250322"
+    },
+    {
+      "bytes": 17398,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json",
+      "sha256": "f3acc167b7bf6e3539815b6fc6c45568978ca9d15c3aa1c0bf6460fd84fc8dc4"
+    },
+    {
+      "bytes": 3693,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json",
+      "sha256": "e859d1dfef0d1e2081ec3b3880c3f280008e181defdc133c1dcd72818220cae7"
+    },
+    {
+      "bytes": 3777,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json",
+      "sha256": "008bca718ecce26a7c70df9885592ff3c2c7c1c3b21d433ea605bb827ea891c7"
+    },
+    {
+      "bytes": 961,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json",
+      "sha256": "99b3379b3c77536dc319bd2f094fea8a863df934a54de265a100c1a76c9d7242"
+    },
+    {
+      "bytes": 1317,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json",
+      "sha256": "1a1571cffaa1df7f078cf082dd35b77bfb86e7ab4e6bfd0c139d59f8f30c9b7b"
+    },
+    {
+      "bytes": 15144781,
+      "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    },
+    {
+      "bytes": 694,
+      "path": "python/readiness_budget_epoch_approval.json",
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    },
+    {
+      "bytes": 8889,
+      "path": "python/readiness_budget_epoch_contract.json",
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    }
+  ],
+  "query_invoked": false,
+  "reserve_access": false,
+  "root_review_pending": true,
+  "runtime_parent": {
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "scientific_qualification_reuse": false,
+  "source_candidate_path": "python/current_native_qualification_transition.py",
+  "source_candidate_sha256": "161eb4f7fd0aa47221ec814821a033b3e80c931701751f3f3b239d276bc87708",
+  "source_contract_ref": {
+    "bytes": 31752,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/source-contract-candidate-v1.json",
+    "sha256": "65e2aa0fb29bcb63849c2abe708f513d368f66f07cc14bb73b5d260fb61fd803"
+  },
+  "source_patch_map": {
+    "python/auxiliary_roles.py": {
+      "after": {
+        "bytes": 12695,
+        "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+      },
+      "before": {
+        "bytes": 11066,
+        "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+      }
+    },
+    "python/campaign.py": {
+      "after": {
+        "bytes": 119737,
+        "sha256": "3f399d47dc3f145b14c86ba356fa26595104b49ee886edf2b07993580e7380ec"
+      },
+      "before": {
+        "bytes": 94982,
+        "sha256": "0cf3f5d7f8354a5758f3e63f79b51d3c39161e200ff962ba8839023039acaaad"
+      }
+    },
+    "python/controller.py": {
+      "after": {
+        "bytes": 200581,
+        "sha256": "b1660d9a30ca31e88909523022a92406ff8de595dc9b64ede46a104d1f2067bc"
+      },
+      "before": {
+        "bytes": 199518,
+        "sha256": "33b434846500460182577be2c740bc4fa62c88240a8b7c966da27eddb2ce567c"
+      }
+    },
+    "python/current-stress-policy-v2.json": {
+      "after": {
+        "bytes": 8454,
+        "sha256": "fd5613b9136b1c61cbfe906d57666f6ee0cbf6744e12d96fdf601aaa51be9d0e"
+      },
+      "before": null
+    },
+    "python/current_generation_archive_auditor.py": {
+      "after": {
+        "bytes": 41801,
+        "sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52"
+      },
+      "before": {
+        "bytes": 41558,
+        "sha256": "42ed5ea1d2ea5ffbbb1373a43c8cf85a28482b784bc320af2edeea2c90972008"
+      }
+    },
+    "python/current_native_qualification_transition.py": {
+      "after": {
+        "bytes": 81093,
+        "sha256": "161eb4f7fd0aa47221ec814821a033b3e80c931701751f3f3b239d276bc87708"
+      },
+      "before": {
+        "bytes": 51223,
+        "sha256": "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
+      }
+    },
+    "python/expected_failure_accounting.py": {
+      "after": {
+        "bytes": 37364,
+        "sha256": "84bfcc6d57e2f885a69a4e7c141829ac5f61e6c1a2420a24a6af0013d2512b8a"
+      },
+      "before": null
+    },
+    "python/expected_fault_accounting.py": {
+      "after": {
+        "bytes": 34621,
+        "sha256": "44f156a502af46f9163c3e6af3ae7081a55a0249c6c308db7bb49c0b469ec7cb"
+      },
+      "before": null
+    },
+    "python/fault_capture_binding_producer_v3.py": {
+      "after": {
+        "bytes": 17876,
+        "sha256": "dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f"
+      },
+      "before": null
+    },
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py": {
+      "after": {
+        "bytes": 23534,
+        "sha256": "79fbc345761a4c658ecf8eb2fc4ae6e0776960ccc50318cd692200c7e2159808"
+      },
+      "before": {
+        "bytes": 16953,
+        "sha256": "62cb3b052abfde5e9ad4b75ecd4e8c42fbef751e284fbb518c2b6b83ebd0888f"
+      }
+    },
+    "python/platform_logs.py": {
+      "after": {
+        "bytes": 35607,
+        "sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94"
+      },
+      "before": {
+        "bytes": 30925,
+        "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+      }
+    },
+    "python/readiness_budget_epoch_admission.py": {
+      "after": {
+        "bytes": 68149,
+        "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+      },
+      "before": {
+        "bytes": 55599,
+        "sha256": "a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe"
+      }
+    },
+    "python/readiness_cell_cap_extension.py": {
+      "after": {
+        "bytes": 39648,
+        "sha256": "451be7bf5d6c1339a3c0b55f1d3b33fed40ccf4cf444d6372033351351414d30"
+      },
+      "before": {
+        "bytes": 14008,
+        "sha256": "6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de"
+      }
+    },
+    "python/runtime99_controller_bridge.py": {
+      "after": {
+        "bytes": 32713,
+        "sha256": "3d7306a03b2b1286351ca9daa9452da2552b96351138453506d8815001dfd860"
+      },
+      "before": null
+    },
+    "python/runtime99_readiness_continuity.py": {
+      "after": {
+        "bytes": 30706,
+        "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+      },
+      "before": null
+    },
+    "python/t_witness.py": {
+      "after": {
+        "bytes": 28567,
+        "sha256": "278946f33cafa41126046a06ac44c13fe1632ba16bf71547440f53298c4e65da"
+      },
+      "before": {
+        "bytes": 3646,
+        "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+      }
+    },
+    "tests/test_accounting_source_pins.py": {
+      "after": {
+        "bytes": 4190,
+        "sha256": "2e7a9250c6df50e93a67b8168d2e78e84c3205b5f1a3a1552d173826712ce219"
+      },
+      "before": null
+    },
+    "tests/test_auxiliary_schema.py": {
+      "after": {
+        "bytes": 17836,
+        "sha256": "570667b37967cb6050f5cb8b0fe60189cac22a00a9b45f17fd3412b64fef8721"
+      },
+      "before": {
+        "bytes": 8479,
+        "sha256": "b3ff9fcc45cee6e169a7d2b525a9dc5eaeb85f8972b132d732a1ed8b82fbfbb4"
+      }
+    },
+    "tests/test_campaign.py": {
+      "after": {
+        "bytes": 84869,
+        "sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+      },
+      "before": {
+        "bytes": 74158,
+        "sha256": "a4ccff8e88fa35b504ae7f9088ce234a9a10b9ba03a7191d3b4c351ace2eb97c"
+      }
+    },
+    "tests/test_expected_failure_qualification_integration.py": {
+      "after": {
+        "bytes": 6651,
+        "sha256": "0f66bae10403f287907ac5b065af47d72057145952bdc91827a240287b25660a"
+      },
+      "before": null
+    },
+    "tests/test_fault_capture_binding_producer_v3.py": {
+      "after": {
+        "bytes": 22848,
+        "sha256": "e6e7bdcf5baba9e5bfd707cc5bcf8156b4a980ebc291805d8f8d8d4298c8924e"
+      },
+      "before": null
+    },
+    "tests/test_model_source_pin.py": {
+      "after": {
+        "bytes": 10394,
+        "sha256": "2a676f7d9e63dcbc3a299b444acd0ef22b39b470c39858989a385fa2d07e3f31"
+      },
+      "before": {
+        "bytes": 9028,
+        "sha256": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332"
+      }
+    },
+    "tests/test_operations.py": {
+      "after": {
+        "bytes": 24272,
+        "sha256": "3116ded9b8672c96fb7a856796692a60e44d3ce608d796b5ded5d343bac10d87"
+      },
+      "before": {
+        "bytes": 23700,
+        "sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5"
+      }
+    },
+    "tests/test_platform_scope.py": {
+      "after": {
+        "bytes": 9731,
+        "sha256": "92986e1cb2c852f287ef298973b4f7ecfd8c207dee7d8f2562e0f21dffc890f4"
+      },
+      "before": {
+        "bytes": 4537,
+        "sha256": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e"
+      }
+    },
+    "tests/test_qualification_stress_alias.py": {
+      "after": {
+        "bytes": 10459,
+        "sha256": "750178cb30a9e17e9e9b0f110fa6d27e0fdf7b8c2d2e0af2cca0fd4dc27c67d9"
+      },
+      "before": null
+    },
+    "tests/test_readiness_budget_epoch_admission.py": {
+      "after": {
+        "bytes": 65655,
+        "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef"
+      },
+      "before": {
+        "bytes": 54699,
+        "sha256": "05d5e62d60a973b7b383ed399b3a7472d994fbc3cd2e456115d9ec6e86497514"
+      }
+    },
+    "tests/test_readiness_budget_epoch_policy.py": {
+      "after": {
+        "bytes": 42511,
+        "sha256": "ac029eea1f46080ea169a9f0e87171a4dfaf638fee4982b92956daec07a92e83"
+      },
+      "before": {
+        "bytes": 41260,
+        "sha256": "9e479da2642d032b0b718ed3bed20d6f16dd076a1f2c2ab583c44d2a78aeab4c"
+      }
+    },
+    "tests/test_runtime99_controller_bridge.py": {
+      "after": {
+        "bytes": 52773,
+        "sha256": "6e465c8bc9cec25670b3191ac2cc22bc153ae7f6f8a90e1118549f94bb346f4e"
+      },
+      "before": null
+    },
+    "tests/test_supplemental_archive_index.py": {
+      "after": {
+        "bytes": 11277,
+        "sha256": "475bb2ec0f203d3b20ddce6d1394e91bd099941cd7cf504439763659c29940df"
+      },
+      "before": null
+    }
+  },
+  "source_patch_paths": [
+    "python/auxiliary_roles.py",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/current-stress-policy-v2.json",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/platform_logs.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+    "python/t_witness.py",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
+    "tests/test_platform_scope.py",
+    "tests/test_qualification_stress_alias.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_runtime99_controller_bridge.py",
+    "tests/test_supplemental_archive_index.py"
+  ],
+  "staged_manifest_ref": {
+    "bytes": 18050,
+    "path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/staged-manifest-v1.json",
+    "sha256": "445447b11f6cf12fdb369785186d7381ca790277870011629f8332b5f016a6eb"
+  },
+  "status": "RUNTIME99_CONTROLLER_SUCCESSOR_PREFLIGHT_VALIDATED_PENDING_ROOT_REVIEW"
+}

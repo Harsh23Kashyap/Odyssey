@@ -1,0 +1,130 @@
+{
+  "campaign_admission": false,
+  "canonical_changed": false,
+  "changes": [
+    {
+      "after": {
+        "bytes": 119737,
+        "mode": 420,
+        "sha256": "3f399d47dc3f145b14c86ba356fa26595104b49ee886edf2b07993580e7380ec"
+      },
+      "before": {
+        "bytes": 110982,
+        "mode": 420,
+        "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+      },
+      "path": "python/campaign.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/python/campaign.py"
+    },
+    {
+      "after": {
+        "bytes": 81093,
+        "mode": 420,
+        "sha256": "c709901651e498a185437f6952e21e6e0669d370820c6768db1697f361a2ed5a"
+      },
+      "before": {
+        "bytes": 80761,
+        "mode": 420,
+        "sha256": "b3c3f465e63fd5a6e4bab0622726859e9ed3db46d88ba96f08cfef1036788095"
+      },
+      "path": "python/current_native_qualification_transition.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/python/current_native_qualification_transition.py"
+    },
+    {
+      "after": {
+        "bytes": 35607,
+        "mode": 420,
+        "sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94"
+      },
+      "before": {
+        "bytes": 30925,
+        "mode": 420,
+        "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+      },
+      "path": "python/platform_logs.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/python/platform_logs.py"
+    },
+    {
+      "after": {
+        "bytes": 39648,
+        "mode": 384,
+        "sha256": "451be7bf5d6c1339a3c0b55f1d3b33fed40ccf4cf444d6372033351351414d30"
+      },
+      "before": {
+        "bytes": 39598,
+        "mode": 420,
+        "sha256": "94e37b7fad02b1b3301ed81603841492bd0917d453514306a598b08b5c44db99"
+      },
+      "path": "python/readiness_cell_cap_extension.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/python/readiness_cell_cap_extension.py"
+    },
+    {
+      "after": {
+        "bytes": 32713,
+        "mode": 420,
+        "sha256": "3d7306a03b2b1286351ca9daa9452da2552b96351138453506d8815001dfd860"
+      },
+      "before": {
+        "bytes": 32318,
+        "mode": 420,
+        "sha256": "119efb240f09409fc99991122b17995fc57e2c5391a44fe068b6a0b29d60ad41"
+      },
+      "path": "python/runtime99_controller_bridge.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/python/runtime99_controller_bridge.py"
+    },
+    {
+      "after": {
+        "bytes": 9731,
+        "mode": 420,
+        "sha256": "92986e1cb2c852f287ef298973b4f7ecfd8c207dee7d8f2562e0f21dffc890f4"
+      },
+      "before": {
+        "bytes": 4537,
+        "mode": 420,
+        "sha256": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e"
+      },
+      "path": "tests/test_platform_scope.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/tests/test_platform_scope.py"
+    },
+    {
+      "after": {
+        "bytes": 10459,
+        "mode": 420,
+        "sha256": "750178cb30a9e17e9e9b0f110fa6d27e0fdf7b8c2d2e0af2cca0fd4dc27c67d9"
+      },
+      "before": null,
+      "path": "tests/test_qualification_stress_alias.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/tests/test_qualification_stress_alias.py"
+    },
+    {
+      "after": {
+        "bytes": 11277,
+        "mode": 420,
+        "sha256": "475bb2ec0f203d3b20ddce6d1394e91bd099941cd7cf504439763659c29940df"
+      },
+      "before": null,
+      "path": "tests/test_supplemental_archive_index.py",
+      "staged_path": "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v6/staged/tests/test_supplemental_archive_index.py"
+    }
+  ],
+  "deployment_authorized": false,
+  "requires_before_install": [
+    "Merged offline qualification passed",
+    "Campaign exclusive lock and no live or pending dispatches",
+    "Reverify all source/build preimages",
+    "Rollback every replaced file if installation fails"
+  ],
+  "source_parent": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    "source_freeze_ref": {
+      "bytes": 15147700,
+      "path": "evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+    }
+  },
+  "status": "EXACT_BEFOREIMAGES_PRESERVED_NOT_INSTALLED"
+}

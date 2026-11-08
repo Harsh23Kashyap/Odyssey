@@ -1,0 +1,11 @@
+test_actual_root_audited_current_t01_and_legacy_257_paths_both_validate (test_auxiliary_schema.CurrentT01WitnessIntegrationTests.test_actual_root_audited_current_t01_and_legacy_257_paths_both_validate) ... ok
+test_current_t01_requires_exact_root_raw_audit_not_only_pre_run_approval (test_auxiliary_schema.CurrentT01WitnessIntegrationTests.test_current_t01_requires_exact_root_raw_audit_not_only_pre_run_approval) ... ok
+test_current_t01_worker_identity_must_match_role_worker (test_auxiliary_schema.CurrentT01WitnessIntegrationTests.test_current_t01_worker_identity_must_match_role_worker) ... ok
+test_close_snapshots_canonical_parent_journal_inside_variant_archive (test_campaign.CampaignTests.test_close_snapshots_canonical_parent_journal_inside_variant_archive) ... ok
+test_source_gate_preflight_checks_exact_staged_patch_map_and_stays_pending (test_runtime99_controller_bridge.Runtime99BridgeTests.test_source_gate_preflight_checks_exact_staged_patch_map_and_stays_pending) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.002s
+
+OK
+V7_FOCUSED_EXIT=0

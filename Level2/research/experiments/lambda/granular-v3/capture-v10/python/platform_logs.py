@@ -117,8 +117,64 @@ def join_reports(attempts, events, root=None):
             'unjoined_request_ids': sorted(set(by_request) - {r['request_id'] for r in joined if r['request_id']})}
 
 
-def platform_completeness_scope(joins, telemetry_integrity, status_checks, attempt_ids, binding, cohort=None):
-    """Keep every REPORT/environment requirement while scoping runtimeDone by reviewed generation."""
+def reviewed_cohort_environment_status(current_ids, attempt_environments, status_checks,
+                                       telemetry_integrity, joins):
+    """Select environment status only through exact current attempt attribution."""
+    current = set(current_ids)
+    telemetry_rows = {row['attempt_id']: row for row in telemetry_integrity}
+    join_rows = {row['attempt_id']: row for row in joins}
+    if len(telemetry_rows) != len(telemetry_integrity) or len(join_rows) != len(joins):
+        raise ValueError('PLATFORM_COHORT_DUPLICATE_EVIDENCE_ID')
+    if not current <= set(telemetry_rows) or not current <= set(join_rows):
+        raise ValueError('PLATFORM_COHORT_EVIDENCE_COVERAGE')
+    status_rows = {row['environment_id']: row for row in status_checks}
+    if len(status_rows) != len(status_checks):
+        raise ValueError('PLATFORM_COHORT_DUPLICATE_ENVIRONMENT_STATUS')
+
+    n_a = {'NOT_APPLICABLE_PROVEN_PRESEND', 'NOT_APPLICABLE_DEFINITE_REJECTION'}
+    executed_environments = set()
+    for attempt_id in current:
+        integrity = telemetry_rows[attempt_id]
+        report = join_rows[attempt_id]
+        integrity_status = integrity.get('status')
+        report_status = report.get('status')
+        if integrity_status in n_a or report_status in n_a:
+            if (integrity_status not in n_a or report_status != integrity_status
+                    or integrity.get('complete') is not True
+                    or integrity.get('request_id') is not None
+                    or report.get('request_id') is not None):
+                raise ValueError('PLATFORM_COHORT_UNEXPECTED_NOT_APPLICABLE')
+            if integrity_status == 'NOT_APPLICABLE_PROVEN_PRESEND':
+                proof = integrity.get('nonexecution_proof')
+                if not proof or proof != report.get('nonexecution_proof'):
+                    raise ValueError('PLATFORM_COHORT_PRESEND_PROOF_CONFLICT')
+            continue
+        if integrity_status is not None and integrity_status.startswith('NOT_APPLICABLE_'):
+            raise ValueError('PLATFORM_COHORT_UNEXPECTED_NOT_APPLICABLE')
+        request_id = report.get('request_id')
+        if not request_id or integrity.get('request_id') != request_id:
+            raise ValueError('PLATFORM_COHORT_REQUEST_ID_MISSING_OR_CONFLICT')
+        environments = attempt_environments.get(attempt_id, set())
+        if not isinstance(environments, (set, frozenset)) or len(environments) != 1:
+            raise ValueError('PLATFORM_COHORT_ENVIRONMENT_ATTRIBUTION_MISSING_OR_CONFLICT')
+        executed_environments.update(environments)
+
+    selected = []
+    for environment_id in sorted(executed_environments):
+        row = status_rows.get(environment_id)
+        if row is None:
+            selected.append({'environment_id': environment_id, 'status_found': False,
+                             'integrity_complete': False, 'violations': {'status_missing': True},
+                             'pending_files': None, 'pending_bytes': None,
+                             'export_errors': None, 'shutdown_flush_complete': False})
+        else:
+            selected.append(row)
+    return selected
+
+
+def platform_completeness_scope(joins, telemetry_integrity, status_checks, attempt_ids, binding,
+                                cohort=None, current_environment_status=None):
+    """Retain all-history diagnostics and require complete evidence for current attempts."""
     identities = set(attempt_ids)
     joined_ids = [row['attempt_id'] for row in joins]
     telemetry_ids = [row['attempt_id'] for row in telemetry_integrity]
@@ -135,18 +191,32 @@ def platform_completeness_scope(joins, telemetry_integrity, status_checks, attem
                 or cohort.get('restart_review_sha256') != binding.get('restart_review_sha256')):
             raise ValueError('PLATFORM_SCOPE_COHORT_OR_FROZEN_IDENTITY_CHANGED')
         scope = 'CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS'
-    reports_complete = all(row['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION', 'NOT_APPLICABLE_PROVEN_PRESEND') for row in joins)
+    accepted_report_statuses = ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION', 'NOT_APPLICABLE_PROVEN_PRESEND')
+    reports_complete = all(row['status'] in accepted_report_statuses for row in joins)
     environments_complete = (all(row['integrity_complete'] for row in status_checks)
         and (bool(status_checks) or all(row['status'] in ('NOT_APPLICABLE_DEFINITE_REJECTION','NOT_APPLICABLE_PROVEN_PRESEND') for row in joins)))
     telemetry = {row['attempt_id']: row for row in telemetry_integrity}
     current_runtime_complete = all(telemetry[identity]['complete'] for identity in current)
+    current_joins = [row for row in joins if row['attempt_id'] in current]
+    current_reports_complete = all(row['status'] in accepted_report_statuses for row in current_joins)
+    current_status_rows = (list(current_environment_status) if current_environment_status is not None
+                           else list(status_checks))
+    current_environments_complete = (all(row['integrity_complete'] for row in current_status_rows)
+        and (bool(current_status_rows) or all(row['status'] in ('NOT_APPLICABLE_DEFINITE_REJECTION',
+                                                                'NOT_APPLICABLE_PROVEN_PRESEND')
+                                               for row in current_joins)))
     all_runtime_complete = all(row['complete'] for row in telemetry_integrity)
     return {'platform_completeness_scope': scope,
         'current_cohort_attempt_ids': sorted(current), 'historical_reviewed_attempt_ids': sorted(historical),
         'current_cohort_runtime_done_complete': current_runtime_complete,
         'all_recorded_runtime_done_complete': all_runtime_complete,
         'all_recorded_platform_complete': reports_complete and all_runtime_complete and environments_complete,
-        'current_cohort_platform_complete': reports_complete and current_runtime_complete and environments_complete,
+        'current_cohort_reports_complete': current_reports_complete,
+        'current_cohort_environment_integrity_complete': current_environments_complete,
+        'all_recorded_reports_complete': reports_complete,
+        'all_recorded_environment_integrity_complete': environments_complete,
+        'current_cohort_environment_ids': sorted({row['environment_id'] for row in current_status_rows}),
+        'current_cohort_platform_complete': current_reports_complete and current_runtime_complete and current_environments_complete,
         'historical_missing_runtime_done_attempts': sorted(identity for identity in historical if not telemetry[identity]['complete']),
         'current_missing_runtime_done_attempts': sorted(identity for identity in current if not telemetry[identity]['complete'])}
 
@@ -418,8 +488,13 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
         scope['platform_completeness_scope'] = scope['scientific_platform_evidence_scope']
         scope['scientific_platform_complete'] = scope['current_runtime_platform_complete']
     else:
+        current_status = None
+        if cohort is not None:
+            current_status = reviewed_cohort_environment_status(cohort['current_attempt_ids'], attempt_environments,
+                status_checks, telemetry_integrity, result['joins'])
         scope = platform_completeness_scope(result['joins'], telemetry_integrity, status_checks,
-            [row['attempt_id'] for row in attempts], binding, cohort)
+            [row['attempt_id'] for row in attempts], binding, cohort,
+            current_environment_status=current_status)
     result.update(scope)
     path = directory / 'index.json'; atomic_create_json(path, result)
     if not result['collection_complete']:

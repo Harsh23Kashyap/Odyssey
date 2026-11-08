@@ -995,8 +995,29 @@ class CampaignTests(unittest.TestCase):
             (root / 'evidence/actions').mkdir(parents=True)
             journal = parent / 'ENGINEERING-JOURNAL.md'; journal.write_text('# One canonical journal\n')
             cfg = {'blocks': {}, 'documentation': {'canonical_journal': '../ENGINEERING-JOURNAL.md'}}
-            with patch('campaign.require_gate'), patch('campaign.create_manifest') as create, patch('campaign.verify_manifest'):
-                dispatch(SimpleNamespace(command='close'), root, cfg, root / 'action')
+            index = root / 'evidence/qualification/supplemental-archive-index-v1.json'
+            index.parent.mkdir(parents=True, exist_ok=True)
+            index_raw = json.dumps({'schema_version': 1,
+                'kind': 'SUPPLEMENTAL_PUBLIC_Q_ARTIFACT_INDEX_V1', 'artifacts': []},
+                sort_keys=True).encode() + b'\n'
+            index.write_bytes(index_raw)
+            args = SimpleNamespace(command='close',
+                _supplemental_q_index_sha256=hashlib.sha256(index_raw).hexdigest())
+            def fake_create_manifest(manifest_root, includes, output, **kwargs):
+                files = []
+                for included in includes:
+                    included = Path(included)
+                    paths = sorted(included.rglob('*')) if included.is_dir() else [included]
+                    for path in paths:
+                        if not path.is_file():
+                            continue
+                        raw = path.read_bytes()
+                        files.append({'path': path.relative_to(manifest_root).as_posix(),
+                                      'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(json.dumps({'files': files}, sort_keys=True) + '\n')
+            with patch('campaign.require_gate'), patch('campaign.create_manifest', side_effect=fake_create_manifest) as create, patch('campaign.verify_manifest'):
+                dispatch(args, root, cfg, root / 'action')
             snapshot = root / 'evidence/closure/journal-at-close.json'
             saved = json.loads(snapshot.read_text())
             self.assertEqual(saved['text'], journal.read_text())

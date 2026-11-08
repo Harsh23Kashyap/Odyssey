@@ -1,0 +1,29 @@
+{
+  "action_id": "cb7ebdbeb9794ccd88680b9c3eb15388",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/prepare_cohort_observer_cap_bootstrap_v1.py"
+  ],
+  "completed_utc_ns": 1794116568374023000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 35620791,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/prepare_cohort_observer_cap_bootstrap_v1.py",
+      "sha256": "bcea5574311851c4f5a7799d343e90b9d0683f019f7eff47aaa8eafeb0419c2f"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794116568337581000,
+  "status": "SUCCEEDED",
+  "why": "Prepare exact cap-v6 bootstrap with unchanged owner-approved attempts and resource scope; not activation or admission"
+}

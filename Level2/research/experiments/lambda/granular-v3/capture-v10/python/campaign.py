@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import stat
 import types
 import zipfile
 from actions import (atomic_create, atomic_create_json, campaign_lock, digest, json_bytes,
@@ -37,6 +38,11 @@ CLOSURE_EVIDENCE_DIRECTORIES = (
     'validation', 'model-inputs', 'sources', 'dependencies', 'deployment', 'budget', 'receipts',
     'reviews', 'operations', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache',
 )
+SUPPLEMENTAL_PUBLIC_Q_INDEX = 'evidence/qualification/supplemental-archive-index-v1.json'
+SUPPLEMENTAL_PUBLIC_Q_INDEX_KIND = 'SUPPLEMENTAL_PUBLIC_Q_ARTIFACT_INDEX_V1'
+SUPPLEMENTAL_PUBLIC_Q_MAX_INDEX_BYTES = 64 * 1024 * 1024
+SUPPLEMENTAL_PUBLIC_Q_MAX_ENTRIES = 100000
+SUPPLEMENTAL_PUBLIC_Q_MAX_BYTES = 64 * 1024 * 1024 * 1024
 
 
 def normalize_command_output(argv):
@@ -1057,20 +1063,10 @@ def _validated_accounting_refs(root, refs):
     return [unique[path] for path in sorted(unique)]
 
 
-def qualification_platform_evidence(root):
-    """Validate current platform evidence without promoting planned failures.
-
-    A single exact old platform-stress gate is retained as historical evidence.
-    Its replacement for qualification is a separate read-only accounting
-    receipt; the gate remains stale and incomplete. Every other platform gate
-    follows the ordinary current-gate validator.
-    """
+def _platform_stress_evidence(root):
+    """Shared strict platform-stress proof used by qualification and its alias."""
     root = Path(root)
-    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
-        require_gate(root, name)
-    for name in ('readiness', 'calibration', 'overhead', 'faults'):
-        require_gate(root, 'platform-' + name)
-
+    require_gate(root, 'stress')
     gate_path_value = gate_path(root, 'platform-stress')
     if not gate_path_value.is_file() or gate_path_value.is_symlink():
         raise RuntimeError('REQUIRED_GATE_MISSING:platform-stress')
@@ -1117,6 +1113,41 @@ def qualification_platform_evidence(root):
             raise ValueError('EXPECTED_STRESS_MISSING_RUNTIME_SET_CHANGED')
         stress_mode = 'EXPECTED_FAILURES_ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED'
 
+    return {
+        'gate_path_value': gate_path_value,
+        'gate_raw': gate_raw,
+        'gate_digest': gate_digest,
+        'receipt_path': receipt_path if stress_accounting is not None else None,
+        'receipt_raw': receipt_raw if stress_accounting is not None else None,
+        'receipt': receipt if stress_accounting is not None else None,
+        'stress_module_ref': stress_module_ref if stress_accounting is not None else None,
+        'stress_accounting': stress_accounting,
+        'stress_mode': stress_mode,
+    }
+
+
+def qualification_platform_evidence(root):
+    """Validate current platform evidence without promoting planned failures.
+
+    A single exact old platform-stress gate is retained as historical evidence.
+    Its replacement for qualification is a separate read-only accounting
+    receipt; the gate remains stale and incomplete. Every other platform gate
+    follows the ordinary current-gate validator.
+    """
+    root = Path(root)
+    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
+        require_gate(root, name)
+    for name in ('readiness', 'calibration', 'overhead', 'faults'):
+        require_gate(root, 'platform-' + name)
+
+    stress_evidence = _platform_stress_evidence(root)
+    stress_mode = stress_evidence['stress_mode']
+    stress_accounting = stress_evidence['stress_accounting']
+    gate_raw = stress_evidence['gate_raw']
+    gate_digest = stress_evidence['gate_digest']
+    receipt_raw = stress_evidence.get('receipt_raw')
+    receipt = stress_evidence.get('receipt')
+    stress_module_ref = stress_evidence.get('stress_module_ref')
     fault_module, fault_module_ref = _load_pinned_qualification_accounting_module(
         root, 'python/expected_fault_accounting.py', EXPECTED_FAULT_ACCOUNTING_SHA256)
     binding_producer, binding_producer_ref = _load_pinned_qualification_accounting_module(
@@ -1543,6 +1574,10 @@ def dispatch(args, root, config, directory):
     if command == 'close':
         for gate in ('report', 'reserve', 'platform-reserve', 'platform-auxiliary'):
             require_gate(root, gate)
+        index_path, index_ref, supplemental_rows = _load_supplemental_public_q_index(root)
+        expected_index_sha = getattr(args, '_supplemental_q_index_sha256', None)
+        if expected_index_sha != index_ref['sha256']:
+            raise ValueError('SUPPLEMENTAL_Q_INDEX_CHANGED_AFTER_ACTION_START')
         # The current platform-reserve gate verifies exact reserve ledger identity
         # and terminal_full_block using its integrity-only binding. Do not parse
         # sealed reserve records a second time during closure.
@@ -1561,6 +1596,7 @@ def dispatch(args, root, config, directory):
         includes += [p for p in sorted((root / 'evidence/actions').iterdir()) if p.is_dir() and p != Path(directory) and (p / 'terminal.json').exists()]
         includes.append(root / 'evidence/gates')
         includes += [path for path in source_paths(root) if not path.is_relative_to(root / 'evidence')]
+        includes += _supplemental_public_q_paths(root, supplemental_rows)
         journal_source = config.get('documentation', {}).get('canonical_journal', 'ENGINEERING-JOURNAL.md')
         journal = (root / journal_source).resolve()
         allowed_journal = (root.parent if config.get('documentation', {}).get('canonical_journal') else root).resolve() / 'ENGINEERING-JOURNAL.md'
@@ -1579,8 +1615,12 @@ def dispatch(args, root, config, directory):
         else:
             create_manifest(root, includes, output, integrity_only=True)
         verify_manifest(root, output, integrity_only=True, allow_remote=bounded)
+        _verify_supplemental_public_q_manifest(output, index_ref, supplemental_rows)
+        _, final_index_ref, final_rows = _load_supplemental_public_q_index(root)
+        if final_index_ref != index_ref or final_rows != supplemental_rows:
+            raise ValueError('SUPPLEMENTAL_Q_INDEX_OR_ARTIFACTS_CHANGED_DURING_CLOSE')
         return {'status': 'LOCAL_ANALYSIS_CLOSURE_CREATED_COMPLETE_REMOTE_AUDIT_PENDING' if bounded else 'ARCHIVE_CLOSED_CLOUD_RESOURCES_REQUIRE_EXPLICIT_CLEANUP',
-                'complete_remote_raw_audit': False, 'artifact_paths': [output]}
+                'complete_remote_raw_audit': False, 'artifact_paths': [output, index_path]}
     if command == 'archive-rehydrate':
         from archive_upload import rehydrate_archive
         manifest = args.manifest or root / 'evidence/closure/index.json'
@@ -1607,23 +1647,139 @@ def dispatch(args, root, config, directory):
     raise ValueError('UNKNOWN_COMMAND')
 
 
+def _run_alias_commands(commands, raw, command_runner, root=ROOT):
+    """Execute a planned alias; validate the exact stale stress sentinel pre-child."""
+    observations = []
+    for command in commands:
+        if command and command[0] == 'replay' and '--manifest' not in command:
+            command = [*command, '--manifest', 'evidence/closure/index.json']
+        selected_root = Path(command[command.index('--root') + 1]).resolve() if '--root' in command else Path(root).resolve()
+        name = ('platform-' + command[command.index('--block') + 1]) if command[0] == 'platform' and '--block' in command else command[0]
+        name = {'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4'}.get(name, name)
+        if raw and raw[0] == 'run' and name == 'platform-stress':
+            stress_gate = gate_path(selected_root, 'platform-stress')
+            if (stress_gate.is_file() and not stress_gate.is_symlink()
+                    and digest(stress_gate) == HISTORICAL_STRESS_GATE_SHA256):
+                proof = _platform_stress_evidence(selected_root)
+                observations.append({'step': 'platform:stress', 'status': 'EXACT_HISTORICAL_ACCOUNTING_ACCEPTED_NOT_GATE_PASSED',
+                                     'stress_mode': proof['stress_mode']})
+                continue
+        command_runner(command)
+        if raw and raw[0] == 'run':
+            require_gate(selected_root, name)
+        observations.append({'step': name, 'status': 'CHILD_SUCCEEDED_GATE_VERIFIED'})
+    return observations
+
+
+def _load_supplemental_public_q_index(root):
+    """Load a small exact allowlist of public Q artifacts for archive closure."""
+    root = Path(root).resolve()
+    index_path = root
+    for part in Path(SUPPLEMENTAL_PUBLIC_Q_INDEX).parts:
+        index_path = index_path / part
+        if index_path.is_symlink():
+            raise ValueError('SUPPLEMENTAL_Q_INDEX_SYMLINK')
+    if (not index_path.is_file()
+            or index_path.stat().st_size > SUPPLEMENTAL_PUBLIC_Q_MAX_INDEX_BYTES):
+        raise ValueError('SUPPLEMENTAL_Q_INDEX_MISSING_OR_OVERSIZED')
+    index_raw = index_path.read_bytes()
+    try:
+        record = json.loads(index_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError('SUPPLEMENTAL_Q_INDEX_INVALID_JSON') from None
+    if (not isinstance(record, dict)
+            or set(record) != {'schema_version', 'kind', 'artifacts'}
+            or type(record.get('schema_version')) is not int or record.get('schema_version') != 1
+            or record.get('kind') != SUPPLEMENTAL_PUBLIC_Q_INDEX_KIND
+            or not isinstance(record.get('artifacts'), list)
+            or len(record['artifacts']) > SUPPLEMENTAL_PUBLIC_Q_MAX_ENTRIES):
+        raise ValueError('SUPPLEMENTAL_Q_INDEX_SCHEMA_INVALID')
+    rows = []
+    seen = set()
+    total_bytes = 0
+    for row in record['artifacts']:
+        if not isinstance(row, dict) or set(row) != {'path', 'bytes', 'sha256'}:
+            raise ValueError('SUPPLEMENTAL_Q_ROW_SCHEMA_INVALID')
+        relative_text = row['path']
+        if (not isinstance(relative_text, str) or '\\' in relative_text
+                or any(char in relative_text for char in '*?[]{}') ):
+            raise ValueError('SUPPLEMENTAL_Q_PATH_INVALID')
+        relative = Path(relative_text)
+        if (relative.is_absolute() or relative.as_posix() != relative_text
+                or len(relative.parts) < 2 or relative.parts[0] != 'Q'
+                or any(part in ('', '.', '..', 'sealed-reserve') for part in relative.parts)):
+            raise ValueError('SUPPLEMENTAL_Q_PATH_INVALID')
+        if relative_text in seen:
+            raise ValueError('SUPPLEMENTAL_Q_DUPLICATE_PATH')
+        seen.add(relative_text)
+        if type(row['bytes']) is not int or row['bytes'] < 0:
+            raise ValueError('SUPPLEMENTAL_Q_SIZE_INVALID')
+        sha = row['sha256']
+        if (not isinstance(sha, str) or len(sha) != 64
+                or any(char not in '0123456789abcdef' for char in sha)):
+            raise ValueError('SUPPLEMENTAL_Q_SHA_INVALID')
+        path = root
+        for part in relative.parts:
+            path = path / part
+            if path.is_symlink():
+                raise ValueError('SUPPLEMENTAL_Q_PATH_SYMLINK:' + relative_text)
+        try:
+            mode = path.stat().st_mode
+        except FileNotFoundError:
+            raise ValueError('SUPPLEMENTAL_Q_FILE_MISSING:' + relative_text) from None
+        if not stat.S_ISREG(mode):
+            raise ValueError('SUPPLEMENTAL_Q_NOT_REGULAR_FILE:' + relative_text)
+        actual_size = path.stat().st_size
+        if total_bytes + actual_size > SUPPLEMENTAL_PUBLIC_Q_MAX_BYTES:
+            raise ValueError('SUPPLEMENTAL_Q_TOTAL_BYTES_LIMIT')
+        if actual_size != row['bytes'] or digest(path) != sha:
+            raise ValueError('SUPPLEMENTAL_Q_IDENTITY_MISMATCH:' + relative_text)
+        total_bytes += actual_size
+        rows.append({'path': relative_text, 'bytes': actual_size, 'sha256': sha})
+    if [row['path'] for row in rows] != sorted(seen):
+        raise ValueError('SUPPLEMENTAL_Q_ROWS_NOT_SORTED')
+    index_ref = {'path': SUPPLEMENTAL_PUBLIC_Q_INDEX,
+                 'bytes': len(index_raw), 'sha256': hashlib.sha256(index_raw).hexdigest()}
+    return index_path, index_ref, rows
+
+
+def _verify_supplemental_public_q_manifest(manifest_path, index_ref, rows):
+    """Confirm the emitted archive index binds the selector and every exact row."""
+    manifest = json.loads(Path(manifest_path).read_text())
+    files = {item.get('path'): item for item in manifest.get('files', [])}
+    expected = [index_ref, *rows]
+    for ref in expected:
+        item = files.get(ref['path'])
+        if (not isinstance(item, dict) or item.get('bytes') != ref['bytes']
+                or item.get('sha256') != ref['sha256']):
+            raise ValueError('SUPPLEMENTAL_Q_MANIFEST_BINDING_MISMATCH:' + ref['path'])
+
+
+def _supplemental_public_q_paths(root, rows):
+    return [Path(root) / row['path'] for row in rows]
+
+
+def _verify_existing_close_index_binding(root, index_ref, rows):
+    gate = require_gate(root, 'close')
+    receipt_path = Path(root) / gate['receipt_path']
+    receipt = json.loads(receipt_path.read_text())
+    expected_path = str((Path(root) / index_ref['path']).resolve())
+    if not any(item.get('path') == expected_path and item.get('sha256') == index_ref['sha256']
+               for item in receipt.get('inputs', [])):
+        raise ValueError('CLOSE_GATE_PREDATES_SUPPLEMENTAL_Q_INDEX')
+    manifest_path = Path(root) / 'evidence/closure/index.json'
+    _verify_supplemental_public_q_manifest(manifest_path, index_ref, rows)
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
     from operations import resolve_command_alias
     from model_production_adapter.cli import frontdoor_plan, frontdoor_document
     commands = frontdoor_plan(raw, ROOT, resolve_command_alias)
     if commands and (len(commands) != 1 or commands[0] != raw):
-        for command in commands:
-            if command and command[0] == 'replay' and '--manifest' not in command:
-                command = [*command, '--manifest', 'evidence/closure/index.json']
+        def run_child(command):
             main(command)
-            if raw and raw[0] == 'run':
-                selected_root = Path(command[command.index('--root') + 1]).resolve() if '--root' in command else ROOT
-                name = ('platform-' + command[command.index('--block') + 1]) if command[0] == 'platform' else command[0]
-                # PARTIAL and STOP_REQUESTED deliberately return without a gate.
-                # Their process exit alone is insufficient to advance the chain.
-                name={'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4'}.get(name,name)
-                require_gate(selected_root, name)
+        _run_alias_commands(commands, raw, run_child, ROOT)
         return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
@@ -1675,6 +1831,12 @@ def main(argv=None):
         if args.command in ('status', 'render-journal'):
             result = dispatch(args, root, config, None)
             print(json.dumps(result, default=str)); return
+        supplemental_index_path = None
+        supplemental_index_ref = None
+        supplemental_rows = None
+        if args.command == 'close':
+            supplemental_index_path, supplemental_index_ref, supplemental_rows = _load_supplemental_public_q_index(root)
+            args._supplemental_q_index_sha256 = supplemental_index_ref['sha256']
         # A completed immutable gate is resumed only if all its artifacts still match.
         effective_gate = 'platform-' + args.block if args.command == 'platform' and args.block else {'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4','model-refit4':'model-refit4'}.get(args.command,args.command)
         if args.command.startswith('model-') and effective_gate in ('freeze','report','model-replay4') and gate_path(root,effective_gate).exists():
@@ -1684,9 +1846,14 @@ def main(argv=None):
             for path in gate_binding_inputs:
                 if not any(item.get('path')==str(path.resolve()) and item.get('sha256')==digest(path)for item in prior.get('inputs',[])):raise ValueError('MODEL_GATE_DIFFERENT_FRONTDOOR_INPUTS')
         if gate_path(root, effective_gate).exists() and gate_is_current(root, effective_gate):
+            if args.command == 'close':
+                _verify_existing_close_index_binding(root, supplemental_index_ref, supplemental_rows)
             print(json.dumps({'status': 'ALREADY_COMPLETED_AND_VERIFIED', 'command': args.command})); return
+        action_inputs = [root / 'config/campaign.json', *sorted((root / 'python').glob('*.py')), *frontdoor_inputs]
+        if args.command == 'close':
+            action_inputs.append(supplemental_index_path)
         receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
-            lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py')), *frontdoor_inputs],
+            lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
             why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
         result = receipt['result']
         unconditionally_gated = ('model-freeze4','model-report4','model-replay4','model-refit4','prepare', 'references', 'verify-local', 'freeze-source', 'build', 'forecast', 'inputs', 'input-heads', 'deploy', 'qualification', 'operator-mapping', 'freeze', 'report', 'close', 'archive-upload')

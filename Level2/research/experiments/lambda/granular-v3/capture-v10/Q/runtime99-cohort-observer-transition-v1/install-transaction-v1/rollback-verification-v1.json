@@ -1,0 +1,14 @@
+{
+  "status": "ALL_EIGHT_SOURCE_PREIMAGES_AND_PARENT_FREEZE_BUILD_RESTORED",
+  "failed_action_id": "ea5d4422991d42979df878aa98f7b701",
+  "suite_tests": 861,
+  "suite_failures": 2,
+  "suite_errors": 3,
+  "test_output_ref": {
+    "path": "evidence/actions/ea5d4422991d42979df878aa98f7b701/command.stderr.log",
+    "sha256": "a1532f42fb2e8926255e471fb5bc02efed9e1070f8e20d55206a335af26ed311"
+  },
+  "gate_written": false,
+  "cloud_calls_performed": false,
+  "next_action": "Correct isolated stale test fixtures and rerun canonical transaction"
+}

@@ -179,14 +179,14 @@ def _apply_active_q3_extension(root,config,caps,prior_caps=None):
 # Inactive three-cell extension candidate. The existing Q3 extension above remains
 # the first authority layer and is independently validated before this layer runs.
 TRI_DIR="evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1"
-TRI_CANDIDATE_REL=TRI_DIR+"/candidate-v5.json"
+TRI_CANDIDATE_REL="Q/runtime99-cohort-observer-transition-v1/cap-bootstrap-v1/candidate-v6.json"
 TRI_OWNER_REL=TRI_DIR+"/owner-consent-v1.json"
-TRI_REVIEW_REL=TRI_DIR+"/root-review-v5.json"
-TRI_ACTIVATION_REL=TRI_DIR+"/activation-v5.json"
-TRI_BRIDGE_DIR=TRI_DIR+"/controller-runtime99-bridge-candidate-v2"
-TRI_BRIDGE_CANDIDATE_REL=TRI_BRIDGE_DIR+"/bridge-candidate-v2.json"
-TRI_BRIDGE_REVIEW_REL=TRI_BRIDGE_DIR+"/root-review-v2.json"
-TRI_BRIDGE_ACTIVATION_REL=TRI_BRIDGE_DIR+"/activation-v2.json"
+TRI_REVIEW_REL=TRI_DIR+"/root-review-v6.json"
+TRI_ACTIVATION_REL=TRI_DIR+"/activation-v6.json"
+TRI_BRIDGE_DIR=TRI_DIR+"/controller-runtime99-bridge-candidate-v3"
+TRI_BRIDGE_CANDIDATE_REL=TRI_BRIDGE_DIR+"/bridge-candidate-v3.json"
+TRI_BRIDGE_REVIEW_REL=TRI_BRIDGE_DIR+"/root-review-v3.json"
+TRI_BRIDGE_ACTIVATION_REL=TRI_BRIDGE_DIR+"/activation-v3.json"
 TRI_BRIDGE_MODULE_REL="python/runtime99_controller_bridge.py"
 TRI_Q3_MODULE_REL=TRI_DIR+"/candidate-v2/parent-q3/readiness_cell_cap_extension.py"
 TRI_Q3_MODULE_REF={"path":TRI_Q3_MODULE_REL,"bytes":14008,"sha256":"6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de"}
@@ -226,13 +226,13 @@ TRI_EXPECTED_SOURCE_PINS={
  "python/fresh_qualification_budget_policy.py":{"bytes":18431,"sha256":"c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"},
  "python/fresh_qualification_budget_contract.json":{"bytes":7363,"sha256":"4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"},
  "python/fresh_qualification_budget_approval.json":{"bytes":1521,"sha256":"35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"},
- "python/runtime99_controller_bridge.py":{"bytes":32318,"sha256":"119efb240f09409fc99991122b17995fc57e2c5391a44fe068b6a0b29d60ad41"},
+ "python/runtime99_controller_bridge.py":{"bytes":32713,"sha256":"3d7306a03b2b1286351ca9daa9452da2552b96351138453506d8815001dfd860"},
 }
 TRI_PATCH_PATHS={"python/readiness_cell_cap_extension.py","python/current_native_qualification_transition.py","python/runtime99_readiness_continuity.py","python/runtime99_controller_bridge.py"}
 
 def _tri_validate_candidate(root,current):
  raw=_read(root,TRI_CANDIDATE_REL,256*1024); doc=_json(raw,"TRI_CANDIDATE_JSON")
- _need(doc.get("schema")=="readiness-cell-cap-extension-three-cell-candidate-v5" and doc.get("status")=="OWNER_APPROVED_ROOT_REVIEW_PENDING","TRI_CANDIDATE_STATE")
+ _need(doc.get("schema")=="readiness-cell-cap-extension-three-cell-candidate-v6" and doc.get("status")=="OWNER_APPROVED_ROOT_REVIEW_PENDING","TRI_CANDIDATE_STATE")
  _need(doc.get("campaign_id")=="lambda-granular-v3-capture-r10" and doc.get("block")=="readiness","TRI_CANDIDATE_SCOPE")
  _need(doc.get("active_q3_extension")=={"candidate_ref":TRI_Q3_CANDIDATE_REF,"owner_consent_ref":TRI_Q3_OWNER_REF,"root_review_ref":TRI_Q3_REVIEW_REF,"activation_ref":TRI_Q3_ACTIVATION_REF},"TRI_Q3_PARENT_BINDING")
  _need(doc.get("scope")==TRI_EXPECTED_SCOPE,"TRI_EXACT_SCOPE")
@@ -313,7 +313,7 @@ def _tri_validate_runtime_bridge(root,candidate,review):
 
 def _tri_validate_review(root,candidate_raw,candidate,consent_raw,consent):
  raw=_read(root,TRI_REVIEW_REL,256*1024); review=_json(raw,"TRI_REVIEW_JSON")
- _need(review.get("schema")=="readiness-cell-cap-extension-three-cell-root-review-v5" and review.get("status")=="ROOT_REVIEWED_READINESS_THREE_CELL_CAP_EXTENSION_V5","TRI_REVIEW_STATUS")
+ _need(review.get("schema")=="readiness-cell-cap-extension-three-cell-root-review-v6" and review.get("status")=="ROOT_REVIEWED_READINESS_THREE_CELL_CAP_EXTENSION_V6","TRI_REVIEW_STATUS")
  _need(review.get("candidate_ref")==_ref(TRI_CANDIDATE_REL,candidate_raw) and review.get("owner_consent_ref")==_ref(TRI_OWNER_REL,consent_raw),"TRI_REVIEW_REFS")
  approval_id=consent["approval_source"]["call_id"]
  _need(review.get("scope_sha256")==_scope_hash(candidate["scope"]) and review.get("owner_approval_call_id")==approval_id,"TRI_REVIEW_SCOPE")
@@ -371,7 +371,7 @@ def _tri_validate_review(root,candidate_raw,candidate,consent_raw,consent):
 
 def _tri_validate_activation(root,candidate_raw,consent_raw,review_raw,review,consent):
  raw=_read(root,TRI_ACTIVATION_REL,256*1024); activation=_json(raw,"TRI_ACTIVATION_JSON")
- _need(activation.get("schema")=="readiness-cell-cap-extension-three-cell-activation-v5" and activation.get("status")=="ACTIVE_FOR_THREE_CELL_CAP_EXTENSION_V5","TRI_ACTIVATION_STATUS")
+ _need(activation.get("schema")=="readiness-cell-cap-extension-three-cell-activation-v6" and activation.get("status")=="ACTIVE_FOR_THREE_CELL_CAP_EXTENSION_V6","TRI_ACTIVATION_STATUS")
  _need(activation.get("candidate_ref")==_ref(TRI_CANDIDATE_REL,candidate_raw) and activation.get("owner_consent_ref")==_ref(TRI_OWNER_REL,consent_raw) and activation.get("root_review_ref")==_ref(TRI_REVIEW_REL,review_raw),"TRI_ACTIVATION_REFS")
  _need(activation.get("owner_approval_call_id")==consent["approval_source"]["call_id"] and activation.get("scope_sha256")==_scope_hash(json.loads(candidate_raw)["scope"]),"TRI_ACTIVATION_SCOPE")
  _need(activation.get("runtime_continuity_result_ref")==review.get("runtime_continuity",{}).get("result_ref"),"TRI_ACTIVATION_RUNTIME_REF")

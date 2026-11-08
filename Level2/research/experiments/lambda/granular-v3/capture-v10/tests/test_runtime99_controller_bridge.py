@@ -2,6 +2,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -301,9 +302,10 @@ class Runtime99BridgeTests(unittest.TestCase):
     def test_source_gate_preflight_checks_exact_staged_patch_map_and_stays_pending(self):
         gate = load_transition()
         patch_paths = sorted(gate.RUNTIME99_CONTROLLER_PATCH_PATHS | gate.RUNTIME99_TEST_PATCH_PATHS)
-        repo = next(p for p in Path(__file__).resolve().parents
-                    if (p / "config/campaign.json").is_file() and (p / "evidence/source/freeze.json").is_file())
-        current_freeze_raw = (repo / gate.CONTROLLER_SOURCE_CURRENT["freeze"]["path"]).read_bytes()
+        repo = Path(os.environ.get("EDINBURGH_TEST_SOURCE_ROOT") or next(p for p in Path(__file__).resolve().parents
+                    if (p / "config/campaign.json").is_file() and (p / "evidence/source/freeze.json").is_file())).resolve()
+        immutable_parent = repo / "Q/current-output-role-pretransition-source-bytes-v1"
+        current_freeze_raw = (immutable_parent / gate.CONTROLLER_SOURCE_CURRENT["freeze"]["path"]).read_bytes()
         current_freeze = json.loads(current_freeze_raw)
         controller_rows = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]}
                            for row in current_freeze["artifacts"]}
@@ -314,7 +316,7 @@ class Runtime99BridgeTests(unittest.TestCase):
             for rel in ("evidence/source/freeze.json", "evidence/build/manifest.json"):
                 destination = root / rel
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(repo / rel, destination)
+                shutil.copyfile(immutable_parent / rel, destination)
             staged_root = root / "bundle/staged"
             for index, rel in enumerate(patch_paths):
                 raw = ("new-source-" + str(index)).encode()

@@ -1,0 +1,29 @@
+{
+  "action_id": "51bd9a5d8fba497583a729622af2bc0b",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/prepare_and_preflight_stage_v2.py"
+  ],
+  "completed_utc_ns": 1794117528919949000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 43565875,
+  "exit_code": 1,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/source-contract-candidate-v7/prepare_and_preflight_stage_v2.py",
+      "sha256": "8c62d83de4c8725ac2c0b6d87266f7a4221c34090dff7d505a0a002f6a5a9f8e"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794117528875596000,
+  "status": "FAILED",
+  "why": "Run unpatched strict source-gate preflight on exact V7 stage and regenerate declared stage manifest"
+}
