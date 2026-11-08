@@ -2,25 +2,23 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-## Current status (2026-11-08T12:37:42.417877+00:00)
+## Current status (2026-11-08T13:39:52.840549+00:00)
 
-**ACTIVE; the full approved research phase remains incomplete.** Current native-worker readiness covers all 40 cells with no exhausted cells, and platform-readiness is complete for the current cohort. Stress recertification has 14 complete/two exhausted cells; strict expected-failure accounting preserves two platform gaps and excludes those failures from scientific samples. Calibration has 47 complete/one exhausted cell. Its refreshed platform gate now PASSED: all 261 current-cohort attempts have complete REPORT, runtime-done and environment-integrity evidence. Across historical and current records there are 526 joins, 524 joined and two missing; historical gaps remain visible and all-recorded completeness is false. [Calibration platform receipt](capture-v10/evidence/actions/c0c9d79c12684050badf86bc9247f756/terminal.json).
+**ACTIVE; full phase incomplete; new query dispatch HELD while one completed controlled-fault invocation is reconciled.** AWS STS was freshly verified for account 356764711652/user harsh. Readiness is 40/40 complete, with current-cohort platform evidence complete. Stress is 14 complete/two exhausted, with expected failures retained and platform gaps visible. Calibration is 47 complete/one exhausted; all 261 current-cohort attempts have complete platform evidence, while two historical gaps remain. Operator mapping completed successfully. These are preparation/qualification results, not completion of the full research campaign.
 
-The normal overhead command completed one additional budgeted attempt, archived and audited CLOSED. The block is PARTIAL with five completed cells, zero exhausted cells and one new attempt in that action. It is not a full overhead gate. [Receipt](capture-v10/evidence/actions/0f064d3ecf5d49e1aaadbcb9d0f20d0d/terminal.json). Normal operator mapping has been launched against accepted readiness evidence; its terminal outcome must be checked separately.
+Overhead remains partial. The full overhead action d9016c2a1db54710866f73e14a98c31a ended cleanly STOP_REQUESTED after 11 new attempts and CLOSED auditing. The stop/resume control receipts remain preserved. We prioritized the bounded controlled-fault suite before bulk overhead. Five fault outcomes are validated expected failures and excluded from benchmarks; the sixth dispatch completed but remains pending controller settlement. No invocation is being blindly retried.
 
-The exact current output W manifest c98da22f and corrected T manifest cb685465 are now installed at their fixed paths and both pass the active strict loaders, with 12 W cells and 112 T bindings. Two fresh qualified GetFunctionConfiguration readbacks passed for the published 1769/10240 MB version-1 functions, with zero function invocations. The installation preserved the pending W beforeimage, absent-T initial state, intent and per-file progress. Its original helper failed before mutation on Path handling; the one-line v2 successor succeeded. [Installation receipt](capture-v10/evidence/actions/d1bbd800a6a1404c81acfcb9d48a8ec8/terminal.json). This is metadata adoption, not auxiliary campaign admission: ordinary qualification must bind both manifests before any auxiliary dispatch.
+Pending attempt 454b63b8-3deb-42bb-9ca3-24e18dd3b7a8 is FAULT-reference_hash_mismatch-n2. Its HTTP-200 response and original worker observation are preserved. The worker intentionally changes only the effective reference identity to zero and correctly reports REFERENCE_IDENTITY_MISMATCH at reference_load. The strict application-completion observer rejected that deliberate identity mismatch before the existing fault classifier could record it. The original failure and charge remain visible.
 
-The T correction changes only a stale historical source evidence pointer to the preserved identical c0c07209 bytes, plus the derived qualification path/hash. The original candidate and failed active-loader preflight remain intact. Both active W/T loaders and altered-path/hash refusal checks passed. [Correction receipt](capture-v10/evidence/actions/91d1ab375504495db41ef76176a0db88/terminal.json).
+A narrowly scoped Q-only correction quarantines this exact controlled-fault signature as invalid timing evidence. It preserves original/actual/completion identities and completion bytes, keeps the public validator strict, and cannot make the sample benchmark eligible. Forty existing regressions and eight focused checks passed. Independent review found no blocking issue. Root review and the actual staged source preflight passed; these do not install or admit the correction. [Root review](capture-v10/Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/root-review-v1.json). Next dependencies are a full saved-response settlement preview, byte-complete successor source closure and admission, then ordinary reconciliation of this same dispatch without reinvocation.
 
-Controller source/build remain 7f4e1ae2/20d07d14, deliberately separate from the reviewed native Runtime99 source/build 99a0fdc0/2731cf75. The auxiliary operation resolver verifies their runtime99 bridge; no new native build or controller source change was made for role adoption. Current worker ZIP abb21034, helper180feaee, launcher171b69ce and layerEba remain unchanged. The completed local check passed 863 Python tests and adopted exact hosted-native evidence; it was not a fresh local native compilation.
+Canonical controller source/build remain 7f4e1ae2/20d07d14 and native source/build remain 99a0fdc0/2731cf75. The staged successor changes only application_timing and two finite source-policy bindings. No native rebuild or deployment is required by this observer-only correction. Current W and T role manifests c98da22f/cb685465 are installed and pass strict loaders, with 12 W cells and 112 T bindings; ordinary qualification must still bind them before auxiliary dispatch.
 
-Real accepted Q3 and Q6 readiness examples are archived. The Q3 walkthrough includes fetch/verification/query boundaries and native join metrics. Its identified lineitem/l_extendedprice page records SNAPPY in the same invocation's native column metadata, 44,521 compressed bytes, 44,515 uncompressed bytes, 9,194 ns codec elapsed duration and 4,416 non-null values requested/decoded. This is one page, not aggregate decompression time or CPU. No separate footer reopening was claimed. [Versioned example](capture-v10/Q/real-readiness-worked-examples-v2/real-readiness-worked-examples-v2.json).
+S3 remains the primary raw archive with bounded local cache. The dispatch free-space floor stays 51,539,607,552 bytes. Historical APFS compression and Git encoding compaction preserve logical evidence bytes and provenance. Latest remote-verified Git checkpoint is d086f96e2151675dfe47fae4969ca1d1617d6b98; subsequent maintenance, fault and candidate receipts await the next scoped checkpoint.
 
-Evidence storage remains S3-primary with bounded local cache and the unchanged 51,539,607,552-byte dispatch free-space floor. Byte-preserving historical APFS compression and independently decoded Git encoding compaction retain logical evidence and source/native identities. Current Git loose-object compaction is a separate maintenance operation; its completion and actual savings must be read from its terminal receipt, never inferred from its inventory.
+The remaining full scope includes completion of faults and overhead with platform joins, ordinary qualification, 124 auxiliary cells, discovery, schema-4 fitting and nested validation, frozen primary/query-stage models, confirmation, reserve capture without opening results, archive closure, network-disabled replay, reporting and exact resource cleanup. No granular-v3 discovery/model/confirmation result is claimed. V2 remains the completed baseline: 7.9602% handler MAPE and 28.23% query-execution MAPE. Overall completion percentage and end-to-end ETA remain unverified. Reserve stays unopened; the global ceiling remains 15,584 attempts.
 
-Latest remote-verified research checkpoint is 74dc62158fb4157243884a650783322c0eef3221; later calibration/role adoption receipts await the next checkpoint. Next: complete overhead/faults/operator mapping and ordinary qualification, bind the adopted roles, collect auxiliary and discovery, fit/select/freeze primary and query-stage models, run confirmation, capture reserve without inspecting results, verify full archive and network-disabled replay, report and perform exact scoped cleanup. V2 baseline remains 7.9602% handler MAPE and 28.23% query-execution MAPE. No granular-v3 fitted-model result, verified total completion percentage or defensible end-to-end ETA exists yet. Reserve remains unopened and the global 15,584 attempt ceiling is unchanged.
-
-<!--                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               -->
+<!--                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   -->
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Recorder investigation: offline Linux result, 2 November
@@ -137522,9 +137520,21 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 537beff7b35648df88c59934f8dcc3f9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/537beff7b35648df88c59934f8dcc3f9/terminal.json) |
 | cd1dbf637c8e4339a6920e89d15036a4 | operator-mapping | SUCCEEDED | [receipt](capture-v10/evidence/actions/cd1dbf637c8e4339a6920e89d15036a4/terminal.json) |
 | d77a074dcb0e41f4891f6731dc7ebdae | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d77a074dcb0e41f4891f6731dc7ebdae/terminal.json) |
-| d9016c2a1db54710866f73e14a98c31a | overhead | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/d9016c2a1db54710866f73e14a98c31a/started.json) |
+| d9016c2a1db54710866f73e14a98c31a | overhead | SUCCEEDED | [receipt](capture-v10/evidence/actions/d9016c2a1db54710866f73e14a98c31a/terminal.json) |
 | 0a26b47e37754c55860bfc974f6e9a26 | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0a26b47e37754c55860bfc974f6e9a26/terminal.json) |
 | 5f27cb74122c493dabf8be65bcf97fb2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f27cb74122c493dabf8be65bcf97fb2/terminal.json) |
+| fb960730d11d49d7a2610131a8248608 | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb960730d11d49d7a2610131a8248608/terminal.json) |
+| 89f7486205034b3da9412ef8cd2aa59f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/89f7486205034b3da9412ef8cd2aa59f/terminal.json) |
+| fe4643422dd24b1d8d67dfe826783345 | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe4643422dd24b1d8d67dfe826783345/terminal.json) |
+| 9c8365a3d0f9488d9170af191c06a3e5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c8365a3d0f9488d9170af191c06a3e5/terminal.json) |
+| 286e330910b04e0bbceda6d5bbfa5d41 | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/286e330910b04e0bbceda6d5bbfa5d41/terminal.json) |
+| e85a6ce9e6b04bd6bd08f9e2821c6c7b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e85a6ce9e6b04bd6bd08f9e2821c6c7b/terminal.json) |
+| 6c6ee55b564d4f688b7f91d56a84a709 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6c6ee55b564d4f688b7f91d56a84a709/terminal.json) |
+| a0711b9fe59c47abb7994c8eb10fc7c3 | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a0711b9fe59c47abb7994c8eb10fc7c3/terminal.json) |
+| 176f29e674d4408db06f9444439b4adb | maintenance-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/176f29e674d4408db06f9444439b4adb/terminal.json) |
+| 7de62cc38cd94b30a5ac6d52b1dbd0b3 | faults | SUCCEEDED | [receipt](capture-v10/evidence/actions/7de62cc38cd94b30a5ac6d52b1dbd0b3/terminal.json) |
+| 57fb817b38064633adaf73cf8c9ea68a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57fb817b38064633adaf73cf8c9ea68a/terminal.json) |
+| 2ce8a368fe9143789b49a409200b210c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2ce8a368fe9143789b49a409200b210c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -622975,7 +622985,7 @@ python3 Q/update_current_panel_after_roles_v1.py
 
 </details>
 
-<details><summary>overhead · STARTED / NO TERMINAL RECEIPT · d9016c2a1db54710866f73e14a98c31a</summary>
+<details><summary>overhead · SUCCEEDED · d9016c2a1db54710866f73e14a98c31a</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -622987,18 +622997,23 @@ python3 Q/update_current_panel_after_roles_v1.py
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-08T12:38:00.761270+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-08T12:38:00.761270+00:00 · **UTC completion:** 2026-11-08T12:53:07.048530+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "block": "overhead",
+  "new_attempts": 11,
+  "state": "STOP_REQUESTED"
+}
 ```
 
+- [Artifact: evidence/raw/overhead.jsonl](capture-v10/evidence/raw/overhead.jsonl) · SHA-256 `8cae2722f57addb9bdaa604f53fdea165b737525485ceca899d9d93fc64a5ba8`
 
-[Machine receipt](capture-v10/evidence/actions/d9016c2a1db54710866f73e14a98c31a/started.json)
+[Machine receipt](capture-v10/evidence/actions/d9016c2a1db54710866f73e14a98c31a/terminal.json)
 
 </details>
 
@@ -623053,6 +623068,339 @@ python3 Q/compiler-cache-storage-review-v1/inventory_v1.py
 
 
 [Machine receipt](capture-v10/evidence/actions/5f27cb74122c493dabf8be65bcf97fb2/terminal.json)
+
+</details>
+
+<details><summary>maintenance-command · SUCCEEDED · fb960730d11d49d7a2610131a8248608</summary>
+
+**Why:** Commit and push exact closed calibration/operator/role-adoption metadata and engineering documentation; exclude live overhead, raw traces and native payloads; verify remote branch head.
+
+**Command:**
+
+~~~sh
+python3 Q/checkpoint_role_adoption_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:40:22.324029+00:00 · **UTC completion:** 2026-11-08T12:40:31.018630+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb960730d11d49d7a2610131a8248608/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 89f7486205034b3da9412ef8cd2aa59f</summary>
+
+**Why:** Read-only scan generated target cache roots in capture-v3 through capture-v10, pruning reserve/vendor paths; no changes
+
+**Command:**
+
+~~~sh
+python3 Q/compiler-cache-storage-review-v1/sibling_target_scan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:41:16.409400+00:00 · **UTC completion:** 2026-11-08T12:41:27.866020+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/89f7486205034b3da9412ef8cd2aa59f/terminal.json)
+
+</details>
+
+<details><summary>maintenance-command · SUCCEEDED · fe4643422dd24b1d8d67dfe826783345</summary>
+
+**Why:** Prepare a non-executable schema4 model runbook template bound to the active campaign contract; no data manifests or model results read.
+
+**Command:**
+
+~~~sh
+python Q/prepare_schema4_runbook_template_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:43:34.140277+00:00 · **UTC completion:** 2026-11-08T12:43:34.163457+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fe4643422dd24b1d8d67dfe826783345/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c8365a3d0f9488d9170af191c06a3e5</summary>
+
+**Why:** Read-only inventory of historical output-role cargo-target trees and open handles; no changes
+
+**Command:**
+
+~~~sh
+python3 Q/compiler-cache-storage-review-v1/cargo_target_scan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:43:44.790380+00:00 · **UTC completion:** 2026-11-08T12:43:45.206240+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c8365a3d0f9488d9170af191c06a3e5/terminal.json)
+
+</details>
+
+<details><summary>maintenance-command · SUCCEEDED · 286e330910b04e0bbceda6d5bbfa5d41</summary>
+
+**Why:** Clarify the distinct active model frontdoor source contract versus native99 candidate and C0c controller preimage identities in the draft runbook template.
+
+**Command:**
+
+~~~sh
+python Q/prepare_schema4_runbook_template_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:44:07.993206+00:00 · **UTC completion:** 2026-11-08T12:44:08.018105+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/286e330910b04e0bbceda6d5bbfa5d41/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e85a6ce9e6b04bd6bd08f9e2821c6c7b</summary>
+
+**Why:** Read-only inventory of uncompressed historical ELF hash groups across captures v3-v10; no file mutation
+
+**Command:**
+
+~~~sh
+python3 Q/historical-binary-cow-group-compression-extra-v2/prepare_plan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:51:32.949563+00:00 · **UTC completion:** 2026-11-08T12:51:43.236003+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'Q/historical-binary-cow-group-compression-extra-v2/prepare_plan_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e85a6ce9e6b04bd6bd08f9e2821c6c7b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6c6ee55b564d4f688b7f91d56a84a709</summary>
+
+**Why:** Read-only inventory of uncompressed historical ELF hash groups across captures v3-v10; no file mutation
+
+**Command:**
+
+~~~sh
+python3 Q/historical-binary-cow-group-compression-extra-v2/prepare_plan_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:52:30.241137+00:00 · **UTC completion:** 2026-11-08T12:52:38.458659+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c6ee55b564d4f688b7f91d56a84a709/terminal.json)
+
+</details>
+
+<details><summary>maintenance-command · SUCCEEDED · a0711b9fe59c47abb7994c8eb10fc7c3</summary>
+
+**Why:** Use supported stop-after-current-attempt control to prioritize bounded fault qualification before further bulk overhead; preserve all charges and settled evidence, keep full goal active.
+
+**Command:**
+
+~~~sh
+python3 Q/request_overhead_yield_for_faults_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:52:37.633599+00:00 · **UTC completion:** 2026-11-08T12:52:37.660486+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a0711b9fe59c47abb7994c8eb10fc7c3/terminal.json)
+
+</details>
+
+<details><summary>maintenance-command · SUCCEEDED · 176f29e674d4408db06f9444439b4adb</summary>
+
+**Why:** Acknowledge supported overhead yield only after all dispatches settle and auditor closes; preserve stop/resume receipts and unchanged budgets, enable normal bounded fault qualification.
+
+**Command:**
+
+~~~sh
+python3 Q/resume_after_overhead_yield_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:54:02.072893+00:00 · **UTC completion:** 2026-11-08T12:54:02.186192+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/176f29e674d4408db06f9444439b4adb/terminal.json)
+
+</details>
+
+<details><summary>faults · SUCCEEDED · 7de62cc38cd94b30a5ac6d52b1dbd0b3</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' faults --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:54:03.260325+00:00 · **UTC completion:** 2026-11-08T12:56:20.442480+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "attempts": 1,
+  "block": "faults",
+  "expected_failures_validated": 1,
+  "scope": "Controlled faults only; does not prove actual OOM or AWS timeout behavior.",
+  "state": "EXPECTED_FAILURE_VALIDATION_INCOMPLETE"
+}
+```
+
+- [Artifact: evidence/raw/faults.jsonl](capture-v10/evidence/raw/faults.jsonl) · SHA-256 `fc9fc6601903bf1fccc7ae6910192f371e147f67508bb65b692fba3da90cb1fe`
+
+[Machine receipt](capture-v10/evidence/actions/7de62cc38cd94b30a5ac6d52b1dbd0b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57fb817b38064633adaf73cf8c9ea68a</summary>
+
+**Why:** Preserve the prior read-only scanner and create a separately versioned bounded inventory for larger duplicate ELF groups; no compression
+
+**Command:**
+
+~~~sh
+cp Q/historical-binary-cow-group-compression-extra-v2/prepare_plan_v1.py Q/historical-binary-cow-group-compression-extra-v2/prepare_plan_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:55:22.021229+00:00 · **UTC completion:** 2026-11-08T12:55:22.027815+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57fb817b38064633adaf73cf8c9ea68a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2ce8a368fe9143789b49a409200b210c</summary>
+
+**Why:** Read-only inventory of complete uncompressed ELF SHA groups with 9-64 copies; preserve all copies and no compression
+
+**Command:**
+
+~~~sh
+python3 Q/historical-binary-cow-group-compression-extra-v2/prepare_plan_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-08T12:56:05.814140+00:00 · **UTC completion:** 2026-11-08T12:56:16.783533+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2ce8a368fe9143789b49a409200b210c/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -631463,3 +631811,103 @@ Maintenance `0a26b47e37754c55860bfc974f6e9a26`: **STARTED**. Update engineering 
 Maintenance `0a26b47e37754c55860bfc974f6e9a26`: **SUCCEEDED**. Update engineering study sheet with completed calibration platform gate, installed loader-validated roles, operator mapping and actual traced SNAPPY page; keep ordinary qualification and model-result limitations explicit. [Machine receipt](capture-v10/evidence/actions/0a26b47e37754c55860bfc974f6e9a26/terminal.json).
 
 Maintenance `fb960730d11d49d7a2610131a8248608`: **STARTED**. Commit and push exact closed calibration/operator/role-adoption metadata and engineering documentation; exclude live overhead, raw traces and native payloads; verify remote branch head. [Machine receipt](capture-v10/evidence/actions/fb960730d11d49d7a2610131a8248608/started.json).
+
+Maintenance `fb960730d11d49d7a2610131a8248608`: **SUCCEEDED**. Commit and push exact closed calibration/operator/role-adoption metadata and engineering documentation; exclude live overhead, raw traces and native payloads; verify remote branch head. [Machine receipt](capture-v10/evidence/actions/fb960730d11d49d7a2610131a8248608/terminal.json).
+
+Maintenance `fe4643422dd24b1d8d67dfe826783345`: **STARTED**. Prepare a non-executable schema4 model runbook template bound to the active campaign contract; no data manifests or model results read. [Machine receipt](capture-v10/evidence/actions/fe4643422dd24b1d8d67dfe826783345/started.json).
+
+Maintenance `fe4643422dd24b1d8d67dfe826783345`: **SUCCEEDED**. Prepare a non-executable schema4 model runbook template bound to the active campaign contract; no data manifests or model results read. [Machine receipt](capture-v10/evidence/actions/fe4643422dd24b1d8d67dfe826783345/terminal.json).
+
+Maintenance `286e330910b04e0bbceda6d5bbfa5d41`: **STARTED**. Clarify the distinct active model frontdoor source contract versus native99 candidate and C0c controller preimage identities in the draft runbook template. [Machine receipt](capture-v10/evidence/actions/286e330910b04e0bbceda6d5bbfa5d41/started.json).
+
+Maintenance `286e330910b04e0bbceda6d5bbfa5d41`: **SUCCEEDED**. Clarify the distinct active model frontdoor source contract versus native99 candidate and C0c controller preimage identities in the draft runbook template. [Machine receipt](capture-v10/evidence/actions/286e330910b04e0bbceda6d5bbfa5d41/terminal.json).
+
+Maintenance `a0711b9fe59c47abb7994c8eb10fc7c3`: **STARTED**. Use supported stop-after-current-attempt control to prioritize bounded fault qualification before further bulk overhead; preserve all charges and settled evidence, keep full goal active. [Machine receipt](capture-v10/evidence/actions/a0711b9fe59c47abb7994c8eb10fc7c3/started.json).
+
+Maintenance `a0711b9fe59c47abb7994c8eb10fc7c3`: **SUCCEEDED**. Use supported stop-after-current-attempt control to prioritize bounded fault qualification before further bulk overhead; preserve all charges and settled evidence, keep full goal active. [Machine receipt](capture-v10/evidence/actions/a0711b9fe59c47abb7994c8eb10fc7c3/terminal.json).
+
+Maintenance `176f29e674d4408db06f9444439b4adb`: **STARTED**. Acknowledge supported overhead yield only after all dispatches settle and auditor closes; preserve stop/resume receipts and unchanged budgets, enable normal bounded fault qualification. [Machine receipt](capture-v10/evidence/actions/176f29e674d4408db06f9444439b4adb/started.json).
+
+Maintenance `176f29e674d4408db06f9444439b4adb`: **SUCCEEDED**. Acknowledge supported overhead yield only after all dispatches settle and auditor closes; preserve stop/resume receipts and unchanged budgets, enable normal bounded fault qualification. [Machine receipt](capture-v10/evidence/actions/176f29e674d4408db06f9444439b4adb/terminal.json).
+
+Maintenance `79cd9a3d601345028f3f96a00185b29b`: **STARTED**. Derive exact five-group/91-path historical compression successor from fully reviewed clonefile executor; normalize CAP-local paths, pin plan and full current worker/W/helper/launcher exclusions; no compression yet. [Machine receipt](capture-v10/evidence/actions/79cd9a3d601345028f3f96a00185b29b/started.json).
+
+Maintenance `79cd9a3d601345028f3f96a00185b29b`: **SUCCEEDED**. Derive exact five-group/91-path historical compression successor from fully reviewed clonefile executor; normalize CAP-local paths, pin plan and full current worker/W/helper/launcher exclusions; no compression yet. [Machine receipt](capture-v10/evidence/actions/79cd9a3d601345028f3f96a00185b29b/terminal.json).
+
+Maintenance `459baa72d4434bf19b7aa14d7d3095f7`: **STARTED**. Preflight exact 91 historical ELF paths under campaign lock, verifying complete hashes, inode/link structure, metadata, open handles and temporary-space margin; no compression or dispatch. [Machine receipt](capture-v10/evidence/actions/459baa72d4434bf19b7aa14d7d3095f7/started.json).
+
+Maintenance `459baa72d4434bf19b7aa14d7d3095f7`: **SUCCEEDED**. Preflight exact 91 historical ELF paths under campaign lock, verifying complete hashes, inode/link structure, metadata, open handles and temporary-space margin; no compression or dispatch. [Machine receipt](capture-v10/evidence/actions/459baa72d4434bf19b7aa14d7d3095f7/terminal.json).
+
+Maintenance `681a4ea2b82a4b9b96fb321b3363c706`: **STARTED**. Apply preflight-passed exact five historical ELF groups using clonefile-only compressed staging and private recovery copies; preserve all 91 path bytes and metadata, retain source/native/current artifact exclusions. [Machine receipt](capture-v10/evidence/actions/681a4ea2b82a4b9b96fb321b3363c706/started.json).
+
+Maintenance `681a4ea2b82a4b9b96fb321b3363c706`: **SUCCEEDED**. Apply preflight-passed exact five historical ELF groups using clonefile-only compressed staging and private recovery copies; preserve all 91 path bytes and metadata, retain source/native/current artifact exclusions. [Machine receipt](capture-v10/evidence/actions/681a4ea2b82a4b9b96fb321b3363c706/terminal.json).
+
+Maintenance `b404ceef094246ea8a3d0c3b29a48e90`: **STARTED**. Record exact preserved controlled-reference identity fault and recovery hold; distinguish strict benchmark rejection from missing excluded-diagnostic settlement, retain charge and prohibit reinvocation. [Machine receipt](capture-v10/evidence/actions/b404ceef094246ea8a3d0c3b29a48e90/started.json).
+
+## Controlled-fault completion-identity recovery hold
+
+Five controlled-fault outcomes have validated their intended failures and remain benchmark-ineligible. Full faults action `7e756a4c23184830a179dcb94680478e` then stopped during settlement of `FAULT-reference_hash_mismatch-n2`, attempt `454b63b8-3deb-42bb-9ca3-24e18dd3b7a8`. The Lambda response, metadata and exact worker observation are preserved; the attempt is charged and must not be reinvoked.
+
+The request, outer application-completion envelope and worker original_identities agree. The controlled fault intentionally sets only the effective reference identity to 64 zeroes and reports REFERENCE_IDENTITY_MISMATCH at reference_load. The generic completion/observation identity validator rejects that deliberate difference before the ordinary fault classifier can persist an excluded diagnostic outcome. Its strict benchmark rejection is correct. The missing behavior is durable quarantine of this expected fault's timing binding, with no model target or benchmark admission.
+
+No new query is admitted while the original dispatch remains unresolved. A narrow uninstalled observer candidate and focused regression checks are being prepared. Recovery must retain the original bytes and all other identity/timing checks, then reconcile this response without another invocation after reviewed source admission. No native rebuild, source installation, fault settlement or complete qualification is claimed here. [Exact diagnosis and original-file hashes](capture-v10/Q/controlled-fault-completion-identity-diagnosis-v1/diagnosis.json).
+
+Maintenance `b404ceef094246ea8a3d0c3b29a48e90`: **SUCCEEDED**. Record exact preserved controlled-reference identity fault and recovery hold; distinguish strict benchmark rejection from missing excluded-diagnostic settlement, retain charge and prohibit reinvocation. [Machine receipt](capture-v10/evidence/actions/b404ceef094246ea8a3d0c3b29a48e90/terminal.json).
+
+Maintenance `39c35ed804e54eff815abc8faf0bc075`: **STARTED**. Prepare an isolated, uninstalled application-timing controlled-fault quarantine source candidate and focused test plan from the saved exact failed-attempt evidence; no tests or campaign operations. [Machine receipt](capture-v10/evidence/actions/39c35ed804e54eff815abc8faf0bc075/started.json).
+
+Maintenance `39c35ed804e54eff815abc8faf0bc075`: **SUCCEEDED**. Prepare an isolated, uninstalled application-timing controlled-fault quarantine source candidate and focused test plan from the saved exact failed-attempt evidence; no tests or campaign operations. [Machine receipt](capture-v10/evidence/actions/39c35ed804e54eff815abc8faf0bc075/terminal.json).
+
+Maintenance `8a49802137f34f5a8c99ae5b0e708e18`: **STARTED**. Refresh isolated Q candidate and focused test import path after review; still no tests or campaign operations. [Machine receipt](capture-v10/evidence/actions/8a49802137f34f5a8c99ae5b0e708e18/started.json).
+
+Maintenance `8a49802137f34f5a8c99ae5b0e708e18`: **SUCCEEDED**. Refresh isolated Q candidate and focused test import path after review; still no tests or campaign operations. [Machine receipt](capture-v10/evidence/actions/8a49802137f34f5a8c99ae5b0e708e18/terminal.json).
+
+Maintenance `6b99cd975be248239a0e282d987766d5`: **STARTED**. Finalize isolated Q candidate test assertions before parent review; no tests or campaign operations. [Machine receipt](capture-v10/evidence/actions/6b99cd975be248239a0e282d987766d5/started.json).
+
+Maintenance `6b99cd975be248239a0e282d987766d5`: **SUCCEEDED**. Finalize isolated Q candidate test assertions before parent review; no tests or campaign operations. [Machine receipt](capture-v10/evidence/actions/6b99cd975be248239a0e282d987766d5/terminal.json).
+
+Maintenance `5beb130dddf64c0bbda1050588ebc894`: **STARTED**. Execute reviewed uninstalled controlled-fault quarantine candidate against exact saved-response fixtures and existing application timing regression suite, ensuring existing tests load candidate and canonical source remains unchanged; no AWS. [Machine receipt](capture-v10/evidence/actions/5beb130dddf64c0bbda1050588ebc894/started.json).
+
+Maintenance `5beb130dddf64c0bbda1050588ebc894`: **FAILED**. Execute reviewed uninstalled controlled-fault quarantine candidate against exact saved-response fixtures and existing application timing regression suite, ensuring existing tests load candidate and canonical source remains unchanged; no AWS. [Machine receipt](capture-v10/evidence/actions/5beb130dddf64c0bbda1050588ebc894/terminal.json).
+
+Maintenance `1b69f9e5ee9d456ea968bea67ea59d71`: **STARTED**. Prepare versioned uninstalled fault timing candidate with corrected frozen storage-scope fixture, strict expected-reference type, consistent string audit codes and real qualification/fault-classifier assertions; preserve failed v1 test evidence. [Machine receipt](capture-v10/evidence/actions/1b69f9e5ee9d456ea968bea67ea59d71/started.json).
+
+Maintenance `1b69f9e5ee9d456ea968bea67ea59d71`: **SUCCEEDED**. Prepare versioned uninstalled fault timing candidate with corrected frozen storage-scope fixture, strict expected-reference type, consistent string audit codes and real qualification/fault-classifier assertions; preserve failed v1 test evidence. [Machine receipt](capture-v10/evidence/actions/1b69f9e5ee9d456ea968bea67ea59d71/terminal.json).
+
+Maintenance `ad37ab4b99f3431cb69db3938432a607`: **STARTED**. Run corrected uninstalled quarantine candidate against all existing application timing regressions and saved-response focused tests, including benchmark exclusion and expected-fault classification; zero AWS calls and no active source changes. [Machine receipt](capture-v10/evidence/actions/ad37ab4b99f3431cb69db3938432a607/started.json).
+
+Maintenance `ad37ab4b99f3431cb69db3938432a607`: **SUCCEEDED**. Run corrected uninstalled quarantine candidate against all existing application timing regressions and saved-response focused tests, including benchmark exclusion and expected-fault classification; zero AWS calls and no active source changes. [Machine receipt](capture-v10/evidence/actions/ad37ab4b99f3431cb69db3938432a607/terminal.json).
+
+Maintenance `731002f1380c4e749e6dfd0684b3599e`: **STARTED**. Prepare Q-only runtime99 successor stage-v2 bound to the actual 7f4e/20d controller parent; derive source rows with existing read-only helpers and leave preflight for root review. [Machine receipt](capture-v10/evidence/actions/731002f1380c4e749e6dfd0684b3599e/started.json).
+
+Maintenance `731002f1380c4e749e6dfd0684b3599e`: **FAILED**. Prepare Q-only runtime99 successor stage-v2 bound to the actual 7f4e/20d controller parent; derive source rows with existing read-only helpers and leave preflight for root review. [Machine receipt](capture-v10/evidence/actions/731002f1380c4e749e6dfd0684b3599e/terminal.json).
+
+Maintenance `5922a69457964305821e06f9cf9a75e3`: **STARTED**. Retry Q-only runtime99 successor stage-v2 preparation using the Python interpreter after the shell lacked execute permission on the local script; no preflight, test, AWS, or query action. [Machine receipt](capture-v10/evidence/actions/5922a69457964305821e06f9cf9a75e3/started.json).
+
+Maintenance `5922a69457964305821e06f9cf9a75e3`: **FAILED**. Retry Q-only runtime99 successor stage-v2 preparation using the Python interpreter after the shell lacked execute permission on the local script; no preflight, test, AWS, or query action. [Machine receipt](capture-v10/evidence/actions/5922a69457964305821e06f9cf9a75e3/terminal.json).
+
+Maintenance `ae3f3b53a3d04296971e463968eba732`: **STARTED**. Resume Q-only stage-v2 preparation after helper-derived evidence showed 172933 is the native application_timing SHA-256 prefix (full source row retained), not its byte count; verify existing exact Q snapshots/stage before continuing. Leave preflight for root review. [Machine receipt](capture-v10/evidence/actions/ae3f3b53a3d04296971e463968eba732/started.json).
+
+Maintenance `ae3f3b53a3d04296971e463968eba732`: **FAILED**. Resume Q-only stage-v2 preparation after helper-derived evidence showed 172933 is the native application_timing SHA-256 prefix (full source row retained), not its byte count; verify existing exact Q snapshots/stage before continuing. Leave preflight for root review. [Machine receipt](capture-v10/evidence/actions/ae3f3b53a3d04296971e463968eba732/terminal.json).
+
+Maintenance `15a6146cbbc445eeacbeb33edaf6cd1b`: **STARTED**. Resume Q-only stage-v2 preparation after helper-derived evidence showed 172933 is the native application_timing SHA-256 prefix (full source row retained), not its byte count; verify exact Q snapshots/stage and leave preflight for root review. [Machine receipt](capture-v10/evidence/actions/15a6146cbbc445eeacbeb33edaf6cd1b/started.json).
+
+Maintenance `15a6146cbbc445eeacbeb33edaf6cd1b`: **SUCCEEDED**. Resume Q-only stage-v2 preparation after helper-derived evidence showed 172933 is the native application_timing SHA-256 prefix (full source row retained), not its byte count; verify exact Q snapshots/stage and leave preflight for root review. [Machine receipt](capture-v10/evidence/actions/15a6146cbbc445eeacbeb33edaf6cd1b/terminal.json).
+
+Maintenance `eea72a03506b436795a36dd02403c26a`: **STARTED**. Read-only preflight of the staged controlled-fault observer successor; no canonical changes or query admission. [Machine receipt](capture-v10/evidence/actions/eea72a03506b436795a36dd02403c26a/started.json).
+
+Maintenance `eea72a03506b436795a36dd02403c26a`: **SUCCEEDED**. Read-only preflight of the staged controlled-fault observer successor; no canonical changes or query admission. [Machine receipt](capture-v10/evidence/actions/eea72a03506b436795a36dd02403c26a/terminal.json).
+
+Maintenance `4317e15e4d344cadb5e6acfba3385adb`: **STARTED**. Root review verifies the staged observer correction and exact three-file delta; admission remains held pending integration preview and archived source closure. [Machine receipt](capture-v10/evidence/actions/4317e15e4d344cadb5e6acfba3385adb/started.json).
+
+Maintenance `4317e15e4d344cadb5e6acfba3385adb`: **SUCCEEDED**. Root review verifies the staged observer correction and exact three-file delta; admission remains held pending integration preview and archived source closure. [Machine receipt](capture-v10/evidence/actions/4317e15e4d344cadb5e6acfba3385adb/terminal.json).
+
+Maintenance `fc52a063287346b3af453d4812c673e2`: **STARTED**. Refresh canonical current panel with verified controlled-fault recovery hold and staged preflight; preserve all journal tail offsets. [Machine receipt](capture-v10/evidence/actions/fc52a063287346b3af453d4812c673e2/started.json).
+
+Maintenance `fc52a063287346b3af453d4812c673e2`: **SUCCEEDED**. Refresh canonical current panel with verified controlled-fault recovery hold and staged preflight; preserve all journal tail offsets. [Machine receipt](capture-v10/evidence/actions/fc52a063287346b3af453d4812c673e2/terminal.json).
+
+Maintenance `cd3ea28a3d93413ab5c100ffffa821ad`: **STARTED**. Update the study guide with the verified expected-fault recovery explanation and remaining full scientific scope. [Machine receipt](capture-v10/evidence/actions/cd3ea28a3d93413ab5c100ffffa821ad/started.json).
+
+Maintenance `cd3ea28a3d93413ab5c100ffffa821ad`: **SUCCEEDED**. Update the study guide with the verified expected-fault recovery explanation and remaining full scientific scope. [Machine receipt](capture-v10/evidence/actions/cd3ea28a3d93413ab5c100ffffa821ad/terminal.json).
+
+Maintenance `d3a56c75d1c946bda0cddfb1c6106321`: **STARTED**. Commit and push only the canonical journal and study-guide verified fault-recovery state; no source installation, measurement gate or raw evidence staged. [Machine receipt](capture-v10/evidence/actions/d3a56c75d1c946bda0cddfb1c6106321/started.json).
