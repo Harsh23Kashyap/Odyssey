@@ -1,0 +1,1 @@
+{"bucket":"harsh-lambda-full-v1-356764711652","cost_bound_usd":0.0005,"cost_model_usd_per_1000_list_requests":0.005,"get_put_invoke_deploy_reserve_calls":0,"max_attempts_per_request":1,"max_keys":100000,"max_pages":100,"max_saved_metadata_bytes":16777216,"operation":"s3:ListObjectsV2 only","prefix":"campaigns/lambda-granular-v3-capture-r10/platform-status/"}

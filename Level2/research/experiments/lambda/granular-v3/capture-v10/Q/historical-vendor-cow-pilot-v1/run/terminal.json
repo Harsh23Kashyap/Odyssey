@@ -1,0 +1,17 @@
+{
+  "apply_performed": true,
+  "bytes": 13204988,
+  "free_bytes_after": 51540209664,
+  "free_bytes_before": 51540230144,
+  "free_bytes_delta": -20480,
+  "gid": 20,
+  "mode": 420,
+  "mtime_ns": 1793199459717424287,
+  "nlink": 1,
+  "schema": "apfs-cow-clone-pilot-terminal-v1",
+  "sha256": "5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+  "source": "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r3/vendor/registry-vendored/windows_i686_gnu-0.52.6/lib/libwindows.0.52.0.a",
+  "status": "ONE_TARGET_REPLACED_IDENTICALLY",
+  "target": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/vendor/registry-vendored/windows_i686_gnu-0.52.6/lib/libwindows.0.52.0.a",
+  "uid": 501
+}

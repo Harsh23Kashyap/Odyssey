@@ -1,0 +1,24 @@
+{
+  "status": "STARTED",
+  "utc_ns": 1794105167165021000,
+  "source_receipt_sha256": "357d664c687404bd1739f1565905bc5047013398cb74aa7a01e40098d101de4a",
+  "object": {
+    "bytes": 78237051,
+    "full_get_sha256_verified": true,
+    "local_path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/run-001-output/candidate-helper-v2-b8f75fde-64bc-4fdf-b4ef-be8381c02869.tar.gz",
+    "name": "guest-results.tar.gz",
+    "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/candidate-helper-retest-x86-v2/run-001/470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb/run-evidence/470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb/guest-results.tar.gz",
+    "sha256": "470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb",
+    "upload_status": "EXISTING_IDENTITY_RECONCILED",
+    "version_id": null
+  },
+  "forecast": {
+    "max_get_calls": 1,
+    "max_bytes": 78237051,
+    "max_sdk_attempts": 1,
+    "max_elapsed_seconds": 600,
+    "cost_upper_usd": 0.02,
+    "large_local_payload_writes": false,
+    "put_invoke_deploy_delete_reserve_calls": 0
+  }
+}

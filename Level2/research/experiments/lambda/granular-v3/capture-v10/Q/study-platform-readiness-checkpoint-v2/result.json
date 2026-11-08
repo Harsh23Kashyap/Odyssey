@@ -1,0 +1,29 @@
+{
+  "status": "STUDY_GUIDE_AND_JOURNAL_UPDATED",
+  "guide": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html",
+  "guide_prior_sha256": "cf6d125ac1a228328e6083bcfcfab420a10ba28e3b906b424363da6d9d4aace5",
+  "guide_sha256": "969e6399c4f5d496efb74454be5505c1597ea1faf64d780406d549cd7d868eb2",
+  "journal": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md",
+  "appended_entry_sha256": "3aa2201b8ecb5e42d33750d28a4dd3c5654c6d1d2795e255d144862187f4b8cc",
+  "checkpoint_id_count": 1,
+  "platform_action_ref": {
+    "path": "evidence/actions/41c6ca26a5274c67b0ee37693877a25d/terminal.json",
+    "sha256": "1353fea2d4ef5ff43346bd5196ad5389c234deefd5a19ff9de3608f8dce70513"
+  },
+  "platform_gate_ref": {
+    "path": "evidence/gates/platform-readiness.json",
+    "sha256": "193805700c91823906099817d275a73c54fcf8dfa8a99cb416cc64c0a690ca54"
+  },
+  "stress_started_ref": {
+    "path": "evidence/actions/fa03444cc6f94e298a5df88763b06283/started.json",
+    "sha256": "d36ef0855ce0f1186139b0b24737540af009d0c90c357b5f097aff1e6acbf2a6"
+  },
+  "scope": {
+    "current_cohort": 40,
+    "platform_complete": true,
+    "runtime_done_complete": true,
+    "all_recorded_platform_complete": false,
+    "historical_missing_runtime_done_count": 3,
+    "stress_status": "STARTED_NOT_PASSED"
+  }
+}

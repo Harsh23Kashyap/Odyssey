@@ -1,0 +1,6 @@
+{
+  "status": "FAILED_LOCAL_COPY_RETAINED",
+  "error_type": "AttributeError",
+  "error": "'HTTPResponse' object has no attribute 'iter_chunks'",
+  "elapsed_ns": 1107099708
+}

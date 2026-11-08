@@ -1,0 +1,23 @@
+{
+  "status": "REMOTE_BYTES_VERIFIED_UNIQUE_LOCAL_DIAGNOSTIC_RETAINED",
+  "reason": "Some guest-result members exist locally only inside this bundle. The S3-primary approval does not clearly authorize unlinking this historical diagnostic file, and its historical-deletion flag remains false.",
+  "proof": {
+    "path": "Q/candidate-diagnostic-remote-verification-v3/terminal.json",
+    "sha256": "5e7086dd8d69bbce4125ed813913f353413b8c1fbc738b9046c6d183242bfacc"
+  },
+  "approval": {
+    "path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+    "sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569"
+  },
+  "probe_actions": [
+    "bbb77e54796a4e44a0b11b6084979ad2",
+    "86568e4323c34c0fa270066f85425fdc",
+    "e524c10d58704954aad4ca9bcd8ab858"
+  ],
+  "get_calls_across_probes": 3,
+  "full_successful_get_bytes": 78237051,
+  "transported_bytes_upper_bound_across_probes": 234711153,
+  "cost_forecast_upper_usd_across_probes": 0.06,
+  "local_bytes_removed": 0,
+  "aws_put_invoke_deploy_delete_reserve_calls": 0
+}

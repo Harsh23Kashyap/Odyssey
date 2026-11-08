@@ -1,0 +1,25 @@
+{
+  "aws_calls_this_correction": 0,
+  "basis": {
+    "complete_status_key_count": 3469,
+    "current_global_count_reported_by_root": 5578,
+    "max_distinct_total_if_raw_and_status_keys_are_all_unique": 5527,
+    "old_global_object_count": 4905,
+    "old_snapshot_remaining_status_keys_upper_by_key": 622,
+    "raw_objects_already_listed": 2058,
+    "remaining_from_current_global_count": 0,
+    "status_objects_already_downloaded_estimate": 2847
+  },
+  "interpretation": "At the old 4,905 global-object snapshot, 2,847 (4,905 - 2,058) is the estimated status-object count already downloaded; against 3,469 complete status keys, the simple upper-by-key remainder is 622. This assumes a one-to-one distinct mapping and is not exact GET cardinality. The later 5,578 global count includes other prefixes and is not a current platform-status count. Raw/status overlap, hash deduplication, other raw batches, and auxiliary prefixes are unknown. No remaining-GET count or stage ETA is established.",
+  "listing_action_terminal_ref": {
+    "path": "evidence/actions/b20767b6145540c79f44db9e981d4b29/terminal.json",
+    "sha256": "3b826e56e8df3216b055258b7037a06c6e955c440d6c6975402765192838f2e1"
+  },
+  "listing_terminal_ref": {
+    "path": "Q/platform-status-prefix-list-v1/run-5b364b21ec5b4e2c8be4544afa55cd27/terminal.json",
+    "sha256": "d2763c72cb04c1617e3476929e40cdbdb4af48d61ee223cfd1cff85560e70d71"
+  },
+  "schema": "platform-status-stage-count-correction-v1",
+  "status": "CORRECTED_ESTIMATE_NO_NEW_CLOUD_CALLS",
+  "supersedes": "The earlier message incorrectly treated 4905 minus 2058 as remaining objects; that difference is the estimated status objects already downloaded."
+}

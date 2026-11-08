@@ -1,0 +1,34 @@
+{
+  "status": "EXACT_DIAGNOSTIC_BUNDLE_FULL_GET_VERIFIED_LOCAL_COPY_RETAINED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/candidate-helper-retest-x86-v2/run-001/470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb/run-evidence/470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb/guest-results.tar.gz",
+  "bytes": 78237051,
+  "sha256": "470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb",
+  "etag": "\"ef9a3feb08a6f1474331bdcc9b043f2f\"",
+  "version_id": null,
+  "request_id": "WWMKNPEQDBG9R2DV",
+  "http_status": 200,
+  "full_get_sha256_verified": true,
+  "elapsed_ns": 426753174042,
+  "local_path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/run-001-output/candidate-helper-v2-b8f75fde-64bc-4fdf-b4ef-be8381c02869.tar.gz",
+  "local_copy_removed": false,
+  "classification": "PRESERVED_FAILURE_DIAGNOSTIC_NOT_QUALIFICATION_NOT_ADMISSION",
+  "local_preimage": {
+    "device": 16777231,
+    "inode": 115702221,
+    "bytes": 78237051,
+    "mtime_ns": 1792526493959783753,
+    "mode": 384,
+    "uid": 501,
+    "gid": 20
+  },
+  "restore": "GET the exact key with IfMatch etag; verify bytes and SHA before atomic restoration at local_path.",
+  "aws_calls": {
+    "get": 1,
+    "put": 0,
+    "invoke": 0,
+    "deploy": 0,
+    "delete": 0,
+    "reserve": 0
+  }
+}

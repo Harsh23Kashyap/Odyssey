@@ -612716,3 +612716,50 @@ Maintenance `e25cd4f3b8fd4f7f866d8e5d43c76b82`: **STARTED**. Update the W18 engi
 Maintenance `e25cd4f3b8fd4f7f866d8e5d43c76b82`: **SUCCEEDED**. Update the W18 engineering-study checkpoint with the completed calibration receipt and accurately describe the one exhausted cell and still-active qualification sequence. [Machine receipt](capture-v10/evidence/actions/e25cd4f3b8fd4f7f866d8e5d43c76b82/terminal.json).
 
 Maintenance `95374732566740bbb1305acc1b0e1bf8`: **STARTED**. Push the independently verified calibration conditioning explanation and current engineering study checkpoint with actual success and failed-preflight receipts [Machine receipt](capture-v10/evidence/actions/95374732566740bbb1305acc1b0e1bf8/started.json).
+
+Maintenance `95374732566740bbb1305acc1b0e1bf8`: **SUCCEEDED**. Push the independently verified calibration conditioning explanation and current engineering study checkpoint with actual success and failed-preflight receipts [Machine receipt](capture-v10/evidence/actions/95374732566740bbb1305acc1b0e1bf8/terminal.json).
+
+Maintenance `b20767b6145540c79f44db9e981d4b29`: **STARTED**. Bounded read-only ListObjectsV2 inventory of the current campaign platform-status prefix, capped at 100 requests, 100,000 keys, 16 MiB metadata, and USD 0.001; no object reads or campaign actions. [Machine receipt](capture-v10/evidence/actions/b20767b6145540c79f44db9e981d4b29/started.json).
+
+Maintenance `b20767b6145540c79f44db9e981d4b29`: **SUCCEEDED**. Bounded read-only ListObjectsV2 inventory of the current campaign platform-status prefix, capped at 100 requests, 100,000 keys, 16 MiB metadata, and USD 0.001; no object reads or campaign actions. [Machine receipt](capture-v10/evidence/actions/b20767b6145540c79f44db9e981d4b29/terminal.json).
+
+Maintenance `1343ece7a2474efaa490531c5a0590bc`: **STARTED**. Correct the prior reversed remaining-object estimate from saved local platform-status listing evidence; supersede estimate explicitly and make no AWS calls. [Machine receipt](capture-v10/evidence/actions/1343ece7a2474efaa490531c5a0590bc/started.json).
+
+Maintenance `1343ece7a2474efaa490531c5a0590bc`: **SUCCEEDED**. Correct the prior reversed remaining-object estimate from saved local platform-status listing evidence; supersede estimate explicitly and make no AWS calls. [Machine receipt](capture-v10/evidence/actions/1343ece7a2474efaa490531c5a0590bc/terminal.json).
+
+Maintenance `3b12ab937a8e45b28cfdabcfd5251a65`: **STARTED**. Record current-cohort platform-readiness passage and active stress-validation milestone in the study guide and append-only engineering journal, retaining the historical completeness caveat. [Machine receipt](capture-v10/evidence/actions/3b12ab937a8e45b28cfdabcfd5251a65/started.json).
+
+Maintenance `3b12ab937a8e45b28cfdabcfd5251a65`: **FAILED**. Record current-cohort platform-readiness passage and active stress-validation milestone in the study guide and append-only engineering journal, retaining the historical completeness caveat. [Machine receipt](capture-v10/evidence/actions/3b12ab937a8e45b28cfdabcfd5251a65/terminal.json).
+
+Maintenance `2745d23e052b4c558923e403dd8365bf`: **STARTED**. Record current-cohort platform-readiness passage and active stress-validation milestone in the study guide and append-only engineering journal, retaining the historical completeness caveat. [Machine receipt](capture-v10/evidence/actions/2745d23e052b4c558923e403dd8365bf/started.json).
+
+
+Platform-readiness milestone: current deployment cohort passed (40/40 current attempts have platform and runtime-done completeness); three historical attempts remain without runtime-done records and are not promoted into the current gate. Calibration remains 47 complete / 1 cap-exhausted after process-conditioning resets. The normal qualification run is now in active stress validation, not a stress pass. Reserve remains unopened. Evidence: [platform gate](capture-v10/evidence/gates/platform-readiness.json), [platform receipt](capture-v10/evidence/actions/41c6ca26a5274c67b0ee37693877a25d/terminal.json), [stress STARTED receipt](capture-v10/evidence/actions/fa03444cc6f94e298a5df88763b06283/started.json).
+
+Maintenance `2745d23e052b4c558923e403dd8365bf`: **SUCCEEDED**. Record current-cohort platform-readiness passage and active stress-validation milestone in the study guide and append-only engineering journal, retaining the historical completeness caveat. [Machine receipt](capture-v10/evidence/actions/2745d23e052b4c558923e403dd8365bf/terminal.json).
+
+Maintenance `85966f2d545f4a158139b2f47814138c`: **STARTED**. Measure one byte-identical APFS sharing pilot on two inactive historical vendor copies while retaining every source byte and path under the unchanged storage guard [Machine receipt](capture-v10/evidence/actions/85966f2d545f4a158139b2f47814138c/started.json).
+
+Maintenance `85966f2d545f4a158139b2f47814138c`: **SUCCEEDED**. Measure one byte-identical APFS sharing pilot on two inactive historical vendor copies while retaining every source byte and path under the unchanged storage guard [Machine receipt](capture-v10/evidence/actions/85966f2d545f4a158139b2f47814138c/terminal.json).
+
+Maintenance `bbb77e54796a4e44a0b11b6084979ad2`: **STARTED**. Directly verify the existing 78 MB failed diagnostic bundle on S3 and retain exact restoration provenance without removing any local evidence [Machine receipt](capture-v10/evidence/actions/bbb77e54796a4e44a0b11b6084979ad2/started.json).
+
+Maintenance `bbb77e54796a4e44a0b11b6084979ad2`: **FAILED**. Directly verify the existing 78 MB failed diagnostic bundle on S3 and retain exact restoration provenance without removing any local evidence [Machine receipt](capture-v10/evidence/actions/bbb77e54796a4e44a0b11b6084979ad2/terminal.json).
+
+Maintenance `86568e4323c34c0fa270066f85425fdc`: **STARTED**. Verify the existing diagnostic bundle with bounded read chunks supported by the configured CRT response body; retain the failed first probe and every local byte [Machine receipt](capture-v10/evidence/actions/86568e4323c34c0fa270066f85425fdc/started.json).
+
+Maintenance `86568e4323c34c0fa270066f85425fdc`: **FAILED**. Verify the existing diagnostic bundle with bounded read chunks supported by the configured CRT response body; retain the failed first probe and every local byte [Machine receipt](capture-v10/evidence/actions/86568e4323c34c0fa270066f85425fdc/terminal.json).
+
+Maintenance `e524c10d58704954aad4ca9bcd8ab858`: **STARTED**. Complete the fixed-size read-only diagnostic archive verification under a 600-second bound with progress receipts; preserve both prior probe failures and all local evidence [Machine receipt](capture-v10/evidence/actions/e524c10d58704954aad4ca9bcd8ab858/started.json).
+
+Maintenance `e524c10d58704954aad4ca9bcd8ab858`: **SUCCEEDED**. Complete the fixed-size read-only diagnostic archive verification under a 600-second bound with progress receipts; preserve both prior probe failures and all local evidence [Machine receipt](capture-v10/evidence/actions/e524c10d58704954aad4ca9bcd8ab858/terminal.json).
+
+Maintenance `bfd2a0b9361049ef9196b2c19d79c1b1`: **STARTED**. Record the verified remote diagnostic bytes, actual failed probes, bounded usage and retention of the unique local guest-result bundle [Machine receipt](capture-v10/evidence/actions/bfd2a0b9361049ef9196b2c19d79c1b1/started.json).
+
+### Diagnostic archive verified; unique local guest results retained
+
+The 78,237,051-byte failed x86 candidate-v2 diagnostic bundle was freshly read in full from its existing S3 key. Its SHA-256 matched `470cb2f7cf815fa2b0e126e28e596adfa8572ee741897e0ccfde906fe4dd7dcb`; exact ETag and restoration provenance are retained. The first probe failed on a response-body API mismatch and the second reached its 120-second time bound; both failures remain visible. The corrected bounded probe completed in approximately 427 seconds without large local payload writes. Some guest members are not unpacked locally, so this is not a redundant-copy release. The local bundle is retained under the existing historical-deletion restriction. The failed diagnostic remains failed and does not establish qualification. Three read-only GET probes were charged to usage, with a combined forecast upper bound of $0.06; no PUT, invocation, deployment, deletion or reserve access occurred. [Decision and exact proof](capture-v10/Q/diagnostic-archive-retention-decision-v1/decision.json).
+
+Maintenance `bfd2a0b9361049ef9196b2c19d79c1b1`: **SUCCEEDED**. Record the verified remote diagnostic bytes, actual failed probes, bounded usage and retention of the unique local guest-result bundle [Machine receipt](capture-v10/evidence/actions/bfd2a0b9361049ef9196b2c19d79c1b1/terminal.json).
+
+Maintenance `29736e03f3f64b5cada485b0fb906676`: **STARTED**. Push verified platform-readiness and stress gates, study/journal updates, and bounded diagnostic verification failures and retention decisions without raw payloads [Machine receipt](capture-v10/evidence/actions/29736e03f3f64b5cada485b0fb906676/started.json).

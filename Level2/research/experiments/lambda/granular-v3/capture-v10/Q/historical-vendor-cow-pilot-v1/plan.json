@@ -1,0 +1,52 @@
+{
+  "apply_performed": false,
+  "groups": [
+    {
+      "bytes_each": 13204988,
+      "sha256": "5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+      "source": {
+        "bytes": 13204988,
+        "device": 16777231,
+        "gid": 20,
+        "inode": 127489338,
+        "mode": 420,
+        "mtime_ns": 1793199459717424287,
+        "nlink": 1,
+        "path": "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r3/vendor/registry-vendored/windows_i686_gnu-0.52.6/lib/libwindows.0.52.0.a",
+        "sha256": "5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+        "uid": 501,
+        "xattrs": [
+          {
+            "bytes": 11,
+            "name": "com.apple.provenance",
+            "sha256": "895b018ed40ab420e5bf0744acb16d8d8b73691269257dae7f1da3ae3bf9a389"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "bytes": 13204988,
+          "device": 16777231,
+          "gid": 20,
+          "inode": 127730803,
+          "mode": 420,
+          "mtime_ns": 1793199459717424287,
+          "nlink": 1,
+          "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/vendor/registry-vendored/windows_i686_gnu-0.52.6/lib/libwindows.0.52.0.a",
+          "sha256": "5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+          "uid": 501,
+          "xattrs": [
+            {
+              "bytes": 11,
+              "name": "com.apple.provenance",
+              "sha256": "895b018ed40ab420e5bf0744acb16d8d8b73691269257dae7f1da3ae3bf9a389"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "apfs-cow-clone-plan-v1",
+  "scope": "One inactive exact vendor duplicate; both paths, data and file metadata retained. No current source/native/toolchain, CAS, trace or catalog target is replaced.",
+  "status": "READ_ONLY_PLAN_ONLY_NOT_APPLIED"
+}
