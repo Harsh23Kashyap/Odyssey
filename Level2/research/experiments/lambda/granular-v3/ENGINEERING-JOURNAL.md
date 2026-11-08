@@ -2,23 +2,23 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-## Current status (2026-11-08T13:39:52.840549+00:00)
+## Current status (2026-11-08T15:46:53.972199+00:00)
 
-**ACTIVE; full phase incomplete; new query dispatch HELD while one completed controlled-fault invocation is reconciled.** AWS STS was freshly verified for account 356764711652/user harsh. Readiness is 40/40 complete, with current-cohort platform evidence complete. Stress is 14 complete/two exhausted, with expected failures retained and platform gaps visible. Calibration is 47 complete/one exhausted; all 261 current-cohort attempts have complete platform evidence, while two historical gaps remain. Operator mapping completed successfully. These are preparation/qualification results, not completion of the full research campaign.
+**ACTIVE; full phase incomplete. New Lambda query dispatch is HELD until source/archive admission and settlement of one completed fault invocation.** AWS STS was verified on 8 November for account 356764711652, IAM user harsh.
 
-Overhead remains partial. The full overhead action d9016c2a1db54710866f73e14a98c31a ended cleanly STOP_REQUESTED after 11 new attempts and CLOSED auditing. The stop/resume control receipts remain preserved. We prioritized the bounded controlled-fault suite before bulk overhead. Five fault outcomes are validated expected failures and excluded from benchmarks; the sixth dispatch completed but remains pending controller settlement. No invocation is being blindly retried.
+The current stage10 controller correction is installed for validation. Its complete 874-test regression suite passed with zero failures, errors or skips. All 31 staged source paths were hash-verified before and after tests. Strict source-transition validation passed; the exact prefreeze source plan was replayed and reviewed. These checks do not grant campaign admission. The normal verify-local command is the next gate. Earlier stage9 failure HOSTED_ADOPTION_IMPLEMENTATION_CHANGED was preserved; stage10 updates the exact helper pin without bypassing that check.
 
-Pending attempt 454b63b8-3deb-42bb-9ca3-24e18dd3b7a8 is FAULT-reference_hash_mismatch-n2. Its HTTP-200 response and original worker observation are preserved. The worker intentionally changes only the effective reference identity to zero and correctly reports REFERENCE_IDENTITY_MISMATCH at reference_load. The strict application-completion observer rejected that deliberate identity mismatch before the existing fault classifier could record it. The original failure and charge remain visible.
+The controlled-fault correction preserves the strict public completion validator. It quarantines only the exact reference_hash_mismatch failure signature, excludes its timing from models, and requires verified saved completion and trace bytes. A read-only saved-response preview passed, including rejection of the normal remote-auditor route for this intentional mismatch. Pending completed attempt 454b63b8-3deb-42bb-9ca3-24e18dd3b7a8 remains charged and unsettled. It must be reconciled through the ordinary controller after source/build/archive validation; it must not be reinvoked.
 
-A narrowly scoped Q-only correction quarantines this exact controlled-fault signature as invalid timing evidence. It preserves original/actual/completion identities and completion bytes, keeps the public validator strict, and cannot make the sample benchmark eligible. Forty existing regressions and eight focused checks passed. Independent review found no blocking issue. Root review and the actual staged source preflight passed; these do not install or admit the correction. [Root review](capture-v10/Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/root-review-v1.json). Next dependencies are a full saved-response settlement preview, byte-complete successor source closure and admission, then ordinary reconciliation of this same dispatch without reinvocation.
+Readiness is 40/40 complete. Stress has 14 complete and two exhausted cells; calibration has 47 complete and one exhausted. Current calibration platform capture is complete for 261 attempts, with two historical gaps retained. Operator mapping passed. Overhead remains partial. Faults have six dispatches and five settled expected failures. Auxiliary W/T manifests are installed; their 12 W and 112 T cells still require campaign qualification and execution. These are qualification milestones, not a percentage of the whole research project.
 
-Canonical controller source/build remain 7f4e1ae2/20d07d14 and native source/build remain 99a0fdc0/2731cf75. The staged successor changes only application_timing and two finite source-policy bindings. No native rebuild or deployment is required by this observer-only correction. Current W and T role manifests c98da22f/cb685465 are installed and pass strict loaders, with 12 W cells and 112 T bindings; ordinary qualification must still bind them before auxiliary dispatch.
+Normal verify-local passed; source is frozen as e5c85564. The native-preserving controller build-metadata rekey is published as 949dd23a, with prior manifest 20d07d14 preserved. Native worker source/build remain 99a0fdc0/2731cf75; no native artifact changed. Source archive/bridge closure remains incomplete, and campaign admission is false. Whole-process helper RLIMIT_AS and approved total telemetry allocation, producer-wait and attempt ceilings remain enforced. The global ceiling remains 15,584. The reserve remains unopened.
 
-S3 remains the primary raw archive with bounded local cache. The dispatch free-space floor stays 51,539,607,552 bytes. Historical APFS compression and Git encoding compaction preserve logical evidence bytes and provenance. Latest remote-verified Git checkpoint is d086f96e2151675dfe47fae4969ca1d1617d6b98; subsequent maintenance, fault and candidate receipts await the next scoped checkpoint.
+Remaining scope: finish fault/overhead qualification and platform joins; run the bounded auxiliary suites; discovery; schema-4 modeling and nested validation; freeze both primary and query-stage predictors; confirmation; reserve capture with integrity verification only; complete source/input/trace/log archive; network-disabled replay; reports and worked examples; exact phase-resource cleanup. S3 is the primary raw archive with bounded local cache, as approved. Dispatch free-space floor remains 51,539,607,552 bytes.
 
-The remaining full scope includes completion of faults and overhead with platform joins, ordinary qualification, 124 auxiliary cells, discovery, schema-4 fitting and nested validation, frozen primary/query-stage models, confirmation, reserve capture without opening results, archive closure, network-disabled replay, reporting and exact resource cleanup. No granular-v3 discovery/model/confirmation result is claimed. V2 remains the completed baseline: 7.9602% handler MAPE and 28.23% query-execution MAPE. Overall completion percentage and end-to-end ETA remain unverified. Reserve stays unopened; the global ceiling remains 15,584 attempts.
+V2 is the completed model baseline: 7.9602% handler MAPE, 28.23% query-execution MAPE, and 138/158 cells below 15% error. No granular-v3 discovery, fitted-model, confirmation or reserve result is claimed. Overall percent complete and end-to-end ETA remain unverified. Each maintenance and normal campaign action retains its actual STARTED and terminal receipts, including failures.
 
-<!--                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   -->
+<!--                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             -->
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Recorder investigation: offline Linux result, 2 November
@@ -631911,3 +631911,395 @@ Maintenance `cd3ea28a3d93413ab5c100ffffa821ad`: **STARTED**. Update the study gu
 Maintenance `cd3ea28a3d93413ab5c100ffffa821ad`: **SUCCEEDED**. Update the study guide with the verified expected-fault recovery explanation and remaining full scientific scope. [Machine receipt](capture-v10/evidence/actions/cd3ea28a3d93413ab5c100ffffa821ad/terminal.json).
 
 Maintenance `d3a56c75d1c946bda0cddfb1c6106321`: **STARTED**. Commit and push only the canonical journal and study-guide verified fault-recovery state; no source installation, measurement gate or raw evidence staged. [Machine receipt](capture-v10/evidence/actions/d3a56c75d1c946bda0cddfb1c6106321/started.json).
+
+Maintenance `d3a56c75d1c946bda0cddfb1c6106321`: **SUCCEEDED**. Commit and push only the canonical journal and study-guide verified fault-recovery state; no source installation, measurement gate or raw evidence staged. [Machine receipt](capture-v10/evidence/actions/d3a56c75d1c946bda0cddfb1c6106321/terminal.json).
+
+Maintenance `1066087d09ea493a823de245778f219c`: **STARTED**. Run isolated full settlement preview of the saved controlled-fault response using actual validators and bounded read-only S3; active ledger/source/gates unchanged, no Lambda invocation. [Machine receipt](capture-v10/evidence/actions/1066087d09ea493a823de245778f219c/started.json).
+
+Maintenance `1066087d09ea493a823de245778f219c`: **FAILED**. Run isolated full settlement preview of the saved controlled-fault response using actual validators and bounded read-only S3; active ledger/source/gates unchanged, no Lambda invocation. [Machine receipt](capture-v10/evidence/actions/1066087d09ea493a823de245778f219c/terminal.json).
+
+Maintenance `7a9b6a2b5c34489588e5aafaf2aa5422`: **STARTED**. Correct preview-only API metadata assumption before AWS access: bind response request ID to original worker observation, preserve actual ResponseMetadata; active source unchanged. [Machine receipt](capture-v10/evidence/actions/7a9b6a2b5c34489588e5aafaf2aa5422/started.json).
+
+Maintenance `7a9b6a2b5c34489588e5aafaf2aa5422`: **SUCCEEDED**. Correct preview-only API metadata assumption before AWS access: bind response request ID to original worker observation, preserve actual ResponseMetadata; active source unchanged. [Machine receipt](capture-v10/evidence/actions/7a9b6a2b5c34489588e5aafaf2aa5422/terminal.json).
+
+Maintenance `f50ec648c1cd47d4a4b54b7433b78e28`: **STARTED**. Review full saved-response integration preview and verify the real dispatch remains pending; record actual bounded cloud reads and unchanged active evidence. [Machine receipt](capture-v10/evidence/actions/f50ec648c1cd47d4a4b54b7433b78e28/started.json).
+
+Controlled-fault recovery integration preview **PASSED**: the saved 454b63b8 response traversed actual controller settlement, helper capture, local full trace parsing, collector audit, qualification, plan comparison and fault validation. It used 17 S3 GETs and 16 HEADs, reading 2,745,407 bytes, with no AWS writes or Lambda invocation. The isolated result is an expected injected reference-load failure and remains benchmark-ineligible. Original source/input/active-ledger hashes remained identical; the real dispatch remains pending. Preview v1 failed before cloud access because its harness assumed an absent top-level API RequestId; v2 binds the response request ID to the saved worker observation and preserves actual ResponseMetadata. Both attempts remain recorded. [Root integration review](capture-v10/Q/application-timing-controlled-fault-quarantine-v2/root-integration-review-v2.json). Next dependency: successor source closure and admission, then ordinary no-reinvoke reconciliation.
+
+Maintenance `f50ec648c1cd47d4a4b54b7433b78e28`: **SUCCEEDED**. Review full saved-response integration preview and verify the real dispatch remains pending; record actual bounded cloud reads and unchanged active evidence. [Machine receipt](capture-v10/evidence/actions/f50ec648c1cd47d4a4b54b7433b78e28/terminal.json).
+
+Maintenance `646997844a5047c79fe5255f2d05f6ac`: **STARTED**. Prepare Q-only successor source-closure authority proposal from the root-passed stage-v2 preflight and full controlled-fault preview; enumerate versioned recipe dependencies without source/build publication, AWS, installation, or admission. [Machine receipt](capture-v10/evidence/actions/646997844a5047c79fe5255f2d05f6ac/started.json).
+
+Maintenance `646997844a5047c79fe5255f2d05f6ac`: **SUCCEEDED**. Prepare Q-only successor source-closure authority proposal from the root-passed stage-v2 preflight and full controlled-fault preview; enumerate versioned recipe dependencies without source/build publication, AWS, installation, or admission. [Machine receipt](capture-v10/evidence/actions/646997844a5047c79fe5255f2d05f6ac/terminal.json).
+
+Maintenance `020bf55cf16c493d828def5ffcb049ed`: **STARTED**. Broaden validation to the canonical Python suite with only the reviewed application timing module overlaid in memory; no source installation or query dispatch. [Machine receipt](capture-v10/evidence/actions/020bf55cf16c493d828def5ffcb049ed/started.json).
+
+Maintenance `020bf55cf16c493d828def5ffcb049ed`: **FAILED**. Broaden validation to the canonical Python suite with only the reviewed application timing module overlaid in memory; no source installation or query dispatch. [Machine receipt](capture-v10/evidence/actions/020bf55cf16c493d828def5ffcb049ed/terminal.json).
+
+Maintenance `4dd3adcc578544179906c7a2042e67a2`: **STARTED**. Reproduce the two reported candidate timing full-suite failures against unchanged canonical source before preparing isolated fixture corrections. [Machine receipt](capture-v10/evidence/actions/4dd3adcc578544179906c7a2042e67a2/started.json).
+
+Maintenance `4dd3adcc578544179906c7a2042e67a2`: **FAILED**. Reproduce the two reported candidate timing full-suite failures against unchanged canonical source before preparing isolated fixture corrections. [Machine receipt](capture-v10/evidence/actions/4dd3adcc578544179906c7a2042e67a2/terminal.json).
+
+Maintenance `4b4d2717f0d54a2daa1e807d53496219`: **STARTED**. Prepare Q-only fixture-isolated corrections for two baseline test failures and run only those corrected tests against unchanged canonical modules. [Machine receipt](capture-v10/evidence/actions/4b4d2717f0d54a2daa1e807d53496219/started.json).
+
+Maintenance `4b4d2717f0d54a2daa1e807d53496219`: **FAILED**. Prepare Q-only fixture-isolated corrections for two baseline test failures and run only those corrected tests against unchanged canonical modules. [Machine receipt](capture-v10/evidence/actions/4b4d2717f0d54a2daa1e807d53496219/terminal.json).
+
+Maintenance `06568826556b4c44a2c12160fb503b48`: **STARTED**. Prepare a sealed Q-only 30-path successor stage with fresh authority and source-contract/transition proposals; run the existing read-only preflight against exact staged bytes; do not materialize canonical source, publish, deploy, query, or access reserve. [Machine receipt](capture-v10/evidence/actions/06568826556b4c44a2c12160fb503b48/started.json).
+
+Maintenance `06568826556b4c44a2c12160fb503b48`: **FAILED**. Prepare a sealed Q-only 30-path successor stage with fresh authority and source-contract/transition proposals; run the existing read-only preflight against exact staged bytes; do not materialize canonical source, publish, deploy, query, or access reserve. [Machine receipt](capture-v10/evidence/actions/06568826556b4c44a2c12160fb503b48/terminal.json).
+
+Maintenance `8987d4e37dc341f3894720d35473f530`: **STARTED**. Isolate expected-fault-accounting fixture module origin after baseline run revealed cached canonical controller; rerun corrected two-test subset. [Machine receipt](capture-v10/evidence/actions/8987d4e37dc341f3894720d35473f530/started.json).
+
+Maintenance `8987d4e37dc341f3894720d35473f530`: **FAILED**. Isolate expected-fault-accounting fixture module origin after baseline run revealed cached canonical controller; rerun corrected two-test subset. [Machine receipt](capture-v10/evidence/actions/8987d4e37dc341f3894720d35473f530/terminal.json).
+
+Maintenance `103f06dec81c4687879304ab3f639610`: **STARTED**. Retry the sealed Q-only stage-v3 source proposal after correcting staged-manifest after-row projection; the prior attempt stopped before writing successor source artifacts and changed no canonical files. [Machine receipt](capture-v10/evidence/actions/103f06dec81c4687879304ab3f639610/started.json).
+
+Maintenance `103f06dec81c4687879304ab3f639610`: **SUCCEEDED**. Retry the sealed Q-only stage-v3 source proposal after correcting staged-manifest after-row projection; the prior attempt stopped before writing successor source artifacts and changed no canonical files. [Machine receipt](capture-v10/evidence/actions/103f06dec81c4687879304ab3f639610/terminal.json).
+
+Maintenance `190dea5d834f443587ecd38bab4af90a`: **STARTED**. Correct the Q-only fixture preparer indentation and rerun the two corrected fixture tests. [Machine receipt](capture-v10/evidence/actions/190dea5d834f443587ecd38bab4af90a/started.json).
+
+Maintenance `190dea5d834f443587ecd38bab4af90a`: **SUCCEEDED**. Correct the Q-only fixture preparer indentation and rerun the two corrected fixture tests. [Machine receipt](capture-v10/evidence/actions/190dea5d834f443587ecd38bab4af90a/terminal.json).
+
+Maintenance `5e67f856f32f4e968e078359dd51c167`: **STARTED**. Remove generated Q test bytecode and confirm the corrected two-test subset remains green. [Machine receipt](capture-v10/evidence/actions/5e67f856f32f4e968e078359dd51c167/started.json).
+
+Maintenance `5e67f856f32f4e968e078359dd51c167`: **SUCCEEDED**. Remove generated Q test bytecode and confirm the corrected two-test subset remains green. [Machine receipt](capture-v10/evidence/actions/5e67f856f32f4e968e078359dd51c167/terminal.json).
+
+Maintenance `29f1241f3bd64c37aec0d9288ff1c955`: **STARTED**. Derive v2 Q-only fixture tests from reviewed v1, remove duplicate sys import, and restore sys.path plus cached pinned-loader aliases after isolated missing-ledger evaluation; rerun only the two corrected tests. [Machine receipt](capture-v10/evidence/actions/29f1241f3bd64c37aec0d9288ff1c955/started.json).
+
+Maintenance `29f1241f3bd64c37aec0d9288ff1c955`: **SUCCEEDED**. Derive v2 Q-only fixture tests from reviewed v1, remove duplicate sys import, and restore sys.path plus cached pinned-loader aliases after isolated missing-ledger evaluation; rerun only the two corrected tests. [Machine receipt](capture-v10/evidence/actions/29f1241f3bd64c37aec0d9288ff1c955/terminal.json).
+
+Maintenance `9e72c448a1484ded93ec8562503b0d38`: **STARTED**. Run complete Python regression suite with reviewed timing correction and two isolated fixture candidates; baseline failures already reproduced on unchanged canonical source. [Machine receipt](capture-v10/evidence/actions/9e72c448a1484ded93ec8562503b0d38/started.json).
+
+Maintenance `9e72c448a1484ded93ec8562503b0d38`: **SUCCEEDED**. Run complete Python regression suite with reviewed timing correction and two isolated fixture candidates; baseline failures already reproduced on unchanged canonical source. [Machine receipt](capture-v10/evidence/actions/9e72c448a1484ded93ec8562503b0d38/terminal.json).
+
+Maintenance `fbcbb42ca56646beb30d2d832969f1b4`: **STARTED**. Derive fixture correction v3 from v2, unconditionally remove temporary conventional/custom controller module entries before restoring cached originals, and rerun the two-test subset. [Machine receipt](capture-v10/evidence/actions/fbcbb42ca56646beb30d2d832969f1b4/started.json).
+
+Maintenance `fbcbb42ca56646beb30d2d832969f1b4`: **SUCCEEDED**. Derive fixture correction v3 from v2, unconditionally remove temporary conventional/custom controller module entries before restoring cached originals, and rerun the two-test subset. [Machine receipt](capture-v10/evidence/actions/fbcbb42ca56646beb30d2d832969f1b4/terminal.json).
+
+Maintenance `e9a8cccfb7a4447aa35a5c1c8ee8f4f3`: **STARTED**. Validate final fixture cleanup with the full timing-candidate regression suite; ensure temporary import state is restored and no canonical source is installed. [Machine receipt](capture-v10/evidence/actions/e9a8cccfb7a4447aa35a5c1c8ee8f4f3/started.json).
+
+Maintenance `e9a8cccfb7a4447aa35a5c1c8ee8f4f3`: **SUCCEEDED**. Validate final fixture cleanup with the full timing-candidate regression suite; ensure temporary import state is restored and no canonical source is installed. [Machine receipt](capture-v10/evidence/actions/e9a8cccfb7a4447aa35a5c1c8ee8f4f3/terminal.json).
+
+Maintenance `7ffb79bdc7524ccd9988b8b3beb6f23c`: **STARTED**. Root review final 871-test timing/fixture result, preserve baseline reproduction and state that source installation/query admission are still pending. [Machine receipt](capture-v10/evidence/actions/7ffb79bdc7524ccd9988b8b3beb6f23c/started.json).
+
+Maintenance `7ffb79bdc7524ccd9988b8b3beb6f23c`: **FAILED**. Root review final 871-test timing/fixture result, preserve baseline reproduction and state that source installation/query admission are still pending. [Machine receipt](capture-v10/evidence/actions/7ffb79bdc7524ccd9988b8b3beb6f23c/terminal.json).
+
+Maintenance `29c7ce6ad58b4755b98a96482411774a`: **STARTED**. Record root regression review with the actual FAILED baseline-reproduction receipt, rather than incorrectly requiring a successful failing-test command; no source or scientific evidence changes. [Machine receipt](capture-v10/evidence/actions/29c7ce6ad58b4755b98a96482411774a/started.json).
+
+Final timing-candidate plus isolated-fixture validation **PASSED 871/871 tests, zero failures/errors/skips** (action e9a8cccfb7a4447aa35a5c1c8ee8f4f3). The preceding full run retained two failures, both reproduced against unchanged canonical source: a direct-generation fixture selected the live runtime99 bridge, and an absent-ledger fixture used the live faults ledger. The two corrected tests use temporary roots, retain strict validation, and restore temporary Python import state. Canonical files remained unchanged. [Root regression review](capture-v10/Q/application-timing-controlled-fault-quarantine-v2/root-regression-review-v3.json). The final source stage must include these exact two test bodies and the reviewed timing correction before source closure/admission; this test result does not admit new queries.
+
+Maintenance `29c7ce6ad58b4755b98a96482411774a`: **SUCCEEDED**. Record root regression review with the actual FAILED baseline-reproduction receipt, rather than incorrectly requiring a successful failing-test command; no source or scientific evidence changes. [Machine receipt](capture-v10/evidence/actions/29c7ce6ad58b4755b98a96482411774a/terminal.json).
+
+Maintenance `7f5834837bbd4c2a8535f48b63c33ad9`: **STARTED**. Prepare final Q-only stage-v4 from root-reviewed fixture v3 bodies, add the 31st regression subject, bind fresh immutable source/bridge artifact namespaces, reseal authority, and run the read-only preflight; no canonical source install or admission. [Machine receipt](capture-v10/evidence/actions/7f5834837bbd4c2a8535f48b63c33ad9/started.json).
+
+Maintenance `7f5834837bbd4c2a8535f48b63c33ad9`: **FAILED**. Prepare final Q-only stage-v4 from root-reviewed fixture v3 bodies, add the 31st regression subject, bind fresh immutable source/bridge artifact namespaces, reseal authority, and run the read-only preflight; no canonical source install or admission. [Machine receipt](capture-v10/evidence/actions/7f5834837bbd4c2a8535f48b63c33ad9/terminal.json).
+
+Maintenance `d3e09257a239431d95c4a67daf7ae207`: **STARTED**. Retry final Q-only stage-v4 after correcting the exact stage-v3 source path literals; preserve the prior failed Q draft in its maintenance receipt, recreate only the new stage, and leave canonical source untouched. [Machine receipt](capture-v10/evidence/actions/d3e09257a239431d95c4a67daf7ae207/started.json).
+
+Maintenance `d3e09257a239431d95c4a67daf7ae207`: **SUCCEEDED**. Retry final Q-only stage-v4 after correcting the exact stage-v3 source path literals; preserve the prior failed Q draft in its maintenance receipt, recreate only the new stage, and leave canonical source untouched. [Machine receipt](capture-v10/evidence/actions/d3e09257a239431d95c4a67daf7ae207/terminal.json).
+
+Maintenance `056176d8a12d49d1956dec768270e88b`: **STARTED**. Record a Q-only closure proposal binding the final 31-path stage-v4 proof and the current V9 predecessor, with the remote archive-auditor blocker and remaining root authority steps; no source install, publication, AWS, or query action. [Machine receipt](capture-v10/evidence/actions/056176d8a12d49d1956dec768270e88b/started.json).
+
+Maintenance `056176d8a12d49d1956dec768270e88b`: **FAILED**. Record a Q-only closure proposal binding the final 31-path stage-v4 proof and the current V9 predecessor, with the remote archive-auditor blocker and remaining root authority steps; no source install, publication, AWS, or query action. [Machine receipt](capture-v10/evidence/actions/056176d8a12d49d1956dec768270e88b/terminal.json).
+
+Maintenance `68493ca8311b44d4a1e0fcd84fd2397c`: **STARTED**. Refresh the Q-only successor closure proposal with root-reviewed 871/871 fixture suite and the recovery agent’s within-31-path source chain; record stage4 as Q proof only pending the exact combined stage-v5 hashes. [Machine receipt](capture-v10/evidence/actions/68493ca8311b44d4a1e0fcd84fd2397c/started.json).
+
+Maintenance `68493ca8311b44d4a1e0fcd84fd2397c`: **FAILED**. Refresh the Q-only successor closure proposal with root-reviewed 871/871 fixture suite and the recovery agent’s within-31-path source chain; record stage4 as Q proof only pending the exact combined stage-v5 hashes. [Machine receipt](capture-v10/evidence/actions/68493ca8311b44d4a1e0fcd84fd2397c/terminal.json).
+
+Maintenance `f7a323e1f7f14f9bb9871822655c0f9e`: **STARTED**. Reproduce the selected remote audit guard on the saved injected fault without network calls, preserving strict refusal and documenting why the local preview alone did not prove remote settlement. [Machine receipt](capture-v10/evidence/actions/f7a323e1f7f14f9bb9871822655c0f9e/started.json).
+
+Additional saved-response route check: the unchanged remote manifest builder **refuses** the injected reference mismatch with WORKER_IDENTITIES_DISAGREE_WITH_DISPATCH. This is correct strict behavior. The earlier successful full settlement preview explicitly used local full-GET auditing and therefore did not prove the selected REMOTE_SESSION route. No source installation or retry occurred. The finite successor will route only the exact timing-quarantined reference fault through the existing local full-GET/parser path and preserve ordinary remote identity checks; its controller and accounting source pins must be frozen together. [Reproduction](capture-v10/Q/reference-fault-remote-audit-guard-v1/result.json).
+
+Maintenance `f7a323e1f7f14f9bb9871822655c0f9e`: **SUCCEEDED**. Reproduce the selected remote audit guard on the saved injected fault without network calls, preserving strict refusal and documenting why the local preview alone did not prove remote settlement. [Machine receipt](capture-v10/evidence/actions/f7a323e1f7f14f9bb9871822655c0f9e/terminal.json).
+
+Maintenance `acd76f22bc86450383b93c55bd75b441`: **STARTED**. Prepare exact ordinary FINAL_INVOKE_RESPONSE proof for the existing pending controlled-fault dispatch, without running reconciliation or any invocation. [Machine receipt](capture-v10/evidence/actions/acd76f22bc86450383b93c55bd75b441/started.json).
+
+Maintenance `acd76f22bc86450383b93c55bd75b441`: **SUCCEEDED**. Prepare exact ordinary FINAL_INVOKE_RESPONSE proof for the existing pending controlled-fault dispatch, without running reconciliation or any invocation. [Machine receipt](capture-v10/evidence/actions/acd76f22bc86450383b93c55bd75b441/terminal.json).
+
+Maintenance `14bd2a1b0ff24a45aa4961e94881b205`: **STARTED**. Run reviewed combined-controller saved-response preview with REMOTE_SESSION selected and a PoisonAuditor that must never be called for the exact quarantined fault; bounded S3 reads, isolated ledger, no invocation. [Machine receipt](capture-v10/evidence/actions/14bd2a1b0ff24a45aa4961e94881b205/started.json).
+
+Maintenance `fdcc2132b9f44f3ca8ac1a3df708fbb1`: **STARTED**. Derive Q-only V10 source-package recipe and offline dependency finalizer from the reviewed V9 recipe; bind 31 staged files and exact V9 predecessor, but do not create root-reviewed input manifest or execute package. [Machine receipt](capture-v10/evidence/actions/fdcc2132b9f44f3ca8ac1a3df708fbb1/started.json).
+
+Maintenance `fdcc2132b9f44f3ca8ac1a3df708fbb1`: **FAILED**. Derive Q-only V10 source-package recipe and offline dependency finalizer from the reviewed V9 recipe; bind 31 staged files and exact V9 predecessor, but do not create root-reviewed input manifest or execute package. [Machine receipt](capture-v10/evidence/actions/fdcc2132b9f44f3ca8ac1a3df708fbb1/terminal.json).
+
+Maintenance `14bd2a1b0ff24a45aa4961e94881b205`: **SUCCEEDED**. Run reviewed combined-controller saved-response preview with REMOTE_SESSION selected and a PoisonAuditor that must never be called for the exact quarantined fault; bounded S3 reads, isolated ledger, no invocation. [Machine receipt](capture-v10/evidence/actions/14bd2a1b0ff24a45aa4961e94881b205/terminal.json).
+
+Maintenance `9fd77d93ae3c4bcca4f125078a8ea0ea`: **STARTED**. Regenerate the Q-only V10 source-package recipe after correcting the derivation anchor and adding the parent-specified V10 closure output contract; do not execute package. [Machine receipt](capture-v10/evidence/actions/9fd77d93ae3c4bcca4f125078a8ea0ea/started.json).
+
+Maintenance `9fd77d93ae3c4bcca4f125078a8ea0ea`: **SUCCEEDED**. Regenerate the Q-only V10 source-package recipe after correcting the derivation anchor and adding the parent-specified V10 closure output contract; do not execute package. [Machine receipt](capture-v10/evidence/actions/9fd77d93ae3c4bcca4f125078a8ea0ea/terminal.json).
+
+Maintenance `b26b71e7efde4f39842ee98ed3fad687`: **STARTED**. Repeat successful combined-controller PoisonAuditor preview with its full config, order, dataset and saved timing inputs also included in before/after drift checks; no active ledger write or invocation. [Machine receipt](capture-v10/evidence/actions/b26b71e7efde4f39842ee98ed3fad687/started.json).
+
+Maintenance `b26b71e7efde4f39842ee98ed3fad687`: **SUCCEEDED**. Repeat successful combined-controller PoisonAuditor preview with its full config, order, dataset and saved timing inputs also included in before/after drift checks; no active ledger write or invocation. [Machine receipt](capture-v10/evidence/actions/b26b71e7efde4f39842ee98ed3fad687/terminal.json).
+
+Maintenance `4f516c5b6c81487ba6cc5666a7ec70e4`: **STARTED**. STARTED Q-only graph issuer v5 preparation using existing read-only graph issuer entry point before adding a versioned derivative script [Machine receipt](capture-v10/evidence/actions/4f516c5b6c81487ba6cc5666a7ec70e4/started.json).
+
+Maintenance `4f516c5b6c81487ba6cc5666a7ec70e4`: **SUCCEEDED**. STARTED Q-only graph issuer v5 preparation using existing read-only graph issuer entry point before adding a versioned derivative script [Machine receipt](capture-v10/evidence/actions/4f516c5b6c81487ba6cc5666a7ec70e4/terminal.json).
+
+Maintenance `29e09f5976154dad90188bb09eab70dc`: **STARTED**. Prepare Q-only graph issuer v5 derivative bound to current 7f4e/20d parent, V9 predecessor, stage-v5 source paths, V10 closure schema, and fresh bridge-v5 namespace; no execution or publication [Machine receipt](capture-v10/evidence/actions/29e09f5976154dad90188bb09eab70dc/started.json).
+
+Maintenance `29e09f5976154dad90188bb09eab70dc`: **SUCCEEDED**. Prepare Q-only graph issuer v5 derivative bound to current 7f4e/20d parent, V9 predecessor, stage-v5 source paths, V10 closure schema, and fresh bridge-v5 namespace; no execution or publication [Machine receipt](capture-v10/evidence/actions/29e09f5976154dad90188bb09eab70dc/terminal.json).
+
+Maintenance `49f3cc044bab4bd2888651c811c1f8ca`: **STARTED**. Test exact-reference-fault local-audit routing and all current-generation controller regressions, merging the already reviewed fixture isolation and using the canonical-location ROOT in the Q overlay. [Machine receipt](capture-v10/evidence/actions/49f3cc044bab4bd2888651c811c1f8ca/started.json).
+
+Maintenance `49f3cc044bab4bd2888651c811c1f8ca`: **SUCCEEDED**. Test exact-reference-fault local-audit routing and all current-generation controller regressions, merging the already reviewed fixture isolation and using the canonical-location ROOT in the Q overlay. [Machine receipt](capture-v10/evidence/actions/49f3cc044bab4bd2888651c811c1f8ca/terminal.json).
+
+Maintenance `8975d76cd6344cc19850efe741a5b62e`: **STARTED**. Root review combined expected-fault local full-GET routing, negative controller tests, unchanged remote strict guard and propagated accounting pins before sealed source installation. [Machine receipt](capture-v10/evidence/actions/8975d76cd6344cc19850efe741a5b62e/started.json).
+
+Combined reference-fault observer route **validated, not installed**. With the real active selector reporting REMOTE_SESSION, a PoisonAuditor that raises if called received zero calls: only the exact verified reference quarantine used existing local full-GET trace parsing. It performed 17 GETs/16 HEADs and read 2745407 bytes. The saved fault remained expected and benchmark-ineligible; active inputs/ledger stayed unchanged, with zero AWS writes/invocations. Twenty-two controller regressions and routing-negative checks passed. The prior timing/isolated-fixture suite passed 871 tests; the final combined installed source still needs the complete suite. Controller hash changes are propagated through both strict accounting modules and campaign. [Root combined review](capture-v10/Q/application-timing-controlled-fault-quarantine-v3/root-combined-review-v1.json). Next: final 31-subject sealed stage and nine-file recovery-only source installation, then strict source/build/archive/bridge handling and ordinary reconciliation.
+
+Maintenance `8975d76cd6344cc19850efe741a5b62e`: **SUCCEEDED**. Root review combined expected-fault local full-GET routing, negative controller tests, unchanged remote strict guard and propagated accounting pins before sealed source installation. [Machine receipt](capture-v10/evidence/actions/8975d76cd6344cc19850efe741a5b62e/terminal.json).
+
+Maintenance `5ca280746e7043b2b296c179c37ce1d1`: **STARTED**. STARTED stage-v5 sealed source and install-transaction preparation [Machine receipt](capture-v10/evidence/actions/5ca280746e7043b2b296c179c37ce1d1/started.json).
+
+Maintenance `5ca280746e7043b2b296c179c37ce1d1`: **SUCCEEDED**. STARTED stage-v5 sealed source and install-transaction preparation [Machine receipt](capture-v10/evidence/actions/5ca280746e7043b2b296c179c37ce1d1/terminal.json).
+
+Maintenance `f06fe59d691e4aaba6e23b3c025dbb71`: **STARTED**. Prepare sealed stage-v5 31-path Q source candidate and refreshed source transition proposals from exact root-reviewed combined candidate; run read-only parent preflight only [Machine receipt](capture-v10/evidence/actions/f06fe59d691e4aaba6e23b3c025dbb71/started.json).
+
+Maintenance `f06fe59d691e4aaba6e23b3c025dbb71`: **SUCCEEDED**. Prepare sealed stage-v5 31-path Q source candidate and refreshed source transition proposals from exact root-reviewed combined candidate; run read-only parent preflight only [Machine receipt](capture-v10/evidence/actions/f06fe59d691e4aaba6e23b3c025dbb71/terminal.json).
+
+Maintenance `64f44d946b1b4e0aa6f2cff223f47a20`: **STARTED**. Regenerate and syntax-check Q-only V10 recipe candidate after correcting the pinned remote ETag literal; no package preparation, network, AWS, canonical install, or campaign access. [Machine receipt](capture-v10/evidence/actions/64f44d946b1b4e0aa6f2cff223f47a20/started.json).
+
+Maintenance `64f44d946b1b4e0aa6f2cff223f47a20`: **SUCCEEDED**. Regenerate and syntax-check Q-only V10 recipe candidate after correcting the pinned remote ETag literal; no package preparation, network, AWS, canonical install, or campaign access. [Machine receipt](capture-v10/evidence/actions/64f44d946b1b4e0aa6f2cff223f47a20/terminal.json).
+
+Maintenance `09dfdff830d244a3af7745a94d62a8a4`: **STARTED**. STARTED stage-v6 source candidate preparation with separate Q draft review and absent canonical review target [Machine receipt](capture-v10/evidence/actions/09dfdff830d244a3af7745a94d62a8a4/started.json).
+
+Maintenance `09dfdff830d244a3af7745a94d62a8a4`: **SUCCEEDED**. STARTED stage-v6 source candidate preparation with separate Q draft review and absent canonical review target [Machine receipt](capture-v10/evidence/actions/09dfdff830d244a3af7745a94d62a8a4/terminal.json).
+
+Maintenance `90086e6043cb460497a14e7f7f84b9af`: **STARTED**. Seal stage-v6 source candidate with 31 exact subjects, refreshed combined evidence provenance, fresh source and bridge namespaces, read-only preflight; review output stays a draft proposal [Machine receipt](capture-v10/evidence/actions/90086e6043cb460497a14e7f7f84b9af/started.json).
+
+Maintenance `90086e6043cb460497a14e7f7f84b9af`: **SUCCEEDED**. Seal stage-v6 source candidate with 31 exact subjects, refreshed combined evidence provenance, fresh source and bridge namespaces, read-only preflight; review output stays a draft proposal [Machine receipt](capture-v10/evidence/actions/90086e6043cb460497a14e7f7f84b9af/terminal.json).
+
+Maintenance `97c58441be5d46089bd78b00df96caee`: **STARTED**. Issue the root source-only decision for the exact sealed stage6, preserving its draft separately; native artifacts and all query admission remain unchanged. [Machine receipt](capture-v10/evidence/actions/97c58441be5d46089bd78b00df96caee/started.json).
+
+Maintenance `97c58441be5d46089bd78b00df96caee`: **SUCCEEDED**. Issue the root source-only decision for the exact sealed stage6, preserving its draft separately; native artifacts and all query admission remain unchanged. [Machine receipt](capture-v10/evidence/actions/97c58441be5d46089bd78b00df96caee/terminal.json).
+
+Maintenance `807ae77eb7604c37b8238d86c42ba8a4`: **STARTED**. Derive a Q-only V10 source-package recipe v2 with stage-manifest-parent binding and a content-pinned archived V8 native rekey verifier; no recipe/package execution, AWS, network, source install, or campaign change. [Machine receipt](capture-v10/evidence/actions/807ae77eb7604c37b8238d86c42ba8a4/started.json).
+
+Maintenance `807ae77eb7604c37b8238d86c42ba8a4`: **FAILED**. Derive a Q-only V10 source-package recipe v2 with stage-manifest-parent binding and a content-pinned archived V8 native rekey verifier; no recipe/package execution, AWS, network, source install, or campaign change. [Machine receipt](capture-v10/evidence/actions/807ae77eb7604c37b8238d86c42ba8a4/terminal.json).
+
+Maintenance `636fdc14561e4ec8a16234be058eaf4a`: **STARTED**. Derive a Q-only V10 source-package recipe v2 with stage-manifest-parent binding and a content-pinned archived V8 native rekey verifier; no recipe/package execution, AWS, network, source install, or campaign change. [Machine receipt](capture-v10/evidence/actions/636fdc14561e4ec8a16234be058eaf4a/started.json).
+
+Maintenance `636fdc14561e4ec8a16234be058eaf4a`: **SUCCEEDED**. Derive a Q-only V10 source-package recipe v2 with stage-manifest-parent binding and a content-pinned archived V8 native rekey verifier; no recipe/package execution, AWS, network, source install, or campaign change. [Machine receipt](capture-v10/evidence/actions/636fdc14561e4ec8a16234be058eaf4a/terminal.json).
+
+Maintenance `da1c1053f01e41afbeaf5c24b5dab48c`: **STARTED**. STARTED preparation of read-only strict source-transition validator that writes only a Q result after install [Machine receipt](capture-v10/evidence/actions/da1c1053f01e41afbeaf5c24b5dab48c/started.json).
+
+Maintenance `da1c1053f01e41afbeaf5c24b5dab48c`: **SUCCEEDED**. STARTED preparation of read-only strict source-transition validator that writes only a Q result after install [Machine receipt](capture-v10/evidence/actions/da1c1053f01e41afbeaf5c24b5dab48c/terminal.json).
+
+Maintenance `1a8b1506457646258dc96bcf54c9baae`: **STARTED**. Materialize the byte-identical issued root source decision at the staged gate’s fresh evidence selector; preserve Q decision and draft, admit no query. [Machine receipt](capture-v10/evidence/actions/1a8b1506457646258dc96bcf54c9baae/started.json).
+
+Maintenance `1a8b1506457646258dc96bcf54c9baae`: **SUCCEEDED**. Materialize the byte-identical issued root source decision at the staged gate’s fresh evidence selector; preserve Q decision and draft, admit no query. [Machine receipt](capture-v10/evidence/actions/1a8b1506457646258dc96bcf54c9baae/terminal.json).
+
+Maintenance `177b11b4c2944a49b159452216f88a1d`: **STARTED**. Install the nine root-reviewed stage6 observer/test files under the campaign lock with preserved beforeimages and per-file readback; local validation only, no source/build publication or query dispatch. [Machine receipt](capture-v10/evidence/actions/177b11b4c2944a49b159452216f88a1d/started.json).
+
+Maintenance `177b11b4c2944a49b159452216f88a1d`: **SUCCEEDED**. Install the nine root-reviewed stage6 observer/test files under the campaign lock with preserved beforeimages and per-file readback; local validation only, no source/build publication or query dispatch. [Machine receipt](capture-v10/evidence/actions/177b11b4c2944a49b159452216f88a1d/terminal.json).
+
+Maintenance `a1f2abd301d041cd8e6d1095cbc86b23`: **STARTED**. Execute the strict installed stage6 source/native-continuity validator after exact review selector materialization; source-only result, no deployment or query admission. [Machine receipt](capture-v10/evidence/actions/a1f2abd301d041cd8e6d1095cbc86b23/started.json).
+
+Maintenance `c60ca1f4a353468a8d42b49d1495e80b`: **STARTED**. Run the complete installed stage6 Python suite plus eight fault timing regressions, verifying all 31 frozen candidate bodies before and after; no query admission. [Machine receipt](capture-v10/evidence/actions/c60ca1f4a353468a8d42b49d1495e80b/started.json).
+
+Maintenance `a1f2abd301d041cd8e6d1095cbc86b23`: **SUCCEEDED**. Execute the strict installed stage6 source/native-continuity validator after exact review selector materialization; source-only result, no deployment or query admission. [Machine receipt](capture-v10/evidence/actions/a1f2abd301d041cd8e6d1095cbc86b23/terminal.json).
+
+Maintenance `c60ca1f4a353468a8d42b49d1495e80b`: **FAILED**. Run the complete installed stage6 Python suite plus eight fault timing regressions, verifying all 31 frozen candidate bodies before and after; no query admission. [Machine receipt](capture-v10/evidence/actions/c60ca1f4a353468a8d42b49d1495e80b/terminal.json).
+
+Maintenance `1ff70b5db2194374a271c25f8ba708c7`: **STARTED**. Probe the existing inactive cap-bootstrap configuration order with an in-memory Q-only module and unchanged owner scope, fresh absent authority selectors and exact installed bridge pin; no active source or query authority changes. [Machine receipt](capture-v10/evidence/actions/1ff70b5db2194374a271c25f8ba708c7/started.json).
+
+Maintenance `1ff70b5db2194374a271c25f8ba708c7`: **SUCCEEDED**. Probe the existing inactive cap-bootstrap configuration order with an in-memory Q-only module and unchanged owner scope, fresh absent authority selectors and exact installed bridge pin; no active source or query authority changes. [Machine receipt](capture-v10/evidence/actions/1ff70b5db2194374a271c25f8ba708c7/terminal.json).
+
+Maintenance `ebb83700b93c4d0aa2d511b4ce111bb7`: **STARTED**. Verify and explicitly record the forty conservative bootstrap caps and unchanged global ceiling; correct the prior diagnostic result’s empty cap projection without changing active policy. [Machine receipt](capture-v10/evidence/actions/ebb83700b93c4d0aa2d511b4ce111bb7/started.json).
+
+Maintenance `ebb83700b93c4d0aa2d511b4ce111bb7`: **SUCCEEDED**. Verify and explicitly record the forty conservative bootstrap caps and unchanged global ceiling; correct the prior diagnostic result’s empty cap projection without changing active policy. [Machine receipt](capture-v10/evidence/actions/ebb83700b93c4d0aa2d511b4ce111bb7/terminal.json).
+
+Maintenance `b3156242a210466ab8d78e208c2ae346`: **STARTED**. Prepare and preflight the finite stage7 cap/bridge binding successor with an immutable inactive bootstrap, separate future authority selectors, unchanged owner scope and byte-complete supplemental test inputs; no active source or query changes. [Machine receipt](capture-v10/evidence/actions/b3156242a210466ab8d78e208c2ae346/started.json).
+
+Maintenance `b3156242a210466ab8d78e208c2ae346`: **FAILED**. Prepare and preflight the finite stage7 cap/bridge binding successor with an immutable inactive bootstrap, separate future authority selectors, unchanged owner scope and byte-complete supplemental test inputs; no active source or query changes. [Machine receipt](capture-v10/evidence/actions/b3156242a210466ab8d78e208c2ae346/terminal.json).
+
+Maintenance `9b0f881693c041768ddb496daf87e8a8`: **STARTED**. Preserve the concurrently prepared Q-only source-package recipe directory while exclusively creating the stage7 source/preflight outputs; prior attempt stopped before mutation because that directory already existed. [Machine receipt](capture-v10/evidence/actions/9b0f881693c041768ddb496daf87e8a8/started.json).
+
+Maintenance `9b0f881693c041768ddb496daf87e8a8`: **SUCCEEDED**. Preserve the concurrently prepared Q-only source-package recipe directory while exclusively creating the stage7 source/preflight outputs; prior attempt stopped before mutation because that directory already existed. [Machine receipt](capture-v10/evidence/actions/9b0f881693c041768ddb496daf87e8a8/terminal.json).
+
+Maintenance `d88ac287507e406dabda9c8aa24a02d1`: **STARTED**. Validate stage7 inactive/final cap selector routing and normal conservative configuration with a read-only staged-bridge overlay; all owner scope and ceilings remain unchanged. [Machine receipt](capture-v10/evidence/actions/d88ac287507e406dabda9c8aa24a02d1/started.json).
+
+Maintenance `01db69a3837e449e8cefdc4fa36efc57`: **STARTED**. Run bounded supplemental source-closure integrity tests before preparing the V10 archive; no package execution or AWS operation. [Machine receipt](capture-v10/evidence/actions/01db69a3837e449e8cefdc4fa36efc57/started.json).
+
+Maintenance `01db69a3837e449e8cefdc4fa36efc57`: **SUCCEEDED**. Run bounded supplemental source-closure integrity tests before preparing the V10 archive; no package execution or AWS operation. [Machine receipt](capture-v10/evidence/actions/01db69a3837e449e8cefdc4fa36efc57/terminal.json).
+
+Maintenance `d88ac287507e406dabda9c8aa24a02d1`: **SUCCEEDED**. Validate stage7 inactive/final cap selector routing and normal conservative configuration with a read-only staged-bridge overlay; all owner scope and ceilings remain unchanged. [Machine receipt](capture-v10/evidence/actions/d88ac287507e406dabda9c8aa24a02d1/terminal.json).
+
+Maintenance `6831d2b9779249d5bc683034ead2c521`: **STARTED**. Issue root source-only review for stage7 after cap selector/configuration tests and independent finite review; preserve conservative bootstrap and all original owner limits, with no query admission. [Machine receipt](capture-v10/evidence/actions/6831d2b9779249d5bc683034ead2c521/started.json).
+
+Maintenance `6831d2b9779249d5bc683034ead2c521`: **SUCCEEDED**. Issue root source-only review for stage7 after cap selector/configuration tests and independent finite review; preserve conservative bootstrap and all original owner limits, with no query admission. [Machine receipt](capture-v10/evidence/actions/6831d2b9779249d5bc683034ead2c521/terminal.json).
+
+Maintenance `80a792d427924c328855cbcf4870d9f8`: **STARTED**. Materialize the exact stage7 root decision at its fresh gate selector, leaving prior stage6 decisions and proposals intact. [Machine receipt](capture-v10/evidence/actions/80a792d427924c328855cbcf4870d9f8/started.json).
+
+Maintenance `80a792d427924c328855cbcf4870d9f8`: **SUCCEEDED**. Materialize the exact stage7 root decision at its fresh gate selector, leaving prior stage6 decisions and proposals intact. [Machine receipt](capture-v10/evidence/actions/80a792d427924c328855cbcf4870d9f8/terminal.json).
+
+Maintenance `9d024d9679464d388c4cb736048a9b8d`: **STARTED**. Install the three root-reviewed stage7 cap/bridge/gate files under campaign lock, preserving stage6 beforeimages and immutable bootstrap/final separation; no attempts or admission. [Machine receipt](capture-v10/evidence/actions/9d024d9679464d388c4cb736048a9b8d/started.json).
+
+Maintenance `9d024d9679464d388c4cb736048a9b8d`: **SUCCEEDED**. Install the three root-reviewed stage7 cap/bridge/gate files under campaign lock, preserving stage6 beforeimages and immutable bootstrap/final separation; no attempts or admission. [Machine receipt](capture-v10/evidence/actions/9d024d9679464d388c4cb736048a9b8d/terminal.json).
+
+Maintenance `e1c228efd4d54092b58a2e411e0d3ede`: **STARTED**. Run the complete installed stage7 Python suite plus eight fault timing regressions under the inactive conservative bootstrap; verify all 31 staged source identities before/after. [Machine receipt](capture-v10/evidence/actions/e1c228efd4d54092b58a2e411e0d3ede/started.json).
+
+Maintenance `8f3ae9ca926a468e9492d3268d373c67`: **STARTED**. Run strict installed stage7 source/native-continuity verification with actual issued root review; source-only qualification, no metadata publication or query admission. [Machine receipt](capture-v10/evidence/actions/8f3ae9ca926a468e9492d3268d373c67/started.json).
+
+Maintenance `8f3ae9ca926a468e9492d3268d373c67`: **SUCCEEDED**. Run strict installed stage7 source/native-continuity verification with actual issued root review; source-only qualification, no metadata publication or query admission. [Machine receipt](capture-v10/evidence/actions/8f3ae9ca926a468e9492d3268d373c67/terminal.json).
+
+Maintenance `e1c228efd4d54092b58a2e411e0d3ede`: **FAILED**. Run the complete installed stage7 Python suite plus eight fault timing regressions under the inactive conservative bootstrap; verify all 31 staged source identities before/after. [Machine receipt](capture-v10/evidence/actions/e1c228efd4d54092b58a2e411e0d3ede/terminal.json).
+
+Maintenance `9cc2bc862a13426fbf95bd7db010481b`: **STARTED**. Check the one remaining installed-suite fixture using the actual current pinned fault evaluator and controller in a temporary synthetic sixteen-cell capture; preserve the archived evaluator unchanged. [Machine receipt](capture-v10/evidence/actions/9cc2bc862a13426fbf95bd7db010481b/started.json).
+
+Maintenance `9cc2bc862a13426fbf95bd7db010481b`: **FAILED**. Check the one remaining installed-suite fixture using the actual current pinned fault evaluator and controller in a temporary synthetic sixteen-cell capture; preserve the archived evaluator unchanged. [Machine receipt](capture-v10/evidence/actions/9cc2bc862a13426fbf95bd7db010481b/terminal.json).
+
+Maintenance `a7145f54bcec40359a12c8591deb5552`: **STARTED**. Validate both current-evaluator positive and mixed-cohort negative synthetic capture tests using current pinned source; prior preparation stopped because the legacy source path occurs in two cases, not one. [Machine receipt](capture-v10/evidence/actions/a7145f54bcec40359a12c8591deb5552/started.json).
+
+Maintenance `a7145f54bcec40359a12c8591deb5552`: **FAILED**. Validate both current-evaluator positive and mixed-cohort negative synthetic capture tests using current pinned source; prior preparation stopped because the legacy source path occurs in two cases, not one. [Machine receipt](capture-v10/evidence/actions/a7145f54bcec40359a12c8591deb5552/terminal.json).
+
+Maintenance `16fe0c111fdd47b2b9fe379b11ee52ad`: **STARTED**. Run the proposed current-evaluator fixture at its future canonical module location in memory so its existing producer path resolves correctly; two real validator synthetic tests, no active source write. [Machine receipt](capture-v10/evidence/actions/16fe0c111fdd47b2b9fe379b11ee52ad/started.json).
+
+Maintenance `16fe0c111fdd47b2b9fe379b11ee52ad`: **SUCCEEDED**. Run the proposed current-evaluator fixture at its future canonical module location in memory so its existing producer path resolves correctly; two real validator synthetic tests, no active source write. [Machine receipt](capture-v10/evidence/actions/16fe0c111fdd47b2b9fe379b11ee52ad/terminal.json).
+
+Maintenance `20473dd6a5d44fc1a47d7b3cd5ea154d`: **STARTED**. Prepare exact stage8 source proposals with the one remaining current-evaluator fixture correction, preserving stage7 and all cap/bootstrap safeguards; no active source changes or queries. [Machine receipt](capture-v10/evidence/actions/20473dd6a5d44fc1a47d7b3cd5ea154d/started.json).
+
+Maintenance `20473dd6a5d44fc1a47d7b3cd5ea154d`: **SUCCEEDED**. Prepare exact stage8 source proposals with the one remaining current-evaluator fixture correction, preserving stage7 and all cap/bootstrap safeguards; no active source changes or queries. [Machine receipt](capture-v10/evidence/actions/20473dd6a5d44fc1a47d7b3cd5ea154d/terminal.json).
+
+Maintenance `69d4562cbf334807a037dd855c3d684c`: **STARTED**. Confirm the final stage8 namespace retains the same conservative cap behavior and strict bootstrap/final selector routing before source-only installation. [Machine receipt](capture-v10/evidence/actions/69d4562cbf334807a037dd855c3d684c/started.json).
+
+Maintenance `69d4562cbf334807a037dd855c3d684c`: **SUCCEEDED**. Confirm the final stage8 namespace retains the same conservative cap behavior and strict bootstrap/final selector routing before source-only installation. [Machine receipt](capture-v10/evidence/actions/69d4562cbf334807a037dd855c3d684c/terminal.json).
+
+Maintenance `2f3a69ef9dde4207b3aeacbe1a6b1986`: **STARTED**. Issue the exact stage8 source-only review after the two current-evaluator synthetic tests and conservative cap checks pass; eleven finite parent deltas, four additional local files, no query admission. [Machine receipt](capture-v10/evidence/actions/2f3a69ef9dde4207b3aeacbe1a6b1986/started.json).
+
+Maintenance `2f3a69ef9dde4207b3aeacbe1a6b1986`: **SUCCEEDED**. Issue the exact stage8 source-only review after the two current-evaluator synthetic tests and conservative cap checks pass; eleven finite parent deltas, four additional local files, no query admission. [Machine receipt](capture-v10/evidence/actions/2f3a69ef9dde4207b3aeacbe1a6b1986/terminal.json).
+
+Maintenance `73ed29b545c94da39d6c2a2ab6f334dd`: **STARTED**. Materialize the byte-identical stage8 root source decision at the fresh gate selector; preserve prior decisions and all draft proposals. [Machine receipt](capture-v10/evidence/actions/73ed29b545c94da39d6c2a2ab6f334dd/started.json).
+
+Maintenance `73ed29b545c94da39d6c2a2ab6f334dd`: **SUCCEEDED**. Materialize the byte-identical stage8 root source decision at the fresh gate selector; preserve prior decisions and all draft proposals. [Machine receipt](capture-v10/evidence/actions/73ed29b545c94da39d6c2a2ab6f334dd/terminal.json).
+
+Maintenance `d6ee543bc4864bbcaeeeecbc4bd44c0d`: **STARTED**. Install the four final stage8 source/test bindings for local validation with preserved stage7 beforeimages; native worker, budgets, ledgers and query admission remain unchanged. [Machine receipt](capture-v10/evidence/actions/d6ee543bc4864bbcaeeeecbc4bd44c0d/started.json).
+
+Maintenance `d6ee543bc4864bbcaeeeecbc4bd44c0d`: **SUCCEEDED**. Install the four final stage8 source/test bindings for local validation with preserved stage7 beforeimages; native worker, budgets, ledgers and query admission remain unchanged. [Machine receipt](capture-v10/evidence/actions/d6ee543bc4864bbcaeeeecbc4bd44c0d/terminal.json).
+
+Maintenance `4a8a1d191e4e4d3cb84d2e13e9ec6f74`: **STARTED**. Verify the exact installed stage8 source transition and unchanged qualified native artifacts using the issued root decision; no campaign admission or remote call. [Machine receipt](capture-v10/evidence/actions/4a8a1d191e4e4d3cb84d2e13e9ec6f74/started.json).
+
+Maintenance `d44deadc83664d8fa405e020a3931785`: **STARTED**. Run all installed stage8 Python checks plus focused fault timing regressions after fixing the current-evaluator fixture; source identities verified before and after. [Machine receipt](capture-v10/evidence/actions/d44deadc83664d8fa405e020a3931785/started.json).
+
+Maintenance `4a8a1d191e4e4d3cb84d2e13e9ec6f74`: **SUCCEEDED**. Verify the exact installed stage8 source transition and unchanged qualified native artifacts using the issued root decision; no campaign admission or remote call. [Machine receipt](capture-v10/evidence/actions/4a8a1d191e4e4d3cb84d2e13e9ec6f74/terminal.json).
+
+Maintenance `d44deadc83664d8fa405e020a3931785`: **SUCCEEDED**. Run all installed stage8 Python checks plus focused fault timing regressions after fixing the current-evaluator fixture; source identities verified before and after. [Machine receipt](capture-v10/evidence/actions/d44deadc83664d8fa405e020a3931785/terminal.json).
+
+Maintenance `9ff55031762941fcbc8b8d7cb364cec4`: **STARTED**. Check the hosted-native adapter’s active-epoch review selector and rerun its existing strict review/live-byte regression tests against the Q candidate; no source install or test waiver. [Machine receipt](capture-v10/evidence/actions/9ff55031762941fcbc8b8d7cb364cec4/started.json).
+
+Maintenance `9ff55031762941fcbc8b8d7cb364cec4`: **SUCCEEDED**. Check the hosted-native adapter’s active-epoch review selector and rerun its existing strict review/live-byte regression tests against the Q candidate; no source install or test waiver. [Machine receipt](capture-v10/evidence/actions/9ff55031762941fcbc8b8d7cb364cec4/terminal.json).
+
+Maintenance `563f040190364c0690ac388f73045cb7`: **STARTED**. Prepare exact stage9 source proposals with epoch-derived hosted-native review selection and current-selector regressions, retaining all prior immutable stages and conservative cap safeguards. [Machine receipt](capture-v10/evidence/actions/563f040190364c0690ac388f73045cb7/started.json).
+
+Maintenance `563f040190364c0690ac388f73045cb7`: **SUCCEEDED**. Prepare exact stage9 source proposals with epoch-derived hosted-native review selection and current-selector regressions, retaining all prior immutable stages and conservative cap safeguards. [Machine receipt](capture-v10/evidence/actions/563f040190364c0690ac388f73045cb7/terminal.json).
+
+Maintenance `f0b9cf852cba4b4e96a904252928eed0`: **STARTED**. Recheck conservative bootstrap and final-authority selector routing for the final active-prefreeze stage9 namespace; no source or authority change. [Machine receipt](capture-v10/evidence/actions/f0b9cf852cba4b4e96a904252928eed0/started.json).
+
+Maintenance `f0b9cf852cba4b4e96a904252928eed0`: **SUCCEEDED**. Recheck conservative bootstrap and final-authority selector routing for the final active-prefreeze stage9 namespace; no source or authority change. [Machine receipt](capture-v10/evidence/actions/f0b9cf852cba4b4e96a904252928eed0/terminal.json).
+
+Maintenance `dc1ca9f1529f4d7a81be9367aa8499f7`: **STARTED**. Review stage9 source bytes and inactive budget bootstrap before reversible installation; no cloud dispatch. [Machine receipt](capture-v10/evidence/actions/dc1ca9f1529f4d7a81be9367aa8499f7/started.json).
+
+Maintenance `dc1ca9f1529f4d7a81be9367aa8499f7`: **FAILED**. Review stage9 source bytes and inactive budget bootstrap before reversible installation; no cloud dispatch. [Machine receipt](capture-v10/evidence/actions/dc1ca9f1529f4d7a81be9367aa8499f7/terminal.json).
+
+Maintenance `f148dbb4c7ec452baffbe339f0f289b3`: **STARTED**. Review stage9 source bytes and inactive budget bootstrap before reversible installation; no cloud dispatch. [Machine receipt](capture-v10/evidence/actions/f148dbb4c7ec452baffbe339f0f289b3/started.json).
+
+Maintenance `f148dbb4c7ec452baffbe339f0f289b3`: **FAILED**. Review stage9 source bytes and inactive budget bootstrap before reversible installation; no cloud dispatch. [Machine receipt](capture-v10/evidence/actions/f148dbb4c7ec452baffbe339f0f289b3/terminal.json).
+
+Maintenance `0319d87094594c6687d525c0c5635d53`: **STARTED**. Verify exact five stage9 source deltas, including nested hosted-adoption helper, before source-only root review. [Machine receipt](capture-v10/evidence/actions/0319d87094594c6687d525c0c5635d53/started.json).
+
+Maintenance `0319d87094594c6687d525c0c5635d53`: **SUCCEEDED**. Verify exact five stage9 source deltas, including nested hosted-adoption helper, before source-only root review. [Machine receipt](capture-v10/evidence/actions/0319d87094594c6687d525c0c5635d53/terminal.json).
+
+Maintenance `1f51049532194694bbafcdfb3e72dd7a`: **STARTED**. Materialize reviewed stage9 source decision at its exact gate selector. [Machine receipt](capture-v10/evidence/actions/1f51049532194694bbafcdfb3e72dd7a/started.json).
+
+Maintenance `1f51049532194694bbafcdfb3e72dd7a`: **SUCCEEDED**. Materialize reviewed stage9 source decision at its exact gate selector. [Machine receipt](capture-v10/evidence/actions/1f51049532194694bbafcdfb3e72dd7a/terminal.json).
+
+Maintenance `eb41dffff9974616949d99e52c7565f2`: **STARTED**. Install five reviewed stage9 source deltas with before-images and ledger invariance; no dispatch. [Machine receipt](capture-v10/evidence/actions/eb41dffff9974616949d99e52c7565f2/started.json).
+
+Maintenance `eb41dffff9974616949d99e52c7565f2`: **SUCCEEDED**. Install five reviewed stage9 source deltas with before-images and ledger invariance; no dispatch. [Machine receipt](capture-v10/evidence/actions/eb41dffff9974616949d99e52c7565f2/terminal.json).
+
+Maintenance `08745e9c019a45c9ae4773184e2c944f`: **STARTED**. Run complete installed stage9 regression suite and verify all 31 source paths before and after. [Machine receipt](capture-v10/evidence/actions/08745e9c019a45c9ae4773184e2c944f/started.json).
+
+Maintenance `3cf784ba673e4eeba5c8cff4217023df`: **STARTED**. Strictly verify installed stage9 source transition without granting campaign admission. [Machine receipt](capture-v10/evidence/actions/3cf784ba673e4eeba5c8cff4217023df/started.json).
+
+Maintenance `3cf784ba673e4eeba5c8cff4217023df`: **SUCCEEDED**. Strictly verify installed stage9 source transition without granting campaign admission. [Machine receipt](capture-v10/evidence/actions/3cf784ba673e4eeba5c8cff4217023df/terminal.json).
+
+Maintenance `9a750e17cd26415c9020f2cc4fbc78b4`: **STARTED**. Issue exact replay-verified stage9 prefreeze source-plan review without admission. [Machine receipt](capture-v10/evidence/actions/9a750e17cd26415c9020f2cc4fbc78b4/started.json).
+
+Maintenance `9a750e17cd26415c9020f2cc4fbc78b4`: **SUCCEEDED**. Issue exact replay-verified stage9 prefreeze source-plan review without admission. [Machine receipt](capture-v10/evidence/actions/9a750e17cd26415c9020f2cc4fbc78b4/terminal.json).
+
+Maintenance `08745e9c019a45c9ae4773184e2c944f`: **SUCCEEDED**. Run complete installed stage9 regression suite and verify all 31 source paths before and after. [Machine receipt](capture-v10/evidence/actions/08745e9c019a45c9ae4773184e2c944f/terminal.json).
+
+Maintenance `5ea82649e4064834b3ebf91615aa5493`: **STARTED**. Prepare exact successor source closure including the reviewed helper hash pin; no source installation or dispatch. [Machine receipt](capture-v10/evidence/actions/5ea82649e4064834b3ebf91615aa5493/started.json).
+
+Maintenance `5ea82649e4064834b3ebf91615aa5493`: **SUCCEEDED**. Prepare exact successor source closure including the reviewed helper hash pin; no source installation or dispatch. [Machine receipt](capture-v10/evidence/actions/5ea82649e4064834b3ebf91615aa5493/terminal.json).
+
+Maintenance `12cff6ccf1244de78f462d0b5addea03`: **STARTED**. Validate stage10 bootstrap budget and configuration selectors before source review. [Machine receipt](capture-v10/evidence/actions/12cff6ccf1244de78f462d0b5addea03/started.json).
+
+Maintenance `12cff6ccf1244de78f462d0b5addea03`: **SUCCEEDED**. Validate stage10 bootstrap budget and configuration selectors before source review. [Machine receipt](capture-v10/evidence/actions/12cff6ccf1244de78f462d0b5addea03/terminal.json).
+
+Maintenance `6bc0dc838a8a46faaf48dfc101bfce35`: **STARTED**. Review exact helper hash pin and finite gate/bridge/cap bindings; no query admission. [Machine receipt](capture-v10/evidence/actions/6bc0dc838a8a46faaf48dfc101bfce35/started.json).
+
+Maintenance `6bc0dc838a8a46faaf48dfc101bfce35`: **SUCCEEDED**. Review exact helper hash pin and finite gate/bridge/cap bindings; no query admission. [Machine receipt](capture-v10/evidence/actions/6bc0dc838a8a46faaf48dfc101bfce35/terminal.json).
+
+Maintenance `d83418d2604e493db040a362e4b5199f`: **STARTED**. Materialize stage10 source review at its exact gate selector. [Machine receipt](capture-v10/evidence/actions/d83418d2604e493db040a362e4b5199f/started.json).
+
+Maintenance `d83418d2604e493db040a362e4b5199f`: **SUCCEEDED**. Materialize stage10 source review at its exact gate selector. [Machine receipt](capture-v10/evidence/actions/d83418d2604e493db040a362e4b5199f/terminal.json).
+
+Maintenance `4c28e3ef22854f60bc66a0a13b817db6`: **STARTED**. Install four reviewed stage10 source deltas with before-images and unchanged attempt ledgers. [Machine receipt](capture-v10/evidence/actions/4c28e3ef22854f60bc66a0a13b817db6/started.json).
+
+Maintenance `4c28e3ef22854f60bc66a0a13b817db6`: **SUCCEEDED**. Install four reviewed stage10 source deltas with before-images and unchanged attempt ledgers. [Machine receipt](capture-v10/evidence/actions/4c28e3ef22854f60bc66a0a13b817db6/terminal.json).
+
+Maintenance `12044906d24f416fbb293a302c6e158f`: **STARTED**. Run complete stage10 installed regression suite with before/after source hashes. [Machine receipt](capture-v10/evidence/actions/12044906d24f416fbb293a302c6e158f/started.json).
+
+Maintenance `f7f2b2a502d54f6ca0d02bcda99449f6`: **STARTED**. Strict stage10 source-transition validation only. [Machine receipt](capture-v10/evidence/actions/f7f2b2a502d54f6ca0d02bcda99449f6/started.json).
+
+Maintenance `f7f2b2a502d54f6ca0d02bcda99449f6`: **SUCCEEDED**. Strict stage10 source-transition validation only. [Machine receipt](capture-v10/evidence/actions/f7f2b2a502d54f6ca0d02bcda99449f6/terminal.json).
+
+Maintenance `498af574e4e7441e81d3584a2dada632`: **STARTED**. Replay and bind exact stage10 prefreeze source plan without campaign admission. [Machine receipt](capture-v10/evidence/actions/498af574e4e7441e81d3584a2dada632/started.json).
+
+Maintenance `498af574e4e7441e81d3584a2dada632`: **SUCCEEDED**. Replay and bind exact stage10 prefreeze source plan without campaign admission. [Machine receipt](capture-v10/evidence/actions/498af574e4e7441e81d3584a2dada632/terminal.json).
+
+Maintenance `2d03dd6fa43443c3ae3ce23c4f825d81`: **STARTED**. Prepare exact publication input refs for reviewed stage10; preparation grants no publication or query authority. [Machine receipt](capture-v10/evidence/actions/2d03dd6fa43443c3ae3ce23c4f825d81/started.json).
+
+Maintenance `2d03dd6fa43443c3ae3ce23c4f825d81`: **SUCCEEDED**. Prepare exact publication input refs for reviewed stage10; preparation grants no publication or query authority. [Machine receipt](capture-v10/evidence/actions/2d03dd6fa43443c3ae3ce23c4f825d81/terminal.json).
+
+Maintenance `12044906d24f416fbb293a302c6e158f`: **SUCCEEDED**. Run complete stage10 installed regression suite with before/after source hashes. [Machine receipt](capture-v10/evidence/actions/12044906d24f416fbb293a302c6e158f/terminal.json).
+
+Maintenance `87f26150be7a4c0b928fee1889ac9211`: **STARTED**. Refresh canonical current panel from actual stage10 results, preserving journal tail offsets and incomplete campaign scope. [Machine receipt](capture-v10/evidence/actions/87f26150be7a4c0b928fee1889ac9211/started.json).
+
+Maintenance `87f26150be7a4c0b928fee1889ac9211`: **SUCCEEDED**. Refresh canonical current panel from actual stage10 results, preserving journal tail offsets and incomplete campaign scope. [Machine receipt](capture-v10/evidence/actions/87f26150be7a4c0b928fee1889ac9211/terminal.json).
+
+Maintenance `a93fcef4daa0407ba4f89b1d0e3f737f`: **STARTED**. Run focused V10 V4 supplemental/pre-freeze provenance tests as requested; isolated Q-only tests, no archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/a93fcef4daa0407ba4f89b1d0e3f737f/started.json).
+
+Maintenance `a93fcef4daa0407ba4f89b1d0e3f737f`: **SUCCEEDED**. Run focused V10 V4 supplemental/pre-freeze provenance tests as requested; isolated Q-only tests, no archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/a93fcef4daa0407ba4f89b1d0e3f737f/terminal.json).
+
+Maintenance `bcdbd50a6acd4909b06f5f850754c3b1`: **STARTED**. Verify actual frozen source equals reviewed candidate and run read-only metadata publication preflight. [Machine receipt](capture-v10/evidence/actions/bcdbd50a6acd4909b06f5f850754c3b1/started.json).
+
+Maintenance `bcdbd50a6acd4909b06f5f850754c3b1`: **SUCCEEDED**. Verify actual frozen source equals reviewed candidate and run read-only metadata publication preflight. [Machine receipt](capture-v10/evidence/actions/bcdbd50a6acd4909b06f5f850754c3b1/terminal.json).
+
+Maintenance `a1aadcafb6ba4fe8ae9dcb431b3a50d5`: **STARTED**. Root review exact metadata-only build publication after matching frozen source and strict native proofs; no deployment or query authority. [Machine receipt](capture-v10/evidence/actions/a1aadcafb6ba4fe8ae9dcb431b3a50d5/started.json).
+
+Maintenance `a1aadcafb6ba4fe8ae9dcb431b3a50d5`: **SUCCEEDED**. Root review exact metadata-only build publication after matching frozen source and strict native proofs; no deployment or query authority. [Machine receipt](capture-v10/evidence/actions/a1aadcafb6ba4fe8ae9dcb431b3a50d5/terminal.json).
+
+Maintenance `bdfa1808666b40dfbb3753729746579b`: **STARTED**. Publish reviewed native-preserving build metadata after verified source freeze, preserving prior build and all native artifact hashes; no deployment. [Machine receipt](capture-v10/evidence/actions/bdfa1808666b40dfbb3753729746579b/started.json).
+
+Maintenance `bdfa1808666b40dfbb3753729746579b`: **SUCCEEDED**. Publish reviewed native-preserving build metadata after verified source freeze, preserving prior build and all native artifact hashes; no deployment. [Machine receipt](capture-v10/evidence/actions/bdfa1808666b40dfbb3753729746579b/terminal.json).
+
+Maintenance `3a1d5133e9bc4c2483db5af5ad06ece0`: **STARTED**. Re-run focused V10 V4 supplemental/pre-freeze tests after correcting CAP depth and enforcing the uploader archive binding; no archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/3a1d5133e9bc4c2483db5af5ad06ece0/started.json).
+
+Maintenance `3a1d5133e9bc4c2483db5af5ad06ece0`: **SUCCEEDED**. Re-run focused V10 V4 supplemental/pre-freeze tests after correcting CAP depth and enforcing the uploader archive binding; no archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/3a1d5133e9bc4c2483db5af5ad06ece0/terminal.json).
+
+Maintenance `64f5833eb38a414fba10c6e278a46f9e`: **STARTED**. Update only the controlled-fault recovery study-guide section from the passed saved-response preview, stage-10 source/test receipts, normal verify-local and source-freeze terminal receipts; keep admission and archive/bridge state explicit. [Machine receipt](capture-v10/evidence/actions/64f5833eb38a414fba10c6e278a46f9e/started.json).
+
+Maintenance `64f5833eb38a414fba10c6e278a46f9e`: **SUCCEEDED**. Update only the controlled-fault recovery study-guide section from the passed saved-response preview, stage-10 source/test receipts, normal verify-local and source-freeze terminal receipts; keep admission and archive/bridge state explicit. [Machine receipt](capture-v10/evidence/actions/64f5833eb38a414fba10c6e278a46f9e/terminal.json).
+
+Maintenance `6dd858b3fcb04e6db265e79a6105f1d0`: **STARTED**. Verify V10 uploader exact bounded object plan, tamper rejection, and complete GET body limits without cloud calls. [Machine receipt](capture-v10/evidence/actions/6dd858b3fcb04e6db265e79a6105f1d0/started.json).
+
+Maintenance `6dd858b3fcb04e6db265e79a6105f1d0`: **SUCCEEDED**. Verify V10 uploader exact bounded object plan, tamper rejection, and complete GET body limits without cloud calls. [Machine receipt](capture-v10/evidence/actions/6dd858b3fcb04e6db265e79a6105f1d0/terminal.json).
+
+Maintenance `bf4966c7db91426da26559aa0d395bb5`: **STARTED**. Refresh the controlled-fault study-guide section and fixed-size current panel after verified normal local verification, source freeze, and published native-preserving build metadata; keep archive/bridge and campaign admission pending. [Machine receipt](capture-v10/evidence/actions/bf4966c7db91426da26559aa0d395bb5/started.json).
+
+Maintenance `bf4966c7db91426da26559aa0d395bb5`: **SUCCEEDED**. Refresh the controlled-fault study-guide section and fixed-size current panel after verified normal local verification, source freeze, and published native-preserving build metadata; keep archive/bridge and campaign admission pending. [Machine receipt](capture-v10/evidence/actions/bf4966c7db91426da26559aa0d395bb5/terminal.json).
+
+Maintenance `20f0bceb6caf4fbd8857aab35e570233`: **STARTED**. Checkpoint only 13 verified controller/test files and canonical journal/study guide, then normal fast-forward push and remote-head readback. [Machine receipt](capture-v10/evidence/actions/20f0bceb6caf4fbd8857aab35e570233/started.json).

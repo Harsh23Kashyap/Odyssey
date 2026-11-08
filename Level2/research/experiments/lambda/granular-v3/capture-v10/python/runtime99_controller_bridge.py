@@ -13,12 +13,12 @@ import stat
 import importlib.util
 from pathlib import Path, PurePosixPath
 
-DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v3"
-CANDIDATE_REL = DIR + "/bridge-candidate-v3.json"
-REVIEW_REL = DIR + "/root-review-v3.json"
-ACTIVATION_REL = DIR + "/activation-v3.json"
-SOURCE_TRANSITION_CANDIDATE_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-candidate-v3.json"
-SOURCE_TRANSITION_REVIEW_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1/source-transition-root-review-v3.json"
+DIR = "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/bridge-v10"
+CANDIDATE_REL = DIR + "/bridge-candidate-v10.json"
+REVIEW_REL = DIR + "/bridge-root-review-v10.json"
+ACTIVATION_REL = DIR + "/bridge-activation-v9.json"
+SOURCE_TRANSITION_CANDIDATE_REL = "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/source-transition-v10/source-transition-candidate-v10.json"
+SOURCE_TRANSITION_REVIEW_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v10/source-transition-root-review-v10.json"
 CONTINUITY_CONTRACT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json"
 CONTINUITY_RESULT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json"
 CONTINUITY_VERIFIER_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py"
@@ -72,6 +72,8 @@ ALLOWED_CONTROLLER_PATCHES = frozenset({
     "tests/test_readiness_budget_epoch_admission.py",
     "tests/test_readiness_budget_epoch_policy.py",
     "tests/test_runtime99_controller_bridge.py",
+    "python/application_timing.py",
+    "tests/test_controller_current_generation_auditor.py",
 })
 
 class Runtime99BridgeError(ValueError):

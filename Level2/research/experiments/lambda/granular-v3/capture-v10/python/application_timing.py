@@ -220,6 +220,22 @@ def _read_remote(s3, request, request_id, expected=None):
     return data, merge_reference(expected, actual)
 
 
+
+def _is_controlled_reference_identity_fault(request, observation):
+    """Match only the frozen, injected reference-hash failure signature."""
+    if request.get('block') != 'faults' or request.get('fault_case') != 'reference_hash_mismatch': return False
+    if not isinstance(request.get('cell_id'), str) or not re.fullmatch(r'FAULT-reference_hash_mismatch-n[12]', request['cell_id']): return False
+    expected=request.get('expected_identities')
+    if not isinstance(expected,dict) or not isinstance(expected.get('reference'),str) or not re.fullmatch(r'[0-9a-f]{64}',expected['reference']) or expected['reference']=='0'*64: return False
+    if not isinstance(observation,dict) or observation.get('fault_case')!='reference_hash_mismatch': return False
+    if observation.get('query_success') is not False or observation.get('correctness_success') is not False: return False
+    if observation.get('failure') != {'category':'REFERENCE_IDENTITY_MISMATCH','message':'reference hash mismatch','stage':'reference_load'}: return False
+    if observation.get('original_identities') != expected: return False
+    actual=observation.get('identities')
+    if not isinstance(actual,dict) or set(actual)!=set(expected): return False
+    wanted=copy.deepcopy(expected); wanted['reference']='0'*64
+    return actual==wanted
+
 def ingest(root, config, request, response, observation, base, s3, mirror):
     """Persist and validate original completion before an OUTCOME is committed.
 
@@ -256,7 +272,17 @@ def ingest(root, config, request, response, observation, base, s3, mirror):
     reference = _check_reference(reference, request, request_id)
     if len(raw) != reference['bytes'] or hashlib.sha256(raw).hexdigest() != reference['sha256']:
         raise ValueError('APPLICATION_COMPLETION_ORIGINAL_BYTES_CONFLICT')
-    complete = validate_completion(inline, request, observation)
+    controlled_fault_quarantine = False
+    try:
+        complete = validate_completion(inline, request, observation)
+    except ValueError as error:
+        if str(error) != 'APPLICATION_COMPLETION_OBSERVATION_ALL_IDENTITIES' or not _is_controlled_reference_identity_fault(request, observation):
+            raise
+        # Keep the public validator strict; validate all other bindings on a copy.
+        other_bindings = copy.deepcopy(observation)
+        other_bindings.pop('identities', None)
+        complete = validate_completion(inline, request, other_bindings)
+        controlled_fault_quarantine = True
     if complete['request_id'] != request_id:
         raise ValueError('APPLICATION_COMPLETION_REQUEST_ID_CONFLICT')
     original_path = atomic_create(base / 'application-completion.original.json', raw)
@@ -274,6 +300,29 @@ def ingest(root, config, request, response, observation, base, s3, mirror):
     remote_bytes = (root / mirrored['path']).read_bytes()
     if remote_bytes != raw:
         raise ValueError('APPLICATION_COMPLETION_REMOTE_INLINE_CONFLICT')
+    if controlled_fault_quarantine:
+        audit = {'contract': CONTRACT, 'measurement_complete': False,
+            'remote_archive_complete': True, 'model_partition_complete': False,
+            'errors': ['EXPECTED_CONTROLLED_REFERENCE_IDENTITY_MISMATCH'],
+            'identity_mismatch': {
+                'request_expected_identities': copy.deepcopy(request['expected_identities']),
+                'observation_actual_identities': copy.deepcopy(observation.get('identities')),
+                'observation_original_identities': copy.deepcopy(observation.get('original_identities')),
+                'completion_identities': copy.deepcopy(complete.get('identities'))},
+            'source': 'REQUEST_BOUND_COMPLETION_ARCHIVED_WITH_INVALID_FAULT_OBSERVATION'}
+        record = {'classification':'EXPECTED_CONTROLLED_REFERENCE_IDENTITY_MISMATCH', 'benchmark_eligible':False,
+            'request_expected_identities':copy.deepcopy(request['expected_identities']),
+            'observation_actual_identities':copy.deepcopy(observation.get('identities')),
+            'observation_original_identities':copy.deepcopy(observation.get('original_identities')),
+            'completion_identities':copy.deepcopy(complete.get('identities')),
+            'completion_reference':copy.deepcopy(reference),
+            'completion_provenance':{'reconciliation':reconciliation,'original_worker_bytes':artifact(original_path,root),
+                'verified_remote':copy.deepcopy(mirrored),'observer_publication':copy.deepcopy(publication),
+                'raw_worker_prefix_unchanged':True}}
+        observation['application_timing_audit']=audit
+        observation['application_timing_quarantine']=record
+        atomic_create_json(base/'application-timing-quarantine.json', {'audit':audit, **record})
+        return mirrored
     # A terminal Lambda error can preserve the separately published completion
     # after the prefix checkpoint while losing the original prefix observation.
     # Keep that valid direct timer without inventing a sequential stage map.

@@ -214,8 +214,8 @@ class ProducerTests(unittest.TestCase):
     def test_real_pinned_evaluator_accepts_synthetic_schema3_16_cell_capture(self):
         """Use actual pinned controller/evaluator with temporary synthetic evidence only."""
         cap = find_cap_root()
-        staged = cap / "Q/t7-w-output-role-operator-map-integration-v8/staged/python"
-        evaluator_spec = importlib.util.spec_from_file_location("real_expected_fault_accounting_test", staged / "expected_fault_accounting.py")
+        evaluator_sources = cap / "python"
+        evaluator_spec = importlib.util.spec_from_file_location("real_expected_fault_accounting_test", evaluator_sources / "expected_fault_accounting.py")
         evaluator = importlib.util.module_from_spec(evaluator_spec)
         assert evaluator_spec.loader is not None
         evaluator_spec.loader.exec_module(evaluator)
@@ -255,9 +255,9 @@ class ProducerTests(unittest.TestCase):
 
     def test_real_index_rejects_mixed_current_and_historical_attempts(self):
         cap = find_cap_root()
-        staged = cap / "Q/t7-w-output-role-operator-map-integration-v8/staged/python"
+        evaluator_sources = cap / "python"
         evaluator_spec = importlib.util.spec_from_file_location(
-            "real_expected_fault_accounting_mixed_test", staged / "expected_fault_accounting.py")
+            "real_expected_fault_accounting_mixed_test", evaluator_sources / "expected_fault_accounting.py")
         evaluator = importlib.util.module_from_spec(evaluator_spec)
         assert evaluator_spec.loader is not None
         evaluator_spec.loader.exec_module(evaluator)

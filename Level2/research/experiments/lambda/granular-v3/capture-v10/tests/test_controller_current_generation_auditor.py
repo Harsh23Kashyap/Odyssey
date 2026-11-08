@@ -58,6 +58,48 @@ def remote_selection():
 
 
 class CurrentGenerationAuditorControllerTests(unittest.TestCase):
+    def test_only_verified_reference_hash_quarantine_selects_local_full_get_trace_path(self):
+        import copy
+        import application_timing
+        cap = ROOT
+        attempt = cap / 'evidence/attempts/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8'
+        request = json.loads((attempt / 'request.json').read_text())
+        response = json.loads((attempt / 'invoke-response.bin').read_text())
+        observation = json.loads((attempt / 'objects/2c2cff59bd0ab0409da5f27ec58cb3f9cf1a9783fc3678cbcb0633bae4d6720d').read_text())
+        self.assertTrue(application_timing._is_controlled_reference_identity_fault(request, observation))
+        ref = response['application_completion_artifact']
+        mirrored = {
+            'sha256': ref['sha256'], 'bytes': ref['bytes'],
+            'remote_verification': {
+                'verification': 'DOWNLOADED_FULL_OBJECT_SHA256', 'bucket': ref['bucket'],
+                'key': ref['key'], 'sha256': ref['sha256'], 'bytes': ref['bytes']}}
+        observation['application_timing_quarantine'] = {
+            'classification': 'EXPECTED_CONTROLLED_REFERENCE_IDENTITY_MISMATCH',
+            'benchmark_eligible': False,
+            'request_expected_identities': copy.deepcopy(request['expected_identities']),
+            'observation_actual_identities': copy.deepcopy(observation['identities']),
+            'observation_original_identities': copy.deepcopy(observation['original_identities']),
+            'completion_identities': copy.deepcopy(request['expected_identities']),
+            'completion_reference': ref,
+            'completion_provenance': {'raw_worker_prefix_unchanged': True, 'verified_remote': mirrored}}
+        observation['application_timing_audit'] = {
+            'measurement_complete': False, 'remote_archive_complete': True,
+            'model_partition_complete': False,
+            'errors': ['EXPECTED_CONTROLLED_REFERENCE_IDENTITY_MISMATCH']}
+        self.assertTrue(controller._verified_reference_quarantine_for_local_trace('faults', request, observation))
+
+        self.assertFalse(controller._verified_reference_quarantine_for_local_trace('stress', request, observation))
+        wrong_case = copy.deepcopy(request); wrong_case['fault_case'] = 'input_corruption'
+        self.assertFalse(controller._verified_reference_quarantine_for_local_trace('faults', wrong_case, observation))
+        wrong_id = copy.deepcopy(observation); wrong_id['identities']['sql'] = 'f' * 64
+        self.assertFalse(controller._verified_reference_quarantine_for_local_trace('faults', request, wrong_id))
+        incomplete_get = copy.deepcopy(observation)
+        incomplete_get['application_timing_quarantine']['completion_provenance']['verified_remote']['remote_verification']['verification'] = 'HEAD_ONLY'
+        self.assertFalse(controller._verified_reference_quarantine_for_local_trace('faults', request, incomplete_get))
+        altered_artifact = copy.deepcopy(observation)
+        altered_artifact['application_timing_quarantine']['completion_provenance']['verified_remote']['sha256'] = '0' * 64
+        self.assertFalse(controller._verified_reference_quarantine_for_local_trace('faults', request, altered_artifact))
+
     def test_any_pending_query_dispatch_blocks_auxiliary_and_readiness_before_source_or_query_work(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -147,14 +189,17 @@ class CurrentGenerationAuditorControllerTests(unittest.TestCase):
 
     def test_target_campaign_always_resolves_current_generation_for_every_block(self):
         current = generation()
-        with patch("deployment_generation.resolve_generation", return_value=current) as direct,              patch.object(controller, "resolve_controller_generation",
-                           side_effect=AssertionError("legacy cohort resolver used")):
-            for block in ("readiness", "calibration", "faults", "confirmation", "reserve"):
-                got, bridge = controller.resolve_operation_generation(
-                    ROOT, {"campaign_id": CAMPAIGN}, Path("worker.zip"), purpose=block)
-                self.assertIs(got, current)
-                self.assertIsNone(bridge)
-            self.assertEqual(direct.call_count, 5)
+        with tempfile.TemporaryDirectory() as tmp:
+            isolated_root = Path(tmp)
+            with patch("deployment_generation.resolve_generation", return_value=current) as direct, \
+                 patch.object(controller, "resolve_controller_generation",
+                              side_effect=AssertionError("legacy cohort resolver used")):
+                for block in ("readiness", "calibration", "faults", "confirmation", "reserve"):
+                    got, bridge = controller.resolve_operation_generation(
+                        isolated_root, {"campaign_id": CAMPAIGN}, Path("worker.zip"), purpose=block)
+                    self.assertIs(got, current)
+                    self.assertIsNone(bridge)
+                self.assertEqual(direct.call_count, 5)
 
     def test_direct_legacy_resolver_entrypoint_cannot_bridge_target_campaign(self):
         current=generation()

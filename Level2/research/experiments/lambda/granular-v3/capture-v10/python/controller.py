@@ -1917,6 +1917,47 @@ def reconcile_platform_report(root, config, base, dispatch, memory, request_id, 
     raise RuntimeError('PLATFORM_REPORT_PENDING; archived response preserved, reconcile without another invocation')
 
 
+def _verified_reference_quarantine_for_local_trace(block, request, observation):
+    """Select local full-GET trace audit only for the exact archived expected fault."""
+    if block != 'faults':
+        return False
+    from application_timing import _is_controlled_reference_identity_fault
+    if not _is_controlled_reference_identity_fault(request, observation):
+        return False
+    record = observation.get('application_timing_quarantine')
+    audit = observation.get('application_timing_audit')
+    if not isinstance(record, dict) or not isinstance(audit, dict):
+        return False
+    expected = request.get('expected_identities')
+    if (record.get('classification') != 'EXPECTED_CONTROLLED_REFERENCE_IDENTITY_MISMATCH'
+            or record.get('benchmark_eligible') is not False
+            or record.get('request_expected_identities') != expected
+            or record.get('observation_actual_identities') != observation.get('identities')
+            or record.get('observation_original_identities') != expected
+            or record.get('completion_identities') != expected):
+        return False
+    if (audit.get('measurement_complete') is not False
+            or audit.get('remote_archive_complete') is not True
+            or audit.get('model_partition_complete') is not False
+            or audit.get('errors') != ['EXPECTED_CONTROLLED_REFERENCE_IDENTITY_MISMATCH']):
+        return False
+    provenance = record.get('completion_provenance')
+    if not isinstance(provenance, dict) or provenance.get('raw_worker_prefix_unchanged') is not True:
+        return False
+    reference = record.get('completion_reference')
+    mirrored = provenance.get('verified_remote')
+    remote = mirrored.get('remote_verification') if isinstance(mirrored, dict) else None
+    if not isinstance(reference, dict) or not isinstance(remote, dict):
+        return False
+    return (remote.get('verification') == 'DOWNLOADED_FULL_OBJECT_SHA256'
+            and remote.get('bucket') == reference.get('bucket')
+            and remote.get('key') == reference.get('key')
+            and remote.get('sha256') == reference.get('sha256')
+            and remote.get('bytes') == reference.get('bytes')
+            and mirrored.get('sha256') == reference.get('sha256')
+            and mirrored.get('bytes') == reference.get('bytes'))
+
+
 @controller_step('response_settlement')
 def settle_response(root, config, block, cell, state, s3, base, request, dispatch, response, payload, round_trip,
                     auditor=None):
@@ -1941,6 +1982,7 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
         root, config, request, receipt_observation, observation, base, s3, mirror)
     if completion_artifact is not None:
         mirrored.append(completion_artifact)
+    quarantine_local_trace = _verified_reference_quarantine_for_local_trace(block, request, observation)
     artifacts = list(observation.get('artifacts', []))
     if observation.get('pre_collection_artifact'):
         artifacts.append(observation['pre_collection_artifact'])
@@ -1950,7 +1992,8 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
         artifacts.append(json.loads(item) if isinstance(item, str) else item)
     trace = observation.get('trace_index')
     remote_audit_mode = 'INTEGRITY_ONLY' if block == 'reserve' else 'ANALYSIS'
-    remote_trace_mode = (auditor is not None and request.get('trace_enabled') is True
+    remote_trace_mode = (not quarantine_local_trace and auditor is not None
+                         and request.get('trace_enabled') is True
                          and isinstance(trace, dict) and type(trace.get('complete')) is bool
                          and isinstance(trace.get('chunks'), list))
     trace_chunk_keys = ({request['artifact_prefix'].rstrip('/') + '/trace/' + row['filename']
@@ -2042,7 +2085,12 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
                     os.link(by_sha[chunk['sha256']], target)
             from trace_reader import inspect
             audited = {'complete': False, 'errors': ['UNMIRRORED_CHUNKS'], 'missing_chunks': missing_chunks} if missing_chunks else timed_call('trace_integrity_audit', inspect, trace_dir, integrity_only=(block == 'reserve'))
+        trace_audit_execution_mode = (
+            'LOCAL_FULL_GET_EXPECTED_REFERENCE_IDENTITY_QUARANTINE' if quarantine_local_trace else
+            'REMOTE_SESSION_FULL_GET' if auditor_proof is not None else 'LOCAL_FULL_GET')
+        audited['execution_mode'] = trace_audit_execution_mode
         atomic_create_json(base / 'trace-audit.json', audited)
+        observation['trace_audit_execution_mode'] = trace_audit_execution_mode
         observation['trace_identity_coverage'] = audited.get('identity_coverage', {
             'complete': False, 'errors': ['TRACE_NOT_INDEPENDENTLY_AUDITED']})
         independent_trace_complete = (audited['complete'] is True

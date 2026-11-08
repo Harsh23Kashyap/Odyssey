@@ -507,6 +507,29 @@ class Runtime99BridgeTests(unittest.TestCase):
         self.assertEqual(count,1)
         self.assertEqual(gate.normalized_runtime99_gate_sha256(bound),normalized)
 
+    def test_current_prefreeze_adapter_uses_installed_gate_epoch(self):
+        path=CAP/"python/hosted_native_adoption/hosted_native_adoption_candidate.py"
+        spec=importlib.util.spec_from_file_location("current_prefreeze_epoch_test",path)
+        adapter=importlib.util.module_from_spec(spec);spec.loader.exec_module(adapter)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/"python").mkdir()
+            (root/"python/current_native_qualification_transition.py").write_text(
+                "RUNTIME99_SOURCE_REVIEW_PATH='evidence/epochs/current/source-review.json'\n")
+            self.assertEqual(adapter._active_prefreeze_review_rel(root),
+                "evidence/epochs/current/prefreeze-source-root-review-v1.json")
+
+    def test_current_prefreeze_adapter_refuses_missing_or_unsafe_epoch_selector(self):
+        path=CAP/"python/hosted_native_adoption/hosted_native_adoption_candidate.py"
+        spec=importlib.util.spec_from_file_location("current_prefreeze_epoch_refusal_test",path)
+        adapter=importlib.util.module_from_spec(spec);spec.loader.exec_module(adapter)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/"python").mkdir()
+            gate=root/"python/current_native_qualification_transition.py"
+            for body in ("missing_selector=True\n","RUNTIME99_SOURCE_REVIEW_PATH='../escape.json'\n"):
+                gate.write_text(body)
+                with self.assertRaisesRegex(adapter.Refused,"RUNTIME99_PREFREEZE_SELECTOR_MISSING_OR_UNSAFE"):
+                    adapter._active_prefreeze_review_rel(root)
+
     def test_prefreeze_adapter_requires_exact_review_and_rechecks_live_patch_bytes(self):
         adapter_path=STAGE/"python/hosted_native_adoption/hosted_native_adoption_candidate.py"
         spec=importlib.util.spec_from_file_location("runtime99_adoption_test",adapter_path)

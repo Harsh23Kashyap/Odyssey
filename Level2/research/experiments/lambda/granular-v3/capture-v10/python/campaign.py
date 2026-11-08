@@ -972,8 +972,8 @@ def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
     return identity_rows, sorted(archive_incomplete_attempt_ids)
 
 
-EXPECTED_STRESS_ACCOUNTING_SHA256 = '84bfcc6d57e2f885a69a4e7c141829ac5f61e6c1a2420a24a6af0013d2512b8a'
-EXPECTED_FAULT_ACCOUNTING_SHA256 = '44f156a502af46f9163c3e6af3ae7081a55a0249c6c308db7bb49c0b469ec7cb'
+EXPECTED_STRESS_ACCOUNTING_SHA256 = '871a7665636216bcab91623ee6a95a9799b2ab343b3bba763d1b1102c463ce12'
+EXPECTED_FAULT_ACCOUNTING_SHA256 = '843bc9b3c600f03a743957644c3324c984c25bc824e34fd4b7ec364f3dd52c22'
 EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
 HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
 HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
@@ -1396,7 +1396,7 @@ def dispatch(args, root, config, directory):
         if not args.hosted_native_evidence_sha256 or not args.hosted_native_review or not args.hosted_native_review_sha256:
             raise ValueError('HOSTED_ADOPTION_EXPLICIT_PATH_AND_SHA_REQUIRED')
         candidate_dir = root / 'python/hosted_native_adoption'
-        expected = {'hosted_adoption_execution_candidate.py': 'dfe7e0e51fae06349971442cecddcc39e467107cac0f87b987b09c3741402ed2', 'verify_local_hosted_candidate.py': '8392a252693a23d006bcf5c90dcd255e0beb74834152ad4fda79e796e2a84207', 'hosted_native_adoption_candidate.py': 'bad84c386a4e4150830189e8d1aad8b81791bd0a04d328920f5def80acb92920', 'hosted_packaging_candidate.py': '614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4', 'adoption-pins-v1.json': '17021a860eadb119d88fa3647bf6f4a390eba5ec1b5dd69b1caa13e1c9430e27'}
+        expected = {'hosted_adoption_execution_candidate.py': 'dfe7e0e51fae06349971442cecddcc39e467107cac0f87b987b09c3741402ed2', 'verify_local_hosted_candidate.py': '8392a252693a23d006bcf5c90dcd255e0beb74834152ad4fda79e796e2a84207', 'hosted_native_adoption_candidate.py': 'fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b', 'hosted_packaging_candidate.py': '614988d08761ce958d95abd473f8eb41bd59806c079aafa4547d09bc4661e5b4', 'adoption-pins-v1.json': '17021a860eadb119d88fa3647bf6f4a390eba5ec1b5dd69b1caa13e1c9430e27'}
         for name, expected_sha in expected.items():
             path = candidate_dir / name
             if path.is_symlink() or not path.is_file() or digest(path) != expected_sha:

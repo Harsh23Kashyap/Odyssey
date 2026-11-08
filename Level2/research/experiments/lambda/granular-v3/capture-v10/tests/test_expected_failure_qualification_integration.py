@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import shutil
 import unittest
 from unittest.mock import patch
 
@@ -103,8 +104,29 @@ class ExpectedFailureQualificationIntegrationTests(unittest.TestCase):
                              for call in strict_gate.call_args_list))
 
     def test_real_fault_accounting_refuses_when_fault_ledger_is_absent(self):
-        with self.assertRaisesRegex(fault_accounting_module.AccountingError, 'FAULT_LEDGER_MISSING'):
-            fault_accounting_module.evaluate(ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            isolated_root = Path(tmp)
+            for relative in ('config/campaign.json', 'evidence/orders/faults.json',
+                             'python/controller.py', 'python/expected_failure_accounting.py'):
+                source = ROOT / relative
+                target = isolated_root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+            sys_path_before = list(sys.path)
+            cached_controller = sys.modules.pop('controller', None)
+            controller_alias = '_expected_failure_accounting_controller_' + fault_accounting_module.CONTROLLER_REF[1][:16]
+            cached_controller_alias = sys.modules.pop(controller_alias, None)
+            try:
+                with self.assertRaisesRegex(fault_accounting_module.AccountingError, 'FAULT_LEDGER_MISSING'):
+                    fault_accounting_module.evaluate(isolated_root)
+            finally:
+                sys.path[:] = sys_path_before
+                sys.modules.pop('controller', None)
+                sys.modules.pop(controller_alias, None)
+                if cached_controller is not None:
+                    sys.modules['controller'] = cached_controller
+                if cached_controller_alias is not None:
+                    sys.modules[controller_alias] = cached_controller_alias
 
 
 if __name__ == '__main__':
