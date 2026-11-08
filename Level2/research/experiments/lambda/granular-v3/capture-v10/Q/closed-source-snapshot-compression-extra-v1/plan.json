@@ -1,0 +1,732 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "campaign_lock_acquired": false,
+    "cloud_calls": false,
+    "compression_performed": false,
+    "current_native_artifacts_touched": false,
+    "deletion_performed": false,
+    "gate_changes": false,
+    "logical_bytes_or_hashes_changed": false,
+    "native_builds": false,
+    "query_invoked": false,
+    "reserve_access": false,
+    "source_identity_changed": false
+  },
+  "candidates": [
+    {
+      "action": {
+        "action_id": "05635390b9eb4c739566a11cabfeca62",
+        "operation": "native-readiness-epoch-build-rekey",
+        "started_ref": {
+          "bytes": 8173,
+          "path": "evidence/actions/05635390b9eb4c739566a11cabfeca62/started.json",
+          "sha256": "19cc7562e474f99ee1ca14a8beaf22e3c19f3d5a09e6e1e7066f48a149142a19"
+        },
+        "terminal_ref": {
+          "bytes": 22778,
+          "path": "evidence/actions/05635390b9eb4c739566a11cabfeca62/terminal.json",
+          "sha256": "a46bc89307edca57b4556a743fd877579a003c2682ae0dc03dcb9d9a24a660fc"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 142663901,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793950707684789986,
+        "nlink": 1,
+        "path": "evidence/actions/05635390b9eb4c739566a11cabfeca62/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "3ff4a3516b0647cfbb4b32ca55f9077a",
+        "operation": "runtime99-native-build-rekey-v4",
+        "started_ref": {
+          "bytes": 18771,
+          "path": "evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/started.json",
+          "sha256": "0a7a3b79ccb1144786286844d4a2c41b008d89c7113c9a5d07478adaa0508960"
+        },
+        "terminal_ref": {
+          "bytes": 19372,
+          "path": "evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/terminal.json",
+          "sha256": "c7801ed98876087503c320d678f8eae819a7d88cbf5a2b5893ec9f084a8a5d30"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 146189033,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794067025182373722,
+        "nlink": 1,
+        "path": "evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "606b6f2b745d41348bb50c94c92f8bd1",
+        "operation": "runtime99-native-build-rekey-v2",
+        "started_ref": {
+          "bytes": 17952,
+          "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/started.json",
+          "sha256": "23405dbab417cb84274dce3486269f2582ff215d066306bed61cb4614e4ac2e4"
+        },
+        "terminal_ref": {
+          "bytes": 18553,
+          "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json",
+          "sha256": "ec95237fb9d408eaae4d2a60fca90d624b6f06d543f6c457a2e22a8a5b3510c0"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887559,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794000268708294573,
+        "nlink": 1,
+        "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "606b6f2b745d41348bb50c94c92f8bd1",
+        "operation": "runtime99-native-build-rekey-v2",
+        "started_ref": {
+          "bytes": 17952,
+          "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/started.json",
+          "sha256": "23405dbab417cb84274dce3486269f2582ff215d066306bed61cb4614e4ac2e4"
+        },
+        "terminal_ref": {
+          "bytes": 18553,
+          "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json",
+          "sha256": "ec95237fb9d408eaae4d2a60fca90d624b6f06d543f6c457a2e22a8a5b3510c0"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46004,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144432503,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1794000268727769787,
+        "nlink": 1,
+        "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/input-snapshots/f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6",
+        "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "78e5f7c09e44467390fe8bbdf010b6f1",
+        "operation": "build",
+        "started_ref": {
+          "bytes": 27372,
+          "path": "evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/started.json",
+          "sha256": "346f81319b8f01a69352cb135b6085bc9424a2cd674d1eb17d0bfce556eea0bc"
+        },
+        "terminal_ref": {
+          "bytes": 28541,
+          "path": "evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/terminal.json",
+          "sha256": "5f0883880415b3eaad4d2888f6d51fd034274f516c24c29f88fbdb7c787734d4"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46000,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139675167,
+        "logical_bytes": 15144491,
+        "mode": 420,
+        "mtime_ns": 1793916391636541350,
+        "nlink": 1,
+        "path": "evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/input-snapshots/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d",
+        "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "7f38d2377a1841fca67db20e6db7420f",
+        "operation": "native-readiness-epoch-build-rekey",
+        "started_ref": {
+          "bytes": 8173,
+          "path": "evidence/actions/7f38d2377a1841fca67db20e6db7420f/started.json",
+          "sha256": "8beb0601ccd98ab5b4c3020039608e5a7b334d3d55b5d3f727743d18f3b9362f"
+        },
+        "terminal_ref": {
+          "bytes": 22744,
+          "path": "evidence/actions/7f38d2377a1841fca67db20e6db7420f/terminal.json",
+          "sha256": "b76e5eafa95616fb0dbfcf63298395f43d8506ccc8a016011da9c7d227f6dbbd"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 142308495,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793947308990140808,
+        "nlink": 1,
+        "path": "evidence/actions/7f38d2377a1841fca67db20e6db7420f/input-snapshots/0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847",
+        "sha256": "0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "832d09d2ec984abaaf152433d2968f92",
+        "operation": "runtime99-build-gate-reconciliation-v1",
+        "started_ref": {
+          "bytes": 20949,
+          "path": "evidence/actions/832d09d2ec984abaaf152433d2968f92/started.json",
+          "sha256": "a7deae6a9a156660b53564b99be2de4e228365ea1db70a0985728734de2410f8"
+        },
+        "terminal_ref": {
+          "bytes": 21554,
+          "path": "evidence/actions/832d09d2ec984abaaf152433d2968f92/terminal.json",
+          "sha256": "b29543abeab11060e6829b413d516e4e5ff9fa3e891111362fd6e2d695799d82"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887565,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794012143114393628,
+        "nlink": 1,
+        "path": "evidence/actions/832d09d2ec984abaaf152433d2968f92/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "9c16ef3071364fbeb57a8a7c9045dbf4",
+        "operation": "runtime99-native-build-rekey-v4",
+        "started_ref": {
+          "bytes": 18925,
+          "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/started.json",
+          "sha256": "e025695e658ea208ecbea8726b39c2852cb5334e3df4cd1ae186fd4057309c2d"
+        },
+        "terminal_ref": {
+          "bytes": 19526,
+          "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/terminal.json",
+          "sha256": "560269185a1d08627e3eb4388032f40e7077eb7cb47a91e69ee2e9202027a54a"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 146629584,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794120942327057625,
+        "nlink": 1,
+        "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "b48f8369834746a08aa336a32c3a4223",
+        "operation": "runtime99-native-build-rekey-v4",
+        "started_ref": {
+          "bytes": 19612,
+          "path": "evidence/actions/b48f8369834746a08aa336a32c3a4223/started.json",
+          "sha256": "ebd1d1c94179e573633053b68d67c4c30c4f22c6fef3439aa744acba01cc8ad3"
+        },
+        "terminal_ref": {
+          "bytes": 20219,
+          "path": "evidence/actions/b48f8369834746a08aa336a32c3a4223/terminal.json",
+          "sha256": "5b27b5d11ca3e346b8efa119f1b30f11d7994f4ff3de2375f6c3b521f20f95dc"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887569,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794011936767480387,
+        "nlink": 1,
+        "path": "evidence/actions/b48f8369834746a08aa336a32c3a4223/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "c053a2c84ee74ee7acdbad8b82168b1e",
+        "operation": "source17-build-rekey",
+        "started_ref": {
+          "bytes": 11999,
+          "path": "evidence/actions/c053a2c84ee74ee7acdbad8b82168b1e/started.json",
+          "sha256": "d0039d5f4e435e527a0342f4d802e2c5a7b6fa28ebd0ceaa0c90a30efcf993bc"
+        },
+        "terminal_ref": {
+          "bytes": 12843,
+          "path": "evidence/actions/c053a2c84ee74ee7acdbad8b82168b1e/terminal.json",
+          "sha256": "1ac68a8049700266520a5d14ecb578f40f6ff18696cc6f3c2e374f0476adc3c9"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887573,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793965349039784293,
+        "nlink": 1,
+        "path": "evidence/actions/c053a2c84ee74ee7acdbad8b82168b1e/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "c6e985d7ec3d48e3be1b54c910bc8b51",
+        "operation": "native-readiness-epoch-build-rekey",
+        "started_ref": {
+          "bytes": 8149,
+          "path": "evidence/actions/c6e985d7ec3d48e3be1b54c910bc8b51/started.json",
+          "sha256": "1c1dcb19e85d315d94152af325a3af7c1f4084c32692ce5eef546b01babc3f52"
+        },
+        "terminal_ref": {
+          "bytes": 22043,
+          "path": "evidence/actions/c6e985d7ec3d48e3be1b54c910bc8b51/terminal.json",
+          "sha256": "6e35e687e5cca8dc4ab15a96c19d4f985712c94ba4e5668aabade2572e7a6353"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46000,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139974068,
+        "logical_bytes": 15144492,
+        "mode": 420,
+        "mtime_ns": 1793929442285438182,
+        "nlink": 1,
+        "path": "evidence/actions/c6e985d7ec3d48e3be1b54c910bc8b51/input-snapshots/8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560",
+        "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "cf0d886456224fce83aa7df337985b9e",
+        "operation": "runtime99-native-build-rekey-v3",
+        "started_ref": {
+          "bytes": 18299,
+          "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/started.json",
+          "sha256": "2560c5a000b3ea507595206f82545626a8f122c88abbadbb56acc3e22d6da624"
+        },
+        "terminal_ref": {
+          "bytes": 18900,
+          "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/terminal.json",
+          "sha256": "82d6db6701fac72638ba5baa88dab9b4ae8df914868d3933ef483c8c5330d73e"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887579,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794006958585284425,
+        "nlink": 1,
+        "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "cf0d886456224fce83aa7df337985b9e",
+        "operation": "runtime99-native-build-rekey-v3",
+        "started_ref": {
+          "bytes": 18299,
+          "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/started.json",
+          "sha256": "2560c5a000b3ea507595206f82545626a8f122c88abbadbb56acc3e22d6da624"
+        },
+        "terminal_ref": {
+          "bytes": 18900,
+          "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/terminal.json",
+          "sha256": "82d6db6701fac72638ba5baa88dab9b4ae8df914868d3933ef483c8c5330d73e"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46004,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144648435,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1794006958621847177,
+        "nlink": 1,
+        "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/input-snapshots/e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1",
+        "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "d5aabc7fa70245b48adbbf1ac30bcf84",
+        "operation": "runtime99-native-build-rekey",
+        "started_ref": {
+          "bytes": 17076,
+          "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/started.json",
+          "sha256": "614ea0247e928c61cdde800ada2c000155d47ba4859adf8a9cd76ecdbd7b1365"
+        },
+        "terminal_ref": {
+          "bytes": 17678,
+          "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/terminal.json",
+          "sha256": "83a52b110e8b8c6587d84181add2e912a0e636f93e2bfbb56344b4518f99344d"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46001,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887583,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793994227959436086,
+        "nlink": 1,
+        "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    },
+    {
+      "action": {
+        "action_id": "d5aabc7fa70245b48adbbf1ac30bcf84",
+        "operation": "runtime99-native-build-rekey",
+        "started_ref": {
+          "bytes": 17076,
+          "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/started.json",
+          "sha256": "614ea0247e928c61cdde800ada2c000155d47ba4859adf8a9cd76ecdbd7b1365"
+        },
+        "terminal_ref": {
+          "bytes": 17678,
+          "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/terminal.json",
+          "sha256": "83a52b110e8b8c6587d84181add2e912a0e636f93e2bfbb56344b4518f99344d"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "frozen_document": {
+        "artifact_count": 46004,
+        "schema_version": 3,
+        "status": "FROZEN"
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "snapshot": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144297352,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1793994228007710868,
+        "nlink": 1,
+        "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/input-snapshots/a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+        "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "source_identity_preservation": "Snapshot body logical bytes and SHA-256 are immutable targets; compression must preserve both exactly."
+    }
+  ],
+  "estimated_allocated_bytes": 227205120,
+  "estimated_logical_bytes": 227173749,
+  "exclusions": {
+    "files_scanned_in_input_snapshots": 44462,
+    "filters_and_counts": {
+      "active_or_missing_terminal": 1,
+      "file_filters": 44437,
+      "json_schema": 1,
+      "open_or_uncertain": 0,
+      "protected_hash": 9,
+      "terminal_state_or_scope": 28
+    },
+    "protected_source_hashes_excluded": [
+      "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+      "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1",
+      "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c"
+    ]
+  },
+  "prepared_utc_ns": 1794133187655347000,
+  "schema": "closed-frozen-action-source-snapshot-compression-plan-v1",
+  "scope": {
+    "active_action_without_terminal_included": false,
+    "candidate_count": 15,
+    "current_native_paths_touched": false,
+    "current_reserve_access": false,
+    "maximum_candidates": 64,
+    "maximum_total_logical_bytes": 1073741824,
+    "minimum_file_bytes": 2097152,
+    "only_content": "JSON schema_version=3 status=FROZEN with artifacts list",
+    "reserve_access": false,
+    "root": "evidence/actions/*/input-snapshots",
+    "source_or_build_scope_touched": false,
+    "terminal_statuses": [
+      "SUCCEEDED",
+      "FAILED"
+    ]
+  },
+  "status": "READ_ONLY_CANDIDATE_PLAN_NOT_APPLIED"
+}

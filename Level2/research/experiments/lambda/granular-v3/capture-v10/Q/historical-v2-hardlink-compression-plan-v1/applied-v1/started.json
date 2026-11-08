@@ -1,0 +1,19 @@
+{
+  "campaign_admission": false,
+  "groups": [
+    "discovery",
+    "confirmation"
+  ],
+  "path_count": 4,
+  "plan_ref": {
+    "bytes": 4964,
+    "path": "Q/historical-v2-hardlink-compression-plan-v1/plan.json",
+    "sha256": "1c8dfb66102dc0e53a24f78d19c793b2e13c63e662d720fa1eceb978254e4f2f"
+  },
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "historical-v2-raw-hardlink-compression-run-v1",
+  "source_or_gate_changed": false,
+  "started_utc_ns": 1794133571047600000,
+  "status": "STARTED"
+}

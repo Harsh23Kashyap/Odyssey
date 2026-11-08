@@ -1,0 +1,453 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "campaign_lock_acquired": false,
+    "cloud_calls": false,
+    "compression_performed": false,
+    "deletion_performed": false,
+    "logical_bytes_or_hashes_changed": false,
+    "native_builds": false,
+    "query_invoked": false,
+    "reserve_access": false,
+    "source_or_gate_changed": false
+  },
+  "candidates": [
+    {
+      "action": {
+        "action_id": "b301d2ee82de40afb0db57223c6fa864",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 606,
+          "path": "evidence/actions/b301d2ee82de40afb0db57223c6fa864/started.json",
+          "sha256": "bf07774463c5b14848328002aa3ac9cc24ced0687891efca22b0694438e3026e"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 730,
+          "path": "evidence/actions/b301d2ee82de40afb0db57223c6fa864/terminal.json",
+          "sha256": "0ce151f78a1fb350d7e19fa31ed893c83049ab38ce0ac1eb5f7fafaddcda5e6c"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 186847232,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144911871,
+        "logical_bytes": 186843722,
+        "mode": 420,
+        "mtime_ns": 1794029653449132702,
+        "nlink": 1,
+        "path": "evidence/actions/b301d2ee82de40afb0db57223c6fa864/command.stdout.log",
+        "sha256": "1706519325faf34e1050f674e06f57807b4248c76e9e5879f3ddc260bfd9f57d",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "432aa6b0ef3344eb967b1cc6f1e55b4a",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 678,
+          "path": "evidence/actions/432aa6b0ef3344eb967b1cc6f1e55b4a/started.json",
+          "sha256": "46c98bfe907989f7445f9549ef85ed3cf488c147db14611b9ca6fe1f5b3feddb"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 802,
+          "path": "evidence/actions/432aa6b0ef3344eb967b1cc6f1e55b4a/terminal.json",
+          "sha256": "0c0d4bc2474bacb2018aec15409b6102c4893183aae5af24e2c4bb29873a1e13"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 41881600,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144948851,
+        "logical_bytes": 41877947,
+        "mode": 420,
+        "mtime_ns": 1794035355206558340,
+        "nlink": 1,
+        "path": "evidence/actions/432aa6b0ef3344eb967b1cc6f1e55b4a/command.stdout.log",
+        "sha256": "50f8a33fa980645f6c9bc3c944798f647eceef105534d8de5a294f4b53406175",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "b095f9607d7843f692ef720d1b941a15",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 488,
+          "path": "evidence/actions/b095f9607d7843f692ef720d1b941a15/started.json",
+          "sha256": "658c5cf3a16834592082212ed2fe8dec019144b9ef05352f429e780273268aa6"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 611,
+          "path": "evidence/actions/b095f9607d7843f692ef720d1b941a15/terminal.json",
+          "sha256": "030694a98ca46a9ed0becf08b48f99c9c47778da4e7e4dd5ee6d127099ff5757"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 31326208,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144933852,
+        "logical_bytes": 31325023,
+        "mode": 420,
+        "mtime_ns": 1794033235924568088,
+        "nlink": 1,
+        "path": "evidence/actions/b095f9607d7843f692ef720d1b941a15/command.stdout.log",
+        "sha256": "b1dd0402ec11063b0e81fce209dfbf9b7a4bff68b443c14dd4a10304ed20afb0",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "5c97f24f32784044838111cce34cd51e",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 488,
+          "path": "evidence/actions/5c97f24f32784044838111cce34cd51e/started.json",
+          "sha256": "4c2676e9d7a39f6f0df2505674ed7ded4a3673e1f3629ffea4f8a0f4bb33371a"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 611,
+          "path": "evidence/actions/5c97f24f32784044838111cce34cd51e/terminal.json",
+          "sha256": "ed6ac8ea09736c5bac0e3ec99fc59ca7494b76d17d65d86253b3568e9a9805e0"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 31318016,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144933049,
+        "logical_bytes": 31314288,
+        "mode": 420,
+        "mtime_ns": 1794033195482383932,
+        "nlink": 1,
+        "path": "evidence/actions/5c97f24f32784044838111cce34cd51e/command.stdout.log",
+        "sha256": "843c0faf079b051f9be598bea4f3919cfeaa34f6a45c79aa6452562db8cb3bb5",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "901aa2126b8b49cea2ef0ea50a7b1c16",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 1969,
+          "path": "evidence/actions/901aa2126b8b49cea2ef0ea50a7b1c16/started.json",
+          "sha256": "1ae1db0e8261965e83b1007f20bd23abd72e361459cec3db9109f52cc54adc18"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 2092,
+          "path": "evidence/actions/901aa2126b8b49cea2ef0ea50a7b1c16/terminal.json",
+          "sha256": "cbc8ad811426a857f715d6612ab585cabc876ce442b0e299c5175b457906f458"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 21184512,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139539122,
+        "logical_bytes": 21183996,
+        "mode": 420,
+        "mtime_ns": 1793913968404902344,
+        "nlink": 1,
+        "path": "evidence/actions/901aa2126b8b49cea2ef0ea50a7b1c16/command.stdout.log",
+        "sha256": "57ac1384a416281cfecb828205610016fc35c04677999746041816da72f9dd1d",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "b8e57ea6e7794508ac7da42240d8dcfa",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 761,
+          "path": "evidence/actions/b8e57ea6e7794508ac7da42240d8dcfa/started.json",
+          "sha256": "01ed041a5e07cc897b0525c936ee8a36459c1eb2b3ae7a2c34a7ca373384e789"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 883,
+          "path": "evidence/actions/b8e57ea6e7794508ac7da42240d8dcfa/terminal.json",
+          "sha256": "f88fef267f4ddd4968f20e559435a4e0cbd8d66e5c125eac464cc2c3b30b80cd"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 18739200,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144834130,
+        "logical_bytes": 18736739,
+        "mode": 420,
+        "mtime_ns": 1794020269901327349,
+        "nlink": 1,
+        "path": "evidence/actions/b8e57ea6e7794508ac7da42240d8dcfa/command.stdout.log",
+        "sha256": "42f48c53aad1fedeef32643b555a6d1e760565eb3b3cd6abc437ab07d824d02e",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "b43b70c8b26b4bc98781b453dca08321",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 1642,
+          "path": "evidence/actions/b43b70c8b26b4bc98781b453dca08321/started.json",
+          "sha256": "47654d6cc273708b2d345282c0d8ed08e72a74986bce842d0e7e092b25f4def0"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 1766,
+          "path": "evidence/actions/b43b70c8b26b4bc98781b453dca08321/terminal.json",
+          "sha256": "2bae8acd151bc7ba3dc2bd925de6253f78b22dacad1e9067bd5466fe139528c7"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 9007104,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139688796,
+        "logical_bytes": 9004467,
+        "mode": 420,
+        "mtime_ns": 1793916531171872031,
+        "nlink": 1,
+        "path": "evidence/actions/b43b70c8b26b4bc98781b453dca08321/command.stdout.log",
+        "sha256": "2b072c2a3fbcc6c4432809e4ad839cc3a6cb688e36821241035b116ca0205e73",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "39d82188b0e544ffa55ccbf6c729b0a0",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 495,
+          "path": "evidence/actions/39d82188b0e544ffa55ccbf6c729b0a0/started.json",
+          "sha256": "8ec5618636359a01bb48c8308f51b2549b775a4c043eddeecf4174f1e547adbf"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 618,
+          "path": "evidence/actions/39d82188b0e544ffa55ccbf6c729b0a0/terminal.json",
+          "sha256": "5275f7b7c918a43a70cfde87a1002337f14e5a6041c43c70d43f03d95468307e"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 8863744,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 146442356,
+        "logical_bytes": 8861508,
+        "mode": 420,
+        "mtime_ns": 1794112032172879610,
+        "nlink": 1,
+        "path": "evidence/actions/39d82188b0e544ffa55ccbf6c729b0a0/command.stdout.log",
+        "sha256": "09d0f33390fbad60235ffd30266cbc01de095a949f6640f1dd6ae7a157935d76",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "ffa4932d050a4fb38480fa4f30e31ec2",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 930,
+          "path": "evidence/actions/ffa4932d050a4fb38480fa4f30e31ec2/started.json",
+          "sha256": "6152362829b04dca79b783831b154705655c33e68380c24c25209a36a9cd341b"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 1055,
+          "path": "evidence/actions/ffa4932d050a4fb38480fa4f30e31ec2/terminal.json",
+          "sha256": "86f98850c3a423410a439ccf857c95a484ec0be324d1b87cc02a3a8bfaa3a526"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 7974912,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139531202,
+        "logical_bytes": 7973938,
+        "mode": 420,
+        "mtime_ns": 1793912132875664842,
+        "nlink": 1,
+        "path": "evidence/actions/ffa4932d050a4fb38480fa4f30e31ec2/command.stdout.log",
+        "sha256": "64966f208032bb2313b370b233dfb87ad5aff6fb7cae23db282202bfe4034418",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    },
+    {
+      "action": {
+        "action_id": "a4ec268131c846abb08454db3418d545",
+        "operation": "engineering-command",
+        "started_args_scope_checked": true,
+        "started_ref": {
+          "bytes": 886,
+          "path": "evidence/actions/a4ec268131c846abb08454db3418d545/started.json",
+          "sha256": "be1c65af53b18de46349df865d98c4c70bdd02ac5041edcfd8aa96e3a4443d1a"
+        },
+        "terminal_args_scope_checked": true,
+        "terminal_ref": {
+          "bytes": 1008,
+          "path": "evidence/actions/a4ec268131c846abb08454db3418d545/terminal.json",
+          "sha256": "ce4cfa2e3b72ca2b65b008e9bc2c67efde6be0dfd81d668aa056ce1be8a7c524"
+        },
+        "terminal_status": "SUCCEEDED"
+      },
+      "file": {
+        "allocated_bytes": 6922240,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139263049,
+        "logical_bytes": 6919095,
+        "mode": 420,
+        "mtime_ns": 1793898552240252707,
+        "nlink": 1,
+        "path": "evidence/actions/a4ec268131c846abb08454db3418d545/command.stdout.log",
+        "sha256": "c61c6f94015a87c4ab96381a0cb311b893c2e873eaa7911d9e214a307562ee25",
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      }
+    }
+  ],
+  "estimated_allocated_bytes": 364064768,
+  "estimated_logical_bytes": 364040723,
+  "exclusions": {
+    "counts": {
+      "actions_scanned": 14160,
+      "file_filter_rejected": 22540,
+      "logs_seen": 22550,
+      "open_or_uncertain": 0,
+      "terminal_missing": 2,
+      "terminal_or_argv_rejected": 1447
+    }
+  },
+  "prepared_utc_ns": 1794133841567467000,
+  "schema": "closed-action-command-log-compression-plan-v1",
+  "scope": {
+    "candidate_count": 10,
+    "log_contents_printed_or_parsed": false,
+    "max_candidates": 16,
+    "maximum_total_logical_bytes": 1073741824,
+    "minimum_allocated_bytes": 4194304,
+    "only_log_contents_read_for_sha256": true,
+    "reserve_access": false,
+    "root": "evidence/actions/<action-id>/{command.stdout.log,command.stderr.log}",
+    "selection_order": "largest_allocated_first",
+    "source_build_native_paths_touched": false
+  },
+  "status": "READ_ONLY_CANDIDATE_PLAN_NOT_APPLIED"
+}

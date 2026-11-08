@@ -1,0 +1,30 @@
+{
+  "action_id": "d18842354fa9451d99ea601de4e2db7b",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/closed-source-snapshot-compression-extra-v1/apply_plan_v1.py",
+    "--execute"
+  ],
+  "completed_utc_ns": 1794133623751528000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 9291184875,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/closed-source-snapshot-compression-extra-v1/apply_plan_v1.py",
+      "sha256": "77332483a2b27ae8fc9005f2a211cbce601b7c36a205c0f7aa22855e888a16a4"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794133614459110000,
+  "status": "SUCCEEDED",
+  "why": "Execute preflight-passed transparent re-encoding of 15 exact closed source snapshots; retain private compressed recovery copies and verify every logical identity and metadata field."
+}

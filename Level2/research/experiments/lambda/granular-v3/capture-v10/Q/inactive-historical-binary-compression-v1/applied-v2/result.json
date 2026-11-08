@@ -1,0 +1,853 @@
+{
+  "allocated_bytes_after": 392269824,
+  "allocated_bytes_before": 1007022080,
+  "allocation_reduction_bytes": 614752256,
+  "binaries_executed": false,
+  "campaign_admission": false,
+  "count": 18,
+  "files": [
+    {
+      "after": {
+        "allocated_bytes": 62169088,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712251,
+        "logical_bytes": 181186528,
+        "mode": 493,
+        "mtime_ns": 1792484151951602129,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 119017472,
+      "before": {
+        "allocated_bytes": 181186560,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 113262422,
+        "logical_bytes": 181186528,
+        "mode": 493,
+        "mtime_ns": 1792484151951602129,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "Mach-O 64-bit executable arm64",
+      "free_bytes_after": 51436253184,
+      "free_bytes_before": 51318702080,
+      "index": 1,
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 62169088,
+        "bytes": 181186528,
+        "inode": 146712255,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/01-b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593.bin",
+        "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+      },
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33615872,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712259,
+        "logical_bytes": 86671160,
+        "mode": 493,
+        "mtime_ns": 1793400675059598767,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 53055488,
+      "before": {
+        "allocated_bytes": 86671360,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144825636,
+        "logical_bytes": 86671160,
+        "mode": 493,
+        "mtime_ns": 1793400675059598767,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51488600064,
+      "free_bytes_before": 51436044288,
+      "index": 2,
+      "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33615872,
+        "bytes": 86671160,
+        "inode": 146712263,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/02-77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564.bin",
+        "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+      },
+      "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33611776,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712266,
+        "logical_bytes": 86636472,
+        "mode": 493,
+        "mtime_ns": 1793205004998867708,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 53026816,
+      "before": {
+        "allocated_bytes": 86638592,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127611644,
+        "logical_bytes": 86636472,
+        "mode": 493,
+        "mtime_ns": 1793205004998867708,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51540987904,
+      "free_bytes_before": 51488010240,
+      "index": 3,
+      "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33611776,
+        "bytes": 86636472,
+        "inode": 146712271,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/03-bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f.bin",
+        "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+      },
+      "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33611776,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712275,
+        "logical_bytes": 86285416,
+        "mode": 420,
+        "mtime_ns": 1793537571851810058,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 52674560,
+      "before": {
+        "allocated_bytes": 86286336,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 130773282,
+        "logical_bytes": 86285416,
+        "mode": 420,
+        "mtime_ns": 1793537571851810058,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51593437184,
+      "free_bytes_before": 51540963328,
+      "index": 4,
+      "path": "evidence/qualification/historical-cow-protection-closure-v1/objects/b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33611776,
+        "bytes": 86285416,
+        "inode": 146712277,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/04-b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159.bin",
+        "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159"
+      },
+      "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33607680,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712281,
+        "logical_bytes": 86262776,
+        "mode": 493,
+        "mtime_ns": 1792523410769377520,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 52658176,
+      "before": {
+        "allocated_bytes": 86265856,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115578146,
+        "logical_bytes": 86262776,
+        "mode": 493,
+        "mtime_ns": 1792523410769377520,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51644104704,
+      "free_bytes_before": 51593433088,
+      "index": 5,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33607680,
+        "bytes": 86262776,
+        "inode": 146712283,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/05-87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d.bin",
+        "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+      },
+      "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33603584,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712289,
+        "logical_bytes": 86264088,
+        "mode": 493,
+        "mtime_ns": 1792529039260636083,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 52662272,
+      "before": {
+        "allocated_bytes": 86265856,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115848425,
+        "logical_bytes": 86264088,
+        "mode": 493,
+        "mtime_ns": 1792529039260636083,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51713867776,
+      "free_bytes_before": 51644096512,
+      "index": 6,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33603584,
+        "bytes": 86264088,
+        "inode": 146712292,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/06-9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def.bin",
+        "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+      },
+      "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33603584,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712295,
+        "logical_bytes": 86261304,
+        "mode": 493,
+        "mtime_ns": 1792519809439918110,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 52658176,
+      "before": {
+        "allocated_bytes": 86261760,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115397818,
+        "logical_bytes": 86261304,
+        "mode": 493,
+        "mtime_ns": 1792519809439918110,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51766456320,
+      "free_bytes_before": 51713847296,
+      "index": 7,
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v2/bootstrap/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33603584,
+        "bytes": 86261304,
+        "inode": 146712304,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/07-e0b635a551ac7f978be76b5255ad367aed54caf3b706bb75317b330b3dc914b4.bin",
+        "sha256": "e0b635a551ac7f978be76b5255ad367aed54caf3b706bb75317b330b3dc914b4"
+      },
+      "sha256": "e0b635a551ac7f978be76b5255ad367aed54caf3b706bb75317b330b3dc914b4"
+    },
+    {
+      "after": {
+        "allocated_bytes": 33603584,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712307,
+        "logical_bytes": 86256248,
+        "mode": 493,
+        "mtime_ns": 1792519429624774525,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 52654080,
+      "before": {
+        "allocated_bytes": 86257664,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115360364,
+        "logical_bytes": 86256248,
+        "mode": 493,
+        "mtime_ns": 1792519429624774525,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51819085824,
+      "free_bytes_before": 51766456320,
+      "index": 8,
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v1/bootstrap/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 33603584,
+        "bytes": 86256248,
+        "inode": 146712309,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/08-f1c7179674a82d41259f3366e035f6cfe892d9f26bf872c636c337169c3fe959.bin",
+        "sha256": "f1c7179674a82d41259f3366e035f6cfe892d9f26bf872c636c337169c3fe959"
+      },
+      "sha256": "f1c7179674a82d41259f3366e035f6cfe892d9f26bf872c636c337169c3fe959"
+    },
+    {
+      "after": {
+        "allocated_bytes": 26263552,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712312,
+        "logical_bytes": 68503552,
+        "mode": 493,
+        "mtime_ns": 1792539884110757802,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 42242048,
+      "before": {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 116338248,
+        "logical_bytes": 68503552,
+        "mode": 493,
+        "mtime_ns": 1792539884110757802,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51861315584,
+      "free_bytes_before": 51819085824,
+      "index": 9,
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v8/build-output-001/remote-query-probe/remote-query-probe/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 26263552,
+        "bytes": 68503552,
+        "inode": 146712314,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/09-8e3682e24f4dc5f5433ddcc110c0a114f64ef7f620bd63168e723c461980ac0d.bin",
+        "sha256": "8e3682e24f4dc5f5433ddcc110c0a114f64ef7f620bd63168e723c461980ac0d"
+      },
+      "sha256": "8e3682e24f4dc5f5433ddcc110c0a114f64ef7f620bd63168e723c461980ac0d"
+    },
+    {
+      "after": {
+        "allocated_bytes": 22069248,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712317,
+        "logical_bytes": 56338320,
+        "mode": 493,
+        "mtime_ns": 1792516781684776177,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 34271232,
+      "before": {
+        "allocated_bytes": 56340480,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115199734,
+        "logical_bytes": 56338320,
+        "mode": 493,
+        "mtime_ns": 1792516781684776177,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51895554048,
+      "free_bytes_before": 51861315584,
+      "index": 10,
+      "path": "evidence/qualification/memory-probe/remote-protocol-arm-v10/remote-query-probe/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 22069248,
+        "bytes": 56338320,
+        "inode": 146712319,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/10-24924ce58dd2154f6c5c42ab17fdbb37a6b47886b291512fc34d14ad3d321f00.bin",
+        "sha256": "24924ce58dd2154f6c5c42ab17fdbb37a6b47886b291512fc34d14ad3d321f00"
+      },
+      "sha256": "24924ce58dd2154f6c5c42ab17fdbb37a6b47886b291512fc34d14ad3d321f00"
+    },
+    {
+      "after": {
+        "allocated_bytes": 7380992,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712322,
+        "logical_bytes": 14482552,
+        "mode": 493,
+        "mtime_ns": 1792877939036781367,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 7102464,
+      "before": {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 120982405,
+        "logical_bytes": 14482552,
+        "mode": 493,
+        "mtime_ns": 1792877939036781367,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51902644224,
+      "free_bytes_before": 51895554048,
+      "index": 11,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/candidate-run001/binaries/telemetry-extension",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 7380992,
+        "bytes": 14482552,
+        "inode": 146712324,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/11-3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad.bin",
+        "sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad"
+      },
+      "sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad"
+    },
+    {
+      "after": {
+        "allocated_bytes": 6328320,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712327,
+        "logical_bytes": 13032128,
+        "mode": 493,
+        "mtime_ns": 1792516731145368629,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 6705152,
+      "before": {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115199730,
+        "logical_bytes": 13032128,
+        "mode": 493,
+        "mtime_ns": 1792516731145368629,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51909468160,
+      "free_bytes_before": 51902644224,
+      "index": 12,
+      "path": "evidence/qualification/memory-probe/remote-protocol-arm-v10/telemetry-extension/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 6328320,
+        "bytes": 13032128,
+        "inode": 146712329,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/12-ef47d351bac8f3e20bbe447aaf762bf964e1612de1c2c538ef610e2164b34ea4.bin",
+        "sha256": "ef47d351bac8f3e20bbe447aaf762bf964e1612de1c2c538ef610e2164b34ea4"
+      },
+      "sha256": "ef47d351bac8f3e20bbe447aaf762bf964e1612de1c2c538ef610e2164b34ea4"
+    },
+    {
+      "after": {
+        "allocated_bytes": 6328320,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712332,
+        "logical_bytes": 13012584,
+        "mode": 493,
+        "mtime_ns": 1792512967723079266,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 6684672,
+      "before": {
+        "allocated_bytes": 13012992,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115080529,
+        "logical_bytes": 13012584,
+        "mode": 493,
+        "mtime_ns": 1792512967723079266,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51916058624,
+      "free_bytes_before": 51909193728,
+      "index": 13,
+      "path": "evidence/qualification/memory-probe/remote-protocol-arm-v1/telemetry-extension/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 6328320,
+        "bytes": 13012584,
+        "inode": 146712334,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/13-f7f2b540eae9514155e3b999d010585dbc4e8d7a237f1be111710d9171b4ba71.bin",
+        "sha256": "f7f2b540eae9514155e3b999d010585dbc4e8d7a237f1be111710d9171b4ba71"
+      },
+      "sha256": "f7f2b540eae9514155e3b999d010585dbc4e8d7a237f1be111710d9171b4ba71"
+    },
+    {
+      "after": {
+        "allocated_bytes": 6356992,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712337,
+        "logical_bytes": 12794176,
+        "mode": 493,
+        "mtime_ns": 1792499278185245604,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 6438912,
+      "before": {
+        "allocated_bytes": 12795904,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 114314204,
+        "logical_bytes": 12794176,
+        "mode": 493,
+        "mtime_ns": 1792499278185245604,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51922448384,
+      "free_bytes_before": 51916029952,
+      "index": 14,
+      "path": "evidence/qualification/memory-probe/linux-x86-20261020-v1/telemetry-memory-probe/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 6356992,
+        "bytes": 12794176,
+        "inode": 146712339,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/14-d10b86982c98b90b9d2dcc910fd3b552af1944a08bd1bf63062289d291732008.bin",
+        "sha256": "d10b86982c98b90b9d2dcc910fd3b552af1944a08bd1bf63062289d291732008"
+      },
+      "sha256": "d10b86982c98b90b9d2dcc910fd3b552af1944a08bd1bf63062289d291732008"
+    },
+    {
+      "after": {
+        "allocated_bytes": 6356992,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712342,
+        "logical_bytes": 12469816,
+        "mode": 493,
+        "mtime_ns": 1792503514221914637,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 6115328,
+      "before": {
+        "allocated_bytes": 12472320,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 114595804,
+        "logical_bytes": 12469816,
+        "mode": 493,
+        "mtime_ns": 1792503514221914637,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51928551424,
+      "free_bytes_before": 51922448384,
+      "index": 15,
+      "path": "evidence/qualification/memory-probe/full-exporter-arm-v1/telemetry-extension/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 6356992,
+        "bytes": 12469816,
+        "inode": 146712344,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/15-dde7167b029ac947c09cfb87891005d99afd7eb837458cb7328a7d9ed2b7025b.bin",
+        "sha256": "dde7167b029ac947c09cfb87891005d99afd7eb837458cb7328a7d9ed2b7025b"
+      },
+      "sha256": "dde7167b029ac947c09cfb87891005d99afd7eb837458cb7328a7d9ed2b7025b"
+    },
+    {
+      "after": {
+        "allocated_bytes": 3211264,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712347,
+        "logical_bytes": 11416840,
+        "mode": 493,
+        "mtime_ns": 1793889285928658296,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 8208384,
+      "before": {
+        "allocated_bytes": 11419648,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139218680,
+        "logical_bytes": 11416840,
+        "mode": 493,
+        "mtime_ns": 1793889285928658296,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=9e1a5d5341afb08e8ebb1b998994868a3951500e, not stripped",
+      "free_bytes_after": 51936722944,
+      "free_bytes_before": 51928547328,
+      "index": 16,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/remote-trace-probe",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 3211264,
+        "bytes": 11416840,
+        "inode": 146712349,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/16-c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc.bin",
+        "sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc"
+      },
+      "sha256": "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc"
+    },
+    {
+      "after": {
+        "allocated_bytes": 5275648,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712352,
+        "logical_bytes": 9563120,
+        "mode": 493,
+        "mtime_ns": 1792502288731620207,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 4288512,
+      "before": {
+        "allocated_bytes": 9564160,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 114527462,
+        "logical_bytes": 9563120,
+        "mode": 493,
+        "mtime_ns": 1792502288731620207,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51940990976,
+      "free_bytes_before": 51936722944,
+      "index": 17,
+      "path": "evidence/qualification/memory-probe/linux-arm-20261020-v2/telemetry-memory-probe/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 5275648,
+        "bytes": 9563120,
+        "inode": 146712354,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/17-f59ca6c9fa01cc6a4c3cb837d72a609fdf9bdfbffff4941a3b9ac24587ddd41b.bin",
+        "sha256": "f59ca6c9fa01cc6a4c3cb837d72a609fdf9bdfbffff4941a3b9ac24587ddd41b"
+      },
+      "sha256": "f59ca6c9fa01cc6a4c3cb837d72a609fdf9bdfbffff4941a3b9ac24587ddd41b"
+    },
+    {
+      "after": {
+        "allocated_bytes": 5271552,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146712357,
+        "logical_bytes": 9556184,
+        "mode": 493,
+        "mtime_ns": 1792501900561173260,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 4288512,
+      "before": {
+        "allocated_bytes": 9560064,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 114523347,
+        "logical_bytes": 9556184,
+        "mode": 493,
+        "mtime_ns": 1792501900561173260,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "format": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
+      "free_bytes_after": 51945263104,
+      "free_bytes_before": 51940990976,
+      "index": 18,
+      "path": "evidence/qualification/memory-probe/linux-arm-20261020-v1/telemetry-memory-probe/bootstrap",
+      "private_compressed_cow_recovery_copy": {
+        "allocated_bytes": 5271552,
+        "bytes": 9556184,
+        "inode": 146712359,
+        "path": "Q/inactive-historical-binary-compression-v1/applied-v2/private-compressed-recovery-copies/18-1e56e16e2e9b8baefac972295537ea87cc048318e6ee6667aebaf7ca37dc1fa4.bin",
+        "sha256": "1e56e16e2e9b8baefac972295537ea87cc048318e6ee6667aebaf7ca37dc1fa4"
+      },
+      "sha256": "1e56e16e2e9b8baefac972295537ea87cc048318e6ee6667aebaf7ca37dc1fa4"
+    }
+  ],
+  "files_deleted": 0,
+  "logical_bytes_preserved": 1006993264,
+  "observed_free_bytes_after_last": 51945263104,
+  "observed_free_bytes_before_first": 51314012160,
+  "plan_ref": {
+    "bytes": 21914,
+    "path": "Q/inactive-historical-binary-compression-v1/plan-v2.json",
+    "sha256": "13628acc2f81885ba0c169c172b9fde1e47f099ba05646890fb3fcbbd496a8be"
+  },
+  "private_compressed_cow_recovery_copies_retained": 18,
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "inactive-historical-binary-compression-result-v2",
+  "source_or_gate_changed": false,
+  "status": "ALL_SELECTED_INACTIVE_SINGLETON_BINARIES_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

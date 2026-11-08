@@ -1,0 +1,30 @@
+{
+  "action_id": "1f84ead8d12b455c8b24a0a36a673530",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/historical-binary-cow-group-compression-extra-v1/apply_groups_v1.py",
+    "--preflight-only"
+  ],
+  "completed_utc_ns": 1794137202703454000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 5166622833,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-extra-v1/apply_groups_v1.py",
+      "sha256": "678451a57392b81d0c5a82658ad04a9a29b2da0b3ef6b34cc264a089f62b4268"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794137197535661000,
+  "status": "SUCCEEDED",
+  "why": "Preflight exact additional seven complete historical ELF copy groups with per-file metadata restoration and kernel COW clones; retain all current worker/helper/artifact exclusions."
+}

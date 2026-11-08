@@ -1,0 +1,30 @@
+{
+  "action_id": "0d6b4b03c2934a628425876136da7309",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/historical-binary-cow-group-compression-v1/apply_groups_v3.py",
+    "--execute"
+  ],
+  "completed_utc_ns": 1794136832513505000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 29293140250,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-v1/apply_groups_v3.py",
+      "sha256": "607b4dd3134239a1d9faeafe07683d42794e787106625f946a1c07e76853efe7"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794136803219495000,
+  "status": "SUCCEEDED",
+  "why": "Execute preflight-passed complete historical ELF copy-group compression with clonefile kernel calls and no fallback; preserve every path as distinct inode with verified full bytes, metadata and durable recovery copies before replacements."
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/81453f6f49044a7ea9a3094ae2f4f4fd/input-snapshots/4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+    "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+  },
+  {
+    "archived_path": "evidence/actions/81453f6f49044a7ea9a3094ae2f4f4fd/input-snapshots/05b248f9b696a4ebe4a71bc9a7da48a9a5175b6df4326c278a3551222040768f",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/inactive-historical-binary-compression-v1/apply_plan_v2.py",
+    "sha256": "05b248f9b696a4ebe4a71bc9a7da48a9a5175b6df4326c278a3551222040768f"
+  }
+]

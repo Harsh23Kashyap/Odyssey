@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794133623742524000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 29849,
+    "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/result.json",
+    "sha256": "5dfa4fe15b085b1c056b6e328c36bb334aa4127e26eee6206f847ed2747b98c2"
+  },
+  "schema": "closed-source-snapshot-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_CLOSED_FROZEN_ACTION_SNAPSHOTS_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

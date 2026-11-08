@@ -1,0 +1,9 @@
+from pathlib import Path
+import sys,json,hashlib,os,signal,subprocess,time
+r=Path(__file__).resolve().parents[1];sys.path.insert(0,str(r/'python'));import campaign
+p=r/'python/campaign.py';assert hashlib.sha256(p.read_bytes()).hexdigest()=='c064fee7ee753365dc70942e4bc793ca3a07983e0a97d3595fb22bd1ab5ae3b4'
+x=campaign._platform_stress_evidence(r);assert x['stress_mode']=='EXPECTED_FAILURES_ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED';a=x['stress_accounting'];assert a['accounting_complete'] is True and a['platform_gate_eligible'] is False and a['gate_written'] is False
+pid=38280;cmd=subprocess.check_output(['ps','-p',str(pid),'-o','command='],text=True).strip();assert cmd.endswith(' -B python/campaign.py platform --block stress') and 'Python' in cmd
+q=r/'Q/verified-stress-accounting-reuse-v1';q.mkdir();d={'status':'FROZEN_STRICT_ACCOUNTING_VALIDATED_REDUNDANT_COLLECTION_INTERRUPT_REQUESTED','verified_utc_ns':time.time_ns(),'controller_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'stress_mode':x['stress_mode'],'gate_path':str(x['gate_path_value'].relative_to(r)),'gate_sha256':x['gate_digest'],'historical_receipt_path':str(x['receipt_path'].relative_to(r)),'accounting_module_ref':x['stress_module_ref'],'accounting_complete':True,'scientific_accepted_attempts':len(a['scientific_accepted_attempt_ids']),'expected_failure_attempts':len(a['expected_failure_attempts']),'historical_excluded_attempts':len(a['historical_excluded_attempt_ids']),'platform_gate_eligible':False,'gate_written':False,'scientific_failure_rows_included':False,'interrupted_pid':pid,'interrupted_command':cmd,'new_capture_files_retained':True,'query_invoked':False,'reserve_access':False}
+with (q/'decision.json').open('x') as f:json.dump(d,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+os.kill(pid,signal.SIGINT);print('Strict existing accounting verified; redundant collection interruption requested, files retained')

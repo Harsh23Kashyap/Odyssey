@@ -1,0 +1,29 @@
+{
+  "action_id": "f001cf7689e54034853785a9fd8de805",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/reuse_verified_stress_accounting_v1.py"
+  ],
+  "completed_utc_ns": 1794135304743022000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 287399292,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/reuse_verified_stress_accounting_v1.py",
+      "sha256": "f3b4bbde09f320ccf9a6321deaf5572f4d6f3d3a9b23ea4cde6fe5508ba3d14a"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794135304454751000,
+  "status": "SUCCEEDED",
+  "why": "Use unchanged controller strict stress-accounting validator to preserve known platform gaps and scientific exclusions; interrupt only redundant fresh read-only platform collection with durable interruption evidence."
+}

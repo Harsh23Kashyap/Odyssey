@@ -1,0 +1,9 @@
+{
+  "status": "CURRENT_PANEL_UPDATED_IN_PLACE_FROM_TERMINAL_EVIDENCE",
+  "offset": 39,
+  "bytes": 6366,
+  "before_sha256": "96562d225aa06e94f236418bb3ddd11aa17e729a931f7d7a8fb115ea1bfce3f8",
+  "after_sha256": "935fb1e00e4717561642a76a271e4d91ad6a0842d8eaab7dc0270e8725e433c1",
+  "tail_offsets_preserved": true,
+  "free_bytes_observed": 51184427008
+}

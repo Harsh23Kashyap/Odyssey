@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794133575196328000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 6445,
+    "path": "Q/historical-v2-hardlink-compression-plan-v1/applied-v1/result.json",
+    "sha256": "bbe501b64f1c1eba0a6bedba576e6d1a07e8e13c134dbe9767454be3bec60444"
+  },
+  "schema": "historical-v2-raw-hardlink-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "BOTH_HISTORICAL_V2_HARDLINK_GROUPS_REENCODED_AND_VERIFIED"
+}

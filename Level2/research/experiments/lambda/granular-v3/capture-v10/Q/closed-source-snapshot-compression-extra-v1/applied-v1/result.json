@@ -1,0 +1,805 @@
+{
+  "allocated_bytes_after": 63827968,
+  "allocated_bytes_before": 227205120,
+  "allocation_reduction_bytes": 163377152,
+  "campaign_admission": false,
+  "count": 15,
+  "files": [
+    {
+      "action_terminal_ref": {
+        "bytes": 22778,
+        "path": "evidence/actions/05635390b9eb4c739566a11cabfeca62/terminal.json",
+        "sha256": "a46bc89307edca57b4556a743fd877579a003c2682ae0dc03dcb9d9a24a660fc"
+      },
+      "after": {
+        "allocated_bytes": 4304896,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708295,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793950707684789986,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10842112,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 142663901,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793950707684789986,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51162333184,
+      "free_bytes_before": 51166658560,
+      "index": 1,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4304896,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/01-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/05635390b9eb4c739566a11cabfeca62/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 19372,
+        "path": "evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/terminal.json",
+        "sha256": "c7801ed98876087503c320d678f8eae819a7d88cbf5a2b5893ec9f084a8a5d30"
+      },
+      "after": {
+        "allocated_bytes": 4296704,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708300,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794067025182373722,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10850304,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 146189033,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794067025182373722,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51173154816,
+      "free_bytes_before": 51162333184,
+      "index": 2,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4296704,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/02-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/3ff4a3516b0647cfbb4b32ca55f9077a/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 18553,
+        "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json",
+        "sha256": "ec95237fb9d408eaae4d2a60fca90d624b6f06d543f6c457a2e22a8a5b3510c0"
+      },
+      "after": {
+        "allocated_bytes": 4280320,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708305,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794000268708294573,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10866688,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887559,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794000268708294573,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51168845824,
+      "free_bytes_before": 51173154816,
+      "index": 3,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4280320,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/03-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 18553,
+        "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/terminal.json",
+        "sha256": "ec95237fb9d408eaae4d2a60fca90d624b6f06d543f6c457a2e22a8a5b3510c0"
+      },
+      "after": {
+        "allocated_bytes": 4263936,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708310,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1794000268727769787,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10883072,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144432503,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1794000268727769787,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51179720704,
+      "free_bytes_before": 51168845824,
+      "index": 4,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4263936,
+        "bytes": 15145652,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/04-f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6.json",
+        "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+      },
+      "snapshot_ref": {
+        "bytes": 15145652,
+        "path": "evidence/actions/606b6f2b745d41348bb50c94c92f8bd1/input-snapshots/f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6",
+        "sha256": "f693a310c76c48ed359cc51daf2a1fc6999421d153ebe02b1a44b633daf610d6"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 28541,
+        "path": "evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/terminal.json",
+        "sha256": "5f0883880415b3eaad4d2888f6d51fd034274f516c24c29f88fbdb7c787734d4"
+      },
+      "after": {
+        "allocated_bytes": 4259840,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708315,
+        "logical_bytes": 15144491,
+        "mode": 420,
+        "mtime_ns": 1793916391636541350,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10887168,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139675167,
+        "logical_bytes": 15144491,
+        "mode": 420,
+        "mtime_ns": 1793916391636541350,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51190579200,
+      "free_bytes_before": 51179720704,
+      "index": 5,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4259840,
+        "bytes": 15144491,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/05-34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d.json",
+        "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+      },
+      "snapshot_ref": {
+        "bytes": 15144491,
+        "path": "evidence/actions/78e5f7c09e44467390fe8bbdf010b6f1/input-snapshots/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d",
+        "sha256": "34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 22744,
+        "path": "evidence/actions/7f38d2377a1841fca67db20e6db7420f/terminal.json",
+        "sha256": "b76e5eafa95616fb0dbfcf63298395f43d8506ccc8a016011da9c7d227f6dbbd"
+      },
+      "after": {
+        "allocated_bytes": 4259840,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708322,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793947308990140808,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10887168,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 142308495,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793947308990140808,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51201433600,
+      "free_bytes_before": 51190579200,
+      "index": 6,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4259840,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/06-0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847.json",
+        "sha256": "0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/7f38d2377a1841fca67db20e6db7420f/input-snapshots/0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847",
+        "sha256": "0d4c9c65814f0bd813dc2a62509adb3e60bd87477e1f64a0fa9daf783a61d847"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 21554,
+        "path": "evidence/actions/832d09d2ec984abaaf152433d2968f92/terminal.json",
+        "sha256": "b29543abeab11060e6829b413d516e4e5ff9fa3e891111362fd6e2d695799d82"
+      },
+      "after": {
+        "allocated_bytes": 4255744,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708327,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794012143114393628,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10891264,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887565,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794012143114393628,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51193901056,
+      "free_bytes_before": 51198222336,
+      "index": 7,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4255744,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/07-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/832d09d2ec984abaaf152433d2968f92/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 19526,
+        "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/terminal.json",
+        "sha256": "560269185a1d08627e3eb4388032f40e7077eb7cb47a91e69ee2e9202027a54a"
+      },
+      "after": {
+        "allocated_bytes": 4247552,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708332,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794120942327057625,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10899456,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 146629584,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794120942327057625,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51204780032,
+      "free_bytes_before": 51193901056,
+      "index": 8,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4247552,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/08-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/9c16ef3071364fbeb57a8a7c9045dbf4/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 20219,
+        "path": "evidence/actions/b48f8369834746a08aa336a32c3a4223/terminal.json",
+        "sha256": "5b27b5d11ca3e346b8efa119f1b30f11d7994f4ff3de2375f6c3b521f20f95dc"
+      },
+      "after": {
+        "allocated_bytes": 4243456,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708339,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794011936767480387,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10903552,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887569,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794011936767480387,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51197317120,
+      "free_bytes_before": 51204780032,
+      "index": 9,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4243456,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/09-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/b48f8369834746a08aa336a32c3a4223/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 12843,
+        "path": "evidence/actions/c053a2c84ee74ee7acdbad8b82168b1e/terminal.json",
+        "sha256": "1ac68a8049700266520a5d14ecb578f40f6ff18696cc6f3c2e374f0476adc3c9"
+      },
+      "after": {
+        "allocated_bytes": 4243456,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708344,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793965349039784293,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10903552,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887573,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793965349039784293,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51193053184,
+      "free_bytes_before": 51197317120,
+      "index": 10,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4243456,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/10-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/c053a2c84ee74ee7acdbad8b82168b1e/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 22043,
+        "path": "evidence/actions/c6e985d7ec3d48e3be1b54c910bc8b51/terminal.json",
+        "sha256": "6e35e687e5cca8dc4ab15a96c19d4f985712c94ba4e5668aabade2572e7a6353"
+      },
+      "after": {
+        "allocated_bytes": 4243456,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708351,
+        "logical_bytes": 15144492,
+        "mode": 420,
+        "mtime_ns": 1793929442285438182,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10903552,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 139974068,
+        "logical_bytes": 15144492,
+        "mode": 420,
+        "mtime_ns": 1793929442285438182,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51203944448,
+      "free_bytes_before": 51193053184,
+      "index": 11,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4243456,
+        "bytes": 15144492,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/11-8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560.json",
+        "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+      },
+      "snapshot_ref": {
+        "bytes": 15144492,
+        "path": "evidence/actions/c6e985d7ec3d48e3be1b54c910bc8b51/input-snapshots/8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560",
+        "sha256": "8b657de7972352a2d2d25b40373e43a2dea1b68bba9b78d2c18e0875cfe76560"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 18900,
+        "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/terminal.json",
+        "sha256": "82d6db6701fac72638ba5baa88dab9b4ae8df914868d3933ef483c8c5330d73e"
+      },
+      "after": {
+        "allocated_bytes": 4239360,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708356,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794006958585284425,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10907648,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887579,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1794006958585284425,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51196493824,
+      "free_bytes_before": 51200753664,
+      "index": 12,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4239360,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/12-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 18900,
+        "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/terminal.json",
+        "sha256": "82d6db6701fac72638ba5baa88dab9b4ae8df914868d3933ef483c8c5330d73e"
+      },
+      "after": {
+        "allocated_bytes": 4231168,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708361,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1794006958621847177,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10915840,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144648435,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1794006958621847177,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51207385088,
+      "free_bytes_before": 51196493824,
+      "index": 13,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4231168,
+        "bytes": 15145652,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/13-e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1.json",
+        "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+      },
+      "snapshot_ref": {
+        "bytes": 15145652,
+        "path": "evidence/actions/cf0d886456224fce83aa7df337985b9e/input-snapshots/e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1",
+        "sha256": "e6be8f2f3ce1e73fa1928bd407ef0ad751ac559b328a0a1da520f5f0b24fb7e1"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 17678,
+        "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/terminal.json",
+        "sha256": "83a52b110e8b8c6587d84181add2e912a0e636f93e2bfbb56344b4518f99344d"
+      },
+      "after": {
+        "allocated_bytes": 4231168,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708368,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793994227959436086,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10915840,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144887583,
+        "logical_bytes": 15144781,
+        "mode": 420,
+        "mtime_ns": 1793994227959436086,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51215093760,
+      "free_bytes_before": 51207380992,
+      "index": 14,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4231168,
+        "bytes": 15144781,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/14-551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      },
+      "snapshot_ref": {
+        "bytes": 15144781,
+        "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/input-snapshots/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0",
+        "sha256": "551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0"
+      }
+    },
+    {
+      "action_terminal_ref": {
+        "bytes": 17678,
+        "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/terminal.json",
+        "sha256": "83a52b110e8b8c6587d84181add2e912a0e636f93e2bfbb56344b4518f99344d"
+      },
+      "after": {
+        "allocated_bytes": 4227072,
+        "device": 16777231,
+        "flags": 32,
+        "gid": 20,
+        "inode": 146708373,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1793994228007710868,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "allocation_reduction_bytes": 10919936,
+      "before": {
+        "allocated_bytes": 15147008,
+        "device": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "inode": 144297352,
+        "logical_bytes": 15145652,
+        "mode": 420,
+        "mtime_ns": 1793994228007710868,
+        "nlink": 1,
+        "uid": 501,
+        "xattr_sha256": {
+          "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+        }
+      },
+      "free_bytes_after": 51226001408,
+      "free_bytes_before": 51215093760,
+      "index": 15,
+      "private_compressed_recovery_copy": {
+        "allocated_bytes": 4227072,
+        "bytes": 15145652,
+        "path": "Q/closed-source-snapshot-compression-extra-v1/applied-v1/private-compressed-recovery-copies/15-a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c.json",
+        "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+      },
+      "snapshot_ref": {
+        "bytes": 15145652,
+        "path": "evidence/actions/d5aabc7fa70245b48adbbf1ac30bcf84/input-snapshots/a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c",
+        "sha256": "a4e62859da4a348e8545dea37e828e1d2c9d782ae6d436412480d91dfbb9672c"
+      }
+    }
+  ],
+  "files_deleted": 0,
+  "logical_bytes_preserved": 227173749,
+  "observed_free_bytes_after_last": 51226001408,
+  "observed_free_bytes_before_first": 51166900224,
+  "plan_ref": {
+    "bytes": 27515,
+    "path": "Q/closed-source-snapshot-compression-extra-v1/plan.json",
+    "sha256": "fb055a565dbff1cb25cf0e09efa6249fb7be77d633b6a0f86035ba0ce9452efe"
+  },
+  "private_compressed_recovery_copies_retained": 15,
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "closed-source-snapshot-compression-result-v1",
+  "source_identity_changed": false,
+  "source_or_gate_changed": false,
+  "status": "ALL_CLOSED_FROZEN_ACTION_SNAPSHOTS_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

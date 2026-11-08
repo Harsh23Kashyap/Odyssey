@@ -1,0 +1,285 @@
+{
+  "cache_error": {
+    "message": "LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled",
+    "type": "CacheHoldError"
+  },
+  "elapsed_ns": 20283998791,
+  "free_bytes_after": 51464470528,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result": null,
+  "source_changed": false,
+  "status": "PROFILE_CAPTURED_CACHE_HOLD",
+  "top_cumulative_functions": [
+    {
+      "cumulative_seconds": 20.267102167,
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_archive.py",
+      "function": "enforce_cache",
+      "line": 862,
+      "primitive_calls": 1,
+      "self_seconds": 0.004501107,
+      "total_calls": 1
+    },
+    {
+      "cumulative_seconds": 17.319195625000003,
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_archive.py",
+      "function": "_manifests",
+      "line": 616,
+      "primitive_calls": 1,
+      "self_seconds": 0.32209678,
+      "total_calls": 1
+    },
+    {
+      "cumulative_seconds": 10.723065692,
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py",
+      "function": "contained",
+      "line": 23,
+      "primitive_calls": 49386,
+      "self_seconds": 0.314104417,
+      "total_calls": 49386
+    },
+    {
+      "cumulative_seconds": 5.436997256000001,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py",
+      "function": "loads",
+      "line": 304,
+      "primitive_calls": 26276,
+      "self_seconds": 0.023422722,
+      "total_calls": 26276
+    },
+    {
+      "cumulative_seconds": 5.397731849,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py",
+      "function": "decode",
+      "line": 340,
+      "primitive_calls": 26276,
+      "self_seconds": 0.038428943,
+      "total_calls": 26276
+    },
+    {
+      "cumulative_seconds": 5.332521715,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py",
+      "function": "raw_decode",
+      "line": 351,
+      "primitive_calls": 26276,
+      "self_seconds": 5.332521715,
+      "total_calls": 26276
+    },
+    {
+      "cumulative_seconds": 4.420953925,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "resolve",
+      "line": 932,
+      "primitive_calls": 104465,
+      "self_seconds": 0.063674668,
+      "total_calls": 104465
+    },
+    {
+      "cumulative_seconds": 4.139780631,
+      "file": "<frozen posixpath>",
+      "function": "realpath",
+      "line": 388,
+      "primitive_calls": 104465,
+      "self_seconds": 1.0885284800000001,
+      "total_calls": 104465
+    },
+    {
+      "cumulative_seconds": 3.63351768,
+      "file": "~",
+      "function": "<built-in method posix.lstat>",
+      "line": 0,
+      "primitive_calls": 1797235,
+      "self_seconds": 3.136592611,
+      "total_calls": 1797235
+    },
+    {
+      "cumulative_seconds": 2.793138151,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "is_relative_to",
+      "line": 498,
+      "primitive_calls": 49749,
+      "self_seconds": 0.056359484,
+      "total_calls": 49749
+    },
+    {
+      "cumulative_seconds": 2.446199834,
+      "file": "<frozen _collections_abc>",
+      "function": "__contains__",
+      "line": 1025,
+      "primitive_calls": 61645,
+      "self_seconds": 0.151745569,
+      "total_calls": 61645
+    },
+    {
+      "cumulative_seconds": 2.029400181,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "_from_parsed_parts",
+      "line": 269,
+      "primitive_calls": 667682,
+      "self_seconds": 0.26643415400000003,
+      "total_calls": 667682
+    },
+    {
+      "cumulative_seconds": 1.8084154600000002,
+      "file": "<frozen _collections_abc>",
+      "function": "__iter__",
+      "line": 1015,
+      "primitive_calls": 415835,
+      "self_seconds": 0.10615083,
+      "total_calls": 415835
+    },
+    {
+      "cumulative_seconds": 1.735262464,
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py",
+      "function": "assert_readable",
+      "line": 56,
+      "primitive_calls": 4954,
+      "self_seconds": 0.018183645000000002,
+      "total_calls": 4954
+    },
+    {
+      "cumulative_seconds": 1.7022646300000002,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "__getitem__",
+      "line": 63,
+      "primitive_calls": 354443,
+      "self_seconds": 0.273722998,
+      "total_calls": 354443
+    },
+    {
+      "cumulative_seconds": 1.6225597950000001,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "__eq__",
+      "line": 217,
+      "primitive_calls": 765325,
+      "self_seconds": 0.330331503,
+      "total_calls": 765325
+    },
+    {
+      "cumulative_seconds": 1.583973716,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "with_segments",
+      "line": 157,
+      "primitive_calls": 823124,
+      "self_seconds": 0.42416328600000003,
+      "total_calls": 823124
+    },
+    {
+      "cumulative_seconds": 1.565332769,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "is_symlink",
+      "line": 703,
+      "primitive_calls": 347024,
+      "self_seconds": 0.122919568,
+      "total_calls": 347024
+    },
+    {
+      "cumulative_seconds": 1.4424132010000001,
+      "file": "<frozen genericpath>",
+      "function": "islink",
+      "line": 60,
+      "primitive_calls": 347024,
+      "self_seconds": 0.12396989200000001,
+      "total_calls": 347024
+    },
+    {
+      "cumulative_seconds": 1.403194564,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "_from_parsed_string",
+      "line": 276,
+      "primitive_calls": 667720,
+      "self_seconds": 0.15993300400000002,
+      "total_calls": 667720
+    },
+    {
+      "cumulative_seconds": 1.302015444,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "__str__",
+      "line": 251,
+      "primitive_calls": 1313513,
+      "self_seconds": 0.37052785200000005,
+      "total_calls": 1313513
+    },
+    {
+      "cumulative_seconds": 1.231796342,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "_str_normcase",
+      "line": 198,
+      "primitive_calls": 1534119,
+      "self_seconds": 0.656421178,
+      "total_calls": 1534119
+    },
+    {
+      "cumulative_seconds": 1.216386659,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "parent",
+      "line": 381,
+      "primitive_calls": 301619,
+      "self_seconds": 0.219305361,
+      "total_calls": 301619
+    },
+    {
+      "cumulative_seconds": 1.087722429,
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_archive.py",
+      "function": "_remember_absent",
+      "line": 37,
+      "primitive_calls": 717,
+      "self_seconds": 0.006434956,
+      "total_calls": 717
+    },
+    {
+      "cumulative_seconds": 1.0860950090000001,
+      "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py",
+      "function": "digest",
+      "line": 17,
+      "primitive_calls": 4359,
+      "self_seconds": 0.017934075,
+      "total_calls": 4359
+    },
+    {
+      "cumulative_seconds": 1.0573635110000001,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "read_text",
+      "line": 780,
+      "primitive_calls": 25113,
+      "self_seconds": 0.037349624000000005,
+      "total_calls": 25113
+    },
+    {
+      "cumulative_seconds": 0.9412344690000001,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "__init__",
+      "line": 135,
+      "primitive_calls": 894682,
+      "self_seconds": 0.5826193660000001,
+      "total_calls": 894682
+    },
+    {
+      "cumulative_seconds": 0.847629285,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "__fspath__",
+      "line": 190,
+      "primitive_calls": 493203,
+      "self_seconds": 0.13621138300000002,
+      "total_calls": 493203
+    },
+    {
+      "cumulative_seconds": 0.830393585,
+      "file": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+      "function": "drive",
+      "line": 341,
+      "primitive_calls": 608883,
+      "self_seconds": 0.258762534,
+      "total_calls": 608883
+    },
+    {
+      "cumulative_seconds": 0.779702444,
+      "file": "~",
+      "function": "<method 'read' of '_io.BufferedReader' objects>",
+      "line": 0,
+      "primitive_calls": 9499,
+      "self_seconds": 0.779702444,
+      "total_calls": 9499
+    }
+  ]
+}

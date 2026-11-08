@@ -1,0 +1,29 @@
+{
+  "action_id": "3b8e573aa853434b84d669774d8bf50c",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/verify_recovery_checkpoint_push_v1.py"
+  ],
+  "completed_utc_ns": 1794132117029137000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1281568500,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/verify_recovery_checkpoint_push_v1.py",
+      "sha256": "cf3046750fc8ad4c45e1f36b028df3b449037e23f077f3c8fb90269359fc4dcb"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794132115746620000,
+  "status": "SUCCEEDED",
+  "why": "Verify actual remote branch after successful scoped checkpoint push; record post-push readback without inventing prior receipt timing."
+}

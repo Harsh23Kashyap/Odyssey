@@ -1,0 +1,18 @@
+{
+  "campaign_admission": false,
+  "count": 32,
+  "free_bytes": 51400687616,
+  "group_count": 9,
+  "mutations": 0,
+  "plan_ref": {
+    "bytes": 34609,
+    "path": "Q/historical-binary-cow-group-compression-v1/plan.json",
+    "sha256": "a58fa97998a695b5badbbb31d8af95c5795fca9676fe024fefe6bb8e364614e7"
+  },
+  "query_invoked": false,
+  "required_free_bytes": 1025870976,
+  "reserve_access": false,
+  "schema": "historical-binary-cow-group-compression-preflight-result-v1",
+  "status": "PREFLIGHT_ONLY_PASSED_NO_COMPRESSION",
+  "theoretical_allocated_bytes": 1028141056
+}

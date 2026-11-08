@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/f001cf7689e54034853785a9fd8de805/input-snapshots/4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+    "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+  },
+  {
+    "archived_path": "evidence/actions/f001cf7689e54034853785a9fd8de805/input-snapshots/f3b4bbde09f320ccf9a6321deaf5572f4d6f3d3a9b23ea4cde6fe5508ba3d14a",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/reuse_verified_stress_accounting_v1.py",
+    "sha256": "f3b4bbde09f320ccf9a6321deaf5572f4d6f3d3a9b23ea4cde6fe5508ba3d14a"
+  }
+]

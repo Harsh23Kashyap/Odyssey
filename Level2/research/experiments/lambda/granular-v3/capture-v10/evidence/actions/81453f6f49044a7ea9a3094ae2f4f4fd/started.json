@@ -1,0 +1,25 @@
+{
+  "action_id": "81453f6f49044a7ea9a3094ae2f4f4fd",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/inactive-historical-binary-compression-v1/apply_plan_v2.py",
+    "--execute"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/inactive-historical-binary-compression-v1/apply_plan_v2.py",
+      "sha256": "05b248f9b696a4ebe4a71bc9a7da48a9a5175b6df4326c278a3551222040768f"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794134885789643000,
+  "status": "STARTED",
+  "why": "Execute preflight-passed transparent APFS compression of 18 exact inactive singleton binaries, retaining full-hash verified private recovery copies and unchanged bytes, metadata and formats."
+}

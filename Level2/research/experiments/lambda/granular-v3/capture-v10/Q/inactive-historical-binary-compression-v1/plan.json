@@ -1,0 +1,2989 @@
+{
+  "all_observed_qualifying_copies_by_sha256": {
+    "06a74447090a4b0481ce0d33e2489041d75dfc190de1ce5b69f3badfe7cc677a": [
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768687,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/binaries/remote_query_probe",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768682,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768677,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v2/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768692,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v5/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768702,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768697,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v6/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 116190091,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768111,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v6/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768672,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v3/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768667,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v2/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68489216,
+        "device": 16777231,
+        "inode": 144768662,
+        "kind": "historical_elf",
+        "logical_bytes": 68487136,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v1/binaries/remote_query_probe",
+        "selected": false
+      }
+    ],
+    "09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d": [
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116193525,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v5/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116191882,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v4/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116223546,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116197103,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v6/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116201939,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v8/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116204676,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v9/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116194766,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116192662,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116191238,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v2/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116196201,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v5/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116199042,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116197860,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v6/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116190092,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116200055,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v7/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116205978,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116204157,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v2/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116203477,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7/candidate-v1/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "0b2f47b600e53fbbf62b18693af8ddd400e14a43024ee5b84c1bad88e1a26f1e": [
+      {
+        "allocated_bytes": 31133696,
+        "device": 16777231,
+        "inode": 122488349,
+        "kind": "historical_elf",
+        "logical_bytes": 31130464,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-warm20-run001/lib/libpython3.12.so.1.0",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 31133696,
+        "device": 16777231,
+        "inode": 122245891,
+        "kind": "historical_elf",
+        "logical_bytes": 31130464,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001/lib/libpython3.12.so.1.0",
+        "selected": false
+      }
+    ],
+    "15a7d6444452c5e587f0c5f6d5e0491c2edb50eb2216e5240471fb8f14258625": [
+      {
+        "allocated_bytes": 56340480,
+        "device": 16777231,
+        "inode": 115160035,
+        "kind": "historical_elf",
+        "logical_bytes": 56338064,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56340480,
+        "device": 16777231,
+        "inode": 115161335,
+        "kind": "historical_elf",
+        "logical_bytes": 56338064,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v3/result/fixture/remote-trace-probe.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56340480,
+        "device": 16777231,
+        "inode": 144825598,
+        "kind": "historical_elf",
+        "logical_bytes": 56338064,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v3/input/remote-trace-probe",
+        "selected": false
+      }
+    ],
+    "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430": [
+      {
+        "allocated_bytes": 14409728,
+        "device": 16777231,
+        "inode": 139263547,
+        "kind": "historical_elf",
+        "logical_bytes": 14408488,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219": [
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 129100116,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/main-fetch-warm-fixture-v2/guest-run-r2/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 123058491,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run011-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122991626,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run008-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122629186,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/fixture/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122629207,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q9/bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122629126,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/fixture/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122629147,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/q3/bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122629430,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/protocol-candidate-001/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127894661,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-renewal-local32-v1/guest-run-r1/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 129097046,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/main-fetch-warm-fixture-v1/guest-run-r1/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127611646,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127676972,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r4/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127660251,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r3/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127626368,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r2/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127691242,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r5/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 130773286,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/historical-cow-protection-closure-v1/objects/197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 129088245,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 129090873,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r3/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 129088687,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r2/bin/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 127938342,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-run-r1/bin/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "1e56e16e2e9b8baefac972295537ea87cc048318e6ee6667aebaf7ca37dc1fa4": [
+      {
+        "allocated_bytes": 9560064,
+        "device": 16777231,
+        "inode": 114523347,
+        "kind": "historical_elf",
+        "logical_bytes": 9556184,
+        "path": "evidence/qualification/memory-probe/linux-arm-20261020-v1/telemetry-memory-probe/bootstrap",
+        "selected": false
+      }
+    ],
+    "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b": [
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144794586,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-probe-build-001/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144794570,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-002/binaries/remote_query_probe",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144794575,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-003/binaries/remote_query_probe",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 122382986,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-run003-audit-v1/raw/cases/tiny-q6-query/remote-trace-probe.bin",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 122373065,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-001/binaries/remote_query_probe",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144794602,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/protocol-probe-build-001/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144794594,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/protocol-candidate-001/binaries/remote_query_probe",
+        "selected": true
+      }
+    ],
+    "22806e8768d63eedab3348a62d2d04c13bf516727b54019e5e820fcb524806fc": [
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116472469,
+        "kind": "historical_elf",
+        "logical_bytes": 14477872,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 116467326,
+        "kind": "historical_elf",
+        "logical_bytes": 14477872,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v9/candidate-v1/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "24924ce58dd2154f6c5c42ab17fdbb37a6b47886b291512fc34d14ad3d321f00": [
+      {
+        "allocated_bytes": 56340480,
+        "device": 16777231,
+        "inode": 115199734,
+        "kind": "historical_elf",
+        "logical_bytes": 56338320,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v10/remote-query-probe/bootstrap",
+        "selected": false
+      }
+    ],
+    "2594d40a7e61df6d1c670e66086ba75036fd72ddfc55631458879770360c37a5": [
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 115576422,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/input/qualification-host-v1/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768744,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/input/qualification-host-v1/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768754,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v2/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768722,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/inputs/candidate-helper-opt-z-v1/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768759,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v3/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768764,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v4/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768717,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/inputs/candidate-v2-malloc-arena/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768712,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/inputs/candidate-v2-malloc-arena-safe-env/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768707,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/inputs/candidate-v2-malloc-arena-build-attempt-001-partial-failed/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768732,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-001/candidate-v3/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768727,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/assembly/candidate-v3/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768738,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-002/candidate-v3/binaries/remote-query-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768749,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v1/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 115673558,
+        "kind": "historical_elf",
+        "logical_bytes": 68482560,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/inputs/candidate-v1/binaries/remote-query-probe",
+        "selected": false
+      }
+    ],
+    "31928a49283ad30c27f5d1256616582caf56f9724b3b2b9fb592ee2466508365": [
+      {
+        "allocated_bytes": 13012992,
+        "device": 16777231,
+        "inode": 115086527,
+        "kind": "historical_elf",
+        "logical_bytes": 13012584,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13012992,
+        "device": 16777231,
+        "inode": 115086491,
+        "kind": "historical_elf",
+        "logical_bytes": 13012584,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v2/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13012992,
+        "device": 16777231,
+        "inode": 115087332,
+        "kind": "historical_elf",
+        "logical_bytes": 13012584,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-v2/input/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "352ea55fc39f7fdd49cbb67d4d240c69871a382f71c2a2d8ee6314473a9a81f4": [
+      {
+        "allocated_bytes": 13021184,
+        "device": 16777231,
+        "inode": 115088762,
+        "kind": "historical_elf",
+        "logical_bytes": 13020008,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v3/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13021184,
+        "device": 16777231,
+        "inode": 115088793,
+        "kind": "historical_elf",
+        "logical_bytes": 13020008,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-v3/input/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "37eb48da31fa04b765f01cce56e8d14b04d3c8d64378578f1a76f51c8fde0649": [
+      {
+        "allocated_bytes": 13017088,
+        "device": 16777231,
+        "inode": 115119027,
+        "kind": "historical_elf",
+        "logical_bytes": 13015376,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-v6/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13017088,
+        "device": 16777231,
+        "inode": 115122152,
+        "kind": "historical_elf",
+        "logical_bytes": 13015376,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-v7/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13017088,
+        "device": 16777231,
+        "inode": 115118977,
+        "kind": "historical_elf",
+        "logical_bytes": 13015376,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v6/telemetry-extension/bootstrap",
+        "selected": false
+      }
+    ],
+    "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad": [
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 120982405,
+        "kind": "historical_elf",
+        "logical_bytes": 14482552,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/candidate-run001/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "420612739ee0c0aa3234d5c0128a84f4ed59dee15ae0b42db2af6609849bf263": [
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 120048980,
+        "kind": "historical_elf",
+        "logical_bytes": 14480808,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/fixture-v10/candidate-q3-run001/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 120264261,
+        "kind": "historical_elf",
+        "logical_bytes": 14480808,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/candidate-001/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c": [
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115287466,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v3/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115278675,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v12/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115287464,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v3/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115287100,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v4/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115287460,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v7/input/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "4afe5b44d4b151a1d35875ada8ad74dc1ee7bdc237b055418552f550d0e55cb3": [
+      {
+        "allocated_bytes": 61870080,
+        "device": 16777231,
+        "inode": 127952796,
+        "kind": "historical_elf",
+        "logical_bytes": 61867584,
+        "path": "evidence/qualification/local-t-wrapper-build-v1/build-r1/lambda/synthetic-local-t-stream-witness/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 61870080,
+        "device": 16777231,
+        "inode": 127953447,
+        "kind": "historical_elf",
+        "logical_bytes": 61867584,
+        "path": "evidence/qualification/local-t-wrapper-vm-v1/guest-run-r1/bin/witness",
+        "selected": false
+      }
+    ],
+    "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4": [
+      {
+        "allocated_bytes": 17125376,
+        "device": 16777231,
+        "inode": 115576428,
+        "kind": "historical_elf",
+        "logical_bytes": 17124552,
+        "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/input/qualification-host-v1/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17125376,
+        "device": 16777231,
+        "inode": 115579822,
+        "kind": "historical_elf",
+        "logical_bytes": 17124552,
+        "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/input/qualification-host-v1/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17125376,
+        "device": 16777231,
+        "inode": 115397820,
+        "kind": "historical_elf",
+        "logical_bytes": 17124552,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v2/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17125376,
+        "device": 16777231,
+        "inode": 115578148,
+        "kind": "historical_elf",
+        "logical_bytes": 17124552,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17125376,
+        "device": 16777231,
+        "inode": 115360358,
+        "kind": "historical_elf",
+        "logical_bytes": 17124552,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v1/telemetry-extension/bootstrap",
+        "selected": false
+      }
+    ],
+    "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2": [
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121887916,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/candidate-run-006/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121877702,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/candidate-run001/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121882690,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/candidate-run002/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121884963,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/candidate-run003/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121880410,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/candidate-run001/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121878725,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/fixture/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121878746,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121878677,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/fixture/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121878698,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121880197,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/candidate-run-005/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121878358,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/candidate-run-002/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121878950,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/candidate-run-003/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 122146338,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14483456,
+        "device": 16777231,
+        "inode": 121963109,
+        "kind": "historical_elf",
+        "logical_bytes": 14482872,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run001/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "5aae3502e9d252b423503dfda438e9fd2ad66649a680b8b96a3c0519c07fc8aa": [
+      {
+        "allocated_bytes": 86282240,
+        "device": 16777231,
+        "inode": 116472465,
+        "kind": "historical_elf",
+        "logical_bytes": 86281352,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/binaries/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 86282240,
+        "device": 16777231,
+        "inode": 144794634,
+        "kind": "historical_elf",
+        "logical_bytes": 86281352,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v9/candidate-v1/binaries/bootstrap",
+        "selected": true
+      }
+    ],
+    "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1": [
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144825608,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/binaries/remote_query_probe",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 116464344,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v8/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 144825603,
+        "kind": "historical_elf",
+        "logical_bytes": 68504736,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v9/candidate-v1/binaries/remote_query_probe",
+        "selected": true
+      }
+    ],
+    "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21": [
+      {
+        "allocated_bytes": 86269952,
+        "device": 16777231,
+        "inode": 144794642,
+        "kind": "historical_elf",
+        "logical_bytes": 86268696,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 86269952,
+        "device": 16777231,
+        "inode": 116190090,
+        "kind": "historical_elf",
+        "logical_bytes": 86268696,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/binaries/bootstrap",
+        "selected": true
+      }
+    ],
+    "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3": [
+      {
+        "allocated_bytes": 86306816,
+        "device": 16777231,
+        "inode": 144789447,
+        "kind": "historical_elf",
+        "logical_bytes": 86305192,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 86306816,
+        "device": 16777231,
+        "inode": 144789474,
+        "kind": "historical_elf",
+        "logical_bytes": 86305192,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/binaries/bootstrap",
+        "selected": true
+      }
+    ],
+    "701e04270a9b12a8786e278f83da54dc06b23b19e5b1aabe81ef8ea33c2b9fa7": [
+      {
+        "allocated_bytes": 56303616,
+        "device": 16777231,
+        "inode": 115127414,
+        "kind": "historical_elf",
+        "logical_bytes": 56302448,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v1/result/fixture/remote-trace-probe.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56303616,
+        "device": 16777231,
+        "inode": 144794650,
+        "kind": "historical_elf",
+        "logical_bytes": 56302448,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v1/input/remote-trace-probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56303616,
+        "device": 16777231,
+        "inode": 115127192,
+        "kind": "historical_elf",
+        "logical_bytes": 56302448,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56303616,
+        "device": 16777231,
+        "inode": 144794670,
+        "kind": "historical_elf",
+        "logical_bytes": 56302448,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v2/result/fixture/remote-trace-probe.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56303616,
+        "device": 16777231,
+        "inode": 144794655,
+        "kind": "historical_elf",
+        "logical_bytes": 56302448,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v2/input/remote-trace-probe",
+        "selected": false
+      }
+    ],
+    "7197c6d4d8ff857c3981b989feb0356ecb9060c8560ecd7dcf2937045028227f": [
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115848429,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115848344,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115727183,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/inputs/candidate-helper-opt-z-v1/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115714842,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/helper-size-opt-z-v1/lambda/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115852009,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115733388,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-001/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115729695,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/assembly/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115808816,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-002/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115847827,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115849216,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14479360,
+        "device": 16777231,
+        "inode": 115849621,
+        "kind": "historical_elf",
+        "logical_bytes": 14477096,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec": [
+      {
+        "allocated_bytes": 29114368,
+        "device": 16777231,
+        "inode": 122238777,
+        "kind": "historical_elf",
+        "logical_bytes": 29114328,
+        "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda/telemetry-allocator-diagnostic/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 29114368,
+        "device": 16777231,
+        "inode": 144825631,
+        "kind": "historical_elf",
+        "logical_bytes": 29114328,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/supplemental/allocator-diagnostic/telemetry-allocator-diagnostic",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 29114368,
+        "device": 16777231,
+        "inode": 144825626,
+        "kind": "historical_elf",
+        "logical_bytes": 29114328,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 29114368,
+        "device": 16777231,
+        "inode": 122242199,
+        "kind": "historical_elf",
+        "logical_bytes": 29114328,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/supplemental/allocator-diagnostic/telemetry-allocator-diagnostic",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 29114368,
+        "device": 16777231,
+        "inode": 144825618,
+        "kind": "historical_elf",
+        "logical_bytes": 29114328,
+        "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564": [
+      {
+        "allocated_bytes": 86671360,
+        "device": 16777231,
+        "inode": 144825636,
+        "kind": "historical_elf",
+        "logical_bytes": 86671160,
+        "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+        "selected": true
+      }
+    ],
+    "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d": [
+      {
+        "allocated_bytes": 86265856,
+        "device": 16777231,
+        "inode": 115578146,
+        "kind": "historical_elf",
+        "logical_bytes": 86262776,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/bootstrap",
+        "selected": true
+      }
+    ],
+    "8e3682e24f4dc5f5433ddcc110c0a114f64ef7f620bd63168e723c461980ac0d": [
+      {
+        "allocated_bytes": 68505600,
+        "device": 16777231,
+        "inode": 116338248,
+        "kind": "historical_elf",
+        "logical_bytes": 68503552,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v8/build-output-001/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": true
+      }
+    ],
+    "8fbd1ad2b3e62b2ce728d6b416e423027529eacc7b89f10786154b59305bd1e9": [
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131381300,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131381323,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131379889,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v1/input-bundle-actual-v1/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131532128,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-trace_cap-run002-output/scenario/failure-trace_cap/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131532968,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/failure-collector_sink_failure-run001-output/scenario/failure-collector_sink_failure/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131527241,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-linux-admission-v1/fault-recovery-v1/input-bundle-faultfix-v1/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131500175,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run006-output/scenario/on-warm20/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131521013,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh1-run001-output/scenario/on-fresh1/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131522082,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-fresh2-run001-output/scenario/on-fresh2/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131444101,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run004-output/scenario/on-warm20/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131517972,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-warm20-run001-output/scenario/off-warm20/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131466165,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v5/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131393560,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v2/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131403648,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v3/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131443498,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v4/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131466760,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/on-warm20-run005-output/scenario/on-warm20/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131523260,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh2-run001-output/scenario/off-fresh2/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131522816,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/off-fresh1-run001-output/scenario/off-fresh1/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131498334,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v6/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131524845,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/failure-trace_cap-run001-output/scenario/failure-trace_cap/capture/telemetry-extension.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14495744,
+        "device": 16777231,
+        "inode": 131505683,
+        "kind": "historical_elf",
+        "logical_bytes": 14495640,
+        "path": "evidence/qualification/repaired-instrument-warm-protocol-v2/input-bundle-actual-v7/candidate/telemetry-extension/bootstrap",
+        "selected": false
+      }
+    ],
+    "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def": [
+      {
+        "allocated_bytes": 86265856,
+        "device": 16777231,
+        "inode": 115848425,
+        "kind": "historical_elf",
+        "logical_bytes": 86264088,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/bootstrap",
+        "selected": true
+      }
+    ],
+    "a770254f88a131f67e1eee41ecdb662b9110b91281ec7b8182e6fa979442f6ac": [
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160824,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v2/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160154,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160156,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v5/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160033,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160155,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160823,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v2/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115161286,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v3/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115160825,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v6/input/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "b1b1adef5e44824aa035df1f603e1baf005df04e6401bc44635386c7a45b8b8c": [
+      {
+        "allocated_bytes": 56373248,
+        "device": 16777231,
+        "inode": 115278679,
+        "kind": "historical_elf",
+        "logical_bytes": 56371488,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v12/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56373248,
+        "device": 16777231,
+        "inode": 115287151,
+        "kind": "historical_elf",
+        "logical_bytes": 56371488,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v4/result/fixture/remote-trace-probe.bin",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 56373248,
+        "device": 16777231,
+        "inode": 144825663,
+        "kind": "historical_elf",
+        "logical_bytes": 56371488,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v4/input/remote-trace-probe",
+        "selected": false
+      }
+    ],
+    "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593": [
+      {
+        "allocated_bytes": 181186560,
+        "device": 16777231,
+        "inode": 113262422,
+        "kind": "inactive_build_tool",
+        "logical_bytes": 181186528,
+        "path": "tools/zig/0.14.1/ziglang/zig",
+        "selected": true
+      }
+    ],
+    "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159": [
+      {
+        "allocated_bytes": 86286336,
+        "device": 16777231,
+        "inode": 130773282,
+        "kind": "historical_elf",
+        "logical_bytes": 86285416,
+        "path": "evidence/qualification/historical-cow-protection-closure-v1/objects/b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+        "selected": true
+      }
+    ],
+    "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f": [
+      {
+        "allocated_bytes": 86638592,
+        "device": 16777231,
+        "inode": 127611644,
+        "kind": "historical_elf",
+        "logical_bytes": 86636472,
+        "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/bootstrap",
+        "selected": true
+      }
+    ],
+    "bcf067965ffd8b6fe1a9a5e979719562d6fe4772d51aa8edea7f36b22095c239": [
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115128595,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v4/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115128246,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v3/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115127865,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v2/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115127316,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115127196,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115127315,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v1/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13025280,
+        "device": 16777231,
+        "inode": 115127866,
+        "kind": "historical_elf",
+        "logical_bytes": 13022144,
+        "path": "evidence/qualification/memory-probe/remote-query-native-v2/input/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc": [
+      {
+        "allocated_bytes": 11419648,
+        "device": 16777231,
+        "inode": 139218680,
+        "kind": "historical_elf",
+        "logical_bytes": 11416840,
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/synthetic-probe-build-runner-v6/run-42042236120/remote-trace-probe",
+        "selected": false
+      }
+    ],
+    "c68de0b84db10aeda232f62aac9269a4a223d54639fa588926f5af58b15293b4": [
+      {
+        "allocated_bytes": 17129472,
+        "device": 16777231,
+        "inode": 115672841,
+        "kind": "historical_elf",
+        "logical_bytes": 17125944,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v1/artifacts/telemetry-extension-candidate-x86-v1/lambda/telemetry-extension/bootstrap",
+        "selected": true
+      },
+      {
+        "allocated_bytes": 17129472,
+        "device": 16777231,
+        "inode": 115694003,
+        "kind": "historical_elf",
+        "logical_bytes": 17125944,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/inputs/candidate-v2-malloc-arena/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17129472,
+        "device": 16777231,
+        "inode": 115700533,
+        "kind": "historical_elf",
+        "logical_bytes": 17125944,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/inputs/candidate-v2-malloc-arena-safe-env/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17129472,
+        "device": 16777231,
+        "inode": 115692501,
+        "kind": "historical_elf",
+        "logical_bytes": 17125944,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v2/inputs/candidate-v2-malloc-arena-build-attempt-001-partial-failed/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 17129472,
+        "device": 16777231,
+        "inode": 115673560,
+        "kind": "historical_elf",
+        "logical_bytes": 17125944,
+        "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/inputs/candidate-v1/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "d10b86982c98b90b9d2dcc910fd3b552af1944a08bd1bf63062289d291732008": [
+      {
+        "allocated_bytes": 12795904,
+        "device": 16777231,
+        "inode": 114314204,
+        "kind": "historical_elf",
+        "logical_bytes": 12794176,
+        "path": "evidence/qualification/memory-probe/linux-x86-20261020-v1/telemetry-memory-probe/bootstrap",
+        "selected": false
+      }
+    ],
+    "dde7167b029ac947c09cfb87891005d99afd7eb837458cb7328a7d9ed2b7025b": [
+      {
+        "allocated_bytes": 12472320,
+        "device": 16777231,
+        "inode": 114595804,
+        "kind": "historical_elf",
+        "logical_bytes": 12469816,
+        "path": "evidence/qualification/memory-probe/full-exporter-arm-v1/telemetry-extension/bootstrap",
+        "selected": false
+      }
+    ],
+    "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492": [
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768769,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768779,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v5/build-output/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768774,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v5/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768794,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768789,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768784,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/binaries/remote_query_probe",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 68485120,
+        "device": 16777231,
+        "inode": 144768799,
+        "kind": "historical_elf",
+        "logical_bytes": 68483008,
+        "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/binaries/remote_query_probe",
+        "selected": false
+      }
+    ],
+    "e0b635a551ac7f978be76b5255ad367aed54caf3b706bb75317b330b3dc914b4": [
+      {
+        "allocated_bytes": 86261760,
+        "device": 16777231,
+        "inode": 115397818,
+        "kind": "historical_elf",
+        "logical_bytes": 86261304,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v2/bootstrap/bootstrap",
+        "selected": true
+      }
+    ],
+    "ef47d351bac8f3e20bbe447aaf762bf964e1612de1c2c538ef610e2164b34ea4": [
+      {
+        "allocated_bytes": 13033472,
+        "device": 16777231,
+        "inode": 115199730,
+        "kind": "historical_elf",
+        "logical_bytes": 13032128,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v10/telemetry-extension/bootstrap",
+        "selected": false
+      }
+    ],
+    "f03b554ddc5dc4885ec7ebebab0c360d340cfcb302ef2adec22707d58800ec12": [
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122743804,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run003-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122931258,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run005-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122632442,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run002-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122385382,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run009/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122385010,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run007/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122372249,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run001/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122381740,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run006/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122385216,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run008/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 123058493,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run010-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122744098,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run004-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122991620,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run009-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122627451,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run001-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122990526,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run007-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122372617,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run003/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122372857,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run004/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122378598,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run005/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122372423,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run002/candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122989907,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/warm20-run006-candidate/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122375352,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-002/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122379074,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-003/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122373062,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-001/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122370086,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/fixture/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122370107,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q9/bundle/binaries/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122370033,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/fixture/input/telemetry-extension",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 14491648,
+        "device": 16777231,
+        "inode": 122370054,
+        "kind": "historical_elf",
+        "logical_bytes": 14489640,
+        "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/q3/bundle/binaries/telemetry-extension",
+        "selected": false
+      }
+    ],
+    "f1c7179674a82d41259f3366e035f6cfe892d9f26bf872c636c337169c3fe959": [
+      {
+        "allocated_bytes": 86257664,
+        "device": 16777231,
+        "inode": 115360364,
+        "kind": "historical_elf",
+        "logical_bytes": 86256248,
+        "path": "evidence/qualification/memory-probe/remote-protocol-x86-v1/bootstrap/bootstrap",
+        "selected": true
+      }
+    ],
+    "f59ca6c9fa01cc6a4c3cb837d72a609fdf9bdfbffff4941a3b9ac24587ddd41b": [
+      {
+        "allocated_bytes": 9564160,
+        "device": 16777231,
+        "inode": 114527462,
+        "kind": "historical_elf",
+        "logical_bytes": 9563120,
+        "path": "evidence/qualification/memory-probe/linux-arm-20261020-v2/telemetry-memory-probe/bootstrap",
+        "selected": false
+      }
+    ],
+    "f7f2b540eae9514155e3b999d010585dbc4e8d7a237f1be111710d9171b4ba71": [
+      {
+        "allocated_bytes": 13012992,
+        "device": 16777231,
+        "inode": 115080529,
+        "kind": "historical_elf",
+        "logical_bytes": 13012584,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v1/telemetry-extension/bootstrap",
+        "selected": false
+      }
+    ],
+    "fc96adc52999d5de1abaadae9a3aba5139071d003036dfdb00900727b8ad8e8d": [
+      {
+        "allocated_bytes": 13017088,
+        "device": 16777231,
+        "inode": 115116539,
+        "kind": "historical_elf",
+        "logical_bytes": 13015376,
+        "path": "evidence/qualification/memory-probe/remote-protocol-arm-v5/telemetry-extension/bootstrap",
+        "selected": false
+      },
+      {
+        "allocated_bytes": 13017088,
+        "device": 16777231,
+        "inode": 115117597,
+        "kind": "historical_elf",
+        "logical_bytes": 13015376,
+        "path": "evidence/qualification/memory-probe/remote-protocol-native-v5/input/telemetry-extension",
+        "selected": false
+      }
+    ]
+  },
+  "authority": {
+    "campaign_admission": false,
+    "campaign_lock_acquired": false,
+    "cloud_calls": false,
+    "compression_performed": false,
+    "deletion_performed": false,
+    "logical_bytes_or_hashes_changed": false,
+    "native_builds": false,
+    "query_invoked": false,
+    "reserve_access": false,
+    "source_or_gate_changed": false
+  },
+  "candidate_count": 27,
+  "excluded_current_worker_hash_copies": [
+    {
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    }
+  ],
+  "prepared_utc_ns": 1794134323548558000,
+  "scan_counts": {
+    "dirs_skipped_scope": 252,
+    "files_seen": 67088,
+    "open_or_uncertain": 0,
+    "prehash_rejects": 66849,
+    "worker_hash_copies_excluded": 1
+  },
+  "schema": "inactive-historical-binary-transparent-compression-plan-v1",
+  "scope": {
+    "binaries_executed": false,
+    "current_build_artifact_directory_excluded": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+    "current_native_artifact_paths_touched": false,
+    "current_worker_elf_sha256_excluded": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "excluded_path_components": [
+      "activeactions",
+      "crates",
+      "livelinuxvm",
+      "mappedprocess",
+      "reserve",
+      "sealedreserve",
+      "source",
+      "sources",
+      "vendor"
+    ],
+    "historical_qualification_root": "evidence/qualification",
+    "max_selected_files": 32,
+    "max_selected_logical_bytes": 2147483648,
+    "minimum_allocated_bytes": 8388608,
+    "reserve_access": false,
+    "selection_order": "largest_allocated_first",
+    "zig_path": "tools/zig/0.14.1/ziglang/zig"
+  },
+  "selected_allocated_bytes": 2142732288,
+  "selected_files": [
+    {
+      "allocated_bytes": 181186560,
+      "device": 16777231,
+      "flags": 0,
+      "format": "Mach-O 64-bit executable arm64",
+      "gid": 20,
+      "inode": 113262422,
+      "kind": "inactive_build_tool",
+      "logical_bytes": 181186528,
+      "mode": 493,
+      "mtime_ns": 1792484151951602129,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86671360,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144825636,
+      "kind": "historical_elf",
+      "logical_bytes": 86671160,
+      "mode": 493,
+      "mtime_ns": 1793400675059598767,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/helper-warm-lifecycle-fixture-v1/guest-run-r1/bin/bootstrap",
+      "sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86638592,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 127611644,
+      "kind": "historical_elf",
+      "logical_bytes": 86636472,
+      "mode": 493,
+      "mtime_ns": 1793205004998867708,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/output-linux-functional-v1/guest-run-r1/bin/bootstrap",
+      "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86306816,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144789447,
+      "kind": "historical_elf",
+      "logical_bytes": 86305192,
+      "mode": 493,
+      "mtime_ns": 1793657420291016499,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-v2/input/bootstrap",
+      "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86306816,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144789474,
+      "kind": "historical_elf",
+      "logical_bytes": 86305192,
+      "mode": 420,
+      "mtime_ns": 1793657420451856474,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/repaired-instrument-linux-qualification-v1/actual-bootstrap-al2023-bundle/binaries/bootstrap",
+      "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86286336,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 130773282,
+      "kind": "historical_elf",
+      "logical_bytes": 86285416,
+      "mode": 420,
+      "mtime_ns": 1793537571851810058,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/historical-cow-protection-closure-v1/objects/b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+      "sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86282240,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 116472465,
+      "kind": "historical_elf",
+      "logical_bytes": 86281352,
+      "mode": 420,
+      "mtime_ns": 1792542197130437706,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/binaries/bootstrap",
+      "sha256": "5aae3502e9d252b423503dfda438e9fd2ad66649a680b8b96a3c0519c07fc8aa",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86282240,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794634,
+      "kind": "historical_elf",
+      "logical_bytes": 86281352,
+      "mode": 493,
+      "mtime_ns": 1792542341079524871,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v9/candidate-v1/binaries/bootstrap",
+      "sha256": "5aae3502e9d252b423503dfda438e9fd2ad66649a680b8b96a3c0519c07fc8aa",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86269952,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794642,
+      "kind": "historical_elf",
+      "logical_bytes": 86268696,
+      "mode": 493,
+      "mtime_ns": 1792538042704475431,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/input/bootstrap",
+      "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86269952,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 116190090,
+      "kind": "historical_elf",
+      "logical_bytes": 86268696,
+      "mode": 420,
+      "mtime_ns": 1792534121671019861,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v1/binaries/bootstrap",
+      "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86265856,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 115848425,
+      "kind": "historical_elf",
+      "logical_bytes": 86264088,
+      "mode": 493,
+      "mtime_ns": 1792529039260636083,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/bootstrap",
+      "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86265856,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 115578146,
+      "kind": "historical_elf",
+      "logical_bytes": 86262776,
+      "mode": 493,
+      "mtime_ns": 1792523410769377520,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/bootstrap",
+      "sha256": "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86261760,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 115397818,
+      "kind": "historical_elf",
+      "logical_bytes": 86261304,
+      "mode": 493,
+      "mtime_ns": 1792519809439918110,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v2/bootstrap/bootstrap",
+      "sha256": "e0b635a551ac7f978be76b5255ad367aed54caf3b706bb75317b330b3dc914b4",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 86257664,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 115360364,
+      "kind": "historical_elf",
+      "logical_bytes": 86256248,
+      "mode": 493,
+      "mtime_ns": 1792519429624774525,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v1/bootstrap/bootstrap",
+      "sha256": "f1c7179674a82d41259f3366e035f6cfe892d9f26bf872c636c337169c3fe959",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144825608,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792542354096121001,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/binaries/remote_query_probe",
+      "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 116338248,
+      "kind": "historical_elf",
+      "logical_bytes": 68503552,
+      "mode": 493,
+      "mtime_ns": 1792539884110757802,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v8/build-output-001/remote-query-probe/remote-query-probe/bootstrap",
+      "sha256": "8e3682e24f4dc5f5433ddcc110c0a114f64ef7f620bd63168e723c461980ac0d",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 116464344,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792542184422390735,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v8/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+      "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144825603,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792542341222052813,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v9/candidate-v1/binaries/remote_query_probe",
+      "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794586,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792948030569615628,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-probe-build-001/remote-query-probe/remote-query-probe/bootstrap",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794570,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792948729928199357,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-002/binaries/remote_query_probe",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794575,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792949230464151498,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-003/binaries/remote_query_probe",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 122382986,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 420,
+      "mtime_ns": 1792949618732558141,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-run003-audit-v1/raw/cases/tiny-q6-query/remote-trace-probe.bin",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 122373065,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792948686050928849,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-candidate-001/binaries/remote_query_probe",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794602,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792957213198341113,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/protocol-probe-build-001/remote-query-probe/remote-query-probe/bootstrap",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68505600,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144794594,
+      "kind": "historical_elf",
+      "logical_bytes": 68504736,
+      "mode": 493,
+      "mtime_ns": 1792957487572639793,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/protocol-candidate-001/binaries/remote_query_probe",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 68489216,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 144768687,
+      "kind": "historical_elf",
+      "logical_bytes": 68487136,
+      "mode": 420,
+      "mtime_ns": 1792534419952852806,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v4/binaries/remote_query_probe",
+      "sha256": "06a74447090a4b0481ce0d33e2489041d75dfc190de1ce5b69f3badfe7cc677a",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    },
+    {
+      "allocated_bytes": 17129472,
+      "device": 16777231,
+      "flags": 0,
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "gid": 20,
+      "inode": 115672841,
+      "kind": "historical_elf",
+      "logical_bytes": 17125944,
+      "mode": 493,
+      "mtime_ns": 1792524632089577565,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v1/artifacts/telemetry-extension-candidate-x86-v1/lambda/telemetry-extension/bootstrap",
+      "sha256": "c68de0b84db10aeda232f62aac9269a4a223d54639fa588926f5af58b15293b4",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    }
+  ],
+  "selected_logical_bytes": 2142698464,
+  "status": "READ_ONLY_CANDIDATE_PLAN_NOT_APPLIED",
+  "zig_inventory": {
+    "eligible": true,
+    "path": "tools/zig/0.14.1/ziglang/zig",
+    "reason": null,
+    "record": {
+      "allocated_bytes": 181186560,
+      "device": 16777231,
+      "flags": 0,
+      "format": "Mach-O 64-bit executable arm64",
+      "gid": 20,
+      "inode": 113262422,
+      "kind": "inactive_build_tool",
+      "logical_bytes": 181186528,
+      "mode": 493,
+      "mtime_ns": 1792484151951602129,
+      "nlink": 1,
+      "open_handle_check": {
+        "open_handles": 0,
+        "returncode": 1,
+        "stderr": ""
+      },
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593",
+      "uid": 501,
+      "xattr_sha256": {
+        "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "action_id": "1d1493e056e342e3b95337613697e4c7",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/historical-binary-cow-group-compression-v1/apply_groups_v3.py",
+    "--preflight-only"
+  ],
+  "completed_utc_ns": 1794136784648620000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 4716597458,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-v1/apply_groups_v3.py",
+      "sha256": "607b4dd3134239a1d9faeafe07683d42794e787106625f946a1c07e76853efe7"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794136779930998000,
+  "status": "SUCCEEDED",
+  "why": "Correct exact-plan field binding to actual excluded_sha256 set without altering plan or exclusions; preflight unchanged 9 groups/32 paths with no-fallback kernel cloning."
+}

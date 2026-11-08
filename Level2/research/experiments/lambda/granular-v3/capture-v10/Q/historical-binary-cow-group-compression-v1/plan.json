@@ -1,0 +1,950 @@
+{
+  "authority": {
+    "compression_authorized": false,
+    "deletion_authorized": false,
+    "gate_admission_authorized": false,
+    "reserve_access_authorized": false,
+    "source_or_native_mutation_authorized": false
+  },
+  "basis": {
+    "all_observed_hash_groups": 50,
+    "all_observed_paths": 239,
+    "all_observed_plan": "Q/inactive-historical-binary-compression-v1/plan.json",
+    "all_observed_plan_sha256": "a1d178f595d8085f000ac2d971918c68f796c56ddafba784c49e7eb8a0e33afe",
+    "singletons_plan": "Q/inactive-historical-binary-compression-v1/plan-v2.json",
+    "singletons_plan_sha256": "13628acc2f81885ba0c169c172b9fde1e47f099ba05646890fb3fcbbd496a8be"
+  },
+  "candidate_count": 32,
+  "future_mechanism_note": "For later review only: compress one seed per hash group, then create a distinct inode per original pathname with cp -c -p so files retain nlink=1 while APFS COW data extents can be shared. Restore per-file mtime and verify exact full SHA and metadata for every alias. No executor or authorization is included in this plan.",
+  "groups": [
+    {
+      "allocated_bytes": 62267392,
+      "logical_bytes": 62260928,
+      "members": [
+        {
+          "allocated_bytes": 31133696,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 122488349,
+          "logical_bytes": 31130464,
+          "mode": 493,
+          "mtime_ns": 1792954720405853909,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-warm20-run001/lib/libpython3.12.so.1.0",
+          "sha256": "0b2f47b600e53fbbf62b18693af8ddd400e14a43024ee5b84c1bad88e1a26f1e",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 31133696,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 122245891,
+          "logical_bytes": 31130464,
+          "mode": 493,
+          "mtime_ns": 1792945613886380110,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001/lib/libpython3.12.so.1.0",
+          "sha256": "0b2f47b600e53fbbf62b18693af8ddd400e14a43024ee5b84c1bad88e1a26f1e",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 2,
+      "sha256": "0b2f47b600e53fbbf62b18693af8ddd400e14a43024ee5b84c1bad88e1a26f1e"
+    },
+    {
+      "allocated_bytes": 26042368,
+      "logical_bytes": 26040016,
+      "members": [
+        {
+          "allocated_bytes": 13021184,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115088762,
+          "logical_bytes": 13020008,
+          "mode": 493,
+          "mtime_ns": 1792513151171684219,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-arm-v3/telemetry-extension/bootstrap",
+          "sha256": "352ea55fc39f7fdd49cbb67d4d240c69871a382f71c2a2d8ee6314473a9a81f4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13021184,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115088793,
+          "logical_bytes": 13020008,
+          "mode": 493,
+          "mtime_ns": 1792513157246453853,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-v3/input/telemetry-extension",
+          "sha256": "352ea55fc39f7fdd49cbb67d4d240c69871a382f71c2a2d8ee6314473a9a81f4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 2,
+      "sha256": "352ea55fc39f7fdd49cbb67d4d240c69871a382f71c2a2d8ee6314473a9a81f4"
+    },
+    {
+      "allocated_bytes": 26034176,
+      "logical_bytes": 26030752,
+      "members": [
+        {
+          "allocated_bytes": 13017088,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115116539,
+          "logical_bytes": 13015376,
+          "mode": 493,
+          "mtime_ns": 1792513657875713146,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-arm-v5/telemetry-extension/bootstrap",
+          "sha256": "fc96adc52999d5de1abaadae9a3aba5139071d003036dfdb00900727b8ad8e8d",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13017088,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115117597,
+          "logical_bytes": 13015376,
+          "mode": 493,
+          "mtime_ns": 1792513679825060086,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-v5/input/telemetry-extension",
+          "sha256": "fc96adc52999d5de1abaadae9a3aba5139071d003036dfdb00900727b8ad8e8d",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 2,
+      "sha256": "fc96adc52999d5de1abaadae9a3aba5139071d003036dfdb00900727b8ad8e8d"
+    },
+    {
+      "allocated_bytes": 205516800,
+      "logical_bytes": 205514208,
+      "members": [
+        {
+          "allocated_bytes": 68505600,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144825608,
+          "logical_bytes": 68504736,
+          "mode": 493,
+          "mtime_ns": 1792542354096121001,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/binaries/remote_query_probe",
+          "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68505600,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 116464344,
+          "logical_bytes": 68504736,
+          "mode": 493,
+          "mtime_ns": 1792542184422390735,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-x86-v8/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+          "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68505600,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144825603,
+          "logical_bytes": 68504736,
+          "mode": 493,
+          "mtime_ns": 1792542341222052813,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-x86-v9/candidate-v1/binaries/remote_query_probe",
+          "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 3,
+      "sha256": "5babe38fd261080079b5287f63bd6c488baf3f840283d73adda3a209a26995a1"
+    },
+    {
+      "allocated_bytes": 39051264,
+      "logical_bytes": 39046128,
+      "members": [
+        {
+          "allocated_bytes": 13017088,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115119027,
+          "logical_bytes": 13015376,
+          "mode": 493,
+          "mtime_ns": 1792513773124782404,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-v6/input/telemetry-extension",
+          "sha256": "37eb48da31fa04b765f01cce56e8d14b04d3c8d64378578f1a76f51c8fde0649",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13017088,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115122152,
+          "logical_bytes": 13015376,
+          "mode": 493,
+          "mtime_ns": 1792513944779162078,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-v7/input/telemetry-extension",
+          "sha256": "37eb48da31fa04b765f01cce56e8d14b04d3c8d64378578f1a76f51c8fde0649",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13017088,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115118977,
+          "logical_bytes": 13015376,
+          "mode": 493,
+          "mtime_ns": 1792513748040916403,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-arm-v6/telemetry-extension/bootstrap",
+          "sha256": "37eb48da31fa04b765f01cce56e8d14b04d3c8d64378578f1a76f51c8fde0649",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 3,
+      "sha256": "37eb48da31fa04b765f01cce56e8d14b04d3c8d64378578f1a76f51c8fde0649"
+    },
+    {
+      "allocated_bytes": 39038976,
+      "logical_bytes": 39037752,
+      "members": [
+        {
+          "allocated_bytes": 13012992,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115086527,
+          "logical_bytes": 13012584,
+          "mode": 493,
+          "mtime_ns": 1792513020066521283,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-v1/input/telemetry-extension",
+          "sha256": "31928a49283ad30c27f5d1256616582caf56f9724b3b2b9fb592ee2466508365",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13012992,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115086491,
+          "logical_bytes": 13012584,
+          "mode": 493,
+          "mtime_ns": 1792513014854690175,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-arm-v2/telemetry-extension/bootstrap",
+          "sha256": "31928a49283ad30c27f5d1256616582caf56f9724b3b2b9fb592ee2466508365",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13012992,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115087332,
+          "logical_bytes": 13012584,
+          "mode": 493,
+          "mtime_ns": 1792513065080295755,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-v2/input/telemetry-extension",
+          "sha256": "31928a49283ad30c27f5d1256616582caf56f9724b3b2b9fb592ee2466508365",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 3,
+      "sha256": "31928a49283ad30c27f5d1256616582caf56f9724b3b2b9fb592ee2466508365"
+    },
+    {
+      "allocated_bytes": 85626880,
+      "logical_bytes": 85622760,
+      "members": [
+        {
+          "allocated_bytes": 17125376,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115576428,
+          "logical_bytes": 17124552,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/input/qualification-host-v1/binaries/telemetry-extension",
+          "sha256": "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 17125376,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115579822,
+          "logical_bytes": 17124552,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/input/qualification-host-v1/binaries/telemetry-extension",
+          "sha256": "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 17125376,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115397820,
+          "logical_bytes": 17124552,
+          "mode": 493,
+          "mtime_ns": 1792519353712648981,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-x86-v2/telemetry-extension/bootstrap",
+          "sha256": "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 17125376,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115578148,
+          "logical_bytes": 17124552,
+          "mode": 493,
+          "mtime_ns": 1792523410805721570,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v1/input/telemetry-extension",
+          "sha256": "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 17125376,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115360358,
+          "logical_bytes": 17124552,
+          "mode": 493,
+          "mtime_ns": 1792519353712648981,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-x86-v1/telemetry-extension/bootstrap",
+          "sha256": "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 5,
+      "sha256": "4d63c306b23a87f2922879c5ec45979a8560c3ece644f800ad27c0e97c098df4"
+    },
+    {
+      "allocated_bytes": 65167360,
+      "logical_bytes": 65160640,
+      "members": [
+        {
+          "allocated_bytes": 13033472,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115287466,
+          "logical_bytes": 13032128,
+          "mode": 493,
+          "mtime_ns": 1792518345933970001,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v3/input/telemetry-extension",
+          "sha256": "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13033472,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115278675,
+          "logical_bytes": 13032128,
+          "mode": 493,
+          "mtime_ns": 1792518202753525318,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-arm-v12/telemetry-extension/bootstrap",
+          "sha256": "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13033472,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115287464,
+          "logical_bytes": 13032128,
+          "mode": 493,
+          "mtime_ns": 1792518345933479579,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v3/input/telemetry-extension",
+          "sha256": "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13033472,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115287100,
+          "logical_bytes": 13032128,
+          "mode": 493,
+          "mtime_ns": 1792518279311161989,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-query-native-v4/input/telemetry-extension",
+          "sha256": "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 13033472,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 115287460,
+          "logical_bytes": 13032128,
+          "mode": 493,
+          "mtime_ns": 1792518345933489245,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-native-warm-v7/input/telemetry-extension",
+          "sha256": "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 5,
+      "sha256": "440e2b1743c89bd8ccc650becbfdcec10916a6e80a9b7cfecf8c165e24d4866c"
+    },
+    {
+      "allocated_bytes": 479395840,
+      "logical_bytes": 479381056,
+      "members": [
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768769,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 1792529039444549923,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v3/canonical-bundle/binaries/remote_query_probe",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768779,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 1792528819742166492,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-x86-v5/build-output/remote-query-probe/remote-query-probe/bootstrap",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768774,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 1792528819742166492,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/remote-protocol-x86-v5/build-output-002/remote-query-probe/remote-query-probe/bootstrap",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768794,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/candidate-v3/binaries/remote_query_probe",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768789,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/full-bootstrap-x86-v3/binaries/remote_query_probe",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768784,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-inputs/canonical-pressure-base/binaries/remote_query_probe",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        },
+        {
+          "allocated_bytes": 68485120,
+          "device": 16777231,
+          "flags": 0,
+          "format_magic": "7f454c46",
+          "gid": 20,
+          "inode": 144768799,
+          "logical_bytes": 68483008,
+          "mode": 493,
+          "mtime_ns": 0,
+          "nlink": 1,
+          "open_handle_check": {
+            "open_handles": 0,
+            "returncode": 1,
+            "stderr": ""
+          },
+          "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3/binaries/remote_query_probe",
+          "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492",
+          "uid": 501,
+          "xattr_sha256": {
+            "com.apple.provenance": "b3781f5b27a4fe25a5b85c9d02beed6a3cf4b4048ae5cb18e090b12b959a0ccd"
+          }
+        }
+      ],
+      "path_count": 7,
+      "sha256": "e0170232cbff75ccb5158f924b1d57e9e32aeb963925832e673f300fd9ed5492"
+    }
+  ],
+  "hash_group_count": 9,
+  "prepared_utc_ns": 1794136042531588000,
+  "rejected_groups": [
+    {
+      "path_count": 2,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "6d958f2a5d10b19ae850653b6e1381c52d714dfeadbddd5b3ac63d20a71f4bc3"
+    },
+    {
+      "path_count": 2,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "5aae3502e9d252b423503dfda438e9fd2ad66649a680b8b96a3c0519c07fc8aa"
+    },
+    {
+      "path_count": 2,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21"
+    },
+    {
+      "path_count": 2,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "4afe5b44d4b151a1d35875ada8ad74dc1ee7bdc237b055418552f550d0e55cb3"
+    },
+    {
+      "path_count": 2,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "420612739ee0c0aa3234d5c0128a84f4ed59dee15ae0b42db2af6609849bf263"
+    },
+    {
+      "path_count": 2,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "22806e8768d63eedab3348a62d2d04c13bf516727b54019e5e820fcb524806fc"
+    },
+    {
+      "path_count": 3,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "b1b1adef5e44824aa035df1f603e1baf005df04e6401bc44635386c7a45b8b8c"
+    },
+    {
+      "path_count": 3,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "15a7d6444452c5e587f0c5f6d5e0491c2edb50eb2216e5240471fb8f14258625"
+    },
+    {
+      "path_count": 5,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "701e04270a9b12a8786e278f83da54dc06b23b19e5b1aabe81ef8ea33c2b9fa7"
+    },
+    {
+      "path_count": 5,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec"
+    },
+    {
+      "path_count": 5,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "c68de0b84db10aeda232f62aac9269a4a223d54639fa588926f5af58b15293b4"
+    },
+    {
+      "path_count": 7,
+      "reason": "GROUP_METADATA_NOT_UNIFORM",
+      "sha256": "1e901c0ea073ae04d9e1d4d191e5b2a8ca9119431a69731295576c79c054d24b"
+    }
+  ],
+  "schema": "historical-binary-cow-group-compression-plan-v1",
+  "scope": {
+    "current_build_artifact_directory_excluded": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+    "excluded_path_components": [
+      "activeactions",
+      "crates",
+      "livelinuxvm",
+      "mappedprocess",
+      "reserve",
+      "sealedreserve",
+      "source",
+      "sources",
+      "vendor"
+    ],
+    "excluded_sha256": [
+      "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+      "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+      "1e56e16e2e9b8baefac972295537ea87cc048318e6ee6667aebaf7ca37dc1fa4",
+      "24924ce58dd2154f6c5c42ab17fdbb37a6b47886b291512fc34d14ad3d321f00",
+      "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+      "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564",
+      "87af2a6025ab9cad8e4c0d56ea6e49353b5a75ec9985d29e0aa83fa95fd0ad9d",
+      "8e3682e24f4dc5f5433ddcc110c0a114f64ef7f620bd63168e723c461980ac0d",
+      "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def",
+      "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593",
+      "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+      "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+      "c40750c7df38ba754c546adc193fc9765d06abc211ae72ae2a8c45d6f63bb2cc",
+      "d10b86982c98b90b9d2dcc910fd3b552af1944a08bd1bf63062289d291732008",
+      "dde7167b029ac947c09cfb87891005d99afd7eb837458cb7328a7d9ed2b7025b",
+      "e0b635a551ac7f978be76b5255ad367aed54caf3b706bb75317b330b3dc914b4",
+      "ef47d351bac8f3e20bbe447aaf762bf964e1612de1c2c538ef610e2164b34ea4",
+      "f1c7179674a82d41259f3366e035f6cfe892d9f26bf872c636c337169c3fe959",
+      "f59ca6c9fa01cc6a4c3cb837d72a609fdf9bdfbffff4941a3b9ac24587ddd41b",
+      "f7f2b540eae9514155e3b999d010585dbc4e8d7a237f1be111710d9171b4ba71"
+    ],
+    "kind": "historical ELF files only",
+    "max_group_paths": 8,
+    "max_logical_bytes": 2147483648,
+    "max_paths": 32,
+    "min_group_paths": 2,
+    "minimum_allocated_bytes_per_path": 8388608,
+    "no_binaries_executed": true,
+    "no_current_build_artifact_directory": true,
+    "no_reserve_or_sealed_reserve_access": true,
+    "no_source_or_native_paths": true,
+    "required_ELF_magic": "7f454c46",
+    "required_UF_COMPRESSED_absent": true,
+    "required_nlink": 1,
+    "root": "evidence/qualification",
+    "selection_order": "fewest paths first, then highest indexed allocated bytes; complete hash groups only"
+  },
+  "selected_allocated_bytes": 1028141056,
+  "selected_logical_bytes": 1028094240,
+  "selection_limit_note": "Theoretical allocated bytes are the pre-compression physical allocation of selected observed members, not guaranteed recoverable headroom; external APFS clones not present in the index may retain extents.",
+  "status": "READ_ONLY_CANDIDATE_PLAN_NOT_APPLIED",
+  "theoretical_allocated_bytes_reencoded": 1028141056
+}

@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794137243106486000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 74622,
+    "path": "Q/historical-binary-cow-group-compression-extra-v1/applied-v1/result.json",
+    "sha256": "7f93ffd7506b05698e35fbe30087704084fde9f37e3f84c176a8cda77cd7efa7"
+  },
+  "schema": "historical-binary-cow-group-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_SELECTED_HISTORICAL_ELF_GROUPS_REENCODED_LOGICAL_IDENTITY_AND_DISTINCT_INODES_VERIFIED"
+}

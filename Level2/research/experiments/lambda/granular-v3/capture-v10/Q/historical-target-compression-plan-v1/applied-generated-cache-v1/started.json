@@ -1,0 +1,17 @@
+{
+  "campaign_admission": false,
+  "candidate_count": 29,
+  "generated_targets_only": true,
+  "historical_elf_hardlink_pair_excluded": true,
+  "plan_ref": {
+    "bytes": 29308,
+    "path": "Q/historical-target-compression-plan-v1/plan-v1.json",
+    "sha256": "329526f18bb8a113735552755543a0c46548659d11af2e0030aa85e82bf16655"
+  },
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "historical-generated-target-compression-run-v1",
+  "source_or_gate_changed": false,
+  "started_utc_ns": 1794133689143051000,
+  "status": "STARTED"
+}

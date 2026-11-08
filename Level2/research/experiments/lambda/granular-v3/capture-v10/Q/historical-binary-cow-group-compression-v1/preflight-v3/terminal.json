@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794136784640052000,
+  "mutations": 0,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 570,
+    "path": "Q/historical-binary-cow-group-compression-v1/preflight-v3/result.json",
+    "sha256": "b86ec684449fc08db89258f2f2581493352233233567162b7c91aa00233b7b84"
+  },
+  "schema": "historical-binary-cow-group-compression-preflight-terminal-v1",
+  "status": "PREFLIGHT_ONLY_PASSED_NO_COMPRESSION"
+}

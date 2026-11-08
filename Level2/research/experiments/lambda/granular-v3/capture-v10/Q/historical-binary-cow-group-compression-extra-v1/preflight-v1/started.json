@@ -1,0 +1,16 @@
+{
+  "campaign_admission": false,
+  "candidate_count": 31,
+  "group_count": 7,
+  "mutations": 0,
+  "plan_ref": {
+    "bytes": 36544,
+    "path": "Q/historical-binary-cow-group-compression-extra-v1/plan.json",
+    "sha256": "2bed1a4bba1aebc5a8ab654e554174842e3d8269cf8e69022fcd5d83433f07fe"
+  },
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "historical-binary-cow-group-compression-preflight-v1",
+  "started_utc_ns": 1794137197606964000,
+  "status": "STARTED"
+}

@@ -1,0 +1,15 @@
+{
+  "campaign_admission": false,
+  "candidate_count": 18,
+  "plan_ref": {
+    "bytes": 21914,
+    "path": "Q/inactive-historical-binary-compression-v1/plan-v2.json",
+    "sha256": "13628acc2f81885ba0c169c172b9fde1e47f099ba05646890fb3fcbbd496a8be"
+  },
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema": "inactive-historical-binary-compression-run-v2",
+  "source_or_gate_changed": false,
+  "started_utc_ns": 1794134885845511000,
+  "status": "STARTED"
+}

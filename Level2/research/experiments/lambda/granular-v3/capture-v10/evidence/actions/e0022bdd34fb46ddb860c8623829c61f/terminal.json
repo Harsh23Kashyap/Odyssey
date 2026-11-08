@@ -1,0 +1,30 @@
+{
+  "action_id": "e0022bdd34fb46ddb860c8623829c61f",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/historical-target-compression-plan-v1/apply_generated_cache_only_v1.py",
+    "--preflight-only"
+  ],
+  "completed_utc_ns": 1794133637844443000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 5215464167,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-target-compression-plan-v1/apply_generated_cache_only_v1.py",
+      "sha256": "f4a9d5f1bd88822d0c3afb17928cecd72a12955dbab3beca3d114a639b41bcbb"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794133632628135000,
+  "status": "SUCCEEDED",
+  "why": "Preflight only the 29 generated compiler-cache files; no historical hardlinked native ELF pair or active source/artifacts selected."
+}

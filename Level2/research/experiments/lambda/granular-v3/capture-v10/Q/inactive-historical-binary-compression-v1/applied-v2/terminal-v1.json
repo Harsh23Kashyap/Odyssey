@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794134903313491000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 33150,
+    "path": "Q/inactive-historical-binary-compression-v1/applied-v2/result.json",
+    "sha256": "d6e034d1a02f07060279e4493af796bf53d7c36b6ee841f4b5df6e1bbc8a18c1"
+  },
+  "schema": "inactive-historical-binary-compression-terminal-v2",
+  "source_or_gate_changed": false,
+  "status": "ALL_SELECTED_INACTIVE_SINGLETON_BINARIES_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

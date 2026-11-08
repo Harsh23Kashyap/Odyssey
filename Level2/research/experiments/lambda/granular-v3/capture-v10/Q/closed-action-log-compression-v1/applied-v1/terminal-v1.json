@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794134053114922000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 19340,
+    "path": "Q/closed-action-log-compression-v1/applied-v1/result.json",
+    "sha256": "9ad88b607e48d51598f1ba9f7d345fb51e2f7b4f3cc33529eee7cbe8520ca0e6"
+  },
+  "schema": "closed-action-log-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_CLOSED_ACTION_LOGS_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

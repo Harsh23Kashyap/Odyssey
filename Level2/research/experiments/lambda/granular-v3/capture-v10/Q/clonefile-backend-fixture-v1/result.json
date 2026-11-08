@@ -1,0 +1,11 @@
+{
+  "status": "KERNEL_CLONE_AND_INDEPENDENT_WRITE_VERIFIED",
+  "clonefile_return_code": 0,
+  "fallback_used": false,
+  "distinct_inodes": true,
+  "original_sha256": "0e38d7a94419c2ab6a374a79481ef5fcede2850dc4d60196a77720ab8473e457",
+  "source_unchanged_after_clone_write": true,
+  "fixture_cleaned_by_temporary_directory": true,
+  "query_invoked": false,
+  "reserve_access": false
+}

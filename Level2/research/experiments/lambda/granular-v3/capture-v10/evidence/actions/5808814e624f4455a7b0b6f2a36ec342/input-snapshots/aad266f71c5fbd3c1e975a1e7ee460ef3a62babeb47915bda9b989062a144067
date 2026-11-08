@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,json
+r=Path(__file__).resolve().parents[1];repo=r.parents[5];q=r/'Q/completed-recovery-git-checkpoint-v1'
+def git(*a,**kw):return subprocess.run(['git',*a],cwd=repo,check=True,**kw)
+x=json.loads((q/'staged-inputs.json').read_text());paths=[row['path'] for row in x['files']]+[str((q/'staged-inputs.json').relative_to(repo))]
+staged=set(filter(None,git('diff','--cached','--name-only','-z',capture_output=True).stdout.decode().split('\0')));assert staged.issubset(set(paths))
+# Evidence metadata is ignored by default; force only the previously enumerated closed-file whitelist.
+git('add','-f','--',*paths)
+git('-c','core.whitespace=-blank-at-eof','diff','--cached','--check')
+p=git('commit','-m','Preserve verified storage recovery and readiness metadata renewal',capture_output=True,text=True)
+print(p.stdout)
+head=git('rev-parse','HEAD',capture_output=True,text=True).stdout.strip();(q/'result.json').write_text(json.dumps({'status':'COMMITTED_NOT_YET_PUSHED','head':head,'selected_paths':len(paths),'active_capture_included':False,'raw_payloads_included':False},indent=2)+'\n');print(head)

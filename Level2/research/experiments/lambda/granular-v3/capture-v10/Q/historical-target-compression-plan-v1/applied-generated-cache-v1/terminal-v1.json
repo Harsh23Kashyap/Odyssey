@@ -1,0 +1,14 @@
+{
+  "campaign_admission": false,
+  "completed_utc_ns": 1794133702905608000,
+  "query_invoked": false,
+  "reserve_access": false,
+  "result_ref": {
+    "bytes": 48776,
+    "path": "Q/historical-target-compression-plan-v1/applied-generated-cache-v1/result.json",
+    "sha256": "1c455f136e157935566775c27538e751384261170592839032cf9d93bf81291a"
+  },
+  "schema": "historical-generated-target-compression-terminal-v1",
+  "source_or_gate_changed": false,
+  "status": "ALL_APPROVED_GENERATED_TARGET_FILES_REENCODED_LOGICAL_IDENTITY_VERIFIED"
+}

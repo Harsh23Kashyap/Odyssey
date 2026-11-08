@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-v1/apply_groups_v2.py", line 541, in <module>
+    main()
+    ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-v1/apply_groups_v2.py", line 530, in main
+    result = run(execute=args.execute)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-v1/apply_groups_v2.py", line 333, in run
+    plan, plan_path = load_plan()
+                      ~~~~~~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-binary-cow-group-compression-v1/apply_groups_v2.py", line 218, in load_plan
+    raise RuntimeError("PLAN_SCHEMA_OR_SCOPE_MISMATCH")
+RuntimeError: PLAN_SCHEMA_OR_SCOPE_MISMATCH

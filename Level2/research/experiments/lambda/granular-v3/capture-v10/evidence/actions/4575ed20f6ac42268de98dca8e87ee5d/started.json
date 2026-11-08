@@ -1,0 +1,24 @@
+{
+  "action_id": "4575ed20f6ac42268de98dca8e87ee5d",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/test_clonefile_backend_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/test_clonefile_backend_v1.py",
+      "sha256": "eadac5b69319ad04818ddc42616bd174b905243fb46f244ab0961e08849e6893"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794136710200300000,
+  "status": "STARTED",
+  "why": "Verify successful macOS clonefile kernel API, distinct inodes and private subsequent writes using temporary synthetic files; no native benchmark execution."
+}

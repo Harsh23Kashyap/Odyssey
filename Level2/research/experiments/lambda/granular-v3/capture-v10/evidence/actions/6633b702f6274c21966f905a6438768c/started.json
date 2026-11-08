@@ -1,0 +1,24 @@
+{
+  "action_id": "6633b702f6274c21966f905a6438768c",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/historical-v2-hardlink-compression-plan-v1/test_fixture_groups_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-v2-hardlink-compression-plan-v1/test_fixture_groups_v1.py",
+      "sha256": "d2fc1ca58d4d5d19b310167acb92fbfc0044efbb2aa79234e6e576dd5f0cb00c"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794132928393238000,
+  "status": "STARTED",
+  "why": "Run isolated APFS hardlink-compression fixture and drift-refusal check after full source review; only temporary synthetic fixtures are re-encoded, not actual research evidence."
+}

@@ -1,0 +1,30 @@
+{
+  "action_id": "874728554b034a41b4952f989ea8c86c",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/historical-v2-hardlink-compression-plan-v1/apply_groups_v1.py",
+    "--preflight-only"
+  ],
+  "completed_utc_ns": 1794133563269285000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 944761667,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-v2-hardlink-compression-plan-v1/apply_groups_v1.py",
+      "sha256": "38b6ef46b631c3717c6e9df80020ec3356ddb68cd95cd9f6ae870867d9e1be2e"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794133562323508000,
+  "status": "SUCCEEDED",
+  "why": "Preflight exact two historical V2 hardlink groups after successful isolated integration and drift-refusal checks; no compression during preflight."
+}

@@ -1,0 +1,30 @@
+{
+  "action_id": "670f003fe7bb4497bc16bb41d02fdbaf",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/closed-action-log-compression-v1/apply_logs_v1.py",
+    "--preflight-only"
+  ],
+  "completed_utc_ns": 1794134035329901000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1524182250,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/closed-action-log-compression-v1/apply_logs_v1.py",
+      "sha256": "079c0c36d7a7e4e7d4cd2da8e3fe7c6ad251781a31baefbdfd9f99964c8561db"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794134033804806000,
+  "status": "SUCCEEDED",
+  "why": "Preflight exact ten closed command logs after full executor review; verify unchanged bytes, metadata, closed public action refs and no open handles without exposing contents."
+}

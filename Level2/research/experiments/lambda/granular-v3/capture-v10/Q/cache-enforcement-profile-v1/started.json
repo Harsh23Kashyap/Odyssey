@@ -1,0 +1,24 @@
+{
+  "free_bytes": 51465973760,
+  "query_invoked": false,
+  "reserve_access": false,
+  "source_refs": [
+    {
+      "bytes": 57700,
+      "path": "python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "bytes": 119737,
+      "path": "python/campaign.py",
+      "sha256": "c064fee7ee753365dc70942e4bc793ca3a07983e0a97d3595fb22bd1ab5ae3b4"
+    },
+    {
+      "bytes": 81093,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "45db9f5809e0ba39d383fd2e8b9d6bafe12e72d1008b6d520446829a4f7b7002"
+    }
+  ],
+  "status": "STARTED",
+  "timing_scope": "Instrumented local cache maintenance only; not Lambda performance"
+}
