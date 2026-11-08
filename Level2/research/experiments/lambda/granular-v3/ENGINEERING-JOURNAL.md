@@ -612536,3 +612536,135 @@ Maintenance `5c13e66e09164cbdb7902f22034a2179`: **STARTED**. Remove only 133 exa
 Maintenance `5c13e66e09164cbdb7902f22034a2179`: **SUCCEEDED**. Remove only 133 exact reviewed unused UV temporary package-extraction directories predating the research phase, with per-item active-use and identity checks; preserve installed environments, toolchains and all research evidence [Machine receipt](capture-v10/evidence/actions/5c13e66e09164cbdb7902f22034a2179/terminal.json).
 
 Maintenance `7bf1f4b32a37487eac5182f690cf7eaa`: **STARTED**. Checkpoint and push only reviewed storage recovery, preservation proof, reconciliation metadata and journal updates; leave unrelated worktree edits and all binary/raw evidence untouched [Machine receipt](capture-v10/evidence/actions/7bf1f4b32a37487eac5182f690cf7eaa/started.json).
+
+Maintenance `7bf1f4b32a37487eac5182f690cf7eaa`: **SUCCEEDED**. Checkpoint and push only reviewed storage recovery, preservation proof, reconciliation metadata and journal updates; leave unrelated worktree edits and all binary/raw evidence untouched [Machine receipt](capture-v10/evidence/actions/7bf1f4b32a37487eac5182f690cf7eaa/terminal.json).
+
+Maintenance `3d764f80b60647ef9f68397f72e5b871`: **STARTED**. Prepare source-backed conditioning invocation example and document absent native join metrics [Machine receipt](capture-v10/evidence/actions/3d764f80b60647ef9f68397f72e5b871/started.json).
+
+Maintenance `3d764f80b60647ef9f68397f72e5b871`: **SUCCEEDED**. Prepare source-backed conditioning invocation example and document absent native join metrics [Machine receipt](capture-v10/evidence/actions/3d764f80b60647ef9f68397f72e5b871/terminal.json).
+
+Maintenance `297270a53dba41648ee946c15fc052cf`: **STARTED**. Prepare query-mode readiness example and correct fetch-only draft interpretation [Machine receipt](capture-v10/evidence/actions/297270a53dba41648ee946c15fc052cf/started.json).
+
+Maintenance `297270a53dba41648ee946c15fc052cf`: **FAILED**. Prepare query-mode readiness example and correct fetch-only draft interpretation [Machine receipt](capture-v10/evidence/actions/297270a53dba41648ee946c15fc052cf/terminal.json).
+
+Maintenance `cc6fd41ef8ab4669be21ecf54d12ec6c`: **STARTED**. Prepare query-mode readiness example and correct fetch-only draft interpretation [Machine receipt](capture-v10/evidence/actions/cc6fd41ef8ab4669be21ecf54d12ec6c/started.json).
+
+Maintenance `cc6fd41ef8ab4669be21ecf54d12ec6c`: **SUCCEEDED**. Prepare query-mode readiness example and correct fetch-only draft interpretation [Machine receipt](capture-v10/evidence/actions/cc6fd41ef8ab4669be21ecf54d12ec6c/terminal.json).
+
+Maintenance `d730bf7e6af34021a14db3f0ef0874b2`: **STARTED**. Refine native join metric summary with probe-side and plan-build availability [Machine receipt](capture-v10/evidence/actions/d730bf7e6af34021a14db3f0ef0874b2/started.json).
+
+Maintenance `d730bf7e6af34021a14db3f0ef0874b2`: **SUCCEEDED**. Refine native join metric summary with probe-side and plan-build availability [Machine receipt](capture-v10/evidence/actions/d730bf7e6af34021a14db3f0ef0874b2/terminal.json).
+
+Maintenance `62b4c316f5204eab85627c4291cf68d4`: **STARTED**. Read-only verification of post-calibration gate bindings to identify the exact remaining qualification dependencies; no sealed data or dispatch [Machine receipt](capture-v10/evidence/actions/62b4c316f5204eab85627c4291cf68d4/started.json).
+
+Maintenance `62b4c316f5204eab85627c4291cf68d4`: **SUCCEEDED**. Read-only verification of post-calibration gate bindings to identify the exact remaining qualification dependencies; no sealed data or dispatch [Machine receipt](capture-v10/evidence/actions/62b4c316f5204eab85627c4291cf68d4/terminal.json).
+
+Maintenance `f5c725d4d72747b8959c0023f17d03a2`: **STARTED**. Correct fetch-only conditioning example to identify query and join metrics as not applicable [Machine receipt](capture-v10/evidence/actions/f5c725d4d72747b8959c0023f17d03a2/started.json).
+
+Maintenance `f5c725d4d72747b8959c0023f17d03a2`: **SUCCEEDED**. Correct fetch-only conditioning example to identify query and join metrics as not applicable [Machine receipt](capture-v10/evidence/actions/f5c725d4d72747b8959c0023f17d03a2/terminal.json).
+
+Maintenance `fad718de72a744d1875a689a601c8ce8`: **STARTED**. Prepare current-generation query readiness example tied to exact dispatch identity [Machine receipt](capture-v10/evidence/actions/fad718de72a744d1875a689a601c8ce8/started.json).
+
+Maintenance `fad718de72a744d1875a689a601c8ce8`: **FAILED**. Prepare current-generation query readiness example tied to exact dispatch identity [Machine receipt](capture-v10/evidence/actions/fad718de72a744d1875a689a601c8ce8/terminal.json).
+
+Maintenance `bee37ad0897b4be79779f5eb4f5c63e7`: **STARTED**. Prepare current-generation query readiness example tied to exact dispatch identity [Machine receipt](capture-v10/evidence/actions/bee37ad0897b4be79779f5eb4f5c63e7/started.json).
+
+Maintenance `bee37ad0897b4be79779f5eb4f5c63e7`: **FAILED**. Prepare current-generation query readiness example tied to exact dispatch identity [Machine receipt](capture-v10/evidence/actions/bee37ad0897b4be79779f5eb4f5c63e7/terminal.json).
+
+Maintenance `11f0b23a416840698f4b67b988fb36be`: **STARTED**. Prepare current-generation query readiness example tied to exact dispatch identity [Machine receipt](capture-v10/evidence/actions/11f0b23a416840698f4b67b988fb36be/started.json).
+
+Maintenance `11f0b23a416840698f4b67b988fb36be`: **SUCCEEDED**. Prepare current-generation query readiness example tied to exact dispatch identity [Machine receipt](capture-v10/evidence/actions/11f0b23a416840698f4b67b988fb36be/terminal.json).
+
+Maintenance `f4b8ed730a3746ffb64f144375462710`: **STARTED**. Publish two independently source-row-verified worked invocations in the canonical journal, preserving transfer-only semantics and overlapping native join timer meanings [Machine receipt](capture-v10/evidence/actions/f4b8ed730a3746ffb64f144375462710/started.json).
+
+
+### Worked transfer and current-worker SQL invocations, 8 November 2026
+
+These are individual measured examples for explaining the system, not model-validation results or averages. The transfer sample is conditioning data; the SQL sample is readiness data. They differ in scale, memory and request mode, so their timing difference is not a controlled memory comparison.
+
+**Transfer-only example.** Attempt `6867904d-a8cd-4d5f-b978-3d69b854713d`, `Q3-sf10-m1769-n1`, selects the Q3 table footprint but its request mode is `fetch_only`. SQL planning, execution, joins and decompression are NOT_APPLICABLE for that request. The application-future handler wall boundary is 61,773,080,005 ns.
+
+| Disjoint outer stage | Recorded ns | Seconds |
+|---|---:|---:|
+| `fetch_ns` | 42,706,377,833 | 42.706378 |
+| `input_verify_ns` | 17,589,084,273 | 17.589084 |
+| `other_sequential_ns` | 37,381,963 | 0.037382 |
+| `cleanup_ns` | 172,775,660 | 0.172776 |
+| `finalization_suffix_ns` | 1,267,460,276 | 1.267460 |
+
+Those five disjoint stages sum exactly to this handler boundary. The 66,053,605,833 ns controller round trip is a different boundary and clock domain; it is not an additional handler stage.
+
+**Actual SQL example on the current native worker.** Readiness attempt `3772403c-53a1-45b0-a022-eaa56a94a849`, `Q3-sf2-m10240-n1`, executed SQL through generation `g99a0fdc081f4-2731cf75`. The ledger records query correctness, trace completeness, archive completeness and eligibility as true. Its application-future handler wall time is 13,720,653,631 ns; selected stages include S3 fetch 8,757,123,025 ns, input verification 2,698,071,705 ns, planning 173,543,676 ns and query collection 1,699,542,713 ns. This selected list is not the full additive handler partition.
+
+| HashJoinExec node | Build-input rows | Native input_rows | Output rows | Native build_time ns | Native join_time ns | Native elapsed_compute ns |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 | 294,419 | 6,469,877 | 61,420 | 353,140,196 | 118,662,130 | 789,735,120 |
+| 6 | 60,359 | 1,457,116 | 294,419 | 34,112,366 | 32,975,171 | 94,628,798 |
+
+These native timers are retained under their original names. They are elapsed measures that may contain nested or overlapping work, not operating-system CPU measurements. Do not add them to obtain query wall time or interpret their ratio to query wall time as CPU utilization. Both nodes report one partition. The captured metric summary does not explicitly identify the probe-side input; no probe-side name is invented. Native build_mem_used gauges remain available in the raw summary, but this worked table does not relabel their unresolved native units.
+
+The trace-audit artifact for this readiness example records completeness; it does not itself carry a full-GET status field. Archive-completeness and full object verification must be traced through their separate receipts rather than inferred from that omitted field.
+
+[Transfer source-row binding and evidence references](capture-v10/Q/calibration-invocation-brief-v1/transfer-only-brief-v2.json) and [current-worker query source-row binding and evidence references](capture-v10/Q/calibration-invocation-brief-v1/current-generation-query-brief.json) preserve exact ledger offsets, byte lengths and row SHA-256 values. Those remain stable as the ledgers append. Earlier drafts using a historical worker or treating transfer-only execution as missing query metrics are superseded by these reviewed examples.
+
+A directly traced Parquet codec/page example and a worked fitted prediction remain pending. No discovery fitting, confirmation analysis or reserve inspection was performed for these examples.
+
+Maintenance `f4b8ed730a3746ffb64f144375462710`: **SUCCEEDED**. Publish two independently source-row-verified worked invocations in the canonical journal, preserving transfer-only semantics and overlapping native join timer meanings [Machine receipt](capture-v10/evidence/actions/f4b8ed730a3746ffb64f144375462710/terminal.json).
+
+Maintenance `c2f0ac47b72f41349bf454fc1a7eb6da`: **STARTED**. Prepare bounded Parquet trace page example candidate and document missing local payloads [Machine receipt](capture-v10/evidence/actions/c2f0ac47b72f41349bf454fc1a7eb6da/started.json).
+
+Maintenance `c2f0ac47b72f41349bf454fc1a7eb6da`: **SUCCEEDED**. Prepare bounded Parquet trace page example candidate and document missing local payloads [Machine receipt](capture-v10/evidence/actions/c2f0ac47b72f41349bf454fc1a7eb6da/terminal.json).
+
+Maintenance `c9799f500ce54b63aeec56b48ad2a518`: **STARTED**. Fetch and verify two reviewed Parquet trace chunks and extract an exact page codec event [Machine receipt](capture-v10/evidence/actions/c9799f500ce54b63aeec56b48ad2a518/started.json).
+
+Maintenance `c9799f500ce54b63aeec56b48ad2a518`: **SUCCEEDED**. Fetch and verify two reviewed Parquet trace chunks and extract an exact page codec event [Machine receipt](capture-v10/evidence/actions/c9799f500ce54b63aeec56b48ad2a518/terminal.json).
+
+Maintenance `38d752bfc57e4d08bc35a13aea2200d9`: **STARTED**. Finalize bounded trace-read result after exact two-object verified retrieval [Machine receipt](capture-v10/evidence/actions/38d752bfc57e4d08bc35a13aea2200d9/started.json).
+
+Maintenance `38d752bfc57e4d08bc35a13aea2200d9`: **FAILED**. Finalize bounded trace-read result after exact two-object verified retrieval [Machine receipt](capture-v10/evidence/actions/38d752bfc57e4d08bc35a13aea2200d9/terminal.json).
+
+Maintenance `718453cbd962438996be55b71e4343f0`: **STARTED**. Finalize bounded trace-read result after exact two-object verified retrieval [Machine receipt](capture-v10/evidence/actions/718453cbd962438996be55b71e4343f0/started.json).
+
+Maintenance `718453cbd962438996be55b71e4343f0`: **SUCCEEDED**. Finalize bounded trace-read result after exact two-object verified retrieval [Machine receipt](capture-v10/evidence/actions/718453cbd962438996be55b71e4343f0/terminal.json).
+
+Maintenance `d8badb245ae94149a8ddd3feaa93ee17`: **STARTED**. Fetch exact reviewed final two Parquet trace chunks under cumulative bounded read budget [Machine receipt](capture-v10/evidence/actions/d8badb245ae94149a8ddd3feaa93ee17/started.json).
+
+Maintenance `d8badb245ae94149a8ddd3feaa93ee17`: **SUCCEEDED**. Fetch exact reviewed final two Parquet trace chunks under cumulative bounded read budget [Machine receipt](capture-v10/evidence/actions/d8badb245ae94149a8ddd3feaa93ee17/terminal.json).
+
+Maintenance `b12d3edf152f42f4a18b02be9fecaa48`: **STARTED**. Publish source-bound worked example from verified current-generation Parquet page trace events [Machine receipt](capture-v10/evidence/actions/b12d3edf152f42f4a18b02be9fecaa48/started.json).
+
+Maintenance `b12d3edf152f42f4a18b02be9fecaa48`: **FAILED**. Publish source-bound worked example from verified current-generation Parquet page trace events [Machine receipt](capture-v10/evidence/actions/b12d3edf152f42f4a18b02be9fecaa48/terminal.json).
+
+Maintenance `67eaaaa4d9c44250a746b2916ad699da`: **STARTED**. Publish source-bound worked example from verified current-generation Parquet page trace events [Machine receipt](capture-v10/evidence/actions/67eaaaa4d9c44250a746b2916ad699da/started.json).
+
+Maintenance `67eaaaa4d9c44250a746b2916ad699da`: **SUCCEEDED**. Publish source-bound worked example from verified current-generation Parquet page trace events [Machine receipt](capture-v10/evidence/actions/67eaaaa4d9c44250a746b2916ad699da/terminal.json).
+
+Maintenance `0058bb7b1b114f959d235f17f4c0c0b0`: **STARTED**. Independently verify retrieved chunk hashes and exact Parquet page event bindings, then publish a source-precise codec and value-decoding example in the canonical journal [Machine receipt](capture-v10/evidence/actions/0058bb7b1b114f959d235f17f4c0c0b0/started.json).
+
+
+### Real traced Parquet page: compressed input, codec and values decode
+
+This is a selected page from current-worker readiness attempt `3772403c-53a1-45b0-a022-eaa56a94a849` (Q3, SF2, 10,240 MB, one partition), not a campaign average or model-validation result. Root independently rehashed both retrieved chunks and all cited local evidence, decoded the same page through the pinned trace reader, and matched its codec begin/end span and byte counters.
+
+| Field | Recorded value |
+|---|---|
+| File / column | `lineitem.parquet` / `l_orderkey` (`INT64`) |
+| Row group / recorded page ID | 91 / 114992 |
+| Column codec registry | SNAPPY |
+| Compressed page payload / codec input | 37,727 bytes |
+| Expected uncompressed page payload / codec output size | 37,721 bytes |
+| Codec elapsed span | 9,257 ns |
+| One recorded values-decode elapsed span | 13,764 ns |
+| Header / payload offsets | 412,283,774 / 412,283,797 |
+
+The codec label comes from the captured column metadata registry. Page-size and codec-byte counters share the exact file/row-group/column/page identity and agree. The pinned Parquet source records the expected decompressed size before the codec call, then checks the returned buffer length against the page header; the later values-decode events and successful query provide the corresponding successful-consumption evidence. This distinguishes the counter's direct meaning from a separately instrumented output-length counter. A compressed payload can be slightly larger than its uncompressed form; the recorded sizes are retained without forcing a ratio below one.
+
+These are elapsed spans, not operating-system CPU time. Nanosecond storage does not imply nanosecond accuracy. The 13,764 ns value is one decoder-call span rather than an assumed total for the page. The selected page has 3 observed values-decode end spans in the retrieved evidence; their exact counters and events are retained in [the independent page review](capture-v10/Q/parquet-codec-example-v1/root-page-review-v1.json). Produced-value counters describe physical values decoded and are not relabeled as Arrow output rows. The native page-type code is kept raw rather than interpreted without a source enum mapping.
+
+Only four S3 GETs totaling 8,983,248 bytes were used across the initial and final bounded selections; the first selection contained no Parquet events and its negative result remains preserved. Both final full-object reads matched the recorded ETags, lengths and SHA-256 values with one SDK attempt each. The saved tariff forecast bounds retrieval cost at $0.000754727. No Lambda invocation, model fit, original-data edit or reserve access was performed for this example.
+
+[Source-bound example and retrieval references](capture-v10/Q/parquet-codec-example-v1/worked-example-v2.json) and the root review retain numeric IDs, source hook paths, exact chunk identities, original outcome-row binding and unrounded values. This example demonstrates one directly captured codec operation; it is not a claim that nested codec and decoder timers add to query wall time.
+
+Maintenance `0058bb7b1b114f959d235f17f4c0c0b0`: **SUCCEEDED**. Independently verify retrieved chunk hashes and exact Parquet page event bindings, then publish a source-precise codec and value-decoding example in the canonical journal [Machine receipt](capture-v10/evidence/actions/0058bb7b1b114f959d235f17f4c0c0b0/terminal.json).
+
+Maintenance `e3a5c972932a4462b13a75e577d4c801`: **STARTED**. Checkpoint independently verified invocation, join and Parquet page evidence with source references, excluding raw trace payloads [Machine receipt](capture-v10/evidence/actions/e3a5c972932a4462b13a75e577d4c801/started.json).

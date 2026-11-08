@@ -1,0 +1,134 @@
+{
+  "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+  "benchmark_eligible": true,
+  "cell_id": "Q3-sf2-m10240-n1",
+  "chunk_ordinals": [
+    25,
+    26
+  ],
+  "cohort": "readiness",
+  "dispatch_identity": {
+    "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "version": "1"
+  },
+  "outcome_row": {
+    "byte_length": 440870,
+    "byte_offset": 46090819,
+    "line": 164,
+    "row_sha256": "0def899829bb442fb21e473566c26df00ffd9fd85fca30b983ab05437baf5fb3"
+  },
+  "refs": [
+    {
+      "bytes": 71338915,
+      "note": "readiness ledger with exact attempt dispatch/outcome",
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    },
+    {
+      "bytes": 55427,
+      "note": "request and expected identity",
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/request.json",
+      "sha256": "3d440f6f4294a46dcbca431cb6fc43b1ae688da44c96b3ecb491d463c253453e"
+    },
+    {
+      "bytes": 137475,
+      "note": "trace index including file/column metadata and event catalog",
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/trace-index.json",
+      "sha256": "4f4fb8119017042bd8fa068f4c7893302bd4e794bd58bea5c55a10ac991254cb"
+    },
+    {
+      "bytes": 12141,
+      "note": "whole-trace identity audit",
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace-audit.json",
+      "sha256": "02e8ae37b02f4d42658d9ff15ddde118f93b13c6a75597c159427c1d29334b92"
+    },
+    {
+      "bytes": 76574,
+      "note": "full-object remote proof manifest",
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/artifact-index.json",
+      "sha256": "82c13948b69ed4acdc9169b8dd294d944268630d6e53ac590c2d12788540b412"
+    },
+    {
+      "bytes": 1217,
+      "note": "current two GET receipts",
+      "path": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/get-receipts-v2.json",
+      "sha256": "ff7cac97a22bff0a6efd5530a59d6f426a475afefea1115b790a22987985a671"
+    },
+    {
+      "bytes": 5153,
+      "note": "bounded fetch and extraction result",
+      "path": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/terminal-v2.json",
+      "sha256": "3dddb2b5eabc6da6f293619d116a30b35a52a84c061af724fcba458ad59db2d4"
+    },
+    {
+      "bytes": 13395,
+      "note": "pinned binary trace decoder and page metadata catalog",
+      "path": "python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    },
+    {
+      "bytes": 106321,
+      "note": "native page size and codec instrumentation",
+      "path": "vendor/parquet-56.2.1/src/file/serialized_reader.rs",
+      "sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427"
+    },
+    {
+      "bytes": 49272,
+      "note": "native values-decode instrumentation",
+      "path": "vendor/parquet-56.2.1/src/column/reader.rs",
+      "sha256": "64cb86a1a5f501f106a4ec703c5ed37d6d7fbac0840061c7d37447764216d52e"
+    }
+  ],
+  "retrieval": {
+    "cost_upper_bound_usd": 0.0007547271490192412,
+    "cumulative_bytes": 8983248,
+    "cumulative_gets": 4,
+    "each_get_single_sdk_attempt": true,
+    "full_object_sha_etag_size_verified": true,
+    "hard_cost_cap_usd": 0.01,
+    "new_bytes": 6202256,
+    "new_gets": 2,
+    "request_ids": [
+      "TGB5GRZWAKVPYDWY",
+      "2EBX84TN5YDK38YR"
+    ]
+  },
+  "sample": {
+    "boundary_source": "parquet.page.sizes, parquet.codec.bytes and parquet.codec.decompress share file/row-group/column/page IDs; byte counters match exactly",
+    "codec": "SNAPPY",
+    "codec_decompress_duration_ns": 9257,
+    "codec_label_source": "trace-index column metadata; not emitted as a per-page codec field",
+    "column_path": "l_orderkey",
+    "compressed_bytes": 37727,
+    "decompressed_bytes": 37721,
+    "file_location": "tmp/harsh-granular-v3-3772403c-53a1-45b0-a022-eaa56a94a849/lineitem.parquet",
+    "native_page_type_raw": {
+      "value_a": 4,
+      "value_b": 0
+    },
+    "page_offsets": {
+      "value_a": 412283774,
+      "value_b": 412283797
+    },
+    "physical_type": "INT64",
+    "reader_ordinal": {
+      "value_a": 114353,
+      "value_b": 5
+    },
+    "time_semantics": "elapsed span duration; not OS CPU time or additive query wall time",
+    "trace_identity": {
+      "column_id": 2233900632797512211,
+      "file_id": 16170860034336588502,
+      "page_id": 114992,
+      "row_group_id": 91
+    },
+    "values_decode": {
+      "duration_ns": 13764,
+      "offset_ns": 13428153028
+    }
+  },
+  "schema_version": 2,
+  "scope": "one trace-observed page in current-generation Q3-sf2-m10240-n1 readiness attempt",
+  "status": "VERIFIED_REAL_PARQUET_PAGE_CODEC_EXAMPLE"
+}

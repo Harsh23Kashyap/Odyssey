@@ -1,0 +1,68 @@
+{
+  "application_boundary": "application-future-wall-v1",
+  "application_stage_ns": {
+    "cleanup_ns": 172775660,
+    "fetch_ns": 42706377833,
+    "finalization_suffix_ns": 1267460276,
+    "handler_ns": 61773080005,
+    "input_verify_ns": 17589084273,
+    "other_sequential_ns": 37381963
+  },
+  "attempt_id": "6867904d-a8cd-4d5f-b978-3d69b854713d",
+  "cell_id": "Q3-sf10-m1769-n1",
+  "cohort": "conditioning",
+  "controller_round_trip_ns": 66053605833,
+  "interpretation": "Handler/fetch/verification durations describe transfer and integrity verification. No SQL plan was built and no query/join/decompression execution occurred. Do not use as query or join timing. Stage intervals overlap with trace nested sums; elapsed work is not OS CPU time and must not be added as wall time.",
+  "label": "fetch-only conditioning transfer; no query execution",
+  "memory_mb": 1769,
+  "query_plan_join_decompression_metrics": "NOT_APPLICABLE: request mode fetch_only; table-footprint transfer only",
+  "refs": [
+    {
+      "bytes": 55485,
+      "path": "evidence/attempts/calibration/Q3-sf10-m1769-n1/6867904d-a8cd-4d5f-b978-3d69b854713d/request.json",
+      "sha256": "f41895e64b34f33bb3fa2221192024ba6b27823607caefbea5c05965375722f4"
+    },
+    {
+      "bytes": 13551,
+      "path": "evidence/attempts/calibration/Q3-sf10-m1769-n1/6867904d-a8cd-4d5f-b978-3d69b854713d/application-timing-join.json",
+      "sha256": "71665d829cc71d3d094c4548daedc1fe74c3ebe64021d82ac540f9d57d07749e"
+    },
+    {
+      "bytes": 1607,
+      "path": "evidence/attempts/calibration/Q3-sf10-m1769-n1/6867904d-a8cd-4d5f-b978-3d69b854713d/trace-audit.json",
+      "sha256": "7fa2d005c26d1df1e46000a4621b130a366ce5481d849129fc5a7e635954e9c5"
+    },
+    {
+      "bytes": 128806,
+      "path": "evidence/attempts/calibration/Q3-sf10-m1769-n1/6867904d-a8cd-4d5f-b978-3d69b854713d/artifact-index.json",
+      "sha256": "cd8da1ce441315d9ebad95a182ac2847734dd660d67df5964c6b5e170e8c3916"
+    },
+    {
+      "bytes": 59127292,
+      "path": "evidence/raw/calibration.jsonl",
+      "sha256": "959ea4ac5b18c9469fe54770f32ac2da1a2324a2fd9734660603ef3d452a9764"
+    }
+  ],
+  "request_mode": "fetch_only",
+  "schema_version": 2,
+  "source_outcome_row": {
+    "byte_length": 180621,
+    "byte_offset": 57856116,
+    "line": 868,
+    "row_sha256": "3d27e3fb1aafd6cf5691a2056cbec877721fa769da5335d359dff2bfacecf6eb"
+  },
+  "trace": {
+    "full_get_proof_complete": true,
+    "inclusive_overlapping_duration_sums_ns": {
+      "application.handler": 60298519818,
+      "cleanup.input_delete": 172717840,
+      "input.verify.file": 17588083424,
+      "input.verify.hash": 14874622575,
+      "s3.local.create": 268454,
+      "s3.local.flush": 253056,
+      "s3.object": 60442775054
+    },
+    "integrity": "COMPLETE",
+    "warning": "These nested task/partition sums are not additive query wall time."
+  }
+}

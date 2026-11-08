@@ -1,0 +1,15 @@
+{
+  "cumulative_byte_cap": 16777216,
+  "cumulative_bytes": 8983248,
+  "cumulative_gets": 4,
+  "cumulative_upper_bound_usd": 0.0007547271490192412,
+  "egress_cost_usd": 0.0007529671490192413,
+  "hard_cost_cap_usd": 0.01,
+  "new_bytes": 6202256,
+  "new_gets": 2,
+  "prior_verified_bytes": 2780992,
+  "prior_verified_gets": 2,
+  "request_cost_usd": 1.76e-06,
+  "saved_forecast_path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/launch-forecast.json",
+  "saved_forecast_sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+}

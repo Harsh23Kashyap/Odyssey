@@ -1,0 +1,50 @@
+{
+  "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "candidate_sha256": "74b0eef4427e45504d91f5b34249cddfd681485b3e6436907c37cceeb3860389",
+  "cell_id": "Q3-sf2-m10240-n1",
+  "cost_forecast_ref": {
+    "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/cost-forecast.json",
+    "sha256": "d0e477356f9c0d64d106881714bf0e4a4568958dabd7e1884eb9da0649f3e832"
+  },
+  "expected_account": "356764711652",
+  "max_bytes": 2780992,
+  "max_gets": 2,
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "run_id": "4301d02cb0844956b9ea547a45550fd0",
+  "schema_version": 1,
+  "sdk_attempts_per_get": 1,
+  "started_utc_ns": 1794097254666973000,
+  "status": "STARTED",
+  "targets": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "compressed_bytes_estimate": 115724,
+      "compressed_sha256": "6243c2de968c0baa69bdcb8b7ea6be843413c464430db7969f9a171947c11048",
+      "decoded_sha256": "9c6d3dfd608501f3b9ed0d8255180b9249281ee690325e8cbea840fda803c741",
+      "etag": "\"8949170ae7849514d4c3b95b77a7955e\"",
+      "expected_bytes": 1300296,
+      "expected_sha256": "9c6d3dfd608501f3b9ed0d8255180b9249281ee690325e8cbea840fda803c741",
+      "local_payload_present": false,
+      "ordinal": 0,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000000.gtrace",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000000.gtrace",
+      "version_id": null
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "compressed_bytes_estimate": 131677,
+      "compressed_sha256": "7fe2bfcda76fe097d0a497a79adb9fbee66688a97a0b37d296914888adac44c9",
+      "decoded_sha256": "21feda507a2bd56758237affbd0e773d34ad7f5f36e55fa2852bd69dcfb7bdc5",
+      "etag": "\"50710a715cc6b72c300540bd09dfb128\"",
+      "expected_bytes": 1480696,
+      "expected_sha256": "21feda507a2bd56758237affbd0e773d34ad7f5f36e55fa2852bd69dcfb7bdc5",
+      "local_payload_present": false,
+      "ordinal": 1,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000001.gtrace",
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000001.gtrace",
+      "version_id": null
+    }
+  ]
+}

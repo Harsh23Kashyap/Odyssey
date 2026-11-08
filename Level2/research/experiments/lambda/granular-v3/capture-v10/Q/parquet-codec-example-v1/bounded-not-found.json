@@ -1,0 +1,102 @@
+{
+  "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+  "cell_id": "Q3-sf2-m10240-n1",
+  "cost_forecast": {
+    "cost_upper_bound_usd": 0.0002339800566482544,
+    "egress_cost_usd": 0.0002331000566482544,
+    "hard_cap_usd": 0.01,
+    "max_bytes": 2780992,
+    "request_cost_usd": 8.8e-07,
+    "request_count": 2,
+    "source_path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/launch-forecast.json",
+    "source_sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "decoded_boundary_event_count": 17,
+  "explanation": "Both full-object GETs matched the exact reviewed key, ETag, byte count and SHA-256 using one SDK attempt each. Pinned trace_reader validated all 15,801 decoded events; these first two chunks contain only pre-execution/setup and input verification boundaries, no parquet events, so they cannot yield an actual codec/page example. No further GET was made beyond the approved 2-object/2,780,992-byte bound.",
+  "operation_started_ref": {
+    "bytes": 2444,
+    "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/started.json",
+    "sha256": "cf23793e067696ac02a35fa538befb4897e9d7a6b2a17b9f0be36e1b41f4b492"
+  },
+  "operation_terminal_ref": {
+    "bytes": 1902,
+    "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/terminal.json",
+    "sha256": "48fe3f043f29990b634c45b94761ee0e18e78ffdb2fd6740073f54180b7e6e9e"
+  },
+  "page_candidate_count": 0,
+  "parquet_boundary_event_names": [],
+  "proof_refs": [
+    {
+      "bytes": 5313,
+      "path": "Q/parquet-codec-example-v1/candidate.json",
+      "sha256": "74b0eef4427e45504d91f5b34249cddfd681485b3e6436907c37cceeb3860389"
+    },
+    {
+      "bytes": 1679,
+      "path": "Q/parquet-codec-example-v1/candidate-result.json",
+      "sha256": "d2794f188c29fe29fc60e2966e3e5e97ba3e626b6595b6c295d1d41522cba30c"
+    },
+    {
+      "bytes": 2444,
+      "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/started.json",
+      "sha256": "cf23793e067696ac02a35fa538befb4897e9d7a6b2a17b9f0be36e1b41f4b492"
+    },
+    {
+      "bytes": 392,
+      "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/cost-forecast.json",
+      "sha256": "d0e477356f9c0d64d106881714bf0e4a4568958dabd7e1884eb9da0649f3e832"
+    },
+    {
+      "bytes": 1477,
+      "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/get-receipts.json",
+      "sha256": "0074a0e0b4c26ce9f8f0cdb7252159fdba3e41ae6c33820e00348361e65cd189"
+    },
+    {
+      "bytes": 1902,
+      "path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/terminal.json",
+      "sha256": "48fe3f043f29990b634c45b94761ee0e18e78ffdb2fd6740073f54180b7e6e9e"
+    },
+    {
+      "bytes": 13395,
+      "path": "python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    }
+  ],
+  "remote_receipts": [
+    {
+      "actual_bytes": 1300296,
+      "actual_sha256": "9c6d3dfd608501f3b9ed0d8255180b9249281ee690325e8cbea840fda803c741",
+      "etag": "\"8949170ae7849514d4c3b95b77a7955e\"",
+      "expected_bytes": 1300296,
+      "expected_sha256": "9c6d3dfd608501f3b9ed0d8255180b9249281ee690325e8cbea840fda803c741",
+      "http_status": 200,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000000.gtrace",
+      "local_path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/payload/chunk-00000000.gtrace",
+      "request_id": "X8ZGARGZBJD9GQK4",
+      "sdk_attempts": 1,
+      "version_id": null
+    },
+    {
+      "actual_bytes": 1480696,
+      "actual_sha256": "21feda507a2bd56758237affbd0e773d34ad7f5f36e55fa2852bd69dcfb7bdc5",
+      "etag": "\"50710a715cc6b72c300540bd09dfb128\"",
+      "expected_bytes": 1480696,
+      "expected_sha256": "21feda507a2bd56758237affbd0e773d34ad7f5f36e55fa2852bd69dcfb7bdc5",
+      "http_status": 200,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000001.gtrace",
+      "local_path": "Q/parquet-codec-example-v1/runs/4301d02cb0844956b9ea547a45550fd0/payload/chunk-00000001.gtrace",
+      "request_id": "7DS5ZXGANVS2NF7F",
+      "sdk_attempts": 1,
+      "version_id": null
+    }
+  ],
+  "schema_version": 1,
+  "sdk_attempts": [
+    1,
+    1
+  ],
+  "source_trace_events_decoded": 15801,
+  "status": "BOUNDED_NOT_FOUND_NO_PARQUET_EVENTS_IN_FETCHED_CHUNKS",
+  "verified_get_count": 2,
+  "verified_total_bytes": 2780992
+}

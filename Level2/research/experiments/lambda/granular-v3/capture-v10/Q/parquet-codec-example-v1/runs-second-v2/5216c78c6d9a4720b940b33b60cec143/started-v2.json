@@ -1,0 +1,43 @@
+{
+  "candidate_sha256": "1fe07d282be831c9b461419ecce0f69a57b63673b72aea68c50834215f981e44",
+  "cost_forecast_sha256": "ef0e0f86b1cc6ad871d546fc86dfd751e31fdbd7a28e6eb9ede9ac3336962392",
+  "cumulative_bytes_cap": 16777216,
+  "cumulative_get_cap": 6,
+  "expected_account": "356764711652",
+  "expected_bucket": "harsh-lambda-full-v1-356764711652",
+  "max_new_bytes": 6202256,
+  "max_new_gets": 2,
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "run_id": "5216c78c6d9a4720b940b33b60cec143",
+  "schema_version": 2,
+  "sdk_attempts_per_get": 1,
+  "started_utc_ns": 1794097584351032000,
+  "status": "STARTED",
+  "targets": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "etag": "\"61c4ed7532125877fa9242a60cc52d75\"",
+      "events": 23831,
+      "expected_bytes": 4194264,
+      "expected_sha256": "459f84d2b8c71df8b077ae91e7e1e3ec628bf7a23859446e911e32fd8be428c2",
+      "first_sequence": 381308,
+      "last_sequence": 405138,
+      "ordinal": 25,
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000025.gtrace",
+      "version_id": null
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "etag": "\"708f473893f544527a7d5b9827918ab6\"",
+      "events": 11409,
+      "expected_bytes": 2007992,
+      "expected_sha256": "c121e91921b99c9eeb2e4d699c034bd68171bf9e4b9b7590263f71edb3afbc78",
+      "first_sequence": 405139,
+      "last_sequence": 416547,
+      "ordinal": 26,
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000026.gtrace",
+      "version_id": null
+    }
+  ]
+}

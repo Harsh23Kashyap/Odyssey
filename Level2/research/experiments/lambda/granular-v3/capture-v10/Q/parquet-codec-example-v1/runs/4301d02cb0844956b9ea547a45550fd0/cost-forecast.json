@@ -1,0 +1,10 @@
+{
+  "cost_upper_bound_usd": 0.0002339800566482544,
+  "egress_cost_usd": 0.0002331000566482544,
+  "hard_cap_usd": 0.01,
+  "max_bytes": 2780992,
+  "request_cost_usd": 8.8e-07,
+  "request_count": 2,
+  "source_path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/launch-forecast.json",
+  "source_sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+}

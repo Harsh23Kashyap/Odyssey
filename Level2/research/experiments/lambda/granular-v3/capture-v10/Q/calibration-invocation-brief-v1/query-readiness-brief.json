@@ -1,0 +1,298 @@
+{
+  "application_boundary": "application-future-wall-v1",
+  "archive_complete": true,
+  "attempt_id": "bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7",
+  "benchmark_eligible": true,
+  "cell_id": "Q3-sf2-m10240-n1",
+  "cohort": "readiness",
+  "interpretation": "Query-mode sample. elapsed_compute and trace duration sums are inclusive/overlapping elapsed measures, not OS CPU time or additive query wall time. Direct outer application handler wall is reported separately; do not sum operator elapsed values as wall time.",
+  "label": "Q3-sf2-m10240-n1 query readiness worked invocation",
+  "memory_mb": 10240,
+  "model_stages_ns": {
+    "cleanup_ns": 95993000,
+    "feature_snapshot_ns": 793235,
+    "fetch_ns": 6381457054,
+    "finalization_suffix_ns": 2711716192,
+    "handler_ns": 14105006196,
+    "input_verify_ns": 2720936355,
+    "metric_harvest_ns": 1649537,
+    "other_sequential_ns": 37008307,
+    "planning_ns": 173041149,
+    "pre_execution_persist_ns": 109765636,
+    "pre_execution_serialize_ns": 6603974,
+    "query_collect_ns": 1691649460,
+    "reference_load_ns": 85004,
+    "result_materialize_ns": 3393861,
+    "result_validate_ns": 48475,
+    "runtime_setup_ns": 108538128,
+    "table_register_ns": 62326829
+  },
+  "native_join_metrics": [
+    {
+      "metrics": {
+        "build_input_rows": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "294419"
+        },
+        "build_mem_used": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "native_gauge",
+          "value": "13623656"
+        },
+        "build_time": {
+          "availability": "MEASURED",
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "326666520"
+        },
+        "elapsed_compute": {
+          "availability": "MEASURED",
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "727450008"
+        },
+        "input_rows": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "6469877"
+        },
+        "join_time": {
+          "availability": "MEASURED",
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "108166524"
+        },
+        "output_rows": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "rows",
+          "value": "61420"
+        }
+      },
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "partition_count": 1
+    },
+    {
+      "metrics": {
+        "build_input_rows": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "60359"
+        },
+        "build_mem_used": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "native_gauge",
+          "value": "2711192"
+        },
+        "build_time": {
+          "availability": "MEASURED",
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "32454861"
+        },
+        "elapsed_compute": {
+          "availability": "MEASURED",
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "91660911"
+        },
+        "input_rows": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "1457116"
+        },
+        "join_time": {
+          "availability": "MEASURED",
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "33124399"
+        },
+        "output_rows": {
+          "availability": "MEASURED",
+          "semantics": "native",
+          "unit": "rows",
+          "value": "294419"
+        }
+      },
+      "name": "HashJoinExec",
+      "node_id": 6,
+      "partition_count": 1
+    }
+  ],
+  "plan": {
+    "comparison_status": "MATCH",
+    "observed_operator_probe_status": null,
+    "sha256": "8c660bf0f6fa289b687d15715a60bcf194c7e541f55d183e6e20133d3dc5f815",
+    "worker_nodes_status": "AVAILABLE"
+  },
+  "probe_side_identity": "not separately labelled in these native operator metrics",
+  "query_correct": true,
+  "query_success": true,
+  "refs": [
+    {
+      "bytes": 55427,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7/request.json",
+      "sha256": "a0c58f1dd1e69def9328a2c8093c6114a00dff18904787bb872bcccf0cdb2415"
+    },
+    {
+      "bytes": 13925,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7/application-timing-join.json",
+      "sha256": "1cea1fc70004b182a3b235266696a8c9ef145100a96c2bcf4922cbe95f36cefb"
+    },
+    {
+      "bytes": 76222,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7/plan-comparison.json",
+      "sha256": "5e21b1ec61e1e4246b4122695f785bfbb15234b4d3327ca8b7e6c35e32951240"
+    },
+    {
+      "bytes": 12134,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7/trace-audit.json",
+      "sha256": "0a01275124ac71b4da5b68285f8e13abe07d6d502fb782eb253a5fe9859cfde5"
+    },
+    {
+      "bytes": 129198,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7/artifact-index.json",
+      "sha256": "efab6497914ed4e6a296fc8c4ee225fffeff264735d7ba31be5f78b8b7439eee"
+    },
+    {
+      "bytes": 71338915,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    }
+  ],
+  "schema_version": 2,
+  "selected_query_stages_ns": {
+    "fetch_ns": 6381457054,
+    "handler_ns": 11393290004,
+    "input_verify_ns": 2720936355,
+    "planning_ns": 173041149,
+    "query_collect_ns": 1691649460
+  },
+  "source_outcome_row": {
+    "byte_length": 437250,
+    "byte_offset": 1264696,
+    "line": 20,
+    "path": "evidence/raw/readiness.jsonl",
+    "row_sha256": "0279c02ca57d9074d424ba80079c69d6d7c65338be83e9884727a3f9d6a5eebb"
+  },
+  "trace": {
+    "complete": true,
+    "full_get_proof_status": "not present in this trace-audit artifact",
+    "inclusive_overlapping_duration_sums_ns": {
+      "aggregate.accumulator.update": 2686736,
+      "aggregate.argument_expressions": 1959798,
+      "aggregate.emit": 19152,
+      "aggregate.filter_expressions": 22550,
+      "aggregate.group.intern": 4856129,
+      "aggregate.group_batch": 9820945,
+      "aggregate.group_expressions": 128264,
+      "aggregate.spill_decision": 42583,
+      "application.handler": 11265060035,
+      "cleanup.input_delete": 95808232,
+      "cleanup.spill_delete": 117688,
+      "coalesce.buffer_batch": 13890853,
+      "coalesce.concatenate": 24038451,
+      "expression.binary.evaluate": 161104079,
+      "expression.binary.kernel_dispatch": 1460535,
+      "expression.cast.evaluate": 6922105,
+      "expression.cast.kernel": 6882514,
+      "expression.column.evaluate": 20852866,
+      "expression.is_null.evaluate": 15967,
+      "filter.predicate.evaluate": 49785944,
+      "filter.predicate.into_array": 4763882,
+      "filter.project_input": 4312971,
+      "filter.selection_and_output": 58510923,
+      "input.verify.file": 2720754898,
+      "input.verify.hash": 2625438658,
+      "join.build.collect_and_construct": 380979575,
+      "join.build.concat": 6288257,
+      "join.build.evaluate_keys": 276311,
+      "join.build.hash_and_insert": 19925361,
+      "join.build.hash_keys": 1207976,
+      "join.build.table_insert": 18179677,
+      "join.dynamic_filter.bounds": 403772,
+      "join.indices.align": 4453679,
+      "join.output.materialize": 11105697,
+      "join.output.unmatched_build": 7310,
+      "join.probe.equality_and_filter_indices": 19213009,
+      "join.probe.evaluate_keys": 7107701,
+      "join.probe.hash_keys": 22058208,
+      "join.probe.hash_table_lookup": 84113372,
+      "join.probe.lookup": 115342227,
+      "join.probe.process_batch": 147106417,
+      "memory.consumer.register": 51793,
+      "memory.consumer.unregister": 9702,
+      "memory.pool.shrink": 31894,
+      "memory.pool.try_grow": 265234,
+      "operator.execute": 4247867,
+      "operator.poll": 12427270428,
+      "parquet.array.byte_view_array.consume_batch": 337926,
+      "parquet.array.byte_view_array.read_records": 2520840,
+      "parquet.array.mod.read_records": 706046812,
+      "parquet.array.primitive_array.consume_batch": 125869937,
+      "parquet.array.primitive_array.read_records": 748707707,
+      "parquet.array.struct_array.consume_batch": 162983109,
+      "parquet.array.struct_array.read_records": 786581780,
+      "parquet.arrow.consume_batch": 174374210,
+      "parquet.batch.decode_to_arrow": 985457988,
+      "parquet.codec.create": 1942570,
+      "parquet.codec.decompress": 210392789,
+      "parquet.column.read_records": 658972374,
+      "parquet.column_ranges.fetch": 104939236,
+      "parquet.dictionary.install": 58775661,
+      "parquet.file.open": 59398872,
+      "parquet.footer.schema": 4313722,
+      "parquet.footer.thrift_parse": 6946592,
+      "parquet.null.bitmap_consume": 34335157,
+      "parquet.page.decode_setup": 238337630,
+      "parquet.page.header_parse_memory": 12650581,
+      "parquet.page.next": 308890820,
+      "parquet.projection.fetch": 105792189,
+      "parquet.pruning.page_index": 40561114,
+      "parquet.pruning.range": 96446,
+      "parquet.pruning.statistics": 460501,
+      "parquet.read.ranges": 93364843,
+      "parquet.row_group.read_setup": 116275365,
+      "parquet.schema.map_batch": 8418353,
+      "parquet.schema.map_schema": 14835,
+      "parquet.stream.poll": 1046014989,
+      "parquet.values.decode": 133430959,
+      "planning.analyzer.rule": 21181733,
+      "planning.logical_optimizer.rule": 23539839,
+      "planning.logical_to_physical": 107091642,
+      "planning.physical_optimizer.rule": 3973273,
+      "planning.sql_parse": 14192636,
+      "planning.sql_to_logical": 65889154,
+      "projection.expression": 168033,
+      "projection.expression.evaluate": 75497,
+      "projection.expression.into_array": 31017,
+      "projection.output_batch": 10517,
+      "registration.table": 62306097,
+      "result.materialize": 3390321,
+      "s3.local.create": 305620,
+      "s3.local.flush": 289204,
+      "s3.object": 8535567447,
+      "sort.topk.compact": 9157,
+      "sort.topk.dynamic_filter": 232717,
+      "sort.topk.early_completion_check": 7420,
+      "sort.topk.emit": 731973,
+      "sort.topk.evaluate_keys": 31353,
+      "sort.topk.heap_output": 722860,
+      "sort.topk.heap_selection": 83989,
+      "sort.topk.insert_batch": 2798333,
+      "sort.topk.row_key_encoding": 1343231,
+      "sort.topk.update_filter": 53612,
+      "tempfile.directory.remove_recursive": 132388
+    },
+    "warning": "These nested task/partition sums are not additive query wall time."
+  },
+  "trace_complete": true
+}

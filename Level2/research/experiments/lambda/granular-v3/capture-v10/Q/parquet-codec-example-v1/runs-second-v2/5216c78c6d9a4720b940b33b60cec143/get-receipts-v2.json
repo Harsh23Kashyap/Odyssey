@@ -1,0 +1,28 @@
+{
+  "gets": [
+    {
+      "bytes": 4194264,
+      "etag": "\"61c4ed7532125877fa9242a60cc52d75\"",
+      "http_status": 200,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000025.gtrace",
+      "local_path": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/payload/chunk-00000025.gtrace",
+      "request_id": "TGB5GRZWAKVPYDWY",
+      "sdk_attempts": 1,
+      "sha256": "459f84d2b8c71df8b077ae91e7e1e3ec628bf7a23859446e911e32fd8be428c2",
+      "version_id": null
+    },
+    {
+      "bytes": 2007992,
+      "etag": "\"708f473893f544527a7d5b9827918ab6\"",
+      "http_status": 200,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000026.gtrace",
+      "local_path": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/payload/chunk-00000026.gtrace",
+      "request_id": "2EBX84TN5YDK38YR",
+      "sdk_attempts": 1,
+      "sha256": "c121e91921b99c9eeb2e4d699c034bd68171bf9e4b9b7590263f71edb3afbc78",
+      "version_id": null
+    }
+  ],
+  "schema_version": 2,
+  "status": "BOTH_FULL_GETS_VERIFIED"
+}

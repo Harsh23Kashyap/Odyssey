@@ -1,0 +1,67 @@
+{
+  "status": "READ_ONLY_GATE_AUDIT",
+  "gates": [
+    {
+      "gate": "readiness",
+      "state": "CURRENT",
+      "receipt_path": "evidence/actions/b1470431765e45eda78a46406ac29f4f/terminal.json"
+    },
+    {
+      "gate": "platform-readiness",
+      "state": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py"
+    },
+    {
+      "gate": "stress",
+      "state": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py"
+    },
+    {
+      "gate": "platform-stress",
+      "state": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py"
+    },
+    {
+      "gate": "calibration",
+      "state": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json"
+    },
+    {
+      "gate": "platform-calibration",
+      "state": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py"
+    },
+    {
+      "gate": "overhead",
+      "state": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:overhead"
+    },
+    {
+      "gate": "platform-overhead",
+      "state": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:platform-overhead"
+    },
+    {
+      "gate": "faults",
+      "state": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:faults"
+    },
+    {
+      "gate": "platform-faults",
+      "state": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:platform-faults"
+    },
+    {
+      "gate": "operator-mapping",
+      "state": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py"
+    },
+    {
+      "gate": "qualification",
+      "state": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:qualification"
+    }
+  ],
+  "dispatch_performed": false,
+  "reserve_access": false
+}

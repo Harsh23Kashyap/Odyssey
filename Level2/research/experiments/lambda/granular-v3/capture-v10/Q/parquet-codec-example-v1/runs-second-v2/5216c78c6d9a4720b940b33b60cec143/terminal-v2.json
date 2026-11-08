@@ -1,0 +1,130 @@
+{
+  "completed_utc_ns": 1794097618720440000,
+  "result": {
+    "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+    "boundary_counts": {
+      "parquet.batch.decode_to_arrow": 405,
+      "parquet.codec.bytes": 375,
+      "parquet.codec.create": 104,
+      "parquet.codec.decompress": 750,
+      "parquet.page.decode_setup": 750,
+      "parquet.page.header_parse_memory": 748,
+      "parquet.page.native_type": 375,
+      "parquet.page.next": 749,
+      "parquet.page.offsets": 375,
+      "parquet.page.reader_ordinal": 375,
+      "parquet.page.sizes": 375,
+      "parquet.values.decode": 2050
+    },
+    "cell_id": "Q3-sf2-m10240-n1",
+    "codec_page_event_names": [
+      "parquet.batch.decode_to_arrow",
+      "parquet.codec.bytes",
+      "parquet.codec.create",
+      "parquet.codec.decompress",
+      "parquet.page.decode_setup",
+      "parquet.page.header_parse_memory",
+      "parquet.page.native_type",
+      "parquet.page.next",
+      "parquet.page.offsets",
+      "parquet.page.reader_ordinal",
+      "parquet.page.sizes",
+      "parquet.values.decode"
+    ],
+    "cost_forecast": {
+      "cumulative_byte_cap": 16777216,
+      "cumulative_bytes": 8983248,
+      "cumulative_gets": 4,
+      "cumulative_upper_bound_usd": 0.0007547271490192412,
+      "egress_cost_usd": 0.0007529671490192413,
+      "hard_cost_cap_usd": 0.01,
+      "new_bytes": 6202256,
+      "new_gets": 2,
+      "prior_verified_bytes": 2780992,
+      "prior_verified_gets": 2,
+      "request_cost_usd": 1.76e-06,
+      "saved_forecast_path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/launch-forecast.json",
+      "saved_forecast_sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+    },
+    "decoded_events": 35240,
+    "dispatch_identity": {
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "version": "1"
+    },
+    "get_receipts": [
+      {
+        "bytes": 4194264,
+        "etag": "\"61c4ed7532125877fa9242a60cc52d75\"",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000025.gtrace",
+        "local_path": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/payload/chunk-00000025.gtrace",
+        "request_id": "TGB5GRZWAKVPYDWY",
+        "sdk_attempts": 1,
+        "sha256": "459f84d2b8c71df8b077ae91e7e1e3ec628bf7a23859446e911e32fd8be428c2",
+        "version_id": null
+      },
+      {
+        "bytes": 2007992,
+        "etag": "\"708f473893f544527a7d5b9827918ab6\"",
+        "http_status": 200,
+        "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000026.gtrace",
+        "local_path": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/payload/chunk-00000026.gtrace",
+        "request_id": "2EBX84TN5YDK38YR",
+        "sdk_attempts": 1,
+        "sha256": "c121e91921b99c9eeb2e4d699c034bd68171bf9e4b9b7590263f71edb3afbc78",
+        "version_id": null
+      }
+    ],
+    "interpretation": "Page sizes and codec bytes are counters tied to the trace page identity. Decompress duration is an elapsed span; it is not OS CPU or whole-query wall. Codec algorithm name is not asserted unless directly represented by an event. IDs are existing trace identities, not inferred.",
+    "operation_refs": {
+      "candidate": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/candidate-v2.json",
+      "forecast": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/cost-forecast-v2.json",
+      "get_receipts": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/get-receipts-v2.json",
+      "started": "Q/parquet-codec-example-v1/runs-second-v2/5216c78c6d9a4720b940b33b60cec143/started-v2.json"
+    },
+    "page_candidate_count": 378,
+    "reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+    "run_id": "5216c78c6d9a4720b940b33b60cec143",
+    "sample": {
+      "compressed_bytes": 37727,
+      "decompress_duration_ns": 9257,
+      "decompressed_bytes": 37721,
+      "identity": {
+        "column_id": 2233900632797512211,
+        "file_id": 16170860034336588502,
+        "page_id": 114992,
+        "row_group_id": 91
+      },
+      "native_type": {
+        "value_a": 4,
+        "value_b": 0
+      },
+      "offsets": {
+        "value_a": 412283774,
+        "value_b": 412283797
+      },
+      "reader_ordinal": {
+        "value_a": 114353,
+        "value_b": 5
+      },
+      "values_decode": {
+        "duration_ns": 13764,
+        "offset_ns": 13428153028
+      }
+    },
+    "sample_units": {
+      "compressed_bytes": "bytes",
+      "decompress_duration_ns": "ns",
+      "decompressed_bytes": "bytes"
+    },
+    "schema_version": 2,
+    "selected_ordinals": [
+      25,
+      26
+    ],
+    "status": "VERIFIED_REAL_PARQUET_PAGE_CODEC_EXAMPLE"
+  },
+  "schema_version": 2,
+  "status": "VERIFIED_REAL_PARQUET_PAGE_CODEC_EXAMPLE"
+}

@@ -1,0 +1,29 @@
+{
+  "action_id": "f4b8ed730a3746ffb64f144375462710",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/append_worked_invocations_v1.py"
+  ],
+  "completed_utc_ns": 1794096963054123000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 79686833,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/append_worked_invocations_v1.py",
+      "sha256": "ddc74700e09b0bd9166b6c6a26d006c175cf9dbcbff74f37190b0a6e9b4173a9"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794096962973381000,
+  "status": "SUCCEEDED",
+  "why": "Publish two independently source-row-verified worked invocations in the canonical journal, preserving transfer-only semantics and overlapping native join timer meanings"
+}

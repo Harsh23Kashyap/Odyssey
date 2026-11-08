@@ -1,0 +1,19 @@
+import hashlib,importlib.util,json
+from collections import Counter
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]; OUT=ROOT/'Q/parquet-codec-example-v1'
+run=next((OUT/'runs').iterdir()); existing=json.loads((OUT/'candidate-result.json').read_text()); candidate=json.loads((OUT/'candidate.json').read_text())
+assert existing['status']=='BOUNDED_CHUNKS_VERIFIED_BUT_NO_COMPLETE_PAGE_CODEC_JOIN' and existing['page_candidates_observed']==0
+reader_path=ROOT/'python/trace_reader.py'; spec=importlib.util.spec_from_file_location('pinned_trace_reader',reader_path);reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader)
+assembled=run/'assembled'; idx=json.loads((assembled/'trace-index.json').read_text()); events=list(reader.events(assembled,idx)); counts=Counter(x['boundary'] for x in events)
+assert not any('parquet.' in name for name in counts)
+cost=json.loads((run/'cost-forecast.json').read_text()); receipts=json.loads((run/'get-receipts.json').read_text()); terminal=json.loads((run/'terminal.json').read_text())
+total_bytes=sum(x['actual_bytes'] for x in receipts['gets'])
+def ref(p):
+ b=p.read_bytes();return {'path':str(p.relative_to(ROOT)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+refs=[ref(OUT/'candidate.json'),ref(OUT/'candidate-result.json'),ref(run/'started.json'),ref(run/'cost-forecast.json'),ref(run/'get-receipts.json'),ref(run/'terminal.json'),ref(ROOT/'python/trace_reader.py')]
+result={'schema_version':1,'status':'BOUNDED_NOT_FOUND_NO_PARQUET_EVENTS_IN_FETCHED_CHUNKS','attempt_id':candidate['attempt_id'],'cell_id':candidate['cell_id'],'verified_get_count':len(receipts['gets']),'verified_total_bytes':total_bytes,'sdk_attempts':[x['sdk_attempts'] for x in receipts['gets']],'remote_receipts':receipts['gets'],'source_trace_events_decoded':len(events),'decoded_boundary_event_count':len(counts),'parquet_boundary_event_names':sorted(k for k in counts if k.startswith('parquet.')),'page_candidate_count':0,'cost_forecast':cost,'operation_started_ref':ref(run/'started.json'),'operation_terminal_ref':ref(run/'terminal.json'),'proof_refs':refs,'explanation':'Both full-object GETs matched the exact reviewed key, ETag, byte count and SHA-256 using one SDK attempt each. Pinned trace_reader validated all 15,801 decoded events; these first two chunks contain only pre-execution/setup and input verification boundaries, no parquet events, so they cannot yield an actual codec/page example. No further GET was made beyond the approved 2-object/2,780,992-byte bound.'}
+(OUT/'bounded-not-found.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+lines=['# Bounded trace extraction result: no Parquet page in approved chunks','',f"Current-generation attempt `{result['attempt_id']}` (`{result['cell_id']}`) was read from the two exact trace keys in the approved candidate.", '',f"Both GETs succeeded with HTTP 200, one SDK attempt each, and full identity verification (expected and actual bytes/SHA-256 plus ETag). Total bytes: {total_bytes:,}. The durable operation receipt is `{(run/'started.json').relative_to(ROOT)}`; cost forecast and terminal are saved alongside it.",'',f"Pinned `python/trace_reader.py` ({hashlib.sha256(reader_path.read_bytes()).hexdigest()}) decoded and per-chunk verified {len(events):,} trace records. Neither chunk contained a `parquet.*` boundary; there are zero codec/page candidates. These chunks therefore provide no real codec/page worked example.",'',"The two-object authorization was exhausted. No further S3 GET was attempted. A real example requires a separately reviewed exact-key/byte budget for later chunk ordinals from this same attempt prefix.",'','Refs:']
+lines += [f"- `{r['path']}` SHA-256 `{r['sha256']}`" for r in refs]
+(OUT/'bounded-not-found.md').write_text('\n'.join(lines)+'\n')

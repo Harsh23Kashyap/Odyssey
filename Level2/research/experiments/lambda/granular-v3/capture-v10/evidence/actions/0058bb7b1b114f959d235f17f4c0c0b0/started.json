@@ -1,0 +1,24 @@
+{
+  "action_id": "0058bb7b1b114f959d235f17f4c0c0b0",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/append_verified_parquet_page_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/append_verified_parquet_page_v1.py",
+      "sha256": "819611040c7d7deb57601c34dd1034782362ca572b85e270d7b2f4ce4f015fe3"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794098127469673000,
+  "status": "STARTED",
+  "why": "Independently verify retrieved chunk hashes and exact Parquet page event bindings, then publish a source-precise codec and value-decoding example in the canonical journal"
+}

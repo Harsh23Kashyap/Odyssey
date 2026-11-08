@@ -1,0 +1,29 @@
+{
+  "action_id": "62b4c316f5204eab85627c4291cf68d4",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/audit_post_calibration_gates_v1.py"
+  ],
+  "completed_utc_ns": 1794096435348616000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 107871375,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/audit_post_calibration_gates_v1.py",
+      "sha256": "5b54ea5a5d619dba7b45ba0e16f6a4721eb3de21f25dff684a6f070f166533ec"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794096435239821000,
+  "status": "SUCCEEDED",
+  "why": "Read-only verification of post-calibration gate bindings to identify the exact remaining qualification dependencies; no sealed data or dispatch"
+}

@@ -1,0 +1,54 @@
+{
+  "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+  "candidate_id": "last-two-chunks-current-readiness-v2",
+  "cell_id": "Q3-sf2-m10240-n1",
+  "cost_forecast": {
+    "cumulative_byte_cap": 16777216,
+    "cumulative_bytes": 8983248,
+    "cumulative_gets": 4,
+    "cumulative_upper_bound_usd": 0.0007547271490192412,
+    "egress_cost_usd": 0.0007529671490192413,
+    "hard_cost_cap_usd": 0.01,
+    "new_bytes": 6202256,
+    "new_gets": 2,
+    "prior_verified_bytes": 2780992,
+    "prior_verified_gets": 2,
+    "request_cost_usd": 1.76e-06,
+    "saved_forecast_path": "Q/historical-inactive-artifact-preservation-v4/tariff-snapshots-v1/launch-forecast.json",
+    "saved_forecast_sha256": "1e76170ea4ffd6b2c58a467ceed6b3d682c95f71c2da58cd210b31141a2c19c6"
+  },
+  "dispatch_identity": {
+    "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "version": "1"
+  },
+  "prior_receipt_sha256": "59f6fa3ee0c7cbfffa7bb8b462c6b3b24e35a84c61e3e995c00141fac8d4145e",
+  "schema_version": 2,
+  "target_prefix": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/",
+  "targets": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "etag": "\"61c4ed7532125877fa9242a60cc52d75\"",
+      "events": 23831,
+      "expected_bytes": 4194264,
+      "expected_sha256": "459f84d2b8c71df8b077ae91e7e1e3ec628bf7a23859446e911e32fd8be428c2",
+      "first_sequence": 381308,
+      "last_sequence": 405138,
+      "ordinal": 25,
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000025.gtrace",
+      "version_id": null
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "etag": "\"708f473893f544527a7d5b9827918ab6\"",
+      "events": 11409,
+      "expected_bytes": 2007992,
+      "expected_sha256": "c121e91921b99c9eeb2e4d699c034bd68171bf9e4b9b7590263f71edb3afbc78",
+      "first_sequence": 405139,
+      "last_sequence": 416547,
+      "ordinal": 26,
+      "remote_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf2-m10240-n1/3772403c-53a1-45b0-a022-eaa56a94a849/trace/chunk-00000026.gtrace",
+      "version_id": null
+    }
+  ]
+}
