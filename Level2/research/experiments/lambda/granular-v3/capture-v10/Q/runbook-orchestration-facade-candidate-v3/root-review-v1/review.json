@@ -1,0 +1,28 @@
+{
+  "status": "REJECTED_FOR_INSTALLATION_SUPERSEDED_BY_MINIMAL_BACKEND_PATCH",
+  "candidate_refs": [
+    {
+      "path": "Q/runbook-orchestration-facade-candidate-v3/python/campaign.py",
+      "bytes": 15803,
+      "sha256": "cc7c190dd66a0286c435f3dfe526406e76c7f67f96fc0346396490f978b0d0c6"
+    },
+    {
+      "path": "Q/runbook-orchestration-facade-candidate-v3/python/orchestrator.py",
+      "bytes": 24079,
+      "sha256": "64ed838e034f560efed3694e2f08c7fd88d934aa5b386cdf4a94acf91fc189e4"
+    }
+  ],
+  "findings": [
+    "Proposed sealed-run orchestration used public timestamped step receipts and would expose reserve block duration if installed",
+    "Input binding silently omitted some external or missing declared files and some supported input flags",
+    "A successful step receipt could precede later failure to verify a gate or child action receipt",
+    "Actual child execution buffered stdout and stderr without a bound and discarded stderr details",
+    "Entrypoint retained duplicate dead v2 definitions"
+  ],
+  "decision": "Use the existing normal backend action receipts, gate checks and sealed recorder; patch only the exact historical stress alias checkpoint as part of the reviewed controller transition",
+  "actual_reserve_access": false,
+  "actual_worker_dispatch_by_candidate": false,
+  "installation": false,
+  "gate_written": false,
+  "replacement": "Q/run-until-qualification-backend-candidate-v4/manifest-v4.json"
+}

@@ -1,0 +1,9 @@
+{
+  "max_get_requests": 1,
+  "max_download_bytes": 105896037,
+  "max_elapsed_seconds": 1200,
+  "cost_usd_upper_forecast": 0.03,
+  "not_actual_invoiced_cost": true,
+  "lambda_calls": 0,
+  "source_proof_sha256": "416fb627863202a8e40e0427d0d8b999d14a3fd6179d70a80b34263098188b62"
+}

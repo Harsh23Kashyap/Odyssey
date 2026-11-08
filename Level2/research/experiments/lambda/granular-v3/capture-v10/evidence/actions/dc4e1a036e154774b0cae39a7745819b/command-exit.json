@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=evidence/qualification/platform-current-cohort-scope-v1/candidate/python:python",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/platform-current-cohort-scope-v1/candidate/tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "completed_utc_ns": 1794111000262426000,
+  "exit_code": 0,
+  "stderr_sha256": "5e0ce8febce4c1371227dfabd70524f8c76bb6806897e5dc8bc7c1ca3085b7c8",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

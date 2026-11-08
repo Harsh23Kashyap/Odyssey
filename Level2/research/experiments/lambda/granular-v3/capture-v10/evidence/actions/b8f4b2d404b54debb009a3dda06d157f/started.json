@@ -1,0 +1,15 @@
+{
+  "action_id": "b8f4b2d404b54debb009a3dda06d157f",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794111833235718000,
+  "status": "STARTED",
+  "why": "Preserve verified immediate controller parent and native deployment index as immutable Q snapshots before the next source freeze"
+}

@@ -1,0 +1,120 @@
+--- python/campaign.py	2026-11-07 18:24:30
++++ Q/run-until-qualification-backend-candidate-v2/python/campaign.py	2026-11-08 09:46:54
+@@ -1057,20 +1057,10 @@
+     return [unique[path] for path in sorted(unique)]
+ 
+ 
+-def qualification_platform_evidence(root):
+-    """Validate current platform evidence without promoting planned failures.
+-
+-    A single exact old platform-stress gate is retained as historical evidence.
+-    Its replacement for qualification is a separate read-only accounting
+-    receipt; the gate remains stale and incomplete. Every other platform gate
+-    follows the ordinary current-gate validator.
+-    """
++def _platform_stress_evidence(root):
++    """Shared strict platform-stress proof used by qualification and its alias."""
+     root = Path(root)
+-    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
+-        require_gate(root, name)
+-    for name in ('readiness', 'calibration', 'overhead', 'faults'):
+-        require_gate(root, 'platform-' + name)
+-
++    require_gate(root, 'stress')
+     gate_path_value = gate_path(root, 'platform-stress')
+     if not gate_path_value.is_file() or gate_path_value.is_symlink():
+         raise RuntimeError('REQUIRED_GATE_MISSING:platform-stress')
+@@ -1116,7 +1106,42 @@
+         if missing != expected_missing:
+             raise ValueError('EXPECTED_STRESS_MISSING_RUNTIME_SET_CHANGED')
+         stress_mode = 'EXPECTED_FAILURES_ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED'
++
++    return {
++        'gate_path_value': gate_path_value,
++        'gate_raw': gate_raw,
++        'gate_digest': gate_digest,
++        'receipt_path': receipt_path if stress_accounting is not None else None,
++        'receipt_raw': receipt_raw if stress_accounting is not None else None,
++        'receipt': receipt if stress_accounting is not None else None,
++        'stress_module_ref': stress_module_ref if stress_accounting is not None else None,
++        'stress_accounting': stress_accounting,
++        'stress_mode': stress_mode,
++    }
+ 
++
++def qualification_platform_evidence(root):
++    """Validate current platform evidence without promoting planned failures.
++
++    A single exact old platform-stress gate is retained as historical evidence.
++    Its replacement for qualification is a separate read-only accounting
++    receipt; the gate remains stale and incomplete. Every other platform gate
++    follows the ordinary current-gate validator.
++    """
++    root = Path(root)
++    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
++        require_gate(root, name)
++    for name in ('readiness', 'calibration', 'overhead', 'faults'):
++        require_gate(root, 'platform-' + name)
++
++    stress_evidence = _platform_stress_evidence(root)
++    stress_mode = stress_evidence['stress_mode']
++    stress_accounting = stress_evidence['stress_accounting']
++    gate_raw = stress_evidence['gate_raw']
++    gate_digest = stress_evidence['gate_digest']
++    receipt_raw = stress_evidence.get('receipt_raw')
++    receipt = stress_evidence.get('receipt')
++    stress_module_ref = stress_evidence.get('stress_module_ref')
+     fault_module, fault_module_ref = _load_pinned_qualification_accounting_module(
+         root, 'python/expected_fault_accounting.py', EXPECTED_FAULT_ACCOUNTING_SHA256)
+     binding_producer, binding_producer_ref = _load_pinned_qualification_accounting_module(
+@@ -1605,6 +1630,30 @@
+     if command == 'render-journal':
+         return {'artifact_paths': [render_journal(root)]}
+     raise ValueError('UNKNOWN_COMMAND')
++
++
++def _run_alias_commands(commands, raw, command_runner, root=ROOT):
++    """Execute a planned alias; validate the exact stale stress sentinel pre-child."""
++    observations = []
++    for command in commands:
++        if command and command[0] == 'replay' and '--manifest' not in command:
++            command = [*command, '--manifest', 'evidence/closure/index.json']
++        selected_root = Path(command[command.index('--root') + 1]).resolve() if '--root' in command else Path(root).resolve()
++        name = ('platform-' + command[command.index('--block') + 1]) if command[0] == 'platform' and '--block' in command else command[0]
++        name = {'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4'}.get(name, name)
++        if raw and raw[0] == 'run' and name == 'platform-stress':
++            stress_gate = gate_path(selected_root, 'platform-stress')
++            if (stress_gate.is_file() and not stress_gate.is_symlink()
++                    and digest(stress_gate) == HISTORICAL_STRESS_GATE_SHA256):
++                proof = _platform_stress_evidence(selected_root)
++                observations.append({'step': 'platform:stress', 'status': 'EXACT_HISTORICAL_ACCOUNTING_ACCEPTED_NOT_GATE_PASSED',
++                                     'stress_mode': proof['stress_mode']})
++                continue
++        command_runner(command)
++        if raw and raw[0] == 'run':
++            require_gate(selected_root, name)
++        observations.append({'step': name, 'status': 'CHILD_SUCCEEDED_GATE_VERIFIED'})
++    return observations
+ 
+ 
+ def main(argv=None):
+@@ -1613,17 +1662,9 @@
+     from model_production_adapter.cli import frontdoor_plan, frontdoor_document
+     commands = frontdoor_plan(raw, ROOT, resolve_command_alias)
+     if commands and (len(commands) != 1 or commands[0] != raw):
+-        for command in commands:
+-            if command and command[0] == 'replay' and '--manifest' not in command:
+-                command = [*command, '--manifest', 'evidence/closure/index.json']
++        def run_child(command):
+             main(command)
+-            if raw and raw[0] == 'run':
+-                selected_root = Path(command[command.index('--root') + 1]).resolve() if '--root' in command else ROOT
+-                name = ('platform-' + command[command.index('--block') + 1]) if command[0] == 'platform' else command[0]
+-                # PARTIAL and STOP_REQUESTED deliberately return without a gate.
+-                # Their process exit alone is insufficient to advance the chain.
+-                name={'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4'}.get(name,name)
+-                require_gate(selected_root, name)
++        _run_alias_commands(commands, raw, run_child, ROOT)
+         return
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',

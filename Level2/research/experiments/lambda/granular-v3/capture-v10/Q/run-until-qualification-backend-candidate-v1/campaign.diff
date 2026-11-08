@@ -1,0 +1,76 @@
+--- python/campaign.py	2026-11-07 18:24:30
++++ Q/run-until-qualification-backend-candidate-v1/python/campaign.py	2026-11-08 09:41:50
+@@ -1056,21 +1056,11 @@
+         unique[normalized['path']] = normalized
+     return [unique[path] for path in sorted(unique)]
+ 
+-
+-def qualification_platform_evidence(root):
+-    """Validate current platform evidence without promoting planned failures.
+ 
+-    A single exact old platform-stress gate is retained as historical evidence.
+-    Its replacement for qualification is a separate read-only accounting
+-    receipt; the gate remains stale and incomplete. Every other platform gate
+-    follows the ordinary current-gate validator.
+-    """
++def _platform_stress_evidence(root):
++    """Shared strict platform-stress proof used by qualification and its alias."""
+     root = Path(root)
+-    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
+-        require_gate(root, name)
+-    for name in ('readiness', 'calibration', 'overhead', 'faults'):
+-        require_gate(root, 'platform-' + name)
+-
++    require_gate(root, 'stress')
+     gate_path_value = gate_path(root, 'platform-stress')
+     if not gate_path_value.is_file() or gate_path_value.is_symlink():
+         raise RuntimeError('REQUIRED_GATE_MISSING:platform-stress')
+@@ -1116,7 +1106,31 @@
+         if missing != expected_missing:
+             raise ValueError('EXPECTED_STRESS_MISSING_RUNTIME_SET_CHANGED')
+         stress_mode = 'EXPECTED_FAILURES_ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED'
++
++    return locals()
++
++
++def qualification_platform_evidence(root):
++    """Validate current platform evidence without promoting planned failures.
++
++    A single exact old platform-stress gate is retained as historical evidence.
++    Its replacement for qualification is a separate read-only accounting
++    receipt; the gate remains stale and incomplete. Every other platform gate
++    follows the ordinary current-gate validator.
++    """
++    root = Path(root)
++    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
++        require_gate(root, name)
++    for name in ('readiness', 'calibration', 'overhead', 'faults'):
++        require_gate(root, 'platform-' + name)
+ 
++    stress_evidence = _platform_stress_evidence(root)
++    stress_mode = stress_evidence['stress_mode']
++    stress_accounting = stress_evidence['stress_accounting']
++    gate_raw = stress_evidence['gate_raw']
++    gate_digest = stress_evidence['gate_digest']
++    receipt_raw = stress_evidence.get('receipt_raw')
++    receipt = stress_evidence.get('receipt')
+     fault_module, fault_module_ref = _load_pinned_qualification_accounting_module(
+         root, 'python/expected_fault_accounting.py', EXPECTED_FAULT_ACCOUNTING_SHA256)
+     binding_producer, binding_producer_ref = _load_pinned_qualification_accounting_module(
+@@ -1623,7 +1637,15 @@
+                 # PARTIAL and STOP_REQUESTED deliberately return without a gate.
+                 # Their process exit alone is insufficient to advance the chain.
+                 name={'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4'}.get(name,name)
+-                require_gate(selected_root, name)
++                if name == 'platform-stress':
++                    stress_gate = gate_path(selected_root, 'platform-stress')
++                    if (stress_gate.is_file() and not stress_gate.is_symlink()
++                            and digest(stress_gate) == HISTORICAL_STRESS_GATE_SHA256):
++                        _platform_stress_evidence(selected_root)
++                    else:
++                        require_gate(selected_root, name)
++                else:
++                    require_gate(selected_root, name)
+         return
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',

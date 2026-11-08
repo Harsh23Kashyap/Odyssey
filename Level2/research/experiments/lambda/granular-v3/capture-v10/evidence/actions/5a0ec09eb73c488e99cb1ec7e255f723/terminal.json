@@ -1,0 +1,60 @@
+{
+  "action_id": "5a0ec09eb73c488e99cb1ec7e255f723",
+  "argv": [
+    "Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py"
+  ],
+  "completed_utc_ns": 1794111833290245000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 20167541,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py",
+      "sha256": "bfa37d5b7ccef15057bdb5b45abea016d76e281d02e9a88138665e4040d890c9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/runtime_index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    }
+  ],
+  "operation": "preserve-runtime99-cohort-observer-pretransition-snapshots",
+  "outputs": [
+    {
+      "bytes": 15147700,
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+    },
+    {
+      "bytes": 12278,
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    {
+      "bytes": 13755,
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    {
+      "bytes": 3080,
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshot-v1.json",
+      "sha256": "4dce86ca61fa61a10c5fb51311a49135dd014dad6a8bd31a17eb969446b3bdb9"
+    }
+  ],
+  "result": {
+    "snapshot_bytes": 15173733,
+    "snapshot_paths": [
+      "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/source/freeze.json",
+      "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/build/manifest.json",
+      "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json"
+    ],
+    "status": "CURRENT_75D_60F_AND_NATIVE_INDEX_BYTES_PRESERVED_NOT_SOURCE_TRANSITION"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794111833267788000,
+  "status": "SUCCEEDED",
+  "why": "Preserve the actual current controller source freeze/build and native deployment index under immutable Q paths before any later canonical freeze."
+}

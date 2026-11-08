@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "evidence/qualification/platform-current-cohort-scope-v1/reconstruct_diagnosis_v2.py"
+  ],
+  "completed_utc_ns": 1794111760984299000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "dadd8d6189948d8a570e8fee3e9276b583a63cfdfe68c4702c9375dfd293d3ee"
+}

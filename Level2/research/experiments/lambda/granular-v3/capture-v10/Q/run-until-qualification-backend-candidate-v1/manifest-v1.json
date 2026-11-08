@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "ISOLATED_SOURCE_CANDIDATE_NOT_INSTALLED",
+  "base": {
+    "path": "python/campaign.py",
+    "bytes": 110982,
+    "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+    "archived_object": "evidence/source/objects/3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+  },
+  "candidate": {
+    "path": "Q/run-until-qualification-backend-candidate-v1/python/campaign.py",
+    "sha256": "2b990e4b597cde0dfed02bbcdd329820a050d5ed8f39418de6291f2cc00dc720"
+  },
+  "diff": "Q/run-until-qualification-backend-candidate-v1/campaign.diff",
+  "method": "Factor the exact historical/current stress branch out of qualification_platform_evidence into one helper; call it from qualification and only the cumulative alias exact historical sentinel checkpoint.",
+  "unchanged_rules": [
+    "Current stress gate required before accounting",
+    "Exact historical platform-stress sentinel and bound receipt required",
+    "Expected stress accounting counts and missing runtime IDs remain exact",
+    "Historical platform-stress gate remains incomplete, ineligible, and unwritten",
+    "Direct platform stress command remains ordinary",
+    "All other alias gates remain strict",
+    "Final qualification remains required before later phases"
+  ],
+  "prohibited_in_candidate_validation": ["cloud", "worker_dispatch", "reserve_access", "core_mutation"]
+}

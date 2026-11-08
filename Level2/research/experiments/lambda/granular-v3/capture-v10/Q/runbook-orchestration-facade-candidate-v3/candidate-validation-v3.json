@@ -1,0 +1,40 @@
+{
+  "archived_campaign_object_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "aws_or_worker_dispatch": false,
+  "backend_campaign_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "candidate_entrypoint_ref": {
+    "bytes": 15803,
+    "path": "Q/runbook-orchestration-facade-candidate-v3/python/campaign.py",
+    "sha256": "cc7c190dd66a0286c435f3dfe526406e76c7f67f96fc0346396490f978b0d0c6"
+  },
+  "child_executor_invoked_by_test_suite": false,
+  "gate_written": false,
+  "installation": false,
+  "manifest_ref": {
+    "bytes": 1962,
+    "path": "Q/runbook-orchestration-facade-candidate-v3/config/manifest.json",
+    "sha256": "325fd6bc6c9da472a20e3397fe8d6f03e47700b9a4a151a9ab3cb39e1ed440ab"
+  },
+  "orchestrator_ref": {
+    "bytes": 23811,
+    "path": "Q/runbook-orchestration-facade-candidate-v3/python/orchestrator.py",
+    "sha256": "421164b4f0381c7762f9ef7b1cc12fbf5a10897a4d921bd3abbc682bf8c635cd"
+  },
+  "reserve_access_by_test_suite": false,
+  "schema_version": 1,
+  "source_freeze_ref": {
+    "bytes": 15147700,
+    "path": "evidence/source/freeze.json",
+    "python_source_count": 100,
+    "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5"
+  },
+  "status": "ISOLATED_FULL_INTERFACE_CANDIDATE_TESTED_NOT_INSTALLED",
+  "test_ref": {
+    "bytes": 17073,
+    "path": "Q/runbook-orchestration-facade-candidate-v3/tests/test_v3.py",
+    "sha256": "7e58411e212cd692c3901058ee1251f57c5f965f91c18b5dce8bdabe095a9cc3"
+  },
+  "tests_errors": 0,
+  "tests_failures": 0,
+  "tests_run": 17
+}

@@ -1,0 +1,24 @@
+{
+  "action_id": "767e3d39eff34ffb9a0bb38bd5d2501f",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/pilot_apfs_closed_ledger_compression_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/pilot_apfs_closed_ledger_compression_v1.py",
+      "sha256": "156831794928e7b18b8db241507ab3bb282df6e70f9b2c54cd0d6a3fb2bf3593"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794113125459570000,
+  "status": "STARTED",
+  "why": "Test APFS transparent compression on one new Q copy of the closed calibration ledger with identical logical SHA; original canonical ledger retained unchanged, no deletion or gate/source changes"
+}

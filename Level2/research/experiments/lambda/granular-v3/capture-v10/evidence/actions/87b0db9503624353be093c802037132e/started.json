@@ -1,0 +1,24 @@
+{
+  "action_id": "87b0db9503624353be093c802037132e",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/review_platform_cohort_candidate_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/review_platform_cohort_candidate_v1.py",
+      "sha256": "74f6055afbf6d85e5f85ea4b22c8c8acb7160bb11346c4706d3c03017943a8e9"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794112026020821000,
+  "status": "STARTED",
+  "why": "Review isolated cohort-scope correction against exact original capture receipt, source bytes and offline replay; no gate promotion"
+}

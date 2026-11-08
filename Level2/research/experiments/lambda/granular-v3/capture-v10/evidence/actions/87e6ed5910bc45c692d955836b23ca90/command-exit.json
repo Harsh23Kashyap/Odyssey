@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/record_transition_preimage_audit_v1.py"
+  ],
+  "completed_utc_ns": 1794111558403027000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "66b147f1879d9e0a75568f571f800febc7282068d5864c2c29d5cd3ae92be9cf"
+}

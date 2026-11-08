@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794111833236909000,
+  "status": "STARTED"
+}

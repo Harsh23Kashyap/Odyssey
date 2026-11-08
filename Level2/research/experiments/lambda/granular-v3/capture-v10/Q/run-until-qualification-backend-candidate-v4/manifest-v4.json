@@ -1,0 +1,39 @@
+{
+  "base": {
+    "archived_object": "evidence/source/objects/3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+    "bytes": 110982,
+    "path": "python/campaign.py",
+    "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+  },
+  "candidate": {
+    "bytes": 119737,
+    "path": "Q/run-until-qualification-backend-candidate-v4/python/campaign.py",
+    "sha256": "3f399d47dc3f145b14c86ba356fa26595104b49ee886edf2b07993580e7380ec"
+  },
+  "diff": "Q/run-until-qualification-backend-candidate-v4/campaign.diff",
+  "prohibitions_observed": [
+    "no cloud",
+    "no worker dispatch",
+    "no reserve access",
+    "no core installation"
+  ],
+  "schema_version": 4,
+  "staged_tests": {
+    "tests/test_qualification_stress_alias.py": {
+      "candidate_path": "Q/run-until-qualification-backend-candidate-v4/production-tests/test_qualification_stress_alias.py",
+      "sha256": "750178cb30a9e17e9e9b0f110fa6d27e0fdf7b8c2d2e0af2cca0fd4dc27c67d9"
+    },
+    "tests/test_supplemental_archive_index.py": {
+      "candidate_path": "Q/run-until-qualification-backend-candidate-v4/production-tests/test_supplemental_archive_index.py",
+      "sha256": "475bb2ec0f203d3b20ddce6d1394e91bd099941cd7cf504439763659c29940df"
+    }
+  },
+  "status": "ISOLATED_SOURCE_CANDIDATE_NOT_INSTALLED",
+  "supplemental_index_limits": {
+    "aggregate_listed_bytes": 68719476736,
+    "entries": 100000,
+    "index_bytes": 67108864
+  },
+  "validation": "Q/run-until-qualification-backend-candidate-v4/production-tests/validation.json",
+  "validation_action_id": "a601e37fc56d472c8b1c74d2741a0573"
+}

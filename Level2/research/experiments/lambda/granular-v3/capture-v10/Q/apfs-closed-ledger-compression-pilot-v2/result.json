@@ -1,0 +1,45 @@
+{
+  "status": "Q_COPY_LOGICAL_BYTES_VERIFIED_CANONICAL_UNCHANGED",
+  "source_ref": {
+    "path": "evidence/raw/calibration.jsonl",
+    "bytes": 69012284,
+    "sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4"
+  },
+  "source_stat": {
+    "bytes": 69012284,
+    "allocated_bytes": 69013504,
+    "inode": 127955428,
+    "links": 1,
+    "mode": 33188,
+    "uid": 501,
+    "gid": 20,
+    "mtime_ns": 1794101548798747587,
+    "flags": 0,
+    "xattr_names": [
+      "com.apple.provenance"
+    ]
+  },
+  "copy_stat": {
+    "bytes": 69012284,
+    "allocated_bytes": 16818176,
+    "inode": 146447172,
+    "links": 1,
+    "mode": 33188,
+    "uid": 501,
+    "gid": 20,
+    "mtime_ns": 1794101548798747587,
+    "flags": 32,
+    "xattr_names": [
+      "com.apple.provenance"
+    ]
+  },
+  "copy_path": "Q/apfs-closed-ledger-compression-pilot-v2/calibration-copy.jsonl",
+  "copy_sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4",
+  "allocated_byte_difference_source_minus_copy": 52195328,
+  "elapsed_ns": 150374042,
+  "canonical_mutation": false,
+  "files_deleted": 0,
+  "source_or_gate_changes": false,
+  "cloud_calls": 0,
+  "scope": "Filesystem compression capability pilot only; no headroom reclamation claimed because original retained"
+}

@@ -1,0 +1,29 @@
+{
+  "action_id": "1f446b6184ae4e40846245b98a93de26",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/compress_closed_calibration_ledger_v1.py"
+  ],
+  "completed_utc_ns": 1794113329378563000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 239315291,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/compress_closed_calibration_ledger_v1.py",
+      "sha256": "c22e974177c9e7e1644eb49b173e6847915674324a95895796f55e4e4df325d8"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794113329138448000,
+  "status": "SUCCEEDED",
+  "why": "Apply verified APFS transparent compression to the closed calibration ledger under campaign lock; preserve exact logical SHA/bytes/path/mode/ownership/mtime and all scientific records, no source/config/build/gate change"
+}

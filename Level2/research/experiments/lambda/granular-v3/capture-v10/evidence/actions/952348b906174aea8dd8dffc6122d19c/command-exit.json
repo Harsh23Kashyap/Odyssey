@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "env",
+    "PYTHONPATH=evidence/qualification/platform-current-cohort-scope-v1/candidate/python:python",
+    "python3",
+    "evidence/qualification/platform-current-cohort-scope-v1/candidate/replay_actual_capture.py"
+  ],
+  "completed_utc_ns": 1794111088652726000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8816040d053b6fa9eea501a11f038b40477f44edb8d889fa88f33d1f694ce9a3"
+}

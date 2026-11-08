@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/b7b6d3b947704aa694ff8d26b2edc844/input-snapshots/4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+    "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+  },
+  {
+    "archived_path": "evidence/actions/b7b6d3b947704aa694ff8d26b2edc844/input-snapshots/24feb19c0604919514f92e562185bae6ce9e4fc6955638c0d2bf2ceedd9c75c3",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/ledger-storage-forecast-v1/measure_storage_v3.py",
+    "sha256": "24feb19c0604919514f92e562185bae6ce9e4fc6955638c0d2bf2ceedd9c75c3"
+  }
+]

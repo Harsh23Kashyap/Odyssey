@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "status": "ISOLATED_SOURCE_CANDIDATE_NOT_INSTALLED",
+  "base": {
+    "path": "python/campaign.py",
+    "bytes": 110982,
+    "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+    "archived_object": "evidence/source/objects/3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+  },
+  "candidate": {
+    "path": "Q/run-until-qualification-backend-candidate-v2/python/campaign.py",
+    "sha256": "9b0dad6fc3a4ba5b7bbf0439993de7763c7662b607332863616a9a9e5231181f"
+  },
+  "diff": "Q/run-until-qualification-backend-candidate-v2/campaign.diff",
+  "tests": "Q/run-until-qualification-backend-candidate-v2/tests/test_candidate.py",
+  "validation": "Q/run-until-qualification-backend-candidate-v2/validation-v2.json",
+  "validation_action_id": "ef3c2f8f2d0b4459ba7b00b44de6d58b",
+  "prohibitions_observed": ["no cloud", "no worker dispatch", "no reserve access", "no core mutation"]
+}

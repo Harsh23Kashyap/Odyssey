@@ -1,0 +1,13 @@
+# Isolated controller source candidate v4
+
+Status: `ISOLATED_SOURCE_CANDIDATE_NOT_INSTALLED_NOT_GATE_EVIDENCE`.
+
+V4 preserves v3 and adjusts only the supplemental public-Q index limits and schema typing. It starts from the frozen `python/campaign.py` source and archived object, both 110,982 bytes with SHA-256 `3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a`. Exact changes are in `campaign.diff`.
+
+Close requires `evidence/qualification/supplemental-archive-index-v1.json`, schema `SUPPLEMENTAL_PUBLIC_Q_ARTIFACT_INDEX_V1`. The index is capped at 64 MiB, 100,000 exact rows, and 64 GiB aggregate listed bytes. This finite allowance supports reviewed public evidence such as the known 105,896,037-byte runtime archive; it does not allocate or copy space in advance. Artifact and index digests are streamed. The schema version requires an actual integer, so JSON `true` is rejected.
+
+Rows must be sorted, unique, exact regular files below `Q/`, with matching bytes and SHA-256. Traversal, glob syntax, symlink components, directories, sealed-reserve path components, missing/changed files, duplicate rows, and cap violations are rejected. No Q-wide traversal was added. The index itself is included under the already captured `evidence/qualification` directory; close includes only the exact Q paths listed in it, binds the index hash as a close action input/output and manifest entry, then rechecks the index and rows after manifest verification. Existing action/evidence/source/remote closure behavior, gate checks, pending-attempt checks, and integrity-only sealed-reserve validation remain intact.
+
+Production regression files stage to `tests/test_qualification_stress_alias.py` and `tests/test_supplemental_archive_index.py`. Validation action `a601e37fc56d472c8b1c74d2741a0573` passed 17 tests in a temporary CAP-shaped tree using the immutable 3e65 baseline object. Tests cover historical/current alias routes, complete qualification references, exact allowlist inclusion, missing/changed/path/symlink/directory/duplicate rejection, cap enforcement, boolean schema rejection, a sparse single file larger than 64 MiB streamed successfully, action/manifest binding, and unchanged close gate/reserve-skip/remote-closure logic. No actual gates, cloud calls, worker dispatch, or reserve files were used. Validation records exact test and candidate hashes.
+
+V3 is preserved but rejected for its inadequate 64 MiB aggregate and 512-file caps. V4 remains isolated and uninstalled. The platform-calibration index issue remains outside this candidate; source transition, review, freeze, and affected gate regeneration remain necessary before installation.

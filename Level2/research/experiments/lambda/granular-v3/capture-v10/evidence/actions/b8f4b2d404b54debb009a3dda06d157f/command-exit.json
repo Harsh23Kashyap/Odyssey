@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py"
+  ],
+  "completed_utc_ns": 1794111833299192000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "4c0b0aa897c96493e374fe4380ea8ae8d91ffc0c2228a82be7eb4e30aa9ca402"
+}

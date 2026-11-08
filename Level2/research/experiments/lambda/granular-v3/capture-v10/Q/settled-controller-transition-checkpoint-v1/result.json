@@ -1,0 +1,32 @@
+{
+  "status": "SETTLED_TRANSITION_CHECKPOINT_NOT_ADMISSION",
+  "overhead_dispatches": 36,
+  "overhead_terminal_records": 36,
+  "operator_mapping_examples": 741,
+  "unsupported_operator_count": 1,
+  "action_refs": {
+    "47da6f78e674406a8bf661a87cd0988c": {
+      "path": "evidence/actions/47da6f78e674406a8bf661a87cd0988c/terminal.json",
+      "sha256": "6e1fbf01a4fe936e52564959a562d867ce9fe1a21ba7de2d926ef88e6355170f"
+    },
+    "54baea2fd1bf435baf511ab4294a5d7d": {
+      "path": "evidence/actions/54baea2fd1bf435baf511ab4294a5d7d/terminal.json",
+      "sha256": "251e0c8f962fee31ccc71952e42160dbda8d54049804160bb222468ef9976810"
+    },
+    "0bf0dd81ce9b4a11af7035da0253787b": {
+      "path": "evidence/actions/0bf0dd81ce9b4a11af7035da0253787b/terminal.json",
+      "sha256": "a8f79895e351a698e40fd0a83d55e88d39f34292cd1a6ff8488aae8e42748697"
+    },
+    "1f446b6184ae4e40846245b98a93de26": {
+      "path": "evidence/actions/1f446b6184ae4e40846245b98a93de26/terminal.json",
+      "sha256": "ecb4a53937a94550be55a06ff6ec6b3a5c987db0d0da1269e2923775df9e4249"
+    },
+    "5aa72d29602640d48ac79f8eb82d8826": {
+      "path": "evidence/actions/5aa72d29602640d48ac79f8eb82d8826/terminal.json",
+      "sha256": "d0468731a43c7d3910849645ad892cadfaeb5f8dcddd79fc9b772a413d07d698"
+    }
+  },
+  "journal_entry_sha256": "a6b7b4c0595783ed98b5d79715df59123755919a701f27bcece043b0efa6974e",
+  "worker_reinvoked": false,
+  "source_transition_activated": false
+}

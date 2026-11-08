@@ -1,0 +1,26 @@
+{
+  "action_id": "5a0ec09eb73c488e99cb1ec7e255f723",
+  "argv": [
+    "Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/preserve_pretransition_snapshots_v1.py",
+      "sha256": "bfa37d5b7ccef15057bdb5b45abea016d76e281d02e9a88138665e4040d890c9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-inactive-artifact-release-bridge-v1/executor-run-v3/evidence/runtime_index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    }
+  ],
+  "operation": "preserve-runtime99-cohort-observer-pretransition-snapshots",
+  "schema_version": 3,
+  "started_utc_ns": 1794111833267788000,
+  "status": "STARTED",
+  "why": "Preserve the actual current controller source freeze/build and native deployment index under immutable Q paths before any later canonical freeze."
+}

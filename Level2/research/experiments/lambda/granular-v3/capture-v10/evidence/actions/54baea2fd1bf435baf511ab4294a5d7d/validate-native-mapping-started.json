@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "python/models.py",
+    "validate-operator-mapping",
+    "--input",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/54baea2fd1bf435baf511ab4294a5d7d/operator-mapping-input.jsonl",
+    "--output",
+    "evidence/actions/54baea2fd1bf435baf511ab4294a5d7d/operator-mapping.json",
+    "--source-file",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1794112556169915000,
+  "status": "STARTED"
+}

@@ -1,0 +1,29 @@
+{
+  "action_id": "ef3c2f8f2d0b4459ba7b00b44de6d58b",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/run-until-qualification-backend-candidate-v2/tests/run_tests.py"
+  ],
+  "completed_utc_ns": 1794111525076978000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 297289084,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/run-until-qualification-backend-candidate-v2/tests/run_tests.py",
+      "sha256": "5c94d907fb418120d05dded5e9cc33483d5c97a9ae62a68c8dd5f2221b3777ff"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794111524778949000,
+  "status": "SUCCEEDED",
+  "why": "Final v2 candidate behavioral validation including current stress ordinary route and historical pre-child shortcut."
+}

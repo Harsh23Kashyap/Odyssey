@@ -1,0 +1,29 @@
+{
+  "action_id": "272e2d04bb5c4ff88785c51ade68de43",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/record_reviewed_observer_correction_v1.py"
+  ],
+  "completed_utc_ns": 1794112108438225000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 25286625,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_reviewed_observer_correction_v1.py",
+      "sha256": "61550eff62e2329ae023f4fc461b9a8f130be09c4f80a008b44820406f513737"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794112108412256000,
+  "status": "SUCCEEDED",
+  "why": "Explain reviewed inactive cohort-scope and minimal alias corrections in the canonical journal and study sheet, preserving actual incomplete gate status"
+}

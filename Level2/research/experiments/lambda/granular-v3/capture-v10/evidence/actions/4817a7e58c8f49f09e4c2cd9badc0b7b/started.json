@@ -1,0 +1,24 @@
+{
+  "action_id": "4817a7e58c8f49f09e4c2cd9badc0b7b",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/runbook-orchestration-facade-candidate-v3/tests/run_tests.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runbook-orchestration-facade-candidate-v3/tests/run_tests.py",
+      "sha256": "893b6b5c7f53815fc04a960b639737d581cdc4a347fa4877e0e7ba6fb54b3c91"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794110845959380000,
+  "status": "STARTED",
+  "why": "Final v3 validation of full command delegation, pinned source closure, durable resume/manual-reconciliation guards, reserve boundary, and live read-only proof"
+}

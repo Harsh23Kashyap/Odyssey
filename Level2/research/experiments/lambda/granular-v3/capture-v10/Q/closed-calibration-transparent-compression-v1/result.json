@@ -1,0 +1,37 @@
+{
+  "status": "CLOSED_LEDGER_LOGICAL_IDENTITY_PRESERVED_TRANSPARENTLY_COMPRESSED",
+  "source": "evidence/raw/calibration.jsonl",
+  "sha256_before_and_after": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4",
+  "source_stat_before": {
+    "bytes": 69012284,
+    "allocated_bytes": 69013504,
+    "inode": 127955428,
+    "links": 1,
+    "mode": 33188,
+    "uid": 501,
+    "gid": 20,
+    "mtime_ns": 1794101548798747587,
+    "flags": 0
+  },
+  "source_stat_after": {
+    "bytes": 69012284,
+    "allocated_bytes": 16818176,
+    "inode": 146447990,
+    "links": 1,
+    "mode": 33188,
+    "uid": 501,
+    "gid": 20,
+    "mtime_ns": 1794101548798747587,
+    "flags": 32
+  },
+  "free_before_bytes": 53082492928,
+  "free_after_bytes": 53116928000,
+  "observed_free_delta_bytes": 34435072,
+  "per_file_allocation_reduction_bytes": 52195328,
+  "pilot_template_retained": true,
+  "independent_clone_inodes": true,
+  "logical_data_deleted": false,
+  "worker_or_cloud_calls": false,
+  "source_config_build_or_gate_bytes_changed": false,
+  "scope": "Storage encoding only; concurrent host activity may affect observed free-space delta"
+}

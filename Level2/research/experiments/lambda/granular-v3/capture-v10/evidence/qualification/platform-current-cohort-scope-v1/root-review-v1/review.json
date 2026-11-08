@@ -1,0 +1,28 @@
+{
+  "status": "ISOLATED_SCOPE_CANDIDATE_REVIEWED_FOR_INTEGRATION_NOT_ADMISSION",
+  "candidate_sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94",
+  "replay_sha256": "4c2d6952ae2d2fe27b4009ef117d0a17fb06e0ecfd0bad237d03a06791f3412d",
+  "original_index_ref": {
+    "bytes": 4526072,
+    "path": "evidence/platform/calibration/e24d9127dfd945d7b31ed1c550785f90/index.json",
+    "sha256": "7c5d1891a0db0936fba0ba005d6cb4a17a4e85adb49078a8c91790322fe396fe"
+  },
+  "reviewed_changes": [
+    "Current REPORT and environment scope uses exact reviewed generation and attempt attribution",
+    "Current missing/conflicting request or environment evidence remains blocking",
+    "Typed nonexecution evidence remains explicit",
+    "All-history rows and false completeness flags remain preserved",
+    "Native recovered cumulative export-error counters remain visible without inventing a new fatal rule"
+  ],
+  "candidate_current_attempts": 261,
+  "candidate_current_environments": 52,
+  "original_capture_gate_eligible": false,
+  "gate_written": false,
+  "installation": false,
+  "cloud_or_worker_calls": false,
+  "remaining": [
+    "Broader offline verification",
+    "Exact-byte source freeze and native-preserving controller transition",
+    "Normal platform gate regeneration after activation"
+  ]
+}

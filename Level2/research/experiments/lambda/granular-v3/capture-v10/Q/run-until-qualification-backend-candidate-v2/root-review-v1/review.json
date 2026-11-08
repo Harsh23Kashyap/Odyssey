@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED_ISOLATED_CANDIDATE_FOR_INTEGRATION_ONLY",
+  "exit_code": 0,
+  "candidate_sha256": "9b0dad6fc3a4ba5b7bbf0439993de7763c7662b607332863616a9a9e5231181f",
+  "base_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "reviewed_findings": [
+    "V1 undefined stress_module_ref regression corrected",
+    "Full qualification return exercised with historical and current proof roles",
+    "Historical exact proof evaluated before child collection",
+    "Other current gates and final qualification remain mandatory",
+    "Direct dispatch AST unchanged"
+  ],
+  "installation": false,
+  "campaign_admission": false,
+  "worker_or_cloud_calls": false,
+  "remaining": [
+    "Combined platform-scope correction review",
+    "Broader offline verification",
+    "Actual-byte source closure and strict controller transition"
+  ]
+}

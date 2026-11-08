@@ -1,0 +1,31 @@
+{
+  "status": "ORIGINAL_RESPONSE_BOUND_RECONCILIATION_PENDING",
+  "source_action": "f610e4ab0af94055b39c57c6061ce440",
+  "response_top_level_keys": [
+    "application_completion",
+    "application_completion_artifact",
+    "application_completion_identity",
+    "application_completion_json",
+    "application_completion_observer",
+    "application_completion_publication",
+    "archive_complete",
+    "artifact",
+    "attempt_id",
+    "benchmark_eligible",
+    "block",
+    "campaign_id",
+    "cell_id",
+    "correctness_success",
+    "final_workspace_cleanup",
+    "finalization",
+    "lifecycle",
+    "platform_join_complete",
+    "process_uuid",
+    "query_success",
+    "request_id",
+    "schema_version",
+    "trace_complete"
+  ],
+  "worker_invoked": false,
+  "attempt_cap_refunded": false
+}

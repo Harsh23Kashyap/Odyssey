@@ -1,0 +1,29 @@
+{
+  "action_id": "ad6e76d0b0ce4a42b1902d2460a0aa1d",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/record_orchestration_facade_rejection_v1.py"
+  ],
+  "completed_utc_ns": 1794114345087862000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 24130375,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_orchestration_facade_rejection_v1.py",
+      "sha256": "87b01bd3166ae48489b42c18bb1a371f309a68e5c0ccc2d8df8c27c5c3c0879b"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794114345063039000,
+  "status": "SUCCEEDED",
+  "why": "Preserve root rejection of the unused orchestration facade and rationale for the minimal existing-backend correction, without actual reserve access or deployment"
+}

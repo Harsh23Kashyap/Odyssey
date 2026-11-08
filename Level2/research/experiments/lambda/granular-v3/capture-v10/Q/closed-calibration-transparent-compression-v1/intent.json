@@ -1,0 +1,20 @@
+{
+  "operation": "TRANSPARENT_STORAGE_REENCODING_LOGICAL_BYTES_UNCHANGED",
+  "source": "evidence/raw/calibration.jsonl",
+  "source_sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4",
+  "source_stat": {
+    "bytes": 69012284,
+    "allocated_bytes": 69013504,
+    "inode": 127955428,
+    "links": 1,
+    "mode": 33188,
+    "uid": 501,
+    "gid": 20,
+    "mtime_ns": 1794101548798747587,
+    "flags": 0
+  },
+  "template": "Q/apfs-closed-ledger-compression-pilot-v2/calibration-copy.jsonl",
+  "temporary_path": "evidence/raw/.calibration-compression-d875f539ce3a4efd8f000306c1bd93b5.tmp",
+  "free_before_bytes": 53082492928,
+  "worker_invoked": false
+}

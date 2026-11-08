@@ -1,0 +1,16 @@
+{
+  "status": "EXACT_PARENT_SOURCE_ARCHIVE_REHYDRATED_FULL_GET_VERIFIED",
+  "path": "Q/runtime99-cohort-observer-transition-v1/parent-archive-rehydration-v1/runtime99-source-delta-v8-parent.tar.gz",
+  "bytes": 105896037,
+  "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/runtime99-source-delta-v8-candidate.tar.gz",
+  "etag": "\"52a4d3720ca887de443223578c42437e\"",
+  "version_id": null,
+  "get_request_id": "G6B37VNXVGJYV290",
+  "elapsed_ns": 615383066167,
+  "get_requests": 1,
+  "lambda_calls": 0,
+  "source_or_gate_mutation": false,
+  "reserve_access": false
+}

@@ -1,0 +1,23 @@
+{
+  "action_id": "b7b6d3b947704aa694ff8d26b2edc844",
+  "argv": [
+    "python3",
+    "Q/ledger-storage-forecast-v1/measure_storage_v3.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/ledger-storage-forecast-v1/measure_storage_v3.py",
+      "sha256": "24feb19c0604919514f92e562185bae6ce9e4fc6955638c0d2bf2ceedd9c75c3"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794112566121407000,
+  "status": "STARTED",
+  "why": "Record compact versioned read-only ledger and control-metadata storage forecast; no compression, copy, deletion, cloud, reserve, or gate action"
+}

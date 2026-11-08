@@ -1,0 +1,30 @@
+{
+  "status": "SOURCE_REVIEWED_FOR_MERGED_OFFLINE_QUALIFICATION_NOT_ADMISSION",
+  "candidate_ref": {
+    "path": "Q/run-until-qualification-backend-candidate-v4/python/campaign.py",
+    "bytes": 119737,
+    "sha256": "3f399d47dc3f145b14c86ba356fa26595104b49ee886edf2b07993580e7380ec"
+  },
+  "focused_validation_ref": {
+    "path": "Q/run-until-qualification-backend-candidate-v4/production-tests/validation.json",
+    "sha256": "5c7fc61f6cd592f9fe60cabc10a2b020540e9b95ac12cb725ddfee4691c44761"
+  },
+  "reviewed_contracts": [
+    "Historical stress proof unchanged and reused before redundant alias child",
+    "Full current and historical qualification return regression coverage",
+    "Direct dispatch other than close is AST-identical to original frozen backend",
+    "Exact public-Q file selector is mandatory for closure and is bound to receipt and manifest",
+    "Missing, altered, unsafe, broad or symlink selector rows refuse closure",
+    "Cached close revalidates declared index and current Q bytes",
+    "Existing non-reserve pending checks and reserve integrity-only skip remain intact",
+    "Finite control-plane index limits accommodate known source archives and do not change telemetry resource limits"
+  ],
+  "deployment_or_dispatch_authorized": false,
+  "installation": false,
+  "gate_written": false,
+  "remaining": [
+    "Combined source-gate/bridge/cap integration review",
+    "Full offline verification and exact source closure",
+    "Actual supplemental Q index inventory and coverage audit before close"
+  ]
+}

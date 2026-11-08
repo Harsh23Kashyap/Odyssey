@@ -1,0 +1,14 @@
+{
+  "baseline_bytes": 110982,
+  "baseline_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "candidate_source_sha256": "9b0dad6fc3a4ba5b7bbf0439993de7763c7662b607332863616a9a9e5231181f",
+  "exit_code": 1,
+  "external_calls": false,
+  "live_gates_used": false,
+  "reserve_access": false,
+  "stage_injection": true,
+  "status": "FAILED",
+  "stderr": "test_qualification_stress_alias (unittest.loader._FailedTest.test_qualification_stress_alias) ... ERROR\n\n======================================================================\nERROR: test_qualification_stress_alias (unittest.loader._FailedTest.test_qualification_stress_alias)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_qualification_stress_alias\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/qualification-stress-alias-stage-azg9k0xt/tests/test_qualification_stress_alias.py\", line 16, in <module>\n    import campaign\n  File \"/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/qualification-stress-alias-stage-azg9k0xt/python/campaign.py\", line 16, in <module>\n    from controller import (block_ledger_binding, build_artifact_path, cells, deploy, export_block,\n                            ledger_path, platform_capture_mode, read_records, resolve_attempt, run_block)\nImportError: cannot import name 'block_ledger_binding' from 'controller' (/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/qualification-stress-alias-stage-azg9k0xt/python/controller.py)\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n",
+  "stdout": "",
+  "test_sha256": "f53cef2637eee0641244be3a5f90ac6a2f2a767e48d4111735cccc5b7770b824"
+}

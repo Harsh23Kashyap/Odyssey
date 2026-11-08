@@ -1,0 +1,13 @@
+{
+  "backend_source_bytes": 110982,
+  "backend_source_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "candidate_source_sha256": "2b990e4b597cde0dfed02bbcdd329820a050d5ed8f39418de6291f2cc00dc720",
+  "core_modified": false,
+  "exit_code": 0,
+  "network_or_dispatch": false,
+  "reserve_access": false,
+  "status": "PASSED",
+  "stderr": "test_alias_only_bypasses_exact_sentinel_and_other_gates_remain_strict (test_candidate.CandidateTests.test_alias_only_bypasses_exact_sentinel_and_other_gates_remain_strict) ... ok\ntest_backend_pins_unchanged_and_candidate_isolated (test_candidate.CandidateTests.test_backend_pins_unchanged_and_candidate_isolated) ... ok\ntest_ordinary_direct_platform_path_unchanged (test_candidate.CandidateTests.test_ordinary_direct_platform_path_unchanged) ... ok\ntest_qualification_calls_shared_helper_and_keeps_other_gate_checks (test_candidate.CandidateTests.test_qualification_calls_shared_helper_and_keeps_other_gate_checks) ... ok\ntest_readonly_live_historical_proof_uses_current_stress_gate (test_candidate.CandidateTests.test_readonly_live_historical_proof_uses_current_stress_gate) ... ok\ntest_shared_helper_is_exact_original_stress_branch (test_candidate.CandidateTests.test_shared_helper_is_exact_original_stress_branch) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.194s\n\nOK\n",
+  "stdout": "",
+  "tests_sha256": "fd0b94eae1a78a2d754b71e8d424d51c3a23fd54fcf0f4cf5a5f635144fa42c5"
+}

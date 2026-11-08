@@ -1,0 +1,346 @@
+{
+  "calibration_index_ref": {
+    "bytes": 4526072,
+    "path": "evidence/platform/calibration/e24d9127dfd945d7b31ed1c550785f90/index.json",
+    "sha256": "7c5d1891a0db0936fba0ba005d6cb4a17a4e85adb49078a8c91790322fe396fe"
+  },
+  "capture_root": "Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "captured_utc": "2026-11-08T04:36:06.682448+00:00",
+  "filesystem_compression_observation": {
+    "ditto_excerpt": "ditto --hfsCompression says copied/extracted files are compressed when the destination HFS+/APFS volume supports filesystem compression; this check does not copy or compress any file.",
+    "ditto_hfscompression_documented": true,
+    "interpretation": "The sampled ledger files have no com.apple.decmpfs xattr; st_blocks is close to st_size. APFS and ditto support a possible compressed-copy workflow, but no successful compression test or savings estimate was made. No path was copied, rewritten, compressed, or removed.",
+    "sample_decmpfs_checks": {
+      "evidence/raw/calibration.jsonl": {
+        "exit_code": 1,
+        "stderr": "xattr: /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/calibration.jsonl: No such xattr: com.apple.decmpfs\n"
+      },
+      "evidence/raw/overhead.jsonl": {
+        "exit_code": 1,
+        "stderr": "xattr: /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/overhead.jsonl: No such xattr: com.apple.decmpfs\n"
+      }
+    },
+    "sample_xattrs": {
+      "evidence/raw/calibration.jsonl": {
+        "attribute_names": [
+          "com.apple.provenance"
+        ],
+        "exit_code": 0,
+        "has_com.apple.decmpfs": false
+      },
+      "evidence/raw/overhead.jsonl": {
+        "attribute_names": [
+          "com.apple.provenance"
+        ],
+        "exit_code": 0,
+        "has_com.apple.decmpfs": false
+      }
+    },
+    "volume_info_excerpt": "   File System Personality:   APFS\n   Type (Bundle):             apfs\n   Name (User Visible):       APFS\n   Container Free Space:      53.2 GB (53200220160 Bytes) (exactly 103906680 512-Byte-Units)\n   Allocation Block Size:     4096 Bytes\n   This disk is an APFS Volume.  APFS Information:",
+    "volume_info_exit_code": 0
+  },
+  "observed_targets": {
+    "calibration_capture": {
+      "allocated_bytes_from_st_blocks": 40480768,
+      "files": 7838,
+      "logical_bytes": 17280399
+    },
+    "config_metadata": {
+      "allocated_bytes_from_st_blocks": 11264000,
+      "files": 18,
+      "logical_bytes": 11215112,
+      "rows": [
+        {
+          "allocated_bytes_from_st_blocks": 1167360,
+          "logical_bytes": 1166061,
+          "mtime_ns": 1792477487604686141,
+          "path": "config/auxiliary-preinvoke-catalog.json",
+          "sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2800,
+          "mtime_ns": 1792527981848797350,
+          "path": "config/build-toolchain.json",
+          "sha256": "f220ef2cc2482f98621dc9f1fe2987ffef5cd075a1b8340ea38db6e424d4f258"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 12288,
+          "logical_bytes": 11084,
+          "mtime_ns": 1792525944979540104,
+          "path": "config/campaign.json",
+          "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 24576,
+          "logical_bytes": 22282,
+          "mtime_ns": 1792477487618656266,
+          "path": "config/dataset-manifest.json",
+          "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 290816,
+          "logical_bytes": 288714,
+          "mtime_ns": 1792477487617550058,
+          "path": "config/historical-v2-frozen.json",
+          "sha256": "626311e4ebee4bb9b148470b50427457a70e6eba75dfde7459eec0b56b308c73"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 8192,
+          "logical_bytes": 4430,
+          "mtime_ns": 1792477487603276975,
+          "path": "config/historical-v2-transfer.json",
+          "sha256": "5f72da9eb6e598c246da58ba8895b60925802f1a69d7b7cb39a3cc7ced44923d"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2507,
+          "mtime_ns": 1792477487605083725,
+          "path": "config/measurement-contract.json",
+          "sha256": "bdcd9b02b964aa66040d33396963994b06d30b4630d767d642c6266c8d55de52"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 12288,
+          "logical_bytes": 11467,
+          "mtime_ns": 1793963653084495464,
+          "path": "config/model-protocol.json",
+          "sha256": "8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 9613312,
+          "logical_bytes": 9609729,
+          "mtime_ns": 1792477487616861057,
+          "path": "config/preinvoke-catalog.json",
+          "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 789,
+          "mtime_ns": 1792477487620889432,
+          "path": "config/sql/Q1.sql",
+          "sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 492,
+          "mtime_ns": 1792477487620075266,
+          "path": "config/sql/Q18.sql",
+          "sha256": "15b6f49c73a4902fc22b84514d2c95b672dd6a36b0376bb12ab8f7c550eedb4e"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 441,
+          "mtime_ns": 1792477487621262474,
+          "path": "config/sql/Q3.sql",
+          "sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 226,
+          "mtime_ns": 1792477487620466099,
+          "path": "config/sql/Q6.sql",
+          "sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 792,
+          "mtime_ns": 1792477487621657391,
+          "path": "config/sql/Q9.sql",
+          "sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 8192,
+          "logical_bytes": 5098,
+          "mtime_ns": 1792518835856938070,
+          "path": "config/telemetry-allocation-contract-v2.json",
+          "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 8192,
+          "logical_bytes": 5223,
+          "mtime_ns": 1792518384929975286,
+          "path": "config/telemetry-memory-pool-v1.json",
+          "sha256": "bb71f8c9a3c66ad68ee869759c439dea02d03bab7be4bb4f06cd811b3aa5a4ff"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 57344,
+          "logical_bytes": 53282,
+          "mtime_ns": 1792519581121555613,
+          "path": "config/worker-measurement-catalog.json",
+          "sha256": "ba6cae6f294959070a7ae7ec07c584544f1ce4f58233e840cf56f4e0c2c50d90"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 32768,
+          "logical_bytes": 29695,
+          "mtime_ns": 1792477487619383182,
+          "path": "config/workloads.json",
+          "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        }
+      ]
+    },
+    "order_metadata": {
+      "allocated_bytes_from_st_blocks": 208896,
+      "files": 13,
+      "logical_bytes": 183693,
+      "rows": [
+        {
+          "allocated_bytes_from_st_blocks": 28672,
+          "logical_bytes": 27805,
+          "mtime_ns": 1792479495599201623,
+          "path": "evidence/orders/auxiliary.json",
+          "sha256": "8d3a97ed0633c3c3dd18191c22d2cb1006095a55253c5d9baea78373d489ad2a"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2604,
+          "mtime_ns": 1793247661836141183,
+          "path": "evidence/orders/calibration-storage-guard.json",
+          "sha256": "5ca29e330e6165521e2b128db81decefec490302523a7c9857f90075ee8d5de4"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 8192,
+          "logical_bytes": 6531,
+          "mtime_ns": 1792479495595251790,
+          "path": "evidence/orders/calibration.json",
+          "sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 24576,
+          "logical_bytes": 21827,
+          "mtime_ns": 1792479495600807957,
+          "path": "evidence/orders/confirmation.json",
+          "sha256": "15f4ce264ef7ea1eaf4a2bfbcfdb7053d19e39c62d6b6f5fc6f04e64d52890e0"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 24576,
+          "logical_bytes": 21827,
+          "mtime_ns": 1792479495600008457,
+          "path": "evidence/orders/discovery.json",
+          "sha256": "bd9fda6ca256d38dbc7bcc0f29d1b34d7eb689646003034c2fbe1162e907319d"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2967,
+          "mtime_ns": 1792479495602367790,
+          "path": "evidence/orders/faults.json",
+          "sha256": "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2601,
+          "mtime_ns": 1793627057278363873,
+          "path": "evidence/orders/overhead-storage-guard.json",
+          "sha256": "418050bd5b7daed66b595064450fc52932ea52857d3e4edc74ef6c58c06dcb6e"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 65536,
+          "logical_bytes": 64995,
+          "mtime_ns": 1792479495598346373,
+          "path": "evidence/orders/overhead.json",
+          "sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 543,
+          "mtime_ns": 1792865256467972501,
+          "path": "evidence/orders/readiness-storage-guard.json",
+          "sha256": "64dbcaa7d4f0adacc52d397c27123f15bf5f581cb9e7254d66c12450e674ce77"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 8192,
+          "logical_bytes": 5519,
+          "mtime_ns": 1792479495593898457,
+          "path": "evidence/orders/readiness.json",
+          "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 24576,
+          "logical_bytes": 21827,
+          "mtime_ns": 1792479495601747207,
+          "path": "evidence/orders/reserve.json",
+          "sha256": "87ab1dd6a47e55f273f331da8ce7a9d88573bc0b87aad94078130f490172c72d"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2460,
+          "mtime_ns": 1793125038372652828,
+          "path": "evidence/orders/stress-storage-guard.json",
+          "sha256": "52a881da95295d7cd93e107c76766ffefa685b5c3450c8f6c8749430b5e7c4a0"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 4096,
+          "logical_bytes": 2187,
+          "mtime_ns": 1792479495594451707,
+          "path": "evidence/orders/stress.json",
+          "sha256": "1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c"
+        }
+      ]
+    },
+    "raw_ledgers": {
+      "allocated_bytes_from_st_blocks": 182042624,
+      "files": 4,
+      "logical_bytes": 181669108,
+      "rows": [
+        {
+          "allocated_bytes_from_st_blocks": 69013504,
+          "logical_bytes": 69012284,
+          "mtime_ns": 1794101548798747587,
+          "path": "evidence/raw/calibration.jsonl",
+          "sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 19619840,
+          "logical_bytes": 19249476,
+          "mtime_ns": 1794112457617002510,
+          "path": "evidence/raw/overhead.jsonl",
+          "sha256": "fd6cc1079df805b61dc25b35635358b4e8a1932b8a9f48a20ad658240fa6b2c4"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 71340032,
+          "logical_bytes": 71338915,
+          "mtime_ns": 1794016044678056880,
+          "path": "evidence/raw/readiness.jsonl",
+          "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+        },
+        {
+          "allocated_bytes_from_st_blocks": 22069248,
+          "logical_bytes": 22068433,
+          "mtime_ns": 1794021350772733431,
+          "path": "evidence/raw/stress.jsonl",
+          "sha256": "272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e"
+        }
+      ]
+    }
+  },
+  "overhead_projection": {
+    "forecast_dispatches": 1600,
+    "forecast_is_estimate": true,
+    "forecast_ledger_bytes_at_observed_pair_average": 855532267,
+    "forecast_outcomes": 1600,
+    "forecast_scope_note": "Uses the current overhead JSONL's mean serialized DISPATCH and OUTCOME row sizes; excludes other ledgers, action receipts, index objects, order/config growth, and outlier-driven variation.",
+    "observed_bytes_per_dispatch_outcome_pair": 534707.6666666666,
+    "observed_ledger_ref": {
+      "bytes": 19249476,
+      "path": "evidence/raw/overhead.jsonl",
+      "sha256": "fd6cc1079df805b61dc25b35635358b4e8a1932b8a9f48a20ad658240fa6b2c4",
+      "st_blocks_allocated_bytes": 19619840
+    },
+    "record_type_counts": {
+      "DISPATCH": 36,
+      "OUTCOME": 36
+    },
+    "record_type_logical_bytes": {
+      "DISPATCH": 28563,
+      "OUTCOME": 19220913
+    }
+  },
+  "schema": "LEDGER_STORAGE_FORECAST_V1",
+  "side_effects": {
+    "cloud": false,
+    "compression_or_copy": false,
+    "deletion": false,
+    "ledger_or_config_writes": false,
+    "reserve": false
+  },
+  "status": "READ_ONLY_STORAGE_SNAPSHOT_NOT_A_CLEANUP_OR_COMPRESSION_ACTION"
+}

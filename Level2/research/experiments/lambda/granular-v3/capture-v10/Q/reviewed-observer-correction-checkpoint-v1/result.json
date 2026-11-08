@@ -1,0 +1,20 @@
+{
+  "status": "JOURNAL_AND_STUDY_UPDATED_NOT_ADMISSION",
+  "entry_sha256": "8194e49ffb16fc18f5874d344d6025cfa07c04fac750be8abb53793e153caf03",
+  "review_refs": [
+    {
+      "path": "Q/run-until-qualification-backend-candidate-v2/root-review-v1/review.json",
+      "sha256": "e96973e96051fd2c2b0c5bcb757594efd040a5cfdddabfa05ad2fed4027ce56c"
+    },
+    {
+      "path": "evidence/qualification/platform-current-cohort-scope-v1/root-review-v1/review.json",
+      "sha256": "ef72b41adbb9f2564ae6fc1b507e03ea3ed7a3d3e4a4cee52b2b425c28c306d2"
+    },
+    {
+      "path": "evidence/qualification/platform-current-cohort-scope-v1/candidate/candidate-replay-v1.json",
+      "sha256": "4c2d6952ae2d2fe27b4009ef117d0a17fb06e0ecfd0bad237d03a06791f3412d"
+    }
+  ],
+  "gate_written": false,
+  "installation": false
+}

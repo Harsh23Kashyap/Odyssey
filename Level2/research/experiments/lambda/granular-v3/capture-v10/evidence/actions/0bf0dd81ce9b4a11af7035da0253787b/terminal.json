@@ -1,0 +1,29 @@
+{
+  "action_id": "0bf0dd81ce9b4a11af7035da0253787b",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-B",
+    "Q/rehydrate_verified_v8_source_parent_v1.py"
+  ],
+  "completed_utc_ns": 1794112565117107000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 615654023250,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/rehydrate_verified_v8_source_parent_v1.py",
+      "sha256": "39d83877acf55b32c853b89013d74af3cd721f935a15d9df701a0aada7b70da9"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794111949453723000,
+  "status": "SUCCEEDED",
+  "why": "Restore exact verified V8 source-parent archive into bounded Q cache for the upcoming controller-only source closure; one conditional full GET, no queries/deploy/gate changes"
+}

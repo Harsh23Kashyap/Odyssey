@@ -1,0 +1,11 @@
+{
+  "schema": "original-final-invoke-response-recovery-v1",
+  "kind": "FINAL_INVOKE_RESPONSE",
+  "attempt_id": "131b81b7-c842-49fd-81bb-5fc7abd70eac",
+  "cell_id": "Q3-sf1-m10240-n1-on",
+  "request_sha256": "005e511611329cd1eb22cf1a45d8b97911270de0998a0ed9891d300146da8fb2",
+  "metadata_sha256": "ef0dce155a58962827e28b16ee0724213a97d7a16a39b1befb8a915d12c45451",
+  "response_sha256": "b0851e6f39e19b2a24fdb93ac5acf5a8dc122c6cc9df3dfb735b24d62bb5672e",
+  "original_query_reinvoke_authorized": false,
+  "prepared_utc_ns": 1794112412448366000
+}
