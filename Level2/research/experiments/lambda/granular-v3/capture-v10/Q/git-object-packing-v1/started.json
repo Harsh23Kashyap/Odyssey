@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "STARTED",
+  "utc_ns": 1794106243866835000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+  "argv": [
+    "git",
+    "-c",
+    "pack.threads=2",
+    "-c",
+    "pack.windowMemory=256m",
+    "-c",
+    "pack.deltaCacheSize=128m",
+    "repack",
+    "-d",
+    "-l"
+  ],
+  "count_objects_before": "count: 5458\nsize: 3523672\nin-pack: 213312\npacks: 7\nsize-pack: 12899328\nprune-packable: 0\ngarbage: 1\nsize-garbage: 252\n",
+  "objects_before": 218770,
+  "object_ids_before": {
+    "bytes": 8969570,
+    "sha256": "6ae9ad3e8e1d873d50c5057baec7ff61972cf7f9fbf3775710fca792bf4c8a06"
+  },
+  "refs_before": {
+    "bytes": 892,
+    "sha256": "4e523143edd5935ba0ccede0b8ad6c8cfb69f2a06b2ae271809922649b3c176f"
+  },
+  "reflogs_before": {
+    "bytes": 178566,
+    "sha256": "3705ac76ed9eb60bf6365c3a7d034f6e86eda51d574c3ee04c1424c8a25cdac6"
+  },
+  "free_bytes_before": 51107135488,
+  "scope": "Pack loose objects only. Delete only redundant stored representations via Git; no prune, expiration, reset, source edit, evidence removal, cloud call or reserve access."
+}

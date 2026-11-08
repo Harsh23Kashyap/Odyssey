@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/cc1e04df671442b69753efdd7e5f7b92/input-snapshots/4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+    "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+  },
+  {
+    "archived_path": "evidence/actions/cc1e04df671442b69753efdd7e5f7b92/input-snapshots/994b8f405936c191377e407ac8e23c2a6c51b24de4b377cba33b0ba330a8250c",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/expected-stress-accounting-close-readiness-v2/record_v2.py",
+    "sha256": "994b8f405936c191377e407ac8e23c2a6c51b24de4b377cba33b0ba330a8250c"
+  }
+]

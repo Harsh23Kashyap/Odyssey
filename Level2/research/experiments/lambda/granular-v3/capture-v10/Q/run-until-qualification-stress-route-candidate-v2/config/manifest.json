@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "candidate": "qualification-run-facade-v2",
+  "status": "ISOLATED_NOT_INSTALLED",
+  "backend": {
+    "path": "python/campaign.py",
+    "bytes": 110982,
+    "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+    "archived_source_object": "evidence/source/objects/3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+  },
+  "other_frontdoor_pins": {
+    "python/operations.py": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+    "python/model_production_adapter/cli.py": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10",
+    "python/expected_failure_accounting.py": "84bfcc6d57e2f885a69a4e7c141829ac5f61e6c1a2420a24a6af0013d2512b8a"
+  },
+  "qualification_platform_evidence_ast": {
+    "body_slice": [4, 9],
+    "source_lines": [1074, 1118],
+    "validation": "source hash + AST function/span shape + execution in original campaign globals"
+  },
+  "historical_platform_stress_sentinel_sha256": "f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f",
+  "prohibited_in_prototype": ["AWS", "worker dispatch", "deployment", "reserve access", "gate writes", "installation"]
+}

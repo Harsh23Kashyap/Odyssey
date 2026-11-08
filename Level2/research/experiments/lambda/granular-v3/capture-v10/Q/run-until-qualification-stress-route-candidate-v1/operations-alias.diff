@@ -1,0 +1,12 @@
+--- a/python/operations.py
++++ b/python/operations.py
+@@
+- 'qualification': ['stress','platform:stress','calibration','platform:calibration','overhead','platform:overhead',
+-                   'faults','platform:faults','operator-mapping','qualification'],
++ 'qualification': ['stress','calibration','platform:calibration','overhead','platform:overhead',
++                   'faults','platform:faults','operator-mapping','qualification'],
+
+Only this stale standalone gate command is removed from the cumulative alias.
+The final qualification command continues to call the existing strict
+qualification_platform_evidence validator in python/campaign.py, which accepts
+the exact historical accounting route or requires the current platform gate.

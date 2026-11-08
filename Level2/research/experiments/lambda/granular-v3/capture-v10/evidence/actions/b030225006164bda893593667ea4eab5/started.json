@@ -1,0 +1,24 @@
+{
+  "action_id": "b030225006164bda893593667ea4eab5",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/pack_redundant_git_objects_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/pack_redundant_git_objects_v1.py",
+      "sha256": "668f009434bc8b808b979aba2456ae7d521cbb4ebc0bc7982bc415ebaad594f3"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794106243397831000,
+  "status": "STARTED",
+  "why": "Pack redundant loose Git representations and verify every pre-existing object ID, reference and reflog is preserved; reclaim no research payloads and change no scientific guard"
+}

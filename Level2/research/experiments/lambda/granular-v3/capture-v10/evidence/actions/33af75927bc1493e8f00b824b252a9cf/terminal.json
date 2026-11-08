@@ -1,0 +1,29 @@
+{
+  "action_id": "33af75927bc1493e8f00b824b252a9cf",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/record_git_headroom_recovery_v1.py"
+  ],
+  "completed_utc_ns": 1794106833546471000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 38956000,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_git_headroom_recovery_v1.py",
+      "sha256": "401f2ceb463390ca9c91f2b08bbac77df7931f294f44ec98cad36c77d6e1f4de"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794106833506632000,
+  "status": "SUCCEEDED",
+  "why": "Record recovered headroom, every-object/ref/reflog preservation and unchanged scientific source/build identities without deleting any research payload"
+}

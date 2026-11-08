@@ -612763,3 +612763,55 @@ The 78,237,051-byte failed x86 candidate-v2 diagnostic bundle was freshly read i
 Maintenance `bfd2a0b9361049ef9196b2c19d79c1b1`: **SUCCEEDED**. Record the verified remote diagnostic bytes, actual failed probes, bounded usage and retention of the unique local guest-result bundle [Machine receipt](capture-v10/evidence/actions/bfd2a0b9361049ef9196b2c19d79c1b1/terminal.json).
 
 Maintenance `29736e03f3f64b5cada485b0fb906676`: **STARTED**. Push verified platform-readiness and stress gates, study/journal updates, and bounded diagnostic verification failures and retention decisions without raw payloads [Machine receipt](capture-v10/evidence/actions/29736e03f3f64b5cada485b0fb906676/started.json).
+
+Maintenance `29736e03f3f64b5cada485b0fb906676`: **SUCCEEDED**. Push verified platform-readiness and stress gates, study/journal updates, and bounded diagnostic verification failures and retention decisions without raw payloads [Machine receipt](capture-v10/evidence/actions/29736e03f3f64b5cada485b0fb906676/terminal.json).
+
+Maintenance `b030225006164bda893593667ea4eab5`: **STARTED**. Pack redundant loose Git representations and verify every pre-existing object ID, reference and reflog is preserved; reclaim no research payloads and change no scientific guard [Machine receipt](capture-v10/evidence/actions/b030225006164bda893593667ea4eab5/started.json).
+
+Maintenance `b030225006164bda893593667ea4eab5`: **SUCCEEDED**. Pack redundant loose Git representations and verify every pre-existing object ID, reference and reflog is preserved; reclaim no research payloads and change no scientific guard [Machine receipt](capture-v10/evidence/actions/b030225006164bda893593667ea4eab5/terminal.json).
+
+Maintenance `7d9e36a070ef489da51bc5d4c72433d5`: **STARTED**. Pack every remaining loose Git object including unreachable objects, verify the new pack, and remove only redundant stored representations while preserving all objects, refs and reflogs [Machine receipt](capture-v10/evidence/actions/7d9e36a070ef489da51bc5d4c72433d5/started.json).
+
+Maintenance `7d9e36a070ef489da51bc5d4c72433d5`: **SUCCEEDED**. Pack every remaining loose Git object including unreachable objects, verify the new pack, and remove only redundant stored representations while preserving all objects, refs and reflogs [Machine receipt](capture-v10/evidence/actions/7d9e36a070ef489da51bc5d4c72433d5/terminal.json).
+
+Maintenance `33af75927bc1493e8f00b824b252a9cf`: **STARTED**. Record recovered headroom, every-object/ref/reflog preservation and unchanged scientific source/build identities without deleting any research payload [Machine receipt](capture-v10/evidence/actions/33af75927bc1493e8f00b824b252a9cf/started.json).
+
+### Local headroom recovered by packing redundant Git representations
+
+Git reported 3.36 GiB of loose object representations. The first normal loose-object packing pass preserved all 218,770 object IDs, refs and reflogs and increased observed free space by 141,012,992 bytes. A second pass explicitly included every remaining loose object, including unreachable objects, verified the resulting pack before removing only redundant loose representations, and again preserved all 218,770 IDs, refs and reflogs. Its observed free-space increase was 3,000,913,920 bytes; total observed increase across both windows was 3,141,926,912 bytes. Concurrent host activity can affect those free-space deltas. No unique Git objects, research payloads, source bodies, toolchains or diagnostic bundles were removed. No ref reset, history rewrite, reflog expiration or unique-object pruning was performed. The 48 GiB dispatch floor and all attempt limits are unchanged; source freeze 75d130aa and build manifest 60f33b3f remain unchanged. [Exact preservation checks and current headroom](capture-v10/Q/git-headroom-recovery-checkpoint-v1/result.json).
+
+Maintenance `33af75927bc1493e8f00b824b252a9cf`: **SUCCEEDED**. Record recovered headroom, every-object/ref/reflog preservation and unchanged scientific source/build identities without deleting any research payload [Machine receipt](capture-v10/evidence/actions/33af75927bc1493e8f00b824b252a9cf/terminal.json).
+
+Maintenance `cc1e04df671442b69753efdd7e5f7b92`: **STARTED**. Pinned read-only expected-stress accounting and corrected stale close-readiness note; no gate writes, AWS calls, reserve access, or source edits [Machine receipt](capture-v10/evidence/actions/cc1e04df671442b69753efdd7e5f7b92/started.json).
+
+Maintenance `cc1e04df671442b69753efdd7e5f7b92`: **SUCCEEDED**. Pinned read-only expected-stress accounting and corrected stale close-readiness note; no gate writes, AWS calls, reserve access, or source edits [Machine receipt](capture-v10/evidence/actions/cc1e04df671442b69753efdd7e5f7b92/terminal.json).
+
+Maintenance `dc36ef1dee0f4041b650360557cb8adf`: **STARTED**. Run isolated qualification alias route candidate tests and bind non-reserve stress evidence; update readiness note with uninstalled limitation and ordinary commands [Machine receipt](capture-v10/evidence/actions/dc36ef1dee0f4041b650360557cb8adf/started.json).
+
+Maintenance `dc36ef1dee0f4041b650360557cb8adf`: **SUCCEEDED**. Run isolated qualification alias route candidate tests and bind non-reserve stress evidence; update readiness note with uninstalled limitation and ordinary commands [Machine receipt](capture-v10/evidence/actions/dc36ef1dee0f4041b650360557cb8adf/terminal.json).
+
+Maintenance `ff1ba759e93948b2adf669e3a1ab270b`: **STARTED**. Record review-only v2 design for exact frozen stress accounting route; preserve rejected v1 and update runbook status, with no core/gate/AWS/dispatch changes [Machine receipt](capture-v10/evidence/actions/ff1ba759e93948b2adf669e3a1ab270b/started.json).
+
+Maintenance `ff1ba759e93948b2adf669e3a1ab270b`: **SUCCEEDED**. Record review-only v2 design for exact frozen stress accounting route; preserve rejected v1 and update runbook status, with no core/gate/AWS/dispatch changes [Machine receipt](capture-v10/evidence/actions/ff1ba759e93948b2adf669e3a1ab270b/terminal.json).
+
+Maintenance `072114a2db5243618ee8b0aac7b5ff9a`: **STARTED**. Test isolated v2 qualification facade against fake command executor and exact live read-only historical stress proof; update runbook to candidate status only [Machine receipt](capture-v10/evidence/actions/072114a2db5243618ee8b0aac7b5ff9a/started.json).
+
+Maintenance `072114a2db5243618ee8b0aac7b5ff9a`: **FAILED**. Test isolated v2 qualification facade against fake command executor and exact live read-only historical stress proof; update runbook to candidate status only [Machine receipt](capture-v10/evidence/actions/072114a2db5243618ee8b0aac7b5ff9a/terminal.json).
+
+Maintenance `29c4c2db4bdf4889a47d4c0e9083bf86`: **STARTED**. Rerun isolated v2 facade tests after correcting frontdoor handling; fake executor only plus live read-only frozen stress proof [Machine receipt](capture-v10/evidence/actions/29c4c2db4bdf4889a47d4c0e9083bf86/started.json).
+
+Maintenance `29c4c2db4bdf4889a47d4c0e9083bf86`: **SUCCEEDED**. Rerun isolated v2 facade tests after correcting frontdoor handling; fake executor only plus live read-only frozen stress proof [Machine receipt](capture-v10/evidence/actions/29c4c2db4bdf4889a47d4c0e9083bf86/terminal.json).
+
+Maintenance `23b0971f17464c48b1bf7e39b633bdd9`: **STARTED**. Rerun v2 facade suite after adding missing-gate case; fake executor only and live read-only stress proof [Machine receipt](capture-v10/evidence/actions/23b0971f17464c48b1bf7e39b633bdd9/started.json).
+
+Maintenance `23b0971f17464c48b1bf7e39b633bdd9`: **SUCCEEDED**. Rerun v2 facade suite after adding missing-gate case; fake executor only and live read-only stress proof [Machine receipt](capture-v10/evidence/actions/23b0971f17464c48b1bf7e39b633bdd9/terminal.json).
+
+Maintenance `aaf9aec26c49483195c01d64b20a76c1`: **STARTED**. Final verify isolated v2 facade, exact frozen-source AST projection, synthetic guards, and live read-only historical proof; no child executor invoked [Machine receipt](capture-v10/evidence/actions/aaf9aec26c49483195c01d64b20a76c1/started.json).
+
+Maintenance `aaf9aec26c49483195c01d64b20a76c1`: **SUCCEEDED**. Final verify isolated v2 facade, exact frozen-source AST projection, synthetic guards, and live read-only historical proof; no child executor invoked [Machine receipt](capture-v10/evidence/actions/aaf9aec26c49483195c01d64b20a76c1/terminal.json).
+
+Maintenance `8104b0ef0bf84852923004a4237c689e`: **STARTED**. Preserve completed disk recovery proofs and isolated runbook candidate without changing frozen admission source [Machine receipt](capture-v10/evidence/actions/8104b0ef0bf84852923004a4237c689e/started.json).
+
+Maintenance `8104b0ef0bf84852923004a4237c689e`: **FAILED**. Preserve completed disk recovery proofs and isolated runbook candidate without changing frozen admission source [Machine receipt](capture-v10/evidence/actions/8104b0ef0bf84852923004a4237c689e/terminal.json).
+
+Maintenance `81df7888694840c0829e9cb2fa4a93d3`: **STARTED**. Checkpoint completed recovery and isolated runbook candidate; prior invocation preserved as failed due to helper path [Machine receipt](capture-v10/evidence/actions/81df7888694840c0829e9cb2fa4a93d3/started.json).

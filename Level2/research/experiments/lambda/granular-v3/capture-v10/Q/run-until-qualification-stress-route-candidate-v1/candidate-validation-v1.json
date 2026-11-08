@@ -1,0 +1,38 @@
+{
+  "accounting_ref": {
+    "bytes": 13545,
+    "path": "Q/expected-stress-accounting-close-readiness-v2/expected-stress-accounting-v1.json",
+    "sha256": "c1b9c55b74ebd0787ad663c027f591b3640766abcf332bf051188dba5bbcb25b"
+  },
+  "actual_historical_stress_route_valid": true,
+  "campaign_source_ref": {
+    "bytes": 110982,
+    "path": "python/campaign.py",
+    "sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a"
+  },
+  "candidate_source_ref": {
+    "bytes": 2161,
+    "path": "Q/run-until-qualification-stress-route-candidate-v1/candidate.py",
+    "sha256": "fedba032a18c379a09a743421becfd433b92597b07a2c455b907c9f3b43b1951"
+  },
+  "gate_receipt_sha256": "9b2114cc2189b9b4f5571df07dee17e9242c005890f6a08fdde8b0dece75115b",
+  "gate_sha256": "f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f",
+  "operations_source_ref": {
+    "bytes": 25103,
+    "path": "python/operations.py",
+    "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+  },
+  "platform_gate_remains_historical_and_ineligible": true,
+  "readiness_v3_sha256": "daa97de8a44434447ae72221b8869aec38b549bae6b2c0b9f1a848ce91ec6fc9",
+  "result_artifact_path": "Q/run-until-qualification-stress-route-candidate-v1/candidate-validation-v1.json",
+  "schema_version": 1,
+  "status": "ISOLATED_CANDIDATE_TESTED_NOT_INSTALLED",
+  "test_source_ref": {
+    "bytes": 3342,
+    "path": "Q/run-until-qualification-stress-route-candidate-v1/test_candidate.py",
+    "sha256": "11678914b39a4a1e7e565b7b556683e313c55e802b8083c155df998f76f19d56"
+  },
+  "tests_errors": 0,
+  "tests_failures": 0,
+  "tests_run": 6
+}

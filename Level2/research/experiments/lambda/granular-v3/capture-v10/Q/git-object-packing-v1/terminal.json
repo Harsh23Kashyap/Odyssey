@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "ALL_EXISTING_OBJECTS_REFS_AND_REFLOGS_PRESERVED",
+  "utc_ns": 1794106250778210000,
+  "elapsed_ns": 6911394625,
+  "objects_before": 218770,
+  "objects_after": 218770,
+  "missing_objects": 0,
+  "new_object_ids": 0,
+  "new_packs_verified": [
+    "pack-9f79eac08dc3171a33537685ae75cd966dae7007.idx"
+  ],
+  "refs_unchanged": true,
+  "reflogs_unchanged": true,
+  "count_objects_after": "count: 3725\nsize: 3348704\nin-pack: 215045\npacks: 8\nsize-pack: 12935919\nprune-packable: 0\ngarbage: 1\nsize-garbage: 252\n",
+  "free_bytes_before": 51107135488,
+  "free_bytes_after": 51248148480,
+  "research_payloads_removed": false,
+  "source_files_changed": false,
+  "invocation_deployment_reserve_calls": 0
+}

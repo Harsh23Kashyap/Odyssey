@@ -1,0 +1,23 @@
+{
+  "status": "HEADROOM_RECOVERED_WITH_ALL_GIT_OBJECTS_AND_RESEARCH_PAYLOADS_RETAINED",
+  "source_freeze_sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+  "build_manifest_sha256": "60f33b3f881838e0a48f7b49b16196ee9ad334c72b77cdc113451d7af16d0648",
+  "observed_free_bytes_increase_across_two_windows": 3141926912,
+  "current_free_bytes": 54188449792,
+  "unchanged_floor_bytes": 51539607552,
+  "objects_preserved_each_check": 218770,
+  "references": [
+    {
+      "path": "Q/git-object-packing-v1/terminal.json",
+      "sha256": "514686ad190e256c9a32e85e5ffa4a98e2154812f38651e28e8a7f869db5440d"
+    },
+    {
+      "path": "Q/git-all-loose-object-packing-v2/terminal.json",
+      "sha256": "0632d2edef3a2f19b7cca89a3bfc52df5bc02002b97dac3a657acef49dc87ca6"
+    }
+  ],
+  "caveat": "Observed free-space deltas can also reflect concurrent host activity; exact object/ref/reflog preservation was checked independently.",
+  "research_payloads_removed": false,
+  "unique_objects_pruned": false,
+  "invocation_deployment_reserve_calls": 0
+}

@@ -1,0 +1,9 @@
+# Qualification alias facade candidate v2
+
+**Review candidate only. Not installed, not an admission gate, and not authority to run the facade in execute mode.** The frozen CAP backend, parent `python/campaign.py`, configuration, source freeze, gates, and runtime remain unchanged.
+
+`python/campaign.py` in this directory is a versioned facade model. It delegates the command list to the frozen `model_production_adapter.cli.frontdoor_plan` and `operations.resolve_command_alias`, then executes normal child commands through the CAP CLI. At the `platform:stress` checkpoint, it invokes the exact reviewed `qualification_platform_evidence` body slice `[4:9]` only when the live gate hash is the exact historical sentinel. The source path and archived source object must both match SHA-256 `3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a` and 110,982 bytes. The AST span is guarded at lines 1074–1118. The adapter and alias dependencies are hash-pinned in `config/manifest.json`.
+
+Ordinary, current, and missing stress gates continue through the normal CAP platform command and strict gate check. The historical exception records only proof metadata, leaves the platform-stress gate false, and cannot advance past any failed check. Final ordinary qualification is still mandatory before auxiliary or discovery. The facade rejects reserve/unseal/export command modes.
+
+`tests/test_candidate.py` exercises the live historical proof read-only and synthetic route guards with a fake executor. It must not execute child commands during tests. The last recorded suite had 11 passing tests, including wrong source pin, AST drift, altered failure count, altered missing IDs, non-special gate rejection, normal current/missing routing, and stop-before-overhead behavior. See `candidate-validation-v2.json` and the maintenance action receipt for exact pins and result. Candidate v1 remains rejected and preserved in its earlier directory.

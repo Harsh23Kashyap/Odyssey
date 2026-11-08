@@ -1,0 +1,15 @@
+{
+  "candidate_v1_disposition": "REJECTED_AND_PRESERVED",
+  "design_bytes": 5550,
+  "design_path": "Q/run-until-qualification-stress-route-candidate-v2/DESIGN-v2.md",
+  "design_sha256": "6924760a3bd08fd5350e6f0b79731c1c7ed0d77999576b0a77e993c28b8353df",
+  "dispatch_performed": false,
+  "gate_written": false,
+  "parent_campaign_source_path_preserved": "python/campaign.py",
+  "readiness_v3_backup_path": "Q/run-until-qualification-stress-route-candidate-v2/READINESS-v3-before-v2-design.md",
+  "readiness_v4_path": "Q/run-until-qualification-stress-route-candidate-v2/READINESS-v4.md",
+  "readiness_v4_sha256": "67875a685b99bb7f8acc7aa34665c03bdc92ab5f494ad906c28b2e959fc058b9",
+  "requires_frozen_campaign_source_pin_before_implementation": true,
+  "schema_version": 1,
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED"
+}

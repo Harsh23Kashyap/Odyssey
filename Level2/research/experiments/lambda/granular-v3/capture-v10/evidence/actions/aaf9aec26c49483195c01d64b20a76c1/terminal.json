@@ -1,0 +1,29 @@
+{
+  "action_id": "aaf9aec26c49483195c01d64b20a76c1",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/run-until-qualification-stress-route-candidate-v2/tests/run_tests.py"
+  ],
+  "completed_utc_ns": 1794109187039617000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 402385250,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/run-until-qualification-stress-route-candidate-v2/tests/run_tests.py",
+      "sha256": "7f294938aa25c730e66776d94d034eda8e132d92e5f6e398d893d629ef317ae7"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794109186636291000,
+  "status": "SUCCEEDED",
+  "why": "Final verify isolated v2 facade, exact frozen-source AST projection, synthetic guards, and live read-only historical proof; no child executor invoked"
+}

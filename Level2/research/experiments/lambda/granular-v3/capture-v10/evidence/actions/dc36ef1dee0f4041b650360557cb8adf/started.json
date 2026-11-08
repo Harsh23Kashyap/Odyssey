@@ -1,0 +1,24 @@
+{
+  "action_id": "dc36ef1dee0f4041b650360557cb8adf",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/run-until-qualification-stress-route-candidate-v1/run_candidate.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/run-until-qualification-stress-route-candidate-v1/run_candidate.py",
+      "sha256": "0ddd090c9f3eac10066ecd86fa8ba074bd8d33d10fc060d912e9562fd3c429b2"
+    }
+  ],
+  "operation": "maintenance-command",
+  "schema_version": 3,
+  "started_utc_ns": 1794107443001445000,
+  "status": "STARTED",
+  "why": "Run isolated qualification alias route candidate tests and bind non-reserve stress evidence; update readiness note with uninstalled limitation and ordinary commands"
+}

@@ -1,0 +1,78 @@
+{
+  "aws_or_worker_dispatch": false,
+  "backend_archive_object_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "backend_source_bytes": 110982,
+  "backend_source_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+  "candidate_facade_ref": {
+    "bytes": 12508,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/python/campaign.py",
+    "sha256": "8dec052f0310112221b5bae83452c5291d3fc5a6383f22679b93068084fcdea1"
+  },
+  "child_executor_invoked": false,
+  "gate_written": false,
+  "live_read_only_historical_proof": {
+    "accepted_count": 14,
+    "accounting_complete": true,
+    "backend_source_sha256": "3e65a33fa6f0d8795ae8c1909d1ae5764afbf10bd3c1061edb3b671f59a9ba7a",
+    "expected_failure_count": 4,
+    "gate_ref": {
+      "bytes": 1192,
+      "path": "evidence/gates/platform-stress.json",
+      "sha256": "f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f"
+    },
+    "gate_written": false,
+    "historical_excluded_count": 18,
+    "missing_runtime_done_ids": [
+      "293e760b-cb6c-488c-b47c-6ce668e4e133",
+      "454ca257-7203-4b2c-8cc2-387d2dc832c9"
+    ],
+    "platform_gate_eligible": false,
+    "projected_ast_span": {
+      "body_slice": [
+        4,
+        9
+      ],
+      "function": "qualification_platform_evidence",
+      "source_lines": [
+        1074,
+        1118
+      ]
+    },
+    "receipt_ref": {
+      "bytes": 18127,
+      "path": "evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json",
+      "sha256": "9b2114cc2189b9b4f5571df07dee17e9242c005890f6a08fdde8b0dece75115b"
+    },
+    "status": "EXPECTED_FAILURES_ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED"
+  },
+  "manifest_ref": {
+    "bytes": 1186,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/config/manifest.json",
+    "sha256": "d246e1341e6a8f52e7c8999a6b685ff75f22406bca69d43d38e5537a6e53c3b2"
+  },
+  "readiness_v5_ref": {
+    "bytes": 3109,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/READINESS-v5.md",
+    "sha256": "31ee73d6738e7ae9b7148744fe1f4b7526609fbf3b77284c619e4f2cd886a052"
+  },
+  "readme_ref": {
+    "bytes": 1946,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/README-v2.md",
+    "sha256": "c7ce59c46a2aefd9487627463f4f1e776d524195b5f15a0704e5a83d4fd34a84"
+  },
+  "runner_ref": {
+    "bytes": 6063,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/tests/run_tests.py",
+    "sha256": "7f294938aa25c730e66776d94d034eda8e132d92e5f6e398d893d629ef317ae7"
+  },
+  "schema_version": 1,
+  "status": "ISOLATED_V2_CANDIDATE_TESTED_NOT_INSTALLED",
+  "test_ref": {
+    "bytes": 9787,
+    "path": "Q/run-until-qualification-stress-route-candidate-v2/tests/test_candidate.py",
+    "sha256": "59d90afa06b36fa4d2fdadea6af39c34f996f1a144a7d8d1d04924cb45de0fa5"
+  },
+  "tests_errors": 0,
+  "tests_failures": 0,
+  "tests_run": 11
+}

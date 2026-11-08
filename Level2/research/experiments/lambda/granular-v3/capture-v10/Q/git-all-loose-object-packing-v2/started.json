@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "STARTED",
+  "utc_ns": 1794106401488662000,
+  "argv": [
+    "git",
+    "-c",
+    "pack.threads=2",
+    "-c",
+    "pack.windowMemory=256m",
+    "-c",
+    "pack.deltaCacheSize=128m",
+    "pack-objects",
+    "--non-empty",
+    "--local",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/.git/objects/pack/pack"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+  "stdin_object_ids": {
+    "sha256": "6d76d650bdce27b0897afdd9a396f8742bd410e13472427c7073810e5c44e519",
+    "bytes": 152725
+  },
+  "loose_objects": 3725,
+  "loose_representation_bytes": 3417253494,
+  "all_existing_objects": 218770,
+  "all_object_ids": {
+    "sha256": "6ae9ad3e8e1d873d50c5057baec7ff61972cf7f9fbf3775710fca792bf4c8a06",
+    "bytes": 8969570
+  },
+  "baseline": {
+    "path": "Q/git-object-packing-v1/all-object-ids-before.txt.gz",
+    "sha256": "8aed028d6c5227f7567c0854147b3011ccb09e462968647931f1a00813ba1754",
+    "bytes": 5123316
+  },
+  "refs": {
+    "sha256": "4e523143edd5935ba0ccede0b8ad6c8cfb69f2a06b2ae271809922649b3c176f",
+    "bytes": 892
+  },
+  "reflogs": {
+    "sha256": "3705ac76ed9eb60bf6365c3a7d034f6e86eda51d574c3ee04c1424c8a25cdac6",
+    "bytes": 178566
+  },
+  "free_bytes_before": 51233792000,
+  "scope": "Include unreachable loose objects explicitly. Verify the resulting pack before Git removes only loose representations already stored in a pack. No unique-object pruning, reflog expiry, reset, source edit, payload removal or cloud operation."
+}
