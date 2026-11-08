@@ -2,24 +2,21 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-## Current status (2026-11-08T15:46:53.972199+00:00)
+## Current status (2026-11-08T17:00:20Z)
 
-**ACTIVE; full phase incomplete. New Lambda query dispatch is HELD until source/archive admission and settlement of one completed fault invocation.** AWS STS was verified on 8 November for account 356764711652, IAM user harsh.
+**ACTIVE; full phase incomplete. New Lambda query dispatch remains held pending qualification bridge/cap validation and ordinary reconciliation of one completed fault attempt.**
 
-The current stage10 controller correction is installed for validation. Its complete 874-test regression suite passed with zero failures, errors or skips. All 31 staged source paths were hash-verified before and after tests. Strict source-transition validation passed; the exact prefreeze source plan was replayed and reviewed. These checks do not grant campaign admission. The normal verify-local command is the next gate. Earlier stage9 failure HOSTED_ADOPTION_IMPLEMENTATION_CHANGED was preserved; stage10 updates the exact helper pin without bypassing that check.
+Stage 10 passed strict source-transition validation and all 874 installed-source tests. Normal `verify-local` succeeded; source is frozen at `e5c85564`. Native-preserving build metadata `949dd23a` is published, with prior `20d07d14` retained. Native worker source/build `99a0fdc0`/`2731cf75` remain unchanged.
 
-The controlled-fault correction preserves the strict public completion validator. It quarantines only the exact reference_hash_mismatch failure signature, excludes its timing from models, and requires verified saved completion and trace bytes. A read-only saved-response preview passed, including rejection of the normal remote-auditor route for this intentional mismatch. Pending completed attempt 454b63b8-3deb-42bb-9ca3-24e18dd3b7a8 remains charged and unsettled. It must be reconciled through the ordinary controller after source/build/archive validation; it must not be reinvoked.
+The V10 source-package archive has 98 members, 76,360,797 bytes, SHA-256 `271813dfef031625d5e5d879794570930076f1cea29be48539018a7439699c93`. Five conditional PUTs and five complete GETs matched expected bytes and hashes; remote closure is recorded. This is source-package closure only. Bridge/cap validation remains pending; campaign admission, dispatch authorization and Lambda invocation are false.
 
-Readiness is 40/40 complete. Stress has 14 complete and two exhausted cells; calibration has 47 complete and one exhausted. Current calibration platform capture is complete for 261 attempts, with two historical gaps retained. Operator mapping passed. Overhead remains partial. Faults have six dispatches and five settled expected failures. Auxiliary W/T manifests are installed; their 12 W and 112 T cells still require campaign qualification and execution. These are qualification milestones, not a percentage of the whole research project.
+The saved-response preview validated original HTTP-200 `reference_hash_mismatch-n2` attempt `454b63b8-3deb-42bb-9ca3-24e18dd3b7a8` without reinvocation or writes. It remains held and benchmark-ineligible pending ordinary reconciliation. No Lambda queries were run in this correction phase; sealed reserve remains unopened.
 
-Normal verify-local passed; source is frozen as e5c85564. The native-preserving controller build-metadata rekey is published as 949dd23a, with prior manifest 20d07d14 preserved. Native worker source/build remain 99a0fdc0/2731cf75; no native artifact changed. Source archive/bridge closure remains incomplete, and campaign admission is false. Whole-process helper RLIMIT_AS and approved total telemetry allocation, producer-wait and attempt ceilings remain enforced. The global ceiling remains 15,584. The reserve remains unopened.
+Historical headroom recovery compacted ten inactive ELF files (260,062,352 logical bytes), retaining private COW recovery copies. Bytes, hashes and metadata were preserved; no files were deleted. Allocated bytes fell by 150,638,592; measured filesystem free-space gain was about 119 MB.
 
-Remaining scope: finish fault/overhead qualification and platform joins; run the bounded auxiliary suites; discovery; schema-4 modeling and nested validation; freeze both primary and query-stage predictors; confirmation; reserve capture with integrity verification only; complete source/input/trace/log archive; network-disabled replay; reports and worked examples; exact phase-resource cleanup. S3 is the primary raw archive with bounded local cache, as approved. Dispatch free-space floor remains 51,539,607,552 bytes.
+Remaining scope includes bridge/cap qualification, fault/overhead qualification, auxiliary suites, discovery, schema-4 modeling and nested validation, predictor freezes, confirmation, reserve capture, full archive/replay and reporting. No model/reserve result, overall completion percentage or end-to-end estimate is claimed.
 
-V2 is the completed model baseline: 7.9602% handler MAPE, 28.23% query-execution MAPE, and 138/158 cells below 15% error. No granular-v3 discovery, fitted-model, confirmation or reserve result is claimed. Overall percent complete and end-to-end ETA remain unverified. Each maintenance and normal campaign action retains its actual STARTED and terminal receipts, including failures.
-
-<!--                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             -->
-<!-- CURRENT ENGINEERING STATE END -->
+<!--                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      --><!-- CURRENT ENGINEERING STATE END -->
 
 ## Recorder investigation: offline Linux result, 2 November
 
@@ -632303,3 +632300,203 @@ Maintenance `bf4966c7db91426da26559aa0d395bb5`: **STARTED**. Refresh the control
 Maintenance `bf4966c7db91426da26559aa0d395bb5`: **SUCCEEDED**. Refresh the controlled-fault study-guide section and fixed-size current panel after verified normal local verification, source freeze, and published native-preserving build metadata; keep archive/bridge and campaign admission pending. [Machine receipt](capture-v10/evidence/actions/bf4966c7db91426da26559aa0d395bb5/terminal.json).
 
 Maintenance `20f0bceb6caf4fbd8857aab35e570233`: **STARTED**. Checkpoint only 13 verified controller/test files and canonical journal/study guide, then normal fast-forward push and remote-head readback. [Machine receipt](capture-v10/evidence/actions/20f0bceb6caf4fbd8857aab35e570233/started.json).
+
+Maintenance `20f0bceb6caf4fbd8857aab35e570233`: **SUCCEEDED**. Checkpoint only 13 verified controller/test files and canonical journal/study guide, then normal fast-forward push and remote-head readback. [Machine receipt](capture-v10/evidence/actions/20f0bceb6caf4fbd8857aab35e570233/terminal.json).
+
+Maintenance `99d8dfd409314ed89f98c644dab24804`: **STARTED**. Review exact actual publication protocol and all source/build/action refs before archive input approval. [Machine receipt](capture-v10/evidence/actions/99d8dfd409314ed89f98c644dab24804/started.json).
+
+Maintenance `99d8dfd409314ed89f98c644dab24804`: **SUCCEEDED**. Review exact actual publication protocol and all source/build/action refs before archive input approval. [Machine receipt](capture-v10/evidence/actions/99d8dfd409314ed89f98c644dab24804/terminal.json).
+
+Maintenance `8f5a1ab1dcee4024b085ec2fb0c21b58`: **STARTED**. Final focused V10 V4 supplemental/pre-freeze tests after pinning root-reviewed V3/V5 protocol and uploader bindings; no package archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/8f5a1ab1dcee4024b085ec2fb0c21b58/started.json).
+
+Maintenance `8f5a1ab1dcee4024b085ec2fb0c21b58`: **SUCCEEDED**. Final focused V10 V4 supplemental/pre-freeze tests after pinning root-reviewed V3/V5 protocol and uploader bindings; no package archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/8f5a1ab1dcee4024b085ec2fb0c21b58/terminal.json).
+
+Maintenance `dec983c565dc46b1a672b0239fde3510`: **STARTED**. Generate the V10 package input proposal from exact stage10, V9, root-reviewed protocol, and successful V3/V5 publication refs; no archive preparation, AWS, or canonical mutation. [Machine receipt](capture-v10/evidence/actions/dec983c565dc46b1a672b0239fde3510/started.json).
+
+Maintenance `dec983c565dc46b1a672b0239fde3510`: **FAILED**. Generate the V10 package input proposal from exact stage10, V9, root-reviewed protocol, and successful V3/V5 publication refs; no archive preparation, AWS, or canonical mutation. [Machine receipt](capture-v10/evidence/actions/dec983c565dc46b1a672b0239fde3510/terminal.json).
+
+Maintenance `4bf896967f0e4d06a9280e707397c531`: **STARTED**. Run focused V10 V4 supplemental/pre-freeze and USTAR support-path boundary tests after accepting hashed object-key basenames through prefix splitting; no archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/4bf896967f0e4d06a9280e707397c531/started.json).
+
+Maintenance `4bf896967f0e4d06a9280e707397c531`: **SUCCEEDED**. Run focused V10 V4 supplemental/pre-freeze and USTAR support-path boundary tests after accepting hashed object-key basenames through prefix splitting; no archive preparation, AWS, or canonical source/gate mutation. [Machine receipt](capture-v10/evidence/actions/4bf896967f0e4d06a9280e707397c531/terminal.json).
+
+Maintenance `d8381f22f3a44268a2d26a54ca6843e7`: **STARTED**. Generate the V10 package input proposal from exact stage10, V9, root-reviewed protocol, and successful V3/V5 publication refs; no archive preparation, AWS, or canonical mutation. [Machine receipt](capture-v10/evidence/actions/d8381f22f3a44268a2d26a54ca6843e7/started.json).
+
+Maintenance `d8381f22f3a44268a2d26a54ca6843e7`: **SUCCEEDED**. Generate the V10 package input proposal from exact stage10, V9, root-reviewed protocol, and successful V3/V5 publication refs; no archive preparation, AWS, or canonical mutation. [Machine receipt](capture-v10/evidence/actions/d8381f22f3a44268a2d26a54ca6843e7/terminal.json).
+
+Maintenance `fa11d33baedc4b788a0b6cacff0fc66c`: **STARTED**. Root review complete exact V10 source/native/provenance/publication input refs before archive preparation. [Machine receipt](capture-v10/evidence/actions/fa11d33baedc4b788a0b6cacff0fc66c/started.json).
+
+Maintenance `fa11d33baedc4b788a0b6cacff0fc66c`: **SUCCEEDED**. Root review complete exact V10 source/native/provenance/publication input refs before archive preparation. [Machine receipt](capture-v10/evidence/actions/fa11d33baedc4b788a0b6cacff0fc66c/terminal.json).
+
+Maintenance `7df5be1eb428478483f5d069c326d5cb`: **STARTED**. Validate complete V10 archive plan and byte bounds without writing archive or making cloud calls. [Machine receipt](capture-v10/evidence/actions/7df5be1eb428478483f5d069c326d5cb/started.json).
+
+Maintenance `7df5be1eb428478483f5d069c326d5cb`: **FAILED**. Validate complete V10 archive plan and byte bounds without writing archive or making cloud calls. [Machine receipt](capture-v10/evidence/actions/7df5be1eb428478483f5d069c326d5cb/terminal.json).
+
+Maintenance `1e9eb254c95d448384966cd33532a813`: **STARTED**. Verify V10 V9-era authority-flag compatibility and replay the actual pinned V9 archive plus remote closure; Q-only offline, no archive preparation, AWS, or canonical mutation. [Machine receipt](capture-v10/evidence/actions/1e9eb254c95d448384966cd33532a813/started.json).
+
+Maintenance `1e9eb254c95d448384966cd33532a813`: **SUCCEEDED**. Verify V10 V9-era authority-flag compatibility and replay the actual pinned V9 archive plus remote closure; Q-only offline, no archive preparation, AWS, or canonical mutation. [Machine receipt](capture-v10/evidence/actions/1e9eb254c95d448384966cd33532a813/terminal.json).
+
+Maintenance `1df9c6809bf346bb9a513ac1e6069c9a`: **STARTED**. Prepare successor archive input proposal for exact V9 schema flag correction, preserving issued preflight and all beforeimages. [Machine receipt](capture-v10/evidence/actions/1df9c6809bf346bb9a513ac1e6069c9a/started.json).
+
+Maintenance `1df9c6809bf346bb9a513ac1e6069c9a`: **SUCCEEDED**. Prepare successor archive input proposal for exact V9 schema flag correction, preserving issued preflight and all beforeimages. [Machine receipt](capture-v10/evidence/actions/1df9c6809bf346bb9a513ac1e6069c9a/terminal.json).
+
+Maintenance `35be36e0a6f94edbbbb691b7ddca07b0`: **STARTED**. Review and supersede unprepared V10 input pointer with exact historical-schema correction; retain source/input/proposal beforeimages and failed plan. [Machine receipt](capture-v10/evidence/actions/35be36e0a6f94edbbbb691b7ddca07b0/started.json).
+
+Maintenance `35be36e0a6f94edbbbb691b7ddca07b0`: **SUCCEEDED**. Review and supersede unprepared V10 input pointer with exact historical-schema correction; retain source/input/proposal beforeimages and failed plan. [Machine receipt](capture-v10/evidence/actions/35be36e0a6f94edbbbb691b7ddca07b0/terminal.json).
+
+Maintenance `a8eaec827c414bb89ecc795cfbb65f77`: **STARTED**. Replay corrected exact V10 archive plan without archive writes or cloud calls. [Machine receipt](capture-v10/evidence/actions/a8eaec827c414bb89ecc795cfbb65f77/started.json).
+
+Maintenance `a8eaec827c414bb89ecc795cfbb65f77`: **FAILED**. Replay corrected exact V10 archive plan without archive writes or cloud calls. [Machine receipt](capture-v10/evidence/actions/a8eaec827c414bb89ecc795cfbb65f77/terminal.json).
+
+Maintenance `caae4756cb4240f08e3ac52a9b514a64`: **STARTED**. Test V10 package full local plan and exact V9 content alias binding; no archive preparation, cloud, or canonical mutation [Machine receipt](capture-v10/evidence/actions/caae4756cb4240f08e3ac52a9b514a64/started.json).
+
+Maintenance `caae4756cb4240f08e3ac52a9b514a64`: **FAILED**. Test V10 package full local plan and exact V9 content alias binding; no archive preparation, cloud, or canonical mutation [Machine receipt](capture-v10/evidence/actions/caae4756cb4240f08e3ac52a9b514a64/terminal.json).
+
+Maintenance `f79d9b34e20b412f8f2bae1706aa5f05`: **STARTED**. Record focused graph proposal and explicit root-decision materializer tests without installing authority or making cloud calls. [Machine receipt](capture-v10/evidence/actions/f79d9b34e20b412f8f2bae1706aa5f05/started.json).
+
+Maintenance `f79d9b34e20b412f8f2bae1706aa5f05`: **SUCCEEDED**. Record focused graph proposal and explicit root-decision materializer tests without installing authority or making cloud calls. [Machine receipt](capture-v10/evidence/actions/f79d9b34e20b412f8f2bae1706aa5f05/terminal.json).
+
+Maintenance `b40e767d9fc940e0895ad4e93e613ea6`: **STARTED**. Replay full V10 package plan with test-only input recipe binding and exact predecessor content aliases; no archive preparation or cloud [Machine receipt](capture-v10/evidence/actions/b40e767d9fc940e0895ad4e93e613ea6/started.json).
+
+Maintenance `b40e767d9fc940e0895ad4e93e613ea6`: **FAILED**. Replay full V10 package plan with test-only input recipe binding and exact predecessor content aliases; no archive preparation or cloud [Machine receipt](capture-v10/evidence/actions/b40e767d9fc940e0895ad4e93e613ea6/terminal.json).
+
+Maintenance `89fefd36c51b4777ba7f223c1f8e48fa`: **STARTED**. Full local V10 package plan replay after V9 parent path alias and single uploader archive-member corrections; no archive preparation or cloud [Machine receipt](capture-v10/evidence/actions/89fefd36c51b4777ba7f223c1f8e48fa/started.json).
+
+Maintenance `89fefd36c51b4777ba7f223c1f8e48fa`: **FAILED**. Full local V10 package plan replay after V9 parent path alias and single uploader archive-member corrections; no archive preparation or cloud [Machine receipt](capture-v10/evidence/actions/89fefd36c51b4777ba7f223c1f8e48fa/terminal.json).
+
+Maintenance `3ee2463909104f83b153546364042fbe`: **STARTED**. Full local V10 package plan replay with test-only recipe pointer rekey in every input reference; no archive preparation or cloud [Machine receipt](capture-v10/evidence/actions/3ee2463909104f83b153546364042fbe/started.json).
+
+Maintenance `3ee2463909104f83b153546364042fbe`: **FAILED**. Full local V10 package plan replay with test-only recipe pointer rekey in every input reference; no archive preparation or cloud [Machine receipt](capture-v10/evidence/actions/3ee2463909104f83b153546364042fbe/terminal.json).
+
+Maintenance `c1ef0d87f4084f7c9cac6af17c7b9be1`: **STARTED**. Full local V10 package plan replay, including exact V9 content aliases, schema-faithful publication review binding, and single uploader member; no archive files written or cloud used [Machine receipt](capture-v10/evidence/actions/c1ef0d87f4084f7c9cac6af17c7b9be1/started.json).
+
+Maintenance `c1ef0d87f4084f7c9cac6af17c7b9be1`: **SUCCEEDED**. Full local V10 package plan replay, including exact V9 content aliases, schema-faithful publication review binding, and single uploader member; no archive files written or cloud used [Machine receipt](capture-v10/evidence/actions/c1ef0d87f4084f7c9cac6af17c7b9be1/terminal.json).
+
+Maintenance `3bff4b5a00394dc6802693cc7543b331`: **STARTED**. Run pure local V10 remote closure validation tests; no AWS, no closure output, no canonical mutation [Machine receipt](capture-v10/evidence/actions/3bff4b5a00394dc6802693cc7543b331/started.json).
+
+Maintenance `3bff4b5a00394dc6802693cc7543b331`: **SUCCEEDED**. Run pure local V10 remote closure validation tests; no AWS, no closure output, no canonical mutation [Machine receipt](capture-v10/evidence/actions/3bff4b5a00394dc6802693cc7543b331/terminal.json).
+
+Maintenance `c89859510f1541e3a8eaa679fe934e1a`: **STARTED**. Prepare final source-package input proposal after full real-chain preflight tests, retaining earlier proposals. [Machine receipt](capture-v10/evidence/actions/c89859510f1541e3a8eaa679fe934e1a/started.json).
+
+Maintenance `c89859510f1541e3a8eaa679fe934e1a`: **SUCCEEDED**. Prepare final source-package input proposal after full real-chain preflight tests, retaining earlier proposals. [Machine receipt](capture-v10/evidence/actions/c89859510f1541e3a8eaa679fe934e1a/terminal.json).
+
+Maintenance `1457285213c740b0bac0395a424472e2`: **STARTED**. Review exact corrected package recipe and all source/native/historical proof bytes; supersede unprepared input with preserved beforeimage. [Machine receipt](capture-v10/evidence/actions/1457285213c740b0bac0395a424472e2/started.json).
+
+Maintenance `1457285213c740b0bac0395a424472e2`: **SUCCEEDED**. Review exact corrected package recipe and all source/native/historical proof bytes; supersede unprepared input with preserved beforeimage. [Machine receipt](capture-v10/evidence/actions/1457285213c740b0bac0395a424472e2/terminal.json).
+
+Maintenance `b3b5fe56f1af40c5bc3b827c974556bf`: **STARTED**. Run actual root-reviewed V10 archive preflight after full-chain test; no archive or cloud writes. [Machine receipt](capture-v10/evidence/actions/b3b5fe56f1af40c5bc3b827c974556bf/started.json).
+
+Maintenance `b3b5fe56f1af40c5bc3b827c974556bf`: **SUCCEEDED**. Run actual root-reviewed V10 archive preflight after full-chain test; no archive or cloud writes. [Machine receipt](capture-v10/evidence/actions/b3b5fe56f1af40c5bc3b827c974556bf/terminal.json).
+
+Maintenance `7bd699338c6f44048dbb2cca29176433`: **STARTED**. Write the root-reviewed deterministic 92-member V10 archive and compare its bytes to the successful preflight; retain dispatch disk floor. [Machine receipt](capture-v10/evidence/actions/7bd699338c6f44048dbb2cca29176433/started.json).
+
+Maintenance `7bd699338c6f44048dbb2cca29176433`: **SUCCEEDED**. Write the root-reviewed deterministic 92-member V10 archive and compare its bytes to the successful preflight; retain dispatch disk floor. [Machine receipt](capture-v10/evidence/actions/7bd699338c6f44048dbb2cca29176433/terminal.json).
+
+Maintenance `5ca7af14def441bc8500aa5ee460fbb2`: **STARTED**. Root review bounded five-object S3 preservation after local 92-member archive and external V9 dependency replay, with retained-storage and egress cost forecast. [Machine receipt](capture-v10/evidence/actions/5ca7af14def441bc8500aa5ee460fbb2/started.json).
+
+Maintenance `5ca7af14def441bc8500aa5ee460fbb2`: **FAILED**. Root review bounded five-object S3 preservation after local 92-member archive and external V9 dependency replay, with retained-storage and egress cost forecast. [Machine receipt](capture-v10/evidence/actions/5ca7af14def441bc8500aa5ee460fbb2/terminal.json).
+
+Maintenance `229656d516c341498b8ae3493debf7ed`: **STARTED**. Preserve exact prior V10 offline finalizer before finite archive-kind correction [Machine receipt](capture-v10/evidence/actions/229656d516c341498b8ae3493debf7ed/started.json).
+
+Maintenance `229656d516c341498b8ae3493debf7ed`: **SUCCEEDED**. Preserve exact prior V10 offline finalizer before finite archive-kind correction [Machine receipt](capture-v10/evidence/actions/229656d516c341498b8ae3493debf7ed/terminal.json).
+
+Maintenance `505d071db7574c58b7e94268efd13204`: **STARTED**. Preserve complete failed-local-verification archive and metadata bytes by rename before rebuilding; no deletion, cloud call, or Lambda invocation. [Machine receipt](capture-v10/evidence/actions/505d071db7574c58b7e94268efd13204/started.json).
+
+Maintenance `505d071db7574c58b7e94268efd13204`: **SUCCEEDED**. Preserve complete failed-local-verification archive and metadata bytes by rename before rebuilding; no deletion, cloud call, or Lambda invocation. [Machine receipt](capture-v10/evidence/actions/505d071db7574c58b7e94268efd13204/terminal.json).
+
+Maintenance `0523b9ef776b4837b4ac0c296be67f48`: **STARTED**. Verify actual prepared V10 local archive and transitive V9 package dependency after exact uploader proof-kind correction; no AWS or writes [Machine receipt](capture-v10/evidence/actions/0523b9ef776b4837b4ac0c296be67f48/started.json).
+
+Maintenance `0523b9ef776b4837b4ac0c296be67f48`: **FAILED**. Verify actual prepared V10 local archive and transitive V9 package dependency after exact uploader proof-kind correction; no AWS or writes [Machine receipt](capture-v10/evidence/actions/0523b9ef776b4837b4ac0c296be67f48/terminal.json).
+
+Maintenance `9a294bfe03c3423b97c849e21e6102a5`: **STARTED**. Verify actual prepared V10 local archive and transitive V9 package dependency after exact uploader proof-kind correction; no AWS or writes [Machine receipt](capture-v10/evidence/actions/9a294bfe03c3423b97c849e21e6102a5/started.json).
+
+Maintenance `9a294bfe03c3423b97c849e21e6102a5`: **FAILED**. Verify actual prepared V10 local archive and transitive V9 package dependency after exact uploader proof-kind correction; no AWS or writes [Machine receipt](capture-v10/evidence/actions/9a294bfe03c3423b97c849e21e6102a5/terminal.json).
+
+Maintenance `40ee00f9333042ce8ab9c1f037b9615e`: **STARTED**. Review exact finalizer uploader-role correction and preserve failed local candidate provenance before renewing unuploaded package input. [Machine receipt](capture-v10/evidence/actions/40ee00f9333042ce8ab9c1f037b9615e/started.json).
+
+Maintenance `40ee00f9333042ce8ab9c1f037b9615e`: **SUCCEEDED**. Review exact finalizer uploader-role correction and preserve failed local candidate provenance before renewing unuploaded package input. [Machine receipt](capture-v10/evidence/actions/40ee00f9333042ce8ab9c1f037b9615e/terminal.json).
+
+Maintenance `e083ec3f4a104f1f97df83de5fef02e4`: **STARTED**. Validate renewed V10 package plan including corrected offline finalizer; no archive or network writes. [Machine receipt](capture-v10/evidence/actions/e083ec3f4a104f1f97df83de5fef02e4/started.json).
+
+Maintenance `e083ec3f4a104f1f97df83de5fef02e4`: **SUCCEEDED**. Validate renewed V10 package plan including corrected offline finalizer; no archive or network writes. [Machine receipt](capture-v10/evidence/actions/e083ec3f4a104f1f97df83de5fef02e4/terminal.json).
+
+Maintenance `800369c85f8444d4b38e9162efbbb6f2`: **STARTED**. Write corrected deterministic V10 archive and run actual uploader local verification including the complete offline V9 dependency before any cloud call. [Machine receipt](capture-v10/evidence/actions/800369c85f8444d4b38e9162efbbb6f2/started.json).
+
+Maintenance `800369c85f8444d4b38e9162efbbb6f2`: **FAILED**. Write corrected deterministic V10 archive and run actual uploader local verification including the complete offline V9 dependency before any cloud call. [Machine receipt](capture-v10/evidence/actions/800369c85f8444d4b38e9162efbbb6f2/terminal.json).
+
+Maintenance `0c37d1da3e6840feab1e4277d552da18`: **STARTED**. Test proposed exact proof-kind prefix correction on the complete real archive/V9 chain in memory before another package rebuild; no authority or source mutation. [Machine receipt](capture-v10/evidence/actions/0c37d1da3e6840feab1e4277d552da18/started.json).
+
+Maintenance `0c37d1da3e6840feab1e4277d552da18`: **SUCCEEDED**. Test proposed exact proof-kind prefix correction on the complete real archive/V9 chain in memory before another package rebuild; no authority or source mutation. [Machine receipt](capture-v10/evidence/actions/0c37d1da3e6840feab1e4277d552da18/terminal.json).
+
+Maintenance `eb3b7441a8bd403b875eb1e4309bdaef`: **STARTED**. Retain second failed local package bytes and metadata before exact proof-prefix rebuild; no cloud calls or deletion. [Machine receipt](capture-v10/evidence/actions/eb3b7441a8bd403b875eb1e4309bdaef/started.json).
+
+Maintenance `eb3b7441a8bd403b875eb1e4309bdaef`: **SUCCEEDED**. Retain second failed local package bytes and metadata before exact proof-prefix rebuild; no cloud calls or deletion. [Machine receipt](capture-v10/evidence/actions/eb3b7441a8bd403b875eb1e4309bdaef/terminal.json).
+
+Maintenance `f9fe5703c9244fab9d8b90111b2283a7`: **STARTED**. Install exact archive proof-kind prefix correction after real-archive in-memory functional test, retaining previous finalizer bytes. [Machine receipt](capture-v10/evidence/actions/f9fe5703c9244fab9d8b90111b2283a7/started.json).
+
+Maintenance `f9fe5703c9244fab9d8b90111b2283a7`: **SUCCEEDED**. Install exact archive proof-kind prefix correction after real-archive in-memory functional test, retaining previous finalizer bytes. [Machine receipt](capture-v10/evidence/actions/f9fe5703c9244fab9d8b90111b2283a7/terminal.json).
+
+Maintenance `cd7192d813564f1aaa605fdc1caea40d`: **STARTED**. Review exact proof-prefix finalizer and retained prior local-validation failure before renewing archive input. [Machine receipt](capture-v10/evidence/actions/cd7192d813564f1aaa605fdc1caea40d/started.json).
+
+Maintenance `cd7192d813564f1aaa605fdc1caea40d`: **SUCCEEDED**. Review exact proof-prefix finalizer and retained prior local-validation failure before renewing archive input. [Machine receipt](capture-v10/evidence/actions/cd7192d813564f1aaa605fdc1caea40d/terminal.json).
+
+Maintenance `029ab98489d048289b2335055be6f6ce`: **STARTED**. Compute deterministic renewed archive after finalizer functional replay passed; no disk or cloud archive writes. [Machine receipt](capture-v10/evidence/actions/029ab98489d048289b2335055be6f6ce/started.json).
+
+Maintenance `029ab98489d048289b2335055be6f6ce`: **SUCCEEDED**. Compute deterministic renewed archive after finalizer functional replay passed; no disk or cloud archive writes. [Machine receipt](capture-v10/evidence/actions/029ab98489d048289b2335055be6f6ce/terminal.json).
+
+Maintenance `0868439091b44ac18e260cae2cad4431`: **STARTED**. Verify hardened graph proposal/materializer guards and actual publication chain after independent review corrections; no authority installation. [Machine receipt](capture-v10/evidence/actions/0868439091b44ac18e260cae2cad4431/started.json).
+
+Maintenance `0868439091b44ac18e260cae2cad4431`: **SUCCEEDED**. Verify hardened graph proposal/materializer guards and actual publication chain after independent review corrections; no authority installation. [Machine receipt](capture-v10/evidence/actions/0868439091b44ac18e260cae2cad4431/terminal.json).
+
+Maintenance `f05aa854247049adadc5a52a8b4cd7e5`: **STARTED**. Build final reviewed archive and require successful actual uploader/offline predecessor validation in the same action before S3 preservation. [Machine receipt](capture-v10/evidence/actions/f05aa854247049adadc5a52a8b4cd7e5/started.json).
+
+Maintenance `f05aa854247049adadc5a52a8b4cd7e5`: **FAILED**. Build final reviewed archive and require successful actual uploader/offline predecessor validation in the same action before S3 preservation. [Machine receipt](capture-v10/evidence/actions/f05aa854247049adadc5a52a8b4cd7e5/terminal.json).
+
+Maintenance `8e1635e4c9bd4b5f88e9d98b8f1e5a60`: **STARTED**. Preflight exact reviewed two-group ten-file historical APFS compression plan; preserve all bytes, metadata, paths, private recovery copies and current worker/W/T exclusions. [Machine receipt](capture-v10/evidence/actions/8e1635e4c9bd4b5f88e9d98b8f1e5a60/started.json).
+
+Maintenance `8e1635e4c9bd4b5f88e9d98b8f1e5a60`: **SUCCEEDED**. Preflight exact reviewed two-group ten-file historical APFS compression plan; preserve all bytes, metadata, paths, private recovery copies and current worker/W/T exclusions. [Machine receipt](capture-v10/evidence/actions/8e1635e4c9bd4b5f88e9d98b8f1e5a60/terminal.json).
+
+Maintenance `4de6ffeba5504ccc867921c888381cc2`: **STARTED**. Apply exact preflight-passed historical compression plan under existing byte-preserving maintenance authorization; no deletions, native/source/gate changes or Lambda calls. [Machine receipt](capture-v10/evidence/actions/4de6ffeba5504ccc867921c888381cc2/started.json).
+
+Maintenance `4de6ffeba5504ccc867921c888381cc2`: **SUCCEEDED**. Apply exact preflight-passed historical compression plan under existing byte-preserving maintenance authorization; no deletions, native/source/gate changes or Lambda calls. [Machine receipt](capture-v10/evidence/actions/4de6ffeba5504ccc867921c888381cc2/terminal.json).
+
+Maintenance `5c5bbafcca57427fba6f4985eee8e22b`: **STARTED**. Retry unstarted deterministic archive creation after measured historical compression restored required floor-plus-margin; actual uploader/offline validation must pass before S3. [Machine receipt](capture-v10/evidence/actions/5c5bbafcca57427fba6f4985eee8e22b/started.json).
+
+Maintenance `5c5bbafcca57427fba6f4985eee8e22b`: **SUCCEEDED**. Retry unstarted deterministic archive creation after measured historical compression restored required floor-plus-margin; actual uploader/offline validation must pass before S3. [Machine receipt](capture-v10/evidence/actions/5c5bbafcca57427fba6f4985eee8e22b/terminal.json).
+
+Maintenance `494c848be8e2478cb68b9eaab2ed7ac8`: **STARTED**. Review exact five-object preservation after successful actual uploader/offline validation of final 98-member archive and transitive V9 dependency, with cost forecast. [Machine receipt](capture-v10/evidence/actions/494c848be8e2478cb68b9eaab2ed7ac8/started.json).
+
+Maintenance `494c848be8e2478cb68b9eaab2ed7ac8`: **SUCCEEDED**. Review exact five-object preservation after successful actual uploader/offline validation of final 98-member archive and transitive V9 dependency, with cost forecast. [Machine receipt](capture-v10/evidence/actions/494c848be8e2478cb68b9eaab2ed7ac8/terminal.json).
+
+Maintenance `bdb6d01cc3c04bf2868ca815a34ec61f`: **STARTED**. Preserve exactly five root-reviewed V10 evidence objects on S3 with conditional creation and complete GET/hash readback; no Lambda invocation or deployment. [Machine receipt](capture-v10/evidence/actions/bdb6d01cc3c04bf2868ca815a34ec61f/started.json).
+
+Maintenance `bdb6d01cc3c04bf2868ca815a34ec61f`: **SUCCEEDED**. Preserve exactly five root-reviewed V10 evidence objects on S3 with conditional creation and complete GET/hash readback; no Lambda invocation or deployment. [Machine receipt](capture-v10/evidence/actions/bdb6d01cc3c04bf2868ca815a34ec61f/terminal.json).
+
+Maintenance `40a5a659e0584bd5a92afdf7dbd70872`: **STARTED**. Finalize immutable V10 remote closure from five actual complete S3 GET/hash/version readbacks and offline replayed predecessor source archive; no network or qualification admission. [Machine receipt](capture-v10/evidence/actions/40a5a659e0584bd5a92afdf7dbd70872/started.json).
+
+Maintenance `40a5a659e0584bd5a92afdf7dbd70872`: **SUCCEEDED**. Finalize immutable V10 remote closure from five actual complete S3 GET/hash/version readbacks and offline replayed predecessor source archive; no network or qualification admission. [Machine receipt](capture-v10/evidence/actions/40a5a659e0584bd5a92afdf7dbd70872/terminal.json).
+
+Maintenance `c2ab01d359a1447a9a70a37936c998c1`: **STARTED**. Validate actual V10 full-GET closure with exact source/publication/cap refs before writing any qualification envelope. [Machine receipt](capture-v10/evidence/actions/c2ab01d359a1447a9a70a37936c998c1/started.json).
+
+Maintenance `c2ab01d359a1447a9a70a37936c998c1`: **FAILED**. Validate actual V10 full-GET closure with exact source/publication/cap refs before writing any qualification envelope. [Machine receipt](capture-v10/evidence/actions/c2ab01d359a1447a9a70a37936c998c1/terminal.json).
+
+Maintenance `7ffc490883374eceadac91297ea90cfd`: **STARTED**. Create six explicitly unapproved Q-only qualification bridge/cap proposals from actual frozen source, publication and five-object full-GET closure evidence. [Machine receipt](capture-v10/evidence/actions/7ffc490883374eceadac91297ea90cfd/started.json).
+
+Maintenance `7ffc490883374eceadac91297ea90cfd`: **SUCCEEDED**. Create six explicitly unapproved Q-only qualification bridge/cap proposals from actual frozen source, publication and five-object full-GET closure evidence. [Machine receipt](capture-v10/evidence/actions/7ffc490883374eceadac91297ea90cfd/terminal.json).
+
+Maintenance `edfc80e44df44ba99b4f1f9a33f8b15b`: **STARTED**. Update only the existing controlled-fault study section and fixed-size current journal panel with verified V10 archive closure, preservation, and historical headroom receipts; preserve all other study and journal bytes. [Machine receipt](capture-v10/evidence/actions/edfc80e44df44ba99b4f1f9a33f8b15b/started.json).
+
+Maintenance `edfc80e44df44ba99b4f1f9a33f8b15b`: **FAILED**. Update only the existing controlled-fault study section and fixed-size current journal panel with verified V10 archive closure, preservation, and historical headroom receipts; preserve all other study and journal bytes. [Machine receipt](capture-v10/evidence/actions/edfc80e44df44ba99b4f1f9a33f8b15b/terminal.json).
+
+Maintenance `395f7956ea394fb5985d29aca7756ff5`: **STARTED**. Update only the existing controlled-fault study section and fixed-size current journal panel with verified V10 archive closure, preservation, and historical headroom receipts; preserve all other study and journal bytes. [Machine receipt](capture-v10/evidence/actions/395f7956ea394fb5985d29aca7756ff5/started.json).
+
+Maintenance `395f7956ea394fb5985d29aca7756ff5`: **SUCCEEDED**. Update only the existing controlled-fault study section and fixed-size current journal panel with verified V10 archive closure, preservation, and historical headroom receipts; preserve all other study and journal bytes. [Machine receipt](capture-v10/evidence/actions/395f7956ea394fb5985d29aca7756ff5/terminal.json).
+
+Maintenance `df840317469f41768c907d1dd555a695`: **STARTED**. Root review exact six actual-evidence qualification proposals, unchanged approved budget scope, and source/native identities before Q-only validator-ready materialization. [Machine receipt](capture-v10/evidence/actions/df840317469f41768c907d1dd555a695/started.json).
+
+Maintenance `df840317469f41768c907d1dd555a695`: **SUCCEEDED**. Root review exact six actual-evidence qualification proposals, unchanged approved budget scope, and source/native identities before Q-only validator-ready materialization. [Machine receipt](capture-v10/evidence/actions/df840317469f41768c907d1dd555a695/terminal.json).
+
+Maintenance `bac695fbe434499c8418f56ef23a0100`: **STARTED**. Materialize root-decision-bound bridge/cap documents into a separate Q-ready pack only; do not install activation or admit queries. [Machine receipt](capture-v10/evidence/actions/bac695fbe434499c8418f56ef23a0100/started.json).
+
+Maintenance `bac695fbe434499c8418f56ef23a0100`: **FAILED**. Materialize root-decision-bound bridge/cap documents into a separate Q-ready pack only; do not install activation or admit queries. [Machine receipt](capture-v10/evidence/actions/bac695fbe434499c8418f56ef23a0100/terminal.json).
+
+Maintenance `16ef413582e24f5fbe9248879c28a1af`: **STARTED**. Commit and normally push only verified source-archive journal/study updates; leave all unrelated work and unadmitted prototypes outside the checkpoint. [Machine receipt](capture-v10/evidence/actions/16ef413582e24f5fbe9248879c28a1af/started.json).
