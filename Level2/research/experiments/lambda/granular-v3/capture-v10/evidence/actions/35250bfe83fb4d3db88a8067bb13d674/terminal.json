@@ -1,0 +1,29 @@
+{
+  "action_id": "35250bfe83fb4d3db88a8067bb13d674",
+  "argv": [
+    "python3",
+    "-B",
+    "Q/update_study_worked_examples_v1.py"
+  ],
+  "completed_utc_ns": 1794098627928462000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 26672209,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/record_maintenance_v1.py",
+      "sha256": "4c0c06ebcb96a1e39bd1736490a889f7f8a8d9ae7e13004dc2bdc0abeefe074d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/update_study_worked_examples_v1.py",
+      "sha256": "ec6c680cc68f83884537dd0b88bf41c940e4a05960aa38cd53149b5391777f70"
+    }
+  ],
+  "operation": "maintenance-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1794098627901118000,
+  "status": "SUCCEEDED",
+  "why": "Refresh the engineering study sheet with source-bound transfer, SQL join and Parquet codec examples and correct the stale NumPy archive status"
+}

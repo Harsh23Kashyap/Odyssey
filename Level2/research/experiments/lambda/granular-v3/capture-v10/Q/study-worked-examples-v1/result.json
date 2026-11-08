@@ -1,0 +1,28 @@
+{
+  "status": "STUDY_GUIDE_UPDATED",
+  "guide": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html",
+  "prior_sha256": "a79165f801291313d6fae06b8bf04422f096b4c5428f9db16b8cc9496b135477",
+  "new_sha256": "151ae654dcbdceaa6f98d8787d0cfcafe96cf2d18b9edd8251dbccfbce3251b1",
+  "references": [
+    {
+      "path": "Q/parquet-codec-example-v1/root-page-review-v1.json",
+      "sha256": "ef32e08cd030e7c6bb8882a0e53be61d7736b4b0294c2d48fa7de1823f46efb9"
+    },
+    {
+      "path": "Q/calibration-invocation-brief-v1/current-generation-query-brief.json",
+      "sha256": "070a52843ab3b37aca659822a820bcb6574490f8da04257bc6674f3f5422511a"
+    },
+    {
+      "path": "Q/calibration-invocation-brief-v1/transfer-only-brief-v2.json",
+      "sha256": "33c1445b84c188912c2a0ea4b709f6cb8067bbf976afd57863bcfbe2a4f81af3"
+    },
+    {
+      "path": "evidence/actions/0058bb7b1b114f959d235f17f4c0c0b0/terminal.json",
+      "sha256": "e2221c4b0f806c31681a59f2ef0b868f53bb7ceabe95eab32376973a45501c06"
+    },
+    {
+      "path": "evidence/actions/f4b8ed730a3746ffb64f144375462710/terminal.json",
+      "sha256": "cd47fb1327f67a171c2308d743ffaa5aa93bc928cd136d3172c522cd086c88f1"
+    }
+  ]
+}

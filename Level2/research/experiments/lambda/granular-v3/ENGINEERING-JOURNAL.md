@@ -612668,3 +612668,11 @@ Only four S3 GETs totaling 8,983,248 bytes were used across the initial and fina
 Maintenance `0058bb7b1b114f959d235f17f4c0c0b0`: **SUCCEEDED**. Independently verify retrieved chunk hashes and exact Parquet page event bindings, then publish a source-precise codec and value-decoding example in the canonical journal [Machine receipt](capture-v10/evidence/actions/0058bb7b1b114f959d235f17f4c0c0b0/terminal.json).
 
 Maintenance `e3a5c972932a4462b13a75e577d4c801`: **STARTED**. Checkpoint independently verified invocation, join and Parquet page evidence with source references, excluding raw trace payloads [Machine receipt](capture-v10/evidence/actions/e3a5c972932a4462b13a75e577d4c801/started.json).
+
+Maintenance `e3a5c972932a4462b13a75e577d4c801`: **SUCCEEDED**. Checkpoint independently verified invocation, join and Parquet page evidence with source references, excluding raw trace payloads [Machine receipt](capture-v10/evidence/actions/e3a5c972932a4462b13a75e577d4c801/terminal.json).
+
+Maintenance `35250bfe83fb4d3db88a8067bb13d674`: **STARTED**. Refresh the engineering study sheet with source-bound transfer, SQL join and Parquet codec examples and correct the stale NumPy archive status [Machine receipt](capture-v10/evidence/actions/35250bfe83fb4d3db88a8067bb13d674/started.json).
+
+Maintenance `35250bfe83fb4d3db88a8067bb13d674`: **SUCCEEDED**. Refresh the engineering study sheet with source-bound transfer, SQL join and Parquet codec examples and correct the stale NumPy archive status [Machine receipt](capture-v10/evidence/actions/35250bfe83fb4d3db88a8067bb13d674/terminal.json).
+
+Maintenance `abc381d63e0f4921a7cddb31da3d7868`: **STARTED**. Push the refreshed engineering study checkpoint and its exact update references on the approved research branch [Machine receipt](capture-v10/evidence/actions/abc381d63e0f4921a7cddb31da3d7868/started.json).
