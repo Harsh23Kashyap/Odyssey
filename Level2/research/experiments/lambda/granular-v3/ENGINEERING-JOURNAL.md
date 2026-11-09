@@ -633075,3 +633075,8 @@ Action 11903f617fe949818d1a19efe97cabae completed successfully after full ordina
 ### Normal stress revalidation 20261109
 
 Action 4ab5b972f2c54c3586828f11d15ba19e succeeded: CAPTURE_COMPLETE, zero new attempts, 14 completed cells, two exhausted cells and CLOSED archive-audit closure. Exhaustion remains visible and is interpreted through pinned accounting; no extra stress calls or cap changes occurred. Calibration --limit 1 was started through the ordinary entrypoint afterward. [Terminal](capture-v10/evidence/actions/4ab5b972f2c54c3586828f11d15ba19e/terminal.json).
+
+
+### Calibration revalidated and bounded overhead resumed 20261109
+
+Normal calibration action 3f46cadd94ff4a26ba7748941acba29a succeeded with CAPTURE_COMPLETE, zero new attempts, 47 completed cells, one exhausted cell and CLOSED archive-audit closure. The original exhausted attempt accounting remains unchanged. Next command, from capture-v10 using the pinned controller Python, is python/campaign.py overhead --limit 500; the ordinary action receipt records start and outcome. This is a batching limit, not a resource or attempt-cap amendment. The normal entrypoint still enforces launch/deployment/readiness checks and per-cell/shared/global limits. Calibration/fault platform refresh and operator mapping remain required before final qualification; they are deferred until overhead capture closes to avoid repeated long campaign-global scans while the block remains partial. No scientific admission gate is waived.
