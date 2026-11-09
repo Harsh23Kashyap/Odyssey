@@ -1,0 +1,56 @@
+{
+  "finished_utc": "2026-11-09T18:37:01.790335+00:00",
+  "status": "READ_ONLY_AUDIT_COMPLETE",
+  "gates": {
+    "readiness": {
+      "status": "VALIDATED_CURRENT_RECEIPT"
+    },
+    "platform-readiness": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "stress": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "platform-stress": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "calibration": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "platform-calibration": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "overhead": {
+      "status": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:overhead"
+    },
+    "platform-overhead": {
+      "status": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:platform-overhead"
+    },
+    "faults": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py"
+    },
+    "platform-faults": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py"
+    },
+    "operator-mapping": {
+      "status": "NOT_CURRENT",
+      "reason": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "qualification": {
+      "status": "NOT_CURRENT",
+      "reason": "REQUIRED_GATE_MISSING:qualification"
+    }
+  },
+  "reserve_access": false,
+  "source_gate_budget_mutation": false,
+  "query_dispatched": false
+}

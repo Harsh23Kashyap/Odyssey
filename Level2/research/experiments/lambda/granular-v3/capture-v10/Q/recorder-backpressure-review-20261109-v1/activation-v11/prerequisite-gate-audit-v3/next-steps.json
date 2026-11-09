@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-09T18:38:09.935997+00:00",
+  "basis_ref": {
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/prerequisite-gate-audit-v3/result.json",
+    "sha256": "00d5460500bfffeef4ce29eecda373c30488f5a175444d94c96ef0b2bf86df3c"
+  },
+  "planned_not_executed": true,
+  "steps": [
+    "After the active overhead action is terminal, inspect its terminal receipt and reconcile any pending attempt before another dispatch.",
+    "Finish overhead through normal budget-guarded commands.",
+    "Refresh platform-readiness, stress/calibration and their applicable platform evidence through normal entrypoints, preserving historical failure accounting.",
+    "Refresh faults/platform-faults and operator-mapping; do not issue extra fault invocations without the ordinary accounting and budget checks.",
+    "Run qualification with the already validated native-generation T role manifest; do not retag roles to the controller source identity."
+  ],
+  "reserve_access": false
+}
