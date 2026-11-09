@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-11-09T17:02:52.765234+00:00",
+  "purpose": "Preserve and fully GET/hash verify source/native package and member manifest; no query",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "query_invoked": false
+}

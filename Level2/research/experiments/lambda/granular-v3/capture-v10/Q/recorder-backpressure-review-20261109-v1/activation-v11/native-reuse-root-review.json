@@ -1,0 +1,23 @@
+{
+  "build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "fe277415a986f21654e1cb58219a60e24584df9692a6fcc3b59f360705f7ac57"
+  },
+  "campaign_admission": false,
+  "publisher_ref": {
+    "bytes": 4488,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/publish_verified_native_reuse.py",
+    "sha256": "ce5c8ac60a79af867ab35ad1e486fb5633532bf41e512b3f4354efb5824972a2"
+  },
+  "query_invoked": false,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T17:04:51.862545+00:00",
+  "scope": "Run strict source validation, exact canonical aliases, all five native hashes, fresh local gates and full-GET package proof before publishing a build evidence gate. No native build, source mutation, deployment, index change or query.",
+  "source_freeze_ref": {
+    "bytes": 15148868,
+    "path": "evidence/source/freeze.json",
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "status": "ROOT_REVIEWED_VERIFIED_NATIVE_REUSE_EVIDENCE_PUBLICATION"
+}

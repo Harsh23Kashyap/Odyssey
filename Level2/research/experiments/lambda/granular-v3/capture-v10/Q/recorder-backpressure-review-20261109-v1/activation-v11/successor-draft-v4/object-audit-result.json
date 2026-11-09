@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "finished_utc": "2026-11-09T16:52:05.799148+00:00",
+  "new_objects_archived": [
+    "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+  ],
+  "query_invoked": false,
+  "same_source_row_map_as_v3": true,
+  "scope": "Local successor source object closure only, not native dependency or remote full campaign closure",
+  "source_installation": false,
+  "source_rows": 46015,
+  "status": "PASS",
+  "unique_objects": 21273,
+  "v3_audit_ref": {
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/object-audit-result.json",
+    "sha256": "81fe69e73a78bf342d103ebc6090b33d0985004cbaeab99d91c7e98bd5353306"
+  },
+  "verified_bytes": 793824099
+}

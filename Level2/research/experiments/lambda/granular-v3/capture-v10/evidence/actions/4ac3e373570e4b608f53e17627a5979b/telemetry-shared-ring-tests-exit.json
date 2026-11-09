@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "crates/telemetry-shared-ring/Cargo.toml"
+  ],
+  "completed_utc_ns": 1794243559118974000,
+  "exit_code": 0,
+  "stderr_sha256": "5c6a03f3dcadfd7c4d5579665efbc877a55b37882226430a15ba28f8a990f566",
+  "stdout_sha256": "679410520eb175016dcbaadb5b06d77a852c2cbbb749e64199ac9f6f95a8a5cd"
+}

@@ -1,0 +1,18 @@
+{
+  "archive_ref": {
+    "bytes": 2776296,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/metadata-delta.tar.gz",
+    "sha256": "4915b0c173687394470d899c61b3d8f3448e8bca79af19125ceb273a1504cd5a"
+  },
+  "finished_utc": "2026-11-09T17:11:56.244504+00:00",
+  "manifest_ref": {
+    "bytes": 3414,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/members.json",
+    "sha256": "0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55"
+  },
+  "members_verified": 14,
+  "native_artifacts": 0,
+  "query_invoked": false,
+  "source_entries": 46015,
+  "status": "FINAL_METADATA_DELTA_LOCALLY_HASH_VERIFIED"
+}

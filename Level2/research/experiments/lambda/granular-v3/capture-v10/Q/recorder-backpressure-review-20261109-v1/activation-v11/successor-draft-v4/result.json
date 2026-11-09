@@ -1,0 +1,17 @@
+{
+  "build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/build-candidate.json",
+    "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+  },
+  "canonical_metadata_promotion_pending": true,
+  "finished_utc": "2026-11-09T17:10:10.770817+00:00",
+  "freeze_candidate_ref": {
+    "bytes": 15148868,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/freeze-candidate.json",
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "query_invoked": false,
+  "source_row_maps_identical": true,
+  "status": "NORMAL_FREEZE_ORDER_BOUND_METADATA_ONLY"
+}

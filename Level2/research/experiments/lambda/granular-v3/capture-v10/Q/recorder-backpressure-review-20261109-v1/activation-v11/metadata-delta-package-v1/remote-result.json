@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_NATIVE_PACKAGE_S3_FULL_GET_VERIFIED",
+  "finished_utc": "2026-11-09T17:12:42.665085+00:00",
+  "objects": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55/members.json",
+      "version_id": null,
+      "etag": "\"cfd5c863374f69bc0e342c531d202135\"",
+      "bytes": 3414,
+      "sha256": "0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55",
+      "verification": "FULL_GET_SHA256",
+      "local_ref": {
+        "bytes": 3414,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/members.json",
+        "sha256": "0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55"
+      }
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/4915b0c173687394470d899c61b3d8f3448e8bca79af19125ceb273a1504cd5a/metadata-delta.tar.gz",
+      "version_id": null,
+      "etag": "\"40268befc1aa6db2b08bdbabe844f5ee\"",
+      "bytes": 2776296,
+      "sha256": "4915b0c173687394470d899c61b3d8f3448e8bca79af19125ceb273a1504cd5a",
+      "verification": "FULL_GET_SHA256",
+      "local_ref": {
+        "bytes": 2776296,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/metadata-delta.tar.gz",
+        "sha256": "4915b0c173687394470d899c61b3d8f3448e8bca79af19125ceb273a1504cd5a"
+      }
+    }
+  ],
+  "source_entries": 46015,
+  "archive_members": 14,
+  "native_artifacts": 0,
+  "query_invoked": false,
+  "reserve_access": false,
+  "campaign_admission": false
+}

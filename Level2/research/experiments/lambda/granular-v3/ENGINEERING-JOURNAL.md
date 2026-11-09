@@ -632788,3 +632788,40 @@ Strict native-source transition, active runtime bridge and effective campaign co
 ### Full Python pass; native-test reuse refusal and fresh validation
 
 Normal verification action `b57fdbbe6c7d45819a4224b0a71f2861` passed all 890 Python methods in 51.813 seconds, then failed native-test reuse with `NON_CONTROLLER_SOURCE_DIFF:config/model-protocol.json`. This is not a passed overall verification gate. The older proof allowlist was not relaxed. A fresh normal local verification is running: `CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 /Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py verify-local` from capture-v10. Debug info is disabled only for the fresh dev/test build to bound disk usage; the pinned release worker has not been rebuilt or changed. Cargo/rustc both report 1.96.0. Start time and exact command are retained in normal action receipts; environment overrides are also recorded in `graph-emission-v3/local-validation-recovery.json`. No Lambda invocation occurred.
+
+
+### Branch backup and fresh native verification checkpoint
+
+Commit `9a1edfddc` was successfully pushed to `origin/codex/lambda-granular-v3-r10` (remote advanced from `4bfc55c2a`). It contains the controller recovery, installed source changes, frozen fixture, source graph and local evidence; validation is explicitly pending. Normal fresh verification action `4ac3e373570e4b608f53e17627a5979b` again passed all 890 Python methods in 52.036 seconds. Its Rust suite is now compiling the pinned vendored dependencies; the live process is being monitored. At this checkpoint the build target is 755 MiB and local free space is 59 GiB. No new Lambda query was invoked. The native reuse refusal remains visible as a separate failed action, not overwritten.
+
+
+### Fresh local validation and normal freeze completed
+
+Normal fresh verification `4ac3e373570e4b608f53e17627a5979b` completed successfully as `VERIFIED_LOCAL_ONLY`: all 890 Python tests, the offline locked Rust workspace suite, and the three isolated fixed-heap/shared-ring/recorder crate suites returned exit 0. The fresh dev/test debug-info overrides do not alter the pinned x86 release worker. The original failed reuse action remains preserved. Normal freeze-source then completed successfully as `199cc2cfdf0947a18f8f7229adc0f938`, status `ACTUAL_SOURCE_BYTES_FROZEN`, no pending approvals. Native test summaries are preserved in `capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/fresh-local-validation-summary.json`.
+
+A complete source/native byte package is now being built and independently streamed back through SHA-256 verification before remote preservation. It contains all successor source objects and the five unchanged native artifacts, rather than relying on mutable files or a parent archive alone. The original failed overhead attempt remains excluded and all 108 attempts stay charged. Its explicit engineering review receipt is drafted but not published; normal admission remains pending.
+
+
+### Complete successor source/native archive and live S3 preservation
+
+The complete local package finished at 2026-11-09T17:02:02Z: 21,280 archive members representing all 46,015 source entries, unique source objects, canonical freeze/build metadata and five exact unchanged native artifacts. Every member was streamed back and SHA-256 verified. Original member bytes total 945,282,612; compressed archive is 346,830,295 bytes with SHA-256 `ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b`. Manifest SHA-256 `aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74`. This is source/native byte closure, not full campaign evidence closure.
+
+AWS STS currently confirmed account 356764711652/user harsh. The S3 preservation command is live: pinned controller Python executes the preserved `closed-source-package-v1/executed_preservation.py`. It uploads only the manifest and archive under content-addressed `source-closure-v11` keys, with at most two concurrent multipart workers, then fully GET/hash verifies each object with version identity when available. STARTED/progress/result files remain in that directory. No Lambda queries are part of this operation; remote durability remains pending until its terminal result.
+
+
+### Remote archive HEAD and study-guide checkpoint
+
+The same live preservation process continues (no restart). A separate HEAD confirms the source/native archive exists on S3 at 346,830,295 bytes with expected SHA-256 metadata `ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b`. Full-GET verification remains pending and HEAD metadata is not substituted for it. A diagnostic multipart-list request was denied (`s3:ListBucketMultipartUploads`); no new permission was requested and the active upload/readback was left undisturbed. The manifest already has a successful full-GET proof.
+
+The study guide now includes `recorder-recovery-local-validation-20261109`, describing the incomplete trace, preserved charges, exact review semantics, all 890 Python and fresh Rust passes, source archive and remaining campaign work. HTML was parsed after the edit; no visual rendering check is claimed. The new Q-only native-reuse evidence publisher is awaiting independent read-only review and the remote terminal result before execution. It will not compile, mutate source, deploy, change an index or invoke a query.
+
+
+### Metadata byte-order mismatch and publisher review corrections
+
+Normal freeze-source writes the same source-row map in Path order, while the Q draft sorted path strings. These orders differ for several file/directory stems. Actual normal freeze SHA-256 is `b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5`, not draft `a916c742`. The row maps and all source/native bytes are identical, but byte identities are not interchangeable. The prior provisional build/bridge therefore could not be treated as admitted after the normal freeze.
+
+Metadata-only v4 rekeys the native-preserving build to the actual normal freeze; new build SHA `ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c`. Current never-admitted v11 source/bridge/cap selectors were explicitly superseded, with exact earlier bytes retained under `graph-emission-v4/superseded/`; original historical v10 records were untouched. Strict source, active bridge and effective configuration passed again at 17:11:12Z. Normal verify-local and freeze-source gates remain current; build/forecast/inputs/input-heads/deploy are not yet current. No source changes or test rerun were needed for this metadata-only ordering repair.
+
+The complete base archive contains the actual normal freeze plus a provisional build. A separate 14-member final metadata delta overrides only the build and retains current selector evidence. It is 2,776,296 compressed bytes, SHA `4915b0c173687394470d899c61b3d8f3448e8bca79af19125ceb273a1504cd5a`, and both delta objects passed full S3 GET/hash verification. Base source/native readback remains live.
+
+Independent publisher review identified missing exact native-map and remote location/count bindings. The unexecuted v1 publisher is retained. Candidate v2 binds native artifacts to gate/build identity and member inventory, validates bucket and content-addressed keys, explicit version/ETag shape, package counts and final delta overrides, and rejects optimized assertion execution. A second independent review is pending. The old root review is not reused for v2. The large readback process was confirmed receiving data (nettop snapshot 142,076,203 bytes in, 353,923,610 bytes out); no restart occurred.

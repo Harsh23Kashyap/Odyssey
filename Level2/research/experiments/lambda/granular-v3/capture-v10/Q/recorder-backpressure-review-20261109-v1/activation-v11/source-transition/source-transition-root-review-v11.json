@@ -4,7 +4,7 @@
   "candidate_ref": {
     "bytes": 24157,
     "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json",
-    "sha256": "abecd233a548c2fd8aa26a4bd8f067fa3c9382b4b01d7c84538e9dcd7c12eab5"
+    "sha256": "b4fc96997b37c5997c9cf6fa4ce3f6cd0a41f80fa6065a6c653a074e3a8258ee"
   },
   "controller_source_parent": {
     "build_manifest_ref": {
@@ -19,7 +19,7 @@
     }
   },
   "deployment_authorized": false,
-  "full_installed_test_suite_passed": false,
+  "full_installed_test_suite_passed": true,
   "immutable_controller_source_parent_snapshots": {
     "build_manifest_ref": {
       "bytes": 12278,
@@ -164,8 +164,9 @@
       "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
     }
   ],
+  "normal_local_verification_action": "4ac3e373570e4b608f53e17627a5979b",
   "reviewed_by": "root",
-  "reviewed_utc": "2026-11-09T16:52:57.918871+00:00",
+  "reviewed_utc": "2026-11-09T17:10:34.177424+00:00",
   "runtime_parent": {
     "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
     "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
@@ -183,8 +184,8 @@
   },
   "source_object_closure_review_ref": {
     "bytes": 817,
-    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v3/source-object-closure-review.json",
-    "sha256": "e5c9a1c4dca8a1d9ec7a689fe7b358bafefb9c1a955c0ea5229069364fa51cb6"
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/source-object-closure-review.json",
+    "sha256": "53cddc13935b31c51e7fd2940cfc968d1406ec8fd1d11c5c60dc859ec96e59b5"
   },
   "source_patch_map": {
     "python/application_timing.py": {
@@ -514,12 +515,12 @@
   "status": "ROOT_REVIEWED_NATIVE_READINESS_SOURCE_TRANSITION_V3",
   "successor_build_ref": {
     "bytes": 12278,
-    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/build-candidate.json",
-    "sha256": "fe277415a986f21654e1cb58219a60e24584df9692a6fcc3b59f360705f7ac57"
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/build-candidate.json",
+    "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
   },
   "successor_freeze_ref": {
     "bytes": 15148868,
-    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/freeze-candidate.json",
-    "sha256": "a916c74232a8dc31846fd920513653eefcc94e79d0a44c11bc0fd625f09a2f6a"
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/freeze-candidate.json",
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
   }
 }

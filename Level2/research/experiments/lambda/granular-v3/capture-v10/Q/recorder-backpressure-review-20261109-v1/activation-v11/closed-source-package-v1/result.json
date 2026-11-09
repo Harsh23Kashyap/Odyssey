@@ -1,0 +1,20 @@
+{
+  "archive_ref": {
+    "bytes": 346830295,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/source-native.tar.gz",
+    "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b"
+  },
+  "finished_utc": "2026-11-09T17:02:02.329177+00:00",
+  "manifest_ref": {
+    "bytes": 4450126,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/members.json",
+    "sha256": "aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74"
+  },
+  "members_verified": 21280,
+  "native_artifacts": 5,
+  "query_invoked": false,
+  "reserve_access": false,
+  "source_entries": 46015,
+  "status": "COMPLETE_LOCAL_SOURCE_NATIVE_PACKAGE_HASH_VERIFIED_NOT_REMOTE_DURABLE",
+  "uncompressed_bytes": 945282612
+}

@@ -1,0 +1,73 @@
+{
+  "base_member_overrides": [
+    "evidence/build/manifest.json"
+  ],
+  "base_package_result_ref": {
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/result.json",
+    "sha256": "4511db6314f331372697292cb2e5203ac8ad1353b6f644fd276b82abecb4cc82"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "members": {
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json": {
+      "bytes": 3872,
+      "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json": {
+      "bytes": 12525,
+      "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json": {
+      "bytes": 3648,
+      "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json": {
+      "bytes": 3787,
+      "sha256": "5f88a773630d7a4ea08dbccec1771378b65ecd9290df18effd9634da37afe05a"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json": {
+      "bytes": 10119,
+      "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json": {
+      "bytes": 4130,
+      "sha256": "9ecc421ee5be52e0b8cf57788041b87f1b42ce8d73c00f6b61b61142f7249a32"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/result.json": {
+      "bytes": 2797,
+      "sha256": "67d7ee409e65b927038cb7f86aa8761de0e4e2cb643fca4268d6acdb6ae0f21e"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/verification-result.json": {
+      "bytes": 37430,
+      "sha256": "9a5df379d90246c8b409bca08476e7ce25330c519c383df821639d1fea0a2066"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json": {
+      "bytes": 30441,
+      "sha256": "93174b3d43ff80beda18bf8e9788f45b12aaf1c12a418e47193920c995222a35"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json": {
+      "bytes": 24157,
+      "sha256": "b4fc96997b37c5997c9cf6fa4ce3f6cd0a41f80fa6065a6c653a074e3a8258ee"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json": {
+      "bytes": 20866,
+      "sha256": "1bcf61319918323edd094a90d87093e44efa9ef4f836d622b6a706fad8d966b9"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/result.json": {
+      "bytes": 720,
+      "sha256": "2cc63e8c26cdb65686966243ed25a84ff373fc7ada295483940aa2aeb28f4308"
+    },
+    "evidence/build/manifest.json": {
+      "bytes": 12278,
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+    },
+    "evidence/source/freeze.json": {
+      "bytes": 15148868,
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    }
+  },
+  "native_artifacts": {},
+  "query_invoked": false,
+  "schema": "source-native-metadata-delta-v1",
+  "source_bytes_changed": false,
+  "source_entries": 46015
+}

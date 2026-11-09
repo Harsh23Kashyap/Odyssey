@@ -1,0 +1,79 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 12525,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+    "sha256": "00013aec7c7b8a7bc38cb1679aec55fb47a20b5fcd5a8000f4b39d12cf9f320a"
+  },
+  "controller_patch_paths": [
+    "python/application_timing.py",
+    "python/auxiliary_roles.py",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/current-stress-policy-v2.json",
+    "python/current_generation_archive_auditor.py",
+    "python/current_native_qualification_transition.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fault_capture_binding_producer_v3.py",
+    "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+    "python/platform_logs.py",
+    "python/readiness_budget_epoch_admission.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "python/runtime99_readiness_continuity.py",
+    "python/t_witness.py",
+    "tests/fixtures/recorder-capacity-loss-v1.json",
+    "tests/test_accounting_source_pins.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py",
+    "tests/test_controller_current_generation_auditor.py",
+    "tests/test_expected_failure_qualification_integration.py",
+    "tests/test_fault_capture_binding_producer_v3.py",
+    "tests/test_model_source_pin.py",
+    "tests/test_operations.py",
+    "tests/test_platform_scope.py",
+    "tests/test_qualification_stress_alias.py",
+    "tests/test_readiness_budget_epoch_admission.py",
+    "tests/test_readiness_budget_epoch_policy.py",
+    "tests/test_recorder_capacity_review.py",
+    "tests/test_runtime99_controller_bridge.py",
+    "tests/test_supplemental_archive_index.py"
+  ],
+  "deployment_authorized": false,
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T16:52:57.918871+00:00",
+  "runtime_continuity_result_ref": {
+    "bytes": 59716,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+    "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+  },
+  "schema": "runtime99-controller-bridge-root-review-v3",
+  "scientific_qualification_reuse": false,
+  "source_transition_candidate_ref": {
+    "bytes": 24157,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json",
+    "sha256": "abecd233a548c2fd8aa26a4bd8f067fa3c9382b4b01d7c84538e9dcd7c12eab5"
+  },
+  "source_transition_review_ref": {
+    "bytes": 20793,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json",
+    "sha256": "312a8612bc311960617c2a3db5f057f04f9305b2f676d512df29c40cacd9fe33"
+  },
+  "status": "ROOT_REVIEWED_RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_V3",
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/build-candidate.json",
+    "sha256": "fe277415a986f21654e1cb58219a60e24584df9692a6fcc3b59f360705f7ac57"
+  },
+  "successor_freeze_ref": {
+    "bytes": 15148868,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/freeze-candidate.json",
+    "sha256": "a916c74232a8dc31846fd920513653eefcc94e79d0a44c11bc0fd625f09a2f6a"
+  }
+}

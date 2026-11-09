@@ -3,12 +3,12 @@
   "candidate_ref": {
     "bytes": 10119,
     "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json",
-    "sha256": "1694ad148cb707c676c6883a72d478bedcc58effd2abd02af3de1a4fdad218e1"
+    "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
   },
   "deployment_authorized": false,
   "dispatch_refunds": false,
   "issued_by": "root",
-  "issued_utc": "2026-11-09T16:52:57.918871+00:00",
+  "issued_utc": "2026-11-09T17:10:34.177424+00:00",
   "issuer_input_manifest_ref": {
     "bytes": 36969,
     "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
@@ -49,23 +49,23 @@
   "root_review_ref": {
     "bytes": 4130,
     "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json",
-    "sha256": "230f64e55ceee7409b606365e23072da71eb57ed40b4c8377a4fd98cfee389f0"
+    "sha256": "9ecc421ee5be52e0b8cf57788041b87f1b42ce8d73c00f6b61b61142f7249a32"
   },
   "runtime99_bridge_refs": {
     "activation_ref": {
       "bytes": 3872,
       "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
-      "sha256": "4b342b2dd001521cffc6769d60df3cf66a97bf983d3c16e48991ee10f4ff820e"
+      "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
     },
     "candidate_ref": {
       "bytes": 12525,
       "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
-      "sha256": "00013aec7c7b8a7bc38cb1679aec55fb47a20b5fcd5a8000f4b39d12cf9f320a"
+      "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
     },
     "root_review_ref": {
       "bytes": 3648,
       "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
-      "sha256": "49c50a8dfc49e69c4898b175d36e149b15cba36ac1a662ecff4cf0fe1cde77c9"
+      "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
     }
   },
   "runtime_continuity_result_ref": {
@@ -76,14 +76,14 @@
   "schema": "readiness-cell-cap-extension-three-cell-activation-v6",
   "scope_sha256": "cdab929a9a6bae442dc2810c43e08a5de0d6de640b1f97d91a1e75c46943037b",
   "source_package_closure_ref": {
-    "bytes": 449,
-    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/object-audit-result.json",
-    "sha256": "81fe69e73a78bf342d103ebc6090b33d0985004cbaeab99d91c7e98bd5353306"
+    "bytes": 709,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/object-audit-result.json",
+    "sha256": "d46181b7a0776673a53048bec0542538684148c40fd0374f5fc48926dd3c4be7"
   },
   "source_package_closure_review_ref": {
     "bytes": 817,
-    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v3/source-object-closure-review.json",
-    "sha256": "e5c9a1c4dca8a1d9ec7a689fe7b358bafefb9c1a955c0ea5229069364fa51cb6"
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/source-object-closure-review.json",
+    "sha256": "53cddc13935b31c51e7fd2940cfc968d1406ec8fd1d11c5c60dc859ec96e59b5"
   },
   "status": "ACTIVE_FOR_THREE_CELL_CAP_EXTENSION_V6"
 }

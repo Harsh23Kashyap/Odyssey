@@ -1,0 +1,13 @@
+{
+  "status": "INDEPENDENT_REVIEW_FOUND_BLOCKERS_NOT_PUBLICATION_APPROVAL",
+  "reviewed_by": "recorder_timeout_review",
+  "review_observed_utc": "2026-11-09T17:08:26Z",
+  "root_recorded_utc": "2026-11-09T17:13:59.354617+00:00",
+  "findings": [
+    "Publisher must bind exact native map to strict gate/build identities and member inventory",
+    "Publisher must bind remote proof bucket/key/counts/identity fields"
+  ],
+  "publisher_executed": false,
+  "resolved_by_candidate": "publish_verified_native_reuse_v2.py",
+  "second_review": "PENDING"
+}
