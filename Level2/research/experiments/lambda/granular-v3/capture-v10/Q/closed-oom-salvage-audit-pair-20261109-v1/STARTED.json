@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T23:37:47.832177+00:00",
+  "operation": "Hash every local object in two immutable completed OOM salvage indexes",
+  "query_invoked": false,
+  "reserve_access": false
+}

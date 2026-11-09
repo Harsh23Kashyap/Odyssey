@@ -1,0 +1,2469 @@
+{
+  "archive_complete": false,
+  "artifacts": [
+    {
+      "bytes": 617,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/b240ab9f37929ed8994f4cd3afdd8d08c58764180acc45d63b13b2f9cd8acbc6",
+      "sha256": "b240ab9f37929ed8994f4cd3afdd8d08c58764180acc45d63b13b2f9cd8acbc6",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b240ab9f37929ed8994f4cd3afdd8d08c58764180acc45d63b13b2f9cd8acbc6",
+        "etag": "\"7267c63db71e440c6533241ebeb2833c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/platform/06095a88-a77a-4967-97f5-0d13598ffd15-7184e0c7-05d9-4926-aad5-9b04f3fb5e9f.json",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 643,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/94338239681d7e30d68f7580f748ef1142de304a9b5ddecf4c66d7b0c79a1f12",
+      "sha256": "94338239681d7e30d68f7580f748ef1142de304a9b5ddecf4c66d7b0c79a1f12",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "94338239681d7e30d68f7580f748ef1142de304a9b5ddecf4c66d7b0c79a1f12",
+        "etag": "\"bdb4490e9090549d85ff27f472b1d4d1\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/platform/609f8313-3437-4c3e-940d-f0860c77e933-7184e0c7-05d9-4926-aad5-9b04f3fb5e9f.json",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 54096,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/4290c190aa692e81a8d03bc09f598562e45ca93554f49c014406fa8d82a2b6d9",
+      "sha256": "4290c190aa692e81a8d03bc09f598562e45ca93554f49c014406fa8d82a2b6d9",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "4290c190aa692e81a8d03bc09f598562e45ca93554f49c014406fa8d82a2b6d9",
+        "etag": "\"a4115e194c3accaf8af37be52b3d3b24\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/pre-collection.json",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 1375096,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 7813,
+        "largest_durable_sequence": 7812
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/10caf3328a44cda58759f7102a6beaccefedfe0e8d76423fb2756cc0264a98f8",
+      "sha256": "10caf3328a44cda58759f7102a6beaccefedfe0e8d76423fb2756cc0264a98f8",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "10caf3328a44cda58759f7102a6beaccefedfe0e8d76423fb2756cc0264a98f8",
+        "etag": "\"99ae61393529d5a95fd44c8d047143a7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000000.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 1726040,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 9807,
+        "largest_durable_sequence": 17619
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/782669aa67fad9eda90aa23498d29cc001514fd0a9a78be15245b442d93ae6ab",
+      "sha256": "782669aa67fad9eda90aa23498d29cc001514fd0a9a78be15245b442d93ae6ab",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "782669aa67fad9eda90aa23498d29cc001514fd0a9a78be15245b442d93ae6ab",
+        "etag": "\"11aa83249651c1ba2ec150684e55b892\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000001.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 1601784,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 9101,
+        "largest_durable_sequence": 26720
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3d8f3b0805080493bcd3059ba5b70c18cabc667573811a81ed069a50f92d3e49",
+      "sha256": "3d8f3b0805080493bcd3059ba5b70c18cabc667573811a81ed069a50f92d3e49",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3d8f3b0805080493bcd3059ba5b70c18cabc667573811a81ed069a50f92d3e49",
+        "etag": "\"51e1867f2e76861712817d46a5806c17\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000002.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 712280,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4047,
+        "largest_durable_sequence": 30767
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/ca5bdbe0ba83103971ff4583269cef1ffc166808b1066c31420abd2c7d8511d7",
+      "sha256": "ca5bdbe0ba83103971ff4583269cef1ffc166808b1066c31420abd2c7d8511d7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "ca5bdbe0ba83103971ff4583269cef1ffc166808b1066c31420abd2c7d8511d7",
+        "etag": "\"03b69792231cca0105bf1d8863a0b41f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000003.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 623400,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3542,
+        "largest_durable_sequence": 34309
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3c73df7fef262f2e70c2ec75d686149493b1f7df4b42a5a5abf11f0171392bcc",
+      "sha256": "3c73df7fef262f2e70c2ec75d686149493b1f7df4b42a5a5abf11f0171392bcc",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3c73df7fef262f2e70c2ec75d686149493b1f7df4b42a5a5abf11f0171392bcc",
+        "etag": "\"81061ef986ef8b199e69111dde04bbaf\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000004.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 591016,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3358,
+        "largest_durable_sequence": 37667
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/8256fce97263b76acbea609d3227eb3f462b3893c2f0c385eddc237df3824b6c",
+      "sha256": "8256fce97263b76acbea609d3227eb3f462b3893c2f0c385eddc237df3824b6c",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "8256fce97263b76acbea609d3227eb3f462b3893c2f0c385eddc237df3824b6c",
+        "etag": "\"3720ff144124a5c9583a774bb1f40c1a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000005.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 568664,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3231,
+        "largest_durable_sequence": 40898
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/91ba41db89aad64f9fd37b854e9b63c615f7d6945bd6c92d4b2731aacbe75d58",
+      "sha256": "91ba41db89aad64f9fd37b854e9b63c615f7d6945bd6c92d4b2731aacbe75d58",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "91ba41db89aad64f9fd37b854e9b63c615f7d6945bd6c92d4b2731aacbe75d58",
+        "etag": "\"4b13b4278a52cc367538dd031bef93b7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000006.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 641352,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3644,
+        "largest_durable_sequence": 44542
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/24cabc36905bbdadd4a89d7168f598d4130013904722213851d5823bad0eb7a0",
+      "sha256": "24cabc36905bbdadd4a89d7168f598d4130013904722213851d5823bad0eb7a0",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "24cabc36905bbdadd4a89d7168f598d4130013904722213851d5823bad0eb7a0",
+        "etag": "\"8ef3a963aca2cccccf80f65f4d914644\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000007.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 582040,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3307,
+        "largest_durable_sequence": 47849
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/96e188ca51bfa142246b6ba49a51c3113e5b66ef061eea05d181c12e0c92bedc",
+      "sha256": "96e188ca51bfa142246b6ba49a51c3113e5b66ef061eea05d181c12e0c92bedc",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "96e188ca51bfa142246b6ba49a51c3113e5b66ef061eea05d181c12e0c92bedc",
+        "etag": "\"d0e738c8325906cde3a24ca558177822\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000008.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 592952,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3369,
+        "largest_durable_sequence": 51218
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/bce028293af3f132fd6abc5beb8939f61af836681167a9af29b4f411f92554ef",
+      "sha256": "bce028293af3f132fd6abc5beb8939f61af836681167a9af29b4f411f92554ef",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "bce028293af3f132fd6abc5beb8939f61af836681167a9af29b4f411f92554ef",
+        "etag": "\"7590209f6890efc1e43c8b248ca0f853\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000009.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 649800,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3692,
+        "largest_durable_sequence": 54910
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/93d31e9c89ffc12dc0276bb2a4a01529b06efa99c1793ad25fdae57d072eb246",
+      "sha256": "93d31e9c89ffc12dc0276bb2a4a01529b06efa99c1793ad25fdae57d072eb246",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "93d31e9c89ffc12dc0276bb2a4a01529b06efa99c1793ad25fdae57d072eb246",
+        "etag": "\"d46316cd6771410c247b73eb87d3f5ba\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000010.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 575880,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3272,
+        "largest_durable_sequence": 58182
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/cb4373473fd252d47d5713383e6f15c15e806a807e108b885752e5ea435a72b5",
+      "sha256": "cb4373473fd252d47d5713383e6f15c15e806a807e108b885752e5ea435a72b5",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "cb4373473fd252d47d5713383e6f15c15e806a807e108b885752e5ea435a72b5",
+        "etag": "\"08cd59a68c6326785de604b9d161abf7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000011.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 618472,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3514,
+        "largest_durable_sequence": 61696
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/9bfd13fda3bc62248ae23f5f5a9be913adde5e21f87f81a1431314788fd7ed0d",
+      "sha256": "9bfd13fda3bc62248ae23f5f5a9be913adde5e21f87f81a1431314788fd7ed0d",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "9bfd13fda3bc62248ae23f5f5a9be913adde5e21f87f81a1431314788fd7ed0d",
+        "etag": "\"9b96eb98ac7bf7433b6ab643e86deed7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000012.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 583448,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3315,
+        "largest_durable_sequence": 65011
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/36a9f0b8abea34d193e52819db4231db8c37e90943f8f799a1c42147a6367996",
+      "sha256": "36a9f0b8abea34d193e52819db4231db8c37e90943f8f799a1c42147a6367996",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "36a9f0b8abea34d193e52819db4231db8c37e90943f8f799a1c42147a6367996",
+        "etag": "\"9f6d01dc3335613ac748192422373ec3\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000013.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 612136,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3478,
+        "largest_durable_sequence": 68489
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/19654795bbd3bb5498a56e347341046d9eacbf69220006aa7cabf5dfc2c8eda7",
+      "sha256": "19654795bbd3bb5498a56e347341046d9eacbf69220006aa7cabf5dfc2c8eda7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "19654795bbd3bb5498a56e347341046d9eacbf69220006aa7cabf5dfc2c8eda7",
+        "etag": "\"51e53279725a797c863e9e0b499cf15f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000014.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 711400,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4042,
+        "largest_durable_sequence": 72531
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/c32e35872920ee4015219d2375364382928d31cea9449d4c871b7cb546e8b81d",
+      "sha256": "c32e35872920ee4015219d2375364382928d31cea9449d4c871b7cb546e8b81d",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "c32e35872920ee4015219d2375364382928d31cea9449d4c871b7cb546e8b81d",
+        "etag": "\"e68869bc6c48c304e59e2ff2480df4bf\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000015.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 804856,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4573,
+        "largest_durable_sequence": 77104
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/a5f0afd5fe01d9c3167a2113339f400eb7826fb7f93ce5744e7464ef5629288d",
+      "sha256": "a5f0afd5fe01d9c3167a2113339f400eb7826fb7f93ce5744e7464ef5629288d",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "a5f0afd5fe01d9c3167a2113339f400eb7826fb7f93ce5744e7464ef5629288d",
+        "etag": "\"2ff62c2d399a9d335336c051cfbea8e7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000016.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 741672,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4214,
+        "largest_durable_sequence": 81318
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/c0b3d7265fbcda024a165efd47486398e1d14881624ed1061a4318937b908755",
+      "sha256": "c0b3d7265fbcda024a165efd47486398e1d14881624ed1061a4318937b908755",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "c0b3d7265fbcda024a165efd47486398e1d14881624ed1061a4318937b908755",
+        "etag": "\"273295920299d7ee8f073c18b7d06461\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000017.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 747480,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4247,
+        "largest_durable_sequence": 85565
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/980659440767fdbb806c4b5f5bccbfc30d4fb3f64c15ce085d6d17eb5f1b7975",
+      "sha256": "980659440767fdbb806c4b5f5bccbfc30d4fb3f64c15ce085d6d17eb5f1b7975",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "980659440767fdbb806c4b5f5bccbfc30d4fb3f64c15ce085d6d17eb5f1b7975",
+        "etag": "\"be899dec8efc123c6a09fe964a27a21d\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000018.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 860648,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4890,
+        "largest_durable_sequence": 90455
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/477b10bfc79f83cd24ae70767488cfc985d681a3e5d48d6ba4ad337ee2752c4d",
+      "sha256": "477b10bfc79f83cd24ae70767488cfc985d681a3e5d48d6ba4ad337ee2752c4d",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "477b10bfc79f83cd24ae70767488cfc985d681a3e5d48d6ba4ad337ee2752c4d",
+        "etag": "\"0d56483476aa5799c640351c630a2147\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000019.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 677432,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3849,
+        "largest_durable_sequence": 94304
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/2576ef99b4bd2e07c80a3ae6e0ea0ba10e099932c4598cf35ef2dd890c6055ce",
+      "sha256": "2576ef99b4bd2e07c80a3ae6e0ea0ba10e099932c4598cf35ef2dd890c6055ce",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "2576ef99b4bd2e07c80a3ae6e0ea0ba10e099932c4598cf35ef2dd890c6055ce",
+        "etag": "\"d6955cee3c9bea5a347b0e9d7152598f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000020.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 746952,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4244,
+        "largest_durable_sequence": 98548
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/0b48a5c6930260c82487751f1910d5696b1ea77e10f69268eeda7b939d305ae7",
+      "sha256": "0b48a5c6930260c82487751f1910d5696b1ea77e10f69268eeda7b939d305ae7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "0b48a5c6930260c82487751f1910d5696b1ea77e10f69268eeda7b939d305ae7",
+        "etag": "\"43fbbf6da5711f66b481596d3b51198a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000021.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 799752,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4544,
+        "largest_durable_sequence": 103092
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/813f51782b1d0cb0776c17aef372b33c5c1a99fcc695d6a842e2309dee321d04",
+      "sha256": "813f51782b1d0cb0776c17aef372b33c5c1a99fcc695d6a842e2309dee321d04",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "813f51782b1d0cb0776c17aef372b33c5c1a99fcc695d6a842e2309dee321d04",
+        "etag": "\"9327f28f71f170155bdda197946e3a83\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000022.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 794472,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4514,
+        "largest_durable_sequence": 107606
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/a04e2b97216391794f8d42385c9d23d99982d13241c9928adf1e489cf8af5839",
+      "sha256": "a04e2b97216391794f8d42385c9d23d99982d13241c9928adf1e489cf8af5839",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "a04e2b97216391794f8d42385c9d23d99982d13241c9928adf1e489cf8af5839",
+        "etag": "\"01789dfa161690ea3bfb60d8ccb3c523\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000023.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 818936,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4653,
+        "largest_durable_sequence": 112259
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/5dc02ed3724bdb02e08ecf9e47b51c82347ffc156508c0d8834f40a014281042",
+      "sha256": "5dc02ed3724bdb02e08ecf9e47b51c82347ffc156508c0d8834f40a014281042",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "5dc02ed3724bdb02e08ecf9e47b51c82347ffc156508c0d8834f40a014281042",
+        "etag": "\"12a89105a27719a88e7190f43950e45d\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000024.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 690104,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3921,
+        "largest_durable_sequence": 116180
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/ad3a2af9a002ad02e2d46fc442e1fa7d25edc9ad8d246e2e2c1ddabeecbbc6c0",
+      "sha256": "ad3a2af9a002ad02e2d46fc442e1fa7d25edc9ad8d246e2e2c1ddabeecbbc6c0",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "ad3a2af9a002ad02e2d46fc442e1fa7d25edc9ad8d246e2e2c1ddabeecbbc6c0",
+        "etag": "\"632e131fb369ec05b6aae53891563894\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000025.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 852024,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4841,
+        "largest_durable_sequence": 121021
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/c2ea22f94b667252d4b0feea1132420bcedc8959a9e63a925098242c4c62c00d",
+      "sha256": "c2ea22f94b667252d4b0feea1132420bcedc8959a9e63a925098242c4c62c00d",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "c2ea22f94b667252d4b0feea1132420bcedc8959a9e63a925098242c4c62c00d",
+        "etag": "\"70226a1048bd415684f8e05ed09864b7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000026.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 865224,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4916,
+        "largest_durable_sequence": 125937
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/092975aaa5786ce8f622368e541e98785fc0de42d7103cf12e2aa40dcfe99778",
+      "sha256": "092975aaa5786ce8f622368e541e98785fc0de42d7103cf12e2aa40dcfe99778",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "092975aaa5786ce8f622368e541e98785fc0de42d7103cf12e2aa40dcfe99778",
+        "etag": "\"05219f8a655f9d0863026fc4c85761e7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000027.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 828616,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4708,
+        "largest_durable_sequence": 130645
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/6119ad697b59a4874e64d3ba9fcea72a6f8610f047d3c03375a6d24a29c082ab",
+      "sha256": "6119ad697b59a4874e64d3ba9fcea72a6f8610f047d3c03375a6d24a29c082ab",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "6119ad697b59a4874e64d3ba9fcea72a6f8610f047d3c03375a6d24a29c082ab",
+        "etag": "\"8791b3bcd58518d054398e907c5d25fa\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000028.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 733224,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4166,
+        "largest_durable_sequence": 134811
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/e099652b3ffeb60a0af0cd34da88abcdeda6c31f1500063b8f596678eadeb401",
+      "sha256": "e099652b3ffeb60a0af0cd34da88abcdeda6c31f1500063b8f596678eadeb401",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "e099652b3ffeb60a0af0cd34da88abcdeda6c31f1500063b8f596678eadeb401",
+        "etag": "\"5f9790b68d799e22c4e8ff3be37ba8a9\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000029.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 821928,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4670,
+        "largest_durable_sequence": 139481
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/41e5a8a3ddee7acb03a02d9515ac46991013bff61ec94039cf42ac8f5900f5c1",
+      "sha256": "41e5a8a3ddee7acb03a02d9515ac46991013bff61ec94039cf42ac8f5900f5c1",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "41e5a8a3ddee7acb03a02d9515ac46991013bff61ec94039cf42ac8f5900f5c1",
+        "etag": "\"500f32651b33d9deae6a4c2c3beedb65\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000030.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 681128,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3870,
+        "largest_durable_sequence": 143351
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/c04818fe7d479e0329400de4b506c724efed43e1131b2b4e517abaa179c58236",
+      "sha256": "c04818fe7d479e0329400de4b506c724efed43e1131b2b4e517abaa179c58236",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "c04818fe7d479e0329400de4b506c724efed43e1131b2b4e517abaa179c58236",
+        "etag": "\"d0c2cda36e0bbf632c112760b9de2437\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000031.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 687992,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 3909,
+        "largest_durable_sequence": 147260
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/70907bcc80ff6f9ee3a418f3264a1257424f68157b37e296676095be3e94ea3f",
+      "sha256": "70907bcc80ff6f9ee3a418f3264a1257424f68157b37e296676095be3e94ea3f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "70907bcc80ff6f9ee3a418f3264a1257424f68157b37e296676095be3e94ea3f",
+        "etag": "\"b349020379cf063d42a549569b192ed4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000032.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 712808,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4050,
+        "largest_durable_sequence": 151310
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/eecb4e7d53792cfa383c22de1fdff5e2e35ee0d1c44b8685306dafd6ae30596c",
+      "sha256": "eecb4e7d53792cfa383c22de1fdff5e2e35ee0d1c44b8685306dafd6ae30596c",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "eecb4e7d53792cfa383c22de1fdff5e2e35ee0d1c44b8685306dafd6ae30596c",
+        "etag": "\"1ccec68837c18a45b17129ba43f75ddc\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000033.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 729176,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4143,
+        "largest_durable_sequence": 155453
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/8995e31e5300746f4ed69a17631bf5ca9530304fec0582614c9d21aa7c311c42",
+      "sha256": "8995e31e5300746f4ed69a17631bf5ca9530304fec0582614c9d21aa7c311c42",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "8995e31e5300746f4ed69a17631bf5ca9530304fec0582614c9d21aa7c311c42",
+        "etag": "\"abfd6be88282076923b8484576656d9e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000034.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 733928,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4170,
+        "largest_durable_sequence": 159623
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/b567aff2111724dd9ea913e8d5816cdf3f3f984c782000264ead6e4dec5852cf",
+      "sha256": "b567aff2111724dd9ea913e8d5816cdf3f3f984c782000264ead6e4dec5852cf",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b567aff2111724dd9ea913e8d5816cdf3f3f984c782000264ead6e4dec5852cf",
+        "etag": "\"c1024f2d7e2ef8dc7115dec9d652fe86\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000035.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 746248,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4240,
+        "largest_durable_sequence": 163863
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/41a672bac874e2d894d6c835529f93de1181d7d0c0ddbb79993383c499a5e828",
+      "sha256": "41a672bac874e2d894d6c835529f93de1181d7d0c0ddbb79993383c499a5e828",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "41a672bac874e2d894d6c835529f93de1181d7d0c0ddbb79993383c499a5e828",
+        "etag": "\"2dd783036a7a9fb0eb30aa8f05882d08\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000036.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 825272,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4689,
+        "largest_durable_sequence": 168552
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/d7386b3e79e512bbea51e064a6f134991899808fd4e289f98745dbbde8778c7c",
+      "sha256": "d7386b3e79e512bbea51e064a6f134991899808fd4e289f98745dbbde8778c7c",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "d7386b3e79e512bbea51e064a6f134991899808fd4e289f98745dbbde8778c7c",
+        "etag": "\"f582276f976f452ed6e454a6d4fbe63a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000037.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 866456,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4923,
+        "largest_durable_sequence": 173475
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/32e9758f73ec84a8ab7be9d9299c553a4cbe3ed5eccf8216bbc54fa21957fbf4",
+      "sha256": "32e9758f73ec84a8ab7be9d9299c553a4cbe3ed5eccf8216bbc54fa21957fbf4",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "32e9758f73ec84a8ab7be9d9299c553a4cbe3ed5eccf8216bbc54fa21957fbf4",
+        "etag": "\"6e243036c869e2237853477e16bdd29a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000038.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 815064,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4631,
+        "largest_durable_sequence": 178106
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/2d37378549a8c511a9419a2700bfc41f2db10c4007a436538cff6117a676af11",
+      "sha256": "2d37378549a8c511a9419a2700bfc41f2db10c4007a436538cff6117a676af11",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "2d37378549a8c511a9419a2700bfc41f2db10c4007a436538cff6117a676af11",
+        "etag": "\"36e8038c0b3bed1ef7e8cc4f199e532a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000039.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 822984,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 4676,
+        "largest_durable_sequence": 182782
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/eb966ed57aa72b6427191adecca4fde284a628be887628fcee56d008e07c7101",
+      "sha256": "eb966ed57aa72b6427191adecca4fde284a628be887628fcee56d008e07c7101",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "eb966ed57aa72b6427191adecca4fde284a628be887628fcee56d008e07c7101",
+        "etag": "\"7f24431932942b0daac4ad65058dad10\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000040.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 200120,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 1137,
+        "largest_durable_sequence": 183919
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/37c51de893dbd3f203bfa57b4a1e83e1a5253b7fe1cadaa12cd3f92b5e7f7caf",
+      "sha256": "37c51de893dbd3f203bfa57b4a1e83e1a5253b7fe1cadaa12cd3f92b5e7f7caf",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "37c51de893dbd3f203bfa57b4a1e83e1a5253b7fe1cadaa12cd3f92b5e7f7caf",
+        "etag": "\"ffd4f2e27f0dff45f72b92cef86eb179\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000041.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 28872,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 164,
+        "largest_durable_sequence": 184083
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/d5f6689aec0780b20d8d021f90ffe1328ba03f719eff0547473f73961ea090d9",
+      "sha256": "d5f6689aec0780b20d8d021f90ffe1328ba03f719eff0547473f73961ea090d9",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "d5f6689aec0780b20d8d021f90ffe1328ba03f719eff0547473f73961ea090d9",
+        "etag": "\"15527aff44c75dc97db9e5169da9b65d\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000042.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 39432,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 224,
+        "largest_durable_sequence": 184307
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/b3e0d95bcf1d69e3b83cf13112ee3e619c142b2fbad57f0f2f4997cdf48ece8e",
+      "sha256": "b3e0d95bcf1d69e3b83cf13112ee3e619c142b2fbad57f0f2f4997cdf48ece8e",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b3e0d95bcf1d69e3b83cf13112ee3e619c142b2fbad57f0f2f4997cdf48ece8e",
+        "etag": "\"5ad06d433153099e325e1e840f0ee04c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000043.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 45240,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 257,
+        "largest_durable_sequence": 184564
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/fac642987ddafc5c4ae096ccec4ca1513402861ba3307a26cd3a558d1d4a4700",
+      "sha256": "fac642987ddafc5c4ae096ccec4ca1513402861ba3307a26cd3a558d1d4a4700",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "fac642987ddafc5c4ae096ccec4ca1513402861ba3307a26cd3a558d1d4a4700",
+        "etag": "\"a0000a0b5d8b1b45c9c72dd28a96e6e1\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000044.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 47704,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 271,
+        "largest_durable_sequence": 184835
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/f12c296955423c647229ef6b7d5f37ff6676e2fe8ca0f8f2e3e23fd48c44f567",
+      "sha256": "f12c296955423c647229ef6b7d5f37ff6676e2fe8ca0f8f2e3e23fd48c44f567",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "f12c296955423c647229ef6b7d5f37ff6676e2fe8ca0f8f2e3e23fd48c44f567",
+        "etag": "\"a56ee22bc3dc70c79b7f90a6c4de918b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000045.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 47880,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 272,
+        "largest_durable_sequence": 185107
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3f391c97086b19a4e7a645da94e133b528f4ebfeec6df4fa9f4cce50771a8c51",
+      "sha256": "3f391c97086b19a4e7a645da94e133b528f4ebfeec6df4fa9f4cce50771a8c51",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3f391c97086b19a4e7a645da94e133b528f4ebfeec6df4fa9f4cce50771a8c51",
+        "etag": "\"b6250109941b8afe5ac79ac8e6cb260b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000046.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 28168,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 160,
+        "largest_durable_sequence": 185267
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/75e5e6f535840fc059292fe1ac91807ca617463f8d0248854578686b0972eed8",
+      "sha256": "75e5e6f535840fc059292fe1ac91807ca617463f8d0248854578686b0972eed8",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "75e5e6f535840fc059292fe1ac91807ca617463f8d0248854578686b0972eed8",
+        "etag": "\"0ff560453d9ba0254be6fdde1e67b054\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000047.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 28344,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 161,
+        "largest_durable_sequence": 185428
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/ce3b056f5dfb6b077f650da1ac4718f407c005422061ac873038485f6bd27ed9",
+      "sha256": "ce3b056f5dfb6b077f650da1ac4718f407c005422061ac873038485f6bd27ed9",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "ce3b056f5dfb6b077f650da1ac4718f407c005422061ac873038485f6bd27ed9",
+        "etag": "\"913480a4a11a29f434d204a845cc72f0\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000048.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 33272,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 189,
+        "largest_durable_sequence": 185617
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3c0a00b681fe9f9f1bb0115fc36de2bc55fb1bd855e48a1414a07a855db743c0",
+      "sha256": "3c0a00b681fe9f9f1bb0115fc36de2bc55fb1bd855e48a1414a07a855db743c0",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3c0a00b681fe9f9f1bb0115fc36de2bc55fb1bd855e48a1414a07a855db743c0",
+        "etag": "\"3a80558f25d97f2493729f0123440765\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000049.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 35912,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 204,
+        "largest_durable_sequence": 185821
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/2381bb0a6cd48c54db11e6594d174e4c1084ff0ab63011123deddb20963f48f5",
+      "sha256": "2381bb0a6cd48c54db11e6594d174e4c1084ff0ab63011123deddb20963f48f5",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "2381bb0a6cd48c54db11e6594d174e4c1084ff0ab63011123deddb20963f48f5",
+        "etag": "\"5432755a1a558fd0ef757a23d72ca113\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000050.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 44008,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 250,
+        "largest_durable_sequence": 186071
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/be7f97580d2227bdd2f213b67e173449525dc5558f88b5bb81dc1d35b41b9ebe",
+      "sha256": "be7f97580d2227bdd2f213b67e173449525dc5558f88b5bb81dc1d35b41b9ebe",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "be7f97580d2227bdd2f213b67e173449525dc5558f88b5bb81dc1d35b41b9ebe",
+        "etag": "\"d01a24885884f9f5062b5f229c86c2b3\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000051.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 47880,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 272,
+        "largest_durable_sequence": 186343
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/97b3ad7e566e24d05440606b66d0026e7b5c21d24fad49fd635eca1a09aa3664",
+      "sha256": "97b3ad7e566e24d05440606b66d0026e7b5c21d24fad49fd635eca1a09aa3664",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "97b3ad7e566e24d05440606b66d0026e7b5c21d24fad49fd635eca1a09aa3664",
+        "etag": "\"3444cbc1a6500090e97a74499bbf591e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000052.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 46472,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 264,
+        "largest_durable_sequence": 186607
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/4ad16b9f50fc916f8e5dec6210a20b55d533efc8dc7b3134448027211417bdbf",
+      "sha256": "4ad16b9f50fc916f8e5dec6210a20b55d533efc8dc7b3134448027211417bdbf",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "4ad16b9f50fc916f8e5dec6210a20b55d533efc8dc7b3134448027211417bdbf",
+        "etag": "\"8afc09169d774ecde24f20e035e258f6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000053.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 39608,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 225,
+        "largest_durable_sequence": 186832
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/8b30706200a6a603d997bf987459418c24ff945764859c7dbe42dfe674223d97",
+      "sha256": "8b30706200a6a603d997bf987459418c24ff945764859c7dbe42dfe674223d97",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "8b30706200a6a603d997bf987459418c24ff945764859c7dbe42dfe674223d97",
+        "etag": "\"33c91f6842de066cb3f3ba2492c3b921\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000054.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 25352,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 144,
+        "largest_durable_sequence": 186976
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/02b5e9557a88eee7e2130a71735f728ff88e230e68b49308939ab979584110ae",
+      "sha256": "02b5e9557a88eee7e2130a71735f728ff88e230e68b49308939ab979584110ae",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "02b5e9557a88eee7e2130a71735f728ff88e230e68b49308939ab979584110ae",
+        "etag": "\"521f3be7e0e1b6e891db71610d073593\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000055.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 30632,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 174,
+        "largest_durable_sequence": 187150
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/1b530daa5291631ab8e26479c096a5692e101ab25d67d7436952db72e99d0859",
+      "sha256": "1b530daa5291631ab8e26479c096a5692e101ab25d67d7436952db72e99d0859",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "1b530daa5291631ab8e26479c096a5692e101ab25d67d7436952db72e99d0859",
+        "etag": "\"e9a14beefc78ce4cbea981d1027e4659\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000056.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 37672,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 214,
+        "largest_durable_sequence": 187364
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3e8bcec94486593b616b569d58dd0b68f44d26927f0a14dabfaa7d2206665340",
+      "sha256": "3e8bcec94486593b616b569d58dd0b68f44d26927f0a14dabfaa7d2206665340",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3e8bcec94486593b616b569d58dd0b68f44d26927f0a14dabfaa7d2206665340",
+        "etag": "\"06447791badf6413c21a46c72059d161\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000057.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41016,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 233,
+        "largest_durable_sequence": 187597
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/127e580b779cf304d3c16ad8d2220873582221380271dda792998df0dce3eae9",
+      "sha256": "127e580b779cf304d3c16ad8d2220873582221380271dda792998df0dce3eae9",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "127e580b779cf304d3c16ad8d2220873582221380271dda792998df0dce3eae9",
+        "etag": "\"a9a77aaa406af9724364e90c031ae1f8\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000058.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41368,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 235,
+        "largest_durable_sequence": 187832
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/f519aca1518adfe12e4b205bfd56dd5bbbfd84dcd46925a30f6eddc382f47b8b",
+      "sha256": "f519aca1518adfe12e4b205bfd56dd5bbbfd84dcd46925a30f6eddc382f47b8b",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "f519aca1518adfe12e4b205bfd56dd5bbbfd84dcd46925a30f6eddc382f47b8b",
+        "etag": "\"fda1de90adc965446bfb9ad2ac93bda7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000059.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 48936,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 278,
+        "largest_durable_sequence": 188110
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/0ae76a078b9ab8fc05ade2d127dd21900f29c7e731bb0a57e2e7a6289c15bc10",
+      "sha256": "0ae76a078b9ab8fc05ade2d127dd21900f29c7e731bb0a57e2e7a6289c15bc10",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "0ae76a078b9ab8fc05ade2d127dd21900f29c7e731bb0a57e2e7a6289c15bc10",
+        "etag": "\"b2eedfa96985c0c4bf1ffc651db61dd7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000060.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 47528,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 270,
+        "largest_durable_sequence": 188380
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/9e8a366a9289dc51548cfe210cac2aa632ac7da92b8724d2a210cb02ebe3a30b",
+      "sha256": "9e8a366a9289dc51548cfe210cac2aa632ac7da92b8724d2a210cb02ebe3a30b",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "9e8a366a9289dc51548cfe210cac2aa632ac7da92b8724d2a210cb02ebe3a30b",
+        "etag": "\"08e8786ee0a34812bb2a8cf3306e73f6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000061.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 21656,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 123,
+        "largest_durable_sequence": 188503
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/0401130a2851e8461fe1017ca33e5b0a30b953a32f54c11b18d3ccb098fb3623",
+      "sha256": "0401130a2851e8461fe1017ca33e5b0a30b953a32f54c11b18d3ccb098fb3623",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "0401130a2851e8461fe1017ca33e5b0a30b953a32f54c11b18d3ccb098fb3623",
+        "etag": "\"fddc8189ae59be1e1a90a93f73e2bc65\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000062.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 31688,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 180,
+        "largest_durable_sequence": 188683
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/1515b388a44ceb05bb3f4a4f53b049bffea1ffbfdd41ef32412a42d7478ced97",
+      "sha256": "1515b388a44ceb05bb3f4a4f53b049bffea1ffbfdd41ef32412a42d7478ced97",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "1515b388a44ceb05bb3f4a4f53b049bffea1ffbfdd41ef32412a42d7478ced97",
+        "etag": "\"105cd80a7e46cf192b3e5819ffd3757b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000063.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 35912,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 204,
+        "largest_durable_sequence": 188887
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/565a6dd2f7b21ac70d69aa54adbdfab611184ac2f82ef84abe82b35ae566b3f2",
+      "sha256": "565a6dd2f7b21ac70d69aa54adbdfab611184ac2f82ef84abe82b35ae566b3f2",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "565a6dd2f7b21ac70d69aa54adbdfab611184ac2f82ef84abe82b35ae566b3f2",
+        "etag": "\"41b5d6796500628e51a8518c4dc058cc\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000064.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 38024,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 216,
+        "largest_durable_sequence": 189103
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/899b502c2e70d206d2800aa5ed4cccbd52de039c0d2ec809cbf8c375a1ec6431",
+      "sha256": "899b502c2e70d206d2800aa5ed4cccbd52de039c0d2ec809cbf8c375a1ec6431",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "899b502c2e70d206d2800aa5ed4cccbd52de039c0d2ec809cbf8c375a1ec6431",
+        "etag": "\"c20c9366c4020ee0b920470b967069a0\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000065.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 44360,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 252,
+        "largest_durable_sequence": 189355
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/0004ec61c12867f7ab1c9fefc89d50b4435ce0d9a0775d178a21c5176e2b6c58",
+      "sha256": "0004ec61c12867f7ab1c9fefc89d50b4435ce0d9a0775d178a21c5176e2b6c58",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "0004ec61c12867f7ab1c9fefc89d50b4435ce0d9a0775d178a21c5176e2b6c58",
+        "etag": "\"12df5090bb6c162ba95278ec1b783f0b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000066.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 46120,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 262,
+        "largest_durable_sequence": 189617
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/08e38a79a9f16c9641e37144ddc33a0a7673a883da631708e42fadec39a6fb1b",
+      "sha256": "08e38a79a9f16c9641e37144ddc33a0a7673a883da631708e42fadec39a6fb1b",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "08e38a79a9f16c9641e37144ddc33a0a7673a883da631708e42fadec39a6fb1b",
+        "etag": "\"4a2e01e285659fc34dfd9aecec8aacbd\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000067.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 47352,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 269,
+        "largest_durable_sequence": 189886
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/feabbdbaba506c8a6dfa38b46de9adc56a15d566c71d2fa98b7d8ac9ec285fba",
+      "sha256": "feabbdbaba506c8a6dfa38b46de9adc56a15d566c71d2fa98b7d8ac9ec285fba",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "feabbdbaba506c8a6dfa38b46de9adc56a15d566c71d2fa98b7d8ac9ec285fba",
+        "etag": "\"c64798f47e8562d90c3a7eb405d6da04\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000068.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 29048,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 165,
+        "largest_durable_sequence": 190051
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/72e1030e32bbc018d8b520b641720d7f529022090e4b9571752def6c148692e6",
+      "sha256": "72e1030e32bbc018d8b520b641720d7f529022090e4b9571752def6c148692e6",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "72e1030e32bbc018d8b520b641720d7f529022090e4b9571752def6c148692e6",
+        "etag": "\"9608b47aec548e5ca6ab1df186d28947\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000069.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 28520,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 162,
+        "largest_durable_sequence": 190213
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/0e524b64fd6c09de9af9d33a6613bf26a75c897ff70c1ae097148c2bf656a7bb",
+      "sha256": "0e524b64fd6c09de9af9d33a6613bf26a75c897ff70c1ae097148c2bf656a7bb",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "0e524b64fd6c09de9af9d33a6613bf26a75c897ff70c1ae097148c2bf656a7bb",
+        "etag": "\"03219095f167e8916705f98b3079ec7d\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000070.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 31688,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 180,
+        "largest_durable_sequence": 190393
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/2d9f9b26f08044b6faadec39233135ffaea7d48fbea02380370fe1aeba7c982e",
+      "sha256": "2d9f9b26f08044b6faadec39233135ffaea7d48fbea02380370fe1aeba7c982e",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "2d9f9b26f08044b6faadec39233135ffaea7d48fbea02380370fe1aeba7c982e",
+        "etag": "\"bf7f3abba664789dcbbcf99a088f4b67\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000071.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41368,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 235,
+        "largest_durable_sequence": 190628
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/b569c4118db907ffbfe79dd04c00effc4750d3befdccbd131af8b918e4e5e05f",
+      "sha256": "b569c4118db907ffbfe79dd04c00effc4750d3befdccbd131af8b918e4e5e05f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b569c4118db907ffbfe79dd04c00effc4750d3befdccbd131af8b918e4e5e05f",
+        "etag": "\"dbda3986cca0770ac8fe581d6badc4aa\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000072.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41544,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 236,
+        "largest_durable_sequence": 190864
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/a0555e437932c81a75c3405a97589250eda2d84aebf1b1c10e1201c4a829aae5",
+      "sha256": "a0555e437932c81a75c3405a97589250eda2d84aebf1b1c10e1201c4a829aae5",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "a0555e437932c81a75c3405a97589250eda2d84aebf1b1c10e1201c4a829aae5",
+        "etag": "\"80533f4abc486e95ff556ceccd2dbc3c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000073.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41720,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 237,
+        "largest_durable_sequence": 191101
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/46b287fbe98651a95cbc5a2da1e1ae5ac013922ddd842830e6185074bae6a939",
+      "sha256": "46b287fbe98651a95cbc5a2da1e1ae5ac013922ddd842830e6185074bae6a939",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "46b287fbe98651a95cbc5a2da1e1ae5ac013922ddd842830e6185074bae6a939",
+        "etag": "\"68680d41097f98596e6fbe2c1c28e5e2\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000074.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 48056,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 273,
+        "largest_durable_sequence": 191374
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/5ecca022bb45cf941f651f17c3cbca72443658b1adec3a18e9d1fe3f579c14c5",
+      "sha256": "5ecca022bb45cf941f651f17c3cbca72443658b1adec3a18e9d1fe3f579c14c5",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "5ecca022bb45cf941f651f17c3cbca72443658b1adec3a18e9d1fe3f579c14c5",
+        "etag": "\"e959813859bc6d2f7386991cb1551fef\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000075.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41544,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 236,
+        "largest_durable_sequence": 191610
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/98dae3a7950e2b0d612c62e9122c5605f50c0e881a4fe3dc26e3fb6e7aace610",
+      "sha256": "98dae3a7950e2b0d612c62e9122c5605f50c0e881a4fe3dc26e3fb6e7aace610",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "98dae3a7950e2b0d612c62e9122c5605f50c0e881a4fe3dc26e3fb6e7aace610",
+        "etag": "\"0499053a2965f97d50584c3bb276427e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000076.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 22712,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 129,
+        "largest_durable_sequence": 191739
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/a0669a6171a70ccae5b5bb83f372237966c6252e5c85b69ab940421ac6708282",
+      "sha256": "a0669a6171a70ccae5b5bb83f372237966c6252e5c85b69ab940421ac6708282",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "a0669a6171a70ccae5b5bb83f372237966c6252e5c85b69ab940421ac6708282",
+        "etag": "\"2598bf90a32d1e1403b55582b15b17a9\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000077.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 32040,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 182,
+        "largest_durable_sequence": 191921
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/fc41567ffb7bd1ed9c7bc4e83fee27adfa6db55432db56a44580a5e04454e504",
+      "sha256": "fc41567ffb7bd1ed9c7bc4e83fee27adfa6db55432db56a44580a5e04454e504",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "fc41567ffb7bd1ed9c7bc4e83fee27adfa6db55432db56a44580a5e04454e504",
+        "etag": "\"541a7779403a47ad76d662176e962da6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000078.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 35032,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 199,
+        "largest_durable_sequence": 192120
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/2a995f8dac8c13f198cd86ae67b497b43a453678387e88f7eed06c8bd2405595",
+      "sha256": "2a995f8dac8c13f198cd86ae67b497b43a453678387e88f7eed06c8bd2405595",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "2a995f8dac8c13f198cd86ae67b497b43a453678387e88f7eed06c8bd2405595",
+        "etag": "\"3d572d09ed0b6bb754f9464da7049a34\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000079.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 41192,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 234,
+        "largest_durable_sequence": 192354
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/c61e01e8f7c2c368fef354189995625227c086afcdc2dff041a753befad4dff7",
+      "sha256": "c61e01e8f7c2c368fef354189995625227c086afcdc2dff041a753befad4dff7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "c61e01e8f7c2c368fef354189995625227c086afcdc2dff041a753befad4dff7",
+        "etag": "\"f18affcfa076620eb073508697efd8f2\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000080.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 42600,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 242,
+        "largest_durable_sequence": 192596
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3dd7cd351ff9371216a53f756cb546e925fde599f5c954de9fc871f3856c9e47",
+      "sha256": "3dd7cd351ff9371216a53f756cb546e925fde599f5c954de9fc871f3856c9e47",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3dd7cd351ff9371216a53f756cb546e925fde599f5c954de9fc871f3856c9e47",
+        "etag": "\"2f629c4045cb77fe3fb3a1fd57c43c11\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000081.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 50168,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 285,
+        "largest_durable_sequence": 192881
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/55e4141a2d7cec6ec7e86c953b658a7b30c7e64141db49b1459301b40169d7be",
+      "sha256": "55e4141a2d7cec6ec7e86c953b658a7b30c7e64141db49b1459301b40169d7be",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "55e4141a2d7cec6ec7e86c953b658a7b30c7e64141db49b1459301b40169d7be",
+        "etag": "\"67548a64369c8a579d14f7d83f4fbe3f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000082.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 47000,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 267,
+        "largest_durable_sequence": 193148
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/9f6c0ddc4473f3437fcd165c2d45cee73fb6bd5ea89e98c46352f0b5b183f5d6",
+      "sha256": "9f6c0ddc4473f3437fcd165c2d45cee73fb6bd5ea89e98c46352f0b5b183f5d6",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "9f6c0ddc4473f3437fcd165c2d45cee73fb6bd5ea89e98c46352f0b5b183f5d6",
+        "etag": "\"11b499616f60f3c9acb09e84d474d5ef\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000083.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 22360,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 127,
+        "largest_durable_sequence": 193275
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/fe89e62be7f1bced154b6d1e717cc2912ad7841a341caf26a6de71e68b5360a5",
+      "sha256": "fe89e62be7f1bced154b6d1e717cc2912ad7841a341caf26a6de71e68b5360a5",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "fe89e62be7f1bced154b6d1e717cc2912ad7841a341caf26a6de71e68b5360a5",
+        "etag": "\"d38b6d24dca50c780f1f65c100e859e2\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000084.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 29928,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 170,
+        "largest_durable_sequence": 193445
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/293c413b514dca984ba74a99de223b0f656bb8c95ba1dc9bc4eafa8775b3e51e",
+      "sha256": "293c413b514dca984ba74a99de223b0f656bb8c95ba1dc9bc4eafa8775b3e51e",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "293c413b514dca984ba74a99de223b0f656bb8c95ba1dc9bc4eafa8775b3e51e",
+        "etag": "\"094714e8a963eea25c7d3e5f3980b428\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000085.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 217276
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/6c497082f496b2baadd9f465449122df2b76ac35776cf7610e19635b06ba01d4",
+      "sha256": "6c497082f496b2baadd9f465449122df2b76ac35776cf7610e19635b06ba01d4",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "6c497082f496b2baadd9f465449122df2b76ac35776cf7610e19635b06ba01d4",
+        "etag": "\"0a52a1ad3c2230cb7ad836c289c7197c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000086.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 241107
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/4aaad470d7a06d2922ea615259da4b6ff9a17824c809a4c62ceb4e3fdf2a6203",
+      "sha256": "4aaad470d7a06d2922ea615259da4b6ff9a17824c809a4c62ceb4e3fdf2a6203",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "4aaad470d7a06d2922ea615259da4b6ff9a17824c809a4c62ceb4e3fdf2a6203",
+        "etag": "\"a5691dcfdd16a53e150c46d864bc07a5\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000087.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 264938
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/e014e0eebe8f5b92ea729aa82d0bf4c49a961b802052dac5eb7b7f9c8f09b1a7",
+      "sha256": "e014e0eebe8f5b92ea729aa82d0bf4c49a961b802052dac5eb7b7f9c8f09b1a7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "e014e0eebe8f5b92ea729aa82d0bf4c49a961b802052dac5eb7b7f9c8f09b1a7",
+        "etag": "\"de754e21cf56d6c3c2e8314fe18a4664\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000088.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 288769
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/de296be0f2f5b3cd464e84156b4b6a8311075b35eadfa738340f7ffd72ba63d9",
+      "sha256": "de296be0f2f5b3cd464e84156b4b6a8311075b35eadfa738340f7ffd72ba63d9",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "de296be0f2f5b3cd464e84156b4b6a8311075b35eadfa738340f7ffd72ba63d9",
+        "etag": "\"2451a1d8e0655c1ee50a6a4ae298d762\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000089.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 312600
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/d86c4048a8cdd944d00ffd8557a69b1d8d40fba602f9e2f43901a59d4d2cc45a",
+      "sha256": "d86c4048a8cdd944d00ffd8557a69b1d8d40fba602f9e2f43901a59d4d2cc45a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "d86c4048a8cdd944d00ffd8557a69b1d8d40fba602f9e2f43901a59d4d2cc45a",
+        "etag": "\"3b52e8d01c68b5fa080c42ec217b62c2\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000090.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 336431
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/e6d983108a27039552bb253afc93556749ae746997076f6f8228ad9465727fc0",
+      "sha256": "e6d983108a27039552bb253afc93556749ae746997076f6f8228ad9465727fc0",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "e6d983108a27039552bb253afc93556749ae746997076f6f8228ad9465727fc0",
+        "etag": "\"e8c829048ddf2be90983b60bcaf9e9a4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000091.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 360262
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/38df10e928074664ed9f531e11d1fa31c49dd055ff0f272074a379665c8a4306",
+      "sha256": "38df10e928074664ed9f531e11d1fa31c49dd055ff0f272074a379665c8a4306",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "38df10e928074664ed9f531e11d1fa31c49dd055ff0f272074a379665c8a4306",
+        "etag": "\"9203ecbd443531116d3e90e591ccc2ba\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000092.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 384093
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/1b8312b051060e9775fd93f92ab824e828670dd35658fc1aff9d4517a383676f",
+      "sha256": "1b8312b051060e9775fd93f92ab824e828670dd35658fc1aff9d4517a383676f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "1b8312b051060e9775fd93f92ab824e828670dd35658fc1aff9d4517a383676f",
+        "etag": "\"e27b7b64a9439c3bdd308fa1a911955c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000093.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 407924
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/c6d5c91e65d6193c88703e3856b15d6c03a1f20d3da246815025603c6fb42705",
+      "sha256": "c6d5c91e65d6193c88703e3856b15d6c03a1f20d3da246815025603c6fb42705",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "c6d5c91e65d6193c88703e3856b15d6c03a1f20d3da246815025603c6fb42705",
+        "etag": "\"5e2971d79a5b3591ae005999ac1d0267\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000094.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 431755
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/d4dfca2aa6b08e7255e22d68fdfcfc56d3714eaa1e89acbc80612e056b683a6a",
+      "sha256": "d4dfca2aa6b08e7255e22d68fdfcfc56d3714eaa1e89acbc80612e056b683a6a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "d4dfca2aa6b08e7255e22d68fdfcfc56d3714eaa1e89acbc80612e056b683a6a",
+        "etag": "\"9ea91f82a6af113773759c2153c6df2c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000095.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 455586
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/41cf669d719bec30e19a372db3b8809049839f1c8c9bdbfb53c9d22809bbf656",
+      "sha256": "41cf669d719bec30e19a372db3b8809049839f1c8c9bdbfb53c9d22809bbf656",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "41cf669d719bec30e19a372db3b8809049839f1c8c9bdbfb53c9d22809bbf656",
+        "etag": "\"d3c7821024e083a4a0baa94623aa4186\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000096.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 479417
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/8bc5f470c81ad863f75ce7e16bef435190f4a2e5cfb6be619df3d59b6abf94bd",
+      "sha256": "8bc5f470c81ad863f75ce7e16bef435190f4a2e5cfb6be619df3d59b6abf94bd",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "8bc5f470c81ad863f75ce7e16bef435190f4a2e5cfb6be619df3d59b6abf94bd",
+        "etag": "\"bb40bcb8aea89f762711752ffe1f18bf\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000097.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 503248
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/b0a9564885c54a4cce3510357ae4bd6a36fa750b6adb9b2096c24739bdfc68e7",
+      "sha256": "b0a9564885c54a4cce3510357ae4bd6a36fa750b6adb9b2096c24739bdfc68e7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b0a9564885c54a4cce3510357ae4bd6a36fa750b6adb9b2096c24739bdfc68e7",
+        "etag": "\"2a48ac3948713aaf5ee6f192d3eaf486\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000098.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 527079
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/a53914dde3445632ec60cefd02fccf7ff159095d421f5973967d8f2391688e0f",
+      "sha256": "a53914dde3445632ec60cefd02fccf7ff159095d421f5973967d8f2391688e0f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "a53914dde3445632ec60cefd02fccf7ff159095d421f5973967d8f2391688e0f",
+        "etag": "\"58cce2514035a92396fec7181b03bc1b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000099.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 550910
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/76267fdbb3deeece95dd80401f7b9cfe5e267a2deb2ed9d04446ebb35fa940c3",
+      "sha256": "76267fdbb3deeece95dd80401f7b9cfe5e267a2deb2ed9d04446ebb35fa940c3",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "76267fdbb3deeece95dd80401f7b9cfe5e267a2deb2ed9d04446ebb35fa940c3",
+        "etag": "\"f718546c0583e0637097b0ca835f2e4d\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000100.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 574741
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/7a6f68ffa86e5368d816d7d4e2d0b21e5c122a2a11e62018e1c178bbefbb983a",
+      "sha256": "7a6f68ffa86e5368d816d7d4e2d0b21e5c122a2a11e62018e1c178bbefbb983a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "7a6f68ffa86e5368d816d7d4e2d0b21e5c122a2a11e62018e1c178bbefbb983a",
+        "etag": "\"721f284d08324e6c07f68f055f2868c6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000101.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 598572
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/ab11098593ee09475a9201dddd6b1087fbba73ee57e32baba5ff4e668f764f40",
+      "sha256": "ab11098593ee09475a9201dddd6b1087fbba73ee57e32baba5ff4e668f764f40",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "ab11098593ee09475a9201dddd6b1087fbba73ee57e32baba5ff4e668f764f40",
+        "etag": "\"101c262064d81bfe5cae1180e8376e4c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000102.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 622403
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/cab84f956a579192192878e70a60134922c1846659ec2cd5baab10f7d5ed75d8",
+      "sha256": "cab84f956a579192192878e70a60134922c1846659ec2cd5baab10f7d5ed75d8",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "cab84f956a579192192878e70a60134922c1846659ec2cd5baab10f7d5ed75d8",
+        "etag": "\"f9f0141637c750c8db9b8fe129e5a86e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000103.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 646234
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/9c7f92a55be9711553f1cc83002fda986fd88b08af1c6701178a8062d87f03d5",
+      "sha256": "9c7f92a55be9711553f1cc83002fda986fd88b08af1c6701178a8062d87f03d5",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "9c7f92a55be9711553f1cc83002fda986fd88b08af1c6701178a8062d87f03d5",
+        "etag": "\"578b7130d96a803614e58fb89d991f3a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000104.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 670065
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/62b5ef4ec65328904ae774ca428dcf0256a6fb0eb4099d673682fb38e2f57f14",
+      "sha256": "62b5ef4ec65328904ae774ca428dcf0256a6fb0eb4099d673682fb38e2f57f14",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "62b5ef4ec65328904ae774ca428dcf0256a6fb0eb4099d673682fb38e2f57f14",
+        "etag": "\"afc221af3e9b433cf217b21821da7b67\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000105.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 693896
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/694e264781029346c24e60b1eb92a863c08f9ada489bf947102232ccbb778fb0",
+      "sha256": "694e264781029346c24e60b1eb92a863c08f9ada489bf947102232ccbb778fb0",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "694e264781029346c24e60b1eb92a863c08f9ada489bf947102232ccbb778fb0",
+        "etag": "\"88f727206688bf147300049ab3c66e17\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000106.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 717727
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/9cbfca2c996b917aa8074ef51100995d990e38b6b8bb13e1b39d16cbda9a8ad7",
+      "sha256": "9cbfca2c996b917aa8074ef51100995d990e38b6b8bb13e1b39d16cbda9a8ad7",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "9cbfca2c996b917aa8074ef51100995d990e38b6b8bb13e1b39d16cbda9a8ad7",
+        "etag": "\"a29c7b702372196394899f63feec2891\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000107.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 741558
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/488c3c0fe2d56467b109baed76f668caa02116088ddd6d28f85ebbdcf504e303",
+      "sha256": "488c3c0fe2d56467b109baed76f668caa02116088ddd6d28f85ebbdcf504e303",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "488c3c0fe2d56467b109baed76f668caa02116088ddd6d28f85ebbdcf504e303",
+        "etag": "\"8a2cbf6df24221c826ae5d996f6facf8\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000108.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 765389
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/4f0a1cc4fd9de6ab868775cf53c2632cfc008d585f336373d31e9a76c03154fb",
+      "sha256": "4f0a1cc4fd9de6ab868775cf53c2632cfc008d585f336373d31e9a76c03154fb",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "4f0a1cc4fd9de6ab868775cf53c2632cfc008d585f336373d31e9a76c03154fb",
+        "etag": "\"0a5945bcfee667f4ee757178da89aa53\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000109.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 789220
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/5b8cd5b33c9f13d9ab13746588bc6247f777a53cdb00428eca0fd5edb7c63547",
+      "sha256": "5b8cd5b33c9f13d9ab13746588bc6247f777a53cdb00428eca0fd5edb7c63547",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "5b8cd5b33c9f13d9ab13746588bc6247f777a53cdb00428eca0fd5edb7c63547",
+        "etag": "\"d5f7c9594c8bdc0559478d5d4f119b8d\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000110.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 813051
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/d683a86710b71d58b99644c5b871e4628982990a55e11b8617350367f1812327",
+      "sha256": "d683a86710b71d58b99644c5b871e4628982990a55e11b8617350367f1812327",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "d683a86710b71d58b99644c5b871e4628982990a55e11b8617350367f1812327",
+        "etag": "\"966e742eec1048268aef612a0986d9f9\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000111.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 836882
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/3ba2990d6679725bf26803ef54889b4317e0e7b47bc28d59b69ea7caa7562a1f",
+      "sha256": "3ba2990d6679725bf26803ef54889b4317e0e7b47bc28d59b69ea7caa7562a1f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "3ba2990d6679725bf26803ef54889b4317e0e7b47bc28d59b69ea7caa7562a1f",
+        "etag": "\"12963f0390590741eb51dff188f2199e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000112.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 860713
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/b4895cc60c1ba3651d30bd4816140beda08f40959c6afe6fb4a3ae31ae4a7c3d",
+      "sha256": "b4895cc60c1ba3651d30bd4816140beda08f40959c6afe6fb4a3ae31ae4a7c3d",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b4895cc60c1ba3651d30bd4816140beda08f40959c6afe6fb4a3ae31ae4a7c3d",
+        "etag": "\"4be353844f143fef448e2fa48e69e3fd\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000113.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 884544
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/f5425daf893957f459589541cab3c318454d476c2b3e7aaa17243c3b868f6a0a",
+      "sha256": "f5425daf893957f459589541cab3c318454d476c2b3e7aaa17243c3b868f6a0a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "f5425daf893957f459589541cab3c318454d476c2b3e7aaa17243c3b868f6a0a",
+        "etag": "\"f9d5b91e2e6d4a0e7ceb88bebafeef59\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000114.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 4194264,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 23831,
+        "largest_durable_sequence": 908375
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/e0548db0d211be4dc9b34abec5e15c5bc1a3e8dbe4cd50e9c2efbc5da6daa905",
+      "sha256": "e0548db0d211be4dc9b34abec5e15c5bc1a3e8dbe4cd50e9c2efbc5da6daa905",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "e0548db0d211be4dc9b34abec5e15c5bc1a3e8dbe4cd50e9c2efbc5da6daa905",
+        "etag": "\"708bff2191c68a961d0f913b7758d095\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000115.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 1329864,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "partial_chunk": {
+        "boundary_dictionary": "NOT_INFERRED",
+        "complete": false,
+        "events": 7556,
+        "largest_durable_sequence": 915931
+      },
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/4f5662fc591ca8dea1a8ef39f737c7589548693f27327f870f936b2a4d10de7f",
+      "sha256": "4f5662fc591ca8dea1a8ef39f737c7589548693f27327f870f936b2a4d10de7f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "4f5662fc591ca8dea1a8ef39f737c7589548693f27327f870f936b2a4d10de7f",
+        "etag": "\"da34e09993b4c28993edc87b2a60b3a6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunk-00000116.gtrace",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 23566,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/117a53850091bc80af5d7776218f888d7b649037c08bc8ea9a24a307dc085b17",
+      "sha256": "117a53850091bc80af5d7776218f888d7b649037c08bc8ea9a24a307dc085b17",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "117a53850091bc80af5d7776218f888d7b649037c08bc8ea9a24a307dc085b17",
+        "etag": "\"8e562cb6b5f28297c37ac1992899d319\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/chunks.jsonl",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 180433,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/e91948d147991c2ac127c84d8afa62f71c6357f32f52b6e060be60b9dfdf8fac",
+      "sha256": "e91948d147991c2ac127c84d8afa62f71c6357f32f52b6e060be60b9dfdf8fac",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "e91948d147991c2ac127c84d8afa62f71c6357f32f52b6e060be60b9dfdf8fac",
+        "etag": "\"9fc94952c0b66d88891c4d80ab0ca9fb\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/collector-s3.jsonl",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 102001,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/35c70d2e0241cd9a42152a7a837e2a54ebe677140050cfe40dc7d091516cb930",
+      "sha256": "35c70d2e0241cd9a42152a7a837e2a54ebe677140050cfe40dc7d091516cb930",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "35c70d2e0241cd9a42152a7a837e2a54ebe677140050cfe40dc7d091516cb930",
+        "etag": "\"b87d8f9d625768367902073ba99b2b55\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/retained-chunks.jsonl",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 212325,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/6727397554bad295d0fa2aeac5e5e9fb059366ee75f0575eb7141c0a6f18fc9f",
+      "sha256": "6727397554bad295d0fa2aeac5e5e9fb059366ee75f0575eb7141c0a6f18fc9f",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "6727397554bad295d0fa2aeac5e5e9fb059366ee75f0575eb7141c0a6f18fc9f",
+        "etag": "\"0954cfa9cf2790d3c0bbb75cb2b2a2e0\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/trace-index.json",
+        "version_id": null
+      },
+      "trace_complete": false
+    },
+    {
+      "bytes": 100115,
+      "integrity": "MATCHING_DECLARED_SHA",
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/objects/dad58c0bf98b0ee1ec3eb3e1b55a445ef3b50281c4d41c6fe5c8bd4e8fe69194",
+      "sha256": "dad58c0bf98b0ee1ec3eb3e1b55a445ef3b50281c4d41c6fe5c8bd4e8fe69194",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "dad58c0bf98b0ee1ec3eb3e1b55a445ef3b50281c4d41c6fe5c8bd4e8fe69194",
+        "etag": "\"e8e0872c3e753c29bbe488c3d27704e4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/trace/uploads.jsonl",
+        "version_id": null
+      },
+      "trace_complete": false
+    }
+  ],
+  "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+  "benchmark_eligible": false,
+  "downloaded_bytes": 161878764,
+  "errors": [],
+  "limitations": [
+    "Only objects durably present under the original attempt prefix were recovered.",
+    "Missing final worker record or trace index remains missing; no timings are manufactured."
+  ],
+  "listing_complete": true,
+  "schema_version": 3,
+  "status": "INCOMPLETE_TERMINAL_ATTEMPT_SALVAGE",
+  "trace_complete": false
+}

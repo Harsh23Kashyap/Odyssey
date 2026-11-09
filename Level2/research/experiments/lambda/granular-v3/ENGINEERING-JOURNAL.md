@@ -633122,3 +633122,8 @@ A copy-only pilot used /usr/bin/ditto --hfsCompression on one already settled, i
 ### Study-guide resource failure worked example
 
 Added an evidence-backed Q18 example distinguishing a fully captured ENGINE_MEMORY_EXHAUSTED query from a platform OOM with only partial trace salvage. It preserves engine-reported units and explicitly excludes failed invocations from successful model timings. HTML parser verification passed; no visual render is claimed. No runtime source, gate, model or reserve changed. [Documentation receipt](capture-v10/Q/study-resource-failure-example-20261109-v1/result.json).
+
+
+### Two further completed OOM salvage sets verified
+
+Independently streamed and hash-checked every locally recovered object for attempts 02723e14-0626-4d54-996b-5088e9ebb05b and 2c0c3f60-e27f-4f4a-b018-6c3556153c36. Their complete listings contain 121 and 125 objects, totaling 157,845,787 and 161,878,764 bytes. All sizes and declared SHA-256 values matched, with no salvage errors. Both captures remain incomplete and ineligible; preserved raw bytes do not recover absent terminal records. No source, gate, charge, cap or reserve changed. [Combined audit](capture-v10/Q/closed-oom-salvage-audit-pair-20261109-v1/result.json).

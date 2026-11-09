@@ -1,0 +1,37 @@
+{
+  "status": "TWO_COMPLETED_PARTIAL_SALVAGES_LOCAL_HASHES_VERIFIED",
+  "finished_utc": "2026-11-09T23:37:48.042974+00:00",
+  "attempts": [
+    {
+      "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+      "objects": 121,
+      "bytes": 157845787,
+      "result_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/02723e14-0626-4d54-996b-5088e9ebb05b/orphan-salvage/2caa1cd5409545bbb2d3c05b6a5486db/result.json",
+        "bytes": 121059,
+        "sha256": "5de3a383ae5ae00c8d4f9548547a0037ef277c1d75d1772ec8fd3490c78fa640"
+      },
+      "trace_complete": false,
+      "archive_complete": false,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+      "objects": 125,
+      "bytes": 161878764,
+      "result_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/orphan-salvage/58818953f78a47eca94ca88184fff550/result.json",
+        "bytes": 124905,
+        "sha256": "3ddfe0917aed9049922dfa62dc8b765a372b0f23b4adb2787a174209c6309cf7"
+      },
+      "trace_complete": false,
+      "archive_complete": false,
+      "benchmark_eligible": false
+    }
+  ],
+  "objects": 246,
+  "bytes": 319724551,
+  "query_invoked": false,
+  "gate_changed": false,
+  "reserve_access": false
+}
