@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "scope": "Exact Name tag only; not whole-account or whole-campaign resource inventory",
+  "exact_name_tag": "harsh-granular-r10-qualification-only",
+  "resource_mutation": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "status": "SCOPED_INVENTORY_NOT_VERIFIED",
+  "error_code": "UnauthorizedOperation",
+  "error_message": "You are not authorized to perform this operation. User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: ec2:DescribeInstances because no identity-based policy allows the ec2:DescribeInstances action",
+  "finished_utc": "2026-11-09T20:06:12.217221+00:00"
+}

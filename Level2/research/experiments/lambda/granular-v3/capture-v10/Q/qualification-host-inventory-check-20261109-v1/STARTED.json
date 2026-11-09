@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-09T20:06:09.428232+00:00",
+  "operation": "Read-only EC2 DescribeInstances for one exact historically requested qualification-host Name tag",
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "exact_name_tag": "harsh-granular-r10-qualification-only",
+  "resource_mutation": false,
+  "query_invoked": false,
+  "reserve_access": false
+}
