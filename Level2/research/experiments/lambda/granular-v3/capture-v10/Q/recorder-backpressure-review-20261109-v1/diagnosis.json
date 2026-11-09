@@ -1,0 +1,52 @@
+{
+  "checked_utc": "2026-11-09T15:50:11.693278+00:00",
+  "status": "SETTLED_INCOMPLETE_CAPTURE_REVIEW_REQUIRED_NO_RETRY",
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "cell_id": "Q1-sf5-m10240-n1-on",
+  "query_success": true,
+  "query_correct": true,
+  "benchmark_eligible": false,
+  "failure_reasons": [
+    "REMOTE_PRODUCER_INCOMPLETE",
+    "PRODUCER_BACKPRESSURE_TIMEOUT",
+    "EVENT_COUNT_MISMATCH"
+  ],
+  "attempted_events": 365003,
+  "written_events": 336477,
+  "rejected_events": 28526,
+  "event_accounting_matches": true,
+  "producer_deadline_ms": 100,
+  "producer_max_wait_ns": 100054528,
+  "producer_wait_count": 67,
+  "producer_total_wait_ns": 256939558,
+  "drain_fifo_capacity": 4096,
+  "drain_fifo_high_water": 4096,
+  "chunk_committer": {
+    "chunk_buffer_capacity_bytes": 8388608,
+    "chunk_buffer_count": 2,
+    "committed_chunks": 31,
+    "in_flight_commit_high_water": 1,
+    "in_flight_commit_limit": 1,
+    "request_channel_capacity": 0,
+    "result_channel_capacity": 1,
+    "scope": "single committer thread; zero-capacity rendezvous request channel; one in-flight commit credit; one result slot; two arena-owned chunk buffers; writer waits only when both buffers are occupied",
+    "thread_cpu_ns": 262058521,
+    "thread_elapsed_ns": 26965626571,
+    "writer_wait_count": 36,
+    "writer_wait_max_ns": 153579867,
+    "writer_wait_ns": 460039324
+  },
+  "upload_outcomes": {
+    "ACKNOWLEDGED_AND_DELETED": 31
+  },
+  "max_upload_persist_ns": 354923746,
+  "max_upload_ack_journal_ns": 108629896,
+  "artifact_index_path": "evidence/attempts/overhead/Q1-sf5-m10240-n1-on/2f495869-014d-4cc3-a224-35f142190820/artifact-index.json",
+  "ledger_sha256": "cd80745be23e6fc137bad706f607161b09b36238850179398683fe358929c7fc",
+  "ledger_dispatches": 108,
+  "ledger_outcomes": 108,
+  "pending_attempt_ids": [],
+  "latest_30_eligible_count": 29,
+  "scope_conclusion": "Plan 5.2 anticipates producer timeout/incomplete captures and excludes them from full-trace cohort. One event does not demonstrate whole-cell infeasibility. Current frozen controller has no reviewed recovery acknowledgement and blocks further block dispatches for this current-cohort outcome. Any code/config change requires archived source identity and affected gate validation.",
+  "causality_limit": "Full queue and backpressure timeout establish the immediate rejection condition. Uploader/committer delays are concurrent supporting evidence, not a proven exclusive root cause."
+}

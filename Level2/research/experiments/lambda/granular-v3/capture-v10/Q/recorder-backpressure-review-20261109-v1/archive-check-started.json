@@ -1,0 +1,5 @@
+{
+  "started_utc": "2026-11-09T15:54:19.195731+00:00",
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "operation": "Exact read-only S3 GETs; no Lambda invocation, trace promotion, retry or ledger mutation"
+}
