@@ -1,0 +1,28 @@
+{
+  "attempt_id": "bc639b2a-54f4-4992-bf19-bdcd8fafd00f",
+  "cell_id": "Q1-sf5-m10240-n1-on",
+  "cohort": "conditioning",
+  "controller_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+  "counts_at_check": {
+    "DISPATCH": 109,
+    "OUTCOME": 109
+  },
+  "next_action": "Normal overhead --limit 30 live; no automatic loss review or budget extensions",
+  "original_loss_still_excluded": true,
+  "qualification": {
+    "archive_complete": true,
+    "benchmark_eligible": true,
+    "cleanup_success": true,
+    "collector_s3_capture_complete": true,
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "qualification_errors": [],
+    "query_correct": true,
+    "trace_complete": true
+  },
+  "raw_outcome_sha256_excluding_newline": "376e88c95a443bb85a0b4335c42e3ee3da8454000a79bb833fb0d4ee666e7c5b",
+  "recorded_utc": "2026-11-09T17:42:45.009562+00:00",
+  "reserve_access": false,
+  "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+  "status": "FIRST_RESUMED_CAPTURE_PASSED_NOT_A_WARM_MODEL_SAMPLE"
+}

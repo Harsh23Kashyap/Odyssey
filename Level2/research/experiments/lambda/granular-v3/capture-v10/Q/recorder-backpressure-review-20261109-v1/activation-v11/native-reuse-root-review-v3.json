@@ -1,0 +1,65 @@
+{
+  "build_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+  },
+  "campaign_admission": false,
+  "independent_review_ref": {
+    "bytes": 674,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/independent-native-reuse-review-v3.json",
+    "sha256": "af5f1dd236ef660eba2310c636bac42e0c34f00f537a9c37ff2c5904b027f4bb"
+  },
+  "package_proof_refs": {
+    "closed-source-package-v1/members.json": {
+      "bytes": 4450126,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/members.json",
+      "sha256": "aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74"
+    },
+    "closed-source-package-v1/remote-result.json": {
+      "bytes": 1729,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/remote-result.json",
+      "sha256": "2d82b49b008e86c2d303aaad780026be49cc2b561483ec5b7e5b175b8344e7f8"
+    },
+    "closed-source-package-v1/result.json": {
+      "bytes": 798,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/result.json",
+      "sha256": "4511db6314f331372697292cb2e5203ac8ad1353b6f644fd276b82abecb4cc82"
+    },
+    "metadata-delta-package-v1/members.json": {
+      "bytes": 3414,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/members.json",
+      "sha256": "0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55"
+    },
+    "metadata-delta-package-v1/remote-result.json": {
+      "bytes": 1717,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/remote-result.json",
+      "sha256": "7b7cc56bdf17f606b0e0eddec2ac23a229e0536cad9b033a7571394fb92915c6"
+    },
+    "metadata-delta-package-v1/result.json": {
+      "bytes": 704,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/result.json",
+      "sha256": "c804e5787437def6abbb162d983a8e184afc3e16ba083651c2a2124d97b214b6"
+    }
+  },
+  "preflight_ref": {
+    "bytes": 26792,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/native-reuse-preflight-v3.json",
+    "sha256": "0f6c214fff5ced5983af05bbf24f7f1ab41df68a354910002b7204b17c9736e7"
+  },
+  "publisher_ref": {
+    "bytes": 7876,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/publish_verified_native_reuse_v3.py",
+    "sha256": "0a028a28d737792c01c0722fe6fbe7226228a510bfc5fc7a743c006e93ad6be2"
+  },
+  "query_invoked": false,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T17:25:40.479090+00:00",
+  "scope": "Publish evidence of unchanged native artifacts and verified controller rekey only; no new build, source mutation, deploy, index mutation or query",
+  "source_freeze_ref": {
+    "bytes": 15148868,
+    "path": "evidence/source/freeze.json",
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "status": "ROOT_REVIEWED_VERIFIED_NATIVE_REUSE_EVIDENCE_PUBLICATION"
+}

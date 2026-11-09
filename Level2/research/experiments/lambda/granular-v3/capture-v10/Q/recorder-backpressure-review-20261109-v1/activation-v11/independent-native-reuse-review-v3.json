@@ -1,0 +1,16 @@
+{
+  "status": "INDEPENDENT_REVIEW_NO_REMAINING_BLOCKER_IN_V3_CHANGES_NOT_PUBLICATION",
+  "reviewed_by": "recorder_timeout_review",
+  "observed_utc": "2026-11-09T17:16:06Z",
+  "root_recorded_utc": "2026-11-09T17:17:47.985173+00:00",
+  "publisher_sha256": "0a028a28d737792c01c0722fe6fbe7226228a510bfc5fc7a743c006e93ad6be2",
+  "findings_resolved": [
+    "Exact local completion status/schema/campaign/scope",
+    "Remote false reserve/admission flags",
+    "Six exact package proof refs in root decision",
+    "Same six refs in action inputs and output provenance"
+  ],
+  "remote_base_terminal_absent_at_review": true,
+  "publisher_executed": false,
+  "query_invoked": false
+}

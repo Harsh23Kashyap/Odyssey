@@ -1,0 +1,37 @@
+[
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/5975903e77d859643a78a33708f03070f967b8cec7325530b740dfbdd5812a2a",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/renew_readiness_epoch_gate.py",
+    "sha256": "5975903e77d859643a78a33708f03070f967b8cec7325530b740dfbdd5812a2a"
+  },
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/72dc365ab35952f3a6a206e958883714e2639e024259ed044afab13b36ff3f32",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/root_native_controller_gate_refresh_v2.py",
+    "sha256": "72dc365ab35952f3a6a206e958883714e2639e024259ed044afab13b36ff3f32"
+  },
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/4cf650e3874a14a61dd52fd8d69e8af7b1518eeacfb8e7908cf235902310f615",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/root-review.json",
+    "sha256": "4cf650e3874a14a61dd52fd8d69e8af7b1518eeacfb8e7908cf235902310f615"
+  },
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/9ae651af28b9bf02a62a97aa288d493a89b766de6a7cd8d63d1206a925c718fc",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/overlay-validation.json",
+    "sha256": "9ae651af28b9bf02a62a97aa288d493a89b766de6a7cd8d63d1206a925c718fc"
+  },
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/930067cee7f7e3f0928fe0ea90fcc915cf7ad036550b944edad66fa6de355fdc",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/candidate-before.json",
+    "sha256": "930067cee7f7e3f0928fe0ea90fcc915cf7ad036550b944edad66fa6de355fdc"
+  },
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/8bf69696634b8e220337f76d54ca5467dd4c5c011b8052ecdb6655cc076e94f5",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/review-before.json",
+    "sha256": "8bf69696634b8e220337f76d54ca5467dd4c5c011b8052ecdb6655cc076e94f5"
+  },
+  {
+    "archived_path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/input-snapshots/bdda053e3a869c1b61d1af8191bdc62a44523e3d67489f5f82562da1083be1bf",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/activation-before.json",
+    "sha256": "bdda053e3a869c1b61d1af8191bdc62a44523e3d67489f5f82562da1083be1bf"
+  }
+]

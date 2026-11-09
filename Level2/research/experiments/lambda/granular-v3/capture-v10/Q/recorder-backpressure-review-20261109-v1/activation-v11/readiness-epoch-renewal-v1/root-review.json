@@ -1,0 +1,39 @@
+{
+  "before_refs": {
+    "activation": {
+      "bytes": 1743,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/activation-before.json",
+      "sha256": "bdda053e3a869c1b61d1af8191bdc62a44523e3d67489f5f82562da1083be1bf"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/candidate-before.json",
+      "sha256": "930067cee7f7e3f0928fe0ea90fcc915cf7ad036550b944edad66fa6de355fdc"
+    },
+    "review": {
+      "bytes": 2130,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/review-before.json",
+      "sha256": "8bf69696634b8e220337f76d54ca5467dd4c5c011b8052ecdb6655cc076e94f5"
+    }
+  },
+  "global_limit": 15584,
+  "limits_unchanged": true,
+  "native_generation_unchanged": true,
+  "new_gate_ref": {
+    "bytes": 81611,
+    "path": "python/current_native_qualification_transition.py",
+    "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+  },
+  "only_candidate_field_changed": "native_transition_gate_ref",
+  "query_invoked": false,
+  "readiness_limit": 231,
+  "review_and_activation_changes": "candidate reference, review timestamp, activation review hash only",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T17:34:39.143047+00:00",
+  "status": "ROOT_REVIEWED_EXACT_THREE_DOCUMENT_GATE_PIN_RENEWAL",
+  "targets": {
+    "activation": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+    "candidate": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+    "review": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json"
+  }
+}

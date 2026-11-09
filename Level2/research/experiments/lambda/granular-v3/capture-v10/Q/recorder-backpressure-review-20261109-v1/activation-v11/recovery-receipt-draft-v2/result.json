@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE_REBOUND_REVIEW_DRAFT_NOT_PUBLISHED",
+  "recorded_utc": "2026-11-09T17:30:01.575772+00:00",
+  "prior_action_interrupted": "8b244b48462241b497b1bad211ee2cbe",
+  "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+  "raw_evidence_hashes_unchanged": true,
+  "live_receipt_absent": true,
+  "query_invoked": false
+}

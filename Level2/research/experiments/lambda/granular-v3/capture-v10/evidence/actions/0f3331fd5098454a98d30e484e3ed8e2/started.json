@@ -1,0 +1,84 @@
+{
+  "action_id": "0f3331fd5098454a98d30e484e3ed8e2",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/publish_verified_native_reuse_v3.py",
+    "--publish-build-evidence"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/publish_verified_native_reuse_v3.py",
+      "sha256": "0a028a28d737792c01c0722fe6fbe7226228a510bfc5fc7a743c006e93ad6be2"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/native-reuse-root-review-v3.json",
+      "sha256": "342d444f15dfb2385c44fc7e528342d0cad45e379ba742e3a98139d49b54dee9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/remote-result.json",
+      "sha256": "2d82b49b008e86c2d303aaad780026be49cc2b561483ec5b7e5b175b8344e7f8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/members.json",
+      "sha256": "aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/remote-result.json",
+      "sha256": "7b7cc56bdf17f606b0e0eddec2ac23a229e0536cad9b033a7571394fb92915c6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/members.json",
+      "sha256": "0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/verify-local.json",
+      "sha256": "ef4783ac6cb7757146007e7d9aab16c67a4f7bd960182d319915501d5d36b4a9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/freeze-source.json",
+      "sha256": "6f8b29abe269d0f7fe91a609917f9848c19fc7370eeb0f06caa4e71de22d27d3"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/result.json",
+      "sha256": "4511db6314f331372697292cb2e5203ac8ad1353b6f644fd276b82abecb4cc82"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/remote-result.json",
+      "sha256": "2d82b49b008e86c2d303aaad780026be49cc2b561483ec5b7e5b175b8344e7f8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/members.json",
+      "sha256": "aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/result.json",
+      "sha256": "c804e5787437def6abbb162d983a8e184afc3e16ba083651c2a2124d97b214b6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/remote-result.json",
+      "sha256": "7b7cc56bdf17f606b0e0eddec2ac23a229e0536cad9b033a7571394fb92915c6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/metadata-delta-package-v1/members.json",
+      "sha256": "0bc73e895c67c64ee4ceff2466dc00078ce5049f1e0ee1e896d91b6b95cb4b55"
+    }
+  ],
+  "operation": "verified-native-reuse-controller-rekey",
+  "schema_version": 3,
+  "started_utc_ns": 1794245152966648000,
+  "status": "STARTED",
+  "why": "Verify existing controller rekey against unchanged native bytes, normal fresh local tests and full-GET source package closure; publish build evidence only."
+}

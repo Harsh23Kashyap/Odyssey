@@ -1,0 +1,83 @@
+{
+  "action_id": "6a3965d01d494d14b79edfb6b6e03994",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/renew_readiness_epoch_gate.py"
+  ],
+  "completed_utc_ns": 1794245690241887000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 11094001875,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/renew_readiness_epoch_gate.py",
+      "sha256": "5975903e77d859643a78a33708f03070f967b8cec7325530b740dfbdd5812a2a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/root_native_controller_gate_refresh_v2.py",
+      "sha256": "72dc365ab35952f3a6a206e958883714e2639e024259ed044afab13b36ff3f32"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/root-review.json",
+      "sha256": "4cf650e3874a14a61dd52fd8d69e8af7b1518eeacfb8e7908cf235902310f615"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/overlay-validation.json",
+      "sha256": "9ae651af28b9bf02a62a97aa288d493a89b766de6a7cd8d63d1206a925c718fc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/candidate-before.json",
+      "sha256": "930067cee7f7e3f0928fe0ea90fcc915cf7ad036550b944edad66fa6de355fdc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/review-before.json",
+      "sha256": "8bf69696634b8e220337f76d54ca5467dd4c5c011b8052ecdb6655cc076e94f5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/activation-before.json",
+      "sha256": "bdda053e3a869c1b61d1af8191bdc62a44523e3d67489f5f82562da1083be1bf"
+    }
+  ],
+  "operation": "renew-readiness-controller-gate-pin",
+  "outputs": [
+    {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "4457f2de846e9b432c4cca7f4f1350668d9eb50515f8b49cee7167ea8c8eea96"
+    },
+    {
+      "bytes": 2130,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "a5a7645c9ca623396766e64966128794ceaed9b7091697c1ea8abb812577e49b"
+    },
+    {
+      "bytes": 1743,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "8ad34d3f57880d4f15eef0a6480862b20a27f4f927e18940e2a839e04dcd5ec9"
+    },
+    {
+      "bytes": 1790,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/root-review.json",
+      "sha256": "4cf650e3874a14a61dd52fd8d69e8af7b1518eeacfb8e7908cf235902310f615"
+    },
+    {
+      "bytes": 174,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/readiness-epoch-renewal-v1/overlay-validation.json",
+      "sha256": "9ae651af28b9bf02a62a97aa288d493a89b766de6a7cd8d63d1206a925c718fc"
+    },
+    {
+      "bytes": 175,
+      "path": "evidence/actions/6a3965d01d494d14b79edfb6b6e03994/context-verification.json",
+      "sha256": "1bb5ca3a6d82e6dc1959dba4e99faf524f5aa1bcca0667032a48b9d323aed44e"
+    }
+  ],
+  "result": {
+    "limits_unchanged": true,
+    "query_invoked": false,
+    "status": "READINESS_CONTROLLER_GATE_PIN_RENEWED_AND_CONTEXT_VERIFIED"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794245679143616000,
+  "status": "SUCCEEDED",
+  "why": "Rebind readiness metadata only to the tested frozen controller gate; validate full production context before and after; preserve all charges and exact caps."
+}

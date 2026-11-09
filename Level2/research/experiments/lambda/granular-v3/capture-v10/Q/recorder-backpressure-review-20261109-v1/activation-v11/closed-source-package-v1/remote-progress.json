@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-09T17:03:08.904412+00:00",
+  "recorded_utc": "2026-11-09T17:24:31.086940+00:00",
   "verified_objects": [
     {
       "bucket": "harsh-lambda-full-v1-356764711652",
@@ -13,6 +13,20 @@
         "bytes": 4450126,
         "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/members.json",
         "sha256": "aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74"
+      }
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b/source-native.tar.gz",
+      "version_id": null,
+      "etag": "\"2e8f516ed1394dd70a1dbe46adf0629e-42\"",
+      "bytes": 346830295,
+      "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b",
+      "verification": "FULL_GET_SHA256",
+      "local_ref": {
+        "bytes": 346830295,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/source-native.tar.gz",
+        "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b"
       }
     }
   ],

@@ -3,9 +3,9 @@
   "campaign_admission": false,
   "contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
   "native_transition_gate_ref": {
-    "bytes": 81093,
+    "bytes": 81611,
     "path": "python/current_native_qualification_transition.py",
-    "sha256": "45db9f5809e0ba39d383fd2e8b9d6bafe12e72d1008b6d520446829a4f7b7002"
+    "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
   },
   "restart_review_ref": {
     "bytes": 45993,

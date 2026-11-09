@@ -1,0 +1,13 @@
+{
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "automatic_future_recovery": false,
+  "budget_refunded": false,
+  "caps_changed": false,
+  "dispatches": 108,
+  "ledger_sha256": "cd80745be23e6fc137bad706f607161b09b36238850179398683fe358929c7fc",
+  "outcomes": 108,
+  "published_utc": "2026-11-09T17:31:06.106942+00:00",
+  "query_invoked": false,
+  "status": "EXACT_SETTLED_LOSS_REVIEW_PUBLISHED_ORIGINAL_REMAINS_EXCLUDED",
+  "trace_promoted": false
+}
