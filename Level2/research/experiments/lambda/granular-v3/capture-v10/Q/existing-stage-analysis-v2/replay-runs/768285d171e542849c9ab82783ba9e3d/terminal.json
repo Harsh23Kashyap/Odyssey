@@ -1,0 +1,30 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "csv_sha256": "222ac4668863ef9720d54e5596c3f8ad4992c8387f2a82218e230e76728d6133",
+  "finished_utc": "2026-11-09T18:30:36.351163+00:00",
+  "full_campaign_replay_claimed": false,
+  "model_fit_performed": false,
+  "network_denial_probe": {
+    "errno": 1,
+    "error_name": "EPERM",
+    "meaning": "Process network connection denied by OS sandbox"
+  },
+  "observations": 120,
+  "prefixes": {
+    "overhead": {
+      "bytes": 75702022,
+      "sha256": "8cb8d89562ca2a152986382cd984c6860d33816054c6316e76ab108805c40a10"
+    },
+    "readiness": {
+      "bytes": 71338915,
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    },
+    "stress": {
+      "bytes": 22068433,
+      "sha256": "272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e"
+    }
+  },
+  "reserve_access": false,
+  "schema_version": 1,
+  "status": "STAGE_TABLE_REPRODUCED_WITH_OS_NETWORK_DENIED"
+}

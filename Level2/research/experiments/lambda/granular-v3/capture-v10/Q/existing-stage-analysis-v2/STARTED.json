@@ -1,0 +1,6 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "schema_version": 1,
+  "scope": "Offline stage accounting only; bounded current ledger prefixes, no fitting, gate writes or cloud calls",
+  "started_utc": "2026-11-09T18:27:04.147612+00:00"
+}

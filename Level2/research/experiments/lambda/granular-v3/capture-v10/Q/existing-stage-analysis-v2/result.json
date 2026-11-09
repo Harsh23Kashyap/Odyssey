@@ -1,0 +1,162 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "counts_by_block": {
+    "overhead": 66,
+    "readiness": 40,
+    "stress": 14
+  },
+  "csv_sha256": "222ac4668863ef9720d54e5596c3f8ad4992c8387f2a82218e230e76728d6133",
+  "distinct_cells": 66,
+  "finished_utc": "2026-11-09T18:27:04.719820+00:00",
+  "limitations": [
+    "Unbalanced qualification/overhead prefix; conditioning rows retained for accounting checks, not model fitting.",
+    "No causal resource effects or benchmark estimates from pooled stage summaries.",
+    "No codec duration inferred from broad stages or event counts.",
+    "No discovery/confirmation/reserve data read; no model fit/selection or cloud call."
+  ],
+  "native_selector": {
+    "deployment_function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-",
+    "version": "1",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "observations": 120,
+  "schema_version": "qualification-stage-description-v2",
+  "skipped_outcomes": {
+    "NOT_COMPLETE_ELIGIBLE_CAPTURE": 5,
+    "NO_VERIFIED_CODEC_VALUE_ARROW_BOUNDARY_COVERAGE": 90,
+    "OTHER_NATIVE_GENERATION": 109
+  },
+  "source_or_gate_mutation": false,
+  "sources": {
+    "overhead": {
+      "bytes": 75702022,
+      "observed_file_bytes": 75702022,
+      "path": "evidence/raw/overhead.jsonl",
+      "scope": "Exact byte prefix, not a claim the live ledger is terminal",
+      "sha256": "8cb8d89562ca2a152986382cd984c6860d33816054c6316e76ab108805c40a10",
+      "trailing_unfinished_bytes_not_parsed": 0
+    },
+    "readiness": {
+      "bytes": 71338915,
+      "observed_file_bytes": 71338915,
+      "path": "evidence/raw/readiness.jsonl",
+      "scope": "Exact byte prefix, not a claim the live ledger is terminal",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b",
+      "trailing_unfinished_bytes_not_parsed": 0
+    },
+    "stress": {
+      "bytes": 22068433,
+      "observed_file_bytes": 22068433,
+      "path": "evidence/raw/stress.jsonl",
+      "scope": "Exact byte prefix, not a claim the live ledger is terminal",
+      "sha256": "272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e",
+      "trailing_unfinished_bytes_not_parsed": 0
+    }
+  },
+  "stage_accounting_mismatches": [],
+  "stages": {
+    "cleanup_ns": {
+      "available_count": 120,
+      "max_seconds": 0.507119456,
+      "median_seconds": 0.0766605645,
+      "min_seconds": 0.034524204
+    },
+    "feature_snapshot_ns": {
+      "available_count": 120,
+      "max_seconds": 0.004317061,
+      "median_seconds": 0.0006662994999999999,
+      "min_seconds": 0.000293569
+    },
+    "fetch_ns": {
+      "available_count": 120,
+      "max_seconds": 49.017456994,
+      "median_seconds": 6.287051051000001,
+      "min_seconds": 2.430769128
+    },
+    "finalization_suffix_ns": {
+      "available_count": 120,
+      "max_seconds": 15.163520045,
+      "median_seconds": 2.928166053,
+      "min_seconds": 1.478387215
+    },
+    "handler_ns": {
+      "available_count": 120,
+      "max_seconds": 136.962731973,
+      "median_seconds": 13.409734212,
+      "min_seconds": 6.186934209
+    },
+    "input_verify_ns": {
+      "available_count": 120,
+      "max_seconds": 34.10268202,
+      "median_seconds": 2.023860466,
+      "min_seconds": 0.969148514
+    },
+    "metric_harvest_ns": {
+      "available_count": 120,
+      "max_seconds": 0.029686282,
+      "median_seconds": 0.001470613,
+      "min_seconds": 0.000430662
+    },
+    "other_sequential_ns": {
+      "available_count": 120,
+      "max_seconds": 0.111481974,
+      "median_seconds": 0.0169905135,
+      "min_seconds": 0.010501784
+    },
+    "planning_ns": {
+      "available_count": 120,
+      "max_seconds": 0.18267794,
+      "median_seconds": 0.0159723565,
+      "min_seconds": 0.008184161
+    },
+    "pre_execution_persist_ns": {
+      "available_count": 120,
+      "max_seconds": 0.368569991,
+      "median_seconds": 0.09100122299999999,
+      "min_seconds": 0.03284191
+    },
+    "pre_execution_serialize_ns": {
+      "available_count": 120,
+      "max_seconds": 0.018323963,
+      "median_seconds": 0.0063992645,
+      "min_seconds": 0.002332734
+    },
+    "query_collect_ns": {
+      "available_count": 120,
+      "max_seconds": 48.638407852,
+      "median_seconds": 2.547621846,
+      "min_seconds": 0.501303136
+    },
+    "reference_load_ns": {
+      "available_count": 120,
+      "max_seconds": 0.001805267,
+      "median_seconds": 8.99335e-05,
+      "min_seconds": 3.0379e-05
+    },
+    "result_materialize_ns": {
+      "available_count": 120,
+      "max_seconds": 0.016822198,
+      "median_seconds": 7.99505e-05,
+      "min_seconds": 2.362e-05
+    },
+    "result_validate_ns": {
+      "available_count": 120,
+      "max_seconds": 0.001729736,
+      "median_seconds": 5.0249e-05,
+      "min_seconds": 1.1978e-05
+    },
+    "runtime_setup_ns": {
+      "available_count": 120,
+      "max_seconds": 0.11485937,
+      "median_seconds": 0.0004841455,
+      "min_seconds": 0.000426929
+    },
+    "table_register_ns": {
+      "available_count": 120,
+      "max_seconds": 0.102832293,
+      "median_seconds": 0.014055008,
+      "min_seconds": 0.003725312
+    }
+  },
+  "status": "PASS"
+}

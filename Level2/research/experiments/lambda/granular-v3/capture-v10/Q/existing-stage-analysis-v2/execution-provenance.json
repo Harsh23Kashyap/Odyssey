@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-09T18:28:27.227545+00:00",
+  "executed_command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python /tmp/edinburgh_stage_audit_v2.py",
+  "working_directory": "Level2",
+  "saved_script_sha256": "326a2e72a6858aa773566cfb70dded27d032075bdc5744972f44b7cf9df80e1d",
+  "started_utc": "2026-11-09T18:27:04.147612+00:00",
+  "finished_utc": "2026-11-09T18:27:04.719820+00:00",
+  "exit_code": 0,
+  "gate_mutation": false,
+  "cloud_calls": 0
+}
