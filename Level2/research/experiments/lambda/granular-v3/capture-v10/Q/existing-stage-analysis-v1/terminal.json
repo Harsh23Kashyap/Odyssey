@@ -1,0 +1,17 @@
+{
+  "finished_utc": "2026-11-09T14:34:39.293646+00:00",
+  "status": "STAGE_ACCOUNTING_VERIFIED_AND_JOURNAL_UPDATED",
+  "checks": {
+    "observations": 80,
+    "distinct_configurations": 56,
+    "mismatches": 0
+  },
+  "artifacts": {
+    "analyze.py": "fada643d5ca1620796da9ee111b77d608b3614473c21be15fbdb433115b5a800",
+    "observations.csv": "f5cce06f2236115de1742fe259423cb8647b37f8117510d06a5fb2c5f0cbfb35",
+    "result.json": "2f07b79c8bfa55ca16d60e067a7bdf53311a350da1dbe91c166e9ccc3b6f9d82"
+  },
+  "cloud_requests": 0,
+  "reserve_access": false,
+  "serialization_note": "CSV uses explicit LF; Git checkout preserves the recorded payload hash."
+}

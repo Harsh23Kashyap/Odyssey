@@ -1,0 +1,1138 @@
+{
+  "as_of_utc": "2026-11-08T19:31:54+00:00",
+  "blocks": {
+    "calibration": {
+      "configuration_replicates": [],
+      "current_native99_eligible_full_trace_query_observations": 0,
+      "current_native99_mode_counts": {
+        "fetch_only": 261
+      },
+      "current_native99_outcomes": 261,
+      "current_native99_query_direct_event_summaries": 0,
+      "distinct_configurations_here": 0,
+      "eligible_direct_observations_with_local_artifact_index_present": 0,
+      "ledger_dispatches": 526,
+      "ledger_outcomes": 524,
+      "ledger_ref": {
+        "bytes": 69012284,
+        "path": "evidence/raw/calibration.jsonl",
+        "sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4"
+      },
+      "trace_event_summary_totals": {}
+    },
+    "overhead": {
+      "configuration_replicates": [
+        {
+          "memory": "m10240",
+          "observations": 7,
+          "partitions": "n1",
+          "query": "Q3",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m3072",
+          "observations": 5,
+          "partitions": "n1",
+          "query": "Q3",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 5,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m6144",
+          "observations": 5,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 4,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf1"
+        }
+      ],
+      "current_native99_eligible_full_trace_query_observations": 26,
+      "current_native99_mode_counts": {},
+      "current_native99_outcomes": 67,
+      "current_native99_query_direct_event_summaries": 26,
+      "distinct_configurations_here": 5,
+      "eligible_direct_observations_with_local_artifact_index_present": 26,
+      "ledger_dispatches": 77,
+      "ledger_outcomes": 77,
+      "ledger_ref": {
+        "bytes": 36957917,
+        "path": "evidence/raw/overhead.jsonl",
+        "sha256": "40beea9dcb1659377dfea9bb108741d963f9faeaaa22c7450220cc4fde8128ec"
+      },
+      "trace_event_summary_totals": {
+        "parquet.batch.decode_to_arrow": 170920,
+        "parquet.batch.reader_ordinal": 85460,
+        "parquet.codec.bytes": 158520,
+        "parquet.codec.create": 46304,
+        "parquet.codec.decompress": 317040,
+        "parquet.column.read_records": 642712,
+        "parquet.page.decode_setup": 317040,
+        "parquet.page.native_type": 158520,
+        "parquet.page.offsets": 158520,
+        "parquet.page.reader_ordinal": 158520,
+        "parquet.page.sizes": 158520,
+        "parquet.values.decode": 866456
+      }
+    },
+    "readiness": {
+      "configuration_replicates": [
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q1",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q1",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q1",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q1",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q1",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q1",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q1",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q1",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q18",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q18",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q18",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q18",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q18",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q18",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q18",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q18",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q3",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q3",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q3",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q3",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q3",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q3",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q3",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q3",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q6",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q6",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q6",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q6",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q9",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q9",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q9",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf2"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q9",
+          "scale_factor": "sf5"
+        },
+        {
+          "memory": "m10240",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf5"
+        }
+      ],
+      "current_native99_eligible_full_trace_query_observations": 40,
+      "current_native99_mode_counts": {},
+      "current_native99_outcomes": 40,
+      "current_native99_query_direct_event_summaries": 40,
+      "distinct_configurations_here": 40,
+      "eligible_direct_observations_with_local_artifact_index_present": 40,
+      "ledger_dispatches": 121,
+      "ledger_outcomes": 121,
+      "ledger_ref": {
+        "bytes": 71338915,
+        "path": "evidence/raw/readiness.jsonl",
+        "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+      },
+      "trace_event_summary_totals": {
+        "parquet.batch.decode_to_arrow": 403388,
+        "parquet.batch.reader_ordinal": 201694,
+        "parquet.codec.bytes": 373492,
+        "parquet.codec.create": 110256,
+        "parquet.codec.decompress": 746984,
+        "parquet.column.read_records": 1530928,
+        "parquet.page.decode_setup": 746984,
+        "parquet.page.native_type": 373492,
+        "parquet.page.offsets": 373492,
+        "parquet.page.reader_ordinal": 373492,
+        "parquet.page.sizes": 373492,
+        "parquet.values.decode": 2038044
+      }
+    },
+    "stress": {
+      "configuration_replicates": [
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q1",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q1",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q1",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q1",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q18",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q18",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q6",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q6",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q6",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q9",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf1"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n1",
+          "query": "Q9",
+          "scale_factor": "sf10"
+        },
+        {
+          "memory": "m1769",
+          "observations": 1,
+          "partitions": "n2",
+          "query": "Q9",
+          "scale_factor": "sf10"
+        }
+      ],
+      "current_native99_eligible_full_trace_query_observations": 14,
+      "current_native99_mode_counts": {},
+      "current_native99_outcomes": 18,
+      "current_native99_query_direct_event_summaries": 16,
+      "distinct_configurations_here": 14,
+      "eligible_direct_observations_with_local_artifact_index_present": 14,
+      "ledger_dispatches": 36,
+      "ledger_outcomes": 36,
+      "ledger_ref": {
+        "bytes": 22068433,
+        "path": "evidence/raw/stress.jsonl",
+        "sha256": "272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e"
+      },
+      "noneligible_current_native99_failure_categories": {
+        "ENGINE_MEMORY_EXHAUSTED": 2,
+        "OOM": 2
+      },
+      "trace_event_summary_totals": {
+        "parquet.batch.decode_to_arrow": 169378,
+        "parquet.batch.reader_ordinal": 84689,
+        "parquet.codec.bytes": 172454,
+        "parquet.codec.create": 50908,
+        "parquet.codec.decompress": 344908,
+        "parquet.column.read_records": 707972,
+        "parquet.page.decode_setup": 344908,
+        "parquet.page.native_type": 172454,
+        "parquet.page.offsets": 172454,
+        "parquet.page.reader_ordinal": 172454,
+        "parquet.page.sizes": 172454,
+        "parquet.values.decode": 940972
+      }
+    }
+  },
+  "distinct_configurations_across_eligible_full_trace_observations": [
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q1",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q1",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q1",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q1",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q1",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q1",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q1",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q1",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q1",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q1",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q1",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q1",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q18",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q18",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q18",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q18",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q18",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q18",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q18",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q18",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q18",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q18",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q3",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q3",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q3",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q3",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q3",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q3",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q3",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q3",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m3072",
+      "partitions": "n1",
+      "query": "Q3",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q6",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q6",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q6",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q6",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q6",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m6144",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q6",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q6",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q9",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q9",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q9",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q9",
+      "scale_factor": "sf1"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q9",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q9",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n1",
+      "query": "Q9",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m1769",
+      "partitions": "n2",
+      "query": "Q9",
+      "scale_factor": "sf10"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q9",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q9",
+      "scale_factor": "sf2"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n1",
+      "query": "Q9",
+      "scale_factor": "sf5"
+    },
+    {
+      "memory": "m10240",
+      "partitions": "n2",
+      "query": "Q9",
+      "scale_factor": "sf5"
+    }
+  ],
+  "limits": [
+    "These counts establish existence and identity-completeness/qualification flags plus direct event-summary evidence in raw outcomes; they do not compute timing features, fit or validate a model, establish causal effects, compare candidate models, or satisfy calibration/discovery/confirmation/reserve gates.",
+    "The direct summary counts are event multiplicities from outcome records, not measured span durations or model feature values.",
+    "The 41 overhead trace-off rows are completed eligible query controls but are not counted as full-trace rows.",
+    "The 261 current-native99 calibration rows are fetch_only transfer calibration, not query benchmark observations."
+  ],
+  "overhead_hold": {
+    "archive_audit_closure": "CLOSED",
+    "ledger_dispatches": 77,
+    "ledger_outcomes": 77,
+    "ledger_sha256": "40beea9dcb1659377dfea9bb108741d963f9faeaaa22c7450220cc4fde8128ec",
+    "new_attempts": 29,
+    "pending": 0,
+    "state": "STOP_REQUESTED",
+    "status": "SUCCEEDED",
+    "terminal_ref": {
+      "path": "evidence/actions/94f4fa36104a4e2483e9b1f82d9c024b/terminal.json",
+      "sha256": "46c5da640515235b6a1ce0d477485d60200443d87ea60a49178dc0542991cc06"
+    }
+  },
+  "overhead_trace_off_diagnostic_controls": [
+    {
+      "attempt_id": "7fd4b597-548e-4c78-976d-6b0b0e3270ee",
+      "cell_id": "Q3-sf5-m1769-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "5a42f80f-0315-4aed-be83-77cd2ce89ab2",
+      "cell_id": "Q3-sf5-m1769-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "3e35ba02-29a4-4fc7-b5fe-02ba9e7dbeb8",
+      "cell_id": "Q3-sf5-m1769-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "4d46be7e-92f4-451b-b9ec-e65289f7be2b",
+      "cell_id": "Q3-sf5-m1769-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "aa05bbb9-cc1d-45ab-bd96-0314d72cd628",
+      "cell_id": "Q3-sf5-m1769-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "3858ced3-cea5-4451-9225-9604eb2587c2",
+      "cell_id": "Q3-sf2-m1769-n1-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "97f099a5-4098-4bca-9451-bb64c13fb4c5",
+      "cell_id": "Q3-sf2-m1769-n1-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "074422d8-7a1e-4441-a470-1ae4141c4662",
+      "cell_id": "Q3-sf2-m1769-n1-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "4be0e40f-3f25-4f20-b4e3-493979e65347",
+      "cell_id": "Q3-sf2-m1769-n1-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "ace39e2d-d534-4b34-bb8a-e4c578309808",
+      "cell_id": "Q3-sf2-m1769-n1-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "a1da9154-6cca-4143-a741-25c7f4726aeb",
+      "cell_id": "Q18-sf10-m6144-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "220b7a34-4b64-4ecd-b9af-99a1d4758393",
+      "cell_id": "Q18-sf10-m6144-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "aff140e5-af1b-4ba9-ba68-960f86c2a712",
+      "cell_id": "Q18-sf10-m6144-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "28617062-9ed5-4d49-a9f1-61fc25bb21db",
+      "cell_id": "Q18-sf10-m6144-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "bee04fc1-12fd-4895-98fa-e0dae30d91da",
+      "cell_id": "Q18-sf10-m6144-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "af2bc841-526e-4595-9485-2205f280b3f1",
+      "cell_id": "Q3-sf2-m3072-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "507422f2-ebed-49cd-bcd2-61aad39cfb8e",
+      "cell_id": "Q3-sf2-m3072-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "d480f0f9-efba-4e47-8ad7-0abe60513f47",
+      "cell_id": "Q3-sf2-m3072-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "3d8c6bcf-3746-4ea8-9f50-f6b12f04b779",
+      "cell_id": "Q3-sf2-m3072-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "2df912a5-2cbc-4942-953b-906cb57a1c72",
+      "cell_id": "Q3-sf2-m3072-n2-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "dd440696-3365-497e-8d1b-e396861503c7",
+      "cell_id": "Q18-sf2-m6144-n1-off",
+      "trace_audit_execution_mode": "NO_DIRECT_EVENT_SUMMARY"
+    },
+    {
+      "attempt_id": "39a11b06-a306-49e6-98ca-70d6904c2bb9",
+      "cell_id": "Q18-sf2-m6144-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "49163476-890b-4ee8-a1b7-873152ca9b27",
+      "cell_id": "Q18-sf2-m6144-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "4ee9002f-73b9-4cb7-b5ef-14c8a614fefd",
+      "cell_id": "Q18-sf2-m6144-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "4afb85a9-1169-4019-be8e-8927cc8b2141",
+      "cell_id": "Q18-sf2-m6144-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "555d469e-2811-4d27-a1ca-8d2bcc1578cb",
+      "cell_id": "Q18-sf2-m6144-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "56a6078b-21b0-474d-a354-7c8654ed18db",
+      "cell_id": "Q3-sf10-m10240-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "beeab733-5e50-4dc8-849f-19f65dceda36",
+      "cell_id": "Q3-sf10-m10240-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "a4f7662f-bd52-4857-b14d-6173235a984e",
+      "cell_id": "Q3-sf10-m10240-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "8a2c4040-805d-4ccf-b75f-f728de893073",
+      "cell_id": "Q3-sf10-m10240-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "470f8c99-1bb3-4b92-a2c2-327cb6820378",
+      "cell_id": "Q3-sf10-m10240-n1-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "7355f9d8-b25a-408a-b9ab-27a1058d3cfd",
+      "cell_id": "Q6-sf5-m6144-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "937b61db-3783-42bc-aa15-3ffb237645e7",
+      "cell_id": "Q6-sf5-m6144-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "ca0e8dd8-2448-449c-b3e6-17717a32af21",
+      "cell_id": "Q6-sf5-m6144-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "a0361871-e40b-441c-a260-003fda15f025",
+      "cell_id": "Q6-sf5-m6144-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "4fa49676-b589-4758-9ae4-bdcf5c3fee54",
+      "cell_id": "Q6-sf5-m6144-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "5f155c13-0806-40de-9d48-e8778b4f6465",
+      "cell_id": "Q1-sf5-m3072-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "b092c23f-37ef-45ed-ad80-9b8307cef9ce",
+      "cell_id": "Q1-sf5-m3072-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "f7257994-8a4c-40a9-8ae6-6fd3f659b14a",
+      "cell_id": "Q1-sf5-m3072-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "6d491742-26da-455a-8db6-b3ee6c6c6565",
+      "cell_id": "Q1-sf5-m3072-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    },
+    {
+      "attempt_id": "dadcaef1-0112-4cee-8f08-36eef6031288",
+      "cell_id": "Q1-sf5-m3072-n2-off",
+      "trace_audit_execution_mode": "LOCAL_FULL_GET"
+    }
+  ],
+  "schema": "existing-v3-query-evidence-inventory-v1",
+  "scope": {
+    "excluded": [
+      "discovery inputs/results",
+      "model fit/results",
+      "confirmation results",
+      "reserve data",
+      "raw trace-chunk parsing or download",
+      "new AWS/query invocations"
+    ],
+    "included": [
+      "evidence/raw/readiness.jsonl",
+      "evidence/raw/stress.jsonl",
+      "evidence/raw/overhead.jsonl",
+      "evidence/raw/calibration.jsonl"
+    ],
+    "native99_selector": {
+      "deployment_function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-",
+      "version": "1",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "query_row_rule": "Require benchmark_eligible, query_correct, query_success, trace_complete, archive_complete, identity_complete, platform_join_complete and cleanup_success true; qualification_errors empty; direct trace_identity_coverage.checked_boundary_event_counts nonzero for parquet.codec.bytes, parquet.values.decode and parquet.batch.decode_to_arrow."
+  },
+  "status": "READ_ONLY_EXISTING_EVIDENCE_INVENTORY_NOT_MODEL_VALIDATION",
+  "summary": {
+    "calibration_current_native99_fetch_only_nonquery_outcomes": 261,
+    "distinct_query_scale_memory_partition_configurations_with_direct_event_summary": 56,
+    "eligible_successful_correct_native99_full_trace_query_observations": 80,
+    "overhead_completed_trace_off_diagnostic_controls": 41,
+    "per_block": {
+      "overhead": 26,
+      "readiness": 40,
+      "stress": 14
+    },
+    "stress_noneligible_current_native99_outcomes_by_failure": {
+      "ENGINE_MEMORY_EXHAUSTED": 2,
+      "OOM": 2
+    }
+  }
+}
