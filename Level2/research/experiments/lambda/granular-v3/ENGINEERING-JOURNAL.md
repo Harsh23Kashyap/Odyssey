@@ -633070,3 +633070,8 @@ Installed stress accounting returned ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMI
 ### Normal readiness platform collection closed 20261109
 
 Action 11903f617fe949818d1a19efe97cabae completed successfully after full ordinary collection. REPORT joins are 121/121 with zero missing. All 40 current-cohort attempts have complete runtimeDone, REPORT and environment-integrity coverage, so the current-cohort platform gate is eligible. All recorded historical attempts are not platform complete: three historical runtimeDone records remain missing and are explicitly listed in the terminal. No historical gap was promoted or removed. Normal stress --limit 1 was started only after the collector exited successfully. [Summary](capture-v10/Q/platform-readiness-closed-20261109-v1/result.json).
+
+
+### Normal stress revalidation 20261109
+
+Action 4ab5b972f2c54c3586828f11d15ba19e succeeded: CAPTURE_COMPLETE, zero new attempts, 14 completed cells, two exhausted cells and CLOSED archive-audit closure. Exhaustion remains visible and is interpreted through pinned accounting; no extra stress calls or cap changes occurred. Calibration --limit 1 was started through the ordinary entrypoint afterward. [Terminal](capture-v10/evidence/actions/4ab5b972f2c54c3586828f11d15ba19e/terminal.json).
