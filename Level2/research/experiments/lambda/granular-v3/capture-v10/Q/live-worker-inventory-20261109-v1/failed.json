@@ -1,0 +1,7 @@
+{
+  "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769 because no identity-based policy allows the lambda:ListAliases action",
+  "error_type": "ClientError",
+  "finished_utc": "2026-11-09T21:50:40.141127+00:00",
+  "resource_mutation": false,
+  "status": "FAILED"
+}

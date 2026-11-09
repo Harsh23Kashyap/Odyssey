@@ -1,0 +1,432 @@
+{
+  "all_bindings_match": true,
+  "all_layer_consumers_verified": false,
+  "cleanup_authorized": false,
+  "complete_historical_inventory": false,
+  "finished_utc": "2026-11-09T21:51:15.357527+00:00",
+  "functions": [
+    {
+      "aliases": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769 because no identity-based policy allows the lambda:ListAliases action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      },
+      "campaign_tag_matches": true,
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+      "latest": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+        "LastModified": "2026-11-06T12:14:32.720+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 1769,
+        "RevisionId": "37445df9-3e44-4c1c-b875-ff4680f535de",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "$LATEST"
+      },
+      "layer_matches": true,
+      "memory_matches": true,
+      "package_sha_matches": true,
+      "qualified": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769:1",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+        "LastModified": "2026-11-06T12:14:32.720+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 1769,
+        "RevisionId": "e6e13f87-3ff6-40bb-b2b9-9434c85b1541",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "1"
+      },
+      "tags": {
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+      },
+      "versions": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769 because no identity-based policy allows the lambda:ListVersionsByFunction action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      }
+    },
+    {
+      "aliases": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072 because no identity-based policy allows the lambda:ListAliases action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      },
+      "campaign_tag_matches": true,
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+      "latest": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+        "LastModified": "2026-11-06T12:14:40.175+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 3072,
+        "RevisionId": "c3d59057-063d-4090-ad68-368a05990fbd",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "$LATEST"
+      },
+      "layer_matches": true,
+      "memory_matches": true,
+      "package_sha_matches": true,
+      "qualified": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072:1",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+        "LastModified": "2026-11-06T12:14:40.175+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 3072,
+        "RevisionId": "81cd8e68-5462-42aa-9665-506ac97b0c48",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "1"
+      },
+      "tags": {
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+      },
+      "versions": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072 because no identity-based policy allows the lambda:ListVersionsByFunction action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      }
+    },
+    {
+      "aliases": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144 because no identity-based policy allows the lambda:ListAliases action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      },
+      "campaign_tag_matches": true,
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144",
+      "latest": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144",
+        "LastModified": "2026-11-06T12:14:47.826+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 6144,
+        "RevisionId": "53c4f322-ea3a-4594-8c51-2368d17f9486",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "$LATEST"
+      },
+      "layer_matches": true,
+      "memory_matches": true,
+      "package_sha_matches": true,
+      "qualified": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144:1",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144",
+        "LastModified": "2026-11-06T12:14:47.826+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 6144,
+        "RevisionId": "ca01a85a-3967-4b28-8c3b-fdae7ab060c8",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "1"
+      },
+      "tags": {
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+      },
+      "versions": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144 because no identity-based policy allows the lambda:ListVersionsByFunction action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      }
+    },
+    {
+      "aliases": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240 because no identity-based policy allows the lambda:ListAliases action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      },
+      "campaign_tag_matches": true,
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+      "latest": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+        "LastModified": "2026-11-06T12:14:56.472+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 10240,
+        "RevisionId": "c5bd4e35-c26f-475e-ac27-1656210581fd",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "$LATEST"
+      },
+      "layer_matches": true,
+      "memory_matches": true,
+      "package_sha_matches": true,
+      "qualified": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "q7IQNNFUxhKefdc7/WPMTin0+RdZwKxyRaw9qjddGq0=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240:1",
+        "FunctionName": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+        "LastModified": "2026-11-06T12:14:56.472+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 10240,
+        "RevisionId": "00809c00-7e62-42bc-9a21-67b72394d5e6",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "1"
+      },
+      "tags": {
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+      },
+      "versions": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240 because no identity-based policy allows the lambda:ListVersionsByFunction action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      }
+    },
+    {
+      "aliases": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769 because no identity-based policy allows the lambda:ListAliases action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      },
+      "campaign_tag_matches": true,
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "latest": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "LastModified": "2026-11-07T09:47:55.393+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 1769,
+        "RevisionId": "222a6cfa-c6c2-43e7-b94f-b837561d5b87",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "$LATEST"
+      },
+      "layer_matches": true,
+      "memory_matches": true,
+      "package_sha_matches": true,
+      "qualified": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769:1",
+        "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "LastModified": "2026-11-07T09:47:55.393+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 1769,
+        "RevisionId": "59545206-6c36-4c14-9e27-0192dd1fb9ed",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "1"
+      },
+      "tags": {
+        "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "Owner": "harsh",
+        "Project": "EdinburghLambdaGranularV3",
+        "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+        "worker_role": "output"
+      },
+      "versions": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769 because no identity-based policy allows the lambda:ListVersionsByFunction action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      }
+    },
+    {
+      "aliases": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListAliases operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListAliases on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240 because no identity-based policy allows the lambda:ListAliases action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      },
+      "campaign_tag_matches": true,
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "latest": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "LastModified": "2026-11-07T09:48:10.425+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 10240,
+        "RevisionId": "777556f6-25b6-49cf-bf91-dcf527de25d0",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "$LATEST"
+      },
+      "layer_matches": true,
+      "memory_matches": true,
+      "package_sha_matches": true,
+      "qualified": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "CodeSha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+        "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240:1",
+        "FunctionName": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "LastModified": "2026-11-07T09:48:10.425+0000",
+        "LastUpdateStatus": "Successful",
+        "Layers": [
+          {
+            "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+            "CodeSize": 5855993
+          }
+        ],
+        "MemorySize": 10240,
+        "RevisionId": "7e744131-c71b-4aa7-a303-841ecd17bc77",
+        "Runtime": "provided.al2023",
+        "State": "Active",
+        "Timeout": 900,
+        "Version": "1"
+      },
+      "tags": {
+        "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "Owner": "harsh",
+        "Project": "EdinburghLambdaGranularV3",
+        "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+        "worker_role": "output"
+      },
+      "versions": {
+        "error": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240 because no identity-based policy allows the lambda:ListVersionsByFunction action",
+        "error_type": "ClientError",
+        "items": [],
+        "status": "UNVERIFIED_READ_FAILED"
+      }
+    }
+  ],
+  "query_invoked": false,
+  "reserve_access": false,
+  "resource_mutation": false,
+  "source_binding_sha256": "ba47ca2b740cb05d886eea36e6668516995be1f535f1f1f93d81c37557f6c761",
+  "status": "CURRENT_WORKER_BINDINGS_READ_WITH_EXPLICIT_PERMISSION_GAPS"
+}

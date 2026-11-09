@@ -633049,3 +633049,8 @@ Platform-readiness action 11903f617fe949818d1a19efe97cabae is still observed liv
 ### Closed overhead ledger preservation 20261109-v5
 
 Actual completion UTC 2026-11-09T21:45:37.459181+00:00. The 161,273,051-byte closed overhead ledger (SHA-256 cc3a282f1537cfc96c8aa916b44e34b7d41d92eb59dfe4aed82038517e951056) was compressed losslessly to 13,721,650 bytes, conditionally created on S3 and downloaded completely. Remote compressed SHA-256 21e889fde8e6819c8d006816379902eed03f46aa6cedd87d4febd8cf76f1e1b9 matched. Local full decompression also matched the original bytes. No live ledger mutation, Lambda invocation, reserve access or deletion occurred. This proves this one immutable prefix, not final campaign archive closure. [Receipt](capture-v10/Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/ea4df9283c71483f87d3eabbc273d637/result.json).
+
+
+### Live current worker inventory 20261109-v2
+
+Read-only inventory completed at 2026-11-09T21:51:15.357527+00:00. All six current main/output/operator worker bindings matched package SHA, memory, telemetry layer and campaign tag. Alias enumeration was denied by AWS and remains unverified; version enumeration statuses are preserved per function. This is a partial current-resource inventory, not historical ownership closure, all-consumer proof or deletion authorization. No deployment, invocation, deletion, permission modification or reserve access occurred. The first draft failed before AWS access because inspect.py shadowed the Python standard library; its bytes and failure were retained. The next execution failed on ListAliases; v2 preserves read failures explicitly while collecting independent metadata. [Results](capture-v10/Q/live-worker-inventory-20261109-v2/result.json).

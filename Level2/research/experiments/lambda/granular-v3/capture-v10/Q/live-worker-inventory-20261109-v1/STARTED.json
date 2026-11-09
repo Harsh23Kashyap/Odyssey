@@ -1,0 +1,8 @@
+{
+  "operation": "Read known worker configuration, tags, aliases and versions",
+  "query_invoked": false,
+  "reserve_access": false,
+  "resource_mutation": false,
+  "started_utc": "2026-11-09T21:50:36.979215+00:00",
+  "status": "STARTED"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "FAILED_BEFORE_AWS_CALL",
+  "recorded_utc": "2026-11-09T21:50:36.825718+00:00",
+  "cause": "inspect.py shadowed Python standard-library inspect during boto3 import",
+  "recovery": "Preserve initial bytes with .txt suffix and execute same script as inventory.py",
+  "aws_calls": false
+}
