@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-09T19:37:05.329570+00:00",
+  "reviewer": "recorder_timeout_review",
+  "verdict": "EXACT_V1_DRAFT_REJECTED_SEMANTICS_ACCEPTABLE_AFTER_POSTREVIEW_METADATA_AND_LEDGER_INPUT_FIX",
+  "reviewed_candidate_sha256": "bd78e4a608aa5e146de3f96a528ec9dd285c59fdf95a7de41621e0205ef83d8b",
+  "evidence_pass": [
+    "232/232 ledger, zero pending",
+    "Unique ordered pair and seven raw evidence hashes match",
+    "Current config/freeze/controller pins match",
+    "86 full-GET verified objects,198790884bytes,73chunks",
+    "False promotion/refund/caps/future-auto flags retained"
+  ],
+  "required_corrections": [
+    "Reviewed timestamp must reflect an actually completed independent review; preserve original draft.",
+    "Publisher must declare full raw ledger as action input."
+  ],
+  "published": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

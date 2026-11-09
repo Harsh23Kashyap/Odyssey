@@ -1,0 +1,8 @@
+{
+  "started_utc": "2026-11-09T19:25:57.571678+00:00",
+  "operation": "Preserve and independently verify one newly settled recorder loss",
+  "attempt_id": "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+  "source_changed": false,
+  "query_retry_authorized": false,
+  "reserve_access": false
+}

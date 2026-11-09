@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-09T19:29:11.835928+00:00",
+  "reviewer": "recorder_timeout_review",
+  "attempt_id": "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+  "status": "LOCAL_EVIDENCE_SHAPE_PASS_PRESERVATION_STILL_REQUIRED",
+  "findings": [
+    "Unique ordered settled raw dispatch/outcome pair, request hash and expected identities match.",
+    "Only exact three allowlisted timeout reasons; configured wait100ms; attempted1117141=written1108301+rejected8840.",
+    "Excluded/incomplete flags retained; no additional failure or cleanup errors.",
+    "Helper retention/resource audits complete without errors; trace auditor NOT_RUN with null trace_audit.",
+    "13 metadata declarations plus73 chunks form86 unique keys under exact attempt prefix; chunk event counts sum to written events."
+  ],
+  "full_get_preservation_verified_by_reviewer": false,
+  "review_published": false,
+  "query_invoked": false,
+  "source_or_gate_changed": false,
+  "reserve_access": false
+}

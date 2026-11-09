@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-09T19:39:02.476659+00:00",
+  "reviewer": "recorder_timeout_review",
+  "verdict": "PROCEED_WITH_EXACT_V2_CANDIDATE_AND_V3_PUBLISHER",
+  "candidate_sha256": "062690f9bfef959df53e5ff8001cfddc4492ff78cef167994500e46983b1a9ca",
+  "publisher_sha256": "926cffad29d279ec659338f9b75ce680560199535783c7b05a53e6685700ec2f",
+  "scope": "Evidence/pins/false flags verified; corrected postreview timestamp; explicit ledger input; final diff only CAP parents1\u2192parents2; no query dispatch or authority widening.",
+  "reviewer_executed_publisher": false,
+  "reserve_access": false
+}

@@ -1,0 +1,4 @@
+{
+  "started_utc": "2026-11-09T19:43:21.411241+00:00",
+  "operation": "Preserve exact publication-input ledger prefix before further appends; no ledger mutation"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "EXACT_MUTABLE_LEDGER_INPUT_BYTES_PRESERVED_AS_IMMUTABLE_PREFIX",
+  "finished_utc": "2026-11-09T19:43:21.507986+00:00",
+  "publication_action_id": "93f1341c87e04fc49625ca6fe55c1e81",
+  "source_path": "evidence/raw/overhead.jsonl",
+  "payload_path": "Q/settled-recorder-loss-56763f9a-v1/overhead-ledger-prefix/1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c.jsonl",
+  "bytes": 109505939,
+  "sha256": "1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c",
+  "source_mutated": false,
+  "git_payload_inclusion": false,
+  "remote_archive_complete": false,
+  "scope": "Publication-input byte preservation only; S3 archival still required; later appends do not change this copy."
+}

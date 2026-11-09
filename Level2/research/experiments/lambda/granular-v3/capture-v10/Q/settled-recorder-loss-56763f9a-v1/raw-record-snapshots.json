@@ -1,0 +1,22 @@
+{
+  "status": "EXACT_SETTLED_PAIR_BYTES_PRESERVED",
+  "recorded_utc": "2026-11-09T19:33:00.647183+00:00",
+  "attempt_id": "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+  "refs": {
+    "dispatch": {
+      "path": "Q/settled-recorder-loss-56763f9a-v1/dispatch.raw.json",
+      "bytes": 788,
+      "sha256": "4c10c7f5370e7618662aff66cc5b1abe33698c3ea12cb0fb89a140865d24ead1",
+      "source": "evidence/raw/overhead.jsonl",
+      "hash_convention": "Exact raw JSON record bytes excluding newline delimiter"
+    },
+    "outcome": {
+      "path": "Q/settled-recorder-loss-56763f9a-v1/outcome.raw.json",
+      "bytes": 759925,
+      "sha256": "4061cc611135ab3a89c83ea0f6ea309b2d003254ecdd3eec03aa3ecea3e63df8",
+      "source": "evidence/raw/overhead.jsonl",
+      "hash_convention": "Exact raw JSON record bytes excluding newline delimiter"
+    }
+  },
+  "ledger_mutated": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "BATCH_CLOSED_WITH_ONE_EXCLUDED_RECORDER_LOSS",
+  "checked_utc": "2026-11-09T19:26:14.471307+00:00",
+  "action_id": "1ff32bd017d34725bdb4538f3fcf752d",
+  "terminal_ref": {
+    "path": "evidence/actions/1ff32bd017d34725bdb4538f3fcf752d/terminal.json",
+    "sha256": "2646cc8412d0a11f15266688a2af326b5067174caa3e6567ce9450b1e942230e"
+  },
+  "ledger_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "bytes": 109505939,
+    "sha256": "1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c"
+  },
+  "dispatches": 93,
+  "outcomes": 93,
+  "cohorts": {
+    "conditioning": 37,
+    "retained": 55,
+    "excluded": 1
+  },
+  "capture_eligible": 92,
+  "excluded_ids": [
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc"
+  ],
+  "pending_ids": [],
+  "new_attempts_permitted_by_audit": false,
+  "reserve_access": false
+}

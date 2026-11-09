@@ -1,0 +1,9 @@
+{
+  "status": "INSTALLED_LOADER_ACCEPTED_EXACT_DRAFT_IN_ISOLATION",
+  "finished_utc": "2026-11-09T19:34:47.578103+00:00",
+  "candidate_sha256": "bd78e4a608aa5e146de3f96a528ec9dd285c59fdf95a7de41621e0205ef83d8b",
+  "original_ledger_sha256": "1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c",
+  "live_review_written": false,
+  "query_invoked": false,
+  "scope": "Receipt-loader validation only; full232-row settlement separately audited; normal admission checks remain mandatory"
+}
