@@ -1,0 +1,27 @@
+{
+  "actual_review_end_utc": "UNKNOWN",
+  "actual_review_start_utc": "UNKNOWN",
+  "authority": {
+    "aws_invoked": false,
+    "campaign_admission": false,
+    "dispatch_authorized": false,
+    "installed_source_changed": false,
+    "reserve_inspected": false
+  },
+  "correction_type": "TIMESTAMP_PROVENANCE_CORRECTION",
+  "created_utc_observed_from_system_clock": "2026-11-09T16:26:46+00:00",
+  "filesystem_timestamp_observations": {
+    "birthtime_utc": "2026-11-09T16:25:27.593662+00:00",
+    "meaning": "Filesystem timestamps are recorded as observations only; they do not establish review start or end.",
+    "mtime_ns": 1794241527593749231,
+    "mtime_utc": "2026-11-09T16:25:27.593749+00:00",
+    "observed_utc": "2026-11-09T16:26:46+00:00"
+  },
+  "original_artifact_preserved_unchanged": true,
+  "original_review_artifact": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/independent-integration-review-v1.json",
+  "original_review_artifact_bytes": 4707,
+  "original_review_artifact_sha256": "0618cd993f88091765542a76e4b1614edb629be27f200acc534078f9234578ae",
+  "original_reviewed_utc_value": "2026-11-09T16:00:00+00:00",
+  "schema_version": 1,
+  "timestamp_correction": "The original reviewed_utc value was hardcoded and predates the actual review/write. It must not be interpreted as the actual review timestamp."
+}

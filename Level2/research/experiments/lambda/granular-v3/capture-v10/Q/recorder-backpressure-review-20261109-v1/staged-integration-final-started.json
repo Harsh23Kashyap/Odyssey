@@ -1,0 +1,8 @@
+{
+  "started_utc": "2026-11-09T16:11:30.867685+00:00",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/test_staged_receipt_integration.py"
+  ],
+  "scope": "No-cloud staged controller receipt and budget tests; installed source unchanged"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-09T16:23:37.661264+00:00",
+  "exit_code": 0,
+  "scope": "Origin-bound accounting baseline with unchanged installed parent; staged candidate still needs installed-source check after closure"
+}

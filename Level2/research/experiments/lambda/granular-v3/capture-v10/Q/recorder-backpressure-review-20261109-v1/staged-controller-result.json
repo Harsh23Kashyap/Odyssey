@@ -1,0 +1,8 @@
+{
+  "status": "STAGED_CONTROLLER_COMPILES_NOT_INSTALLED",
+  "created_utc": "2026-11-09T16:06:13.017363+00:00",
+  "parent_sha256": "356ca46ff782d32e1f210260ebb8fc71b2be3b3ff9fb16a1e7431921e0c3a1c3",
+  "candidate_sha256": "655533459cbf9cde6a73b430a4526bf6fc8ad3c639eb8044595f16173a797301",
+  "changes": "Only acknowledged historical recorder losses skip pause/error gates; CellState/scientific_attempt_ids/new-outcome fail-stop and budget path unchanged.",
+  "installed_source_changed": false
+}

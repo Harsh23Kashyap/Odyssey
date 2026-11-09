@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-09T16:24:27.234177+00:00",
+  "exit_code": 0,
+  "test_methods": 28,
+  "includes_unchanged_failstop_methods": 13,
+  "new_receipt_and_budget_methods": 15,
+  "cloud_invocations": 0,
+  "installed_source_changed": false,
+  "source_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+  "tests_sha256": "536d59d75a6268ad034d26945b54b88110d3063a9fe676c3c10b656d6cbeece5",
+  "log_sha256": "02e478799fc81f5b2d7844eb2dc71afd1a415dfdc3368f583b91f764ea38d016"
+}

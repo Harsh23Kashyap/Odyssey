@@ -1,0 +1,23 @@
+{
+  "status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "raw_evidence_sha256": {
+    "dispatch": "97bc3cbccf0930f151b6a9e5a859c73e08202f92d1091b0b82610d4ba0c8fab6",
+    "outcome": "b8859365a8b2cc01c221ba61fab0964260a46c51b530412d185bec894a5e7a30",
+    "request": "b606b5e1389d939f55335d930889e27fcfa5945560bacda4233fe44c651f3517",
+    "artifact_index": "53d09f21d6e31a699839b7281950f1af8dc4157672c3789cd9fdb35f1ca8684e",
+    "helper": "530aa0d95e50f5531c045a59ff095f7d6be8c88351a84c329d296066684dc439",
+    "auditor": "3d31b911a92b1391210ead2d31601e77982267244d9d2f76c46386e3a4a25e9d",
+    "preservation": "3c684a6a65d11e6db091bdee0d636743c878bf08b303a461ad0992a12738dbac"
+  },
+  "canonical_outcome_sha256": "a452f756cf071fd58d9cf920e03cb9bb18de11881e38451ddb092f16435da217",
+  "hash_convention": "Dispatch/outcome raw JSON record bytes excluding line delimiter; other evidence complete raw file bytes. Canonical hashes explicitly labelled separately.",
+  "trace_complete": false,
+  "benchmark_eligible": false,
+  "dispatch_authorized": false,
+  "caps_changed": false,
+  "checked_utc": "2026-11-09T16:24:21.954251+00:00",
+  "candidate_source_sha256": "ce2da95d5ac2cf6dc6104508f215b48c8599fba97e73220b9aa83ec342e895f7",
+  "test_source_sha256": "2334105136df27b2ea16708e341b98bea71e00a4442671ce7234e34ea642cf61",
+  "tests_run": "9 unittest methods; semantic mutations, duplicate JSON/inventory, unsafe paths, raw hash distinction and boolean/numeric alias rejection"
+}

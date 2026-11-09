@@ -1,0 +1,5 @@
+{
+  "started_utc": "2026-11-09T16:02:16.080906+00:00",
+  "operation": "Refresh fixed-size current panel, preserving outside bytes",
+  "prior_prewrite_error": "TypeError from calling an ISO timestamp string; no journal bytes changed"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "finished_utc": "2026-11-09T16:19:11.147853+00:00",
+  "tests_run": 866,
+  "failures": 0,
+  "errors": 2,
+  "installed_source_changed": false,
+  "cloud_invocations": 0
+}

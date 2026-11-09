@@ -1,0 +1,19 @@
+{
+  "status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "dispatch_sha256": "1e61693a2ed2696af6acd20dbfacac366e1d76f4a8f4c8fc967430bbfe124da7",
+  "outcome_sha256": "a452f756cf071fd58d9cf920e03cb9bb18de11881e38451ddb092f16435da217",
+  "request_sha256": "b01790fe8e710961530742615250c55202153826a53fe98c84d5b8f9de42db6c",
+  "artifact_index_sha256": "fd35ae26fc0864d717d2a0bcbfd61618d69d923c36e3562857cb579689e76257",
+  "preservation_sha256": "a22c4f3ed3bcff66e16bab96bc9201345a2c0e8a2e52efd3bf02a51de97c8566",
+  "helper_sha256": "692a037f96c87a63b4fd40f2b00417f84e78800cd64ca85c85cdd761187f4c58",
+  "auditor_sha256": "d6d701a616c37b78507637d25d631bd632edbe0e95b18aee493dcbbb2b7404cd",
+  "trace_complete": false,
+  "benchmark_eligible": false,
+  "dispatch_authorized": false,
+  "caps_changed": false,
+  "checked_utc": "2026-11-09T15:57:43.897114+00:00",
+  "candidate_source_sha256": "0b6e93435622a6d065b27370e33ddc9f63635c56f07d09d66e879dcf297d049e",
+  "test_source_sha256": "b705b6b6f35737bbdb5c8351d14fea492cea3487412d78cc79a8cf6d41a021f8",
+  "tests_run": "3 unittest methods with 30 negative subcases and one positive assertion group; all pass"
+}

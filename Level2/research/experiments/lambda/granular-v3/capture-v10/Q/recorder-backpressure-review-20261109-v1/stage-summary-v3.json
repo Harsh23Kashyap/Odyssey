@@ -1,0 +1,22 @@
+{
+  "status": "STAGED_RECOVERY_ASSESSOR_TESTED_NOT_INSTALLED",
+  "finished_utc": "2026-11-09T16:04:29.941113+00:00",
+  "independent_partial_objects_verified": 44,
+  "partial_bytes_verified": 61386851,
+  "test_methods_passed": 9,
+  "raw_hash_binding": true,
+  "boolean_numeric_aliases_rejected": true,
+  "duplicate_json_and_inventory_rejected": true,
+  "original_outcome_preserved_ineligible": true,
+  "query_invoked": false,
+  "dispatch_authorized": false,
+  "installed_source_changed": false,
+  "remaining": [
+    "Attempt-specific immutable receipt loader and unique ledger-pair checks",
+    "Bind receipt to active frozen source/config,100ms contract and preserved evidence hashes",
+    "Controller integration retaining ordinary budget checks and mandatory pause for future losses",
+    "Affected tests, frozen source bytes/archive and normal admission validation before dispatch"
+  ],
+  "candidate_source_sha256": "10e6ab643d45673b0e5124edf08614ac83bb580d7a4956603f097ac8c1b88fbd",
+  "test_source_sha256": "5ca88187254be5100701e460767c44317b921453c0e97bcfee4a987fc8c92dde"
+}

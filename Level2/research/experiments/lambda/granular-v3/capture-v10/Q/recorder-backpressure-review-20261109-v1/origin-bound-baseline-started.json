@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-09T16:23:37.323330+00:00",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_expected_failure_qualification_integration.py",
+    "-v"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "scope": "Unchanged installed parent controller; establishes baseline for staged origin mismatch, not candidate acceptance"
+}

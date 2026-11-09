@@ -1,0 +1,108 @@
+{
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "authority": {
+    "aws_invoked": false,
+    "campaign_admission": false,
+    "dispatch_authorized": false,
+    "installed_source_changed": false,
+    "reserve_inspected": false
+  },
+  "candidate_assessment_v4_hash_match": true,
+  "findings": [
+    {
+      "area": "dispatch_request_binding",
+      "detail": "Loader checks dispatch request_path equals the fixed request file and dispatch request_sha256 equals its raw SHA256.",
+      "status": "PASS"
+    },
+    {
+      "area": "settlement_order",
+      "detail": "Loader requires exactly one dispatch and one outcome for the attempt, in dispatch-then-outcome order.",
+      "status": "PASS"
+    },
+    {
+      "area": "staged_loop_boundary",
+      "detail": "Only validated historical attempt IDs bypass the two historical stop checks; ledger, cohort, CellState and prior budget charges remain unchanged. Newly settled recorder failures still pause.",
+      "status": "PASS"
+    },
+    {
+      "area": "gates_and_budget",
+      "detail": "Unresolved-dispatch gate remains before review/cloud boundaries; reserve receipt is refused; ordinary cell and global budgets remain active.",
+      "status": "PASS"
+    },
+    {
+      "area": "end_to_end_test",
+      "detail": "Staged run_block test uses the real receipt loader, preserves the prior ledger byte prefix, and appends one ordinary charged conditioning attempt.",
+      "status": "PASS"
+    },
+    {
+      "area": "evidence_hashes",
+      "detail": "Seven raw evidence SHA256 values were recomputed from the source ledger and evidence files and exactly match candidate-real-assessment-v4.json; every digest has length 64.",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "Review covers staged artifacts only; no installation, campaign admission, dispatch authorization, or AWS/reserve access.",
+    "Receipt reviewer fields are engineering attestations, not authenticated identities.",
+    "Full staged suite result was reported by the parent agent; this review did not rerun tests."
+  ],
+  "raw_evidence_hash_lengths": {
+    "artifact_index": 64,
+    "auditor": 64,
+    "dispatch": 64,
+    "helper": 64,
+    "outcome": 64,
+    "preservation": 64,
+    "request": 64
+  },
+  "raw_evidence_sha256": {
+    "artifact_index": "53d09f21d6e31a699839b7281950f1af8dc4157672c3789cd9fdb35f1ca8684e",
+    "auditor": "3d31b911a92b1391210ead2d31601e77982267244d9d2f76c46386e3a4a25e9d",
+    "dispatch": "97bc3cbccf0930f151b6a9e5a859c73e08202f92d1091b0b82610d4ba0c8fab6",
+    "helper": "530aa0d95e50f5531c045a59ff095f7d6be8c88351a84c329d296066684dc439",
+    "outcome": "b8859365a8b2cc01c221ba61fab0964260a46c51b530412d185bec894a5e7a30",
+    "preservation": "3c684a6a65d11e6db091bdee0d636743c878bf08b303a461ad0992a12738dbac",
+    "request": "b606b5e1389d939f55335d930889e27fcfa5945560bacda4233fe44c651f3517"
+  },
+  "review_id": "independent-integration-review-v1",
+  "reviewed_utc": "2026-11-09T16:00:00+00:00",
+  "schema_version": 1,
+  "scope": "Read-only focused review of staged receipt loader, staged controller diff, end-to-end test, and independent raw evidence hash reproduction. No installed source or cloud state.",
+  "source_hashes": {
+    "candidate_assessment_v4": {
+      "bytes": 1520,
+      "length": 64,
+      "path": "Q/recorder-backpressure-review-20261109-v1/candidate-real-assessment-v4.json",
+      "sha256": "c9d968d316a5b3cbd8e3f4a0a02f60930b4460fa3fc6d6e4330389f7bd159131"
+    },
+    "integration_tests": {
+      "bytes": 14554,
+      "length": 64,
+      "path": "Q/recorder-backpressure-review-20261109-v1/test_staged_receipt_integration.py",
+      "sha256": "536d59d75a6268ad034d26945b54b88110d3063a9fe676c3c10b656d6cbeece5"
+    },
+    "loader_fragment": {
+      "bytes": 6620,
+      "length": 64,
+      "path": "Q/recorder-backpressure-review-20261109-v1/controller_loader_fragment.py",
+      "sha256": "a40fd60155e5dc838926efe5cb5e4713419ea2be4f2cb1fed828874a2753e8d6"
+    },
+    "pure_assessor": {
+      "bytes": 7467,
+      "length": 64,
+      "path": "Q/recorder-backpressure-review-20261109-v1/capacity_loss_candidate.py",
+      "sha256": "ce2da95d5ac2cf6dc6104508f215b48c8599fba97e73220b9aa83ec342e895f7"
+    },
+    "pure_assessor_tests": {
+      "bytes": 6901,
+      "length": 64,
+      "path": "Q/recorder-backpressure-review-20261109-v1/test_capacity_loss_candidate.py",
+      "sha256": "2334105136df27b2ea16708e341b98bea71e00a4442671ce7234e34ea642cf61"
+    },
+    "staged_controller": {
+      "bytes": 218631,
+      "length": 64,
+      "path": "Q/recorder-backpressure-review-20261109-v1/staged/python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    }
+  }
+}

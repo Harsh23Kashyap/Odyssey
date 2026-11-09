@@ -1,0 +1,31 @@
+{
+  "schema": "settled-recorder-loss-recovery-design-v1",
+  "recorded_utc": "2026-11-09T15:55:22.312726+00:00",
+  "status": "DESIGN_REVIEWED_STAGING_ONLY_NOT_DISPATCH_AUTHORITY",
+  "intent": "Implement missing reviewed-new-capture path for explicitly settled bounded producer loss without altering scientific completeness or worker settings.",
+  "alternatives": {
+    "worker_rebuild": "Avoid until evidence demonstrates an implementation defect requiring native changes; one bounded timeout does not prove whole-cell infeasibility.",
+    "automatic_retry_or_waiver": "Rejected: no silent retry, no eligibility promotion, no cap extension.",
+    "reviewed_pause_acknowledgement": "Selected: exact per-attempt acknowledgement after preserved failure evidence and independent byte verification."
+  },
+  "invariants": [
+    "Failed outcome remains byte-identical, incomplete, excluded, and charged.",
+    "One receipt applies only to one bound dispatch/outcome; no wildcard and no automatic receipt for future failure.",
+    "Unknown/mixed recorder reasons and query, identity, platform, correctness or cleanup errors fail closed.",
+    "Only the exact recorder-only TRACE_ARCHIVE_AUDIT_INCOMPLETE and deliberate retained workspace with no cleanup error are permitted.",
+    "Independent full-object hashes must cover every declared partial chunk and metadata object.",
+    "Configured and observed wait remains100ms; recorder/worker/source settings unchanged.",
+    "Normal per-cell/shared/global budgets and complete-trace success requirements continue unchanged.",
+    "Candidate validation and tests must precede installed-source changes; any installation requires frozen source closure and affected normal gates."
+  ],
+  "implementation_plan": [
+    "Stage narrow predicate validator outside installed source",
+    "Test valid exact failure and negative tamper/identity/error/counter/preservation cases",
+    "Independent review of candidate and tests",
+    "Only then integrate controller historical-failure acknowledgement with normal budget path",
+    "Freeze/archive changed controller source and revalidate affected gates before any new dispatch"
+  ],
+  "current_worker_changes": false,
+  "current_controller_changes": false,
+  "query_invoked": false
+}

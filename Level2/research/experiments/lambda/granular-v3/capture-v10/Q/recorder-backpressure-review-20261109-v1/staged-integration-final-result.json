@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-09T16:11:34.827858+00:00",
+  "exit_code": 0,
+  "test_methods": 24,
+  "includes_unchanged_failstop_methods": 13,
+  "new_receipt_and_budget_methods": 11,
+  "cloud_invocations": 0,
+  "installed_source_changed": false,
+  "source_sha256": "ce70d5b27ac3847c7fad18958b9a9388eed750374cb07f87c93910dd42924718",
+  "tests_sha256": "f01061bc397cf687ab1004990813b25e1501346e1708a38b3da872db9eda9ad1",
+  "log_sha256": "9de1e67e65e55aedd8f52760276183d3a33a2b9977281a88ec992c1e731655d7",
+  "prior_fixture_errors": [
+    "Retained-success fixture initially omitted required warm process identity; fixed test fixture.",
+    "Budget-rejection fixture initially used None for AWS client and omitted shared count mock; fixed fixture setup; no real cloud calls."
+  ]
+}
