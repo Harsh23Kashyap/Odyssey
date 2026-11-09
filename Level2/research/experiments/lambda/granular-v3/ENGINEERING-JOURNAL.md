@@ -633087,3 +633087,8 @@ Normal calibration action 3f46cadd94ff4a26ba7748941acba29a succeeded with CAPTUR
 ### First new overhead capture after revalidation
 
 Action cb68f1baa0614f0aae3a20152b4ab97b passed the ordinary startup path and recorded conditioning attempt 313a9d00-06e3-494f-8eb9-7598bc184d17, Q18/SF2/6144MB/N1/tracing-on. Every recorded qualification flag is true with no errors. The batch remains live; no terminal completion claim. The latest live ledger check observed 334 dispatches/333 terminal records, including one in flight; no ambiguous attempt is retried. [First-outcome checkpoint](capture-v10/Q/overhead-cb68-first-capture-20261109-v1/result.json).
+
+
+### Explicit platform OOM during overhead capture
+
+Attempt 37734908-0b71-4b13-8251-1533ea70eedc, Q18/SF10/3072MB/N2/tracing-off, has an explicit Runtime.OutOfMemory final payload and REPORT. AWS duration is 73,800.76 ms, billed 73,801 ms, max memory 3,072 MB. The worker observation is absent; failure identity and REPORT join are complete. It remains excluded and charged, not a successful timing sample. This checkpoint does not infer cell infeasibility from one failure or amend caps. The normal controller remains responsible for bounded cell classification and continuation. [Exact saved record checkpoint](capture-v10/Q/overhead-platform-oom-37734908-v1/checkpoint.json).
