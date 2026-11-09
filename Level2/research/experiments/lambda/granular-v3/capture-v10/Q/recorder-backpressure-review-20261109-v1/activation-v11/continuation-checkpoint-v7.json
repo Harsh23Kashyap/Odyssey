@@ -1,0 +1,33 @@
+{
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "controller_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+  "estimate_ref": "Q/overall-progress-estimate-20261109-v2/estimate.json",
+  "goal": "ACTIVE_FULL_PHASE_INCOMPLETE",
+  "instruction": "Poll session32022; prior session15393 is terminal. Never restart because observation times out, never overlap main benchmark controllers.",
+  "last_batch": {
+    "action_id": "6548401becb64eaa8e1464cf96803e86",
+    "capture_eligible": 30,
+    "completed_cells": 24,
+    "conditioning": 12,
+    "excluded": 0,
+    "new_attempts": 30,
+    "retained": 18,
+    "status": "SUCCEEDED_PARTIAL_BLOCK_CLOSED_ARCHIVE"
+  },
+  "last_verified_pushed_commit": "115e67f54",
+  "latest_open_action": "1ff32bd017d34725bdb4538f3fcf752d",
+  "live_command": "python/campaign.py overhead --limit 100",
+  "live_exec_session": 32022,
+  "next_after_overhead": "Refresh existing prerequisite gates, platform overhead, qualify with explicit T manifest; validated W/T identities remain native99, never retag to controller identity",
+  "overall_left_percent_approx": 65,
+  "overall_milestone_done_percent_approx": 35,
+  "provisional_remaining_days_range": [
+    5,
+    10
+  ],
+  "recorded_utc": "2026-11-09T18:10:40.746588+00:00",
+  "reserve_access": false,
+  "schema_version": 1,
+  "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+}

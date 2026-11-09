@@ -1,0 +1,36 @@
+{
+  "action_id": "6548401becb64eaa8e1464cf96803e86",
+  "attempt_ids": [
+    "d5bc0922-4afb-4ca5-9c35-30d330e349d9",
+    "44d1cfb4-ce6f-47c0-93d1-f7919d9a56e0",
+    "863342c1-cdbc-4ac2-a30d-9264b683df71",
+    "dfba8a87-7bed-488e-91a0-5522c287b156",
+    "dcad922b-f032-4542-b7fb-1f95a6d20584",
+    "bafa9d66-5c36-4b83-89c5-afc66b960d67",
+    "8c6854d5-e974-4ea4-bfd1-17fe7a832551",
+    "460b6068-89f4-4c62-93d7-1dee00950108",
+    "315ef142-3936-4ea1-9130-b6187d271c71",
+    "dd499c21-1e85-48fc-ac26-a9550e1fa8ec",
+    "7b92dcac-2b93-4888-a2eb-d91146b44268",
+    "1ec7bcb6-4029-4a4b-9e2e-a7d83c08b19d",
+    "820b36fb-5492-43f1-b0e6-462932e41ad2",
+    "6a1dee09-ed01-48ae-a490-a762371a660d",
+    "6d768bb5-a985-4e38-84b8-d9812ebe62e8"
+  ],
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checked_utc": "2026-11-09T17:57:26.173533+00:00",
+  "cohorts": {
+    "conditioning": 5,
+    "excluded": 0,
+    "retained": 9
+  },
+  "dispatches": 15,
+  "eligible": 14,
+  "full_phase_percent_not_inferred_from_batch": true,
+  "live_exec_session": 15393,
+  "reserve_access": false,
+  "schema_version": 1,
+  "selection": "Dispatch started UTC at or after action STARTED; controller exclusive lock prevents overlapping overhead actions",
+  "settled": 14,
+  "status": "LIVE_BATCH_PREFIX_NOT_TERMINAL"
+}

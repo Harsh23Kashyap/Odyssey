@@ -1,0 +1,118 @@
+{
+  "assumptions": [
+    "Continuous cloud execution and stable AWS authentication/network access",
+    "No additional major source rebuild or admission repair",
+    "Limited current query/resource mix; interval extrapolation is a scenario, not a statistical confidence interval",
+    "All future planned measurement blocks, model fitting/freeze, confirmation, sealed-reserve integrity capture, final archive/replay/report/cleanup remain in scope",
+    "Infeasibility, extra failed attempts, transport interruptions, new defects or unavailable credentials can extend beyond the range"
+  ],
+  "basis": "Subjective weighted overall milestones, explicitly not test pass counts or invocation budget consumption. Weights are an engineering planning estimate, not an owner-approved scientific success metric.",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "milestones": [
+    {
+      "basis": "Frozen and archived controller/native source closure, completed native qualification and local validation; final end-to-end acceptance remains pending.",
+      "earned_percent": 28,
+      "phase": "Implementation, historical recovery, instrumentation, tooling and source/build preservation",
+      "weight_percent": 30
+    },
+    {
+      "basis": "Readiness40/40 and controlledfaults16/16 pluscompletefaultplatform; stress/calibration evidence retained; overhead and ordinaryqualification closeout incomplete.",
+      "earned_percent": 7,
+      "phase": "Campaign qualification and instrumentation overhead",
+      "weight_percent": 15
+    },
+    {
+      "basis": "124-cell worker roles prepared; measurement block not complete.",
+      "earned_percent": 0,
+      "phase": "Auxiliary operator/output measurements",
+      "weight_percent": 10
+    },
+    {
+      "basis": "160-cell discovery measurement block not complete.",
+      "earned_percent": 0,
+      "phase": "Discovery measurements",
+      "weight_percent": 15
+    },
+    {
+      "basis": "Tools implemented; no granularv3 fitted/frozen model results yet.",
+      "earned_percent": 0,
+      "phase": "Model fitting, validation, selection and freeze",
+      "weight_percent": 10
+    },
+    {
+      "basis": "Neithermeasurementblockcomplete; reservemustremainunopened.",
+      "earned_percent": 0,
+      "phase": "Confirmation and unopened reserve capture",
+      "weight_percent": 10
+    },
+    {
+      "basis": "Finalwholecampaignacceptance incomplete; initial source closure credited only inimplementation.",
+      "earned_percent": 0,
+      "phase": "Final archive closure, offline replay, reporting and cleanup",
+      "weight_percent": 10
+    }
+  ],
+  "overall_done_percent_approx": 35,
+  "overall_left_percent_approx": 65,
+  "planning_arithmetic": {
+    "additional_engineering_analysis_archive_report_days": [
+      1,
+      3
+    ],
+    "approx_remaining_design_invocations": 7900,
+    "attempt_ids_for_interval_selection": [
+      "d5bc0922-4afb-4ca5-9c35-30d330e349d9",
+      "44d1cfb4-ce6f-47c0-93d1-f7919d9a56e0",
+      "863342c1-cdbc-4ac2-a30d-9264b683df71",
+      "dfba8a87-7bed-488e-91a0-5522c287b156",
+      "dcad922b-f032-4542-b7fb-1f95a6d20584",
+      "bafa9d66-5c36-4b83-89c5-afc66b960d67",
+      "8c6854d5-e974-4ea4-bfd1-17fe7a832551",
+      "460b6068-89f4-4c62-93d7-1dee00950108",
+      "315ef142-3936-4ea1-9130-b6187d271c71",
+      "dd499c21-1e85-48fc-ac26-a9550e1fa8ec",
+      "7b92dcac-2b93-4888-a2eb-d91146b44268",
+      "1ec7bcb6-4029-4a4b-9e2e-a7d83c08b19d",
+      "820b36fb-5492-43f1-b0e6-462932e41ad2",
+      "6a1dee09-ed01-48ae-a490-a762371a660d",
+      "6d768bb5-a985-4e38-84b8-d9812ebe62e8",
+      "f8002d21-ed4a-4916-af68-63bf1f3ddeb0",
+      "dd4ec87b-3298-4d61-b546-93cec2502cd8",
+      "453663e2-1f6f-489a-96b2-7e1e1ae295a8",
+      "1d1333ed-ca6d-470b-9645-71ebe27bb84e",
+      "4929abd4-69e1-4bf2-93c2-f77175cc80c1",
+      "ded1a198-51e8-4e05-ae89-38a789eaf20a",
+      "53973eef-f57e-49ba-a0d8-576c6935af79",
+      "9ab725a4-3920-47d4-bacb-749dc6239603",
+      "0f3b048b-3e36-4e43-9b57-3a861d7ccd22",
+      "65231aeb-4931-4ad4-8f84-27bb05b8720f",
+      "d298ea39-27d5-4f4f-b2f6-9010297f1fea"
+    ],
+    "basis": "Full declared overhead/auxiliary/discovery/confirmation/reserve design is7980 successful slots; only modest credit for completed overhead is taken, rounded to7900 before feasibility/failure adjustments. This is not remaining budget.",
+    "dispatch_interval_samples": 25,
+    "max_seconds": 82.213246,
+    "mean_dispatch_interval_seconds": 48.15811784,
+    "median_dispatch_interval_seconds": 44.154645,
+    "min_seconds": 29.125123,
+    "nominal_capture_days": 4.403346422870371,
+    "observed_action_id": "6548401becb64eaa8e1464cf96803e86",
+    "slower_mix_factor_upper": 1.5,
+    "unrounded_total_days": [
+      5.403346422870371,
+      9.605019634305556
+    ]
+  },
+  "prior_estimate_ref": {
+    "path": "Q/overall-progress-estimate-20261109-v1/estimate.json",
+    "sha256": "1640fb2014dad6ce02c9fd5269e758b33f030464eb5ca9dd065eb9f76081cb0c"
+  },
+  "recorded_utc": "2026-11-09T18:04:58.832407+00:00",
+  "remaining_time_days_range": [
+    5,
+    10
+  ],
+  "reserve_results_inspected": false,
+  "schema": "granular-v3-overall-milestone-and-runtime-estimate-v2",
+  "source_changed_by_estimate": false,
+  "status": "CONDITIONAL_PLANNING_RANGE_NOT_DEADLINE_OR_ACCEPTANCE"
+}

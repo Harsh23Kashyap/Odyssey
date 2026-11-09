@@ -1,0 +1,28 @@
+{
+  "aux_roles": "W_AND_T_READ_ONLY_VALIDATION_PASSED_NO_RETAG_NEEDED",
+  "branch": "codex/lambda-granular-v3-r10",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "controller_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+  "goal": "ACTIVE_FULL_PHASE_INCOMPLETE",
+  "instruction": "Poll the existing live session; do not restart on an observation timeout or dispatch overlapping benchmark work.",
+  "last_verified_pushed_commit": "115e67f54",
+  "latest_attempt": "7b92dcac-2b93-4888-a2eb-d91146b44268",
+  "latest_open_overhead_action": "6548401becb64eaa8e1464cf96803e86",
+  "latest_record_type": "DISPATCH",
+  "live_overhead_exec_session": 15393,
+  "native_build_prefix": "2731cf75",
+  "native_source_prefix": "99a0fdc0",
+  "new_capture_checks": "Conditioning bc639b2a and retained44d1cfb4 passed all capture checks",
+  "next_after_overhead": "Refresh prerequisite qualification gates normally; bind T manifest in qualification before auxiliary/discovery",
+  "original_loss": "EXCLUDED_CHARGED_EXPLICIT_REVIEW_RECEIPT_PUBLISHED",
+  "overhead_ledger_counts": {
+    "DISPATCH": 120,
+    "OUTCOME": 119
+  },
+  "readiness": "40_COMPLETE_ZERO_NEW_ATTEMPTS_CURRENT_GATE",
+  "recorded_utc": "2026-11-09T17:54:35.744893+00:00",
+  "reserve_access": false,
+  "schema_version": 1,
+  "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+  "source_native_remote_closure": "BASE_PLUS_FINAL_METADATA_DELTA_FULL_GET_VERIFIED"
+}

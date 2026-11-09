@@ -632885,3 +632885,35 @@ Normal `python/campaign.py overhead --limit 1` is now live under the current gat
 Overhead action `27cb8b01560949399bb66a086bb25fcc` succeeded after one ordinary attempt, archive-audit closure `CLOSED`, block still `PARTIAL`, 18 completed cells. Attempt `bc639b2a-54f4-4992-bf19-bdcd8fafd00f` at Q1/SF5/10,240 MB/N1/tracing on passed every correctness/trace/archive/collector/platform/identity/cleanup eligibility check with no qualification errors. Its cohort is `conditioning`, so it is not a warm model sample. The original lost-trace attempt remains excluded and charged. This successful new ID is not relabeling or retrying the original ID. Checkpoint: `activation-v11/first-resumed-capture-result.json`.
 
 Normal `python/campaign.py overhead --limit 30` is now live, using only remaining ordinary per-cell/shared/global capacity. Existing fail-stop and pending-attempt reconciliation apply; no future recorder loss is pre-approved. The overall research phase remains incomplete, and reserve results remain unopened.
+
+
+### First retained overhead sample after recovery
+
+Attempt `44d1cfb4-ce6f-47c0-93d1-f7919d9a56e0` settled as `retained` at Q1/SF5/10,240 MB/N1/tracing on, with correctness, trace/archive/collector/platform/identity/cleanup and benchmark eligibility all true and no qualification errors. This is an overhead-suite sample, not discovery or confirmation. The 30-attempt action remains live. Recovery/admission evidence was successfully pushed as commit `115e67f54`, advancing the existing branch from `5d292247e`. The study guide recovery checkpoint was updated and its old undated latest-results aside marked historical. HTML parsing passed; visual rendering was not checked. A separate read-only Luna audit is now checking next qualification/auxiliary/discovery prerequisites while capture continues.
+
+
+### Corrected independent next-dependency audit
+
+The initial audit mistakenly compared auxiliary native identities to controller freeze/build identities. Source inspection corrected that inference: qualification_artifacts and run_block derive main worker identity from the resolved native generation, not the controller rekey. Independent read-only validation passed the W role and the T role with all 112 cells against the native99 main identity. Retagging them to b53/ac937 would be incorrect; no role rebuild or retag is required by this controller transition. The missing role prerequisite is a current successful qualification receipt binding exactly one T manifest ref.
+
+A fresh read-only gate audit found readiness current; stress/calibration/faults/platform-faults/operator-mapping receipts exist but are stale or invalid under changed bound inputs. Overhead is still collecting, and its final platform gate is not yet available. After this block completes, normal freshness handling and qualification with the explicit T role manifest remain required before auxiliary/discovery. The older post-calibration audit was not used as current authority. Detailed corrected review: `activation-v11/next-dependency-audit-corrected-v2.json`. No source, role, gate, budget or reserve data was changed by this audit.
+
+
+### Live bounded overhead prefix
+
+At 2026-11-09T17:57:26.173533+00:00, action `6548401becb64eaa8e1464cf96803e86` remained live. Its timestamp-bound prefix contains 15 dispatches, 14 settled outcomes and 14 capture-eligible outcomes. Cohorts: {"conditioning": 5, "excluded": 0, "retained": 9}. This is an interim prefix, not block completion, and does not determine the total project percentage. Snapshot: `activation-v11/batch-progress-v1/snapshot.json`. No overlapping overhead process was launched; pending work remains owned by the same live controller.
+
+
+### Revised conditional full-phase planning range
+
+The weighted full-scope milestone estimate remains approximately 35% done / 65% left, independently of invocation counts and test passes. A new planning estimate uses 25 dispatch intervals from the resumed live batch (mean 48.16 s, median 44.15 s). Roughly 7,900 remaining design slots at this mean imply 4.40 days of uninterrupted capture. A 1.5x slower workload-mix scenario and 1–3 additional days for engineering/analysis/archive/replay/reporting yield an explicitly conditional 5–10 day planning window from this checkpoint. It is not a deadline, confidence interval or a promise that credentials/network/new failures will not interrupt work. This replaces the stale 5–8 day estimate for planning only. Exact inputs and caveats: `capture-v10/Q/overall-progress-estimate-20261109-v2/estimate.json`. Reserve results were not read; only declared design counts were used.
+
+
+### Thirty-attempt overhead batch completed cleanly
+
+Action `6548401becb64eaa8e1464cf96803e86` completed successfully: 30 new ordinary attempts, block `PARTIAL`, archive audit `CLOSED`, 24 completed cells, zero exhausted cells. A separate terminal-ledger audit matched all 30 dispatches and outcomes and verified every outcome capture-eligible with no qualification errors. Cohorts: {"conditioning": 12, "excluded": 0, "retained": 18}. This does not make conditioning samples retained data or complete the overhead block. Exact audit: `activation-v11/batch-30-terminal-audit.json`. No new recorder recovery receipt or cap extension was needed. The original excluded attempt is unchanged.
+
+
+### Next bounded overhead batch started
+
+After the separately audited 30-attempt success, normal `python/campaign.py overhead --limit 100` is running. Existing per-cell/shared/global caps, fail-stop, source identity and pending-attempt checks are unchanged. This is a bounded continuation of the same approved measurement block; it does not approve any new failure recovery or larger caps. Current process and last settled batch are recorded in `activation-v11/continuation-checkpoint-v7.json`. The earlier session15393 is terminal; the new live session is32022. The overall weighted estimate remains approximately35%/65%, with the new explicitly conditional5–10day full-scope planning window. No reserve result was inspected.

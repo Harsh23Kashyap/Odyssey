@@ -1,0 +1,21 @@
+{
+  "action_id": "6548401becb64eaa8e1464cf96803e86",
+  "archive_audit_closure": {
+    "state": "CLOSED"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checked_utc": "2026-11-09T18:09:14.066896+00:00",
+  "cohorts": {
+    "conditioning": 12,
+    "excluded": 0,
+    "retained": 18
+  },
+  "completed_cells": 24,
+  "dispatches": 30,
+  "native_recorder_limits_changed": false,
+  "original_loss_unchanged": true,
+  "outcomes": 30,
+  "reserve_access": false,
+  "schema_version": 1,
+  "status": "BOUNDED_30_ATTEMPT_BATCH_SETTLED_ALL_CAPTURE_ELIGIBLE"
+}

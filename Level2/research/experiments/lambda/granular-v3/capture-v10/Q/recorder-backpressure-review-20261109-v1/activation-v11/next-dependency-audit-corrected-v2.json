@@ -1,0 +1,33 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "capture_action_live": true,
+  "gates_existing_but_stale_or_invalid": [
+    "stress",
+    "calibration",
+    "faults",
+    "platform-faults",
+    "operator-mapping"
+  ],
+  "gates_missing_at_check": [
+    "overhead",
+    "platform-overhead",
+    "qualification",
+    "auxiliary",
+    "discovery"
+  ],
+  "gates_reported_current": [
+    "readiness"
+  ],
+  "incorrect_prior_inference": "Controller b53/ac937 changes do not make native99 main-identity W/T role manifests stale; do not retag them",
+  "native_identity_separate_from_controller_identity": true,
+  "operator_role_validation": "PASS_112_CELLS",
+  "output_role_validation": "PASS",
+  "query_invoked_by_audit": false,
+  "remaining_role_dependency": "Successful current qualification receipt binding exactly one T role manifest ref",
+  "reserve_access": false,
+  "reviewer": "recorder_timeout_review",
+  "root_recorded_utc": "2026-11-09T17:54:00.049646+00:00",
+  "schema_version": 1,
+  "source_or_gate_changes": false,
+  "status": "INDEPENDENT_READ_ONLY_NEXT_DEPENDENCY_AUDIT_CORRECTED"
+}

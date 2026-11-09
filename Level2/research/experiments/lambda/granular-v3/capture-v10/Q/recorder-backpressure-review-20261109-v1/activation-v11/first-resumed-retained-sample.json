@@ -1,0 +1,20 @@
+{
+  "status": "RETAINED_OVERHEAD_SAMPLE_CAPTURE_CHECKS_PASSED",
+  "recorded_utc": "2026-11-09T17:48:53.693017+00:00",
+  "attempt_id": "44d1cfb4-ce6f-47c0-93d1-f7919d9a56e0",
+  "cell_id": "Q1-sf5-m10240-n1-on",
+  "cohort": "retained",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "not_discovery_or_model_confirmation": true,
+  "reserve_access": false
+}
