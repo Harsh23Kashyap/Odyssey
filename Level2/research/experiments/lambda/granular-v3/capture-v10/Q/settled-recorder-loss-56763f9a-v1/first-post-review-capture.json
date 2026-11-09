@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "FIRST_POST_REVIEW_ORDINARY_CAPTURE_ELIGIBLE",
+  "recorded_utc": "2026-11-09T19:46:42.477030+00:00",
+  "action_id": "ea4df9283c71483f87d3eabbc273d637",
+  "attempt_id": "cfa7a241-6358-4abd-b766-3406286cfee8",
+  "cell_id": "Q9-sf5-m6144-n1-on",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "raw_outcome_sha256": "2c5178ee20f3d6cbb1cb9d53ce9d907ba8a72b2a76fb0b17abc0a7b45608e897",
+  "artifact_index_path": "evidence/attempts/overhead/Q9-sf5-m6144-n1-on/cfa7a241-6358-4abd-b766-3406286cfee8/artifact-index.json",
+  "original_failed_attempt_still_excluded": true,
+  "scope": "One conditioning observation only, not a retained model sample or completed batch"
+}
