@@ -1,0 +1,15 @@
+{
+  "action_id": "9a986dc6ff3d4adeab0ee1d5357a19d9",
+  "controller_action_id": "cb68f1baa0614f0aae3a20152b4ab97b",
+  "kind": "LIVE_APPEND_ONLY_PREFIX_NOT_TERMINAL_BATCH",
+  "payload_path": "Q/settled-recorder-loss-56763f9a-v1/live-prefix-snapshots-v1/9a986dc6ff3d4adeab0ee1d5357a19d9/overhead-ledger-prefix.jsonl",
+  "bytes": 179450862,
+  "sha256": "e35010fc390c78167daaea9088aa81bbe2fa5239c92a80b96e1672158c97cc59",
+  "dispatches": 368,
+  "terminal_attempts": 367,
+  "pending_attempt_ids": [
+    "2f077fff-2a42-4bb5-ac29-dabe6f5ab35b"
+  ],
+  "snapshot_utc": "2026-11-09T23:54:30.373223+00:00",
+  "batch_complete": false
+}

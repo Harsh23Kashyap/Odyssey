@@ -1,0 +1,10 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T23:54:29.520320+00:00",
+  "checkpoint_id": "9a986dc6ff3d4adeab0ee1d5357a19d9",
+  "controller_action_id": "cb68f1baa0614f0aae3a20152b4ab97b",
+  "operation": "Preserve an exact append-only live overhead ledger prefix; not terminal campaign evidence",
+  "live_ledger_mutated": false,
+  "query_invoked": false,
+  "reserve_access": false
+}
