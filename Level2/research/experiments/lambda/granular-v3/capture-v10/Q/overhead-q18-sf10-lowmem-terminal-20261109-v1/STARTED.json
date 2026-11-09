@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T23:44:25.067257+00:00",
+  "operation": "Read installed cell-terminal-state calculation after unchanged eight-attempt cap",
+  "query_invoked": false,
+  "gate_changed": false,
+  "reserve_access": false
+}

@@ -633127,3 +633127,8 @@ Added an evidence-backed Q18 example distinguishing a fully captured ENGINE_MEMO
 ### Two further completed OOM salvage sets verified
 
 Independently streamed and hash-checked every locally recovered object for attempts 02723e14-0626-4d54-996b-5088e9ebb05b and 2c0c3f60-e27f-4f4a-b018-6c3556153c36. Their complete listings contain 121 and 125 objects, totaling 157,845,787 and 161,878,764 bytes. All sizes and declared SHA-256 values matched, with no salvage errors. Both captures remain incomplete and ineligible; preserved raw bytes do not recover absent terminal records. No source, gate, charge, cap or reserve changed. [Combined audit](capture-v10/Q/closed-oom-salvage-audit-pair-20261109-v1/result.json).
+
+
+### First capped overhead resource-infeasible cell
+
+The normal controller completed all eight permitted attempts for Q18/SF10/1769MB/N1/tracing-on: five ENGINE_MEMORY_EXHAUSTED and three explicit platform OOM outcomes. The installed cell_terminal_states calculation returns CAP_EXHAUSTED / CONFIRMED_INFEASIBLE_IN_CAPTURE with zero retained samples. Root reproduced that read-only calculation over a byte-pinned ledger prefix, preserving exact raw-record offsets/hashes. No cap, charge, gate or sample was changed. The live controller has moved to other cells; this classification applies only to the frozen observed setting. [Controller-state evidence](capture-v10/Q/overhead-q18-sf10-lowmem-terminal-20261109-v1/result.json).
