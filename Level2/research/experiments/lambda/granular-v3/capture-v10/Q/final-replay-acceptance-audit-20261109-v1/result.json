@@ -1,0 +1,90 @@
+{
+  "status": "READ_ONLY_ACCEPTANCE_AUDIT_REQUIRED_EXECUTIONS_PENDING",
+  "recorded_utc": "2026-11-09T22:50:45.646768+00:00",
+  "independent_reviewer": "Existing recorder_timeout_review agent; root checked cited source ranges",
+  "source_refs": [
+    {
+      "path": "python/offline_replay.py",
+      "bytes": 8601,
+      "sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4"
+    },
+    {
+      "path": "python/models.py",
+      "bytes": 74824,
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    },
+    {
+      "path": "python/model_production_adapter/pipeline.py",
+      "bytes": 26817,
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    {
+      "path": "python/model_production_adapter/refit.py",
+      "bytes": 2345,
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "Generic replay route calls schema-3-only models.validate_bundle; do not claim it reproduces schema-4 model.",
+      "source_ranges": {
+        "python/offline_replay.py": [
+          26,
+          45
+        ],
+        "python/models.py": [
+          729,
+          733
+        ]
+      }
+    },
+    {
+      "finding": "Schema-4 model-replay4 reproduces frozen predictions and confirmation report, without fitting. model-refit4 separately reproduces full discovery bundle from discovery and qualified auxiliary inputs.",
+      "source_ranges": {
+        "python/model_production_adapter/pipeline.py": [
+          116,
+          135
+        ],
+        "python/model_production_adapter/refit.py": [
+          6,
+          37
+        ]
+      }
+    },
+    {
+      "finding": "Python socket/subprocess guards are not OS-enforced network denial. Final run must add verified external network denial and retain its evidence.",
+      "source_ranges": {
+        "python/offline_replay.py": [
+          14,
+          26
+        ],
+        "python/model_production_adapter/pipeline.py": [
+          116,
+          119
+        ]
+      }
+    },
+    {
+      "finding": "Bounded-cache closure requires a separate complete remote raw GET/hash audit; retained local analysis replay does not prove S3 availability."
+    }
+  ],
+  "pending_acceptance_protocol": [
+    "Complete actual auxiliary/discovery data and freeze schema-4 model before using real fit/refit inputs.",
+    "After confirmation, freeze exact report, prediction and evaluation authority identities; no tuning.",
+    "Hydrate all declared analysis inputs online, verify exact hashes, then disable network at OS level.",
+    "Run model-replay4 with final bound runbook and real manifests, retain exact numeric/report comparison outputs.",
+    "Run model-refit4 under the pinned numerical runtime and OS network denial; require equality of the full frozen bundle and no replacement model.",
+    "Separately finish full remote raw archive GET/hash closure and save durability receipts.",
+    "Name exact schema-4 commands in final runbook; reconcile generic replay interface before claiming every proposed command complete."
+  ],
+  "runtime_source_modified": false,
+  "model_fit_or_replay_executed": false,
+  "gate_changed": false,
+  "cloud_call_by_audit": false,
+  "reserve_access": false
+}
