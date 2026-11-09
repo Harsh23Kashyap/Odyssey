@@ -1,0 +1,8 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "operation": "Refresh conditional full-scope planning range from three closed overhead actions",
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema_version": 3,
+  "started_utc": "2026-11-09T21:37:06.892437+00:00"
+}

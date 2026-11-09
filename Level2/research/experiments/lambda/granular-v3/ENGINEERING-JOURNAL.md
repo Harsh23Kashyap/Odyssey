@@ -633033,3 +633033,14 @@ A bounded read of current close/cleanup code and the old pending ownership metad
 Fresh metadata-only preparation is in `capture-v10/Q/final-cleanup-readiness-20261109-v2/`. It rebinds to the exact current runtime99 index (SHAee074576…,4 main functions), current output-role index (SHA766ca5c6…,2 functions shared by W and T), current controller source b53 and build ac937, and the actual common telemetry layer. The T manifest references W; no extra T deployment was invented. All live-existence, current-ownership, alias/version verification and deletion-authorization flags remain false. Auditor ownership, historical generations and complete consumer inventory remain unresolved. The old pending metadata is preserved and remains non-authorizing.
 
 The existing independent reviewer recomputed the exact referenced byte counts/hashes and six row bindings, confirmed the T/W relationship and source/build refs, and found no discrepancy or authority overclaim. Its receipt binds the new candidate hash. This preparation is not a live AWS inventory, passing cleanup gate or implementation of the missing full-scope cleanup behavior. Final cleanup still requires completed scientific/platform/report work, full required archive/replay proofs, fresh exact owned-resource/consumer reconciliation, and a reviewed cleanup implementation covering all phase roles while retaining inputs/evidence. Capture continued unchanged during this preparation.
+
+
+## Progress checkpoint 20261109-v4
+
+Recorded UTC: 2026-11-09T21:44:25.870678+00:00
+
+The ordinary overhead action ea4df9283c71483f87d3eabbc273d637 terminated successfully: 100 new attempts, all 100 capture eligible, 42 conditioning and 58 retained. The block remains partial at 61 of 320 treatment cells; this is not campaign completion. All earlier excluded attempts remain charged. Terminal audit: [result](capture-v10/Q/overhead-batch-ea4df928-terminal-audit-v1/result.json).
+
+The documented subjective full-plan milestone estimate remains approximately 35% done and 65% remaining. The refreshed conditional time range is 6–11 days, superseding 5–10 days. It extrapolates 223 attempts from three closed batches at 57.454 seconds per attempt, approximately 7,700 remaining design slots, a 1.5 slower-mix scenario and 1–3 additional engineering days. It assumes stable AWS access and no major repairs; it is neither a deadline nor a statistical confidence interval. [Arithmetic and assumptions](capture-v10/Q/overall-progress-estimate-20261109-v3/estimate.json).
+
+Platform-readiness action 11903f617fe949818d1a19efe97cabae is still observed live; no terminal result is claimed here. No source, deployment, attempt cap or reserve contents changed in this documentation action. Remaining full-plan work includes qualification, auxiliary and discovery measurements, fitted and frozen models, confirmation, sealed reserve capture integrity, archive closure, offline reproduction, reporting and reviewed cleanup.

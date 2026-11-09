@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-09T21:32:19.943397+00:00",
+  "operation": "Verify closed100-attempt overhead batch, its outcomes and unchanged failure exclusions",
+  "query_invoked": false,
+  "reserve_access": false
+}
